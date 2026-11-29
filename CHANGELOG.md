@@ -7,7 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Changed
-- PR Plan #1 v4.3: train on all of 2008 + 2009 (80/20 stratified by month and outcome); 2010 is
+- PR Plan #1 v4.3: train on all of 2008 + 2009 (80/20, stratified by campaign type and outcome); 2010 is
   locked as the "2010 challenge" (new experiment E8), opened once, last, with pass rules fixed in
   the spike. Months labeled `mass` or `targeted`. Approved 2026-11-29.
 

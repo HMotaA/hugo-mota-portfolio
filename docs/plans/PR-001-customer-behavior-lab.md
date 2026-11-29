@@ -42,7 +42,7 @@ students and older customers (35% previously contacted vs. 0.1% in 2008; 17% age
 
 | Block | Customers | Used for | Opened |
 |---|---|---|---|
-| **2008 + 2009, development** (80%, stratified by month and outcome) | ~31,300 | Training, cross-validation, calibration, persona types | Freely |
+| **2008 + 2009, development** (80%, stratified by campaign type and outcome) | ~31,300 | Training, cross-validation, calibration, persona types | Freely |
 | **2008 + 2009, test block** (20%, same stratification) | ~7,800 | E1–E7 real accuracy claims | **Once** |
 | **2010, the "2010 challenge"** | 2,058 | E8 only | **Once, last**, after the test block |
 
@@ -181,7 +181,7 @@ short, that is reported as a finding: the bank probably used information the dat
 (balances, branch knowledge), which supports the case for richer soft data.
 
 **The ML protocol (v4.3):** preprocessing inside a pipeline; 5-fold cross-validation on the
-2008–09 development block, stratified by month and outcome, for model tuning (LLM fine-tuning does
+2008–09 development block, stratified by campaign type and outcome, for model tuning (LLM fine-tuning does
 not apply); calibration on held-out folds; the 2008–09 test block opened once; 2010 opened once,
 last (section 2.1); year reconstructed from month order, with the base rate per period and the
 `mass`/`targeted` label shown; 5-seed stability; leakage tests (`duration` dropped, `campaign`
@@ -255,4 +255,4 @@ persona discussion as a measured experiment · truly live public personas with a
 | Q1 | Name? | **Decided:** Customer Behavior Lab |
 | Q2 | Behaviors to predict? | **Decided:** channel + timing + accept/reject of offers, driven by needs, clarity, moment and channel (section 4.6) |
 | Q3 | 1a downloads the UCI dataset (~1 MB, CC BY 4.0). OK? | **Decided:** yes |
-| Q4 | How to split the data, given the yes-rate jumps by year? | **Decided:** train on all of 2008 + 2009 (80/20 stratified), 2010 locked as the "2010 challenge" (section 2.1, E8) |
+| Q4 | How to split the data, given the yes-rate jumps by year? | **Decided:** train on all of 2008 + 2009 (80/20, stratified by campaign type and outcome), 2010 locked as the "2010 challenge" (section 2.1, E8) |
