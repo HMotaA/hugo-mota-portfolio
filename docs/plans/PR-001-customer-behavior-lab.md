@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Approved v4.2 (2026-11-29).** v4.1: name, offer decisions. v4.2: funnel decision model (section 4.8) |
+| Status | **Approved v4.3 (2026-11-29).** v4.1: name, offer decisions. v4.2: funnel decision model (section 4.7). v4.3: data split (train on 2008–09, 2010 is the locked "2010 challenge", section 2.1, E8) |
 | Date | 2026-11-29 |
 | Repo | `HMotaA/customer-behavior-lab` (private while building, public at v1.0, all rights reserved) |
 | Inspired by | MiroFish (`666ghj/MiroFish`, AGPL-3.0): idea only, no code copied |
@@ -33,6 +33,29 @@
   (app notifications, SMS, email, calls, branch). Stated in the case study.
 - **Labels:** every synthetic value carries `synthetic: true`. The UI marks synthetic content with
   its own badge and color. Real accuracy claims never use synthetic outcomes.
+
+### 2.1 The data split (v4.3)
+
+The spike found that the yes-rate moves from 4.8% (2008) to 19.5% (2009) to 52.1% (2010). The cause is
+**whom the bank called**, not a change in people: by 2010 the bank picked repeat responders, retirees,
+students and older customers (35% previously contacted vs. 0.1% in 2008; 17% aged 60+ vs. 0.6%).
+
+| Block | Customers | Used for | Opened |
+|---|---|---|---|
+| **2008 + 2009, development** (80%, stratified by month and outcome) | ~31,300 | Training, cross-validation, calibration, persona types | Freely |
+| **2008 + 2009, test block** (20%, same stratification) | ~7,800 | E1–E7 real accuracy claims | **Once** |
+| **2010, the "2010 challenge"** | 2,058 | E8 only | **Once, last**, after the test block |
+
+- **Why all of 2009 is in training:** 2009's small targeted batches hold the only real examples of
+  repeat responders (~690 previous successes) and of late-crisis interest rates (0.7–0.9%) that
+  overlap 2010 (0.8%). Without them the models would be blind to what 2010 looks like.
+- **Each month is labeled `mass` or `targeted`**, by a rule fixed before any modeling: a month with
+  1,000 or more contacts is `mass`, otherwise `targeted`. The bank knows its campaign size in
+  advance, so this is not leakage. All 2010 months are `targeted`.
+- **Small anomalous months** (e.g. October 2008, 67 customers, 62.7% yes) are **kept and labeled**,
+  not dropped.
+- **Guard:** the code refuses to load 2010 rows unless the E8 pass rules file exists and is
+  committed, and logs every time 2010 is opened.
 
 ## 3. The behavior generator: realistic, sourced, checkable
 
@@ -149,12 +172,20 @@ match their cited sources within a stated tolerance.
 | **E5** | **New market:** hide one persona type completely, build it as a custom persona, predict, reveal and score | Real + synthetic | Real for "say yes"; demo for channel and timing |
 | **E7** | **Offer decisions:** for offer variants (clear vs. confusing message, short vs. long lock-in, right vs. wrong moment), do personas accept or reject as the known answers say, for the right reasons? | Synthetic known answers; the term-deposit offer also checked on real outcomes | Proof the decision engine works, labeled as a demonstration |
 | **E6** | **Fairness flip test:** change only age or marital status; does the AI's prediction shift in stereotyped ways? | Both | Real audit of the AI |
+| **E8** | **The 2010 challenge:** given only who the 2,058 customers of 2010 are, does each system predict about half of them say yes (real: 52.1%), and get the rate per type right (e.g. repeat responders ~77%, never contacted ~40%)? Forest alone vs. persona types vs. funnel | Real, locked (section 2.1) | **Real.** The hardest test: a different year, a hand-picked list, far more 60+ customers. It also checks E5's new-market claim on real data |
 
-**The ML protocol (unchanged from v3):** preprocessing inside a pipeline; time-ordered 5-fold
-cross-validation for model tuning (LLM fine-tuning does not apply); calibration on a validation
-block; the test block opened once; year reconstructed from month order and split by calendar month
-with the base rate per period shown; 5-seed stability; leakage tests (`duration` dropped,
-`campaign` excluded, `pdays=999` encoded as "never contacted").
+**E8 rules, fixed in writing in the spike before 2010 is opened:** what "close enough" means for the
+overall rate (e.g. the observed 52.1% falls inside the predicted 95% range) and for per-type rates
+(e.g. types ranked in the right order, error per type within a stated bound). If the systems fall
+short, that is reported as a finding: the bank probably used information the dataset doesn't hold
+(balances, branch knowledge), which supports the case for richer soft data.
+
+**The ML protocol (v4.3):** preprocessing inside a pipeline; 5-fold cross-validation on the
+2008–09 development block, stratified by month and outcome, for model tuning (LLM fine-tuning does
+not apply); calibration on held-out folds; the 2008–09 test block opened once; 2010 opened once,
+last (section 2.1); year reconstructed from month order, with the base rate per period and the
+`mass`/`targeted` label shown; 5-seed stability; leakage tests (`duration` dropped, `campaign`
+excluded, `pdays=999` encoded as "never contacted").
 
 **Model error in every interpretation (unchanged from v3):** confidence intervals on every number;
 error and "low confidence" per type; "no measurable difference" when a range includes 0; error
@@ -173,7 +204,7 @@ not plain accuracy, which an 11% yes-rate makes misleading.
 | **Customer card** | One customer: facts, inferences with evidence, behavior profile, type blend |
 | **Offer builder** | Pick or edit an example offer (terms, message, channel, send time) → each persona type **accepts or rejects** with reasons and "what would change my mind", plus predicted uptake with ranges. Side by side: clear vs. confusing message, right vs. wrong moment. Recorded for example offers; any offer works live with `make live` |
 | **New market** | Build a custom persona → its nearest types, distance-based confidence, recorded reactions |
-| **Evidence** | E1–E6 results with ranges, plainly worded verdicts, what's real vs. synthetic |
+| **Evidence** | E1–E8 results with ranges, plainly worded verdicts, what's real vs. synthetic |
 | **Data & model card** | Real vs. synthetic layers, generator rules and sources, ML protocol, limits |
 
 Live for job interviews: `make live` runs everything on your Mac with the local model.
@@ -183,9 +214,9 @@ Badges: **Real** · **Synthetic** · **AI-inferred** · **Recorded**. Text label
 
 | PR | What | Done when |
 |---|---|---|
-| **1a — Spike** | Download the dataset (UCI, ~1 MB); reconstruct the year; verify licenses and sources for the generator; generator spec for your review; clustering pilot (are the types stable?); E2 pilot on a small sample; 100-persona pilot for E4 | A short spike report with real numbers, and the generator spec, both approved by you |
+| **1a — Spike** | Download the dataset (UCI, ~1 MB); reconstruct the year; verify licenses and sources for the generator; generator spec for your review; clustering pilot (are the types stable?); E2 pilot on a small sample; 100-persona pilot for E4; **E8 pass rules written and committed** | A short spike report with real numbers, and the generator spec, both approved by you |
 | 1b — Mockup | Clickable mockup designed **around the spike results**, every illustrative value labeled | You approve the look and flow |
-| 1c — Engine | Full generator, persona types, cards, E1–E6, recorded persona runs | All experiments run; results reviewed |
+| 1c — Engine | Full generator, persona types, cards, E1–E8 (2010 last), recorded persona runs | All experiments run; results reviewed |
 | 1d — Site + case study | Static site deployed, evidence page, case study in first person for the portfolio hub → **v1.0, repo goes public** | Public link |
 
 Each PR gets its own short plan for approval before coding.
@@ -194,7 +225,7 @@ Each PR gets its own short plan for approval before coding.
 
 - **Generator:** every sanity rule as a test; distributions vs. sources within tolerance;
   planted-pattern file unreadable by the persona pipeline (permission + test).
-- **Model:** leakage tests, test-block guard, reproducibility, beat both baselines, calibration.
+- **Model:** leakage tests, test-block guard, 2010 guard (no load without committed E8 rules), reproducibility, beat both baselines, calibration.
 - **Clustering:** stability across resamples above a threshold set in the spike, or the type is merged.
 - **Offer decisions:** a strictly better offer (higher rate, everything else equal) must never lower
   acceptance; a clearer message must never lower acceptance for clarity-sensitive types; reasons
@@ -224,3 +255,4 @@ persona discussion as a measured experiment · truly live public personas with a
 | Q1 | Name? | **Decided:** Customer Behavior Lab |
 | Q2 | Behaviors to predict? | **Decided:** channel + timing + accept/reject of offers, driven by needs, clarity, moment and channel (section 4.6) |
 | Q3 | 1a downloads the UCI dataset (~1 MB, CC BY 4.0). OK? | **Decided:** yes |
+| Q4 | How to split the data, given the yes-rate jumps by year? | **Decided:** train on all of 2008 + 2009 (80/20 stratified), 2010 locked as the "2010 challenge" (section 2.1, E8) |

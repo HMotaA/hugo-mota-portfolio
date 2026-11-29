@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- PR Plan #1 v4.3: train on all of 2008 + 2009 (80/20 stratified by month and outcome); 2010 is
+  locked as the "2010 challenge" (new experiment E8), opened once, last, with pass rules fixed in
+  the spike. Months labeled `mass` or `targeted`. Approved 2026-11-29.
+
 ### Added
 - Spike: data profile with year reconstruction (`spike/src/profile.py`, written by the local coder
   from brief B-001) and its report (`reports/profile.json`). Finding: yes-rate 4.8% (2008), 19.5%
