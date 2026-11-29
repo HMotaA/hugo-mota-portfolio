@@ -12,6 +12,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   the spike. Months labeled `mass` or `targeted`. Approved 2026-11-29.
 
 ### Added
+- Spike: clustering pilot (`spike/src/clustering.py`, local coder, briefs B-002 and B-002a) and its
+  report (`reports/clustering.json`). Finding: on hard attributes alone only 4 types are stable
+  (stability 0.99 at k=4, below 0.75 at k=6, 8 to 12); separation is weak (silhouette about 0.13).
+- Generator sources and license check (`docs/sources.md`).
 - Spike: data profile with year reconstruction (`spike/src/profile.py`, written by the local coder
   from brief B-001) and its report (`reports/profile.json`). Finding: yes-rate 4.8% (2008), 19.5%
   (2009), 52.1% (2010).
