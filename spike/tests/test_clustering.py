@@ -168,3 +168,14 @@ def test_run_pilot_report(full):
     else:
         assert report["clusters"] == []
     assert set(report["campaign_types"]) <= {"mass", "targeted"}
+
+
+def test_run_pilot_cluster_values_are_real_categories(full):
+    """Added after B-002 judging: top_job must be a job name, not a count."""
+    report = run_pilot(full, ks=[4], seed=0, n_boot=1)
+    jobs = set(full["job"].astype(str))
+    assert report["chosen_k"] == 4
+    for c in report["clusters"]:
+        assert c["top_job"] in jobs
+    assert {c["top_job"] for c in report["clusters"]} == {"admin.", "blue-collar"}
+    assert sum(c["size"] for c in report["clusters"]) == report["dev_rows"]
