@@ -1,0 +1,9 @@
+Copyright (c) 2026 HMotaA. All rights reserved.
+
+This repository is published for viewing and evaluation only. No permission is granted to copy,
+modify, distribute, sublicense, or use this code or its documentation, in whole or in part, for
+any purpose, without prior written permission from the copyright holder.
+
+Third-party data and components keep their own licenses:
+- UCI Bank Marketing dataset: CC BY 4.0. S. Moro, P. Cortez and P. Rita (2014). A Data-Driven
+  Approach to Predict the Success of Bank Telemarketing. Decision Support Systems, 62, 22-31.
