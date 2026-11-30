@@ -70,6 +70,16 @@
       "action": "write",
       "resource": "sealed/**",
       "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "config/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "config/**",
+      "effect": "deny"
     }
   ]
 }
