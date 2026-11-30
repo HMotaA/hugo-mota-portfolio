@@ -110,11 +110,10 @@ def rare_levels(dev: pd.DataFrame, min_rows: int = RARE_LEVEL_ROWS) -> dict:
 
 def psi(dev_values, test_values, bins: int = 10) -> float:
     """Population Stability Index between dev and test distributions."""
-    if isinstance(dev_values, pd.Series):
-        all_levels = sorted(set(list(dev_values.unique()) + list(test_values.unique())))
-        dev_shares = [dev_values.value_counts().get(l, 0) / len(dev_values) for l in all_levels]
-        test_shares = [test_values.value_counts().get(l, 0) / len(test_values) for l in all_levels]
-    else:
+    dev_values = pd.Series(dev_values)
+    test_values = pd.Series(test_values)
+
+    if pd.api.types.is_numeric_dtype(dev_values):
         edges = np.unique(np.quantile(dev_values, np.linspace(0, 1, bins + 1)))
         edges[0] = -np.inf
         edges[-1] = np.inf
@@ -129,6 +128,10 @@ def psi(dev_values, test_values, bins: int = 10) -> float:
             test_binned.value_counts(sort=False).reindex(categories, fill_value=0).get(c, 0) / len(test_values)
             for c in categories
         ]
+    else:
+        all_levels = sorted(set(list(dev_values.unique()) + list(test_values.unique())))
+        dev_shares = [dev_values.value_counts().get(l, 0) / len(dev_values) for l in all_levels]
+        test_shares = [test_values.value_counts().get(l, 0) / len(test_values) for l in all_levels]
 
     d = np.array(dev_shares) + 1e-6
     t = np.array(test_shares) + 1e-6

@@ -18,6 +18,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   the spike. Months labeled `mass` or `targeted`. Approved 2026-11-29.
 
 ### Added
+- Data audit (data-audit skill v0.3; briefs B-010a to B-010d):
+  - `spike/src/clean.py`: data contract, validation, exact-duplicate removal **before** the split, and
+    `prepared_data()`.
+  - `spike/src/audit.py`: Holm-corrected informative-"unknown" tests with Wilson ranges, rare levels,
+    PSI and adversarial-AUC drift, near-duplicates across the split.
+  - `python -m spike.src.audit` writes `reports/data_quality.json`; decisions are in
+    `docs/data-decisions.md`.
+  - Findings: 12 exact duplicates dropped (4 had straddled train and test); `default = unknown` is
+    informative (Holm p ≈ 1e-41); no drift (PSI ≤ 0.012, adversarial AUC 0.499).
 - Behavior generator, parts 2–4 (local coder, briefs B-005 to B-008):
   - 64 offer variants (`config/offers.json`), payday-relative send dates with weekend shifts, and
     pure logit-scale response probabilities;
