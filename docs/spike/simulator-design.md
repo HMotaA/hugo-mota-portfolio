@@ -1,8 +1,8 @@
-# Simulator design (v0.2, draft for the user's approval)
+# Simulator design (v0.2, approved)
 
 | | |
 |---|---|
-| Status | **Draft: needs the user's approval before any code.** Revised after a Goldfish design review (2 blockers, 7 majors), log in section 10 |
+| Status | **Approved by the user on 2026-11-30 (S1–S4 as recommended; S5 done).** Revised after a Goldfish design review (2 blockers, 7 majors), log in section 10 |
 | Date | 2026-11-30 |
 | Builds on | Spec v0.3/v0.4 section 10 (approved: G6, G7); forest rule; persona types (10, amendment 2) |
 
@@ -121,7 +121,7 @@ is the locked 2010 challenge (E8). The case study says so.
 | B-013d | Decision B (expected value per type) |
 | B-013e | Checks 1–3, and a CLI writing `reports/simulator_pilot.json` |
 
-## 9. Decisions for the user
+## 9. Decisions (approved 2026-11-30)
 
 | # | Question | Recommendation |
 |---|---|---|

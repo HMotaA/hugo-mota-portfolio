@@ -441,3 +441,18 @@ customers in 5,000, too few for any method.
 | B-008 | The leak alarm (real outcomes) and the command-line run that writes `generated/<run_id>/` |
 | B-009 | The tuned, calibrated random forest and the 20 bootstrap forests (rule: `docs/spike/forest-tuning-rule.md`) |
 | B-010 | The simulator pilot (section 10) |
+
+## 15. Amendment v0.5: section 10 superseded (approved 2026-11-30)
+
+Section 10 is replaced by `docs/spike/simulator-design.md` v0.2, approved by the user on 2026-11-30
+(S1–S4). Disclosed changes:
+
+- **Split (S1):** decision A (how to contact a type) uses synthetic history only; decision B (whom to
+  contact) uses the real forest. The forest's per-type probability cancels out of decision A, so
+  section 10's stage 3 never drove those comparisons.
+- **Checks (S2):** "Convergence within 1 point" is replaced by a structural check and an estimation
+  check. The original could not pass for a known reason (an average of products is not a product of
+  averages), so this is disclosed as a change, not a fix after a failure: it was never run.
+  "Ranges matter" is dropped.
+- **Labels (S3):** win rate is replaced by expected regret and P(within δ of best), δ = 1 point.
+- **Forest (S4):** standardized to `contact = cellular`, `campaign_type = targeted`.
