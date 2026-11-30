@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Approved v4.3 (2026-11-29).** v4.1: name, offer decisions. v4.2: funnel decision model (section 4.7). v4.3: data split (train on 2008–09, 2010 is the locked "2010 challenge", section 2.1, E8) |
+| Status | **Approved v4.4 (2026-11-29).** v4.1: name, offer decisions. v4.2: funnel decision model (section 4.7). v4.3: data split (train on 2008–09, 2010 is the locked "2010 challenge", section 2.1, E8). v4.4: Monte Carlo simulator (section 4.9) |
 | Date | 2026-11-29 |
 | Repo | `HMotaA/customer-behavior-lab` (private while building, public at v1.0, all rights reserved) |
 | Inspired by | MiroFish (`666ghj/MiroFish`, AGPL-3.0): idea only, no code copied |
@@ -160,6 +160,22 @@ match their cited sources within a stated tolerance.
    income"). It is placed in the same space; its **distance from real data sets its confidence**
    (near a type: inherits data-backed behavior; far from everything: labeled low confidence,
    assumption).
+9. **Scenario simulator (Monte Carlo, your design, v4.4).** Human behavior is hard to pin down, so the
+   product doesn't pretend to know it.
+   - **What it combines:** the forest's probability (hard data) with each persona type's behavior
+     rules. Each rule is a **range**, not a single value.
+   - **How it runs:** the funnel is simulated many times (200 scenarios by default), each with a fresh
+     draw of every rule from its range.
+   - **What it shows:**
+     - expected acceptance with its range;
+     - each recommendation's **win rate**: "morning call is best in 92% of scenarios" is **Robust**;
+       under 50% means **Depends on assumptions**;
+     - the assumptions that swing the result most, which is what a real pilot should measure first.
+   - **Who sets the ranges:** defaults come from sources, from the observable history or from labeled
+     assumptions. A marketer can edit any range and rerun; edited ranges are marked "user belief".
+   - **Checked:** the simulator converges to the sealed true world when its ranges are collapsed to
+     the true values, and at least 90% of its "Robust" calls must be right in the true world.
+     Details: `docs/spike/generator-spec.md`, section 10.
 
 ## 5. Experiments (pass rules are fixed in writing before each runs)
 
@@ -204,6 +220,7 @@ not plain accuracy, which an 11% yes-rate makes misleading.
 | **Customer card** | One customer: facts, inferences with evidence, behavior profile, type blend |
 | **Offer builder** | Pick or edit an example offer (terms, message, channel, send time) → each persona type **accepts or rejects** with reasons and "what would change my mind", plus predicted uptake with ranges. Side by side: clear vs. confusing message, right vs. wrong moment. Recorded for example offers; any offer works live with `make live` |
 | **New market** | Build a custom persona → its nearest types, distance-based confidence, recorded reactions |
+| **Scenario simulator** | Pick a persona type and an offer, see acceptance with its range, win rates for channel and timing, and the assumptions that matter most; edit any range and rerun |
 | **Evidence** | E1–E8 results with ranges, plainly worded verdicts, what's real vs. synthetic |
 | **Data & model card** | Real vs. synthetic layers, generator rules and sources, ML protocol, limits |
 
@@ -214,7 +231,7 @@ Badges: **Real** · **Synthetic** · **AI-inferred** · **Recorded**. Text label
 
 | PR | What | Done when |
 |---|---|---|
-| **1a — Spike** | Download the dataset (UCI, ~1 MB); reconstruct the year; verify licenses and sources for the generator; generator spec for your review; clustering pilot (are the types stable?); E2 pilot on a small sample; 100-persona pilot for E4; **E8 pass rules written and committed** | A short spike report with real numbers, and the generator spec, both approved by you |
+| **1a — Spike** | Download the dataset (UCI, ~1 MB); reconstruct the year; verify licenses and sources for the generator; generator spec for your review; clustering pilot (are the types stable?); E2 pilot on a small sample; 100-persona pilot for E4; simulator pilot in Python; **E8 pass rules written and committed** | A short spike report with real numbers, and the generator spec, both approved by you |
 | 1b — Mockup | Clickable mockup designed **around the spike results**, every illustrative value labeled | You approve the look and flow |
 | 1c — Engine | Full generator, persona types, cards, E1–E8 (2010 last), recorded persona runs | All experiments run; results reviewed |
 | 1d — Site + case study | Static site deployed, evidence page, case study in first person for the portfolio hub → **v1.0, repo goes public** | Public link |

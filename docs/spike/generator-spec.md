@@ -1,12 +1,12 @@
-# Behavior generator spec (v0.2, for your review)
+# Behavior generator and simulator spec (v0.3, for your review)
 
 | | |
 |---|---|
 | Status | **Draft for approval.** No generator code is written until you approve this spec. |
 | Date | 2026-11-29 |
-| Plan | PR-001 v4.3, section 3 (generator), 4.6 (decision engine), 4.7 (funnel), E2, E3, E7 |
+| Plan | PR-001 v4.4, section 3 (generator), 4.6 (decision engine), 4.7 (funnel), 4.9 (simulator), E2, E3, E7 |
 | Sources | `docs/sources.md` (S1–S9). Every rule cites one, or is labeled **Assumption** or **Design choice** |
-| v0.2 | Rewritten after three Goldfish reviews (design, implementation readiness, simplicity). Change log in section 11 |
+| v0.3 | v0.2 was rewritten after three Goldfish reviews; v0.3 adds the Monte Carlo simulator (section 10). Change log in section 13 |
 
 **Labels:**
 - **Sourced (S#):** follows a real published figure, and is tested against it.
@@ -50,6 +50,7 @@ build fails (section 8).
 | Randomized past messages with outcomes (the observable history) | Spending by category (S2), card vs. cash (S4), branch visits |
 | The true response to 64 offer variants | Allowance-month pattern, contact fatigue, allowances paid in twelfths, detailed irregular income |
 | Planted patterns P1–P4, P6, a call-back route, decoys, F1, F2 | Running on 2010 customers (only at E8) |
+| Simulator pilot in Python (section 10) | The simulator in the browser |
 
 The deferred items are realism the full product shows in customer cards. None of the spike
 experiments need them.
@@ -269,7 +270,65 @@ Also dropped from the plan: "the term-deposit offer also checked on real outcome
 synthetic outcome with the real one invites tuning the generator until they match, which is learning
 from the answer.
 
-## 10. How it gets built (coder briefs, tests first)
+## 10. The simulator: the funnel run many times (Monte Carlo)
+
+**Two different things, never mixed:**
+
+| | The "true world" (sections 4–7) | The simulator (this section) |
+|---|---|---|
+| What it is | The sealed generator: one fixed, hidden version of how customers behave | The product's planning tool: what **we believe** about behavior, run many times |
+| Who uses it | The tests (E2, E3, E7) as the right answers | The PM or marketer in the demo, and the funnel in E3 |
+| Behavior rules | Fixed values in `sealed/params.json` | **Ranges** per persona type: a default plus low and high values, editable |
+| Reads `sealed/`? | Yes | **Never** (import-graph test, as for the persona pipeline) |
+
+**How one simulation works**, for one persona type and one offer:
+```
+stage 1-2  the type's behavior rules (read, understand, fit), each drawn from its range
+stage 3    the calibrated random forest probability for the type's customers
+           (stage 3 from the forest, stages 1-2 from behavior: nothing counted twice)
+repeat     S scenarios (default 200), each a fresh draw of every behavior rule from its range
+```
+
+**Two kinds of noise, reduced in two ways:**
+- **Chance:** the same rules with different coin flips. Inside a scenario, each stage's probability is
+  computed exactly, which is what infinite coin flips would give. Where a count is shown ("yes out of
+  1,000 contacts"), it is drawn from a binomial, and its spread is shown.
+- **Uncertainty about the rules:** handled by the S scenarios. The spread across scenarios is the
+  honest range of the answer.
+
+**Where the default ranges come from**, each labeled:
+- Sources (S1–S9) where they exist.
+- Estimates per persona type from the **observable** history (section 3): read rate by channel,
+  acceptance by clarity, by lock-in and by timing. Each is shown with its confidence range, and the
+  range is widened to at least ±50% of the effect if the data is thin.
+- **Assumption** ranges where neither exists.
+- In the demo, a marketer can widen, narrow or move any range and rerun. Changed ranges are marked
+  "user belief".
+
+**What sticks.** For each persona type, the simulator compares channels, timings and offer variants in
+every scenario. A recommendation's **win rate** is the share of scenarios where it is the best choice.
+
+| Win rate | Label |
+|---|---|
+| 80% or more | **Robust**: holds whatever the uncertain rules turn out to be |
+| 50–80% | **Leaning** |
+| under 50% | **Depends on assumptions**, shown with the one or two rules that swing it most |
+
+**Which assumption matters most:** for each rule, how much the expected acceptance moves between the low
+and high end of its range, with the other rules at random. Rules are ranked by that swing. The top
+ones are what marketing should measure first in a real pilot.
+
+**Checks that fail the build:**
+- **Convergence:** if every range is collapsed to the sealed true values, the simulator's expected
+  acceptance per type and offer matches the true world within 1 percentage point.
+- **Ranges matter:** with all ranges collapsed to single values, every win rate is 0% or 100%.
+- **What sticks is right** (pass rule fixed before running): with the default ranges, at least 90% of
+  "Robust" recommendations are also the best choice in the sealed true world. A "Robust" label that is
+  often wrong would be worse than no label.
+- **Scale:** 12 types × 64 offers × 200 scenarios runs in the browser in under 2 seconds (static site,
+  no server).
+
+## 11. How it gets built (coder briefs, tests first)
 
 | Brief | What |
 |---|---|
@@ -277,11 +336,12 @@ from the answer.
 | B-005 | `offers.json` and the pure probability functions; monotonicity tests and unit tests per pattern on hand-built customer states |
 | B-006 | History and offer sampling with common random numbers; the call-back and noise steps; `responses.csv.gz`; the known-effects calculation |
 | B-007 | Recoverability tests, the leak alarm and the command-line run on the 5,000-customer spike sample |
+| B-008 | Simulator pilot in Python: ranges per type from the observable history, S scenarios, win rates, swing ranking; the convergence, ranges-matter and "what sticks is right" checks. The browser version is built in PR-1c |
 
 As before, each brief gets exact constants, signatures, a pitfalls list, tests and a reference written
 first and checked against the reference, then the local coder, then judging of the full output.
 
-## 11. Decisions for you
+## 12. Decisions for you
 
 | # | Question | My recommendation |
 |---|---|---|
@@ -290,8 +350,14 @@ first and checked against the reference, then the local coder, then judging of t
 | G3 | Persona types stay the 12 found in the **real** data; soft behavior is summarized per type | **Yes**: it keeps real and synthetic separate |
 | G4 | Spike scope cut (section 2): no daily ledger, spending categories, cash or branch until PR-1c | **Yes**: none of the spike experiments use them |
 | G5 | E3 compares the funnel with a forest given the same information, and the E7 real-outcome check is dropped (section 9) | **Yes**: otherwise E3 is rigged |
+| G6 | Simulator defaults: 200 scenarios; "Robust" at an 80% win rate; ranges at least ±50% of the effect when data is thin | **Yes**; all three are visible and editable in the demo |
+| G7 | Also vary the hard-data model (bootstrap forests) in the simulator | **Later (PR-1c)**: behavior uncertainty is the bigger and newer story; forest error is already shown as a confidence range |
 
-## 12. Change log
+## 13. Change log
+
+- **v0.3:** added the Monte Carlo simulator (section 10), from your framing: the forest's probability plus
+  persona-type behavior rules, run many times, to see what sticks. Added brief B-008 and decisions G6
+  and G7.
 
 - **v0.2:**
   - Added section 1, on what synthetic data can and cannot prove, plus the leak alarm.
