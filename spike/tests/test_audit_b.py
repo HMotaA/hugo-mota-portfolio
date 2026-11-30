@@ -79,3 +79,14 @@ def test_psi():
     cats = pd.Series(rng.choice(["x", "y"], 20000, p=[0.5, 0.5]))
     assert psi(cats, pd.Series(rng.choice(["x", "y"], 20000, p=[0.5, 0.5]))) < 0.01
     assert psi(cats, pd.Series(rng.choice(["x", "y", "z"], 20000, p=[0.2, 0.4, 0.4]))) > 0.25
+
+
+def test_psi_numeric_series_is_binned_not_treated_as_categories():
+    """Real columns arrive as pandas Series: numbers must be binned by quantiles (added after judging B-010c)."""
+    rng = np.random.default_rng(1)
+    dev = pd.Series(rng.integers(17, 99, 20000))
+    test = pd.Series(rng.integers(17, 99, 5000))
+    as_series = psi(dev, test)
+    as_arrays = psi(dev.to_numpy(), test.to_numpy())
+    assert as_series == pytest.approx(as_arrays)
+    assert as_series < 0.01  # 10 quantile bins of the same distribution: near zero
