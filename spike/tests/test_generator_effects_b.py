@@ -149,7 +149,36 @@ def test_public_report_hides_effect_sizes(small, params):
     pub = public_report(results)
     assert set(pub) == set(results)
     for row in pub.values():
-        assert set(row) == {"kind", "passed", "contains_exact", "excludes_zero", "cell"}
+        assert set(row) == {"kind", "passed", "contains_exact", "excludes_zero", "cell", "verdict"}
         assert all(isinstance(v, (bool, str, int)) for v in row.values())  # flags and counts only
         assert not any(isinstance(v, float) for v in row.values())
     json.dumps(pub)
+
+
+# ---------- amendment v0.6b: an observable that is real but not visible is reported, not failed ----------
+
+def _r(kind, passed, contains=True, excludes=True):
+    return {"kind": kind, "passed": passed, "contains_exact": contains, "excludes_zero": excludes}
+
+
+def test_verdicts():
+    from spike.src.generator.effects import NOT_VISIBLE, verdict
+    assert NOT_VISIBLE == "real but not visible in the data"
+    assert verdict(_r("observable", True)) == "visible"
+    assert verdict(_r("observable", False, excludes=False)) == NOT_VISIBLE
+    assert verdict(_r("observable", False, contains=False)) == "estimate wrong"
+    assert verdict(_r("pattern", True)) == "real"
+    assert verdict(_r("pattern", False, excludes=False)) == "not detectable"
+    assert verdict(_r("decoy", True, excludes=False)) == "decoy silent"
+    assert verdict(_r("decoy", False)) == "decoy shows an effect"
+
+
+def test_build_passed():
+    from spike.src.generator.effects import build_passed
+    ok = {"P1": _r("pattern", True), "P1_observable": _r("observable", True), "D1": _r("decoy", True)}
+    assert build_passed(ok, True) is True
+    assert build_passed(ok, False) is False                                                    # leak alarm
+    assert build_passed({**ok, "P2_observable": _r("observable", False, excludes=False)}, True) is True
+    assert build_passed({**ok, "P2_observable": _r("observable", False, contains=False)}, True) is False
+    assert build_passed({**ok, "P6": _r("pattern", False, excludes=False)}, True) is False
+    assert build_passed({**ok, "D2": _r("decoy", False)}, True) is False
