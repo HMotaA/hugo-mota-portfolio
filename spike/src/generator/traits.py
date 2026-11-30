@@ -37,6 +37,198 @@ def _sigmoid(x: float) -> float:
     return 1.0 / (1.0 + math.exp(-x))
 
 
+def _draws(
+    customer_id: int, seed: int, t: dict,
+) -> dict[str, Any]:
+    """Draw all random numbers in fixed order; traits stream first, then calendar."""
+    r = customer_rng(customer_id, "traits", seed)
+    z_income = r.standard_normal()
+    u_student = r.random()
+    e_buffer = r.standard_normal()
+    u_digital = r.random()
+    e_lit = r.standard_normal()
+    e_liq = r.standard_normal()
+    e_trust = r.standard_normal()
+
+    c = customer_rng(customer_id, "calendar", seed)
+    u_irregular = c.random()
+    d_salary = int(c.integers(t["salary_payday_min"], t["salary_payday_max"] + 1))
+    d_transfer = int(c.integers(t["transfer_payday_min"], t["transfer_payday_max"] + 1))
+
+    return {
+        "z_income": z_income, "u_student": u_student,
+        "e_buffer": e_buffer, "u_digital": u_digital,
+        "e_lit": e_lit, "e_liq": e_liq, "e_trust": e_trust,
+        "u_irregular": u_irregular, "d_salary": d_salary,
+        "d_transfer": d_transfer, "rng": r,
+    }
+
+
+def _pay_calendar(job: str, u_irregular: float, t: dict) -> str:
+    """Determine the pay calendar label from job and irregularity draw."""
+    if job == "retired":
+        return "pension"
+    elif job == "student":
+        return "transfer"
+    elif job == "unemployed":
+        return "benefit"
+    elif job in ("self-employed", "entrepreneur"):
+        return "irregular"
+    elif job in ("services", "housemaid"):
+        if u_irregular < t["irregular_share_services_housemaid"]:
+            return "irregular"
+        else:
+            return "salary"
+    else:
+        return "salary"
+
+
+def _payday(
+    pay_calendar: str, d_salary: int, d_transfer: int, t: dict,
+) -> int | None:
+    """Return the fixed payday (1-based day-of-month), or None for irregular."""
+    if pay_calendar == "salary":
+        return d_salary
+    elif pay_calendar == "pension":
+        return t["pension_payday"]
+    elif pay_calendar == "benefit":
+        return t["benefit_payday"]
+    elif pay_calendar == "transfer":
+        return d_transfer
+    else:  # irregular
+        return None
+
+
+def _income(job: str, z_income: float, u_student: float, t: dict) -> tuple[float, float]:
+    """Return (income_eur, z_inc) based on job category."""
+    if job == "retired":
+        income = math.exp(
+            math.log(t["pension_median_eur"]) + t["pension_sigma"] * z_income
+        )
+    elif job == "student":
+        income = t["student_min_eur"] + (t["student_max_eur"] - t["student_min_eur"]) * u_student
+    elif job == "unemployed":
+        income = t["unemployed_benefit_eur"]
+    else:
+        mean = t["gross_pay_mean_eur"][job]
+        s = t["gross_pay_sigma"]
+        gross = math.exp(math.log(mean) - s * s / 2 + s * z_income)
+        income = gross * t["net_of_gross"]
+
+    z_inc = math.log(income / t["income_reference_eur"])
+    return income, z_inc
+
+
+def _buffer(
+    age: int, loan: str, default: str, z_inc: float, e_buffer: float,
+    noise_scale: float, t: dict,
+) -> float:
+    """Compute buffer_months (months of expenses that can be covered)."""
+    b = t["buffer"]
+    buf_exp = (
+        math.log(b["base_months"])
+        + b["b_income"] * z_inc
+        + b["b_age_per_year"] * (age - b["age_center"])
+        + b["b_loan"] * (1.0 if loan == "yes" else 0.0)
+        + b["b_default_unknown"] * (1.0 if default == "unknown" else 0.0)
+        + b["noise"] * noise_scale * e_buffer
+    )
+    return math.exp(buf_exp)
+
+
+def _digital(u_digital: float, age: int, t: dict) -> bool:
+    """Return whether the customer is a digital-native user."""
+    return u_digital < t["digital_share_by_age_band"][age_band(age)]
+
+
+def _literacy(
+    age: int, education: str, z_inc: float, e_lit: float,
+    noise_scale: float, t: dict,
+) -> float:
+    """Compute financial literacy (clipped to [0, 1])."""
+    L = t["literacy"]
+    if age < 30:
+        agec = L["age"]["under_30"]
+    elif age <= 59:
+        agec = L["age"]["30_59"]
+    else:
+        agec = L["age"]["60_plus"]
+    return max(0.0, min(1.0, (
+        L["mean"] + L["education"][education] + agec
+        + L["b_income"] * z_inc + L["noise"] * noise_scale * e_lit
+    )))
+
+
+def _liquidity_need(
+    buffer: float, loan: str, pay_calendar: str, e_liq: float,
+    noise_scale: float, t: dict,
+) -> float:
+    """Compute liquidity_need via sigmoid of a logit model."""
+    q = t["liquidity"]
+    liq_logit = (
+        q["intercept"]
+        + q["b_low_buffer"] * (1.0 if buffer < q["low_buffer_months"] else 0.0)
+        + q["b_loan"] * (1.0 if loan == "yes" else 0.0)
+        + q["b_irregular"] * (1.0 if pay_calendar == "irregular" else 0.0)
+        + q["noise"] * noise_scale * e_liq
+    )
+    return _sigmoid(liq_logit)
+
+
+def _trust(poutcome: str, e_trust: float, noise_scale: float, t: dict) -> float:
+    """Compute trust in financial institutions (clipped to [0, 1])."""
+    T = t["trust"]
+    return max(0.0, min(1.0, (
+        T["base"]
+        + T["b_success"] * (1.0 if poutcome == "success" else 0.0)
+        + T["b_failure"] * (1.0 if poutcome == "failure" else 0.0)
+        + T["noise"] * noise_scale * e_trust
+    )))
+
+
+def _active_hours(pay_calendar: str) -> str:
+    """Return the active-hours band based on pay calendar."""
+    if pay_calendar in ("pension", "benefit"):
+        return "morning"
+    else:
+        return "evening"
+
+
+def _one_customer(
+    row: Any, t: dict, seed: int, noise_scale: float,
+) -> dict[str, Any]:
+    """Produce a single trait row from one input record."""
+    d = _draws(row.customer_id, seed, t)
+
+    pay_cal = _pay_calendar(row.job, d["u_irregular"], t)
+    payday = _payday(pay_cal, d["d_salary"], d["d_transfer"], t)
+    income, z_inc = _income(row.job, d["z_income"], d["u_student"], t)
+    buffer = _buffer(row.age, row.loan, row.default, z_inc, d["e_buffer"], noise_scale, t)
+    is_digital = _digital(d["u_digital"], row.age, t)
+    literacy = _literacy(row.age, row.education, z_inc, d["e_lit"], noise_scale, t)
+    liquidity = _liquidity_need(buffer, row.loan, pay_cal, d["e_liq"], noise_scale, t)
+    trust = _trust(row.poutcome, d["e_trust"], noise_scale, t)
+    active = _active_hours(pay_cal)
+
+    rate = t["app_logins"]["rate_digital"] if is_digital else t["app_logins"]["rate_not_digital"]
+    logins = d["rng"].poisson(rate, size=t["app_logins"]["months"])
+    logins_mean = float(np.mean(logins))
+
+    return {
+        "customer_id": row.customer_id,
+        "income_eur": income,
+        "pay_calendar": pay_cal,
+        "payday_dom": payday,
+        "buffer_months": buffer,
+        "digital": is_digital,
+        "literacy": literacy,
+        "liquidity_need": liquidity,
+        "trust": trust,
+        "active_hours": active,
+        "app_logins_month": logins_mean,
+    }
+
+
 def generate_traits(
     inputs: pd.DataFrame, params: dict, noise_scale: float | None = None,
 ) -> pd.DataFrame:
@@ -53,149 +245,7 @@ def generate_traits(
 
     rows: list[dict[str, Any]] = []
     for row in inputs.itertuples(index=False):
-        cid = row.customer_id
-        age = row.age
-        job = row.job
-        education = row.education
-        loan = row.loan
-        default = row.default
-        poutcome = row.poutcome
-
-        # --- traits RNG: draw all numbers in fixed order ---
-        r = customer_rng(cid, "traits", seed)
-        z_income = r.standard_normal()
-        u_student = r.random()
-        e_buffer = r.standard_normal()
-        u_digital = r.random()
-        e_lit = r.standard_normal()
-        e_liq = r.standard_normal()
-        e_trust = r.standard_normal()
-
-        # --- calendar RNG draws (always, even if not needed) ---
-        c = customer_rng(cid, "calendar", seed)
-        u_irregular = c.random()
-        d_salary = int(c.integers(t["salary_payday_min"], t["salary_payday_max"] + 1))
-        d_transfer = int(c.integers(t["transfer_payday_min"], t["transfer_payday_max"] + 1))
-
-        # --- pay_calendar ---
-        if job == "retired":
-            pay_cal = "pension"
-        elif job == "student":
-            pay_cal = "transfer"
-        elif job == "unemployed":
-            pay_cal = "benefit"
-        elif job in ("self-employed", "entrepreneur"):
-            pay_cal = "irregular"
-        elif job in ("services", "housemaid"):
-            if u_irregular < t["irregular_share_services_housemaid"]:
-                pay_cal = "irregular"
-            else:
-                pay_cal = "salary"
-        else:
-            pay_cal = "salary"
-
-        # --- payday_dom ---
-        if pay_cal == "salary":
-            payday = d_salary
-        elif pay_cal == "pension":
-            payday = t["pension_payday"]
-        elif pay_cal == "benefit":
-            payday = t["benefit_payday"]
-        elif pay_cal == "transfer":
-            payday = d_transfer
-        else:  # irregular
-            payday = None
-
-        # --- income_eur ---
-        if job == "retired":
-            income = math.exp(
-                math.log(t["pension_median_eur"]) + t["pension_sigma"] * z_income
-            )
-        elif job == "student":
-            income = t["student_min_eur"] + (t["student_max_eur"] - t["student_min_eur"]) * u_student
-        elif job == "unemployed":
-            income = t["unemployed_benefit_eur"]
-        else:
-            mean = t["gross_pay_mean_eur"][job]
-            s = t["gross_pay_sigma"]
-            gross = math.exp(math.log(mean) - s * s / 2 + s * z_income)
-            income = gross * t["net_of_gross"]
-
-        # --- z_inc helper ---
-        z_inc = math.log(income / t["income_reference_eur"])
-
-        # --- buffer_months ---
-        b = t["buffer"]
-        buf_exp = (
-            math.log(b["base_months"])
-            + b["b_income"] * z_inc
-            + b["b_age_per_year"] * (age - b["age_center"])
-            + b["b_loan"] * (1.0 if loan == "yes" else 0.0)
-            + b["b_default_unknown"] * (1.0 if default == "unknown" else 0.0)
-            + b["noise"] * noise_scale * e_buffer
-        )
-        buffer = math.exp(buf_exp)
-
-        # --- digital ---
-        is_digital = u_digital < t["digital_share_by_age_band"][age_band(age)]
-
-        # --- literacy ---
-        L = t["literacy"]
-        if age < 30:
-            agec = L["age"]["under_30"]
-        elif age <= 59:
-            agec = L["age"]["30_59"]
-        else:
-            agec = L["age"]["60_plus"]
-        literacy = max(0.0, min(1.0, (
-            L["mean"] + L["education"][education] + agec
-            + L["b_income"] * z_inc + L["noise"] * noise_scale * e_lit
-        )))
-
-        # --- liquidity_need ---
-        q = t["liquidity"]
-        liq_logit = (
-            q["intercept"]
-            + q["b_low_buffer"] * (1.0 if buffer < q["low_buffer_months"] else 0.0)
-            + q["b_loan"] * (1.0 if loan == "yes" else 0.0)
-            + q["b_irregular"] * (1.0 if pay_cal == "irregular" else 0.0)
-            + q["noise"] * noise_scale * e_liq
-        )
-        liquidity = _sigmoid(liq_logit)
-
-        # --- trust ---
-        T = t["trust"]
-        trust = max(0.0, min(1.0, (
-            T["base"]
-            + T["b_success"] * (1.0 if poutcome == "success" else 0.0)
-            + T["b_failure"] * (1.0 if poutcome == "failure" else 0.0)
-            + T["noise"] * noise_scale * e_trust
-        )))
-
-        # --- active_hours ---
-        if pay_cal in ("pension", "benefit"):
-            active = "morning"
-        else:
-            active = "evening"
-
-        # --- app_logins_month ---
-        rate = t["app_logins"]["rate_digital"] if is_digital else t["app_logins"]["rate_not_digital"]
-        logins = r.poisson(rate, size=t["app_logins"]["months"])
-        logins_mean = float(np.mean(logins))
-
-        rows.append({
-            "customer_id": cid,
-            "income_eur": income,
-            "pay_calendar": pay_cal,
-            "payday_dom": payday,
-            "buffer_months": buffer,
-            "digital": is_digital,
-            "literacy": literacy,
-            "liquidity_need": liquidity,
-            "trust": trust,
-            "active_hours": active,
-            "app_logins_month": logins_mean,
-        })
+        rows.append(_one_customer(row, t, seed, noise_scale))
 
     out = pd.DataFrame(rows, columns=TRAIT_COLUMNS)
     out["payday_dom"] = out["payday_dom"].astype("Int64")

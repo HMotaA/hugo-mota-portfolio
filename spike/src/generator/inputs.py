@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 SEALED_PARAMS = Path(__file__).resolve().parents[3] / "sealed" / "params.json"
@@ -58,11 +59,9 @@ def params_sha256(path: str | Path = SEALED_PARAMS) -> str:
 
 
 def customer_rng(
-    customer_id: int, stream: str, global_seed: int
-) -> "np.random.Generator":  # noqa: F821
+    customer_id: int, stream: str, global_seed: int,
+) -> np.random.Generator:
     """Return a deterministic numpy Generator seeded for one customer and stream."""
-    import numpy as np
-
     return np.random.default_rng(
         np.random.SeedSequence([global_seed, int(customer_id), STREAMS[stream]])
     )

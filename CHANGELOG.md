@@ -18,6 +18,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   the spike. Months labeled `mass` or `targeted`. Approved 2026-11-29.
 
 ### Added
+- Behavior generator, part 1 (`spike/src/generator/`, local coder, briefs B-004 and B-004a): allowed
+  inputs only, per-customer seeding, `sealed/params.json` loader with hash, `meta.json` with
+  `synthetic: true`, and the hidden traits (income from Eurostat pay and pensions, pay calendar,
+  savings buffer, digital, literacy, liquidity need, trust, active hours, app logins). Tested against
+  sources on large simulated groups, and for reproducibility, batch and order invariance, and
+  invariance to scrambled outcome columns.
 - Persona types (`spike/src/persona_types.py`, local coder, brief B-003; `reports/persona_types.json`):
   latent class analysis, 12 types with blended membership (22% of customers sit between types). From
   5.3% yes (older manual workers) to 18.8% (students), 19.1% (retirees) and 52.5% (previous responders).
