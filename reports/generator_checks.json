@@ -1,5 +1,5 @@
 {
-  "params_sha256": "17f6a73ceecb5db178303c2bd4d580bc27df98c0831cdf71fc54373bcdce61a4",
+  "params_sha256": "0a4558a9f05b8f928ad552af4191c6b4bf83f17b079bfc649fb93030bc4ed092",
   "n_customers": 31294,
   "recoverability": {
     "P1": {
@@ -7,77 +7,88 @@
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 21202
+      "cell": 42301,
+      "verdict": "real"
     },
     "P2": {
       "kind": "pattern",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 20425
+      "cell": 41113,
+      "verdict": "real"
     },
     "P3": {
       "kind": "pattern",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 84214
+      "cell": 168557,
+      "verdict": "real"
     },
     "P4": {
       "kind": "pattern",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 24611
+      "cell": 49395,
+      "verdict": "real"
     },
     "P6": {
       "kind": "pattern",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 3321
+      "cell": 6695,
+      "verdict": "real"
     },
     "P1_observable": {
       "kind": "observable",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 38150
+      "cell": 76233,
+      "verdict": "visible"
     },
     "P2_observable": {
       "kind": "observable",
-      "passed": true,
+      "passed": false,
       "contains_exact": true,
-      "excludes_zero": true,
-      "cell": 39877
+      "excludes_zero": false,
+      "cell": 80038,
+      "verdict": "real but not visible in the data"
     },
     "P3_observable": {
       "kind": "observable",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 61551
+      "cell": 123062,
+      "verdict": "visible"
     },
     "P4_observable": {
       "kind": "observable",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 24611
+      "cell": 49395,
+      "verdict": "visible"
     },
     "D1": {
       "kind": "decoy",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": false,
-      "cell": 152941
+      "cell": 306018,
+      "verdict": "decoy silent"
     },
     "D2": {
       "kind": "decoy",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": false,
-      "cell": 130248
+      "cell": 260943,
+      "verdict": "decoy silent"
     }
   },
   "leak_alarm": {

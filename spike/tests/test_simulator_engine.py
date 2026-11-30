@@ -15,7 +15,7 @@ from spike.src.simulator import engine as E
 from spike.src.simulator.cells import cell_tables
 
 ROOT = Path(__file__).resolve().parents[2]
-HISTORY = ROOT / "generated" / "spike-v0.6" / "history.csv.gz"
+HISTORY = ROOT / "generated" / "spike-v0.7" / "history.csv.gz"
 MEMBERSHIPS = ROOT / "generated" / "simulator" / "memberships.csv.gz"
 LEVELS = {"channel": ["app", "call", "email", "sms"], "timing": ["after_payday", "before_payday"],
           "clarity": ["jargon", "plain"], "lock_in_months": [3, 12], "rate_pct": [2.0, 3.0]}

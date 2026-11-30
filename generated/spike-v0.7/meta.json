@@ -1,6 +1,6 @@
 {
   "synthetic": true,
-  "params_sha256": "17f6a73ceecb5db178303c2bd4d580bc27df98c0831cdf71fc54373bcdce61a4",
+  "params_sha256": "0a4558a9f05b8f928ad552af4191c6b4bf83f17b079bfc649fb93030bc4ed092",
   "noise_scale": 1.0,
   "n_customers": 31294,
   "global_seed": 20251129,

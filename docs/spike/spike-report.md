@@ -45,11 +45,14 @@ The spike's job: de-risk the idea with real numbers before building the engine a
   - the Portuguese pay calendar;
   - hidden traits;
   - 64 offer variants with a logit-scale response funnel;
-  - 16 randomized past messages per customer;
+  - 32 randomized past messages per customer (amendment v0.6b);
   - seeded per customer, so results are reproducible and don't depend on the batch.
-- **All 11 checks pass** on 31,294 customers:
+- **Research-based rates (amendment v0.6):** reading, fit and a new inertia gate follow global evidence
+  (`docs/research/money-behaviour.md`).
+- **The build passes** on 31,294 customers (generator v0.7):
   - every planted pattern is recovered by its exact expected value;
-  - 4 of 5 are findable from data a bank could see;
+  - 3 of 4 are findable from data a bank could see; P2 (low education × jargon) is real but not visible in
+    bank data at realistic response rates, so it's labelled so and personas aren't scored on it;
   - P6 (trust) is real but invisible in the data: the example of a driver bank data can't show;
   - both decoys show nothing.
 - **Leak alarm quiet:** synthetic soft data does not improve predictions of the real outcome. That's
