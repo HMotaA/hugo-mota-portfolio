@@ -26,7 +26,7 @@ is `reports/data_quality.json` (`python -m spike.src.audit data/raw/bank-additio
 |---|---|---|---|
 | B1 | 2010 is the locked **time** holdout (the 2010 challenge, E8). Within 2008–09: a stratified 80/20 split on campaign type and outcome | A time split is the default for ordered data. The shuffled split inside 2008–09 is allowed because the five economic indicators, which encode time, are excluded from every model, and because 2010 keeps the real time test | Plan v4.3 section 2.1 |
 | B2 | The test block and 2010 are loaded once, at the end | Locked | Guard in the plan, section 2.1 |
-| B3 | No drift between the training and test blocks | A random split should show none, and it doesn't | Largest PSI 0.012 (pass < 0.1); adversarial AUC 0.499 (pass < 0.6) |
+| B3 | No drift between the training and test blocks | A random split should show none, and it doesn't | Largest PSI 0.002 (pass < 0.1); adversarial AUC 0.499 (pass < 0.6) |
 | B3 | Near-duplicates across the split are **reported, not failed** | With coarse columns these are look-alikes, not proven repeat people | 625 / 1,362 / 5,152 test rows match a training row under 3 definitions. A sensitivity check runs in the forest step |
 
 ## Phase C: training block only

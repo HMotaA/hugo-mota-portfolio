@@ -26,7 +26,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   - `python -m spike.src.audit` writes `reports/data_quality.json`; decisions are in
     `docs/data-decisions.md`.
   - Findings: 12 exact duplicates dropped (4 had straddled train and test); `default = unknown` is
-    informative (Holm p ≈ 1e-41); no drift (PSI ≤ 0.012, adversarial AUC 0.499).
+    informative (Holm p ≈ 1e-41); no drift (largest PSI 0.002, adversarial AUC 0.499).
 - Behavior generator, parts 2–4 (local coder, briefs B-005 to B-008):
   - 64 offer variants (`config/offers.json`), payday-relative send dates with weekend shifts, and
     pure logit-scale response probabilities;
