@@ -42,7 +42,7 @@ def customers(ages: list[int], pdays: list[int] | None = None) -> pd.DataFrame:
 # ---------- constants ----------
 
 def test_constants_match_the_selection_rule():
-    assert N_TYPES == 12
+    assert N_TYPES == 10  # amendment 2 to the clustering selection rule (2026-11-30)
     assert N_INIT == 10
     assert TYPE_COLUMNS == ["job", "marital", "education", "default", "housing", "loan",
                             "poutcome", "age_band", "never_contacted"]
