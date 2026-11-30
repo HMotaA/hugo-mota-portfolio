@@ -61,3 +61,15 @@ def test_run_small(tmp_path):
     assert report["n_customers"] == 2000 and report["n_candidates"] == 3 and report["n_folds"] == 5
     assert report["n_trees"] in (20, 40)
     assert abs(report["mean_p_yes"] - report["base_rate"]) < 0.02
+
+
+def test_held_out_quality_with_tied_probabilities():
+    """Isotonic calibration gives stepped probabilities, so qcut makes fewer than 10 deciles:
+    the table must list only non-empty deciles, with no NaN (added after judging B-009c)."""
+    p = np.repeat([0.02, 0.05, 0.2, 0.6], [500, 300, 150, 50])
+    y = (np.random.default_rng(0).random(1000) < p).astype(int)
+    deciles = held_out_quality(p, y)["calibration"]
+    assert 1 <= len(deciles) < 10
+    assert all(d["n"] > 0 for d in deciles) and sum(d["n"] for d in deciles) == 1000
+    assert not any(np.isnan(d["predicted"]) or np.isnan(d["observed"]) for d in deciles)
+    json.dumps(deciles, allow_nan=False)
