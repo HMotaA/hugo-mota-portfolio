@@ -21,6 +21,8 @@ from sklearn.model_selection import (
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
+from spike.src.profile import NEVER_CONTACTED_PDAYS
+
 CATEGORICAL = [
     "job", "marital", "education", "default", "housing", "loan",
     "poutcome", "contact", "campaign_type",
@@ -43,7 +45,7 @@ def feature_frame(dev: pd.DataFrame) -> pd.DataFrame:
     out = dev[CATEGORICAL].astype(str).copy()
     out["age"] = dev["age"].astype(float)
     out["previous"] = dev["previous"].astype(float)
-    out["never_contacted"] = (dev["pdays"] == 999).astype(float)
+    out["never_contacted"] = (dev["pdays"] == NEVER_CONTACTED_PDAYS).astype(float)
     return out.reset_index(drop=True)
 
 

@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from spike.src.profile import NEVER_CONTACTED_PDAYS
+
 SEALED_PARAMS = Path(__file__).resolve().parents[3] / "sealed" / "params.json"
 
 ALLOWED_COLUMNS = [
@@ -42,7 +44,7 @@ def select_inputs(raw: pd.DataFrame) -> pd.DataFrame:
             "loan": raw["loan"].astype(str),
             "previous": raw["previous"],
             "poutcome": raw["poutcome"].astype(str),
-            "never_contacted": (raw["pdays"] == 999),
+            "never_contacted": (raw["pdays"] == NEVER_CONTACTED_PDAYS),
         },
     )[ALLOWED_COLUMNS]
 

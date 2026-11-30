@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 from spike.src.clustering import label_campaign_type
-from spike.src.profile import add_period, load_raw
+from spike.src.profile import NEVER_CONTACTED_PDAYS, add_period, load_raw
 
 TEXT_COLUMNS = {
     "job": ["admin.", "blue-collar", "entrepreneur", "housemaid", "management", "retired", "self-employed",
@@ -26,7 +26,7 @@ TEXT_COLUMNS = {
     "y": ["no", "yes"],
 }
 
-INTEGER_RANGES = {"age": (17, 100), "duration": (0, 6000), "campaign": (1, 100), "pdays": (0, 999),
+INTEGER_RANGES = {"age": (17, 100), "duration": (0, 6000), "campaign": (1, 100), "pdays": (0, NEVER_CONTACTED_PDAYS),
                   "previous": (0, 50)}
 
 FLOAT_COLUMNS = ["emp.var.rate", "cons.price.idx", "cons.conf.idx", "euribor3m", "nr.employed"]
@@ -76,7 +76,7 @@ def validate(raw: pd.DataFrame) -> list[str]:
             problems.append(f"{col}: expected float dtype, got {raw[col].dtype}")
 
     # 6. pdays business rule: must be 999 or 0..30
-    bad_pdays = raw[(~raw["pdays"].between(0, 30)) & (raw["pdays"] != 999)]
+    bad_pdays = raw[(~raw["pdays"].between(0, 30)) & (raw["pdays"] != NEVER_CONTACTED_PDAYS)]
     if not bad_pdays.empty:
         problems.append(f"pdays: {len(bad_pdays)} rows have pdays not in [0..30] or 999")
 
@@ -86,9 +86,9 @@ def validate(raw: pd.DataFrame) -> list[str]:
         problems.append(f"previous: {mismatch.sum()} rows where previous==0 != poutcome=='nonexistent'")
 
     # 8. pdays != 999 together with previous == 0 is not allowed
-    bad_combo = (raw["pdays"] != 999) & (raw["previous"] == 0)
+    bad_combo = (raw["pdays"] != NEVER_CONTACTED_PDAYS) & (raw["previous"] == 0)
     if bad_combo.any():
-        problems.append(f"pdays != 999 with previous == 0 on {bad_combo.sum()} rows")
+        problems.append(f"pdays != {NEVER_CONTACTED_PDAYS} with previous == 0 on {bad_combo.sum()} rows")
 
     # 9. duration == 0 must mean y == "no"
     dur_zero_y_yes = (raw["duration"] == 0) & (raw["y"] == "yes")

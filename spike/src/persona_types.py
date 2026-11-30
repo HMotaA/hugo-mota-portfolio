@@ -14,6 +14,7 @@ from stepmix.stepmix import StepMix
 
 from spike.src.clean import prepared_data
 from spike.src.clustering import label_campaign_type, split_blocks
+from spike.src.profile import NEVER_CONTACTED_PDAYS
 
 N_TYPES = 12
 N_INIT = 10
@@ -27,7 +28,7 @@ def add_type_columns(df: pd.DataFrame) -> pd.DataFrame:
     """Return a new DataFrame with 'age_band' and 'never_contacted' columns."""
     result = df.copy()
     result["age_band"] = pd.cut(df["age"], bins=AGE_BINS, labels=AGE_LABELS).astype(str)
-    result["never_contacted"] = np.where(df["pdays"] == 999, "yes", "no")
+    result["never_contacted"] = np.where(df["pdays"] == NEVER_CONTACTED_PDAYS, "yes", "no")
     return result
 
 

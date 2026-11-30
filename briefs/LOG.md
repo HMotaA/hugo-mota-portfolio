@@ -27,3 +27,4 @@
 | B-012a1 code audit (audit.py) | Qwen3.6-27B | short | **Pass, nit** | 169/169; full data-quality report identical to before; no grade-C function left | Nit: the rename of `l` → `level` also renamed row dicts in the new `_annotate_unknown` helper, and its `zip` lacks `strict=True`; fixed in B-012a1b. F-006 prevention (one file, targeted edits) worked |
 | B-012a1b names | Qwen3.6-27B | 113 s | **Pass** | 169/169 | — |
 | B-012a2 code audit (forest.py) | Qwen3.6-27B | 113 s | **Pass** | 173/173, mypy 0 errors | — |
+| B-012b never-contacted constant | Qwen3.6-27B | short | **Pass** | 175/175, mypy 0; diff is exactly the specified edits in 7 files | — |

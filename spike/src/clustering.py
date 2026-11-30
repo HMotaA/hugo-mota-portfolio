@@ -10,6 +10,8 @@ import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score, silhouette_score
 
+from spike.src.profile import NEVER_CONTACTED_PDAYS
+
 MASS_THRESHOLD = 1000
 MIN_ARI = 0.75
 
@@ -71,7 +73,7 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
         features[col] = ((df[col] - mean) / std).astype(float)
 
     # Derived binary feature.
-    features["never_contacted"] = (df["pdays"] == 999).astype(float)
+    features["never_contacted"] = (df["pdays"] == NEVER_CONTACTED_PDAYS).astype(float)
 
     # One-hot encode the categorical columns.
     dummies = pd.get_dummies(df[CATEGORICAL], dtype=float)

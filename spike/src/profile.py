@@ -7,6 +7,8 @@ from typing import Any
 
 import pandas as pd
 
+NEVER_CONTACTED_PDAYS = 999
+
 _MONTH_ORDER = ["jan", "feb", "mar", "apr", "may", "jun",
                 "jul", "aug", "sep", "oct", "nov", "dec"]
 
@@ -106,7 +108,7 @@ def profile_report(df: pd.DataFrame) -> dict[str, Any]:
     years_dict: dict[str, int] = {str(k): int(v) for k, v in years_series.items()}
 
     yes_rate = float((df["y"] == "yes").mean())
-    pdays_share = float((df["pdays"] == 999).mean())
+    pdays_share = float((df["pdays"] == NEVER_CONTACTED_PDAYS).mean())
 
     unknown_counts = _count_unknowns(df)
 

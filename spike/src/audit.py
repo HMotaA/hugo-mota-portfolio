@@ -19,7 +19,7 @@ from spike.src.clean import (
     validate,
 )
 from spike.src.clustering import split_blocks
-from spike.src.profile import add_period, load_raw
+from spike.src.profile import NEVER_CONTACTED_PDAYS, add_period, load_raw
 
 TEXT_FEATURES = ["job", "marital", "education", "default", "housing", "loan", "contact", "poutcome"]
 NUMERIC_FEATURES = ["age", "previous"]
@@ -219,8 +219,8 @@ def data_quality_report(csv_path: str | Path, seed: int = 0) -> dict:
         "missing": {
             "nan_cells": int(raw.isna().sum().sum()),
             "sentinels": {
-                **({"pdays": {"value": 999,
-                              "count": int((raw["pdays"] == 999).sum())}}
+                **({"pdays": {"value": NEVER_CONTACTED_PDAYS,
+                              "count": int((raw["pdays"] == NEVER_CONTACTED_PDAYS).sum())}}
                    if "pdays" in raw.columns else {}),
                 **{col: {"value": "unknown", "count": int((raw[col] == "unknown").sum())}
                    for col in TEXT_COLUMNS if (col in raw.columns and (raw[col] == "unknown").sum() > 0)},
