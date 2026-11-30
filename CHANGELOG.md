@@ -18,6 +18,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   the spike. Months labeled `mass` or `targeted`. Approved 2026-11-29.
 
 ### Added
+- Code audit (code-audit skill; briefs B-012a1 to B-012c), report in `reports/code_audit.md`:
+  - mypy 5 → 0 errors (enforced by a test); coverage 95%; bandit and pip-audit clean;
+  - grade-C functions 3 → 2 (both accepted with reasons);
+  - named thresholds; one `NEVER_CONTACTED_PDAYS` constant;
+  - planted-rule numbers moved to `sealed/params.json` v0.5 (outputs identical);
+  - `pyproject.toml` with line length, pytest and mypy settings; audit tools pinned.
+- Forest tuned on the cleaned data (`reports/forest.json`): depth 6, leaf 100, 50 trees; out-of-fold
+  AUC 0.733, PR-AUC 0.311, calibrated (mean prediction = base rate).
+- Drafts for the user: simulator design v0.2 (`docs/spike/simulator-design.md`) and the 12-vs-10
+  persona types decision (`docs/spike/decision-persona-types.md`).
 - Data audit (data-audit skill v0.3; briefs B-010a to B-010d):
   - `spike/src/clean.py`: data contract, validation, exact-duplicate removal **before** the split, and
     `prepared_data()`.
