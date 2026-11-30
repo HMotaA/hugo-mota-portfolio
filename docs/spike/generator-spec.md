@@ -1,8 +1,8 @@
-# Behavior generator and simulator spec (v0.3, for your review)
+# Behavior generator and simulator spec (v0.4)
 
 | | |
 |---|---|
-| Status | **Approved v0.3 (2026-11-29)**: G1–G7 approved; G7 changed to "now". |
+| Status | **Approved v0.3 (2026-11-29)**: G1–G7 approved; G7 changed to "now". **v0.4 amendment (section 14)**: recoverability rule and P6 strength, decided under G1. |
 | Date | 2026-11-29 |
 | Plan | PR-001 v4.4, section 3 (generator), 4.6 (decision engine), 4.7 (funnel), 4.9 (simulator), E2, E3, E7 |
 | Sources | `docs/sources.md` (S1–S9). Every rule cites one, or is labeled **Assumption** or **Design choice** |
@@ -383,3 +383,60 @@ first and checked against the reference, then the local coder, then judging of t
   - Removed: risk attitude (it was covered by liquidity need), the allowance-month pattern and fatigue
     (both deferred).
 - **v0.1:** first draft.
+
+## 14. Amendment v0.4 — 2026-11-29, after the generator was built, before any persona or model saw data
+
+Decided under G1 ("the recoverability check tells us if one is too weak"). The original sections stay
+as written; this section overrides them where they differ.
+
+**1. What "the known answer" means for recoverability (overrides section 8, "Planted patterns are
+recoverable").** The first prototype compared the history contrast with the switch-off effect of
+each parameter. These are different quantities. P1 is the example: what the history shows also
+includes low balances falling under the €500 minimum before payday. So there are now two known
+answers, both computed by the generator from the formulas, never estimated:
+- **Switch-off effect:** the change in `p_accept` when only that pattern's parameter is set to zero,
+  with the same customers. Used for **E7**.
+- **Observable contrast:** the exact expected value of the same comparison the test makes on the
+  history. This is a difference-in-differences of acceptance (or opening, for P4): condition ×
+  treatment. It is computed by replaying the seeded history draws through `p_accept`. Used for the
+  recoverability check and for **E2**.
+
+**2. The recoverability check, as pre-registered now:**
+- **Sample:** the full 2008–09 development block (31,304 customers, 500,864 messages). It replaces
+  the 5,000-customer sample everywhere in the spike, because the small planted cells need the data
+  and generation takes seconds.
+- **Ranges:** customer bootstrap, 1,000 resamples.
+- **Sampler matches the exact value:** the 99.9% range contains the exact observable contrast. This
+  is a correctness check, so false alarms are costly. The sampler is also verified directly against
+  `p_accept` with fresh draws: 2 million draws for the hardest case.
+- **The pattern is real:** the 99% range excludes 0.
+- **Findable from observable data:** the same contrast using only signals a bank could see. P1 uses
+  `loan` × timing, P2 basic education × jargon, P3 loan or irregular pay × 12 months, P4 fewer than 2
+  app logins a month × call. The 99% range must exclude 0. A pattern that fails this is reported as
+  **"real but not visible in the data"**, and E2 does not score personas on it.
+- **Decoys D1 and D2:** the 99% range includes 0.
+- **Dropped:** the old check (c), "not recoverable from hard attributes alone". Age predicts digital
+  use, so hard data does carry part of P4, and that is realistic. The fair comparison of hard vs.
+  soft data is E3's job.
+- **Disclosed:** the 99.9% / 99% levels were set after a 95% check failed **by chance**. P3 under
+  the official seed fell 0.01 points outside the range; under seeds 1 and 2, and in a direct
+  2-million-draw test, there was no bias. Seven checks at 95% would fail by luck about 30% of the time.
+
+**3. P6 made findable in principle (parameter change, before any persona exists).** In the first
+version, almost only past-campaign successes had trust ≥ 0.7. That left 17 low-literacy, trusting
+customers in 5,000, too few for any method.
+- **Trust noise:** 0.1 → 0.2. Trust now varies between people beyond the last campaign, which is
+  also more realistic.
+- **P6 jargon multiplier:** 0.5 → 0.2.
+- **Result on the full block:** P6's exact contrast is +3.5 points, and its 99% range excludes 0.
+- **Not findable from observable data:** trust has no observable proxy, so P6 is the example of a
+  real driver that bank data cannot show. That is the reason the simulator treats behavior as ranges.
+
+**4. Briefs, renumbered:**
+
+| Brief | What |
+|---|---|
+| B-007 | Switch-off effects, exact observable contrasts, the bootstrap, and the recoverability report |
+| B-008 | The leak alarm (real outcomes) and the command-line run that writes `generated/<run_id>/` |
+| B-009 | The tuned, calibrated random forest and the 20 bootstrap forests (rule: `docs/spike/forest-tuning-rule.md`) |
+| B-010 | The simulator pilot (section 10) |

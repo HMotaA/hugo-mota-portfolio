@@ -1,6 +1,6 @@
 {
   "_comment": "Sealed generator parameters (Design choices). Only the generator reads this file. Never pass it, or docs/spike/generator-spec.md, to the persona pipeline or its prompts.",
-  "version": "0.2",
+  "version": "0.4",
   "global_seed": 20251129,
   "noise_scale": 1.0,
   "read": {
@@ -43,7 +43,7 @@
     "P2_low_literacy_jargon": 2.5,
     "P2_literacy_threshold": 0.4,
     "P6_trust_threshold": 0.7,
-    "P6_jargon_multiplier": 0.5,
+    "P6_jargon_multiplier": 0.2,
     "partial_read_p": 0.5,
     "partial_read_p_strong_rate": 0.75
   },
@@ -151,7 +151,7 @@
       "base": 0.5,
       "b_success": 0.3,
       "b_failure": -0.15,
-      "noise": 0.1
+      "noise": 0.2
     },
     "app_logins": {
       "rate_digital": 6.0,
