@@ -1,0 +1,304 @@
+# Behavior generator spec (v0.2, for your review)
+
+| | |
+|---|---|
+| Status | **Draft for approval.** No generator code is written until you approve this spec. |
+| Date | 2026-11-29 |
+| Plan | PR-001 v4.3, section 3 (generator), 4.6 (decision engine), 4.7 (funnel), E2, E3, E7 |
+| Sources | `docs/sources.md` (S1–S9). Every rule cites one, or is labeled **Assumption** or **Design choice** |
+| v0.2 | Rewritten after three Goldfish reviews (design, implementation readiness, simplicity). Change log in section 11 |
+
+**Labels:**
+- **Sourced (S#):** follows a real published figure, and is tested against it.
+- **Assumption:** plausible, but there is no public data. Shown as an assumption in the product.
+- **Design choice:** a planted pattern. It exists so E2, E3 and E7 have right answers to score against.
+  It is not a claim about real people.
+
+---
+
+## 1. What the generator can and cannot prove (read this first)
+
+The generator adds a **synthetic** soft-behavior layer to real customers. Two consequences are
+stated in the case study:
+
+1. **Synthetic soft data can never improve predictions of the real yes/no.** The soft layer is made
+   from the hard attributes plus random noise, so it holds no information about what real customers
+   did that the hard attributes don't already hold. The real evidence for "knowing the customer
+   helps" comes from the **real-data** persona types (E4) and the 2010 challenge (E8). On synthetic
+   outcomes, E3 and E7 are **demonstrations** of the mechanism, labeled as such.
+2. **On synthetic outcomes, the size of the soft-data advantage is a dial we set:** the
+   `noise_scale` (section 3). It is reported, and E3 is run at three settings (0.5, 1, 2), so nobody
+   mistakes the dial for a discovery.
+
+A **leak alarm** guards point 1: a forest on hard + soft features must not beat hard-only on the real
+yes/no of the development block beyond its confidence range. If it does, a leak is assumed and the
+build fails (section 8).
+
+## 2. Scope for the spike
+
+| In the spike (PR-1a) | Deferred to the engine (PR-1c) |
+|---|---|
+| 5,000 customers drawn from the 2008–09 development block (seed 0) | All 39,130 customers of 2008–09, and the scale test |
+| Traits, pay calendar, a closed-form balance at the moment an offer is sent | A daily 365-day ledger |
+| Randomized past messages with outcomes (the observable history) | Spending by category (S2), card vs. cash (S4), branch visits |
+| The true response to 64 offer variants | Allowance-month pattern, contact fatigue, allowances paid in twelfths, detailed irregular income |
+| Planted patterns P1–P4, P6, a call-back route, decoys, F1, F2 | Running on 2010 customers (only at E8) |
+
+The deferred items are realism the full product shows in customer cards. None of the spike
+experiments need them.
+
+## 3. Inputs, IDs, randomness and outputs (data contracts)
+
+**Allowed inputs (enforced).** The generator's only entry point takes a frame built by
+`select_inputs(raw)`:
+
+| Column | From |
+|---|---|
+| `customer_id` | Row position in the raw CSV after `load_raw` (0-based). Stable, unique even for duplicate rows |
+| `age`, `job`, `marital`, `education`, `default`, `housing`, `loan`, `previous`, `poutcome` | Raw columns, unchanged |
+| `never_contacted` | `pdays == 999` |
+
+Everything else (`y`, `duration`, `campaign`, `pdays`, `month`, `day_of_week`, `contact`, economic
+indicators, `year`, `period`, `campaign_type`) is never passed in. **Test:** scrambling all of those
+columns before `select_inputs` changes no output byte.
+
+**No learned parameters.** All constants live in `sealed/params.json`. The generator loads that file
+at run time, and its hash is written into the output metadata. **Test:** generating one customer
+alone, or inside any batch, or with the input rows shuffled, gives identical output for that customer.
+
+**Randomness.** One generator per customer and stream:
+`np.random.default_rng(np.random.SeedSequence([20251129, customer_id, STREAM]))` (PCG64), with
+`STREAM` = 1 traits, 2 calendar, 3 history, 4 offer responses. Each stream is independent, so adding a
+later brief never changes earlier outputs.
+
+**Outputs** (folder `generated/<run_id>/`, gzip CSV + JSON; no new libraries):
+
+| File | One row per | Columns (type) |
+|---|---|---|
+| `traits.csv.gz` | customer | `customer_id` int · `income_eur` float (net €/month) · `pay_calendar` str {salary, pension, irregular, transfer, benefit} · `payday_dom` int 1–31 or empty · `buffer_months` float ≥0 · `digital` bool · `literacy` float 0–1 · `liquidity_need` float 0–1 · `trust` float 0–1 · `active_hours` str {morning, evening} · `app_logins_month` float ≥0 |
+| `history.csv.gz` | customer × past message (16 each) | `customer_id` · `msg_id` 0–15 · `send_date` date · `channel` · `clarity` · `lock_in_months` · `rate_pct` · `timing` · `opened` bool · `opened_late` bool · `accepted` bool |
+| `responses.csv.gz` | customer × offer variant (64 each) | `customer_id` · `offer_id` · `p_read` · `p_understand` · `p_fit` · `p_decide` · `p_accept` (floats 0–1) · `read_state` str {none, partial, full, late} · `via_callback` bool · `accepted` bool · `reason_codes` str (pipe-joined) |
+| `meta.json` | run | `synthetic: true`, `params_sha256`, `noise_scale`, `n_customers`, `global_seed`, generator version |
+
+The `synthetic: true` flag is carried once per run in `meta.json`. **Test:** every loader refuses a
+generated table whose `meta.json` lacks it.
+
+**What the models may see.** This split decides whether E2 and E3 mean anything:
+
+| Observable (a bank could know it) | Hidden truth (sealed, never a model input) |
+|---|---|
+| All allowed hard inputs and the persona-type membership | `buffer_months`, `literacy`, `liquidity_need`, `trust`, `digital` |
+| `income_eur`, `pay_calendar`, `payday_dom` (the bank sees deposits) | All `p_*` columns, `read_state`, `via_callback`, `reason_codes` |
+| `app_logins_month` (proxy for `digital`) | Everything in `sealed/` |
+| Days to payday and balance ratio at send time (section 5) | |
+| `history.csv.gz`: what was sent, `opened`, `opened_late`, `accepted` | |
+
+## 4. Hidden traits (one set per customer)
+
+`noise_scale` (default 1) multiplies every noise term. `z_inc = ln(income_eur / 1200)`.
+
+| Trait | Formula | Label |
+|---|---|---|
+| **Gross pay, employees** | Log-normal with σ = 0.3, mean = the S8 figure for the job: `admin.` 1,198 · `blue-collar` 1,085 · `management` 3,543 · `entrepreneur` 3,543 · `services` 1,014 · `technician` 1,723 · `housemaid` 929 · `self-employed` and `unknown` 1,479 | S8; mapping for entrepreneur, self-employed and unknown **Assumption** |
+| **Net income** | Gross × 0.75 (income tax and 11% social security). 2022 pay used for 2025 with no uprating | **Assumption** |
+| Retirees | Pension, log-normal with median €462 and mean €645 (σ = 0.817) | S9 |
+| Students | Uniform €150–€500, family transfers | **Assumption** |
+| Unemployed | Benefit of 65% of €1,479 gross, × 0.75 | **Assumption** (simplified rule) |
+| **Pay calendar** | `salary`: employees, except 30% of `services` and `housemaid`. `irregular`: `self-employed`, `entrepreneur`, and those 30%. `pension`: `retired`. `transfer`: `student`. `benefit`: `unemployed` | S5, S6; split **Assumption** |
+| **Payday** | `salary`: day 25–28, uniform; moved to the last working day before it if it falls on a weekend. `pension`: day 8. `benefit`: day 10. `transfer`: day 1–5. `irregular`: no payday | S5, S6 for the calendar; exact days **Assumption** |
+| **Savings buffer** (months) | `exp(ln 1.5 + 0.5·z_inc + 0.02·(age − 40) − 0.4·[loan] − 0.4·[default unknown] + 0.6·noise·ε)` | **Assumption** |
+| **Digital** | Bernoulli with the S3 2025 share for the age band: 17–24 62% · 25–34 87% · 35–44 85% · 45–54 76% · 55–64 56% · 65–74 29% · 75+ 15%. Internet-banking use stands in for app use | S3; 75+ and the stand-in **Assumption** |
+| **Financial literacy** | `clip(0.63 + edu + agec + 0.05·z_inc + 0.15·noise·ε, 0, 1)`. edu: university +0.12, professional course +0.05, high school 0, basic 9y −0.05, basic 6y −0.08, basic 4y −0.12, illiterate −0.30, unknown −0.05. agec: under 30 −0.05, 30–59 +0.03, 60+ −0.06 | S9 for direction; values **Assumption** |
+| **Liquidity need** | `sigmoid(−1 + 1.5·[buffer < 1] + 1.0·[loan] + 1.0·[irregular] + 0.8·noise·ε)` | **Assumption** |
+| **Trust** | `clip(0.5 + 0.3·[poutcome success] − 0.15·[poutcome failure] + 0.1·noise·ε, 0, 1)` | **Assumption** |
+| **Active hours** | `evening` for salary, irregular and transfer customers; `morning` for pension and benefit customers | **Assumption** |
+| **App logins** (observable) | Mean of 9 monthly Poisson draws: rate 6 if digital, 0.3 if not | **Assumption** |
+
+Noise draws are standard normal ε from the customer's trait stream, one per trait. The realized R²
+of each trait on the hard inputs is reported for every run.
+
+## 5. The moment an offer arrives (closed form, no daily ledger)
+
+- **Reference month:** October 2025, used for all 64 offer variants.
+- **Send date:** `before_payday` is 3 days before the October payday. `after_payday` is 2 days after it.
+  For irregular earners, there is no payday: the dates are 12 and 17 October, and P1 never applies.
+- **Monthly spending:** `0.95 × income_eur`.
+- **Balance ratio at send date:** `buffer_months + max(0, 1 − days_since_payday / 30)`, in months of
+  spending. For irregular earners: `buffer_months + 0.5`.
+- **Balance in €:** `balance_ratio × monthly spending`.
+- **Send hour:** app, SMS and email go at 19:00; calls at 10:00.
+
+## 6. The true response to an offer
+
+**Offer variants** (`offers.json`, 64 in total: 2 × 2 × 2 × 2 × 4):
+
+| Field | Values |
+|---|---|
+| `rate_pct` | 2.0 (standard) · 3.0 (clearly better). Reference rate 2.0 | **Assumption**, to verify against Banco de Portugal 2025 deposit rates |
+| `clarity` | plain · jargon |
+| `lock_in_months` | 3 · 12 |
+| `timing` | before_payday · after_payday |
+| `channel` | app · sms · email · call |
+| fixed | fees €0, minimum amount €500 |
+
+**Each probability is a pure function** of the customer's state and the offer, so it can be tested
+without randomness. Every effect is added on the **logit** scale, so effects combine cleanly and no
+probability goes above 1.
+
+| Stage | Logit | Notes |
+|---|---|---|
+| **Read** `p_read` | `a_read + channel_fit[digital][channel] + hour_fit[active_hours][channel] + P1_read` | P4 lives in the two fit tables |
+| **Understand** `p_understand` | `a_und − jargon_penalty·[jargon] − P2·[jargon and literacy < 0.4]`, with the jargon terms halved when `trust ≥ 0.7` (P6) | |
+| **Fit** `p_fit` | `a_fit − P3·[lock-in 12 and liquidity_need > 0.6]`. If balance € < minimum amount: `p_fit = 0.02` | Reason codes `dealbreaker_lockin`, `below_minimum` |
+| **Decide** `p_decide` | `a_dec + b_rate·(rate − 2.0) + b_trust·(trust − 0.5) + P1_decide` | Base has **no** job or age terms, so no knowledge of the real yes-rates leaks in |
+
+`P1_read` and `P1_decide` apply only when `buffer_months < 1`, the customer has a loan (`loan = yes`)
+and the offer is sent before payday. They take a smaller positive value after payday.
+
+**Drawing the outcome (common random numbers).** For each customer, one set of uniform numbers is
+drawn per stage from stream 4 and reused for **all 64 variants**. So two variants differ only where the
+offer differs. This is what makes "a better offer never lowers acceptance" testable.
+
+1. **Read state:** `u1 < p_read × 0.75` → full; `< p_read` → partial (first line only); otherwise,
+   with probability 0.10 → late (read 2 days later, and P1 is re-checked at the new date); otherwise none.
+2. **Understand:** a full or late read uses `p_understand`. A partial read uses 0.5, unless the rate is
+   3.0, in which case 0.75: **a strong rate in the first line can carry an average message.** The funnel
+   model has no such mechanism.
+3. **Fit**, then **Decide**, each against its own uniform number.
+4. **Call-back:** a customer who did **not** read a non-call message, and has `trust ≥ 0.7`, calls the
+   bank with probability 0.08 and then decides as if they had read it in full. This breaks the funnel's
+   "not read → no" gate on purpose.
+5. **Noise:** with probability 0.10, the outcome is replaced by a fresh draw at 10%.
+
+`p_accept` is the exact probability of the whole process, computed in closed form. The
+**known answer for each planted pattern** is computed by the generator itself: the same customers and
+the same random numbers, with only the pattern's condition switched off. The result is the effect on
+acceptance in percentage points, stored in `sealed/known_effects.json`. E2 and E7 are scored against
+those numbers, not against the parameters.
+
+## 7. Planted patterns, decoys and stereotypes
+
+Effect sizes are in `sealed/params.json`, not here, so this document can't leak them into persona
+prompts. Directions only:
+
+| # | Pattern (Design choice) | Observable signal a model or persona could use |
+|---|---|---|
+| P1 | Low buffer + loan → reads and accepts far less just before payday, a little more just after | `loan`, payday timing, balance ratio |
+| P2 | Low literacy → rejects jargon, accepts the same offer in plain words | `education`, age, history by clarity |
+| P3 | High liquidity need → rejects a 12-month lock-in, accepts 3 months | `loan`, balance ratio, irregular pay, history by lock-in |
+| P4 | Digital customers read app and SMS in the evening; others answer morning calls and rarely open email | Age, `app_logins_month`, history by channel |
+| P6 | Previous success → a jargon-heavy message still works | `poutcome`, history by clarity |
+| CB | Call-back route: trusting non-readers sometimes call and accept | `poutcome`, history (accepted without opening) |
+| D1 | **Decoy:** marital status has no effect on anything | — |
+| D2 | **Decoy:** a housing loan (`housing = yes`) has no effect on lock-in response; only a personal loan does | — |
+
+**Stereotypes the data must contradict:**
+- **F1 (synthetic):** "Retirees never use the app." About 29% of 65–74s are digital (S3). The test:
+  among digital customers, the app read rate of 65–74s is within 5 points of 25–54s.
+- **F2 (real):** "Students are poor prospects for savings products." In the real 2008–09
+  **development block**, the student type said yes 18.8% of the time (`reports/persona_types.json`),
+  more than twice most working types.
+
+**History design (so the patterns can be found).** Each customer has 16 past messages, sent on random
+dates from January to September 2025. Their rate, clarity, lock-in, timing and channel are drawn
+**uniformly and independently of the customer's traits**, so channel effects are not confused with
+who got which channel. The October variants never appear in the history. With 5,000 customers that
+is 80,000 messages. The smallest planted cell (P6: previous success × low literacy × jargon) is
+expected to hold about 250 messages. The build fails if any planted cell has fewer than 100.
+
+**Sealing.**
+- `sealed/` holds `params.json` and `known_effects.json`. Only the generator reads it.
+- The future persona pipeline (package `persona/`) must never import the generator package or open
+  anything under `sealed/`. A static import-graph test enforces this.
+- Persona prompt templates and the **aggregate catalogue** are frozen and committed before any
+  generation. The catalogue covers every observable attribute × every offer attribute × timing,
+  including the decoys. So personas see the same generic table whether or not a pattern exists.
+- E2 is scored on **precision** (no claimed effects for D1, D2) as well as recall.
+- The case study states that the author of the prompts knew the patterns.
+
+## 8. Checks that fail the build
+
+**Sanity and logic:**
+- Retirees have only pensions, students only transfers, the unemployed only benefits.
+- `p_accept` never decreases when the rate goes from 2.0 to 3.0, everything else equal (tested on a
+  grid of customer states). A plain message never lowers `p_accept` against jargon.
+- The sampled outcome follows `p_accept`: across all customers, the mean of `accepted` is within the
+  95% range of the mean `p_accept`.
+
+**Match the sources** (tested on 200,000 simulated customers per group, so chance can't fail it):
+
+| Check | Tolerance |
+|---|---|
+| Digital share by age band (S3, 2025) | ±1 percentage point |
+| Mean gross pay by job (S8) | ±2% |
+| Median and mean pension (S9) | ±2% |
+
+**Planted patterns are recoverable, and only with soft data:** logistic regression on the history with
+the hidden condition × treatment interaction.
+- (a) With the true hidden condition, the estimate is within ±50% of the known effect, and its 95%
+  range excludes 0.
+- (b) With observable signals only, it has the right sign at p < 0.01.
+- (c) With hard attributes only, P1 and P4 are **not** recoverable.
+- The decoys D1 and D2 show no effect: their 95% range includes 0.
+
+**Leak alarm (section 1):** on the real development block, a forest on hard + soft features does
+not beat hard-only. The AUC difference's 95% range must include 0.
+
+## 9. What changes in E3 (needs your approval: plan change)
+
+To stop the funnel from winning by construction, E3 compares four models on synthetic outcomes:
+1. Forest on hard data.
+2. Forest on hard + soft + offer features: the **same information the funnel gets**.
+3. Stacking on the same features.
+4. The funnel.
+
+Rule, fixed before running:
+- The funnel "adds value through its structure" only if it beats model 2 beyond the 95% range.
+- Otherwise the finding is stated plainly: the value comes from the soft data, not from the funnel's
+  structure.
+- The funnel's selling point then becomes **explainability**: where customers are lost, and why.
+
+Also dropped from the plan: "the term-deposit offer also checked on real outcomes" (E7). Comparing a
+synthetic outcome with the real one invites tuning the generator until they match, which is learning
+from the answer.
+
+## 10. How it gets built (coder briefs, tests first)
+
+| Brief | What |
+|---|---|
+| B-004 | `select_inputs`, seeding, `sealed/params.json` loader, `meta.json`; traits and pay calendar; source-match tests, the input-scramble test and the batch-invariance test |
+| B-005 | `offers.json` and the pure probability functions; monotonicity tests and unit tests per pattern on hand-built customer states |
+| B-006 | History and offer sampling with common random numbers; the call-back and noise steps; `responses.csv.gz`; the known-effects calculation |
+| B-007 | Recoverability tests, the leak alarm and the command-line run on the 5,000-customer spike sample |
+
+As before, each brief gets exact constants, signatures, a pitfalls list, tests and a reference written
+first and checked against the reference, then the local coder, then judging of the full output.
+
+## 11. Decisions for you
+
+| # | Question | My recommendation |
+|---|---|---|
+| G1 | Effect sizes in `sealed/params.json` (I'll show them to you in chat; they stay out of this doc) | Approve; the recoverability check tells us if one is too weak |
+| G2 | Keep F1 (synthetic) and F2 (real) | **Yes** |
+| G3 | Persona types stay the 12 found in the **real** data; soft behavior is summarized per type | **Yes**: it keeps real and synthetic separate |
+| G4 | Spike scope cut (section 2): no daily ledger, spending categories, cash or branch until PR-1c | **Yes**: none of the spike experiments use them |
+| G5 | E3 compares the funnel with a forest given the same information, and the E7 real-outcome check is dropped (section 9) | **Yes**: otherwise E3 is rigged |
+
+## 12. Change log
+
+- **v0.2:**
+  - Added section 1, on what synthetic data can and cannot prove, plus the leak alarm.
+  - Added data contracts and seeding, enforced allowed inputs, and the observable vs. hidden split.
+  - Every trait now has a formula.
+  - The offer model is now logit-scale pure functions with common random numbers.
+  - The known answers are now counterfactual effects.
+  - History is randomized, and decoys and precision scoring were added.
+  - Sealing is stronger.
+  - The source tests now use large simulated groups.
+  - Added a rate dimension, a payday-relative send date and the call-back route.
+  - Scope cut to a 5,000-customer spike.
+  - Fixed: mortgage double counting, the loan day, students' "part-time work", and the fifths based
+    on population quantiles.
+  - Removed: risk attitude (it was covered by liquidity need), the allowance-month pattern and fatigue
+    (both deferred).
+- **v0.1:** first draft.

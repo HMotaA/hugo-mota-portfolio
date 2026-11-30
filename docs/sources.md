@@ -15,6 +15,8 @@ Numbers below were read on 2026-11-29. Eurostat values were fetched from the Eur
 | S5 | Portuguese Labour Code (Código do Trabalho), art. 263 (Christmas allowance) and art. 264 (holiday allowance) | Law, public | Pay calendar: 14 salaries | **OK**. Read through secondary guides (CGD Saldo Positivo); check the consolidated text on diariodarepublica.pt before v1.0 |
 | S6 | Segurança Social pension calendar (press reports of the official calendar, 2025–2026) | Public facts | Pension calendar | **OK** as an approximate rule |
 | S7 | UCI Online Retail II (Chen, 2012, DOI 10.24432/C5CG6D) | CC BY 4.0 | Optional: shape of purchase timing over the week and day | **OK**, only if the generator spec needs it |
+| S8 | Eurostat, Structure of Earnings Survey 2022, `earn_ses22_48` | Same as S2 | Monthly pay by occupation | **OK** |
+| S9 | Banco de Portugal, *Um retrato da literacia financeira em Portugal* (2026), from the 2023 survey; and old-age pension figures reported by Banco de Portugal economists (2024) | Public findings, cited | Financial literacy by education and age; pension amounts | **OK** as a directional source; exact tables still to read |
 | — | Berka / PKDD'99 Czech bank dataset | No clear license found | — | **Not used** |
 
 ## Figures the generator uses
@@ -68,6 +70,23 @@ calls and the branch". It is a **gradient, not a rule**: 29% of 65–74s do use 
   - Self-employed workers and some `services` / `housemaid` customers: irregular income (several smaller
     payments with gaps), labeled **Assumption**.
   - Students: small, irregular transfers.
+
+**S8. Gross monthly earnings in Portugal, 2022 (Eurostat `earn_ses22_48`, firms with 10+ employees).**
+
+| Occupation (ISCO-08) | € / month | Bank Marketing jobs mapped to it |
+|---|---|---|
+| Managers | 3,543 | `management`, `entrepreneur` (assumption for entrepreneurs) |
+| Professionals | 2,323 | none directly; university-educated `admin.` and `technician` lean here |
+| Technicians and associate professionals | 1,723 | `technician` |
+| Clerical support workers | 1,198 | `admin.` |
+| Craft trades / machine operators | 1,083 / 1,087 | `blue-collar` |
+| Service and sales workers | 1,014 | `services` |
+| Elementary occupations | 929 | `housemaid` |
+| All employees | 1,479 | `unknown`; `self-employed` (assumption, irregular) |
+
+**S9.** Old-age pensions in 2024: average about €645 a month, median about €462 (Banco de Portugal
+economists, general regime). Financial literacy is lower with less schooling and lower income, and
+lower for the youngest and oldest adults than for ages 30–59; the national score is 63.4%.
 
 ## Still to source in the generator spec
 

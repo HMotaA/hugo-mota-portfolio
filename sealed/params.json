@@ -1,0 +1,51 @@
+{
+  "_comment": "Sealed generator parameters (Design choices). Only the generator reads this file. Never pass it, or docs/spike/generator-spec.md, to the persona pipeline or its prompts.",
+  "version": "0.2",
+  "global_seed": 20251129,
+  "noise_scale": 1.0,
+  "read": {
+    "a_read": 0.0,
+    "channel_fit": {
+      "digital":     {"app": 1.0, "sms": 0.6, "email": -0.2, "call": -0.5},
+      "not_digital": {"app": -2.5, "sms": -0.3, "email": -1.5, "call": 0.8}
+    },
+    "hour_fit": {
+      "evening": {"app": 0.3, "sms": 0.3, "email": 0.3, "call": -0.6},
+      "morning": {"app": -0.4, "sms": -0.4, "email": -0.4, "call": 0.6}
+    },
+    "full_share_of_read": 0.75,
+    "late_read_probability": 0.10,
+    "late_read_delay_days": 2
+  },
+  "understand": {
+    "a_und": 1.5,
+    "jargon_penalty": 0.5,
+    "P2_low_literacy_jargon": 2.5,
+    "P2_literacy_threshold": 0.4,
+    "P6_trust_threshold": 0.7,
+    "P6_jargon_multiplier": 0.5,
+    "partial_read_p": 0.5,
+    "partial_read_p_strong_rate": 0.75
+  },
+  "fit": {
+    "a_fit": 1.5,
+    "P3_lockin_dealbreaker": 3.0,
+    "P3_liquidity_threshold": 0.6,
+    "below_minimum_p": 0.02
+  },
+  "decide": {
+    "a_dec": -1.2,
+    "b_rate": 1.0,
+    "b_trust": 1.5,
+    "reference_rate_pct": 2.0
+  },
+  "P1_payday_window": {
+    "buffer_threshold_months": 1.0,
+    "before_payday_read": -1.5,
+    "before_payday_decide": -1.5,
+    "after_payday_read": 0.3,
+    "after_payday_decide": 0.3
+  },
+  "callback": {"trust_threshold": 0.7, "probability": 0.08},
+  "noise": {"replace_probability": 0.10, "replacement_rate": 0.10}
+}
