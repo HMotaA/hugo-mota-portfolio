@@ -129,7 +129,7 @@ def select(results: pd.DataFrame) -> dict:
 
 N_BOOTSTRAP_FORESTS = 20
 STANDARD_CONTACT = "cellular"
-STANDARD_CAMPAIGN = "targeted"
+STANDARD_CAMPAIGN = "mass"
 
 
 def standardized(X: pd.DataFrame) -> pd.DataFrame:

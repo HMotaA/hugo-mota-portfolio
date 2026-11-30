@@ -16,6 +16,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   campaign type (`generated/simulator/`). It never imports the generator.
 
 ### Changed
+- Simulator S4 amended (user decision): the forest is standardized to cellular + **mass** (55% of
+  2008–09 calls), not cellular + targeted (7%, which put most types at 33–41% yes). Targeted stays as
+  a labeled sensitivity in decision B. Per-type standardized yes-rates now run from 6.3% to 31.7%.
 - Simulator design v0.2 approved (S1–S4): decision A (how to contact, synthetic) and decision B
   (whom to contact, real forest) are split; regret-based labels with δ = 1 point; the forest is
   standardized. Spec amendment v0.5 replaces section 10.
