@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Continuous integration (`.github/workflows/quality.yml`) on every push and pull request: ruff,
+  mypy (0 errors), tests with at least 90% line coverage, bandit (no medium or high findings),
+  pip-audit, and no function graded D or worse. `scripts/fetch_data.sh` downloads the UCI data and
+  checks both hashes recorded in the data audit.
 - Simulator inputs (B-013a, `spike/src/simulator/export.py`): per-customer persona-type memberships
   and 20 left-out bootstrap-forest predictions with every customer set to one standard channel and
   campaign type (`generated/simulator/`). It never imports the generator.
