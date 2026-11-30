@@ -96,14 +96,14 @@ def _unknown_row(dev: pd.DataFrame, col: str) -> dict[str, Any]:
 def _annotate_unknown(rows: list[dict], enough_rows: list[dict],
                       adj: list[float]) -> None:
     """Set p_holm and informative on each row."""
-    for level in rows:
-        if not level["enough_positives"]:
-            level["p_holm"] = float("nan")
-    for row, a in zip(enough_rows, adj):
+    for row in rows:
+        if not row["enough_positives"]:
+            row["p_holm"] = float("nan")
+    for row, a in zip(enough_rows, adj, strict=True):
         row["p_holm"] = a
-    for level in rows:
-        ph = level["p_holm"]
-        level["informative"] = bool(level["enough_positives"] and ph < HOLM_ALPHA)
+    for row in rows:
+        ph = row["p_holm"]
+        row["informative"] = bool(row["enough_positives"] and ph < HOLM_ALPHA)
 
 
 def unknown_tests(dev: pd.DataFrame) -> dict:
