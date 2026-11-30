@@ -22,3 +22,4 @@
 | B-010b audit statistics | Qwen3.6-27B | 835 s | **Pass, bug found by judge** | 151/151 | `psi` chose its method by container (`isinstance(pd.Series)`), not dtype, so numeric `age` was treated as 80 categories. Root cause: **the judge's tests passed numbers as arrays and categories as Series**, so the input type matched the data kind. Prevention: feed real-shaped inputs (pandas Series of numbers), already a `coder-brief` rule. Fixed by B-010d |
 | B-010c audit report and CLI | Qwen3.6-27B | 695 s | **Pass** | 156/156; report identical to the reference apart from the psi bug | — |
 | B-010d fix psi | Qwen3.6-27B | 178 s | **Pass** | 157/157; full report now identical to the reference | — |
+| B-011 use clean data | Qwen3.6-27B | short | **Pass** | 161/161, lint clean; the diff is exactly the four specified edits | — |

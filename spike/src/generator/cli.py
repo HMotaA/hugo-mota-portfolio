@@ -8,8 +8,8 @@ from typing import Any
 
 import pandas as pd
 
-from spike.src.clustering import label_campaign_type, split_blocks
-from spike.src.profile import add_period, load_raw
+from spike.src.clean import prepared_data
+from spike.src.clustering import split_blocks
 
 from .effects import (
     add_flags,
@@ -28,8 +28,7 @@ from .traits import generate_traits
 
 def development_block(csv_path: str | Path) -> pd.DataFrame:
     """Load raw data and return the 2008-09 development block."""
-    df = label_campaign_type(add_period(load_raw(csv_path)))
-    dev, _ = split_blocks(df, seed=0)
+    dev, _ = split_blocks(prepared_data(csv_path), seed=0)
     return dev.sort_index()
 
 

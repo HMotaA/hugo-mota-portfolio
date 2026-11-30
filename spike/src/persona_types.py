@@ -12,8 +12,8 @@ import numpy as np
 import pandas as pd
 from stepmix.stepmix import StepMix
 
+from spike.src.clean import prepared_data
 from spike.src.clustering import label_campaign_type, split_blocks
-from spike.src.profile import add_period, load_raw
 
 N_TYPES = 12
 N_INIT = 10
@@ -184,9 +184,7 @@ def _main() -> None:
     csv_path = sys.argv[1]
     output_path = sys.argv[2]
 
-    raw = load_raw(csv_path)
-    periodized = add_period(raw)
-    report = build_persona_types(periodized)
+    report = build_persona_types(prepared_data(csv_path))
 
     with open(output_path, "w") as f:
         json.dump(report, f, indent=2)

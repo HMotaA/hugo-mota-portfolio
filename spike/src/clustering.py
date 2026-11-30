@@ -188,11 +188,11 @@ def _main() -> None:
     csv_path = sys.argv[1]
     output_path = sys.argv[2]
 
-    from spike.src.profile import add_period, load_raw
+    from spike.src.clean import (
+        prepared_data,  # imported here: clean.py imports this module
+    )
 
-    raw = load_raw(csv_path)
-    periodized = add_period(raw)
-    report = run_pilot(periodized)
+    report = run_pilot(prepared_data(csv_path))
 
     with open(output_path, "w") as f:
         json.dump(report, f, indent=2)

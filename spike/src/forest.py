@@ -7,7 +7,12 @@ import pandas as pd
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
+from sklearn.metrics import (
+    average_precision_score,
+    brier_score_loss,
+    log_loss,
+    roc_auc_score,
+)
 from sklearn.model_selection import (
     ParameterSampler,
     RepeatedStratifiedKFold,
@@ -202,6 +207,7 @@ def held_out_quality(probs: np.ndarray, y: np.ndarray) -> dict:
     return {
         "log_loss": float(log_loss(y, probs)),
         "auc": float(roc_auc_score(y, probs)),
+        "pr_auc": float(average_precision_score(y, probs)),
         "brier": float(brier_score_loss(y, probs)),
         "calibration": cal,
     }
