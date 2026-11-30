@@ -29,3 +29,4 @@
 | B-012a2 code audit (forest.py) | Qwen3.6-27B | 113 s | **Pass** | 173/173, mypy 0 errors | — |
 | B-012b never-contacted constant | Qwen3.6-27B | short | **Pass** | 175/175, mypy 0; diff is exactly the specified edits in 7 files | — |
 | B-012c planted numbers in params | Qwen3.6-27B | short | **Pass** | 179/179, mypy 0; diff is exactly the specified edits | — |
+| B-014 ten persona types | Qwen3.6-27B | 186 s | **Pass** | 179/179; one-line diff as specified | — |

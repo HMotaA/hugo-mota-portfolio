@@ -16,7 +16,7 @@ from spike.src.clean import prepared_data
 from spike.src.clustering import label_campaign_type, split_blocks
 from spike.src.profile import NEVER_CONTACTED_PDAYS
 
-N_TYPES = 12
+N_TYPES = 10
 N_INIT = 10
 AGE_BINS = [16, 24, 34, 44, 54, 64, 120]
 AGE_LABELS = ["17-24", "25-34", "35-44", "45-54", "55-64", "65+"]
