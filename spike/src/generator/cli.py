@@ -12,7 +12,9 @@ from spike.src.clean import prepared_data
 from spike.src.clustering import split_blocks
 
 from .effects import (
+    NOT_VISIBLE,
     add_flags,
+    build_passed,
     history_exact,
     public_report,
     recoverability,
@@ -81,7 +83,7 @@ def run(
     with open(Path(reports_dir) / "generator_checks.json", "w") as f:
         json.dump(public, f, indent=2)
 
-    passed = all(r["passed"] for r in results.values()) and leak["passed"]
+    passed = build_passed(results, leak["passed"])
 
     return passed, public
 
@@ -104,7 +106,9 @@ def main() -> None:
     leak_failed = not public["leak_alarm"]["passed"]
 
     if passed:
-        print(f"generated {n} customers; checks PASSED")
+        hidden = [name for name, r in public["recoverability"].items() if r["verdict"] == NOT_VISIBLE]
+        note = f"; {NOT_VISIBLE}: {', '.join(hidden)}" if hidden else ""
+        print(f"generated {n} customers; checks PASSED{note}")
     else:
         parts = list(failed_recoverability)
         if leak_failed:
