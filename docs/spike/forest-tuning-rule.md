@@ -62,3 +62,15 @@ predicted probability between seeds must be under 1 percentage point.
 Also added for the simulator (spec G7, approved): **20 bootstrap forests**. Each uses the chosen
 settings and tree count, is trained on a bootstrap resample of the development block (seeds 0–19),
 and is calibrated the same way. Simulator scenario `s` uses forest `s mod 20`.
+
+## Amendment 2 — 2026-11-29, during the first search run, before any result was seen
+
+How the 20 bootstrap forests are used changes. The settings and the selection rule do not.
+- **No saved model files.** Each bootstrap forest predicts only the customers **left out** of its
+  resample, about 37% of them; the rest are empty. A forest predicting customers it was trained on
+  would overstate their probabilities. Saved: `generated/forest/bootstrap_predictions.csv.gz`.
+- **The main probability per customer is out-of-fold:** from the first repeat of the 5-fold
+  cross-validation, so every customer is scored by a model that never saw them. Saved:
+  `generated/forest/oof_predictions.csv.gz`. The calibration table and the held-out log-loss, AUC
+  and Brier scores are computed from these out-of-fold probabilities.
+- The simulator uses, for scenario `s`, forest `s mod 20`, averaged over the customers that forest left out.
