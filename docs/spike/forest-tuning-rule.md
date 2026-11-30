@@ -74,3 +74,13 @@ How the 20 bootstrap forests are used changes. The settings and the selection ru
   `generated/forest/oof_predictions.csv.gz`. The calibration table and the held-out log-loss, AUC
   and Brier scores are computed from these out-of-fold probabilities.
 - The simulator uses, for scenario `s`, forest `s mod 20`, averaged over the customers that forest left out.
+
+## Amendment 3 — 2026-11-29, a bug in this rule, found before any calibrated result was used
+
+Step 4 said `CalibratedClassifierCV(cv=5)`. With an integer, scikit-learn splits **without
+shuffling**. Our rows are in date order, so each calibrator learned on a different stretch of the
+campaign: May 2008 at 3% yes vs. the targeted 2009 months. The calibrated probabilities then averaged
+**19.6% against a real 9.9%**. The fix is `cv=StratifiedKFold(5, shuffle=True, random_state=seed)`;
+the calibrated mean is then 10.0% (9.8% out-of-fold). The search itself is unaffected, because it
+scores uncalibrated forests. A test now fails if the calibrated mean is more than 1 point from the
+base rate.
