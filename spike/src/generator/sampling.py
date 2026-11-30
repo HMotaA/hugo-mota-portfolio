@@ -47,6 +47,10 @@ def make_state(inputs_row: pd.Series, traits_row: pd.Series) -> dict:
         "trust": float(traits_row["trust"]),
         "liquidity_need": float(traits_row["liquidity_need"]),
         "income_eur": float(traits_row["income_eur"]),
+        "late_payments_12m": int(traits_row["late_payments_12m"]),
+        "revolving": bool(traits_row["revolving"]),
+        "debt_to_income": float(traits_row["debt_to_income"]),
+        "n_debts": int(traits_row["n_debts"]),
     }
 
 
