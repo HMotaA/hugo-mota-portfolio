@@ -455,4 +455,5 @@ Section 10 is replaced by `docs/spike/simulator-design.md` v0.2, approved by the
   averages), so this is disclosed as a change, not a fix after a failure: it was never run.
   "Ranges matter" is dropped.
 - **Labels (S3):** win rate is replaced by expected regret and P(within δ of best), δ = 1 point.
-- **Forest (S4):** standardized to `contact = cellular`, `campaign_type = targeted`.
+- **Forest (S4):** standardized to `contact = cellular`, `campaign_type = mass` (amended the same day
+  from `targeted`, which rests on 7% of calls; targeted is kept as a sensitivity).

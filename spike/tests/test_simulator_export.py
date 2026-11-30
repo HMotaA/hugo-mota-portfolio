@@ -92,7 +92,7 @@ def small():
 
 def test_standard_constants():
     assert STANDARD_CONTACT == "cellular"
-    assert STANDARD_CAMPAIGN == "targeted"
+    assert STANDARD_CAMPAIGN == "mass"  # S4 amendment (2026-11-30): 55% of calls, not 7%
 
 
 def test_standardized_sets_only_contact_and_campaign(small):
@@ -100,7 +100,7 @@ def test_standardized_sets_only_contact_and_campaign(small):
     before = X.copy()
     Xs = standardized(X)
     pd.testing.assert_frame_equal(X, before)  # input not changed
-    assert (Xs["contact"] == "cellular").all() and (Xs["campaign_type"] == "targeted").all()
+    assert (Xs["contact"] == "cellular").all() and (Xs["campaign_type"] == "mass").all()
     others = [c for c in X.columns if c not in ("contact", "campaign_type")]
     pd.testing.assert_frame_equal(Xs[others], X[others])
     assert list(Xs.columns) == list(X.columns)
@@ -119,8 +119,8 @@ def test_bootstrap_predict_standardized_rows(small):
     std = bootstrap_predictions(X, y, SETTINGS, n_trees=20, n_forests=2, X_predict=standardized(X))
     # Same forests, same left-out rows.
     assert (np.isnan(plain) == np.isnan(std)).all()
-    # Customers already reached by cellular in a targeted campaign get the same prediction.
-    same = ((X["contact"] == "cellular") & (X["campaign_type"] == "targeted")).to_numpy()
+    # Customers already reached by cellular in a mass campaign get the same prediction.
+    same = ((X["contact"] == "cellular") & (X["campaign_type"] == "mass")).to_numpy()
     assert same.any() and (~same).any()
     np.testing.assert_allclose(std[same], plain[same], atol=1e-12)
     # The others are predicted at the standard setting, so some change.
@@ -152,7 +152,7 @@ def test_export_meta(exported):
     assert meta["synthetic"] is False
     assert meta["n_customers"] == 31294
     assert meta["n_types"] == 3 and meta["n_init"] == 1 and meta["n_forests"] == 2
-    assert meta["standard"] == {"contact": "cellular", "campaign_type": "targeted"}
+    assert meta["standard"] == {"contact": "cellular", "campaign_type": "mass"}
     assert meta["forest_settings"] == SETTINGS and meta["n_trees"] == 10
     assert len(meta["source_sha256"]) == 64
 

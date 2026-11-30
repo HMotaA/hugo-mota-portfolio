@@ -25,7 +25,7 @@ recommendation carries the line "decided by synthetic history; a real pilot repl
 | Input | Source | Real or synthetic |
 |---|---|---|
 | Persona-type membership probabilities per customer | LCA on the cleaned training block | Real |
-| Forest probability per customer, **standardized**: predicted with `contact = cellular` and `campaign_type = targeted` for everyone, so it doesn't carry each type's campaign history or count phone reach | 20 left-out bootstrap forests | Real |
+| Forest probability per customer, **standardized**: predicted with `contact = cellular` and `campaign_type = mass` for everyone (S4 amendment, below), so it doesn't carry each type's campaign history or count phone reach | 20 left-out bootstrap forests | Real |
 | Message history: 16 per customer, opened, opened late, accepted | Generator | Synthetic |
 
 All statistics are **weighted by membership probability**, not by the main type alone. It never
@@ -128,8 +128,25 @@ is the locked 2010 challenge (E8). The case study says so.
 | S1 | Split into decision A (how to contact, synthetic, validated) and decision B (whom to contact, real data) | **Approve**: otherwise the real data would look like it drives recommendations it can't affect |
 | S2 | Replace spec section 10's "collapse ranges, match within 1 pt" with the structural and estimation checks (6.1, 6.2): disclosed as an amendment, because the original couldn't pass for a known reason (an average of products isn't a product of averages) | Approve |
 | S3 | Regret-based labels with δ = 1 point | Approve |
-| S4 | Standardize the forest to cellular + targeted | Approve |
+| S4 | Standardize the forest to cellular + **mass** (amended 2026-11-30, see below; first approved as cellular + targeted) | Approve |
 | S5 | Wait for the 12-vs-10 types decision before building | Done: 10 types |
+
+### S4 amendment (user decision, 2026-11-30, after the inputs were exported)
+
+The first export used cellular + **targeted**. Its sanity check showed that this setting rests on a
+thin slice of the 2008–09 data:
+
+| Campaign type | Contact | Customers | Says yes |
+|---|---|---|---|
+| Mass | cellular | 17,284 | 8.0% |
+| Mass | telephone | 11,400 | 3.7% |
+| Targeted | cellular | 2,274 | 40.6% |
+| Targeted | telephone | 336 | 35.4% |
+
+Set to targeted, most types came out at 33–41% yes, an extrapolation from 7% of calls. The user chose
+**cellular + mass** (55% of calls) as the default. Cellular + targeted is kept as a labeled
+**sensitivity** in decision B ("if every call were a targeted campaign"). Decision A is unaffected.
+No decision B output had been computed when this was changed.
 
 ## 10. Review log
 
