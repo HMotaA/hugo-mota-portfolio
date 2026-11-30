@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft for approval.** No generator code is written until you approve this spec. |
+| Status | **Approved v0.3 (2026-11-29)**: G1–G7 approved; G7 changed to "now". |
 | Date | 2026-11-29 |
 | Plan | PR-001 v4.4, section 3 (generator), 4.6 (decision engine), 4.7 (funnel), 4.9 (simulator), E2, E3, E7 |
 | Sources | `docs/sources.md` (S1–S9). Every rule cites one, or is labeled **Assumption** or **Design choice** |
@@ -284,7 +284,8 @@ from the answer.
 **How one simulation works**, for one persona type and one offer:
 ```
 stage 1-2  the type's behavior rules (read, understand, fit), each drawn from its range
-stage 3    the calibrated random forest probability for the type's customers
+stage 3    the calibrated random forest probability for the type's customers, from one of
+           20 bootstrap forests (scenario s uses forest s mod 20)
            (stage 3 from the forest, stages 1-2 from behavior: nothing counted twice)
 repeat     S scenarios (default 200), each a fresh draw of every behavior rule from its range
 ```
@@ -293,8 +294,11 @@ repeat     S scenarios (default 200), each a fresh draw of every behavior rule f
 - **Chance:** the same rules with different coin flips. Inside a scenario, each stage's probability is
   computed exactly, which is what infinite coin flips would give. Where a count is shown ("yes out of
   1,000 contacts"), it is drawn from a binomial, and its spread is shown.
-- **Uncertainty about the rules:** handled by the S scenarios. The spread across scenarios is the
-  honest range of the answer.
+- **Uncertainty about the rules:** handled by the S scenarios.
+- **Uncertainty in what the history says:** handled by the 20 bootstrap forests, each trained on a
+  different resample of customers.
+- The spread across scenarios therefore covers both behavior and history: it is the honest range of
+  the answer.
 
 **Where the default ranges come from**, each labeled:
 - Sources (S1–S9) where they exist.
@@ -352,9 +356,12 @@ first and checked against the reference, then the local coder, then judging of t
 | G4 | Spike scope cut (section 2): no daily ledger, spending categories, cash or branch until PR-1c | **Yes**: none of the spike experiments use them |
 | G5 | E3 compares the funnel with a forest given the same information, and the E7 real-outcome check is dropped (section 9) | **Yes**: otherwise E3 is rigged |
 | G6 | Simulator defaults: 200 scenarios; "Robust" at an 80% win rate; ranges at least ±50% of the effect when data is thin | **Yes**; all three are visible and editable in the demo |
-| G7 | Also vary the hard-data model (bootstrap forests) in the simulator | **Later (PR-1c)**: behavior uncertainty is the bigger and newer story; forest error is already shown as a confidence range |
+| G7 | Also vary the hard-data model (bootstrap forests) in the simulator | **Approved: now.** 20 bootstrap forests, one per scenario draw (forest rule, amendment 1) |
 
 ## 13. Change log
+
+- **v0.3 approved (2026-11-29):** G1–G7 approved. G7 changed from "later" to "now": 20 bootstrap forests in
+  the simulator. Forest tuning raised to 100 combinations × 3 repeats of 5-fold.
 
 - **v0.3:** added the Monte Carlo simulator (section 10), from your framing: the forest's probability plus
   persona-type behavior rules, run many times, to see what sticks. Added briefs B-008 (tuned forest, needed by the simulator)

@@ -10,7 +10,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - PR Plan #1 v4.4: Monte Carlo scenario simulator (section 4.9): forest probability plus persona-type
   behavior rules as editable ranges, run many times; recommendations scored by win rate ("what
   sticks"). New product screen. Behavior generator and simulator spec v0.3
-  (`docs/spike/generator-spec.md`), awaiting approval.
+  (`docs/spike/generator-spec.md`), approved with G1–G7. Forest tuning rule pre-registered
+  (`docs/spike/forest-tuning-rule.md`): 100 combinations × 3 repeats of 5-fold; 20 bootstrap forests
+  feed the simulator.
 - PR Plan #1 v4.3: train on all of 2008 + 2009 (80/20, stratified by campaign type and outcome); 2010 is
   locked as the "2010 challenge" (new experiment E8), opened once, last, with pass rules fixed in
   the spike. Months labeled `mass` or `targeted`. Approved 2026-11-29.

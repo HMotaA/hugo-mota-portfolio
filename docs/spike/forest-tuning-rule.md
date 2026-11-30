@@ -50,3 +50,15 @@ section saying why; the original text stays.
 - The tree-count curve.
 - A calibration table: deciles of predicted vs. observed yes-rate on held-out folds.
 - Feature importance, by permutation on held-out folds.
+
+## Amendment 1 — 2026-11-29, before any forest was trained
+
+You asked for harder tuning. The search is now **100 combinations** (seed 0) and the
+cross-validation is **3 repeats of 5-fold** (`RepeatedStratifiedKFold`, seeds 0, 1, 2; still
+stratified by `campaign_type` and `y`). The mean and the standard error in steps 1–2 are taken over
+all 15 folds. Added: the chosen forest is refit with 5 seeds, and the mean absolute difference in
+predicted probability between seeds must be under 1 percentage point.
+
+Also added for the simulator (spec G7, approved): **20 bootstrap forests**. Each uses the chosen
+settings and tree count, is trained on a bootstrap resample of the development block (seeds 0–19),
+and is calibrated the same way. Simulator scenario `s` uses forest `s mod 20`.
