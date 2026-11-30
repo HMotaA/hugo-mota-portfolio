@@ -41,3 +41,4 @@
 | B-015b inertia in sampling, 32 messages | Qwen3.6-27B | short | **Pass** | sampling and response tests pass; code identical to the reference | — |
 | B-015c verdicts and build rule | Qwen3.6-27B | short | **Pass** | effects tests pass; code identical to the reference | — |
 | B-015d generator script uses the build rule | Qwen3.6-27B | short | **Pass** | cli tests pass; code identical to the reference. All four B-015 briefs passed first time with code identical to the reference: the F-007 rule (give the algorithm) and F-008 rule (split tests with briefs) worked |
+| B-016a financial background (inputs, traits) | Qwen3.6-27B | short | **Pass** | trait tests pass; code identical to the reference (two files, exact code in the brief) | — |
