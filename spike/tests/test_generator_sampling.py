@@ -59,7 +59,8 @@ def history(frames, catalogue, params) -> pd.DataFrame:
 
 
 def state(**changes) -> dict:
-    base = {"customer_id": 0, "buffer_months": 2.0, "loan": "no", "payday_dom": 27, "digital": True,
+    base = {"late_payments_12m": 0, "revolving": False, "debt_to_income": 0.0, "n_debts": 0,
+            "customer_id": 0, "buffer_months": 2.0, "loan": "no", "payday_dom": 27, "digital": True,
             "active_hours": "evening", "literacy": 0.6, "trust": 0.5, "liquidity_need": 0.3,
             "income_eur": 1000.0}
     base.update(changes)
@@ -97,7 +98,8 @@ def test_make_state(frames):
     _, inputs, traits = frames
     s = make_state(inputs.iloc[0], traits.iloc[0])
     assert set(s) == {"customer_id", "loan", "buffer_months", "payday_dom", "digital", "active_hours",
-                      "literacy", "trust", "liquidity_need", "income_eur"}
+                      "literacy", "trust", "liquidity_need", "income_eur",
+                      "late_payments_12m", "revolving", "debt_to_income", "n_debts"}   # amendment v0.7
     assert isinstance(s["digital"], bool) and isinstance(s["customer_id"], int)
     irregular = traits.index[traits["payday_dom"].isna()][0]
     assert make_state(inputs.loc[irregular], traits.loc[irregular])["payday_dom"] is None
