@@ -33,3 +33,16 @@ never_contacted) and the same scorecard.
 5. We claim "many persona types from real data" only if the chosen solution has **6 or more** types.
    Otherwise the case study says so, and the finer types come from the soft-behavior layer
    (labeled synthetic).
+
+## Amendment 1 — 2026-11-29, after the first scorecard, rule unchanged
+
+**What happened.** On the first scorecard (5 resamples), latent class analysis with 10 types won under
+the rule. A confirmation run with 20 resamples gave a mean stability of 0.895 but a worst resample of
+0.559, below the 0.60 gate. That run used only 2 random starts per fit. Latent class models are known to
+stop in poor local solutions when started few times. With 10 starts, k = 9, 10 and 11 scored 0.975 / 0.957
+/ 0.876 mean and 0.961 / 0.920 / 0.806 worst. The original numbers stay in `reports/explore/`.
+
+**Change (method setting only, the selection rule is unchanged).** Latent class analysis is re-scored
+with **10 random starts and 20 resamples** at every size on the original grid (4, 6, 8, 10, 12), plus 9
+and 11, which were already run. Steps 1–5 of the rule are then applied to that full set. This amendment
+was committed before the re-scored results for 4, 6, 8 and 12 existed.
