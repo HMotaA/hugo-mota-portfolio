@@ -1,0 +1,15 @@
+[project]
+name = "customer-behavior-lab"
+version = "0.0.0"
+description = "Real bank customers, a synthetic soft-behavior layer, persona types and a Monte Carlo simulator."
+requires-python = ">=3.14"
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+testpaths = ["spike/tests"]
+
+[tool.mypy]
+ignore_missing_imports = true
+check_untyped_defs = true
