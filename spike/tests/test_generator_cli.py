@@ -43,7 +43,7 @@ def small(dev):
 # ---------- development block ----------
 
 def test_development_block_is_2008_09_dev_only(dev):
-    assert len(dev) == 31304
+    assert len(dev) == 31294  # 2008-09 development block after removing exact duplicates
     assert set(dev["year"]) <= {2008, 2009}
     assert dev.index.is_monotonic_increasing
 

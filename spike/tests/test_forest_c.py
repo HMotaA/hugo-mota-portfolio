@@ -19,7 +19,7 @@ def test_held_out_quality():
     p = rng.uniform(0, 0.4, 5000)
     y = (rng.random(5000) < p).astype(int)
     q = held_out_quality(p, y)
-    assert set(q) == {"log_loss", "auc", "brier", "calibration"}
+    assert set(q) == {"log_loss", "auc", "pr_auc", "brier", "calibration"}
     assert 0.6 < q["auc"] < 0.9 and 0 < q["brier"] < 0.25 and q["log_loss"] > 0
     deciles = q["calibration"]
     assert len(deciles) == 10
