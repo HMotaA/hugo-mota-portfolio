@@ -482,3 +482,23 @@ factor on every path that reaches the decision.
 **Consequences:** generated data moves to `spike-v0.7`; every generator check (planted patterns, decoys, recoverability)
 is re-run and must still pass; the leak alarm too. The sealed parameter file becomes v0.6. The AI-persona scoring (E2,
 E7) uses v0.6 only.
+
+## 17. Amendment v0.6b: 32 past messages per customer (approved 2026-11-30)
+
+**What happened.** With the v0.6 rates, acceptance in the history roughly halved (8.6% → 4.4%). Every estimate still
+contained its exact value (the generator is correct), but three small planted effects no longer cleared the 99% bar
+with 16 messages per customer: P6 (a real-pattern check, which must pass), P1 and P2 from bank-visible data.
+
+**Change (user decision, option A of three).** The history has **32 messages per customer** (about 3.5 bank messages a
+month over 9 months), raising statistical power without changing any planted effect. Rejected: making the planted
+effects stronger (tuning a test after it failed), and keeping 16 (P6 fails).
+
+**Result on the full development block:** P1–P4 and P6 real; P1, P3 and P4 visible from bank data; both decoys silent;
+leak alarm quiet. **P2 is real but not visible in the data**: at realistic response rates, a bank can't see from
+education alone who is confused by jargon. As the rule in section 14 already says, it is reported with that label and
+E2 does not score personas on it. (The AI persona judges comprehension from the actual wording, which is where it adds
+value.)
+
+**The generator script now follows that rule:** a bank-visible check that contains its exact value but whose range
+includes zero is reported as "real but not visible in the data" instead of failing the build. A wrong estimate, a
+pattern check, a decoy or the leak alarm still fails it. Every check also gets a plain verdict in the public report.

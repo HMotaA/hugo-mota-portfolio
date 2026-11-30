@@ -1,21 +1,21 @@
 {
   "_comment": "Sealed generator parameters (Design choices). Only the generator reads this file. Never pass it, or docs/spike/generator-spec.md, to the persona pipeline or its prompts.",
-  "version": "0.5",
+  "version": "0.6",
   "global_seed": 20251129,
   "noise_scale": 1.0,
   "read": {
-    "a_read": 0.0,
+    "a_read": -0.8,
     "channel_fit": {
       "digital": {
         "app": 1.0,
         "sms": 0.6,
-        "email": -0.2,
+        "email": -0.6,
         "call": -0.5
       },
       "not_digital": {
         "app": -2.5,
         "sms": -0.3,
-        "email": -1.5,
+        "email": -1.9,
         "call": 0.8
       }
     },
@@ -48,11 +48,14 @@
     "partial_read_p_strong_rate": 0.75
   },
   "fit": {
-    "a_fit": 1.5,
+    "a_fit": 1.0,
     "P3_lockin_dealbreaker": 3.0,
     "P3_liquidity_threshold": 0.6,
     "below_minimum_p": 0.02,
-    "P3_lock_in_months": 12
+    "P3_lock_in_months": 12,
+    "debt_penalty": 0.8,
+    "thin_buffer_penalty": 0.8,
+    "thin_buffer_months": 1.0
   },
   "decide": {
     "a_dec": -1.2,
@@ -161,5 +164,8 @@
       "rate_not_digital": 0.3,
       "months": 9
     }
+  },
+  "inertia": {
+    "a_inertia": 0.847298
   }
 }

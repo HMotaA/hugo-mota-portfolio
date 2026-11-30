@@ -27,6 +27,7 @@ from spike.src.generator.response import (
     p_callback,
     p_decide,
     p_fit,
+    p_inertia,
     p_read,
     p_understand,
     p_understand_partial,
@@ -158,14 +159,14 @@ def test_p1_phase(catalogue, params):
 def test_p_read_exact(catalogue, params):
     o_app = offer(catalogue, channel="app")
     ctx = send_context(state(), o_app, catalogue)
-    assert p_read(state(), o_app, ctx, params) == pytest.approx(sig(0.0 + 1.0 + 0.3))
+    assert p_read(state(), o_app, ctx, params) == pytest.approx(sig(-0.8 + 1.0 + 0.3))  # a_read -0.8 (v0.6)
     o_call = offer(catalogue, channel="call")
     s = state(digital=False, active_hours="morning")
-    assert p_read(s, o_call, send_context(s, o_call, catalogue), params) == pytest.approx(sig(0.8 + 0.6))
+    assert p_read(s, o_call, send_context(s, o_call, catalogue), params) == pytest.approx(sig(-0.8 + 0.8 + 0.6))
     exposed = state(buffer_months=0.6, loan="yes")
     o_b = offer(catalogue, timing="before_payday")
     ctx_b = send_context(exposed, o_b, catalogue)
-    assert p_read(exposed, o_b, ctx_b, params) == pytest.approx(sig(1.3 - 1.5))
+    assert p_read(exposed, o_b, ctx_b, params) == pytest.approx(sig(-0.8 + 1.3 - 1.5))
 
 
 def test_p_understand_exact(catalogue, params):
@@ -182,8 +183,15 @@ def test_p_fit_exact(catalogue, params):
     o3, o12 = offer(catalogue, lock_in_months=3), offer(catalogue, lock_in_months=12)
     s = state(liquidity_need=0.8)
     ctx = send_context(s, o12, catalogue)
-    assert p_fit(s, o12, ctx, params) == pytest.approx(sig(1.5 - 3.0))
-    assert p_fit(s, o3, ctx, params) == pytest.approx(sig(1.5))
+    assert p_fit(s, o12, ctx, params) == pytest.approx(sig(1.0 - 3.0))   # a_fit 1.0 (v0.6)
+    assert p_fit(s, o3, ctx, params) == pytest.approx(sig(1.0))
+    # v0.6: a personal loan and a savings buffer under one month each lower fit
+    for changes, logit in [({"loan": "yes"}, 1.0 - 0.8), ({"buffer_months": 0.9, "income_eur": 3000.0}, 1.0 - 0.8),
+                           ({"loan": "yes", "buffer_months": 0.9, "income_eur": 3000.0}, 1.0 - 1.6)]:
+        s2 = state(**changes)
+        ctx2 = send_context(s2, o3, catalogue)
+        assert ctx2["balance_eur"] >= 500
+        assert p_fit(s2, o3, ctx2, params) == pytest.approx(sig(logit))
     poor = state(income_eur=200.0, buffer_months=0.5)
     ctx_poor = send_context(poor, o3, catalogue)
     assert ctx_poor["balance_eur"] < 500
@@ -201,13 +209,21 @@ def test_p_decide_and_callback_exact(catalogue, params):
     assert p_callback(state(trust=0.9), offer(catalogue, channel="call"), params) == 0.0
 
 
+def test_v06_parameters_and_inertia(params):
+    assert params["version"] == "0.6"
+    assert p_inertia(params) == pytest.approx(0.7, abs=1e-6)
+    assert params["fit"]["debt_penalty"] == 0.8 and params["fit"]["thin_buffer_penalty"] == 0.8
+    assert params["fit"]["thin_buffer_months"] == 1.0
+
+
 def test_p_accept_closed_form(catalogue, params):
     s = state(trust=0.8)
     o = offer(catalogue, channel="sms", rate_pct=3.0)
     ctx = send_context(s, o, catalogue)
     late = late_context(s, ctx)
     pr, pu = p_read(s, o, ctx, params), p_understand(s, o, params)
-    pf, pd = p_fit(s, o, ctx, params), p_decide(s, o, ctx, params)
+    pf = p_fit(s, o, ctx, params) * p_inertia(params)   # v0.6: the inertia gate follows fit
+    pd = p_decide(s, o, ctx, params)
     pd_late = p_decide(s, o, late, params)
     core = (0.75 * pr * pu * pf * pd + 0.25 * pr * 0.75 * pf * pd
             + 0.10 * (1 - pr) * pu * pf * pd_late + 0.90 * (1 - pr) * 0.08 * pu * pf * pd)
@@ -258,7 +274,10 @@ def test_planted_patterns_move_acceptance(catalogue, params):
     trusting = state(literacy=0.3, trust=0.8)
     assert p(trusting, clarity="jargon") > 2 * p(low_lit, clarity="jargon")             # P6
     exposed = state(buffer_months=0.6, loan="yes")
-    assert p(exposed, timing="before_payday") < 0.3 * p(exposed, timing="after_payday")  # P1
+    # P1, compared without the fixed 1% noise floor: after v0.6 lowered acceptance overall, the floor (0.1 x 0.1)
+    # dominates this customer's small probabilities and would hide the planted effect (it is a floor, not a pattern)
+    floor = params["noise"]["replace_probability"] * params["noise"]["replacement_rate"]
+    assert p(exposed, timing="before_payday") - floor < 0.3 * (p(exposed, timing="after_payday") - floor)  # P1
     assert accept(state(), base, catalogue, params) == pytest.approx(p(state()))
 
 
