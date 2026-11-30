@@ -89,11 +89,11 @@ The spike's job: de-risk the idea with real numbers before building the engine a
 - The simulator pilot (design approved; briefs B-013a–e in progress).
 - E2: persona cards find the planted patterns. It needs the persona-pipeline design.
 - The 100-persona pilot for E4.
-- E8: locked, waiting for its rules to be approved.
+- E8: rules locked (`docs/spike/e8-pass-rules.md`); runs last, in M6.
 
 ## 8. Decisions waiting for the user
 
 1. ~~12 or 10 persona types?~~ **Decided: 10** (amendment 2).
 2. ~~Simulator design v0.2~~ **Approved** (S1–S4 as recommended).
-3. **E8 pass rules** (`docs/spike/e8-pass-rules-draft.md`): E8-1 to E8-3.
+3. ~~E8 pass rules~~ **Locked** (`docs/spike/e8-pass-rules.md`).
 4. Open the PR for the studio skills (branch `feat/skill-data-audit`) and merge PR #1 (PR-000a).

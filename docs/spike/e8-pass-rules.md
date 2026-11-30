@@ -1,9 +1,10 @@
-# E8, the 2010 challenge: pass rules (DRAFT, not locked)
+# E8, the 2010 challenge: pass rules (LOCKED)
 
 | | |
 |---|---|
-| Status | **Draft for the user's approval.** Once approved, it is committed as `e8-pass-rules.md` and locked; only then may 2010 be opened, once |
+| Status | **Locked 2026-11-30** (user approved E8-1 and E8-2 as recommended). Changing these rules after 2010 is opened is not allowed; 2010 is opened once, last (plan v4.5, M6) |
 | Date | 2026-11-30 |
+| Persona types | 10 (clustering rule amendment 2) |
 | Plan | PR-001 v4.4, section 2.1 and E8 |
 
 ## Disclosed before writing these rules
@@ -48,10 +49,13 @@ probability of saying yes:
    - That supports the case for richer customer data, which is the project's thesis, without
      claiming more.
 
-## Decisions for the user
+## Decisions (approved 2026-11-30)
 
 | # | Question | Recommendation |
 |---|---|---|
 | E8-1 | Drop "the funnel" from E8, because its synthetic stages can't be tested on real outcomes. Compare forest vs. persona types vs. forest + types | **Approve**: it keeps E8 an honest real-data test |
 | E8-2 | Thresholds: ±10 points "close enough", ±5 "excellent", AUC ≥ 0.70, rank correlation ≥ 0.8 | Approve, or tighten |
 | E8-3 | Run E8 only after the persona-types decision (12 vs. 10) | Done: 10 types |
+
+Approved as recommended: E8-1 (forest vs. persona types vs. forest + types; the funnel is out) and E8-2
+(the thresholds above).
