@@ -25,6 +25,8 @@ from spike.src.generator.response import (
     p1_phase,
     p_accept,
     p_callback,
+    p_consolidation_fit,
+    p_consolidation_interest,
     p_decide,
     p_fit,
     p_inertia,
@@ -51,7 +53,8 @@ def catalogue() -> dict:
 
 
 def state(**changes) -> dict:
-    base = {"buffer_months": 2.0, "loan": "no", "payday_dom": 27, "digital": True,
+    base = {"late_payments_12m": 0, "revolving": False, "debt_to_income": 0.0, "n_debts": 0,
+            "buffer_months": 2.0, "loan": "no", "payday_dom": 27, "digital": True,
             "active_hours": "evening", "literacy": 0.6, "trust": 0.5, "liquidity_need": 0.3,
             "income_eur": 1000.0}
     base.update(changes)
@@ -209,8 +212,8 @@ def test_p_decide_and_callback_exact(catalogue, params):
     assert p_callback(state(trust=0.9), offer(catalogue, channel="call"), params) == 0.0
 
 
-def test_v06_parameters_and_inertia(params):
-    assert params["version"] == "0.6"
+def test_parameters_and_inertia(params):
+    assert params["version"] == "0.7"
     assert p_inertia(params) == pytest.approx(0.7, abs=1e-6)
     assert params["fit"]["debt_penalty"] == 0.8 and params["fit"]["thin_buffer_penalty"] == 0.8
     assert params["fit"]["thin_buffer_months"] == 1.0
@@ -295,3 +298,33 @@ def test_functions_are_pure(catalogue, params):
     first = accept(s, o, catalogue, params)
     assert accept(s, o, catalogue, params) == first
     assert s == s_copy and o == o_copy and params == p_copy
+
+
+# ---------- amendment v0.7: late payments and debt consolidation ----------
+
+def test_p_fit_late_payment_penalty(catalogue, params):
+    o3 = offer(catalogue, lock_in_months=3)
+    for late, logit in [(0, 1.0), (1, 1.0 - 0.3), (3, 1.0 - 0.9), (7, 1.0 - 0.9)]:   # capped at 3
+        s = state(late_payments_12m=late)
+        assert p_fit(s, o3, send_context(s, o3, catalogue), params) == pytest.approx(sig(logit))
+
+
+def test_consolidation_answer_key(params):
+    assert p_consolidation_fit(state(n_debts=1), params) == 0.02            # one debt: not relevant
+    assert p_consolidation_fit(state(n_debts=2), params) == pytest.approx(sig(1.0))
+    s = state(n_debts=2, debt_to_income=0.3, revolving=True, late_payments_12m=2)
+    assert p_consolidation_interest(s, params) == pytest.approx(sig(-1.0 + 2.0 * 0.3 + 1.0 + 0.5))
+    assert p_consolidation_interest(state(debt_to_income=1.7), params) == pytest.approx(sig(-1.0 + 2.0 * 1.0))
+
+
+def test_p7_overspender_vs_squeezed(catalogue, params):
+    """P7: at the same income, an overspender (revolving, late payments, low debt-to-income) wants consolidation
+    more than a careful squeezed customer, and both fit deposits worse than a solvent customer."""
+    overspender = state(revolving=True, late_payments_12m=2, debt_to_income=0.15, n_debts=2, buffer_months=0.5)
+    squeezed = state(revolving=False, late_payments_12m=0, debt_to_income=0.45, n_debts=2, buffer_months=0.5, loan="yes")
+    solvent = state()
+    assert p_consolidation_interest(overspender, params) > p_consolidation_interest(squeezed, params)
+    o3 = offer(catalogue, lock_in_months=3, timing="after_payday")
+    fits = {n: p_fit(s, o3, send_context(dict(s, income_eur=3000.0), o3, catalogue), params)
+            for n, s in [("over", overspender), ("squeezed", squeezed), ("solvent", solvent)]}
+    assert fits["over"] < fits["solvent"] and fits["squeezed"] < fits["solvent"]
