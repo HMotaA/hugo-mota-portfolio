@@ -1,4 +1,10 @@
-"""Scenario engine: A = R * S + (1 - R) * B, cells from Beta posteriors."""
+"""Decision A scenario engine (B-013c): 200 futures per persona type, regret and labels.
+
+A_t(o) = R_t(c, tau) * S_t(c, tau, k, l, r) + (1 - R_t(c, tau)) * B_t(c): the open rate times the
+yes-rate once opened, plus the call-back route for unopened messages. Every cell is drawn from its
+Beta posterior once per scenario; R is shared by every content option. Model uncertainty and thin
+data add noise on the logit scale.
+"""
 
 from typing import Any
 
@@ -22,13 +28,13 @@ def posterior_arrays(tables: dict[str, pd.DataFrame]) -> dict[str, Any]:
     levels = {k: sorted(tables["accept"][k].unique().tolist()) for k in ACCEPT_KEYS}
     n_types = int(tables["accept"]["type"].max()) + 1
     out: dict[str, Any] = {"levels": levels, "n_types": n_types}
-    for name, table, keys in [  # type: ignore[assignment]
+    for name, table, keys in [
         ("R", tables["open"], OPEN_KEYS),
         ("B", tables["callback"], CALLBACK_KEYS),
         ("S", tables["accept"], ACCEPT_KEYS)]:
         shape = (n_types, *[len(levels[k]) for k in keys])
         ordered = table.sort_values(["type", *keys])
-        if len(ordered) != np.prod(shape, dtype=int):  # type: ignore[arg-type]
+        if len(ordered) != int(np.prod(shape)):
             raise ValueError(f"{name} missing cells")
         out[name] = {c: ordered[c].to_numpy(dtype=float).reshape(shape) for c in
                      ["alpha", "beta", "n_w"]}
@@ -46,7 +52,8 @@ def draw_cells(cell: dict[str, np.ndarray], rng: np.random.Generator,
 
 
 def acceptance(R: np.ndarray, S: np.ndarray, B: np.ndarray) -> np.ndarray:
-    """Combine response rate R with segment S and baseline B."""
+    """A = R * S + (1 - R) * B for every offer: open rate, yes-rate once opened,
+   call-back yes-rate. Shapes: R (n, T, C, Tau), B (n, T, C), S (n, T, C, Tau, K, L, Rt)."""
     r = R[..., None, None, None]
     b = B[:, :, :, None, None, None, None]
     return r * S + (1 - r) * b
@@ -97,14 +104,14 @@ def run(tables: dict[str, pd.DataFrame], n: int = N_SCENARIOS,
     B = draw_cells(post["B"], rng, n, sigma_model)
     S = draw_cells(post["S"], rng, n, sigma_model)
     A = acceptance(R, S, B)
-    result: dict[str, Any] = {  # type: ignore[assignment]
+    result: dict[str, Any] = {
         "n_scenarios": n, "seed": seed, "sigma_model": sigma_model,
         "delta": delta, "levels": post["levels"], "decisions": {}}
     for d in DECISIONS:
         summaries = regret_summary(decision_values(A, d), delta)
-        for s in summaries:  # type: ignore[assignment]
-            s["best_option"] = post["levels"][d][s["best"]]  # type: ignore[index]
+        for s in summaries:
+            s["best_option"] = post["levels"][d][s["best"]]
             s["equivalent_options"] = [post["levels"][d][o] for o in
-                                       s["equivalent"]]  # type: ignore[index]
+                                       s["equivalent"]]
         result["decisions"][d] = summaries
     return result

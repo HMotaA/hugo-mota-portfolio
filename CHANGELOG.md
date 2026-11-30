@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Decision A scenario engine (B-013c, B-013c2, `spike/src/simulator/engine.py`): 200 futures of every cell,
+  acceptance for 64 offers, regret, P(within 1 point of best) and Robust / Leaning / Depends labels for
+  channel, timing, clarity and lock-in, per persona type; 13 ms for all types.
 - Decision A cell statistics (B-013b1, B-013b2, `spike/src/simulator/cells.py`): open rate, call-back
   yes-rate and shrunk yes-rate-when-opened per persona type, weighted by membership.
 - Generated data is committed (`generated/`: the synthetic layer v0.6, forest predictions, simulator
@@ -21,6 +24,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   campaign type (`generated/simulator/`). It never imports the generator.
 
 ### Changed
+- PR Plan #1 v4.5 (functional MVP, M1–M8, one night-first system, six-chapter story) and v4.6 (Goldfish
+  review: two-part engine parity, type glyphs, E8 right after M1 on hashed systems, data contract, v0.1
+  after M4). E8 pass rules locked.
 - Simulator S4 amended (user decision): the forest is standardized to cellular + **mass** (55% of
   2008–09 calls), not cellular + targeted (7%, which put most types at 33–41% yes). Targeted stays as
   a labeled sensitivity in decision B. Per-type standardized yes-rates now run from 6.3% to 31.7%.
