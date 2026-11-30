@@ -128,6 +128,16 @@ def select(results: pd.DataFrame) -> dict:
 
 
 N_BOOTSTRAP_FORESTS = 20
+STANDARD_CONTACT = "cellular"
+STANDARD_CAMPAIGN = "targeted"
+
+
+def standardized(X: pd.DataFrame) -> pd.DataFrame:
+    """Return a copy of X with contact and campaign_type set to standard values."""
+    result = X.copy()
+    result["contact"] = STANDARD_CONTACT
+    result["campaign_type"] = STANDARD_CAMPAIGN
+    return result
 
 
 def tree_curve(
@@ -172,9 +182,21 @@ def seed_stability(
 
 
 def bootstrap_predictions(
-    X: pd.DataFrame, y: np.ndarray, settings: dict, n_trees: int, n_forests: int = N_BOOTSTRAP_FORESTS
+    X: pd.DataFrame, y: np.ndarray, settings: dict, n_trees: int,
+    n_forests: int = N_BOOTSTRAP_FORESTS, X_predict: pd.DataFrame | None = None
 ) -> np.ndarray:
-    """Return out-of-bag predicted probabilities from n_forests bootstrap samples."""
+    """Return out-of-bag predicted probabilities from n_forests bootstrap samples.
+
+    Training uses X and y with standard bootstrap sampling. When *X_predict* is
+    provided, predictions are made on the left-out rows of X_predict instead of X.
+    Must have the same length as X; otherwise raises ValueError.
+    """
+    if X_predict is None:
+        X_predict = X
+    if len(X_predict) != len(X):
+        raise ValueError(
+            f"X_predict has {len(X_predict)} rows, expected {len(X)}"
+        )
     out = np.full((len(X), n_forests), np.nan)
     for s in range(n_forests):
         idx = np.random.default_rng(s).integers(0, len(X), len(X))
@@ -182,7 +204,7 @@ def bootstrap_predictions(
         model = calibrated_model(
             X.iloc[idx].reset_index(drop=True), y[idx], settings, n_trees, s
         )
-        out[left_out, s] = model.predict_proba(X.iloc[left_out])[:, 1]
+        out[left_out, s] = model.predict_proba(X_predict.iloc[left_out])[:, 1]
     return out
 
 

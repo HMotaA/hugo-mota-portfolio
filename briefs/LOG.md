@@ -30,3 +30,4 @@
 | B-012b never-contacted constant | Qwen3.6-27B | short | **Pass** | 175/175, mypy 0; diff is exactly the specified edits in 7 files | — |
 | B-012c planted numbers in params | Qwen3.6-27B | short | **Pass** | 179/179, mypy 0; diff is exactly the specified edits | — |
 | B-014 ten persona types | Qwen3.6-27B | 186 s | **Pass** | 179/179; one-line diff as specified | — |
+| B-013a simulator inputs | Qwen3.6-27B | 649 s | **Pass** | 194/194, lint clean, mypy 0; full export identical to the reference (memberships exact, forest within 3e-12 from parallel fitting); persona-types report byte-identical after the refactor | Nit: module docstring says "restricted model artifacts" instead of naming the sealed folder (it avoided the word the import test scans for); `standardized` placed above `tree_curve`, not above `bootstrap_predictions`. Harmless |

@@ -6,7 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- Simulator inputs (B-013a, `spike/src/simulator/export.py`): per-customer persona-type memberships
+  and 20 left-out bootstrap-forest predictions with every customer set to one standard channel and
+  campaign type (`generated/simulator/`). It never imports the generator.
+
 ### Changed
+- Simulator design v0.2 approved (S1–S4): decision A (how to contact, synthetic) and decision B
+  (whom to contact, real forest) are split; regret-based labels with δ = 1 point; the forest is
+  standardized. Spec amendment v0.5 replaces section 10.
 - Persona types are **latent class analysis with 10 types** (clustering rule amendment 2, user
   decision 2026-11-30, disclosed as after results). The 12-type choice agreed with itself at only ARI
   0.77 when refit on the cleaned data; 10 types agree at 0.96. F2 now rests on the student job (24.5%

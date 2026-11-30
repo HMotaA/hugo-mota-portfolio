@@ -135,6 +135,50 @@ def profile_types(df: pd.DataFrame, probs: np.ndarray) -> list[dict[str, Any]]:
     return profiles
 
 
+def fit_memberships(
+    df: pd.DataFrame, n_types: int = N_TYPES, seed: int = 0,
+    n_init: int = N_INIT,
+) -> tuple[pd.DataFrame, np.ndarray]:
+    """Fit persona types on the development block and return (dev, probs).
+
+    Steps 1-5 of build_persona_types: add campaign_type if missing, split blocks,
+    add type columns, fit vocabulary and model, order probabilities by yes-rate.
+
+    Returns dev (with type columns, original index) and ordered probability array.
+    """
+    if "campaign_type" not in df.columns:
+        df = label_campaign_type(df)
+
+    dev, _ = split_blocks(df, seed)
+    dev = add_type_columns(dev)
+
+    vocabulary = fit_vocabulary(dev)
+    codes = encode(dev, vocabulary)
+
+    model = fit_model(codes, n_types, seed, n_init)
+
+    y = (dev["y"] == "yes").astype(int).values
+    probs_raw = model.predict_proba(codes)
+    probs = order_by_yes_rate(probs_raw, y)
+
+    return dev, probs
+
+
+def membership_table(
+    dev: pd.DataFrame, probs: np.ndarray,
+) -> pd.DataFrame:
+    """Build a membership table with customer_id and type probability columns.
+
+    Columns are named type_00, type_01, etc. Rows sorted by customer_id,
+    index reset to 0..n-1.
+    """
+    cols = ["customer_id"] + [f"type_{i:02d}" for i in range(probs.shape[1])]
+    table = pd.DataFrame(probs, index=dev.index, columns=cols[1:])
+    table.insert(0, "customer_id", dev.index)
+    table = table.sort_values("customer_id").reset_index(drop=True)
+    return table
+
+
 def build_persona_types(
     df: pd.DataFrame, n_types: int = N_TYPES, seed: int = 0,
     n_init: int = N_INIT,
@@ -143,25 +187,7 @@ def build_persona_types(
 
     *df* should be the output of ``add_period`` (with or without campaign_type).
     """
-    # Step 1: add campaign_type if missing.
-    if "campaign_type" not in df.columns:
-        df = label_campaign_type(df)
-
-    # Step 2: split and add type columns (use only dev).
-    dev, _ = split_blocks(df, seed)
-    dev = add_type_columns(dev)
-
-    # Step 3: vocabulary and encoding.
-    vocabulary = fit_vocabulary(dev)
-    codes = encode(dev, vocabulary)
-
-    # Step 4: fit model.
-    model = fit_model(codes, n_types, seed, n_init)
-
-    # Step 5: predict and order by yes-rate.
-    y = (dev["y"] == "yes").astype(int).values
-    probs_raw = model.predict_proba(codes)
-    probs = order_by_yes_rate(probs_raw, y)
+    dev, probs = fit_memberships(df, n_types, seed, n_init)
 
     # Step 6: compute membership stats.
     top = probs.max(axis=1)
