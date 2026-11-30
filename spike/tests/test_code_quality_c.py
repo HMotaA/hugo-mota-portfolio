@@ -22,7 +22,8 @@ def catalogue() -> dict:
 
 
 def state(**changes) -> dict:
-    base = {"customer_id": 0, "buffer_months": 0.6, "loan": "yes", "payday_dom": 27, "digital": True,
+    base = {"late_payments_12m": 0, "revolving": False, "debt_to_income": 0.0, "n_debts": 0,
+            "customer_id": 0, "buffer_months": 0.6, "loan": "yes", "payday_dom": 27, "digital": True,
             "active_hours": "evening", "literacy": 0.6, "trust": 0.5, "liquidity_need": 0.8, "income_eur": 1000.0}
     base.update(changes)
     return base

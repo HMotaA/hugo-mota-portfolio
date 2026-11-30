@@ -52,7 +52,7 @@ def population(n: int, **fixed) -> pd.DataFrame:
 def test_constants():
     assert ALLOWED_COLUMNS == ["customer_id", "age", "job", "marital", "education", "default",
                                "housing", "loan", "previous", "poutcome", "never_contacted"]
-    assert STREAMS == {"traits": 1, "calendar": 2, "history": 3, "responses": 4}
+    assert STREAMS == {"traits": 1, "calendar": 2, "history": 3, "responses": 4, "finance": 5}   # v0.7
     assert SEALED_PARAMS == ROOT / "sealed" / "params.json"
 
 
@@ -177,9 +177,12 @@ def test_noise_scale_zero_removes_noise(params):
     assert t["trust"].nunique() == 1
     assert t["trust"].iloc[0] == pytest.approx(0.5)
     z_inc = np.log(t["income_eur"] / 1200)
-    expected_buffer = np.exp(np.log(1.5) + 0.5 * z_inc + 0.02 * 10 - 0.4)
+    # v0.7: loan payments are exact shares of income with noise off; revolving is a random event, so it's read back
+    np.testing.assert_allclose(t["personal_loan_eur"], 0.08 * t["income_eur"])
+    expected_buffer = np.exp(np.log(1.5) + 0.5 * z_inc + 0.02 * 10 - 0.4 - 0.8 * t["revolving"]
+                             - 1.0 * np.maximum(0, t["debt_to_income"] - 0.3))
     np.testing.assert_allclose(t["buffer_months"], expected_buffer)
-    expected_literacy = np.clip(0.63 + 0.0 + 0.03 + 0.05 * z_inc, 0, 1)
+    expected_literacy = np.clip(0.63 + 0.0 + 0.04 + 0.03 + 0.05 * z_inc, 0, 1)   # technician +0.04 (v0.7)
     np.testing.assert_allclose(t["literacy"], expected_literacy)
     noisy = generate_traits(pop, params, noise_scale=1.0)
     assert noisy["trust"].nunique() > 100
@@ -195,8 +198,9 @@ def test_exact_formulas_for_one_customer(params):
     gross = math.exp(math.log(1198) - 0.045 + 0.3 * z)
     assert t["income_eur"] == pytest.approx(gross * 0.75)
     z_inc = math.log(t["income_eur"] / 1200)
-    assert t["buffer_months"] == pytest.approx(math.exp(math.log(1.5) + 0.5 * z_inc))
-    assert t["literacy"] == pytest.approx(0.63 + 0.0 + 0.03 + 0.05 * z_inc)
+    assert t["buffer_months"] == pytest.approx(math.exp(math.log(1.5) + 0.5 * z_inc - 0.8 * t["revolving"]
+                                                        - 1.0 * max(0.0, t["debt_to_income"] - 0.3)))
+    assert t["literacy"] == pytest.approx(0.63 + 0.0 + 0.04 + 0.03 + 0.05 * z_inc)   # admin. +0.04 (v0.7)
     low = 1.0 if t["buffer_months"] < 1.0 else 0.0
     assert t["liquidity_need"] == pytest.approx(1 / (1 + math.exp(-(-1.0 + 1.5 * low))))
     assert t["trust"] == pytest.approx(0.8)
@@ -240,3 +244,39 @@ def test_literacy_direction_matches_s9(params):
     mid = generate_traits(select_inputs(population(5000, age=45)), params)
     assert uni["literacy"].mean() > basic["literacy"].mean() + 0.15
     assert mid["literacy"].mean() > young["literacy"].mean()
+
+
+# ---------- amendment v0.7: the financial background ----------
+
+def test_financial_background_is_coherent(params):
+    pop = select_inputs(population(3000, age=40, job="blue-collar", loan="yes"))
+    t = generate_traits(pop, params)
+    assert (~t["has_card"] <= ~t["revolving"]).all()                        # no card -> not revolving
+    assert (t.loc[~t["revolving"], "card_balance_eur"] == 0).all()
+    np.testing.assert_allclose(t["card_min_payment_eur"], 0.05 * t["card_balance_eur"])
+    np.testing.assert_allclose(t["debt_to_income"], (t["mortgage_eur"] + t["personal_loan_eur"]
+                                                     + t["card_min_payment_eur"]) / t["income_eur"])
+    assert ((t["mortgage_eur"] + t["personal_loan_eur"]) <= 0.5 * t["income_eur"] + 1e-9).all()   # BdP 50% cap
+    assert (t["late_payments_12m"] >= 0).all()
+    assert set(t["why_short"]) <= {"none", "structural", "behavioural", "both"}
+    assert (t["n_debts"] == (pop["housing"] == "yes").astype(int).to_numpy() + 1 + t["revolving"].astype(int)).all()
+
+
+def test_finance_stream_leaves_other_traits_unchanged(params):
+    import copy
+    pop = select_inputs(population(300))
+    moved = copy.deepcopy(params)
+    moved["traits"]["finance"]["card_intercept"] = 50.0                     # everyone gets a card
+    a, b = generate_traits(pop, params), generate_traits(pop, moved)
+    for col in ["income_eur", "pay_calendar", "payday_dom", "digital", "literacy", "trust", "app_logins_month"]:
+        pd.testing.assert_series_equal(a[col], b[col])
+    assert b["has_card"].all()
+
+
+def test_literacy_and_late_payments_follow_the_story(params):
+    t = generate_traits(select_inputs(population(6000, job="management")), params)
+    u = generate_traits(select_inputs(population(6000, job="blue-collar")), params)
+    assert t["literacy"].mean() > u["literacy"].mean()
+    assert (t["late_payments_12m"] > 0).mean() < (u["late_payments_12m"] > 0).mean()
+    rev = pd.concat([t, u])
+    assert (rev.loc[rev["revolving"], "late_payments_12m"] > 0).mean() > (rev.loc[~rev["revolving"], "late_payments_12m"] > 0).mean()

@@ -1,6 +1,6 @@
 {
   "_comment": "Sealed generator parameters (Design choices). Only the generator reads this file. Never pass it, or docs/spike/generator-spec.md, to the persona pipeline or its prompts.",
-  "version": "0.6",
+  "version": "0.7",
   "global_seed": 20251129,
   "noise_scale": 1.0,
   "read": {
@@ -55,7 +55,9 @@
     "P3_lock_in_months": 12,
     "debt_penalty": 0.8,
     "thin_buffer_penalty": 0.8,
-    "thin_buffer_months": 1.0
+    "thin_buffer_months": 1.0,
+    "late_penalty": 0.3,
+    "late_cap": 3
   },
   "decide": {
     "a_dec": -1.2,
@@ -114,7 +116,10 @@
       "age_center": 40,
       "b_loan": -0.4,
       "b_default_unknown": -0.4,
-      "noise": 0.6
+      "noise": 0.6,
+      "b_revolving": -0.8,
+      "b_squeeze": -1.0,
+      "squeeze_free": 0.3
     },
     "digital_share_by_age_band": {
       "17-24": 0.62,
@@ -143,6 +148,20 @@
         "under_30": -0.05,
         "30_59": 0.03,
         "60_plus": -0.06
+      },
+      "job": {
+        "management": 0.08,
+        "admin.": 0.04,
+        "technician": 0.04,
+        "entrepreneur": 0.03,
+        "self-employed": 0.02,
+        "services": -0.03,
+        "blue-collar": -0.05,
+        "housemaid": -0.06,
+        "unemployed": -0.03,
+        "student": 0.0,
+        "retired": 0.0,
+        "unknown": 0.0
       }
     },
     "liquidity": {
@@ -163,9 +182,56 @@
       "rate_digital": 6.0,
       "rate_not_digital": 0.3,
       "months": 9
+    },
+    "finance": {
+      "card_intercept": -0.3,
+      "card_b_income": 1.0,
+      "card_age": {
+        "under_25": -0.5,
+        "25_64": 0.4,
+        "65_plus": -0.8
+      },
+      "revolve_intercept": -0.6,
+      "revolve_b_literacy": -5.0,
+      "revolve_literacy_center": 0.6,
+      "revolve_b_age_per_year": 0.03,
+      "revolve_age_center": 40,
+      "util_base": 0.35,
+      "util_b_literacy": 0.8,
+      "util_noise": 0.15,
+      "util_min": 0.05,
+      "util_max": 1.0,
+      "card_limit_income_multiple": 1.5,
+      "card_min_payment_share": 0.05,
+      "late_intercept": -2.3,
+      "late_b_revolving": 1.8,
+      "late_b_squeeze": 2.0,
+      "late_squeeze_free": 0.4,
+      "late_b_default_unknown": 0.8,
+      "late_b_default_yes": 2.0,
+      "late_b_literacy": 2.0,
+      "late_literacy_center": 0.5,
+      "short_buffer_months": 1.0,
+      "structural_squeeze": 0.4,
+      "structural_income_eur": 700,
+      "mortgage_share_median": 0.22,
+      "mortgage_share_sigma": 0.3,
+      "personal_share_median": 0.08,
+      "personal_share_sigma": 0.4,
+      "max_loan_share": 0.5
     }
   },
   "inertia": {
     "a_inertia": 0.847298
+  },
+  "consolidation": {
+    "min_debts": 2,
+    "not_relevant_fit": 0.02,
+    "a_fit": 1.0,
+    "a_interest": -1.0,
+    "b_squeeze": 2.0,
+    "squeeze_cap": 1.0,
+    "b_revolving": 1.0,
+    "b_late": 0.5
   }
 }
