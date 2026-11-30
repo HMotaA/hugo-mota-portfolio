@@ -191,15 +191,14 @@ def held_out_quality(probs: np.ndarray, y: np.ndarray) -> dict:
     """Compute quality metrics and calibration table on held-out predictions."""
     deciles = pd.qcut(probs, 10, labels=False, duplicates="drop")
     table = pd.DataFrame({"decile": deciles, "p": probs, "y": y})
-    cal = []
-    for d in range(10):
-        row = table[table["decile"] == d]
-        cal.append({
-            "decile": int(d),
-            "predicted": float(row["p"].mean()),
-            "observed": float(row["y"].mean()),
-            "n": len(row),
-        })
+    cal_df = table.groupby("decile").agg(
+        predicted=("p", "mean"), observed=("y", "mean"), n=("y", "size")
+    ).sort_values("decile").reset_index()
+    cal = [
+        {"decile": int(r["decile"]), "predicted": float(r["predicted"]),
+         "observed": float(r["observed"]), "n": int(r["n"])}
+        for _, r in cal_df.iterrows()
+    ]
     return {
         "log_loss": float(log_loss(y, probs)),
         "auc": float(roc_auc_score(y, probs)),
