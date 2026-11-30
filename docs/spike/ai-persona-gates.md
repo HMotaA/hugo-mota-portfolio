@@ -1,0 +1,123 @@
+# AI personas make the behaviour gates (design v0.1)
+
+| | |
+|---|---|
+| Status | **Direction agreed with the user on 2026-11-30; this document is for approval before any product code.** A pilot (section 7) runs first |
+| Date | 2026-11-30 |
+| Changes | Simulator design v0.2 (decision B formula, gate columns); plan v4.6 M5 moves earlier as a pilot; persona cards (E2, E7) |
+
+## 1. The idea (the user's words, summarised)
+
+**Human behaviour is a chain of gates, and the AI is where this project makes the difference.**
+
+```
+P(yes) = gates (did this person notice it, open it, understand it, and is there no deal-breaker?)
+         x the real forest's probability (given all that, would someone like this want the product?)
+```
+
+If any gate closes, the answer is no, whatever the forest says: **a 90% forest score is worthless if the
+call came the week before payday, or the offer was written in jargon, or the person can't lock money
+away.** The forest (real data) answers only the last question. The gates are where people differ.
+
+## 2. Why the AI, and not more algorithms
+
+The algorithms already estimate average behaviour per persona type. The AI adds what they can't:
+
+- **It reads the actual message.** Not a "jargon: yes/no" flag: the real SMS, app notification or call
+  script, judged by this person with this education and history. Any wording a marketer writes can be
+  tested.
+- **It reasons about the moment and the life.** "It's the 27th, my pay hasn't arrived, I'm at work, and
+  I'm paying two loans."
+- **It handles the new:** a new product, channel or market, which no planted rule covers.
+- **It says why**, in words a marketer can act on.
+
+## 3. The persona card ("system prompt"): what a bank could know, nothing hidden
+
+| Part | Source | Badge |
+|---|---|---|
+| Age, job, marital status, education | Dataset | Real |
+| **Housing loan, personal loan, credit default** | Dataset | Real |
+| Past contact and outcome | Dataset | Real |
+| Income and payday (salary deposits), balance at the moment, app logins | Synthetic layer, observable fields only | Synthetic |
+| Message history: what they opened and accepted, by channel and wording | Synthetic history | Synthetic |
+
+**Never in the card:** the hidden traits behind the answer key (financial literacy, trust, liquidity need,
+digital habit, active hours). The AI must infer them, as a bank would. A test checks that the card builder
+cannot read them.
+
+**Real debts drive relevance:** a customer paying two loans has little to lock away for 12 months, and a
+debt-consolidation offer speaks to them directly. The AI decides that from the real fields.
+
+## 4. Where the randomness comes from: sampled moments, decided by the AI
+
+Every customer is different (their own facts and history), and **the same customer isn't consistent**.
+For each simulated contact, code samples a **moment** from what the bank knows: the day relative to
+payday, the hour the channel sends, the balance that day, and what the person is likely doing. The AI
+persona lives that moment and decides, gate by gate:
+
+1. **Noticed and opened?**
+2. **Understood** what is offered and its terms?
+3. **Deal-breaker?** (can't lock the money, below the minimum, wrong product for me)
+4. **Interested?** For term deposits this is shown but not used: the real forest decides the last step.
+   For products with no real outcome data (loans), it is the AI's answer, badged AI-inferred.
+
+Many moments per person give that person's **gate-pass rates**. Seeds are fixed, so runs are
+reproducible.
+
+## 5. Products
+
+| Product | Real outcome data? | Final step |
+|---|---|---|
+| **Term deposit** (the dataset's product) | Yes (2008–09 yes/no) | The real forest |
+| **Debt consolidation loan**, and later others | No | The AI's "interested", badged AI-inferred; a demonstration |
+
+## 6. Proving it: the AI against the answer key (the headline experiment)
+
+The synthetic world knows each customer's **true** gate probabilities in each moment (the sealed
+generator). So the project can ask, and answer with numbers:
+
+> **Can AI personas reproduce human behaviour gates from what a bank knows?**
+
+- Per gate, per type: AI pass rate vs. the true probability, with ranges.
+- If the AI is biased (for example, it overestimates understanding), the bias is measured, reported, and
+  corrected by calibration, never hidden.
+- This is experiments E2 and E7, now the centre of the evidence chapter.
+
+## 7. The pilot (first, before any product code)
+
+3 real customers × 3 offers × 5 moments = 45 AI decisions, with the loaded Qwen3.6-27B.
+
+| Customer | Who (real fields) |
+|---|---|
+| #155 | 36, blue-collar, married, 9 years of school, **housing loan and personal loan**, paid on the 28th |
+| #736 | 56, retired, married, 4 years of school, no loans, pension on the 8th |
+| #14430 | 25, manager, single, university degree, no loans, high income, active in the app |
+
+| Offer | Channel | Answer key? |
+|---|---|---|
+| Term deposit, plain words, 3 months, 2.0% | SMS | Yes |
+| Term deposit, jargon, 12 months, 3.0% | Phone call | Yes |
+| Debt consolidation loan | App | No (relevance demo) |
+
+**It measures:** seconds per decision (sets the budget); whether answers are valid and consistent;
+whether the persona reacts to its real situation (the indebted customer welcomes consolidation and turns
+down locking money away); and the first, rough AI-vs-truth comparison (5 moments is far too few for a
+verdict; it shows the direction).
+
+## 8. How it scales (after the pilot)
+
+The AI decides for a sample of real customers per type (size set by the pilot's speed); their measured
+gate rates feed the 200-futures engine (badged AI-inferred); the real forest decides the final yes. The
+site ships the recorded runs; `make live` lets an interviewer type any offer and watch personas react.
+
+## 9. What changes elsewhere (after approval)
+
+- **The engine's decision B:** expected value = gate-pass rate × forest probability × value − cost.
+- **The synthetic history** also logs gate outcomes (as a bank's call-centre objection codes would), so
+  type-level gate rates can be estimated without the AI and compared with it.
+- **Plan:** the persona-card work (M5) starts with this pilot, right after M1.
+
+## Backlog
+
+- **Competitor benchmarking** (user, 2026-11-30): put the same customers in front of competing offers
+  (other banks' deposits and loans) and see whom each bank would win, and why.

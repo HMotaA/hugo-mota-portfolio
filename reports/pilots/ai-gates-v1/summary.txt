@@ -1,0 +1,14 @@
+decisions: 45; seconds per decision: median 16.6, max 27.5
+                                 ai_open  true_open  ai_all_gates  true_all_gates  ai_interested
+customer offer                                                                                  
+155      LOAN-consolidation-app      0.4        NaN           0.0             NaN            0.0
+         TD-jargon-12m-call          0.4       0.25           0.0            0.03            0.0
+         TD-plain-3m-sms             0.8       0.64           0.2            0.32            0.0
+736      LOAN-consolidation-app      0.6        NaN           0.2             NaN            0.0
+         TD-jargon-12m-call          0.8       0.57           0.0            0.00            0.0
+         TD-plain-3m-sms             0.6       0.59           0.0            0.01            0.0
+14430    LOAN-consolidation-app      0.4        NaN           0.0             NaN            0.0
+         TD-jargon-12m-call          1.0       0.32           0.0            0.04            0.0
+         TD-plain-3m-sms             0.8       0.74           0.4            0.49            0.2
+
+#155 TD-plain-3m-sms m0: read=True und=False breaker="Can't afford to lock 500 EUR; need cash for living expenses before payday" int=False | It's Friday evening, 19:00. I'm busy cooking dinner for my wife and me. My phone buzzes with an SMS from the bank. I glance at it while stirring the pot. It says put aside 500 EUR for 3 months to get 2% interest. I look at my balance mentally: 490 EUR. I can't even put in the full amount, and honestly, I need that money for groceries before payday on the 28th. Three months is a long time when you're living paycheck to paycheck with loans to pay. It sounds too good, like a trap or just annoying marketing. I don't trust it enough to open the app right now, and replying SIM feels risky if I can't afford the lock-up. I've seen these before; they always have hidden catches or I just forget about it. I'm stressed about money as it is. I'll just ignore it and finish cooking.
