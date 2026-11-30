@@ -46,3 +46,26 @@ stop in poor local solutions when started few times. With 10 starts, k = 9, 10 a
 with **10 random starts and 20 resamples** at every size on the original grid (4, 6, 8, 10, 12), plus 9
 and 11, which were already run. Steps 1–5 of the rule are then applied to that full set. This amendment
 was committed before the re-scored results for 4, 6, 8 and 12 existed.
+
+## Result — 2026-11-29
+
+Passing the gate (mean ≥ 0.75, worst ≥ 0.60): k-means k=4; Gower k=4 and k=6 (3–4 real types);
+latent class analysis with 10 starts at k = 8, 9, 10, 11, 12. Failing: every Gaussian mixture,
+k-prototypes and UMAP + HDBSCAN solution, and LCA at k = 4 and 6.
+
+| Passing solution | Types | Stability mean / worst | Usefulness |
+|---|---|---|---|
+| K-means k=4 | 4 | 0.996 / 0.993 | 0.016 |
+| Gower k=6 | 4 | 0.994 / 0.993 | 0.042 |
+| LCA k=8 | 8 | 0.966 / 0.935 | 0.054 |
+| LCA k=9 | 9 | 0.975 / 0.961 | 0.055 |
+| LCA k=10 | 10 | 0.957 / 0.920 | **0.0565** |
+| LCA k=11 | 11 | 0.876 / 0.806 | 0.0562 |
+| LCA k=12 | 12 | 0.803 / 0.676 | 0.0564 |
+
+- Step 2: best usefulness is LCA k=10.
+- Step 3: LCA k=11 and k=12 are within 10% and have more types, so the rule selects
+  **latent class analysis with 12 types**.
+- Step 5: 12 ≥ 6, so the case study may say "many persona types from real data".
+- Stated openly: k=12 is less stable than k=10 (worst resample 0.676 vs. 0.920) and sits at the edge
+  of the pre-registered grid. The rule was followed as written.

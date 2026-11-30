@@ -1,0 +1,16 @@
+[
+ {
+  "method": "lca",
+  "k_requested": 6,
+  "types_1pct": 6,
+  "stability": 0.6520832036001685,
+  "stability_min": 0.4581770525338076,
+  "silhouette": 0.07931389586705635,
+  "usefulness": 0.04639862297394626,
+  "yes_rate_range": [
+   0.05730590892878373,
+   0.5227272727272727
+  ],
+  "seconds": 816
+ }
+]
