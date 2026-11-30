@@ -105,7 +105,7 @@ def test_run_writes_everything(tmp_path):
     meta = require_synthetic(out)
     assert meta["n_customers"] == 1500
     assert len(pd.read_csv(out / "responses.csv.gz")) == 1500 * 64
-    assert len(pd.read_csv(out / "history.csv.gz")) == 1500 * 16
+    assert len(pd.read_csv(out / "history.csv.gz")) == 1500 * 32
     checks = json.loads((reports / "generator_checks.json").read_text())
     assert checks == public
     assert set(checks) == {"params_sha256", "n_customers", "recoverability", "leak_alarm"}
