@@ -245,6 +245,14 @@ details themselves.
 
 ## 10. Backlog
 
+**Real-life pilot design** (part of the case study, not code):
+- **What it proves:** the synthetic layer shows the method works; only real soft data can test the
+  hypothesis itself.
+- **What marketing would need to collect:** message logs (send time, channel, opened, replied), offer
+  terms and message text, and paydays seen from deposits.
+- **The test:** an A/B test, persona-guided channel and timing vs. current practice. The success metric
+  and sample size are fixed before launch.
+
 Phase 2: upload your own dataset (CSV) · real transaction data instead of synthetic behavior ·
 persona discussion as a measured experiment · truly live public personas with a capped budget.
 

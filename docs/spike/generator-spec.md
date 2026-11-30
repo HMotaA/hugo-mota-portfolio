@@ -16,19 +16,26 @@
 
 ---
 
-## 1. What the generator can and cannot prove (read this first)
+## 1. What the synthetic layer is for (read this first)
 
-The generator adds a **synthetic** soft-behavior layer to real customers. Two consequences are
-stated in the case study:
+**The hypothesis:** soft behavior (channel, timing, needs, clarity of the message) shapes whether a
+customer accepts an offer, beyond what hard data shows.
 
-1. **Synthetic soft data can never improve predictions of the real yes/no.** The soft layer is made
-   from the hard attributes plus random noise, so it holds no information about what real customers
-   did that the hard attributes don't already hold. The real evidence for "knowing the customer
-   helps" comes from the **real-data** persona types (E4) and the 2010 challenge (E8). On synthetic
-   outcomes, E3 and E7 are **demonstrations** of the mechanism, labeled as such.
-2. **On synthetic outcomes, the size of the soft-data advantage is a dial we set:** the
-   `noise_scale` (section 3). It is reported, and E3 is run at three settings (0.5, 1, 2), so nobody
-   mistakes the dial for a discovery.
+**What the synthetic layer does:** it **demonstrates the method**. If soft behavior works the way we
+assume, the system detects it, explains it, and picks better offers, channels and timing. This is
+a proof of concept for the method, labeled as a demonstration.
+
+**What it cannot do:** prove that the hypothesis holds for real customers. That needs **real soft
+data from marketing** in a real pilot (plan, backlog: "Real-life pilot design"). The case study says
+so in these words.
+
+Two technical consequences:
+1. **Synthetic soft data can never improve predictions of the real yes/no.** It is made from the hard
+   attributes plus random noise, so it holds nothing about what real customers did. On real outcomes,
+   the evidence comes from the **real-data** persona types (E4) and the 2010 challenge (E8).
+2. **On synthetic outcomes, the size of the soft-data advantage is a dial we set:** the `noise_scale`
+   (section 4). It is reported, and E3 is run at three settings (0.5, 1, 2), so nobody mistakes the
+   dial for a discovery.
 
 A **leak alarm** guards point 1: a forest on hard + soft features must not beat hard-only on the real
 yes/no of the development block beyond its confidence range. If it does, a leak is assumed and the
