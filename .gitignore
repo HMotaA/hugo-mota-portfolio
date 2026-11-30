@@ -7,3 +7,4 @@ data/raw/
 
 # Generated synthetic data (rebuild with: python -m spike.src.generator.cli)
 generated/
+.coverage

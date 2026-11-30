@@ -1,91 +1,91 @@
 {
-  "dev_rows": 31304,
-  "test_rows": 7826,
+  "dev_rows": 31294,
+  "test_rows": 7824,
   "min_ari": 0.75,
   "results": [
     {
       "k": 4,
-      "silhouette": 0.13855914457298724,
-      "stability": 0.993373795939771
+      "silhouette": 0.13603484003131106,
+      "stability": 0.9938158130684043
     },
     {
       "k": 5,
-      "silhouette": 0.12972157933889816,
-      "stability": 0.939689176713637
+      "silhouette": 0.1281826434842683,
+      "stability": 0.9374361291788407
     },
     {
       "k": 6,
-      "silhouette": 0.1277546081028956,
-      "stability": 0.7024361612476083
+      "silhouette": 0.12646124166798187,
+      "stability": 0.9270399493678383
     },
     {
       "k": 7,
-      "silhouette": 0.13485121687874266,
-      "stability": 0.8748505870268767
+      "silhouette": 0.1210521853659159,
+      "stability": 0.7252764191681312
     },
     {
       "k": 8,
-      "silhouette": 0.12723456366466498,
-      "stability": 0.7567168020626008
+      "silhouette": 0.12139307719028795,
+      "stability": 0.7069354184837526
     },
     {
       "k": 9,
-      "silhouette": 0.12697462867106324,
-      "stability": 0.605496692492852
+      "silhouette": 0.12233135250475816,
+      "stability": 0.7014152585909089
     },
     {
       "k": 10,
-      "silhouette": 0.1353981487272228,
-      "stability": 0.6951430245166699
+      "silhouette": 0.11868482180802316,
+      "stability": 0.6300238826329678
     },
     {
       "k": 11,
-      "silhouette": 0.12457068693998322,
-      "stability": 0.6667273263318145
+      "silhouette": 0.12956093649520253,
+      "stability": 0.6800348077506344
     },
     {
       "k": 12,
-      "silhouette": 0.13265880098717575,
-      "stability": 0.5381983617219894
+      "silhouette": 0.12364604893841456,
+      "stability": 0.45760696500420855
     }
   ],
   "chosen_k": 4,
   "clusters": [
     {
       "cluster": 0,
-      "size": 8686,
-      "yes_rate": 0.08139534883720931,
-      "mean_age": 34.461662445314296,
-      "top_job": "admin.",
-      "previous_success_share": 0.0
+      "size": 9147,
+      "yes_rate": 0.07434131409205204,
+      "mean_age": 51.40166174702088,
+      "top_job": "blue-collar",
+      "previous_success_share": 0.0005466273095003826
     },
     {
       "cluster": 1,
-      "size": 3515,
-      "yes_rate": 0.18036984352773827,
-      "mean_age": 39.998577524893314,
+      "size": 9935,
+      "yes_rate": 0.08354302969300453,
+      "mean_age": 34.04106693507801,
       "top_job": "admin.",
-      "previous_success_share": 0.1655761024182077
+      "previous_success_share": 0.0
     },
     {
       "cluster": 2,
-      "size": 9247,
-      "yes_rate": 0.07505136801124689,
-      "mean_age": 51.32713312425651,
-      "top_job": "blue-collar",
-      "previous_success_share": 0.00021628636314480372
+      "size": 8699,
+      "yes_rate": 0.08173353258995286,
+      "mean_age": 34.48695252327854,
+      "top_job": "admin.",
+      "previous_success_share": 0.0
     },
     {
       "cluster": 3,
-      "size": 9856,
-      "yes_rate": 0.08309659090909091,
-      "mean_age": 34.02861201298701,
+      "size": 3513,
+      "yes_rate": 0.17990321662396813,
+      "mean_age": 39.785653287788215,
       "top_job": "admin.",
-      "previous_success_share": 0.0
+      "previous_success_share": 0.16225448334756618
     }
   ],
   "campaign_types": {
-    "mass": 28692,
-    "targeted": 2612
+    "mass": 28684,
+    "targeted": 2610
   }
 }

@@ -1,88 +1,88 @@
 {
   "params_sha256": "2e03be02fdd4591f8677cc9ea2e2fa11ff976bb2cb9af0c8df82ab6fde79d1f7",
-  "n_customers": 31304,
+  "n_customers": 31294,
   "recoverability": {
     "P1": {
       "kind": "pattern",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 21370
+      "cell": 21202
     },
     "P2": {
       "kind": "pattern",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 20469
+      "cell": 20425
     },
     "P3": {
       "kind": "pattern",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 83755
+      "cell": 84214
     },
     "P4": {
       "kind": "pattern",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 24886
+      "cell": 24611
     },
     "P6": {
       "kind": "pattern",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 3266
+      "cell": 3321
     },
     "P1_observable": {
       "kind": "observable",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 38607
+      "cell": 38150
     },
     "P2_observable": {
       "kind": "observable",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 40447
+      "cell": 39877
     },
     "P3_observable": {
       "kind": "observable",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 61731
+      "cell": 61551
     },
     "P4_observable": {
       "kind": "observable",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 24886
+      "cell": 24611
     },
     "D1": {
       "kind": "decoy",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": false,
-      "cell": 154182
+      "cell": 152941
     },
     "D2": {
       "kind": "decoy",
       "passed": true,
       "contains_exact": true,
       "excludes_zero": false,
-      "cell": 130868
+      "cell": 130248
     }
   },
   "leak_alarm": {
     "passed": true,
-    "lo_95": -0.01732370281543715,
-    "hi_95": 0.0024351673607211927
+    "lo_95": -0.011029263997403498,
+    "hi_95": -0.0018951097792837277
   }
 }
