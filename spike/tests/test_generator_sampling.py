@@ -78,7 +78,7 @@ def u(**changes) -> dict:
 
 def test_constants():
     assert UNIFORM_KEYS == ["u_read", "u_late", "u_und", "u_fit", "u_dec", "u_cb", "u_noise", "u_noise_draw"]
-    assert HISTORY_MESSAGES == 16
+    assert HISTORY_MESSAGES == 32   # amendment v0.6b: more history at realistic response rates
     assert RESPONSE_COLUMNS == ["customer_id", "offer_id", "p_accept", "read_state", "via_callback",
                                 "accepted", "reason_codes"]
     assert HISTORY_COLUMNS == ["customer_id", "msg_id", "send_date", "channel", "clarity",
@@ -116,7 +116,8 @@ def test_sample_offer_branches(catalogue, params):
     assert sample_offer(s, o, ctx, late, params, u(u_read=0.999, u_late=0.0))["read_state"] == "late"
     assert sample_offer(s, o, ctx, late, params, u(u_und=0.999))["reason_codes"] == "not_understood"
     assert sample_offer(s, o, ctx, late, params, u(u_fit=0.999))["reason_codes"] == "no_fit"
-    assert sample_offer(s, o, ctx, late, params, u(u_dec=0.999))["reason_codes"] == "declined"
+    assert sample_offer(s, o, ctx, late, params, u(u_dec=0.999))["reason_codes"] == "inertia"   # v0.6: u_dec >= 0.7
+    assert sample_offer(s, o, ctx, late, params, u(u_dec=0.5))["reason_codes"] == "declined"    # 0.7 * p_decide <= 0.5 < 0.7
     noisy = sample_offer(s, o, ctx, late, params, u(u_noise=0.0, u_noise_draw=0.5))
     assert noisy["accepted"] is False and noisy["reason_codes"] == "accepted|noise"
 
@@ -233,7 +234,7 @@ def test_history_is_independent_of_traits(history, frames):
 def test_history_reproducible_and_first_message(history, frames, catalogue, params):
     _, inputs, traits = frames
     again = generate_history(inputs.iloc[[0]], traits.iloc[[0]], catalogue, params)
-    pd.testing.assert_frame_equal(again.reset_index(drop=True), history.iloc[:16].reset_index(drop=True))
+    pd.testing.assert_frame_equal(again.reset_index(drop=True), history.iloc[:32].reset_index(drop=True))
     rng = customer_rng(int(inputs["customer_id"].iloc[0]), "history", params["global_seed"])
     month = int(rng.integers(1, 10))
     first = history.iloc[0]["send_date"]
