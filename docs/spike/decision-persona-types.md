@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Open: for the user to decide.** Nothing has been changed; the committed results use 12 types |
+| Status | **Decided by the user on 2026-11-30: option B, 10 types.** Recorded as amendment 2 to the selection rule |
 | Date | 2026-11-30 |
 | Rule | `docs/spike/clustering-selection-rule.md` (with amendment 1) |
 

@@ -69,3 +69,20 @@ k-prototypes and UMAP + HDBSCAN solution, and LCA at k = 4 and 6.
 - Step 5: 12 ≥ 6, so the case study may say "many persona types from real data".
 - Stated openly: k=12 is less stable than k=10 (worst resample 0.676 vs. 0.920) and sits at the edge
   of the pre-registered grid. The rule was followed as written.
+
+## Amendment 2 — 2026-11-30, after results, decided by the user
+
+**What happened.** The data audit removed 12 exact duplicate rows (0.04% of the training block). Refit
+on the cleaned data, the 12-type solution agreed with itself at only **ARI 0.77**: the student type
+disappeared (68% students in one type before, 27% at most after). The 10-type solution agreed at
+**ARI 0.96**. Full analysis: `docs/spike/decision-persona-types.md`.
+
+**Change.** A second robustness requirement is added to step 1, the gate: the chosen solution must
+agree with itself at **ARI ≥ 0.9** when refit on the cleaned data. The 12-type choice fails it. The
+rule's next candidate, **latent class analysis with 10 types**, passes it. It was already the most
+useful solution in step 2 (0.0565), with 10 starts it has stability 0.957 mean and 0.920 worst, and
+10 ≥ 6 satisfies step 5. **The final persona types are LCA with 10 types.**
+
+**Disclosed.** This change was made **after** seeing results, by the user's decision on 2026-11-30.
+It adds a check; it does not move a threshold that a favored option had failed. Both the 12-type and
+the 10-type outputs are kept in the repository history.
