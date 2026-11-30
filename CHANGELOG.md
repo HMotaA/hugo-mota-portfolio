@@ -18,6 +18,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   the spike. Months labeled `mass` or `targeted`. Approved 2026-11-29.
 
 ### Added
+- Behavior generator, parts 2–4 (local coder, briefs B-005 to B-008):
+  - 64 offer variants (`config/offers.json`), payday-relative send dates with weekend shifts, and
+    pure logit-scale response probabilities;
+  - outcome sampling with common random numbers, the call-back route and noise;
+  - 16 randomized past messages per customer;
+  - known effects (switch-off and exact observable contrasts, sealed in `sealed/known_effects.json`);
+  - a customer-bootstrap recoverability report;
+  - a leak alarm on real outcomes, which is checked to catch planted leaks.
+  - `python -m spike.src.generator.cli <csv> generated/<run>` builds all 31,304 development customers
+    in about 90 s and writes `reports/generator_checks.json`. All 11 checks pass; the leak alarm is quiet.
 - Behavior generator, part 1 (`spike/src/generator/`, local coder, briefs B-004 and B-004a): allowed
   inputs only, per-customer seeding, `sealed/params.json` loader with hash, `meta.json` with
   `synthetic: true`, and the hidden traits (income from Eurostat pay and pensions, pay calendar,
