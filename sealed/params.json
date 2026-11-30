@@ -6,15 +6,35 @@
   "read": {
     "a_read": 0.0,
     "channel_fit": {
-      "digital":     {"app": 1.0, "sms": 0.6, "email": -0.2, "call": -0.5},
-      "not_digital": {"app": -2.5, "sms": -0.3, "email": -1.5, "call": 0.8}
+      "digital": {
+        "app": 1.0,
+        "sms": 0.6,
+        "email": -0.2,
+        "call": -0.5
+      },
+      "not_digital": {
+        "app": -2.5,
+        "sms": -0.3,
+        "email": -1.5,
+        "call": 0.8
+      }
     },
     "hour_fit": {
-      "evening": {"app": 0.3, "sms": 0.3, "email": 0.3, "call": -0.6},
-      "morning": {"app": -0.4, "sms": -0.4, "email": -0.4, "call": 0.6}
+      "evening": {
+        "app": 0.3,
+        "sms": 0.3,
+        "email": 0.3,
+        "call": -0.6
+      },
+      "morning": {
+        "app": -0.4,
+        "sms": -0.4,
+        "email": -0.4,
+        "call": 0.6
+      }
     },
     "full_share_of_read": 0.75,
-    "late_read_probability": 0.10,
+    "late_read_probability": 0.1,
     "late_read_delay_days": 2
   },
   "understand": {
@@ -46,6 +66,97 @@
     "after_payday_read": 0.3,
     "after_payday_decide": 0.3
   },
-  "callback": {"trust_threshold": 0.7, "probability": 0.08},
-  "noise": {"replace_probability": 0.10, "replacement_rate": 0.10}
+  "callback": {
+    "trust_threshold": 0.7,
+    "probability": 0.08
+  },
+  "noise": {
+    "replace_probability": 0.1,
+    "replacement_rate": 0.1
+  },
+  "traits": {
+    "gross_pay_mean_eur": {
+      "admin.": 1198,
+      "blue-collar": 1085,
+      "management": 3543,
+      "entrepreneur": 3543,
+      "services": 1014,
+      "technician": 1723,
+      "housemaid": 929,
+      "self-employed": 1479,
+      "unknown": 1479
+    },
+    "gross_pay_sigma": 0.3,
+    "net_of_gross": 0.75,
+    "pension_median_eur": 462,
+    "pension_sigma": 0.817,
+    "student_min_eur": 150,
+    "student_max_eur": 500,
+    "unemployed_benefit_eur": 721.01,
+    "irregular_share_services_housemaid": 0.3,
+    "salary_payday_min": 25,
+    "salary_payday_max": 28,
+    "pension_payday": 8,
+    "benefit_payday": 10,
+    "transfer_payday_min": 1,
+    "transfer_payday_max": 5,
+    "income_reference_eur": 1200,
+    "buffer": {
+      "base_months": 1.5,
+      "b_income": 0.5,
+      "b_age_per_year": 0.02,
+      "age_center": 40,
+      "b_loan": -0.4,
+      "b_default_unknown": -0.4,
+      "noise": 0.6
+    },
+    "digital_share_by_age_band": {
+      "17-24": 0.62,
+      "25-34": 0.87,
+      "35-44": 0.85,
+      "45-54": 0.76,
+      "55-64": 0.56,
+      "65-74": 0.29,
+      "75+": 0.15
+    },
+    "literacy": {
+      "mean": 0.63,
+      "b_income": 0.05,
+      "noise": 0.15,
+      "education": {
+        "university.degree": 0.12,
+        "professional.course": 0.05,
+        "high.school": 0.0,
+        "basic.9y": -0.05,
+        "basic.6y": -0.08,
+        "basic.4y": -0.12,
+        "illiterate": -0.3,
+        "unknown": -0.05
+      },
+      "age": {
+        "under_30": -0.05,
+        "30_59": 0.03,
+        "60_plus": -0.06
+      }
+    },
+    "liquidity": {
+      "intercept": -1.0,
+      "b_low_buffer": 1.5,
+      "low_buffer_months": 1.0,
+      "b_loan": 1.0,
+      "b_irregular": 1.0,
+      "noise": 0.8
+    },
+    "trust": {
+      "base": 0.5,
+      "b_success": 0.3,
+      "b_failure": -0.15,
+      "noise": 0.1
+    },
+    "app_logins": {
+      "rate_digital": 6.0,
+      "rate_not_digital": 0.3,
+      "months": 9
+    }
+  }
 }
