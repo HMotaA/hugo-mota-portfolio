@@ -12,6 +12,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   the spike. Months labeled `mass` or `targeted`. Approved 2026-11-29.
 
 ### Added
+- Persona types (`spike/src/persona_types.py`, local coder, brief B-003; `reports/persona_types.json`):
+  latent class analysis, 12 types with blended membership (22% of customers sit between types). From
+  5.3% yes (older manual workers) to 18.8% (students), 19.1% (retirees) and 52.5% (previous responders).
+- Clustering method comparison: 6 methods, scorecard and selection rule fixed before results
+  (`docs/spike/clustering-selection-rule.md`, `reports/explore/`, `spike/explore/compare_methods.py`).
+  The rule selected latent class analysis with 12 types.
 - `scripts/run_coder.sh`: one guarded command for coder runs. It refuses to start while ReelSaver is
   working or the repo has uncommitted changes, sets `PWD`, applies the 15-minute limit, and never
   loads or unloads models.
