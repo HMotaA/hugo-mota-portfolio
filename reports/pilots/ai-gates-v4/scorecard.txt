@@ -1,0 +1,29 @@
+# AI-persona scorecard (pilot v4, 360 answers)
+
+Weights: reliability 20, grounding 15, evidence_accuracy 35, discrimination 15, assumption_agreement 15
+
+reliability              83.6
+grounding                80.0
+evidence_accuracy        97.5
+discrimination           54.7
+assumption_agreement     73.9
+total                    82.1
+
+## Per persona (parts that can't be computed for one person are left out and reweighted)
+
+       two_loans  reliability  grounding  evidence_accuracy  discrimination  assumption_agreement  total
+6529        True         91.7       95.8              100.0             NaN                  82.0   94.1
+3003       False         87.5      100.0              100.0             NaN                  68.8   91.5
+6993       False         87.5       91.7              100.0             NaN                  75.0   91.2
+8903       False         83.3       83.3              100.0             NaN                  85.6   90.6
+31007      False         83.3       75.0              100.0             NaN                  73.1   86.9
+34273       True         79.2       83.3              100.0             NaN                  66.8   86.3
+5042       False         79.2       66.7              100.0             NaN                  73.1   84.5
+29015       True         87.5       91.7                NaN             NaN                  73.1   84.4
+26132      False         83.3       58.3              100.0             NaN                  54.3   80.7
+20064      False         91.7       87.5               75.0             NaN                  63.3   79.1
+23919      False         79.2       87.5               75.0             NaN                  73.1   77.8
+6860       False         75.0       45.8              100.0             NaN                  60.6   77.6
+38512      False         91.7       62.5               75.0             NaN                  69.5   75.7
+12782       True         75.0       95.8                NaN             NaN                  54.3   75.0
+2449        True         79.2       75.0                NaN             NaN                  60.6   72.3
