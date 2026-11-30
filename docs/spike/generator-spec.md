@@ -502,3 +502,32 @@ value.)
 **The generator script now follows that rule:** a bank-visible check that contains its exact value but whose range
 includes zero is reported as "real but not visible in the data" instead of failing the build. A wrong estimate, a
 pattern check, a decoy or the leak alarm still fails it. Every check also gets a plain verdict in the public report.
+
+## 18. Amendment v0.7: financial background (approved 2026-11-30, F1–F4)
+
+Strategy: `docs/spike/financial-background.md`. New attributes come from the real fields; their random numbers use a
+**new stream** (`finance`), so every existing trait draw is unchanged. All amounts and coefficients below are
+**assumptions** unless a source is named (no Portuguese source was found for card ownership or revolving).
+
+| Attribute | Formula (z_inc = ln(income / 1200); σ(x) = 1 / (1 + e^−x)) |
+|---|---|
+| Literacy (changed) | as before **+ job term**: management +0.08, admin. +0.04, technician +0.04, entrepreneur +0.03, self-employed +0.02, services −0.03, blue-collar −0.05, housemaid −0.06, unemployed −0.03, student / retired / unknown 0 |
+| Mortgage payment | if housing = yes: exp(ln 330 + 0.3·ε) EUR/month |
+| Personal-loan payment | if loan = yes: exp(ln 150 + 0.4·ε) EUR/month |
+| Credit card | P = σ(−0.3 + 1.0·z_inc + age term), age term: under 25 −0.5, 25–64 +0.4, 65+ −0.8 |
+| Revolving (carries a balance) | if card: P = σ(−0.6 − 5.0·(literacy − 0.6) + 0.03·(40 − age)) |
+| Card utilisation | if revolving: clip(0.35 + 0.8·(0.6 − literacy) + 0.15·ε, 0.05, 1); balance = utilisation × 1.5 × income; minimum payment 5% of the balance |
+| Squeeze | (mortgage + personal loan + card minimum payment) / income |
+| Late payments, last 12 months | Poisson(exp(−2.3 + 1.2·[revolving] + 2.0·max(0, squeeze − 0.4) + 0.8·[default unknown] + 2.0·[default yes] + 2.0·(0.5 − literacy))) |
+| Savings buffer (changed) | as before **− 0.5·[revolving] − 1.0·max(0, squeeze − 0.3)** inside the exponent |
+| Why short (hidden label) | short = buffer < 1 month; structural = squeeze > 0.4 or income < EUR 700; behavioural = revolving and ≥ 1 late payment; label none / structural / behavioural / both |
+
+**Answer key.** Deposit fit: as v0.6 **− 0.3 per late payment** (up to 3). **Debt consolidation (new):** relevant only
+with two or more debts (housing loan, personal loan, revolving card), otherwise fit 0.02; understanding as for
+deposits (literacy × wording); interest P = σ(−1.0 + 2.0·min(squeeze, 1) + 1.0·[revolving] + 0.5·[any late payment]).
+
+**P7 (new planted pattern, checked in the answer key's functions):** at the same income, a behavioural overspender
+(revolving, late payments, low squeeze) is more interested in consolidation than a careful squeezed customer, and both
+fit deposits worse than a solvent customer.
+
+Every existing check and the leak alarm must still pass after regeneration (world v0.8).

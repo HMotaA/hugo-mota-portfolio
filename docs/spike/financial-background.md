@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft for the user's approval; nothing built yet.** Becomes generator spec amendment v0.7 and AI-persona design v0.3 |
+| Status | **Approved by the user on 2026-11-30 (F1–F5 as recommended).** Formulas: generator spec section 18 (amendment v0.7); gate v2: AI-persona design §6d |
 | Date | 2026-11-30 |
 | Why | Held-out pilot v5 showed the AI personas rank customers' affordability poorly (discrimination 44; a perfect persona would score about 83). The persona card gives only half a money picture. The user: give each person a coherent financial background, add credit cards and payment behaviour to both the persona and the answer key, and separate being short because of **low income** from being short because of **irresponsible credit use**, with financial literacy as the thread |
 

@@ -122,6 +122,20 @@ evidence, matching it proves nothing. So:
   the AI is not calibrated towards it. Real proof needs a real marketing pilot (backlog).
 - Pilot v4 scored 82.1 (evidence-backed accuracy 97.5) on the tuning set; it would not pass.
 
+## 6d. Gate v2 (user decision F5, 2026-11-30; pre-registered before pilot v6)
+
+Gate v1 (≥ 85 total, ≥ 90 evidence) failed on held-out pilot v5 (79.4; 95% range 72–85) and stays on record. Its flaw:
+one number from 15 customers, and no baseline. Gate v2 judges the **next** held-out run only:
+
+- **Baseline:** the rules a bank's marketer would write today, from bank-visible facts, deliberately **not** using the
+  answer key's formulas: deposit is understood if plain, or if jargon and the customer has a university degree or a
+  professional course; deposit is refused if the balance is below the minimum, otherwise wanted; consolidation is
+  understood, refused by customers with no loan, wanted by anyone with a loan.
+- **Pass:** the AI's total beats the baseline's by **≥ 10 points**, and the 95% range of that difference (customer
+  bootstrap, 1,000 resamples) lies **above 0**; and the lower end of the AI's evidence-backed accuracy range is **≥ 80**.
+- **Sample:** 30 held-out customers (20 typical members of the persona types + 10 paying two loans), 8 moments each.
+- Every number is reported with its 95% range.
+
 ## 7. The pilot (first, before any product code)
 
 3 real customers × 3 offers × 5 moments = 45 AI decisions, with the loaded Qwen3.6-27B.
