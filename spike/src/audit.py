@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -28,6 +29,10 @@ NEAR_DUPLICATE_EXCLUDE = [
 ]
 MIN_POSITIVES = 30
 RARE_LEVEL_ROWS = 30
+HOLM_ALPHA = 0.05
+PSI_MAX = 0.1
+ADVERSARIAL_AUC_MAX = 0.6
+LOCKED_YEAR = 2010
 
 NEAR_DUPLICATE_DEFINITIONS = {
     "customer_attributes_only": NEAR_DUPLICATE_EXCLUDE,
@@ -35,8 +40,10 @@ NEAR_DUPLICATE_DEFINITIONS = {
     "all_but_duration": ["duration", "y", "year", "period", "campaign_type"],
 }
 
-LOOK_ALIKE_COLUMNS = ["age", "job", "marital", "education", "default", "housing", "loan", "contact", "previous",
-                      "poutcome", "pdays"]
+LOOK_ALIKE_COLUMNS = [
+    "age", "job", "marital", "education", "default", "housing",
+    "loan", "contact", "previous", "poutcome", "pdays"
+]
 
 
 def wilson(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, float]:
@@ -51,51 +58,70 @@ def wilson(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, float]:
     return (float(centre - half), float(centre + half))
 
 
+def _holm(p_values: list[float]) -> list[float]:
+    """Holm step-down adjusted p-values, returned in the input order."""
+    if not p_values:
+        return []
+    m = len(p_values)
+    order = sorted(range(m), key=lambda i: p_values[i])
+    adjusted = [0.0] * m
+    cur = 0.0
+    for rank, idx in enumerate(order):
+        cur = max(cur, min(1.0, (m - rank) * p_values[idx]))
+        adjusted[idx] = cur
+    return adjusted
+
+
+def _unknown_row(dev: pd.DataFrame, col: str) -> dict[str, Any]:
+    """Per-column statistics for a single 'unknown' column."""
+    unknown = dev[col] == "unknown"
+    yes = dev["y"] == "yes"
+    k1, n1 = int((yes & unknown).sum()), int(unknown.sum())
+    k0, n0 = int((yes & ~unknown).sum()), int((~unknown).sum())
+    enough = k1 >= MIN_POSITIVES and k0 >= MIN_POSITIVES
+    p = (stats.chi2_contingency([[k1, n1 - k1], [k0, n0 - k0]])[1]
+         if enough else float("nan"))
+    return {
+        "column": col,
+        "n_unknown": n1,
+        "yes_rate_unknown": k1 / n1 if n1 else float("nan"),
+        "ci_unknown": wilson(k1, n1),
+        "yes_rate_known": k0 / n0 if n0 else float("nan"),
+        "ci_known": wilson(k0, n0),
+        "enough_positives": enough,
+        "p": p,
+    }
+
+
+def _annotate_unknown(rows: list[dict], enough_rows: list[dict],
+                      adj: list[float]) -> None:
+    """Set p_holm and informative on each row."""
+    for level in rows:
+        if not level["enough_positives"]:
+            level["p_holm"] = float("nan")
+    for row, a in zip(enough_rows, adj):
+        row["p_holm"] = a
+    for level in rows:
+        ph = level["p_holm"]
+        level["informative"] = bool(level["enough_positives"] and ph < HOLM_ALPHA)
+
+
 def unknown_tests(dev: pd.DataFrame) -> dict:
     """Return per-column stats for 'unknown' values with Holm-corrected p-values."""
-    rows = []
-    for col in TEXT_FEATURES:
-        if "unknown" not in dev[col].values:
-            continue
-        unknown = dev[col] == "unknown"
-        yes = dev["y"] == "yes"
-        k1, n1 = int((yes & unknown).sum()), int(unknown.sum())
-        k0, n0 = int((yes & ~unknown).sum()), int((~unknown).sum())
-        enough = k1 >= MIN_POSITIVES and k0 >= MIN_POSITIVES
-        p = stats.chi2_contingency([[k1, n1 - k1], [k0, n0 - k0]])[1] if enough else float("nan")
-        rows.append({
-            "column": col,
-            "n_unknown": n1,
-            "yes_rate_unknown": k1 / n1 if n1 else float("nan"),
-            "ci_unknown": wilson(k1, n1),
-            "yes_rate_known": k0 / n0 if n0 else float("nan"),
-            "ci_known": wilson(k0, n0),
-            "enough_positives": enough,
-            "p": p,
-        })
+    rows = [
+        _unknown_row(dev, col)
+        for col in TEXT_FEATURES
+        if "unknown" in dev[col].values
+    ]
 
-    # Holm-Bonferroni correction over rows with enough positives only
+    # Holm-Bonferroni step-down correction over rows with enough positives
     enough_rows = [r for r in rows if r["enough_positives"]]
-    m = len(enough_rows)
+    p_values = [r["p"] for r in enough_rows]
+    adj = _holm(p_values)
 
-    for row in rows:
-        if not row["enough_positives"]:
-            row["p_holm"] = float("nan")
+    _annotate_unknown(rows, enough_rows, adj)
 
-    if m > 0:
-        sorted_rows = sorted(enough_rows, key=lambda r: r["p"])
-        adjusted = [min(1.0, (m - i) * r["p"]) for i, r in enumerate(sorted_rows)]
-        # Running max enforces non-decreasing order (standard Holm step-up)
-        cur = 0.0
-        for i, val in enumerate(adjusted):
-            cur = max(cur, val)
-            sorted_rows[i]["p_holm"] = cur
-
-    for row in rows:
-        ph = row["p_holm"] if row["enough_positives"] else float("nan")
-        row["informative"] = bool(row["enough_positives"] and ph < 0.05)
-
-    return {"comparisons": m, "results": rows}
+    return {"comparisons": len(enough_rows), "results": rows}
 
 
 def rare_levels(dev: pd.DataFrame, min_rows: int = RARE_LEVEL_ROWS) -> dict:
@@ -125,13 +151,20 @@ def psi(dev_values, test_values, bins: int = 10) -> float:
             for c in categories
         ]
         test_shares = [
-            test_binned.value_counts(sort=False).reindex(categories, fill_value=0).get(c, 0) / len(test_values)
+            test_binned.value_counts(sort=False)
+            .reindex(categories, fill_value=0).get(c, 0) / len(test_values)
             for c in categories
         ]
     else:
         all_levels = sorted(set(list(dev_values.unique()) + list(test_values.unique())))
-        dev_shares = [dev_values.value_counts().get(l, 0) / len(dev_values) for l in all_levels]
-        test_shares = [test_values.value_counts().get(l, 0) / len(test_values) for l in all_levels]
+        dev_shares = [
+            dev_values.value_counts().get(level, 0) / len(dev_values)
+            for level in all_levels
+        ]
+        test_shares = [
+            test_values.value_counts().get(level, 0) / len(test_values)
+            for level in all_levels
+        ]
 
     d = np.array(dev_shares) + 1e-6
     t = np.array(test_shares) + 1e-6
@@ -170,7 +203,7 @@ def data_quality_report(csv_path: str | Path, seed: int = 0) -> dict:
     _, dropped = drop_exact_duplicates(add_period(raw))
     df = prepared_data(csv_path)
     dev, test = split_blocks(df, seed)
-    locked = df[df["year"] == 2010]
+    locked = df[df["year"] == LOCKED_YEAR]
 
     psis = {c: psi(dev[c], test[c]) for c in TEXT_FEATURES + NUMERIC_FEATURES}
     adv = adversarial_auc(dev, test, seed)
@@ -186,7 +219,9 @@ def data_quality_report(csv_path: str | Path, seed: int = 0) -> dict:
         "missing": {
             "nan_cells": int(raw.isna().sum().sum()),
             "sentinels": {
-                **({"pdays": {"value": 999, "count": int((raw["pdays"] == 999).sum())}} if "pdays" in raw.columns else {}),
+                **({"pdays": {"value": 999,
+                              "count": int((raw["pdays"] == 999).sum())}}
+                   if "pdays" in raw.columns else {}),
                 **{col: {"value": "unknown", "count": int((raw[col] == "unknown").sum())}
                    for col in TEXT_COLUMNS if (col in raw.columns and (raw[col] == "unknown").sum() > 0)},
             },
@@ -216,7 +251,7 @@ def data_quality_report(csv_path: str | Path, seed: int = 0) -> dict:
             "psi": psis,
             "max_psi": max(psis.values()),
             "adversarial_auc": adv,
-            "passed": bool(max(psis.values()) < 0.1 and adv < 0.6),
+            "passed": bool(max(psis.values()) < PSI_MAX and adv < ADVERSARIAL_AUC_MAX),
         },
         "dev_only": {
             "unknown_tests": unknown_tests(dev),
@@ -241,7 +276,11 @@ def main() -> None:
 
     schema_status = "passed" if report["schema"]["passed"] else "FAILED"
     drift_status = "passed" if report["drift"]["passed"] else "FAILED"
-    print(f"wrote {out}: schema {schema_status}, {report['duplicates']['exact_dropped']} duplicates dropped, drift {drift_status}")
+    print(
+        f"wrote {out}: schema {schema_status}, "
+        f"{report['duplicates']['exact_dropped']} duplicates dropped, "
+        f"drift {drift_status}"
+    )
 
 
 if __name__ == "__main__":
