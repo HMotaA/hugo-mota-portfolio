@@ -173,7 +173,7 @@ def test_p_understand_exact(catalogue, params):
     assert p_understand(state(), plain, params) == pytest.approx(sig(1.5))
     assert p_understand(state(literacy=0.6), jargon, params) == pytest.approx(sig(1.0))
     assert p_understand(state(literacy=0.3), jargon, params) == pytest.approx(sig(1.5 - 3.0))
-    assert p_understand(state(literacy=0.3, trust=0.8), jargon, params) == pytest.approx(0.5)
+    assert p_understand(state(literacy=0.3, trust=0.8), jargon, params) == pytest.approx(sig(1.5 - 3.0 * 0.2))  # P6 (v0.4)
     assert p_understand_partial(offer(catalogue, rate_pct=2.0), params) == 0.5
     assert p_understand_partial(offer(catalogue, rate_pct=3.0), params) == 0.75
 
