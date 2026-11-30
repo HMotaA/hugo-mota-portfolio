@@ -88,7 +88,16 @@ def p_fit(state: dict, offer: dict, ctx: dict, params: dict) -> float:
     dealbreaker = (offer["lock_in_months"] == f["P3_lock_in_months"]
                    and state["liquidity_need"] > f["P3_liquidity_threshold"])
 
-    return _sigmoid(f["a_fit"] - (f["P3_lockin_dealbreaker"] if dealbreaker else 0.0))
+    logit = (f["a_fit"]
+             - (f["P3_lockin_dealbreaker"] if dealbreaker else 0.0)
+             - (f["debt_penalty"] if state["loan"] == "yes" else 0.0)
+             - (f["thin_buffer_penalty"] if state["buffer_months"] < f["thin_buffer_months"] else 0.0))
+    return _sigmoid(logit)
+
+
+def p_inertia(params: dict) -> float:
+    """Return the probability of acting once the offer fits (spec amendment v0.6: the inertia gate)."""
+    return _sigmoid(params["inertia"]["a_inertia"])
 
 
 def p_decide(state: dict, offer: dict, ctx: dict, params: dict) -> float:
@@ -123,7 +132,7 @@ def p_accept(state: dict, offer: dict, ctx: dict, late_ctx: dict, params: dict) 
 
     pr = p_read(state, offer, ctx, params)
     pu = p_understand(state, offer, params)
-    pf = p_fit(state, offer, ctx, params)
+    pf = p_fit(state, offer, ctx, params) * p_inertia(params)   # fit, then inertia
     pd = p_decide(state, offer, ctx, params)
     pd_late = p_decide(state, offer, late_ctx, params)
 

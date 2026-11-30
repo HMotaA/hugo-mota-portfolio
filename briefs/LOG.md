@@ -37,3 +37,4 @@
 | B-013b2 refactor accept_cells | Qwen3.6-27B | short | **Pass** | 15/15, lint clean, mypy 0; tables identical to the reference; diff is exactly the two specified edits | — |
 | B-013c scenario engine | Qwen3.6-27B | ~10 min | **Pass, nits** | 229/229, lint clean, mypy 0; output identical to the reference (three settings) | Six unnecessary `# type: ignore` comments and docstrings with wrong terms ("segment S", "baseline B"). Root cause: the brief gave every algorithm (F-007 rule worked) but no docstring text and no rule against ignores. Prevention: `--warn-unused-ignores` test for new packages; give docstrings for formulas. Fixed by B-013c2 |
 | B-013c2 engine clean-up | Qwen3.6-27B | short | **Pass** | 231/231, mypy 0 with `--warn-unused-ignores`; output identical to the reference | — |
+| B-015a fit penalties and inertia | Qwen3.6-27B | short | **Pass** | response tests pass; code identical to the reference | — |
