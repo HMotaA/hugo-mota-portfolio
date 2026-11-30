@@ -38,6 +38,11 @@ CONTRASTS = [
 ]
 ```
 
+## Also fix (small)
+The 13 private filter helpers near the top (`_exposed_p1`, `_offer_before_payday`, ... `_not_call`)
+have no type hints or docstrings. Add both: customer filters are `(state: dict, params: dict) -> bool`,
+offer filters are `(offer: dict) -> bool`, each with a one-line docstring. Do not change their logic.
+
 ## Functions to add (exact signatures)
 ```python
 def add_flags(history, exact, inputs, traits, params) -> pd.DataFrame
@@ -95,6 +100,7 @@ def public_report(results: dict) -> dict
 - Run tests from the repo root so `spike` imports work.
 
 ## Rules
-- Only edit `spike/src/generator/effects.py`, and only by adding. Do not edit anything else.
+- Only edit `spike/src/generator/effects.py`: add the new code, and add hints and docstrings to the
+  filter helpers. Do not change existing logic. Do not edit anything else.
 - Use only pandas, numpy and the standard library. Type hints on every function. One-line docstrings.
 - Run `.venv/bin/python -m pytest spike/tests -q` and `.venv/bin/ruff check spike` and fix until both pass.
