@@ -336,7 +336,8 @@ ones are what marketing should measure first in a real pilot.
 | B-005 | `offers.json` and the pure probability functions; monotonicity tests and unit tests per pattern on hand-built customer states |
 | B-006 | History and offer sampling with common random numbers; the call-back and noise steps; `responses.csv.gz`; the known-effects calculation |
 | B-007 | Recoverability tests, the leak alarm and the command-line run on the 5,000-customer spike sample |
-| B-008 | Simulator pilot in Python: ranges per type from the observable history, S scenarios, win rates, swing ranking; the convergence, ranges-matter and "what sticks is right" checks. The browser version is built in PR-1c |
+| B-008 | Tuned, calibrated random forest on the development block (rule: `docs/spike/forest-tuning-rule.md`); its probability feeds the simulator's decide stage |
+| B-009 | Simulator pilot in Python: ranges per type from the observable history, S scenarios, win rates, swing ranking; the convergence, ranges-matter and "what sticks is right" checks. The browser version is built in PR-1c |
 
 As before, each brief gets exact constants, signatures, a pitfalls list, tests and a reference written
 first and checked against the reference, then the local coder, then judging of the full output.
@@ -356,8 +357,8 @@ first and checked against the reference, then the local coder, then judging of t
 ## 13. Change log
 
 - **v0.3:** added the Monte Carlo simulator (section 10), from your framing: the forest's probability plus
-  persona-type behavior rules, run many times, to see what sticks. Added brief B-008 and decisions G6
-  and G7.
+  persona-type behavior rules, run many times, to see what sticks. Added briefs B-008 (tuned forest, needed by the simulator)
+  and B-009 (simulator pilot), and decisions G6 and G7.
 
 - **v0.2:**
   - Added section 1, on what synthetic data can and cannot prove, plus the leak alarm.

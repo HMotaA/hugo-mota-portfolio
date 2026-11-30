@@ -231,7 +231,7 @@ Badges: **Real** · **Synthetic** · **AI-inferred** · **Recorded**. Text label
 
 | PR | What | Done when |
 |---|---|---|
-| **1a — Spike** | Download the dataset (UCI, ~1 MB); reconstruct the year; verify licenses and sources for the generator; generator spec for your review; clustering pilot (are the types stable?); E2 pilot on a small sample; 100-persona pilot for E4; simulator pilot in Python; **E8 pass rules written and committed** | A short spike report with real numbers, and the generator spec, both approved by you |
+| **1a — Spike** | Download the dataset (UCI, ~1 MB); reconstruct the year; verify licenses and sources for the generator; generator spec for your review; clustering pilot (are the types stable?); E2 pilot on a small sample; 100-persona pilot for E4; tuned and calibrated random forest (E1 pilot, rule fixed first); simulator pilot in Python; **E8 pass rules written and committed** | A short spike report with real numbers, and the generator spec, both approved by you |
 | 1b — Mockup | Clickable mockup designed **around the spike results**, every illustrative value labeled | You approve the look and flow |
 | 1c — Engine | Full generator, persona types, cards, E1–E8 (2010 last), recorded persona runs | All experiments run; results reviewed |
 | 1d — Site + case study | Static site deployed, evidence page, case study in first person for the portfolio hub → **v1.0, repo goes public** | Public link |
