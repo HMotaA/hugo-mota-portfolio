@@ -39,3 +39,4 @@
 | B-013c2 engine clean-up | Qwen3.6-27B | short | **Pass** | 231/231, mypy 0 with `--warn-unused-ignores`; output identical to the reference | — |
 | B-015a fit penalties and inertia | Qwen3.6-27B | short | **Pass** | response tests pass; code identical to the reference | — |
 | B-015b inertia in sampling, 32 messages | Qwen3.6-27B | short | **Pass** | sampling and response tests pass; code identical to the reference | — |
+| B-015c verdicts and build rule | Qwen3.6-27B | short | **Pass** | effects tests pass; code identical to the reference | — |
