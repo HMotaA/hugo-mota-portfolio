@@ -1,0 +1,111 @@
+"""Random forest feature engineering, CV splits, hyperparameter search and selection."""
+
+from typing import Any
+
+import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import log_loss
+from sklearn.model_selection import ParameterSampler, RepeatedStratifiedKFold
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder
+
+CATEGORICAL = ["job", "marital", "education", "default", "housing", "loan", "poutcome", "contact", "campaign_type"]
+NUMERIC = ["age", "previous", "never_contacted"]
+GRID = {
+    "max_depth": [4, 6, 8, 12, 16, None],
+    "min_samples_leaf": [5, 20, 50, 100, 200],
+    "max_features": ["sqrt", 0.3, 0.5],
+    "class_weight": [None, "balanced"],
+}
+N_ITER = 100
+SEARCH_TREES = 300
+TREE_COUNTS = [50, 100, 200, 300, 500, 750, 1000]
+
+
+def feature_frame(dev: pd.DataFrame) -> pd.DataFrame:
+    """Build a feature DataFrame from the development block."""
+    out = dev[CATEGORICAL].astype(str).copy()
+    out["age"] = dev["age"].astype(float)
+    out["previous"] = dev["previous"].astype(float)
+    out["never_contacted"] = (dev["pdays"] == 999).astype(float)
+    return out.reset_index(drop=True)
+
+
+def target(dev: pd.DataFrame) -> np.ndarray:
+    """Extract the binary target as an int numpy array."""
+    return (dev["y"] == "yes").astype(int).to_numpy()
+
+
+def make_pipeline(
+    settings: dict, n_trees: int = 300, seed: int = 0, oob: bool = False, warm_start: bool = False
+) -> Pipeline:
+    """Create a preprocessing + RandomForest pipeline."""
+    pre = ColumnTransformer([
+        ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), CATEGORICAL),
+        ("num", "passthrough", NUMERIC),
+    ])
+    forest = RandomForestClassifier(
+        n_estimators=n_trees, random_state=seed, n_jobs=-1, oob_score=oob, warm_start=warm_start, **settings
+    )
+    return Pipeline([("pre", pre), ("forest", forest)])
+
+
+def cv_splits(dev: pd.DataFrame, n_splits: int = 5, n_repeats: int = 3, seed: int = 0) -> list:
+    """Generate stratified CV splits by campaign_type × y."""
+    key = (dev["campaign_type"].astype(str) + "|" + dev["y"].astype(str)).to_numpy()
+    cv = RepeatedStratifiedKFold(n_splits=n_splits, n_repeats=n_repeats, random_state=seed)
+    return list(cv.split(np.zeros(len(key)), key))
+
+
+def candidates(n_iter: int = N_ITER, seed: int = 0) -> list[dict]:
+    """Generate candidate hyperparameter settings via random sampling."""
+    return list(ParameterSampler(GRID, n_iter=n_iter, random_state=seed))
+
+
+def search(
+    X: pd.DataFrame, y: np.ndarray, splits: list, settings_list: list[dict],
+    n_trees: int = SEARCH_TREES, seed: int = 0
+) -> pd.DataFrame:
+    """Evaluate candidate settings across CV splits and return a results DataFrame."""
+    rows = []
+    for i, settings in enumerate(settings_list):
+        losses = [
+            log_loss(y[test], make_pipeline(settings, n_trees, seed)
+                     .fit(X.iloc[train], y[train])
+                     .predict_proba(X.iloc[test])[:, 1], labels=[0, 1])
+            for train, test in splits
+        ]
+        row = {"candidate": i, **settings}
+        row["mean_log_loss"] = np.mean(losses)
+        row["se_log_loss"] = np.std(losses, ddof=1) / np.sqrt(len(losses))
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def _depth_key(depth: Any) -> float:
+    """Convert max_depth to a sortable key (None/NaN → inf)."""
+    return np.inf if pd.isna(depth) else float(depth)
+
+
+def select(results: pd.DataFrame) -> dict:
+    """Apply the one-standard-error rule and return the chosen hyperparameter dict."""
+    best = results.loc[results["mean_log_loss"].idxmin()]
+    near = results[results["mean_log_loss"] <= best["mean_log_loss"] + best["se_log_loss"]]
+    near = near.copy()
+    near["_depth_key"] = near["max_depth"].apply(_depth_key)
+    chosen = near.sort_values(
+        ["_depth_key", "min_samples_leaf", "mean_log_loss"], ascending=[True, False, True]
+    ).iloc[0]
+
+    result = {}
+    for k in GRID:
+        v = chosen[k]
+        if pd.isna(v):
+            result[k] = None
+        elif k in ("max_depth", "min_samples_leaf"):
+            result[k] = int(v)
+        else:
+            result[k] = v
+    return result
