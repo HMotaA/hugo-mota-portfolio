@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Changed
+- Persona types are **latent class analysis with 10 types** (clustering rule amendment 2, user
+  decision 2026-11-30, disclosed as after results). The 12-type choice agreed with itself at only ARI
+  0.77 when refit on the cleaned data; 10 types agree at 0.96. F2 now rests on the student job (24.5%
+  yes vs. 9.1% base), not on a type.
 - PR Plan #1 v4.4: Monte Carlo scenario simulator (section 4.9): forest probability plus persona-type
   behavior rules as editable ranges, run many times; recommendations scored by win rate ("what
   sticks"). New product screen. Behavior generator and simulator spec v0.3

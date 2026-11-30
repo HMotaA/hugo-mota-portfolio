@@ -28,11 +28,13 @@ The spike's job: de-risk the idea with real numbers before building the engine a
 - **Six clustering methods compared** under a rule written before any result (`pre-registration`).
   Latent class analysis won clearly. k-means, Gaussian mixtures, k-prototypes and UMAP + HDBSCAN
   failed the stability gate or explained much less.
-- The rule picked **12 types**. The 12-type solution turned out to be **fragile**: refit without 12
-  duplicate rows, it agrees with itself at only 0.77 (ARI), and the student type disappears. The
-  10-type solution agrees at 0.96. **Open decision** (`docs/spike/decision-persona-types.md`).
-- What holds in every version: previous responders (52–55% yes), retirees (18–19%), and older manual
-  workers (about 5%).
+- The rule first picked 12 types, but the 12-type solution proved **fragile**: refit without 12
+  duplicate rows, it agreed with itself at only 0.77 (ARI). By the user's decision (amendment 2,
+  disclosed as after results), the persona types are **LCA with 10 types** (ARI 0.96).
+- **The 10 types:** from older manual workers (5.4% yes) through married graduates (8.4%), young
+  single graduates (10.9%) and young singles (12.5%), to retirees (18.8%) and previous responders
+  (54.8%). One type is a missing-data group (housing and loan unknown), labeled as such. Mean
+  membership 0.82.
 
 ## 3. The synthetic soft-behavior layer: a demonstration, honestly labeled
 
@@ -75,7 +77,7 @@ The spike's job: de-risk the idea with real numbers before building the engine a
 
 ## 6. What the spike says about the idea
 
-- **Real data supports persona types**, at a smaller, more honest grain than "many": about 10 stable
+- **Real data supports persona types**, at a smaller, more honest grain than first chosen: 10 stable
   types, from manual workers at about 5% to previous responders at about 55%.
 - The **synthetic layer works as a demonstration**: planted behavior is recoverable, and the parts a
   bank couldn't see are flagged as such.
@@ -91,7 +93,7 @@ The spike's job: de-risk the idea with real numbers before building the engine a
 
 ## 8. Decisions waiting for the user
 
-1. **12 or 10 persona types?** (`docs/spike/decision-persona-types.md`). Recommendation: 10.
+1. ~~12 or 10 persona types?~~ **Decided: 10** (amendment 2).
 2. **Simulator design v0.2** (`docs/spike/simulator-design.md`): S1–S5.
 3. **E8 pass rules** (`docs/spike/e8-pass-rules-draft.md`): E8-1 to E8-3.
 4. Open the PR for the studio skills (branch `feat/skill-data-audit`) and merge PR #1 (PR-000a).

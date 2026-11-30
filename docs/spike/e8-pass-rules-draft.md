@@ -54,4 +54,4 @@ probability of saying yes:
 |---|---|---|
 | E8-1 | Drop "the funnel" from E8, because its synthetic stages can't be tested on real outcomes. Compare forest vs. persona types vs. forest + types | **Approve**: it keeps E8 an honest real-data test |
 | E8-2 | Thresholds: ±10 points "close enough", ±5 "excellent", AUC ≥ 0.70, rank correlation ≥ 0.8 | Approve, or tighten |
-| E8-3 | Run E8 only after the persona-types decision (12 vs. 10) | **Yes** |
+| E8-3 | Run E8 only after the persona-types decision (12 vs. 10) | Done: 10 types |

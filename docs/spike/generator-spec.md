@@ -203,9 +203,10 @@ prompts. Directions only:
 **Stereotypes the data must contradict:**
 - **F1 (synthetic):** "Retirees never use the app." About 29% of 65–74s are digital (S3). The test:
   among digital customers, the app read rate of 65–74s is within 5 points of 25–54s.
-- **F2 (real):** "Students are poor prospects for savings products." In the real 2008–09
-  **development block**, the student type said yes 18.8% of the time (`reports/persona_types.json`),
-  more than twice most working types.
+- **F2 (real):** "Students are poor prospects for savings products." In the cleaned real 2008–09
+  **development block**, students say yes **24.5%** of the time (531 students), against a 9.1% base
+  rate. This rests on the job itself, not on a persona type (revised 2026-11-30, after the persona
+  types became 10, with no student type).
 
 **History design (so the patterns can be found).** Each customer has 16 past messages, sent on random
 dates from January to September 2025. Their rate, clarity, lock-in, timing and channel are drawn

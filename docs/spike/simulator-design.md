@@ -4,7 +4,7 @@
 |---|---|
 | Status | **Draft: needs the user's approval before any code.** Revised after a Goldfish design review (2 blockers, 7 majors), log in section 10 |
 | Date | 2026-11-30 |
-| Builds on | Spec v0.3/v0.4 section 10 (approved: G6, G7); forest rule; persona types (12 or 10: open decision) |
+| Builds on | Spec v0.3/v0.4 section 10 (approved: G6, G7); forest rule; persona types (10, amendment 2) |
 
 ## 1. Two questions, two kinds of evidence (the key idea)
 
@@ -129,7 +129,7 @@ is the locked 2010 challenge (E8). The case study says so.
 | S2 | Replace spec section 10's "collapse ranges, match within 1 pt" with the structural and estimation checks (6.1, 6.2): disclosed as an amendment, because the original couldn't pass for a known reason (an average of products isn't a product of averages) | Approve |
 | S3 | Regret-based labels with δ = 1 point | Approve |
 | S4 | Standardize the forest to cellular + targeted | Approve |
-| S5 | Wait for the 12-vs-10 types decision before building | **Yes** |
+| S5 | Wait for the 12-vs-10 types decision before building | Done: 10 types |
 
 ## 10. Review log
 
