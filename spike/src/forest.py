@@ -7,7 +7,7 @@ import pandas as pd
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import log_loss
+from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
 from sklearn.model_selection import (
     ParameterSampler,
     RepeatedStratifiedKFold,
@@ -185,3 +185,43 @@ def out_of_fold(
             X.iloc[train], y[train], settings, n_trees
         ).predict_proba(X.iloc[test])[:, 1]
     return probs
+
+
+def held_out_quality(probs: np.ndarray, y: np.ndarray) -> dict:
+    """Compute quality metrics and calibration table on held-out predictions."""
+    deciles = pd.qcut(probs, 10, labels=False, duplicates="drop")
+    table = pd.DataFrame({"decile": deciles, "p": probs, "y": y})
+    cal = []
+    for d in range(10):
+        row = table[table["decile"] == d]
+        cal.append({
+            "decile": int(d),
+            "predicted": float(row["p"].mean()),
+            "observed": float(row["y"].mean()),
+            "n": len(row),
+        })
+    return {
+        "log_loss": float(log_loss(y, probs)),
+        "auc": float(roc_auc_score(y, probs)),
+        "brier": float(brier_score_loss(y, probs)),
+        "calibration": cal,
+    }
+
+
+def _label(value: Any) -> str:
+    """Convert a hyperparameter value to its display label."""
+    if value is None or (isinstance(value, float) and np.isnan(value)):
+        return "None"
+    if isinstance(value, float) and value == int(value):
+        return str(int(value))
+    return str(value)
+
+
+def curves(results: pd.DataFrame) -> dict:
+    """Return the best mean_log_loss per hyperparameter label for depth and leaf."""
+    out = {}
+    for col in ("max_depth", "min_samples_leaf"):
+        labels = results[col].map(_label)
+        best = pd.Series(results["mean_log_loss"].values, index=labels).groupby(level=0, sort=False).min()
+        out[f"by_{col}"] = {k: float(v) for k, v in best.items()}
+    return out
