@@ -1,40 +1,26 @@
-# Brief B-007: known effects and the recoverability check
+# Brief B-007b: contrasts, bootstrap and the recoverability report
 
 ## Goal
-Create `spike/src/generator/effects.py`. All tests in `spike/tests/` must pass (the new file is
-`spike/tests/test_generator_effects.py`). Do not edit tests.
+**Add** to the existing `spike/src/generator/effects.py` (keep everything already in it): the constants
+and the six functions below. All tests in `spike/tests/` must pass (the new tests are in
+`spike/tests/test_generator_effects_b.py`). Do not edit tests.
 
 ## Files to read (only these; everything else you need is in this brief)
-- `spike/tests/test_generator_effects.py`
-- Function names only in `spike/src/generator/sampling.py`, `offers.py`, `response.py`, `inputs.py`.
-- **Do not read `docs/`, `sealed/` or `config/`.**
+- `spike/tests/test_generator_effects_b.py`
+- `spike/src/generator/effects.py` (the file you extend)
+- **Do not open other source files, `docs/`, `sealed/` or `config/`.**
 
-## What this does (plain words)
-The generator plants patterns ("P1"...). This file computes the **right answers** two ways, and checks
-that the patterns can be found in the message history:
-1. **Switch-off effect:** the average change in acceptance probability when one pattern's parameter is
-   turned off, for the customers and offers it applies to.
-2. **Contrast:** a difference-in-differences on the history, computed twice: from the sampled
-   outcomes (`accepted`, `opened`), and exactly from the probabilities (`p_accept`, `p_open`). A
-   customer-level bootstrap gives ranges.
+## What this does
+A **contrast** is a difference-in-differences on the message history: condition × treatment, e.g.
+"low literacy" × "jargon message". It is computed from the sampled outcomes and exactly from the
+probabilities, with customer-level bootstrap ranges. Then each check passes or fails, and a public
+report keeps only pass/fail flags (no effect sizes).
 
-## Constants (copy exactly)
+## Constants to add (copy exactly)
 ```python
 N_BOOT = 1000
 BOOT_CHUNK = 100
 BOOT_SEED = 0
-
-SWITCHES = {
-    "P1_before": [("P1_payday_window.before_payday_read", 0.0), ("P1_payday_window.before_payday_decide", 0.0)],
-    "P1_after": [("P1_payday_window.after_payday_read", 0.0), ("P1_payday_window.after_payday_decide", 0.0)],
-    "P2": [("understand.P2_low_literacy_jargon", 0.0)],
-    "P3": [("fit.P3_lockin_dealbreaker", 0.0)],
-    "P4": [(f"read.{table}.{row}.{ch}", 0.0) for table, rows in
-           (("channel_fit", ("digital", "not_digital")), ("hour_fit", ("evening", "morning")))
-           for row in rows for ch in ("app", "sms", "email", "call")],
-    "P6": [("understand.P6_jargon_multiplier", 1.0)],
-    "CB": [("callback.probability", 0.0)],
-}
 
 # (name, kind, subset flag or None, condition flag, treatment flag, observed column, exact column)
 CONTRASTS = [
@@ -52,49 +38,8 @@ CONTRASTS = [
 ]
 ```
 
-`SWITCH_OFF_EFFECTS` is a list of 4-tuples `(effect name, switch name, customer filter, offer filter)`.
-Write each filter as a small **named** function (no lambdas): a customer filter takes `(state, params)`,
-and an offer filter takes `(offer)`. `P = params`, `s = state`, `o = offer`:
-
-| Effect name | Switch | Customer filter | Offer filter |
-|---|---|---|---|
-| P1_before | P1_before | exposed: `s["buffer_months"] < P["P1_payday_window"]["buffer_threshold_months"] and s["loan"] == "yes" and s["payday_dom"] is not None` | `o["timing"] == "before_payday"` |
-| P1_after | P1_after | exposed (same) | `o["timing"] == "after_payday"` |
-| P2 | P2 | `s["literacy"] < P["understand"]["P2_literacy_threshold"]` | `o["clarity"] == "jargon"` |
-| P3 | P3 | `s["liquidity_need"] > P["fit"]["P3_liquidity_threshold"]` | `o["lock_in_months"] == 12` |
-| P4_not_digital_call | P4 | `not s["digital"]` | `o["channel"] == "call"` |
-| P4_not_digital_app | P4 | `not s["digital"]` | `o["channel"] == "app"` |
-| P6 | P6 | `s["trust"] >= P["understand"]["P6_trust_threshold"] and s["literacy"] < P["understand"]["P2_literacy_threshold"]` | `o["clarity"] == "jargon"` |
-| CB | CB | `s["trust"] >= P["callback"]["trust_threshold"]` | `o["channel"] != "call"` |
-
-## Functions (exact signatures)
+## Functions to add (exact signatures)
 ```python
-def switch_off(params: dict, name: str) -> dict
-    # copy.deepcopy(params), then for each (dotted path, value) in SWITCHES[name]: walk the keys and set it
-
-def states_of(inputs: pd.DataFrame, traits: pd.DataFrame) -> list[dict]
-    # [make_state(i, t) for (_, i), (_, t) in zip(inputs.iterrows(), traits.iterrows(), strict=True)]
-
-def switch_off_effects(states: list[dict], catalogue: dict, params: dict) -> dict
-    # for each (name, switch, who, which) in SWITCH_OFF_EFFECTS:
-    #   off = switch_off(params, switch); diffs = []
-    #   for each state passing who, for each offer in catalogue["offers"] passing which:
-    #       ctx = send_context(s, o, catalogue); late = late_context(s, ctx)
-    #       diffs.append(p_accept(s, o, ctx, late, params) - p_accept(s, o, ctx, late, off))
-    #   result[name] = {"effect_pp": mean(diffs) * 100 as float (0.0 if no diffs), "n": len(diffs)}
-    # then add result["D1"] = result["D2"] = {"effect_pp": 0.0, "n": 0}   (decoys have no effect)
-
-def history_exact(states: list[dict], catalogue: dict, params: dict) -> pd.DataFrame
-    # REPLAY the history draws exactly as generate_history does (same order of draws!):
-    # for s in states: rng = customer_rng(s["customer_id"], "history", params["global_seed"])
-    #   for msg_id in range(HISTORY_MESSAGES):
-    #       month, o = history_offer(rng, catalogue); draw_uniforms(rng)     # consume the uniforms
-    #       ctx = send_context(s, o, {**catalogue, "reference_month": f"2025-{month:02d}"})
-    #       pr = p_read(s, o, ctx, params)
-    #       row: customer_id, msg_id, p_accept(s, o, ctx, late_context(s, ctx), params),
-    #            p_open = pr + params["read"]["late_read_probability"] * (1 - pr)
-    # columns exactly ["customer_id", "msg_id", "p_accept", "p_open"]
-
 def add_flags(history, exact, inputs, traits, params) -> pd.DataFrame
     # h = history.merge(exact, on=["customer_id", "msg_id"]).merge(traits, on="customer_id")
     # h = h.merge(inputs[["customer_id", "loan", "marital", "housing", "education"]], on="customer_id")
@@ -150,6 +95,6 @@ def public_report(results: dict) -> dict
 - Run tests from the repo root so `spike` imports work.
 
 ## Rules
-- Only create `spike/src/generator/effects.py`. Do not edit anything else.
+- Only edit `spike/src/generator/effects.py`, and only by adding. Do not edit anything else.
 - Use only pandas, numpy and the standard library. Type hints on every function. One-line docstrings.
 - Run `.venv/bin/python -m pytest spike/tests -q` and `.venv/bin/ruff check spike` and fix until both pass.
