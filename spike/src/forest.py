@@ -4,10 +4,15 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import log_loss
-from sklearn.model_selection import ParameterSampler, RepeatedStratifiedKFold
+from sklearn.model_selection import (
+    ParameterSampler,
+    RepeatedStratifiedKFold,
+    StratifiedKFold,
+)
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
@@ -109,3 +114,74 @@ def select(results: pd.DataFrame) -> dict:
         else:
             result[k] = v
     return result
+
+
+N_BOOTSTRAP_FORESTS = 20
+
+
+def tree_curve(
+    X: pd.DataFrame, y: np.ndarray, settings: dict, counts=TREE_COUNTS, seed: int = 0
+) -> tuple[int, list]:
+    """Return the chosen tree count and OOB log-loss curve via warm-start fitting."""
+    model = make_pipeline(settings, counts[0], seed, oob=True, warm_start=True)
+    Xt = model.named_steps["pre"].fit(X).transform(X)
+    forest = model.named_steps["forest"]
+    curve = []
+    for n in counts:
+        forest.set_params(n_estimators=n)
+        forest.fit(Xt, y)
+        oob = forest.oob_decision_function_[:, 1]
+        ok = ~np.isnan(oob)
+        curve.append({
+            "trees": n,
+            "oob_log_loss": log_loss(y[ok], np.clip(oob[ok], 1e-6, 1 - 1e-6), labels=[0, 1]),
+        })
+    final_loss = curve[-1]["oob_log_loss"]
+    chosen = next(c["trees"] for c in curve if c["oob_log_loss"] <= final_loss * 1.001)
+    return chosen, curve
+
+
+def calibrated_model(
+    X: pd.DataFrame, y: np.ndarray, settings: dict, n_trees: int, seed: int = 0
+) -> CalibratedClassifierCV:
+    """Fit and return an isotonic-calibrated classifier using shuffled stratified CV."""
+    folds = StratifiedKFold(5, shuffle=True, random_state=seed)
+    return CalibratedClassifierCV(
+        make_pipeline(settings, n_trees, seed), method="isotonic", cv=folds
+    ).fit(X, y)
+
+
+def seed_stability(
+    X: pd.DataFrame, y: np.ndarray, settings: dict, n_trees: int, seeds=(0, 1, 2, 3, 4)
+) -> dict:
+    """Return mean absolute diffs vs seed-0 predictions and a pass flag."""
+    preds = [calibrated_model(X, y, settings, n_trees, s).predict_proba(X)[:, 1] for s in seeds]
+    diffs = [float(np.mean(np.abs(p - preds[0]))) for p in preds[1:]]
+    return {"mean_abs_diff": diffs, "passed": max(diffs) < 0.01}
+
+
+def bootstrap_predictions(
+    X: pd.DataFrame, y: np.ndarray, settings: dict, n_trees: int, n_forests: int = N_BOOTSTRAP_FORESTS
+) -> np.ndarray:
+    """Return out-of-bag predicted probabilities from n_forests bootstrap samples."""
+    out = np.full((len(X), n_forests), np.nan)
+    for s in range(n_forests):
+        idx = np.random.default_rng(s).integers(0, len(X), len(X))
+        left_out = np.setdiff1d(np.arange(len(X)), idx)
+        model = calibrated_model(
+            X.iloc[idx].reset_index(drop=True), y[idx], settings, n_trees, s
+        )
+        out[left_out, s] = model.predict_proba(X.iloc[left_out])[:, 1]
+    return out
+
+
+def out_of_fold(
+    X: pd.DataFrame, y: np.ndarray, settings: dict, n_trees: int, splits: list, n_splits: int = 5
+) -> np.ndarray:
+    """Return leave-one-repeat-out calibrated probabilities covering every sample."""
+    probs = np.full(len(y), np.nan)
+    for train, test in splits[:n_splits]:
+        probs[test] = calibrated_model(
+            X.iloc[train], y[train], settings, n_trees
+        ).predict_proba(X.iloc[test])[:, 1]
+    return probs
