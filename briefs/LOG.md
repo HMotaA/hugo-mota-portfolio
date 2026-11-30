@@ -23,3 +23,4 @@
 | B-010c audit report and CLI | Qwen3.6-27B | 695 s | **Pass** | 156/156; report identical to the reference apart from the psi bug | — |
 | B-010d fix psi | Qwen3.6-27B | 178 s | **Pass** | 157/157; full report now identical to the reference | — |
 | B-011 use clean data | Qwen3.6-27B | short | **Pass** | 161/161, lint clean; the diff is exactly the four specified edits | — |
+| B-012a code audit (two files) | Qwen3.6-27B | 900 s (time limit) | **Fail: no change** | — | **F-006:** after 224 s of reading and commands (the first ones failed on `cd` into a path with a space), about 11 minutes of silent generation: it was rewriting whole files. ReelSaver was not running. Root cause: **a refactor brief with scattered edits across two whole files**. Prevention: one file per refactor brief; "small targeted edits with the edit tool, never rewrite the whole file"; "don't `cd`". Split into B-012a1 and B-012a2 |

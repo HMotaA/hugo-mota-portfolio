@@ -1,4 +1,4 @@
-"""Acceptance tests for brief B-012a (code-audit fixes in audit.py and forest.py).
+"""Acceptance tests for brief B-012a1 (code-audit fixes in audit.py).
 Written before implementation; the coder may not edit them."""
 
 import subprocess
@@ -10,11 +10,11 @@ import pandas as pd
 import pytest
 from radon.complexity import cc_visit
 
-from spike.src import audit, forest
+from spike.src import audit
 from spike.src.audit import ADVERSARIAL_AUC_MAX, HOLM_ALPHA, LOCKED_YEAR, PSI_MAX, _holm, unknown_tests
 
 ROOT = Path(__file__).resolve().parents[2]
-FILES = [ROOT / "spike/src/audit.py", ROOT / "spike/src/forest.py"]
+FILES = [ROOT / "spike/src/audit.py"]
 
 
 def test_holm_known_values_in_input_order():
@@ -34,7 +34,6 @@ def test_holm_is_monotone_in_p():
 
 def test_named_thresholds():
     assert (HOLM_ALPHA, PSI_MAX, ADVERSARIAL_AUC_MAX, LOCKED_YEAR) == (0.05, 0.1, 0.6, 2010)
-    assert forest.STABILITY_MAX_DIFF == 0.01
 
 
 def test_holm_alpha_is_the_threshold_used(monkeypatch):
@@ -49,20 +48,8 @@ def test_holm_alpha_is_the_threshold_used(monkeypatch):
     assert unknown_tests(dev)["results"][0]["informative"] is False
 
 
-def test_stability_threshold_is_the_one_used(monkeypatch):
-    rng = np.random.default_rng(0)
-    X = pd.DataFrame({"job": rng.choice(["a", "b"], 600), "marital": "m", "education": "e", "default": "no",
-                      "housing": "no", "loan": "no", "poutcome": "nonexistent", "contact": "cellular",
-                      "campaign_type": "mass", "age": rng.integers(20, 60, 600).astype(float),
-                      "previous": 0.0, "never_contacted": 1.0})
-    y = (rng.random(600) < 0.2).astype(int)
-    settings = {"max_depth": 3, "min_samples_leaf": 20, "max_features": "sqrt", "class_weight": None}
-    monkeypatch.setattr(forest, "STABILITY_MAX_DIFF", -1.0)
-    assert forest.seed_stability(X, y, settings, n_trees=10, seeds=(0, 1))["passed"] is False
-
-
 def test_mypy_is_clean():
-    done = subprocess.run([sys.executable, "-m", "mypy", "spike/src"], check=False, cwd=ROOT,
+    done = subprocess.run([sys.executable, "-m", "mypy", "spike/src/audit.py"], check=False, cwd=ROOT,
                           capture_output=True, text=True, timeout=600)
     assert done.returncode == 0, done.stdout[-2000:]
 
