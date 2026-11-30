@@ -119,5 +119,10 @@ site ships the recorded runs; `make live` lets an interviewer type any offer and
 
 ## Backlog
 
+- **Persona model bake-off** (user, 2026-11-30): Qwen3.6-27B runs at ~25 tokens/s here. Compare it with lighter
+  mixture-of-experts models already installed (Qwen3.6-35B-A3B, Gemma-4-26B-A4B) on the same pilot: accuracy
+  against the answer key, gate-rule violations and invented facts first, then speed. Loading models needs
+  ReelSaver idle and the user's OK.
+
 - **Competitor benchmarking** (user, 2026-11-30): put the same customers in front of competing offers
   (other banks' deposits and loans) and see whom each bank would win, and why.
