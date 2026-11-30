@@ -1,6 +1,6 @@
 {
   "_comment": "Sealed generator parameters (Design choices). Only the generator reads this file. Never pass it, or docs/spike/generator-spec.md, to the persona pipeline or its prompts.",
-  "version": "0.4",
+  "version": "0.5",
   "global_seed": 20251129,
   "noise_scale": 1.0,
   "read": {
@@ -51,7 +51,8 @@
     "a_fit": 1.5,
     "P3_lockin_dealbreaker": 3.0,
     "P3_liquidity_threshold": 0.6,
-    "below_minimum_p": 0.02
+    "below_minimum_p": 0.02,
+    "P3_lock_in_months": 12
   },
   "decide": {
     "a_dec": -1.2,
@@ -64,7 +65,9 @@
     "before_payday_read": -1.5,
     "before_payday_decide": -1.5,
     "after_payday_read": 0.3,
-    "after_payday_decide": 0.3
+    "after_payday_decide": 0.3,
+    "days_before_max": 5,
+    "days_after_max": 3
   },
   "callback": {
     "trust_threshold": 0.7,
