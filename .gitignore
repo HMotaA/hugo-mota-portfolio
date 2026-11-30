@@ -5,6 +5,5 @@ __pycache__/
 data/raw/
 *.zip
 
-# Generated synthetic data (rebuild with: python -m spike.src.generator.cli)
-generated/
+# Generated data is committed (see generated/README.md); only these stay local
 .coverage

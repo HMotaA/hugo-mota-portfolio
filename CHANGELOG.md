@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Generated data is committed (`generated/`: the synthetic layer v0.6, forest predictions, simulator
+  inputs) with a README and the UCI citation. A test fails CI if it no longer matches
+  `sealed/params.json`, the source data hash or the forest settings. Outdated v0.4 and v0.5 removed.
 - Continuous integration (`.github/workflows/quality.yml`) on every push and pull request: ruff,
   mypy (0 errors), tests with at least 90% line coverage, bandit (no medium or high findings),
   pip-audit, and no function graded D or worse. `scripts/fetch_data.sh` downloads the UCI data and

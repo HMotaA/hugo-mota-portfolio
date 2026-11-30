@@ -1,0 +1,19 @@
+{
+  "synthetic": false,
+  "n_customers": 31294,
+  "n_types": 10,
+  "n_init": 10,
+  "n_forests": 20,
+  "standard": {
+    "contact": "cellular",
+    "campaign_type": "mass"
+  },
+  "forest_settings": {
+    "max_depth": 6,
+    "min_samples_leaf": 100,
+    "max_features": 0.3,
+    "class_weight": null
+  },
+  "n_trees": 50,
+  "source_sha256": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8"
+}
