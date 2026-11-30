@@ -11,13 +11,14 @@ from .response import (
     p_callback,
     p_decide,
     p_fit,
+    p_inertia,
     p_read,
     p_understand,
     p_understand_partial,
 )
 
 UNIFORM_KEYS = ["u_read", "u_late", "u_und", "u_fit", "u_dec", "u_cb", "u_noise", "u_noise_draw"]
-HISTORY_MESSAGES = 16
+HISTORY_MESSAGES = 32
 HISTORY_MONTHS = (1, 9)
 
 RESPONSE_COLUMNS = ["customer_id", "offer_id", "p_accept", "read_state", "via_callback",
@@ -93,7 +94,10 @@ def sample_offer(state: dict, offer: dict, ctx: dict, late_ctx: dict,
         else:
             reasons.append("no_fit")
         accepted = False
-    elif u["u_dec"] >= p_decide(state, offer, decide_ctx, params):
+    elif u["u_dec"] >= p_inertia(params):
+        reasons.append("inertia")
+        accepted = False
+    elif u["u_dec"] >= p_inertia(params) * p_decide(state, offer, decide_ctx, params):
         reasons.append("declined")
         accepted = False
     else:
