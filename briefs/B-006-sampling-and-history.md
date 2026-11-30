@@ -16,9 +16,9 @@ Create `spike/src/generator/sampling.py`. All tests in `spike/tests/` must pass 
   uniformly and independently of the customer's traits.
 
 ## Files to read (only these; everything else you need is in this brief)
-- 
--  and  (function names only)
-- **Do not read ,  or **: this brief already contains what you need, and
+- `spike/tests/test_generator_sampling.py`
+- `spike/src/generator/response.py` and `spike/src/generator/offers.py` (function names only)
+- **Do not read `docs/`, `sealed/` or `config/`**: this brief already contains what you need, and
   long files slow you down.
 
 ## Constants (exact)
