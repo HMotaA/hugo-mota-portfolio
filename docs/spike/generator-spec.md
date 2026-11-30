@@ -457,3 +457,28 @@ Section 10 is replaced by `docs/spike/simulator-design.md` v0.2, approved by the
 - **Labels (S3):** win rate is replaced by expected regret and P(within δ of best), δ = 1 point.
 - **Forest (S4):** standardized to `contact = cellular`, `campaign_type = mass` (amended the same day
   from `targeted`, which rests on 7% of calls; targeted is kept as a sensitivity).
+
+## 16. Amendment v0.6: the answer key follows the research (approved 2026-11-30)
+
+**Why.** The AI-persona pilots compared AI gate decisions with this synthetic world. Global research
+(`docs/research/money-behaviour.md`) then showed that the synthetic world itself is too optimistic about reading bank
+messages and about money ("no deal-breaker"). The user approved correcting it. **Disclosed:** the targets below come
+from the research only, were fixed before tuning, and no AI result was used to set them. The parameters were then
+tuned to hit the targets on a 3,000-customer sample.
+
+| Gate | v0.5 | Target (source) | v0.6 parameters | Result |
+|---|---|---|---|---|
+| Read SMS | 68% | 40–60% (no credible source for higher; vendor ~55%) | `read.a_read` 0.0 → −0.8 | 52% |
+| Open email | 50% | 20–31% (finance email benchmarks) | `channel_fit.*.email` −0.4 more | 29% |
+| Read app push | 67% | no good source | (same shift) | 54%, **assumption** |
+| Answer a call | 39% | 19% answer unknown numbers (Pew 2020); a bank is a known caller | (same shift) | 27% |
+| No deal-breaker | ~82% before the lock-in rule | 55–65% on average; lower for indebted and low-buffer households (PT 2023 survey, SHED, FCA) | `fit.a_fit` 1.5 → 1.0; new `fit.debt_penalty` 0.8 (personal loan = yes, real field); new `fit.thin_buffer_penalty` 0.8 (buffer < 1 month) | 63% average; 43% with a personal loan; 51% thin buffer; 73% neither |
+| **Inertia (new gate)** | none | "can't be bothered": 84% of PT savers leave savings in the current account; no per-offer figure | new `inertia.a_inertia` = logit(0.70) | 70%, **assumption** |
+
+**The inertia gate** sits after fit and before the decision: a customer who read, understood and has no deal-breaker
+still acts only with probability `sigmoid(a_inertia)`. Reason code `inertia`. In the closed form, `p_accept` gains the
+factor on every path that reaches the decision.
+
+**Consequences:** generated data moves to `spike-v0.7`; every generator check (planted patterns, decoys, recoverability)
+is re-run and must still pass; the leak alarm too. The sealed parameter file becomes v0.6. The AI-persona scoring (E2,
+E7) uses v0.6 only.

@@ -1,4 +1,4 @@
-# AI personas make the behaviour gates (design v0.1)
+# AI personas make the behaviour gates (design v0.2)
 
 | | |
 |---|---|
@@ -82,6 +82,27 @@ generator). So the project can ask, and answer with numbers:
 - If the AI is biased (for example, it overestimates understanding), the bias is measured, reported, and
   corrected by calibration, never hidden.
 - This is experiments E2 and E7, now the centre of the evidence chapter.
+
+## 6b. v0.2: each gate goes to whoever does it best (approved 2026-11-30)
+
+Pilots v2 and v3 (`reports/pilots/`) and the research (`docs/research/money-behaviour.md`) showed:
+
+| Gate | Owner | Why |
+|---|---|---|
+| **Read / answer** | **Statistics**: the customer's message history and research-based rates | An AI handed a message can't simulate ignoring it (98% read with a neutral prompt vs. 40–60% in reality) |
+| **Understood** | **The AI persona** | Matches the answer key closely (84% vs. 82%; 68% vs. 65%) from the real wording and education |
+| **Deal-breaker** | **The AI persona**, research-grounded prompt (v4), then calibrated | Too strict (43% vs. a realistic 55–65%), but partly realistic for indebted and low-income people |
+| **Inertia** | Statistics (new gate, labelled assumption) | No per-offer evidence; one probability |
+| **Want it** | The real forest (term deposits); the AI, labelled AI-inferred (other products) | Unchanged |
+
+**Persona prompt v4** (from the research): money objections grounded in the person's own situation ("can't spare it" for
+indebted, low-income, unemployed, manual-worker and student profiles; most others think in monthly budgets); indebted
+personas look at the monthly payment, not the rate; older and less-educated personas are more cautious; the era is
+stated (Portugal, 2008–10); otherwise neutral, with no priming towards "no".
+
+**Offers v2** (from the research): the loan shows one option and one example monthly payment, total cost explicit,
+aimed at personal-loan holders; the deposit names a goal ("put aside for the holidays"), a low minimum and a visible
+premium for lock-in; SMS never contains links ("open the app").
 
 ## 7. The pilot (first, before any product code)
 
