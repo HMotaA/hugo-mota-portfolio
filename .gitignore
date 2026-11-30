@@ -4,3 +4,6 @@ __pycache__/
 .DS_Store
 data/raw/
 *.zip
+
+# Generated synthetic data (rebuild with: python -m spike.src.generator.cli)
+generated/
