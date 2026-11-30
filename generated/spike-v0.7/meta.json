@@ -1,8 +1,0 @@
-{
-  "synthetic": true,
-  "params_sha256": "0a4558a9f05b8f928ad552af4191c6b4bf83f17b079bfc649fb93030bc4ed092",
-  "noise_scale": 1.0,
-  "n_customers": 31294,
-  "global_seed": 20251129,
-  "generator_version": "0.3.0"
-}

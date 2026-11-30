@@ -26,6 +26,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   campaign type (`generated/simulator/`). It never imports the generator.
 
 ### Changed
+- Synthetic world v0.8 (params v0.7, generator 0.4.0, amendment v0.7, B-016a–c): every customer has a coherent financial
+  background (loan payments as shares of income under the 50% cap, credit card, revolving balance, debt-to-income, late
+  payments anchored on the real default flag, a hidden "why short" label), literacy gains a job term, deposit fit falls
+  with late payments, and debt consolidation has its own answer key (P7). Every check passes; leak alarm quiet.
 - Synthetic world v0.7 (sealed params v0.6, amendments v0.6 and v0.6b, B-015a–d): research-based reading and fit rates
   (SMS 52%, email 29%, call 27%; no deal-breaker 63% on average, lower with a personal loan or thin savings), a new
   inertia gate (70%, labelled assumption), 32 past messages per customer. Every check passes; P2 is reported as "real

@@ -1,5 +1,5 @@
 {
-  "params_sha256": "0a4558a9f05b8f928ad552af4191c6b4bf83f17b079bfc649fb93030bc4ed092",
+  "params_sha256": "ecc79c173a2cf77392b156160de4e0c3938d0c600aacfdccbf10dc37013255f8",
   "n_customers": 31294,
   "recoverability": {
     "P1": {
@@ -7,7 +7,7 @@
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 42301,
+      "cell": 45724,
       "verdict": "real"
     },
     "P2": {
@@ -15,7 +15,7 @@
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 41113,
+      "cell": 50219,
       "verdict": "real"
     },
     "P3": {
@@ -23,7 +23,7 @@
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 168557,
+      "cell": 184538,
       "verdict": "real"
     },
     "P4": {
@@ -39,7 +39,7 @@
       "passed": true,
       "contains_exact": true,
       "excludes_zero": true,
-      "cell": 6695,
+      "cell": 8106,
       "verdict": "real"
     },
     "P1_observable": {
@@ -93,7 +93,7 @@
   },
   "leak_alarm": {
     "passed": true,
-    "lo_95": -0.011029263997403498,
-    "hi_95": -0.0018951097792837277
+    "lo_95": -0.013720225697901793,
+    "hi_95": -0.0031820937400158077
   }
 }

@@ -17,7 +17,7 @@ def sha256(path: Path) -> str:
 
 
 def test_synthetic_layer_matches_sealed_params():
-    meta = json.loads((GEN / "spike-v0.7" / "meta.json").read_text())
+    meta = json.loads((GEN / "spike-v0.8" / "meta.json").read_text())
     assert meta["synthetic"] is True
     assert meta["params_sha256"] == sha256(ROOT / "sealed" / "params.json")
     assert meta["n_customers"] == 31294
@@ -34,10 +34,10 @@ def test_all_sets_cover_the_same_customers():
     ids = pd.read_csv(GEN / "simulator" / "memberships.csv.gz")["customer_id"]
     assert len(ids) == 31294
     for path in [GEN / "simulator" / "standardized_forest.csv.gz", GEN / "forest" / "oof_predictions.csv.gz",
-                 GEN / "spike-v0.7" / "traits.csv.gz"]:
+                 GEN / "spike-v0.8" / "traits.csv.gz"]:
         other = pd.read_csv(path, usecols=["customer_id"])["customer_id"]
         assert sorted(other) == sorted(ids), path.name
 
 
 def test_only_current_sets_are_kept():
-    assert sorted(p.name for p in GEN.iterdir() if p.is_dir()) == ["forest", "simulator", "spike-v0.7"]
+    assert sorted(p.name for p in GEN.iterdir() if p.is_dir()) == ["forest", "simulator", "spike-v0.8"]
