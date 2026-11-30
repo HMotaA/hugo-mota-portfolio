@@ -2,6 +2,7 @@
 
 import copy
 
+import numpy as np
 import pandas as pd
 
 from .inputs import customer_rng
@@ -24,57 +25,70 @@ SWITCHES = {
 
 # --- named filter functions (no lambdas) ---
 
-def _exposed_p1(state, params):
+def _exposed_p1(state: dict, params: dict) -> bool:
+    """Check if customer is exposed to P1 (low buffer, has loan, known payday)."""
     return (state["buffer_months"] < params["P1_payday_window"]["buffer_threshold_months"]
             and state["loan"] == "yes" and state["payday_dom"] is not None)
 
 
-def _offer_before_payday(offer):
+def _offer_before_payday(offer: dict) -> bool:
+    """Check if offer is timed before payday."""
     return offer["timing"] == "before_payday"
 
 
-def _offer_after_payday(offer):
+def _offer_after_payday(offer: dict) -> bool:
+    """Check if offer is timed after payday."""
     return offer["timing"] == "after_payday"
 
 
-def _low_lit(state, params):
+def _low_lit(state: dict, params: dict) -> bool:
+    """Check if customer has literacy below the P2 threshold."""
     return state["literacy"] < params["understand"]["P2_literacy_threshold"]
 
 
-def _offer_jargon(offer):
+def _offer_jargon(offer: dict) -> bool:
+    """Check if offer uses jargon clarity."""
     return offer["clarity"] == "jargon"
 
 
-def _high_liq(state, params):
+def _high_liq(state: dict, params: dict) -> bool:
+    """Check if customer has liquidity need above the P3 threshold."""
     return state["liquidity_need"] > params["fit"]["P3_liquidity_threshold"]
 
 
-def _offer_lock12(offer):
+def _offer_lock12(offer: dict) -> bool:
+    """Check if offer has a 12-month lock-in."""
     return offer["lock_in_months"] == 12
 
 
-def _not_digital(state, params):
+def _not_digital(state: dict, params: dict) -> bool:
+    """Check if customer is not digital."""
     return not state["digital"]
 
 
-def _offer_call(offer):
+def _offer_call(offer: dict) -> bool:
+    """Check if offer uses the call channel."""
     return offer["channel"] == "call"
 
 
-def _offer_app(offer):
+def _offer_app(offer: dict) -> bool:
+    """Check if offer uses the app channel."""
     return offer["channel"] == "app"
 
 
-def _high_trust_low_lit(state, params):
+def _high_trust_low_lit(state: dict, params: dict) -> bool:
+    """Check if customer has high trust and low literacy (P6 condition)."""
     return (state["trust"] >= params["understand"]["P6_trust_threshold"]
             and state["literacy"] < params["understand"]["P2_literacy_threshold"])
 
 
-def _high_trust(state, params):
+def _high_trust(state: dict, params: dict) -> bool:
+    """Check if customer trust exceeds the callback threshold."""
     return state["trust"] >= params["callback"]["trust_threshold"]
 
 
-def _not_call(offer):
+def _not_call(offer: dict) -> bool:
+    """Check if offer does not use the call channel."""
     return offer["channel"] != "call"
 
 
@@ -145,3 +159,159 @@ def history_exact(states: list[dict], catalogue: dict, params: dict) -> pd.DataF
                 "p_open": pr + params["read"]["late_read_probability"] * (1 - pr),
             })
     return pd.DataFrame(rows, columns=["customer_id", "msg_id", "p_accept", "p_open"])
+
+
+# --- Contrast analysis (part b) ---
+
+N_BOOT = 1000
+BOOT_CHUNK = 100
+BOOT_SEED = 0
+
+# (name, kind, subset flag or None, condition flag, treatment flag, observed column, exact column)
+CONTRASTS = [
+    ("P1", "pattern", None, "exposed", "before", "accepted", "p_accept"),
+    ("P2", "pattern", None, "low_literacy", "jargon", "accepted", "p_accept"),
+    ("P3", "pattern", None, "liquidity_high", "lock_12", "accepted", "p_accept"),
+    ("P4", "pattern", None, "not_digital", "call", "opened", "p_open"),
+    ("P6", "pattern", "low_literacy", "trusting", "jargon", "accepted", "p_accept"),
+    ("P1_observable", "observable", None, "loan_yes", "before", "accepted", "p_accept"),
+    ("P2_observable", "observable", None, "basic_education", "jargon", "accepted", "p_accept"),
+    ("P3_observable", "observable", None, "loan_or_irregular", "lock_12", "accepted", "p_accept"),
+    ("P4_observable", "observable", None, "few_app_logins", "call", "opened", "p_open"),
+    ("D1", "decoy", None, "married", "jargon", "accepted", "p_accept"),
+    ("D2", "decoy", None, "housing_yes", "lock_12", "accepted", "p_accept"),
+]
+
+
+def add_flags(
+    history: pd.DataFrame,
+    exact: pd.DataFrame,
+    inputs: pd.DataFrame,
+    traits: pd.DataFrame,
+    params: dict,
+) -> pd.DataFrame:
+    """Merge sources and add boolean flag columns for contrast analysis."""
+    h = history.merge(exact, on=["customer_id", "msg_id"])
+    h = h.merge(traits, on="customer_id")
+    h = h.merge(
+        inputs[["customer_id", "loan", "marital", "housing", "education"]],
+        on="customer_id",
+    )
+    u = params["understand"]
+    h["exposed"] = (
+        (h["buffer_months"] < params["P1_payday_window"]["buffer_threshold_months"])
+        & (h["loan"] == "yes")
+        & h["payday_dom"].notna()
+    )
+    h["before"] = h["timing"] == "before_payday"
+    h["low_literacy"] = h["literacy"] < u["P2_literacy_threshold"]
+    h["jargon"] = h["clarity"] == "jargon"
+    h["liquidity_high"] = h["liquidity_need"] > params["fit"]["P3_liquidity_threshold"]
+    h["lock_12"] = h["lock_in_months"] == 12
+    h["not_digital"] = ~h["digital"]
+    h["call"] = h["channel"] == "call"
+    h["trusting"] = h["trust"] >= u["P6_trust_threshold"]
+    h["loan_yes"] = h["loan"] == "yes"
+    h["basic_education"] = h["education"].isin({"basic.4y", "basic.6y", "illiterate"})
+    h["loan_or_irregular"] = (h["loan"] == "yes") | (h["pay_calendar"] == "irregular")
+    h["few_app_logins"] = h["app_logins_month"] < 2
+    h["married"] = h["marital"] == "married"
+    h["housing_yes"] = h["housing"] == "yes"
+    return h
+
+
+def _did(sums: np.ndarray, counts: np.ndarray) -> np.ndarray:
+    """Difference-in-differences from sums and counts over the last axis of length 4."""
+    with np.errstate(invalid="ignore", divide="ignore"):
+        m = sums / counts
+    return (m[..., 3] - m[..., 2]) - (m[..., 1] - m[..., 0])
+
+
+def contrast(
+    df: pd.DataFrame,
+    cond: str,
+    treat: str,
+    observed: str,
+    exact: str,
+    n_boot: int = N_BOOT,
+    seed: int = BOOT_SEED,
+) -> dict:
+    """Compute DiD contrast with bootstrap confidence intervals."""
+    cell = (df[cond].astype(int) * 2 + df[treat].astype(int)).values
+
+    def _agg(val_col):
+        """Aggregate sums by (customer_id, cell) into shape (n_customers, 4)."""
+        grouped = pd.DataFrame({
+            "customer_id": df["customer_id"].values,
+            "cell": cell,
+            "val": val_col,
+        }).groupby(["customer_id", "cell"])["val"].sum()
+        return grouped.unstack("cell", fill_value=0).reindex(
+            columns=[0, 1, 2, 3], fill_value=0
+        ).values.astype(float)
+
+    n_cust = df["customer_id"].nunique()
+    O = _agg(df[observed].values)
+    E = _agg(df[exact].values)
+    N = _agg(np.ones(len(df)))
+
+    rng = np.random.default_rng(seed)
+    boot_vals = []
+    start = 0
+    while start < n_boot:
+        chunk = min(BOOT_CHUNK, n_boot - start)
+        w = rng.multinomial(n_cust, np.full(n_cust, 1.0 / n_cust), size=chunk).astype(float)
+        boot_vals.append(_did(w @ O, w @ N))
+        start += chunk
+
+    all_vals = np.concatenate(boot_vals)
+    lo_999, lo_99, hi_99, hi_999 = np.nanpercentile(
+        all_vals, [0.05, 0.5, 99.5, 99.95]
+    )
+
+    return {
+        "sampled": float(_did(O.sum(0), N.sum(0))),
+        "exact": float(_did(E.sum(0), N.sum(0))),
+        "lo_99": float(lo_99),
+        "hi_99": float(hi_99),
+        "lo_999": float(lo_999),
+        "hi_999": float(hi_999),
+        "cell": int(N[:, 3].sum()),
+    }
+
+
+def judge(kind: str, c: dict) -> dict:
+    """Determine pass/fail for a contrast result based on its kind."""
+    contains = c["lo_999"] <= c["exact"] <= c["hi_999"]
+    excludes_zero = not (c["lo_99"] <= 0.0 <= c["hi_99"])
+    if kind == "decoy":
+        passed = not excludes_zero
+    else:  # pattern or observable
+        passed = bool(contains and excludes_zero)
+    return {"passed": passed, "contains_exact": contains, "excludes_zero": excludes_zero}
+
+
+def recoverability(
+    flagged: pd.DataFrame, n_boot: int = N_BOOT, seed: int = BOOT_SEED
+) -> dict:
+    """Run all CONTRASTS against flagged data and judge each result."""
+    results = {}
+    for name, kind, subset, cond, treat, observed, exact in CONTRASTS:
+        df = flagged[flagged[subset]] if subset else flagged
+        c = contrast(df, cond, treat, observed, exact, n_boot, seed)
+        results[name] = {"kind": kind, **c, **judge(kind, c)}
+    return results
+
+
+def public_report(results: dict) -> dict:
+    """Strip effect sizes from results for a publicly shareable report."""
+    pub = {}
+    for name, r in results.items():
+        pub[name] = {
+            "kind": r["kind"],
+            "passed": r["passed"],
+            "contains_exact": r["contains_exact"],
+            "excludes_zero": r["excludes_zero"],
+            "cell": int(r["cell"]),
+        }
+    return pub
