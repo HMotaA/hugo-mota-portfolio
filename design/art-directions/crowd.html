@@ -1,0 +1,214 @@
+<title>The Crowd Direction</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the 31,294 real customers are the interface. A calm field, 10 organic clusters, and one action that turns a cluster into its futures. */
+:root {
+  --field: oklch(0.975 0.004 250);
+  --surface: oklch(0.995 0.002 250);
+  --ink: oklch(0.25 0.02 260);
+  --ink-2: oklch(0.46 0.02 260);
+  --line: oklch(0.88 0.008 250);
+  --dot-no: oklch(0.6 0.02 255 / 0.55);   /* data: said no */
+  --dot-yes: oklch(0.64 0.17 55);         /* data: said yes (kept apart from the brand accent) */
+  --accent: oklch(0.42 0.14 262);         /* brand: deep indigo ink, action and focus only */
+  --on-accent: oklch(0.985 0.004 250);
+  --font-display: "Epilogue", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --step--1: 0.8rem; --step-0: 1rem; --step-1: 1.25rem; --step-2: 1.6rem; --step-3: clamp(2.3rem, 5.6vw, 4rem);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --field: oklch(0.19 0.015 262); --surface: oklch(0.23 0.017 262); --ink: oklch(0.94 0.006 250); --ink-2: oklch(0.76 0.012 250);
+  --line: oklch(0.32 0.015 262); --dot-no: oklch(0.7 0.02 255 / 0.42); --dot-yes: oklch(0.8 0.15 70);
+  --accent: oklch(0.74 0.11 262); --on-accent: oklch(0.19 0.015 262); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --field: oklch(0.19 0.015 262); --surface: oklch(0.23 0.017 262); --ink: oklch(0.94 0.006 250); --ink-2: oklch(0.76 0.012 250);
+  --line: oklch(0.32 0.015 262); --dot-no: oklch(0.7 0.02 255 / 0.42); --dot-yes: oklch(0.8 0.15 70);
+  --accent: oklch(0.74 0.11 262); --on-accent: oklch(0.19 0.015 262); color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--field); color: var(--ink); font-family: var(--font-body); font-size: var(--step-0); line-height: 1.55 }
+.wrap { max-width: 1200px; margin: 0 auto; padding-block: 36px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-family: var(--font-data); font-size: var(--step--1); color: var(--ink-2); letter-spacing: 0.06em; text-transform: uppercase }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); line-height: 0.98; letter-spacing: -0.035em; margin: 10px 0 12px; max-width: 16ch; text-wrap: balance }
+h1 .n { font-variant-numeric: tabular-nums }
+.lede { font-size: var(--step-1); color: var(--ink-2); max-width: 58ch; margin: 0 }
+.bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 22px 0 10px }
+select, button { font: 500 var(--step-0) var(--font-body); border-radius: 999px; padding: 9px 16px; min-height: 44px; border: 1px solid var(--line); background: var(--surface); color: var(--ink) }
+button.run { background: var(--accent); color: var(--on-accent); border-color: var(--accent); cursor: pointer; font-weight: 600 }
+button.back { cursor: pointer }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+.stage { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden }
+canvas { display: block; width: 100%; touch-action: manipulation }
+.verdict { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.2; letter-spacing: -0.015em; margin: 16px 0 4px; min-height: 1.3em; text-wrap: balance; max-width: 40ch }
+.verdict b { color: var(--accent) }
+.key { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 28px; margin-top: 18px; font-size: var(--step--1); color: var(--ink-2) }
+.key div { display: flex; gap: 10px; align-items: flex-start }
+.key i { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 4px }
+.badge { display: inline-block; font-family: var(--font-data); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2) }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: var(--step-2); letter-spacing: -0.02em; margin: 52px 0 8px }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px }
+.sw { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface) } .sw div { height: 42px } .sw p { margin: 0; padding: 7px 9px; font-family: var(--font-data); font-size: 0.7rem; color: var(--ink-2) }
+.note { font-family: var(--font-data); font-size: 0.72rem; color: var(--ink-2); margin: 8px 0 0; max-width: 90ch }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Customer Behavior Lab · direction 3 of 3 · the crowd</div>
+  <h1><span class="n">31,294</span> real customers. 10 kinds of people.</h1>
+  <p class="lede">Every dot is one real bank customer from 2008–09; the warm ones said yes. Choose a group and run 200 futures to see how best to reach them.</p>
+  <div class="bar">
+    <label for="type">Group</label>
+    <select id="type"></select>
+    <button class="run" id="run">Run 200 futures</button>
+    <button class="back" id="back" hidden>Back to the crowd</button>
+  </div>
+  <div class="stage">
+    <canvas id="c" role="img" aria-describedby="desc"></canvas>
+    <p class="sr" id="desc" aria-live="polite"></p>
+  </div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="key" aria-label="How to read this">
+    <div><i style="background:var(--dot-no)"></i><span>One dot, one real customer who said no. <span class="badge">Real</span></span></div>
+    <div><i style="background:var(--dot-yes)"></i><span>One real customer who said yes to a savings deposit in 2008–09. <span class="badge">Real</span></span></div>
+    <div><i style="background:var(--ink-2)"></i><span>After a run, one dot is one possible future: how many of the group would accept by that channel. <span class="badge">Synthetic · preliminary</span></span></div>
+  </div>
+  <p class="note" id="note"></p>
+
+  <h2>Palette</h2>
+  <div class="swatches" id="sw"></div>
+  <p class="note">A quiet field so the people carry the colour. Warm is reserved for "said yes"; indigo ink for the one action and focus. Data colours never double as brand colours.</p>
+</div>
+
+<script>
+const CH = { app: "App push", sms: "SMS", email: "Email", call: "Phone call" };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+let DATA, N, type, yes, X, Y, TX, TY, VX, VY, A, TA, W = 0, H = 0, mode = "crowd", sel = 8, raf = null, centers = [], laneInfo = null;
+
+function label(p) { return p >= 0.8 ? "Robust" : p >= 0.5 ? "Leaning" : "Depends on assumptions"; }
+
+function crowdLayout() {
+  const cols = W < 640 ? 2 : 5, rows = Math.ceil(10 / cols), cw = W / cols, ch = (H - 10) / rows;
+  const sizes = DATA.types.map(t => t.size), R = Math.min(cw, ch - 46) * 0.46, s = R / Math.sqrt(Math.max(...sizes));
+  centers = DATA.types.map((t, i) => ({ x: cw * (i % cols) + cw / 2, y: ch * Math.floor(i / cols) + (ch - 40) / 2 + 6, r: s * Math.sqrt(t.size) }));
+  const seen = new Array(10).fill(0), golden = Math.PI * (3 - Math.sqrt(5));
+  // yes-sayers take the inner positions, so each cluster shows its yes-share as a warm core
+  const order = [...Array(N).keys()].sort((a, b) => type[a] - type[b] || yes[b] - yes[a]);
+  for (const i of order) {
+    const t = type[i], k = seen[t]++, a = k * golden, c = centers[t];
+    const r = s * Math.sqrt(k + 0.5) * (1 + 0.045 * Math.sin(5 * a + t * 1.7) * Math.sqrt(k / DATA.types[t].size));  // soft organic edge
+    TX[i] = c.x + r * Math.cos(a); TY[i] = c.y + r * Math.sin(a); TA[i] = 1;
+  }
+  return s;
+}
+
+function futuresLayout() {
+  const f = DATA.fan[sel], members = [];
+  for (let i = 0; i < N; i++) if (type[i] === sel) members.push(i);
+  const hi = Math.ceil(Math.max(...f.draws.flat()) + 1), L = W < 640 ? 84 : 120, Rr = W - 24, top = 30, laneH = (H - 70) / 4;
+  laneInfo = { L, Rr, top, laneH, hi, f };
+  for (let i = 0; i < N; i++) { TA[i] = type[i] === sel ? 0 : 0.08; }
+  for (let c = 0; c < 4; c++) for (let j = 0; j < 200; j++) {
+    const i = members[(c * 200 + j) % members.length], v = f.draws[c][j], jit = ((j * 7919) % 1000) / 1000 - 0.5;
+    TX[i] = L + v / hi * (Rr - L); TY[i] = top + laneH * c + laneH / 2 + jit * laneH * 0.6; TA[i] = 1;
+  }
+}
+
+function resize() {
+  const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
+  W = r.width; H = W < 640 ? 760 : 560; cv.style.height = H + "px";
+  cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+}
+
+function paint() {
+  ctx.clearRect(0, 0, W, H);
+  const no = css("--dot-no"), ys = css("--dot-yes"), ink = css("--ink"), ink2 = css("--ink-2");
+  const best = laneInfo ? laneInfo.f.p_within.indexOf(Math.max(...laneInfo.f.p_within)) : -1;
+  const sz = W < 640 ? 1.6 : 2;
+  for (let i = 0; i < N; i++) {
+    if (A[i] < 0.02) continue;
+    ctx.globalAlpha = A[i];
+    if (mode === "futures" && type[i] === sel) {
+      const lane = Math.round((TY[i] - laneInfo.top - laneInfo.laneH / 2) / laneInfo.laneH);
+      ctx.fillStyle = lane === best ? ys : ink2;
+    } else ctx.fillStyle = yes[i] ? ys : no;
+    ctx.fillRect(X[i] - sz / 2, Y[i] - sz / 2, sz, sz);
+  }
+  ctx.globalAlpha = 1; ctx.fillStyle = ink; ctx.textAlign = "center";
+  if (mode === "crowd") {
+    centers.forEach((c, t) => {
+      const ty = DATA.types[t];
+      ctx.font = `600 ${W < 640 ? 12 : 13}px ${css("--font-body")}`; ctx.fillText(ty.name, c.x, c.y + c.r + 20);
+      ctx.font = `400 11px ${css("--font-data")}`; ctx.fillStyle = ink2;
+      ctx.fillText(`${ty.size.toLocaleString("en")} · ${(ty.yes * 100).toFixed(1)}% yes`, c.x, c.y + c.r + 35); ctx.fillStyle = ink;
+    });
+  } else {
+    const { L, Rr, top, laneH, hi, f } = laneInfo; ctx.textAlign = "left";
+    f.channels.forEach((c, k) => {
+      ctx.font = `600 13px ${css("--font-body")}`; ctx.fillStyle = k === best ? css("--accent") : ink;
+      ctx.fillText(CH[c], 4, top + laneH * k + laneH / 2 + 4);
+    });
+    ctx.fillStyle = ink2; ctx.font = `400 11px ${css("--font-data")}`; ctx.textAlign = "center";
+    for (let v = 0; v <= hi; v += 2) ctx.fillText(v + "%", L + v / hi * (Rr - L), H - 16);
+  }
+}
+
+function animate() {
+  cancelAnimationFrame(raf);
+  if (reduce) { X.set(TX); Y.set(TY); A.set(TA); paint(); return; }
+  const k = 90, damp = 2 * Math.sqrt(k); let last = performance.now();
+  const step = now => {
+    const dt = Math.min(0.033, (now - last) / 1000); last = now; let moving = false;
+    for (let i = 0; i < N; i++) {
+      VX[i] += (k * (TX[i] - X[i]) - damp * VX[i]) * dt; VY[i] += (k * (TY[i] - Y[i]) - damp * VY[i]) * dt;
+      X[i] += VX[i] * dt; Y[i] += VY[i] * dt; A[i] += (TA[i] - A[i]) * Math.min(1, dt * 8);
+      if (!moving && (Math.abs(TX[i] - X[i]) > 0.25 || Math.abs(TY[i] - Y[i]) > 0.25)) moving = true;
+    }
+    paint(); if (moving) raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+}
+
+function showCrowd() {
+  mode = "crowd"; laneInfo = null; crowdLayout(); animate();
+  document.getElementById("back").hidden = true;
+  document.getElementById("verdict").textContent = "";
+  document.getElementById("desc").textContent = "Ten clusters of real customers; each cluster is one persona type, its warm core the customers who said yes.";
+}
+
+function showFutures() {
+  mode = "futures"; futuresLayout(); animate();
+  const f = DATA.fan[sel], best = f.p_within.indexOf(Math.max(...f.p_within)), t = DATA.types[sel];
+  document.getElementById("back").hidden = false;
+  document.getElementById("verdict").innerHTML = `${t.name}: <b>${CH[f.channels[best]].toLowerCase()}</b> is within 1 point of the best channel in ${Math.round(f.p_within[best] * 100)}% of 200 futures. ${label(f.p_within[best])}.`;
+  document.getElementById("desc").textContent = "Median acceptance by channel: " + f.channels.map((c, i) => `${CH[c]} ${f.median[i].toFixed(1)}%`).join(", ") + ".";
+  document.getElementById("note").textContent = `${DATA.fan_offer}. Futures come from the synthetic message history; preliminary, the simulator is not yet validated. Medians: ` + f.channels.map((c, i) => `${CH[c]} ${f.median[i].toFixed(1)}%`).join(" · ") + ".";
+}
+
+fetch("data.json").then(r => r.json()).then(d => {
+  DATA = d; N = d.crowd.length / 2;
+  type = new Uint8Array(N); yes = new Uint8Array(N);
+  for (let i = 0; i < N; i++) { type[i] = +d.crowd[2 * i]; yes[i] = +d.crowd[2 * i + 1]; }
+  [X, Y, TX, TY, VX, VY, A, TA] = Array.from({ length: 8 }, () => new Float32Array(N));
+  const s = document.getElementById("type"); d.types.forEach((t, i) => s.add(new Option(t.name, i))); s.value = sel;
+  resize(); crowdLayout(); X.set(TX); Y.set(TY); A.set(TA);
+  // start scattered across the field, then gather into the types (reduced motion: already gathered)
+  if (!reduce) for (let i = 0; i < N; i++) { X[i] = Math.random() * W; Y[i] = Math.random() * H; }
+  showCrowd();
+  s.addEventListener("change", () => { sel = +s.value; if (mode === "futures") showFutures(); });
+  document.getElementById("run").addEventListener("click", () => { sel = +s.value; showFutures(); });
+  document.getElementById("back").addEventListener("click", showCrowd);
+  cv.addEventListener("click", e => {
+    if (mode !== "crowd") return; const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const hit = centers.findIndex(c => Math.hypot(c.x - x, c.y - y) < c.r + 12); if (hit >= 0) { sel = hit; s.value = hit; showFutures(); }
+  });
+  addEventListener("resize", () => { resize(); mode === "crowd" ? crowdLayout() : futuresLayout(); X.set(TX); Y.set(TY); A.set(TA); paint(); });
+  const sw = [["--field", "Field", "oklch(0.975 0.004 250)"], ["--ink", "Ink · text", "oklch(0.25 0.02 260)"], ["--dot-no", "Data · said no", "oklch(0.60 0.02 255)"],
+    ["--dot-yes", "Data · said yes", "oklch(0.64 0.17 55)"], ["--accent", "Indigo · action only", "oklch(0.42 0.14 262)"]];
+  document.getElementById("sw").innerHTML = sw.map(x => `<div class="sw"><div style="background:var(${x[0]})"></div><p>${x[1]}<br>${x[2]}</p></div>`).join("");
+});
+</script>

@@ -1,0 +1,174 @@
+<title>Mission Control Direction</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: an instrument panel. A rail of persona types on the left, one large readout per channel, and a go/no-go board. Dark-first. */
+:root {
+  --bg: oklch(0.2 0.018 250);           /* deep slate */
+  --panel: oklch(0.245 0.02 250);
+  --panel-2: oklch(0.29 0.022 250);
+  --line: oklch(0.37 0.02 250);
+  --text: oklch(0.93 0.008 250);
+  --dim: oklch(0.72 0.015 250);
+  --amber: oklch(0.82 0.15 75);         /* instrument amber: the one accent */
+  --on-amber: oklch(0.2 0.018 250);
+  --go: oklch(0.78 0.12 190);           /* state only; teal, so it stays apart from hold for red-green colour blindness */
+  --hold: oklch(0.72 0.15 40);          /* state only */
+  --trace: oklch(0.93 0.008 250 / 0.35);
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --step--1: 0.78rem; --step-0: 0.95rem; --step-1: 1.2rem; --step-2: 1.6rem; --step-3: clamp(2rem, 4.6vw, 3.1rem);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: oklch(0.955 0.006 250); --panel: oklch(0.99 0.003 250); --panel-2: oklch(0.93 0.008 250); --line: oklch(0.82 0.012 250);
+  --text: oklch(0.24 0.02 250); --dim: oklch(0.45 0.02 250); --amber: oklch(0.53 0.13 62); --on-amber: oklch(0.99 0.003 250); --go: oklch(0.5 0.1 195); --hold: oklch(0.52 0.17 35);
+  --trace: oklch(0.24 0.02 250 / 0.3); color-scheme: light } }
+:root[data-theme="light"] {
+  --bg: oklch(0.955 0.006 250); --panel: oklch(0.99 0.003 250); --panel-2: oklch(0.93 0.008 250); --line: oklch(0.82 0.012 250);
+  --text: oklch(0.24 0.02 250); --dim: oklch(0.45 0.02 250); --amber: oklch(0.53 0.13 62); --on-amber: oklch(0.99 0.003 250); --go: oklch(0.5 0.1 195); --hold: oklch(0.52 0.17 35);
+  --trace: oklch(0.24 0.02 250 / 0.3); color-scheme: light }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--text); font-family: var(--font-display); font-size: var(--step-0); line-height: 1.5 }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 12px }
+.mark { font-family: var(--font-data); font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim) }
+.mark b { color: var(--amber); font-weight: 700 }
+h1 { font-weight: 750; font-stretch: 78%; font-size: var(--step-3); line-height: 1; letter-spacing: -0.01em; margin: 22px 0 8px; text-transform: uppercase; text-wrap: balance }
+.lede { color: var(--dim); max-width: 62ch; margin: 0 0 22px }
+.console { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 14px }
+.rail { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 6px }
+.rail button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; text-align: left; background: transparent; color: var(--text);
+  border: 0; border-left: 3px solid transparent; padding: 9px 10px; min-height: 44px; font: 500 var(--step--1) var(--font-display); cursor: pointer; border-radius: 2px }
+.rail button span { font-family: var(--font-data); color: var(--dim) }
+.rail button:hover { background: var(--panel-2) }
+.rail button[aria-pressed="true"] { border-left-color: var(--amber); background: var(--panel-2) }
+.main { display: grid; gap: 14px; min-width: 0 }
+.screen { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 14px; min-width: 0 }
+.head { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 8px }
+.head h2 { margin: 0; font-size: var(--step-1); font-weight: 650; font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.03em }
+.tag { font-family: var(--font-data); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--line); color: var(--dim); padding: 2px 7px; border-radius: 2px }
+.run { font: 700 var(--step-0) var(--font-data); letter-spacing: 0.08em; text-transform: uppercase; background: var(--amber); color: var(--on-amber);
+  border: 0; border-radius: 3px; padding: 10px 18px; min-height: 44px; cursor: pointer }
+.run:active { transform: translateY(1px) }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px }
+.lanes { display: grid; gap: 8px }
+.lane { display: grid; grid-template-columns: 96px minmax(0, 1fr) 92px; gap: 10px; align-items: center }
+.lane .name { font-family: var(--font-data); font-size: var(--step--1); color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em }
+.lane canvas { width: 100%; height: 46px; display: block; background: var(--panel-2); border-radius: 2px }
+.lane .read { font-family: var(--font-data); font-size: var(--step-1); text-align: right; font-variant-numeric: tabular-nums }
+.axis { display: grid; grid-template-columns: 96px minmax(0, 1fr) 92px; gap: 10px; font-family: var(--font-data); font-size: 0.7rem; color: var(--dim) }
+.axis div:nth-child(2) { display: flex; justify-content: space-between }
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
+.cell { border: 1px solid var(--line); border-radius: 3px; padding: 10px; background: var(--panel-2); min-width: 0 }
+.cell .ch { font-family: var(--font-data); font-size: 0.72rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em }
+.cell .st { font-weight: 750; font-stretch: 80%; font-size: var(--step-2); line-height: 1.1; text-transform: uppercase; margin-top: 4px }
+.cell .st.go { color: var(--go) } .cell .st.hold { color: var(--hold) } .cell .st.wait { color: var(--dim) }
+.cell .pc { font-family: var(--font-data); font-size: var(--step--1); color: var(--dim) }
+.cell.best { border-color: var(--amber) }
+.verdict { font-size: var(--step-1); margin: 12px 0 0; min-height: 1.6em } .verdict b { color: var(--amber) }
+.note { font-family: var(--font-data); font-size: 0.72rem; color: var(--dim); margin: 8px 0 0 }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px }
+.sw { border: 1px solid var(--line); border-radius: 3px; overflow: hidden } .sw div { height: 40px } .sw p { margin: 0; padding: 6px 8px; font-family: var(--font-data); font-size: 0.7rem }
+@media (max-width: 760px) { .console { grid-template-columns: 1fr } .rail { display: flex; overflow-x: auto; gap: 4px } .rail button { min-width: 170px; border-left: 0; border-bottom: 3px solid transparent }
+  .rail button[aria-pressed="true"] { border-bottom-color: var(--amber) } .board { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .lane, .axis { grid-template-columns: 70px minmax(0, 1fr) 64px } }
+</style>
+
+<div class="wrap">
+  <div class="top"><span class="mark"><b>●</b> Customer Behavior Lab · offer console</span><span class="mark">Direction 2 of 3 · mission control</span></div>
+  <h1>Go / no-go for every customer type</h1>
+  <p class="lede">Pick a persona type and run 200 futures. Each lane shows where acceptance lands; the board calls each channel against the best one, with a 1-point tolerance set before the run.</p>
+  <div class="console">
+    <nav class="rail" id="rail" aria-label="Persona types"></nav>
+    <div class="main">
+      <section class="screen" aria-labelledby="h-run">
+        <div class="head"><h2 id="h-run">Channel readout</h2><span class="tag">Synthetic history · preliminary</span><button class="run" id="run">Run 200 futures</button></div>
+        <div class="lanes" id="lanes"></div>
+        <div class="axis" aria-hidden="true"><div></div><div id="axis"></div><div></div></div>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+      </section>
+      <section class="screen" aria-labelledby="h-board">
+        <div class="head"><h2 id="h-board">Go / no-go board</h2><span class="tag">δ = 1 pt · Robust ≥ 80%</span></div>
+        <div class="board" id="board"></div>
+        <p class="note" id="note"></p>
+      </section>
+      <section class="screen" aria-labelledby="h-pal">
+        <div class="head"><h2 id="h-pal">Palette</h2><span class="tag">OKLCH · dark first</span></div>
+        <div class="swatches" id="sw"></div>
+        <p class="note">Amber is reserved for the action, focus and the winning channel. Green and red mean go and hold only, always with the word.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+const CH = { app: "App push", sms: "SMS", email: "Email", call: "Phone call" };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let DATA, T = 8, raf = null, shown = [0, 0, 0, 0];
+
+function label(p) { return p >= 0.8 ? "Robust" : p >= 0.5 ? "Leaning" : "Depends"; }
+
+function scale(f) { const hi = Math.ceil((Math.max(...f.draws.flat()) + 1) / 4) * 4; return { lo: 0, hi }; }
+
+function paintLane(c, values, n, s) {
+  const cv = document.getElementById("lane" + c), r = cv.getBoundingClientRect(), d = devicePixelRatio || 1, x = cv.getContext("2d");
+  cv.width = r.width * d; cv.height = r.height * d; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, r.width, r.height);
+  x.strokeStyle = css("--trace"); x.lineWidth = 1;
+  for (let i = 0; i < n; i++) { const X = (values[i] - s.lo) / (s.hi - s.lo) * r.width; x.beginPath(); x.moveTo(X, 6); x.lineTo(X, r.height - 6); x.stroke(); }
+  if (n === 200) {
+    const sorted = values.slice().sort((a, b) => a - b), p = q => (sorted[Math.floor(q * 199)] - s.lo) / (s.hi - s.lo) * r.width;
+    x.fillStyle = css("--text"); x.fillRect(p(0.05), r.height / 2 - 1, p(0.95) - p(0.05), 2);
+    x.fillRect(p(0.5) - 1.5, 8, 3, r.height - 16);
+  }
+}
+
+function render(n) {
+  const f = DATA.fan[T], s = scale(f);
+  f.channels.forEach((c, i) => {
+    paintLane(i, f.draws[i], n, s);
+    const sorted = f.draws[i].slice(0, Math.max(n, 1)).sort((a, b) => a - b);
+    document.getElementById("read" + i).textContent = n ? sorted[Math.floor(sorted.length / 2)].toFixed(1) + "%" : "—";
+  });
+  document.getElementById("axis").innerHTML = [0, 0.25, 0.5, 0.75, 1].map(q => `<span>${(s.lo + q * (s.hi - s.lo)).toFixed(0)}%</span>`).join("");
+}
+
+function board(done) {
+  const f = DATA.fan[T], best = f.p_within.indexOf(Math.max(...f.p_within));
+  document.getElementById("board").innerHTML = f.channels.map((c, i) => {
+    const p = f.p_within[i], st = !done ? ["wait", "Standby"] : p >= 0.8 ? ["go", "Go"] : p >= 0.5 ? ["go", "Leaning"] : ["hold", "Hold"];
+    return `<div class="cell ${done && i === best ? "best" : ""}"><div class="ch">${CH[c]}</div><div class="st ${st[0]}">${st[1]}</div><div class="pc">${done ? Math.round(p * 100) + "% within 1 pt" : "awaiting run"}</div></div>`;
+  }).join("");
+  document.getElementById("verdict").innerHTML = done
+    ? `<b>${CH[f.channels[best]]}</b> for ${DATA.types[T].name.toLowerCase()}: within 1 pt of the best channel in ${Math.round(f.p_within[best] * 100)}% of futures. ${label(f.p_within[best])}.`
+    : "Running 200 futures…";
+  document.getElementById("note").textContent = `${DATA.fan_offer}. Synthetic message history; preliminary, the simulator is not yet validated. Ticks: one future each. Bar: 90% range. Notch: median.`;
+}
+
+function run() {
+  cancelAnimationFrame(raf);
+  if (reduce) { render(200); return board(true); }
+  board(false); const start = performance.now();
+  const step = now => { const n = Math.min(200, Math.round((now - start) / 1100 * 200)); render(n); if (n < 200) raf = requestAnimationFrame(step); else board(true); };
+  raf = requestAnimationFrame(step);
+}
+
+fetch("data.json").then(r => r.json()).then(d => {
+  DATA = d;
+  document.getElementById("lanes").innerHTML = ["app", "sms", "email", "call"].map((c, i) =>
+    `<div class="lane"><div class="name">${CH[c]}</div><canvas id="lane${i}" role="img" aria-label="${CH[c]}: 200 simulated acceptance rates"></canvas><div class="read" id="read${i}">—</div></div>`).join("");
+  const rail = document.getElementById("rail");
+  rail.innerHTML = d.types.map((t, i) => `<button aria-pressed="${i === T}" data-i="${i}">${t.name}<span>${(t.yes * 100).toFixed(1)}%</span></button>`).join("");
+  rail.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; T = +b.dataset.i;
+    rail.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); run(); });
+  const sw = [["--bg", "Slate", "oklch(0.20 0.018 250)"], ["--panel-2", "Panel", "oklch(0.29 0.022 250)"], ["--text", "Readout", "oklch(0.93 0.008 250)"],
+    ["--amber", "Amber · action only", "oklch(0.82 0.15 75)"], ["--go", "Go · state", "oklch(0.78 0.12 190)"], ["--hold", "Hold · state", "oklch(0.72 0.15 40)"]];
+  document.getElementById("sw").innerHTML = sw.map(s => `<div class="sw"><div style="background:var(${s[0]})"></div><p>${s[1]}<br>${s[2]}</p></div>`).join("");
+  document.getElementById("run").addEventListener("click", run);
+  addEventListener("resize", () => render(200));
+  run();
+});
+</script>
