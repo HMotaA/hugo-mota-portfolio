@@ -104,6 +104,24 @@ stated (Portugal, 2008–10); otherwise neutral, with no priming towards "no".
 aimed at personal-loan holders; the deposit names a goal ("put aside for the holidays"), a low minimum and a visible
 premium for lock-in; SMS never contains links ("open the app").
 
+## 6c. How AI personas are validated (user decision, 2026-11-30; pre-registered before pilot v5)
+
+**Evidence-backed gates plus a score gate.** The synthetic answer key is our own assumption; where it isn't backed by
+evidence, matching it proves nothing. So:
+
+- **Scorecard v1** (`reports/pilots/ai-gates-v4/scorecard.py`), 1–100, weights fixed now:
+  reliability 20 (well-formed answers that keep the gate order), grounding 15 (reasons cite the person's own facts;
+  nothing invented), **evidence-backed accuracy 35** (balance below the minimum means no; customers not paying two loans
+  don't want consolidation; customers who do are clearly more interested), discrimination 15 (correlation with the
+  answer key's affordability across customers), agreement with the unproven parts of the key 15 (comprehension, per
+  offer, labelled as an assumption).
+- **The gate:** personas go into the product only with **total ≥ 85 and evidence-backed accuracy ≥ 90**, measured on
+  **held-out customers and moments** that no prompt was tuned on (a new seed for both).
+- **Rerun on every change** to the persona prompt, the answer format or the model.
+- Comprehension against the answer key is always reported **labelled as an unproven assumption**, never as truth, and
+  the AI is not calibrated towards it. Real proof needs a real marketing pilot (backlog).
+- Pilot v4 scored 82.1 (evidence-backed accuracy 97.5) on the tuning set; it would not pass.
+
 ## 7. The pilot (first, before any product code)
 
 3 real customers × 3 offers × 5 moments = 45 AI decisions, with the loaded Qwen3.6-27B.
