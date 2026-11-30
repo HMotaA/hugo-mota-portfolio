@@ -58,7 +58,7 @@ def _high_liq(state: dict, params: dict) -> bool:
 
 def _offer_lock12(offer: dict) -> bool:
     """Check if offer has a 12-month lock-in."""
-    return offer["lock_in_months"] == 12
+    return offer["lock_in_months"] == LONG_LOCK_IN_MONTHS
 
 
 def _not_digital(state: dict, params: dict) -> bool:
@@ -163,6 +163,9 @@ def history_exact(states: list[dict], catalogue: dict, params: dict) -> pd.DataF
 
 # --- Contrast analysis (part b) ---
 
+LONG_LOCK_IN_MONTHS = 12  # the catalogue's long lock-in option (config/offers.json)
+FEW_APP_LOGINS_PER_MONTH = 2
+
 N_BOOT = 1000
 BOOT_CHUNK = 100
 BOOT_SEED = 0
@@ -207,14 +210,14 @@ def add_flags(
     h["low_literacy"] = h["literacy"] < u["P2_literacy_threshold"]
     h["jargon"] = h["clarity"] == "jargon"
     h["liquidity_high"] = h["liquidity_need"] > params["fit"]["P3_liquidity_threshold"]
-    h["lock_12"] = h["lock_in_months"] == 12
+    h["lock_12"] = h["lock_in_months"] == LONG_LOCK_IN_MONTHS
     h["not_digital"] = ~h["digital"]
     h["call"] = h["channel"] == "call"
     h["trusting"] = h["trust"] >= u["P6_trust_threshold"]
     h["loan_yes"] = h["loan"] == "yes"
     h["basic_education"] = h["education"].isin({"basic.4y", "basic.6y", "illiterate"})
     h["loan_or_irregular"] = (h["loan"] == "yes") | (h["pay_calendar"] == "irregular")
-    h["few_app_logins"] = h["app_logins_month"] < 2
+    h["few_app_logins"] = h["app_logins_month"] < FEW_APP_LOGINS_PER_MONTH
     h["married"] = h["marital"] == "married"
     h["housing_yes"] = h["housing"] == "yes"
     return h

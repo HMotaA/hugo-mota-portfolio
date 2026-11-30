@@ -87,7 +87,7 @@ def sample_offer(state: dict, offer: dict, ctx: dict, late_ctx: dict,
     elif u["u_fit"] >= p_fit(state, offer, ctx, params):
         if ctx["balance_eur"] < offer["min_amount_eur"]:
             reasons.append("below_minimum")
-        elif (offer["lock_in_months"] == 12
+        elif (offer["lock_in_months"] == params["fit"]["P3_lock_in_months"]
               and state["liquidity_need"] > params["fit"]["P3_liquidity_threshold"]):
             reasons.append("dealbreaker_lockin")
         else:

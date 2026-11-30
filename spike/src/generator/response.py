@@ -19,10 +19,10 @@ def p1_phase(state: dict, ctx: dict, params: dict) -> str:
     if not exposed:
         return "none"
 
-    if 1 <= ctx["days_to_payday"] <= 5:
+    if 1 <= ctx["days_to_payday"] <= q["days_before_max"]:
         return "before"
 
-    if 0 <= ctx["days_since_payday"] <= 3:
+    if 0 <= ctx["days_since_payday"] <= q["days_after_max"]:
         return "after"
 
     return "none"
@@ -85,7 +85,7 @@ def p_fit(state: dict, offer: dict, ctx: dict, params: dict) -> float:
     if ctx["balance_eur"] < offer["min_amount_eur"]:
         return f["below_minimum_p"]
 
-    dealbreaker = (offer["lock_in_months"] == 12
+    dealbreaker = (offer["lock_in_months"] == f["P3_lock_in_months"]
                    and state["liquidity_need"] > f["P3_liquidity_threshold"])
 
     return _sigmoid(f["a_fit"] - (f["P3_lockin_dealbreaker"] if dealbreaker else 0.0))
