@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Decision A cell statistics (B-013b1, B-013b2, `spike/src/simulator/cells.py`): open rate, call-back
+  yes-rate and shrunk yes-rate-when-opened per persona type, weighted by membership.
 - Generated data is committed (`generated/`: the synthetic layer v0.6, forest predictions, simulator
   inputs) with a README and the UCI citation. A test fails CI if it no longer matches
   `sealed/params.json`, the source data hash or the forest settings. Outdated v0.4 and v0.5 removed.
