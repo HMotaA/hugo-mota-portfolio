@@ -21,7 +21,10 @@ from sklearn.model_selection import (
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
-CATEGORICAL = ["job", "marital", "education", "default", "housing", "loan", "poutcome", "contact", "campaign_type"]
+CATEGORICAL = [
+    "job", "marital", "education", "default", "housing", "loan",
+    "poutcome", "contact", "campaign_type",
+]
 NUMERIC = ["age", "previous", "never_contacted"]
 GRID = {
     "max_depth": [4, 6, 8, 12, 16, None],
@@ -32,6 +35,7 @@ GRID = {
 N_ITER = 100
 SEARCH_TREES = 300
 TREE_COUNTS = [50, 100, 200, 300, 500, 750, 1000]
+STABILITY_MAX_DIFF = 0.01
 
 
 def feature_frame(dev: pd.DataFrame) -> pd.DataFrame:
@@ -109,7 +113,7 @@ def select(results: pd.DataFrame) -> dict:
         ["_depth_key", "min_samples_leaf", "mean_log_loss"], ascending=[True, False, True]
     ).iloc[0]
 
-    result = {}
+    result: dict[str, Any] = {}
     for k in GRID:
         v = chosen[k]
         if pd.isna(v):
@@ -162,7 +166,7 @@ def seed_stability(
     """Return mean absolute diffs vs seed-0 predictions and a pass flag."""
     preds = [calibrated_model(X, y, settings, n_trees, s).predict_proba(X)[:, 1] for s in seeds]
     diffs = [float(np.mean(np.abs(p - preds[0]))) for p in preds[1:]]
-    return {"mean_abs_diff": diffs, "passed": max(diffs) < 0.01}
+    return {"mean_abs_diff": diffs, "passed": max(diffs) < STABILITY_MAX_DIFF}
 
 
 def bootstrap_predictions(
