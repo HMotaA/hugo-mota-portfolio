@@ -48,3 +48,4 @@
 | B-017b-caution-answer-key | Qwen3.6-27B | short | **Pass, nit** | response tests pass; identical to the reference except one continuation line indented one space less (cosmetic) | — |
 | B-017c-caution-state | Qwen3.6-27B | short | **Pass** | 23 passed in 5.59s; code identical to the reference (diff brief) | — |
 | B-017d-crm-notes | Qwen3.6-27B | short | **Pass** | 5 passed in 0.56s; code identical to the reference (diff brief) | — |
+| B-017e-leak-and-script | Qwen3.6-27B | short | **Pass** | 8 passed in 25.55s; code identical to the reference (diff brief) | — |

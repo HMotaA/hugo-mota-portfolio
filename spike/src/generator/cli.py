@@ -23,6 +23,7 @@ from .effects import (
 )
 from .inputs import SEALED_PARAMS, load_params, select_inputs, write_meta
 from .leak import leak_alarm
+from .notes import generate_notes, note_features
 from .offers import load_offers
 from .sampling import generate_history, generate_responses
 from .traits import generate_traits
@@ -56,8 +57,10 @@ def run(
 
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
+    notes, note_sources = generate_notes(traits, params)
     for name, frame in [("traits.csv.gz", traits), ("history.csv.gz", history),
-                         ("responses.csv.gz", responses)]:
+                         ("responses.csv.gz", responses), ("notes.csv.gz", notes),
+                         ("note_sources.csv.gz", note_sources)]:
         frame.to_csv(str(out_path / name), index=False)
 
     meta = write_meta(out_dir, SEALED_PARAMS, params["noise_scale"], len(inputs), params["global_seed"])
@@ -65,7 +68,8 @@ def run(
     states = states_of(inputs, traits)
     results = recoverability(add_flags(history, history_exact(states, catalogue, params), inputs, traits, params))
     effects = switch_off_effects(states, catalogue, params)
-    leak = leak_alarm(inputs, traits, (dev["y"] == "yes").to_numpy())
+    leak = leak_alarm(inputs, traits, (dev["y"] == "yes").to_numpy(),
+                      note_counts=note_features(note_sources, traits["customer_id"].to_numpy()))
 
     Path(known_effects_path).parent.mkdir(parents=True, exist_ok=True)
     with open(Path(known_effects_path), "w") as f:

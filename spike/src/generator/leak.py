@@ -13,8 +13,12 @@ from sklearn.model_selection import StratifiedKFold
 HARD_CATEGORICAL: list[str] = ["job", "marital", "education", "default", "housing", "loan", "poutcome"]
 HARD_NUMERIC: list[str] = ["age", "previous", "never_contacted"]
 SOFT_NUMERIC: list[str] = ["income_eur", "buffer_months", "digital", "literacy", "liquidity_need", "trust",
-                            "app_logins_month", "payday_dom"]
-SOFT_CATEGORICAL: list[str] = ["pay_calendar", "active_hours"]
+                            "app_logins_month", "payday_dom",
+                            # v0.7 financial background and v0.8 caution: every synthetic attribute is tested
+                            "mortgage_eur", "personal_loan_eur", "has_card", "revolving", "card_balance_eur",
+                            "card_min_payment_eur", "debt_to_income", "late_payments_12m", "n_debts",
+                            "caution", "caution_visible"]
+SOFT_CATEGORICAL: list[str] = ["pay_calendar", "active_hours", "why_short", "caution_tier", "caution_tier_visible"]
 N_FOLDS: int = 5
 
 
@@ -44,10 +48,13 @@ def _forest(seed: int) -> RandomForestClassifier:
 
 def leak_alarm(
     inputs: pd.DataFrame, traits: pd.DataFrame, y: np.ndarray, seed: int = 0,
+    note_counts: pd.DataFrame | None = None,
 ) -> dict[str, Any]:
-    """Run cross-validated leak check comparing hard-only vs. hard+soft AUC."""
+    """Run cross-validated leak check comparing hard-only vs. hard+soft AUC. Soft includes every synthetic trait and,
+    when given, what the CRM notes reveal (counts per category)."""
     hard = hard_features(inputs)
-    both = pd.concat([hard, soft_features(traits)], axis=1).reset_index(drop=True)
+    parts = [hard, soft_features(traits)] + ([note_counts.reset_index(drop=True)] if note_counts is not None else [])
+    both = pd.concat(parts, axis=1).reset_index(drop=True)
     y_int = y.astype(int)
 
     folds = StratifiedKFold(N_FOLDS, shuffle=True, random_state=seed)
