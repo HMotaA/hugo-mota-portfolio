@@ -53,9 +53,13 @@ def test_development_block_is_2008_09_dev_only(dev):
 def test_feature_lists():
     assert HARD_CATEGORICAL == ["job", "marital", "education", "default", "housing", "loan", "poutcome"]
     assert HARD_NUMERIC == ["age", "previous", "never_contacted"]
+    # v0.8: every synthetic attribute is tested (the v0.7 financial background had been left out; corrected)
     assert SOFT_NUMERIC == ["income_eur", "buffer_months", "digital", "literacy", "liquidity_need", "trust",
-                            "app_logins_month", "payday_dom"]
-    assert SOFT_CATEGORICAL == ["pay_calendar", "active_hours"]
+                            "app_logins_month", "payday_dom",
+                            "mortgage_eur", "personal_loan_eur", "has_card", "revolving", "card_balance_eur",
+                            "card_min_payment_eur", "debt_to_income", "late_payments_12m", "n_debts",
+                            "caution", "caution_visible"]
+    assert SOFT_CATEGORICAL == ["pay_calendar", "active_hours", "why_short", "caution_tier", "caution_tier_visible"]
     assert N_FOLDS == 5
 
 
