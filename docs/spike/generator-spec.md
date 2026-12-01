@@ -538,3 +538,38 @@ manual workers 19%; unknown default 22%, known default 50%); short of money: str
 The new random numbers use stream `finance` (generator 0.4.0); income, payday and every other trait are unchanged.
 
 Every existing check and the leak alarm must still pass after regeneration (world v0.8).
+
+## 19. Amendment v0.8: caution tier and CRM notes (approved 2026-11-30)
+
+Strategy: `docs/spike/financial-background.md` sections 8–10. New random streams `caution` (6) and `notes` (7), so every
+existing draw is unchanged. Values are **assumptions** unless a source is named; directions follow the research.
+
+**Caution score** c (higher = more cautious), hidden truth:
+generation (under 25 −1.0, 25–34 −0.5, 35–44 0, 45–54 +0.4, 55–64 +0.8, 65+ +1.4) + main persona type (retirees +0.4,
+older manual workers +0.2, young single graduates −0.2, previous responders −0.6, others 0) − 0.8·[revolving and
+utilisation > 0.5] − 0.4·[accepted any offer in the message history] − 0.4·[previous campaign success] + 0.3·[savings
+< 0.5 months] + 0.3·[late payments ≥ 2] + 0.4·ε. Tiers: ≤ −1.0 impulsive, ≤ −0.3 open, ≤ 0.4 balanced, ≤ 1.2 cautious,
+above that ultra cautious. The persona sees the tier computed **without ε** (`caution_visible`).
+
+**Answer key:** deposit fit logit − 0.4·c; decision logit − 0.5·c; consolidation interest logit − 0.5·c (the relevance
+rule stays). A balance below the minimum stays a near-certain no.
+
+**CRM notes** (bank-held text; template-based, seeded, never written by an AI):
+- Number per customer: Poisson(2.0), at most 5. Each note is, independently: **informative** (50%): a cue drawn from a
+  category the customer truly belongs to; **neutral** (40%): routine service; **misleading** (10%): a cue from a
+  category the customer does *not* belong to.
+- Categories and when a customer belongs to them: **structural** (debt-to-income > 0.4 or income < EUR 700),
+  **behavioural** (revolving with ≥ 1 late payment), **upcoming expense** (liquidity need > 0.6, the hidden trait
+  behind the 12-month lock-in deal-breaker), **cautious** (tier cautious or ultra), **open** (tier open or impulsive).
+  A customer in no category gets a neutral note instead of an informative one.
+- Each category has 4–6 paraphrases written in CRM shorthand, with indirect cues rather than labels (e.g. structural:
+  "Cust asked to move DD to after the 28th", "Mentioned overtime cut since spring"; behavioural: "Requested card limit
+  increase, 2nd time this yr", "Disputed late fee on card"; upcoming expense: "Asked about early withdrawal rules, car
+  needs work"; cautious: "Asked if deposits are covered by the guarantee fund"; open: "Asked about the new savings
+  goals in the app"). The full list lives in `sealed/params.json`.
+- Output: `notes.csv.gz` (customer_id, note_id, text) and, sealed, the source of each note (category, informative /
+  neutral / misleading).
+
+**Checks:** every existing check and the leak alarm (notes and caution must not improve prediction of the real
+2008–09 yes/no); tier shares by age go the research direction; notes per customer and the informative share match the
+rates above within sampling error.
