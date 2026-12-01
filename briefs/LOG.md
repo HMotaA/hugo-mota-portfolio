@@ -46,3 +46,4 @@
 | B-016c customer state | Qwen3.6-27B | short | **Pass** | sampling tests pass; code identical to the reference. All three B-016 briefs passed first time, identical to the reference | — |
 | B-017a-caution-traits | Qwen3.6-27B | short | **Pass** | 32 trait tests pass; identical to the reference apart from one blank line (the chain's comparison was too strict; now ignores blank lines) | — |
 | B-017b-caution-answer-key | Qwen3.6-27B | short | **Pass, nit** | response tests pass; identical to the reference except one continuation line indented one space less (cosmetic) | — |
+| B-017c-caution-state | Qwen3.6-27B | short | **Pass** | 23 passed in 5.59s; code identical to the reference (diff brief) | — |
