@@ -171,6 +171,32 @@ bootstrap (1,000 resamples). **Sample:** 100 held-out customers, one analyst cal
 the difference above 0. Beating only the structured rules is reported but doesn't pass: the point is whether the AI
 reads text better than keywords do.
 
+## 6f. How the AI layer is judged from now on (user, 2026-11-30)
+
+The random forest gives the static historical starting point; **an AI persona for every customer adds the layer of
+behavioural complexity** (context, background, the moment). Without real data on that layer, we **compare but never
+call a winner**: results against rules or the synthetic answer key are descriptions, not verdicts (the gate results
+above stay on record as such). The one real benchmark is **2010**, used once at the end (E8 to be amended, before
+opening 2010, to include "forest + AI persona layer"). Work proceeds in **refinement rounds**: add complexity → sanity
+checks (hard facts, directions backed by real data or research, coherence) → describe differences with examples.
+
+## 6g. Refinement R1: memory across contacts
+
+**Grounding in the real data (2008–09, association, not proven cause):** within a campaign, more calls go with fewer
+yes (mass campaigns: 6.9% at one call, 4.6% at 6–10, 2.8% at 11+): **fatigue**. Across past campaigns, more previous
+contacts go with far more yes (8% none, 16% one, 33% two, 51% three or more): **relationship**.
+
+**What changes in the persona:** a contact log in its prompt: the recent offers of this campaign, each with the
+persona's own previous reaction and reason, plus its longer relationship with the bank (earlier campaigns, real field).
+
+**Simulation:** the same offer three times in one campaign, about a week apart, with memory vs. without memory,
+20 held-out customers, two offers.
+
+**Sanity checks (descriptive):** acceptance falls across repeated contacts with memory; customers with earlier
+successful campaigns are warmer; a "not before payday" refusal can turn when the moment changes; the persona refers to
+the earlier contacts correctly; hard facts still hold. Shown beside the forest, whose probability is the same for every
+contact.
+
 ## 7. The pilot (first, before any product code)
 
 3 real customers × 3 offers × 5 moments = 45 AI decisions, with the loaded Qwen3.6-27B.
