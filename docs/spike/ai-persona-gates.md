@@ -248,6 +248,6 @@ site ships the recorded runs; `make live` lets an interviewer type any offer and
      differs), a stratified sample per type sized by a power check, the card first so the model can reuse it from
      its prompt cache, and the structured answer only for fast iterations.
   2. **The model bake-off above**, for a possible 2–4× from the faster installed models.
-  3. **A LoRA/QLoRA student** (3–4B, MLX) as the fast screen, with Qwen3.6-27B as the referee on paired samples.
+  3. **A small fast model** (3–4B, LoRA/QLoRA, MLX) for quick checks, with Qwen3.6-27B confirming promising changes on paired samples.
      It needs varied offers and messages in its training data, clean answers only, and a customer-ID holdout fixed
      before training. It is distillation, so it never claims real-world accuracy.
