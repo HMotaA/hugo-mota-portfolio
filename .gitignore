@@ -7,3 +7,6 @@ data/raw/
 
 # Generated data is committed (see generated/README.md); only these stay local
 .coverage
+
+# E8 AI-layer run output while it runs (committed when the run is complete)
+reports/e8/run/
