@@ -44,3 +44,4 @@
 | B-016a financial background (inputs, traits) | Qwen3.6-27B | short | **Pass** | trait tests pass; code identical to the reference (two files, exact code in the brief) | — |
 | B-016b answer key: late payments, consolidation | Qwen3.6-27B | short | **Pass** | response tests pass; code identical to the reference | — |
 | B-016c customer state | Qwen3.6-27B | short | **Pass** | sampling tests pass; code identical to the reference. All three B-016 briefs passed first time, identical to the reference | — |
+| B-017a-caution-traits | Qwen3.6-27B | short | **Pass** | 32 trait tests pass; identical to the reference apart from one blank line (the chain's comparison was too strict; now ignores blank lines) | — |

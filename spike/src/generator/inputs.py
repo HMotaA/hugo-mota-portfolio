@@ -16,9 +16,9 @@ ALLOWED_COLUMNS = [
     "housing", "loan", "previous", "poutcome", "never_contacted",
 ]
 
-STREAMS = {"traits": 1, "calendar": 2, "history": 3, "responses": 4, "finance": 5}
+STREAMS = {"traits": 1, "calendar": 2, "history": 3, "responses": 4, "finance": 5, "caution": 6, "notes": 7}
 
-GENERATOR_VERSION = "0.4.0"
+GENERATOR_VERSION = "0.5.0"
 
 
 def select_inputs(raw: pd.DataFrame) -> pd.DataFrame:

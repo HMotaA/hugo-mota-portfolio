@@ -14,6 +14,7 @@ TRAIT_COLUMNS = [
     "trust", "active_hours", "app_logins_month",
     "mortgage_eur", "personal_loan_eur", "has_card", "revolving", "card_balance_eur", "card_min_payment_eur",
     "debt_to_income", "late_payments_12m", "n_debts", "why_short",
+    "caution", "caution_tier", "caution_visible", "caution_tier_visible",
 ]
 
 
@@ -201,6 +202,33 @@ def _why_short(buffer: float, squeeze: float, income: float, revolving: bool, la
     return "structural" if structural else "behavioural" if behavioural else "none"
 
 
+
+def _caution_visible(row: Any, revolving: bool, utilisation: float, buffer: float, late: int, c: dict) -> float:
+    """Caution from what a bank can see (amendment v0.8): generation, the real fields that define the persona types,
+    previous campaign success, card spending, savings and late payments. Higher means more cautious."""
+    score = next(v for limit, v in c["age_terms"] if row.age <= limit)
+    if row.job == "retired":
+        score += c["retired"]
+    if row.job in c["manual_jobs"] and row.age >= c["manual_age"]:
+        score += c["manual_45_plus"]
+    if row.marital == "single" and row.education == "university.degree" and row.age < c["young_age"]:
+        score += c["young_single_grad"]
+    if row.poutcome == "success":
+        score += c["previous_success"]
+    if revolving and utilisation > c["big_spender_utilisation"]:
+        score += c["big_spender"]
+    if buffer < c["low_savings_months"]:
+        score += c["low_savings"]
+    if late >= c["late_stress_min"]:
+        score += c["late_stress"]
+    return score
+
+
+def caution_tier(score: float, c: dict) -> str:
+    """Map a caution score to its tier: impulsive, open, balanced, cautious, ultra cautious."""
+    return next(name for limit, name in c["tiers"] if score <= limit)
+
+
 def _digital(u_digital: float, age: int, t: dict) -> bool:
     """Return whether the customer is a digital-native user."""
     return u_digital < t["digital_share_by_age_band"][age_band(age)]
@@ -276,6 +304,10 @@ def _one_customer(
     squeeze = (mortgage + personal + card_min) / income
     buffer = _buffer(row.age, row.loan, row.default, z_inc, d["e_buffer"], noise_scale, t, revolving, squeeze)
     late = _late_payments(revolving, squeeze, row.default, literacy, f, fd)
+    cp = t["caution"]
+    utilisation = card_balance / (f["card_limit_income_multiple"] * income) if card_balance > 0 else 0.0
+    visible = _caution_visible(row, revolving, utilisation, buffer, late, cp)
+    hidden = visible + cp["noise"] * noise_scale * customer_rng(row.customer_id, "caution", seed).standard_normal()
     is_digital = _digital(d["u_digital"], row.age, t)
     liquidity = _liquidity_need(buffer, row.loan, pay_cal, d["e_liq"], noise_scale, t)
     trust = _trust(row.poutcome, d["e_trust"], noise_scale, t)
@@ -307,6 +339,10 @@ def _one_customer(
         "late_payments_12m": late,
         "n_debts": int(row.housing == "yes") + int(row.loan == "yes") + int(revolving),
         "why_short": _why_short(buffer, squeeze, income, revolving, late, f),
+        "caution": hidden,
+        "caution_tier": caution_tier(hidden, cp),
+        "caution_visible": visible,
+        "caution_tier_visible": caution_tier(visible, cp),
     }
 
 
