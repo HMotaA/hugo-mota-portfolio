@@ -93,9 +93,9 @@ customers apart. The user: give each persona a **caution tier**, from **who they
 | Layer | Term |
 |---|---|
 | Generation (risk tolerance falls with age, mostly after 45–60; crisis cohorts stay cautious) | under 25 −1.0 · 25–34 −0.5 · 35–44 0 · 45–54 +0.4 · 55–64 +0.8 · 65+ +1.4 |
-| Persona type (main type) | retirees +0.4 · older manual workers +0.2 · young single graduates −0.2 · previous responders −0.6 · others 0 |
+| Persona type, from its defining real fields | retired +0.4 · blue-collar or housemaid aged 45+ +0.2 · single graduates under 35 −0.2 |
 | Big spender (revolving, card utilisation > 50%) | −0.8 |
-| Has accepted a bank offer before (history), or previous campaign success | −0.4 each |
+| Previous campaign success (real field) | −0.6 (corrected: the history term was circular; see spec §19) |
 | Almost no savings (< 0.5 months) | +0.3 |
 | Two or more late payments (stress) | +0.3 |
 | Individual noise (answer key only; new random stream) | +0.4·ε |

@@ -545,11 +545,15 @@ Strategy: `docs/spike/financial-background.md` sections 8–10. New random strea
 existing draw is unchanged. Values are **assumptions** unless a source is named; directions follow the research.
 
 **Caution score** c (higher = more cautious), hidden truth:
-generation (under 25 −1.0, 25–34 −0.5, 35–44 0, 45–54 +0.4, 55–64 +0.8, 65+ +1.4) + main persona type (retirees +0.4,
-older manual workers +0.2, young single graduates −0.2, previous responders −0.6, others 0) − 0.8·[revolving and
-utilisation > 0.5] − 0.4·[accepted any offer in the message history] − 0.4·[previous campaign success] + 0.3·[savings
-< 0.5 months] + 0.3·[late payments ≥ 2] + 0.4·ε. Tiers: ≤ −1.0 impulsive, ≤ −0.3 open, ≤ 0.4 balanced, ≤ 1.2 cautious,
-above that ultra cautious. The persona sees the tier computed **without ε** (`caution_visible`).
+generation (under 25 −1.0, 25–34 −0.5, 35–44 0, 45–54 +0.4, 55–64 +0.8, 65+ +1.4) + persona-type tilt from the real
+fields that define the types (retired +0.4; blue-collar or housemaid aged 45+ +0.2; single university graduates under 35
+−0.2) − 0.6·[previous campaign success] − 0.8·[revolving and utilisation > 0.5] + 0.3·[savings < 0.5 months] +
+0.3·[late payments ≥ 2] + 0.4·ε. Tiers: ≤ −1.0 impulsive, ≤ −0.3 open, ≤ 0.4 balanced, ≤ 1.2 cautious, above that
+ultra cautious. The persona sees the tier computed **without ε** (`caution_visible`).
+
+*Corrected before any code (disclosed):* the draft used "accepted an offer in the message history", which is circular
+(the history is generated from caution), and counted previous responders twice (type tilt and success term). Both are
+replaced as above; the type tilt uses the defining real fields, so the generator doesn't depend on the clustering.
 
 **Answer key:** deposit fit logit − 0.4·c; decision logit − 0.5·c; consolidation interest logit − 0.5·c (the relevance
 rule stays). A balance below the minimum stays a near-certain no.
