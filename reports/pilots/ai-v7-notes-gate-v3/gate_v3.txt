@@ -1,0 +1,7 @@
+# Gate v3: reading the CRM notes (held-out, 100 customers)
+
+Average macro-F1: AI 47.9 | keywords 54.6 | structured rules 35.2
+Upcoming expense F1: AI 67.6 | keywords 63.5 | structured 33.8
+Caution tier F1: AI 28.3 | keywords 45.7 | structured 36.7
+AI - keywords: -6.7, 95% range [-12.9, -0.3]
+GATE v3: FAIL (needs >= 5 with the range above 0)
