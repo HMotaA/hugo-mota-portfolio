@@ -163,7 +163,20 @@ button.pill[aria-pressed="true"] { background: var(--accent); color: var(--night
 .legend svg { vertical-align: -2px; margin-right: 5px }
 .river .num { font: 500 0.9rem var(--font-data); text-align: right; font-variant-numeric: tabular-nums }
 
-/* chapter 5: whom to contact */
+/* chapter 5: decision A (200 futures per channel) then decision B (whom to call) */
+.dhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 28px 0 10px }
+.dhead h3 { margin: 0; font: 700 1.25rem/1.2 var(--font-display); letter-spacing: -0.02em; text-transform: none }
+.dtag { font: 500 11px var(--font-data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dust) }
+.b-pre { color: var(--dust) }
+.fancontrols { margin: 0 0 10px }
+.fancontrols select { max-width: 100% }
+button.pill.run { background: var(--star); color: var(--night); border-color: var(--star) }
+button.pill.run:hover { background: var(--accent); border-color: var(--accent) }
+.fanfig { background: var(--panel); border-radius: 14px; padding: 12px 12px 4px; max-width: 860px }
+#fan { width: 100%; height: 300px; display: block }
+.fanverdict { font-family: var(--font-display); font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.3; max-width: 52ch; min-height: 2.6em; margin: 14px 0 4px; text-wrap: balance }
+.fanverdict b { color: var(--accent) }
+@media (max-width: 640px) { #fan { height: 280px } }
 .ratio { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 22px }
 .ratio input { width: min(320px, 100%); accent-color: var(--accent) }
 .ratio output { font: 600 1.4rem var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums }
@@ -189,7 +202,7 @@ footer { padding-block: 40px 60px; color: var(--faint); font-size: 0.8rem }
 <nav class="chapters" aria-label="Chapters"><div class="wrap" id="nav">
   <span class="brand">Customer Behavior Lab</span>
   <a href="#meet"><b>1</b>Meet them</a><a href="#types"><b>2</b>Ten kinds</a><a href="#persona"><b>3</b>The AI layer</a>
-  <a href="#why"><b>4</b>Why no</a><a href="#try"><b>5</b>Whom to call</a><a href="#trust"><b>6</b>Trust</a><a href="#built"><b>7</b>How it's built</a>
+  <a href="#why"><b>4</b>Why no</a><a href="#try"><b>5</b>Decide</a><a href="#trust"><b>6</b>Trust</a><a href="#built"><b>7</b>How it's built</a>
 </div></nav>
 
 <!-- 1 -->
@@ -258,9 +271,18 @@ footer { padding-block: 40px 60px; color: var(--faint); font-size: 0.8rem }
 
 <!-- 5 -->
 <section class="ch" id="try"><div class="wrap">
-  <div class="eyebrow">5 · <span class="q">Whom should the bank call?</span></div>
-  <h2>A call pays when a yes is worth more than the calls it takes.</h2>
-  <p class="lede">Set how much one yes is worth compared with one call. Each row shows the type's real yes-rate on a standard call from 20 forests trained on different samples, so the spread is real uncertainty.</p>
+  <div class="eyebrow">5 · <span class="q">What would the bank decide?</span></div>
+  <h2>Two decisions: how to reach each type, and whom to call.</h2>
+
+  <div class="dhead"><span class="dtag">Decision A</span><h3>How to reach this type</h3><span class="badge b-syn">Synthetic</span><span class="badge b-pre">Not yet validated</span></div>
+  <p class="lede">One offer, four channels, <b>200 possible futures</b> drawn from the simulated message history. Each dot is one future's acceptance rate. The label says how often the leading channel stays within 1 point of the best: Robust (80%+ of futures), Leaning (50–80%), Depends on assumptions (under 50%).</p>
+  <div class="row fancontrols"><label for="fantype" class="eyebrow">Type</label><select id="fantype"></select><button class="pill run" id="fanrun">Run 200 futures</button></div>
+  <div class="fanfig"><canvas id="fan" role="img" aria-label="200 simulated acceptance rates for each of four channels, for the chosen persona type"></canvas></div>
+  <p class="fanverdict" id="fanverdict" aria-live="polite"></p>
+  <p class="note" id="fancap"></p>
+
+  <div class="dhead" style="margin-top:48px"><span class="dtag">Decision B</span><h3>Whom to call</h3><span class="badge b-real">Real</span></div>
+  <p class="lede">A call pays when a yes is worth more than the calls it takes. Set how much one yes is worth compared with one call. Each row shows the type's real yes-rate on a standard call from 20 forests trained on different samples, so the spread is real uncertainty.</p>
   <div class="ratio"><label for="ratio" class="eyebrow">A yes is worth</label><input type="range" id="ratio" min="2" max="20" step="0.5" value="8"><output id="ratioOut" for="ratio"></output><span class="badge b-syn">Example input</span></div>
   <div class="whom" id="whom"></div>
   <p class="note">Every customer standardized to a mobile call in a mass campaign, so types are compared on equal terms. The ratio is a business input, not data. The AI layer joins this decision only in the 2010 challenge.</p>
@@ -580,6 +602,98 @@ function rivers() {
       <div class="open" style="width:${r.opened}%;background:${dim(T.hue)};border-color:${base(T.hue)}"></div><div class="yes" style="width:${Math.max(r.yes, 0.6)}%;background:${bright(T.hue)}"></div></div>
       <span class="num">${r.yes.toFixed(1)}%</span></div>`).join("") + `<div class="legend"><span><svg width="14" height="10" aria-hidden="true"><rect x="0.75" y="0.75" width="12.5" height="8.5" rx="2" fill="${dim(T.hue)}" stroke="${base(T.hue)}" stroke-width="1.5"/></svg>Opened</span><span><svg width="14" height="10" aria-hidden="true"><rect width="14" height="10" rx="2" fill="${bright(T.hue)}"/></svg>Said yes</span></div>`;
 }
+/* ---------- 5a. decision A: 200 futures per channel (ported from the lab-notebook direction, restyled) ---------- */
+const CH = { app: "App push", sms: "SMS", email: "Email", call: "Phone call" };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const verdictLabel = p => p >= 0.8 ? "Robust" : p >= 0.5 ? "Leaning" : "Depends on assumptions";
+function fanChart() {
+  const canvas = $("fan"), ctx = canvas.getContext("2d"), sl = $("fantype");
+  let anim = null, pts = [], seen = false;
+  const typeNow = () => sel < 0 ? S.types.reduce((b, x, i) => x.yes > S.types[b].yes ? i : b, 0) : sel;
+  S.types.forEach((t, i) => sl.add(new Option(t.name, i)));
+  function size() {
+    const r = canvas.getBoundingClientRect(), d = devicePixelRatio || 1;
+    canvas.width = r.width * d; canvas.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function layout(t) {
+    const f = S.fan[t], r = canvas.getBoundingClientRect(), hue = S.types[t].hue;
+    const all = f.draws.flat(), lo = 0, hi = Math.ceil(Math.max(...all) + 1);
+    const L = r.width < 480 ? 78 : 92, R = r.width - 12, rowH = (r.height - 40) / 4;
+    const x = v => L + (v - lo) / (hi - lo) * (R - L);
+    const targets = [];
+    f.draws.forEach((row, c) => row.forEach((v, i) => {
+      const jitter = ((i * 9301 + 49297) % 233280) / 233280 - 0.5;   // fixed jitter: a future keeps its place
+      targets.push({ x: x(v), y: 14 + rowH * c + rowH / 2 + jitter * rowH * 0.55, c });
+    }));
+    return { f, x, lo, hi, L, R, rowH, targets, hue };
+  }
+  function draw(g) {
+    const r = canvas.getBoundingClientRect();
+    ctx.clearRect(0, 0, r.width, r.height);
+    ctx.font = "12px " + css("--font-data"); ctx.textBaseline = "middle";
+    const best = g.f.p_within.indexOf(Math.max(...g.f.p_within)), step = g.hi > 24 ? 5 : r.width < 480 ? 4 : 2;
+    for (let v = g.lo; v <= g.hi; v += step) {
+      const X = g.x(v); ctx.strokeStyle = css("--grid"); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X, 6); ctx.lineTo(X, r.height - 26); ctx.stroke();
+      ctx.fillStyle = css("--faint"); ctx.textAlign = "center"; ctx.fillText(v + "%", X, r.height - 10);
+    }
+    ctx.textAlign = "left";
+    g.f.channels.forEach((c, i) => {
+      ctx.fillStyle = i === best && g.done ? css("--accent") : css("--star");
+      ctx.fillText(CH[c], 0, 14 + g.rowH * i + g.rowH / 2);
+    });
+    ctx.strokeStyle = `oklch(0.74 0.14 ${g.hue} / 0.08)`; ctx.lineWidth = 1;   // trails: texture only
+    pts.forEach(p => { ctx.beginPath(); ctx.moveTo(g.L, p.oy); ctx.quadraticCurveTo((g.L + p.x) / 2, p.oy, p.x, p.y); ctx.stroke(); });
+    ctx.fillStyle = base(g.hue);                                               // one future = one dot, in the type's hue
+    pts.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 7); ctx.fill(); });
+    if (g.done) {
+      ctx.strokeStyle = css("--star"); ctx.lineWidth = 2;                       // median of the 200 futures per channel
+      g.f.median.forEach((m, i) => { const y = 14 + g.rowH * i + g.rowH / 2, X = g.x(m); ctx.beginPath(); ctx.moveTo(X, y - g.rowH * 0.32); ctx.lineTo(X, y + g.rowH * 0.32); ctx.stroke(); });
+      const y = 14 + g.rowH * best + g.rowH / 2, m = g.x(g.f.median[best]);
+      ctx.strokeStyle = css("--accent"); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(m, y, Math.min(46, (g.R - g.L) * 0.14), g.rowH * 0.42, -0.06, 0, 7); ctx.stroke();
+    }
+  }
+  function run() {
+    const t = typeNow(), g = layout(t), r = canvas.getBoundingClientRect();
+    sl.value = t;
+    if (pts.length !== g.targets.length) pts = g.targets.map(() => ({ x: g.L, y: r.height / 2, vx: 0, vy: 0, oy: r.height / 2 }));
+    pts.forEach((p, i) => { p.tx = g.targets[i].x; p.ty = g.targets[i].y; p.oy = 14 + g.rowH * g.targets[i].c + g.rowH / 2; });
+    const f = g.f, best = f.p_within.indexOf(Math.max(...f.p_within)), v = $("fanverdict");
+    v.textContent = "Running 200 futures…";
+    const finish = () => {
+      g.done = true; draw(g);
+      v.innerHTML = `<span style="color:${bright(g.hue)}">${esc(S.types[t].name)}</span>: <b>${CH[f.channels[best]]}</b> stays within 1 point of the best channel in ${Math.round(f.p_within[best] * 100)}% of futures. ${verdictLabel(f.p_within[best])}.`;
+      $("fancap").innerHTML = `<span class="badge b-syn">Synthetic</span> ${esc(S.fan_offer)}. Median acceptance by channel: ` + f.channels.map((c, i) => `${CH[c]} ${f.median[i].toFixed(1)}%`).join(", ")
+        + ". White ticks are medians. The message history is simulated, and the simulator is <b>not yet validated</b>: its checks (B-013e) are pending, so read this as the method, not a result.";
+    };
+    cancelAnimationFrame(anim);
+    if (reduce) { pts.forEach(p => { p.x = p.tx; p.y = p.ty; }); return finish(); }
+    const k = 120, d = 2 * Math.sqrt(k);   // critically damped spring: retargetable mid-flight
+    let last = performance.now();
+    const start = last;
+    const step = now => {
+      const dt = Math.min(0.032, (now - last) / 1000); last = now; let moving = false;
+      pts.forEach((p, i) => {
+        const delay = (i % 200) / 200 * 0.35; if (now - start < delay * 1000) return;
+        p.vx += (k * (p.tx - p.x) - d * p.vx) * dt; p.vy += (k * (p.ty - p.y) - d * p.vy) * dt;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) > 0.3) moving = true;
+      });
+      g.done = false; draw(g);
+      if (moving || now - start < 400) anim = requestAnimationFrame(step); else finish();
+    };
+    anim = requestAnimationFrame(step);
+  }
+  sl.onchange = () => choose(+sl.value);
+  $("fanrun").onclick = () => { pts = []; run(); };
+  listeners.push(() => { sl.value = typeNow(); if (seen) run(); });
+  size(); sl.value = typeNow();
+  // first run when the chapter comes into view, so the 200 futures are seen arriving
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !seen) { seen = true; run(); io.disconnect(); } }, { threshold: 0.35 });
+  io.observe(canvas);
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); if (seen) { pts = []; run(); } }, 150); });
+}
+
 /* ---------- 5. whom to contact ---------- */
 function whom() {
   const ratio = +$("ratio").value; $("ratioOut").textContent = `${ratio} calls`;
@@ -607,7 +721,7 @@ Promise.all([fetch("story.json").then(r => r.json()), fetch("galaxy.json").then(
   S = s;
   const sl = $("type"); S.types.forEach((t, i) => sl.add(new Option(t.name, i))); sl.onchange = () => choose(+sl.value);
   listeners.push(readout, rivers, whom);
-  gallery(); readout(); rivers(); forestFavourite(); gateChart();
+  gallery(); readout(); rivers(); forestFavourite(); gateChart(); fanChart();
   $("ratio").oninput = whom; whom(); nav();
   // without WebGL the 3D view can't start; every other chapter still works and the group list stays usable
   try { galaxy(g); } catch (e) { console.error(e); $("readout").textContent = "The 3D view can't start on this device. Pick a group from the list."; }

@@ -171,7 +171,7 @@ def main() -> None:
     edges = np.geomspace(0.01, 0.8, 41)                      # log bins of the forest's probability, all customers (real)
     hist = np.histogram(fp.clip(0.01, 0.8).to_numpy(), bins=edges)[0]
     story_hist = {"edges": [round(float(e), 5) for e in edges], "counts": hist.tolist()}
-    story = {"forest_hist": story_hist, "types": types, "funnel": data["funnel"], "fan_offer": data["fan_offer"], "offers": OFFERS,
+    story = {"forest_hist": story_hist, "types": types, "funnel": data["funnel"], "fan": data["fan"], "fan_offer": data["fan_offer"], "offers": OFFERS,
              "customers": customers, "answers": answers,
              "provenance": {"real": "UCI Bank Marketing, 2008-09 development block (CC BY 4.0)",
                             "synthetic": f"world {WORLD.name}: configured persona background, open rates, funnels",

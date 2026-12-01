@@ -57,3 +57,20 @@ has run). The old chapter-3 chart and the "In their words" quotes block are gone
 | Reduced motion | The step figures' fade is off under `prefers-reduced-motion`; the galaxy shows its end state (unchanged) |
 | Five-second / retell | Chapter 3: "a story about two customers: the model's favourite keeps saying no". Chapter 4: "most people understood the SMS; money stopped them, in their own words" |
 | Known limits | The wide figures (histogram, year view, all customers) scale down on phones: small but legible, to be redrawn for phones in the build. The quote screen is a keyword screen, not a proof |
+
+## Round 4: decision A (200 futures) added to chapter 5 (2026-11-30)
+
+The fan chart from the lab-notebook direction (user: "really like the graph… you can use it") as decision A, before
+decision B. Restyled to the night system: labels `--star`, ticks `--faint`, gridlines `--grid`, one dot per future in the
+chosen type's base hue, trails at 8% of that hue (texture), white median tick per channel, the leading channel and its
+ellipse in `--accent`. Uses the shared type selection; runs when the chart comes into view and on every type change.
+Badged Synthetic and "Not yet validated" (checks B-013e pending), said again in the caption.
+
+| Check | Result |
+|---|---|
+| Palette | Pass (exit 0); no raw colours. Dots: base hue on `--panel` ≥ 3:1 (as the type hues, checked separately). Trails accepted as texture: 200 overlapping strokes; the dots, medians and printed medians carry the data |
+| No horizontal scroll | Pass at 1440, 1024 and 375 px |
+| Console | No errors (apart from headless Chromium's missing WebGL for the galaxy) |
+| Reduced motion | Pass: the futures land in place at once, verdict and caption shown |
+| 375 px | Fixed while auditing: axis labels touched (ticks every 4 points on narrow screens); the accent ellipse scales with the plot |
+| Harness note | Headless virtual time stalls on the spring animation; screenshots used a `requestAnimationFrame` shim in the audit copy only |
