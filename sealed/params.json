@@ -1,6 +1,6 @@
 {
   "_comment": "Sealed generator parameters (Design choices). Only the generator reads this file. Never pass it, or docs/spike/generator-spec.md, to the persona pipeline or its prompts.",
-  "version": "0.7",
+  "version": "0.8",
   "global_seed": 20251129,
   "noise_scale": 1.0,
   "read": {
@@ -57,13 +57,15 @@
     "thin_buffer_penalty": 0.8,
     "thin_buffer_months": 1.0,
     "late_penalty": 0.3,
-    "late_cap": 3
+    "late_cap": 3,
+    "b_caution": 0.4
   },
   "decide": {
     "a_dec": -1.2,
     "b_rate": 1.0,
     "b_trust": 1.5,
-    "reference_rate_pct": 2.0
+    "reference_rate_pct": 2.0,
+    "b_caution": 0.5
   },
   "P1_payday_window": {
     "buffer_threshold_months": 1.0,
@@ -219,6 +221,73 @@
       "personal_share_median": 0.08,
       "personal_share_sigma": 0.4,
       "max_loan_share": 0.5
+    },
+    "caution": {
+      "age_terms": [
+        [
+          24,
+          -1.0
+        ],
+        [
+          34,
+          -0.5
+        ],
+        [
+          44,
+          0.0
+        ],
+        [
+          54,
+          0.4
+        ],
+        [
+          64,
+          0.8
+        ],
+        [
+          200,
+          1.4
+        ]
+      ],
+      "retired": 0.4,
+      "manual_45_plus": 0.2,
+      "manual_jobs": [
+        "blue-collar",
+        "housemaid"
+      ],
+      "manual_age": 45,
+      "young_single_grad": -0.2,
+      "young_age": 35,
+      "previous_success": -0.6,
+      "big_spender": -0.8,
+      "big_spender_utilisation": 0.5,
+      "low_savings": 0.3,
+      "low_savings_months": 0.5,
+      "late_stress": 0.3,
+      "late_stress_min": 2,
+      "noise": 0.4,
+      "tiers": [
+        [
+          -1.0,
+          "impulsive"
+        ],
+        [
+          -0.3,
+          "open"
+        ],
+        [
+          0.4,
+          "balanced"
+        ],
+        [
+          1.2,
+          "cautious"
+        ],
+        [
+          1000000000.0,
+          "ultra cautious"
+        ]
+      ]
     }
   },
   "inertia": {
@@ -232,6 +301,57 @@
     "b_squeeze": 2.0,
     "squeeze_cap": 1.0,
     "b_revolving": 1.0,
-    "b_late": 0.5
+    "b_late": 0.5,
+    "b_caution": 0.5
+  },
+  "notes": {
+    "rate": 2.0,
+    "max": 5,
+    "p_informative": 0.5,
+    "p_neutral": 0.4,
+    "upcoming_liquidity": 0.6,
+    "categories": {
+      "structural": [
+        "Cust asked to move DD to after the {payday}",
+        "Mentioned overtime cut since spring",
+        "Asked about a payment holiday on the mortgage",
+        "Said money is tight since prices went up",
+        "Asked to split this month's loan instalment",
+        "Cust phoned re: bounced DD, says salary late"
+      ],
+      "behavioural": [
+        "Requested card limit increase, 2nd time this yr",
+        "Disputed late fee on card",
+        "Asked why card minimum payment went up",
+        "Card declined online, asked to raise limit",
+        "Asked to change card payment date again"
+      ],
+      "upcoming_expense": [
+        "Asked about early withdrawal rules, car needs work",
+        "Mentioned wedding next year, asked about savings access",
+        "Asked how fast a transfer clears, big repair coming",
+        "Said roof repairs due, wants cash available"
+      ],
+      "cautious": [
+        "Asked if deposits are covered by the guarantee fund",
+        "Prefers to keep cash at hand, declined app setup",
+        "Asked branch to confirm a call was really from the bank",
+        "Said they don't like products they can't withdraw from"
+      ],
+      "open": [
+        "Asked about the new savings goals in the app",
+        "Interested in higher-rate products, asked for options",
+        "Asked whether there's a better rate for longer terms",
+        "Set up a savings goal in the app last month"
+      ]
+    },
+    "neutral": [
+      "Called to update address",
+      "Requested account statement",
+      "Reported lost card, new card issued",
+      "Branch visit to pay a bill",
+      "Updated phone number",
+      "Asked for IBAN for employer"
+    ]
   }
 }
