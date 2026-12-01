@@ -1,0 +1,479 @@
+<meta charset="utf-8">
+<title>Customer Behavior Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one night stage read top to bottom in seven chapters; each answers the question the last one raised.
+   Deliberately single-theme (the product is night-first). The ten persona-type hues are the identity everywhere. */
+:root {
+  --night: oklch(0.16 0.025 268);
+  --night-2: oklch(0.2 0.03 268);
+  --panel: oklch(0.205 0.03 268);
+  --star: oklch(0.95 0.01 250);
+  --dust: oklch(0.74 0.02 255);
+  --faint: oklch(0.58 0.025 260);
+  --rule: oklch(0.36 0.03 265);
+  --accent: oklch(0.82 0.12 85);
+  --real: oklch(0.8 0.08 200);
+  --synthetic: oklch(0.78 0.08 320);
+  --ai: oklch(0.82 0.12 85);
+  --font-display: "Epilogue", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: calc(52px + env(safe-area-inset-top, 0px)) }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+body { background: var(--night); color: var(--star); font-family: var(--font-body); margin: 0; line-height: 1.55 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--night) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+/* chapter bar */
+nav.chapters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: oklch(0.16 0.025 268 / 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule) }
+nav.chapters .wrap { display: flex; gap: 4px; align-items: center; height: 48px; overflow-x: auto; scrollbar-width: none }
+nav.chapters a { font: 500 12px var(--font-data); color: var(--dust); text-decoration: none; padding: 6px 10px; border-radius: 999px; white-space: nowrap }
+nav.chapters a b { color: var(--faint); font-weight: 500; margin-right: 4px }
+nav.chapters a.on { color: var(--night); background: var(--accent) } nav.chapters a.on b { color: var(--night) }
+nav.chapters .brand { font: 800 14px var(--font-display); letter-spacing: -0.01em; color: var(--star); margin-right: 10px; white-space: nowrap }
+
+section.ch { padding-block: 72px 24px; border-bottom: 1px solid oklch(0.36 0.03 265 / 0.5) }
+.eyebrow { font: 500 12px var(--font-data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dust) }
+.eyebrow .q { color: var(--accent) }
+h1, h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; margin: 10px 0 12px }
+h1 { font-size: clamp(2rem, 5.4vw, 3.8rem); line-height: 0.98; max-width: 13ch }
+h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
+h3 { font: 600 0.78rem var(--font-data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--star); margin: 0 0 8px }
+.lede { font-size: clamp(1rem, 1.7vw, 1.15rem); color: var(--dust); max-width: 62ch; margin: 0 0 28px }
+.lede b { color: var(--star); font-weight: 600 }
+.note { font-size: 0.85rem; color: var(--faint); max-width: 70ch }
+.badge { display: inline-block; font: 500 0.66rem var(--font-data); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px; padding: 1px 7px; vertical-align: 2px; white-space: nowrap }
+.b-real { color: var(--real) } .b-syn { color: var(--synthetic) } .b-ai { color: var(--ai) }
+button.pill, select { font: 500 0.92rem var(--font-body); color: var(--star); background: var(--panel); border: 1px solid var(--rule); border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer }
+button.pill[aria-pressed="true"] { background: var(--accent); color: var(--night); border-color: var(--accent) }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+
+/* chapter 1: the galaxy */
+.stage { position: relative; height: min(84vh, 760px); min-height: 520px; overflow: hidden; margin-top: 0;
+  background: radial-gradient(120% 80% at 60% 40%, var(--night-2), var(--night) 70%) }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y }
+.sky { position: absolute; inset: 0 }
+.stage::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 46%; pointer-events: none;
+  background: linear-gradient(90deg, var(--night) 0%, oklch(0.16 0.025 268 / 0.82) 55%, oklch(0.16 0.025 268 / 0) 100%) }
+.copy, .dock { z-index: 2 }
+.labels span { position: absolute; transform: translate(-50%, -100%); font: 600 12px var(--font-body); color: var(--star); white-space: nowrap;
+  padding: 2px 6px; border-radius: 999px; background: oklch(0.16 0.025 268 / 0.55); cursor: pointer }
+.labels span.sel { color: var(--night); background: var(--accent) }
+.labels span.tick { font: 500 11px var(--font-data); color: var(--dust); background: none; transform: translate(8px, -50%); pointer-events: none }
+.copy { position: absolute; top: 0; left: 0; right: 0; pointer-events: none; padding-block: 40px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.copy .inner, .dock .inner { max-width: 1080px; margin: 0 auto }
+.copy .lede { max-width: 44ch; margin: 0 }
+.dock { position: absolute; left: 0; right: 0; bottom: 0; padding-block: 0 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.dock .inner { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; justify-content: space-between }
+.readout { font-family: var(--font-display); font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 36ch; min-height: 2.6em; line-height: 1.3; margin: 0; text-wrap: balance }
+.readout b { color: var(--accent) }
+@media (max-width: 640px) {
+  .stage::after { display: none }
+  .stage { height: auto; min-height: 0; display: flex; flex-direction: column }
+  .copy, .dock { position: static } .sky { position: relative; height: 420px; order: 1 } .dock { order: 2; padding-top: 4px } .readout { min-height: 0 }
+}
+
+/* chapter 2: 100 people per type */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 22px 18px }
+.tcard { background: none; border: 0; padding: 10px; border-radius: 14px; text-align: left; color: inherit; font: inherit; cursor: pointer }
+.tcard:hover, .tcard.sel { background: var(--panel) }
+.tcard.sel { outline: 1px solid var(--accent) }
+.dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 10px; max-width: 150px }
+.dots i { aspect-ratio: 1; border-radius: 50%; display: block }
+.tname { font-weight: 600; font-size: 0.95rem; line-height: 1.25 }
+.tmeta { font: 400 0.78rem var(--font-data); color: var(--dust) }
+
+/* chapter 3: the AI persona layer */
+.layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 36px }
+.layer { border: 1px solid var(--rule); border-radius: 14px; padding: 16px; position: relative; min-width: 0 }
+.layer p { margin: 6px 0 0; color: var(--dust); font-size: 0.9rem }
+.layer .step { font: 500 11px var(--font-data); color: var(--faint) }
+.layer.out { border-color: var(--accent) }
+.phone { max-width: 440px; background: var(--panel); border: 1px solid var(--rule); border-radius: 18px 18px 18px 4px; padding: 14px 16px; font-size: 0.95rem; margin: 14px 0 22px }
+.phone .from { font: 500 11px var(--font-data); color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 4px }
+.plotbox { overflow-x: auto; margin: 8px 0 6px }
+#plot { display: block; width: 100%; min-width: 520px; height: auto }
+#plot .col { cursor: pointer }
+#plot .col:hover rect.hit, #plot .col.sel rect.hit { fill: oklch(0.82 0.12 85 / 0.1) }
+#plot .col.sel rect.hit { stroke: var(--accent); stroke-width: 1 }
+.axis { font: 400 10px var(--font-data); fill: var(--faint) }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--dust); margin: 6px 0 18px }
+.legend svg { vertical-align: -2px; margin-right: 5px }
+.stat { font-family: var(--font-display); font-size: clamp(1.1rem, 2.2vw, 1.45rem); line-height: 1.3; max-width: 46ch; text-wrap: balance; margin: 6px 0 24px }
+.stat b { color: var(--accent) }
+.person { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; border-top: 1px solid var(--rule); padding-top: 24px }
+@media (max-width: 760px) { .person { grid-template-columns: 1fr } }
+.facts { font-size: 0.88rem; color: var(--dust); display: grid; gap: 14px; align-content: start }
+.facts dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 6px 0 0 }
+.facts dt { color: var(--faint) } .facts dd { margin: 0; color: var(--star) }
+.moments { display: grid; gap: 10px; min-width: 0 }
+.moment { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--panel) }
+.moment .when { font: 400 0.76rem var(--font-data); color: var(--faint) }
+.moment q { display: block; font-size: 0.95rem; margin-top: 3px; quotes: "“" "”" }
+.chip { font: 500 0.68rem var(--font-data); text-transform: uppercase; letter-spacing: 0.05em; color: var(--dust); margin-left: 6px }
+
+/* chapter 4: where offers lose people */
+.rivers { display: grid; gap: 14px; max-width: 760px }
+.river { display: grid; grid-template-columns: 70px minmax(0, 1fr) 64px; gap: 10px; align-items: center; font-size: 0.88rem }
+.river .lab { color: var(--dust); font: 500 0.8rem var(--font-data); text-transform: uppercase }
+.track { position: relative; height: 26px; border-radius: 6px; background: oklch(0.36 0.03 265 / 0.45); overflow: hidden }
+.track .open, .track .yes { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px }
+.river .num { font: 500 0.9rem var(--font-data); text-align: right; font-variant-numeric: tabular-nums }
+.quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 18px }
+.quotes blockquote { margin: 0; padding: 12px 14px; border-left: 2px solid var(--rule); color: var(--dust); font-size: 0.92rem }
+.quotes cite { display: block; font: 400 0.74rem var(--font-data); color: var(--faint); font-style: normal; margin-top: 6px }
+
+/* chapter 5: whom to contact */
+.ratio { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 22px }
+.ratio input { width: min(320px, 100%); accent-color: var(--accent) }
+.ratio output { font: 600 1.4rem var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums }
+.whom { display: grid; gap: 8px; max-width: 860px }
+.who { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 150px; gap: 12px; align-items: center; font-size: 0.88rem }
+@media (max-width: 640px) { .who { grid-template-columns: minmax(0, 1fr) 110px } .who svg { grid-column: 1 / -1; order: 3 } }
+.who svg { width: 100%; height: 22px; display: block }
+.verdict { font: 500 0.78rem var(--font-data); text-align: right }
+.verdict.yes { color: var(--accent) } .verdict.no { color: var(--faint) }
+
+/* chapters 6-7 */
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px 32px; color: var(--dust); font-size: 0.92rem }
+.grid3 p { margin: 0 0 8px }
+.systems { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none }
+.systems li { border: 1px solid var(--rule); border-radius: 10px; padding: 8px 12px; color: var(--star) }
+.systems li.new { border-color: var(--accent) }
+.pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; counter-reset: s }
+.pipeline div { border-top: 2px solid var(--rule); padding-top: 10px; color: var(--dust); font-size: 0.88rem }
+.pipeline div b { display: block; color: var(--star); font-weight: 600; margin-bottom: 3px }
+footer { padding-block: 40px 60px; color: var(--faint); font-size: 0.8rem }
+</style>
+
+<nav class="chapters" aria-label="Chapters"><div class="wrap" id="nav">
+  <span class="brand">Customer Behavior Lab</span>
+  <a href="#meet"><b>1</b>Meet them</a><a href="#types"><b>2</b>Ten kinds</a><a href="#persona"><b>3</b>The AI layer</a>
+  <a href="#why"><b>4</b>Why no</a><a href="#try"><b>5</b>Whom to call</a><a href="#trust"><b>6</b>Trust</a><a href="#built"><b>7</b>How it's built</a>
+</div></nav>
+
+<!-- 1 -->
+<section id="meet" aria-label="Chapter 1: Meet them">
+  <div class="stage">
+    <div class="sky" id="sky">
+      <canvas id="c" role="img" aria-label="31,294 real bank customers as points, gathered into ten persona types. Height shows how likely each type is to say yes."></canvas>
+      <div class="labels" id="labels"></div>
+    </div>
+    <div class="copy"><div class="inner">
+      <div class="eyebrow">1 · <span class="q">Who are the bank's customers?</span></div>
+      <h1>31,294 real customers. Ten kinds of people.</h1>
+      <p class="lede">Each point is one customer of a Portuguese bank, 2008–09. The higher a group floats, the more likely people like them were to say yes to a savings offer. The bright ones did.</p>
+    </div></div>
+    <div class="dock"><div class="inner">
+      <p class="readout" id="readout" aria-live="polite"></p>
+      <div class="row"><label for="type" class="eyebrow">Group</label><select id="type"><option value="-1">All ten</option></select></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" id="types"><div class="wrap">
+  <div class="eyebrow">2 · <span class="q">Who says yes?</span></div>
+  <h2>Some groups say yes six times as often as others.</h2>
+  <p class="lede">Each type as 100 people; a filled figure said yes. <span class="badge b-real">Real</span> Types are found in the data (latent class analysis on age, job, family, education, loans and past campaigns). Pick one: it stays picked in every chapter.</p>
+  <div class="gallery" id="gallery"></div>
+</div></section>
+
+<!-- 3 -->
+<section class="ch" id="persona"><div class="wrap">
+  <div class="eyebrow">3 · <span class="q">Why does a likely customer still say no?</span></div>
+  <h2>Same message. Thirty people. Their own answers.</h2>
+  <p class="lede">A model trained on past calls (a random forest) gives each customer a <b>starting probability</b>. It is static: ask it twice, same number. The <b>AI layer</b> adds what the numbers can't see. Every customer gets their own persona, built from their real record and a configured background, and lives a real moment before answering in their own words.</p>
+  <div class="layers">
+    <div class="layer"><span class="step">Layer 1</span><h3>The starting point</h3><p><span class="badge b-real">Real</span> The forest's probability from 2008–09 calls. The same for every moment.</p></div>
+    <div class="layer"><span class="step">Layer 2 · who they are</span><h3>A persona per customer</h3><p><span class="badge b-real">Real</span> age, job, family, loans, past campaigns. <span class="badge b-syn">Configured</span> income, debts, card use, caution, what staff noted. No two are the same.</p></div>
+    <div class="layer"><span class="step">Layer 3 · the moment</span><h3>A real moment</h3><p>The date, days since payday, the balance, what they're doing, the channel and the exact words of the message.</p></div>
+    <div class="layer out"><span class="step">Result</span><h3>An answer in their words</h3><p><span class="badge b-ai">AI</span> Did they understand it? Is there a deal-breaker? Are they interested? Plus why.</p></div>
+  </div>
+  <div class="row" id="offers" role="group" aria-label="Message"></div>
+  <div class="phone" id="phone"></div>
+  <div class="legend" id="legend"></div>
+  <div class="plotbox"><svg id="plot" role="img" aria-label="Thirty customers ordered by the forest's probability, each with eight answers from their AI persona"></svg></div>
+  <p class="stat" id="stat"></p>
+  <div class="person" id="person"></div>
+  <p class="note">Answers were written once by a local AI model (Qwen3.6-27B) in a pilot and are replayed here. The background is synthetic, configured from published research on money behaviour; it is an assumption, labelled as one.</p>
+</div></section>
+
+<!-- 4 -->
+<section class="ch" id="why"><div class="wrap">
+  <div class="eyebrow">4 · <span class="q">Where does an offer lose people?</span></div>
+  <h2>Reach decides more than persuasion.</h2>
+  <p class="lede" id="whylede"></p>
+  <div class="rivers" id="rivers"></div>
+  <p class="note"><span class="badge b-syn">Synthetic</span> Open rates and channel funnels come from a simulated history (decision A); they show the method until a real pilot replaces them.</p>
+  <h3 style="margin-top:36px">In their words: why they said no</h3>
+  <div class="quotes" id="quotes"></div>
+</div></section>
+
+<!-- 5 -->
+<section class="ch" id="try"><div class="wrap">
+  <div class="eyebrow">5 · <span class="q">Whom should the bank call?</span></div>
+  <h2>A call pays when a yes is worth more than the calls it takes.</h2>
+  <p class="lede">Set how much one yes is worth compared with one call. Each row shows the type's real yes-rate on a standard call from 20 forests trained on different samples, so the spread is real uncertainty.</p>
+  <div class="ratio"><label for="ratio" class="eyebrow">A yes is worth</label><input type="range" id="ratio" min="2" max="20" step="0.5" value="8"><output id="ratioOut" for="ratio"></output><span class="badge b-syn">Example input</span></div>
+  <div class="whom" id="whom"></div>
+  <p class="note">Every customer standardized to a mobile call in a mass campaign, so types are compared on equal terms. The ratio is a business input, not data. The AI layer joins this decision only in the 2010 challenge.</p>
+</div></section>
+
+<!-- 6 -->
+<section class="ch" id="trust"><div class="wrap">
+  <div class="eyebrow">6 · <span class="q">Can we trust it?</span></div>
+  <h2>Described today. Tested once, on 2010.</h2>
+  <div class="grid3">
+    <div><h3>What's real</h3><p><span class="badge b-real">Real</span> The customers, their types, who said yes, the forest. UCI Bank Marketing, 2008–09.</p></div>
+    <div><h3>What's configured</h3><p><span class="badge b-syn">Synthetic</span> Each persona's money, caution and notes, and the simulated contact history. Built from research, and checked so they can't leak into the real-data models.</p></div>
+    <div><h3>What the AI adds</h3><p><span class="badge b-ai">AI</span> Behaviour in context. There is no real data on how these customers react to these messages, so the AI layer is described and compared, never declared better or worse.</p></div>
+  </div>
+  <div class="grid3" style="margin-top:28px">
+    <div style="grid-column:1/-1"><h3>The 2010 challenge</h3><p>2,058 later customers are locked away, never seen by any model. They will be opened once, at the end, under rules fixed in advance. Four systems are scored on what really happened:</p>
+      <ul class="systems"><li>The persona types</li><li>The forest</li><li>Types and forest combined</li><li class="new">The forest plus the AI persona layer: every one of the 2,058 gets a persona</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 7 -->
+<section class="ch" id="built"><div class="wrap">
+  <div class="eyebrow">7 · <span class="q">How is it built?</span></div>
+  <h2>Real data first, every assumption labelled.</h2>
+  <div class="pipeline">
+    <div><b>Real data</b>41,188 calls; 2008–09 for building, 2010 locked.</div>
+    <div><b>Ten types</b>Latent class analysis; each customer belongs partly to several.</div>
+    <div><b>The forest</b>Calibrated random forest, 20 bootstrap copies for uncertainty.</div>
+    <div><b>A configured world</b>Synthetic money, caution and contact history from research, with a sealed answer key.</div>
+    <div><b>The AI layer</b>A persona per customer on a local model; answers recorded.</div>
+    <div><b>200 futures</b>Monte Carlo simulator: how to contact each type, with regret and labels.</div>
+  </div>
+  <footer>Customer Behavior Lab, a portfolio project. Story preview v0.0: real data and recorded AI answers; not the production app. Data: UCI Bank Marketing (Moro et al., 2014), CC BY 4.0. All rights reserved.</footer>
+</div></section>
+
+<script>
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = (x, d = 0) => (x * 100).toFixed(d) + "%";
+const base = h => `oklch(0.74 0.14 ${h})`, bright = h => `oklch(0.93 0.09 ${h})`, dim = h => `oklch(0.74 0.14 ${h} / 0.28)`;
+const JOB = { "admin.": "office worker", "blue-collar": "manual worker", "self-employed": "self-employed", "housemaid": "housekeeper", "unknown": "job not recorded", "management": "manager", "services": "services worker", "technician": "technician", "entrepreneur": "entrepreneur", "retired": "retired", "student": "student", "unemployed": "unemployed" };
+const OUTCOME = { interested: "Interested", not_interested: "Not interested", deal_breaker: "No: deal-breaker", not_understood: "Didn't understand" };
+const OFFER_LABEL = { "TD-goal-3m-sms": "Plain savings SMS", "TD-jargon-12m-call": "Jargon phone call", "LOAN-one-option-app": "Loan consolidation" };
+const OFFER_FROM = { "TD-goal-3m-sms": "SMS", "TD-jargon-12m-call": "Phone call", "LOAN-one-option-app": "App notification" };
+let S, sel = -1, offer = "TD-goal-3m-sms", who = null;
+const listeners = [];
+function choose(t) { sel = t; listeners.forEach(f => f()); }
+
+// outcome marks: interested = filled bright hue (the product's "said yes"); others step down
+function mark(o, h, x, y, r = 4.2) {
+  if (o === "interested") return `<circle cx="${x}" cy="${y}" r="${r}" fill="${bright(h)}"/>`;
+  if (o === "not_interested") return `<circle cx="${x}" cy="${y}" r="${r * 0.62}" fill="${dim(h)}"/>`;
+  if (o === "deal_breaker") return `<circle cx="${x}" cy="${y}" r="${r * 0.85}" fill="none" stroke="${base(h)}" stroke-width="1.4"/>`;
+  return `<line x1="${x - r * 0.8}" y1="${y}" x2="${x + r * 0.8}" y2="${y}" stroke="var(--faint)" stroke-width="1.6" stroke-linecap="round"/>`;
+}
+
+/* ---------- 1. galaxy ---------- */
+function oklchRGB(L, C, h) {
+  const a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
+  const l_ = L + 0.3963377774 * a + 0.2158037573 * b, m_ = L - 0.1055613458 * a - 0.0638541728 * b, s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+  const l = l_ ** 3, m = m_ ** 3, s = s_ ** 3;
+  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s]
+    .map(c => { c = Math.min(1, Math.max(0, c)); return c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055; });
+}
+function galaxy(G) {
+  if (!window.THREE) { $("readout").textContent = "The 3D view could not load."; return; }
+  const view = { yaw: 0.6, pitch: 0.32, vy: 0, vp: 0, dist: 3.6, auto: !reduce, fade: 0, fadeTo: 0 };
+  const cv = $("c"), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, 0.05, 50);
+  const n = G.points.length / 14, pos = new Float32Array(n * 3), start = new Float32Array(n * 3), col = new Float32Array(n * 3), type = new Float32Array(n), yes = new Float32Array(n), delay = new Float32Array(n);
+  const hue = S.types.map(t => t.hue), b0 = hue.map(h => oklchRGB(0.74, 0.14, h)), b1 = hue.map(h => oklchRGB(0.93, 0.09, h)), sc = G.scale;
+  for (let i = 0; i < n; i++) {
+    const o = i * 14, x = +G.points.slice(o, o + 4) / 9999 * sc.span + sc.min[0], y = +G.points.slice(o + 4, o + 8) / 9999 * sc.span + sc.min[1], z = +G.points.slice(o + 8, o + 12) / 9999 * sc.span + sc.min[2], t = +G.points[o + 12], ys = G.points[o + 13] === "1";
+    pos.set([x, y, z], i * 3);
+    const r = 2.2 + Math.random() * 1.2, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    start.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph) * 0.6, r * Math.sin(ph) * Math.sin(th)], i * 3);
+    col.set(ys ? b1[t] : b0[t], i * 3); type[i] = t; yes[i] = ys ? 1 : 0; delay[i] = Math.random();
+  }
+  const g = new THREE.BufferGeometry();
+  [["position", pos, 3], ["aStart", start, 3], ["color", col, 3], ["aType", type, 1], ["aYes", yes, 1], ["aDelay", delay, 1]].forEach(([k, v, d]) => g.setAttribute(k, new THREE.BufferAttribute(v, d)));
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uProg: { value: reduce ? 1 : 0 }, uSel: { value: -1 }, uFade: { value: 0 }, uPix: { value: 1 } },
+    vertexShader: `attribute vec3 aStart; attribute vec3 color; attribute float aType; attribute float aYes; attribute float aDelay;
+      uniform float uProg; uniform float uSel; uniform float uFade; uniform float uPix; varying vec3 vColor; varying float vAlpha;
+      void main() { float p = clamp((uProg - aDelay * 0.45) / 0.55, 0.0, 1.0); p = 1.0 - pow(1.0 - p, 3.0);
+        vec4 mv = modelViewMatrix * vec4(mix(aStart, position, p), 1.0); gl_Position = projectionMatrix * mv;
+        float s = mix(1.0, abs(aType - uSel) < 0.5 ? 1.0 : 0.12, uFade);
+        gl_PointSize = (aYes > 0.5 ? 5.2 : 2.6) * uPix * (2.6 / -mv.z) * (0.75 + 0.25 * s); vColor = color; vAlpha = (aYes > 0.5 ? 0.95 : 0.5) * s; }`,
+    fragmentShader: `varying vec3 vColor; varying float vAlpha; void main() { float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; gl_FragColor = vec4(vColor, vAlpha * smoothstep(0.5, 0.05, d)); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  scene.add(new THREE.Points(g, mat));
+  const h = G.height, yOf = r => h.y0 + (Math.log(r) - Math.log(h.lo)) / (Math.log(h.hi) - Math.log(h.lo)) * (h.y1 - h.y0), ticks = [0.05, 0.1, 0.2, 0.4], ringR = 1.34;
+  const ringMat = new THREE.LineDashedMaterial({ color: new THREE.Color(...oklchRGB(0.46, 0.03, 265)), dashSize: 0.035, gapSize: 0.03, transparent: true, opacity: 0.75 });
+  ticks.forEach(v => { const p = []; for (let i = 0; i <= 128; i++) { const a = i / 128 * Math.PI * 2; p.push(new THREE.Vector3(Math.cos(a) * ringR, yOf(v), Math.sin(a) * ringR)); }
+    const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(p), ringMat); ring.computeLineDistances(); scene.add(ring); });
+  let drag = null, lx = 0, ly = 0, lt = 0, t0 = 0;
+  cv.addEventListener("pointerdown", e => { drag = e.pointerId; lx = e.clientX; ly = e.clientY; lt = performance.now(); view.vy = view.vp = 0; view.auto = false; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if (drag !== e.pointerId) return; const now = performance.now(), dt = Math.max(1, now - lt) / 16, dx = e.clientX - lx, dy = e.clientY - ly;
+    view.yaw -= dx * 0.008; view.pitch = Math.max(-0.1, Math.min(1.2, view.pitch + dy * 0.005)); view.vy = -dx * 0.008 / dt; view.vp = dy * 0.005 / dt; lx = e.clientX; ly = e.clientY; lt = now; });
+  ["pointerup", "pointercancel"].forEach(k => cv.addEventListener(k, () => drag = null));
+  function resize() {
+    const r = $("sky").getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height;
+    if (r.width >= 900) camera.setViewOffset(r.width, r.height, -r.width * 0.12, 0, r.width, r.height); else camera.clearViewOffset();
+    camera.updateProjectionMatrix(); mat.uniforms.uPix.value = r.height / 520 * Math.min(2, devicePixelRatio || 1); view.dist = r.width < 640 ? 4.3 : 3.6;
+  }
+  function labels() {
+    const r = $("sky").getBoundingClientRect(); let out = "";
+    const put = (v, text, cls, t) => { const p = v.clone().project(camera); if (p.z > 1) return;
+      out += `<span class="${cls}" ${t !== undefined ? `data-t="${t}" role="button" tabindex="0"` : ""} style="left:${(p.x + 1) / 2 * r.width}px;top:${(1 - p.y) / 2 * r.height}px">${text}</span>`; };
+    if (mat.uniforms.uProg.value > 0.85) {
+      G.anchors.forEach((a, t) => { if (r.width < 640 && sel >= 0 && t !== sel) return; put(new THREE.Vector3(a[0], a[1] + 0.12, a[2]), esc(S.types[t].name), t === sel ? "sel" : "", t); });
+      const a = Math.atan2(Math.cos(view.yaw), Math.sin(view.yaw)) - 0.5, rx = Math.cos(a) * ringR, rz = Math.sin(a) * ringR;
+      ticks.forEach(v => put(new THREE.Vector3(rx, yOf(v), rz), Math.round(v * 100) + "%", "tick"));
+      put(new THREE.Vector3(rx, yOf(0.4) + 0.14, rz), "SAY YES", "tick");
+    }
+    $("labels").innerHTML = out;
+  }
+  function frame(now) {
+    if (!t0) t0 = now; if (!reduce) mat.uniforms.uProg.value = Math.min(1, (now - t0) / 2600);
+    if (drag === null) { if (view.auto) view.yaw += 0.0018; view.yaw += view.vy; view.pitch = Math.max(-0.1, Math.min(1.2, view.pitch + view.vp)); view.vy *= 0.95; view.vp *= 0.9; }
+    view.fade += (view.fadeTo - view.fade) * 0.12; mat.uniforms.uFade.value = view.fade;
+    camera.position.set(Math.sin(view.yaw) * Math.cos(view.pitch) * view.dist, Math.sin(view.pitch) * view.dist + 0.1, Math.cos(view.yaw) * Math.cos(view.pitch) * view.dist);
+    camera.lookAt(0, -0.12, 0); renderer.render(scene, camera); labels(); requestAnimationFrame(frame);
+  }
+  listeners.push(() => {
+    mat.uniforms.uSel.value = sel; view.fadeTo = sel < 0 ? 0 : 1;
+    if (sel >= 0 && !reduce) { const a = G.anchors[sel]; let d = Math.atan2(a[0], a[2]) - view.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); view.vy = d * 0.05; view.auto = false; }
+  });
+  $("labels").addEventListener("click", e => { const t = e.target.closest("[data-t]"); if (t) choose(+t.dataset.t); });
+  $("labels").addEventListener("keydown", e => { const t = e.target.closest("[data-t]"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); choose(+t.dataset.t); } });
+  resize(); addEventListener("resize", resize); requestAnimationFrame(frame);
+}
+function readout() {
+  const t = S.types[sel];
+  $("readout").innerHTML = sel < 0 ? "Ten persona types from real data. Pick one, or tap its name." : `<b>${esc(t.name)}</b>: ${t.size.toLocaleString("en")} customers; ${Math.round(t.yes * 100)} in 100 said yes.`;
+  $("type").value = sel;
+}
+
+/* ---------- 2. gallery ---------- */
+function gallery() {
+  const order = S.types.map((_, i) => i).sort((a, b) => S.types[a].yes - S.types[b].yes);
+  $("gallery").innerHTML = order.map(i => { const t = S.types[i], k = Math.round(t.yes * 100);
+    return `<button class="tcard" data-t="${i}" aria-pressed="false"><div class="dots" aria-hidden="true">${Array.from({ length: 100 }, (_, j) => `<i style="background:${j < k ? bright(t.hue) : dim(t.hue)}"></i>`).join("")}</div>
+      <div class="tname">${esc(t.name)}</div><div class="tmeta">${k} in 100 said yes · ${t.size.toLocaleString("en")} people</div></button>`; }).join("");
+  $("gallery").onclick = e => { const b = e.target.closest("[data-t]"); if (b) choose(sel === +b.dataset.t ? -1 : +b.dataset.t); };
+  listeners.push(() => $("gallery").querySelectorAll(".tcard").forEach(b => { const on = +b.dataset.t === sel; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on); }));
+}
+
+/* ---------- 3. the AI layer ---------- */
+function answersFor(o) { return S.answers.filter(a => a.offer === o); }
+function customersFor(o) {
+  const by = {}; answersFor(o).forEach(a => (by[a.customer] ||= []).push(a));
+  return Object.entries(by).map(([c, list]) => ({ id: c, list: list.sort((a, b) => a.moment - b.moment), ...S.customers[c] })).sort((a, b) => a.real.forest - b.real.forest);
+}
+function offers() {
+  $("offers").innerHTML = Object.keys(S.offers).map(k => `<button class="pill" data-o="${k}" aria-pressed="${k === offer}">${OFFER_LABEL[k]}</button>`).join("");
+  $("offers").onclick = e => { const b = e.target.closest("[data-o]"); if (!b) return; offer = b.dataset.o; who = null;
+    $("offers").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.o === offer)); persona(); quotes(); };
+  const h = 260;
+  $("legend").innerHTML = ["interested", "not_interested", "deal_breaker", "not_understood"].map(o => `<span><svg width="14" height="12" aria-hidden="true">${mark(o, h, 7, 6)}</svg>${OUTCOME[o]}</span>`).join("")
+    + `<span><svg width="14" height="12" aria-hidden="true"><rect x="3" y="1" width="8" height="10" rx="1.5" fill="${base(h)}" opacity="0.55"/></svg>Forest's starting probability</span>`;
+}
+function persona() {
+  $("phone").innerHTML = `<span class="from">${OFFER_FROM[offer]}</span>${esc(S.offers[offer].replace(/^(SMS|App notification) from your bank: |^Phone call from your bank, the agent reads: /, ""))}`;
+  const cs = customersFor(offer), n = cs.length, W = Math.max(520, $("plot").parentNode.clientWidth), left = 46, cw = (W - left - 8) / n;
+  const top = 18, barH = 86, gap = 26, rowH = 17, rows = Math.max(...cs.map(c => c.list.length)), H = top + barH + gap + rows * rowH + 30;
+  const maxF = 0.4, y = f => top + barH - Math.min(f, maxF) / maxF * barH;
+  let s = `<g class="axis">${[0, 0.1, 0.2, 0.3, 0.4].map(v => `<line x1="${left - 4}" x2="${W - 8}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="${v ? "2 4" : ""}"/><text x="${left - 8}" y="${y(v) + 3}" text-anchor="end">${v * 100}%</text>`).join("")}
+    <text x="${left - 8}" y="${top + barH + gap - 6}" text-anchor="end">MOMENT</text>
+    ${Array.from({ length: rows }, (_, r) => `<text x="${left - 8}" y="${top + barH + gap + r * rowH + 12}" text-anchor="end">${r + 1}</text>`).join("")}
+    <text x="${left}" y="${H - 6}">Lower starting probability</text><text x="${W - 8}" y="${H - 6}" text-anchor="end">Higher →</text></g>`;
+  cs.forEach((c, i) => {
+    const x = left + i * cw + cw / 2, h = S.types[c.real.type].hue, bw = Math.min(cw * 0.56, 14);
+    s += `<g class="col${c.id === who ? " sel" : ""}" data-c="${c.id}" tabindex="0" role="button" aria-label="Customer, ${c.real.age}, ${JOB[c.real.job] || c.real.job}: starting probability ${pct(c.real.forest, 1)}">
+      <rect class="hit" x="${x - cw / 2 + 1}" y="${top - 6}" width="${cw - 2}" height="${H - top - 22}" rx="5" fill="transparent"/>
+      <rect x="${x - bw / 2}" y="${y(c.real.forest)}" width="${bw}" height="${top + barH - y(c.real.forest)}" rx="2" fill="${base(h)}" opacity="0.55"/>
+      ${c.list.map((a, r) => mark(a.outcome, h, x, top + barH + gap + r * rowH + 8, Math.min(4.6, cw * 0.3))).join("")}</g>`;
+  });
+  const svg = $("plot"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
+  svg.querySelectorAll(".col").forEach(g => { const go = () => { who = g.dataset.c; persona(); };
+    g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+  const varied = cs.filter(c => new Set(c.list.map(a => a.outcome)).size > 1).length;
+  const top3 = cs.slice(-Math.ceil(n / 3)), yesTop = top3.filter(c => c.list.some(a => a.outcome === "interested")).length;
+  $("stat").innerHTML = `<b>${varied} of ${n}</b> customers answered differently in different moments. Among the third the forest rates highest, <b>${yesTop} of ${top3.length}</b> were ever interested.`;
+  if (!who) { const pick = cs.filter(c => new Set(c.list.map(a => a.outcome)).size === Math.max(...cs.map(d => new Set(d.list.map(a => a.outcome)).size))); who = pick[pick.length - 1].id; return persona(); }
+  card(cs.find(c => c.id === who));
+}
+function card(c) {
+  const r = c.real, g = c.configured, t = S.types[r.type], h = t.hue;
+  const debt = g.n_debts ? `${g.n_debts} debt${g.n_debts > 1 ? "s" : ""}` : "no debts";
+  $("person").innerHTML = `<div class="facts">
+    <div><h3 style="color:${bright(h)}">${esc(t.name)}</h3><div style="font:600 1.2rem var(--font-display)">${r.age}, ${esc(JOB[r.job] || r.job)}, ${esc(r.marital)}</div>
+      <div class="tmeta">Starting probability ${pct(r.forest, 1)} (same in every moment)</div></div>
+    <div><span class="badge b-real">Real record</span><dl><dt>Education</dt><dd>${esc(r.education.replace(/\./g, " "))}</dd><dt>Housing loan</dt><dd>${r.housing_loan}</dd><dt>Personal loan</dt><dd>${r.personal_loan}</dd>
+      <dt>Earlier campaigns</dt><dd>${r.previous ? `${r.previous}, last: ${r.poutcome}` : "never contacted"}</dd></dl></div>
+    <div><span class="badge b-syn">Configured background</span><dl><dt>Income</dt><dd>€${g.income_eur.toLocaleString("en")} / month, ${g.pay === "irregular" ? "irregular" : "monthly salary"}</dd>
+      <dt>Savings</dt><dd>${g.buffer_months} months of income</dd><dt>Debts</dt><dd>${debt}${g.revolving ? ", card balance rolls over" : ""}</dd>
+      <dt>Late payments</dt><dd>${g.late_payments_12m} in 12 months</dd><dt>Caution</dt><dd>${esc(g.caution.replace(/_/g, " "))}</dd></dl>
+      ${g.notes.length ? `<div class="tmeta" style="margin-top:8px">Staff notes: ${g.notes.map(esc).join("; ")}</div>` : ""}</div></div>
+    <div class="moments"><h3><span class="badge b-ai">AI</span> ${c.list.length} moments, ${new Set(c.list.map(a => a.outcome)).size} kinds of answer</h3>
+    ${c.list.map(a => `<div class="moment"><svg width="22" height="18" aria-hidden="true">${mark(a.outcome, h, 11, 10, 5)}</svg><div>
+      <div class="when">${esc(a.situation)}<span class="chip">${OUTCOME[a.outcome]}</span></div><q>${esc(a.thought)}</q></div></div>`).join("")}</div>`;
+}
+
+/* ---------- 4. why no ---------- */
+function rivers() {
+  const t = sel < 0 ? S.types.reduce((b, x, i) => x.yes > S.types[b].yes ? i : b, 0) : sel, T = S.types[t], f = S.funnel[t], ch = ["app", "sms", "email", "call"];
+  $("whylede").innerHTML = `<b style="color:${bright(T.hue)}">${esc(T.name)}</b>${sel < 0 ? " (pick a type in chapter 2 to change)" : ""}: out of 100 contacted on each channel, how many open the message, and how many say yes. ${esc(S.fan_offer)}.`;
+  $("rivers").innerHTML = f.map((r, i) => `<div class="river"><span class="lab">${ch[i]}</span><div class="track" title="Opened ${r.opened}%, said yes ${r.yes}%">
+      <div class="open" style="width:${r.opened}%;background:${dim(T.hue)}"></div><div class="yes" style="width:${Math.max(r.yes, 0.6)}%;background:${bright(T.hue)}"></div></div>
+      <span class="num">${r.yes.toFixed(1)}%</span></div>`).join("") + `<div class="legend"><span><svg width="14" height="10"><rect width="14" height="10" rx="2" fill="${dim(T.hue)}"/></svg>Opened</span><span><svg width="14" height="10"><rect width="14" height="10" rx="2" fill="${bright(T.hue)}"/></svg>Said yes</span></div>`;
+}
+function quotes() {
+  const seen = new Set(), list = answersFor(offer).filter(a => a.outcome === "deal_breaker" || a.outcome === "not_understood")
+    .filter(a => { const k = a.customer; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6);
+  $("quotes").innerHTML = list.map(a => { const c = S.customers[a.customer].real;
+    return `<blockquote>${esc(a.thought)}<cite>${c.age}, ${esc(JOB[c.job] || c.job)} · ${OFFER_LABEL[offer]} · ${OUTCOME[a.outcome]}</cite></blockquote>`; }).join("");
+}
+
+/* ---------- 5. whom to contact ---------- */
+function whom() {
+  const ratio = +$("ratio").value; $("ratioOut").textContent = `${ratio} calls`;
+  const be = 1 / ratio, max = 0.4, X = v => 4 + Math.min(v, max) / max * 92;
+  const order = S.types.map((_, i) => i).sort((a, b) => S.types[b].std - S.types[a].std);
+  $("whom").innerHTML = order.map(i => { const t = S.types[i], pays = t.forests.filter(f => f * ratio > 1).length, n = t.forests.length, yes = pays / n >= 0.5, agree = yes ? pays : n - pays;
+    return `<div class="who"><span style="color:${i === sel ? "var(--accent)" : "var(--star)"}">${esc(t.name)}</span>
+      <svg viewBox="0 0 100 22" preserveAspectRatio="none" aria-label="Yes-rate ${pct(t.std, 1)}, break-even ${pct(be, 1)}">
+        <rect x="4" y="10.5" width="92" height="1" fill="var(--rule)"/>
+        ${t.forests.map(f => `<rect x="${X(f) - 0.25}" y="5" width="0.5" height="12" fill="${base(t.hue)}" opacity="0.7"/>`).join("")}
+        <rect x="${X(be) - 0.35}" y="1" width="0.7" height="20" fill="var(--accent)"/></svg>
+      <span class="verdict ${yes ? "yes" : "no"}">${yes ? "Call" : "Don't call"} · ${agree}/${n} agree</span></div>`; }).join("")
+    + `<div class="who"><span></span><svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true">${[0, 0.1, 0.2, 0.3, 0.4].map(v => `<rect x="${X(v) - 0.15}" y="0" width="0.3" height="4" fill="var(--faint)"/>`).join("")}</svg>
+      <span class="verdict no">gold line: break-even ${pct(be, 1)}</span></div><div class="who axis-row"><span></span><div class="row" style="justify-content:space-between;font:400 10px var(--font-data);color:var(--faint);padding:0 2% 0 3%"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span></div><span></span></div>`;
+}
+
+/* ---------- nav ---------- */
+function nav() {
+  const links = [...$("nav").querySelectorAll("a")], secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+  secs.forEach(s => io.observe(s));
+}
+
+Promise.all([fetch("story.json").then(r => r.json()), fetch("galaxy.json").then(r => r.json())]).then(([s, g]) => {
+  S = s;
+  const sl = $("type"); S.types.forEach((t, i) => sl.add(new Option(t.name, i))); sl.onchange = () => choose(+sl.value);
+  listeners.push(readout, rivers, whom);
+  gallery(); offers(); persona(); quotes(); readout(); rivers();
+  $("ratio").oninput = whom; whom(); nav();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(persona, 150); });
+  galaxy(g);
+}).catch(() => { $("readout").textContent = "The data could not load."; });
+</script>

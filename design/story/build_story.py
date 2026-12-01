@@ -1,0 +1,108 @@
+"""Builds design/story/story.json for the v0.0 story preview (plan v4.7).
+
+Real: persona types, sizes, yes-rates, the standardized forest probability per customer and per type (bootstrap
+forests), customers' bank fields (age, job, ...). Synthetic, labelled: open rates and channel funnels (decision A),
+the configured persona background (money, caution, notes). Recorded AI: persona answers from the pilots
+(reports/pilots/*/results.jsonl), written once by the local model.
+Run: .venv/bin/python design/story/build_story.py
+"""
+
+import json
+import shutil
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from spike.src.generator.cli import development_block
+
+REPO = Path(__file__).resolve().parents[2]
+ART = REPO / "design" / "art-directions"
+OUT = REPO / "design" / "story" / "story.json"
+WORLD = REPO / "generated" / "spike-v0.9"
+PILOTS = ["ai-gates-v6-gate-v2", "ai-v7a-card-v6"]       # the latest persona cards (v6: money, caution, notes)
+OFFERS = {
+    "TD-goal-3m-sms": "SMS from your bank: Saving for the holidays? Put aside from EUR 100 for 3 months and earn 2.0% a "
+                      "year. No fees, and your money comes back in full. To start, open your bank app (we never send "
+                      "links).",
+    "TD-jargon-12m-call": "Phone call from your bank, the agent reads: 'We have a non-mobilizable term deposit, 12-month "
+                          "maturity, TANB 3.0% gross, minimum subscription EUR 500, early redemption subject to loss of "
+                          "accrued interest.'",
+    "LOAN-one-option-app": "App notification from your bank: Paying two loans? Join them into one. Example: two loans "
+                           "costing EUR 310 a month could become one payment of EUR 240 a month over 6 years (7.9% APR); "
+                           "you see your own payment and the total cost before you decide. Tap to see yours.",
+}
+
+
+def outcome(a: dict) -> str:
+    if a["understood"] is not True:
+        return "not_understood"
+    if a["deal_breaker"] not in (None, "none"):
+        return "deal_breaker"
+    return "interested" if a.get("interested") else "not_interested"
+
+
+def forest_per_customer() -> pd.Series:
+    f = pd.read_csv(REPO / "generated/simulator/standardized_forest.csv.gz").set_index("customer_id")
+    return f.mean(axis=1, skipna=True)                       # mean over the forests that didn't train on the customer
+
+
+def type_rates() -> np.ndarray:
+    m = pd.read_csv(REPO / "generated/simulator/memberships.csv.gz").sort_values("customer_id")
+    f = pd.read_csv(REPO / "generated/simulator/standardized_forest.csv.gz").sort_values("customer_id")
+    W, P = m.filter(like="type_").to_numpy(float), f.filter(like="forest_").to_numpy(float)
+    seen = ~np.isnan(P)
+    return (np.where(seen, P, 0.0).T @ W) / (seen.T.astype(float) @ W)      # (forests, types), as in decision B
+
+
+def main() -> None:
+    galaxy = json.loads((ART / "galaxy.json").read_text())
+    data = json.loads((ART / "data.json").read_text())
+    hues = {t: (20 + i * 3 * 36) % 360 for i, t in enumerate(galaxy["order"])}
+    F = type_rates()
+    types = [{**{k: t[k] for k in ("name", "size", "share", "yes", "std", "std_lo", "std_hi", "median_age", "job")},
+              "hue": hues[i], "forests": [round(float(x), 4) for x in F[:, i]]} for i, t in enumerate(data["types"])]
+
+    dev = development_block(REPO / "data/raw/bank-additional-full.csv")
+    traits = pd.read_csv(WORLD / "traits.csv.gz").set_index("customer_id")
+    notes = pd.read_csv(WORLD / "notes.csv.gz")
+    member = pd.read_csv(REPO / "generated/simulator/memberships.csv.gz").set_index("customer_id")
+    fp = forest_per_customer()
+
+    answers = []
+    for name in PILOTS:
+        path = REPO / "reports/pilots" / name / "results.jsonl"
+        if not path.exists():
+            continue
+        for line in path.read_text().splitlines():
+            r = json.loads(line)
+            if r["offer"] not in OFFERS:
+                continue
+            answers.append({"pilot": name, "customer": int(r["customer"]), "offer": r["offer"], "moment": r.get("moment", 0),
+                            "situation": r.get("situation", ""), "outcome": outcome(r["answer"]),
+                            "thought": r["answer"]["thought"], "reason": r["answer"]["deal_breaker"]})
+    customers = {}
+    for cid in sorted({a["customer"] for a in answers}):
+        row, tr = dev.loc[cid], traits.loc[cid]
+        customers[cid] = {
+            "real": {"age": int(row.age), "job": row.job, "marital": row.marital, "education": row.education,
+                     "housing_loan": row.housing, "personal_loan": row.loan, "previous": int(row.previous),
+                     "poutcome": row.poutcome, "type": int(member.loc[cid].to_numpy().argmax()),
+                     "forest": round(float(fp.loc[cid]), 4)},
+            "configured": {"income_eur": round(float(tr.income_eur), -1), "pay": tr.pay_calendar,
+                           "buffer_months": round(float(tr.buffer_months), 1), "n_debts": int(tr.n_debts),
+                           "late_payments_12m": int(tr.late_payments_12m), "has_card": bool(tr.has_card),
+                           "revolving": bool(tr.revolving), "caution": tr.caution_tier_visible,
+                           "notes": notes[notes.customer_id == cid].sort_values("note_id").text.tolist()}}
+    story = {"types": types, "funnel": data["funnel"], "fan_offer": data["fan_offer"], "offers": OFFERS,
+             "customers": customers, "answers": answers,
+             "provenance": {"real": "UCI Bank Marketing, 2008-09 development block (CC BY 4.0)",
+                            "synthetic": f"world {WORLD.name}: configured persona background, open rates, funnels",
+                            "recorded_ai": "Qwen3.6-27B (local), persona answers recorded once in the pilots"}}
+    shutil.copy(ART / "galaxy.json", OUT.parent / "galaxy.json")      # the opener's precomputed positions
+    OUT.write_text(json.dumps(story, separators=(",", ":"), default=str))
+    print(f"{OUT.relative_to(REPO)}: {len(customers)} customers, {len(answers)} answers, {OUT.stat().st_size // 1024} KB")
+
+
+if __name__ == "__main__":
+    main()
