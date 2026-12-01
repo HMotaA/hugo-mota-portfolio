@@ -241,13 +241,6 @@ site ships the recorded runs; `make live` lets an interviewer type any offer and
 - **Competitor benchmarking** (user, 2026-11-30): put the same customers in front of competing offers
   (other banks' deposits and loans) and see whom each bank would win, and why.
 
-- **Phase 2: fast feedback on message changes** (user, 2026-12-01; **after this project is finished**, in its own
-  repository). A full persona run takes about a day (E8: 12,348 decisions at ~6–7 s each; four requests at once
-  barely helped, the GPU is the limit). Goal: change a message or offer and see the reaction in minutes. Order:
-  1. **Quick-compare mode**, no training: a paired design (same customers, moments and seeds; only the message
-     differs), a stratified sample per type sized by a power check, the card first so the model can reuse it from
-     its prompt cache, and the structured answer only for fast iterations.
-  2. **The model bake-off above**, for a possible 2–4× from the faster installed models.
-  3. **A small fast model** (3–4B, LoRA/QLoRA, MLX) for quick checks, with Qwen3.6-27B confirming promising changes on paired samples.
-     It needs varied offers and messages in its training data, clean answers only, and a customer-ID holdout fixed
-     before training. It is distillation, so it never claims real-world accuracy.
+- **Phase 2: a reusable synthetic-customer tool with fast feedback** (user, 2026-12-01; **after this project is
+  finished**, in its own repository). Outline, decision points for a LoRA, and the stress-test risks:
+  `docs/plans/phase-2-outline.md`.
