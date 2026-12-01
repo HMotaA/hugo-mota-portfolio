@@ -162,11 +162,12 @@ No decision B output had been computed when this was changed.
 - M9: honest output framing.
 - Nits: membership weighting; F spread; "ranges matter" check dropped; Python vs. browser budget.
 
-### S6 proposal: decision B uses the real forest only (for the user's approval, 2026-11-30)
+### S6 note: decision B as built (applies settled decisions; nothing new to approve)
 
-Section 5 wrote decision B as "best-plan acceptance × F_t × value − cost". Written as code, that multiplies a
-synthetic probability (decision A's acceptance) by a real one (the forest), which counts the yes twice and lets
-synthetic data move a real-data decision, against S1. Proposed reading:
+Section 5's shorthand "best-plan acceptance × F_t × value − cost" is not built literally: multiplying decision A's
+synthetic acceptance by the real forest would count the yes twice, which was already ruled out (S1: real data drives
+decision B; PR-001: "nothing is counted twice"; M3 above: reach not counted twice; E8 draft: redistribute, never
+multiply). Decision B as built:
 
 - **Decision B = the real forest alone:** contact type t when F_t × value of a yes > cost of a contact. F_t is the
   membership-weighted mean out-of-bag probability of each of the 20 bootstrap forests (cellular + mass), so the spread
