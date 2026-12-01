@@ -53,7 +53,7 @@ def catalogue() -> dict:
 
 
 def state(**changes) -> dict:
-    base = {"late_payments_12m": 0, "revolving": False, "debt_to_income": 0.0, "n_debts": 0,
+    base = {"late_payments_12m": 0, "revolving": False, "debt_to_income": 0.0, "n_debts": 0, "caution": 0.0,
             "buffer_months": 2.0, "loan": "no", "payday_dom": 27, "digital": True,
             "active_hours": "evening", "literacy": 0.6, "trust": 0.5, "liquidity_need": 0.3,
             "income_eur": 1000.0}
@@ -213,7 +213,7 @@ def test_p_decide_and_callback_exact(catalogue, params):
 
 
 def test_parameters_and_inertia(params):
-    assert params["version"] == "0.7"
+    assert params["version"] == "0.8"
     assert p_inertia(params) == pytest.approx(0.7, abs=1e-6)
     assert params["fit"]["debt_penalty"] == 0.8 and params["fit"]["thin_buffer_penalty"] == 0.8
     assert params["fit"]["thin_buffer_months"] == 1.0
@@ -328,3 +328,15 @@ def test_p7_overspender_vs_squeezed(catalogue, params):
     fits = {n: p_fit(s, o3, send_context(dict(s, income_eur=3000.0), o3, catalogue), params)
             for n, s in [("over", overspender), ("squeezed", squeezed), ("solvent", solvent)]}
     assert fits["over"] < fits["solvent"] and fits["squeezed"] < fits["solvent"]
+
+
+def test_caution_lowers_fit_decision_and_interest(catalogue, params):
+    o3 = offer(catalogue, lock_in_months=3)
+    calm, careful = state(caution=0.0), state(caution=1.0)
+    ctx = send_context(calm, o3, catalogue)
+    assert p_fit(careful, o3, ctx, params) == pytest.approx(sig(1.0 - 0.4))
+    assert p_decide(careful, o3, ctx, params) < p_decide(calm, o3, ctx, params)
+    debts = {"n_debts": 2, "debt_to_income": 0.3}
+    assert (p_consolidation_interest(state(caution=-1.0, **debts), params)
+            > p_consolidation_interest(state(caution=1.0, **debts), params))
+    assert p_consolidation_fit(state(caution=-2.0, n_debts=1), params) == 0.02     # impulsive, still no second debt
