@@ -136,6 +136,41 @@ one number from 15 customers, and no baseline. Gate v2 judges the **next** held-
 - **Sample:** 30 held-out customers (20 typical members of the persona types + 10 paying two loans), 8 moments each.
 - Every number is reported with its 95% range.
 
+## 6e. Pilot v7 and gate v3 (pre-registered 2026-11-30, before any v7 result)
+
+World v0.9 adds the caution tier and synthetic CRM notes (spec amendment v0.8). Pilot v7 has two parts, both on
+held-out customers never used before.
+
+**Part A, the persona's decisions (gate v2, unchanged rule).** Persona card v6 = card v5 + the persona's *visible*
+caution tier ("You are cautious with money…") + its CRM notes, framed as the bank's records of recent contacts. Same
+offers, 30 customers (20 typical + 10 with two or more debts), 8 moments, scored against the marketer baseline exactly
+as gate v2 (§6d): AI total − baseline total ≥ 10 with the 95% range above 0, and the lower end of the AI's evidence range
+≥ 80.
+
+**Part B, reading the notes (gate v3, new).** An *analyst* prompt (not a persona) reads one customer's bank-visible
+facts and CRM notes and labels two things a bank's structured data can't show:
+1. **Upcoming expense** (yes/no): the hidden liquidity need > 0.6, the cause of the 12-month lock-in deal-breaker.
+2. **Caution tier** (5 levels): the hidden tier, including its individual noise.
+
+"Why short" is **not** scored: its truth is a formula of bank-visible fields, so a rule reproduces it exactly (§9 of the
+strategy).
+
+**Two baselines, fixed now:**
+- *Structured rules:* the visible caution tier (computed without noise) for the tier; "no upcoming expense" for
+  everyone (structured data has no signal for it).
+- *Keyword rules:* the structured rules, plus generic banking-risk keywords in the notes, case-insensitive. A note with
+  any of *repair, wedding, withdraw, car, roof, transfer clears* marks an upcoming expense; *guarantee, keep cash,
+  can't withdraw, confirm a call* moves the tier one step more cautious; *better rate, savings goal, higher-rate,
+  options* one step more open. The list is published here before the test; it was written as generic vocabulary, and
+  the judge also wrote the note templates, which is disclosed.
+
+**Score:** macro-F1 per label against the hidden truth, averaged over the two labels; 95% ranges by customer
+bootstrap (1,000 resamples). **Sample:** 100 held-out customers, one analyst call each.
+
+**Gate v3 passes** when the AI's average macro-F1 beats the **keyword** baseline by **≥ 5 points** with the 95% range of
+the difference above 0. Beating only the structured rules is reported but doesn't pass: the point is whether the AI
+reads text better than keywords do.
+
 ## 7. The pilot (first, before any product code)
 
 3 real customers × 3 offers × 5 moments = 45 AI decisions, with the loaded Qwen3.6-27B.

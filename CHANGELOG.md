@@ -26,6 +26,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   campaign type (`generated/simulator/`). It never imports the generator.
 
 ### Changed
+- Synthetic world v0.9 (params v0.8, generator 0.5.0, amendment v0.8, B-017a–e): a five-tier caution score per customer
+  (generation, persona-type fields, card spending, savings, late payments; hidden truth with noise and a bank-visible
+  version), caution in the answer key, and about 2 template-based CRM notes per customer (informative, neutral or
+  misleading). The leak alarm now tests every synthetic attribute and what the notes reveal (it had missed the v0.7
+  financial background; re-run, still quiet). Every check passes.
 - Synthetic world v0.8 (params v0.7, generator 0.4.0, amendment v0.7, B-016a–c): every customer has a coherent financial
   background (loan payments as shares of income under the 50% cap, credit card, revolving balance, debt-to-income, late
   payments anchored on the real default flag, a hidden "why short" label), literacy gains a job term, deposit fit falls

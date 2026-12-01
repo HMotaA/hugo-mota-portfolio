@@ -11,7 +11,7 @@ import pytest
 from spike.src.simulator import cells as C
 
 ROOT = Path(__file__).resolve().parents[2]
-HISTORY = ROOT / "generated" / "spike-v0.8" / "history.csv.gz"
+HISTORY = ROOT / "generated" / "spike-v0.9" / "history.csv.gz"
 MEMBERSHIPS = ROOT / "generated" / "simulator" / "memberships.csv.gz"
 
 

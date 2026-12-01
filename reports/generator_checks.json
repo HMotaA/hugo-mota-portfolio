@@ -1,5 +1,5 @@
 {
-  "params_sha256": "ecc79c173a2cf77392b156160de4e0c3938d0c600aacfdccbf10dc37013255f8",
+  "params_sha256": "103e1de8c9ba5f3b1547ae3c681c34c7ed3c6a6c26549a0572c6a2db259e505a",
   "n_customers": 31294,
   "recoverability": {
     "P1": {
@@ -93,7 +93,7 @@
   },
   "leak_alarm": {
     "passed": true,
-    "lo_95": -0.013720225697901793,
-    "hi_95": -0.0031820937400158077
+    "lo_95": -0.013392189227910857,
+    "hi_95": 0.0014165385670086971
   }
 }
