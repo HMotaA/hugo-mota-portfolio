@@ -46,7 +46,7 @@ def small(params, catalogue):
 
 
 def state(**changes) -> dict:
-    base = {"late_payments_12m": 0, "revolving": False, "debt_to_income": 0.0, "n_debts": 0,
+    base = {"late_payments_12m": 0, "revolving": False, "debt_to_income": 0.0, "n_debts": 0, "caution": 0.0,
             "customer_id": 0, "buffer_months": 2.0, "loan": "no", "payday_dom": 27, "digital": True,
             "active_hours": "evening", "literacy": 0.6, "trust": 0.5, "liquidity_need": 0.3,
             "income_eur": 1000.0}
