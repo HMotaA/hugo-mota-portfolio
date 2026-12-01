@@ -14,12 +14,20 @@
   --panel: oklch(0.205 0.03 268);
   --star: oklch(0.95 0.01 250);
   --dust: oklch(0.74 0.02 255);
-  --faint: oklch(0.58 0.025 260);
+  --faint: oklch(0.62 0.025 260);
   --rule: oklch(0.36 0.03 265);
-  --accent: oklch(0.82 0.12 85);
-  --real: oklch(0.8 0.08 200);
-  --synthetic: oklch(0.78 0.08 320);
-  --ai: oklch(0.82 0.12 85);
+  --grid: oklch(0.28 0.028 266);
+  --accent: oklch(0.86 0.13 85);
+  --real: oklch(0.8 0.1 235);
+  --synthetic: oklch(0.7 0.17 350);
+  --ai: oklch(0.86 0.13 85);
+  /* translucent night and rule: overlays and backdrops only, never data */
+  --veil: oklch(0.16 0.025 268 / 0.92);
+  --veil-mid: oklch(0.16 0.025 268 / 0.82);
+  --veil-soft: oklch(0.16 0.025 268 / 0.55);
+  --veil-0: oklch(0.16 0.025 268 / 0);
+  --rule-soft: oklch(0.36 0.03 265 / 0.5);
+  --track: oklch(0.36 0.03 265 / 0.45);
   --font-display: "Epilogue", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-data: "IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -34,14 +42,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
 
 /* chapter bar */
-nav.chapters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: oklch(0.16 0.025 268 / 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule) }
+nav.chapters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--veil); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule) }
 nav.chapters .wrap { display: flex; gap: 4px; align-items: center; height: 48px; overflow-x: auto; scrollbar-width: none }
 nav.chapters a { font: 500 12px var(--font-data); color: var(--dust); text-decoration: none; padding: 6px 10px; border-radius: 999px; white-space: nowrap }
 nav.chapters a b { color: var(--faint); font-weight: 500; margin-right: 4px }
 nav.chapters a.on { color: var(--night); background: var(--accent) } nav.chapters a.on b { color: var(--night) }
 nav.chapters .brand { font: 800 14px var(--font-display); letter-spacing: -0.01em; color: var(--star); margin-right: 10px; white-space: nowrap }
 
-section.ch { padding-block: 72px 24px; border-bottom: 1px solid oklch(0.36 0.03 265 / 0.5) }
+section.ch { padding-block: 72px 24px; border-bottom: 1px solid var(--rule-soft) }
 .eyebrow { font: 500 12px var(--font-data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dust) }
 .eyebrow .q { color: var(--accent) }
 h1, h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; margin: 10px 0 12px }
@@ -63,10 +71,10 @@ button.pill[aria-pressed="true"] { background: var(--accent); color: var(--night
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y }
 .sky { position: absolute; inset: 0 }
 .stage::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 46%; pointer-events: none;
-  background: linear-gradient(90deg, var(--night) 0%, oklch(0.16 0.025 268 / 0.82) 55%, oklch(0.16 0.025 268 / 0) 100%) }
+  background: linear-gradient(90deg, var(--night) 0%, var(--veil-mid) 55%, var(--veil-0) 100%) }
 .copy, .dock { z-index: 2 }
 .labels span { position: absolute; transform: translate(-50%, -100%); font: 600 12px var(--font-body); color: var(--star); white-space: nowrap;
-  padding: 2px 6px; border-radius: 999px; background: oklch(0.16 0.025 268 / 0.55); cursor: pointer }
+  padding: 2px 6px; border-radius: 999px; background: var(--veil-soft); cursor: pointer }
 .labels span.sel { color: var(--night); background: var(--accent) }
 .labels span.tick { font: 500 11px var(--font-data); color: var(--dust); background: none; transform: translate(8px, -50%); pointer-events: none }
 .copy { position: absolute; top: 0; left: 0; right: 0; pointer-events: none; padding-block: 40px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
@@ -92,45 +100,68 @@ button.pill[aria-pressed="true"] { background: var(--accent); color: var(--night
 .tname { font-weight: 600; font-size: 0.95rem; line-height: 1.25 }
 .tmeta { font: 400 0.78rem var(--font-data); color: var(--dust) }
 
-/* chapter 3: the AI persona layer */
-.layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 36px }
-.layer { border: 1px solid var(--rule); border-radius: 14px; padding: 16px; position: relative; min-width: 0 }
-.layer p { margin: 6px 0 0; color: var(--dust); font-size: 0.9rem }
-.layer .step { font: 500 11px var(--font-data); color: var(--faint) }
-.layer.out { border-color: var(--accent) }
-.phone { max-width: 440px; background: var(--panel); border: 1px solid var(--rule); border-radius: 18px 18px 18px 4px; padding: 14px 16px; font-size: 0.95rem; margin: 14px 0 22px }
-.phone .from { font: 500 11px var(--font-data); color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 4px }
-.plotbox { overflow-x: auto; margin: 8px 0 6px }
-#plot { display: block; width: 100%; min-width: 520px; height: auto }
-#plot .col { cursor: pointer }
-#plot .col:hover rect.hit, #plot .col.sel rect.hit { fill: oklch(0.82 0.12 85 / 0.1) }
-#plot .col.sel rect.hit { stroke: var(--accent); stroke-width: 1 }
-.axis { font: 400 10px var(--font-data); fill: var(--faint) }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--dust); margin: 6px 0 18px }
-.legend svg { vertical-align: -2px; margin-right: 5px }
-.stat { font-family: var(--font-display); font-size: clamp(1.1rem, 2.2vw, 1.45rem); line-height: 1.3; max-width: 46ch; text-wrap: balance; margin: 6px 0 24px }
-.stat b { color: var(--accent) }
-.person { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; border-top: 1px solid var(--rule); padding-top: 24px }
-@media (max-width: 760px) { .person { grid-template-columns: 1fr } }
-.facts { font-size: 0.88rem; color: var(--dust); display: grid; gap: 14px; align-content: start }
-.facts dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 6px 0 0 }
-.facts dt { color: var(--faint) } .facts dd { margin: 0; color: var(--star) }
-.moments { display: grid; gap: 10px; min-width: 0 }
-.moment { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--panel) }
-.moment .when { font: 400 0.76rem var(--font-data); color: var(--faint) }
-.moment q { display: block; font-size: 0.95rem; margin-top: 3px; quotes: "“" "”" }
-.chip { font: 500 0.68rem var(--font-data); text-transform: uppercase; letter-spacing: 0.05em; color: var(--dust); margin-left: 6px }
+/* chapter 3: the forest's favourite (option E): text steps left, one sticky figure right that changes per step */
+.scrolly { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 40px }
+.steps { padding-block: 4vh 30vh }
+.step { min-height: 62vh; display: flex; align-items: center }
+.step > div { max-width: 40ch; padding: 18px 20px; border-left: 2px solid var(--rule); transition: border-color .3s }
+.step.on > div { border-left-color: var(--accent) }
+.step h3 { font: 700 1.25rem/1.2 var(--font-display); letter-spacing: -0.02em; text-transform: none; color: var(--star); margin: 0 0 8px; text-wrap: balance }
+.step p { margin: 0; color: var(--dust); font-size: 0.98rem }
+.step p b { color: var(--star); font-weight: 600 }
+.figure { position: sticky; top: max(64px, calc(50vh - 270px)); height: 580px; align-self: start; margin-top: 4vh; overflow-y: auto }
+.figure svg { width: 100%; height: 100%; display: block }
+@media (max-width: 820px) {
+  .scrolly { grid-template-columns: 1fr; gap: 0 }
+  .figure { display: none }
+  .steps { padding-block: 0 } .step { min-height: 0; display: block; padding-block: 26px } .step > div { border-left-color: var(--accent) }
+}
+.inl { display: grid; gap: 14px; margin-top: 16px }
+.inl svg { width: 100%; height: auto; display: block }
+.inl:empty { display: none }
+.pcards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; height: 100%; align-content: center }
+.pcard { background: var(--panel); border-radius: 14px; padding: 16px 18px; display: grid; gap: 12px; align-content: start; min-width: 0 }
+.pcard .t { font: 800 1.15rem/1.1 var(--font-display); letter-spacing: -0.02em }
+.pcard .rule-top { width: 40px; height: 4px; border-radius: 2px; margin-top: 6px }
+.sec .k { font: 500 10.5px var(--font-data); letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); display: flex; justify-content: space-between; gap: 8px }
+.sec .v { font-size: 0.86rem; line-height: 1.45; margin-top: 2px; color: var(--star) }
+.sec .v.small { font-size: 0.78rem; color: var(--dust) }
+.sec .inf { font: 400 0.72rem var(--font-data); color: var(--faint); margin-top: 3px }
+.pcard .ver { font: 500 10.5px var(--font-data); color: var(--faint) }
+.pshared { grid-column: 1 / -1; font-size: 0.8rem; color: var(--dust); border-top: 1px solid var(--grid); padding-top: 8px }
+.pshared summary { cursor: pointer; font: 500 11px var(--font-data); letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); min-height: 32px; display: flex; align-items: center; gap: 8px }
+.pshared p { margin: 6px 0 0 }
+@media (max-width: 820px) { .pcards { grid-template-columns: 1fr } }
+.scrolly svg text { fill: var(--dust); font-family: var(--font-body) }
+.scrolly svg .data { font-family: var(--font-data); font-size: 11px; fill: var(--faint) }
+.scrolly svg .big { font-family: var(--font-display); font-weight: 800; fill: var(--star) }
+.scrolly svg .label { font-size: 13px; fill: var(--star); font-weight: 600 }
+.scrolly svg .quote { font-size: 14px; fill: var(--star) }
+.fade { animation: in .45s ease both }
+@keyframes in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { .fade { animation: none } }
 
-/* chapter 4: where offers lose people */
+/* chapter 4: where the message loses people (option D), then reach (the rivers) */
+.msg { color: var(--dust); font-size: 0.92rem; max-width: 70ch; margin: 12px 0 22px; padding-left: 12px; border-left: 2px solid var(--rule) }
+.gstage { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr) minmax(0, 0.9fr); gap: 18px; align-items: start; padding-block: 14px; border-top: 1px solid var(--grid) }
+.gstage .name { font: 600 0.95rem var(--font-body) } .gstage .name span { display: block; font: 400 0.76rem var(--font-data); color: var(--faint) }
+.barwrap { position: relative; height: 34px }
+.barwrap .bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--star) }
+.barwrap .lost { position: absolute; top: 0; bottom: 0; border-radius: 4px; border: 1px dashed var(--rule) }
+.barwrap .n { position: absolute; top: 50%; transform: translateY(-50%); font: 600 0.95rem var(--font-data); padding-left: 8px; font-variant-numeric: tabular-nums }
+.gwhy { font-size: 0.86rem; color: var(--dust) }
+.gwhy b { display: block; font: 600 0.78rem var(--font-data); color: var(--star); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px }
+.gwhy q { display: block; quotes: "“" "”"; margin-bottom: 6px }
+@media (max-width: 720px) { .gstage { grid-template-columns: 1fr; gap: 8px } }
 .rivers { display: grid; gap: 14px; max-width: 760px }
 .river { display: grid; grid-template-columns: 70px minmax(0, 1fr) 64px; gap: 10px; align-items: center; font-size: 0.88rem }
 .river .lab { color: var(--dust); font: 500 0.8rem var(--font-data); text-transform: uppercase }
-.track { position: relative; height: 26px; border-radius: 6px; background: oklch(0.36 0.03 265 / 0.45); overflow: hidden }
+.track { position: relative; height: 26px; border-radius: 6px; background: var(--track); overflow: hidden }
 .track .open, .track .yes { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px }
+.track .open { border: 1.5px solid; box-sizing: border-box }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--dust); margin: 6px 0 18px }
+.legend svg { vertical-align: -2px; margin-right: 5px }
 .river .num { font: 500 0.9rem var(--font-data); text-align: right; font-variant-numeric: tabular-nums }
-.quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 18px }
-.quotes blockquote { margin: 0; padding: 12px 14px; border-left: 2px solid var(--rule); color: var(--dust); font-size: 0.92rem }
-.quotes cite { display: block; font: 400 0.74rem var(--font-data); color: var(--faint); font-style: normal; margin-top: 6px }
 
 /* chapter 5: whom to contact */
 .ratio { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 22px }
@@ -191,32 +222,38 @@ footer { padding-block: 40px 60px; color: var(--faint); font-size: 0.8rem }
 <!-- 3 -->
 <section class="ch" id="persona"><div class="wrap">
   <div class="eyebrow">3 · <span class="q">Why does a likely customer still say no?</span></div>
-  <h2>Same message. Thirty people. Their own answers.</h2>
-  <p class="lede">A model trained on past calls (a random forest) gives each customer a <b>starting probability</b>. It is static: ask it twice, same number. The <b>AI layer</b> adds what the numbers can't see. Every customer gets their own persona, built from their real record and a configured background, and lives a real moment before answering in their own words.</p>
-  <div class="layers">
-    <div class="layer"><span class="step">Layer 1</span><h3>The starting point</h3><p><span class="badge b-real">Real</span> The forest's probability from 2008–09 calls. The same for every moment.</p></div>
-    <div class="layer"><span class="step">Layer 2 · who they are</span><h3>A persona per customer</h3><p><span class="badge b-real">Real</span> age, job, family, loans, past campaigns. <span class="badge b-syn">Configured</span> income, debts, card use, caution, what staff noted. No two are the same.</p></div>
-    <div class="layer"><span class="step">Layer 3 · the moment</span><h3>A real moment</h3><p>The date, days since payday, the balance, what they're doing, the channel and the exact words of the message.</p></div>
-    <div class="layer out"><span class="step">Result</span><h3>An answer in their words</h3><p><span class="badge b-ai">AI</span> Did they understand it? Is there a deal-breaker? Are they interested? Plus why.</p></div>
+  <h2>The forest's favourite.</h2>
+  <p class="lede">A model trained on past calls (a random forest) gives each customer a <b>starting probability</b>. It is static: ask it twice, same number. The <b>AI layer</b> gives every customer their own persona, built from their real record and a configured background, and lets them live the moment. Follow two real customers through the same message.</p>
+  <div class="scrolly">
+    <div class="steps" id="steps">
+      <div class="step" data-s="0"><div><h3>Two customers from the bank's records.</h3><p>A <b>48-year-old manual worker</b>, married. A <b>34-year-old technician</b>, single, with a degree. <span class="badge b-real">Real</span> Everything here comes from their bank record.</p></div></div>
+      <div class="step" data-s="1"><div><h3>The forest has a clear favourite.</h3><p>Trained on 2008–09 calls, the forest gives the manual worker <b>32.5%</b>, higher than 99% of the bank's 31,294 customers. The technician gets <b>8.4%</b>.</p></div></div>
+      <div class="step" data-s="2"><div><h3>Because of one line in the record.</h3><p>The manual worker <b>said yes to an earlier campaign</b>. People who did say yes again far more often. The technician was never contacted. The forest is right about the past; it can't say more.</p></div></div>
+      <div class="step" data-s="3"><div><h3>The persona is told what the record leaves out.</h3><p>Each customer's AI persona gets a card: their real record plus a <b>synthetic background</b>. Shown here word for word, as the AI received it. The manual worker earns €920 with less than a month of savings, and jargon sometimes loses them. The technician earns €1,560 and reads the small print. <b>Financial literacy</b> is inferred from what the bank can see: education, job and payment behaviour.</p></div></div>
+      <div class="step" data-s="4"><div><h3>And how they've behaved with the bank.</h3><p>The manual worker <b>logs into the app 0 times a month</b> and opened <b>none of the bank's last 8 SMS</b>. The technician logs in about 5 times a month. Remember that: the SMS asks them to open the app.</p></div></div>
+      <div class="step" data-s="5"><div><h3>Same message, same kind of evening.</h3><p>Both get the bank's holiday-savings SMS at 7 pm, two days after payday.</p></div></div>
+      <div class="step" data-s="6"><div><h3>They answer in their own words.</h3><p>Each persona decides three things: did they understand it (their literacy decides how much jargon they can take), is there a deal-breaker, are they interested. <span class="badge b-ai">AI · Recorded</span> The favourite says no.</p></div></div>
+      <div class="step" data-s="7"><div><h3>And again, across the year.</h3><p>Eight moments each: different dates, days since payday, balances. The forest's number never moves. The personas' answers do, and for these two they point the other way.</p></div></div>
+      <div class="step" data-s="8"><div><h3>Everyone who got this SMS: the two layers agree only in part.</h3><p>Customers the forest rates higher are somewhat more often interested, with many exceptions. The forest says who answered yes before; the AI layer adds what happens when this message reaches this person today. Which is closer to reality needs real outcomes: that's the 2010 test.</p></div></div>
+    </div>
+    <div class="figure" aria-live="polite"></div>
   </div>
-  <div class="row" id="offers" role="group" aria-label="Message"></div>
-  <div class="phone" id="phone"></div>
-  <div class="legend" id="legend"></div>
-  <div class="plotbox"><svg id="plot" role="img" aria-label="Thirty customers ordered by the forest's probability, each with eight answers from their AI persona"></svg></div>
-  <p class="stat" id="stat"></p>
-  <div class="person" id="person"></div>
-  <p class="note">Answers were written once by a local AI model (Qwen3.6-27B) in a pilot and are replayed here. The background is synthetic, configured from published research on money behaviour; it is an assumption, labelled as one.</p>
+  <p class="note">Answers were written once by a local AI model (Qwen3.6-27B) in pilots v6 and v7 and are replayed here. The background is synthetic, configured from published research on money behaviour; it is an assumption, labelled as one.</p>
 </div></section>
 
 <!-- 4 -->
 <section class="ch" id="why"><div class="wrap">
   <div class="eyebrow">4 · <span class="q">Where does an offer lose people?</span></div>
-  <h2>Reach decides more than persuasion.</h2>
+  <h2>Where the message loses people.</h2>
+  <p class="lede">Every persona that received the message, and where each one stopped, with the reason in their own words. <span class="badge b-ai">AI · Recorded</span></p>
+  <div class="row" id="gateoffers" role="group" aria-label="Message"></div>
+  <p class="msg" id="msg"></p>
+  <div id="gate"></div>
+  <p class="note" style="margin-top:14px"><span id="gatenote"></span> Some recorded answers have problems the next refinement round must fix (one came back in Portuguese, one read "from €100" as "€100 every month", some thoughts contradict their verdict); those are not quoted, but they are counted.</p>
+  <h3 style="margin-top:44px">Before the message: who opens it</h3>
   <p class="lede" id="whylede"></p>
   <div class="rivers" id="rivers"></div>
   <p class="note"><span class="badge b-syn">Synthetic</span> Open rates and channel funnels come from a simulated history (decision A); they show the method until a real pilot replaces them.</p>
-  <h3 style="margin-top:36px">In their words: why they said no</h3>
-  <div class="quotes" id="quotes"></div>
 </div></section>
 
 <!-- 5 -->
@@ -266,19 +303,18 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const pct = (x, d = 0) => (x * 100).toFixed(d) + "%";
 const base = h => `oklch(0.74 0.14 ${h})`, bright = h => `oklch(0.93 0.09 ${h})`, dim = h => `oklch(0.74 0.14 ${h} / 0.28)`;
 const JOB = { "admin.": "office worker", "blue-collar": "manual worker", "self-employed": "self-employed", "housemaid": "housekeeper", "unknown": "job not recorded", "management": "manager", "services": "services worker", "technician": "technician", "entrepreneur": "entrepreneur", "retired": "retired", "student": "student", "unemployed": "unemployed" };
-const OUTCOME = { interested: "Interested", not_interested: "Not interested", deal_breaker: "No: deal-breaker", not_understood: "Didn't understand" };
-const OFFER_LABEL = { "TD-goal-3m-sms": "Plain savings SMS", "TD-jargon-12m-call": "Jargon phone call", "LOAN-one-option-app": "Loan consolidation" };
-const OFFER_FROM = { "TD-goal-3m-sms": "SMS", "TD-jargon-12m-call": "Phone call", "LOAN-one-option-app": "App notification" };
-let S, sel = -1, offer = "TD-goal-3m-sms", who = null;
+const OUT = { interested: "Interested", not_interested: "Not interested", deal_breaker: "Deal-breaker", not_understood: "Didn't understand" };
+let S, sel = -1;
 const listeners = [];
 function choose(t) { sel = t; listeners.forEach(f => f()); }
 
-// outcome marks: interested = filled bright hue (the product's "said yes"); others step down
-function mark(o, h, x, y, r = 4.2) {
+// outcome marks, told by shape as well as tone: interested = filled bright dot; not interested = small solid dot;
+// deal-breaker = ring; didn't understand = dash
+function mark(o, h, x, y, r) {
   if (o === "interested") return `<circle cx="${x}" cy="${y}" r="${r}" fill="${bright(h)}"/>`;
-  if (o === "not_interested") return `<circle cx="${x}" cy="${y}" r="${r * 0.62}" fill="${dim(h)}"/>`;
-  if (o === "deal_breaker") return `<circle cx="${x}" cy="${y}" r="${r * 0.85}" fill="none" stroke="${base(h)}" stroke-width="1.4"/>`;
-  return `<line x1="${x - r * 0.8}" y1="${y}" x2="${x + r * 0.8}" y2="${y}" stroke="var(--faint)" stroke-width="1.6" stroke-linecap="round"/>`;
+  if (o === "not_interested") return `<circle cx="${x}" cy="${y}" r="${r * 0.45}" fill="${base(h)}"/>`;
+  if (o === "deal_breaker") return `<circle cx="${x}" cy="${y}" r="${r * 0.85}" fill="none" stroke="${base(h)}" stroke-width="1.6"/>`;
+  return `<line x1="${x - r}" y1="${y}" x2="${x + r}" y2="${y}" stroke="var(--faint)" stroke-width="1.8" stroke-linecap="round"/>`;
 }
 
 /* ---------- 1. galaxy ---------- */
@@ -374,60 +410,166 @@ function gallery() {
   listeners.push(() => $("gallery").querySelectorAll(".tcard").forEach(b => { const on = +b.dataset.t === sel; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on); }));
 }
 
-/* ---------- 3. the AI layer ---------- */
-function answersFor(o) { return S.answers.filter(a => a.offer === o); }
-function customersFor(o) {
-  const by = {}; answersFor(o).forEach(a => (by[a.customer] ||= []).push(a));
-  return Object.entries(by).map(([c, list]) => ({ id: c, list: list.sort((a, b) => a.moment - b.moment), ...S.customers[c] })).sort((a, b) => a.real.forest - b.real.forest);
+/* ---------- 3. the forest's favourite (option E) ---------- */
+const OFFER = "TD-goal-3m-sms", A_ID = "36080", B_ID = "38591";
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function wrap(text, width) { const words = text.split(" "), lines = []; let l = ""; words.forEach(w => { if ((l + " " + w).trim().length > width) { lines.push(l.trim()); l = w; } else l += " " + w; }); if (l.trim()) lines.push(l.trim()); return lines; }
+const tspans = (lines, x, dy) => lines.map((l, i) => `<tspan x="${x}" dy="${i ? dy : 0}">${esc(l)}</tspan>`).join("");
+const english = t => !/[ãçõáéíóúâêô]/i.test(t);
+const narrow = () => matchMedia("(max-width: 820px)").matches;
+
+function forestFavourite() {
+  const A = S.customers[A_ID], B = S.customers[B_ID], hA = S.types[A.real.type].hue, hB = S.types[B.real.type].hue;
+  const ans = id => S.answers.filter(a => a.customer === +id && a.offer === OFFER);
+  const when = a => { const m = a.situation.match(/(\d{1,2}) (\w+)/); return m ? MONTHS.indexOf(m[2]) + (+m[1] - 1) / 31 : 0; };
+  const pickA = ans(A_ID).find(a => a.situation.includes("27 April")), pickB = ans(B_ID).find(a => a.situation.includes("30 July"));
+  const hist = S.forest_hist, lo = 0.03, hi = 0.45, X0 = 50, X1 = 610;
+  const xOf = p => X0 + (Math.log(Math.max(lo, Math.min(hi, p))) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) * (X1 - X0);
+  const who = { a: `48, manual worker`, b: `34, technician` };
+
+  function axis(y) {
+    return [0.05, 0.1, 0.2, 0.4].map(v => `<line x1="${xOf(v)}" x2="${xOf(v)}" y1="${y - 4}" y2="${y + 4}" stroke="var(--rule)"/><text class="data" x="${xOf(v)}" y="${y + 18}" text-anchor="middle">${v * 100}%</text>`).join("")
+      + `<line x1="${X0}" x2="${X1}" y1="${y}" y2="${y}" stroke="var(--rule)"/>`;
+  }
+  function histogram(top, h, emph) {
+    const max = Math.max(...hist.counts); let s = "";
+    hist.counts.forEach((c, i) => { if (!c) return; const x0 = xOf(hist.edges[i]), x1 = xOf(hist.edges[i + 1]), bh = c / max * h;
+      s += `<rect x="${x0 + 0.5}" y="${top + h - bh}" width="${Math.max(0.5, x1 - x0 - 1)}" height="${bh}" fill="var(--faint)" opacity="${emph ? 1 : 0.75}"/>`; });
+    return s + axis(top + h + 6) + `<text class="data" x="${X0}" y="${top + h + 48}">31,294 CUSTOMERS BY THE FOREST'S PROBABILITY OF YES (LOG SCALE)</text>`;
+  }
+  function pin(p, h, label, sub, top, hgt, up) {
+    const x = xOf(p), ly = up ? top - 46 : top + hgt + 40;
+    return `<g class="fade"><line x1="${x}" x2="${x}" y1="${top - 4}" y2="${top + hgt + 6}" stroke="${bright(h)}" stroke-width="2"/>
+      <circle cx="${x}" cy="${top + hgt + 6}" r="5" fill="${bright(h)}"/>
+      <text class="big" x="${x}" y="${ly}" text-anchor="${x > 440 ? "end" : "middle"}" font-size="30">${label}</text>
+      <text class="data" x="${x}" y="${ly + 17}" text-anchor="${x > 440 ? "end" : "middle"}" style="fill:${bright(h)}">${sub}</text></g>`;
+  }
+  function person(c, h, x, title) {
+    const r = c.real, rows = [["Age", r.age], ["Job", title.split(", ")[1]], ["Family", r.marital], ["Education", r.education.replace(/\./g, " ")], ["Earlier campaign", r.previous ? "said yes" : "never contacted"], ["Persona type", S.types[r.type].name]];
+    return `<g class="fade"><rect x="${x}" y="70" width="270" height="300" rx="14" fill="var(--panel)"/>
+      <text class="big" x="${x + 20}" y="114" font-size="26">${title}</text>
+      <rect x="${x + 20}" y="128" width="40" height="4" rx="2" fill="${bright(h)}"/>
+      ${rows.map(([k, v], i) => `<text class="data" x="${x + 20}" y="${170 + i * 30}">${k.toUpperCase()}</text><text x="${x + 250}" y="${170 + i * 30}" text-anchor="end" class="label">${esc(v)}</text>`).join("")}
+      <text class="data" x="${x + 20}" y="352" style="fill:var(--real)">REAL RECORD</text></g>`;
+  }
+  function phone(x, a, title, h, reply) {
+    const date = a.situation.match(/It is (\w+ \d+ \w+)/)[1];
+    let s = `<g class="fade"><rect x="${x}" y="40" width="280" height="${reply ? 500 : 300}" rx="26" fill="none" stroke="var(--rule)" stroke-width="1.5"/>
+      <text class="data" x="${x + 140}" y="70" text-anchor="middle">${date} · 19:00</text>
+      <text class="label" x="${x + 140}" y="90" text-anchor="middle" style="fill:${bright(h)}">${title}</text>
+      <rect x="${x + 16}" y="108" width="232" height="150" rx="14" fill="var(--panel)"/>
+      <text class="data" x="${x + 30}" y="130">BANK · SMS</text>
+      <text class="quote" x="${x + 30}" y="152" font-size="12.5">${tspans(wrap("Saving for the holidays? Put aside from EUR 100 for 3 months and earn 2.0% a year. No fees, and your money comes back in full.", 33), x + 30, 17)}</text>`;
+    if (reply) {
+      const lines = wrap(a.thought, 30), hh = lines.length * 18 + 26, yes = a.outcome === "interested";
+      s += `<rect x="${x + 32}" y="280" width="232" height="${hh}" rx="14" fill="${yes ? bright(h) : "var(--star)"}" opacity="0.12"/>
+        <text class="quote" x="${x + 46}" y="302">${tspans(lines, x + 46, 18)}</text>
+        ${[["Understood", "yes"], ["Deal-breaker", a.outcome === "deal_breaker" ? "money before payday" : "none"], ["Interested", yes ? "yes" : "no"]].map(([k, v], i) =>
+          `<text class="data" x="${x + 32}" y="${300 + hh + 18 + i * 22}">${k.toUpperCase()}</text><text class="label" x="${x + 264}" y="${300 + hh + 18 + i * 22}" text-anchor="end" style="fill:${k === "Interested" && yes ? bright(h) : "var(--star)"}">${v}</text>`).join("")}`;
+    }
+    return s + "</g>";
+  }
+  function year(rows) {
+    const x0 = 150, x1 = 610, col = j => x0 + (j + 0.5) * (x1 - x0) / 8;
+    let s = "";
+    rows.forEach(([id, c, h, title], k) => {
+      const y = 120 + k * 200, list = [...ans(id)].sort((a, b) => when(a) - when(b));
+      s += `<g class="fade"><text class="label" x="20" y="${y}" style="fill:${bright(h)}">${title}</text>
+        <text class="data" x="20" y="${y + 40}">FOREST</text>
+        <line x1="${x0}" x2="${x1}" y1="${y + 36}" y2="${y + 36}" stroke="${base(h)}" stroke-width="2" stroke-dasharray="4 4"/>
+        <text class="big" x="${x1}" y="${y + 26}" text-anchor="end" font-size="16">${(c.real.forest * 100).toFixed(1)}% in every moment</text>
+        <text class="data" x="20" y="${y + 90}">PERSONA</text>
+        ${list.map((a, j) => { const d = a.situation.match(/(\d{1,2}) (\w+)/), since = a.situation.match(/(\d+) days since/);
+          return mark(a.outcome, h, col(j), y + 86, 10) + `<text class="data" x="${col(j)}" y="${y + 116}" text-anchor="middle">${d ? d[1] + " " + d[2].slice(0, 3) : ""}</text>`
+            + `<text class="data" x="${col(j)}" y="${y + 131}" text-anchor="middle" font-size="9.5">${since ? "pay +" + since[1] + "d" : ""}</text>`; }).join("")}
+        <text class="data" x="${x1}" y="${y + 152}" text-anchor="end">${list.filter(a => a.outcome === "interested").length} of ${list.length} interested</text></g>`;
+    });
+    return s + `<g transform="translate(150 540)">${["interested", "not_interested", "deal_breaker", "not_understood"].map((o, i) => `<g transform="translate(${i * 118} 0)">${mark(o, 260, 6, -4, 6)}<text class="data" x="18" y="0">${OUT[o]}</text></g>`).join("")}</g>`;
+  }
+  function thirty() {
+    const by = {}; S.answers.filter(a => a.offer === OFFER).forEach(a => (by[a.customer] ||= []).push(a));
+    const pts = Object.entries(by).map(([id, l]) => ({ id, f: S.customers[id].real.forest, y: l.filter(a => a.outcome === "interested").length / l.length, h: S.types[S.customers[id].real.type].hue }));
+    const top = 60, bot = 470, yOf = v => bot - v * (bot - top);
+    const rank = v => { const s = [...v].map((x, i) => [x, i]).sort((a, b) => a[0] - b[0]), r = []; s.forEach(([, i], k) => r[i] = k); return r; };
+    const rf = rank(pts.map(p => p.f)), ry = rank(pts.map(p => p.y)), n = pts.length, mf = (n - 1) / 2;
+    const rho = rf.reduce((s, r, i) => s + (r - mf) * (ry[i] - mf), 0) / Math.sqrt(rf.reduce((s, r) => s + (r - mf) ** 2, 0) * ry.reduce((s, r) => s + (r - mf) ** 2, 0));
+    let s = [0, 0.25, 0.5, 0.75, 1].map(v => `<line x1="${X0}" x2="${X1}" y1="${yOf(v)}" y2="${yOf(v)}" stroke="var(--grid)"/><text class="data" x="${X0 - 8}" y="${yOf(v) + 4}" text-anchor="end">${v * 100}%</text>`).join("")
+      + axis(bot + 16) + `<text class="data" x="${X0}" y="${top - 22}">PERSONA: SHARE OF 8 MOMENTS INTERESTED  ↑</text><text class="data" x="${X1}" y="${bot + 54}" text-anchor="end">FOREST'S PROBABILITY →</text>`;
+    pts.forEach(p => { const big = p.id === A_ID || p.id === B_ID;
+      s += `<circle class="fade" cx="${xOf(p.f)}" cy="${yOf(p.y)}" r="${big ? 8 : 5.5}" fill="${bright(p.h)}" opacity="${big ? 1 : 0.75}"/>`;
+      if (big) s += `<text class="label" style="paint-order:stroke;stroke:var(--night);stroke-width:5px;stroke-linejoin:round" x="${xOf(p.f) + (p.id === A_ID ? -14 : 14)}" y="${yOf(p.y) + 4}" text-anchor="${p.id === A_ID ? "end" : "start"}">${p.id === A_ID ? who.a : who.b}</text>`; });
+    return s + `<text class="data" x="${X1}" y="${top - 22}" text-anchor="end">${n} customers · rank correlation ${rho.toFixed(2)}</text>`;
+  }
+  const svg = (body, vb, label) => `<svg viewBox="${vb}" role="img" aria-label="${esc(label)}">${body}</svg>`;
+  const pair = (fa, fb, vbNarrow, label) => narrow() ? svg(fa(25), vbNarrow, label) + svg(fb(25), vbNarrow, label) : svg(fa(40) + fb(330), "0 0 640 580", label);
+  const wide = (body, label) => svg(body, "0 0 640 580", label);
+  const SRC = { real: ["Real", "b-real"], configured: ["Synthetic", "b-syn"], inferred: ["Inferred", "b-syn"], instructions: ["Instructions", "b-ai"] };
+  const FIRST = ["money", "literacy", "caution", "relationship"], SHARED = ["guidance", "rule"], SKIP = ["who", ...SHARED];
+  function pcard(c, h, title, rest) {
+    const secs = c.card.sections.filter(s => !SKIP.includes(s.key) && (rest ? !FIRST.includes(s.key) : FIRST.includes(s.key)));
+    const LEVEL = { high: "High", everyday: "Everyday", low: "Low" };
+    return `<div class="pcard fade"><div><div class="t">${title}</div><div class="rule-top" style="background:${bright(h)}"></div></div>
+      ${secs.map(s => `<div class="sec"><div class="k"><span>${s.title}${s.level && s.key === "literacy" ? ": " + LEVEL[s.level] : s.level ? ": " + s.level : ""}</span><span class="badge ${SRC[s.source][1]}">${SRC[s.source][0]}</span></div>
+        <div class="v${s.source === "instructions" ? " small" : ""}">${esc(s.text)}</div>
+        ${s.key === "literacy" ? `<div class="inf">Inferred from ${esc(c.configured.literacy.why.join(", "))}</div>` : ""}</div>`).join("")}
+      ${!rest && !c.card.sections.some(s => s.key === "caution") ? `<div class="sec"><div class="k"><span>Caution, staff notes</span></div><div class="v small">Not on this card: they were added in card v6, after this pilot.</div></div>` : ""}
+      <div class="ver">Persona card ${c.card.version}, as recorded in ${c.card.pilot.replace("ai-gates-", "pilot ").replace("-gate-v2", "")}</div></div>`;
+  }
+  const shared = () => { const s = A.card.sections.filter(x => SHARED.includes(x.key));
+    return `<details class="pshared fade"><summary>Instructions every persona gets (the same for all) <span class="badge b-ai">Instructions</span></summary>${s.map(x => `<p>${esc(x.text)}</p>`).join("")}</details>`; };
+  const cards = rest => `<div class="pcards">${pcard(A, hA, who.a, rest)}${pcard(B, hB, who.b, rest)}${rest ? shared() : ""}</div>`;
+  const scenes = [
+    () => pair(x => person(A, hA, x, who.a), x => person(B, hB, x, who.b), "0 60 320 320", "Two real customers' bank records"),
+    () => wide(histogram(150, 230, true) + pin(A.real.forest, hA, "32.5%", "48, manual worker · top 1%", 150, 230, true) + pin(B.real.forest, hB, "8.4%", "34, technician", 150, 230, true), "The forest's probabilities for all 31,294 customers, with the two customers pinned at 32.5% and 8.4%"),
+    () => wide(histogram(150, 230, false) + pin(A.real.forest, hA, "32.5%", "said yes to an earlier campaign", 150, 230, true) + pin(B.real.forest, hB, "8.4%", "never contacted", 150, 230, true)
+      + `<text class="quote fade" x="${X0}" y="470">${tspans(wrap(`Customers like the manual worker said yes ${Math.round(S.types[A.real.type].yes * 100)} times in 100. Customers like the technician, ${Math.round(S.types[B.real.type].yes * 100)} in 100.`, 70), X0, 20)}</text><text class="data fade" x="${X0}" y="520" style="fill:var(--real)">REAL, 2008–09</text>`, "Why the forest favours the manual worker: an earlier yes"),
+    () => cards(false),
+    () => cards(true),
+    () => pair(x => phone(x - 5, pickA, who.a, hA, false), x => phone(x - 5, pickB, who.b, hB, false), "0 30 320 320", "The same savings SMS reaching both customers"),
+    () => pair(x => phone(x - 5, pickA, who.a, hA, true), x => phone(x - 5, pickB, who.b, hB, true), "0 30 320 520", "Each persona's recorded answer to the SMS"),
+    () => wide(year([[A_ID, A, hA, who.a + " · forest's favourite"], [B_ID, B, hB, who.b]]), "Eight moments across the year: the forest's number stays fixed, the personas' answers change"),
+    () => wide(thirty(), "Every customer who got the SMS: the forest's probability against how often each persona was interested"),
+  ];
+  let cur = -1;
+  function show(i) { if (narrow() || i === cur) return; cur = i; document.querySelector(".figure").innerHTML = scenes[i](); document.querySelectorAll(".step").forEach(s => s.classList.toggle("on", +s.dataset.s === i)); }
+  function layout() {
+    document.querySelectorAll(".step").forEach(s => { let d = s.querySelector(".inl"); if (!d) { d = document.createElement("div"); d.className = "inl"; s.firstElementChild.appendChild(d); } d.innerHTML = narrow() ? scenes[+s.dataset.s]() : ""; });
+    cur = -1; show(0);
+  }
+  matchMedia("(max-width: 820px)").addEventListener("change", layout);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(+e.target.dataset.s); }), { rootMargin: "-45% 0px -45% 0px" });
+  document.querySelectorAll(".step").forEach(s => io.observe(s));
+  layout();
 }
-function offers() {
-  $("offers").innerHTML = Object.keys(S.offers).map(k => `<button class="pill" data-o="${k}" aria-pressed="${k === offer}">${OFFER_LABEL[k]}</button>`).join("");
-  $("offers").onclick = e => { const b = e.target.closest("[data-o]"); if (!b) return; offer = b.dataset.o; who = null;
-    $("offers").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.o === offer)); persona(); quotes(); };
-  const h = 260;
-  $("legend").innerHTML = ["interested", "not_interested", "deal_breaker", "not_understood"].map(o => `<span><svg width="14" height="12" aria-hidden="true">${mark(o, h, 7, 6)}</svg>${OUTCOME[o]}</span>`).join("")
-    + `<span><svg width="14" height="12" aria-hidden="true"><rect x="3" y="1" width="8" height="10" rx="1.5" fill="${base(h)}" opacity="0.55"/></svg>Forest's starting probability</span>`;
-}
-function persona() {
-  $("phone").innerHTML = `<span class="from">${OFFER_FROM[offer]}</span>${esc(S.offers[offer].replace(/^(SMS|App notification) from your bank: |^Phone call from your bank, the agent reads: /, ""))}`;
-  const cs = customersFor(offer), n = cs.length, W = Math.max(520, $("plot").parentNode.clientWidth), left = 46, cw = (W - left - 8) / n;
-  const top = 18, barH = 86, gap = 26, rowH = 17, rows = Math.max(...cs.map(c => c.list.length)), H = top + barH + gap + rows * rowH + 30;
-  const maxF = 0.4, y = f => top + barH - Math.min(f, maxF) / maxF * barH;
-  let s = `<g class="axis">${[0, 0.1, 0.2, 0.3, 0.4].map(v => `<line x1="${left - 4}" x2="${W - 8}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" stroke-width="0.6" stroke-dasharray="${v ? "2 4" : ""}"/><text x="${left - 8}" y="${y(v) + 3}" text-anchor="end">${v * 100}%</text>`).join("")}
-    <text x="${left - 8}" y="${top + barH + gap - 6}" text-anchor="end">MOMENT</text>
-    ${Array.from({ length: rows }, (_, r) => `<text x="${left - 8}" y="${top + barH + gap + r * rowH + 12}" text-anchor="end">${r + 1}</text>`).join("")}
-    <text x="${left}" y="${H - 6}">Lower starting probability</text><text x="${W - 8}" y="${H - 6}" text-anchor="end">Higher →</text></g>`;
-  cs.forEach((c, i) => {
-    const x = left + i * cw + cw / 2, h = S.types[c.real.type].hue, bw = Math.min(cw * 0.56, 14);
-    s += `<g class="col${c.id === who ? " sel" : ""}" data-c="${c.id}" tabindex="0" role="button" aria-label="Customer, ${c.real.age}, ${JOB[c.real.job] || c.real.job}: starting probability ${pct(c.real.forest, 1)}">
-      <rect class="hit" x="${x - cw / 2 + 1}" y="${top - 6}" width="${cw - 2}" height="${H - top - 22}" rx="5" fill="transparent"/>
-      <rect x="${x - bw / 2}" y="${y(c.real.forest)}" width="${bw}" height="${top + barH - y(c.real.forest)}" rx="2" fill="${base(h)}" opacity="0.55"/>
-      ${c.list.map((a, r) => mark(a.outcome, h, x, top + barH + gap + r * rowH + 8, Math.min(4.6, cw * 0.3))).join("")}</g>`;
-  });
-  const svg = $("plot"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
-  svg.querySelectorAll(".col").forEach(g => { const go = () => { who = g.dataset.c; persona(); };
-    g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
-  const varied = cs.filter(c => new Set(c.list.map(a => a.outcome)).size > 1).length;
-  const top3 = cs.slice(-Math.ceil(n / 3)), yesTop = top3.filter(c => c.list.some(a => a.outcome === "interested")).length;
-  $("stat").innerHTML = `<b>${varied} of ${n}</b> customers answered differently in different moments. Among the third the forest rates highest, <b>${yesTop} of ${top3.length}</b> were ever interested.`;
-  if (!who) { const pick = cs.filter(c => new Set(c.list.map(a => a.outcome)).size === Math.max(...cs.map(d => new Set(d.list.map(a => a.outcome)).size))); who = pick[pick.length - 1].id; return persona(); }
-  card(cs.find(c => c.id === who));
-}
-function card(c) {
-  const r = c.real, g = c.configured, t = S.types[r.type], h = t.hue;
-  const debt = g.n_debts ? `${g.n_debts} debt${g.n_debts > 1 ? "s" : ""}` : "no debts";
-  $("person").innerHTML = `<div class="facts">
-    <div><h3 style="color:${bright(h)}">${esc(t.name)}</h3><div style="font:600 1.2rem var(--font-display)">${r.age}, ${esc(JOB[r.job] || r.job)}, ${esc(r.marital)}</div>
-      <div class="tmeta">Starting probability ${pct(r.forest, 1)} (same in every moment)</div></div>
-    <div><span class="badge b-real">Real record</span><dl><dt>Education</dt><dd>${esc(r.education.replace(/\./g, " "))}</dd><dt>Housing loan</dt><dd>${r.housing_loan}</dd><dt>Personal loan</dt><dd>${r.personal_loan}</dd>
-      <dt>Earlier campaigns</dt><dd>${r.previous ? `${r.previous}, last: ${r.poutcome}` : "never contacted"}</dd></dl></div>
-    <div><span class="badge b-syn">Configured background</span><dl><dt>Income</dt><dd>€${g.income_eur.toLocaleString("en")} / month, ${g.pay === "irregular" ? "irregular" : "monthly salary"}</dd>
-      <dt>Savings</dt><dd>${g.buffer_months} months of income</dd><dt>Debts</dt><dd>${debt}${g.revolving ? ", card balance rolls over" : ""}</dd>
-      <dt>Late payments</dt><dd>${g.late_payments_12m} in 12 months</dd><dt>Caution</dt><dd>${esc(g.caution.replace(/_/g, " "))}</dd></dl>
-      ${g.notes.length ? `<div class="tmeta" style="margin-top:8px">Staff notes: ${g.notes.map(esc).join("; ")}</div>` : ""}</div></div>
-    <div class="moments"><h3><span class="badge b-ai">AI</span> ${c.list.length} moments, ${new Set(c.list.map(a => a.outcome)).size} kinds of answer</h3>
-    ${c.list.map(a => `<div class="moment"><svg width="22" height="18" aria-hidden="true">${mark(a.outcome, h, 11, 10, 5)}</svg><div>
-      <div class="when">${esc(a.situation)}<span class="chip">${OUTCOME[a.outcome]}</span></div><q>${esc(a.thought)}</q></div></div>`).join("")}</div>`;
+
+/* ---------- 4. where the message loses people (option D) ---------- */
+function gateChart() {
+  const LABEL = { "TD-goal-3m-sms": "Plain savings SMS", "TD-jargon-12m-call": "Jargon phone call", "LOAN-one-option-app": "Loan consolidation, app" };
+  let offer = OFFER;
+  function gate() {
+    $("msg").textContent = S.offers[offer];
+    const list = S.answers.filter(a => a.offer === offer), n = list.length;
+    const u = list.filter(a => a.outcome !== "not_understood"), d = u.filter(a => a.outcome !== "deal_breaker"), y = d.filter(a => a.outcome === "interested");
+    // quoted only when the thought is sound: English, no "every month" misreading, no links where the message says it
+    // sends none, and a "not interested" thought must give a reason against (screen; the counts keep every answer)
+    const noLinks = /never send links/.test(S.offers[offer]);
+    const sound = a => english(a.thought) && !/\/month|per month|monthly|every month|a month/i.test(a.thought) && !(noLinks && /\blinks?\b/i.test(a.thought))
+      && (a.outcome !== "not_interested" || /\b(not interested|no need|not worth|don't need|don't want|won't|not for me|prefer|rather|too (low|small)|not (a )?priority|no reason|not enough|no point)\b/i.test(a.thought));
+    const quotes = (arr, k) => { const seen = new Set(); return arr.filter(a => sound(a) && a.thought.length > 40 && a.thought.length < 170 && !seen.has(a.customer) && seen.add(a.customer)).slice(0, k); };
+    const stages = [
+      ["Received", "every persona", n, null, []],
+      ["Understood", "the message", u.length, "didn't understand it", quotes(list.filter(a => a.outcome === "not_understood"), 2)],
+      ["No deal-breaker", "could say yes", d.length, "had a deal-breaker", quotes(u.filter(a => a.outcome === "deal_breaker"), 2)],
+      ["Interested", "would act on it", y.length, "weren't interested", quotes(d.filter(a => a.outcome === "not_interested"), 2)]];
+    $("gatenote").textContent = `${n} decisions for this message (${new Set(list.map(a => a.customer)).size} customers × 8 moments), recorded in pilots v6 and v7. Quotes picked automatically (short, English, one per customer, screened for known errors).`;
+    $("gate").innerHTML = stages.map(([name, sub, k, lostLabel, qs], i) => { const prev = i ? stages[i - 1][2] : n, w = k / n * 100, lw = (prev - k) / n * 100;
+      return `<div class="gstage"><div class="name">${name}<span>${sub}</span></div>
+        <div class="barwrap" role="img" aria-label="${name}: ${k} of ${n}"><div class="bar" style="width:${w}%;${i === 3 ? "background:var(--accent)" : ""}"></div>${i ? `<div class="lost" style="left:${w}%;width:${lw}%"></div>` : ""}<span class="n" style="${w > 78 ? `right:${100 - w}%;padding:0 10px 0 0;color:var(--night)` : `left:${w}%`}">${k}</span></div>
+        <div class="gwhy">${i && prev - k ? `<b>−${prev - k} ${lostLabel}</b>${qs.map(a => `<q>${esc(a.thought)}</q>`).join("")}` : ""}</div></div>`; }).join("");
+  }
+  $("gateoffers").innerHTML = Object.keys(LABEL).map(k => `<button class="pill" data-o="${k}" aria-pressed="${k === offer}">${LABEL[k]}</button>`).join("");
+  $("gateoffers").onclick = e => { const b = e.target.closest("button"); if (!b) return; offer = b.dataset.o; $("gateoffers").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); gate(); };
+  gate();
 }
 
 /* ---------- 4. why no ---------- */
@@ -435,16 +577,9 @@ function rivers() {
   const t = sel < 0 ? S.types.reduce((b, x, i) => x.yes > S.types[b].yes ? i : b, 0) : sel, T = S.types[t], f = S.funnel[t], ch = ["app", "sms", "email", "call"];
   $("whylede").innerHTML = `<b style="color:${bright(T.hue)}">${esc(T.name)}</b>${sel < 0 ? " (pick a type in chapter 2 to change)" : ""}: out of 100 contacted on each channel, how many open the message, and how many say yes. ${esc(S.fan_offer)}.`;
   $("rivers").innerHTML = f.map((r, i) => `<div class="river"><span class="lab">${ch[i]}</span><div class="track" title="Opened ${r.opened}%, said yes ${r.yes}%">
-      <div class="open" style="width:${r.opened}%;background:${dim(T.hue)}"></div><div class="yes" style="width:${Math.max(r.yes, 0.6)}%;background:${bright(T.hue)}"></div></div>
-      <span class="num">${r.yes.toFixed(1)}%</span></div>`).join("") + `<div class="legend"><span><svg width="14" height="10"><rect width="14" height="10" rx="2" fill="${dim(T.hue)}"/></svg>Opened</span><span><svg width="14" height="10"><rect width="14" height="10" rx="2" fill="${bright(T.hue)}"/></svg>Said yes</span></div>`;
+      <div class="open" style="width:${r.opened}%;background:${dim(T.hue)};border-color:${base(T.hue)}"></div><div class="yes" style="width:${Math.max(r.yes, 0.6)}%;background:${bright(T.hue)}"></div></div>
+      <span class="num">${r.yes.toFixed(1)}%</span></div>`).join("") + `<div class="legend"><span><svg width="14" height="10" aria-hidden="true"><rect x="0.75" y="0.75" width="12.5" height="8.5" rx="2" fill="${dim(T.hue)}" stroke="${base(T.hue)}" stroke-width="1.5"/></svg>Opened</span><span><svg width="14" height="10" aria-hidden="true"><rect width="14" height="10" rx="2" fill="${bright(T.hue)}"/></svg>Said yes</span></div>`;
 }
-function quotes() {
-  const seen = new Set(), list = answersFor(offer).filter(a => a.outcome === "deal_breaker" || a.outcome === "not_understood")
-    .filter(a => { const k = a.customer; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6);
-  $("quotes").innerHTML = list.map(a => { const c = S.customers[a.customer].real;
-    return `<blockquote>${esc(a.thought)}<cite>${c.age}, ${esc(JOB[c.job] || c.job)} · ${OFFER_LABEL[offer]} · ${OUTCOME[a.outcome]}</cite></blockquote>`; }).join("");
-}
-
 /* ---------- 5. whom to contact ---------- */
 function whom() {
   const ratio = +$("ratio").value; $("ratioOut").textContent = `${ratio} calls`;
@@ -472,9 +607,9 @@ Promise.all([fetch("story.json").then(r => r.json()), fetch("galaxy.json").then(
   S = s;
   const sl = $("type"); S.types.forEach((t, i) => sl.add(new Option(t.name, i))); sl.onchange = () => choose(+sl.value);
   listeners.push(readout, rivers, whom);
-  gallery(); offers(); persona(); quotes(); readout(); rivers();
+  gallery(); readout(); rivers(); forestFavourite(); gateChart();
   $("ratio").oninput = whom; whom(); nav();
-  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(persona, 150); });
-  galaxy(g);
-}).catch(() => { $("readout").textContent = "The data could not load."; });
+  // without WebGL the 3D view can't start; every other chapter still works and the group list stays usable
+  try { galaxy(g); } catch (e) { console.error(e); $("readout").textContent = "The 3D view can't start on this device. Pick a group from the list."; }
+}).catch(e => { console.error(e); $("readout").textContent = "The data could not load."; });
 </script>

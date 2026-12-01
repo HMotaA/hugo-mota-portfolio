@@ -36,3 +36,24 @@ Palette pass (no new colours); 1024 and 375 px checked; the "inferred from" line
 ## Round 2c: the persona panels come from the recorded cards (2026-11-30)
 
 Found by the user: chapter 3 left out parts of what each persona is told (literacy, then habits, payday, credit history), and showed caution and staff notes for two customers whose card (v5) never had them. Root cause: the page was built from the data files, not from the persona card. Fix: `build_story.py` parses every recorded card into sections and fails on any line it cannot classify; the page renders every section, word for word, with its source badge; the instructions shared by all personas show once, folded. Checked at 1024 and 375 px; palette pass; console clean.
+
+## Round 3: story preview with E as chapter 3 and D as chapter 4 (2026-11-30)
+
+Chapter 3 is now option E (the forest's favourite, persona cards word for word); chapter 4 is option D (where the message
+loses people) followed by the rivers (PR-001 §7: chapter 4 = rivers + rejection map; the rejection map is added once it
+has run). The old chapter-3 chart and the "In their words" quotes block are gone (D's quotes replace them).
+
+| Check | Result |
+|---|---|
+| Palette (`palette-story.md`, `pairs-story.json`) | **Pass** (exit 0). Token fixes applied: `--faint` L 0.62 (4.93:1 on panels); badge hues 235 / 350 / 85 (Real/Synthetic ΔE 0.112 under deuteranopia, Synthetic/AI 0.181 under tritanopia); the 7 raw colours are now tokens (`--veil*`, `--rule-soft`, `--track`); no raw colours left |
+| Accepted textures | `--rule` (dividers, axis baselines, phone outline, D's dashed "lost" box), `--rule-soft` (section dividers), `--grid` (gridlines), `--track` (empty river track). Reasons in the pairs file |
+| Data marks | "Not interested" is a solid small dot in the type's base hue (was a 28% dot). River "opened" bar now has a 1.5 px base-hue outline (≥ 3:1); its translucent fill is texture and the number is printed. Gallery: the 100-figure arrays keep translucent "didn't say yes" figures as texture: the bright figures carry the count and the exact number is printed under each array |
+| Viewport tag | Present |
+| No horizontal scroll | **Pass** at 375, 768 and 1440 px (`scrollWidth === innerWidth`, no element past the right edge) |
+| Screenshots | Headless Chromium (the browser pane was waiting for approval) on a self-contained copy with the data inlined: every chapter 3 step at 1440 px, steps and chapter 4 at 375 px, the year view at 768 px. Looked at full size |
+| Console | No errors |
+| Found and fixed while auditing | (1) Without WebGL the galaxy's error fell into the data loader's catch and the page said "The data could not load": the galaxy now fails on its own, with "The 3D view can't start on this device. Pick a group from the list." (2) Step 9 said "thirty customers" but `story.json` now holds pilots v6 and v7 (60 customers who got the SMS; rank correlation 0.26, not 0.42): the count is now computed and the heading no longer gives a number. (3) The two named dots' labels sat on other dots: night halo added. (4) Chapter 4 quoted a "not interested" thought that reads as interested, one "€100/month" misreading (which the note says is never quoted) and one "I don't trust SMS links" for a message that says it never sends links: quotes now pass a screen (no monthly misreading, no links where there are none, "not interested" must give a reason against); counts still include every answer |
+| Honesty badges | Real / Synthetic / Inferred / Instructions on every card section; "AI · Recorded" on the answers in chapters 3 and 4; Synthetic on the rivers |
+| Reduced motion | The step figures' fade is off under `prefers-reduced-motion`; the galaxy shows its end state (unchanged) |
+| Five-second / retell | Chapter 3: "a story about two customers: the model's favourite keeps saying no". Chapter 4: "most people understood the SMS; money stopped them, in their own words" |
+| Known limits | The wide figures (histogram, year view, all customers) scale down on phones: small but legible, to be redrawn for phones in the build. The quote screen is a keyword screen, not a proof |
