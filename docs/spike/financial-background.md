@@ -122,3 +122,18 @@ user's decision: give each customer a few **synthetic CRM notes**, written from 
 noise and ambiguity (some notes say nothing useful, some mislead). The AI reads them; rules can't, beyond keyword
 matching. Then "why short", caution and relevance depend partly on information only text carries, and the test of the
 AI against a keyword baseline is fair. That is where the AI's time to shine is real and provable.
+
+**Decision (user, 2026-11-30): add synthetic CRM notes, aligned with the project's principles:** bank-held information
+only (hidden traits stay hidden); labelled Synthetic, each note with a source column naming the hidden fact behind it;
+template-based with many paraphrases from a seeded stream, **not written by an AI** (an AI reading another AI's text
+would get an unfair style advantage); realistic noise (many uninformative notes, some ambiguous, a few misleading);
+the leak alarm must stay quiet; the AI is compared with a published keyword baseline, pre-registered, on a fresh
+held-out set; the caution tier and the below-minimum hard limit apply as agreed.
+
+## 10. Build order (v0.2)
+
+1. Generator spec amendment v0.8: caution formulas (section 8) and the CRM-note templates, written before any code.
+2. Reference implementation; population checks (tier shares by age; notes per customer; share informative).
+3. Coder briefs, one file each, exact code; regenerate world v0.9; every check and the leak alarm.
+4. Persona card v6 (tier line, notes) and the keyword baseline; gate v3 pre-registered.
+5. Held-out pilot v7.
