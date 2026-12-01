@@ -15,3 +15,16 @@ The audit was **not run before the story preview was first published**; the user
 
 Still open on the story page: apply the token fixes (faint, badges, raw colours as tokens), the solid "not interested" mark,
 and replace chapter 3's chart with the chosen option.
+
+## Round 2: `ch3-story.html` (options E and D), audited before showing
+
+| Check | Result |
+|---|---|
+| Palette (`palette-ch3-story.md`) | Pass; histogram bars at `--faint` (5.3:1), `--rule`/`--grid` texture for dividers and gridlines only |
+| Viewport, 375 px | Pass after a fix: the sticky figure was unreadable on phones (text ≈ 6 px, step text bleeding through); phones now get a figure under each step, the two customers stacked |
+| 1024 px | Pass after fixes: histogram title collided with the pins; year-view dots overlapped (moments now in date order, evenly spaced, dated) |
+| Gate numbers | Fixed: they clipped off the right edge when a bar was full |
+| Console | No errors |
+| Honesty | Copy corrected before showing: step 8 first said "the same picture"; the data says rank correlation 0.42 (the layers agree in part) |
+| Five-second / retell | In the assessment table |
+| Known limit | The wide figures (histogram, year, 30 customers) scale down on phones; their text is small but legible. To be redrawn for phones in the build |

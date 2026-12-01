@@ -88,13 +88,17 @@ def main() -> None:
             "real": {"age": int(row.age), "job": row.job, "marital": row.marital, "education": row.education,
                      "housing_loan": row.housing, "personal_loan": row.loan, "previous": int(row.previous),
                      "poutcome": row.poutcome, "type": int(member.loc[cid].to_numpy().argmax()),
-                     "forest": round(float(fp.loc[cid]), 4)},
+                     "forest": round(float(fp.loc[cid]), 4),
+                     "forest_rank": round(float((fp < fp.loc[cid]).mean()), 4)},
             "configured": {"income_eur": round(float(tr.income_eur), -1), "pay": tr.pay_calendar,
                            "buffer_months": round(float(tr.buffer_months), 1), "n_debts": int(tr.n_debts),
                            "late_payments_12m": int(tr.late_payments_12m), "has_card": bool(tr.has_card),
                            "revolving": bool(tr.revolving), "caution": tr.caution_tier_visible,
                            "notes": notes[notes.customer_id == cid].sort_values("note_id").text.tolist()}}
-    story = {"types": types, "funnel": data["funnel"], "fan_offer": data["fan_offer"], "offers": OFFERS,
+    edges = np.geomspace(0.01, 0.8, 41)                      # log bins of the forest's probability, all customers (real)
+    hist = np.histogram(fp.clip(0.01, 0.8).to_numpy(), bins=edges)[0]
+    story_hist = {"edges": [round(float(e), 5) for e in edges], "counts": hist.tolist()}
+    story = {"forest_hist": story_hist, "types": types, "funnel": data["funnel"], "fan_offer": data["fan_offer"], "offers": OFFERS,
              "customers": customers, "answers": answers,
              "provenance": {"real": "UCI Bank Marketing, 2008-09 development block (CC BY 4.0)",
                             "synthetic": f"world {WORLD.name}: configured persona background, open rates, funnels",
