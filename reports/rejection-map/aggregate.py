@@ -25,6 +25,12 @@ def _literal(name: str) -> dict[str, str]:
 
 THEMES, LEVERS = _literal("THEMES"), _literal("LEVERS")
 
+# the hand check found the personas often give the three "money right now" reasons at once: read them as a family too
+FAMILY = {"cash_timing": "money right now", "lock_in": "money right now", "cant_afford": "money right now",
+          "minimum_too_high": "money right now", "not_relevant": "offer doesn't fit", "low_value": "offer doesn't fit",
+          "debt_first": "offer doesn't fit", "not_interested": "offer doesn't fit",
+          "not_understood": "the message", "distrust_scam": "the message", "wrong_channel_moment": "the message",
+          "contacted_too_often": "the message"}
 OFFER = {"TD-goal-3m-sms": "Plain savings SMS", "TD-jargon-12m-call": "Jargon savings call",
          "LOAN-one-option-app": "Loan consolidation, app", "TD-plain-3m-call": "Plain savings call"}
 
@@ -72,6 +78,10 @@ def main(path: str, check: str | None) -> None:
     t["lever"] = [LEVERS[k] for k in t.index]
     P(md(t) + "\n")
 
+    P("## By family (the hand check's reading)\n")
+    f = d.assign(family=d.theme.map(FAMILY)).family.value_counts().to_frame("refusals")
+    f["%"] = (f.refusals / len(d) * 100).round(0).astype(int)
+    P(md(f) + "\n")
     P("## By message\n")
     P(md(share(d, "offer")) + "\n")
     P("## By the stage where the persona stopped\n")
@@ -88,6 +98,11 @@ def main(path: str, check: str | None) -> None:
     P("- A theme is what the persona *said*, not a measured cause. The share depends on which messages and moments "
       "the pilots sent (many moments sit just before payday by design).")
     P("- Levers are hypotheses to test in the simulator (chapter 5) and, ultimately, a real pilot.")
+    P("- **Timing moves the reason, it doesn't remove it:** cash timing is the most-cited reason just before payday, "
+      "and still cited in the week after pay, where lock-in takes the lead (tables above). Sending after payday is "
+      "one lever; a shorter or more flexible term is the next.")
+    P("- **The loan offer mostly fails on relevance**, not on wording: most of its refusals say it doesn't apply "
+      "(fewer than two debts). Targeting answers that, not copy.")
     (HERE / "README.md").write_text("\n".join(out) + "\n")
     print("\n".join(out))
 
