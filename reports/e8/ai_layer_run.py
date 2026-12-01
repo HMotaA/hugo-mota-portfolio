@@ -13,6 +13,9 @@ The 2010 guard: the runner refuses to start unless the locked E8 rule files are 
 reads 2010 rows with the outcome column excluded at parse time (asserted). Nothing here scores anything: opening
 2010 outcomes happens once, after the run, with the user.
 
+Parallel: --workers requests (default 4, LM Studio's parallel slots) are in flight at once. Prompts, seeds and the
+rng stream are built in the same order as the one-at-a-time run; only the order lines land in the file changes.
+
 Resumable: decisions are appended to run/decisions.jsonl and done (group, customer, moment) keys are skipped.
 Waits while ReelSaver is busy or the persona model isn't loaded (ai_gates_pilot.ask). The persona modules in
 persona/ are unchanged copies of the pilot code (v2, v5, v7a), so the card text is the one R1 used.
@@ -28,6 +31,8 @@ import json
 import random
 import subprocess
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pandas as pd
@@ -157,6 +162,7 @@ def people() -> list[tuple[str, int, pd.Series, pd.DataFrame, list[str]]]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", type=int, default=0, help="build and print this many cards, call no model")
+    ap.add_argument("--workers", type=int, default=4, help="model requests in flight at once")
     args = ap.parse_args()
     guard()
     OUT_DIR.mkdir(exist_ok=True)
@@ -168,36 +174,51 @@ def main() -> None:
     if out.exists():
         done = {(r["group"], r["customer"], r["moment"]) for r in map(json.loads, out.read_text().splitlines())}
     carded = {json.loads(line)["customer"] for line in cards.read_text().splitlines()} if cards.exists() else set()
-    print(f"{len(todo)} customers, {len(done)} of {len(todo) * N_MOMENTS} decisions already done", flush=True)
-    for i, (group, cid, row, hist, notes) in enumerate(todo):
-        system = card(row, hist, notes)
-        if args.dry_run:
-            print(f"--- {group} customer {cid} ---\n{system}\n")
-            if i + 1 >= args.dry_run:
-                return
-            continue
-        if cid not in carded:
-            with cards.open("a") as f:
-                f.write(json.dumps({"group": group, "customer": cid, "card": system,
-                                    "card_sha256": hashlib.sha256(system.encode()).hexdigest()}) + "\n")
-        state = P.make_state(pd.Series({"customer_id": cid, "loan": row.loan}), row)
-        rng = random.Random(SEED + cid)
-        timings = [rng.choice(["before_payday", "after_payday"]) for _ in range(N_MOMENTS)]
-        for k, timing in enumerate(timings):
-            situation = moment(state, row, timing, catalogue, rng)      # drawn even when done: same rng stream
-            if (group, cid, k) in done:
-                continue
+    print(f"{len(todo)} customers, {len(done)} of {len(todo) * N_MOMENTS} decisions already done, "
+          f"{args.workers} at once", flush=True)
+    lock = threading.Lock()
+    slots = threading.BoundedSemaphore(args.workers * 2)        # keep the queue short so a stop loses little
+
+    def decide(group: str, cid: int, k: int, contact: str, timing: str, situation: str, system: str) -> None:
+        try:
             user = f"{situation}\n\nThis arrives:\n{OFFER_TEXT}\n\n{V5.INSTRUCTIONS}"
             raw, secs = P.ask(system, user, SEED + cid + k)
             answer, issues = V5.chain(raw)
             passed = answer["understood"] is True and answer["deal_breaker"] in (None, "none")
-            rec = {"group": group, "customer": cid, "moment": k, "contact": row.contact, "timing": timing,
+            rec = {"group": group, "customer": cid, "moment": k, "contact": contact, "timing": timing,
                    "situation": situation, "raw": raw, "answer": answer, "gate_pass": passed,
                    "chain_violations": issues, "seconds": round(secs, 1)}
-            with out.open("a") as f:
-                f.write(json.dumps(rec, default=str) + "\n")
-            print(group, cid, k, passed, answer["deal_breaker"], f"{secs:.1f}s", flush=True)
+            with lock:
+                with out.open("a") as f:
+                    f.write(json.dumps(rec, default=str) + "\n")
+                print(group, cid, k, passed, answer["deal_breaker"], f"{secs:.1f}s", flush=True)
+        except Exception as err:                                  # log and keep going; a rerun retries it
+            with lock:
+                print(f"FAILED {group} {cid} {k}: {err!r}", flush=True)
+        finally:
+            slots.release()
 
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        for i, (group, cid, row, hist, notes) in enumerate(todo):
+            system = card(row, hist, notes)
+            if args.dry_run:
+                print(f"--- {group} customer {cid} ---\n{system}\n")
+                if i + 1 >= args.dry_run:
+                    return
+                continue
+            if cid not in carded:
+                with cards.open("a") as f:
+                    f.write(json.dumps({"group": group, "customer": cid, "card": system,
+                                        "card_sha256": hashlib.sha256(system.encode()).hexdigest()}) + "\n")
+            state = P.make_state(pd.Series({"customer_id": cid, "loan": row.loan}), row)
+            rng = random.Random(SEED + cid)
+            timings = [rng.choice(["before_payday", "after_payday"]) for _ in range(N_MOMENTS)]
+            for k, timing in enumerate(timings):
+                situation = moment(state, row, timing, catalogue, rng)  # drawn even when done: same rng stream
+                if (group, cid, k) in done:
+                    continue
+                slots.acquire()
+                pool.submit(decide, group, cid, k, row.contact, timing, situation, system)
 
 if __name__ == "__main__":
     main()
