@@ -50,3 +50,4 @@
 | B-017d-crm-notes | Qwen3.6-27B | short | **Pass** | 5 passed in 0.56s; code identical to the reference (diff brief) | — |
 | B-017e-leak-and-script | Qwen3.6-27B | short | **Pass** | 8 passed in 25.55s; code identical to the reference (diff brief) | — |
 | B-013d decision B (whom to contact) | Qwen3.6-27B | 119 s | **Pass, nit** | 10/10 new tests; full suite 258 passed, coverage 96%, ruff, mypy, bandit, radon, pip-audit clean; code identical to the reference (`diff -B -w`) | Nit: ran its shell checks after `cd` into the repo although the brief says "don't `cd`" (harmless here: the path was the repo). The tests-first commit 3e57091 turns green with this one |
+| B-013e1 exact answer-key tables | Qwen3.6-27B | 119 s | **Pass, nit** | 8/8 tests, ruff, mypy; both files identical to the reference | Nit: grepped four generator/simulator files although the brief says not to open other files (read-only, harmless); no `cd` this time |
