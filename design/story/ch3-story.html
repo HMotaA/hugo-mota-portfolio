@@ -103,9 +103,9 @@ th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--gr
       <div class="step" data-s="0"><div><h3>Two customers from the bank's records.</h3><p>A <b>48-year-old manual worker</b>, married. A <b>34-year-old technician</b>, single, with a degree. <span class="badge b-real">Real</span> Everything here comes from their bank record.</p></div></div>
       <div class="step" data-s="1"><div><h3>The forest has a clear favourite.</h3><p>Trained on 2008–09 calls, the forest gives the manual worker <b>32.5%</b>, higher than 99% of the bank's 31,294 customers. The technician gets <b>8.4%</b>.</p></div></div>
       <div class="step" data-s="2"><div><h3>Because of one line in the record.</h3><p>The manual worker <b>said yes to an earlier campaign</b>. People who did say yes again far more often. The technician was never contacted. The forest is right about the past; it can't say more.</p></div></div>
-      <div class="step" data-s="3"><div><h3>The record leaves out their lives.</h3><p>The AI layer gives each customer a persona: the real record plus a <b>configured background</b>. The manual worker earns €920, with less than a month of savings. The technician earns €1,560 and set up a savings goal last month. <span class="badge b-syn">Configured</span></p></div></div>
+      <div class="step" data-s="3"><div><h3>The record leaves out their lives.</h3><p>The AI layer gives each customer a persona: the real record plus a <b>configured background</b>. The manual worker earns €920, has less than a month of savings, and sometimes gets lost in financial jargon. The technician earns €1,560, reads the small print, and set up a savings goal last month. <b>Financial literacy</b> is inferred from what the bank can see: education, job and payment behaviour. <span class="badge b-syn">Configured</span></p></div></div>
       <div class="step" data-s="4"><div><h3>Same message, same kind of evening.</h3><p>Both get the bank's holiday-savings SMS at 7 pm, two days after payday.</p></div></div>
-      <div class="step" data-s="5"><div><h3>They answer in their own words.</h3><p>Each persona decides three things: did they understand it, is there a deal-breaker, are they interested. <span class="badge b-ai">AI</span> The favourite says no.</p></div></div>
+      <div class="step" data-s="5"><div><h3>They answer in their own words.</h3><p>Each persona decides three things: did they understand it (their literacy decides how much jargon they can take), is there a deal-breaker, are they interested. <span class="badge b-ai">AI</span> The favourite says no.</p></div></div>
       <div class="step" data-s="6"><div><h3>And again, across the year.</h3><p>Eight moments each: different dates, days since payday, balances. The forest's number never moves. The personas' answers do, and for these two they point the other way.</p></div></div>
       <div class="step" data-s="7"><div><h3>Thirty customers: the two layers agree only in part.</h3><p>Customers the forest rates higher are somewhat more often interested, with many exceptions. The forest says who answered yes before; the AI layer adds what happens when this message reaches this person today. Which is closer to reality needs real outcomes: that's the 2010 test.</p></div></div>
     </div>
@@ -119,7 +119,7 @@ th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--gr
     <p class="msg" id="msg"></p>
   </header>
   <div class="gate" id="gate"></div>
-  <p class="note" style="margin-top:14px">240 decisions per message (30 customers × 8 moments), recorded in pilot v6. Quotes picked automatically (short, English, one per customer).</p>
+  <p class="note" style="margin-top:14px" id="gatenote"></p>
 
   <section class="assess">
     <h2>Assessment</h2>
@@ -187,12 +187,18 @@ fetch("story.json").then(r => r.json()).then(S => {
       <text class="data" x="${x + 20}" y="352" style="fill:var(--real)">REAL RECORD</text></g>`;
   }
   function background(c, h, x, title, note) {
-    const g = c.configured, rows = [["Income", `€${g.income_eur.toLocaleString("en")} / month`], ["Savings", `${g.buffer_months} months of income`], ["Late payments", `${g.late_payments_12m} this year`], ["Caution", g.caution], ["Card", g.has_card ? "yes, paid in full" : "none"]];
-    return `<g class="fade"><rect x="${x}" y="70" width="270" height="330" rx="14" fill="var(--panel)"/>
+    const g = c.configured, L = g.literacy, rows = [["Income", `€${g.income_eur.toLocaleString("en")} / month`], ["Savings", `${g.buffer_months} months of income`], ["Late payments", `${g.late_payments_12m} this year`], ["Caution", g.caution], ["Credit card", !g.has_card ? "none" : g.revolving ? "balance rolls over" : "paid in full"]];
+    const LEVEL = { high: "High", everyday: "Everyday", low: "Low" };
+    return `<g class="fade"><rect x="${x}" y="70" width="270" height="450" rx="14" fill="var(--panel)"/>
       <text class="big" x="${x + 20}" y="114" font-size="22">${title}</text><rect x="${x + 20}" y="128" width="40" height="4" rx="2" fill="${bright(h)}"/>
-      ${rows.map(([k, v], i) => `<text class="data" x="${x + 20}" y="166 " dy="${i * 30}">${k.toUpperCase()}</text><text x="${x + 250}" y="166" dy="${i * 30}" text-anchor="end" class="label">${esc(v)}</text>`).join("")}
-      <text class="data" x="${x + 20}" y="330">STAFF NOTE</text><text x="${x + 20}" y="350" class="quote" font-size="13">${tspans(wrap(note, 34), x + 20, 17)}</text>
-      <text class="data" x="${x + 20}" y="${70 + 316}" style="fill:var(--synthetic)">CONFIGURED</text></g>`;
+      ${rows.map(([k, v], i) => `<text class="data" x="${x + 20}" y="${166 + i * 30}">${k.toUpperCase()}</text><text x="${x + 250}" y="${166 + i * 30}" text-anchor="end" class="label">${esc(v)}</text>`).join("")}
+      <line x1="${x + 20}" x2="${x + 250}" y1="${302}" y2="${302}" stroke="var(--grid)"/>
+      <text class="data" x="${x + 20}" y="328">FINANCIAL LITERACY</text><text x="${x + 250}" y="328" text-anchor="end" class="label" style="fill:${bright(h)}">${LEVEL[L.level]}</text>
+      <text class="quote" x="${x + 20}" y="350" font-size="13">${tspans(wrap(L.text, 36), x + 20, 17)}</text>
+      <text class="data" x="${x + 20}" y="392" font-size="10">${tspans(wrap("Inferred from " + L.why.join(", "), 37), x + 20, 14)}</text>
+      <line x1="${x + 20}" x2="${x + 250}" y1="${430}" y2="${430}" stroke="var(--grid)"/>
+      <text class="data" x="${x + 20}" y="454">STAFF NOTE</text><text x="${x + 20}" y="474" class="quote" font-size="13">${tspans(wrap(note, 34), x + 20, 17)}</text>
+      <text class="data" x="${x + 20}" y="508" style="fill:var(--synthetic)">CONFIGURED</text></g>`;
   }
   function phone(x, a, title, h, reply) {
     const date = a.situation.match(/It is (\w+ \d+ \w+)/)[1];
@@ -251,7 +257,7 @@ fetch("story.json").then(r => r.json()).then(S => {
     () => wide(histogram(150, 230, true) + pin(A.real.forest, hA, "32.5%", "48, manual worker · top 1%", 150, 230, true) + pin(B.real.forest, hB, "8.4%", "34, technician", 150, 230, true)),
     () => wide(histogram(150, 230, false) + pin(A.real.forest, hA, "32.5%", "said yes to an earlier campaign", 150, 230, true) + pin(B.real.forest, hB, "8.4%", "never contacted", 150, 230, true)
       + `<text class="quote fade" x="${X0}" y="470">${tspans(wrap(`Customers like the manual worker said yes ${Math.round(S.types[A.real.type].yes * 100)} times in 100. Customers like the technician, ${Math.round(S.types[B.real.type].yes * 100)} in 100.`, 70), X0, 20)}</text><text class="data fade" x="${X0}" y="520" style="fill:var(--real)">REAL, 2008–09</text>`),
-    () => pair(x => background(A, hA, x, who.a, A.configured.notes[0]), x => background(B, hB, x, who.b, B.configured.notes[0]), "0 60 320 350"),
+    () => pair(x => background(A, hA, x, who.a, A.configured.notes[0]), x => background(B, hB, x, who.b, B.configured.notes[0]), "0 60 320 470"),
     () => pair(x => phone(x - 5, pickA, who.a, hA, false), x => phone(x - 5, pickB, who.b, hB, false), "0 30 320 320"),
     () => pair(x => phone(x - 5, pickA, who.a, hA, true), x => phone(x - 5, pickB, who.b, hB, true), "0 30 320 520"),
     () => wide(year([[A_ID, A, hA, who.a + " · forest's favourite"], [B_ID, B, hB, who.b]])),
@@ -281,6 +287,7 @@ fetch("story.json").then(r => r.json()).then(S => {
       ["Understood", "the message", u.length, "didn't understand it", quotes(list.filter(a => a.outcome === "not_understood"), 2)],
       ["No deal-breaker", "could say yes", d.length, "had a deal-breaker", quotes(u.filter(a => a.outcome === "deal_breaker"), 2)],
       ["Interested", "would act on it", y.length, "weren't interested", quotes(d.filter(a => a.outcome === "not_interested"), 2)]];
+    $("gatenote").textContent = `${n} decisions for this message (${new Set(list.map(a => a.customer)).size} customers × 8 moments), recorded in pilots v6 and v7. Quotes picked automatically (short, English, one per customer).`;
     $("gate").innerHTML = stages.map(([name, sub, k, lostLabel, qs], i) => { const prev = i ? stages[i - 1][2] : n, w = k / n * 100, lw = (prev - k) / n * 100;
       return `<div class="stage"><div class="name">${name}<span>${sub}</span></div>
         <div class="barwrap"><div class="bar" style="width:${w}%;${i === 3 ? "background:var(--accent)" : ""}"></div>${i ? `<div class="lost" style="left:${w}%;width:${lw}%"></div>` : ""}<span class="n" style="${w > 78 ? `right:${100 - w}%;padding:0 10px 0 0;color:var(--night)` : `left:${w}%`}">${k}</span></div>

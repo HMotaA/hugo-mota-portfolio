@@ -28,3 +28,7 @@ and replace chapter 3's chart with the chosen option.
 | Honesty | Copy corrected before showing: step 8 first said "the same picture"; the data says rank correlation 0.42 (the layers agree in part) |
 | Five-second / retell | In the assessment table |
 | Known limit | The wide figures (histogram, year, 30 customers) scale down on phones; their text is small but legible. To be redrawn for phones in the build |
+
+## Round 2b: financial literacy added to the persona background (step 4)
+
+Palette pass (no new colours); 1024 and 375 px checked; the "inferred from" line clipped at the card edge on phones (wrap tightened); console clean.

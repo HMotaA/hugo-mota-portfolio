@@ -34,6 +34,28 @@ OFFERS = {
 }
 
 
+EDU = {"university.degree": 2, "professional.course": 1, "high.school": 1, "basic.9y": 0, "basic.6y": -1,
+       "basic.4y": -1, "illiterate": -2, "unknown": 0}
+JOB = {"management": 1, "admin.": 1, "technician": 1, "entrepreneur": 1, "blue-collar": -1, "housemaid": -1}
+JOB_LABEL = {"admin.": "office worker", "blue-collar": "manual worker", "housemaid": "housekeeper", "services": "services worker"}
+LITERACY = {"high": "Comfortable with financial terms; reads the small print",
+            "everyday": "Understands everyday money matters; jargon sometimes loses them",
+            "low": "Bank jargon often confuses them; prefers things explained simply"}
+
+
+def inferred_literacy(row: pd.Series, tr: pd.Series, hist: pd.DataFrame) -> dict:
+    """The persona's inferred financial literacy (financial-background.md section 3, the rule used by card v6):
+    bank-visible facts only. The hidden literacy score stays hidden."""
+    why = [(f"education: {row.education.replace('.', ' ')}", EDU.get(row.education, 0)),
+           (f"job: {JOB_LABEL.get(row.job, row.job)}", JOB.get(row.job, 0)),
+           ("card balance rolls over and late payments", -1 if tr.revolving and tr.late_payments_12m >= 1 else 0),
+           ("accepted a jargon-heavy offer before",
+            1 if (hist.opened & hist.accepted & (hist.clarity == "jargon")).any() else 0)]
+    score = sum(v for _, v in why)
+    level = "high" if score >= 2 else "everyday" if score >= 0 else "low"
+    return {"level": level, "text": LITERACY[level], "why": [f"{k} ({v:+d})" for k, v in why if v]}
+
+
 def outcome(a: dict) -> str:
     if a["understood"] is not True:
         return "not_understood"
@@ -68,6 +90,7 @@ def main() -> None:
     notes = pd.read_csv(WORLD / "notes.csv.gz")
     member = pd.read_csv(REPO / "generated/simulator/memberships.csv.gz").set_index("customer_id")
     fp = forest_per_customer()
+    history = pd.read_csv(WORLD / "history.csv.gz")
 
     answers = []
     for name in PILOTS:
@@ -94,6 +117,7 @@ def main() -> None:
                            "buffer_months": round(float(tr.buffer_months), 1), "n_debts": int(tr.n_debts),
                            "late_payments_12m": int(tr.late_payments_12m), "has_card": bool(tr.has_card),
                            "revolving": bool(tr.revolving), "caution": tr.caution_tier_visible,
+                           "literacy": inferred_literacy(row, tr, history[history.customer_id == cid]),
                            "notes": notes[notes.customer_id == cid].sort_values("note_id").text.tolist()}}
     edges = np.geomspace(0.01, 0.8, 41)                      # log bins of the forest's probability, all customers (real)
     hist = np.histogram(fp.clip(0.01, 0.8).to_numpy(), bins=edges)[0]
