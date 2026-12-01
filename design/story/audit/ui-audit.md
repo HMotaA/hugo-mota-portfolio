@@ -1,0 +1,17 @@
+# ui-audit: story preview v0.0 and chapter 3 options (2026-11-30)
+
+The audit was **not run before the story preview was first published**; the user asked, and it was run afterwards.
+
+| Check | Story `index.html` (v1 as published) | `ch3-options.html` |
+|---|---|---|
+| Palette (`palette-*.md`) | **Fail:** `--faint` on panels 4.19:1; `--rule` unlabelled; Real/Synthetic badges merge under deuteranopia (ΔE 0.023); Synthetic/AI under tritanopia; 7 raw colours outside tokens | **Pass** after fixes: `--faint` L 0.62; badge hues 235 / 350 / 85; `--rule` accepted as texture (dividers only) |
+| Type hues (base and bright, all ten) on night panels, 3:1 | Pass (checked separately) | Pass |
+| Data marks | **Fail:** "not interested" was a 28%-opacity dot (below 3:1, carries data) | **Pass:** solid small dot; outcome told by shape (filled, small, ring, dash) |
+| Viewport tag (local files) | **Missing:** the first phone check was void | Added to both |
+| No horizontal scroll at 375 px | Pass (after the tag) | Pass; option B scrolls sideways inside its own box |
+| Console | No errors | No errors |
+| Honesty badges | Present | Present |
+| Five-second / retell test | **Fail (user):** chapter 3's chart carried too much at once | Written per option in the assessment table |
+
+Still open on the story page: apply the token fixes (faint, badges, raw colours as tokens), the solid "not interested" mark,
+and replace chapter 3's chart with the chosen option.

@@ -1,0 +1,191 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Layer Chart Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: three ways to show chapter 3 ("same message, each customer answers in their own words") on the same recorded data, then an assessment. Same night system as the story. */
+:root {
+  --night: oklch(0.16 0.025 268);
+  --panel: oklch(0.205 0.03 268);
+  --panel-2: oklch(0.24 0.032 268);
+  --star: oklch(0.95 0.01 250);
+  --dust: oklch(0.74 0.02 255);
+  --faint: oklch(0.62 0.025 260);
+  --rule: oklch(0.36 0.03 265);
+  --accent: oklch(0.86 0.13 85);
+  --real: oklch(0.8 0.1 235);
+  --synthetic: oklch(0.7 0.17 350);
+  --ai: oklch(0.86 0.13 85);
+  --font-display: "Epilogue", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+body { background: var(--night); color: var(--star); font-family: var(--font-body); margin: 0; line-height: 1.55 }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 40px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.eyebrow { font: 500 12px var(--font-data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dust) }
+h1, h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; margin: 8px 0 10px }
+h1 { font-size: clamp(1.8rem, 4.4vw, 2.8rem); line-height: 1.02 }
+h2 { font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.05 }
+h3 { font: 600 0.78rem var(--font-data); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 6px }
+.lede { color: var(--dust); max-width: 64ch; margin: 0 0 22px }
+.opt { border-top: 1px solid var(--rule); padding-top: 34px; margin-top: 44px }
+.tag { display: inline-block; font: 600 12px var(--font-data); color: var(--night); background: var(--accent); border-radius: 6px; padding: 1px 8px; margin-right: 8px }
+.badge { display: inline-block; font: 500 0.66rem var(--font-data); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px; padding: 1px 7px; vertical-align: 2px }
+.b-real { color: var(--real) } .b-syn { color: var(--synthetic) } .b-ai { color: var(--ai) }
+.note { font-size: 0.84rem; color: var(--faint); max-width: 70ch }
+.phone { max-width: 460px; background: var(--panel); border: 1px solid var(--rule); border-radius: 18px 18px 18px 4px; padding: 12px 16px; margin: 0 0 22px }
+.phone .from { font: 500 11px var(--font-data); color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; display: block }
+.who { font: 600 0.95rem var(--font-body) } .meta { font: 400 0.78rem var(--font-data); color: var(--dust) }
+.verdict { font: 600 0.72rem var(--font-data); text-transform: uppercase; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 6px }
+
+/* A: replies */
+.replies { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px }
+.reply { background: var(--panel); border-radius: 14px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0 }
+.reply q { font-size: 1rem; line-height: 1.45; quotes: "“" "”" }
+.start { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center }
+.start .bar { height: 6px; border-radius: 3px; background: var(--rule); position: relative; overflow: hidden }
+.start .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px }
+
+/* B: ledger */
+.ledger { display: grid; gap: 4px; overflow-x: auto }
+.lrow { display: grid; grid-template-columns: minmax(150px, 1.3fr) minmax(120px, 1fr) minmax(200px, 1.6fr); gap: 16px; align-items: center; padding: 8px 10px; border-radius: 10px; min-width: 520px }
+.lrow.head { font: 500 11px var(--font-data); text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint) }
+.lrow:not(.head):hover { background: var(--panel) }
+.marks { display: flex; gap: 6px }
+
+/* C: one person */
+.oneperson { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 26px }
+@media (max-width: 760px) { .oneperson { grid-template-columns: 1fr } }
+.picker { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; flex-wrap: wrap }
+button { font: 500 0.9rem var(--font-body); color: var(--star); background: var(--panel); border: 1px solid var(--rule); border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer }
+.facts dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 6px 0 14px; font-size: 0.86rem }
+.facts dt { color: var(--faint) } .facts dd { margin: 0 }
+.timeline { display: grid; gap: 0; position: relative; padding-left: 26px }
+.timeline::before { content: ""; position: absolute; left: 10px; top: 8px; bottom: 8px; width: 1px; background: var(--rule) }
+.tm { position: relative; padding: 0 0 18px }
+.tm svg { position: absolute; left: -26px; top: 2px }
+.tm .when { font: 400 0.78rem var(--font-data); color: var(--dust) }
+.tm q { display: block; quotes: "“" "”"; margin-top: 2px }
+.fixed { font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 4px }
+.fixed b { color: var(--accent) }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 640px }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top }
+th { font: 500 11px var(--font-data); text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint) }
+.tbl { overflow-x: auto }
+td b { color: var(--accent) }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Chapter 3 · prototypes on the same recorded data</div>
+  <h1>Three ways to show what the AI layer adds</h1>
+  <p class="lede">The message to land: the forest gives each customer one fixed starting number; the AI persona makes each customer answer in their own way, and differently in different moments. Each option keeps one idea per view.</p>
+  <div class="phone" id="phone"></div>
+
+  <section class="opt" id="A">
+    <h2><span class="tag">A</span>The replies</h2>
+    <p class="lede">One message, six customers, six replies in their own words. The forest's number sits under each name; the reply is what the persona did with the message.</p>
+    <div class="replies" id="replies"></div>
+  </section>
+
+  <section class="opt" id="B">
+    <h2><span class="tag">B</span>The ledger</h2>
+    <p class="lede">Ten customers in rows, sorted by the forest's number. On the right, the same customer in eight different moments. Read across a row: one number on the left, several answers on the right.</p>
+    <div class="ledger" id="ledger"></div>
+    <div class="meta" id="legendB" style="margin-top:10px"></div>
+  </section>
+
+  <section class="opt" id="C">
+    <h2><span class="tag">C</span>One person, eight moments</h2>
+    <p class="lede">Follow one customer through the year. The forest's number never changes; the persona's answer does, with the date, payday and balance.</p>
+    <div class="picker"><button id="prev" aria-label="Previous customer">←</button><span class="meta" id="pos"></span><button id="next" aria-label="Next customer">→</button></div>
+    <div class="oneperson" id="person"></div>
+  </section>
+
+  <section class="opt">
+    <h2>Assessment</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Option</th><th>Five seconds: what a viewer says</th><th>The sentence they retell</th><th>Weakness</th></tr></thead>
+      <tbody>
+        <tr><td><b>A · Replies</b></td><td>"People answering a bank's text"</td><td>"Same message, everyone answered differently, in their own words."</td><td>Shows one moment only; doesn't show that the same person changes</td></tr>
+        <tr><td><b>B · Ledger</b></td><td>"A table of customers with dots"</td><td>"A high score doesn't mean a yes."</td><td>Needs a legend; the dots carry four meanings; on a phone the answers sit off-screen behind a sideways scroll</td></tr>
+        <tr><td><b>C · One person</b></td><td>"Someone's story over a year"</td><td>"The model's number stays put; the person's answer moves with payday."</td><td>One person at a time; the breadth across customers is hidden</td></tr>
+        <tr><td><b>Recommended: A, then C</b></td><td colspan="3">Open the chapter with A (many people, one moment, words first). Tapping a reply opens C for that customer (one person, many moments). Two simple views in sequence replace the one crowded chart; B's summary becomes one sentence under A.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note"><span class="badge b-real">Real</span> customers' records and the forest's number. <span class="badge b-syn">Configured</span> background (income, debts, caution). <span class="badge b-ai">AI</span> answers written once by a local model (Qwen3.6-27B) in a pilot and replayed.</p>
+  </section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => (x * 100).toFixed(1) + "%";
+const base = h => `oklch(0.74 0.14 ${h})`, bright = h => `oklch(0.93 0.09 ${h})`, dim = h => `oklch(0.74 0.14 ${h} / 0.3)`;
+const JOB = { "admin.": "office worker", "blue-collar": "manual worker", "self-employed": "self-employed", "housemaid": "housekeeper", "unknown": "job not recorded", "management": "manager", "services": "services worker", "technician": "technician", "entrepreneur": "entrepreneur", "retired": "retired", "student": "student", "unemployed": "unemployed" };
+const OUT = { interested: "Interested", not_interested: "Not interested", deal_breaker: "No, a deal-breaker", not_understood: "Didn't understand" };
+const OFFER = "TD-goal-3m-sms";
+function mark(o, h, s = 14) {
+  const c = s / 2, r = s * 0.34;
+  const g = o === "interested" ? `<circle cx="${c}" cy="${c}" r="${r}" fill="${bright(h)}"/>`
+    : o === "not_interested" ? `<circle cx="${c}" cy="${c}" r="${r * 0.5}" fill="${base(h)}"/>`
+    : o === "deal_breaker" ? `<circle cx="${c}" cy="${c}" r="${r * 0.9}" fill="none" stroke="${base(h)}" stroke-width="1.5"/>`
+    : `<line x1="${c - r}" y1="${c}" x2="${c + r}" y2="${c}" stroke="var(--faint)" stroke-width="1.8" stroke-linecap="round"/>`;
+  return `<svg width="${s}" height="${s}" aria-hidden="true">${g}</svg>`;
+}
+const label = c => `${c.real.age}, ${esc(JOB[c.real.job] || c.real.job)}`;
+
+fetch("story.json").then(r => r.json()).then(S => {
+  const by = {};
+  S.answers.filter(a => a.offer === OFFER).forEach(a => (by[a.customer] ||= []).push(a));
+  const cs = Object.entries(by).map(([id, list]) => ({ id, list: list.sort((a, b) => a.moment - b.moment), ...S.customers[id], kinds: new Set(list.map(a => a.outcome)).size }))
+    .sort((a, b) => a.real.forest - b.real.forest);
+  const hue = c => S.types[c.real.type].hue;
+  $("phone").innerHTML = `<span class="from">SMS from the bank</span>${esc(S.offers[OFFER].replace(/^SMS from your bank: /, ""))}`;
+
+  // A: six customers spread across the forest's range, first moment each, favouring different outcomes
+  const picks = [], used = new Set();
+  for (let k = 0; k < 6; k++) {
+    const lo = Math.floor(k * cs.length / 6), hi = Math.floor((k + 1) * cs.length / 6);
+    const band = cs.slice(lo, hi);
+    const c = band.find(c => !used.has(c.list[0].outcome)) || band[band.length - 1];
+    used.add(c.list[0].outcome); picks.push(c);
+  }
+  $("replies").innerHTML = picks.map(c => { const a = c.list[0], h = hue(c);
+    return `<article class="reply"><div><div class="who">${label(c)}</div><div class="meta" style="color:${bright(h)}">${esc(S.types[c.real.type].name)}</div></div>
+      <div class="start"><span class="meta">Forest ${pct(c.real.forest)}</span><span class="bar"><i style="width:${Math.min(100, c.real.forest / 0.4 * 100)}%;background:${base(h)}"></i></span></div>
+      <q>${esc(a.thought)}</q><span class="verdict">${mark(a.outcome, h)}${OUT[a.outcome]}</span></article>`; }).join("");
+
+  // B: ten customers, rows
+  const ten = cs.filter((_, i) => i % 3 === 0).slice(0, 10).reverse();
+  $("ledger").innerHTML = `<div class="lrow head"><span>Customer</span><span>Forest (fixed)</span><span>Persona, 8 moments</span></div>` + ten.map(c => { const h = hue(c);
+    return `<div class="lrow"><span><span class="who">${label(c)}</span><br><span class="meta">${esc(S.types[c.real.type].name)}</span></span>
+      <span class="start"><span class="meta">${pct(c.real.forest)}</span><span class="bar"><i style="width:${Math.min(100, c.real.forest / 0.4 * 100)}%;background:${base(h)}"></i></span></span>
+      <span class="marks">${c.list.map(a => mark(a.outcome, h, 18)).join("")}</span></div>`; }).join("");
+  $("legendB").innerHTML = Object.keys(OUT).map(o => `<span class="verdict" style="margin-right:14px">${mark(o, 260)}${OUT[o]}</span>`).join("");
+
+  // C: one person, eight moments
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const when = a => { const m = a.situation.match(/(\d{1,2}) (\w+)/); return m ? MONTHS.indexOf(m[2]) * 31 + +m[1] : a.moment; };
+  cs.forEach(c => c.byDate = [...c.list].sort((a, b) => when(a) - when(b)));
+  const order = [...cs].sort((a, b) => b.kinds - a.kinds || b.real.forest - a.real.forest);
+  let i = 0;
+  function show() {
+    const c = order[i], g = c.configured, h = hue(c);
+    $("pos").textContent = `Customer ${i + 1} of ${order.length}`;
+    $("person").innerHTML = `<div class="facts"><div class="who" style="font-size:1.2rem">${label(c)}, ${esc(c.real.marital)}</div><div class="meta" style="color:${bright(h)}">${esc(S.types[c.real.type].name)}</div>
+      <p class="fixed">Forest: <b>${pct(c.real.forest)}</b>, every time</p>
+      <span class="badge b-real">Real</span><dl><dt>Housing loan</dt><dd>${c.real.housing_loan}</dd><dt>Earlier campaigns</dt><dd>${c.real.previous ? c.real.previous + ", last " + c.real.poutcome : "never contacted"}</dd></dl>
+      <span class="badge b-syn">Configured</span><dl><dt>Income</dt><dd>€${g.income_eur.toLocaleString("en")} / month</dd><dt>Savings</dt><dd>${g.buffer_months} months</dd><dt>Debts</dt><dd>${g.n_debts}</dd><dt>Caution</dt><dd>${esc(g.caution.replace(/_/g, " "))}</dd></dl></div>
+      <div class="timeline">${c.byDate.map(a => `<div class="tm">${mark(a.outcome, h, 20)}<div class="when">${esc(a.situation)}</div><q>${esc(a.thought)}</q><span class="verdict" style="color:var(--dust)">${OUT[a.outcome]}</span></div>`).join("")}</div>`;
+  }
+  $("prev").onclick = () => { i = (i - 1 + order.length) % order.length; show(); };
+  $("next").onclick = () => { i = (i + 1) % order.length; show(); };
+  show();
+});
+</script>
