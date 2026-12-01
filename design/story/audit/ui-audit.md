@@ -74,3 +74,13 @@ Badged Synthetic and "Not yet validated" (checks B-013e pending), said again in 
 | Reduced motion | Pass: the futures land in place at once, verdict and caption shown |
 | 375 px | Fixed while auditing: axis labels touched (ticks every 4 points on narrow screens); the accent ellipse scales with the plot |
 | Harness note | Headless virtual time stalls on the spring animation; screenshots used a `requestAnimationFrame` shim in the audit copy only |
+
+## Round 5: rejection map in chapter 4; phone fix for the wide chapter-3 figures (2026-12-01)
+
+| Check | Result |
+|---|---|
+| Palette | Pass (exit 0); no new colours. Theme bars in `--star` (data, ≥ 3:1); lever arrows in `--faint` (the accent stays for decisions) |
+| 1,024 and 375 px | Pass: on phones each theme's bar and lever wrap under its label; no horizontal page scroll |
+| Phone limit (rounds 2–3) | Fixed: the histogram, year view and all-customers figures keep a 600 px minimum inside their own sideways-scrolling frame on phones (text ≈ 10 px instead of ≈ 6 px), with a "swipe" hint; the page itself never scrolls sideways |
+| Honesty | Badged AI · Recorded; the note gives the pool (all refusals of the message in pilots v4–v7 and R1, wider than the gate chart's v6–v7), the hand check (35 of 40), and "what the persona said, not a measured cause; levers are ideas to test" |
+| Console | No errors (headless WebGL aside) |

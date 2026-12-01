@@ -121,6 +121,34 @@ def type_rates() -> np.ndarray:
     return (np.where(seen, P, 0.0).T @ W) / (seen.T.astype(float) @ W)      # (forests, types), as in decision B
 
 
+THEME_LABEL = {   # the rejection map's themes in plain words, with the lever each one points to (reports/rejection-map)
+    "cash_timing": ("Short of money until payday", "send just after payday"),
+    "lock_in": ("Doesn't want money tied up", "shorter term or easy access"),
+    "cant_afford": ("Can't afford the amount", "lower the minimum, or target savers"),
+    "minimum_too_high": ("Minimum too high", "lower the minimum"),
+    "not_understood": ("Didn't understand the wording", "plain words and one example"),
+    "not_relevant": ("Doesn't apply to them", "target only people it fits"),
+    "distrust_scam": ("Distrusts the message", "say how to check it's the bank"),
+    "wrong_channel_moment": ("Wrong moment or channel", "change the channel or hour"),
+    "contacted_too_often": ("Contacted too often", "space contacts out"),
+    "low_value": ("Not worth it", "a clearer benefit"),
+    "debt_first": ("Debts come first", "offer debt help first"),
+    "not_interested": ("Just not interested", "a different product"),
+}
+
+
+def rejection_map() -> dict:
+    """Per story offer: refusal themes (share of that offer's refusals), sorted, with their levers."""
+    rej = pd.read_csv(REPO / "reports/rejection-map/rejections.csv")
+    out = {}
+    for offer in OFFERS:
+        r = rej[rej.offer == offer]
+        counts = r.theme.value_counts()
+        out[offer] = {"n": int(len(r)), "themes": [{"theme": t, "label": THEME_LABEL[t][0], "lever": THEME_LABEL[t][1],
+                                                    "n": int(k), "share": round(k / len(r), 4)} for t, k in counts.items()]}
+    return out
+
+
 def main() -> None:
     galaxy = json.loads((ART / "galaxy.json").read_text())
     data = json.loads((ART / "data.json").read_text())
@@ -172,6 +200,7 @@ def main() -> None:
     hist = np.histogram(fp.clip(0.01, 0.8).to_numpy(), bins=edges)[0]
     story_hist = {"edges": [round(float(e), 5) for e in edges], "counts": hist.tolist()}
     story = {"forest_hist": story_hist, "types": types, "funnel": data["funnel"], "fan": data["fan"], "fan_offer": data["fan_offer"], "offers": OFFERS,
+             "rejections": rejection_map(),
              "customers": customers, "answers": answers,
              "provenance": {"real": "UCI Bank Marketing, 2008-09 development block (CC BY 4.0)",
                             "synthetic": f"world {WORLD.name}: configured persona background, open rates, funnels",
