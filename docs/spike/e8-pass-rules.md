@@ -59,3 +59,10 @@ probability of saying yes:
 
 Approved as recommended: E8-1 (forest vs. persona types vs. forest + types; the funnel is out) and E8-2
 (the thresholds above).
+
+## Amendment 1 (approved 2026-11-30, before 2010 was opened)
+
+A fourth system joins the challenge: **forest + AI persona layer**, `P_AI = clip(F × g / ḡ_2008-09, 0, 1)`, where g is
+the share of three sampled 2010-dated moments in which the customer's AI persona passes the gate (understood, no
+deal-breaker). It is scored with the rules above, unchanged, on all 2,058 customers. Full protocol and decisions:
+`e8-amendment-1.md`.

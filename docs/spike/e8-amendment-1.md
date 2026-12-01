@@ -1,8 +1,8 @@
-# E8 amendment 1: the forest + AI persona layer joins the 2010 challenge (DRAFT)
+# E8 amendment 1: the forest + AI persona layer joins the 2010 challenge (APPROVED)
 
 | | |
 |---|---|
-| Status | **Draft for the user's approval. 2010 is still sealed.** Once approved it is added to `e8-pass-rules.md` (locked) before 2010 is opened, once |
+| Status | **Approved 2026-11-30 and added to `e8-pass-rules.md` (locked). 2010 is still sealed** |
 | Date | 2026-11-30 |
 | Why | The project's goal (user): the forest gives the static historical start; an AI persona for every customer adds a layer of behavioural complexity. 2010 is the one real benchmark, so the AI layer must be in it. The locked rules compare forest, persona types and forest + types only |
 
@@ -45,3 +45,11 @@ down; if 2010's customers are behaviourally more receptive as a group, the overa
 | E8-A1 | Add "forest + AI persona layer" as a fourth system, defined as above (redistribution, not multiplication) | **Approve** |
 | E8-A2 | 600 + 600 customers × 3 moments (about 5 hours), instead of all 2,058 (about 9 hours) | **Approve**; ranges are reported |
 | E8-A3 | When to open 2010: after the AI layer's current refinement rounds (R1 memory, and any you add) are done | **Your call**; opening is once and final, so later refinements can't be tested on 2010 |
+
+## Decided (2026-11-30)
+
+| # | Decision |
+|---|---|
+| E8-A1 | **Approved.** The user delegated it ("make a decision"); the judge approved it because the AI layer is the product and 2010 is the one real benchmark |
+| E8-A2 | **All of it** (user: "do everything"): all 2,058 customers of 2010 and 2,058 random 2008–09 development customers for ḡ, 3 moments each (12,348 AI decisions, roughly 20 hours in the background). This replaces the 600 + 600 sample above |
+| E8-A3 | **Open 2010 after R1** (user: nothing else to refine for now). The persona is card v6 plus R1's real relationship line (earlier campaigns from `previous`/`poutcome`); memory across contacts does not apply, since the three moments are independent |
