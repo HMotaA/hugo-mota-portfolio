@@ -52,7 +52,8 @@ def population(n: int, **fixed) -> pd.DataFrame:
 def test_constants():
     assert ALLOWED_COLUMNS == ["customer_id", "age", "job", "marital", "education", "default",
                                "housing", "loan", "previous", "poutcome", "never_contacted"]
-    assert STREAMS == {"traits": 1, "calendar": 2, "history": 3, "responses": 4, "finance": 5}   # v0.7
+    assert STREAMS == {"traits": 1, "calendar": 2, "history": 3, "responses": 4, "finance": 5, "caution": 6,
+                       "notes": 7}   # v0.8
     assert SEALED_PARAMS == ROOT / "sealed" / "params.json"
 
 
@@ -280,3 +281,29 @@ def test_literacy_and_late_payments_follow_the_story(params):
     assert (t["late_payments_12m"] > 0).mean() < (u["late_payments_12m"] > 0).mean()
     rev = pd.concat([t, u])
     assert (rev.loc[rev["revolving"], "late_payments_12m"] > 0).mean() > (rev.loc[~rev["revolving"], "late_payments_12m"] > 0).mean()
+
+
+# ---------- amendment v0.8: caution tier ----------
+
+def test_caution_follows_generation_and_behaviour(params):
+    from spike.src.generator.traits import caution_tier
+    c = params["traits"]["caution"]
+    assert [caution_tier(x, c) for x in (-1.5, -1.0, -0.5, 0.0, 0.4, 1.0, 1.5)] == [
+        "impulsive", "impulsive", "open", "balanced", "balanced", "cautious", "ultra cautious"]
+    young = generate_traits(select_inputs(population(3000, age=22, marital="single")), params)
+    old = generate_traits(select_inputs(population(3000, age=70, job="retired")), params)
+    assert young["caution"].mean() < old["caution"].mean()
+    assert (old["caution_tier"] == "ultra cautious").mean() > 0.6
+    assert young["caution_tier"].isin(["impulsive", "open"]).mean() > 0.6
+    quiet = generate_traits(select_inputs(population(200, age=50)), params, noise_scale=0.0)
+    np.testing.assert_allclose(quiet["caution"], quiet["caution_visible"])   # visible = hidden without noise
+
+
+def test_caution_exact_terms(params):
+    t = generate_traits(select_inputs(population(1, age=67, job="retired", poutcome="success", pdays=6)), params,
+                        noise_scale=0.0).iloc[0]
+    expected = 1.4 + 0.4 - 0.6
+    expected += 0.3 if t["buffer_months"] < 0.5 else 0.0
+    expected += 0.3 if t["late_payments_12m"] >= 2 else 0.0
+    expected += -0.8 if (t["revolving"] and t["card_balance_eur"] / (1.5 * t["income_eur"]) > 0.5) else 0.0
+    assert t["caution_visible"] == pytest.approx(expected)
