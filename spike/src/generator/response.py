@@ -92,7 +92,8 @@ def p_fit(state: dict, offer: dict, ctx: dict, params: dict) -> float:
              - (f["P3_lockin_dealbreaker"] if dealbreaker else 0.0)
              - (f["debt_penalty"] if state["loan"] == "yes" else 0.0)
              - (f["thin_buffer_penalty"] if state["buffer_months"] < f["thin_buffer_months"] else 0.0)
-             - f["late_penalty"] * min(state["late_payments_12m"], f["late_cap"]))
+             - f["late_penalty"] * min(state["late_payments_12m"], f["late_cap"])
+            - f["b_caution"] * state["caution"])
     return _sigmoid(logit)
 
 
@@ -112,7 +113,8 @@ def p_consolidation_interest(state: dict, params: dict) -> float:
     return _sigmoid(c["a_interest"]
                     + c["b_squeeze"] * min(state["debt_to_income"], c["squeeze_cap"])
                     + c["b_revolving"] * (1.0 if state["revolving"] else 0.0)
-                    + c["b_late"] * (1.0 if state["late_payments_12m"] > 0 else 0.0))
+                    + c["b_late"] * (1.0 if state["late_payments_12m"] > 0 else 0.0)
+                    - c["b_caution"] * state["caution"])
 
 
 def p_inertia(params: dict) -> float:
@@ -127,6 +129,7 @@ def p_decide(state: dict, offer: dict, ctx: dict, params: dict) -> float:
     logit = (d["a_dec"]
              + d["b_rate"] * (offer["rate_pct"] - d["reference_rate_pct"])
              + d["b_trust"] * (state["trust"] - 0.5)
+             - d["b_caution"] * state["caution"]
              + _p1_term(p1_phase(state, ctx, params), params, "decide"))
 
     return _sigmoid(logit)
