@@ -32,3 +32,7 @@ and replace chapter 3's chart with the chosen option.
 ## Round 2b: financial literacy added to the persona background (step 4)
 
 Palette pass (no new colours); 1024 and 375 px checked; the "inferred from" line clipped at the card edge on phones (wrap tightened); console clean.
+
+## Round 2c: the persona panels come from the recorded cards (2026-11-30)
+
+Found by the user: chapter 3 left out parts of what each persona is told (literacy, then habits, payday, credit history), and showed caution and staff notes for two customers whose card (v5) never had them. Root cause: the page was built from the data files, not from the persona card. Fix: `build_story.py` parses every recorded card into sections and fails on any line it cannot classify; the page renders every section, word for word, with its source badge; the instructions shared by all personas show once, folded. Checked at 1024 and 375 px; palette pass; console clean.

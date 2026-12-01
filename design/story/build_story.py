@@ -56,6 +56,50 @@ def inferred_literacy(row: pd.Series, tr: pd.Series, hist: pd.DataFrame) -> dict
     return {"level": level, "text": LITERACY[level], "why": [f"{k} ({v:+d})" for k, v in why if v]}
 
 
+CAUTION_TEXT = {  # card v6's caution sentences (pilot7/part_a.py TIER_TEXT)
+    "You tend to say yes quickly": "impulsive", "You're open to new financial products": "open",
+    "You consider offers on their merits": "balanced", "You're careful with money": "cautious",
+    "You're very wary of new financial products": "ultra cautious"}
+LITERACY_TEXT = {"You are comfortable with financial terms": "high", "You understand everyday money matters": "everyday",
+                 "Bank jargon often confuses you": "low"}
+
+
+def card_sections(text: str) -> list[dict]:
+    """The recorded persona card (the exact text the AI received), split into sections. Every line and every sentence
+    of the money line must be classified, so the page can't silently drop part of what the persona was told."""
+    import re
+    out: list[dict] = []
+    for line in [ln for ln in text.splitlines() if ln.strip()]:
+        if line.startswith("You are a real bank customer"):
+            out.append({"key": "who", "title": "Who they are", "source": "real", "text": line})
+        elif line.startswith("Your money:"):
+            money, extra = [], []
+            for s in re.split(r"(?<=\.) (?=[A-Z])", line[len("Your money: "):]):
+                lit = next((v for k, v in LITERACY_TEXT.items() if s.startswith(k)), None)
+                cau = next((v for k, v in CAUTION_TEXT.items() if s.startswith(k)), None)
+                if lit:
+                    extra.append({"key": "literacy", "title": "Financial literacy", "source": "inferred", "level": lit, "text": s})
+                elif cau:
+                    extra.append({"key": "caution", "title": "Caution", "source": "configured", "level": cau, "text": s})
+                elif s.startswith("In earlier campaigns"):
+                    extra.append({"key": "relationship", "title": "Earlier campaigns", "source": "real", "text": s})
+                else:
+                    money.append(s)
+            out.append({"key": "money", "title": "Money", "source": "configured", "text": " ".join(money)})
+            out += extra
+        elif line.startswith("Your habits with the bank"):
+            out.append({"key": "habits", "title": "Habits with the bank", "source": "configured", "text": line.split(": ", 1)[1]})
+        elif line.startswith("Recent contacts with the bank"):
+            out.append({"key": "notes", "title": "Staff notes", "source": "configured", "text": line.split(": ", 1)[1]})
+        elif line.startswith("Answer as this person would"):
+            out.append({"key": "guidance", "title": "How it is told to answer", "source": "instructions", "text": line})
+        elif line.startswith("Don't invent facts"):
+            out.append({"key": "rule", "title": "Rule", "source": "instructions", "text": line})
+        else:
+            raise ValueError(f"unclassified persona-card line: {line[:60]}")
+    return out
+
+
 def outcome(a: dict) -> str:
     if a["understood"] is not True:
         return "not_understood"
@@ -104,8 +148,11 @@ def main() -> None:
             answers.append({"pilot": name, "customer": int(r["customer"]), "offer": r["offer"], "moment": r.get("moment", 0),
                             "situation": r.get("situation", ""), "outcome": outcome(r["answer"]),
                             "thought": r["answer"]["thought"], "reason": r["answer"]["deal_breaker"]})
+    pilot_of = {a["customer"]: a["pilot"] for a in answers}
     customers = {}
     for cid in sorted({a["customer"] for a in answers}):
+        card_file = REPO / "reports/pilots" / pilot_of[cid] / f"card_{cid}.txt"
+        sections = card_sections(card_file.read_text())
         row, tr = dev.loc[cid], traits.loc[cid]
         customers[cid] = {
             "real": {"age": int(row.age), "job": row.job, "marital": row.marital, "education": row.education,
@@ -113,6 +160,8 @@ def main() -> None:
                      "poutcome": row.poutcome, "type": int(member.loc[cid].to_numpy().argmax()),
                      "forest": round(float(fp.loc[cid]), 4),
                      "forest_rank": round(float((fp < fp.loc[cid]).mean()), 4)},
+            "card": {"pilot": pilot_of[cid], "version": "v6" if pilot_of[cid] == "ai-v7a-card-v6" else "v5",
+                     "sections": sections},
             "configured": {"income_eur": round(float(tr.income_eur), -1), "pay": tr.pay_calendar,
                            "buffer_months": round(float(tr.buffer_months), 1), "n_debts": int(tr.n_debts),
                            "late_payments_12m": int(tr.late_payments_12m), "has_card": bool(tr.has_card),
