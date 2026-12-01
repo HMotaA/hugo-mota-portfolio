@@ -161,3 +161,21 @@ No decision B output had been computed when this was changed.
 - M8: regret and δ.
 - M9: honest output framing.
 - Nits: membership weighting; F spread; "ranges matter" check dropped; Python vs. browser budget.
+
+### S6 proposal: decision B uses the real forest only (for the user's approval, 2026-11-30)
+
+Section 5 wrote decision B as "best-plan acceptance × F_t × value − cost". Written as code, that multiplies a
+synthetic probability (decision A's acceptance) by a real one (the forest), which counts the yes twice and lets
+synthetic data move a real-data decision, against S1. Proposed reading:
+
+- **Decision B = the real forest alone:** contact type t when F_t × value of a yes > cost of a contact. F_t is the
+  membership-weighted mean out-of-bag probability of each of the 20 bootstrap forests (cellular + mass), so the spread
+  across forests is real-data uncertainty.
+- **No euro figures are invented:** the decision depends only on the ratio value / cost. Each type gets its
+  **break-even ratio** (1 / F_t); the demo has a ratio slider, labelled as a PM input. Labels use the share of forests
+  that agree (Robust ≥ 80%, Leaning ≥ 50%).
+- **Decision A stays separate** (how to contact, synthetic), and the **AI persona layer** joins decision B only through
+  the E8 amendment's redistribution (`F × g / ḡ`), once approved.
+
+First result (real data, 2008–09): the ten types' standardized yes-rates run from 6.3% to 31.7%, so the break-even
+ratio runs from 15.9 down to 3.2 (contacting the top type pays if a yes is worth more than about 3 contacts).
