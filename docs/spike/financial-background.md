@@ -1,4 +1,4 @@
-# Financial background: who is short of money, and why (strategy draft v0.1)
+# Financial background: who is short of money, and why (strategy v0.2)
 
 | | |
 |---|---|
@@ -79,3 +79,46 @@ never shown; the AI must reason its way there, and the scorecard checks whether 
 | F3 | The answer key learns the same story, including a new key for debt consolidation (section 4) | Approve |
 | F4 | New planted pattern P7 and the new scorecard checks (section 6) | Approve |
 | F5 | The validation gate for the next held-out run: keep gate v1 (≥ 85 total, ≥ 90 evidence) or gate v2 (beat a rule-based persona by ≥ 10 points, with ranges) | **Gate v2**, decided before the run |
+
+
+## 8. v0.2: the caution tier (user, 2026-11-30, after held-out pilot v6)
+
+Pilot v6 (`reports/pilots/ai-gates-v6-gate-v2/`) failed gate v2: the AI refused deposits for money reasons far too often
+(29% passed vs about 56% in the answer key and 55–65% in the research) and the same for everyone, so it barely told
+customers apart. The user: give each persona a **caution tier**, from **who they are** (generation and persona type)
+**and how they behave**. A senior is ultra cautious; a Gen Z big spender is not.
+
+**Caution score** (higher = more cautious; directions from the research, values **assumptions**):
+
+| Layer | Term |
+|---|---|
+| Generation (risk tolerance falls with age, mostly after 45–60; crisis cohorts stay cautious) | under 25 −1.0 · 25–34 −0.5 · 35–44 0 · 45–54 +0.4 · 55–64 +0.8 · 65+ +1.4 |
+| Persona type (main type) | retirees +0.4 · older manual workers +0.2 · young single graduates −0.2 · previous responders −0.6 · others 0 |
+| Big spender (revolving, card utilisation > 50%) | −0.8 |
+| Has accepted a bank offer before (history), or previous campaign success | −0.4 each |
+| Almost no savings (< 0.5 months) | +0.3 |
+| Two or more late payments (stress) | +0.3 |
+| Individual noise (answer key only; new random stream) | +0.4·ε |
+
+**Tiers:** ≤ −1.0 impulsive · ≤ −0.3 open · ≤ 0.4 balanced · ≤ 1.2 cautious · above: ultra cautious.
+
+- **Persona card:** one line with the tier, computed **without the noise** from bank-visible facts only (the persona
+  knows its temperament as a bank would infer it, not its hidden truth).
+- **Answer key:** deposit fit and the decision fall with caution; consolidation interest falls with caution but the
+  relevance rule stays (no second debt, no interest).
+- **Hard limit:** a balance below the minimum is always a no, whatever the tier.
+- **Expected effect:** the population's refusal level lands in the research range through who the people are, and
+  customers differ, which is where the AI scored weakest.
+
+## 9. An honest correction: where the AI can really beat rules
+
+The earlier proposal to test the AI on diagnosing *why* someone is short is **circular as defined**: the hidden "why
+short" label is computed from facts a bank can see (savings, debt-to-income, income, revolving, late payments), so a
+rule reproduces it exactly and the AI can't win. The same is true wherever the truth is a formula of structured fields.
+
+**Where language models genuinely beat rules is unstructured text.** A bank holds plenty: call-centre notes, complaint
+messages, chat logs ("customer said her hours were cut", "asked twice about raising the card limit"). Proposal for the
+user's decision: give each customer a few **synthetic CRM notes**, written from their hidden situation with realistic
+noise and ambiguity (some notes say nothing useful, some mislead). The AI reads them; rules can't, beyond keyword
+matching. Then "why short", caution and relevance depend partly on information only text carries, and the test of the
+AI against a keyword baseline is fair. That is where the AI's time to shine is real and provable.
