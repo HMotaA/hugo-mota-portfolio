@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Export command (B-020d, written by the local coder): `python -m spike.src.site_export.cli` runs the three
+  exports, validates each file against its schema and fails if any 2010 customer reaches the site; a CI step re-runs
+  it and fails on any change to the committed data or tokens.
 - Meta export (B-020c, written by the local coder): `site/public/data/v1/meta.json` with the licence, SHA-256 of
   every input and data file, and each field's source (repeated from the schemas; reserved forest and AI fields
   excluded until they hold data); no timestamps, so re-runs are byte-identical.
