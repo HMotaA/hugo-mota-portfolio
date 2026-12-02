@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Galaxy geometry (B-024a, written by the local coder): world positions, seeded fly-in starts and delays
+  (mulberry32), per-point colours (type pastel for a yes, its dim step otherwise) and the log height scale.
 - Shell and routes (B-023d, written by the local coder): skip link, chapter bar (current chapter marked, chosen
   type carried in every link), main landmark, page titles, the seven chapter routes with placeholders, and a
   not-found page.
