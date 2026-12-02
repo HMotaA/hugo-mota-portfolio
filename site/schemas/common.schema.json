@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://customer-behavior-lab/site-data/v1/common.schema.json",
-  "title": "site-data/v1 shared definitions",
+  "title": "Common",
   "description": "Written by the judge: the specification the export and the site must follow. Every data property carries x-source, the provenance shown as a badge.",
   "$defs": {
     "contract": { "const": "site-data/v1" },

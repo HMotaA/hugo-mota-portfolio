@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://customer-behavior-lab/site-data/v1/meta.schema.json",
-  "title": "meta.json: provenance and fingerprints of the site data",
+  "title": "MetaDoc",
   "description": "No timestamps: the export must be byte-identical when re-run (CI freshness test).",
   "type": "object",
   "additionalProperties": false,

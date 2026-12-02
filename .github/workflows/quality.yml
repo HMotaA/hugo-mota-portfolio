@@ -58,6 +58,10 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - name: Install the pinned packages (no install scripts)
         run: npm ci
+      - name: Generated schema types are fresh
+        run: |
+          npm run gen:types
+          git diff --exit-code -- src/data/schema-types.ts
       - name: Types (tsc, strict)
         run: npm run typecheck
       - name: Lint (eslint)

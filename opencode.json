@@ -310,6 +310,26 @@
       "action": "write",
       "resource": "site/src/tokens.ts",
       "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/scripts/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/scripts/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/src/data/schema-types.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/src/data/schema-types.ts",
+      "effect": "deny"
     }
   ]
 }

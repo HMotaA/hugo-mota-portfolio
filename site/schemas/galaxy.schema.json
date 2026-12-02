@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://customer-behavior-lab/site-data/v1/galaxy.schema.json",
-  "title": "galaxy.json: chapter 1, 31,294 real customers as points",
+  "title": "GalaxyDoc",
   "description": "Re-encoded losslessly from design/story/galaxy.json (M3-5). Point i is row i of generated/simulator/memberships.csv.gz.",
   "type": "object",
   "additionalProperties": false,

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://customer-behavior-lab/site-data/v1/types.schema.json",
-  "title": "types.json: chapter 2, the ten persona types and 100 real customers each",
+  "title": "TypesDoc",
   "type": "object",
   "additionalProperties": false,
   "required": ["contract", "sampling", "types"],
@@ -27,7 +27,7 @@
           "size": { "type": "integer", "minimum": 1, "description": "Customers whose highest membership is this type.", "x-source": "real" },
           "yes_rate": { "type": "number", "minimum": 0, "maximum": 1, "description": "Real yes-rate, 2008-09, of the customers whose highest membership is this type (reports/persona_types.json yes_rate).", "x-source": "real" },
           "customers": {
-            "description": "Exactly 100, stratified: round(100 x yes_rate) said yes (largest remainder), the rest did not.",
+            "description": "Exactly 100, stratified: round(100 x yes_rate), half up, said yes; the rest did not.",
             "type": "array", "minItems": 100, "maxItems": 100,
             "items": { "$ref": "common.schema.json#/$defs/customer" }
           }
