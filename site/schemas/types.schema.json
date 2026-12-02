@@ -25,7 +25,7 @@
           "type_id": { "$ref": "common.schema.json#/$defs/type_id" },
           "name": { "type": "string", "minLength": 3, "x-source": "real" },
           "size": { "type": "integer", "minimum": 1, "description": "Customers whose highest membership is this type.", "x-source": "real" },
-          "yes_rate": { "type": "number", "minimum": 0, "maximum": 1, "description": "Membership-weighted real yes-rate, 2008-09 (reports/persona_types.json yes_rate).", "x-source": "real" },
+          "yes_rate": { "type": "number", "minimum": 0, "maximum": 1, "description": "Real yes-rate, 2008-09, of the customers whose highest membership is this type (reports/persona_types.json yes_rate).", "x-source": "real" },
           "customers": {
             "description": "Exactly 100, stratified: round(100 x yes_rate) said yes (largest remainder), the rest did not.",
             "type": "array", "minItems": 100, "maxItems": 100,
