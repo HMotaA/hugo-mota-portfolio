@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Typed data loaders (B-023a, written by the local coder): `site/src/data/load.ts` fetches the three data files,
+  checks the contract header and decodes the galaxy's packed arrays; TypeScript types generated from the schemas
+  (`site/scripts/gen-types.mjs`, freshness checked in CI).
 - Export command (B-020d, written by the local coder): `python -m spike.src.site_export.cli` runs the three
   exports, validates each file against its schema and fails if any 2010 customer reaches the site; a CI step re-runs
   it and fails on any change to the committed data or tokens.
