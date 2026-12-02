@@ -57,13 +57,19 @@ describe("the shell", () => {
 });
 
 describe("chapters and cold links", () => {
-  test.each(CHAPTERS.map((c) => [c.path, c] as const))("%s shows its chapter", (path, chapter) => {
+  test.each(CHAPTERS.filter((c) => c.n > 1).map((c) => [c.path, c] as const))("%s shows its chapter", (path, chapter) => {
     at(path);
     expect(screen.getByRole("heading", { level: 1, name: chapter.title })).toBeTruthy();
     expect(screen.getByText(chapter.question)).toBeTruthy();
     expect(screen.getByText(`Chapter ${chapter.n} of 7`)).toBeTruthy();
     expect(screen.getByText(`Coming in ${chapter.arrives ?? "M3"}`)).toBeTruthy();
     expect(document.title).toBe(`${chapter.title} · Customer Behavior Lab`);
+  });
+
+  test("/ shows chapter 1, the galaxy page", () => {
+    at("/");
+    expect(screen.getByRole("heading", { level: 1, name: "31,294 real customers. Ten kinds of people." })).toBeTruthy();
+    expect(document.title).toBe("Meet them · Customer Behavior Lab");
   });
 
   test("an unknown path shows the not-found page with a way back", () => {
@@ -74,7 +80,7 @@ describe("chapters and cold links", () => {
   });
 
   test("following a chapter link moves to that chapter", () => {
-    at("/");
+    at("/persona");
     fireEvent.click(screen.getByRole("link", { name: "7How it's built" }));
     expect(screen.getByRole("heading", { level: 1, name: "How it's built" })).toBeTruthy();
   });
