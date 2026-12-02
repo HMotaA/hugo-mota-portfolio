@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft v2 for the user's approval.** v1 went through an EGM review (design, implementation readiness, zoom-out, comprehension, codebase details): 4 blockers, 13 majors and 12 minors, all addressed below (section 12) |
+| Status | **Approved by the user on 2026-12-02 (M4-1 to M4-5, as recommended).** v1 went through an EGM review (design, implementation readiness, zoom-out, comprehension, codebase details): 4 blockers, 13 majors and 12 minors, all addressed below (section 12) |
 | Date | 2026-12-02 |
 | Parent | PR Plan #1 v4.6–v4.7 (`docs/plans/PR-001-v4.5-functional-mvp.md`): milestone M4, fix B1 (parity), "Budgets early"; the 7-chapter story of v4.7 (v4.6's chapters 3 and 6 are now chapters 4 and 7) |
 | Branch and review | Branch `m4`, rebased on `main` after PR #2 (`m3-closeout`) merges; one pull request into `main` for the owner; Cloudflare preview at `m4.customer-behavior-lab.pages.dev` |
