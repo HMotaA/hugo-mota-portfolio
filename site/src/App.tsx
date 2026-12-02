@@ -4,13 +4,15 @@ import { ChapterPlaceholder, NotFound } from "./app/ChapterPlaceholder";
 import { CHAPTERS } from "./app/chapters";
 import { Shell } from "./app/Shell";
 import { MeetThem } from "./chapters/MeetThem";
+import { TenKinds } from "./chapters/TenKinds";
 
 export function AppRoutes() {
   return (
     <Routes>
       <Route element={<Shell />}>
         <Route path="/" element={<MeetThem />} />
-        {CHAPTERS.filter((chapter) => chapter.n > 1).map((chapter) => (
+        <Route path="/types" element={<TenKinds />} />
+        {CHAPTERS.filter((chapter) => chapter.n > 2).map((chapter) => (
           <Route key={chapter.n} path={chapter.path} element={<ChapterPlaceholder chapter={chapter} />} />
         ))}
         <Route path="*" element={<NotFound />} />

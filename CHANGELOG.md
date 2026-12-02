@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Chapter 2, Ten kinds of people (B-027, applied by the local coder): ten cards of 100 real customers each
+  (filled = said yes), picking a card chooses the type for every chapter, a table alternative, and the sampling
+  rule shown.
 - Gallery maths (B-026, written by the local coder from rules only): card order by yes-rate, the 100 figures
   yes-first, and the headline ratio from the real rates.
 - Chapter 1, Meet them (B-025c, applied by the local coder): the 3D galaxy of 31,294 real customers with pinned
