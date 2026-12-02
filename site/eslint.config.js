@@ -12,4 +12,26 @@ export default tseslint.config(
     plugins: { "react-hooks": reactHooks },
     rules: { ...reactHooks.configs.recommended.rules },
   },
+  {
+    // Colours come only from src/tokens.ts, generated from design/DESIGN.md (M3 plan, B-022).
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/tokens.ts"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "Literal[value=/#[0-9a-fA-F]{3,8}\\b|\\b(rgba?|hsla?|oklch|oklab|lab|lch)\\(/]",
+          message: "Colour literal: use color or linear from src/tokens.ts (DESIGN.md).",
+        },
+        {
+          selector: "TemplateElement[value.raw=/#[0-9a-fA-F]{3,8}\\b|\\b(rgba?|hsla?|oklch|oklab|lab|lch)\\(/]",
+          message: "Colour literal: use color or linear from src/tokens.ts (DESIGN.md).",
+        },
+        {
+          selector: "Literal[raw=/^0x[0-9a-fA-F]{6}$/]",
+          message: "Hex colour number: use linear from src/tokens.ts (DESIGN.md).",
+        },
+      ],
+    },
+  },
 );

@@ -11,6 +11,12 @@ colors:
   faint: "#7e8796"          # oklch(0.62 0.025 260): tertiary text, axis labels, histogram bars
   rule: "#353d4d"           # oklch(0.36 0.03 265): dividers and outlines only (texture)
   grid: "#222937"           # oklch(0.28 0.028 266): gridlines only (texture)
+  rule-soft: "#353d4d80"    # rule at 50%: section dividers only (texture)
+  track: "#353d4d73"        # rule at 45%: empty tracks behind bars (texture)
+  veil: "#090d18eb"         # night at 92%: the chapter bar's backdrop (texture)
+  veil-mid: "#090d18d1"     # night at 82%: overlays on the galaxy (texture)
+  veil-soft: "#090d188c"    # night at 55%: soft fades (texture)
+  veil-0: "#090d1800"       # night at 0%: the clear end of a fade (texture)
   primary: "#f8ca65"        # = accent (the linter's key colour)
   accent: "#f8ca65"         # oklch(0.86 0.13 85): the one accent; decisions, focus, current chapter
   real: "#a3acb8"           # = dust: badges are neutral since 2026-12-02 (mark ● tells Real)
@@ -222,6 +228,6 @@ widen. No horizontal page scroll at any width.
   badges and numerals arrive with the production site (M3).
 - **The dim step is a proposal** until it is seen on the galaxy (M3 brief B-024a).
 - **Light mode** is deferred (PR-001 v4.6).
-- `npx @google/design.md lint DESIGN.md`: **0 errors**, 25 warnings, all "orphaned token" (the ten type hues, their dim steps and
+- `npx @google/design.md lint DESIGN.md`: **0 errors**, 31 warnings, all "orphaned token" (the ten type hues, their dim steps, the texture tokens and
   some neutrals are used by data marks and page CSS, which the linter's component model doesn't cover).
 - The wide figures in chapter 3 (histogram, year view, all customers) scale down on phones; see the story audit.
