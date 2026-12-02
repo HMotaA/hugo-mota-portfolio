@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Engine noise step (B-034, written by the local coder): model and thin-cell noise on the logit scale, equal to
+  Python's to 1e-9.
 - Engine samplers (B-033, written by the local coder): seeded uniform, normal (Box-Muller), Gamma
   (Marsaglia-Tsang) and Beta draws for the browser engine; mulberry32 now shared with the galaxy.
 - Export wiring (B-032, written by the local coder): the export command writes, validates and fingerprints
