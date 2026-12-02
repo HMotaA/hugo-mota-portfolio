@@ -36,3 +36,30 @@ jobs:
         run: |
           worse="$(radon cc spike/src -n D -s)"
           if [ -n "$worse" ]; then echo "$worse"; exit 1; fi
+
+  site:
+    # The production site (M3): written by the judge, so the coder never writes the gate that judges it.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install the pinned packages (no install scripts)
+        run: npm ci
+      - name: Types (tsc, strict)
+        run: npm run typecheck
+      - name: Lint (eslint)
+        run: npm run lint
+      - name: Tests (vitest)
+        run: npm run test
+      - name: Build (vite)
+        run: npm run build
+      - name: Dependencies (npm audit, no high or critical in shipped packages)
+        run: npm audit --omit=dev --audit-level=high
