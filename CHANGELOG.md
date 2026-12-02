@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Site scaffold (B-021, written by the local coder, identical to the judge's reference): Vite + React + TypeScript
+  (strict), vitest, eslint, a title-only page; a `site` CI job (npm ci, tsc, eslint, vitest, build, npm audit).
 - M3 step 0 (plan `docs/plans/M3-app-shell.md`, approved 2026-12-02): the `site-data/v1` contract
   (`site/schemas/`: common, galaxy, types, meta; field-level provenance; types identified by `type_id` 1-10 with
   colour only in tokens; customer records keep the real, forest and AI-persona lenses in separate objects, so a
