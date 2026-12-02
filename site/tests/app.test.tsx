@@ -57,7 +57,7 @@ describe("the shell", () => {
 });
 
 describe("chapters and cold links", () => {
-  test.each(CHAPTERS.filter((c) => c.n > 1).map((c) => [c.path, c] as const))("%s shows its chapter", (path, chapter) => {
+  test.each(CHAPTERS.filter((c) => c.n > 2).map((c) => [c.path, c] as const))("%s shows its chapter", (path, chapter) => {
     at(path);
     expect(screen.getByRole("heading", { level: 1, name: chapter.title })).toBeTruthy();
     expect(screen.getByText(chapter.question)).toBeTruthy();
@@ -70,6 +70,12 @@ describe("chapters and cold links", () => {
     at("/");
     expect(screen.getByRole("heading", { level: 1, name: "31,294 real customers. Ten kinds of people." })).toBeTruthy();
     expect(document.title).toBe("Meet them · Customer Behavior Lab");
+  });
+
+  test("/types shows chapter 2, the gallery page", () => {
+    at("/types");
+    expect(screen.getByRole("heading", { level: 1, name: "Who says yes?" })).toBeTruthy();
+    expect(document.title).toBe("Ten kinds of people · Customer Behavior Lab");
   });
 
   test("an unknown path shows the not-found page with a way back", () => {
