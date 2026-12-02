@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Engine data for the browser (B-031, M4, written by the local coder): `site/public/data/v1/engine.json` with the
+  decision-A cell posteriors (760 cells, synthetic) and the engine's constants, `sigma_model` cited from M1's pilot.
 - Label layout for the galaxy (B-025d, B-025e, written by the local coder, from the ui-audit): labels stay inside
   the canvas, never overlap each other or the page text, the chosen type's label always shows; a halo keeps the
   opening paragraph readable over the galaxy; two gallery cards per row on phones. ui-audit report in
