@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import engineJson from "../public/data/v1/engine.json";
 import parity from "../fixtures/engine-parity.json";
-import { acceptance, type Dims, fanSlice, offerCount } from "../src/engine/acceptance";
+import { acceptance, decisionValues, type Dims, fanSlice, offerCount } from "../src/engine/acceptance";
 import { noiseTable } from "../src/engine/noise";
 import type { EngineDoc } from "../src/data/schema-types";
 
@@ -37,3 +37,26 @@ describe("acceptance and slices (parity a)", () => {
     expect(v[2 * 4 + 1]).toBe(A[((2 * 10 + 3) * 4 + 1) * 16 + 5]);
   });
 });
+
+describe("decision values (M1's decisions; checked by brute force)", () => {
+  test.each([0, 1, 2, 3] as const)("axis %i: per future, type and option, the best A over every other lever", (axis) => {
+    const { values, options } = decisionValues(A, d, axis);
+    const sizes = [d.C, d.tau, d.k, d.l, d.r];
+    expect(options).toBe(sizes[axis]);
+    expect(values).toHaveLength(n * 10 * options);
+    for (let s = 0; s < n; s += 7) {
+      for (let t = 0; t < 10; t += 3) {
+        const best = new Array<number>(options).fill(-Infinity);
+        for (let c = 0; c < d.C; c++) for (let ta = 0; ta < d.tau; ta++) for (let k = 0; k < d.k; k++)
+          for (let l = 0; l < d.l; l++) for (let r = 0; r < d.r; r++) {
+            const idx = [c, ta, k, l, r];
+            const v = A[((((((s * 10 + t) * d.C + c) * d.tau + ta) * d.k + k) * d.l + l) * d.r) + r] ?? -Infinity;
+            const o = idx[axis] ?? 0;
+            best[o] = Math.max(best[o] ?? -Infinity, v);
+          }
+        expect(Array.from(values.slice((s * 10 + t) * options, (s * 10 + t + 1) * options))).toEqual(best);
+      }
+    }
+  });
+});
+
