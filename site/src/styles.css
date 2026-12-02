@@ -95,3 +95,6 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .astable caption { text-align: left; color: var(--dust); padding-bottom: 6px }
 .astable th, .astable td { text-align: left; padding: 4px 16px 4px 0; border-bottom: 1px solid var(--rule) }
 
+/* speed meter (?fps), for checking the galaxy on a phone */
+.fps { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); z-index: 30; margin: 0; padding: 6px 12px; border-radius: 999px; background: var(--accent); color: var(--night); font: 600 13px var(--font-data); font-variant-numeric: tabular-nums }
+

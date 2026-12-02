@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
 import { CHAPTERS, chapterByPath } from "./chapters";
+import { FpsMeter } from "./FpsMeter";
 import { useSelectedType, withType } from "./selectedType";
 
 export const SITE_NAME = "Customer Behavior Lab";
@@ -35,6 +36,7 @@ export function Shell() {
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
+      <FpsMeter />
     </>
   );
 }
