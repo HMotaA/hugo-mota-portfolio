@@ -32,6 +32,7 @@ jobs:
         run: |
           python -m spike.src.site_export.cli
           python -m spike.src.site_export.tokens --check
+          python site/fixtures/make_engine_fixtures.py --check
           git diff --exit-code -- site/public/data site/src/tokens.ts
       - name: Security (bandit, no medium or high findings)
         run: bandit -r spike/src -ll -q
