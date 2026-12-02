@@ -3,17 +3,8 @@
 import type { Galaxy } from "../data/load";
 import { color } from "../tokens";
 
-/** A seeded random generator in [0, 1) (mulberry32): the fly-in is the same on every visit and in every test. */
-export function mulberry32(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+/** The seeded generator now lives with the engine's samplers; re-exported so the galaxy keeps its import. */
+export { mulberry32 } from "../engine/random";
 
 /** World coordinates, n x 3: q / q_max * span + min[axis]. */
 export function worldPositions(g: Galaxy): Float32Array {

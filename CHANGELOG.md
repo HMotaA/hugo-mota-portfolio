@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Engine samplers (B-033, written by the local coder): seeded uniform, normal (Box-Muller), Gamma
+  (Marsaglia-Tsang) and Beta draws for the browser engine; mulberry32 now shared with the galaxy.
 - Export wiring (B-032, written by the local coder): the export command writes, validates and fingerprints
   `engine.json`; `meta.json` records its provenance and the synthetic history and pilot report hashes.
 - Engine data for the browser (B-031, M4, written by the local coder): `site/public/data/v1/engine.json` with the

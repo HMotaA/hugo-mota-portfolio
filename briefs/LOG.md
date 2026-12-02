@@ -77,3 +77,4 @@
 | B-025e labels clean-up (exact-code brief) | Qwen3.6-27B | 80 s | **Pass** | 5 lines in, 26 out; all unit and end-to-end tests pass | — |
 | B-031 engine export (spec brief; M4) | Qwen3.6-27B | 119 s | **Pass** | 11/11, ruff, mypy; `engine.json` byte-identical to the reference (760 cells, constants with `sigma_model` and its source hash; 21 KB gzipped); code identical apart from one dropped type annotation | — |
 | B-032 engine export wiring (exact-code brief) | Qwen3.6-27B | 208 s | **Pass** | diff identical to the brief; full suite 370 passed, coverage 95.8%; the export command now writes and validates `engine.json`, `meta.json` fingerprints the history and the pilot report | — |
+| B-033 engine samplers (spec brief, pseudocode) | Qwen3.6-27B | 122 s | **Pass** | 18 moment tests (Beta(0.05, 2) to Beta(1e9, 1e9), Gamma, normal), site suite 130/130; same logic as the reference (`x ** 4` for `x * x * x * x`) | — |
