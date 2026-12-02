@@ -28,6 +28,11 @@ jobs:
         run: python -m mypy spike/src
       - name: Tests and coverage (at least 90% of spike/src lines)
         run: python -m pytest spike/tests -q --cov=spike/src --cov-report=term --cov-fail-under=90
+      - name: Site data is fresh (re-export, validate, 2010 guard; no change allowed)
+        run: |
+          python -m spike.src.site_export.cli
+          python -m spike.src.site_export.tokens --check
+          git diff --exit-code -- site/public/data site/src/tokens.ts
       - name: Security (bandit, no medium or high findings)
         run: bandit -r spike/src -ll -q
       - name: Dependencies (pip-audit, no known vulnerabilities)
