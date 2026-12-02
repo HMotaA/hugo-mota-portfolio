@@ -80,6 +80,186 @@
       "action": "write",
       "resource": "config/**",
       "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/tests/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/tests/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/schemas/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/schemas/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/fixtures/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/fixtures/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/public/data/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/public/data/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/package.json",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/package.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/package-lock.json",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/package-lock.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/.npmrc",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/.npmrc",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/.nvmrc",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/.nvmrc",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".github/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": ".github/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "design/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "design/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "generated/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "generated/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "reports/e8/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "reports/e8/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "briefs/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "docs/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".gitignore",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": ".gitignore",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "requirements.txt",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "requirements.txt",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "scripts/run_coder.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "scripts/run_coder.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "scripts/lms_guard.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "scripts/lms_guard.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "scripts/fetch_data.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "scripts/fetch_data.sh",
+      "effect": "deny"
     }
   ]
 }

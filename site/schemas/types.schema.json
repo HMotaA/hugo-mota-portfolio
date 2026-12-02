@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://customer-behavior-lab/site-data/v1/types.schema.json",
+  "title": "types.json: chapter 2, the ten persona types and 100 real customers each",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract", "sampling", "types"],
+  "properties": {
+    "contract": { "$ref": "common.schema.json#/$defs/contract" },
+    "sampling": {
+      "description": "Shown on the page: how the 100 people were chosen.",
+      "type": "object", "additionalProperties": false, "required": ["seed", "rule"],
+      "properties": {
+        "seed": { "type": "integer" },
+        "rule": { "type": "string", "minLength": 20 }
+      },
+      "x-source": "illustrative"
+    },
+    "types": {
+      "type": "array", "minItems": 10, "maxItems": 10,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["type_id", "name", "size", "yes_rate", "customers"],
+        "properties": {
+          "type_id": { "$ref": "common.schema.json#/$defs/type_id" },
+          "name": { "type": "string", "minLength": 3, "x-source": "real" },
+          "size": { "type": "integer", "minimum": 1, "description": "Customers whose highest membership is this type.", "x-source": "real" },
+          "yes_rate": { "type": "number", "minimum": 0, "maximum": 1, "description": "Membership-weighted real yes-rate, 2008-09 (reports/persona_types.json yes_rate).", "x-source": "real" },
+          "customers": {
+            "description": "Exactly 100, stratified: round(100 x yes_rate) said yes (largest remainder), the rest did not.",
+            "type": "array", "minItems": 100, "maxItems": 100,
+            "items": { "$ref": "common.schema.json#/$defs/customer" }
+          }
+        }
+      }
+    }
+  }
+}

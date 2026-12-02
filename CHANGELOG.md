@@ -7,6 +7,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- M3 step 0 (plan `docs/plans/M3-app-shell.md`, approved 2026-12-02): the `site-data/v1` contract
+  (`site/schemas/`: common, galaxy, types, meta; field-level provenance; types identified by `type_id` 1-10 with
+  colour only in tokens; customer records keep the real, forest and AI-persona lenses in separate objects, so a
+  combined number fails validation, per the E8 result), fixtures and `spike/tests/test_site_contract.py`; the site's
+  npm stack pinned to exact versions at least two weeks old (`site/package.json`, `package-lock.json`,
+  `ignore-scripts`, Node 24); `.gitignore` entries for Node output; `jsonschema` pinned; coder deny rules extended to
+  the site's tests, schemas, fixtures, data, package files, CI, design, generated data and E8 results.
+- Design: Pastel A for the ten persona types (chosen by the user 2026-12-02; 3x the old palette's colour-blind
+  separation, no yellow type so gold stays the accent), a dim step for "did not say yes", neutral source badges with
+  marks, and the type numeral chip (`design/DESIGN.md`).
 - AI-persona gate design (v0.2: each gate goes to whoever does it best) and pilots v1–v3 (`reports/pilots/`); global
   money-behaviour research with sources (`docs/research/money-behaviour.md`).
 - Decision A scenario engine (B-013c, B-013c2, `spike/src/simulator/engine.py`): 200 futures of every cell,

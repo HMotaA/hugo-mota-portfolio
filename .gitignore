@@ -10,3 +10,10 @@ data/raw/
 
 # E8 AI-layer run output while it runs (committed when the run is complete)
 reports/e8/run/
+
+# Site (M3): build output and tool caches stay local; the lockfile and site data are committed
+node_modules/
+site/dist/
+test-results/
+playwright-report/
+*.tsbuildinfo
