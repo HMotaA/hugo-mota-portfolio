@@ -39,25 +39,22 @@ export function fanSlice(A: ArrayLike<number>, d: Dims, t: number, o: number): F
 /** M1's decision values: for each future and type, the best A over every other lever, per option of one lever.
  * axis: 0 channel, 1 timing, 2 clarity, 3 lock-in. Returns n x T x options. */
 export function decisionValues(A: ArrayLike<number>, d: Dims, axis: 0 | 1 | 2 | 3): { values: Float64Array; options: number } {
-  const sC = d.C; const stau = d.tau; const sk = d.k; const sl = d.l; const sr = d.r;
-  const options = axis === 0 ? sC : axis === 1 ? stau : axis === 2 ? sk : sl;
+  const sizes = [d.C, d.tau, d.k, d.l, d.r];
+  const options = sizes[axis] ?? 1;
   const per = d.C * offerCount(d);
   const values = new Float64Array(d.n * d.T * options).fill(-Infinity);
   for (let st = 0; st < d.n * d.T; st++) {
     for (let j = 0; j < per; j++) {
       let rest = j;
-      rest %= sr; // rate (axis 4 — never selected since axis is 0-3)
-      rest = Math.floor(rest / sr);
-      const iL = rest % sl; rest = Math.floor(rest / sl);
-      const iK = rest % sk; rest = Math.floor(rest / sk);
-      const iTau = rest % stau; rest = Math.floor(rest / stau);
-      const iC = rest; // channel index after dividing by all smaller dims
-      const v = A[st * per + j] ?? -Infinity;
-      const optIdx = axis === 0 ? iC : axis === 1 ? iTau : axis === 2 ? iK : iL;
-      const at = st * options + optIdx;
-      if (v > (values[at] ?? -Infinity)) {
-        values[at] = v;
+      const idx = [0, 0, 0, 0, 0];
+      for (let a = 4; a >= 0; a--) {
+        const size = sizes[a] ?? 1;
+        idx[a] = rest % size;
+        rest = Math.floor(rest / size);
       }
+      const v = A[st * per + j] ?? -Infinity;
+      const at = st * options + (idx[axis] ?? 0);
+      if (v > (values[at] ?? -Infinity)) values[at] = v;
     }
   }
   return { values, options };

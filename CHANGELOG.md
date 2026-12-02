@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Engine acceptance (B-035, B-035a, written by the local coder): acceptance for every future, type, channel and
+  offer, the chart slices, and M1's decision values; equal to Python to 1e-9.
 - Engine noise step (B-034, written by the local coder): model and thin-cell noise on the logit scale, equal to
   Python's to 1e-9.
 - Engine samplers (B-033, written by the local coder): seeded uniform, normal (Box-Muller), Gamma
