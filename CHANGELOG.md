@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Galaxy scene (B-025a, applied by the local coder from exact code): three.js points in one draw call with the
+  story preview's shaders, dashed yes-rate rings, drag, label positions every frame, full disposal; three.js loads
+  as its own chunk.
 - Galaxy camera and rings (B-024b, written by the local coder): orbit with momentum, drag, turning toward a
   chosen type, the fly-in clock, rings and label anchors; reduced motion rests in the end state.
 - Galaxy geometry (B-024a, written by the local coder): world positions, seeded fly-in starts and delays
