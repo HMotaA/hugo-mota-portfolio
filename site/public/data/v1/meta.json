@@ -5,7 +5,9 @@
     "data/raw/bank-additional-full.csv": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
     "design/story/galaxy.json": "0bfba9ea7873dfa142e7e5f79d4bc84179bf5e691ec220663a91e0b35a78c860",
     "generated/simulator/memberships.csv.gz": "298651c4f22a711da72ca0c6c5188481df6dfd05ea0549f96ef1faa7e9f0ac6f",
-    "reports/persona_types.json": "4291fed359fb34fd64b936b3377e24ca86dedb47dadf706f782e1a5b93cf59cb"
+    "reports/persona_types.json": "4291fed359fb34fd64b936b3377e24ca86dedb47dadf706f782e1a5b93cf59cb",
+    "generated/spike-v0.9/history.csv.gz": "bfd329c39099048654baa904e9f443d2d849dc82324b1d86a0b5f108f856a76c",
+    "reports/simulator_pilot.json": "92b5bb4c0ceb54fa16a81fda924c77eafb8cbd9bd161f6ccc979cf9cef456683"
   },
   "datasets": {
     "galaxy": {
@@ -31,6 +33,17 @@
         "types[].customers[].customer_id": "real",
         "types[].customers[].galaxy_index": "real",
         "types[].customers[].real.said_yes": "real"
+      }
+    },
+    "engine": {
+      "file": "engine.json",
+      "sha256": "639ae08df56e38c22216f363d8cad4008c220a40d88e9bbb56f4bdfd2a6ed2ff",
+      "provenance": {
+        "n_types": "real",
+        "levels": "synthetic",
+        "cells": "synthetic",
+        "constants": "illustrative",
+        "example_offer": "illustrative"
       }
     }
   }

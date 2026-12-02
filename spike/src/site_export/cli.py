@@ -13,12 +13,12 @@ import pandas as pd
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
-from . import galaxy, meta, types
+from . import engine, galaxy, meta, types
 
 REPO = Path(__file__).resolve().parents[3]
 SCHEMAS = REPO / "site" / "schemas"
 SEALED_2010 = REPO / "reports" / "e8" / "predictions_2010.csv"
-DATASETS = ("galaxy", "types", "meta")
+DATASETS = ("galaxy", "types", "engine", "meta")
 
 
 def schema_errors(name: str, doc: dict[str, Any]) -> list[str]:
@@ -43,6 +43,7 @@ def main(argv: list[str]) -> int:
     """Export, validate, guard. Prints one line per problem; returns 0 only when there is none."""
     galaxy.main([])
     types.main([])
+    engine.main([])
     meta.main([])
     data = galaxy.OUT.parent
     docs = {name: json.loads((data / f"{name}.json").read_text()) for name in DATASETS}
