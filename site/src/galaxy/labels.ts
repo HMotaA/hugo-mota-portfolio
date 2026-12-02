@@ -68,48 +68,27 @@ export function layoutLabels(
     for (let i = 0; i < types.length; i++) typeOrder.push(i);
   }
 
-  const typeVisible: boolean[] = new Array(types.length).fill(false);
+  const typeSpots: LabelSpot[] = types.map(() => ({ left: 0, top: 0, visible: false }));
   for (const i of typeOrder) {
     const p = types[i];
     if (p === undefined) continue;
     const sz = typeSizes[i] ?? [0, 0];
     const box = typeBox(p, sz, canvas);
     const visible = p.visible && !placed.some((b) => overlaps(box, b));
-    typeVisible[i] = visible;
+    typeSpots[i] = { left: box.left, top: box.top, visible };
     if (visible) placed.push(box);
   }
 
-  const tickVisible: boolean[] = new Array(ticks.length).fill(false);
+  const tickSpots: LabelSpot[] = ticks.map(() => ({ left: 0, top: 0, visible: false }));
   for (let i = 0; i < ticks.length; i++) {
     const p = ticks[i];
     if (p === undefined) continue;
     const sz = tickSizes[i] ?? [0, 0];
     const box = tickBox(p, sz, canvas);
     const visible = p.visible && !placed.some((b) => overlaps(box, b));
-    tickVisible[i] = visible;
+    tickSpots[i] = { left: box.left, top: box.top, visible };
     if (visible) placed.push(box);
   }
 
-  return {
-    types: typeVisible.map((visible, i) => {
-      const p = types[i];
-      if (p === undefined) return { left: 0, top: 0, visible };
-      const sz = typeSizes[i] ?? [0, 0];
-      return {
-        left: clampX(p.x - sz[0] / 2, sz[0], canvas.width),
-        top: clampY(p.y - sz[1] - 6, sz[1], canvas.height),
-        visible,
-      };
-    }),
-    ticks: tickVisible.map((visible, i) => {
-      const p = ticks[i];
-      if (p === undefined) return { left: 0, top: 0, visible };
-      const sz = tickSizes[i] ?? [0, 0];
-      return {
-        left: clampX(p.x + 8, sz[0], canvas.width),
-        top: clampY(p.y - sz[1] / 2, sz[1], canvas.height),
-        visible,
-      };
-    }),
-  };
+  return { types: typeSpots, ticks: tickSpots };
 }

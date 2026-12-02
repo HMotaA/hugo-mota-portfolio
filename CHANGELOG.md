@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Label layout for the galaxy (B-025d, B-025e, written by the local coder, from the ui-audit): labels stay inside
+  the canvas, never overlap each other or the page text, the chosen type's label always shows; a halo keeps the
+  opening paragraph readable over the galaxy; two gallery cards per row on phones. ui-audit report in
+  `site/audit/ui-audit.md`; performance record in `reports/m3/perf.md`.
 - Full site checks (B-029, judge): one index.html per chapter with its own title, a real 404.html and noindex
   headers for previews (postbuild); size budgets (first load 83 KB of 200, three.js 128 KB of 180, data 206 KB of
   600, gzip 9); 27 end-to-end tests in CI on a Pages-like static server (cold links with and without `?type=`, 404,
