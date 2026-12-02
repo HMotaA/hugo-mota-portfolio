@@ -1,0 +1,237 @@
+<title>Customer Galaxy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a night stage that opens the site. 31,294 real customers gather into ten persona-type galaxies, raised to how likely they are to say yes. Deliberately single-theme: the stage is always night. */
+:root {
+  --night: oklch(0.16 0.025 268);
+  --night-2: oklch(0.2 0.03 268);
+  --star: oklch(0.95 0.01 250);        /* text on the stage */
+  --dust: oklch(0.74 0.02 255);        /* secondary text */
+  --rule: oklch(0.36 0.03 265);
+  --accent: oklch(0.82 0.12 85);       /* the one accent: selection and focus */
+  --font-display: "Epilogue", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+body { background: var(--night); color: var(--star); font-family: var(--font-body); margin: 0 }
+.stage { position: relative; height: min(86vh, 780px); min-height: 520px; overflow: hidden;
+  background: radial-gradient(120% 80% at 60% 40%, var(--night-2), var(--night) 70%) }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y }
+.sky { position: absolute; inset: 0 }
+.stage::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 46%; pointer-events: none;
+  background: linear-gradient(90deg, var(--night) 0%, oklch(0.16 0.025 268 / 0.82) 55%, oklch(0.16 0.025 268 / 0) 100%) }
+.copy, .dock { z-index: 2 }
+.labels span { position: absolute; transform: translate(-50%, -100%); font: 600 12px var(--font-body); color: var(--star); white-space: nowrap;
+  padding: 2px 6px; border-radius: 999px; background: oklch(0.16 0.025 268 / 0.55); pointer-events: auto; cursor: pointer; border: 0 }
+.labels span.sel { color: var(--night); background: var(--accent) }
+.labels span.tick { font: 500 11px var(--font-data); color: var(--dust); background: none; transform: translate(8px, -50%); pointer-events: none }
+.labels span.tick.head { text-transform: uppercase; letter-spacing: 0.08em; font-size: 10px }
+.copy { position: absolute; top: 0; left: 0; right: 0; pointer-events: none;
+  padding-block: 28px 0; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)) }
+.eyebrow { font: 500 12px var(--font-data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dust) }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 5.4vw, 3.8rem); line-height: 0.98; letter-spacing: -0.035em; margin: 10px 0 10px; max-width: 13ch; text-wrap: balance }
+.sub { font-size: clamp(0.95rem, 1.6vw, 1.1rem); color: var(--dust); max-width: 44ch; margin: 0; line-height: 1.5 }
+.dock { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; justify-content: space-between;
+  padding-block: 0 20px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)) }
+.readout { font-family: var(--font-display); font-size: clamp(1.05rem, 2vw, 1.35rem); max-width: 34ch; min-height: 2.6em; line-height: 1.3; text-wrap: balance }
+.readout b { color: var(--accent) }
+.controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap }
+select, button { font: 500 0.95rem var(--font-body); color: var(--star); background: oklch(0.16 0.025 268 / 0.7); border: 1px solid var(--rule); border-radius: 999px; padding: 9px 16px; min-height: 44px }
+button { cursor: pointer }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+@media (max-width: 640px) {
+  .stage::after { display: none }
+  .stage { height: auto; min-height: 0; display: flex; flex-direction: column }
+  .copy, .dock { position: static } .copy { order: 0 } .sky { position: relative; height: 430px; order: 1 } .dock { order: 2; padding-top: 4px }
+  .readout { min-height: 0 }
+}
+.below { max-width: 980px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 32px; color: var(--dust); font-size: 0.9rem; line-height: 1.55 }
+.below h2 { font: 600 0.78rem var(--font-data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--star); margin: 0 0 6px }
+.below p { margin: 0 }
+.badge { font: 500 0.68rem var(--font-data); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--rule); border-radius: 999px; padding: 1px 7px; color: var(--star) }
+</style>
+
+<div class="stage" id="stage">
+  <div class="sky" id="sky">
+    <canvas id="c" role="img" aria-label="31,294 real bank customers shown as points, gathered into ten persona types. Height shows how likely each type is to say yes."></canvas>
+    <div class="labels" id="labels"></div>
+  </div>
+  <div class="copy">
+    <div class="eyebrow">Customer Behavior Lab</div>
+    <h1>31,294 real customers. Ten kinds of people.</h1>
+    <p class="sub">Each point is one bank customer. The higher a group floats, the more likely people like them are to say yes. The bright ones did.</p>
+  </div>
+  <div class="dock">
+    <p class="readout" id="readout" aria-live="polite"></p>
+    <div class="controls">
+      <label for="type" class="eyebrow">Group</label>
+      <select id="type"><option value="-1">All ten</option></select>
+      <button id="replay">Gather again</button>
+    </div>
+  </div>
+</div>
+
+<div class="below">
+  <div><h2>How to read it</h2><p>Each colour is one persona type found in real data. A customer sits between the types they belong to, weighted by how strongly, so customers who blend two types form the bridges. Height is the type's real yes-rate on a log scale (5%, 10%, 20%, 40%).</p></div>
+  <div><h2>What's real</h2><p><span class="badge">Real</span> Every customer, their persona-type membership and whether they said yes: UCI Bank Marketing, 2008–09, 31,294 customers.</p></div>
+  <div><h2>Layout choices</h2><p>The ring order puts types that share customers side by side. Within a type, points are spread into a disc sized by how many customers it has, so a type of 5,000 doesn't sit on one spot. Neither choice changes any number.</p></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const LABEL_SIDE = -1;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// OKLCH -> sRGB (gamma encoded, 0..1), so the point colours come from the same perceptual space as the CSS
+function oklch(L, C, h) {
+  const a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
+  const l_ = L + 0.3963377774 * a + 0.2158037573 * b, m_ = L - 0.1055613458 * a - 0.0638541728 * b, s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+  const l = l_ ** 3, m = m_ ** 3, s = s_ ** 3;
+  const lin = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+  return lin.map(c => { c = Math.min(1, Math.max(0, c)); return c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055; });
+}
+
+let G, renderer, scene, camera, points, mat, raf, t0 = 0, sel = -1;
+const view = { yaw: 0.6, pitch: 0.32, vy: 0, vp: 0, dist: 3.6, auto: !reduce, fade: 0, fadeTo: 0 };
+
+function build() {
+  const cv = $("c");
+  renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(38, 1, 0.05, 50);
+  const n = G.points.length / 14, pos = new Float32Array(n * 3), start = new Float32Array(n * 3), col = new Float32Array(n * 3),
+    type = new Float32Array(n), yes = new Float32Array(n), delay = new Float32Array(n);
+  // hue per type, assigned around the ring so neighbours differ; equal lightness, equal chroma
+  const hueOf = {}; G.order.forEach((t, i) => hueOf[t] = (20 + i * 3 * 36) % 360);
+  const base = G.types.map((_, t) => oklch(0.74, 0.14, hueOf[t])), bright = G.types.map((_, t) => oklch(0.93, 0.09, hueOf[t]));
+  G.hues = hueOf;
+  const sc = G.scale, cx = 0, cz = 0;
+  for (let i = 0; i < n; i++) {
+    const o = i * 14, x = +G.points.slice(o, o + 4) / 9999 * sc.span + sc.min[0], y = +G.points.slice(o + 4, o + 8) / 9999 * sc.span + sc.min[1],
+      z = +G.points.slice(o + 8, o + 12) / 9999 * sc.span + sc.min[2], t = +G.points[o + 12], ys = G.points[o + 13] === "1";
+    pos.set([x, y, z], i * 3);
+    const r = 2.2 + Math.random() * 1.2, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    start.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph) * 0.6, r * Math.sin(ph) * Math.sin(th)], i * 3);
+    col.set(ys ? bright[t] : base[t], i * 3); type[i] = t; yes[i] = ys ? 1 : 0; delay[i] = Math.random();
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("aStart", new THREE.BufferAttribute(start, 3));
+  g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.setAttribute("aType", new THREE.BufferAttribute(type, 1));
+  g.setAttribute("aYes", new THREE.BufferAttribute(yes, 1)); g.setAttribute("aDelay", new THREE.BufferAttribute(delay, 1));
+  mat = new THREE.ShaderMaterial({
+    uniforms: { uProg: { value: reduce ? 1 : 0 }, uSel: { value: -1 }, uFade: { value: 0 }, uPix: { value: 1 } },
+    vertexShader: `
+      attribute vec3 aStart; attribute vec3 color; attribute float aType; attribute float aYes; attribute float aDelay;
+      uniform float uProg; uniform float uSel; uniform float uFade; uniform float uPix;
+      varying vec3 vColor; varying float vAlpha;
+      void main() {
+        float p = clamp((uProg - aDelay * 0.45) / 0.55, 0.0, 1.0); p = 1.0 - pow(1.0 - p, 3.0);
+        vec3 pos = mix(aStart, position, p);
+        vec4 mv = modelViewMatrix * vec4(pos, 1.0); gl_Position = projectionMatrix * mv;
+        float match = abs(aType - uSel) < 0.5 ? 1.0 : 0.12;
+        float s = mix(1.0, match, uFade);
+        gl_PointSize = (aYes > 0.5 ? 5.2 : 2.6) * uPix * (2.6 / -mv.z) * (0.75 + 0.25 * s);
+        vColor = color; vAlpha = (aYes > 0.5 ? 0.95 : 0.5) * s;
+      }`,
+    fragmentShader: `
+      varying vec3 vColor; varying float vAlpha;
+      void main() { float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; gl_FragColor = vec4(vColor, vAlpha * smoothstep(0.5, 0.05, d)); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+  });
+  points = new THREE.Points(g, mat); scene.add(points);
+  // the height axis: log scale of the real yes-rate
+  const h = G.height, yOf = r => h.y0 + (Math.log(r) - Math.log(h.lo)) / (Math.log(h.hi) - Math.log(h.lo)) * (h.y1 - h.y0);
+  G.yOf = yOf;
+  // the scale: one faint orbit ring per tick of the yes-rate, around the whole galaxy, plus a thin centre axis
+  G.ticks = [0.05, 0.1, 0.2, 0.4]; G.ringR = 1.34;
+  const ringMat = new THREE.LineDashedMaterial({ color: new THREE.Color(...oklch(0.46, 0.03, 265)), dashSize: 0.035, gapSize: 0.03, transparent: true, opacity: 0.75 });
+  G.ticks.forEach(v => {
+    const pts = []; for (let i = 0; i <= 128; i++) { const a = i / 128 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * G.ringR, yOf(v), Math.sin(a) * G.ringR)); }
+    const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), ringMat); ring.computeLineDistances(); scene.add(ring);
+  });
+  const ax = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, yOf(0.05), 0), new THREE.Vector3(0, yOf(0.4) + 0.12, 0)]),
+    new THREE.LineBasicMaterial({ color: new THREE.Color(...oklch(0.4, 0.03, 265)), transparent: true, opacity: 0.6 }));
+  scene.add(ax);
+  input(cv); resize(); addEventListener("resize", resize);
+}
+
+function input(cv) {
+  let drag = null, lx = 0, ly = 0, lt = 0;
+  cv.addEventListener("pointerdown", e => { drag = e.pointerId; lx = e.clientX; ly = e.clientY; lt = performance.now(); view.vy = view.vp = 0; view.auto = false; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; });
+  cv.addEventListener("pointermove", e => { if (drag !== e.pointerId) return; const now = performance.now(), dt = Math.max(1, now - lt) / 16, dx = e.clientX - lx, dy = e.clientY - ly;
+    view.yaw -= dx * 0.008; view.pitch = Math.max(-0.1, Math.min(1.2, view.pitch + dy * 0.005)); view.vy = -dx * 0.008 / dt; view.vp = dy * 0.005 / dt; lx = e.clientX; ly = e.clientY; lt = now; });
+  const up = () => { drag = null; cv.style.cursor = "grab"; }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  view.dragging = () => drag !== null;
+}
+
+function resize() {
+  const r = $("sky").getBoundingClientRect(); renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / r.height;
+  // on wide screens, move the galaxy right of the headline (shift the projection, not the data)
+  if (r.width >= 900) camera.setViewOffset(r.width, r.height, -r.width * 0.12, 0, r.width, r.height); else camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+  mat.uniforms.uPix.value = r.height / 520 * Math.min(2, devicePixelRatio || 1);
+  view.dist = r.width < 640 ? 4.3 : 3.6;
+}
+
+function labels() {
+  const r = $("sky").getBoundingClientRect(), narrow = r.width < 640; let html = "";
+  const put = (v, text, cls, t) => { const p = v.clone().project(camera); if (p.z > 1) return;
+    const x = (p.x + 1) / 2 * r.width, y = (1 - p.y) / 2 * r.height;
+    html += `<span class="${cls}" ${t !== undefined ? `data-t="${t}" role="button" tabindex="0"` : ""} style="left:${x}px;top:${y}px">${text}</span>`; };
+  if (mat.uniforms.uProg.value > 0.85) {
+    G.anchors.forEach((a, t) => { if (r.width < 640 && sel >= 0 && t !== sel) return;
+      put(new THREE.Vector3(a[0], a[1] + 0.12, a[2]), G.types[t].name, t === sel ? "sel" : "", t); });
+    // ring labels sit where each ring meets the right-hand edge of the view, so they follow it as it turns
+    const front = Math.atan2(Math.cos(view.yaw), Math.sin(view.yaw)), a = front + LABEL_SIDE * 0.5;   // front-right of each ring
+    const rx = Math.cos(a) * G.ringR, rz = Math.sin(a) * G.ringR;
+    G.ticks.forEach(v => put(new THREE.Vector3(rx, G.yOf(v), rz), Math.round(v * 100) + "%", "tick"));
+    put(new THREE.Vector3(rx, G.yOf(0.4) + 0.14, rz), "say yes", "tick head");
+  }
+  $("labels").innerHTML = html;
+}
+
+function readout() {
+  if (sel < 0) { $("readout").innerHTML = `Ten persona types from real data. Pick one${innerWidth < 640 ? "" : ", or tap its name"}.`; return; }
+  const t = G.types[sel];
+  $("readout").innerHTML = `<b>${t.name}</b>: ${t.size.toLocaleString("en")} customers; ${Math.round(t.yes * 100)} in 100 said yes.`;
+}
+
+function frame(now) {
+  if (!t0) t0 = now;
+  if (!reduce) mat.uniforms.uProg.value = Math.min(1, (now - t0) / 2600);
+  if (!view.dragging()) {
+    if (view.auto) view.yaw += 0.0018;
+    view.yaw += view.vy; view.pitch = Math.max(-0.1, Math.min(1.2, view.pitch + view.vp)); view.vy *= 0.95; view.vp *= 0.9;   // momentum, then friction
+  }
+  view.fade += (view.fadeTo - view.fade) * 0.12; mat.uniforms.uFade.value = view.fade;
+  camera.position.set(Math.sin(view.yaw) * Math.cos(view.pitch) * view.dist, Math.sin(view.pitch) * view.dist + 0.1, Math.cos(view.yaw) * Math.cos(view.pitch) * view.dist);
+  camera.lookAt(0, -0.12, 0);
+  renderer.render(scene, camera); labels();
+  raf = requestAnimationFrame(frame);
+}
+
+function choose(t) {
+  sel = t; $("type").value = t; mat.uniforms.uSel.value = t; view.fadeTo = t < 0 ? 0 : 1; readout();
+  if (t >= 0 && !reduce) {   // turn so the chosen galaxy faces the viewer
+    const a = G.anchors[t], target = Math.atan2(a[0], a[2]); let d = target - view.yaw; d = Math.atan2(Math.sin(d), Math.cos(d));
+    view.vy = d * 0.05; view.auto = false;
+  }
+}
+
+fetch("galaxy.json").then(r => r.json()).then(g => {
+  G = g;
+  if (!window.THREE) { $("readout").textContent = "The 3D view could not load."; return; }
+  const s = $("type"); g.types.forEach((t, i) => s.add(new Option(t.name, i)));
+  s.onchange = () => choose(+s.value);
+  $("labels").addEventListener("click", e => { const t = e.target.closest("[data-t]"); if (t) choose(+t.dataset.t); });
+  $("labels").addEventListener("keydown", e => { const t = e.target.closest("[data-t]"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); choose(+t.dataset.t); } });
+  $("replay").onclick = () => { t0 = 0; if (reduce) return; mat.uniforms.uProg.value = 0; view.auto = true; };
+  build(); readout(); raf = requestAnimationFrame(frame);
+});
+</script>

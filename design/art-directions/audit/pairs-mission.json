@@ -1,0 +1,51 @@
+{
+ "pairs": [
+  {
+   "fg": "--text",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--dim",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--dim",
+   "bg": "--panel-2",
+   "kind": "text"
+  },
+  {
+   "fg": "--amber",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--on-amber",
+   "bg": "--amber",
+   "kind": "text"
+  },
+  {
+   "fg": "--go",
+   "bg": "--panel-2",
+   "kind": "text"
+  },
+  {
+   "fg": "--hold",
+   "bg": "--panel-2",
+   "kind": "text"
+  },
+  {
+   "fg": "--trace",
+   "bg": "--panel-2",
+   "kind": "texture",
+   "reason": "200 overlapping ticks form a density; the median notch and 90% bar are drawn in --text, and the median is printed"
+  }
+ ],
+ "distinct": [
+  [
+   "--go",
+   "--hold"
+  ]
+ ]
+}

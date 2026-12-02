@@ -1,0 +1,357 @@
+{
+  "_comment": "Sealed generator parameters (Design choices). Only the generator reads this file. Never pass it, or docs/spike/generator-spec.md, to the persona pipeline or its prompts.",
+  "version": "0.8",
+  "global_seed": 20251129,
+  "noise_scale": 1.0,
+  "read": {
+    "a_read": -0.8,
+    "channel_fit": {
+      "digital": {
+        "app": 1.0,
+        "sms": 0.6,
+        "email": -0.6,
+        "call": -0.5
+      },
+      "not_digital": {
+        "app": -2.5,
+        "sms": -0.3,
+        "email": -1.9,
+        "call": 0.8
+      }
+    },
+    "hour_fit": {
+      "evening": {
+        "app": 0.3,
+        "sms": 0.3,
+        "email": 0.3,
+        "call": -0.6
+      },
+      "morning": {
+        "app": -0.4,
+        "sms": -0.4,
+        "email": -0.4,
+        "call": 0.6
+      }
+    },
+    "full_share_of_read": 0.75,
+    "late_read_probability": 0.1,
+    "late_read_delay_days": 2
+  },
+  "understand": {
+    "a_und": 1.5,
+    "jargon_penalty": 0.5,
+    "P2_low_literacy_jargon": 2.5,
+    "P2_literacy_threshold": 0.4,
+    "P6_trust_threshold": 0.7,
+    "P6_jargon_multiplier": 0.2,
+    "partial_read_p": 0.5,
+    "partial_read_p_strong_rate": 0.75
+  },
+  "fit": {
+    "a_fit": 1.0,
+    "P3_lockin_dealbreaker": 3.0,
+    "P3_liquidity_threshold": 0.6,
+    "below_minimum_p": 0.02,
+    "P3_lock_in_months": 12,
+    "debt_penalty": 0.8,
+    "thin_buffer_penalty": 0.8,
+    "thin_buffer_months": 1.0,
+    "late_penalty": 0.3,
+    "late_cap": 3,
+    "b_caution": 0.4
+  },
+  "decide": {
+    "a_dec": -1.2,
+    "b_rate": 1.0,
+    "b_trust": 1.5,
+    "reference_rate_pct": 2.0,
+    "b_caution": 0.5
+  },
+  "P1_payday_window": {
+    "buffer_threshold_months": 1.0,
+    "before_payday_read": -1.5,
+    "before_payday_decide": -1.5,
+    "after_payday_read": 0.3,
+    "after_payday_decide": 0.3,
+    "days_before_max": 5,
+    "days_after_max": 3
+  },
+  "callback": {
+    "trust_threshold": 0.7,
+    "probability": 0.08
+  },
+  "noise": {
+    "replace_probability": 0.1,
+    "replacement_rate": 0.1
+  },
+  "traits": {
+    "gross_pay_mean_eur": {
+      "admin.": 1198,
+      "blue-collar": 1085,
+      "management": 3543,
+      "entrepreneur": 3543,
+      "services": 1014,
+      "technician": 1723,
+      "housemaid": 929,
+      "self-employed": 1479,
+      "unknown": 1479
+    },
+    "gross_pay_sigma": 0.3,
+    "net_of_gross": 0.75,
+    "pension_median_eur": 462,
+    "pension_sigma": 0.817,
+    "student_min_eur": 150,
+    "student_max_eur": 500,
+    "unemployed_benefit_eur": 721.01,
+    "irregular_share_services_housemaid": 0.3,
+    "salary_payday_min": 25,
+    "salary_payday_max": 28,
+    "pension_payday": 8,
+    "benefit_payday": 10,
+    "transfer_payday_min": 1,
+    "transfer_payday_max": 5,
+    "income_reference_eur": 1200,
+    "buffer": {
+      "base_months": 1.5,
+      "b_income": 0.5,
+      "b_age_per_year": 0.02,
+      "age_center": 40,
+      "b_loan": -0.4,
+      "b_default_unknown": -0.4,
+      "noise": 0.6,
+      "b_revolving": -0.8,
+      "b_squeeze": -1.0,
+      "squeeze_free": 0.3
+    },
+    "digital_share_by_age_band": {
+      "17-24": 0.62,
+      "25-34": 0.87,
+      "35-44": 0.85,
+      "45-54": 0.76,
+      "55-64": 0.56,
+      "65-74": 0.29,
+      "75+": 0.15
+    },
+    "literacy": {
+      "mean": 0.63,
+      "b_income": 0.05,
+      "noise": 0.15,
+      "education": {
+        "university.degree": 0.12,
+        "professional.course": 0.05,
+        "high.school": 0.0,
+        "basic.9y": -0.05,
+        "basic.6y": -0.08,
+        "basic.4y": -0.12,
+        "illiterate": -0.3,
+        "unknown": -0.05
+      },
+      "age": {
+        "under_30": -0.05,
+        "30_59": 0.03,
+        "60_plus": -0.06
+      },
+      "job": {
+        "management": 0.08,
+        "admin.": 0.04,
+        "technician": 0.04,
+        "entrepreneur": 0.03,
+        "self-employed": 0.02,
+        "services": -0.03,
+        "blue-collar": -0.05,
+        "housemaid": -0.06,
+        "unemployed": -0.03,
+        "student": 0.0,
+        "retired": 0.0,
+        "unknown": 0.0
+      }
+    },
+    "liquidity": {
+      "intercept": -1.0,
+      "b_low_buffer": 1.5,
+      "low_buffer_months": 1.0,
+      "b_loan": 1.0,
+      "b_irregular": 1.0,
+      "noise": 0.8
+    },
+    "trust": {
+      "base": 0.5,
+      "b_success": 0.3,
+      "b_failure": -0.15,
+      "noise": 0.2
+    },
+    "app_logins": {
+      "rate_digital": 6.0,
+      "rate_not_digital": 0.3,
+      "months": 9
+    },
+    "finance": {
+      "card_intercept": -0.3,
+      "card_b_income": 1.0,
+      "card_age": {
+        "under_25": -0.5,
+        "25_64": 0.4,
+        "65_plus": -0.8
+      },
+      "revolve_intercept": -0.6,
+      "revolve_b_literacy": -5.0,
+      "revolve_literacy_center": 0.6,
+      "revolve_b_age_per_year": 0.03,
+      "revolve_age_center": 40,
+      "util_base": 0.35,
+      "util_b_literacy": 0.8,
+      "util_noise": 0.15,
+      "util_min": 0.05,
+      "util_max": 1.0,
+      "card_limit_income_multiple": 1.5,
+      "card_min_payment_share": 0.05,
+      "late_intercept": -2.3,
+      "late_b_revolving": 1.8,
+      "late_b_squeeze": 2.0,
+      "late_squeeze_free": 0.4,
+      "late_b_default_unknown": 0.8,
+      "late_b_default_yes": 2.0,
+      "late_b_literacy": 2.0,
+      "late_literacy_center": 0.5,
+      "short_buffer_months": 1.0,
+      "structural_squeeze": 0.4,
+      "structural_income_eur": 700,
+      "mortgage_share_median": 0.22,
+      "mortgage_share_sigma": 0.3,
+      "personal_share_median": 0.08,
+      "personal_share_sigma": 0.4,
+      "max_loan_share": 0.5
+    },
+    "caution": {
+      "age_terms": [
+        [
+          24,
+          -1.0
+        ],
+        [
+          34,
+          -0.5
+        ],
+        [
+          44,
+          0.0
+        ],
+        [
+          54,
+          0.4
+        ],
+        [
+          64,
+          0.8
+        ],
+        [
+          200,
+          1.4
+        ]
+      ],
+      "retired": 0.4,
+      "manual_45_plus": 0.2,
+      "manual_jobs": [
+        "blue-collar",
+        "housemaid"
+      ],
+      "manual_age": 45,
+      "young_single_grad": -0.2,
+      "young_age": 35,
+      "previous_success": -0.6,
+      "big_spender": -0.8,
+      "big_spender_utilisation": 0.5,
+      "low_savings": 0.3,
+      "low_savings_months": 0.5,
+      "late_stress": 0.3,
+      "late_stress_min": 2,
+      "noise": 0.4,
+      "tiers": [
+        [
+          -1.0,
+          "impulsive"
+        ],
+        [
+          -0.3,
+          "open"
+        ],
+        [
+          0.4,
+          "balanced"
+        ],
+        [
+          1.2,
+          "cautious"
+        ],
+        [
+          1000000000.0,
+          "ultra cautious"
+        ]
+      ]
+    }
+  },
+  "inertia": {
+    "a_inertia": 0.847298
+  },
+  "consolidation": {
+    "min_debts": 2,
+    "not_relevant_fit": 0.02,
+    "a_fit": 1.0,
+    "a_interest": -1.0,
+    "b_squeeze": 2.0,
+    "squeeze_cap": 1.0,
+    "b_revolving": 1.0,
+    "b_late": 0.5,
+    "b_caution": 0.5
+  },
+  "notes": {
+    "rate": 2.0,
+    "max": 5,
+    "p_informative": 0.5,
+    "p_neutral": 0.4,
+    "upcoming_liquidity": 0.6,
+    "categories": {
+      "structural": [
+        "Cust asked to move DD to after the {payday}",
+        "Mentioned overtime cut since spring",
+        "Asked about a payment holiday on the mortgage",
+        "Said money is tight since prices went up",
+        "Asked to split this month's loan instalment",
+        "Cust phoned re: bounced DD, says salary late"
+      ],
+      "behavioural": [
+        "Requested card limit increase, 2nd time this yr",
+        "Disputed late fee on card",
+        "Asked why card minimum payment went up",
+        "Card declined online, asked to raise limit",
+        "Asked to change card payment date again"
+      ],
+      "upcoming_expense": [
+        "Asked about early withdrawal rules, car needs work",
+        "Mentioned wedding next year, asked about savings access",
+        "Asked how fast a transfer clears, big repair coming",
+        "Said roof repairs due, wants cash available"
+      ],
+      "cautious": [
+        "Asked if deposits are covered by the guarantee fund",
+        "Prefers to keep cash at hand, declined app setup",
+        "Asked branch to confirm a call was really from the bank",
+        "Said they don't like products they can't withdraw from"
+      ],
+      "open": [
+        "Asked about the new savings goals in the app",
+        "Interested in higher-rate products, asked for options",
+        "Asked whether there's a better rate for longer terms",
+        "Set up a savings goal in the app last month"
+      ]
+    },
+    "neutral": [
+      "Called to update address",
+      "Requested account statement",
+      "Reported lost card, new card issued",
+      "Branch visit to pay a bill",
+      "Updated phone number",
+      "Asked for IBAN for employer"
+    ]
+  }
+}

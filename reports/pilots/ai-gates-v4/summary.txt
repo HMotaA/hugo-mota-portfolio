@@ -1,0 +1,31 @@
+Decisions: 360; seconds median 4.0; chain violations fixed in code: 45
+Invalid replies retried: 0
+
+## Term deposits vs. the answer key (v0.7)
+TD-goal-3m-sms         understood: AI 0.99 vs true 0.82 (n=120) | no deal-breaker | understood: AI 0.35 vs true 0.54 (n=119)
+    others   : understood AI 0.99 vs 0.82; no deal-breaker AI 0.47 vs 0.63 (n=79)
+    two loans: understood AI 1.00 vs 0.82; no deal-breaker AI 0.12 vs 0.35 (n=40)
+TD-jargon-12m-call     understood: AI 0.33 vs true 0.67 (n=120) | no deal-breaker | understood: AI 0.03 vs true 0.31 (n=39)
+    others   : understood AI 0.35 vs 0.64; no deal-breaker AI 0.04 vs 0.42 (n=28)
+    two loans: understood AI 0.28 vs 0.75; no deal-breaker AI 0.00 vs 0.02 (n=11)
+Comprehension, across 30 customer x offer pairs: correlation 0.29
+Deal-breakers, across 28 pairs: correlation 0.55, mean absolute error 0.261
+
+## Debt consolidation (one option, example payment, total cost): no answer key
+           understood no_breaker  interested   n
+two_loans                                       
+False            0.94        0.4        0.08  80
+True             0.95   0.763158        0.40  40
+
+Most common deal-breakers:
+breaker
+no_loans              12
+can't afford           7
+insufficient_funds     7
+cash_flow              7
+yes                    5
+no loans               5
+affordability          5
+true                   4
+cannot afford          4
+no                     4

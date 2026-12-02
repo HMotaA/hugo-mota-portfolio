@@ -1,0 +1,249 @@
+{
+  "source": {
+    "files": [
+      {
+        "name": "bank-additional-full.csv",
+        "sha256": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
+        "rows": 41188
+      }
+    ],
+    "license": "CC BY 4.0",
+    "citation": "Moro, Cortez & Rita (2014), Decision Support Systems",
+    "overlapping_files": [
+      "bank-additional.csv is a random 10% of the full file: never used"
+    ]
+  },
+  "schema": {
+    "passed": true,
+    "problems": []
+  },
+  "missing": {
+    "nan_cells": 0,
+    "sentinels": {
+      "pdays": {
+        "value": 999,
+        "count": 39673
+      },
+      "job": {
+        "value": "unknown",
+        "count": 330
+      },
+      "marital": {
+        "value": "unknown",
+        "count": 80
+      },
+      "education": {
+        "value": "unknown",
+        "count": 1731
+      },
+      "default": {
+        "value": "unknown",
+        "count": 8597
+      },
+      "housing": {
+        "value": "unknown",
+        "count": 990
+      },
+      "loan": {
+        "value": "unknown",
+        "count": 990
+      }
+    }
+  },
+  "duplicates": {
+    "exact_dropped": 12,
+    "dropped_row_ids": [
+      1266,
+      12261,
+      14234,
+      16956,
+      18465,
+      20216,
+      20534,
+      25217,
+      28477,
+      32516,
+      36951,
+      38281
+    ],
+    "look_alike_rows": 28155,
+    "look_alike_columns": [
+      "age",
+      "job",
+      "marital",
+      "education",
+      "default",
+      "housing",
+      "loan",
+      "contact",
+      "previous",
+      "poutcome",
+      "pdays"
+    ]
+  },
+  "order_and_entities": {
+    "ordered_by": "date, May 2008 to November 2010",
+    "entity_key": null,
+    "limitation": "No client id; returning clients (previous > 0) cannot be grouped."
+  },
+  "split": {
+    "method": "2008-09 stratified 80/20 on campaign_type and y; 2010 locked",
+    "reason": "2010 is the time holdout (challenge E8); macro indicators are excluded from models",
+    "seed": 0,
+    "rows": {
+      "dev": 31294,
+      "test": 7824,
+      "locked": 2058
+    },
+    "near_duplicates_across_split": {
+      "customer_attributes_only": 5152,
+      "all_but_duration_campaign": 1362,
+      "all_but_duration": 625
+    }
+  },
+  "drift": {
+    "psi": {
+      "job": 0.0019287334373571867,
+      "marital": 0.0002444276871454802,
+      "education": 0.0015410417243700715,
+      "default": 4.573689650007599e-05,
+      "housing": 5.770094913420444e-05,
+      "loan": 0.0002208475862581098,
+      "contact": 2.0613757826667427e-05,
+      "poutcome": 3.809037766075528e-05,
+      "age": 0.0019697708132165133,
+      "previous": 5.1636725713717844e-05
+    },
+    "max_psi": 0.0019697708132165133,
+    "adversarial_auc": 0.499492518961879,
+    "passed": true
+  },
+  "dev_only": {
+    "unknown_tests": {
+      "comparisons": 4,
+      "results": [
+        {
+          "column": "job",
+          "n_unknown": 239,
+          "yes_rate_unknown": 0.09623430962343096,
+          "ci_unknown": [
+            0.06498355562157129,
+            0.14025923555065342
+          ],
+          "yes_rate_known": 0.09112864273063918,
+          "ci_known": [
+            0.0879781937129875,
+            0.09438023283457343
+          ],
+          "enough_positives": false,
+          "p": NaN,
+          "p_holm": NaN,
+          "informative": false
+        },
+        {
+          "column": "marital",
+          "n_unknown": 65,
+          "yes_rate_unknown": 0.15384615384615385,
+          "ci_unknown": [
+            0.08577094066988503,
+            0.26055319639978514
+          ],
+          "yes_rate_known": 0.09103717698293252,
+          "ci_known": [
+            0.08789682996979474,
+            0.09427812411891769
+          ],
+          "enough_positives": false,
+          "p": NaN,
+          "p_holm": NaN,
+          "informative": false
+        },
+        {
+          "column": "education",
+          "n_unknown": 1221,
+          "yes_rate_unknown": 0.10728910728910729,
+          "ci_unknown": [
+            0.09114534605083664,
+            0.12589617953293356
+          ],
+          "yes_rate_known": 0.09051308482692116,
+          "ci_known": [
+            0.08732241926535386,
+            0.09380835094133602
+          ],
+          "enough_positives": true,
+          "p": 0.05169480235514673,
+          "p_holm": 0.1550844070654402,
+          "informative": false
+        },
+        {
+          "column": "default",
+          "n_unknown": 6846,
+          "yes_rate_unknown": 0.04922582529944493,
+          "ci_unknown": [
+            0.04434917049741144,
+            0.054608077330247765
+          ],
+          "yes_rate_known": 0.10291230366492146,
+          "ci_known": [
+            0.09916576900289542,
+            0.1067836057017274
+          ],
+          "enough_positives": true,
+          "p": 3.2091278661718686e-42,
+          "p_holm": 1.2836511464687474e-41,
+          "informative": true
+        },
+        {
+          "column": "housing",
+          "n_unknown": 744,
+          "yes_rate_unknown": 0.08602150537634409,
+          "ci_unknown": [
+            0.06793956470994424,
+            0.10835643662247861
+          ],
+          "yes_rate_known": 0.09129296235679214,
+          "ci_known": [
+            0.08811436132090446,
+            0.09457433484005744
+          ],
+          "enough_positives": true,
+          "p": 0.6678539555657332,
+          "p_holm": 1.0,
+          "informative": false
+        },
+        {
+          "column": "loan",
+          "n_unknown": 744,
+          "yes_rate_unknown": 0.08602150537634409,
+          "ci_unknown": [
+            0.06793956470994424,
+            0.10835643662247861
+          ],
+          "yes_rate_known": 0.09129296235679214,
+          "ci_known": [
+            0.08811436132090446,
+            0.09457433484005744
+          ],
+          "enough_positives": true,
+          "p": 0.6678539555657332,
+          "p_holm": 1.0,
+          "informative": false
+        }
+      ]
+    },
+    "rare_levels": {
+      "education": {
+        "illiterate": 14
+      },
+      "default": {
+        "yes": 2
+      }
+    },
+    "leakage_dropped": [
+      "duration",
+      "campaign"
+    ],
+    "base_rate": 0.09116763596855627
+  }
+}

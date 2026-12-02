@@ -1,0 +1,46 @@
+Decisions: 400; seconds median 4.2, max 6.8; thought median 115 chars
+Gate-chain violations (fixed in code, counted): 51 of 400 answers
+Invented children/family mentions: 0 of 400
+Invalid replies retried: 0
+
+## Term deposits: AI vs. the answer key (means over 10 moments per customer)
+                                       ai_read  true_read  ai_gates  true_gates
+type               offer                                                       
+Married grads      TD-jargon-12m-call      0.5       0.59       0.0        0.39
+                   TD-plain-3m-sms         0.9       0.55       0.1        0.37
+Missing-data       TD-jargon-12m-call      0.3       0.32       0.0        0.05
+                   TD-plain-3m-sms         1.0       0.74       0.2        0.49
+Older manual       TD-jargon-12m-call      0.4       0.59       0.0        0.36
+                   TD-plain-3m-sms         0.9       0.55       0.3        0.37
+Prev responders    TD-jargon-12m-call      0.9       0.32       0.3        0.21
+                   TD-plain-3m-sms         1.0       0.74       0.4        0.49
+Retirees           TD-jargon-12m-call      0.7       0.82       0.2        0.49
+                   TD-plain-3m-sms         0.8       0.40       0.3        0.27
+Services           TD-jargon-12m-call      0.7       0.32       0.1        0.19
+                   TD-plain-3m-sms         1.0       0.74       0.1        0.49
+Technicians        TD-jargon-12m-call      0.3       0.32       0.0        0.19
+                   TD-plain-3m-sms         1.0       0.74       0.6        0.49
+Young manual       TD-jargon-12m-call      0.5       0.32       0.0        0.12
+                   TD-plain-3m-sms         0.9       0.74       0.0        0.25
+Young single grads TD-jargon-12m-call      0.7       0.57       0.0        0.08
+                   TD-plain-3m-sms         0.9       0.59       0.1        0.40
+Young singles      TD-jargon-12m-call      0.7       0.32       0.0        0.00
+                   TD-plain-3m-sms         1.0       0.74       0.0        0.01
+TD-jargon-12m-call   read                           AI 0.57 vs true 0.45 (n=100)
+TD-plain-3m-sms      read                           AI 0.94 vs true 0.65 (n=100)
+TD-jargon-12m-call   understood | read              AI 0.68 vs true 0.65 (n=57)
+TD-plain-3m-sms      understood | read              AI 0.84 vs true 0.82 (n=94)
+TD-jargon-12m-call   no deal-breaker | understood   AI 0.15 vs true 0.68 (n=39)
+TD-plain-3m-sms      no deal-breaker | understood   AI 0.27 vs true 0.75 (n=79)
+TD-jargon-12m-call   all gates                      AI 0.06 vs true 0.21 (n=100)
+TD-plain-3m-sms      all gates                      AI 0.21 vs true 0.36 (n=100)
+
+Across the 20 customer-offer pairs: read-rate correlation AI vs true 0.57; all-gates correlation 0.57; mean absolute error, all gates 0.174
+
+## Debt consolidation (no answer key): share interested, by whether the customer has loans
+                           read understood  interested   n
+offer           has_loans                                 
+LOAN-jargon-app False      0.70   0.690476         0.0  60
+                True       0.80    0.84375         0.0  40
+LOAN-plain-app  False      0.63   0.526316         0.0  60
+                True       0.78   0.612903         0.0  40

@@ -1,0 +1,45 @@
+{
+ "pairs": [
+  {
+   "fg": "--ink",
+   "bg": "--paper",
+   "kind": "text"
+  },
+  {
+   "fg": "--ink-2",
+   "bg": "--paper",
+   "kind": "text"
+  },
+  {
+   "fg": "--pencil",
+   "bg": "--paper",
+   "kind": "text"
+  },
+  {
+   "fg": "--red",
+   "bg": "--paper",
+   "kind": "text"
+  },
+  {
+   "fg": "--paper",
+   "bg": "--ink",
+   "kind": "text"
+  },
+  {
+   "fg": "--futures",
+   "bg": "--paper",
+   "kind": "texture",
+   "reason": "Thin pencil strokes, one per future; the dots (graphite, 5:1) and the red circle carry the reading"
+  }
+ ],
+ "distinct": [
+  [
+   "--ink",
+   "--pencil"
+  ],
+  [
+   "--red",
+   "--pencil"
+  ]
+ ]
+}

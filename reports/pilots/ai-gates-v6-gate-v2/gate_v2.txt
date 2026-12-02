@@ -1,0 +1,18 @@
+# Gate v2: AI personas vs. the marketer baseline (held-out)
+
+Customers: 30; answers: 720
+
+part                        AI  baseline
+reliability               94.3     100.0
+grounding                 88.3     100.0
+evidence_accuracy         94.9      90.5
+discrimination            36.5      44.4
+assumption_agreement      81.7      76.1
+total                     83.1      84.8
+
+AI total 95% range: [76.2, 85.8]
+Baseline total 95% range: [77.8, 89.2]
+Difference (AI - baseline): -1.7, 95% range [-8.8, 3.3]
+AI evidence-backed accuracy 95% range: [76.6, 97.9]
+
+GATE v2: FAIL (needs difference >= 10 with its range above 0, and the lower end of the evidence range >= 80)

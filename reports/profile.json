@@ -1,0 +1,179 @@
+{
+  "rows": 41188,
+  "years": {
+    "2008": 27690,
+    "2009": 11440,
+    "2010": 2058
+  },
+  "yes_rate": 0.11265417111780131,
+  "leakage_columns": [
+    "duration"
+  ],
+  "pdays_never_contacted_share": 0.9632174419733903,
+  "unknown_counts": {
+    "job": 330,
+    "marital": 80,
+    "education": 1731,
+    "default": 8597,
+    "housing": 990,
+    "loan": 990
+  },
+  "base_rates": [
+    {
+      "period": "2008-05",
+      "customers": 7763,
+      "yes": 240,
+      "yes_rate": 0.030915883034909185
+    },
+    {
+      "period": "2008-06",
+      "customers": 4374,
+      "yes": 188,
+      "yes_rate": 0.04298125285779607
+    },
+    {
+      "period": "2008-07",
+      "customers": 6685,
+      "yes": 407,
+      "yes_rate": 0.06088257292445774
+    },
+    {
+      "period": "2008-08",
+      "customers": 5175,
+      "yes": 271,
+      "yes_rate": 0.05236714975845411
+    },
+    {
+      "period": "2008-10",
+      "customers": 67,
+      "yes": 42,
+      "yes_rate": 0.6268656716417911
+    },
+    {
+      "period": "2008-11",
+      "customers": 3616,
+      "yes": 190,
+      "yes_rate": 0.05254424778761062
+    },
+    {
+      "period": "2008-12",
+      "customers": 10,
+      "yes": 1,
+      "yes_rate": 0.1
+    },
+    {
+      "period": "2009-03",
+      "customers": 282,
+      "yes": 126,
+      "yes_rate": 0.44680851063829785
+    },
+    {
+      "period": "2009-04",
+      "customers": 2458,
+      "yes": 442,
+      "yes_rate": 0.17982099267697316
+    },
+    {
+      "period": "2009-05",
+      "customers": 5794,
+      "yes": 524,
+      "yes_rate": 0.09043838453572661
+    },
+    {
+      "period": "2009-06",
+      "customers": 715,
+      "yes": 264,
+      "yes_rate": 0.36923076923076925
+    },
+    {
+      "period": "2009-07",
+      "customers": 178,
+      "yes": 66,
+      "yes_rate": 0.3707865168539326
+    },
+    {
+      "period": "2009-08",
+      "customers": 770,
+      "yes": 264,
+      "yes_rate": 0.34285714285714286
+    },
+    {
+      "period": "2009-09",
+      "customers": 267,
+      "yes": 106,
+      "yes_rate": 0.3970037453183521
+    },
+    {
+      "period": "2009-10",
+      "customers": 447,
+      "yes": 180,
+      "yes_rate": 0.40268456375838924
+    },
+    {
+      "period": "2009-11",
+      "customers": 357,
+      "yes": 168,
+      "yes_rate": 0.47058823529411764
+    },
+    {
+      "period": "2009-12",
+      "customers": 172,
+      "yes": 88,
+      "yes_rate": 0.5116279069767442
+    },
+    {
+      "period": "2010-03",
+      "customers": 264,
+      "yes": 150,
+      "yes_rate": 0.5681818181818182
+    },
+    {
+      "period": "2010-04",
+      "customers": 174,
+      "yes": 97,
+      "yes_rate": 0.5574712643678161
+    },
+    {
+      "period": "2010-05",
+      "customers": 212,
+      "yes": 122,
+      "yes_rate": 0.5754716981132075
+    },
+    {
+      "period": "2010-06",
+      "customers": 229,
+      "yes": 107,
+      "yes_rate": 0.4672489082969432
+    },
+    {
+      "period": "2010-07",
+      "customers": 311,
+      "yes": 176,
+      "yes_rate": 0.5659163987138264
+    },
+    {
+      "period": "2010-08",
+      "customers": 233,
+      "yes": 120,
+      "yes_rate": 0.5150214592274678
+    },
+    {
+      "period": "2010-09",
+      "customers": 303,
+      "yes": 150,
+      "yes_rate": 0.49504950495049505
+    },
+    {
+      "period": "2010-10",
+      "customers": 204,
+      "yes": 93,
+      "yes_rate": 0.45588235294117646
+    },
+    {
+      "period": "2010-11",
+      "customers": 128,
+      "yes": 58,
+      "yes_rate": 0.453125
+    }
+  ]
+}

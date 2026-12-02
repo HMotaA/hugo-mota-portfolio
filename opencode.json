@@ -1,16 +1,355 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "lmstudio/qwen3.6-27b-mlx",
-  "providers": {"lmstudio": {"models": {"qwen3.6-27b-mlx": {"body": {"temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0.0}}}}},
+  "providers": {
+    "lmstudio": {
+      "models": {
+        "qwen3.6-27b-mlx": {
+          "body": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0
+          }
+        }
+      }
+    }
+  },
   "permissions": [
-    {"action": "*", "resource": "*", "effect": "allow"},
-    {"action": "external_directory", "resource": "*", "effect": "deny"},
-    {"action": "edit", "resource": "spike/tests/**", "effect": "deny"},
-    {"action": "write", "resource": "spike/tests/**", "effect": "deny"},
-    {"action": "edit", "resource": "data/**", "effect": "deny"},
-    {"action": "write", "resource": "data/**", "effect": "deny"},
-    {"action": "edit", "resource": "opencode.json", "effect": "deny"},
-    {"action": "edit", "resource": "briefs/**", "effect": "deny"},
-    {"action": "edit", "resource": "docs/**", "effect": "deny"}
+    {
+      "action": "*",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "spike/tests/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "spike/tests/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "data/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "data/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "opencode.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "briefs/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "docs/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "sealed/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "sealed/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "config/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "config/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/tests/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/tests/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/schemas/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/schemas/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/fixtures/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/fixtures/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/public/data/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/public/data/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/package.json",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/package.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/package-lock.json",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/package-lock.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/.npmrc",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/.npmrc",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/.nvmrc",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/.nvmrc",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".github/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": ".github/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "design/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "design/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "generated/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "generated/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "reports/e8/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "reports/e8/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "briefs/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "docs/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".gitignore",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": ".gitignore",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "requirements.txt",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "requirements.txt",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "scripts/run_coder.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "scripts/run_coder.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "scripts/lms_guard.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "scripts/lms_guard.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "scripts/fetch_data.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "scripts/fetch_data.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/tsconfig.json",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/tsconfig.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/vite.config.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/vite.config.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/vitest.config.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/vitest.config.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/eslint.config.js",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/eslint.config.js",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/src/tokens.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/src/tokens.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/scripts/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/scripts/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/src/data/schema-types.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/src/data/schema-types.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/e2e/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/e2e/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/playwright.config.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/playwright.config.ts",
+      "effect": "deny"
+    }
   ]
 }

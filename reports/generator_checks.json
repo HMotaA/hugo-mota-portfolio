@@ -1,0 +1,99 @@
+{
+  "params_sha256": "103e1de8c9ba5f3b1547ae3c681c34c7ed3c6a6c26549a0572c6a2db259e505a",
+  "n_customers": 31294,
+  "recoverability": {
+    "P1": {
+      "kind": "pattern",
+      "passed": true,
+      "contains_exact": true,
+      "excludes_zero": true,
+      "cell": 45724,
+      "verdict": "real"
+    },
+    "P2": {
+      "kind": "pattern",
+      "passed": true,
+      "contains_exact": true,
+      "excludes_zero": true,
+      "cell": 50219,
+      "verdict": "real"
+    },
+    "P3": {
+      "kind": "pattern",
+      "passed": true,
+      "contains_exact": true,
+      "excludes_zero": true,
+      "cell": 184538,
+      "verdict": "real"
+    },
+    "P4": {
+      "kind": "pattern",
+      "passed": true,
+      "contains_exact": true,
+      "excludes_zero": true,
+      "cell": 49395,
+      "verdict": "real"
+    },
+    "P6": {
+      "kind": "pattern",
+      "passed": true,
+      "contains_exact": true,
+      "excludes_zero": true,
+      "cell": 8106,
+      "verdict": "real"
+    },
+    "P1_observable": {
+      "kind": "observable",
+      "passed": true,
+      "contains_exact": true,
+      "excludes_zero": true,
+      "cell": 76233,
+      "verdict": "visible"
+    },
+    "P2_observable": {
+      "kind": "observable",
+      "passed": false,
+      "contains_exact": true,
+      "excludes_zero": false,
+      "cell": 80038,
+      "verdict": "real but not visible in the data"
+    },
+    "P3_observable": {
+      "kind": "observable",
+      "passed": true,
+      "contains_exact": true,
+      "excludes_zero": true,
+      "cell": 123062,
+      "verdict": "visible"
+    },
+    "P4_observable": {
+      "kind": "observable",
+      "passed": true,
+      "contains_exact": true,
+      "excludes_zero": true,
+      "cell": 49395,
+      "verdict": "visible"
+    },
+    "D1": {
+      "kind": "decoy",
+      "passed": true,
+      "contains_exact": true,
+      "excludes_zero": false,
+      "cell": 306018,
+      "verdict": "decoy silent"
+    },
+    "D2": {
+      "kind": "decoy",
+      "passed": true,
+      "contains_exact": true,
+      "excludes_zero": false,
+      "cell": 260943,
+      "verdict": "decoy silent"
+    }
+  },
+  "leak_alarm": {
+    "passed": true,
+    "lo_95": -0.013392189227910857,
+    "hi_95": 0.0014165385670086971
+  }
+}
