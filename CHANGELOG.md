@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Theme and base styles (B-023c, written by the local coder): tokens become CSS custom properties at start-up
+  (`site/src/theme.ts`); the base stylesheet uses only `var(--token)` (a test fails on any colour literal); fonts
+  self-hosted (Epilogue, Inter, IBM Plex Mono, Latin subsets).
 - Chapters and URL state (B-023b, written by the local coder): the seven chapters with their paths and questions,
   and the chosen type kept in the URL (`?type=1` to `?type=10`).
 - Typed data loaders (B-023a, written by the local coder): `site/src/data/load.ts` fetches the three data files,
