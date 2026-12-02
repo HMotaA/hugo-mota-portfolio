@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Full site checks (B-029, judge): one index.html per chapter with its own title, a real 404.html and noindex
+  headers for previews (postbuild); size budgets (first load 83 KB of 200, three.js 128 KB of 180, data 206 KB of
+  600, gzip 9); 27 end-to-end tests in CI on a Pages-like static server (cold links with and without `?type=`, 404,
+  axe with 0 serious or critical issues on every route, the galaxy draws with WebGL, memory flat over 300 frames, the
+  list works without WebGL, the chosen type travels between chapters).
 - Chapter 2, Ten kinds of people (B-027, applied by the local coder): ten cards of 100 real customers each
   (filled = said yes), picking a card chooses the type for every chapter, a table alternative, and the sampling
   rule shown.

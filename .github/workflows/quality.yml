@@ -72,3 +72,9 @@ jobs:
         run: npm run build
       - name: Dependencies (npm audit, no high or critical in shipped packages)
         run: npm audit --omit=dev --audit-level=high
+      - name: Size budgets (first load 200 KB, three.js 180 KB, data 600 KB; gzip 9)
+        run: npm run budgets
+      - name: Browser for the end-to-end tests (Chromium, SwiftShader WebGL)
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end (cold links, 404, axe on every route, galaxy draws, memory flat, no-WebGL list, chapter 2)
+        run: npm run e2e

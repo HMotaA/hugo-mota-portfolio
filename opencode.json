@@ -330,6 +330,26 @@
       "action": "write",
       "resource": "site/src/data/schema-types.ts",
       "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/e2e/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/e2e/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/playwright.config.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/playwright.config.ts",
+      "effect": "deny"
     }
   ]
 }
