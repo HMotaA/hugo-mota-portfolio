@@ -2,7 +2,8 @@
  * type labels pinned to their groups every frame without re-rendering React. */
 import { useEffect, useRef } from "react";
 import type { Galaxy } from "../data/load";
-import type { GalaxyScene, LabelPlace } from "../galaxy/scene";
+import { layoutLabels, type Box, type LabelSpot } from "../galaxy/labels";
+import type { GalaxyScene } from "../galaxy/scene";
 
 interface Props {
   galaxy: Galaxy;
@@ -26,18 +27,39 @@ export function GalaxyCanvas({ galaxy, names, selected, onSelect, reducedMotion 
     if (!el) return;
     let live = true;
     let observer: ResizeObserver | null = null;
-    const move = (node: HTMLElement | null | undefined, p: LabelPlace | undefined) => {
-      if (!node || !p) return;
-      node.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
-      node.hidden = !p.visible;
+    const move = (node: HTMLElement | null | undefined, spot: LabelSpot | undefined) => {
+      if (!node || !spot) return;
+      node.style.transform = `translate(${spot.left.toFixed(1)}px, ${spot.top.toFixed(1)}px)`;
+      node.style.visibility = spot.visible ? "visible" : "hidden";
     };
+    /** Each block of page text that floats over the canvas (desktop layout), in canvas pixels; none when the text
+     * sits above the canvas (phones). */
+    const obstacles = (): Box[] => {
+      const blocks = el.closest(".stage")?.querySelectorAll(".copy .inner > *") ?? [];
+      const c = el.getBoundingClientRect();
+      return [...blocks]
+        .map((b) => b.getBoundingClientRect())
+        .filter((r) => r.bottom > c.top && r.top < c.bottom)
+        .map((r) => ({ left: r.left - c.left, top: r.top - c.top, width: r.width, height: r.height }));
+    };
+    const size = (node: HTMLElement | null | undefined): readonly [number, number] =>
+      node ? [node.offsetWidth, node.offsetHeight] : [0, 0];
     void import("../galaxy/scene").then(({ createGalaxyScene }) => {
       if (!live) return;
       const s = createGalaxyScene(el, galaxy, {
         reducedMotion,
         onLabels: (types, ticks) => {
-          types.forEach((p, i) => move(typeLabels.current[i], p));
-          ticks.forEach((p, i) => move(tickLabels.current[i], p));
+          const spots = layoutLabels(
+            types,
+            typeLabels.current.map(size),
+            ticks,
+            tickLabels.current.map(size),
+            { width: el.clientWidth, height: el.clientHeight },
+            selectedNow.current === null ? null : selectedNow.current - 1,
+            obstacles(),
+          );
+          spots.types.forEach((spot, i) => move(typeLabels.current[i], spot));
+          spots.ticks.forEach((spot, i) => move(tickLabels.current[i], spot));
         },
       });
       scene.current = s;
