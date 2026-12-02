@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Meta export (B-020c, written by the local coder): `site/public/data/v1/meta.json` with the licence, SHA-256 of
+  every input and data file, and each field's source (repeated from the schemas; reserved forest and AI fields
+  excluded until they hold data); no timestamps, so re-runs are byte-identical.
 - Types export (B-020b, written by the local coder): `spike/src/site_export/types.py` writes
   `site/public/data/v1/types.json`, ten persona types with 100 real customers each, drawn so the filled figures equal
   the printed yes-rate (5 of 100 to 55 of 100); no 2010 customer included (tested). 8 KB gzipped.
