@@ -68,3 +68,4 @@
 | B-024a galaxy geometry (spec brief) | Qwen3.6-27B | 213 s | **Pass** | vitest 67/67 in the suite, tsc, eslint, build; same logic as the reference (formatting only: braces, line breaks, one temporary variable) | — |
 | B-024b galaxy camera and rings (spec brief) | Qwen3.6-27B | 198 s | **Pass** | vitest 82/82 in the suite, tsc, eslint, build; same logic as the reference (local variables for sines, braces, if instead of ternaries) | — |
 | B-025a galaxy scene (exact-code brief: three.js wiring and shaders) | Qwen3.6-27B | 152 s | **Pass** | both files byte-identical to the brief; vitest 84/84, tsc, eslint, build | Seen working in the browser on the judge's copy (31,294 points, labels, rings, type focus) |
+| B-025b shared data hook and type list | Qwen3.6-27B | 145 s | **Pass** | both files and the CSS block identical to the brief; vitest 89/89, tsc, eslint, build | Honest mode note: titled a spec brief but it carried the full code, so in practice exact code |

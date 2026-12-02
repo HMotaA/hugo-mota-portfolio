@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Shared data and type list (B-025b, applied by the local coder): the three data files fetched once per visit;
+  the ten types as a keyboard-friendly list of buttons with numeral chips (the no-3D twin of the galaxy).
 - Galaxy scene (B-025a, applied by the local coder from exact code): three.js points in one draw call with the
   story preview's shaders, dashed yes-rate rings, drag, label positions every frame, full disposal; three.js loads
   as its own chunk.

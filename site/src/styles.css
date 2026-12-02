@@ -33,3 +33,18 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .lede { font-size: clamp(1rem, 1.7vw, 1.15rem); color: var(--dust); max-width: 62ch; margin: 0 0 28px }
 .lede b { color: var(--star); font-weight: 600 }
 .chip { display: inline-flex; align-items: center; gap: 6px; font: 500 12px var(--font-data); color: var(--dust); border: 1px solid var(--rule); border-radius: 999px; padding: 3px 10px }
+
+/* the type list (chapter 1) and the numeral chips */
+.typelist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px }
+.typelist button { width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; text-align: left; color: inherit; font: inherit; background: none; border: 1px solid var(--rule); border-radius: 14px; padding: 10px 12px; cursor: pointer }
+.typelist button:hover { background: var(--panel) }
+.typelist button[aria-pressed="true"] { background: var(--panel); border-color: var(--accent) }
+.typelist .num { grid-row: span 2 }
+.tname { font-weight: 600; font-size: 0.95rem; line-height: 1.25 }
+.tmeta { font: 500 12px var(--font-data); color: var(--dust) }
+.num { width: 26px; height: 26px; border-radius: 999px; display: inline-grid; place-items: center; font: 600 12px var(--font-data); color: var(--night); font-variant-numeric: tabular-nums }
+.num[data-type="1"] { background: var(--type-1) } .num[data-type="2"] { background: var(--type-2) }
+.num[data-type="3"] { background: var(--type-3) } .num[data-type="4"] { background: var(--type-4) }
+.num[data-type="5"] { background: var(--type-5) } .num[data-type="6"] { background: var(--type-6) }
+.num[data-type="7"] { background: var(--type-7) } .num[data-type="8"] { background: var(--type-8) }
+.num[data-type="9"] { background: var(--type-9) } .num[data-type="10"] { background: var(--type-10) }
