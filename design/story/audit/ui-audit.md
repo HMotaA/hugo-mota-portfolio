@@ -84,3 +84,22 @@ Badged Synthetic and "Not yet validated" (checks B-013e pending), said again in 
 | Phone limit (rounds 2–3) | Fixed: the histogram, year view and all-customers figures keep a 600 px minimum inside their own sideways-scrolling frame on phones (text ≈ 10 px instead of ≈ 6 px), with a "swipe" hint; the page itself never scrolls sideways |
 | Honesty | Badged AI · Recorded; the note gives the pool (all refusals of the message in pilots v4–v7 and R1, wider than the gate chart's v6–v7), the hand check (35 of 40), and "what the persona said, not a measured cause; levers are ideas to test" |
 | Console | No errors (headless WebGL aside) |
+
+## Round 6: the 2010 result in chapter 6; "who vs why / how / when" framing (2026-12-02)
+
+Chapter 6 rewritten from the pre-written pass/miss text to the E8 result. Numbers are quoted from
+`reports/e8/result_2010.json` (via `build_story.py` → `story.json`, key `e8`) and the diagnostic table from
+`reports/e8/README.md`. The timing split is computed from the frozen `reports/e8/decisions_2010_run.jsonl.gz` (12,348
+answers: gate pass 28.0% after payday vs 13.1% before; +16.3 pts within the same customer, 3,078 customers). Chapter 3's
+last step, decision B's note and the chapter 7 closing now carry the same framing: the forest says who; the personas say
+why, how and when; the two are not folded into one probability.
+
+| Check | Result |
+|---|---|
+| Palette | Pass (exit 0); no new colours. Predicted dots and ranges `--star` / `--dust`; the real-rate line `--real`; timing bars `--dust` with `--night` labels (8.4:1) |
+| No horizontal scroll | Pass at 1,024 and 375 px (`scrollWidth === innerWidth`, no element past the right edge) |
+| Screenshots | Headless Chromium, chapters 6 and 7 at 1,024 and 375 px, looked at full size. Fixed while auditing: the result rows reused the rivers' `.track` class and drew a full-width track (renamed); the 0% and 60% axis labels clipped or crowded the "real 52.1%" label (0% left-aligned, 60% dropped) |
+| Console | No errors (headless WebGL aside) |
+| Honesty badges | Real on the 2010 outcome and the forest; "Real outcomes" + "After opening · not pre-registered" on the diagnostic table; AI · Recorded on the personas; Synthetic + AI + "Not validated on real data" on the payday split, with a note that the real data has no payday |
+| Wording | No winner beyond the locked rules (forest and forest + types tie; both measurably closer than the other two); never "the AI lost"; the +16-point payday figure is labelled synthetic |
+| Five-second / retell | "They opened 2010 once: the forest's number held up; the AI personas aren't a probability, they tell you why people say no and when to ask" |

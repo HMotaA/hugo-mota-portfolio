@@ -149,6 +149,26 @@ def rejection_map() -> dict:
     return out
 
 
+def e8_result() -> dict:
+    """The 2010 challenge, quoted from reports/e8 (written once by score_2010.py; never rerun here), plus the timing
+    split of the frozen AI answers (Synthetic/AI: the real data has no payday)."""
+    res = json.loads((REPO / "reports/e8/result_2010.json").read_text())
+    names = {"types": "Persona types", "forest": "Forest", "forest_types": "Forest + types",
+             "forest_ai": "Forest + AI persona layer"}
+    systems = [{"key": k, "name": names[k], "mean": round(v["predicted_mean"], 4), "label": v["level"]["label"],
+                "gap95": [round(x, 4) for x in v["level"]["gap_95"]], "auc": round(v["ranking"]["auc"], 3),
+                "auc95": [round(x, 3) for x in v["ranking"]["auc_95"]]}
+               for k, v in res["systems"].items()]
+    d = pd.read_json(REPO / "reports/e8/decisions_2010_run.jsonl.gz", lines=True)
+    by = d.groupby("timing")["gate_pass"].mean()
+    both = d.groupby(["customer", "group", "timing"])["gate_pass"].mean().unstack().dropna()
+    return {"observed": round(res["observed_rate"], 4), "n": res["n_customers"], "systems": systems,
+            "closest": res["comparison"]["lowest_log_loss"],
+            "timing": {"answers": len(d), "after": round(float(by["after_payday"]), 4),
+                       "before": round(float(by["before_payday"]), 4), "both_n": len(both),
+                       "within": round(float((both["after_payday"] - both["before_payday"]).mean()), 4)}}
+
+
 def main() -> None:
     galaxy = json.loads((ART / "galaxy.json").read_text())
     data = json.loads((ART / "data.json").read_text())
@@ -200,7 +220,7 @@ def main() -> None:
     hist = np.histogram(fp.clip(0.01, 0.8).to_numpy(), bins=edges)[0]
     story_hist = {"edges": [round(float(e), 5) for e in edges], "counts": hist.tolist()}
     story = {"forest_hist": story_hist, "types": types, "funnel": data["funnel"], "fan": data["fan"], "fan_offer": data["fan_offer"], "offers": OFFERS,
-             "rejections": rejection_map(),
+             "rejections": rejection_map(), "e8": e8_result(),
              "customers": customers, "answers": answers,
              "provenance": {"real": "UCI Bank Marketing, 2008-09 development block (CC BY 4.0)",
                             "synthetic": f"world {WORLD.name}: configured persona background, open rates, funnels",

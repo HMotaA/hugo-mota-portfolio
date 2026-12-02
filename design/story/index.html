@@ -206,6 +206,27 @@ button.pill.run:hover { background: var(--accent); border-color: var(--accent) }
 .pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; counter-reset: s }
 .pipeline div { border-top: 2px solid var(--rule); padding-top: 10px; color: var(--dust); font-size: 0.88rem }
 .pipeline div b { display: block; color: var(--star); font-weight: 600; margin-bottom: 3px }
+.e8row { display: grid; grid-template-columns: minmax(140px, 1.1fr) 3fr minmax(170px, 1.3fr); gap: 4px 18px; align-items: center; padding: 10px 0; border-top: 1px solid var(--rule-soft) }
+.e8row .name { color: var(--star); font-size: 0.92rem }
+.e8row .etrack { position: relative; height: 24px }
+.e8row .range { position: absolute; top: 10px; height: 4px; border-radius: 2px; background: var(--dust) }
+.e8row .pt { position: absolute; top: 7px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--star) }
+.e8row .obs { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--real) }
+.e8row .val { font: 400 0.8rem var(--font-data); color: var(--dust) } .e8row .val b { color: var(--star); font-weight: 600 }
+.e8axis { display: grid; grid-template-columns: minmax(140px, 1.1fr) 3fr minmax(170px, 1.3fr); gap: 18px; font: 400 0.72rem var(--font-data); color: var(--dust) }
+.e8axis div { position: relative; height: 16px } .e8axis span { position: absolute; transform: translateX(-50%) } .e8axis .o { color: var(--real) }
+.e8verdict { color: var(--star); max-width: 70ch; margin: 18px 0 6px }
+.diag { border-collapse: collapse; font: 400 0.85rem var(--font-data); color: var(--dust); margin: 6px 0 4px }
+.diag th, .diag td { text-align: right; padding: 5px 14px 5px 0; border-bottom: 1px solid var(--rule-soft) } .diag th:first-child, .diag td:first-child { text-align: left }
+.diag th { font-weight: 500; color: var(--dust) } .diag td b { color: var(--star); font-weight: 600 }
+.lenses { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 8px 0 20px }
+.lenses > div { border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; color: var(--dust); font-size: 0.95rem }
+.lenses p { margin: 8px 0 0 }
+.tbar { display: grid; grid-template-columns: 130px 1fr; gap: 6px 14px; align-items: center; max-width: 620px; margin: 6px 0 }
+.tbar .lab { font: 400 0.82rem var(--font-data); color: var(--dust) }
+.tbar .bar { height: 22px; border-radius: 4px; background: var(--dust); display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font: 600 0.8rem var(--font-data); color: var(--night); min-width: 44px; box-sizing: border-box }
+.closing { font: 600 clamp(1.1rem, 2.2vw, 1.4rem) var(--font-display); letter-spacing: -0.01em; color: var(--star); max-width: 52ch; margin: 40px 0 0 }
+@media (max-width: 640px) { .e8row, .e8axis { grid-template-columns: 1fr } .e8axis > :first-child, .e8axis > :last-child { display: none } .tbar { grid-template-columns: 1fr } }
 footer { padding-block: 40px 60px; color: var(--faint); font-size: 0.8rem }
 </style>
 
@@ -257,7 +278,7 @@ footer { padding-block: 40px 60px; color: var(--faint); font-size: 0.8rem }
       <div class="step" data-s="5"><div><h3>Same message, same kind of evening.</h3><p>Both get the bank's holiday-savings SMS at 7 pm, two days after payday.</p></div></div>
       <div class="step" data-s="6"><div><h3>They answer in their own words.</h3><p>Each persona decides three things: did they understand it (their literacy decides how much jargon they can take), is there a deal-breaker, are they interested. <span class="badge b-ai">AI · Recorded</span> The favourite says no.</p></div></div>
       <div class="step" data-s="7"><div><h3>And again, across the year.</h3><p>Eight moments each: different dates, days since payday, balances. The forest's number never moves. The personas' answers do, and for these two they point the other way.</p></div></div>
-      <div class="step" data-s="8"><div><h3>Everyone who got this SMS: the two layers agree only in part.</h3><p>Customers the forest rates higher are somewhat more often interested, with many exceptions. The forest says who answered yes before; the AI layer adds what happens when this message reaches this person today. Which is closer to reality needs real outcomes: that's the 2010 test.</p></div></div>
+      <div class="step" data-s="8"><div><h3>Everyone who got this SMS: the two layers agree only in part.</h3><p>Customers the forest rates higher are somewhat more often interested, with many exceptions. That's expected: they answer different questions. The forest says <b>who</b> is likely to say yes; the persona shows <b>why</b> this person hesitates, <b>how</b> this message lands for them and <b>when</b> to ask. 2010 tested what happens when the two are folded into one number (chapter 6).</p></div></div>
     </div>
     <div class="figure" aria-live="polite"></div>
   </div>
@@ -299,21 +320,40 @@ footer { padding-block: 40px 60px; color: var(--faint); font-size: 0.8rem }
   <p class="lede">A call pays when a yes is worth more than the calls it takes. Set how much one yes is worth compared with one call. Each row shows the type's real yes-rate on a standard call from 20 forests trained on different samples, so the spread is real uncertainty.</p>
   <div class="ratio"><label for="ratio" class="eyebrow">A yes is worth</label><input type="range" id="ratio" min="2" max="20" step="0.5" value="8"><output id="ratioOut" for="ratio"></output><span class="badge b-syn">Example input</span></div>
   <div class="whom" id="whom"></div>
-  <p class="note">Every customer standardized to a mobile call in a mass campaign, so types are compared on equal terms. The ratio is a business input, not data. The AI layer joins this decision only in the 2010 challenge.</p>
+  <p class="note">Every customer standardized to a mobile call in a mass campaign, so types are compared on equal terms. The ratio is a business input, not data. Whom to call rests on the forest alone: in 2010, folding the AI layer into this probability made it worse (chapter 6). The personas inform the message and its timing, not the list.</p>
 </div></section>
 
 <!-- 6 -->
 <section class="ch" id="trust"><div class="wrap">
   <div class="eyebrow">6 · <span class="q">Can we trust it?</span></div>
-  <h2>Described today. Tested once, on 2010.</h2>
-  <div class="grid3">
-    <div><h3>What's real</h3><p><span class="badge b-real">Real</span> The customers, their types, who said yes, the forest. UCI Bank Marketing, 2008–09.</p></div>
-    <div><h3>What's configured</h3><p><span class="badge b-syn">Synthetic</span> Each persona's money, caution and notes, and the simulated contact history. Built from research, and checked so they can't leak into the real-data models.</p></div>
-    <div><h3>What the AI adds</h3><p><span class="badge b-ai">AI</span> Behaviour in context. There is no real data on how these customers react to these messages, so the AI layer is described and compared, never declared better or worse.</p></div>
+  <h2>2010, opened once: two lenses, not one number.</h2>
+  <p class="lede">2,058 later customers were locked away, never seen by any model, and opened once on 2 December 2026 under rules fixed on 30 November. <b id="e8obs"></b> of them said yes, nearly six times the 2008–09 rate (9.1%). <span class="badge b-real">Real</span> Four systems were scored on what really happened.</p>
+  <div id="e8" role="img" aria-label="Each system's average predicted 2010 yes-rate with its 95% range, against the real rate"></div>
+  <p class="e8verdict">By the locked rules, the forest and forest + types are close enough on level and tie on closeness to what happened (no measurable difference between them); both are measurably closer than the persona types and the forest + AI layer. No system reached the ranking bar (0.70).</p>
+  <p class="note">Dot: a system's average predicted yes-rate; bar: its 95% range; line: the real rate. Ranking is AUC, how well a system orders people (0.5 is chance). The full table and pass rules are in reports/e8/README.md.</p>
+
+  <h3 style="margin-top:44px">What 2010 says about the AI layer</h3>
+  <p class="lede">Folded into the forest's probability, the persona layer made it worse: it ranked people at about chance (0.52). The locked formula set the probability to 0 for every customer whose persona passed none of its three moments. That was 56% of customers, and 53% of them said yes.</p>
+  <div class="dhead"><h3>Real 2010 yes-rate by moments the persona passed</h3><span class="badge b-real">Real outcomes</span><span class="badge b-pre">After opening · not pre-registered</span></div>
+  <div><table class="diag"><thead><tr><th>Moments passed (of 3)</th><th>Customers</th><th>Real yes-rate</th></tr></thead>
+    <tbody><tr><td>0</td><td>1,147</td><td><b>52.6%</b></td></tr><tr><td>1</td><td>538</td><td><b>51.5%</b></td></tr><tr><td>2</td><td>283</td><td><b>51.6%</b></td></tr><tr><td>3</td><td>90</td><td><b>52.2%</b></td></tr></tbody></table></div>
+  <p class="note">Descriptive only: about 52% at every level, so whether a persona passed had no visible relation to whether the real customer said yes. 2010 is now open, so any fix built from this must be checked on other data.</p>
+
+  <h3 style="margin-top:44px">Two lenses</h3>
+  <div class="lenses">
+    <div><span class="dtag">Who</span><h3 style="margin-top:10px">The forest <span class="badge b-real">Real</span></h3><p>Who is likely to say yes, learned from real calls. It carried to 2010 and is the basis for decision B, whom to call.</p></div>
+    <div><span class="dtag">Why · how · when</span><h3 style="margin-top:10px">The AI personas <span class="badge b-ai">AI · Recorded</span></h3><p>Why people decline (chapter 4), how a message lands for this person (chapter 3), and when to ask. A persona saying "not now" describes a moment, not a year: a good offer doesn't guarantee a yes.</p></div>
   </div>
-  <div class="grid3" style="margin-top:28px">
-    <div style="grid-column:1/-1"><h3>The 2010 challenge</h3><p>2,058 later customers are locked away, never seen by any model. They will be opened once, at the end, under rules fixed in advance. Four systems are scored on what really happened:</p>
-      <ul class="systems"><li>The persona types</li><li>The forest</li><li>Types and forest combined</li><li class="new">The forest plus the AI persona layer: every one of the 2,058 gets a persona</li></ul></div>
+  <p class="lede">The personas were never meant to predict who says yes better than the forest. E8 shows the two lenses must stay apart: a persona's verdict on one moment is not a probability, and multiplying it into the forest's number broke the number.</p>
+
+  <div class="dhead" style="margin-top:36px"><h3>When: the same message, before and after payday</h3><span class="badge b-syn">Synthetic</span><span class="badge b-ai">AI</span><span class="badge b-pre">Not validated on real data</span></div>
+  <div id="timing"></div>
+  <p class="note">Payday comes from each persona's configured background. The bank's real records have no payday, so this can't yet be checked against what customers did: it is a question for a real pilot, not a finding.</p>
+
+  <div class="grid3" style="margin-top:40px">
+    <div><h3>What's real</h3><p><span class="badge b-real">Real</span> The customers, their types, who said yes, the forest, and the 2010 outcomes. UCI Bank Marketing, 2008–10.</p></div>
+    <div><h3>What's configured</h3><p><span class="badge b-syn">Synthetic</span> Each persona's money, caution and notes, and the simulated contact history. Built from research, and checked so they can't leak into the real-data models.</p></div>
+    <div><h3>What the AI adds</h3><p><span class="badge b-ai">AI</span> Behaviour in context: why, how and when. There is no real data on how these customers react to these messages, so that part is described, not validated.</p></div>
   </div>
 </div></section>
 
@@ -326,9 +366,11 @@ footer { padding-block: 40px 60px; color: var(--faint); font-size: 0.8rem }
     <div><b>Ten types</b>Latent class analysis; each customer belongs partly to several.</div>
     <div><b>The forest</b>Calibrated random forest, 20 bootstrap copies for uncertainty.</div>
     <div><b>A configured world</b>Synthetic money, caution and contact history from research, with a sealed answer key.</div>
-    <div><b>The AI layer</b>A persona per customer on a local model; answers recorded.</div>
+    <div><b>The AI layer</b>A persona per customer on a local model; answers recorded. Used for why, how and when, kept out of the forest's number.</div>
     <div><b>200 futures</b>Monte Carlo simulator: how to contact each type, with regret and labels.</div>
+    <div><b>The 2010 test</b>Rules locked 30 Nov 2026; 2,058 customers opened once, 2 Dec 2026.</div>
   </div>
+  <p class="closing">Whom to call comes from real data. Why people say no, how a message lands and when to ask come from the personas: labelled, recorded, and never folded into the probability.</p>
   <footer>Customer Behavior Lab, a portfolio project. Story preview v0.0: real data and recorded AI answers; not the production app. Data: UCI Bank Marketing (Moro et al., 2014), CC BY 4.0. All rights reserved.</footer>
 </div></section>
 
@@ -736,6 +778,19 @@ function whom() {
 }
 
 /* ---------- nav ---------- */
+function e8() {
+  const E = S.e8, X = v => (v / 0.6 * 100).toFixed(2) + "%";
+  $("e8obs").textContent = pct(E.observed, 1);
+  const order = ["forest", "forest_types", "types", "forest_ai"];
+  $("e8").innerHTML = `<div class="e8axis"><div></div><div>${[0, 0.2, 0.4].map(v => `<span style="left:${X(v)}${v ? "" : ";transform:none"}">${v * 100}%</span>`).join("")}<span class="o" style="left:${X(E.observed)};top:-2px">real ${pct(E.observed, 1)}</span></div><div></div></div>` +
+    order.map(k => E.systems.find(x => x.key === k)).map(x => `<div class="e8row"><div class="name">${esc(x.name)}</div>
+      <div class="etrack"><div class="range" style="left:${X(E.observed + x.gap95[0])};width:calc(${X(x.gap95[1] - x.gap95[0])})"></div><div class="obs" style="left:${X(E.observed)}"></div><div class="pt" style="left:${X(x.mean)}"></div></div>
+      <div class="val"><b>${pct(x.mean, 1)}</b> · ${esc(x.label)} · ranking ${x.auc.toFixed(2)}</div></div>`).join("");
+  const T = E.timing, W = v => (v / 0.4 * 100).toFixed(1) + "%";
+  $("timing").innerHTML = `<p class="lede">Across all ${T.answers.toLocaleString("en")} persona answers in the 2010 run, the gate pass rate was <b>${pct(T.after)} after payday</b> and <b>${pct(T.before)} before</b>. For the ${T.both_n.toLocaleString("en")} customers who met the message at both times, the difference within the same person averages <b>+${Math.round(T.within * 100)} points</b>.</p>` +
+    `<div class="tbar"><div class="lab">Before payday</div><div class="bar" style="width:${W(T.before)}">${pct(T.before)}</div><div class="lab">After payday</div><div class="bar" style="width:${W(T.after)}">${pct(T.after)}</div></div>`;
+}
+
 function nav() {
   const links = [...$("nav").querySelectorAll("a")], secs = links.map(a => document.querySelector(a.getAttribute("href")));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
@@ -746,7 +801,7 @@ Promise.all([fetch("story.json").then(r => r.json()), fetch("galaxy.json").then(
   S = s;
   const sl = $("type"); S.types.forEach((t, i) => sl.add(new Option(t.name, i))); sl.onchange = () => choose(+sl.value);
   listeners.push(readout, rivers, whom);
-  gallery(); readout(); rivers(); forestFavourite(); gateChart(); fanChart();
+  gallery(); readout(); rivers(); forestFavourite(); gateChart(); fanChart(); e8();
   $("ratio").oninput = whom; whom(); nav();
   // without WebGL the 3D view can't start; every other chapter still works and the group list stays usable
   try { galaxy(g); } catch (e) { console.error(e); $("readout").textContent = "The 3D view can't start on this device. Pick a group from the list."; }
