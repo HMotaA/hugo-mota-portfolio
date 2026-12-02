@@ -3,12 +3,14 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import { ChapterPlaceholder, NotFound } from "./app/ChapterPlaceholder";
 import { CHAPTERS } from "./app/chapters";
 import { Shell } from "./app/Shell";
+import { MeetThem } from "./chapters/MeetThem";
 
 export function AppRoutes() {
   return (
     <Routes>
       <Route element={<Shell />}>
-        {CHAPTERS.map((chapter) => (
+        <Route path="/" element={<MeetThem />} />
+        {CHAPTERS.filter((chapter) => chapter.n > 1).map((chapter) => (
           <Route key={chapter.n} path={chapter.path} element={<ChapterPlaceholder chapter={chapter} />} />
         ))}
         <Route path="*" element={<NotFound />} />
