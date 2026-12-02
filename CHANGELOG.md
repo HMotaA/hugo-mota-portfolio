@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Shell and routes (B-023d, written by the local coder): skip link, chapter bar (current chapter marked, chosen
+  type carried in every link), main landmark, page titles, the seven chapter routes with placeholders, and a
+  not-found page.
 - Theme and base styles (B-023c, written by the local coder): tokens become CSS custom properties at start-up
   (`site/src/theme.ts`); the base stylesheet uses only `var(--token)` (a test fails on any colour literal); fonts
   self-hosted (Epilogue, Inter, IBM Plex Mono, Latin subsets).

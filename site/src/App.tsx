@@ -1,8 +1,26 @@
-/** The app root. B-021 renders the title only; routing and chapters arrive in B-023b. */
+/** The app root: the seven chapter routes inside the shell, and a not-found page for every other path. */
+import { BrowserRouter, Route, Routes } from "react-router";
+import { ChapterPlaceholder, NotFound } from "./app/ChapterPlaceholder";
+import { CHAPTERS } from "./app/chapters";
+import { Shell } from "./app/Shell";
+
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route element={<Shell />}>
+        {CHAPTERS.map((chapter) => (
+          <Route key={chapter.n} path={chapter.path} element={<ChapterPlaceholder chapter={chapter} />} />
+        ))}
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  );
+}
+
 export function App() {
   return (
-    <main id="main">
-      <h1>Customer Behavior Lab</h1>
-    </main>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   );
 }
