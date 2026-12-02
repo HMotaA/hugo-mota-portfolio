@@ -37,20 +37,8 @@ def parse_colors(markdown: str) -> dict[str, str]:
 def srgb_to_linear(hex_colour: str) -> tuple[float, float, float, float]:
     """Linear-light RGB (the sRGB transfer curve removed) plus alpha, each in [0, 1], for three.js."""
     digits = hex_colour[1:]
-    if len(digits) == 6:
-        r_s, g_s, b_s = (
-            int(digits[0:2], 16) / 255,
-            int(digits[2:4], 16) / 255,
-            int(digits[4:6], 16) / 255,
-        )
-        alpha = 1.0
-    else:
-        r_s, g_s, b_s = (
-            int(digits[0:2], 16) / 255,
-            int(digits[2:4], 16) / 255,
-            int(digits[4:6], 16) / 255,
-        )
-        alpha = int(digits[6:8], 16) / 255
+    r_s, g_s, b_s = (int(digits[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    alpha = int(digits[6:8], 16) / 255 if len(digits) == 8 else 1.0
 
     def to_linear(c: float) -> float:
         if c <= 0.04045:
@@ -86,19 +74,11 @@ def render_ts(colors: dict[str, str]) -> str:
     # TokenName type
     parts.append("export type TokenName = keyof typeof color;")
 
-    # blank line + typeColor / typeDim (only when keys are present)
-    type_keys = [f"type-{t}" for t in range(1, 11)]
-    dim_keys = [f"type-{t}-dim" for t in range(1, 11)]
-
-    if all(k in colors for k in type_keys):
-        parts.append("")
-        parts.append("/** Index 0 is type 1, index 9 is type 10. */")
-        entries = ", ".join(f'color["{k}"]' for k in type_keys)
-        parts.append(f"export const typeColor = [{entries}] as const;")
-
-    if all(k in colors for k in dim_keys):
-        entries = ", ".join(f'color["{k}"]' for k in dim_keys)
-        parts.append(f"export const typeDim = [{entries}] as const;")
+    # blank line + typeColor / typeDim (always written: a missing type colour must fail the site's typecheck)
+    parts.append("")
+    parts.append("/** Index 0 is type 1, index 9 is type 10. */")
+    parts.append("export const typeColor = [" + ", ".join(f'color["type-{t}"]' for t in range(1, 11)) + "] as const;")
+    parts.append("export const typeDim = [" + ", ".join(f'color["type-{t}-dim"]' for t in range(1, 11)) + "] as const;")
 
     # trailing newline
     parts.append("")

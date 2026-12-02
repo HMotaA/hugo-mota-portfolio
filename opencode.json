@@ -300,6 +300,16 @@
       "action": "write",
       "resource": "site/eslint.config.js",
       "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/src/tokens.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/src/tokens.ts",
+      "effect": "deny"
     }
   ]
 }

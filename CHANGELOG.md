@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Design tokens (B-022, B-022a, written by the local coder): `spike/src/site_export/tokens.py` turns DESIGN.md's
+  colours into `site/src/tokens.ts` (CSS hex plus linear RGB for three.js, the type lists); a test keeps the file
+  fresh; an eslint rule fails on colour literals anywhere else in `site/src`. Texture tokens added to DESIGN.md.
 - Site scaffold (B-021, written by the local coder, identical to the judge's reference): Vite + React + TypeScript
   (strict), vitest, eslint, a title-only page; a `site` CI job (npm ci, tsc, eslint, vitest, build, npm audit).
 - M3 step 0 (plan `docs/plans/M3-app-shell.md`, approved 2026-12-02): the `site-data/v1` contract
