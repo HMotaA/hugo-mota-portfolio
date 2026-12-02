@@ -13,19 +13,29 @@ colors:
   grid: "#222937"           # oklch(0.28 0.028 266): gridlines only (texture)
   primary: "#f8ca65"        # = accent (the linter's key colour)
   accent: "#f8ca65"         # oklch(0.86 0.13 85): the one accent; decisions, focus, current chapter
-  real: "#7ac8f5"           # oklch(0.8 0.1 235): the Real badge text
-  synthetic: "#e96cad"      # oklch(0.7 0.17 350): the Synthetic badge text
-  ai: "#f8ca65"             # = accent: the AI badge text
-  type-1: "#f68486"         # Older manual workers, hue 20
-  type-2: "#91bb54"         # Young manual workers, hue 128
-  type-3: "#00c4cd"         # Service workers, hue 200
-  type-4: "#c391ee"         # Technicians, hue 308
-  type-5: "#ed914a"         # Missing-data group, hue 56
-  type-6: "#cba729"         # Married graduates, hue 92
-  type-7: "#e885c0"         # Young single graduates, hue 344
-  type-8: "#3bb7f7"         # Young singles, hue 236
-  type-9: "#8ca4ff"         # Retirees, hue 272
-  type-10: "#3bc693"        # Previous responders, hue 164
+  real: "#a3acb8"           # = dust: badges are neutral since 2026-12-02 (mark ● tells Real)
+  synthetic: "#a3acb8"      # = dust: neutral badge (mark ◇ and dashed outline tell Synthetic)
+  ai: "#a3acb8"             # = dust: neutral badge (mark ✦ and dotted outline tell AI)
+  type-1: "#dea3a9"          # Older manual workers: oklch(0.773 0.071 11.8), Pastel A
+  type-2: "#cceb9e"          # Young manual workers: oklch(0.900 0.106 126.3), Pastel A
+  type-3: "#87d4c5"          # Service workers: oklch(0.815 0.079 180.9), Pastel A
+  type-4: "#cab9e6"          # Technicians: oklch(0.815 0.064 302.4), Pastel A
+  type-5: "#ffbca4"          # Missing-data group: oklch(0.856 0.089 40.1), Pastel A
+  type-6: "#fdcbe9"          # Married graduates: oklch(0.894 0.068 341.8), Pastel A
+  type-7: "#94a6f0"          # Young single graduates: oklch(0.740 0.110 273.5), Pastel A
+  type-8: "#5ebacc"          # Young singles: oklch(0.740 0.091 212.1), Pastel A
+  type-9: "#a5e5ff"          # Retirees: oklch(0.900 0.104 246.5), Pastel A
+  type-10: "#72bf89"         # Previous responders: oklch(0.740 0.110 152.4), Pastel A
+  type-1-dim: "#7b595c"      # oklch(0.50 0.045 11.8): type 1, did not say yes
+  type-2-dim: "#5d684c"      # oklch(0.50 0.045 126.3): type 2, did not say yes
+  type-3-dim: "#466c65"      # oklch(0.50 0.045 180.9): type 3, did not say yes
+  type-4-dim: "#685d79"      # oklch(0.50 0.045 302.4): type 4, did not say yes
+  type-5-dim: "#7a5b50"      # oklch(0.50 0.045 40.1): type 5, did not say yes
+  type-6-dim: "#76596b"      # oklch(0.50 0.045 341.8): type 6, did not say yes
+  type-7-dim: "#5b627d"      # oklch(0.50 0.045 273.5): type 7, did not say yes
+  type-8-dim: "#446a72"      # oklch(0.50 0.045 212.1): type 8, did not say yes
+  type-9-dim: "#4e667c"      # oklch(0.50 0.045 246.5): type 9, did not say yes
+  type-10-dim: "#506b57"     # oklch(0.50 0.045 152.4): type 10, did not say yes
 typography:
   display:
     fontFamily: Epilogue
@@ -133,10 +143,15 @@ data identity everywhere: a type has the same colour, and the same numeral, on e
   background, never a data category.
 - **Texture tokens** (`rule`, `grid`, the translucent `veil*`, `rule-soft`, `track` in the page CSS) are below 3:1 by
   design and may only draw dividers, gridlines, outlines and empty tracks: never a mark that carries data alone.
-- **Data colours are kept apart from brand colours.** The ten type hues are drawn at two steps: base
-  `oklch(0.74 0.14 h)` (the listed hex) and bright `oklch(0.93 0.09 h)` for "said yes / interested". Both pass 3:1 on
-  `night` and `panel`.
-- **Badge colours** (`real`, `synthetic`, `ai`) are text colours for outline chips only.
+- **Data colours are kept apart from brand colours.** The ten types use **Pastel A** (chosen by the user
+  2026-12-02): soft colours whose lightness varies (0.74–0.90) as well as hue, so they stay apart for colour-blind
+  readers (closest pair 0.042 in OKLab under the worst of three simulations, 3× the old palette) and none is yellow,
+  so gold stays the only gold (nearest type 0.091). Each type has two steps: the listed pastel for "said yes /
+  interested" and the type's own marks, and `type-N-dim` `oklch(0.50 0.045 h)` for "did not say yes" (galaxy points,
+  empty figures). The dim step is 3.2:1 on `night` and 2.9:1 on `panel`, so it is never the only cue: a "did not say yes"
+  mark also differs in shape or fill. Pastels pass 3:1 on `night` and `panel`; dark numerals (`night`) on a pastel pass 4.5:1.
+- **Badges are neutral** (2026-12-02): `real`, `synthetic` and `ai` chips are `dust` text with a mark and an outline
+  style (● Real, solid; ◇ Synthetic, dashed; ✦ AI, dotted), so no badge colour competes with a type.
 - **Checks:** `studio/skills/ui-audit/scripts/palette_check.py` with `story/audit/pairs-story.json`; every pair passes
   (report `story/audit/palette-story.md`).
 
@@ -169,7 +184,9 @@ small solid dot; deal-breaker = ring; didn't understand = dash.
 
 - **Badges, two axes, always text** (ui-design §6): source (Real · Synthetic · Inferred/AI-inferred · Illustrative ·
   User belief · Instructions) and mode (Recorded). Status chips (Not yet validated, Example input) use `dust`.
-- **Type identity:** hue + numeral 1–10 + the type's name as a direct label (B2: colour is never the only cue).
+- **Type identity:** hue + numeral 1–10 + the type's name as a direct label (B2: colour is never the only cue). The
+  numeral sits in a round chip of the type's pastel, IBM Plex Mono 600 in `night`, tabular: 26–30 px in legends and
+  labels, 18 px on gallery rows; the name always beside it.
 - **Pill buttons** for choices (`aria-pressed`), the **run button** (star fill) for the signature action.
 - **Persona card:** every section of the recorded card, word for word, each with its source badge; the instructions
   shared by all personas fold away once.
@@ -201,11 +218,10 @@ widen. No horizontal page scroll at any width.
 
 - **No portfolio base `DESIGN.md` yet** (`studio/design/DESIGN.md`): this file holds the full system until the base
   exists; then it keeps only overrides.
-- **Type numerals are specified but not drawn yet** in the story preview (B2). To add in M2.
-- **Type 6 (Married graduates, hue 92) is close to the accent gold**, and **type 7 (hue 344) is close to the Synthetic
-  badge pink**. Data colours and brand colours should be further apart: re-hue in M2 (with the user, since the hues
-  are already seen) or move the accent.
+- **The story preview v0.0 keeps the old palette** (saturated hues, coloured badges): it is frozen; Pastel A, neutral
+  badges and numerals arrive with the production site (M3).
+- **The dim step is a proposal** until it is seen on the galaxy (M3 brief B-024a).
 - **Light mode** is deferred (PR-001 v4.6).
-- `npx @google/design.md lint DESIGN.md`: **0 errors**, 15 warnings, all "orphaned token" (the ten type hues and
+- `npx @google/design.md lint DESIGN.md`: **0 errors**, 25 warnings, all "orphaned token" (the ten type hues, their dim steps and
   some neutrals are used by data marks and page CSS, which the linter's component model doesn't cover).
 - The wide figures in chapter 3 (histogram, year view, all customers) scale down on phones; see the story audit.
