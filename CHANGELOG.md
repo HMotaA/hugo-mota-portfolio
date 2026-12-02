@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Galaxy export (B-020a, written by the local coder): `spike/src/site_export/galaxy.py` re-encodes the prototype's
+  31,294 points losslessly into `site/public/data/v1/galaxy.json` (int16 positions, type 1-10, real outcome; 203 KB
+  gzipped); tests prove the point order is the memberships file and the outcomes are the real ones.
 - Design tokens (B-022, B-022a, written by the local coder): `spike/src/site_export/tokens.py` turns DESIGN.md's
   colours into `site/src/tokens.ts` (CSS hex plus linear RGB for three.js, the type lists); a test keeps the file
   fresh; an eslint rule fails on colour literals anywhere else in `site/src`. Texture tokens added to DESIGN.md.
