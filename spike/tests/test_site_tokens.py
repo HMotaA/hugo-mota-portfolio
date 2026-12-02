@@ -87,3 +87,10 @@ def test_check_fails_when_out_of_date(tmp_path, monkeypatch) -> None:
     assert T.main(["--check"]) == 1
     assert T.main([]) == 0
     assert T.main(["--check"]) == 0
+
+
+def test_render_always_writes_the_type_lists() -> None:
+    """The type lists are not optional: a DESIGN.md without type colours must fail the site's typecheck loudly."""
+    text = T.render_ts({"a": "#000000"})
+    assert 'export const typeColor = [color["type-1"], ' in text
+    assert "export const typeDim = [" in text
