@@ -1,0 +1,276 @@
+{
+ "pairs": [
+  {
+   "fg": "--star",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--star",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--dust",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--dust",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--faint",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--faint",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--accent",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--night",
+   "bg": "--accent",
+   "kind": "text"
+  },
+  {
+   "fg": "--accent",
+   "bg": "--panel",
+   "kind": "large"
+  },
+  {
+   "fg": "--star",
+   "bg": "--veil-soft",
+   "kind": "text"
+  },
+  {
+   "fg": "--night",
+   "bg": "--type-1",
+   "kind": "text"
+  },
+  {
+   "fg": "--type-1",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-1",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-1-dim",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "'did not say yes' marks: thousands of galaxy points and 0.6-scale gallery figures; never the only cue (smaller shape, and the filled count is printed as text)"
+  },
+  {
+   "fg": "--night",
+   "bg": "--type-2",
+   "kind": "text"
+  },
+  {
+   "fg": "--type-2",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-2",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-2-dim",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "'did not say yes' marks: thousands of galaxy points and 0.6-scale gallery figures; never the only cue (smaller shape, and the filled count is printed as text)"
+  },
+  {
+   "fg": "--night",
+   "bg": "--type-3",
+   "kind": "text"
+  },
+  {
+   "fg": "--type-3",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-3",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-3-dim",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "'did not say yes' marks: thousands of galaxy points and 0.6-scale gallery figures; never the only cue (smaller shape, and the filled count is printed as text)"
+  },
+  {
+   "fg": "--night",
+   "bg": "--type-4",
+   "kind": "text"
+  },
+  {
+   "fg": "--type-4",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-4",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-4-dim",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "'did not say yes' marks: thousands of galaxy points and 0.6-scale gallery figures; never the only cue (smaller shape, and the filled count is printed as text)"
+  },
+  {
+   "fg": "--night",
+   "bg": "--type-5",
+   "kind": "text"
+  },
+  {
+   "fg": "--type-5",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-5",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-5-dim",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "'did not say yes' marks: thousands of galaxy points and 0.6-scale gallery figures; never the only cue (smaller shape, and the filled count is printed as text)"
+  },
+  {
+   "fg": "--night",
+   "bg": "--type-6",
+   "kind": "text"
+  },
+  {
+   "fg": "--type-6",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-6",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-6-dim",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "'did not say yes' marks: thousands of galaxy points and 0.6-scale gallery figures; never the only cue (smaller shape, and the filled count is printed as text)"
+  },
+  {
+   "fg": "--night",
+   "bg": "--type-7",
+   "kind": "text"
+  },
+  {
+   "fg": "--type-7",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-7",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-7-dim",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "'did not say yes' marks: thousands of galaxy points and 0.6-scale gallery figures; never the only cue (smaller shape, and the filled count is printed as text)"
+  },
+  {
+   "fg": "--night",
+   "bg": "--type-8",
+   "kind": "text"
+  },
+  {
+   "fg": "--type-8",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-8",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-8-dim",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "'did not say yes' marks: thousands of galaxy points and 0.6-scale gallery figures; never the only cue (smaller shape, and the filled count is printed as text)"
+  },
+  {
+   "fg": "--night",
+   "bg": "--type-9",
+   "kind": "text"
+  },
+  {
+   "fg": "--type-9",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-9",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-9-dim",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "'did not say yes' marks: thousands of galaxy points and 0.6-scale gallery figures; never the only cue (smaller shape, and the filled count is printed as text)"
+  },
+  {
+   "fg": "--night",
+   "bg": "--type-10",
+   "kind": "text"
+  },
+  {
+   "fg": "--type-10",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-10",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-10-dim",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "'did not say yes' marks: thousands of galaxy points and 0.6-scale gallery figures; never the only cue (smaller shape, and the filled count is printed as text)"
+  },
+  {
+   "fg": "--rule",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "dividers and outlines only"
+  },
+  {
+   "fg": "--rule",
+   "bg": "--panel",
+   "kind": "texture",
+   "reason": "card outlines only"
+  }
+ ]
+}

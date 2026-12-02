@@ -94,6 +94,45 @@ test.describe("the galaxy", () => {
   });
 });
 
+test.describe("galaxy labels", () => {
+  for (const [width, height] of [[1440, 900], [768, 1024], [375, 812]] as const) {
+    test(`at ${width} px the shown labels stay inside the canvas, apart and off the text`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/?type=10");
+      await expect.poll(() => page.locator(".labels button[style*='translate']").count(), { timeout: 15_000 }).toBe(10);
+      await page.waitForTimeout(500);
+      const check = await page.evaluate(() => {
+        const canvas = document.querySelector(".sky canvas")?.getBoundingClientRect();
+        const texts = [...document.querySelectorAll(".copy .inner > *")].map((t) => t.getBoundingClientRect());
+        const shown = [...document.querySelectorAll<HTMLElement>(".labels button")]
+          .filter((b) => getComputedStyle(b).visibility === "visible")
+          .map((b) => b.getBoundingClientRect());
+        const apart = (a: DOMRect, b: DOMRect) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+        const pairs = shown.flatMap((a, i) => shown.slice(i + 1).map((b) => apart(a, b)));
+        return {
+          shown: shown.length,
+          inside: canvas ? shown.every((r) => r.left >= canvas.left && r.right <= canvas.right + 0.5 && r.top >= canvas.top && r.bottom <= canvas.bottom + 0.5) : false,
+          apart: pairs.every(Boolean),
+          offText: shown.every((r) => texts.every((t) => apart(r, t) || t.bottom <= (canvas?.top ?? 0))),
+          chosenShown: [...document.querySelectorAll<HTMLElement>(".labels button.sel")].some((b) => getComputedStyle(b).visibility === "visible"),
+        };
+      });
+      expect(check.shown).toBeGreaterThanOrEqual(5);
+      expect(check).toMatchObject({ inside: true, apart: true, offText: true, chosenShown: true });
+    });
+  }
+
+  test("reduced motion shows the end state: no fly-in, no spin", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await expect.poll(() => page.locator(".labels button[style*='translate']").count(), { timeout: 15_000 }).toBe(10);
+    const first = await page.locator(".labels button").first().getAttribute("style");
+    await page.waitForTimeout(1000);
+    expect(await page.locator(".labels button").first().getAttribute("style")).toBe(first);
+  });
+});
+
 test.describe("chapter 2", () => {
   test("ten cards of 100 figures; the choice travels to chapter 1", async ({ page }) => {
     await page.goto("/types");
