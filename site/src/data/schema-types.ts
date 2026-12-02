@@ -121,6 +121,7 @@ export interface MetaDoc {
   datasets: {
     galaxy: Dataset;
     types: Dataset;
+    engine: Dataset;
   };
 }
 
@@ -136,4 +137,76 @@ export interface Dataset {
      */
     [k: string]: "real" | "synthetic" | "ai-inferred" | "illustrative" | "user-belief";
   };
+}
+
+/**
+ * engine.json: chapters 4 and 5, the decision-A engine's cell posteriors (synthetic history) and its method constants. Arrays are flat, row-major, in the engine's order: type first (index 0-9, type_id - 1), then the rate's keys in `keys` order, each level in `levels` order.
+ */
+
+export interface EngineDoc {
+  contract: "site-data/v1";
+  n_types: 10;
+  /**
+   * Option lists in the engine's (sorted) order; display order is the page's business.
+   */
+  levels: {
+    channel: ["app", "call", "email", "sms"];
+    timing: ["after_payday", "before_payday"];
+    clarity: ["jargon", "plain"];
+    lock_in_months: [3, 12];
+    rate_pct: [2, 3];
+  };
+  /**
+   * R: open rate, type x channel x timing (80 cells). B: call-back yes-rate for people who never opened, type x channel (40). S: yes-rate once opened, type x channel x timing x clarity x lock-in x rate (640).
+   */
+  cells: {
+    R: Table;
+    B: Table;
+    S: Table;
+  };
+  constants: {
+    n_scenarios: 200;
+    seed: number;
+    /**
+     * 1 percentage point on the 0-1 scale.
+     */
+    delta: 0.01;
+    robust: 0.8;
+    leaning: 0.5;
+    /**
+     * A cell with fewer weighted messages is thin.
+     */
+    thin_n: 100;
+    /**
+     * Minimum logit noise for a thin cell (0.5 / 1.645).
+     */
+    thin_floor_sd: number;
+    clip: 1e-9;
+    tie_eps: 1e-12;
+    /**
+     * Model-error noise on the logit scale, from M1's check 1.
+     */
+    sigma_model: number;
+    sigma_model_source: {
+      file: "reports/simulator_pilot.json";
+      sha256: string;
+    };
+  };
+  /**
+   * The story's example offer: plain 3-month offer at 2%, sent after payday.
+   */
+  example_offer: {
+    timing: "after_payday";
+    clarity: "plain";
+    lock_in_months: 3;
+    rate_pct: 2;
+  };
+}
+
+export interface Table {
+  keys: string[];
+  shape: number[];
+  alpha: number[];
+  beta: number[];
+  n_w: number[];
 }

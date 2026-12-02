@@ -114,11 +114,16 @@ The browser engine starts from the same `p` and `z`. Every number must agree wit
 - the distribution of `p_within`;
 - how often each label and each leader came up.
 
-The browser runs the same K = 50 seeds with its own generator. Passing means:
-- **Distribution:** per type × offer × channel, the browser's mean of `A` is within 4 standard errors of Python's; its 10th and 90th percentiles are within the Monte Carlo tolerance stated in the test. This is the check that catches a wrong sampler.
-- **Leader:** the browser's leading channel is in Python's set of leaders or their equivalents.
-- **`p_within`:** within 4 standard errors (√(p(1−p)/200) per run).
-- **Label:** must match only where Python's label was the same in at least 95% of seeds. The borderline calls are listed in the reference and excluded.
+The browser runs K = 50 seeds with its own generator. Passing means:
+- **Distribution** (mean, 10th and 90th percentiles of `A`, and `p_within`, per type × offer × channel): no
+  systematic shift (the average z-score over all 640 cells within ±0.25), no cell beyond 6 standard errors, and at
+  most 0.5% of cells beyond 5. *Amended 2026-12-02 during the work:* the plan said "within 4 standard errors" per
+  cell, but Python against itself (other seeds) reaches z = 4.4 over 640 correlated cells, so 4 per cell fails by
+  chance. A wrong sampler shows as a shift across many cells, and a test proves a 1% shift is caught.
+- **Leader:** the browser's leading channel is one Python led with in some seed, or one whose Python mean is within
+  δ of the best (practically tied by the engine's own definition).
+- **Label:** must match only where Python's label was the same in at least 95% of seeds (stable); the borderline
+  calls are listed in the reference and excluded.
 
 **Samplers:**
 - mulberry32 moves from `galaxy/geometry.ts` to a shared module. Uniforms are mapped to (0, 1) so no log(0).
