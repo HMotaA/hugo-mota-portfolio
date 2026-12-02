@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Types export (B-020b, written by the local coder): `spike/src/site_export/types.py` writes
+  `site/public/data/v1/types.json`, ten persona types with 100 real customers each, drawn so the filled figures equal
+  the printed yes-rate (5 of 100 to 55 of 100); no 2010 customer included (tested). 8 KB gzipped.
 - Galaxy export (B-020a, written by the local coder): `spike/src/site_export/galaxy.py` re-encodes the prototype's
   31,294 points losslessly into `site/public/data/v1/galaxy.json` (int16 positions, type 1-10, real outcome; 203 KB
   gzipped); tests prove the point order is the memberships file and the outcomes are the real ones.
