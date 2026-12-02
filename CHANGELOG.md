@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Chapters and URL state (B-023b, written by the local coder): the seven chapters with their paths and questions,
+  and the chosen type kept in the URL (`?type=1` to `?type=10`).
 - Typed data loaders (B-023a, written by the local coder): `site/src/data/load.ts` fetches the three data files,
   checks the contract header and decodes the galaxy's packed arrays; TypeScript types generated from the schemas
   (`site/scripts/gen-types.mjs`, freshness checked in CI).
