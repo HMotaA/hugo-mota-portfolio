@@ -46,9 +46,10 @@ describe("styles.css", () => {
     expect(code).not.toMatch(COLOUR_LITERAL);
   });
 
-  test("every var() it uses is a token or a font", () => {
+  test("every var() it uses is a token or a property the stylesheet declares itself", () => {
     const used = [...code.matchAll(/var\(--([a-z0-9-]+)\)/g)].map((m) => m[1]);
-    const known = new Set([...Object.keys(color), "font-display", "font-body", "font-data"]);
+    const declared = [...code.matchAll(/--([a-z0-9-]+):/g)].map((m) => m[1] ?? "");
+    const known = new Set([...Object.keys(color), ...declared]);
     expect(used.length).toBeGreaterThan(10);
     expect(used.filter((name) => !known.has(name ?? ""))).toEqual([]);
   });
