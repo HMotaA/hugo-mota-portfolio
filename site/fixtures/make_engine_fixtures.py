@@ -19,7 +19,7 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
-from spike.src.simulator import engine as E  # noqa: E402
+from spike.src.simulator import engine as E
 
 ENGINE = REPO / "site" / "public" / "data" / "v1" / "engine.json"
 PARITY = REPO / "site" / "fixtures" / "engine-parity.json"
@@ -83,7 +83,7 @@ def near_ties(c: dict[str, Any]) -> list[dict[str, Any]]:
     cases = []
     for target in (0.85, 0.79, 0.65, 0.51, 0.49, 0.3):
         n = 100
-        within = int(round(target * n))
+        within = round(target * n)
         x = rng.uniform(0.05, 0.3, n)
         y = x + d + gap                              # X out by just over delta
         y[: within // 3] = x[: within // 3] + d - gap  # X in by just under delta
@@ -131,7 +131,7 @@ def reference(doc: dict[str, Any]) -> dict[str, Any]:
                 q10[k, t, o], q90[k, t, o] = np.percentile(v, 10, axis=0), np.percentile(v, 90, axis=0)
                 pw[k, t, o] = s["p_within_all"]
                 lead[k, t, o] = s["best"]
-    stat = lambda x: {"mean": x.mean(axis=0).ravel().tolist(), "sd": x.std(axis=0, ddof=1).ravel().tolist()}  # noqa: E731
+    stat = lambda x: {"mean": x.mean(axis=0).ravel().tolist(), "sd": x.std(axis=0, ddof=1).ravel().tolist()}
     leaders = [[sorted({int(lead[k, t, o]) for k in range(K_SEEDS)}) for o in range(16)] for t in range(T)]
     labels = []
     for t in range(T):
