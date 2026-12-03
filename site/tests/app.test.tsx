@@ -61,7 +61,7 @@ describe("chapters and cold links", () => {
     at(path);
     expect(await screen.findByRole("heading", { level: 1, name: chapter.title })).toBeTruthy();
     expect(screen.getByText(chapter.question)).toBeTruthy();
-    expect(screen.getByText(`Chapter ${chapter.n} of 7`)).toBeTruthy();
+    expect(document.querySelector(".eyebrow")?.textContent).toBe(`${chapter.n} · ${chapter.question}`);
     expect(screen.getByText("Coming next")).toBeTruthy();
     expect(document.title).toBe(`${chapter.title} · Customer Behavior Lab`);
   });

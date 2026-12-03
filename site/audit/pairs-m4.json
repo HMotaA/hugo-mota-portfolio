@@ -271,6 +271,11 @@
    "fg": "--dust",
    "bg": "--night",
    "kind": "text"
+  },
+  {
+   "fg": "--faint",
+   "bg": "--night",
+   "kind": "text"
   }
  ],
  "distinct": []

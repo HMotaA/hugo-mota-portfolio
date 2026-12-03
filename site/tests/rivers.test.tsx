@@ -177,6 +177,14 @@ describe("the rivers chart", () => {
     expect(legend?.textContent).toBe("OpenedSaid yes after openingSaid yes on a call-back");
   });
 
+  test("a header over the columns, hidden from screen readers (each track has its sentence)", () => {
+    const { container } = render(<RiversChart rows={rows} type={1} />);
+    const head = container.querySelector(".riverhead");
+    expect(head?.getAttribute("aria-hidden")).toBe("true");
+    expect(Array.from(head?.children ?? []).map((c) => c.textContent)).toEqual(["Channel", "Out of 100 contacted", "Yes"]);
+    expect(head?.classList.contains("river")).toBe(true);
+  });
+
   test("each legend entry keeps its key and its words together in one span", () => {
     const { container } = render(<RiversChart rows={rows} type={1} />);
     const entries = Array.from(container.querySelectorAll(".legend > *"));

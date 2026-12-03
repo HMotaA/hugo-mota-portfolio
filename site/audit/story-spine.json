@@ -20,10 +20,11 @@
     "real"
   ],
   "glossary": {
-    "persona type": [
+    "customer type": [
+      "persona type",
+      "group",
       "segment",
-      "cluster",
-      "group"
+      "cluster"
     ],
     "possible futures": [
       "scenarios",
