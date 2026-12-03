@@ -5,8 +5,10 @@ import { useMemo } from "react";
 import { NextChapter } from "../app/NextChapter";
 import { useSelectedType } from "../app/selectedType";
 import { useEngineData } from "../data/engineData";
+import { useOffer } from "../engine/offer";
 import { useTypesData } from "../data/typesData";
 import { useRun } from "../engine/useRun";
+import { describeOffer, OfferSwitches } from "./OfferSwitches";
 import { riverRows } from "./rivers";
 import { RiversChart } from "./RiversChart";
 import { shownType, TypePicker } from "./TypePicker";
@@ -15,12 +17,13 @@ export default function Why() {
   const site = useTypesData();
   const engine = useEngineData();
   const [selected, select] = useSelectedType();
+  const [offer, chooseOffer] = useOffer();
   const types = site.data?.types ?? [];
   const type = shownType(selected, types);
   const name = types.find((t) => t.type_id === type)?.name ?? `Type ${type}`;
   const doc = engine.data;
   const run = useRun(doc, doc?.constants.seed ?? 0);
-  const rows = useMemo(() => (doc && run ? riverRows(run, doc, type - 1) : null), [doc, run, type]);
+  const rows = useMemo(() => (doc && run ? riverRows(run, doc, type - 1, offer) : null), [doc, run, type, offer]);
   const error = site.error ?? engine.error;
 
   return (
@@ -35,10 +38,11 @@ export default function Why() {
         <p className="lede">
           <b>{name}</b>
           {selected === null ? " (the type that says yes most often; pick another below)" : ""}: out of 100 contacted on
-          each channel with a plain 3-month offer at 2%, sent after payday, how many open the message and how many say
+          each channel with {describeOffer(offer)}, how many open the message and how many say
           yes: the rivers below. The message history is simulated, so these numbers show the method, not real behaviour.
         </p>
         {types.length > 0 ? <TypePicker types={types} value={type} onChange={select} /> : null}
+        <OfferSwitches offer={offer} onChange={chooseOffer} />
         {error ? <p className="note">The data could not load: {error}</p> : null}
         {!rows && !error ? <p className="note">Loading the engine…</p> : null}
         {rows ? <RiversChart rows={rows} type={type} /> : null}
