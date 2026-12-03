@@ -141,7 +141,8 @@
       "3-percent": "At 3% a year"
     },
     "note": "One thing changes at a time; the cards and moments stay the same. “Asked again” shows how much answers change by chance alone: compare the other calls with it. AI-inferred, not a forecast.",
-    "reasons": "Why the four customers of each type, 40 in all, said no to this call"
+    "reasons": "Why the four customers of each type, 40 in all, said no to this call",
+    "finding_12": "A finding about the wording: with “for 12 months”, many personas read the call as a monthly plan of 100 euros, which it isn't; the same words with “for 3 months” rarely were. Those answers are left out, and the misreading is a reason to test the wording with real customers."
   },
   "refusals": {
     "title": "Why they refuse, in the personas' words",
