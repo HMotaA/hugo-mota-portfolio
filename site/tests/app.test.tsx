@@ -57,7 +57,7 @@ describe("the shell", () => {
 });
 
 describe("chapters and cold links", () => {
-  test.each(CHAPTERS.filter((c) => c.n > 2).map((c) => [c.path, c] as const))("%s shows its chapter", async (path, chapter) => {
+  test.each(CHAPTERS.filter((c) => c.arrives !== null).map((c) => [c.path, c] as const))("%s shows its placeholder", async (path, chapter) => {
     at(path);
     expect(await screen.findByRole("heading", { level: 1, name: chapter.title })).toBeTruthy();
     expect(screen.getByText(chapter.question)).toBeTruthy();
