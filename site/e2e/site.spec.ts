@@ -217,6 +217,14 @@ test.describe("chapter 5", () => {
       return painted;
     });
 
+  test("the futures are drawn in a Web Worker, so the page stays responsive (B-055)", async ({ page }) => {
+    const worker = page.waitForEvent("worker");
+    await page.goto("/try?type=9&seed=42");
+    expect((await worker).url()).toMatch(/\/assets\/worker-[\w-]+\.js$/);
+    await expect(page.locator(".verdict")).toHaveText(/leads for Retirees/);
+    await expect(page.getByText("Loading the chapter…")).toHaveCount(0);
+  });
+
   test("200 futures drawn, then the verdict; the table gives the numbers", async ({ page }) => {
     await page.goto("/try?type=9&seed=42");
     await expect(page.locator("canvas.fan")).toHaveAttribute("data-done", "true", { timeout: 10_000 });

@@ -12,23 +12,23 @@
    "route": "/",
    "scores": {
     "accessibility": 100,
-    "performance": 96,
+    "performance": 97,
     "best-practices": 100
    },
    "runs": [
-    95,
+    97,
     96,
-    96
+    99
    ],
    "below": [],
    "weak_audits": [
-    "speed-index (3.5 s)",
-    "interactive (5.1 s)",
+    "speed-index (3.4 s)",
+    "interactive (5.0 s)",
     "valid-source-maps (0)",
-    "unused-javascript (Est savings of 86 KiB)",
-    "cache-insight (Est savings of 276 KiB)",
+    "unused-javascript (Est savings of 80 KiB)",
+    "cache-insight (Est savings of 279 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 540 ms)"
+    "render-blocking-insight (Est savings of 480 ms)"
    ]
   },
   {
@@ -46,10 +46,10 @@
    ],
    "below": [],
    "weak_audits": [
-    "unused-javascript (Est savings of 39 KiB)",
-    "cache-insight (Est savings of 169 KiB)",
+    "unused-javascript (Est savings of 33 KiB)",
+    "cache-insight (Est savings of 173 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 540 ms)"
+    "render-blocking-insight (Est savings of 490 ms)"
    ]
   },
   {
@@ -67,10 +67,10 @@
    ],
    "below": [],
    "weak_audits": [
-    "unused-javascript (Est savings of 43 KiB)",
-    "cache-insight (Est savings of 154 KiB)",
+    "unused-javascript (Est savings of 37 KiB)",
+    "cache-insight (Est savings of 157 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 150 ms)"
+    "render-blocking-insight (Est savings of 160 ms)"
    ]
   },
   {
@@ -78,19 +78,18 @@
    "route": "/why?type=9",
    "scores": {
     "accessibility": 100,
-    "performance": 98,
+    "performance": 100,
     "best-practices": 100
    },
    "runs": [
-    98,
-    98,
-    98
+    100,
+    100,
+    100
    ],
    "below": [],
    "weak_audits": [
-    "max-potential-fid (160 ms)",
-    "unused-javascript (Est savings of 35 KiB)",
-    "cache-insight (Est savings of 182 KiB)",
+    "unused-javascript (Est savings of 33 KiB)",
+    "cache-insight (Est savings of 187 KiB)",
     "network-dependency-tree-insight (0)",
     "render-blocking-insight (Est savings of 160 ms)"
    ]
@@ -100,21 +99,20 @@
    "route": "/try?type=9&seed=42",
    "scores": {
     "accessibility": 100,
-    "performance": 98,
+    "performance": 100,
     "best-practices": 100
    },
    "runs": [
-    98,
-    98,
-    98
+    100,
+    100,
+    100
    ],
    "below": [],
    "weak_audits": [
-    "max-potential-fid (160 ms)",
-    "unused-javascript (Est savings of 35 KiB)",
-    "cache-insight (Est savings of 184 KiB)",
+    "unused-javascript (Est savings of 33 KiB)",
+    "cache-insight (Est savings of 189 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 160 ms)"
+    "render-blocking-insight (Est savings of 170 ms)"
    ]
   },
   {
@@ -132,10 +130,10 @@
    ],
    "below": [],
    "weak_audits": [
-    "unused-javascript (Est savings of 43 KiB)",
-    "cache-insight (Est savings of 154 KiB)",
+    "unused-javascript (Est savings of 37 KiB)",
+    "cache-insight (Est savings of 157 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 150 ms)"
+    "render-blocking-insight (Est savings of 170 ms)"
    ]
   },
   {
@@ -143,20 +141,20 @@
    "route": "/built",
    "scores": {
     "accessibility": 100,
-    "performance": 99,
+    "performance": 100,
     "best-practices": 100
    },
    "runs": [
-    99,
-    99,
-    99
+    100,
+    100,
+    100
    ],
    "below": [],
    "weak_audits": [
-    "unused-javascript (Est savings of 38 KiB)",
-    "cache-insight (Est savings of 156 KiB)",
+    "unused-javascript (Est savings of 37 KiB)",
+    "cache-insight (Est savings of 184 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 150 ms)"
+    "render-blocking-insight (Est savings of 120 ms)"
    ]
   },
   {
@@ -169,17 +167,16 @@
    },
    "runs": [
     97,
-    96,
+    97,
     97
    ],
    "below": [],
    "weak_audits": [
-    "speed-index (1.3 s)",
     "valid-source-maps (0)",
-    "unused-javascript (Est savings of 86 KiB)",
-    "cache-insight (Est savings of 276 KiB)",
+    "unused-javascript (Est savings of 80 KiB)",
+    "cache-insight (Est savings of 279 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 400 ms)"
+    "render-blocking-insight (Est savings of 390 ms)"
    ]
   },
   {
@@ -191,16 +188,16 @@
     "best-practices": 100
    },
    "runs": [
-    97,
-    100,
+    98,
+    98,
     98
    ],
    "below": [],
    "weak_audits": [
-    "unused-javascript (Est savings of 39 KiB)",
-    "cache-insight (Est savings of 169 KiB)",
+    "unused-javascript (Est savings of 33 KiB)",
+    "cache-insight (Est savings of 173 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 400 ms)"
+    "render-blocking-insight (Est savings of 360 ms)"
    ]
   },
   {
@@ -218,10 +215,10 @@
    ],
    "below": [],
    "weak_audits": [
-    "unused-javascript (Est savings of 43 KiB)",
-    "cache-insight (Est savings of 154 KiB)",
+    "unused-javascript (Est savings of 37 KiB)",
+    "cache-insight (Est savings of 157 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (0.5)"
+    "render-blocking-insight (Est savings of 80 ms)"
    ]
   },
   {
@@ -239,10 +236,10 @@
    ],
    "below": [],
    "weak_audits": [
-    "unused-javascript (Est savings of 35 KiB)",
-    "cache-insight (Est savings of 182 KiB)",
+    "unused-javascript (Est savings of 33 KiB)",
+    "cache-insight (Est savings of 187 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (0.5)"
+    "render-blocking-insight (Est savings of 50 ms)"
    ]
   },
   {
@@ -260,10 +257,10 @@
    ],
    "below": [],
    "weak_audits": [
-    "unused-javascript (Est savings of 35 KiB)",
-    "cache-insight (Est savings of 184 KiB)",
+    "unused-javascript (Est savings of 33 KiB)",
+    "cache-insight (Est savings of 189 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 50 ms)"
+    "render-blocking-insight (Est savings of 60 ms)"
    ]
   },
   {
@@ -281,10 +278,10 @@
    ],
    "below": [],
    "weak_audits": [
-    "unused-javascript (Est savings of 43 KiB)",
-    "cache-insight (Est savings of 154 KiB)",
+    "unused-javascript (Est savings of 37 KiB)",
+    "cache-insight (Est savings of 157 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (0.5)"
+    "render-blocking-insight (Est savings of 70 ms)"
    ]
   },
   {
@@ -302,8 +299,8 @@
    ],
    "below": [],
    "weak_audits": [
-    "unused-javascript (Est savings of 38 KiB)",
-    "cache-insight (Est savings of 156 KiB)",
+    "unused-javascript (Est savings of 37 KiB)",
+    "cache-insight (Est savings of 184 KiB)",
     "network-dependency-tree-insight (0)",
     "render-blocking-insight (0.5)"
    ]

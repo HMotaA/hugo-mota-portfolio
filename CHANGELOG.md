@@ -11,6 +11,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   runs (2 of 3 first-time passes, median 123 s against the 27B's 148.5 s). The 27B remains the fallback.
 
 ### Fixed
+- Chapters 4 and 5 draw their 200 futures in a Web Worker (main thread as the fallback), and a chapter opened directly
+  waits for its fonts, at most 600 ms, so its text doesn't jump (B-055). At 12× CPU slowdown, main-thread blocking
+  480–700 ms → 0–150 ms and layout shift 0.06–0.15 → 0–0.02; every route scores 96–100 on a simulated phone.
+- A chapter opened directly (4, 5 or 7) loads its code before the first render, and chapters 4 and 5 start their data
+  with it, so React's Suspense fallback no longer delays the text by about 300 ms (B-054). `/try` on a simulated phone:
+  performance 87 → 99, largest paint 3.9 s → 0.8 s; CI had scored it 86–96 on identical code and failed main once at 89.
 - Chapter 1's heading reads "31,294 customers. Ten kinds of people." (the owner's decision), and the galaxy's label,
   the type list, chapter 2's table caption and the no-type hint say "customer types" (B-053).
 - Story audit, rounds 2 and 3 (B-050, B-051, B-052): placeholder headers match the chapters; the rivers' number

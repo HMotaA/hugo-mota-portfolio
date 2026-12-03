@@ -6,7 +6,7 @@ import { NextChapter } from "../app/NextChapter";
 import { useSelectedType } from "../app/selectedType";
 import { useEngineData } from "../data/engineData";
 import { useTypesData } from "../data/typesData";
-import { runCached } from "../engine/run";
+import { useRun } from "../engine/useRun";
 import { riverRows } from "./rivers";
 import { RiversChart } from "./RiversChart";
 import { shownType, TypePicker } from "./TypePicker";
@@ -19,7 +19,8 @@ export default function Why() {
   const type = shownType(selected, types);
   const name = types.find((t) => t.type_id === type)?.name ?? `Type ${type}`;
   const doc = engine.data;
-  const rows = useMemo(() => (doc ? riverRows(runCached(doc, doc.constants.seed), doc, type - 1) : null), [doc, type]);
+  const run = useRun(doc, doc?.constants.seed ?? 0);
+  const rows = useMemo(() => (doc && run ? riverRows(run, doc, type - 1) : null), [doc, run, type]);
   const error = site.error ?? engine.error;
 
   return (
