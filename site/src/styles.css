@@ -112,6 +112,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .track .open { background: var(--d); border: 1.5px solid var(--c); border-radius: 6px; box-sizing: border-box }
 .track .yes-open { background: var(--c); min-width: 2px }
 .track .yes-call { background: repeating-linear-gradient(135deg, var(--c) 0 3px, var(--d) 3px 6px) }
+.track .yes-open, .track .yes-call { box-shadow: 2px 0 0 var(--night) }
 .rnum { font: 500 14px var(--font-data); text-align: right; font-variant-numeric: tabular-nums }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--dust); margin: 12px 0 14px }
 .legend .key { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px }

@@ -10,6 +10,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Default local coder is now Qwen3.6-35B-A3B (MLX 4-bit), after a three-brief trial under a rule written before the
   runs (2 of 3 first-time passes, median 123 s against the 27B's 148.5 s). The 27B remains the fallback.
 
+### Fixed
+- The rivers' yes segments end in a night edge, so they stand out from the opened fill for every type (B-045; the
+  ui-audit measured 2.57–2.90:1 for types 1, 7, 8 and 10).
+
 ### Added
 - `?bench` on chapter 5 (B-044, B-044a, written by the local coder): times 10 reseeds of 200 futures after 2 warm-ups
   and shows the median, so the speed can be read on a phone; CI fails above 300 ms (36 ms in headless Chromium on the
