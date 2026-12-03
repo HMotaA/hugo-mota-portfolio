@@ -122,6 +122,7 @@ export interface MetaDoc {
     galaxy: Dataset;
     types: Dataset;
     engine: Dataset;
+    persona: Dataset;
   };
 }
 
@@ -209,4 +210,99 @@ export interface Table {
   alpha: number[];
   beta: number[];
   n_w: number[];
+}
+
+export type Reason = "format" | "gate order" | "language" | "facts" | "hand check";
+
+/**
+ * Written by the judge (M5 plan, section 4). Chapter 3: four real 2008-09 customers per type, the card their AI persona was given, and its recorded answers to one call in three moments. Never a probability from the AI, never a hidden trait, never a 2010 row.
+ */
+
+export interface PersonaDoc {
+  contract: "site-data/v1";
+  /**
+   * Shown in the chapter's footer: how and when the answers were made, and how the four customers were chosen.
+   */
+  recording: {
+    model: string;
+    card: string;
+    recorded: string;
+    file: string;
+    /**
+     * SHA-256 of the decompressed answers file, as frozen before 2010 was opened (reports/e8/README.md).
+     */
+    sha256: string;
+    rule: string;
+  };
+  /**
+   * The bank's call, word for word: the offer every persona answered.
+   */
+  script: string;
+  /**
+   * Chapter 7: the automated checks on all recorded 2008-09 answers, and the judge's hand check on the ones shown.
+   */
+  checks: {
+    answers: number;
+    passed: number;
+    left_out: {
+      format: number;
+      "gate order": number;
+      language: number;
+      facts: number;
+    };
+    shown: number;
+    hand_left_out: number;
+    /**
+     * One left-out answer, for chapter 7: the most common reason's first case (lowest customer id, then moment).
+     */
+    example: {
+      reason: Reason;
+      thought: string;
+    };
+  };
+  types: {
+    /**
+     * Persona type 1-10 (the numeral). Colour is never stored in data: it comes from tokens.ts only.
+     */
+    type_id: number;
+    customers: {
+      /**
+       * Row index in the UCI file; a 2008-09 row, never 2010.
+       */
+      customer_id: number;
+      age: number;
+      job: string;
+      marital: string;
+      education: string;
+      /**
+       * null when the bank's record says unknown.
+       */
+      housing_loan: boolean | null;
+      personal_loan: boolean | null;
+      earlier_campaigns: "never contacted before" | "said no last time" | "said yes last time";
+      /**
+       * The random forest's out-of-fold probability of a yes (a model output on real data).
+       */
+      estimate: number;
+      /**
+       * The full card the AI persona was given, sentence by sentence, each with its source.
+       */
+      card: {
+        text: string;
+        source: "real" | "synthetic" | "research" | "instruction";
+      }[];
+      answers: {
+        /**
+         * When the call came: sampled from the synthetic background.
+         */
+        moment: string;
+        stopped_at: "understanding" | "deal-breaker" | "interest" | "considering";
+        /**
+         * The persona's words; null when the answer is left out.
+         */
+        thought: string | null;
+        left_out: null | Reason;
+      }[];
+    }[];
+  }[];
 }
