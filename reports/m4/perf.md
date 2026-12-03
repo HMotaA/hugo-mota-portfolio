@@ -18,4 +18,4 @@ noise, and acceptance for every type, channel and offer.
 Open the `m4` preview (`https://m4.customer-behavior-lab.pages.dev/try?bench`, once Cloudflare has built the branch)
 or, after the merge, `https://customer-behavior-lab.pages.dev/try?bench`. Half a second after the chart appears, a
 line under it reads "Reseed of 200 futures: median N ms over 10 runs, after 2 warm-ups." Record the device, iOS and
-browser versions and N here. Lock the screen off and keep the tab in front while it runs.
+browser versions and N here. Keep the screen on and the tab in front while it runs.

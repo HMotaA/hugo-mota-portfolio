@@ -133,6 +133,21 @@ test.describe("galaxy labels", () => {
   });
 });
 
+test.describe("speed meter and icon", () => {
+  test("?fps shows a frame rate after about 7 s; without it nothing shows", async ({ page }) => {
+    await page.goto("/?fps");
+    await expect(page.getByRole("status")).toHaveText(/^\d+\.\d fps over 5 s$/, { timeout: 20_000 });
+    await page.goto("/");
+    await expect(page.getByRole("status")).toHaveCount(0);
+  });
+
+  test("the favicon is served", async ({ request }) => {
+    const response = await request.get("/favicon.svg");
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain("<svg");
+  });
+});
+
 test.describe("chapter 2", () => {
   test("ten cards of 100 figures; the choice travels to chapter 1", async ({ page }) => {
     await page.goto("/types");
