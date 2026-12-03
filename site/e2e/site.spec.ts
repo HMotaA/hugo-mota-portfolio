@@ -275,6 +275,17 @@ test.describe("chapter 7", () => {
   });
 });
 
+test.describe("chapter 7 layout", () => {
+  for (const [width, rows] of [[1440, 1], [768, 1], [375, 3]] as const) {
+    test(`at ${width} px the three layer cards sit in ${rows} row${rows > 1 ? "s" : ""}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/built");
+      const tops = await page.locator(".layers > li").evaluateAll((items) => items.map((li) => Math.round(li.getBoundingClientRect().top)));
+      expect(new Set(tops).size).toBe(rows);
+    });
+  }
+});
+
 test.describe("phones", () => {
   for (const path of ["/why?type=9", "/try?type=9&seed=42", "/built"]) {
     test(`${path} fits a 375 px screen without sideways scrolling`, async ({ page }) => {

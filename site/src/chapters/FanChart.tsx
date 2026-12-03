@@ -1,11 +1,14 @@
 /** Chapter 5's fan on a canvas: sized for the screen's pixel density, redrawn when its box changes, and animated once
- * per new fan (the futures arrive in a wave). With reduced motion it draws the end state at once. data-done is "true"
- * once the end state is on screen. */
+ * per new fan (the futures arrive in a wave) when at least a third of it is on screen, so a phone reader who scrolls
+ * down still sees the wave. With reduced motion it draws the end state at once. data-done is "true" once the end state
+ * is on screen. */
 import { useEffect, useRef } from "react";
 import { fanGeometry, type Fan } from "./fan";
 import { drawFan } from "./fanDraw";
 
 export const DURATION_MS = 900;
+/** The share of the canvas that must be on screen before the wave starts. */
+export const START_WHEN_VISIBLE = 0.35;
 
 interface Props {
   fan: Fan;
@@ -43,11 +46,20 @@ export function FanChart({ fan, type, reducedMotion, label }: Props) {
       if (progress < 1) frame = requestAnimationFrame(step);
     };
     paint();
-    if (progress < 1) frame = requestAnimationFrame(step);
+    const view = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        view.disconnect();
+        frame = requestAnimationFrame(step);
+      },
+      { threshold: START_WHEN_VISIBLE },
+    );
+    if (progress < 1) view.observe(el);
     const observer = new ResizeObserver(paint);
     observer.observe(el);
     return () => {
       cancelAnimationFrame(frame);
+      view.disconnect();
       observer.disconnect();
     };
   }, [fan, type, reducedMotion]);
