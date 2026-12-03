@@ -1,0 +1,29 @@
+2 · WHO SAYS YES?
+
+Some groups say yes 10 times as often as others.
+
+Each type as 100 of its real customers; a filled figure said yes. ● Real Types are found in the data (latent class analysis on age, job, family, education, loans and past campaigns). Pick one: it stays picked in every chapter.
+
+1 Older manual workers
+5 in 100 said yes · 3,517 people
+2 Young manual workers
+6 in 100 said yes · 5,153 people
+3 Service workers
+6 in 100 said yes · 4,986 people
+4 Technicians
+7 in 100 said yes · 3,193 people
+5 Missing-data group
+8 in 100 said yes · 731 people
+6 Married graduates
+8 in 100 said yes · 4,977 people
+7 Young single graduates
+11 in 100 said yes · 5,499 people
+8 Young singles
+13 in 100 said yes · 1,596 people
+9 Retirees
+19 in 100 said yes · 1,025 people
+10 Previous responders
+55 in 100 said yes · 617 people
+Show as a table
+
+For each type, 100 real customers whose highest membership is that type, drawn at random (seed 20261202): exactly round(100 x the type's yes-rate) who said yes and the rest who did not, so the filled figures match the printed rate. Shown in customer order.

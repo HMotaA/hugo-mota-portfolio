@@ -1,0 +1,95 @@
+{
+  "big_idea": "A bank's data shows who says yes but not why the others say no, so this lab adds a simulated message history and AI personas, keeps every layer labelled, and shows how sure each answer is.",
+  "approved_by_owner": false,
+  "three_minute": "31,294 real customers of a Portuguese bank fall into ten kinds of people, and some kinds say yes ten times as often as others. But the bank's data can't say why a likely customer still refuses, or which channel, moment or wording would reach them. So the lab gives every customer an AI persona that answers in their own words, and simulates a message history to test offers across 200 possible futures. Real, synthetic and AI layers stay apart and badged, so you always know what is evidence and what is method. Chapter 6 tests all of it on a year none of the models saw.",
+  "abt": {
+    "and": "A bank knows who said yes to past offers, and a model trained on that ranks customers well",
+    "but": "the data can't say why a likely customer still says no, or how and when to reach them",
+    "therefore": "the lab adds AI personas and a simulated message history, kept apart from the real data and labelled, to test an offer before spending a call"
+  },
+  "audience": "A hiring manager or product leader reading a PM portfolio, on a phone or laptop",
+  "action": "Trust the method: see which numbers are real, which are simulated, and how sure each answer is",
+  "protagonist": "the persona type the reader picks in chapter 1 or 2, carried through every chapter",
+  "protagonist_term": "type",
+  "keywords": [
+    "real",
+    "yes",
+    "synthetic",
+    "simulated",
+    "AI",
+    "persona"
+  ],
+  "glossary": {
+    "persona type": [
+      "segment",
+      "cluster",
+      "group"
+    ],
+    "possible futures": [
+      "scenarios",
+      "simulations"
+    ],
+    "said yes": [
+      "converted",
+      "conversion"
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Meet them",
+      "path": "/",
+      "file": "story-text/01-type-6.txt",
+      "question": "Who are the bank's customers?",
+      "answer": "31,294 real customers, ten kinds of people; some kinds say yes far more often",
+      "role": "setup"
+    },
+    {
+      "title": "Ten kinds of people",
+      "path": "/types",
+      "file": "story-text/02-types-type-6.txt",
+      "question": "Who says yes?",
+      "answer": "Some groups say yes ten times as often as others",
+      "role": "setup"
+    },
+    {
+      "title": "What the numbers can't see",
+      "path": "/persona",
+      "file": "story-text/03-persona-type-6.txt",
+      "question": "Why does a 30% customer still say no?",
+      "answer": "The AI persona layer: each customer answers in their own words",
+      "role": "turn"
+    },
+    {
+      "title": "Why they say yes or no",
+      "path": "/why",
+      "file": "story-text/04-why-type-6.txt",
+      "question": "Where does the offer lose people?",
+      "answer": "Most open the message; very few say yes",
+      "role": "evidence"
+    },
+    {
+      "title": "Try it",
+      "path": "/try",
+      "file": "story-text/05-try-type-6-seed-42.txt",
+      "question": "What would my offer do?",
+      "answer": "One channel leads in most possible futures, and the label says how sure",
+      "role": "explore"
+    },
+    {
+      "title": "Can we trust it?",
+      "path": "/trust",
+      "file": "story-text/06-trust-type-6.txt",
+      "question": "Does it hold up?",
+      "answer": "The 2010 test on a year no model saw",
+      "role": "evidence"
+    },
+    {
+      "title": "How it's built",
+      "path": "/built",
+      "file": "story-text/07-built-type-6.txt",
+      "question": "What's real, what's synthetic?",
+      "answer": "Three layers kept apart; every number with its source",
+      "role": "appendix"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+4 · WHERE DOES THE OFFER LOSE PEOPLE?
+
+Who opens the message, and who says yes ◇ Synthetic
+
+Married graduates: out of 100 contacted on each channel with a plain 3-month offer at 2%, sent after payday, how many open the message and how many say yes. The message history is simulated, so these numbers show the method, not real behaviour.
+
+TYPE
+1 · Older manual workers
+2 · Young manual workers
+3 · Service workers
+4 · Technicians
+5 · Missing-data group
+6 · Married graduates
+7 · Young single graduates
+8 · Young singles
+9 · Retirees
+10 · Previous responders
+APP PUSH
+4.1%
+SMS
+4.0%
+EMAIL
+2.8%
+PHONE CALL
+2.5%
+
+Opened
+Said yes after opening
+Said yes on a call-back
+
+Show as a table
+
+Averages over the engine's 200 possible futures. Yes on a call-back counts people who never opened the message but said yes when the bank called. What the AI personas say about this offer, and why some refuse, arrives in M5.

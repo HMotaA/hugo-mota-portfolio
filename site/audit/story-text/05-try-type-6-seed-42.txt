@@ -1,0 +1,24 @@
+5 · WHAT WOULD MY OFFER DO?
+
+How to reach this type: 200 possible futures ◇ Synthetic
+
+One offer (plain, 3 months, 2%, sent after payday), four channels, and 200 possible futures drawn from the simulated message history. Each dot is one future's acceptance rate. The label says how often the leading channel stays within 1 point of the best: Robust (80% of futures or more), Leaning (50–80%), Depends on assumptions (under 50%). The numbers show the method, not real behaviour. Whom to call (decision B) and building your own offer arrive in M5.
+
+TYPE
+1 · Older manual workers
+2 · Young manual workers
+3 · Service workers
+4 · Technicians
+5 · Missing-data group
+6 · Married graduates
+7 · Young single graduates
+8 · Young singles
+9 · Retirees
+10 · Previous responders
+Run again
+
+App push leads for Married graduates: within 1 point of the best in 98% of 200 futures (Robust), as good: SMS.
+
+Show as a table
+
+White ticks are medians; the ring marks the leading channel's middle 80%. Futures from seed 42: Run again draws 200 new ones, and the link keeps them.
