@@ -194,3 +194,4 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .card .src { font: 500 11px var(--font-data); color: var(--dust); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px }
 .sowhat { margin-bottom: 10px }
 .recorded { font-size: 0.88rem; margin-bottom: 8px }
+.answer.left .why { font-style: normal }

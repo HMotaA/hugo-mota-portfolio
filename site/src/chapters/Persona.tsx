@@ -11,8 +11,16 @@ import {
 } from "./personaView";
 import { shownType, TypePicker } from "./TypePicker";
 
-function Answer({ answer, customerId }: { answer: PersonaAnswer; customerId: number }) {
-  if (answer.left_out !== null) return <p className="answer left">{leftOutLabel(answer.left_out)}</p>;
+/** One answer; a left-out one says why, and the first answer on a card (note) also says where the others are. */
+function Answer({ answer, customerId, note = false }: { answer: PersonaAnswer; customerId: number; note?: boolean }) {
+  if (answer.left_out !== null) {
+    return (
+      <p className="answer left">
+        {leftOutLabel(answer.left_out)}
+        {note ? <span className="why"> {WORDS.left_out_note}</span> : null}
+      </p>
+    );
+  }
   return (
     <blockquote className="answer">
       <p className="said">{stoppedLabel(answer.stopped_at)}</p>
@@ -43,7 +51,7 @@ function Person({ customer, typeRate }: { customer: PersonaCustomer; typeRate: n
         {WORDS.estimate}: <b>{percent(customer.estimate)}</b> {WORDS.estimate_note}
         {typeRate === null ? "." : `; ${percent(typeRate)} ${WORDS.type_rate}.`}
       </p>
-      {first ? <Answer answer={first} customerId={customer.customer_id} /> : null}
+      {first ? <Answer answer={first} customerId={customer.customer_id} note /> : null}
       <details className="more">
         <summary>{WORDS.moments}</summary>
         <p className="note">{WORDS.moments_note}</p>
@@ -87,7 +95,7 @@ export default function Persona() {
     <section className="ch" aria-labelledby="chapter-3">
       <div className="wrap">
         <p className="eyebrow">
-          3 · <span className="q">Why does a 30% customer still say no?</span>
+          3 · <span className="q">Why would someone still say no?</span>
         </p>
         <h1 id="chapter-3">
           {WORDS.h1}{" "}
