@@ -228,6 +228,17 @@ test.describe("chapter 5", () => {
     expect(await page.locator("table td").allTextContents()).toEqual(table);
   });
 
+  test("below the fold, the wave waits until the chart is scrolled into view", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 560 });
+    await page.goto("/try?type=9&seed=42");
+    const canvas = page.locator("canvas.fan");
+    await expect(canvas).toBeAttached();
+    await page.waitForTimeout(1500);
+    expect(await canvas.getAttribute("data-done")).toBe("false");
+    await canvas.scrollIntoViewIfNeeded();
+    await expect(canvas).toHaveAttribute("data-done", "true", { timeout: 10_000 });
+  });
+
   test("reduced motion: the end state at once", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/try?type=9&seed=42");

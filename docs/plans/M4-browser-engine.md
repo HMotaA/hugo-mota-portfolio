@@ -232,3 +232,22 @@ This plan uses the 7-chapter story (v4.7). v4.6's "v0.1 = chapters 1, 3 and 6" i
 | Chapter 7 without content | Judge-written `model-card.json`; links to chapter 6 for E8 |
 | URL, accessibility, fixture freshness | `?seed=` and `?type=`; table alternative and reduced motion; CI regenerates fixtures |
 | Minors | Shared mulberry32; separate budgets; sampler pitfalls; preview data not used as a reference; `chapters.ts` updates; PR #2 first; numbering note; "offer" defined; references named |
+
+## 13. Status (2026-12-02, night)
+
+| Done when | State |
+|---|---|
+| 1. CI green on the PR | Green on every push to `m4` since `ca100e9` (F-012); the PR's own run is linked there |
+| 2. Parity (a) exact, parity (b) statistical | **Pass** (B-034 to B-037) |
+| 3. Chapters 4, 5, 7: cold links, axe, badges, tables | **Pass** (end-to-end: cold links and axe on all seven routes; Synthetic badges in 4 and 5; a table on each) |
+| 4. `?type=` and `?seed=` survive reload and shared links; Run again | **Pass** (end-to-end) |
+| 5. Speed | Node 34.6 ms (≤ 150); headless Chromium `?bench` 36 ms (≤ 300, gated in CI); **the owner's iPhone at `?bench`: still to measure** (`reports/m4/perf.md`) |
+| 6. First load unchanged, lazy engine, `engine.json` ≤ 60 KB | **Pass**: 84.3 KB; lazy chunks; 20.9 KB |
+
+Changes to the brief list during the work, all logged in `briefs/LOG.md`:
+- B-042 was split into B-042a (seed and type picker) and B-042b (the pages); B-042b and B-043 were exact-code briefs
+  because the wording is the judge's.
+- B-044 (`?bench`) was added: the plan named the check but no brief built the page part.
+- B-039a, B-044a and B-045 are fixes (a retry, a nit, a ui-audit finding).
+- From B-041 the coder is Qwen3.6-35B-A3B, after the trial written down before B-038 (`studio/docs/model-bakeoff.md`,
+  addendum 3).

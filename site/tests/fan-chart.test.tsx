@@ -1,7 +1,7 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { quantile, fanGeometry, type Fan } from "../src/chapters/fan";
-import { FanChart, DURATION_MS } from "../src/chapters/FanChart";
+import { FanChart, DURATION_MS, START_WHEN_VISIBLE } from "../src/chapters/FanChart";
 import { dotProgress, drawFan, ease, FONT, STAGGER } from "../src/chapters/fanDraw";
 import { color, typeColor } from "../src/tokens";
 
@@ -141,6 +141,14 @@ describe("FanChart", () => {
   let rec: ReturnType<typeof recorder>;
   let observed: number;
   let disconnected: number;
+  let views: { callback: IntersectionObserverCallback; threshold: unknown; watching: boolean }[];
+  /** The page scrolls so the chart is (or is not) on screen. */
+  const scroll = (visible: boolean) =>
+    act(() => {
+      for (const v of views.filter((x) => x.watching)) {
+        v.callback([{ isIntersecting: visible } as IntersectionObserverEntry], {} as IntersectionObserver);
+      }
+    });
 
   beforeEach(() => {
     frames = [];
@@ -153,6 +161,23 @@ describe("FanChart", () => {
     vi.stubGlobal("devicePixelRatio", 2);
     vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => frames.push(cb));
     vi.stubGlobal("cancelAnimationFrame", vi.fn());
+    views = [];
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        view: { callback: IntersectionObserverCallback; threshold: unknown; watching: boolean };
+        constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+          this.view = { callback, threshold: options?.threshold, watching: false };
+          views.push(this.view);
+        }
+        observe() {
+          this.view.watching = true;
+        }
+        disconnect() {
+          this.view.watching = false;
+        }
+      },
+    );
     vi.stubGlobal(
       "ResizeObserver",
       class {
@@ -181,16 +206,32 @@ describe("FanChart", () => {
     expect(observed).toBe(1);
   });
 
-  test("reduced motion: the end state at once, no animation frames", () => {
+  test("reduced motion: the end state at once, no animation frames, nothing to wait for", () => {
     render(<FanChart fan={fan} type={2} reducedMotion label="x" />);
     expect(screen.getByRole("img").dataset.done).toBe("true");
     expect(frames).toHaveLength(0);
+    expect(views.some((v) => v.watching)).toBe(false);
     expect(rec.calls.filter((c) => c.name === "ellipse")).toHaveLength(1);
   });
 
-  test("otherwise the futures arrive over the duration, then the end state", () => {
+  test("the wave waits until a third of the chart is on screen", () => {
+    render(<FanChart fan={fan} type={2} reducedMotion={false} label="x" />);
+    expect(screen.getByRole("img").dataset.done).toBe("false");
+    expect(views[0]?.threshold).toBe(START_WHEN_VISIBLE);
+    expect(START_WHEN_VISIBLE).toBe(0.35);
+    expect(frames).toHaveLength(0);
+    expect(rec.calls.filter((c) => c.name === "arc").every((a) => a.args[0] === fanGeometry(fan, 600, 240).left)).toBe(true);
+    scroll(false);
+    expect(frames).toHaveLength(0);
+    scroll(true);
+    expect(frames).toHaveLength(1);
+    expect(views.some((v) => v.watching)).toBe(false);
+  });
+
+  test("once on screen, the futures arrive over the duration, then the end state", () => {
     render(<FanChart fan={fan} type={2} reducedMotion={false} label="x" />);
     const canvas = screen.getByRole("img");
+    scroll(true);
     expect(canvas.dataset.done).toBe("false");
     act(() => frames.shift()?.(1000));
     act(() => frames.shift()?.(1000 + DURATION_MS / 2));
@@ -202,20 +243,23 @@ describe("FanChart", () => {
     expect(frames).toHaveLength(0);
   });
 
-  test("unmounting stops the animation and the observer", () => {
+  test("unmounting stops the animation and both observers", () => {
     const { unmount } = render(<FanChart fan={fan} type={2} reducedMotion={false} label="x" />);
     unmount();
     expect(cancelAnimationFrame).toHaveBeenCalled();
     expect(disconnected).toBe(1);
+    expect(views.some((v) => v.watching)).toBe(false);
   });
 
-  test("a new fan runs the wave again", () => {
+  test("a new fan runs the wave again (the browser reports the chart on screen at once)", () => {
     const { rerender } = render(<FanChart fan={fan} type={2} reducedMotion={false} label="x" />);
+    scroll(true);
     act(() => frames.shift()?.(0));
     act(() => frames.shift()?.(DURATION_MS));
     expect(screen.getByRole("img").dataset.done).toBe("true");
     rerender(<FanChart fan={{ ...fan, leader: 0 }} type={2} reducedMotion={false} label="x" />);
     expect(screen.getByRole("img").dataset.done).toBe("false");
+    scroll(true);
     expect(frames).toHaveLength(1);
   });
 });
