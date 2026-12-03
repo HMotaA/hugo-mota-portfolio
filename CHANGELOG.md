@@ -11,6 +11,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   runs (2 of 3 first-time passes, median 123 s against the 27B's 148.5 s). The 27B remains the fallback.
 
 ### Fixed
+- Chapter 5's wave of futures starts when the chart is on screen, so a phone reader sees it (B-046); chapter 7's layer
+  cards stay in one row on tablets (B-047). Both from the ui-audit.
 - The rivers' yes segments end in a night edge, so they stand out from the opened fill for every type (B-045; the
   ui-audit measured 2.57–2.90:1 for types 1, 7, 8 and 10).
 

@@ -280,6 +280,7 @@ test.describe("chapter 7 layout", () => {
     test(`at ${width} px the three layer cards sit in ${rows} row${rows > 1 ? "s" : ""}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/built");
+      await expect(page.locator(".layers > li")).toHaveCount(3);
       const tops = await page.locator(".layers > li").evaluateAll((items) => items.map((li) => Math.round(li.getBoundingClientRect().top)));
       expect(new Set(tops).size).toBe(rows);
     });

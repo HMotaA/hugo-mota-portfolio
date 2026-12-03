@@ -139,7 +139,7 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .ch .note { max-width: 72ch }
 
 /* chapter 7: the model card */
-.layers { list-style: none; margin: 0 0 36px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px }
+.layers { list-style: none; margin: 0 0 36px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px }
 .layer { background: var(--panel); border-radius: 14px; padding: 16px 18px; display: grid; gap: 8px; align-content: start }
 .layer h2 { margin: 0; font-size: 1rem }
 .layer p { margin: 0; max-width: 60ch }
