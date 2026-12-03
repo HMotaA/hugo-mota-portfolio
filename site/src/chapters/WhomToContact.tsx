@@ -6,7 +6,8 @@ import type { EngineDoc } from "../data/schema-types";
 import { decide, positionOf, ratioAt } from "../engine/decisionB";
 
 const WORDS = story.contact;
-const DEFAULT_RATIO = 20;
+/** 10: inside the types' break-even range (3 to 16), so the default shows a real split; 20 would contact everyone. */
+const DEFAULT_RATIO = 10;
 
 export function WhomToContact({ block, names }: { block: EngineDoc["decision_b"]; names: Record<number, string> }) {
   const [position, setPosition] = useState(positionOf(DEFAULT_RATIO));

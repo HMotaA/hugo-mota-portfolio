@@ -133,3 +133,4 @@
 | B-068 the offer builder and whom to contact (exact-code brief; M5b §2-3) | Qwen3.6-35B-A3B | 723 s | **Pass** | same code as the reference, two lines in another order and one line wrapped differently (same rendered text); 380/380 unit | — |
 | B-069 chapter 3's data gains the four calls and the refusals' themes (exact-code brief; M5b §4-5) | Qwen3.6-35B-A3B | 434 s | **Pass** | code and generated files identical to the reference | — |
 | B-070 chapter 3's call switch, chapter 4's refusals, the offer kept across chapters (exact-code brief; M5b §1, 4-5) | Qwen3.6-35B-A3B | 239 s | **Pass** | the reference's code, two lines in another order; 389/389 unit, 58/58 end-to-end, Lighthouse 14/14, budgets | — |
+| B-071 whom to contact starts at 10 (exact-code brief; from the seventh story audit) | Qwen3.6-35B-A3B | 15 s | **Pass** | identical to the reference; 389/389 unit, 58/58 end-to-end | — |
