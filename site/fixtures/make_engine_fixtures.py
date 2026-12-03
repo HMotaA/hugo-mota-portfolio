@@ -153,10 +153,25 @@ def render(doc: dict[str, Any]) -> tuple[str, str]:
             json.dumps(reference(doc), separators=(",", ":")) + "\n")
 
 
+def same(a: Any, b: Any, rel: float = 1e-9, abs_: float = 1e-12) -> bool:
+    """Equal up to floating-point noise: numbers within rel / abs tolerance, everything else (labels, leaders,
+    shapes, keys, the numpy version) exactly. Byte equality fails across platforms (CI on Linux vs macOS)."""
+    if isinstance(a, bool) or isinstance(b, bool) or isinstance(a, str) or isinstance(b, str):
+        return a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(a - b) <= max(abs_, rel * max(abs(a), abs(b)))
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(same(x, y, rel, abs_) for x, y in zip(a, b, strict=True))
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(same(a[k], b[k], rel, abs_) for k in a)
+    return bool(a == b)
+
+
 def main(argv: list[str]) -> int:
     parity, ref = render(json.loads(ENGINE.read_text()))
     if "--check" in argv:
-        stale = [p.name for p, text in ((PARITY, parity), (REFERENCE, ref)) if not p.exists() or p.read_text() != text]
+        stale = [p.name for p, text in ((PARITY, parity), (REFERENCE, ref))
+                 if not p.exists() or not same(json.loads(p.read_text()), json.loads(text))]
         if stale:
             print(f"stale fixtures: {stale}; run site/fixtures/make_engine_fixtures.py", file=sys.stderr)
         return 1 if stale else 0
