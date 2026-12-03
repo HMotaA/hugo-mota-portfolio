@@ -4,7 +4,7 @@
 
 import type { EngineDoc } from "../data/schema-types";
 import type { Run } from "../engine/run";
-import { offerIndex } from "../engine/acceptance";
+import { offerCount, offerIndex } from "../engine/acceptance";
 
 export const DISPLAY_CHANNELS = ["app", "sms", "email", "call"] as const;
 export type Channel = (typeof DISPLAY_CHANNELS)[number];
@@ -29,7 +29,7 @@ export function engineChannel(doc: EngineDoc, channel: Channel): number {
 /** One row per channel, in display order, for type index t (0-9) and the document's example offer. */
 export function riverRows(run: Run, doc: EngineDoc, t: number): RiverRow[] {
   const d = run.dims;
-  const O = d.tau * d.k * d.l * d.r;
+  const O = offerCount(d);
   const { o, tau } = offerIndex(doc.levels, doc.example_offer);
 
   const result: RiverRow[] = [];

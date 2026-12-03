@@ -23,12 +23,9 @@ export function RiversChart({ rows, type }: { rows: RiverRow[]; type: number }) 
         ))}
       </ul>
       <p className="legend" aria-hidden="true">
-        <i className="key open" />
-        <span>Opened</span>
-        <i className="key yes-open" />
-        <span>Said yes after opening</span>
-        <i className="key yes-call" />
-        <span>Said yes on a call-back</span>
+        <span><i className="key open" />Opened</span>
+        <span><i className="key yes-open" />Said yes after opening</span>
+        <span><i className="key yes-call" />Said yes on a call-back</span>
       </p>
       <details className="astable">
         <summary>Show as a table</summary>

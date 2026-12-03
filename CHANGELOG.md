@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- The rivers (B-039, B-039a, written by the local coder): for a type and the example offer, out of 100 contacted on
+  each channel, how many open the message and how many say yes after opening or on a call-back, from the browser
+  engine's futures; a chart with a table alternative. A run now keeps its noised cell tables, and `offerIndex` finds an
+  offer in engine order.
 - Engine data loading and lazy chapters (B-038, written by the local coder, the first brief on Qwen3.6-35B-A3B):
   `engine.json` loads only with chapters 4 and 5, and chapters 4, 5 and 7 load their code lazily, so the first load
   is unchanged (84.1 KB). The size check now fails if those chapters or `engine.json` reach the first load, and the
