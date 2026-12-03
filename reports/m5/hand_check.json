@@ -1,5 +1,67 @@
 {
   "rule": "Judge's hand check of every answer shown on chapter 3 (M5 plan, section 5), criteria fixed before reading: an answer is left out if it states a fact about the person not in the card or moment (children, other income, other debts, a different payday), or a figure that isn't the given figures or simple arithmetic on them (sum, difference, a stated rate or term).",
-  "checked": false,
-  "left_out": []
+  "checked": true,
+  "left_out": [
+    {
+      "customer": 1779,
+      "moment": 2,
+      "note": "invents a detail: 'check with my wife' (the card says married, nothing more)"
+    },
+    {
+      "customer": 34072,
+      "moment": 0,
+      "note": "invents a fact: rent (the card gives loan payments, no rent)"
+    },
+    {
+      "customer": 34072,
+      "moment": 1,
+      "note": "invents a fact: rent (the card gives loan payments, no rent)"
+    },
+    {
+      "customer": 1998,
+      "moment": 1,
+      "note": "wrong figure: 'five more days' to payday; on 23 May with pay on the 26th it is three"
+    },
+    {
+      "customer": 22661,
+      "moment": 1,
+      "note": "wrong figures: '~9 days of expenses saved' (the card says 0.8 months) and payday 'nearly a month away' (it is three days)"
+    },
+    {
+      "customer": 4122,
+      "moment": 0,
+      "note": "wrong date: 'payday next month'; on 23 May with pay on the 26th it is three days away"
+    },
+    {
+      "customer": 4875,
+      "moment": 2,
+      "note": "contradicts the moment: 'no idle cash' with a balance of about EUR 8,320"
+    },
+    {
+      "customer": 4967,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "customer": 25981,
+      "moment": 2,
+      "note": "wrong figure: '28 days until pay'; it is 28 days since pay, with payday days away"
+    },
+    {
+      "customer": 18418,
+      "moment": 0,
+      "note": "wrong figure: payday 'in 26 days'; on 1 July with pay on the 5th it is four"
+    },
+    {
+      "customer": 37540,
+      "moment": 2,
+      "note": "wrong figure: payday 'still a month away'; on 2 August with pay on the 5th it is three days"
+    },
+    {
+      "customer": 37425,
+      "moment": 1,
+      "note": "wrong figure: pension 'another day' away; on 4 August with pay on the 8th it is four days"
+    }
+  ],
+  "checked_on": "2026-12-03"
 }
