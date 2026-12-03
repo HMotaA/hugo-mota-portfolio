@@ -25,3 +25,10 @@ export function chapterByPath(pathname: string): Chapter | undefined {
   const path = pathname.length > 1 ? (pathname.replace(/\/+$/, "") || "/") : pathname;
   return CHAPTERS.find((chapter) => chapter.path === path);
 }
+
+/** The chapter numbered n (1-7); throws for any other number. */
+export function chapterNumber(n: number): Chapter {
+  const chapter = CHAPTERS.find((c) => c.n === n);
+  if (!chapter) throw new Error(`No chapter ${n}`);
+  return chapter;
+}

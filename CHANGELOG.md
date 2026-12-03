@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Engine data loading and lazy chapters (B-038, written by the local coder, the first brief on Qwen3.6-35B-A3B):
+  `engine.json` loads only with chapters 4 and 5, and chapters 4, 5 and 7 load their code lazily, so the first load
+  is unchanged (84.1 KB). The size check now fails if those chapters or `engine.json` reach the first load, and the
+  engine data has its own budget (20.9 KB of 60 KB).
 - Engine run (B-037, written by the local coder): 200 seeded futures of every cell in the browser, statistically
   equal to Python's engine over 50 seeds (parity b); a reseed takes about 30 ms. The decision engine now runs in the
   browser.
