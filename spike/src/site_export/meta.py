@@ -20,7 +20,7 @@ INPUTS = ["data/raw/bank-additional-full.csv", "design/story/galaxy.json", "gene
           "reports/e8/decisions_2010_run.jsonl.gz", "reports/e8/cards_2010_run.jsonl.gz",
           "generated/forest/oof_predictions.csv.gz", "reports/m5/hand_check.json",
           "reports/e8/result_2010.json", "reports/e8/ai_layer_2010.json", "reports/forest.json",
-          "reports/e1/result_test_block.json"]
+          "reports/e1/result_test_block.json", "generated/simulator/standardized_forest.csv.gz"]
 PROVENANCE: dict[str, dict[str, str]] = {
     "galaxy": {"n": "real", "scale": "illustrative", "layout": "illustrative", "positions": "illustrative",
                "type_id": "real", "said_yes": "real"},
@@ -28,7 +28,8 @@ PROVENANCE: dict[str, dict[str, str]] = {
               "types[].customers[].customer_id": "real", "types[].customers[].galaxy_index": "real",
               "types[].customers[].real.said_yes": "real"},
     "engine": {"n_types": "real", "levels": "synthetic", "cells": "synthetic", "constants": "illustrative",
-               "example_offer": "illustrative"},
+               "example_offer": "illustrative", "decision_b.rates": "real", "decision_b.robust": "illustrative",
+               "decision_b.leaning": "illustrative", "decision_b.source": "illustrative"},
     "persona": {"recording.model": "illustrative", "recording.card": "illustrative", "recording.recorded": "illustrative",
                 "recording.file": "illustrative", "recording.rule": "illustrative", "script": "illustrative",
                 "checks.answers": "ai-inferred", "checks.passed": "ai-inferred", "checks.left_out": "ai-inferred",

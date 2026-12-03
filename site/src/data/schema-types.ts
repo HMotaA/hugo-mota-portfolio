@@ -203,6 +203,15 @@ export interface EngineDoc {
     lock_in_months: 3;
     rate_pct: 2;
   };
+  /**
+   * Decision B, whom to contact (real data): each of the 20 bootstrap forests' rate of a yes per type, with every customer standardized to one contact and campaign type (generated/simulator/standardized_forest.csv.gz via decision_b.type_rates). The ratio a reader sets is illustrative.
+   */
+  decision_b: {
+    rates: number[][];
+    robust: number;
+    leaning: number;
+    source: string;
+  };
 }
 
 export interface Table {

@@ -11,8 +11,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-ROBUST = 0.8   # same labels as decision A: share of forests that agree
-LEANING = 0.5
+ROBUST = 0.8   # share of forests that agree on contact-or-not
+LEANING = 0.6  # was 0.5, which made "Depends on assumptions" impossible: the majority's share is always at least half
 
 
 def type_rates(memberships: pd.DataFrame, forest: pd.DataFrame) -> np.ndarray:
