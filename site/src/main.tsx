@@ -7,7 +7,8 @@ import "@fontsource/ibm-plex-mono/latin-600.css";
 import "./styles.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { App, preloadChapter, routePath } from "./App";
+import { App, CHAPTER_CODE, preloadChapter, routePath } from "./App";
+import { fontsLoaded } from "./app/fonts";
 import { applyTheme } from "./theme";
 
 applyTheme(document);
@@ -20,7 +21,9 @@ if (path === "/why" || path === "/try") {
   import("./data/engineData").then((m) => m.engineData()).catch(() => undefined);
   import("./data/typesData").then((m) => m.typesData()).catch(() => undefined);
 }
-await preloadChapter(path);
+if (CHAPTER_CODE[path]) {
+  await Promise.all([preloadChapter(path), fontsLoaded()]);
+}
 createRoot(root).render(
   <StrictMode>
     <App />

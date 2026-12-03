@@ -7,7 +7,7 @@ import { NextChapter } from "../app/NextChapter";
 import { useSelectedType } from "../app/selectedType";
 import { useEngineData } from "../data/engineData";
 import { useTypesData } from "../data/typesData";
-import { runCached } from "../engine/run";
+import { useRun } from "../engine/useRun";
 import { labelFor } from "../engine/summary";
 import { fanData, verdictText } from "./fan";
 import { FanChart } from "./FanChart";
@@ -24,7 +24,8 @@ export default function Try() {
   const types = site.data?.types ?? [];
   const type = shownType(selected, types);
   const name = types.find((t) => t.type_id === type)?.name ?? `Type ${type}`;
-  const fan = useMemo(() => (doc ? fanData(runCached(doc, seed), doc, type - 1) : null), [doc, seed, type]);
+  const run = useRun(doc, seed);
+  const fan = useMemo(() => (doc && run ? fanData(run, doc, type - 1) : null), [doc, run, type]);
   const error = site.error ?? engine.error;
 
   return (
