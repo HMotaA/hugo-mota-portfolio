@@ -4,17 +4,17 @@
 import { useMemo } from "react";
 import { useSelectedType } from "../app/selectedType";
 import { useEngineData } from "../data/engineData";
-import { useSiteData } from "../data/useSiteData";
+import { useTypesData } from "../data/typesData";
 import { runCached } from "../engine/run";
 import { riverRows } from "./rivers";
 import { RiversChart } from "./RiversChart";
 import { shownType, TypePicker } from "./TypePicker";
 
 export default function Why() {
-  const site = useSiteData();
+  const site = useTypesData();
   const engine = useEngineData();
   const [selected, select] = useSelectedType();
-  const types = site.data?.types.types ?? [];
+  const types = site.data?.types ?? [];
   const type = shownType(selected, types);
   const name = types.find((t) => t.type_id === type)?.name ?? `Type ${type}`;
   const doc = engine.data;

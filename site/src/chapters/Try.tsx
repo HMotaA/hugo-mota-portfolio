@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { useSeed } from "../app/seed";
 import { useSelectedType } from "../app/selectedType";
 import { useEngineData } from "../data/engineData";
-import { useSiteData } from "../data/useSiteData";
+import { useTypesData } from "../data/typesData";
 import { runCached } from "../engine/run";
 import { labelFor } from "../engine/summary";
 import { fanData, verdictText } from "./fan";
@@ -14,13 +14,13 @@ import { BenchNote } from "./BenchNote";
 import { shownType, TypePicker } from "./TypePicker";
 
 export default function Try() {
-  const site = useSiteData();
+  const site = useTypesData();
   const engine = useEngineData();
   const [selected, select] = useSelectedType();
   const doc = engine.data;
   const [seed, runAgain] = useSeed(doc?.constants.seed ?? 0);
   const reducedMotion = useMemo(() => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false, []);
-  const types = site.data?.types.types ?? [];
+  const types = site.data?.types ?? [];
   const type = shownType(selected, types);
   const name = types.find((t) => t.type_id === type)?.name ?? `Type ${type}`;
   const fan = useMemo(() => (doc ? fanData(runCached(doc, seed), doc, type - 1) : null), [doc, seed, type]);

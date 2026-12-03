@@ -12,22 +12,22 @@
    "route": "/",
    "scores": {
     "accessibility": 100,
-    "performance": 96,
+    "performance": 97,
     "best-practices": 100
    },
    "runs": [
-    96,
-    96,
-    96
+    97,
+    97,
+    97
    ],
    "below": [],
    "weak_audits": [
-    "interactive (5.1 s)",
+    "interactive (5.0 s)",
     "valid-source-maps (0)",
     "unused-javascript (Est savings of 86 KiB)",
     "cache-insight (Est savings of 275 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 540 ms)"
+    "render-blocking-insight (Est savings of 530 ms)"
    ]
   },
   {
@@ -48,7 +48,7 @@
     "unused-javascript (Est savings of 39 KiB)",
     "cache-insight (Est savings of 168 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 330 ms)"
+    "render-blocking-insight (Est savings of 320 ms)"
    ]
   },
   {
@@ -169,17 +169,15 @@
    "runs": [
     97,
     97,
-    96
+    97
    ],
    "below": [],
    "weak_audits": [
-    "first-contentful-paint (1.0 s)",
-    "speed-index (1.4 s)",
     "valid-source-maps (0)",
     "unused-javascript (Est savings of 86 KiB)",
     "cache-insight (Est savings of 275 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 440 ms)"
+    "render-blocking-insight (Est savings of 400 ms)"
    ]
   },
   {

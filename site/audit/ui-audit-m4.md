@@ -6,7 +6,7 @@ chart below the fold); the end-to-end suite checks 375 px for sideways scroll an
 
 **Verdict: pass**, after two rounds. Round 1 found the rivers contrast (B-045); round 2, at the owner's request to make
 the audit approve, added the 768 px pass and found two more (B-046, B-047). Every finding is fixed and gated by a test.
-One check was not run, as in M3: Lighthouse (see the end).
+Lighthouse was added at the owner's request (2026-12-03) and passes.
 
 | Check | Result |
 |---|---|
@@ -21,7 +21,7 @@ One check was not run, as in M3: Lighthouse (see the end).
 | One meaning per mark | A dot is always one future of one channel; the ring is always the leader's middle 80% |
 | axe | **Pass**: 0 serious or critical on all seven routes (CI) |
 | Keyboard | Type picker (a native select) and Run again are reachable and show the site's focus ring; the fan canvas has a text alternative and a table; the rivers have a sentence per track and a table |
-| Lighthouse | Not run (no Lighthouse in this setup); M7 |
+| Lighthouse 13.6.0 (`npm run lighthouse`, also in CI) | **Pass** on all seven routes, phone and desktop, median of 3 runs: accessibility 100 and best practices 100 everywhere; performance 97–100 on the phone, 97–100 on desktop (`audit/lighthouse.json`). The first run failed the phone on `/` (71), `/why` and `/try` (76): the local server sent files uncompressed (Pages sends Brotli; the Cloudflare preview scored 91–100), and chapters 4 and 5 downloaded the 327 KB galaxy for ten names. Fixed: Brotli in the local server, and B-048 (types only) |
 
 ## Five-second and memorability
 
@@ -31,9 +31,6 @@ One check was not run, as in M3: Lighthouse (see the end).
 | Chapter 5 | "Clouds of dots per channel, one circled" | "For this type app push leads in almost every possible future" |
 | Chapter 7 | "A model card: three layers and their sources" | "Only who said yes is real; the message history is simulated; AI is kept apart" |
 
-## Not run, and open
+## Open
 
-- **Lighthouse** (skill section 3: accessibility ≥ 95, performance ≥ 90, best practices ≥ 95) is not installed here;
-  adding it is a new dev dependency and a download, left for the owner's go-ahead. axe (0 serious or critical), the size
-  budgets and the speed gates cover part of the same ground.
 - The phone measurement at `?bench` (owner's iPhone, median of 10 warm reseeds, ≤ 300 ms): `reports/m4/perf.md`.

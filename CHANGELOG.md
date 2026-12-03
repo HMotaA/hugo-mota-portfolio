@@ -11,12 +11,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   runs (2 of 3 first-time passes, median 123 s against the 27B's 148.5 s). The 27B remains the fallback.
 
 ### Fixed
+- Chapters 4 and 5 load only the ten types, not the 327 KB galaxy (B-048, from the Lighthouse audit).
 - Chapter 5's wave of futures starts when the chart is on screen, so a phone reader sees it (B-046); chapter 7's layer
   cards stay in one row on tablets (B-047). Both from the ui-audit.
 - The rivers' yes segments end in a night edge, so they stand out from the opened fill for every type (B-045; the
   ui-audit measured 2.57–2.90:1 for types 1, 7, 8 and 10).
 
 ### Added
+- Lighthouse gate in CI (13.6.0): every route, phone and desktop, median of 3 runs; accessibility 100, best practices
+  100, performance 96–100 on a simulated phone. The local test server now sends Brotli, as Cloudflare Pages does.
 - `?bench` on chapter 5 (B-044, B-044a, written by the local coder): times 10 reseeds of 200 futures after 2 warm-ups
   and shows the median, so the speed can be read on a phone; CI fails above 300 ms (36 ms in headless Chromium on the
   judge's Mac).
