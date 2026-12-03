@@ -120,3 +120,8 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .legend .key.yes-call { background: repeating-linear-gradient(135deg, var(--c) 0 3px, var(--d) 3px 6px) }
 @media (max-width: 480px) { .river { grid-template-columns: 64px minmax(0, 1fr) 48px; gap: 8px } }
 
+/* chapter 5: the fan */
+.fanfig { background: var(--panel); border-radius: 14px; padding: 12px 12px 4px; max-width: 860px; margin-bottom: 14px }
+canvas.fan { width: 100%; height: 300px; display: block }
+@media (max-width: 640px) { canvas.fan { height: 280px } }
+

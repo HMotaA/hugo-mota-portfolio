@@ -11,6 +11,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   runs (2 of 3 first-time passes, median 123 s against the 27B's 148.5 s). The 27B remains the fallback.
 
 ### Added
+- The fan chart (B-041, written by the local coder): the 200 futures of each channel as dots arriving in a wave, then
+  the median ticks and an ellipse around the leading channel's middle 80%; drawn at the screen's pixel density; the
+  end state at once with reduced motion.
 - The fan maths (B-040, written by the local coder): per channel, every future's acceptance, the median and the
   middle 80%, the engine's verdict (leader by mean, p_within, label, equivalents) and the chart geometry; equal to
   Python's fixture and numpy's percentiles.
