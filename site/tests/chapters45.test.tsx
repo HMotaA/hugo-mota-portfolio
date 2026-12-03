@@ -138,7 +138,7 @@ describe("chapter 5, the 200 futures", () => {
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1.textContent).toBe("How to reach this type: 200 possible futures ◇ Synthetic");
     expect(screen.getByText(/One offer \(a plain 3-month offer at 2%, sent after payday\), four channels/)).toBeTruthy();
-    expect(screen.getByText(/Build\s+your own offer with the switches; whom to call is below\./)).toBeTruthy();
+    expect(screen.getByText(/Change\s+the offer below the chart\./)).toBeTruthy();
     await screen.findByRole("img");
   });
 

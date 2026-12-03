@@ -44,6 +44,11 @@ describe("NextChapter", () => {
     expect(screen.getByRole("link").getAttribute("href")).toBe("/types");
   });
 
+  test("the link keeps the chosen offer too (M5b)", () => {
+    at("/why?type=3&offer=before-jargon-12-3", <NextChapter from={4} />);
+    expect(screen.getByRole("link").getAttribute("href")).toBe("/try?type=3&offer=before-jargon-12-3");
+  });
+
   test("the last chapter hands off to nothing", () => {
     at("/built", <NextChapter from={7} />);
     expect(screen.queryByRole("navigation")).toBeNull();
