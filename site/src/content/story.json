@@ -19,11 +19,11 @@
   "persona": {
     "h1": "Four customers, and what their AI personas said",
     "lede": [
-      "An algorithm learns from the past which types of customer are likely to say yes. But it can't see the person: a customer it gives a 30% chance can still say no, and it can't say why.",
+      "An algorithm learns from the past which types of customer are likely to say yes. But it can't see the person: even a customer it rates as likely can still say no, and it can't say why.",
       "Here AI simulates each customer as a persona, from who they are (their real bank data), their situation (a synthetic financial background) and the moment the offer arrives, and lets each one answer in their own words."
     ],
     "honest": "These are AI personas, not the customers' own words. They help explain why someone might say no; they don't predict who will. In 2010, their answers didn't tell who really said yes (chapter 6).",
-    "call": "The bank's call, word for word: the offer chapters 4 and 5 use",
+    "call": "The bank's call, word for word",
     "estimate": "The algorithm's estimate",
     "estimate_note": "chance of a yes",
     "type_rate": "of this type said yes in 2008–09",
@@ -52,6 +52,7 @@
       "language": "Left out: not in English",
       "facts": "Left out: a figure that isn't in its facts",
       "hand check": "Left out: a fact the card doesn't give"
-    }
+    },
+    "left_out_note": "This answer failed a check, so it isn't shown. The other moments are under Three moments."
   }
 }

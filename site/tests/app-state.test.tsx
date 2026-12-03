@@ -14,7 +14,7 @@ describe("chapters", () => {
 
   test("questions word for word from the plan, and which chapters are built", () => {
     expect(CHAPTERS.map((c) => c.question)).toEqual([
-      "Who are the bank's customers?", "Who says yes?", "Why does a 30% customer still say no?",
+      "Who are the bank's customers?", "Who says yes?", "Why would someone still say no?",
       "Where does the offer lose people?", "What would my offer do?", "Does it hold up?", "What's real, what's synthetic?",
     ]);
     expect(CHAPTERS.filter((c) => c.arrives === null).map((c) => c.n)).toEqual([1, 2, 3, 4, 5, 7]);

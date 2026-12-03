@@ -61,7 +61,7 @@ For the chosen type (`?type=`; without one, the same rule as chapters 4–5: the
 1. **Question, lede, and the honest line, together at the top.** The lede is the approved placeholder text. Beside it:
    "These are AI personas, not the customers' own words. They help explain why someone might say no; they don't
    predict who will. In 2010 their answers didn't tell who really said yes (chapter 6)."
-2. **One call, four customers.** The bank's plain call script, word for word (the offer chapters 4 and 5 use: 3 months,
+2. **One call, four customers.** The bank's plain call script, word for word (the same terms as chapters 4 and 5's example offer: 3 months,
    2%, from EUR 100). Then four customers of this type, each a short card: age, job, family, loans and earlier campaigns
    (**Real**); the forest's estimate as "the algorithm's estimate: 14% chance of a yes" (**Real model**), beside the
    type's real yes-rate; and the persona's first answer, labelled "AI persona of customer #n, not their words"

@@ -59,7 +59,7 @@ const people = () => Array.from(document.querySelectorAll<HTMLElement>(".people 
 describe("chapter 3, the AI personas", () => {
   test("question, heading with the AI badge, the approved lede, and the honest line at the top", async () => {
     page("/persona?type=9");
-    expect(screen.getByText("Why does a 30% customer still say no?")).toBeTruthy();
+    expect(screen.getByText("Why would someone still say no?")).toBeTruthy();
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1.textContent).toBe(`${story.persona.h1} ✦ AI`);
     expect(h1.querySelector('.chip[data-source="ai-inferred"]')).not.toBeNull();
@@ -116,7 +116,8 @@ describe("chapter 3, the AI personas", () => {
     const third = people()[2] as HTMLElement;  // customer #37425: the first moment failed the gate-order check
     expect(doc.types[8]?.customers[2]?.answers[0]?.left_out).toBe("gate order");
     const shown = third.querySelector(":scope > .answer.left");
-    expect(shown?.textContent).toBe("Left out: the answer contradicted itself");
+    expect(shown?.textContent).toBe(`Left out: the answer contradicted itself ${WORDS.left_out_note}`);
+    expect(shown?.querySelector(".why")?.textContent?.trim()).toBe(WORDS.left_out_note);
     expect(third.querySelector(":scope > blockquote.answer")).toBeNull();
   });
 
@@ -134,6 +135,7 @@ describe("chapter 3, the AI personas", () => {
     expect(items.map((li) => li.querySelector(".answer") !== null)).toEqual([true, true, true]);
     const left = items.filter((li) => li.querySelector(".answer.left")).length;
     expect(left).toBe(recorded.filter((a) => a.left_out !== null).length);
+    expect(moments.querySelector(".why")).toBeNull();  // the note is for the card's first answer only
   });
 
   test("the persona's card, closed by default: every sentence with its source", async () => {
