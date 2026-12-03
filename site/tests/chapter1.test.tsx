@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -28,9 +29,9 @@ afterEach(() => {
 
 describe("readout", () => {
   test("all types, or the chosen one's size and rate", () => {
-    expect(readout(types, null)).toBe("Ten persona types from real data. Pick one to light it up.");
+    expect(readout(types, null)).toBe("Ten customer types from real data. Pick one to light it up.");
     expect(readout(types, 9)).toBe("Retirees: 1,025 customers; 19 in 100 said yes.");
-    expect(readout(types, 42)).toBe("Ten persona types from real data. Pick one to light it up.");
+    expect(readout(types, 42)).toBe("Ten customer types from real data. Pick one to light it up.");
   });
 });
 
@@ -57,9 +58,9 @@ describe("chapter 1 without WebGL (jsdom has none)", () => {
   test("heading, story copy, a note and the type list; picking writes the URL", async () => {
     serveData();
     const search = page("/?type=2");
-    expect(screen.getByRole("heading", { level: 1, name: "31,294 real customers. Ten kinds of people." })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "31,294 customers. Ten kinds of people." })).toBeTruthy();
     expect(screen.getByText("Loading the customers…")).toBeTruthy();
-    await waitFor(() => expect(screen.getByRole("list", { name: "The ten persona types" })).toBeTruthy());
+    await waitFor(() => expect(screen.getByRole("list", { name: "The ten customer types" })).toBeTruthy());
     expect(screen.getByText("Young manual workers: 5,153 customers; 6 in 100 said yes.")).toBeTruthy();
     expect(screen.getByText(/can't show the 3D view/)).toBeTruthy();
     expect(document.querySelector("canvas")).toBeNull();
@@ -78,5 +79,16 @@ describe("chapter 1 without WebGL (jsdom has none)", () => {
     serveData();
     page();
     expect(screen.getByText("Loading the customers…").getAttribute("aria-live")).toBe("polite");
+  });
+});
+
+describe("chapter 1 wording (owner's decision, 2026-12-03)", () => {
+  test("the galaxy's accessible label says customers and customer types", () => {
+    // jsdom has no WebGL, so the canvas never renders here; the label is checked in the component's source.
+    const source = readFileSync("src/chapters/GalaxyCanvas.tsx", "utf8");
+    expect(source).toContain(
+      'aria-label="31,294 bank customers as points, gathered into ten customer types. Height shows how likely each type is to say yes."',
+    );
+    expect(source).not.toContain("persona type");
   });
 });

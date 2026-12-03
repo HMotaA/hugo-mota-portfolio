@@ -68,7 +68,7 @@ describe("chapters and cold links", () => {
 
   test("/ shows chapter 1, the galaxy page", () => {
     at("/");
-    expect(screen.getByRole("heading", { level: 1, name: "31,294 real customers. Ten kinds of people." })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "31,294 customers. Ten kinds of people." })).toBeTruthy();
     expect(document.title).toBe("Meet them · Customer Behavior Lab");
   });
 

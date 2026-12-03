@@ -35,7 +35,7 @@ describe("inHundred", () => {
 describe("TypeList", () => {
   test("ten buttons with numeral, name and rate, pressed state from the choice", () => {
     render(<TypeList types={types} selected={6} onSelect={() => undefined} />);
-    const list = screen.getByRole("list", { name: "The ten persona types" });
+    const list = screen.getByRole("list", { name: "The ten customer types" });
     const buttons = within(list).getAllByRole("button");
     expect(buttons).toHaveLength(10);
     expect(buttons[0]?.textContent).toBe("1Older manual workers5 in 100 said yes · 3,517 people");

@@ -75,7 +75,7 @@ describe("chapter 2 page", () => {
   test("a table with the same numbers: 10 rows", async () => {
     page();
     await waitFor(() => expect(screen.getByRole("table")).toBeTruthy());
-    const table = screen.getByRole("table", { name: "The ten persona types, real customers of 2008–09" });
+    const table = screen.getByRole("table", { name: "The ten customer types, real customers of 2008–09" });
     const rows = within(table).getAllByRole("row");
     expect(rows).toHaveLength(11);
     expect(rows[10]?.textContent).toBe("10 · Previous responders61755");
