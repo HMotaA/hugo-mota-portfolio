@@ -358,6 +358,16 @@
       "action": "write",
       "resource": "site/playwright.config.ts",
       "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/src/content/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/src/content/**",
+      "effect": "deny"
     }
   ]
 }

@@ -144,3 +144,101 @@ test.describe("chapter 2", () => {
     await expect(page.getByText(/^Married graduates: /)).toBeVisible();
   });
 });
+
+test.describe("the engine stays out of the home page", () => {
+  test("engine.json is fetched by chapters 4 and 5 only", async ({ page }) => {
+    const asked: string[] = [];
+    page.on("request", (r) => asked.push(new URL(r.url()).pathname));
+    for (const path of ["/", "/types", "/built"]) {
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+    }
+    expect(asked).not.toContain("/data/v1/engine.json");
+    await page.goto("/why");
+    await page.waitForLoadState("networkidle");
+    expect(asked).toContain("/data/v1/engine.json");
+  });
+});
+
+test.describe("chapter 4", () => {
+  test("the rivers for the chosen type, with the Synthetic badge and a table", async ({ page }) => {
+    await page.goto("/why?type=9");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Synthetic");
+    await expect(page.locator(".river")).toHaveCount(4);
+    await expect(page.locator(".river .lab")).toHaveText(["App push", "SMS", "Email", "Phone call"]);
+    await expect(page.locator(".lede b").first()).toHaveText("Retirees");
+    await page.getByText("Show as a table").click();
+    await expect(page.getByRole("table", { name: "Out of 100 contacted on each channel" }).getByRole("row")).toHaveCount(5);
+  });
+
+  test("picking a type writes ?type= and survives a reload", async ({ page }) => {
+    await page.goto("/why?type=9");
+    await expect(page.locator(".river")).toHaveCount(4);
+    await page.getByRole("combobox", { name: "Type" }).selectOption("3");
+    await expect(page).toHaveURL(/\/why\?type=3$/);
+    const numbers = await page.locator(".river .rnum").allTextContents();
+    await page.reload();
+    await expect(page.locator(".river .rnum")).toHaveText(numbers);
+  });
+});
+
+test.describe("chapter 5", () => {
+  const drawn = (page: import("@playwright/test").Page) =>
+    page.locator("canvas.fan").evaluate((c: HTMLCanvasElement) => {
+      const data = c.getContext("2d")?.getImageData(0, 0, c.width, c.height).data ?? new Uint8ClampedArray();
+      let painted = 0;
+      for (let i = 3; i < data.length; i += 4) if ((data[i] ?? 0) > 0) painted++;
+      return painted;
+    });
+
+  test("200 futures drawn, then the verdict; the table gives the numbers", async ({ page }) => {
+    await page.goto("/try?type=9&seed=42");
+    await expect(page.locator("canvas.fan")).toHaveAttribute("data-done", "true", { timeout: 10_000 });
+    expect(await drawn(page)).toBeGreaterThan(1000);
+    await expect(page.locator(".verdict")).toHaveText(/leads for Retirees: within 1 point of the best in \d+% of 200 futures \((Robust|Leaning|Depends on assumptions)\)/);
+    await page.getByText("Show as a table").click();
+    await expect(page.getByRole("table").getByRole("row")).toHaveCount(5);
+  });
+
+  test("Run again writes the next seed; a reload or a shared link shows the same futures", async ({ page }) => {
+    await page.goto("/try?type=9&seed=42");
+    await expect(page.locator("canvas.fan")).toHaveAttribute("data-done", "true", { timeout: 10_000 });
+    await page.getByRole("button", { name: "Run again" }).click();
+    await expect(page).toHaveURL(/\/try\?type=9&seed=1083814273$/);
+    await expect(page.getByText(/Futures from seed 1083814273/)).toBeVisible();
+    const verdict = await page.locator(".verdict").textContent();
+    const table = await page.locator("table td").allTextContents();
+    await page.reload();
+    await expect(page.locator(".verdict")).toHaveText(verdict ?? "");
+    expect(await page.locator("table td").allTextContents()).toEqual(table);
+  });
+
+  test("reduced motion: the end state at once", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/try?type=9&seed=42");
+    await expect(page.locator("canvas.fan")).toBeVisible();
+    expect(await page.locator("canvas.fan").getAttribute("data-done")).toBe("true");
+    expect(await drawn(page)).toBeGreaterThan(1000);
+  });
+});
+
+test.describe("chapter 7", () => {
+  test("the model card: three layers, every number with its source, the link to chapter 6", async ({ page }) => {
+    await page.goto("/built");
+    await expect(page.locator(".layers > li")).toHaveCount(3);
+    await expect(page.getByRole("table", { name: "Every number on this page, with its source file" }).locator("tbody tr")).toHaveCount(18);
+    await page.getByRole("link", { name: "Chapter 6, coming in M6" }).click();
+    await expect(page).toHaveURL(/\/trust$/);
+  });
+});
+
+test.describe("phones", () => {
+  for (const path of ["/why?type=9", "/try?type=9&seed=42", "/built"]) {
+    test(`${path} fits a 375 px screen without sideways scrolling`, async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    });
+  }
+});
