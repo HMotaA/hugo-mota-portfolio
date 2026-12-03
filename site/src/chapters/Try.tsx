@@ -10,6 +10,7 @@ import { runCached } from "../engine/run";
 import { labelFor } from "../engine/summary";
 import { fanData, verdictText } from "./fan";
 import { FanChart } from "./FanChart";
+import { BenchNote } from "./BenchNote";
 import { shownType, TypePicker } from "./TypePicker";
 
 export default function Try() {
@@ -98,6 +99,7 @@ export default function Try() {
             </p>
           </>
         ) : null}
+        <BenchNote doc={doc} />
       </div>
     </section>
   );
