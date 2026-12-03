@@ -95,3 +95,28 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .astable caption { text-align: left; color: var(--dust); padding-bottom: 6px }
 .astable th, .astable td { text-align: left; padding: 4px 16px 4px 0; border-bottom: 1px solid var(--rule) }
 
+/* type hue for any block: --c (the type), --d (its dim) */
+.tc[data-type="1"] { --c: var(--type-1); --d: var(--type-1-dim) } .tc[data-type="2"] { --c: var(--type-2); --d: var(--type-2-dim) }
+.tc[data-type="3"] { --c: var(--type-3); --d: var(--type-3-dim) } .tc[data-type="4"] { --c: var(--type-4); --d: var(--type-4-dim) }
+.tc[data-type="5"] { --c: var(--type-5); --d: var(--type-5-dim) } .tc[data-type="6"] { --c: var(--type-6); --d: var(--type-6-dim) }
+.tc[data-type="7"] { --c: var(--type-7); --d: var(--type-7-dim) } .tc[data-type="8"] { --c: var(--type-8); --d: var(--type-8-dim) }
+.tc[data-type="9"] { --c: var(--type-9); --d: var(--type-9-dim) } .tc[data-type="10"] { --c: var(--type-10); --d: var(--type-10-dim) }
+
+/* chapter 4: the rivers */
+.rivers { max-width: 760px; margin-bottom: 24px }
+.riverlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px }
+.river { display: grid; grid-template-columns: 84px minmax(0, 1fr) 56px; gap: 10px; align-items: center }
+.river .lab { color: var(--dust); font: 500 12px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em }
+.track { position: relative; height: 26px; border-radius: 6px; background: var(--panel); overflow: hidden; display: block }
+.track > span { position: absolute; top: 0; bottom: 0; left: 0 }
+.track .open { background: var(--d); border: 1.5px solid var(--c); border-radius: 6px; box-sizing: border-box }
+.track .yes-open { background: var(--c); min-width: 2px }
+.track .yes-call { background: repeating-linear-gradient(135deg, var(--c) 0 3px, var(--d) 3px 6px) }
+.rnum { font: 500 14px var(--font-data); text-align: right; font-variant-numeric: tabular-nums }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--dust); margin: 12px 0 14px }
+.legend .key { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px }
+.legend .key.open { background: var(--d); border: 1.5px solid var(--c); box-sizing: border-box }
+.legend .key.yes-open { background: var(--c) }
+.legend .key.yes-call { background: repeating-linear-gradient(135deg, var(--c) 0 3px, var(--d) 3px 6px) }
+@media (max-width: 480px) { .river { grid-template-columns: 64px minmax(0, 1fr) 48px; gap: 8px } }
+

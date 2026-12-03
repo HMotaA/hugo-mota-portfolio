@@ -177,6 +177,14 @@ describe("the rivers chart", () => {
     expect(legend?.textContent).toBe("OpenedSaid yes after openingSaid yes on a call-back");
   });
 
+  test("each legend entry keeps its key and its words together in one span", () => {
+    const { container } = render(<RiversChart rows={rows} type={1} />);
+    const entries = Array.from(container.querySelectorAll(".legend > *"));
+    expect(entries.map((e) => e.tagName)).toEqual(["SPAN", "SPAN", "SPAN"]);
+    expect(entries.map((e) => e.firstElementChild?.className)).toEqual(["key open", "key yes-open", "key yes-call"]);
+    expect(entries.map((e) => e.textContent)).toEqual(["Opened", "Said yes after opening", "Said yes on a call-back"]);
+  });
+
   test("the table alternative gives every number", () => {
     render(<RiversChart rows={rows} type={1} />);
     const table = screen.getByRole("table", { name: "Out of 100 contacted on each channel" });

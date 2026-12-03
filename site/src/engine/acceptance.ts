@@ -2,6 +2,8 @@
  * M1's decision values. All arrays are flat and row-major: future first, then type, channel, timing, clarity,
  * lock-in, rate, as in engine.json. */
 
+import type { EngineDoc } from "../data/schema-types";
+
 /** The sizes of the axes: n futures, T types, C channels, then timing, clarity, lock-in, rate. */
 export interface Dims { n: number; T: number; C: number; tau: number; k: number; l: number; r: number }
 
@@ -58,4 +60,15 @@ export function decisionValues(A: ArrayLike<number>, d: Dims, axis: 0 | 1 | 2 | 
     }
   }
   return { values, options };
+}
+
+/** An offer's index in engine order (timing, clarity, lock-in, rate) and its timing index; throws for an unknown level. */
+export function offerIndex(levels: EngineDoc["levels"], offer: EngineDoc["example_offer"]): { o: number; tau: number } {
+  const tau = levels.timing.indexOf(offer.timing);
+  const k = levels.clarity.indexOf(offer.clarity);
+  const l = levels.lock_in_months.indexOf(offer.lock_in_months);
+  const r = levels.rate_pct.indexOf(offer.rate_pct);
+  if ([tau, k, l, r].some((x) => x === -1)) throw new Error(`Unknown offer level: ${JSON.stringify(offer)}`);
+  const o = ((tau * levels.clarity.length + k) * levels.lock_in_months.length + l) * levels.rate_pct.length + r;
+  return { o, tau };
 }

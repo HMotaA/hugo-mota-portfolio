@@ -8,7 +8,9 @@ import { noiseTable } from "./noise";
 import { betaDraw, mulberry32, normal } from "./random";
 import type { EngineDoc } from "../data/schema-types";
 
-export interface Run { seed: number; dims: Dims; A: Float64Array }
+/** A: acceptance for every future, type, channel and offer. R, B, S: the noised cell tables the run drew (for the
+ * rivers in chapter 4), future-major as in engine.json. */
+export interface Run { seed: number; dims: Dims; A: Float64Array; R: Float64Array; B: Float64Array; S: Float64Array }
 
 /** The axis sizes of a run from the document's levels. */
 export function dimsOf(doc: EngineDoc, n: number): Dims {
@@ -69,7 +71,7 @@ export function runEngine(doc: EngineDoc, seed: number, n: number = doc.constant
 
   // Step 3: acceptance(R, S, B, dims)
   const dims = dimsOf(doc, n);
-  return { seed, dims, A: acceptance(noisedR, noisedS, noisedB, dims) };
+  return { seed, dims, A: acceptance(noisedR, noisedS, noisedB, dims), R: noisedR, B: noisedB, S: noisedS };
 }
 
 /** runEngine, kept for the last seed: the same seed returns the same run without drawing again. */
