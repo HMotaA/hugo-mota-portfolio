@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft for the owner's approval.** Nothing is coded before approval. Decisions are in section 8. v1 went through an EGM review (design, implementation readiness, zoom-out, codebase details): 3 blockers and 9 majors, all addressed (section 10). v3: the owner's framing of the AI layer (section 2b, 2026-12-03) |
+| Status | **Approved by the owner on 2026-12-03 (all decisions, as recommended; M6-0 decided by the owner).** v1 went through an EGM review (design, implementation readiness, zoom-out, codebase details): 3 blockers and 9 majors, all addressed (section 10). v3: the owner's framing of the AI layer (section 2b, 2026-12-03) |
 | Date | 2026-12-03 |
 | Parent | PR Plan #1 v4.6–v4.7, milestone M6; the 2010 result (`reports/e8/README.md`, `result_2010.json`), opened once on 2026-12-02 under rules locked on 2026-11-30 (`docs/spike/e8-pass-rules.md`, amendment 1); M5 decision M5-5 |
 | Branch and review | Branch `m6` from `main` (`14bf18c`, after PR #5); one pull request into `main`; preview at `m6.customer-behavior-lab.pages.dev` |

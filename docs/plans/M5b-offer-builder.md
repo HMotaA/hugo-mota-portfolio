@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft for the owner's approval.** Nothing is coded before approval. Decisions are in section 8. v1 went through an EGM review (design, implementation readiness, zoom-out, codebase details): 3 blockers and 11 majors, all addressed (section 10) |
+| Status | **Approved by the owner on 2026-12-03 (all decisions, as recommended; M6-0 decided by the owner).** v1 went through an EGM review (design, implementation readiness, zoom-out, codebase details): 3 blockers and 11 majors, all addressed (section 10) |
 | Date | 2026-12-03 |
 | Parent | PR Plan #1 v4.6–v4.7 (offer builder, decision B, user belief, `make live`); M5 (`docs/plans/M5-ai-personas.md`, M5-1 moved these here); the rejection map (`reports/rejection-map/`); decision B in Python (`spike/src/simulator/decision_b.py`, B-013d) |
 | Branch and review | Branch `m5b` from `main` after M6 merges; one pull request; preview at `m5b.customer-behavior-lab.pages.dev` |
