@@ -8,8 +8,6 @@ import "./styles.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App, preloadChapter, routePath } from "./App";
-import { engineData } from "./data/engineData";
-import { typesData } from "./data/typesData";
 import { applyTheme } from "./theme";
 
 applyTheme(document);
@@ -17,9 +15,10 @@ const root = document.getElementById("root");
 if (!root) throw new Error("index.html has no #root element");
 const path = routePath(window.location.pathname);
 if (path === "/why" || path === "/try") {
-  // Start the chapter's data with its code, not after it renders. Errors surface where the chapter reads the data.
-  engineData().catch(() => undefined);
-  typesData().catch(() => undefined);
+  // Start the chapter's data with its code, not after it renders. Imported lazily, so the engine's loader stays out of
+  // the first load. Errors surface where the chapter reads the data.
+  import("./data/engineData").then((m) => m.engineData()).catch(() => undefined);
+  import("./data/typesData").then((m) => m.typesData()).catch(() => undefined);
 }
 await preloadChapter(path);
 createRoot(root).render(
