@@ -57,13 +57,8 @@ describe("the shell", () => {
 });
 
 describe("chapters and cold links", () => {
-  test.each(CHAPTERS.filter((c) => c.arrives !== null).map((c) => [c.path, c] as const))("%s shows its placeholder", async (path, chapter) => {
-    at(path);
-    expect(await screen.findByRole("heading", { level: 1, name: chapter.title })).toBeTruthy();
-    expect(screen.getByText(chapter.question)).toBeTruthy();
-    expect(document.querySelector(".eyebrow")?.textContent).toBe(`${chapter.n} · ${chapter.question}`);
-    expect(screen.getByText("Coming next")).toBeTruthy();
-    expect(document.title).toBe(`${chapter.title} · Customer Behavior Lab`);
+  test("every chapter is built: none waits for a milestone", () => {
+    expect(CHAPTERS.filter((c) => c.arrives !== null)).toEqual([]);
   });
 
   test("/ shows chapter 1, the galaxy page", () => {
@@ -96,9 +91,9 @@ describe("chapters and cold links", () => {
     expect(screen.getByRole("status").textContent).toBe("Loading the chapter…");
   });
 
-  test("chapter 6 is not lazy: its placeholder shows at once", () => {
+  test("chapter 6 loads lazily like 3, 4, 5 and 7", () => {
     at("/trust");
-    expect(screen.getByRole("heading", { level: 1, name: "Can we trust it?" })).toBeTruthy();
+    expect(screen.getByText("Loading the chapter…")).toBeTruthy();
   });
 
   test("pageTitle", () => {

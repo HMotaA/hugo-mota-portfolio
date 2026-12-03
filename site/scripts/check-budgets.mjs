@@ -32,7 +32,7 @@ const budgets = [
 ];
 let failed = false;
 // Lazy code (M4 plan, section 6): these modules must have their own chunks, outside the first load.
-for (const src of ["src/chapters/Persona.tsx", "src/chapters/Why.tsx", "src/chapters/Try.tsx", "src/chapters/Built.tsx"]) {
+for (const src of ["src/chapters/Persona.tsx", "src/chapters/Why.tsx", "src/chapters/Try.tsx", "src/chapters/Trust.tsx", "src/chapters/Built.tsx"]) {
   const chunk = Object.values(manifest).find((c) => c.src === src);
   const lazy = chunk !== undefined && !firstLoadFiles.has(chunk.file);
   failed ||= !lazy;

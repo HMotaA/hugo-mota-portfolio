@@ -17,7 +17,7 @@ describe("chapters", () => {
       "Who are the bank's customers?", "Who says yes?", "Why would someone still say no?",
       "Where does the offer lose people?", "What would my offer do?", "Does it hold up?", "What's real, what's synthetic?",
     ]);
-    expect(CHAPTERS.filter((c) => c.arrives === null).map((c) => c.n)).toEqual([1, 2, 3, 4, 5, 7]);
+    expect(CHAPTERS.filter((c) => c.arrives === null).map((c) => c.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
   });
 
   test("chapterByPath ignores a trailing slash and knows nothing else", () => {

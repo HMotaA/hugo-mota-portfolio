@@ -309,12 +309,29 @@ test.describe("?bench", () => {
   });
 });
 
+test.describe("chapter 6", () => {
+  test("the 2010 rules, the charts, the AI section; only evidence.json loads", async ({ page }) => {
+    const data: string[] = [];
+    page.on("request", (request) => {
+      if (request.url().includes("/data/v1/")) data.push(new URL(request.url()).pathname);
+    });
+    await page.goto("/trust");
+    await expect(page.locator(".rules").first().locator(".verdict")).toHaveText(["Pass", "Miss", "Miss", "Result"]);
+    await expect(page.locator(".chart.level .row")).toHaveCount(3);
+    await expect(page.locator(".chart.pertype .row")).toHaveCount(8);
+    await expect(page.locator(".examples li")).toHaveCount(6);
+    await expect(page.locator(".honest")).toContainText("disagreed with the algorithm where it was right");
+    await expect(page.getByText("Loading the chapter…")).toHaveCount(0);
+    expect([...new Set(data)]).toEqual(["/data/v1/evidence.json"]);
+  });
+});
+
 test.describe("chapter 7", () => {
   test("the model card: three layers, every number with its source, the link to chapter 6", async ({ page }) => {
     await page.goto("/built");
     await expect(page.locator(".layers > li")).toHaveCount(3);
     await expect(page.getByRole("table", { name: "Every number on this page, with its source file" }).locator("tbody tr")).toHaveCount(22);
-    await page.getByRole("link", { name: "Chapter 6: Can we trust it? (coming next)" }).click();
+    await page.getByRole("link", { name: "Chapter 6: Can we trust it?" }).click();
     await expect(page).toHaveURL(/\/trust$/);
   });
 });
@@ -332,7 +349,7 @@ test.describe("chapter 7 layout", () => {
 });
 
 test.describe("phones", () => {
-  for (const path of ["/persona?type=9", "/why?type=9", "/try?type=9&seed=42", "/built"]) {
+  for (const path of ["/persona?type=9", "/why?type=9", "/try?type=9&seed=42", "/trust", "/built"]) {
     test(`${path} fits a 375 px screen without sideways scrolling`, async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(path);
