@@ -146,7 +146,7 @@ export default function Trust() {
                     The algorithm: {pct(e.forest_p)} chance · really: {e.cell === "likely-no" ? "said no" : "said yes"} ·
                     the persona: {STOPPED[e.stopped_at]}
                   </p>
-                  <blockquote>"{e.thought}"</blockquote>
+                  <blockquote>“{e.thought}”</blockquote>
                 </li>
               ))}
             </ul>

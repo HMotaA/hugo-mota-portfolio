@@ -124,3 +124,4 @@
 | B-062 chapter 6's data, evidence.json (exact-code brief; M6 plan §3) | Qwen3.6-35B-A3B | 190 s | **Pass** | code and the three generated files identical to the reference; 503/503 pytest | — |
 | B-063 chapter 6's loader and helpers (exact-code brief) | Qwen3.6-35B-A3B | 68 s | **Pass** | identical to the reference; its own tests pass (sequenced final run, F-016) | — |
 | B-064 chapter 6's page and charts (exact-code brief) | Qwen3.6-35B-A3B | 619 s | **Fail (one line)** | charts and styles identical; in Trust.tsx it straightened the curly quotes around each example, which the judge's test didn't check | test tightened; B-064a |
+| B-064a chapter 6's examples keep their curly quotes (exact-code brief; fixes B-064) | Qwen3.6-35B-A3B | 20 s | **Pass** | identical to the reference | — |
