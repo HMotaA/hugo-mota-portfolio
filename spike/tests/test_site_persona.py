@@ -7,6 +7,7 @@ import pytest
 
 from spike.src.persona import answer as A
 from spike.src.persona import select as S
+from spike.src.persona import themes as TH
 from spike.src.site_export import persona as P
 from spike.tests.test_site_contract import validator
 
@@ -113,9 +114,9 @@ def test_each_customer_has_three_moments_and_the_recorded_answers(doc: dict, inp
 
 
 def test_a_hand_check_exclusion_leaves_the_answer_out(inputs: tuple) -> None:
-    selection, decisions, cards, estimates, raw, _, sha = inputs
+    selection, decisions, cards, estimates, raw, _, sha, *rest = inputs
     first = selection[1][0]
-    doc = P.to_site(selection, decisions, cards, estimates, raw, {(first, 1)}, sha)
+    doc = P.to_site(selection, decisions, cards, estimates, raw, {(first, 1)}, sha, *rest)
     answer = doc["types"][0]["customers"][0]["answers"][1]
     if answer["left_out"] in (None, "hand check"):
         assert answer == {**answer, "thought": None, "left_out": "hand check"}
@@ -157,3 +158,66 @@ def test_the_page_words_match_the_checks_and_stages() -> None:
     assert set(words["sources"]) == {"real", "synthetic", "research", "instruction"}
     assert "not their words" in words["persona"] and "{id}" in words["persona"]
     assert "don't predict" in words["honest"] and "chapter 6" in words["honest"]
+
+
+# B-069 (M5b plan, sections 4-5): the same call, one change at a time, and why the personas refuse.
+
+CALL_TEXTS = {
+    "same": P.SCRIPT,
+    "jargon": ("Phone call from your bank, the agent says: 'Hello, I'm calling about a term deposit: minimum "
+               "subscription 100 euros, 3-month maturity, TANB 2% gross, no commissions, capital reimbursed at "
+               "maturity. Would that interest you?'"),
+    "12-months": P.SCRIPT.replace("for 3 months", "for 12 months"),
+    "3-percent": P.SCRIPT.replace("it earns 2% a year", "it earns 3% a year"),
+}
+
+
+def test_the_four_calls_are_the_plan_s_appendix_a(doc: dict) -> None:
+    assert P.CALL_IDS == ("same", "jargon", "12-months", "3-percent")
+    assert doc["calls"]["texts"] == CALL_TEXTS
+
+
+def test_every_shown_customer_has_three_answers_per_call(doc: dict, inputs: tuple) -> None:
+    calls = {(r["call"], r["customer"], r["moment"]): r for r in inputs[7]}
+    assert len(calls) == 480
+    for t in doc["types"]:
+        for c in t["customers"]:
+            assert list(c["calls"]) == list(P.CALL_IDS)
+            for call, answers in c["calls"].items():
+                assert len(answers) == 3
+                for moment, a in enumerate(answers):
+                    r = calls[(call, c["customer_id"], moment)]
+                    assert a["stopped_at"] == A.stopped_at(r["answer"])
+                    if a["left_out"] is None:
+                        assert a["thought"] == r["answer"]["thought"]
+                    else:
+                        assert a["thought"] is None and a["left_out"] in A.LEFT_OUT
+
+
+def test_the_calls_hand_check_is_applied(doc: dict, inputs: tuple) -> None:
+    hand = inputs[10]
+    assert len(hand) == 78 and ("12-months", 2619, 2) in hand
+    by_id = {c["customer_id"]: c for t in doc["types"] for c in t["customers"]}
+    assert by_id[2619]["calls"]["12-months"][2] == {**by_id[2619]["calls"]["12-months"][2], "thought": None,
+                                                      "left_out": "hand check"}
+    left = sum(a["left_out"] is not None for c in by_id.values() for answers in c["calls"].values() for a in answers)
+    assert left >= 78
+
+
+def test_refusals_per_type_cover_every_recorded_customer_of_the_type(doc: dict, inputs: tuple) -> None:
+    themes = [r for r in inputs[8] if r["source"] == "example"]
+    assert sum(t["refusals"]["total"] for t in doc["types"]) == len(themes)
+    for t in doc["types"]:
+        r = t["refusals"]
+        assert r["total"] > 0 and len(r["top"]) == 3
+        assert abs(sum(r["families"].values()) - 1) < 1e-3
+        assert all(x["lever"] == TH.LEVERS[x["theme"]] for x in r["top"])
+
+
+def test_call_refusals_compare_the_shown_customers_only(doc: dict, inputs: tuple) -> None:
+    shown = {c["customer_id"] for t in doc["types"] for c in t["customers"]}
+    refusals = doc["calls"]["refusals"]
+    assert list(refusals) == ["example", *P.CALL_IDS]
+    for call, summary in refusals.items():
+        expected = [r for r in inputs[8] if r["source"] == call and r["customer"] in shown]
+        assert summary["total"] == len(expected)

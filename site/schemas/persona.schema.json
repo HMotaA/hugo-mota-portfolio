@@ -10,7 +10,8 @@
     "recording",
     "script",
     "checks",
-    "types"
+    "types",
+    "calls"
   ],
   "properties": {
     "contract": {
@@ -158,7 +159,8 @@
         "additionalProperties": false,
         "required": [
           "type_id",
-          "customers"
+          "customers",
+          "refusals"
         ],
         "properties": {
           "type_id": {
@@ -182,7 +184,8 @@
                 "earlier_campaigns",
                 "estimate",
                 "card",
-                "answers"
+                "answers",
+                "calls"
               ],
               "properties": {
                 "customer_id": {
@@ -319,10 +322,274 @@
                       }
                     }
                   }
+                },
+                "calls": {
+                  "description": "The same three moments, with the call changed (keys as in calls.texts).",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "same",
+                    "jargon",
+                    "12-months",
+                    "3-percent"
+                  ],
+                  "properties": {
+                    "same": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "stopped_at",
+                          "thought",
+                          "left_out"
+                        ],
+                        "properties": {
+                          "stopped_at": {
+                            "enum": [
+                              "understanding",
+                              "deal-breaker",
+                              "interest",
+                              "considering"
+                            ],
+                            "x-source": "ai-inferred"
+                          },
+                          "thought": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "The persona's words; null when the answer is left out.",
+                            "x-source": "ai-inferred"
+                          },
+                          "left_out": {
+                            "oneOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "$ref": "#/$defs/reason"
+                              }
+                            ],
+                            "x-source": "ai-inferred"
+                          }
+                        }
+                      }
+                    },
+                    "jargon": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "stopped_at",
+                          "thought",
+                          "left_out"
+                        ],
+                        "properties": {
+                          "stopped_at": {
+                            "enum": [
+                              "understanding",
+                              "deal-breaker",
+                              "interest",
+                              "considering"
+                            ],
+                            "x-source": "ai-inferred"
+                          },
+                          "thought": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "The persona's words; null when the answer is left out.",
+                            "x-source": "ai-inferred"
+                          },
+                          "left_out": {
+                            "oneOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "$ref": "#/$defs/reason"
+                              }
+                            ],
+                            "x-source": "ai-inferred"
+                          }
+                        }
+                      }
+                    },
+                    "12-months": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "stopped_at",
+                          "thought",
+                          "left_out"
+                        ],
+                        "properties": {
+                          "stopped_at": {
+                            "enum": [
+                              "understanding",
+                              "deal-breaker",
+                              "interest",
+                              "considering"
+                            ],
+                            "x-source": "ai-inferred"
+                          },
+                          "thought": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "The persona's words; null when the answer is left out.",
+                            "x-source": "ai-inferred"
+                          },
+                          "left_out": {
+                            "oneOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "$ref": "#/$defs/reason"
+                              }
+                            ],
+                            "x-source": "ai-inferred"
+                          }
+                        }
+                      }
+                    },
+                    "3-percent": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "stopped_at",
+                          "thought",
+                          "left_out"
+                        ],
+                        "properties": {
+                          "stopped_at": {
+                            "enum": [
+                              "understanding",
+                              "deal-breaker",
+                              "interest",
+                              "considering"
+                            ],
+                            "x-source": "ai-inferred"
+                          },
+                          "thought": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "The persona's words; null when the answer is left out.",
+                            "x-source": "ai-inferred"
+                          },
+                          "left_out": {
+                            "oneOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "$ref": "#/$defs/reason"
+                              }
+                            ],
+                            "x-source": "ai-inferred"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x-source": "ai-inferred"
                 }
               }
             }
+          },
+          "refusals": {
+            "$ref": "#/$defs/summary",
+            "description": "Why this type's personas refused the example call: every recorded 2008-09 customer of the type whose answer passed the checks, by theme (sorted by the local model; hand-checked sample).",
+            "x-source": "ai-inferred"
           }
+        }
+      }
+    },
+    "calls": {
+      "description": "M5b: the same call, one change at a time (the plan's appendix A), and the refusals' themes per call over the 40 customers. AI-inferred, recorded; not a forecast.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "texts",
+        "refusals"
+      ],
+      "properties": {
+        "texts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "same",
+            "jargon",
+            "12-months",
+            "3-percent"
+          ],
+          "properties": {
+            "same": {
+              "type": "string",
+              "minLength": 40
+            },
+            "jargon": {
+              "type": "string",
+              "minLength": 40
+            },
+            "12-months": {
+              "type": "string",
+              "minLength": 40
+            },
+            "3-percent": {
+              "type": "string",
+              "minLength": 40
+            }
+          },
+          "x-source": "illustrative"
+        },
+        "refusals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "example",
+            "same",
+            "jargon",
+            "12-months",
+            "3-percent"
+          ],
+          "properties": {
+            "example": {
+              "$ref": "#/$defs/summary"
+            },
+            "same": {
+              "$ref": "#/$defs/summary"
+            },
+            "jargon": {
+              "$ref": "#/$defs/summary"
+            },
+            "12-months": {
+              "$ref": "#/$defs/summary"
+            },
+            "3-percent": {
+              "$ref": "#/$defs/summary"
+            }
+          },
+          "x-source": "ai-inferred"
         }
       }
     }
@@ -336,6 +603,55 @@
         "facts",
         "hand check"
       ]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "families",
+        "top"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "families": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "top": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "theme",
+              "share",
+              "lever"
+            ],
+            "properties": {
+              "theme": {
+                "type": "string"
+              },
+              "share": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "lever": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
