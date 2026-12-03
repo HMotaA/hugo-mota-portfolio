@@ -47,11 +47,9 @@ export default function Try() {
           One offer ({describeOffer(offer)}), four channels, and 200 possible futures drawn from the simulated message
           history. Each dot is one future's acceptance rate. The label says how often the leading
           channel stays within 1 point of the best: <b>Robust</b> (80% of futures or more), <b>Leaning</b> (50–80%),
-          <b> Depends on assumptions</b> (under 50%). The numbers show the method, not real behaviour. Build
-          your own offer with the switches; whom to call is below.
+          <b> Depends on assumptions</b> (under 50%). The numbers show the method, not real behaviour. Change
+          the offer below the chart.
         </p>
-        <OfferSwitches offer={offer} onChange={chooseOffer} />
-        <p className="note">{hasRecordedCall(offer) ? story.builder.recorded : story.builder.not_recorded}</p>
         <div className="controls">
           {types.length > 0 ? <TypePicker types={types} value={type} onChange={select} /> : null}
           <button type="button" className="btn" onClick={runAgain} disabled={!fan}>
@@ -73,6 +71,8 @@ export default function Try() {
             <p className="verdict" aria-live="polite">
               {verdictText(fan, name)}.
             </p>
+            <OfferSwitches offer={offer} onChange={chooseOffer} />
+            <p className="note">{hasRecordedCall(offer) ? story.builder.recorded : story.builder.not_recorded}</p>
             <details className="astable">
               <summary>Show as a table</summary>
               <table>

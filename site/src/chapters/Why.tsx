@@ -7,8 +7,10 @@ import { useSelectedType } from "../app/selectedType";
 import { useEngineData } from "../data/engineData";
 import { useOffer } from "../engine/offer";
 import { useTypesData } from "../data/typesData";
+import { usePersonaData } from "../data/personaData";
 import { useRun } from "../engine/useRun";
 import { describeOffer, OfferSwitches } from "./OfferSwitches";
+import { Refusals } from "./Refusals";
 import { riverRows } from "./rivers";
 import { RiversChart } from "./RiversChart";
 import { shownType, TypePicker } from "./TypePicker";
@@ -16,6 +18,7 @@ import { shownType, TypePicker } from "./TypePicker";
 export default function Why() {
   const site = useTypesData();
   const engine = useEngineData();
+  const persona = usePersonaData();
   const [selected, select] = useSelectedType();
   const [offer, chooseOffer] = useOffer();
   const types = site.data?.types ?? [];
@@ -54,6 +57,9 @@ export default function Why() {
             campaigns, so they don't match the real yes-rates in chapter 2: compare the channels with each other. What
             AI personas said to this offer, and why some refused, is in chapter 3.
           </p>
+        ) : null}
+        {rows && persona.data ? (
+          <Refusals summary={persona.data.types.find((t) => t.type_id === type)?.refusals ?? { total: 0, families: {}, top: [] }} />
         ) : null}
         {rows ? <NextChapter from={4} /> : null}
       </div>

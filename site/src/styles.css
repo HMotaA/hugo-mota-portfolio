@@ -253,3 +253,10 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .decisions li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--rule) }
 .decisions .meta { grid-column: 2 / 4; color: var(--dust); font: 500 12px var(--font-data) }
 .decisions li.no b { color: var(--dust); font-weight: 500 }
+.refusals { margin: 28px 0 8px; max-width: 760px }
+.families { list-style: none; margin: 10px 0 6px; padding: 0; display: grid; gap: 6px }
+.families li { position: relative; padding: 4px 8px; border-radius: 8px; overflow: hidden }
+.families .bar { position: absolute; inset: 0 auto 0 0; background: var(--panel); border-right: 2px solid var(--dust); z-index: 0 }
+.families li > span:last-child { position: relative; z-index: 1 }
+.themes { margin: 8px 0 12px; padding-left: 20px; display: grid; gap: 6px }
+.calls { margin: 0 0 10px }
