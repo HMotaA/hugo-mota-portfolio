@@ -92,7 +92,8 @@ describe("the helpers", () => {
     expect(longDate("2026-12-02")).toBe("2 December 2026");
     expect(longDate("2009-01-31")).toBe("31 January 2009");
     const line = footerLine(doc.recording);
-    expect(line).toMatch(/^Recorded 2 December 2026 with Qwen3\.6-27B, card v6 \+ R1 line, before the 2010 data was opened\./);
+    expect(line).toMatch(/^Recorded 2 December 2026 with Qwen3\.6-27B, before the 2010 data was opened\./);
+    expect(line).not.toContain("R1");
     expect(line).toContain(doc.recording.rule);
     expect(line).toMatch(/How the answers were checked: chapter 7\.$/);
   });

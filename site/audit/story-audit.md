@@ -76,15 +76,25 @@
 
 **Result: PASS** (scripted checks only; the cold-reader test and the judge's reading are sections 3 and 4 of the skill).
 
-## Three rounds (2026-12-03)
+## Rounds (2026-12-03)
 
 | Round | What changed | Scripted check | Cold reader (a new agent each time) |
 |---|---|---|---|
 | 1 | — (the site as M4 left it) | **Fail**: chapters 3 and 6 served no part of the Big Idea; the protagonist missing from half the chapters; "group" for "type"; no hand-offs | Central idea read as "types, then a channel simulator"; no "but"; chapter 2 "removable"; lost on unexplained names, milestone codes, the 2010 status |
 | 2 | Owner's Big Idea; `story.json` hand-offs and placeholder teasers (B-049); one vocabulary; model-card fixes | **Pass** | The "but" now visible in chapter 3; still lost on "persona" meaning two layers, the placeholder header style, the rivers' unlabelled number |
 | 3 | "Customer types" (persona means the AI layer only); placeholder headers and the rivers' column heading (B-050); chapter 1's hand-off; the reader got screenshots too | **Pass, no warnings** | Central idea: real types → a labelled simulation for the channel → AI personas for the "why" (chapter 3) → a sealed 2010 test (chapter 6). The idea's "therefore" is understood, but as a **promise**: chapters 3 and 6 are not built |
+| 4 | Chapter 3 built (M5: B-056 to B-060a) | **Pass, no warnings** | Chapter 3 read as real content: "AI personas that explain a no in plain words, with a strong disclaimer that they don't predict anything". Lost on: the question's "30% customer" against customers rated 3–10%; a card whose first answer is left out looked blank, "like a bug"; the call's label ("the offer chapters 4 and 5 use") against chapter 4's "a different offer" |
+| 5 | Chapter 3's question "Why would someone still say no?", a note on a left-out first answer, the call's label (B-061; `story.json`) | **Pass, no warnings** | Central idea: real data shows which customers say yes, AI personas suggest why a likely customer might still say no, the layers kept apart and labelled. Chapter 3: "the numbers can't explain a no, so AI personas give reasons… honest that they don't predict anything" (the M5 done-when). Lost on: "card v6 + R1 line" (jargon; removed from the footer afterwards); chapter 4's menu name; chapter 5's "come next"; chapter 6 empty, and chapter 3's line on 2010 read as a spoiler |
 
-## Verdict
+## Verdict (round 5, after M5)
+
+**Scripted checks: pass. Cold reader: pass for chapter 3.** The fresh reader retells chapter 3 as the plan intends:
+the AI explains why someone might say no and does not predict who will. What remains is the story's ending: chapter 6
+(the 2010 test, M6) is still a placeholder, so the reader ends on "a method, not a finding". Chapter 3's line that the
+personas didn't predict 2010 was read as a spoiler; it stays, by the owner's decision M5-4 (a reader must never take an
+explanation for a prediction). Chapter 5's "come next" points to M5b's offer builder.
+
+### Round 3's verdict (kept for the record)
 
 **Scripted checks: pass. Cold reader: partial, for a structural reason.** The story now states the Big Idea's "but"
 and "therefore" and every chapter hands off to the next, but the two chapters that pay the idea off (3, the AI personas;

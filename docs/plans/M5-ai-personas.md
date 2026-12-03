@@ -198,3 +198,13 @@ card or model run.
 | Too much build: module promotion, themes, 12 briefs (zoom-out) | 5 briefs; refusal themes and levers moved to M5b's rejection map |
 | Undefined terms (comprehension) | Section 0 rewritten; E2, E7, decision B, `make live` defined |
 | Budgets in gzip; schema location; `shownType` needs types data; forest estimate read as an observed rate (codebase) | Section 4 and 3.2 corrected |
+
+## 13. Status (2026-12-03)
+
+Built on branch `m5`: B-056 to B-061 (B-060a fixed one dropped word), all by the local coder, each identical to the
+judge's reference. Every gate passes (Python 476 tests, site 346 unit and 54 end-to-end, budgets, Lighthouse 14/14,
+ui-audit, story check). The hand check left out 12 of the 120 shown answers; with the automated checks, 28 of 120 are
+left out, and three types pass the plan's "more than a quarter" line (type 4: 5 of 12; types 1 and 9: 4 of 12), which
+the judge reports to the owner with the PR. Process slips logged: F-016 (a final run that could not pass) and B-060's
+loose test; both prevention rules are in `coder-brief`.
+

@@ -33,7 +33,7 @@
     "card": "Show the persona's card",
     "card_note": "Everything the persona was told, sentence by sentence. The money background, bank habits and staff notes are synthetic, written by this project's generator; the judge wrote the note templates.",
     "so_what": "Read the reasons, not the verdicts: the reason that comes up most is the next thing to test with real customers.",
-    "footer": "Recorded {recorded} with {model}, {card}, before the 2010 data was opened. How the four were chosen: {rule} How the answers were checked: chapter 7.",
+    "footer": "Recorded {recorded} with {model}, before the 2010 data was opened. How the four were chosen: {rule} How the answers were checked: chapter 7.",
     "stopped": {
       "understanding": "Didn't understand the offer",
       "deal-breaker": "Said no: a deal-breaker",
