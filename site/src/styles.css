@@ -106,7 +106,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .rivers { max-width: 760px; margin-bottom: 24px }
 .riverlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px }
 .river { display: grid; grid-template-columns: 84px minmax(0, 1fr) 56px; gap: 10px; align-items: center }
-.river .lab { color: var(--dust); font: 500 12px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em }
+.river .lab { color: var(--dust); font: 500 12px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap }
 .track { position: relative; height: 26px; border-radius: 6px; background: var(--panel); overflow: hidden; display: block }
 .track > span { position: absolute; top: 0; bottom: 0; left: 0 }
 .track .open { background: var(--d); border: 1.5px solid var(--c); border-radius: 6px; box-sizing: border-box }
@@ -118,10 +118,22 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .legend .key.open { background: var(--d); border: 1.5px solid var(--c); box-sizing: border-box }
 .legend .key.yes-open { background: var(--c) }
 .legend .key.yes-call { background: repeating-linear-gradient(135deg, var(--c) 0 3px, var(--d) 3px 6px) }
-@media (max-width: 480px) { .river { grid-template-columns: 64px minmax(0, 1fr) 48px; gap: 8px } }
+@media (max-width: 480px) { .river { grid-template-columns: 80px minmax(0, 1fr) 44px; gap: 8px } }
 
 /* chapter 5: the fan */
 .fanfig { background: var(--panel); border-radius: 14px; padding: 12px 12px 4px; max-width: 860px; margin-bottom: 14px }
 canvas.fan { width: 100%; height: 300px; display: block }
 @media (max-width: 640px) { canvas.fan { height: 280px } }
+
+/* chapters 4 and 5: badges in headings, controls, the verdict */
+h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
+.chip.syn { border-style: dashed }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; margin: 0 0 16px }
+.picker { display: grid; justify-items: start; gap: 6px; margin: 0 0 16px }
+.controls .picker { margin: 0 }
+.picker select { font: 500 14px var(--font-body); color: var(--star); background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 8px 10px; max-width: 100% }
+.btn { font: 600 14px var(--font-body); color: var(--night); background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer }
+.btn:disabled { opacity: 0.5; cursor: default }
+.verdict { font-family: var(--font-display); font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.3; max-width: 52ch; margin: 0 0 14px; text-wrap: balance }
+.ch .note { max-width: 72ch }
 

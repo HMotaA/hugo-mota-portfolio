@@ -14,8 +14,8 @@ export const CHAPTERS: readonly Chapter[] = [
   { n: 1, path: "/", title: "Meet them", question: "Who are the bank's customers?", arrives: null },
   { n: 2, path: "/types", title: "Ten kinds of people", question: "Who says yes?", arrives: null },
   { n: 3, path: "/persona", title: "What the numbers can't see", question: "Why does a 30% customer still say no?", arrives: "M5" },
-  { n: 4, path: "/why", title: "Why they say yes or no", question: "Where does the offer lose people?", arrives: "M4" },
-  { n: 5, path: "/try", title: "Try it", question: "What would my offer do?", arrives: "M4–M5" },
+  { n: 4, path: "/why", title: "Why they say yes or no", question: "Where does the offer lose people?", arrives: null },
+  { n: 5, path: "/try", title: "Try it", question: "What would my offer do?", arrives: null },
   { n: 6, path: "/trust", title: "Can we trust it?", question: "Does it hold up?", arrives: "M6" },
   { n: 7, path: "/built", title: "How it's built", question: "What's real, what's synthetic?", arrives: "v0.1" },
 ];

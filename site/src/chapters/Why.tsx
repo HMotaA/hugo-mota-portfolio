@@ -1,7 +1,53 @@
-/** Chapter 4, "Why they say yes or no": loaded lazily, so its code stays out of the first load. A placeholder until B-042. */
-import { ChapterPlaceholder } from "../app/ChapterPlaceholder";
-import { chapterNumber } from "../app/chapters";
+/** Chapter 4, Why they say yes or no: for the chosen type and the story's example offer, out of 100 contacted on each
+ * channel, how many open the message and how many say yes (the rivers), averaged over the engine's 200 futures.
+ * Loaded lazily with the engine data. */
+import { useMemo } from "react";
+import { useSelectedType } from "../app/selectedType";
+import { useEngineData } from "../data/engineData";
+import { useSiteData } from "../data/useSiteData";
+import { runCached } from "../engine/run";
+import { riverRows } from "./rivers";
+import { RiversChart } from "./RiversChart";
+import { shownType, TypePicker } from "./TypePicker";
 
 export default function Why() {
-  return <ChapterPlaceholder chapter={chapterNumber(4)} />;
+  const site = useSiteData();
+  const engine = useEngineData();
+  const [selected, select] = useSelectedType();
+  const types = site.data?.types.types ?? [];
+  const type = shownType(selected, types);
+  const name = types.find((t) => t.type_id === type)?.name ?? `Type ${type}`;
+  const doc = engine.data;
+  const rows = useMemo(() => (doc ? riverRows(runCached(doc, doc.constants.seed), doc, type - 1) : null), [doc, type]);
+  const error = site.error ?? engine.error;
+
+  return (
+    <section className="ch" aria-labelledby="chapter-4">
+      <div className="wrap">
+        <p className="eyebrow">
+          4 · <span className="q">Where does the offer lose people?</span>
+        </p>
+        <h1 id="chapter-4">
+          Who opens the message, and who says yes <span className="chip syn">◇ Synthetic</span>
+        </h1>
+        <p className="lede">
+          <b>{name}</b>
+          {selected === null ? " (the type that says yes most often; pick another below)" : ""}: out of 100 contacted on
+          each channel with a plain 3-month offer at 2%, sent after payday, how many open the message and how many say
+          yes. The message history is simulated, so these numbers show the method, not real behaviour.
+        </p>
+        {types.length > 0 ? <TypePicker types={types} value={type} onChange={select} /> : null}
+        {error ? <p className="note">The data could not load: {error}</p> : null}
+        {!rows && !error ? <p className="note">Loading the engine…</p> : null}
+        {rows ? <RiversChart rows={rows} type={type} /> : null}
+        {rows ? (
+          <p className="note">
+            Averages over the engine's 200 possible futures. Yes on a call-back counts people who never opened the
+            message but said yes when the bank called. What the AI personas say about this offer, and why some refuse,
+            arrives in M5.
+          </p>
+        ) : null}
+      </div>
+    </section>
+  );
 }

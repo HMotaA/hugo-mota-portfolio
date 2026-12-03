@@ -11,6 +11,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   runs (2 of 3 first-time passes, median 123 s against the 27B's 148.5 s). The 27B remains the fallback.
 
 ### Added
+- Chapters 4 and 5 (B-042a, B-042b, written by the local coder): the rivers for the chosen type, and the 200 futures
+  with the verdict, a table and Run again; the seed lives in the link (`?seed=`) so a shared link shows the same
+  futures; a type picker; Synthetic badges in the headings and the "method, not real behaviour" caveat.
 - The fan chart (B-041, written by the local coder): the 200 futures of each channel as dots arriving in a wave, then
   the median ticks and an ellipse around the leading channel's middle 80%; drawn at the screen's pixel density; the
   end state at once with reduced motion.
