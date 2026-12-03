@@ -90,6 +90,7 @@ describe("chapter 6, the page", () => {
     expect(examples[0]?.querySelector(".meta")?.textContent).toBe(
       `The algorithm: ${pct(doc.ai_layer.examples[0]?.forest_p ?? 0)} chance · really: said no · the persona: Said no: a deal-breaker`,
     );
+    expect(examples[0]?.querySelector("blockquote")?.textContent).toBe(`“${doc.ai_layer.examples[0]?.thought}”`);
     expect(screen.getByText(combinedLine(doc.ai_layer.combined))).toBeTruthy();
     const text = document.body.textContent ?? "";
     expect(text).not.toMatch(/made (it|the (forest|algorithm)) worse|at chance|failed/i);  // never framed as a rival

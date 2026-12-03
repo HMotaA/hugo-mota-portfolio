@@ -195,3 +195,44 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .sowhat { margin-bottom: 10px }
 .recorded { font-size: 0.88rem; margin-bottom: 8px }
 .answer.left .why { font-style: normal }
+
+/* chapter 6: can we trust it? */
+.rules { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; max-width: 72ch }
+.rules li { line-height: 1.5 }
+.verdict { display: inline-block; min-width: 44px; margin-right: 8px; padding: 1px 8px; border-radius: 999px; font: 600 11px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em; text-align: center; border: 1px solid var(--rule) }
+.verdict.pass { color: var(--star) } .verdict.miss { color: var(--dust); border-style: dashed } .verdict.result { color: var(--dust) }
+.tfig { margin: 8px 0 20px; max-width: 760px }
+.chart { width: 100%; height: auto; display: block }
+.chart text { font: 12px var(--font-data); fill: var(--dust) }
+.chart .name { fill: var(--star); font-family: var(--font-body) }
+.chart .axis line { stroke: var(--grid) }
+.chart .band { fill: var(--grid) }
+.chart .observed { stroke: var(--faint); stroke-width: 2; stroke-dasharray: 4 3 }
+.chart .range { stroke: var(--dust); stroke-width: 2 }
+.chart .real { stroke-width: 3 }
+.chart .diagonal { stroke: var(--faint); stroke-dasharray: 4 3 }
+.results { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; margin-bottom: 8px }
+.results caption { text-align: left; color: var(--dust); padding-bottom: 8px }
+.results th, .results td { text-align: left; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--rule); white-space: nowrap }
+.results thead th { color: var(--dust); font: 500 12px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em }
+.results tbody th { font-weight: 400 }
+.value, .meaning { margin: 12px 0 16px; padding-left: 20px; display: grid; gap: 8px; max-width: 72ch }
+.sub3 { font: 600 1rem var(--font-body); margin: 20px 0 10px }
+.examples { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px }
+.examples li { background: var(--panel); border-radius: 12px; padding: 12px 14px }
+.examples .meta { margin: 0 0 6px; color: var(--dust); font: 500 12px var(--font-data) }
+.examples blockquote { margin: 0 }
+@media (max-width: 600px) {
+  .results thead { display: none }
+  .results tr { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--rule) }
+  .results th, .results td { border: 0; padding: 0; white-space: normal }
+  .results td::before { content: attr(data-label) ": "; color: var(--dust) }
+}
+.key { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--dust); font-size: 0.88rem }
+.key li { display: inline-flex; align-items: center; gap: 6px }
+.chart.calib { max-width: 460px }
+@media (max-width: 600px) {
+  .tfig { overflow-x: auto }
+  .tfig .chart { min-width: 560px }
+  .tfig .chart.calib { min-width: 400px }
+}
