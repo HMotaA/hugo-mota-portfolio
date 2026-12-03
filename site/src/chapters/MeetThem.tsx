@@ -1,5 +1,6 @@
 /** Chapter 1, Meet them: the galaxy of 31,294 real customers, with the type list as its keyboard and no-3D twin. */
 import { useMemo, useState } from "react";
+import { NextChapter } from "../app/NextChapter";
 import { useSelectedType } from "../app/selectedType";
 import { useSiteData } from "../data/useSiteData";
 import { hasWebGL } from "../galaxy/webgl";
@@ -33,8 +34,8 @@ export function MeetThem() {
             </p>
             <h1 id="chapter-1">31,294 real customers. Ten kinds of people.</h1>
             <p className="lede">
-              Each point is one customer of a Portuguese bank, 2008–09. The higher a group floats, the more likely people
-              like them were to say yes to a savings offer. The bright ones did. <span className="chip">● Real</span>
+              Each point in this galaxy is one customer of a Portuguese bank, 2008–09. The higher a type floats, the more
+              likely its people were to say yes to a savings offer. The bright ones did. <span className="chip">● Real</span>
             </p>
           </div>
         </div>
@@ -45,6 +46,7 @@ export function MeetThem() {
         </p>
         {!webgl ? <p className="note">This browser can't show the 3D view; the list below has the same ten types.</p> : null}
         {data ? <TypeList types={data.types.types} selected={selected} onSelect={select} /> : null}
+        <NextChapter from={1} />
       </div>
     </section>
   );

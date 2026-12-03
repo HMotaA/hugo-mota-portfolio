@@ -261,6 +261,16 @@
    "bg": "--type-10-dim",
    "kind": "texture",
    "reason": "Rivers yes segment against the opened fill: never adjacent since every yes segment ends in a 2 px --night edge (the type colour on --night is the checked pair); the call-back stripes alternate the two on purpose, as texture"
+  },
+  {
+   "fg": "--star",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--dust",
+   "bg": "--night",
+   "kind": "text"
   }
  ],
  "distinct": []

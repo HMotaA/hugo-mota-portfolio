@@ -3,6 +3,7 @@
  * in the link (?seed=). Loaded lazily with the engine data. */
 import { useMemo } from "react";
 import { useSeed } from "../app/seed";
+import { NextChapter } from "../app/NextChapter";
 import { useSelectedType } from "../app/selectedType";
 import { useEngineData } from "../data/engineData";
 import { useTypesData } from "../data/typesData";
@@ -39,8 +40,8 @@ export default function Try() {
           One offer (plain, 3 months, 2%, sent after payday), four channels, and 200 possible futures drawn from the
           simulated message history. Each dot is one future's acceptance rate. The label says how often the leading
           channel stays within 1 point of the best: <b>Robust</b> (80% of futures or more), <b>Leaning</b> (50–80%),
-          <b> Depends on assumptions</b> (under 50%). The numbers show the method, not real behaviour. Whom to call
-          (decision B) and building your own offer arrive in M5.
+          <b> Depends on assumptions</b> (under 50%). The numbers show the method, not real behaviour. Deciding
+          whom to call, and building your own offer, come next.
         </p>
         <div className="controls">
           {types.length > 0 ? <TypePicker types={types} value={type} onChange={select} /> : null}
@@ -100,6 +101,7 @@ export default function Try() {
           </>
         ) : null}
         <BenchNote doc={doc} />
+        <NextChapter from={5} />
       </div>
     </section>
   );

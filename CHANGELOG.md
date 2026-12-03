@@ -18,6 +18,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   ui-audit measured 2.57–2.90:1 for types 1, 7, 8 and 10).
 
 ### Added
+- The story's thread (B-049, written by the local coder; words by the judge in `site/src/content/story.json`): every
+  chapter ends with a hand-off that carries the story on and keeps the chosen type; chapters 3 and 6 say what they will
+  show, in the owner's central idea (an algorithm learns the past but can't see the person; AI simulates each customer
+  to understand how they might respond); one name per concept; no milestone codes on the pages.
 - Lighthouse gate in CI (13.6.0): every route, phone and desktop, median of 3 runs; accessibility 100, best practices
   100, performance 96–100 on a simulated phone. The local test server now sends Brotli, as Cloudflare Pages does.
 - `?bench` on chapter 5 (B-044, B-044a, written by the local coder): times 10 reseeds of 200 futures after 2 warm-ups

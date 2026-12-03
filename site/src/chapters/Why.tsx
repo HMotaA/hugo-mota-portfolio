@@ -2,6 +2,7 @@
  * channel, how many open the message and how many say yes (the rivers), averaged over the engine's 200 futures.
  * Loaded lazily with the engine data. */
 import { useMemo } from "react";
+import { NextChapter } from "../app/NextChapter";
 import { useSelectedType } from "../app/selectedType";
 import { useEngineData } from "../data/engineData";
 import { useTypesData } from "../data/typesData";
@@ -34,7 +35,7 @@ export default function Why() {
           <b>{name}</b>
           {selected === null ? " (the type that says yes most often; pick another below)" : ""}: out of 100 contacted on
           each channel with a plain 3-month offer at 2%, sent after payday, how many open the message and how many say
-          yes. The message history is simulated, so these numbers show the method, not real behaviour.
+          yes: the rivers below. The message history is simulated, so these numbers show the method, not real behaviour.
         </p>
         {types.length > 0 ? <TypePicker types={types} value={type} onChange={select} /> : null}
         {error ? <p className="note">The data could not load: {error}</p> : null}
@@ -43,10 +44,12 @@ export default function Why() {
         {rows ? (
           <p className="note">
             Averages over the engine's 200 possible futures. Yes on a call-back counts people who never opened the
-            message but said yes when the bank called. What the AI personas say about this offer, and why some refuse,
-            arrives in M5.
+            message but said yes when the bank called. These rates come from a simulated history of a different offer,
+            so they don't match the real yes-rates in chapter 2: compare the channels with each other. What the AI
+            personas say about this offer, and why some refuse, comes with chapter 3.
           </p>
         ) : null}
+        <NextChapter from={4} />
       </div>
     </section>
   );

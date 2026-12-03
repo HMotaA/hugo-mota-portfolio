@@ -48,6 +48,8 @@
 | light | --type-9 on --type-9-dim (texture) | 4.34:1 | accepted: Rivers yes segment against the opened fill: never adjacent since every yes segment ends in a 2 px --night edge (the type colour on --night is the checked pair); the call-back stripes alternate the two on purpose, as texture | ✅ |
 | light | --type-10 on --night (graphic) | 8.80:1 | 3.0:1 | ✅ |
 | light | --type-10 on --type-10-dim (texture) | 2.66:1 | accepted: Rivers yes segment against the opened fill: never adjacent since every yes segment ends in a 2 px --night edge (the type colour on --night is the checked pair); the call-back stripes alternate the two on purpose, as texture | ✅ |
+| light | --star on --night (text) | 16.78:1 | 4.5:1 | ✅ |
+| light | --dust on --night (text) | 8.45:1 | 4.5:1 | ✅ |
 | dark | --night on --accent (text) | 12.59:1 | 4.5:1 | ✅ |
 | dark | --accent on --panel (text) | 11.62:1 | 4.5:1 | ✅ |
 | dark | --accent on --night (text) | 12.59:1 | 4.5:1 | ✅ |
@@ -96,5 +98,7 @@
 | dark | --type-9 on --type-9-dim (texture) | 4.34:1 | accepted: Rivers yes segment against the opened fill: never adjacent since every yes segment ends in a 2 px --night edge (the type colour on --night is the checked pair); the call-back stripes alternate the two on purpose, as texture | ✅ |
 | dark | --type-10 on --night (graphic) | 8.80:1 | 3.0:1 | ✅ |
 | dark | --type-10 on --type-10-dim (texture) | 2.66:1 | accepted: Rivers yes segment against the opened fill: never adjacent since every yes segment ends in a 2 px --night edge (the type colour on --night is the checked pair); the call-back stripes alternate the two on purpose, as texture | ✅ |
+| dark | --star on --night (text) | 16.78:1 | 4.5:1 | ✅ |
+| dark | --dust on --night (text) | 8.45:1 | 4.5:1 | ✅ |
 
 Raw colours outside token blocks: none
