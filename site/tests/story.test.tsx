@@ -51,7 +51,7 @@ describe("NextChapter", () => {
 });
 
 describe("placeholders tell the story", () => {
-  test.each([3, 6])("chapter %i: its question, the story it will tell, Coming next, and the hand-off", (n) => {
+  test.each([6])("chapter %i: its question, the story it will tell, Coming next, and the hand-off", (n) => {
     at("/x", <ChapterPlaceholder chapter={chapterNumber(n)} />);
     const teasers = Array.from(document.querySelectorAll(".teaser")).map((p) => p.textContent);
     expect(teasers).toEqual(story.placeholders[String(n) as keyof typeof story.placeholders]);
@@ -59,9 +59,7 @@ describe("placeholders tell the story", () => {
     expect(screen.getByRole("navigation", { name: "Next chapter" })).toBeTruthy();
   });
 
-  test("chapter 3 carries the story's 'but' in the owner's terms", () => {
-    at("/x", <ChapterPlaceholder chapter={chapterNumber(3)} />);
-    expect(screen.getByText(/But it can't see the person/)).toBeTruthy();
-    expect(screen.getByText(/AI simulates each customer as a persona, from who they are/)).toBeTruthy();
+  test("chapter 3 is built, so only chapter 6 keeps a placeholder text", () => {
+    expect(Object.keys(story.placeholders)).toEqual(["6"]);
   });
 });

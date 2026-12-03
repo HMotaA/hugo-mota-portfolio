@@ -96,10 +96,7 @@ describe("chapters and cold links", () => {
     expect(screen.getByRole("status").textContent).toBe("Loading the chapter…");
   });
 
-  test("chapters 3 and 6 are not lazy: their placeholder shows at once", () => {
-    at("/persona");
-    expect(screen.getByRole("heading", { level: 1, name: "What the numbers can't see" })).toBeTruthy();
-    cleanup();
+  test("chapter 6 is not lazy: its placeholder shows at once", () => {
     at("/trust");
     expect(screen.getByRole("heading", { level: 1, name: "Can we trust it?" })).toBeTruthy();
   });

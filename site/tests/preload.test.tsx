@@ -25,8 +25,8 @@ describe("routePath", () => {
 });
 
 describe("preloadChapter", () => {
-  test("the lazy chapters are 4, 5 and 7", () => {
-    expect(Object.keys(CHAPTER_CODE).sort()).toEqual(["/built", "/try", "/why"]);
+  test("the lazy chapters are 3, 4, 5 and 7", () => {
+    expect(Object.keys(CHAPTER_CODE).sort()).toEqual(["/built", "/persona", "/try", "/why"]);
   });
 
   test("a path that is not a lazy chapter resolves and does nothing", async () => {

@@ -83,7 +83,7 @@ describe("chapter 4, the rivers", () => {
     const shown = Array.from(document.querySelectorAll(".river .rnum")).map((e) => e.textContent);
     expect(shown).toEqual(expected.map((r) => `${r.yes.toFixed(1)}%`));
     expect(document.querySelector(".rivers")?.getAttribute("data-type")).toBe("3");
-    expect(screen.getByText(/comes with chapter 3/)).toBeTruthy();
+    expect(screen.getByText(/AI personas said to this offer, and why some refused, is in chapter 3/)).toBeTruthy();
     expect(screen.getByText(/so they don't match the real yes-rates in chapter 2/)).toBeTruthy();
     expect(screen.getByText(/follows the simulator's stated rules \(chapter 7\), not real\s+campaigns/)).toBeTruthy();
     expect(screen.getByText(/chapter 5 shows them one by one/)).toBeTruthy();

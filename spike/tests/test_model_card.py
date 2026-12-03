@@ -44,7 +44,7 @@ def test_shape(card: dict) -> None:
     assert card["protocol"] and card["limits"]
 
 
-@pytest.mark.parametrize("i", range(18))
+@pytest.mark.parametrize("i", range(22))
 def test_every_fact_matches_its_file(card: dict, i: int) -> None:
     fact = card["facts"][i]
     assert set(fact) == {"layer", "label", "display", "file", "pointer", "value"}
@@ -54,8 +54,8 @@ def test_every_fact_matches_its_file(card: dict, i: int) -> None:
     assert any(fact["display"].startswith(form) for form in shown(fact["value"])), fact
 
 
-def test_eighteen_facts(card: dict) -> None:
-    assert len(card["facts"]) == 18
+def test_twenty_two_facts(card: dict) -> None:
+    assert len(card["facts"]) == 22
 
 
 def test_the_check_3_fact_counts_every_robust_call(card: dict) -> None:

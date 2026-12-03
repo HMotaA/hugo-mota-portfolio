@@ -147,3 +147,13 @@ def test_no_2010_customer_is_shown(doc: dict) -> None:
 
 def test_the_committed_file_is_fresh(doc: dict) -> None:
     assert P.OUT.read_text() == json.dumps(doc, separators=(",", ":"), ensure_ascii=False) + "\n"
+
+
+def test_the_page_words_match_the_checks_and_stages() -> None:
+    """The judge's copy in story.json names every left-out reason in the export's words, and every stage."""
+    words = json.loads((P.REPO / "site" / "src" / "content" / "story.json").read_text())["persona"]
+    assert words["left_out"] == A.LEFT_OUT
+    assert set(words["stopped"]) == {"understanding", "deal-breaker", "interest", "considering"}
+    assert set(words["sources"]) == {"real", "synthetic", "research", "instruction"}
+    assert "not their words" in words["persona"] and "{id}" in words["persona"]
+    assert "don't predict" in words["honest"] and "chapter 6" in words["honest"]

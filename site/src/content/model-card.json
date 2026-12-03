@@ -8,7 +8,7 @@
       "mark": "●",
       "name": "Real",
       "what": "A Portuguese bank's phone campaigns for a term deposit, May 2008 to November 2010: who each customer was and whether they said yes. Public data (UCI Bank Marketing, CC BY 4.0; Moro, Cortez & Rita, 2014). Real means it comes from this data, including the models fitted on it.",
-      "used_for": "The galaxy and the ten customer types (chapters 1 and 2). The random forest's score for each customer comes with chapter 3."
+      "used_for": "The galaxy and the ten customer types (chapters 1 and 2), and the random forest's estimate for each customer on chapter 3."
     },
     {
       "source": "synthetic",
@@ -22,7 +22,7 @@
       "mark": "✦",
       "name": "AI",
       "what": "AI personas: persona cards answered by a local language model: why a customer like this might say no, how to reach them, and when. The answers are recorded once and kept in their own field.",
-      "used_for": "Chapter 3 (coming next). The site's data contract rejects any number that mixes the forest with the AI personas."
+      "used_for": "Chapter 3: four customers of each type and what their AI personas said, recorded before the 2010 data was opened. Answers that fail a check are left out, never replaced. The site's data contract rejects any number that mixes the forest with the AI personas."
     }
   ],
   "facts": [
@@ -43,7 +43,11 @@
     { "layer": "synthetic", "label": "Model-error noise added to every cell (logit scale)", "display": "0.035", "file": "reports/simulator_pilot.json", "pointer": "/check_1_structural/sigma_model", "value": 0.035250135847232626 },
     { "layer": "synthetic", "label": "Check 2: known effects recovered with the right sign", "display": "100%", "file": "reports/simulator_pilot.json", "pointer": "/check_2_estimation/sign_agreement", "value": 1.0 },
     { "layer": "synthetic", "label": "Check 2: 90% ranges that contain the true effect", "display": "92%", "file": "reports/simulator_pilot.json", "pointer": "/check_2_estimation/coverage_90", "value": 0.92 },
-    { "layer": "synthetic", "label": "Check 3: Robust calls that were right", "display": "40 of 40", "file": "reports/simulator_pilot.json", "pointer": "/check_3_labels/by_label/Robust/right", "value": 40 }
+    { "layer": "synthetic", "label": "Check 3: Robust calls that were right", "display": "40 of 40", "file": "reports/simulator_pilot.json", "pointer": "/check_3_labels/by_label/Robust/right", "value": 40 },
+    { "layer": "ai-inferred", "label": "AI persona answers recorded for 2008–09 customers (three moments each)", "display": "6,174", "file": "site/public/data/v1/persona.json", "pointer": "/checks/answers", "value": 6174 },
+    { "layer": "ai-inferred", "label": "Passed the automated checks (format, gate order, English, figures in the facts)", "display": "5,719", "file": "site/public/data/v1/persona.json", "pointer": "/checks/passed", "value": 5719 },
+    { "layer": "ai-inferred", "label": "Shown on chapter 3 (four customers per type, three moments)", "display": "120", "file": "site/public/data/v1/persona.json", "pointer": "/checks/shown", "value": 120 },
+    { "layer": "ai-inferred", "label": "Of those, left out by the judge's hand check", "display": "12", "file": "site/public/data/v1/persona.json", "pointer": "/checks/hand_left_out", "value": 12 }
   ],
   "protocol": [
     "2010 was locked before any model was built, and opened once, on 2 December 2026, under rules written on 30 November; its results are chapter 6.",
@@ -59,7 +63,8 @@
     "The message history is simulated. Channel, timing, wording, lock-in and rate never appear in the bank's data.",
     "Check 3 only saw Robust calls; Leaning and Depends on assumptions were never tested against a known answer.",
     "One planted pattern is real in the simulator but doesn't show in the history it produces (reports/generator_checks.json, P2).",
-    "The AI personas' backgrounds (finances, history, notes) are synthetic. Only the forest's inputs and the outcomes are real."
+    "The AI personas' backgrounds (finances, history, notes) are synthetic. Only the forest's inputs and the outcomes are real.",
+    "The AI personas are one design (one model, one card, one call script). An answer that fails a check is left out and counted here; about 1 in 13 recorded answers failed, most for a figure that isn't in the persona's facts."
   ],
   "next": "Can the layers predict a year they never saw? The 2010 test, with all its results, is chapter 6."
 }
