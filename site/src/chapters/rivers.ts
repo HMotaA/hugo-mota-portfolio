@@ -3,6 +3,7 @@
  * Channels are shown in the story's order; the engine keeps them alphabetical. */
 
 import type { EngineDoc } from "../data/schema-types";
+import type { Offer } from "../engine/offer";
 import type { Run } from "../engine/run";
 import { offerCount, offerIndex } from "../engine/acceptance";
 
@@ -26,11 +27,11 @@ export function engineChannel(doc: EngineDoc, channel: Channel): number {
   return c;
 }
 
-/** One row per channel, in display order, for type index t (0-9) and the document's example offer. */
-export function riverRows(run: Run, doc: EngineDoc, t: number): RiverRow[] {
+/** One row per channel, in display order, for type index t (0-9) and an offer (the example offer when none is given). */
+export function riverRows(run: Run, doc: EngineDoc, t: number, offer: Offer = doc.example_offer): RiverRow[] {
   const d = run.dims;
   const O = offerCount(d);
-  const { o, tau } = offerIndex(doc.levels, doc.example_offer);
+  const { o, tau } = offerIndex(doc.levels, offer);
 
   const result: RiverRow[] = [];
 

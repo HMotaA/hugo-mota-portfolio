@@ -5,6 +5,7 @@
 import type { EngineDoc } from "../data/schema-types";
 import { fanSlice, offerIndex } from "../engine/acceptance";
 import { summarize, type Label } from "../engine/summary";
+import type { Offer } from "../engine/offer";
 import type { Run } from "../engine/run";
 import { CHANNEL_LABEL, DISPLAY_CHANNELS, type Channel, engineChannel } from "./rivers";
 
@@ -72,9 +73,10 @@ export function quantile(values: readonly number[], q: number): number {
 /*  fanData                                                            */
 /* ------------------------------------------------------------------ */
 
-export function fanData(run: Run, doc: EngineDoc, t: number): Fan {
+/** The fan for type index t (0-9) and an offer (the document's example offer when none is given). */
+export function fanData(run: Run, doc: EngineDoc, t: number, offer: Offer = doc.example_offer): Fan {
   const d = run.dims;
-  const { o } = offerIndex(doc.levels, doc.example_offer);
+  const { o } = offerIndex(doc.levels, offer);
   const slice = fanSlice(run.A, d, t, o);
   const summary = summarize(slice, d.n, d.C, doc.constants);
 
