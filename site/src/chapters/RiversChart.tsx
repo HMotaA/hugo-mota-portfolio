@@ -9,6 +9,11 @@ const pct = (v: number): string => `${v.toFixed(2)}%`;
 export function RiversChart({ rows, type }: { rows: RiverRow[]; type: number }) {
   return (
     <div className="rivers tc" data-type={type}>
+      <p className="river riverhead" aria-hidden="true">
+        <span>Channel</span>
+        <span>Out of 100 contacted</span>
+        <span>Yes</span>
+      </p>
       <ul className="riverlist">
         {rows.map((row) => (
           <li className="river" key={row.channel}>

@@ -190,8 +190,8 @@ test.describe("chapter 4", () => {
   test("the rivers for the chosen type, with the Synthetic badge and a table", async ({ page }) => {
     await page.goto("/why?type=9");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Synthetic");
-    await expect(page.locator(".river")).toHaveCount(4);
-    await expect(page.locator(".river .lab")).toHaveText(["App push", "SMS", "Email", "Phone call"]);
+    await expect(page.locator(".riverlist .river")).toHaveCount(4);
+    await expect(page.locator(".riverlist .river .lab")).toHaveText(["App push", "SMS", "Email", "Phone call"]);
     await expect(page.locator(".lede b").first()).toHaveText("Retirees");
     await page.getByText("Show as a table").click();
     await expect(page.getByRole("table", { name: "Out of 100 contacted on each channel" }).getByRole("row")).toHaveCount(5);
@@ -199,12 +199,12 @@ test.describe("chapter 4", () => {
 
   test("picking a type writes ?type= and survives a reload", async ({ page }) => {
     await page.goto("/why?type=9");
-    await expect(page.locator(".river")).toHaveCount(4);
+    await expect(page.locator(".riverlist .river")).toHaveCount(4);
     await page.getByRole("combobox", { name: "Type" }).selectOption("3");
     await expect(page).toHaveURL(/\/why\?type=3$/);
-    const numbers = await page.locator(".river .rnum").allTextContents();
+    const numbers = await page.locator(".riverlist .rnum").allTextContents();
     await page.reload();
-    await expect(page.locator(".river .rnum")).toHaveText(numbers);
+    await expect(page.locator(".riverlist .rnum")).toHaveText(numbers);
   });
 });
 

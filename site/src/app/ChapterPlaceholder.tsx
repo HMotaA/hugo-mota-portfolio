@@ -12,9 +12,10 @@ export function ChapterPlaceholder({ chapter }: { chapter: Chapter }) {
   return (
     <section className="ch" aria-labelledby={`chapter-${chapter.n}`}>
       <div className="wrap">
-        <p className="eyebrow">Chapter {chapter.n} of 7</p>
+        <p className="eyebrow">
+          {chapter.n} · <span className="q">{chapter.question}</span>
+        </p>
         <h1 id={`chapter-${chapter.n}`}>{chapter.title}</h1>
-        <p className="lede">{chapter.question}</p>
         {teaser.map((text) => (
           <p key={text} className="teaser">
             {text}
