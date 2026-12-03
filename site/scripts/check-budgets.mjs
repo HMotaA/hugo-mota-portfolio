@@ -15,9 +15,11 @@ function firstLoad(chunk, seen = new Set()) {
 }
 
 const scene = Object.values(manifest).find((chunk) => chunk.src === "src/galaxy/scene.ts");
-// engine.json loads only with chapters 4 and 5 (M4 plan, section 4), so it has its own budget.
+// engine.json loads only with chapters 4 and 5 (M4 plan, section 4) and persona.json only with chapter 3 (M5 plan,
+// section 4), so each has its own budget.
+const LAZY_DATA = ["engine.json", "persona.json"];
 const data = readdirSync("public/data/v1")
-  .filter((f) => f.endsWith(".json") && f !== "engine.json")
+  .filter((f) => f.endsWith(".json") && !LAZY_DATA.includes(f))
   .reduce((s, f) => s + gz(`public/data/v1/${f}`), 0);
 const firstLoadFiles = new Set();
 const budgets = [
@@ -25,6 +27,7 @@ const budgets = [
   ["three.js scene chunk", scene ? gz(`dist/${scene.file}`) : Infinity, 180 * KB],
   ["chapter 1-2 data", data, 600 * KB],
   ["engine data (chapters 4-5)", gz("public/data/v1/engine.json"), 60 * KB],
+  ["persona data (chapter 3)", gz("public/data/v1/persona.json"), 40 * KB],
 ];
 let failed = false;
 // Lazy code (M4 plan, section 6): these modules must have their own chunks, outside the first load.
@@ -34,10 +37,12 @@ for (const src of ["src/chapters/Why.tsx", "src/chapters/Try.tsx", "src/chapters
   failed ||= !lazy;
   console.log(`${lazy ? "ok  " : "FAIL"} ${src} ${lazy ? "loads lazily" : "is missing or in the first load"}`);
 }
-// The engine's data is fetched only from lazy code: no first-load file may name engine.json.
-const eager = [...firstLoadFiles].filter((file) => readFileSync(`dist/${file}`, "utf8").includes("engine.json"));
-failed ||= eager.length > 0;
-console.log(`${eager.length ? "FAIL" : "ok  "} engine.json named in the first load: ${eager.join(", ") || "nowhere"}`);
+// Lazy data is fetched only from lazy code: no first-load file may name engine.json or persona.json.
+for (const name of LAZY_DATA) {
+  const eager = [...firstLoadFiles].filter((file) => readFileSync(`dist/${file}`, "utf8").includes(name));
+  failed ||= eager.length > 0;
+  console.log(`${eager.length ? "FAIL" : "ok  "} ${name} named in the first load: ${eager.join(", ") || "nowhere"}`);
+}
 for (const [name, size, limit] of budgets) {
   const ok = size <= limit;
   failed ||= !ok;
