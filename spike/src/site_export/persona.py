@@ -22,10 +22,15 @@ import pandas as pd
 
 from spike.src.persona import answer as A
 from spike.src.persona import select as S
+from spike.src.persona import themes as TH
 
 REPO = Path(__file__).resolve().parents[3]
 CARDS = REPO / "reports" / "e8" / "cards_2010_run.jsonl.gz"
 HAND_CHECK = REPO / "reports" / "m5" / "hand_check.json"
+CALLS = REPO / "reports" / "m5b" / "calls.jsonl.gz"
+THEMES = REPO / "reports" / "m5b" / "themes.jsonl.gz"
+CALLS_HAND_CHECK = REPO / "reports" / "m5b" / "hand_check.json"
+CALL_IDS = ("same", "jargon", "12-months", "3-percent")
 RAW = REPO / "data" / "raw" / "bank-additional-full.csv"
 OUT = REPO / "site" / "public" / "data" / "v1" / "persona.json"
 CONTRACT = "site-data/v1"
@@ -133,14 +138,44 @@ def forbidden_keys(node: Any, path: str = "") -> list[str]:
     return found
 
 
+def call_answers(calls: list[dict[str, Any]], cards: dict[int, str],
+                 hand: set[tuple[str, int, int]]) -> dict[tuple[str, int], list[dict[str, Any]]]:
+    """(call, customer) -> the three checked answers, in moment order; a failing one is left out with its reason."""
+    out: dict[tuple[str, int], list[dict[str, Any]]] = {}
+    for r in sorted(calls, key=lambda r: (r["call"], r["customer"], r["moment"])):
+        reason = A.check(r["answer"], r["chain_violations"], [cards[r["customer"]], r["situation"], r["text"]])
+        reason = reason or ("hand check" if (r["call"], r["customer"], r["moment"]) in hand else None)
+        out.setdefault((r["call"], r["customer"]), []).append(
+            {"stopped_at": A.stopped_at(r["answer"]), "thought": None if reason else r["answer"]["thought"], "left_out": reason})
+    return out
+
+
+def refusal_summaries(theme_rows: list[dict[str, Any]], main_type: dict[int, int],
+                      shown: set[int]) -> tuple[dict[int, Any], dict[str, Any]]:
+    """Per type (1-10), the example call's refusals by theme over every recorded customer of the type; per call
+    (the example included), the refusals of the shown customers only, so the calls compare like for like."""
+    by_type: dict[int, list[str]] = {t: [] for t in range(1, 11)}
+    by_call: dict[str, list[str]] = {c: [] for c in ("example", *CALL_IDS)}
+    for r in theme_rows:
+        if r["source"] == "example":
+            by_type[main_type[r["customer"]]].append(r["theme"])
+        if r["customer"] in shown:
+            by_call[r["source"]].append(r["theme"])
+    return ({t: TH.summary(v) for t, v in by_type.items()}, {c: TH.summary(v) for c, v in by_call.items()})
+
+
 def to_site(selection: dict[int, list[int]], decisions: list[dict[str, Any]], cards: dict[int, str],
-            estimates: pd.Series, raw: pd.DataFrame, hand: set[tuple[int, int]], sha256: str) -> dict[str, Any]:
+            estimates: pd.Series, raw: pd.DataFrame, hand: set[tuple[int, int]], sha256: str,
+            calls: list[dict[str, Any]], theme_rows: list[dict[str, Any]], main_type: dict[int, int],
+            calls_hand: set[tuple[str, int, int]]) -> dict[str, Any]:
     """The site-data/v1 persona document. decisions and cards hold 2008-09 rows only."""
     results = automated_checks(decisions, cards)
     by_customer: dict[int, list[dict[str, Any]]] = {}
     for d in sorted(decisions, key=lambda d: (d["customer"], d["moment"])):
         by_customer.setdefault(d["customer"], []).append(d)
     shown = {c for four in selection.values() for c in four}
+    by_call = call_answers(calls, cards, calls_hand)
+    type_refusals, call_refusals = refusal_summaries(theme_rows, main_type, shown)
     types_list = []
     for type_id in range(1, 11):
         customers = []
@@ -151,21 +186,31 @@ def to_site(selection: dict[int, list[int]], decisions: list[dict[str, Any]], ca
                 answers.append({"moment": d["situation"], "stopped_at": A.stopped_at(d["answer"]),
                                 "thought": None if reason else d["answer"]["thought"], "left_out": reason})
             customers.append({"customer_id": cid, **real_fields(raw.loc[cid]), "estimate": round(float(estimates[cid]), 4),
-                              "card": split_card(cards[cid]), "answers": answers})
-        types_list.append({"type_id": type_id, "customers": customers})
+                              "card": split_card(cards[cid]), "answers": answers,
+                              "calls": {c: by_call[(c, cid)] for c in CALL_IDS}})
+        types_list.append({"type_id": type_id, "customers": customers, "refusals": type_refusals[type_id]})
     return {"contract": CONTRACT, "recording": {**RECORDING, "sha256": sha256, "rule": RULE}, "script": SCRIPT,
-            "checks": check_totals(results, decisions, shown, hand), "types": types_list}
+            "checks": check_totals(results, decisions, shown, hand), "types": types_list,
+            "calls": {"texts": {c: next(r["text"] for r in calls if r["call"] == c) for c in CALL_IDS},
+                      "refusals": call_refusals}}
 
 
 def load_inputs() -> tuple[dict[int, list[int]], list[dict[str, Any]], dict[int, str], pd.Series, pd.DataFrame,
-                           set[tuple[int, int]], str]:
+                           set[tuple[int, int]], str, list[dict[str, Any]], list[dict[str, Any]], dict[int, int],
+                           set[tuple[str, int, int]]]:
     """Everything to_site needs, from the committed files; only 2008-09 rows are kept."""
     decisions = [d for d in read_jsonl_gz(S.DECISIONS) if d["group"] == S.GROUP]
     cards = {int(c["customer"]): c["card"] for c in read_jsonl_gz(CARDS) if c["group"] == S.GROUP}
     estimates = pd.read_csv(S.ESTIMATES).set_index("customer_id")["p_yes"]
     raw = pd.read_csv(RAW, sep=";", usecols=["age", "job", "marital", "education", "housing", "loan", "poutcome"])
     hand = {(int(x["customer"]), int(x["moment"])) for x in json.loads(HAND_CHECK.read_text())["left_out"]}
-    return S.load_selection(), decisions, cards, estimates, raw, hand, content_sha256(S.DECISIONS)
+    memberships = pd.read_csv(S.MEMBERSHIPS)
+    weights = memberships.filter(like="type_").to_numpy()
+    main_type = dict(zip(memberships["customer_id"].astype(int), (weights.argmax(axis=1) + 1).tolist(), strict=True))
+    calls_hand = {(x["call"], int(x["customer"]), int(x["moment"]))
+                  for x in json.loads(CALLS_HAND_CHECK.read_text())["left_out"]}
+    return (S.load_selection(), decisions, cards, estimates, raw, hand, content_sha256(S.DECISIONS),
+            read_jsonl_gz(CALLS), read_jsonl_gz(THEMES), main_type, calls_hand)
 
 
 def main(argv: list[str]) -> int:

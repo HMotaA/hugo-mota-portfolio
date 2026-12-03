@@ -313,7 +313,90 @@ export interface PersonaDoc {
         thought: string | null;
         left_out: null | Reason;
       }[];
+      /**
+       * The same three moments, with the call changed (keys as in calls.texts).
+       */
+      calls: {
+        same: {
+          stopped_at: "understanding" | "deal-breaker" | "interest" | "considering";
+          /**
+           * The persona's words; null when the answer is left out.
+           */
+          thought: string | null;
+          left_out: null | Reason;
+        }[];
+        jargon: {
+          stopped_at: "understanding" | "deal-breaker" | "interest" | "considering";
+          /**
+           * The persona's words; null when the answer is left out.
+           */
+          thought: string | null;
+          left_out: null | Reason;
+        }[];
+        "12-months": {
+          stopped_at: "understanding" | "deal-breaker" | "interest" | "considering";
+          /**
+           * The persona's words; null when the answer is left out.
+           */
+          thought: string | null;
+          left_out: null | Reason;
+        }[];
+        "3-percent": {
+          stopped_at: "understanding" | "deal-breaker" | "interest" | "considering";
+          /**
+           * The persona's words; null when the answer is left out.
+           */
+          thought: string | null;
+          left_out: null | Reason;
+        }[];
+      };
     }[];
+    refusals: Summary;
+  }[];
+  /**
+   * M5b: the same call, one change at a time (the plan's appendix A), and the refusals' themes per call over the 40 customers. AI-inferred, recorded; not a forecast.
+   */
+  calls: {
+    texts: {
+      same: string;
+      jargon: string;
+      "12-months": string;
+      "3-percent": string;
+    };
+    refusals: {
+      example: Summary1;
+      same: Summary1;
+      jargon: Summary1;
+      "12-months": Summary1;
+      "3-percent": Summary1;
+    };
+  };
+}
+/**
+ * Why this type's personas refused the example call: every recorded 2008-09 customer of the type whose answer passed the checks, by theme (sorted by the local model; hand-checked sample).
+ */
+
+export interface Summary {
+  total: number;
+  families: {
+    [k: string]: number;
+  };
+  top: {
+    theme: string;
+    share: number;
+    lever: string;
+  }[];
+}
+
+export interface Summary1 {
+  total: number;
+  families: {
+    [k: string]: number;
+  };
+  top: {
+    theme: string;
+    share: number;
+    lever: string;
   }[];
 }
 

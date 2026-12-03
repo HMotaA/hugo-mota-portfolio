@@ -20,7 +20,8 @@ INPUTS = ["data/raw/bank-additional-full.csv", "design/story/galaxy.json", "gene
           "reports/e8/decisions_2010_run.jsonl.gz", "reports/e8/cards_2010_run.jsonl.gz",
           "generated/forest/oof_predictions.csv.gz", "reports/m5/hand_check.json",
           "reports/e8/result_2010.json", "reports/e8/ai_layer_2010.json", "reports/forest.json",
-          "reports/e1/result_test_block.json", "generated/simulator/standardized_forest.csv.gz"]
+          "reports/e1/result_test_block.json", "generated/simulator/standardized_forest.csv.gz",
+          "reports/m5b/calls.jsonl.gz", "reports/m5b/themes.jsonl.gz", "reports/m5b/hand_check.json"]
 PROVENANCE: dict[str, dict[str, str]] = {
     "galaxy": {"n": "real", "scale": "illustrative", "layout": "illustrative", "positions": "illustrative",
                "type_id": "real", "said_yes": "real"},
@@ -42,7 +43,12 @@ PROVENANCE: dict[str, dict[str, str]] = {
                 "types[].customers[].answers[].moment": "synthetic",
                 "types[].customers[].answers[].stopped_at": "ai-inferred",
                 "types[].customers[].answers[].thought": "ai-inferred",
-                "types[].customers[].answers[].left_out": "ai-inferred"},
+                "types[].customers[].answers[].left_out": "ai-inferred",
+                "types[].customers[].calls": "ai-inferred", "types[].refusals": "ai-inferred",
+                "calls.texts": "illustrative", "calls.refusals": "ai-inferred",
+                **{f"types[].customers[].calls.{call}[].{field}": "ai-inferred"
+                   for call in ("same", "jargon", "12-months", "3-percent")
+                   for field in ("stopped_at", "thought", "left_out")}},
     "evidence": {"e8.observed": "real", "e8.n": "real", "e8.systems": "real", "e8.closest": "real",
                  "e8.closest_vs_forest": "real", "e8.types_scored": "real", "ai_layer.n": "ai-inferred",
                  "ai_layer.forest_cut": "illustrative", "ai_layer.persona_cut": "illustrative",
