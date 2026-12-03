@@ -12,22 +12,22 @@
    "route": "/",
    "scores": {
     "accessibility": 100,
-    "performance": 97,
+    "performance": 96,
     "best-practices": 100
    },
    "runs": [
+    96,
     97,
-    97,
-    97
+    96
    ],
    "below": [],
    "weak_audits": [
-    "interactive (5.0 s)",
+    "interactive (5.1 s)",
     "valid-source-maps (0)",
     "unused-javascript (Est savings of 86 KiB)",
-    "cache-insight (Est savings of 275 KiB)",
+    "cache-insight (Est savings of 276 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 530 ms)"
+    "render-blocking-insight (Est savings of 540 ms)"
    ]
   },
   {
@@ -46,9 +46,9 @@
    "below": [],
    "weak_audits": [
     "unused-javascript (Est savings of 39 KiB)",
-    "cache-insight (Est savings of 168 KiB)",
+    "cache-insight (Est savings of 169 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 320 ms)"
+    "render-blocking-insight (Est savings of 330 ms)"
    ]
   },
   {
@@ -67,7 +67,7 @@
    "below": [],
    "weak_audits": [
     "unused-javascript (Est savings of 43 KiB)",
-    "cache-insight (Est savings of 153 KiB)",
+    "cache-insight (Est savings of 154 KiB)",
     "network-dependency-tree-insight (0)",
     "render-blocking-insight (Est savings of 150 ms)"
    ]
@@ -89,7 +89,7 @@
    "weak_audits": [
     "max-potential-fid (190 ms)",
     "unused-javascript (Est savings of 35 KiB)",
-    "cache-insight (Est savings of 181 KiB)",
+    "cache-insight (Est savings of 182 KiB)",
     "network-dependency-tree-insight (0)",
     "render-blocking-insight (Est savings of 160 ms)"
    ]
@@ -111,7 +111,7 @@
    "weak_audits": [
     "max-potential-fid (200 ms)",
     "unused-javascript (Est savings of 35 KiB)",
-    "cache-insight (Est savings of 183 KiB)",
+    "cache-insight (Est savings of 184 KiB)",
     "network-dependency-tree-insight (0)",
     "render-blocking-insight (Est savings of 160 ms)"
    ]
@@ -132,7 +132,7 @@
    "below": [],
    "weak_audits": [
     "unused-javascript (Est savings of 43 KiB)",
-    "cache-insight (Est savings of 153 KiB)",
+    "cache-insight (Est savings of 154 KiB)",
     "network-dependency-tree-insight (0)",
     "render-blocking-insight (Est savings of 150 ms)"
    ]
@@ -169,15 +169,16 @@
    "runs": [
     97,
     97,
-    97
+    96
    ],
    "below": [],
    "weak_audits": [
+    "first-contentful-paint (1.0 s)",
     "valid-source-maps (0)",
     "unused-javascript (Est savings of 86 KiB)",
-    "cache-insight (Est savings of 275 KiB)",
+    "cache-insight (Est savings of 276 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 400 ms)"
+    "render-blocking-insight (Est savings of 430 ms)"
    ]
   },
   {
@@ -196,9 +197,9 @@
    "below": [],
    "weak_audits": [
     "unused-javascript (Est savings of 39 KiB)",
-    "cache-insight (Est savings of 168 KiB)",
+    "cache-insight (Est savings of 169 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 220 ms)"
+    "render-blocking-insight (Est savings of 230 ms)"
    ]
   },
   {
@@ -217,7 +218,7 @@
    "below": [],
    "weak_audits": [
     "unused-javascript (Est savings of 43 KiB)",
-    "cache-insight (Est savings of 153 KiB)",
+    "cache-insight (Est savings of 154 KiB)",
     "network-dependency-tree-insight (0)",
     "render-blocking-insight (0.5)"
    ]
@@ -238,7 +239,7 @@
    "below": [],
    "weak_audits": [
     "unused-javascript (Est savings of 35 KiB)",
-    "cache-insight (Est savings of 181 KiB)",
+    "cache-insight (Est savings of 182 KiB)",
     "network-dependency-tree-insight (0)",
     "render-blocking-insight (0.5)"
    ]
@@ -259,7 +260,7 @@
    "below": [],
    "weak_audits": [
     "unused-javascript (Est savings of 35 KiB)",
-    "cache-insight (Est savings of 183 KiB)",
+    "cache-insight (Est savings of 184 KiB)",
     "network-dependency-tree-insight (0)",
     "render-blocking-insight (Est savings of 50 ms)"
    ]
@@ -280,7 +281,7 @@
    "below": [],
    "weak_audits": [
     "unused-javascript (Est savings of 43 KiB)",
-    "cache-insight (Est savings of 153 KiB)",
+    "cache-insight (Est savings of 154 KiB)",
     "network-dependency-tree-insight (0)",
     "render-blocking-insight (0.5)"
    ]

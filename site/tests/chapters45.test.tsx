@@ -120,9 +120,11 @@ describe("chapter 4, the rivers", () => {
     expect(asked.sort()).toEqual(["/data/v1/engine.json", "/data/v1/types.json"]);
   });
 
-  test("a loading note until the engine arrives", () => {
+  test("a loading note until the engine arrives, and no hand-off yet (it would shift the page)", async () => {
     page(Why, "/why?type=3");
     expect(screen.getByText("Loading the engine…")).toBeTruthy();
+    expect(screen.queryByRole("navigation", { name: "Next chapter" })).toBeNull();
+    expect(await screen.findByRole("navigation", { name: "Next chapter" })).toBeTruthy();
   });
 });
 
@@ -189,10 +191,12 @@ describe("chapter 5, the 200 futures", () => {
     expect(asked.sort()).toEqual(["/data/v1/engine.json", "/data/v1/types.json"]);
   });
 
-  test("Run again waits for the engine", () => {
+  test("Run again waits for the engine, and so does the hand-off", async () => {
     page(Try, "/try?type=3");
+    expect(screen.queryByRole("navigation", { name: "Next chapter" })).toBeNull();
     expect((screen.getByRole("button", { name: "Run again" }) as HTMLButtonElement).disabled).toBe(true);
     expect(screen.getByText("Loading the engine…")).toBeTruthy();
+    expect(await screen.findByRole("navigation", { name: "Next chapter" })).toBeTruthy();
   });
 
   test("a failed engine load says so", async () => {
