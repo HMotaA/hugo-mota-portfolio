@@ -114,7 +114,11 @@ describe("chapter 5 with the builder", () => {
     const panel = (await screen.findByRole("heading", { name: /Whom to contact/ })).closest("section") as HTMLElement;
     expect(within(panel).getByText("● Real model, standardized")).toBeTruthy();
     expect(panel.querySelectorAll(".decisions li")).toHaveLength(10);
-    expect(within(panel).getByText("A yes is worth 20 times the cost of a contact")).toBeTruthy();
+    expect(within(panel).getByText("A yes is worth 10 times the cost of a contact")).toBeTruthy();
+    // at the default the decision splits: the types whose break-even is above 10 are not worth contacting
+    const verdicts = Array.from(panel.querySelectorAll(".decisions b")).map((b) => b.textContent);
+    expect(verdicts.filter((v) => v === "Contact")).toHaveLength(3);
+    expect(verdicts.filter((v) => v === "Don't contact")).toHaveLength(7);
     expect(within(panel).getByText(story.contact.caveat)).toBeTruthy();
     fireEvent.change(within(panel).getByRole("slider"), { target: { value: "0" } });
     expect(within(panel).getByText("A yes is worth 1 times the cost of a contact")).toBeTruthy();

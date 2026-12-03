@@ -149,7 +149,7 @@
     "lede": "Every recorded refusal of the example call by this type's AI personas, sorted into fixed themes by the local model (the judge hand-checked a sample). Each theme has a lever a bank could try.",
     "lever": "Untested idea",
     "caveat": "The personas were stricter than real customers in 2010 (chapter 6), so read these as reasons to test, not as shares of real customers.",
-    "of": "{n} refusals",
+    "of": "{n} refusals, from every recorded customer of this type (chapter 3 shows four of them)",
     "themes": {
       "cash_timing": "Short of money until payday",
       "cant_afford": "Can't afford it",

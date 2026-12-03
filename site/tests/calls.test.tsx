@@ -109,7 +109,7 @@ describe("why they refuse (chapter 4)", () => {
       expect(themes[i]).toContain((story.refusals.themes as Record<string, string>)[t.theme] ?? "");
     }
     expect(within(panel).getByText(story.refusals.caveat)).toBeTruthy();
-    expect(within(panel).getByText(`${summary.total.toLocaleString("en")} refusals`)).toBeTruthy();
+    expect(within(panel).getByText(story.refusals.of.replace("{n}", summary.total.toLocaleString("en")))).toBeTruthy();
   });
 
   test("an empty summary shows nothing", () => {
@@ -121,6 +121,6 @@ describe("why they refuse (chapter 4)", () => {
     page(Why, "/why?type=9");
     const heading = await screen.findByRole("heading", { name: /Why they refuse/ });
     const panel = heading.closest("section") as HTMLElement;
-    expect(within(panel).getByText(`${doc.types[8]?.refusals.total.toLocaleString("en")} refusals`)).toBeTruthy();
+    expect(within(panel).getByText(story.refusals.of.replace("{n}", (doc.types[8]?.refusals.total ?? 0).toLocaleString("en")))).toBeTruthy();
   });
 });
