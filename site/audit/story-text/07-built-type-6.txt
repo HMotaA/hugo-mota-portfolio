@@ -63,4 +63,4 @@ One planted pattern is real in the simulator but doesn't show in the history it 
 The AI personas' backgrounds (finances, history, notes) are synthetic. Only the forest's inputs and the outcomes are real.
 The AI personas are one design (one model, one card, one call script). An answer that fails a check is left out and counted here; about 1 in 13 recorded answers failed, most for a figure that isn't in the persona's facts.
 
-Can the layers predict a year they never saw? The 2010 test, with all its results, is chapter 6. Chapter 6: Can we trust it? (coming next).
+Did it hold up on a year no model saw? The 2010 test, rule by rule, and what the AI layer adds, are in Chapter 6: Can we trust it?

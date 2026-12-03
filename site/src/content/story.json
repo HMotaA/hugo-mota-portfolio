@@ -9,12 +9,7 @@
     "5": "But a simulation is only worth something if it holds up. Did it, on a year no model saw?",
     "6": "What is real, what is simulated, and what is AI? Every number, with the file it comes from."
   },
-  "placeholders": {
-    "6": [
-      "Everything in this story was tested once on 2010, a year none of the models saw, under rules written before it was opened.",
-      "This chapter shows what held up and what didn't: the algorithm's predictions for each type, and how the AI personas' answers compared with what customers really did."
-    ]
-  },
+  "placeholders": {},
   "coming": "Coming next",
   "persona": {
     "h1": "Four customers, and what their AI personas said",
@@ -22,7 +17,7 @@
       "An algorithm learns from the past which types of customer are likely to say yes. But it can't see the person: even a customer it rates as likely can still say no, and it can't say why.",
       "Here AI simulates each customer as a persona, from who they are (their real bank data), their situation (a synthetic financial background) and the moment the offer arrives, and lets each one answer in their own words."
     ],
-    "honest": "These are AI personas, not the customers' own words. They help explain why someone might say no; they don't predict who will. In 2010, their answers didn't tell who really said yes (chapter 6).",
+    "honest": "These are AI personas, not the customers' own words. They don't predict who will say yes; they add why someone might not. On 2010 they disagreed with the algorithm both where it was wrong and where it was right (chapter 6).",
     "call": "The bank's call, word for word",
     "estimate": "The algorithm's estimate",
     "estimate_note": "chance of a yes",
@@ -54,5 +49,46 @@
       "hand check": "Left out: a fact the card doesn't give"
     },
     "left_out_note": "This answer failed a check, so it isn't shown. The other moments are under Three moments."
+  },
+  "trust": {
+    "h1": "What held up on a year no model saw",
+    "lede": [
+      "On 2010, a year no model saw, the algorithm's predictions were tested once, by rules written before the results were opened. The bank called a very different list that year: 52 in 100 said yes, against 9 in 100 before.",
+      "The channel simulator of chapters 4 and 5 is synthetic and could not be tested on real outcomes."
+    ],
+    "rules_title": "The 2010 test, rule by rule",
+    "systems": {
+      "forest": "The algorithm (random forest)",
+      "types": "The ten types alone",
+      "forest_types": "The algorithm with the types"
+    },
+    "chart_title": "Predicted share of yeses on 2010, against what happened",
+    "band": "Close enough: within 10 points",
+    "observed": "What really happened",
+    "per_type_title": "Type by type",
+    "per_type_note": "The 8 types with at least 50 customers in 2010. The rules ask for the right order of the types (rank correlation of 0.8 or more) and a typical error under 10 points.",
+    "ai_title": "What the AI layer adds",
+    "ai_lede": "For every 2010 customer, an AI persona met the bank's call in three moments. The algorithm's number stays the prediction; the persona adds why. It is a separate layer, not a better or worse predictor.",
+    "ai_table_title": "Where the personas disagreed with the algorithm, 2010",
+    "ai_cuts": "The algorithm “calls a yes” at 50% or more; a persona “leans yes” when it found no deal-breaker in at least 2 of its 3 moments. Looked at after 2010 was opened: a description, not a test.",
+    "ai_value": [
+      "A reason, not just a number. For each of the algorithm's misses, the persona's own words say what might have stood in the way: cash before payday, money locked away, an offer that didn't fit. The algorithm can't say why.",
+      "Something a bank can act on. The reasons point at levers a bank controls, such as timing, wording and lock-in, which chapters 4 and 5 explore. A number alone points at nothing.",
+      "It works where history doesn't. The algorithm can only score what the bank already did; a persona can meet a new wording, channel or product."
+    ],
+    "ai_examples_title": "In their own words",
+    "ai_limit": "The personas also disagreed with the algorithm where it was right, slightly more often: they doubted 78% of its correct “likely” calls and 71% of its wrong ones. So their doubts are a reason to look closer and test, not a verdict on any one customer.",
+    "ai_combined": "Before 2010 was opened, the locked rules also scored the algorithm adjusted by the personas: it predicted {predicted} against the real {observed}.",
+    "before_title": "Before 2010: the same years, customers it never saw",
+    "calibration_title": "Predicted against real yes-rate, by tenth of customers",
+    "held_out": "Held out while tuning (5 folds)",
+    "test_block": "The test block, opened once",
+    "simulator": "The simulator passed the three checks written before it ran (chapter 7).",
+    "answer_key": "Against our own answer key: in the pilots, the AI personas were also compared with this project's synthetic answer key (reports/pilots). That key is our own assumption, so matching it proves little. One finding is about the AI itself: handed a message, a persona couldn't simulate ignoring it (98% read it, against 40 to 60% in reality), so whether a message is opened comes from the message history, not the AI.",
+    "meaning": [
+      "The algorithm carried to a very different year on its overall level, not on ranking people or ordering the types.",
+      "The AI layer adds what a number can't: a reason for each customer, and the cases worth a second look.",
+      "The next step, a proposal: a real pilot that records why customers say no, to check the personas' reasons against real ones."
+    ]
   }
 }

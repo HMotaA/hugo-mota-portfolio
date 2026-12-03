@@ -17,7 +17,7 @@ function firstLoad(chunk, seen = new Set()) {
 const scene = Object.values(manifest).find((chunk) => chunk.src === "src/galaxy/scene.ts");
 // engine.json loads only with chapters 4 and 5 (M4 plan, section 4) and persona.json only with chapter 3 (M5 plan,
 // section 4), so each has its own budget.
-const LAZY_DATA = ["engine.json", "persona.json"];
+const LAZY_DATA = ["engine.json", "persona.json", "evidence.json"];
 const data = readdirSync("public/data/v1")
   .filter((f) => f.endsWith(".json") && !LAZY_DATA.includes(f))
   .reduce((s, f) => s + gz(`public/data/v1/${f}`), 0);
@@ -28,10 +28,11 @@ const budgets = [
   ["chapter 1-2 data", data, 600 * KB],
   ["engine data (chapters 4-5)", gz("public/data/v1/engine.json"), 60 * KB],
   ["persona data (chapter 3)", gz("public/data/v1/persona.json"), 40 * KB],
+  ["evidence data (chapter 6)", gz("public/data/v1/evidence.json"), 10 * KB],
 ];
 let failed = false;
 // Lazy code (M4 plan, section 6): these modules must have their own chunks, outside the first load.
-for (const src of ["src/chapters/Persona.tsx", "src/chapters/Why.tsx", "src/chapters/Try.tsx", "src/chapters/Built.tsx"]) {
+for (const src of ["src/chapters/Persona.tsx", "src/chapters/Why.tsx", "src/chapters/Try.tsx", "src/chapters/Trust.tsx", "src/chapters/Built.tsx"]) {
   const chunk = Object.values(manifest).find((c) => c.src === src);
   const lazy = chunk !== undefined && !firstLoadFiles.has(chunk.file);
   failed ||= !lazy;

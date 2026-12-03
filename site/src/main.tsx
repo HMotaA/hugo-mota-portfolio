@@ -21,6 +21,9 @@ if (path === "/why" || path === "/try") {
   import("./data/engineData").then((m) => m.engineData()).catch(() => undefined);
   import("./data/typesData").then((m) => m.typesData()).catch(() => undefined);
 }
+if (path === "/trust") {
+  import("./data/evidenceData").then((m) => m.evidenceData()).catch(() => undefined);
+}
 if (path === "/persona") {
   import("./data/personaData").then((m) => m.personaData()).catch(() => undefined);
   import("./data/typesData").then((m) => m.typesData()).catch(() => undefined);

@@ -51,15 +51,14 @@ describe("NextChapter", () => {
 });
 
 describe("placeholders tell the story", () => {
-  test.each([6])("chapter %i: its question, the story it will tell, Coming next, and the hand-off", (n) => {
-    at("/x", <ChapterPlaceholder chapter={chapterNumber(n)} />);
-    const teasers = Array.from(document.querySelectorAll(".teaser")).map((p) => p.textContent);
-    expect(teasers).toEqual(story.placeholders[String(n) as keyof typeof story.placeholders]);
+  test("a chapter not yet built would show its question, Coming next and the hand-off", () => {
+    at("/x", <ChapterPlaceholder chapter={{ ...chapterNumber(6), arrives: "M9" }} />);
+    expect(document.querySelectorAll(".teaser")).toHaveLength(0);
     expect(screen.getByText("Coming next")).toBeTruthy();
     expect(screen.getByRole("navigation", { name: "Next chapter" })).toBeTruthy();
   });
 
-  test("chapter 3 is built, so only chapter 6 keeps a placeholder text", () => {
-    expect(Object.keys(story.placeholders)).toEqual(["6"]);
+  test("every chapter is built, so no placeholder text is left", () => {
+    expect(story.placeholders).toEqual({});
   });
 });

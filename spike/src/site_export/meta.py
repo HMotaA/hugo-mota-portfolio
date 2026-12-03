@@ -18,7 +18,9 @@ LICENCE = "UCI Bank Marketing (Moro, Cortez and Rita, 2014), CC BY 4.0"
 INPUTS = ["data/raw/bank-additional-full.csv", "design/story/galaxy.json", "generated/simulator/memberships.csv.gz",
           "reports/persona_types.json", "generated/spike-v0.9/history.csv.gz", "reports/simulator_pilot.json",
           "reports/e8/decisions_2010_run.jsonl.gz", "reports/e8/cards_2010_run.jsonl.gz",
-          "generated/forest/oof_predictions.csv.gz", "reports/m5/hand_check.json"]
+          "generated/forest/oof_predictions.csv.gz", "reports/m5/hand_check.json",
+          "reports/e8/result_2010.json", "reports/e8/ai_layer_2010.json", "reports/forest.json",
+          "reports/e1/result_test_block.json"]
 PROVENANCE: dict[str, dict[str, str]] = {
     "galaxy": {"n": "real", "scale": "illustrative", "layout": "illustrative", "positions": "illustrative",
                "type_id": "real", "said_yes": "real"},
@@ -40,6 +42,15 @@ PROVENANCE: dict[str, dict[str, str]] = {
                 "types[].customers[].answers[].stopped_at": "ai-inferred",
                 "types[].customers[].answers[].thought": "ai-inferred",
                 "types[].customers[].answers[].left_out": "ai-inferred"},
+    "evidence": {"e8.observed": "real", "e8.n": "real", "e8.systems": "real", "e8.closest": "real",
+                 "e8.closest_vs_forest": "real", "e8.types_scored": "real", "ai_layer.n": "ai-inferred",
+                 "ai_layer.forest_cut": "illustrative", "ai_layer.persona_cut": "illustrative",
+                 "ai_layer.cells": "ai-inferred", "ai_layer.examples": "ai-inferred",
+                 "ai_layer.hand_left_out": "ai-inferred", "ai_layer.combined": "ai-inferred", "held_out.auc": "real",
+                 "held_out.calibration": "real", "e1.n": "real", "e1.observed": "real", "e1.predicted": "real",
+                 "e1.auc": "real", "e1.auc_95": "real", "e1.auc_passes": "real", "e1.gap": "real", "e1.gap_95": "real",
+                 "e1.level_passes": "real", "e1.calibration": "real", "e1.calibration_passes": "real",
+                 "simulator.checks_passed": "synthetic"},
 }
 
 
@@ -57,7 +68,7 @@ def build_meta(data_dir: Path) -> dict[str, Any]:
         "datasets": {name: {"file": f"{name}.json",
                              "sha256": sha256(data_dir / f"{name}.json"),
                              "provenance": PROVENANCE[name]}
-                     for name in ("galaxy", "types", "engine", "persona")},
+                     for name in ("galaxy", "types", "engine", "persona", "evidence")},
     }
 
 

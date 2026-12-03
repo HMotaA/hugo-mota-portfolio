@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 from spike.src.site_export import cli as C
-from spike.src.site_export import engine, galaxy, meta, persona, types
+from spike.src.site_export import engine, evidence, galaxy, meta, persona, types
 
 ROOT = C.REPO
 
@@ -22,6 +22,7 @@ def scratch(tmp_path, monkeypatch):
     monkeypatch.setattr(types, "OUT", out / "types.json")
     monkeypatch.setattr(engine, "OUT", out / "engine.json")
     monkeypatch.setattr(persona, "OUT", out / "persona.json")
+    monkeypatch.setattr(evidence, "OUT", out / "evidence.json")
     monkeypatch.setattr(meta, "OUT", out / "meta.json")
     monkeypatch.setattr(meta, "DATA", out)
     return out
@@ -47,11 +48,11 @@ def test_leaked_2010_ids() -> None:
 def test_main_writes_valid_data_identical_to_the_committed_files(scratch) -> None:
     assert C.main([]) == 0
     committed = galaxy.REPO / "site" / "public" / "data" / "v1"
-    for name in ("galaxy", "types", "engine", "persona"):
+    for name in ("galaxy", "types", "engine", "persona", "evidence"):
         assert (scratch / f"{name}.json").read_bytes() == (committed / f"{name}.json").read_bytes()
     assert {p.name for p in scratch.iterdir()} == {"galaxy.json", "types.json", "engine.json", "persona.json",
-                                                   "meta.json"}
-    assert C.DATASETS == ("galaxy", "types", "engine", "persona", "meta")
+                                                   "evidence.json", "meta.json"}
+    assert C.DATASETS == ("galaxy", "types", "engine", "persona", "evidence", "meta")
     assert C.SHOWS_CUSTOMERS == ("types", "persona")
 
 
@@ -86,6 +87,19 @@ def test_main_fails_when_persona_json_names_a_hidden_trait(scratch, monkeypatch,
     assert "persona: forbidden key /types/0/customers/0/literacy" in capsys.readouterr().err
 
 
+def test_main_fails_when_evidence_json_could_hold_customer_data(scratch, monkeypatch, capsys) -> None:
+    real_to_site = evidence.to_site
+
+    def leaky(*args: object) -> dict:
+        doc = real_to_site(*args)  # type: ignore[arg-type]
+        doc["ai_layer"]["examples"][0]["customer_id"] = 39130
+        return doc
+
+    monkeypatch.setattr(evidence, "to_site", leaky)
+    assert C.main([]) == 1
+    assert "evidence: /ai_layer/examples/0/customer_id" in capsys.readouterr().err
+
+
 def test_main_fails_when_a_file_breaks_its_schema(scratch, monkeypatch, capsys) -> None:
     monkeypatch.setattr(meta, "LICENCE", "unknown")
     assert C.main([]) == 1
@@ -97,5 +111,5 @@ def test_site_export_never_imports_the_generator_or_reads_sealed() -> None:
             "print([m for m in sys.modules if m.startswith('spike.src.generator')])")
     out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, check=True)
     assert out.stdout.strip() == "[]"
-    for module in ("cli", "galaxy", "types", "meta", "tokens", "engine", "persona"):
+    for module in ("cli", "galaxy", "types", "meta", "tokens", "engine", "persona", "evidence"):
         assert '"sealed"' not in (ROOT / "spike" / "src" / "site_export" / f"{module}.py").read_text()

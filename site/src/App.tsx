@@ -1,5 +1,5 @@
 /** The app root: the seven chapter routes inside the shell, and a not-found page for every other path.
- * Chapters 3, 4, 5 and 7 load lazily, so their code (and the engine) stays out of the first load. */
+ * Chapters 3 to 7 load lazily, so their code (and the engine) stays out of the first load. */
 import { BrowserRouter, Route, Routes } from "react-router";
 import { Suspense, lazy, type ComponentType } from "react";
 import { ChapterPlaceholder, NotFound } from "./app/ChapterPlaceholder";
@@ -15,6 +15,7 @@ export const CHAPTER_CODE: Record<string, () => Promise<ChapterModule>> = {
   "/persona": () => import("./chapters/Persona"),
   "/why": () => import("./chapters/Why"),
   "/try": () => import("./chapters/Try"),
+  "/trust": () => import("./chapters/Trust"),
   "/built": () => import("./chapters/Built"),
 };
 

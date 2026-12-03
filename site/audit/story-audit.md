@@ -85,8 +85,17 @@
 | 3 | "Customer types" (persona means the AI layer only); placeholder headers and the rivers' column heading (B-050); chapter 1's hand-off; the reader got screenshots too | **Pass, no warnings** | Central idea: real types → a labelled simulation for the channel → AI personas for the "why" (chapter 3) → a sealed 2010 test (chapter 6). The idea's "therefore" is understood, but as a **promise**: chapters 3 and 6 are not built |
 | 4 | Chapter 3 built (M5: B-056 to B-060a) | **Pass, no warnings** | Chapter 3 read as real content: "AI personas that explain a no in plain words, with a strong disclaimer that they don't predict anything". Lost on: the question's "30% customer" against customers rated 3–10%; a card whose first answer is left out looked blank, "like a bug"; the call's label ("the offer chapters 4 and 5 use") against chapter 4's "a different offer" |
 | 5 | Chapter 3's question "Why would someone still say no?", a note on a left-out first answer, the call's label (B-061; `story.json`) | **Pass, no warnings** | Central idea: real data shows which customers say yes, AI personas suggest why a likely customer might still say no, the layers kept apart and labelled. Chapter 3: "the numbers can't explain a no, so AI personas give reasons… honest that they don't predict anything" (the M5 done-when). Lost on: "card v6 + R1 line" (jargon; removed from the footer afterwards); chapter 4's menu name; chapter 5's "come next"; chapter 6 empty, and chapter 3's line on 2010 read as a spoiler |
+| 6 | Chapter 6 built (M6: B-062 to B-065), the owner's framing of the AI layer; chapter 3's top line | **Pass, no warnings** | Chapter 6 read as real content: "tests the algorithm on 2010: close on level, missed on ranking and type order; shows where the personas disagreed". Lost on: chapter names (menu vs heading), chapter 4's rates vs chapter 2's, chapter 6's density, and "about as often" understating the personas' disagreement where the algorithm was right (78% vs 71%; the wording was made exact afterwards). Read the neutral combined score as "made it worse" |
 
-## Verdict (round 5, after M5)
+## Verdict (round 6, after M6)
+
+**Scripted checks: pass. Cold reader: the story now has its ending.** Every chapter is built; the reader retells the
+whole arc (who, how, why, and what held up) and the AI layer as reasons, not predictions. Open items for the owner:
+chapter names that differ between the menu and the heading (accepted earlier, worth revisiting in M7); chapter 6's
+density (a candidate for M7's design review); the reader's "made it worse" reading of the neutral combined score, kept
+by the owner's decision (M6-0).
+
+### Round 5's verdict (after M5)
 
 **Scripted checks: pass. Cold reader: pass for chapter 3.** The fresh reader retells chapter 3 as the plan intends:
 the AI explains why someone might say no and does not predict who will. What remains is the story's ending: chapter 6

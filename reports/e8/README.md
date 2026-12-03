@@ -21,6 +21,10 @@
 PR-AUC is read against the 2010 base rate of 0.521. Per-type scores use the 8 types with at least 50 customers in
 2010 (types 1, 2, 3, 5, 6, 7, 8, 9).
 
+> **Numbering note (added 2026-12-03):** type numbers in this file and in `result_2010.json` count from 0 (the
+> model's index). The site counts from 1, so add one: these are the site's types 2, 3, 4, 6, 7, 8, 9 and 10 (type 10,
+> Previous responders, is the 711-customer group). `spike/src/site_export/evidence.py` converts them and a test pins it.
+
 **Pass rules, plainly:**
 - **Level:** the forest and forest + types are *close enough* (within 10 points); persona types and the AI layer miss.
 - **Ranking:** no system reaches AUC 0.70. The forest and forest + types come closest (0.69, with 0.70 inside their

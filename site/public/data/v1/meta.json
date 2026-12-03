@@ -11,7 +11,11 @@
     "reports/e8/decisions_2010_run.jsonl.gz": "7ce2dda6f3c4ae654fdb5d321187bf2c626056c62d66e717c170f86cccf0a700",
     "reports/e8/cards_2010_run.jsonl.gz": "4c05135086f71e606ce875834f85ddb535b6e17d355640e555f559b6f103b69e",
     "generated/forest/oof_predictions.csv.gz": "e791adc673ad1596e792a7265dd9e62d4b3c5c7c5f7956d124b59c331f7b399b",
-    "reports/m5/hand_check.json": "522eced9e6ecb42a2c631931a558dcbc1e4def2c2221eafab1ea2dda8faa04fe"
+    "reports/m5/hand_check.json": "522eced9e6ecb42a2c631931a558dcbc1e4def2c2221eafab1ea2dda8faa04fe",
+    "reports/e8/result_2010.json": "d6ca46a23257e2aba75afb62942f9f296ff808126cac538a4bb26acbd0f28eaf",
+    "reports/e8/ai_layer_2010.json": "9eec385987f4357d593ec219079d0c55595dd2225772e481e6f2f2b079aab9df",
+    "reports/forest.json": "c705df02c93d889cf2dc0a8663e2ace43aa84e4f7210f73a6868351d5966db7a",
+    "reports/e1/result_test_block.json": "045e5b7a87427c14a0a6e525374074c4e525a0132f765e668ebfbcb0698fc98d"
   },
   "datasets": {
     "galaxy": {
@@ -79,6 +83,39 @@
         "types[].customers[].answers[].stopped_at": "ai-inferred",
         "types[].customers[].answers[].thought": "ai-inferred",
         "types[].customers[].answers[].left_out": "ai-inferred"
+      }
+    },
+    "evidence": {
+      "file": "evidence.json",
+      "sha256": "baac79d2682da67b18aeb4d8b9ecb8cfd4d599da29cc6f2bc905a1512edc323f",
+      "provenance": {
+        "e8.observed": "real",
+        "e8.n": "real",
+        "e8.systems": "real",
+        "e8.closest": "real",
+        "e8.closest_vs_forest": "real",
+        "e8.types_scored": "real",
+        "ai_layer.n": "ai-inferred",
+        "ai_layer.forest_cut": "illustrative",
+        "ai_layer.persona_cut": "illustrative",
+        "ai_layer.cells": "ai-inferred",
+        "ai_layer.examples": "ai-inferred",
+        "ai_layer.hand_left_out": "ai-inferred",
+        "ai_layer.combined": "ai-inferred",
+        "held_out.auc": "real",
+        "held_out.calibration": "real",
+        "e1.n": "real",
+        "e1.observed": "real",
+        "e1.predicted": "real",
+        "e1.auc": "real",
+        "e1.auc_95": "real",
+        "e1.auc_passes": "real",
+        "e1.gap": "real",
+        "e1.gap_95": "real",
+        "e1.level_passes": "real",
+        "e1.calibration": "real",
+        "e1.calibration_passes": "real",
+        "simulator.checks_passed": "synthetic"
       }
     }
   }

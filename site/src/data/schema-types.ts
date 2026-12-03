@@ -123,6 +123,7 @@ export interface MetaDoc {
     types: Dataset;
     engine: Dataset;
     persona: Dataset;
+    evidence: Dataset;
   };
 }
 
@@ -305,4 +306,112 @@ export interface PersonaDoc {
       }[];
     }[];
   }[];
+}
+
+/**
+ * Written by the judge (M6 plan v3, section 3). Chapter 6: aggregates only, never a customer row. The 2010 challenge for the three real-data systems by the locked rules; the AI layer as a separate, descriptive section (the owner's framing); the forest on 2008-09 (held out, and E1 on the test block); the simulator's checks.
+ */
+
+export interface EvidenceDoc {
+  contract: "site-data/v1";
+  /**
+   * The 2010 challenge (reports/e8/result_2010.json), opened once on 2026-12-02 under rules locked on 2026-11-30. Type keys there count from 0; here from 1.
+   */
+  e8: {
+    observed: number;
+    n: number;
+    systems: {
+      id: "forest" | "types" | "forest_types";
+      predicted: number;
+      gap: number;
+      gap_95: number[];
+      level_label: "Excellent" | "Close enough" | "Miss";
+      auc: number;
+      auc_95: number[];
+      auc_passes: boolean;
+      spearman: number;
+      spearman_passes: boolean;
+      median_error: number;
+      median_error_passes: boolean;
+      log_loss: number;
+      per_type: {
+        /**
+         * Persona type 1-10 (the numeral). Colour is never stored in data: it comes from tokens.ts only.
+         */
+        type_id: number;
+        predicted: number;
+      }[];
+    }[];
+    closest: "forest" | "types" | "forest_types";
+    closest_vs_forest: string;
+    types_scored: {
+      /**
+       * Persona type 1-10 (the numeral). Colour is never stored in data: it comes from tokens.ts only.
+       */
+      type_id: number;
+      n: number;
+      observed: number;
+    }[];
+  };
+  /**
+   * The AI persona layer on 2010 (reports/e8/ai_layer_2010.json): a separate layer, never scored as better or worse than the forest; descriptive, looked at after 2010 was opened.
+   */
+  ai_layer: {
+    n: number;
+    forest_cut: number;
+    persona_cut: string;
+    cells: {
+      forest_call: "likely" | "unlikely";
+      outcome: "yes" | "no";
+      n: number;
+      disagreed: number;
+    }[];
+    examples: {
+      cell: "likely-no" | "unlikely-yes";
+      forest_p: number;
+      stopped_at: "understanding" | "deal-breaker" | "interest" | "considering";
+      thought: string;
+    }[];
+    hand_left_out: number;
+    combined: {
+      predicted: number;
+      observed: number;
+    };
+  };
+  /**
+   * The forest's held-out quality on 2008-09 (reports/forest.json held_out).
+   */
+  held_out: {
+    auc: number;
+    calibration: {
+      predicted: number;
+      observed: number;
+    }[];
+  };
+  /**
+   * E1: the 2008-09 test block, opened once on 2026-12-03 under rules fixed in the M6 plan (reports/e1/result_test_block.json).
+   */
+  e1: {
+    n: number;
+    observed: number;
+    predicted: number;
+    auc: number;
+    auc_95: number[];
+    auc_passes: boolean;
+    gap: number;
+    gap_95: number[];
+    level_passes: boolean;
+    calibration: {
+      predicted: number;
+      observed: number;
+      passes: boolean;
+    }[];
+    calibration_passes: boolean;
+  };
+  /**
+   * The simulator's three checks (reports/simulator_pilot.json).
+   */
+  simulator: {
+    checks_passed: boolean;
+  };
 }

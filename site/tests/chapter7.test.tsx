@@ -59,9 +59,9 @@ describe("chapter 7, the model card", () => {
 
   test("the 2010 result is left to chapter 6, with a link to it", () => {
     page();
-    const link = screen.getByRole("link", { name: "Chapter 6: Can we trust it? (coming next)" });
+    const link = screen.getByRole("link", { name: "Chapter 6: Can we trust it?" });
     expect(link.getAttribute("href")).toBe("/trust");
-    expect(link.closest("p")?.textContent).toBe(`${card.next} Chapter 6: Can we trust it? (coming next).`);
+    expect(link.closest("p")?.textContent).toBe(`${card.next} Chapter 6: Can we trust it?`);
     const text = document.body.textContent ?? "";
     for (const result of ["52.1", "45.3", "0.689", "0.517"]) expect(text).not.toContain(result);
   });

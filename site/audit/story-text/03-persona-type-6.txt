@@ -6,7 +6,7 @@ An algorithm learns from the past which types of customer are likely to say yes.
 
 Here AI simulates each customer as a persona, from who they are (their real bank data), their situation (a synthetic financial background) and the moment the offer arrives, and lets each one answer in their own words.
 
-These are AI personas, not the customers' own words. They help explain why someone might say no; they don't predict who will. In 2010, their answers didn't tell who really said yes (chapter 6).
+These are AI personas, not the customers' own words. They don't predict who will say yes; they add why someone might not. On 2010 they disagreed with the algorithm both where it was wrong and where it was right (chapter 6).
 
 TYPE
 1 · Older manual workers
