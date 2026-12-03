@@ -222,6 +222,23 @@ test.describe("chapter 5", () => {
   });
 });
 
+test.describe("?bench", () => {
+  test("chapter 5 times 10 reseeds and shows the median (M4 done-when 5)", async ({ page }) => {
+    await page.goto("/try?type=9&bench");
+    const status = page.locator(".bench");
+    await expect(status).toHaveText(/^Reseed of 200 futures: median \d+ ms over 10 runs, after 2 warm-ups\.$/, { timeout: 30_000 });
+    const ms = Number((await status.textContent())?.match(/median (\d+) ms/)?.[1]);
+    console.info(`?bench reseed median ${ms} ms (headless Chromium)`);
+    expect(ms).toBeLessThanOrEqual(300);
+  });
+
+  test("no timing line without ?bench", async ({ page }) => {
+    await page.goto("/try?type=9");
+    await expect(page.locator("canvas.fan")).toBeVisible();
+    await expect(page.locator(".bench")).toHaveCount(0);
+  });
+});
+
 test.describe("chapter 7", () => {
   test("the model card: three layers, every number with its source, the link to chapter 6", async ({ page }) => {
     await page.goto("/built");
