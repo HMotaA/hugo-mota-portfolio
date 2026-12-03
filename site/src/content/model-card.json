@@ -7,7 +7,7 @@
       "source": "real",
       "mark": "●",
       "name": "Real",
-      "what": "A Portuguese bank's phone campaigns for a term deposit, May 2008 to November 2010: who each customer was and whether they said yes. Public data (UCI Bank Marketing, CC BY 4.0; Moro, Cortez & Rita, 2014).",
+      "what": "A Portuguese bank's phone campaigns for a term deposit, May 2008 to November 2010: who each customer was and whether they said yes. Public data (UCI Bank Marketing, CC BY 4.0; Moro, Cortez & Rita, 2014). Real means it comes from this data, including the models fitted on it.",
       "used_for": "The galaxy and the ten customer types (chapters 1 and 2). The random forest's score for each customer comes with chapter 3."
     },
     {
@@ -37,7 +37,7 @@
     { "layer": "real", "label": "Random forest: trees", "display": "50", "file": "reports/forest.json", "pointer": "/n_trees", "value": 50 },
     { "layer": "real", "label": "Random forest: maximum depth of a tree", "display": "6", "file": "reports/forest.json", "pointer": "/chosen/max_depth", "value": 6 },
     { "layer": "real", "label": "Random forest: ranking quality out of fold (AUC, 5 folds)", "display": "0.73", "file": "reports/forest.json", "pointer": "/held_out/auc", "value": 0.7327370195027929 },
-    { "layer": "synthetic", "label": "Simulated customers", "display": "31,294", "file": "reports/simulator_pilot.json", "pointer": "/n_customers", "value": 31294 },
+    { "layer": "synthetic", "label": "Real customers given a simulated message history", "display": "31,294", "file": "reports/simulator_pilot.json", "pointer": "/n_customers", "value": 31294 },
     { "layer": "synthetic", "label": "Possible futures per run", "display": "200", "file": "reports/simulator_pilot.json", "pointer": "/n_scenarios", "value": 200 },
     { "layer": "synthetic", "label": "Check 1: largest bias of any cell (logit scale)", "display": "0.058", "file": "reports/simulator_pilot.json", "pointer": "/check_1_structural/max_abs_bias", "value": 0.057986473468697675 },
     { "layer": "synthetic", "label": "Model-error noise added to every cell (logit scale)", "display": "0.035", "file": "reports/simulator_pilot.json", "pointer": "/check_1_structural/sigma_model", "value": 0.035250135847232626 },

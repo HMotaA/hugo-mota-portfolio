@@ -85,6 +85,8 @@ describe("chapter 4, the rivers", () => {
     expect(document.querySelector(".rivers")?.getAttribute("data-type")).toBe("3");
     expect(screen.getByText(/comes with chapter 3/)).toBeTruthy();
     expect(screen.getByText(/so they don't match the real yes-rates in chapter 2/)).toBeTruthy();
+    expect(screen.getByText(/follows the simulator's stated rules \(chapter 7\), not real\s+campaigns/)).toBeTruthy();
+    expect(screen.getByText(/chapter 5 shows them one by one/)).toBeTruthy();
   });
 
   test("without ?type= it shows the type that says yes most often, and says so", async () => {
