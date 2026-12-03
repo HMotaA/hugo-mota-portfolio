@@ -47,7 +47,7 @@ describe("chapter 2 page", () => {
   test("ten cards of 100 real figures; filled count matches the printed rate", async () => {
     page();
     await waitFor(() => expect(screen.getAllByRole("button", { pressed: false })).toHaveLength(10));
-    expect(screen.getByRole("heading", { level: 1, name: "Some groups say yes 10 times as often as others." })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Some types say yes 10 times as often as others." })).toBeTruthy();
     const cards = document.querySelectorAll(".tcard");
     expect(cards).toHaveLength(10);
     cards.forEach((card, i) => {

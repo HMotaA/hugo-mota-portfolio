@@ -92,5 +92,8 @@
       "role": "appendix"
     }
   ],
-  "approval_note": "2026-12-03: the owner's idea in their words (\"an algorithm can't predict a persona or behaviour, only learn from historical data; AI fills that gap by simulating each person\"); wording by the judge."
+  "approval_note": "2026-12-03: the owner's idea in their words (\"an algorithm can't predict a persona or behaviour, only learn from historical data; AI fills that gap by simulating each person\"); wording by the judge.",
+  "names": [
+    "Missing-data group"
+  ]
 }

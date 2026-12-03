@@ -4,4 +4,12 @@ Can we trust it?
 
 Does it hold up?
 
-Coming in M6
+Everything in this story was tested once on 2010, a year none of the models saw, under rules written before it was opened.
+
+This chapter shows what held up and what didn't: the algorithm's predictions for each type, and what the AI personas added.
+
+Coming next
+
+What is real, what is simulated, and what is AI? Every number, with the file it comes from.
+
+Chapter 7: How it's built →

@@ -83,7 +83,8 @@ describe("chapter 4, the rivers", () => {
     const shown = Array.from(document.querySelectorAll(".river .rnum")).map((e) => e.textContent);
     expect(shown).toEqual(expected.map((r) => `${r.yes.toFixed(1)}%`));
     expect(document.querySelector(".rivers")?.getAttribute("data-type")).toBe("3");
-    expect(screen.getByText(/arrives in M5/)).toBeTruthy();
+    expect(screen.getByText(/comes with chapter 3/)).toBeTruthy();
+    expect(screen.getByText(/so they don't match the real yes-rates in chapter 2/)).toBeTruthy();
   });
 
   test("without ?type= it shows the type that says yes most often, and says so", async () => {
@@ -128,11 +129,11 @@ describe("chapter 4, the rivers", () => {
 describe("chapter 5, the 200 futures", () => {
   const verdictFor = (seed: number, type: number) => `${verdictText(fanData(runEngine(doc, seed), doc, type - 1), nameOf(type))}.`;
 
-  test("heading with the Synthetic badge; decision B labelled for M5", async () => {
+  test("heading with the Synthetic badge; what comes next, in plain words", async () => {
     page(Try, "/try?type=3&seed=42");
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1.textContent).toBe("How to reach this type: 200 possible futures ◇ Synthetic");
-    expect(screen.getByText(/Whom to call \(decision B\) and building your own offer arrive in M5/)).toBeTruthy();
+    expect(screen.getByText(/Deciding\s+whom to call, and building your own offer, come next/)).toBeTruthy();
     await screen.findByRole("img");
   });
 
