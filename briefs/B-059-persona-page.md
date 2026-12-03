@@ -3,7 +3,7 @@
 ## Goal
 The page itself, `site/src/chapters/Persona.tsx`: the question, heading and approved lede; the honest line before any answer; the bank's call word for word; for the chosen type, four customers, each with the bank's facts, the algorithm's estimate beside the type's real yes-rate, the persona's first answer (or "Left out" with its reason), and two closed sections: three moments, and the persona's card sentence by sentence; then the so-what line, the recording footer and the hand-off. Plus its styles at the end of `site/src/styles.css`.
 
-Apply exactly the diff below. The tests in `site/tests/chapter3.test.tsx` must pass, and all other tests keep passing. **Do not edit any test.**
+Apply exactly the diff below. The tests in `site/tests/chapter3.test.tsx` must pass. **Do not edit any test.**
 
 ## Files to read (only these)
 `site/src/styles.css`, only to append the styles; `Persona.tsx` is new, created whole from the diff. **Do not open any other file.** Don't `cd`.
@@ -184,4 +184,6 @@ index f47440e..5b707e1 100644
 ## Rules
 - Only these two files: one new, one appended to.
 - **After your edits, run all of these again and stop only when that final run passes:**
-  `npm --prefix site run typecheck`, `npm --prefix site run lint`, `npm --prefix site run test`.
+  `npm --prefix site run typecheck`, `npm --prefix site run lint`,
+  `npm --prefix site exec vitest run tests/chapter3.test.tsx tests/persona-data.test.tsx`.
+  Other test files wait for brief B-060 and may fail until then: don't open them or try to fix them.
