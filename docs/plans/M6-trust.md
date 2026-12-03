@@ -100,7 +100,7 @@ another layer of understanding, not a better or worse predictor.
    |---|---|---|---|
    | Likely | Said no | 169 | 120 doubted it |
    | Unlikely | Said yes | 565 | 80 leaned yes |
-   | Likely | Said yes | 508 | 396 doubted it |
+   | Likely | Said yes | 508 | 395 doubted it |
    | Unlikely | Said no | 816 | 131 leaned yes |
 
 3. **The value, in four plain points:**
