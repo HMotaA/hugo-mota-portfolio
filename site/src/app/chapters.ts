@@ -17,7 +17,7 @@ export const CHAPTERS: readonly Chapter[] = [
   { n: 4, path: "/why", title: "Why they say yes or no", question: "Where does the offer lose people?", arrives: null },
   { n: 5, path: "/try", title: "Try it", question: "What would my offer do?", arrives: null },
   { n: 6, path: "/trust", title: "Can we trust it?", question: "Does it hold up?", arrives: "M6" },
-  { n: 7, path: "/built", title: "How it's built", question: "What's real, what's synthetic?", arrives: "v0.1" },
+  { n: 7, path: "/built", title: "How it's built", question: "What's real, what's synthetic?", arrives: null },
 ];
 
 /** The chapter at a pathname; a trailing slash is ignored ("/types/" is "/types"). Undefined for any other path. */

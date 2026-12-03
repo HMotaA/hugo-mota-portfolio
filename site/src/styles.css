@@ -137,3 +137,23 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .verdict { font-family: var(--font-display); font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.3; max-width: 52ch; margin: 0 0 14px; text-wrap: balance }
 .ch .note { max-width: 72ch }
 
+/* chapter 7: the model card */
+.layers { list-style: none; margin: 0 0 36px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px }
+.layer { background: var(--panel); border-radius: 14px; padding: 16px 18px; display: grid; gap: 8px; align-content: start }
+.layer h2 { margin: 0; font-size: 1rem }
+.layer p { margin: 0; max-width: 60ch }
+.chip[data-source="real"] { border-style: solid } .chip[data-source="synthetic"] { border-style: dashed } .chip[data-source="ai-inferred"] { border-style: dotted }
+.sub { font: 700 1.25rem/1.2 var(--font-display); letter-spacing: -0.01em; margin: 32px 0 12px }
+.tablewrap { overflow-x: auto; max-width: 900px }
+.facts { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100% }
+.facts caption { text-align: left; color: var(--dust); padding-bottom: 8px }
+.facts th, .facts td { text-align: left; vertical-align: top; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--rule) }
+.facts thead th { color: var(--dust); font: 500 12px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em }
+.facts tbody th { font-weight: 400 }
+.facts .val { font: 500 14px var(--font-data); white-space: nowrap }
+.facts td { white-space: nowrap; color: var(--dust) }
+.facts code { font: 12px var(--font-data) }
+.steps, .limits { max-width: 72ch; padding-left: 1.3em; display: grid; gap: 8px; margin: 0 }
+.next { font-family: var(--font-display); font-size: 1.1rem; max-width: 60ch; margin: 36px 0 0 }
+.next a { color: var(--accent) }
+

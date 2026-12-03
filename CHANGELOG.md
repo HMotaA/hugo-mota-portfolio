@@ -11,6 +11,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   runs (2 of 3 first-time passes, median 123 s against the 27B's 148.5 s). The 27B remains the fallback.
 
 ### Added
+- Chapter 7, How it's built (B-043, written by the local coder; text by the judge in
+  `site/src/content/model-card.json`): the three layers kept apart, 18 numbers each with its source file (a test reads
+  each one back from its report), the protocol and the limits; the 2010 result is left to chapter 6.
+- End-to-end checks for chapters 4, 5 and 7: the engine stays off the home page, Run again and shared links show the
+  same futures, reduced motion draws the end state, and the pages fit a 375 px phone.
 - Chapters 4 and 5 (B-042a, B-042b, written by the local coder): the rivers for the chosen type, and the 200 futures
   with the verdict, a table and Run again; the seed lives in the link (`?seed=`) so a shared link shows the same
   futures; a type picker; Synthetic badges in the headings and the "method, not real behaviour" caveat.
