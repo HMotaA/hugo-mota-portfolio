@@ -1,0 +1,312 @@
+{
+ "lighthouse": "13.6.0",
+ "runs": 3,
+ "minimums": {
+  "accessibility": 95,
+  "performance": 90,
+  "best-practices": 95
+ },
+ "results": [
+  {
+   "form": "mobile",
+   "route": "/",
+   "scores": {
+    "accessibility": 100,
+    "performance": 96,
+    "best-practices": 100
+   },
+   "runs": [
+    96,
+    96,
+    96
+   ],
+   "below": [],
+   "weak_audits": [
+    "interactive (5.1 s)",
+    "valid-source-maps (0)",
+    "unused-javascript (Est savings of 86 KiB)",
+    "cache-insight (Est savings of 275 KiB)",
+    "network-dependency-tree-insight (0)",
+    "render-blocking-insight (Est savings of 540 ms)"
+   ]
+  },
+  {
+   "form": "mobile",
+   "route": "/types",
+   "scores": {
+    "accessibility": 100,
+    "performance": 100,
+    "best-practices": 100
+   },
+   "runs": [
+    100,
+    100,
+    100
+   ],
+   "below": [],
+   "weak_audits": [
+    "unused-javascript (Est savings of 39 KiB)",
+    "cache-insight (Est savings of 168 KiB)",
+    "network-dependency-tree-insight (0)",
+    "render-blocking-insight (Est savings of 330 ms)"
+   ]
+  },
+  {
+   "form": "mobile",
+   "route": "/persona",
+   "scores": {
+    "accessibility": 100,
+    "performance": 100,
+    "best-practices": 100
+   },
+   "runs": [
+    100,
+    100,
+    100
+   ],
+   "below": [],
+   "weak_audits": [
+    "unused-javascript (Est savings of 43 KiB)",
+    "cache-insight (Est savings of 153 KiB)",
+    "network-dependency-tree-insight (0)",
+    "render-blocking-insight (Est savings of 150 ms)"
+   ]
+  },
+  {
+   "form": "mobile",
+   "route": "/why?type=9",
+   "scores": {
+    "accessibility": 100,
+    "performance": 97,
+    "best-practices": 100
+   },
+   "runs": [
+    97,
+    97,
+    97
+   ],
+   "below": [],
+   "weak_audits": [
+    "max-potential-fid (190 ms)",
+    "unused-javascript (Est savings of 35 KiB)",
+    "cache-insight (Est savings of 181 KiB)",
+    "network-dependency-tree-insight (0)",
+    "render-blocking-insight (Est savings of 160 ms)"
+   ]
+  },
+  {
+   "form": "mobile",
+   "route": "/try?type=9&seed=42",
+   "scores": {
+    "accessibility": 100,
+    "performance": 97,
+    "best-practices": 100
+   },
+   "runs": [
+    97,
+    97,
+    97
+   ],
+   "below": [],
+   "weak_audits": [
+    "max-potential-fid (200 ms)",
+    "unused-javascript (Est savings of 35 KiB)",
+    "cache-insight (Est savings of 183 KiB)",
+    "network-dependency-tree-insight (0)",
+    "render-blocking-insight (Est savings of 160 ms)"
+   ]
+  },
+  {
+   "form": "mobile",
+   "route": "/trust",
+   "scores": {
+    "accessibility": 100,
+    "performance": 100,
+    "best-practices": 100
+   },
+   "runs": [
+    100,
+    100,
+    100
+   ],
+   "below": [],
+   "weak_audits": [
+    "unused-javascript (Est savings of 43 KiB)",
+    "cache-insight (Est savings of 153 KiB)",
+    "network-dependency-tree-insight (0)",
+    "render-blocking-insight (Est savings of 150 ms)"
+   ]
+  },
+  {
+   "form": "mobile",
+   "route": "/built",
+   "scores": {
+    "accessibility": 100,
+    "performance": 99,
+    "best-practices": 100
+   },
+   "runs": [
+    99,
+    99,
+    99
+   ],
+   "below": [],
+   "weak_audits": [
+    "unused-javascript (Est savings of 38 KiB)",
+    "cache-insight (Est savings of 156 KiB)",
+    "network-dependency-tree-insight (0)",
+    "render-blocking-insight (Est savings of 150 ms)"
+   ]
+  },
+  {
+   "form": "desktop",
+   "route": "/",
+   "scores": {
+    "accessibility": 100,
+    "performance": 97,
+    "best-practices": 100
+   },
+   "runs": [
+    97,
+    97,
+    96
+   ],
+   "below": [],
+   "weak_audits": [
+    "first-contentful-paint (1.0 s)",
+    "speed-index (1.4 s)",
+    "valid-source-maps (0)",
+    "unused-javascript (Est savings of 86 KiB)",
+    "cache-insight (Est savings of 275 KiB)",
+    "network-dependency-tree-insight (0)",
+    "render-blocking-insight (Est savings of 440 ms)"
+   ]
+  },
+  {
+   "form": "desktop",
+   "route": "/types",
+   "scores": {
+    "accessibility": 100,
+    "performance": 100,
+    "best-practices": 100
+   },
+   "runs": [
+    100,
+    100,
+    100
+   ],
+   "below": [],
+   "weak_audits": [
+    "unused-javascript (Est savings of 39 KiB)",
+    "cache-insight (Est savings of 168 KiB)",
+    "network-dependency-tree-insight (0)",
+    "render-blocking-insight (Est savings of 220 ms)"
+   ]
+  },
+  {
+   "form": "desktop",
+   "route": "/persona",
+   "scores": {
+    "accessibility": 100,
+    "performance": 100,
+    "best-practices": 100
+   },
+   "runs": [
+    100,
+    100,
+    100
+   ],
+   "below": [],
+   "weak_audits": [
+    "unused-javascript (Est savings of 43 KiB)",
+    "cache-insight (Est savings of 153 KiB)",
+    "network-dependency-tree-insight (0)",
+    "render-blocking-insight (0.5)"
+   ]
+  },
+  {
+   "form": "desktop",
+   "route": "/why?type=9",
+   "scores": {
+    "accessibility": 100,
+    "performance": 100,
+    "best-practices": 100
+   },
+   "runs": [
+    100,
+    100,
+    100
+   ],
+   "below": [],
+   "weak_audits": [
+    "unused-javascript (Est savings of 35 KiB)",
+    "cache-insight (Est savings of 181 KiB)",
+    "network-dependency-tree-insight (0)",
+    "render-blocking-insight (0.5)"
+   ]
+  },
+  {
+   "form": "desktop",
+   "route": "/try?type=9&seed=42",
+   "scores": {
+    "accessibility": 100,
+    "performance": 100,
+    "best-practices": 100
+   },
+   "runs": [
+    100,
+    100,
+    100
+   ],
+   "below": [],
+   "weak_audits": [
+    "unused-javascript (Est savings of 35 KiB)",
+    "cache-insight (Est savings of 183 KiB)",
+    "network-dependency-tree-insight (0)",
+    "render-blocking-insight (Est savings of 50 ms)"
+   ]
+  },
+  {
+   "form": "desktop",
+   "route": "/trust",
+   "scores": {
+    "accessibility": 100,
+    "performance": 100,
+    "best-practices": 100
+   },
+   "runs": [
+    100,
+    100,
+    100
+   ],
+   "below": [],
+   "weak_audits": [
+    "unused-javascript (Est savings of 43 KiB)",
+    "cache-insight (Est savings of 153 KiB)",
+    "network-dependency-tree-insight (0)",
+    "render-blocking-insight (0.5)"
+   ]
+  },
+  {
+   "form": "desktop",
+   "route": "/built",
+   "scores": {
+    "accessibility": 100,
+    "performance": 100,
+    "best-practices": 100
+   },
+   "runs": [
+    100,
+    100,
+    100
+   ],
+   "below": [],
+   "weak_audits": [
+    "unused-javascript (Est savings of 38 KiB)",
+    "cache-insight (Est savings of 156 KiB)",
+    "network-dependency-tree-insight (0)",
+    "render-blocking-insight (0.5)"
+   ]
+  }
+ ]
+}

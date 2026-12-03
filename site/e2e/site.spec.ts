@@ -173,6 +173,17 @@ test.describe("the engine stays out of the home page", () => {
     await page.waitForLoadState("networkidle");
     expect(asked).toContain("/data/v1/engine.json");
   });
+
+  test("chapters 4 and 5 never download the galaxy", async ({ page }) => {
+    const asked: string[] = [];
+    page.on("request", (r) => asked.push(new URL(r.url()).pathname));
+    for (const path of ["/why?type=9", "/try?type=9&seed=42"]) {
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+    }
+    expect(asked).toContain("/data/v1/types.json");
+    expect(asked).not.toContain("/data/v1/galaxy.json");
+  });
 });
 
 test.describe("chapter 4", () => {

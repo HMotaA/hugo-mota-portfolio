@@ -12,6 +12,7 @@ import Try from "../src/chapters/Try";
 import Why from "../src/chapters/Why";
 import { resetEngineData } from "../src/data/engineData";
 import type { EngineDoc, TypesDoc } from "../src/data/schema-types";
+import { resetTypesData } from "../src/data/typesData";
 import { resetSiteData } from "../src/data/useSiteData";
 import { runEngine } from "../src/engine/run";
 import { labelFor } from "../src/engine/summary";
@@ -24,16 +25,20 @@ const topType = [...types].sort((a, b) => b.yes_rate - a.yes_rate || a.type_id -
 const files: Record<string, unknown> = { galaxy: galaxyJson, types: typesJson, meta: metaJson, engine: engineJson };
 
 let failEngine = false;
+let asked: string[] = [];
 let reduce = false;
 
 beforeEach(() => {
   failEngine = false;
   reduce = false;
+  asked = [];
   resetSiteData();
+  resetTypesData();
   resetEngineData();
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string) => {
+      asked.push(url);
       const name = url.replace("/data/v1/", "").replace(".json", "");
       if (name === "engine" && failEngine) return { ok: false, status: 500, json: async () => null };
       return { ok: true, status: 200, json: async () => files[name] };
@@ -108,6 +113,12 @@ describe("chapter 4, the rivers", () => {
     expect(await screen.findByText("The data could not load: /data/v1/engine.json: HTTP 500")).toBeTruthy();
   });
 
+  test("loads types.json and engine.json only, never the galaxy", async () => {
+    page(Why, "/why?type=3");
+    await screen.findByRole("list");
+    expect(asked.sort()).toEqual(["/data/v1/engine.json", "/data/v1/types.json"]);
+  });
+
   test("a loading note until the engine arrives", () => {
     page(Why, "/why?type=3");
     expect(screen.getByText("Loading the engine…")).toBeTruthy();
@@ -169,6 +180,12 @@ describe("chapter 5, the 200 futures", () => {
     page(Try, "/try");
     await screen.findByRole("img");
     expect(document.querySelector(".verdict")?.textContent).toBe(verdictFor(doc.constants.seed, topType));
+  });
+
+  test("loads types.json and engine.json only, never the galaxy", async () => {
+    page(Try, "/try?type=3&seed=42");
+    await screen.findByRole("img");
+    expect(asked.sort()).toEqual(["/data/v1/engine.json", "/data/v1/types.json"]);
   });
 
   test("Run again waits for the engine", () => {

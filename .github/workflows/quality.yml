@@ -79,3 +79,5 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: End-to-end (cold links, 404, axe on every route, galaxy draws, memory flat, no-WebGL list, chapter 2)
         run: npm run e2e
+      - name: Lighthouse (every route, phone and desktop, median of 3; accessibility 95, performance 90, best practices 95)
+        run: CHROME_PATH="$(node -e 'console.log(require("@playwright/test").chromium.executablePath())')" npm run lighthouse
