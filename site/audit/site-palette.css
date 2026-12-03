@@ -58,12 +58,14 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y }
 .labels { position: absolute; inset: 0; pointer-events: none }
 .labels button, .labels span { position: absolute; left: 0; top: 0; white-space: nowrap }
-.labels button { pointer-events: auto; font: 600 12px var(--font-body); color: var(--star); border: 0; padding: 2px 6px; border-radius: 999px; background: var(--veil-soft); cursor: pointer; margin: -22px 0 0 -40px }
+.labels button { pointer-events: auto; font: 600 12px var(--font-body); color: var(--star); border: 0; padding: 2px 6px; border-radius: 999px; background: var(--veil-soft); cursor: pointer }
 .labels button.sel { color: var(--night); background: var(--accent) }
-.labels span.tick { font: 500 11px var(--font-data); color: var(--dust); margin: -8px 0 0 8px }
+.labels span.tick { font: 500 11px var(--font-data); color: var(--dust) }
 .copy { position: absolute; top: 0; left: 0; right: 0; z-index: 2; pointer-events: none; padding-block: 40px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
 .copy .inner { max-width: 1080px; margin: 0 auto }
-.copy .lede { max-width: 44ch; margin: 0 }
+.copy .inner > * { width: fit-content }
+.copy .lede { max-width: 44ch; margin: 0; text-shadow: 0 0 6px var(--night), 0 0 14px var(--night), 0 0 24px var(--night) }
+.copy h1 { text-shadow: 0 0 18px var(--night) }
 .q { color: var(--accent) }
 .dock { padding-block: 20px 56px; display: grid; gap: 14px }
 .readout { font-family: var(--font-display); font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 44ch; line-height: 1.3; margin: 0; text-wrap: balance }
@@ -76,7 +78,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 }
 
 /* chapter 2: 100 real customers per type */
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 22px 18px; margin-bottom: 24px }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 18px; margin-bottom: 24px }
 .tcard { display: grid; gap: 4px; background: none; border: 0; padding: 10px; border-radius: 14px; text-align: left; color: inherit; font: inherit; cursor: pointer }
 .tcard:hover, .tcard[aria-pressed="true"] { background: var(--panel) }
 .tcard[aria-pressed="true"] { outline: 1px solid var(--accent) }
@@ -93,4 +95,67 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .astable table { border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums }
 .astable caption { text-align: left; color: var(--dust); padding-bottom: 6px }
 .astable th, .astable td { text-align: left; padding: 4px 16px 4px 0; border-bottom: 1px solid var(--rule) }
+
+/* type hue for any block: --c (the type), --d (its dim) */
+.tc[data-type="1"] { --c: var(--type-1); --d: var(--type-1-dim) } .tc[data-type="2"] { --c: var(--type-2); --d: var(--type-2-dim) }
+.tc[data-type="3"] { --c: var(--type-3); --d: var(--type-3-dim) } .tc[data-type="4"] { --c: var(--type-4); --d: var(--type-4-dim) }
+.tc[data-type="5"] { --c: var(--type-5); --d: var(--type-5-dim) } .tc[data-type="6"] { --c: var(--type-6); --d: var(--type-6-dim) }
+.tc[data-type="7"] { --c: var(--type-7); --d: var(--type-7-dim) } .tc[data-type="8"] { --c: var(--type-8); --d: var(--type-8-dim) }
+.tc[data-type="9"] { --c: var(--type-9); --d: var(--type-9-dim) } .tc[data-type="10"] { --c: var(--type-10); --d: var(--type-10-dim) }
+
+/* chapter 4: the rivers */
+.rivers { max-width: 760px; margin-bottom: 24px }
+.riverlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px }
+.river { display: grid; grid-template-columns: 84px minmax(0, 1fr) 56px; gap: 10px; align-items: center }
+.river .lab { color: var(--dust); font: 500 12px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap }
+.track { position: relative; height: 26px; border-radius: 6px; background: var(--panel); overflow: hidden; display: block }
+.track > span { position: absolute; top: 0; bottom: 0; left: 0 }
+.track .open { background: var(--d); border: 1.5px solid var(--c); border-radius: 6px; box-sizing: border-box }
+.track .yes-open { background: var(--c); min-width: 2px }
+.track .yes-call { background: repeating-linear-gradient(135deg, var(--c) 0 3px, var(--d) 3px 6px) }
+.track .yes-open, .track .yes-call { box-shadow: 2px 0 0 var(--night) }
+.rnum { font: 500 14px var(--font-data); text-align: right; font-variant-numeric: tabular-nums }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--dust); margin: 12px 0 14px }
+.legend .key { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px }
+.legend .key.open { background: var(--d); border: 1.5px solid var(--c); box-sizing: border-box }
+.legend .key.yes-open { background: var(--c) }
+.legend .key.yes-call { background: repeating-linear-gradient(135deg, var(--c) 0 3px, var(--d) 3px 6px) }
+@media (max-width: 480px) { .river { grid-template-columns: 80px minmax(0, 1fr) 44px; gap: 8px } }
+
+/* chapter 5: the fan */
+.fanfig { background: var(--panel); border-radius: 14px; padding: 12px 12px 4px; max-width: 860px; margin-bottom: 14px }
+canvas.fan { width: 100%; height: 300px; display: block }
+@media (max-width: 640px) { canvas.fan { height: 280px } }
+
+/* chapters 4 and 5: badges in headings, controls, the verdict */
+h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
+.chip.syn { border-style: dashed }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; margin: 0 0 16px }
+.picker { display: grid; justify-items: start; gap: 6px; margin: 0 0 16px }
+.controls .picker { margin: 0 }
+.picker select { font: 500 14px var(--font-body); color: var(--star); background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 8px 10px; max-width: 100% }
+.btn { font: 600 14px var(--font-body); color: var(--night); background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer }
+.btn:disabled { opacity: 0.5; cursor: default }
+.verdict { font-family: var(--font-display); font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.3; max-width: 52ch; margin: 0 0 14px; text-wrap: balance }
+.ch .note { max-width: 72ch }
+
+/* chapter 7: the model card */
+.layers { list-style: none; margin: 0 0 36px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px }
+.layer { background: var(--panel); border-radius: 14px; padding: 16px 18px; display: grid; gap: 8px; align-content: start }
+.layer h2 { margin: 0; font-size: 1rem }
+.layer p { margin: 0; max-width: 60ch }
+.chip[data-source="real"] { border-style: solid } .chip[data-source="synthetic"] { border-style: dashed } .chip[data-source="ai-inferred"] { border-style: dotted }
+.sub { font: 700 1.25rem/1.2 var(--font-display); letter-spacing: -0.01em; margin: 32px 0 12px }
+.tablewrap { overflow-x: auto; max-width: 900px }
+.facts { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100% }
+.facts caption { text-align: left; color: var(--dust); padding-bottom: 8px }
+.facts th, .facts td { text-align: left; vertical-align: top; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--rule) }
+.facts thead th { color: var(--dust); font: 500 12px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em }
+.facts tbody th { font-weight: 400 }
+.facts .val { font: 500 14px var(--font-data); white-space: nowrap }
+.facts td { white-space: nowrap; color: var(--dust) }
+.facts code { font: 12px var(--font-data) }
+.steps, .limits { max-width: 72ch; padding-left: 1.3em; display: grid; gap: 8px; margin: 0 }
+.next { font-family: var(--font-display); font-size: 1.1rem; max-width: 60ch; margin: 36px 0 0 }
+.next a { color: var(--accent) }
 
