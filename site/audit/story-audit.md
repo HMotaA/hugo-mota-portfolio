@@ -96,7 +96,7 @@ copy; the test is rerun when chapter 3 ships.
 
 | # | Finding (round 3) | Proposed |
 |---|---|---|
-| 1 | **"31,294 real customers" may overstate.** The data has no client id (`reports/data_quality.json`: "returning clients cannot be grouped"), so a row is a contact; "every point is a person" may count some people twice | Owner's call: say "31,294 real contacts with customers" on chapter 1, or keep "customers" with a footnote on chapter 7 |
+| 1 | **"31,294 real customers" may overstate.** The data has no client id (`reports/data_quality.json`: "returning clients cannot be grouped"), so a row is a contact; "every point is a person" may count some people twice | **Decided by the owner (2026-12-03): "31,294 customers".** Chapter 1's heading drops "real" (the Real badge in the lede already says where it comes from); no footnote. Done in B-053, which also changed four "persona type" labels the scripted check couldn't see (an `aria-label`, a table caption, and the no-type hint) to "customer type" |
 | 2 | Phone comes last in the simulation, though every real campaign was by phone | State on chapter 4 that the channel effects are the simulator's stated assumptions (with a link to chapter 7) |
 | 3 | "200 possible futures" appears on chapter 4 before chapter 5 explains it | One clause on chapter 4: "averaged over 200 possible futures (chapter 5 shows them)" |
 | 4 | One chapter, three names (menu, question, heading) | Accepted by design: title, question and claim. Revisit with the case study (M7) |

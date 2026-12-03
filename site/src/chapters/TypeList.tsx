@@ -15,7 +15,7 @@ interface Props {
 
 export function TypeList({ types, selected, onSelect }: Props) {
   return (
-    <ul className="typelist" aria-label="The ten persona types">
+    <ul className="typelist" aria-label="The ten customer types">
       {types.map((t) => (
         <li key={t.type_id}>
           <button

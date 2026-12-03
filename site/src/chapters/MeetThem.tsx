@@ -10,7 +10,7 @@ import { inHundred, TypeList } from "./TypeList";
 /** The sentence under the galaxy: all types, or the chosen one's size and yes-rate. */
 export function readout(types: { type_id: number; name: string; size: number; yes_rate: number }[], selected: number | null): string {
   const t = types.find((x) => x.type_id === selected);
-  if (!t) return "Ten persona types from real data. Pick one to light it up.";
+  if (!t) return "Ten customer types from real data. Pick one to light it up.";
   return `${t.name}: ${t.size.toLocaleString("en")} customers; ${inHundred(t.yes_rate)} in 100 said yes.`;
 }
 
@@ -32,7 +32,7 @@ export function MeetThem() {
             <p className="eyebrow">
               1 · <span className="q">Who are the bank's customers?</span>
             </p>
-            <h1 id="chapter-1">31,294 real customers. Ten kinds of people.</h1>
+            <h1 id="chapter-1">31,294 customers. Ten kinds of people.</h1>
             <p className="lede">
               Each point in this galaxy is one customer of a Portuguese bank, 2008–09. The higher a type floats, the more
               likely its people were to say yes to a savings offer. The bright ones did. <span className="chip">● Real</span>

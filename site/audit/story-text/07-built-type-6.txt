@@ -6,7 +6,7 @@ Three layers, kept apart on purpose. Real data says who; a simulated history sho
 
 ● Real
 
-A Portuguese bank's phone campaigns for a term deposit, May 2008 to November 2010: who each customer was and whether they said yes. Public data (UCI Bank Marketing, CC BY 4.0; Moro, Cortez & Rita, 2014).
+A Portuguese bank's phone campaigns for a term deposit, May 2008 to November 2010: who each customer was and whether they said yes. Public data (UCI Bank Marketing, CC BY 4.0; Moro, Cortez & Rita, 2014). Real means it comes from this data, including the models fitted on it.
 
 The galaxy and the ten customer types (chapters 1 and 2). The random forest's score for each customer comes with chapter 3.
 
@@ -36,7 +36,7 @@ Average share of a customer's strongest type	82%	● Real	reports/persona_types.
 Random forest: trees	50	● Real	reports/forest.json
 Random forest: maximum depth of a tree	6	● Real	reports/forest.json
 Random forest: ranking quality out of fold (AUC, 5 folds)	0.73	● Real	reports/forest.json
-Simulated customers	31,294	◇ Synthetic	reports/simulator_pilot.json
+Real customers given a simulated message history	31,294	◇ Synthetic	reports/simulator_pilot.json
 Possible futures per run	200	◇ Synthetic	reports/simulator_pilot.json
 Check 1: largest bias of any cell (logit scale)	0.058	◇ Synthetic	reports/simulator_pilot.json
 Model-error noise added to every cell (logit scale)	0.035	◇ Synthetic	reports/simulator_pilot.json

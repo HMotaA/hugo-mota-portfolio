@@ -11,6 +11,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   runs (2 of 3 first-time passes, median 123 s against the 27B's 148.5 s). The 27B remains the fallback.
 
 ### Fixed
+- Chapter 1's heading reads "31,294 customers. Ten kinds of people." (the owner's decision), and the galaxy's label,
+  the type list, chapter 2's table caption and the no-type hint say "customer types" (B-053).
 - Story audit, rounds 2 and 3 (B-050, B-051, B-052): placeholder headers match the chapters; the rivers' number
   column is labelled; the hand-off waits for the content (no layout shift); chapter 4 says its futures and channel
   results come from the simulator's rules; "customer type" for the real types, so "persona" means only the AI layer.

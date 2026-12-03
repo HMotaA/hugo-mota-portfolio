@@ -58,7 +58,7 @@ export function TenKinds() {
           <details className="astable">
             <summary>Show as a table</summary>
             <table>
-              <caption>The ten persona types, real customers of 2008–09</caption>
+              <caption>The ten customer types, real customers of 2008–09</caption>
               <thead>
                 <tr>
                   <th scope="col">Type</th>
