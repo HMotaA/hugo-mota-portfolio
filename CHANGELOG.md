@@ -6,7 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- Default local coder is now Qwen3.6-35B-A3B (MLX 4-bit), after a three-brief trial under a rule written before the
+  runs (2 of 3 first-time passes, median 123 s against the 27B's 148.5 s). The 27B remains the fallback.
+
 ### Added
+- The fan maths (B-040, written by the local coder): per channel, every future's acceptance, the median and the
+  middle 80%, the engine's verdict (leader by mean, p_within, label, equivalents) and the chart geometry; equal to
+  Python's fixture and numpy's percentiles.
 - The rivers (B-039, B-039a, written by the local coder): for a type and the example offer, out of 100 contacted on
   each channel, how many open the message and how many say yes after opening or on a call-back, from the browser
   engine's futures; a chart with a table alternative. A run now keeps its noised cell tables, and `offerIndex` finds an

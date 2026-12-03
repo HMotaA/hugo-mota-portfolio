@@ -6,7 +6,7 @@ set -euo pipefail
 
 BRIEF="$1"
 LOG_DIR="$2"
-MODEL="${3:-lmstudio/qwen3.6-27b-mlx}"
+MODEL="${3:-lmstudio/qwen/qwen3.6-35b-a3b}"
 TIME_LIMIT_SECONDS=900
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
