@@ -14,9 +14,8 @@ export function median(values: readonly number[]): number {
   if (values.length === 0) return 0;
   const sorted = [...values].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);
-  const lo = sorted[mid - 1] as number;
-  const hi = sorted[mid] as number;
-  return sorted.length % 2 === 1 ? hi : (lo + hi) / 2;
+  const hi = sorted[mid] ?? 0;
+  return sorted.length % 2 === 1 ? hi : ((sorted[mid - 1] ?? 0) + hi) / 2;
 }
 
 /** Times `runs` reseeds after `warm` untimed ones (seeds 1, 2, 3, … in order). */

@@ -11,6 +11,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   runs (2 of 3 first-time passes, median 123 s against the 27B's 148.5 s). The 27B remains the fallback.
 
 ### Added
+- `?bench` on chapter 5 (B-044, B-044a, written by the local coder): times 10 reseeds of 200 futures after 2 warm-ups
+  and shows the median, so the speed can be read on a phone; CI fails above 300 ms (36 ms in headless Chromium on the
+  judge's Mac).
 - Chapter 7, How it's built (B-043, written by the local coder; text by the judge in
   `site/src/content/model-card.json`): the three layers kept apart, 18 numbers each with its source file (a test reads
   each one back from its report), the protocol and the limits; the 2010 result is left to chapter 6.
