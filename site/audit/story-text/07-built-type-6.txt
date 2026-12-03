@@ -8,7 +8,7 @@ Three layers, kept apart on purpose. Real data says who; a simulated history sho
 
 A Portuguese bank's phone campaigns for a term deposit, May 2008 to November 2010: who each customer was and whether they said yes. Public data (UCI Bank Marketing, CC BY 4.0; Moro, Cortez & Rita, 2014).
 
-The galaxy and the ten persona types (chapters 1 and 2). The random forest's score for each customer comes with chapter 3.
+The galaxy and the ten customer types (chapters 1 and 2). The random forest's score for each customer comes with chapter 3.
 
 ◇ Synthetic
 
@@ -31,7 +31,7 @@ Customers used to build the models (2008–09, 80%)	31,294	● Real	reports/data
 Customers held back for testing (2008–09, 20%)	7,824	● Real	reports/data_quality.json
 Customers of 2010, locked until the final test	2,058	● Real	reports/data_quality.json
 Said yes, 2008–09 model-building customers	9.1%	● Real	reports/data_quality.json
-Persona types (latent class analysis)	10	● Real	reports/persona_types.json
+Customer types (latent class analysis)	10	● Real	reports/persona_types.json
 Average share of a customer's strongest type	82%	● Real	reports/persona_types.json
 Random forest: trees	50	● Real	reports/forest.json
 Random forest: maximum depth of a tree	6	● Real	reports/forest.json
@@ -48,7 +48,7 @@ How it was done
 The 2008–09 customers were split 80/20, keeping the share of yeses and of each campaign the same in both parts.
 Columns that leak the answer were dropped (call length, contacts in the same campaign); economic indicators were left out.
 The forest's settings were chosen by 5-fold cross-validation over 100 candidates, by the lowest log-loss.
-The ten persona types come from latent class analysis on age, job, family, education, loans and past campaigns.
+The ten customer types come from latent class analysis on age, job, family, education, loans and past campaigns.
 The simulator had to pass three checks, written before it ran, before any chapter used it.
 A local model (Qwen) wrote the site's code; Claude wrote the plans, the tests, the hidden references and the checks, and judged every run.
 Limits

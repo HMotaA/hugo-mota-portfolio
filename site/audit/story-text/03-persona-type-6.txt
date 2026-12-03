@@ -1,8 +1,6 @@
-CHAPTER 3 OF 7
+3 · WHY DOES A 30% CUSTOMER STILL SAY NO?
 
 What the numbers can't see
-
-Why does a 30% customer still say no?
 
 An algorithm learns from the past which types of customer are likely to say yes. But it can't see the person: a customer it gives a 30% chance can still say no, and it can't say why.
 

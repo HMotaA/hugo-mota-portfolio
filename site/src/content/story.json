@@ -2,7 +2,7 @@
   "written_by": "judge",
   "big_idea": "An algorithm learns from past data who is likely to say yes but can't see the person, so AI simulates each customer, from who they are, their situation and the moment, to understand how they might respond.",
   "next": {
-    "1": "Some types say yes far more often than others. But which, and how often?",
+    "1": "Every point is a person, but a yes-rate hides them. What does it look like as a hundred people, and how far apart are the types?",
     "2": "But the data only shows who said yes in the past. It can't see the person behind each figure, or why a likely customer still says no.",
     "3": "Before an offer can persuade anyone, the message has to be opened. Where does it lose people?",
     "4": "So which channel should the bank use for this type, and how sure can it be?",
