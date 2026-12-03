@@ -46,7 +46,7 @@ export function MeetThem() {
         </p>
         {!webgl ? <p className="note">This browser can't show the 3D view; the list below has the same ten types.</p> : null}
         {data ? <TypeList types={data.types.types} selected={selected} onSelect={select} /> : null}
-        <NextChapter from={1} />
+        {data ? <NextChapter from={1} /> : null}
       </div>
     </section>
   );

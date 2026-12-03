@@ -81,7 +81,7 @@ export function TenKinds() {
           </details>
         ) : null}
         {data ? <p className="note">{data.types.sampling.rule}</p> : null}
-        <NextChapter from={2} />
+        {data ? <NextChapter from={2} /> : null}
       </div>
     </section>
   );

@@ -12,13 +12,13 @@
    "route": "/",
    "scores": {
     "accessibility": 100,
-    "performance": 96,
+    "performance": 99,
     "best-practices": 100
    },
    "runs": [
     96,
-    97,
-    96
+    99,
+    99
    ],
    "below": [],
    "weak_audits": [
@@ -27,7 +27,7 @@
     "unused-javascript (Est savings of 86 KiB)",
     "cache-insight (Est savings of 276 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 540 ms)"
+    "render-blocking-insight (Est savings of 530 ms)"
    ]
   },
   {
@@ -169,7 +169,7 @@
    "runs": [
     97,
     97,
-    96
+    97
    ],
    "below": [],
    "weak_audits": [
@@ -178,7 +178,7 @@
     "unused-javascript (Est savings of 86 KiB)",
     "cache-insight (Est savings of 276 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 430 ms)"
+    "render-blocking-insight (Est savings of 420 ms)"
    ]
   },
   {
@@ -199,7 +199,7 @@
     "unused-javascript (Est savings of 39 KiB)",
     "cache-insight (Est savings of 169 KiB)",
     "network-dependency-tree-insight (0)",
-    "render-blocking-insight (Est savings of 230 ms)"
+    "render-blocking-insight (Est savings of 220 ms)"
    ]
   },
   {

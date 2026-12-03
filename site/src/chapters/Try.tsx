@@ -101,7 +101,7 @@ export default function Try() {
           </>
         ) : null}
         <BenchNote doc={doc} />
-        <NextChapter from={5} />
+        {fan ? <NextChapter from={5} /> : null}
       </div>
     </section>
   );

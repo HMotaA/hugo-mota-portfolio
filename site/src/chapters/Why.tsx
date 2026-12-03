@@ -49,7 +49,7 @@ export default function Why() {
             personas say about this offer, and why some refuse, comes with chapter 3.
           </p>
         ) : null}
-        <NextChapter from={4} />
+        {rows ? <NextChapter from={4} /> : null}
       </div>
     </section>
   );
