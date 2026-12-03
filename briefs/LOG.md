@@ -122,3 +122,4 @@
 | B-060a chapter 4's note keeps its "What" (exact-code brief; fixes B-060) | Qwen3.6-35B-A3B | 21 s | **Pass** | identical to the reference; 346/346 unit, 54/54 end-to-end, Lighthouse 14/14 (chapter 3: 100 phone and desktop), budgets pass | — |
 | B-061 chapter 3's question and a note on a left-out first answer (exact-code brief; from the fourth story audit) | Qwen3.6-35B-A3B | 48 s | **Pass** | identical to the reference; 346/346 unit, 54/54 end-to-end, Lighthouse 14/14, budgets pass | — |
 | B-062 chapter 6's data, evidence.json (exact-code brief; M6 plan §3) | Qwen3.6-35B-A3B | 190 s | **Pass** | code and the three generated files identical to the reference; 503/503 pytest | — |
+| B-063 chapter 6's loader and helpers (exact-code brief) | Qwen3.6-35B-A3B | 68 s | **Pass** | identical to the reference; its own tests pass (sequenced final run, F-016) | — |
