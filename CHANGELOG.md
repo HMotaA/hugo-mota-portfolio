@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Speed meter and tab icon (B-030, B-030a, written by the local coder): open any page with `?fps` to see the frame
+  rate on screen (for phones, which have no console); a favicon in the night palette.
 - Label layout for the galaxy (B-025d, B-025e, written by the local coder, from the ui-audit): labels stay inside
   the canvas, never overlap each other or the page text, the chosen type's label always shows; a halo keeps the
   opening paragraph readable over the galaxy; two gallery cards per row on phones. ui-audit report in
