@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added (M5: chapter 3, the AI personas)
+- Chapter 3, What the numbers can't see (B-056 to B-061, written by the local coder): for the chosen type, four real
+  2008–09 customers, the random forest's estimate for each beside the type's real yes-rate, and what their AI personas
+  said to the bank's plain call in three sampled moments, with the full card each persona was given, sentence by
+  sentence and badged by source. The answers are the ones the 2010 test recorded before 2010 was opened (6,174 for
+  2008–09 customers; no new model run), and the four customers per type were chosen by a rule fixed before any answer
+  was read. The honest line sits at the top: these are AI personas, not the customers' words; they explain, they don't
+  predict.
+- Answer checks (format, gate order, English, figures in the facts): 5,719 of 6,174 pass. A failing answer is shown as
+  "Left out" with its reason, never replaced; the judge's hand check left out 12 more of the 120 shown, each with its
+  reason in `reports/m5/hand_check.json`.
+- `persona.json` in the site data contract, with its schema; the export refuses any 2010 customer and any hidden trait
+  or answer-key field. Chapter 7 gains the AI layer's numbers.
+
 ### Changed
 - Default local coder is now Qwen3.6-35B-A3B (MLX 4-bit), after a three-brief trial under a rule written before the
   runs (2 of 3 first-time passes, median 123 s against the 27B's 148.5 s). The 27B remains the fallback.

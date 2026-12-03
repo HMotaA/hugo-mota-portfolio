@@ -169,3 +169,29 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 
 .riverhead { margin: 0 0 10px; color: var(--faint); font: 500 11px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em }
 .riverhead span:last-child { text-align: right }
+
+
+/* chapter 3: the AI personas */
+.honest { max-width: 62ch; margin: 0 0 24px; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--panel); border-radius: 0 10px 10px 0 }
+.call { margin: 8px 0 28px; max-width: 70ch }
+.call blockquote { margin: 6px 0 0; font-size: 1.05rem; line-height: 1.5 }
+.people { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px }
+.person { background: var(--panel); border-radius: 14px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0 }
+.person h3 { margin: 0; font: 600 1rem var(--font-body) }
+.person .who { display: block; color: var(--dust); font-weight: 400 }
+.person .bank, .person .estimate { margin: 0; color: var(--dust); font-size: 0.92rem }
+.person .estimate b { color: var(--star); font: 600 1rem var(--font-data) }
+.answer { margin: 0; padding: 10px 12px; border: 1px dotted var(--rule); border-radius: 10px; display: grid; gap: 6px }
+.answer p { margin: 0 }
+.answer .said { font: 500 12px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em; color: var(--dust) }
+.answer footer .chip { white-space: normal }
+.answer.left { color: var(--dust); font-style: italic; border-style: dashed }
+.more summary { cursor: pointer; color: var(--dust); font: 500 13px var(--font-data) }
+.more[open] summary { margin-bottom: 8px }
+.more .note { margin-bottom: 8px; font-size: 0.9rem }
+.moments { margin: 0; padding-left: 18px; display: grid; gap: 12px }
+.moments .when { margin: 0 0 6px; color: var(--dust); font-size: 0.88rem }
+.card { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.9rem }
+.card .src { font: 500 11px var(--font-data); color: var(--dust); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px }
+.sowhat { margin-bottom: 10px }
+.recorded { font-size: 0.88rem; margin-bottom: 8px }

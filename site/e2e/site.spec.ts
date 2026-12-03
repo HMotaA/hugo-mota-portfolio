@@ -186,6 +186,31 @@ test.describe("the engine stays out of the home page", () => {
   });
 });
 
+test.describe("chapter 3", () => {
+  test("four customers, their AI personas' answers, the honest line first; only types.json and persona.json load", async ({ page }) => {
+    const data: string[] = [];
+    page.on("request", (request) => {
+      if (request.url().includes("/data/v1/")) data.push(new URL(request.url()).pathname);
+    });
+    await page.goto("/persona?type=9");
+    await expect(page.locator(".people > .person")).toHaveCount(4);
+    await expect(page.locator(".honest")).toContainText("not the customers' own words");
+    await expect(page.locator(".person").first().locator(".answer").first()).toContainText("AI persona of customer #8951");
+    await expect(page.getByText("Loading the chapter…")).toHaveCount(0);
+    expect([...new Set(data)].sort()).toEqual(["/data/v1/persona.json", "/data/v1/types.json"]);
+  });
+
+  test("the moments and the card open on demand", async ({ page }) => {
+    await page.goto("/persona?type=9");
+    const first = page.locator(".person").first();
+    await expect(first.locator(".moments")).toBeHidden();
+    await first.getByText("Three moments").click();
+    await expect(first.locator(".moments > li")).toHaveCount(3);
+    await first.getByText("Show the persona's card").click();
+    await expect(first.locator(".card > li").first()).toContainText("You are a real bank customer in Portugal.");
+  });
+});
+
 test.describe("chapter 4", () => {
   test("the rivers for the chosen type, with the Synthetic badge and a table", async ({ page }) => {
     await page.goto("/why?type=9");
@@ -288,7 +313,7 @@ test.describe("chapter 7", () => {
   test("the model card: three layers, every number with its source, the link to chapter 6", async ({ page }) => {
     await page.goto("/built");
     await expect(page.locator(".layers > li")).toHaveCount(3);
-    await expect(page.getByRole("table", { name: "Every number on this page, with its source file" }).locator("tbody tr")).toHaveCount(18);
+    await expect(page.getByRole("table", { name: "Every number on this page, with its source file" }).locator("tbody tr")).toHaveCount(22);
     await page.getByRole("link", { name: "Chapter 6: Can we trust it? (coming next)" }).click();
     await expect(page).toHaveURL(/\/trust$/);
   });
@@ -307,7 +332,7 @@ test.describe("chapter 7 layout", () => {
 });
 
 test.describe("phones", () => {
-  for (const path of ["/why?type=9", "/try?type=9&seed=42", "/built"]) {
+  for (const path of ["/persona?type=9", "/why?type=9", "/try?type=9&seed=42", "/built"]) {
     test(`${path} fits a 375 px screen without sideways scrolling`, async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(path);

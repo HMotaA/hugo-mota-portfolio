@@ -7,7 +7,11 @@
     "generated/simulator/memberships.csv.gz": "298651c4f22a711da72ca0c6c5188481df6dfd05ea0549f96ef1faa7e9f0ac6f",
     "reports/persona_types.json": "4291fed359fb34fd64b936b3377e24ca86dedb47dadf706f782e1a5b93cf59cb",
     "generated/spike-v0.9/history.csv.gz": "bfd329c39099048654baa904e9f443d2d849dc82324b1d86a0b5f108f856a76c",
-    "reports/simulator_pilot.json": "92b5bb4c0ceb54fa16a81fda924c77eafb8cbd9bd161f6ccc979cf9cef456683"
+    "reports/simulator_pilot.json": "92b5bb4c0ceb54fa16a81fda924c77eafb8cbd9bd161f6ccc979cf9cef456683",
+    "reports/e8/decisions_2010_run.jsonl.gz": "7ce2dda6f3c4ae654fdb5d321187bf2c626056c62d66e717c170f86cccf0a700",
+    "reports/e8/cards_2010_run.jsonl.gz": "4c05135086f71e606ce875834f85ddb535b6e17d355640e555f559b6f103b69e",
+    "generated/forest/oof_predictions.csv.gz": "e791adc673ad1596e792a7265dd9e62d4b3c5c7c5f7956d124b59c331f7b399b",
+    "reports/m5/hand_check.json": "522eced9e6ecb42a2c631931a558dcbc1e4def2c2221eafab1ea2dda8faa04fe"
   },
   "datasets": {
     "galaxy": {
@@ -44,6 +48,37 @@
         "cells": "synthetic",
         "constants": "illustrative",
         "example_offer": "illustrative"
+      }
+    },
+    "persona": {
+      "file": "persona.json",
+      "sha256": "83c7a346e8274aafcfa4350eb7591ee52a3471e74ae75f5eab4e995ff729dddc",
+      "provenance": {
+        "recording.model": "illustrative",
+        "recording.card": "illustrative",
+        "recording.recorded": "illustrative",
+        "recording.file": "illustrative",
+        "recording.rule": "illustrative",
+        "script": "illustrative",
+        "checks.answers": "ai-inferred",
+        "checks.passed": "ai-inferred",
+        "checks.left_out": "ai-inferred",
+        "checks.shown": "ai-inferred",
+        "checks.hand_left_out": "ai-inferred",
+        "checks.example": "ai-inferred",
+        "types[].customers[].customer_id": "real",
+        "types[].customers[].age": "real",
+        "types[].customers[].job": "real",
+        "types[].customers[].marital": "real",
+        "types[].customers[].education": "real",
+        "types[].customers[].housing_loan": "real",
+        "types[].customers[].personal_loan": "real",
+        "types[].customers[].earlier_campaigns": "real",
+        "types[].customers[].estimate": "real",
+        "types[].customers[].answers[].moment": "synthetic",
+        "types[].customers[].answers[].stopped_at": "ai-inferred",
+        "types[].customers[].answers[].thought": "ai-inferred",
+        "types[].customers[].answers[].left_out": "ai-inferred"
       }
     }
   }

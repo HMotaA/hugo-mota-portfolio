@@ -1,4 +1,4 @@
-/** Chooses the persona type for chapters 4 and 5. The choice is the same ?type= every chapter uses; without one, the
+/** Chooses the customer type for chapters 3, 4 and 5. The choice is the same ?type= every chapter uses; without one, the
  * page shows the type with the highest real yes-rate. */
 import type { TypesDoc } from "../data/schema-types";
 

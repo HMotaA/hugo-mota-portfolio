@@ -56,7 +56,7 @@
       "title": "What the numbers can't see",
       "path": "/persona",
       "file": "story-text/03-persona-type-6.txt",
-      "question": "Why does a 30% customer still say no?",
+      "question": "Why would someone still say no?",
       "answer": "The AI persona layer: each customer answers in their own words",
       "role": "turn"
     },

@@ -32,7 +32,8 @@
       "required": [
         "galaxy",
         "types",
-        "engine"
+        "engine",
+        "persona"
       ],
       "properties": {
         "galaxy": {
@@ -42,6 +43,9 @@
           "$ref": "#/$defs/dataset"
         },
         "engine": {
+          "$ref": "#/$defs/dataset"
+        },
+        "persona": {
           "$ref": "#/$defs/dataset"
         }
       }

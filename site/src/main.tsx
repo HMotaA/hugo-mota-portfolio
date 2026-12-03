@@ -21,6 +21,10 @@ if (path === "/why" || path === "/try") {
   import("./data/engineData").then((m) => m.engineData()).catch(() => undefined);
   import("./data/typesData").then((m) => m.typesData()).catch(() => undefined);
 }
+if (path === "/persona") {
+  import("./data/personaData").then((m) => m.personaData()).catch(() => undefined);
+  import("./data/typesData").then((m) => m.typesData()).catch(() => undefined);
+}
 if (CHAPTER_CODE[path]) {
   await Promise.all([preloadChapter(path), fontsLoaded()]);
 }

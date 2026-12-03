@@ -1,6 +1,8 @@
-"""One command for all site data: runs the galaxy, types and meta exports, then validates and guards the result.
+"""One command for all site data: runs the galaxy, types, engine, persona and meta exports, then validates and guards
+the result.
 
-Fails (exit 1) if a file breaks its schema or if any 2010 customer (the sealed E8 test year) reaches the site.
+Fails (exit 1) if a file breaks its schema, if any 2010 customer (the sealed E8 test year) reaches the site, or if
+persona.json names a hidden trait, the answer key or a raw model field.
 Run from the repo root:  .venv/bin/python -m spike.src.site_export.cli
 """
 
@@ -13,12 +15,13 @@ import pandas as pd
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
-from . import engine, galaxy, meta, types
+from . import engine, galaxy, meta, persona, types
 
 REPO = Path(__file__).resolve().parents[3]
 SCHEMAS = REPO / "site" / "schemas"
 SEALED_2010 = REPO / "reports" / "e8" / "predictions_2010.csv"
-DATASETS = ("galaxy", "types", "engine", "meta")
+DATASETS = ("galaxy", "types", "engine", "persona", "meta")
+SHOWS_CUSTOMERS = ("types", "persona")
 
 
 def schema_errors(name: str, doc: dict[str, Any]) -> list[str]:
@@ -33,9 +36,9 @@ def schema_errors(name: str, doc: dict[str, Any]) -> list[str]:
     return [f"{name}: {error.message}" for error in validator.iter_errors(doc)]
 
 
-def leaked_2010_ids(types_doc: dict[str, Any], sealed_ids: set[int]) -> list[int]:
-    """Customer ids shown on the site that belong to 2010, sorted."""
-    shown = {c["customer_id"] for t in types_doc["types"] for c in t["customers"]}
+def leaked_2010_ids(doc: dict[str, Any], sealed_ids: set[int]) -> list[int]:
+    """Customer ids a types or persona document shows that belong to 2010, sorted."""
+    shown = {c["customer_id"] for t in doc["types"] for c in t["customers"]}
     return sorted(shown & sealed_ids)
 
 
@@ -44,12 +47,15 @@ def main(argv: list[str]) -> int:
     galaxy.main([])
     types.main([])
     engine.main([])
+    persona.main([])
     meta.main([])
     data = galaxy.OUT.parent
     docs = {name: json.loads((data / f"{name}.json").read_text()) for name in DATASETS}
     problems = [message for name in DATASETS for message in schema_errors(name, docs[name])]
     sealed = set(pd.read_csv(SEALED_2010, usecols=["customer_id"])["customer_id"])
-    problems += [f"types: customer {i} is from 2010" for i in leaked_2010_ids(docs["types"], sealed)]
+    for name in SHOWS_CUSTOMERS:
+        problems += [f"{name}: customer {i} is from 2010" for i in leaked_2010_ids(docs[name], sealed)]
+    problems += [f"persona: forbidden key {path}" for path in persona.forbidden_keys(docs["persona"])]
     for problem in problems:
         print(problem, file=sys.stderr)
     return 1 if problems else 0

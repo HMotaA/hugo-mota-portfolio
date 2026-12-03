@@ -39,7 +39,7 @@ describe("chapter 7, the model card", () => {
     const rows = within(table).getAllByRole("row").slice(1).map((r) => Array.from(r.children).map((c) => c.textContent));
     const mark = { real: "● Real", synthetic: "◇ Synthetic", "ai-inferred": "✦ AI" } as Record<string, string>;
     expect(rows).toEqual(card.facts.map((f) => [f.label, f.display, mark[f.layer], f.file]));
-    expect(rows).toHaveLength(18);
+    expect(rows).toHaveLength(22);
   });
 
   test("the table's scroll box is a labelled region a keyboard can reach", () => {
