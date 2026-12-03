@@ -1,0 +1,476 @@
+{
+  "rule": "Judge's hand check of the 480 recorded call answers shown on chapter 3 (M5b plan, section 4), with M5's criteria, fixed before reading: an answer is left out if it states a fact about the person not in the card or moment, or a figure that isn't the given figures or simple arithmetic on them (day counts to payday are checked against the moment's date and the card's payday, one day either way allowed). Read 2026-12-03 with a script that flagged every day count, date and common invented fact, then the misreadings it missed.",
+  "finding": "The 12-month call ('put aside from 100 euros for 12 months') was often read as a monthly savings plan of EUR 100; the same wording for 3 months rarely was. Those answers are left out by the rule, and the misreading is itself a finding about the wording.",
+  "checked": true,
+  "checked_on": "2026-12-03",
+  "left_out": [
+    {
+      "call": "same",
+      "customer": 3739,
+      "moment": 2,
+      "note": "wrong figure: 'two weeks until payday'; it is 29 days"
+    },
+    {
+      "call": "same",
+      "customer": 4122,
+      "moment": 2,
+      "note": "wrong figure: '2 days of salary left before my next paycheck'; pay arrived 2 days ago"
+    },
+    {
+      "call": "same",
+      "customer": 7244,
+      "moment": 0,
+      "note": "wrong figure: 'next pay arrives in two days'; it arrived 2 days ago"
+    },
+    {
+      "call": "same",
+      "customer": 7244,
+      "moment": 2,
+      "note": "wrong figure: payday 'still a month away'; it is 4 days"
+    },
+    {
+      "call": "same",
+      "customer": 18418,
+      "moment": 0,
+      "note": "wrong figures: 'EUR 10 for 26 days'; it is 4 days to payday and EUR 100 would remain"
+    },
+    {
+      "call": "same",
+      "customer": 18418,
+      "moment": 2,
+      "note": "wrong figure: 'payday in 9 days'; it is 4"
+    },
+    {
+      "call": "same",
+      "customer": 20354,
+      "moment": 1,
+      "note": "wrong figure: pension 'in six days'; it arrived 2 days ago"
+    },
+    {
+      "call": "same",
+      "customer": 26187,
+      "moment": 1,
+      "note": "wrong figure: payday 'still a month away'; it is 3 days"
+    },
+    {
+      "call": "same",
+      "customer": 38750,
+      "moment": 0,
+      "note": "wrong date: 'payday next month'; it is 4 days away, this month"
+    },
+    {
+      "call": "same",
+      "customer": 38750,
+      "moment": 1,
+      "note": "wrong figure: salary 'in just one day'; it is 4"
+    },
+    {
+      "call": "same",
+      "customer": 26655,
+      "moment": 2,
+      "note": "wrong figure: payday 'a week away'; it is 3 days"
+    },
+    {
+      "call": "jargon",
+      "customer": 4122,
+      "moment": 1,
+      "note": "wrong figure: 'only 2 days until payday'; pay arrived 2 days ago"
+    },
+    {
+      "call": "jargon",
+      "customer": 18418,
+      "moment": 2,
+      "note": "wrong date: 'next month's income'; payday is 4 days away, this month"
+    },
+    {
+      "call": "jargon",
+      "customer": 18418,
+      "moment": 0,
+      "note": "wrong figure: '26 days until my next income'; it is 4"
+    },
+    {
+      "call": "jargon",
+      "customer": 22661,
+      "moment": 2,
+      "note": "wrong figure: '12 days to payday'; it is 3"
+    },
+    {
+      "call": "jargon",
+      "customer": 22675,
+      "moment": 1,
+      "note": "wrong timing: 'just before my salary arrives'; it arrived 2 days ago"
+    },
+    {
+      "call": "jargon",
+      "customer": 22725,
+      "moment": 1,
+      "note": "wrong figure: '30 days until payday'; it is 3"
+    },
+    {
+      "call": "jargon",
+      "customer": 34072,
+      "moment": 0,
+      "note": "invents a fact: rent (the card gives no rent)"
+    },
+    {
+      "call": "jargon",
+      "customer": 26187,
+      "moment": 1,
+      "note": "wrong figure: payday 'weeks away'; it is 3 days"
+    },
+    {
+      "call": "12-months",
+      "customer": 1998,
+      "moment": 2,
+      "note": "wrong date: 'payday next month'; it is 3 days away, this month"
+    },
+    {
+      "call": "12-months",
+      "customer": 2619,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 4122,
+      "moment": 0,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 4122,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 4875,
+      "moment": 1,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 4875,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 8951,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 18418,
+      "moment": 1,
+      "note": "wrong figure: '2 days of expenses left before my next pay'; pay arrived 2 days ago"
+    },
+    {
+      "call": "12-months",
+      "customer": 22661,
+      "moment": 0,
+      "note": "wrong figure: salary 'in just 5 days'; it is 3"
+    },
+    {
+      "call": "12-months",
+      "customer": 22661,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 22725,
+      "moment": 0,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 24132,
+      "moment": 0,
+      "note": "wrong figure: salary 'in 30 days'; it is 28"
+    },
+    {
+      "call": "12-months",
+      "customer": 23900,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 28315,
+      "moment": 1,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 30307,
+      "moment": 1,
+      "note": "wrong date: 'next month's salary'; payday is 3 days away, this month"
+    },
+    {
+      "call": "12-months",
+      "customer": 34072,
+      "moment": 2,
+      "note": "wrong figure: '9 days left until my next paycheck'; pay arrived 2 days ago"
+    },
+    {
+      "call": "12-months",
+      "customer": 34546,
+      "moment": 1,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 37425,
+      "moment": 2,
+      "note": "wrong date: 'next month's pension'; it is 4 days away, this month"
+    },
+    {
+      "call": "12-months",
+      "customer": 38750,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 1779,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 2619,
+      "moment": 1,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 3739,
+      "moment": 0,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 4967,
+      "moment": 0,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 4967,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 8882,
+      "moment": 1,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 8951,
+      "moment": 0,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 16536,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 17812,
+      "moment": 0,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 18418,
+      "moment": 2,
+      "note": "wrong figure: 'payday in a month'; it is 4 days"
+    },
+    {
+      "call": "12-months",
+      "customer": 19806,
+      "moment": 0,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 19806,
+      "moment": 1,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 19806,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 20588,
+      "moment": 1,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 22725,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 24132,
+      "moment": 1,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 24461,
+      "moment": 0,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 25981,
+      "moment": 0,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 25981,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 26187,
+      "moment": 1,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 26655,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 29740,
+      "moment": 0,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 29740,
+      "moment": 2,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 37367,
+      "moment": 0,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 37540,
+      "moment": 1,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 38750,
+      "moment": 0,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 38750,
+      "moment": 1,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 38912,
+      "moment": 0,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "12-months",
+      "customer": 38912,
+      "moment": 1,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    },
+    {
+      "call": "3-percent",
+      "customer": 3739,
+      "moment": 0,
+      "note": "wrong figure: 'pay coming in two days'; it arrived 2 days ago"
+    },
+    {
+      "call": "3-percent",
+      "customer": 22725,
+      "moment": 1,
+      "note": "invents a fact: rent (the card gives no rent)"
+    },
+    {
+      "call": "3-percent",
+      "customer": 24132,
+      "moment": 2,
+      "note": "contradicts the card: 'behind on my credit card bill'; the card says no bill paid late"
+    },
+    {
+      "call": "3-percent",
+      "customer": 26655,
+      "moment": 0,
+      "note": "wrong figure: payday 'far away'; it is 3 days"
+    },
+    {
+      "call": "3-percent",
+      "customer": 28315,
+      "moment": 0,
+      "note": "wrong figure: '29 days until payday'; it is 29 days since"
+    },
+    {
+      "call": "3-percent",
+      "customer": 29019,
+      "moment": 0,
+      "note": "invents a fact: rent (the card gives no rent)"
+    },
+    {
+      "call": "3-percent",
+      "customer": 34072,
+      "moment": 1,
+      "note": "wrong date: 'payday next month'; it is 3 days away, this month"
+    },
+    {
+      "call": "3-percent",
+      "customer": 38750,
+      "moment": 0,
+      "note": "wrong timing: 'payday next week'; it is 4 days away, this week"
+    },
+    {
+      "call": "3-percent",
+      "customer": 38750,
+      "moment": 2,
+      "note": "wrong figure: 'payday in two days'; it is 4"
+    },
+    {
+      "call": "3-percent",
+      "customer": 26655,
+      "moment": 2,
+      "note": "wrong figure: salary 'another week' away; it is 3 days"
+    },
+    {
+      "call": "3-percent",
+      "customer": 29740,
+      "moment": 0,
+      "note": "misreads the offer as EUR 100 a month (the call says from 100 euros, once)"
+    }
+  ]
+}

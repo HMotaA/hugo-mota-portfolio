@@ -13,6 +13,7 @@ import gzip
 import json
 import random
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -55,7 +56,12 @@ def main() -> None:
                          "answer": r["answer"]})
     print(f"{len(rows)} refusals to sort", flush=True)
     P.SCHEMA = T.SCHEMA
-    themes = T.classify([(r["stage"], r["answer"]) for r in rows], P.ask)
+    items = [(r["stage"], r["answer"]) for r in rows]
+    size = -(-len(items) // 40) * 10                     # four parts, each a whole number of batches of 10
+    parts = [(s, items[s:s + size]) for s in range(0, len(items), size)]
+    with ThreadPoolExecutor(len(parts)) as pool:          # same seeds as one sequential run (classify's start)
+        done = list(pool.map(lambda p: T.classify(p[1], P.ask, start=p[0]), parts))
+    themes = [t for part in done for t in part]
     with gzip.open(OUT, "wt") as out:
         for r, theme in zip(rows, themes, strict=True):
             out.write(json.dumps({"source": r["source"], "customer": r["customer"], "moment": r["moment"],
