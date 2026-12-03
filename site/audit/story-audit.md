@@ -1,58 +1,58 @@
 # Story audit
 
-**Big Idea** (draft):
-> A bank's data shows who says yes but not why the others say no, so this lab adds a simulated message history and AI personas, keeps every layer labelled, and shows how sure each answer is.
+**Big Idea** (approved):
+> An algorithm learns from past data who is likely to say yes but can't see the person, so AI simulates each customer, from who they are, their situation and the moment, to understand how they might respond.
 
-**ABT:** And A bank knows who said yes to past offers, and a model trained on that ranks customers well **But** the data can't say why a likely customer still says no, or how and when to reach them **Therefore** the lab adds AI personas and a simulated message history, kept apart from the real data and labelled, to test an offer before spending a call
+**ABT:** And A bank's history shows who said yes, and an algorithm trained on it predicts who is likely to say yes next **But** it only learns from the past: it can't see the person, why they say no, or how they would react to a new offer **Therefore** AI simulates each customer as a persona, from who they are, their situation and the moment, to understand how they might respond, with every layer labelled and tested on a year no model saw
 
 | Check | Result | Detail |
 |---|---|---|
-| Big Idea is one sentence, a claim, ≤ 40 words | ✅ pass | 36 words, 1 sentence(s) |
+| Big Idea is one sentence, a claim, ≤ 40 words | ✅ pass | 37 words, 1 sentence(s) |
 | ABT has and, but, therefore | ✅ pass | all three written |
-| Spine names its three-minute | ✅ pass | 31,294 real customers of a Portuguese bank fall into ten kinds of people, and some kinds say yes ten times as often as others. But the bank's data can't say why a likely customer still refuses, or which channel, moment or wording would reach them. So the lab gives every customer an AI persona that answers in their own words, and simulates a message history to test offers across 200 possible futures. Real, synthetic and AI layers stay apart and badged, so you always know what is evidence and what is method. Chapter 6 tests all of it on a year none of the models saw. |
+| Spine names its three-minute | ✅ pass | A bank's history shows who said yes to past offers, and an algorithm trained on it can rank 31,294 real customers by how likely they are to say yes. But an algorithm only knows the past and the numbers: it can't see the person, why a likely customer still says no, or how they would react to a new offer, channel or moment. So the lab gives every customer an AI persona built from who they are (real bank data), their situation (a synthetic financial background) and the moment the offer arrives, and lets each one answer in their own words. A simulated message history then tests channels across 200 possible futures. Every layer stays labelled, and chapter 6 tests all of it on a year no model saw. |
 | Spine names its audience | ✅ pass | A hiring manager or product leader reading a PM portfolio, on a phone or laptop |
-| Spine names its action | ✅ pass | Trust the method: see which numbers are real, which are simulated, and how sure each answer is |
+| Spine names its action | ✅ pass | Understand what an algorithm can and can't know, and how AI personas fill the gap, without mistaking a simulation for a prediction |
 | Spine names its protagonist | ✅ pass | the persona type the reader picks in chapter 1 or 2, carried through every chapter |
-| Owner approved the Big Idea | ⚠️ warn | not yet (draft) |
+| Owner approved the Big Idea | ✅ pass | yes |
 | Ch 1 Meet them: page text found | ✅ pass | story-text/01-type-6.txt |
 | Ch 1 Meet them: its question is on the page | ✅ pass | Who are the bank's customers? |
-| Ch 1 Meet them: serves the Big Idea (uses a keyword) | ✅ pass | real, yes |
+| Ch 1 Meet them: serves the Big Idea (uses a keyword) | ✅ pass | yes, real |
 | Ch 1 Meet them: has a role in the arc | ✅ pass | setup |
 | Ch 1 Meet them: hands off to the next chapter | ✅ pass | looked for: Ten kinds of people, chapter 2, /types |
 | Ch 1 Meet them: tension (Olson) | ⚠️ warn | 0 contrast(s), 0 and(s), 186 words; flat (AAA) |
 | Ch 2 Ten kinds of people: page text found | ✅ pass | story-text/02-types-type-6.txt |
 | Ch 2 Ten kinds of people: its question is on the page | ✅ pass | Who says yes? |
-| Ch 2 Ten kinds of people: serves the Big Idea (uses a keyword) | ✅ pass | real, yes |
+| Ch 2 Ten kinds of people: serves the Big Idea (uses a keyword) | ✅ pass | past, yes, real |
 | Ch 2 Ten kinds of people: has a role in the arc | ✅ pass | setup |
 | Ch 2 Ten kinds of people: hands off to the next chapter | ⚠️ warn | looked for: What the numbers can't see, chapter 3, /persona |
 | Ch 2 Ten kinds of people: tension (Olson) | ⚠️ warn | 0 contrast(s), 2 and(s), 212 words; flat (AAA) |
 | Ch 3 What the numbers can't see: page text found | ✅ pass | story-text/03-persona-type-6.txt |
 | Ch 3 What the numbers can't see: its question is on the page | ✅ pass | Why does a 30% customer still say no? |
-| Ch 3 What the numbers can't see: serves the Big Idea (uses a keyword) | ❌ fail | none of real, yes, synthetic, simulated, ai, persona |
+| Ch 3 What the numbers can't see: serves the Big Idea (uses a keyword) | ❌ fail | none of past, yes, persona, ai, simulated, real |
 | Ch 3 What the numbers can't see: has a role in the arc | ✅ pass | turn |
 | Ch 3 What the numbers can't see: hands off to the next chapter | ⚠️ warn | looked for: Why they say yes or no, chapter 4, /why |
 | Ch 3 What the numbers can't see: tension (Olson) | ✅ pass | 0 contrast(s), 0 and(s), 20 words |
 | Ch 4 Why they say yes or no: page text found | ✅ pass | story-text/04-why-type-6.txt |
 | Ch 4 Why they say yes or no: its question is on the page | ✅ pass | Where does the offer lose people? |
-| Ch 4 Why they say yes or no: serves the Big Idea (uses a keyword) | ✅ pass | real, yes, synthetic, simulated, ai, persona |
+| Ch 4 Why they say yes or no: serves the Big Idea (uses a keyword) | ✅ pass | yes, persona, ai, simulated, real |
 | Ch 4 Why they say yes or no: has a role in the arc | ✅ pass | evidence |
 | Ch 4 Why they say yes or no: hands off to the next chapter | ⚠️ warn | looked for: Try it, chapter 5, /try |
 | Ch 4 Why they say yes or no: tension (Olson) | ✅ pass | 1 contrast(s), 3 and(s), 159 words |
 | Ch 5 Try it: page text found | ✅ pass | story-text/05-try-type-6-seed-42.txt |
 | Ch 5 Try it: its question is on the page | ✅ pass | What would my offer do? |
-| Ch 5 Try it: serves the Big Idea (uses a keyword) | ✅ pass | real, synthetic, simulated |
+| Ch 5 Try it: serves the Big Idea (uses a keyword) | ✅ pass | simulated, real |
 | Ch 5 Try it: has a role in the arc | ✅ pass | explore |
 | Ch 5 Try it: hands off to the next chapter | ⚠️ warn | looked for: Can we trust it?, chapter 6, /trust |
 | Ch 5 Try it: tension (Olson) | ⚠️ warn | 0 contrast(s), 3 and(s), 179 words; flat (AAA) |
 | Ch 6 Can we trust it?: page text found | ✅ pass | story-text/06-trust-type-6.txt |
 | Ch 6 Can we trust it?: its question is on the page | ✅ pass | Does it hold up? |
-| Ch 6 Can we trust it?: serves the Big Idea (uses a keyword) | ❌ fail | none of real, yes, synthetic, simulated, ai, persona |
+| Ch 6 Can we trust it?: serves the Big Idea (uses a keyword) | ❌ fail | none of past, yes, persona, ai, simulated, real |
 | Ch 6 Can we trust it?: has a role in the arc | ✅ pass | evidence |
 | Ch 6 Can we trust it?: hands off to the next chapter | ⚠️ warn | looked for: How it's built, chapter 7, /built |
 | Ch 6 Can we trust it?: tension (Olson) | ✅ pass | 0 contrast(s), 0 and(s), 15 words |
 | Ch 7 How it's built: page text found | ✅ pass | story-text/07-built-type-6.txt |
 | Ch 7 How it's built: its question is on the page | ✅ pass | What's real, what's synthetic? |
-| Ch 7 How it's built: serves the Big Idea (uses a keyword) | ✅ pass | real, yes, synthetic, simulated, ai, persona |
+| Ch 7 How it's built: serves the Big Idea (uses a keyword) | ✅ pass | past, yes, persona, ai, simulated, real |
 | Ch 7 How it's built: has a role in the arc | ✅ pass | appendix |
 | Ch 7 How it's built: tension (Olson) | ✅ pass | 1 contrast(s), 18 and(s), 707 words |
 | The protagonist runs through the story (≥ 80% of chapters) | ❌ fail | 'type' in 3 of 6 story chapters |
@@ -97,7 +97,7 @@ The pieces are honest and well labelled, but they don't yet add up to one idea. 
 
 | # | Finding | Fix (copy and small UI; each becomes a brief once the owner approves the Big Idea) |
 |---|---|---|
-| 1 | **The turn is missing.** Chapter 3 is the story's "but" and is a placeholder; until M5 builds it, its placeholder must carry the "but" in words | Chapter 3's placeholder states the problem: "The data says who is likely to say yes, but not why the others say no, or how and when to reach them. Here each customer gets an AI persona that answers in its own words." The same for chapter 6 ("Did it hold up on a year no model saw?") |
+| 1 | **The turn is missing.** Chapter 3 is the story's "but" and is a placeholder; until M5 builds it, its placeholder must carry the "but" in words | Chapter 3's placeholder states the problem in the owner's words: "An algorithm learns from the past who is likely to say yes, but it can't see the person. Here AI simulates each customer, from who they are, their situation and the moment, to understand how they might respond." The same for chapter 6 ("Did it hold up on a year no model saw?") |
 | 2 | **No hand-offs.** Only chapter 1 points onward; the reader moves by the top bar | Each chapter ends with one "Next" line that carries the ABT: ch 2 → "But who are they, and why do most say no? → Chapter 3"; ch 4 → "Which channel, then? → Chapter 5" |
 | 3 | **Chapter 2 repeats chapter 1** | Chapter 1 shows *who* (the galaxy, no per-type numbers in its text); chapter 2 owns the yes-rates and ends with the "but". Remove the duplicated list from chapter 1's text alternative or label it as the galaxy's legend |
 | 4 | **One concept, several names** ("type", "group", "kind of people"; "persona" for three layers) | One glossary: *persona type* (real, from the data), *AI persona* (the model's answers), *background* (synthetic). "Group" and "kind" leave the copy |
@@ -106,5 +106,10 @@ The pieces are honest and well labelled, but they don't yet add up to one idea. 
 | 7 | **Chapter 1's leftover label text** (seven type names and "5% 10% 20% 40%" before the heading in reading order) | Hide the galaxy's floating labels and ring ticks from the text alternative (`aria-hidden`), as the type list already is the accessible path |
 | 8 | **The 2010 status reads as a contradiction** (opened on 2 December, results "coming") | Chapter 7: "opened once, on 2 December 2026; the results and what they mean are chapter 6" |
 
-The spine (`audit/story-spine.json`) is a **draft by the judge**: the owner approves or rewrites the Big Idea before
-any copy changes, because every fix above is written to serve it.
+The Big Idea was **approved by the owner on 2026-12-03** in their own words (wording by the judge, recorded in
+`audit/story-spine.json`). Every fix above serves it.
+
+**One guard for the copy:** the Big Idea says AI helps *understand* how a customer might respond, not that it *predicts*
+better. That matters because chapter 6 must report the 2010 test honestly: the AI layer, as first designed, did not
+improve the algorithm's predictions on 2010 (`reports/e8/README.md`). The story holds together because the claim is
+understanding, not prediction.

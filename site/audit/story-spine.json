@@ -1,23 +1,23 @@
 {
-  "big_idea": "A bank's data shows who says yes but not why the others say no, so this lab adds a simulated message history and AI personas, keeps every layer labelled, and shows how sure each answer is.",
-  "approved_by_owner": false,
-  "three_minute": "31,294 real customers of a Portuguese bank fall into ten kinds of people, and some kinds say yes ten times as often as others. But the bank's data can't say why a likely customer still refuses, or which channel, moment or wording would reach them. So the lab gives every customer an AI persona that answers in their own words, and simulates a message history to test offers across 200 possible futures. Real, synthetic and AI layers stay apart and badged, so you always know what is evidence and what is method. Chapter 6 tests all of it on a year none of the models saw.",
+  "big_idea": "An algorithm learns from past data who is likely to say yes but can't see the person, so AI simulates each customer, from who they are, their situation and the moment, to understand how they might respond.",
+  "approved_by_owner": true,
+  "three_minute": "A bank's history shows who said yes to past offers, and an algorithm trained on it can rank 31,294 real customers by how likely they are to say yes. But an algorithm only knows the past and the numbers: it can't see the person, why a likely customer still says no, or how they would react to a new offer, channel or moment. So the lab gives every customer an AI persona built from who they are (real bank data), their situation (a synthetic financial background) and the moment the offer arrives, and lets each one answer in their own words. A simulated message history then tests channels across 200 possible futures. Every layer stays labelled, and chapter 6 tests all of it on a year no model saw.",
   "abt": {
-    "and": "A bank knows who said yes to past offers, and a model trained on that ranks customers well",
-    "but": "the data can't say why a likely customer still says no, or how and when to reach them",
-    "therefore": "the lab adds AI personas and a simulated message history, kept apart from the real data and labelled, to test an offer before spending a call"
+    "and": "A bank's history shows who said yes, and an algorithm trained on it predicts who is likely to say yes next",
+    "but": "it only learns from the past: it can't see the person, why they say no, or how they would react to a new offer",
+    "therefore": "AI simulates each customer as a persona, from who they are, their situation and the moment, to understand how they might respond, with every layer labelled and tested on a year no model saw"
   },
   "audience": "A hiring manager or product leader reading a PM portfolio, on a phone or laptop",
-  "action": "Trust the method: see which numbers are real, which are simulated, and how sure each answer is",
+  "action": "Understand what an algorithm can and can't know, and how AI personas fill the gap, without mistaking a simulation for a prediction",
   "protagonist": "the persona type the reader picks in chapter 1 or 2, carried through every chapter",
   "protagonist_term": "type",
   "keywords": [
-    "real",
+    "past",
     "yes",
-    "synthetic",
-    "simulated",
+    "persona",
     "AI",
-    "persona"
+    "simulated",
+    "real"
   ],
   "glossary": {
     "persona type": [
@@ -91,5 +91,6 @@
       "answer": "Three layers kept apart; every number with its source",
       "role": "appendix"
     }
-  ]
+  ],
+  "approval_note": "2026-12-03: the owner's idea in their words (\"an algorithm can't predict a persona or behaviour, only learn from historical data; AI fills that gap by simulating each person\"); wording by the judge."
 }
