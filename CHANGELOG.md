@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added (M5b: the offer builder, whom to contact, the calls and the refusals)
+- **The offer builder** on chapters 4 and 5 (B-067, B-068, B-070): four switches (when it's sent, wording, lock-in,
+  rate) over the 16 offers the engine already held; the choice lives in `?offer=` and the next-chapter link keeps it.
+- **Whom to contact** on chapter 5 (B-066, B-068): a value-to-cost slider and, per type, contact or not with how many
+  of 20 forests agree and the break-even ratio; real data, standardized, with the caveat that on 2010 the type order
+  didn't hold. Decision B's label rule is fixed so it can say "Depends on assumptions" (it never could).
+- **The same call, one change at a time** on chapter 3 (B-069, B-070): 480 new recorded answers for the 40 customers
+  (the example asked again, bank jargon, 12 months, 3% a year); the judge left out 78 by hand. **Finding:** "for 12
+  months" was often read as a monthly plan of 100 euros, unlike "for 3 months".
+- **Why they refuse** on chapter 4 (B-069, B-070): 5,419 recorded refusals sorted into 12 themes by the local model
+  (hand check 39 of 40), each theme with an untested lever.
+
 ### Added (M6: chapter 6, Can we trust it?)
 - Chapter 6 (B-062 to B-065, B-064a; written by the local coder): the algorithm on 2010 by the locked rules, pass or
   miss first (close enough on level, 45% against a real 52%; missed the ranking bar at 0.689 and the type-order bar);

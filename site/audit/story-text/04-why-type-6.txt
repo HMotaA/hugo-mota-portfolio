@@ -15,6 +15,23 @@ TYPE
 8 · Young singles
 9 · Retirees
 10 · Previous responders
+Build an offer
+the story's example
+WHEN IT'S SENT
+After payday
+Before payday
+WORDING
+Plain words
+Bank jargon
+MONEY LOCKED FOR
+3 months
+12 months
+RATE
+2% a year
+3% a year
+
+Differences between offers follow this project's stated assumptions (chapter 7), not measured behaviour.
+
 APP PUSH
 4.1%
 SMS
@@ -26,6 +43,22 @@ PHONE CALL
 Show as a table
 
 Averages over 200 possible futures (chapter 5 shows them one by one). Yes on a call-back counts people who never opened the message but said yes when the bank called. These rates come from a simulated history of a different offer, and how each channel does follows the simulator's stated rules (chapter 7), not real campaigns, so they don't match the real yes-rates in chapter 2: compare the channels with each other. What AI personas said to this offer, and why some refused, is in chapter 3.
+
+Why they refuse, in the personas' words ✦ AI
+
+Every recorded refusal of the example call by this type's AI personas, sorted into fixed themes by the local model (the judge hand-checked a sample). Each theme has a lever a bank could try.
+
+Money right now: 85%
+The offer doesn't fit: 13%
+The message: 2%
+
+708 refusals
+
+Doesn't want money locked away (43%) · Untested idea: shorter term, easy access, or a visible premium for locking
+Short of money until payday (36%) · Untested idea: send just after payday
+Can't afford it (7%) · Untested idea: lower the minimum, or target customers with savings
+
+The personas were stricter than real customers in 2010 (chapter 6), so read these as reasons to test, not as shares of real customers.
 
 So which channel should the bank use for this type, and how sure can it be?
 
