@@ -47,8 +47,8 @@ export default function Why() {
             Averages over 200 possible futures (chapter 5 shows them one by one). Yes on a call-back counts people who
             never opened the message but said yes when the bank called. These rates come from a simulated history of a
             different offer, and how each channel does follows the simulator's stated rules (chapter 7), not real
-            campaigns, so they don't match the real yes-rates in chapter 2: compare the channels with each other. What
-            the AI personas say about this offer, and why some refuse, comes with chapter 3.
+            campaigns, so they don't match the real yes-rates in chapter 2: compare the channels with each other.
+            AI personas said to this offer, and why some refused, is in chapter 3.
           </p>
         ) : null}
         {rows ? <NextChapter from={4} /> : null}
