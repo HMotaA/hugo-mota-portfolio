@@ -116,8 +116,9 @@ another layer of understanding, not a better or worse predictor.
    id whose answer passed the checks), each with the forest's number and the persona's words. They are 2010 customers,
    so nothing else about them is shown (the 2010 guard allows aggregates and the persona's words, never a row of bank
    data).
-5. **The honest limit, beside the table:** "The personas also disagreed with the forest where it was right (rows 3 and
-   4), about as often. So their doubts are a reason to look closer and test, not a verdict on any one customer."
+5. **The honest limit, beside the table:** the personas also disagreed with the forest where it was right, slightly more
+   often (78% of its correct "likely" calls against 71% of its wrong ones; corrected after the round 6 cold reader), so
+   their doubts are a reason to look closer and test, not a verdict on any one customer.
 6. **The pre-registered combined score, neutral, one line:** "Before 2010 was opened, the locked rules also scored the
    forest adjusted by the personas: it predicted 38% against the real 52%."
 

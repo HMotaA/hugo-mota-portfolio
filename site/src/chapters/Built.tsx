@@ -67,7 +67,7 @@ export default function Built() {
           ))}
         </ul>
         <p className="next">
-          {card.next} <Link to="/trust">Chapter 6: Can we trust it? (coming next)</Link>.
+          {card.next} <Link to="/trust">Chapter 6: Can we trust it?</Link>
         </p>
       </div>
     </section>

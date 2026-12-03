@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added (M6: chapter 6, Can we trust it?)
+- Chapter 6 (B-062 to B-065, B-064a; written by the local coder): the algorithm on 2010 by the locked rules, pass or
+  miss first (close enough on level, 45% against a real 52%; missed the ranking bar at 0.689 and the type-order bar);
+  type by type; **what the AI layer adds** in its own section, as the owner framed it (a reason per customer, cases worth
+  a second look, levers a bank can act on), with its limit stated exactly beside it and the pre-registered combined
+  score as one neutral line; the 2008–09 checks; what it means.
+- **E1, the 2008–09 test block, opened once** under rules fixed in the M6 plan: the forest on 7,824 customers it never
+  saw ranked them at 0.725 (range 0.702–0.747), predicted 9.13% against a real 9.11%, and every tenth was within 5
+  points. All three rules pass (`reports/e1/`).
+- `evidence.json` in the data contract: aggregates only; the export refuses anything that could be customer data.
+
+### Fixed
+- The 2010 result's type numbers count from 0; the site counts from 1. The README notes it and the export converts
+  them (a test pins type 10, Previous responders, the 711-customer group).
+
 ### Added (M5: chapter 3, the AI personas)
 - Chapter 3, What the numbers can't see (B-056 to B-061, written by the local coder): for the chosen type, four real
   2008–09 customers, the random forest's estimate for each beside the type's real yes-rate, and what their AI personas
