@@ -11,6 +11,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   runs (2 of 3 first-time passes, median 123 s against the 27B's 148.5 s). The 27B remains the fallback.
 
 ### Fixed
+- Story audit, rounds 2 and 3 (B-050, B-051, B-052): placeholder headers match the chapters; the rivers' number
+  column is labelled; the hand-off waits for the content (no layout shift); chapter 4 says its futures and channel
+  results come from the simulator's rules; "customer type" for the real types, so "persona" means only the AI layer.
 - Chapters 4 and 5 load only the ten types, not the 327 KB galaxy (B-048, from the Lighthouse audit).
 - Chapter 5's wave of futures starts when the chart is on screen, so a phone reader sees it (B-046); chapter 7's layer
   cards stay in one row on tablets (B-047). Both from the ui-audit.
