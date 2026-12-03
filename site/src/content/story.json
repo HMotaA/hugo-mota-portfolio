@@ -90,5 +90,83 @@
       "The AI layer adds what a number can't: a reason for each customer, and the cases worth a second look.",
       "The next step, a proposal: a real pilot that records why customers say no, to check the personas' reasons against real ones."
     ]
+  },
+  "builder": {
+    "title": "Build an offer",
+    "levers": {
+      "timing": {
+        "label": "When it's sent",
+        "after_payday": "After payday",
+        "before_payday": "Before payday"
+      },
+      "clarity": {
+        "label": "Wording",
+        "plain": "Plain words",
+        "jargon": "Bank jargon"
+      },
+      "lock_in_months": {
+        "label": "Money locked for",
+        "3": "3 months",
+        "12": "12 months"
+      },
+      "rate_pct": {
+        "label": "Rate",
+        "2": "2% a year",
+        "3": "3% a year"
+      }
+    },
+    "example": "the story's example",
+    "assumptions": "Differences between offers follow this project's stated assumptions (chapter 7), not measured behaviour.",
+    "recorded": "AI persona answers to this call are on chapter 3.",
+    "not_recorded": "AI persona answers are recorded for the example call and three one-change calls (plain words or jargon, 3 or 12 months, 2% or 3%), all sent as the example is; this offer has none."
+  },
+  "contact": {
+    "title": "Whom to contact",
+    "lede": "From real data: 20 random forests, each trained on a different resample of the 2008–09 customers, estimate each type's chance of a yes, with everyone set to the same contact and campaign so the types compare fairly. Contacting a type pays when that chance times the value of a yes is more than the cost of a contact.",
+    "slider": "A yes is worth {r} times the cost of a contact",
+    "illustrative": "Illustrative: set it to your own numbers.",
+    "contact": "Contact",
+    "skip": "Don't contact",
+    "agree": "{n} of 20 forests agree",
+    "break_even": "pays above {r}×",
+    "caveat": "The 20 forests agree with each other on 2008–09. On 2010, the algorithm's order of the types did not hold (chapter 6)."
+  },
+  "calls": {
+    "label": "The call",
+    "names": {
+      "example": "The example call",
+      "same": "The same call, asked again",
+      "jargon": "In bank jargon",
+      "12-months": "Locked for 12 months",
+      "3-percent": "At 3% a year"
+    },
+    "note": "One thing changes at a time; the cards and moments stay the same. “Asked again” shows how much answers change by chance alone: compare the other calls with it. AI-inferred, not a forecast.",
+    "reasons": "Why the four customers of each type, 40 in all, said no to this call"
+  },
+  "refusals": {
+    "title": "Why they refuse, in the personas' words",
+    "lede": "Every recorded refusal of the example call by this type's AI personas, sorted into fixed themes by the local model (the judge hand-checked a sample). Each theme has a lever a bank could try.",
+    "lever": "Untested idea",
+    "caveat": "The personas were stricter than real customers in 2010 (chapter 6), so read these as reasons to test, not as shares of real customers.",
+    "of": "{n} refusals",
+    "themes": {
+      "cash_timing": "Short of money until payday",
+      "cant_afford": "Can't afford it",
+      "lock_in": "Doesn't want money locked away",
+      "minimum_too_high": "The minimum is too high",
+      "not_understood": "Didn't understand it",
+      "not_relevant": "Doesn't apply to them",
+      "distrust_scam": "Distrusts the call",
+      "wrong_channel_moment": "Wrong moment or channel",
+      "contacted_too_often": "Contacted too often",
+      "low_value": "Not worth the bother",
+      "debt_first": "Debts come first",
+      "not_interested": "Simply not interested"
+    },
+    "families": {
+      "money right now": "Money right now",
+      "offer doesn't fit": "The offer doesn't fit",
+      "the message": "The message"
+    }
   }
 }

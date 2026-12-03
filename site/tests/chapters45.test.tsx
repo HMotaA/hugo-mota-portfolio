@@ -133,11 +133,12 @@ describe("chapter 4, the rivers", () => {
 describe("chapter 5, the 200 futures", () => {
   const verdictFor = (seed: number, type: number) => `${verdictText(fanData(runEngine(doc, seed), doc, type - 1), nameOf(type))}.`;
 
-  test("heading with the Synthetic badge; what comes next, in plain words", async () => {
+  test("heading with the Synthetic badge; the offer in words; the builder and whom to call, named", async () => {
     page(Try, "/try?type=3&seed=42");
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1.textContent).toBe("How to reach this type: 200 possible futures ◇ Synthetic");
-    expect(screen.getByText(/Deciding\s+whom to call, and building your own offer, come next/)).toBeTruthy();
+    expect(screen.getByText(/One offer \(a plain 3-month offer at 2%, sent after payday\), four channels/)).toBeTruthy();
+    expect(screen.getByText(/Build\s+your own offer with the switches; whom to call is below\./)).toBeTruthy();
     await screen.findByRole("img");
   });
 
