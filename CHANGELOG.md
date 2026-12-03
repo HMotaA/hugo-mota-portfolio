@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Engine run (B-037, written by the local coder): 200 seeded futures of every cell in the browser, statistically
+  equal to Python's engine over 50 seeds (parity b); a reseed takes about 30 ms. The decision engine now runs in the
+  browser.
 - Engine summaries (B-036, written by the local coder from rules only): mean, leading option, p_within, label and
   equivalents per choice, equal to Python's.
 - Engine acceptance (B-035, B-035a, written by the local coder): acceptance for every future, type, channel and
