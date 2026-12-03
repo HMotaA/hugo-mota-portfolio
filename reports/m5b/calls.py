@@ -8,7 +8,8 @@ word from the 2010 run's committed 2008-09 records; only the call's words change
   3-percent  rate only
 The three one-change calls use the 2010 run's seeds (20251207 + customer + moment), so they differ from the recorded
 example answers in the words alone. Same model (Qwen3.6-27B), answer format, retries and gate-order code as the 2010
-run (reports/e8/persona). Resumable; nothing is re-run for nicer answers. Writes reports/m5b/calls.jsonl.
+run (reports/e8/persona). Resumable; nothing is re-run for nicer answers. Writes reports/m5b/calls.jsonl (committed
+gzipped as calls.jsonl.gz once all 480 were recorded, 2026-12-03, no failures).
 
 Run from the repo root (persona model loaded, ReelSaver idle):  .venv/bin/python reports/m5b/calls.py
 """
