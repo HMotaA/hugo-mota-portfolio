@@ -6,7 +6,69 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- Default local coder is now Qwen3.6-35B-A3B (MLX 4-bit), after a three-brief trial under a rule written before the
+  runs (2 of 3 first-time passes, median 123 s against the 27B's 148.5 s). The 27B remains the fallback.
+
+### Fixed
+- Chapter 1's heading reads "31,294 customers. Ten kinds of people." (the owner's decision), and the galaxy's label,
+  the type list, chapter 2's table caption and the no-type hint say "customer types" (B-053).
+- Story audit, rounds 2 and 3 (B-050, B-051, B-052): placeholder headers match the chapters; the rivers' number
+  column is labelled; the hand-off waits for the content (no layout shift); chapter 4 says its futures and channel
+  results come from the simulator's rules; "customer type" for the real types, so "persona" means only the AI layer.
+- Chapters 4 and 5 load only the ten types, not the 327 KB galaxy (B-048, from the Lighthouse audit).
+- Chapter 5's wave of futures starts when the chart is on screen, so a phone reader sees it (B-046); chapter 7's layer
+  cards stay in one row on tablets (B-047). Both from the ui-audit.
+- The rivers' yes segments end in a night edge, so they stand out from the opened fill for every type (B-045; the
+  ui-audit measured 2.57–2.90:1 for types 1, 7, 8 and 10).
+
 ### Added
+- The story's thread (B-049, written by the local coder; words by the judge in `site/src/content/story.json`): every
+  chapter ends with a hand-off that carries the story on and keeps the chosen type; chapters 3 and 6 say what they will
+  show, in the owner's central idea (an algorithm learns the past but can't see the person; AI simulates each customer
+  to understand how they might respond); one name per concept; no milestone codes on the pages.
+- Lighthouse gate in CI (13.6.0): every route, phone and desktop, median of 3 runs; accessibility 100, best practices
+  100, performance 96–100 on a simulated phone. The local test server now sends Brotli, as Cloudflare Pages does.
+- `?bench` on chapter 5 (B-044, B-044a, written by the local coder): times 10 reseeds of 200 futures after 2 warm-ups
+  and shows the median, so the speed can be read on a phone; CI fails above 300 ms (36 ms in headless Chromium on the
+  judge's Mac).
+- Chapter 7, How it's built (B-043, written by the local coder; text by the judge in
+  `site/src/content/model-card.json`): the three layers kept apart, 18 numbers each with its source file (a test reads
+  each one back from its report), the protocol and the limits; the 2010 result is left to chapter 6.
+- End-to-end checks for chapters 4, 5 and 7: the engine stays off the home page, Run again and shared links show the
+  same futures, reduced motion draws the end state, and the pages fit a 375 px phone.
+- Chapters 4 and 5 (B-042a, B-042b, written by the local coder): the rivers for the chosen type, and the 200 futures
+  with the verdict, a table and Run again; the seed lives in the link (`?seed=`) so a shared link shows the same
+  futures; a type picker; Synthetic badges in the headings and the "method, not real behaviour" caveat.
+- The fan chart (B-041, written by the local coder): the 200 futures of each channel as dots arriving in a wave, then
+  the median ticks and an ellipse around the leading channel's middle 80%; drawn at the screen's pixel density; the
+  end state at once with reduced motion.
+- The fan maths (B-040, written by the local coder): per channel, every future's acceptance, the median and the
+  middle 80%, the engine's verdict (leader by mean, p_within, label, equivalents) and the chart geometry; equal to
+  Python's fixture and numpy's percentiles.
+- The rivers (B-039, B-039a, written by the local coder): for a type and the example offer, out of 100 contacted on
+  each channel, how many open the message and how many say yes after opening or on a call-back, from the browser
+  engine's futures; a chart with a table alternative. A run now keeps its noised cell tables, and `offerIndex` finds an
+  offer in engine order.
+- Engine data loading and lazy chapters (B-038, written by the local coder, the first brief on Qwen3.6-35B-A3B):
+  `engine.json` loads only with chapters 4 and 5, and chapters 4, 5 and 7 load their code lazily, so the first load
+  is unchanged (84.1 KB). The size check now fails if those chapters or `engine.json` reach the first load, and the
+  engine data has its own budget (20.9 KB of 60 KB).
+- Engine run (B-037, written by the local coder): 200 seeded futures of every cell in the browser, statistically
+  equal to Python's engine over 50 seeds (parity b); a reseed takes about 30 ms. The decision engine now runs in the
+  browser.
+- Engine summaries (B-036, written by the local coder from rules only): mean, leading option, p_within, label and
+  equivalents per choice, equal to Python's.
+- Engine acceptance (B-035, B-035a, written by the local coder): acceptance for every future, type, channel and
+  offer, the chart slices, and M1's decision values; equal to Python to 1e-9.
+- Engine noise step (B-034, written by the local coder): model and thin-cell noise on the logit scale, equal to
+  Python's to 1e-9.
+- Engine samplers (B-033, written by the local coder): seeded uniform, normal (Box-Muller), Gamma
+  (Marsaglia-Tsang) and Beta draws for the browser engine; mulberry32 now shared with the galaxy.
+- Export wiring (B-032, written by the local coder): the export command writes, validates and fingerprints
+  `engine.json`; `meta.json` records its provenance and the synthetic history and pilot report hashes.
+- Engine data for the browser (B-031, M4, written by the local coder): `site/public/data/v1/engine.json` with the
+  decision-A cell posteriors (760 cells, synthetic) and the engine's constants, `sigma_model` cited from M1's pilot.
 - Speed meter and tab icon (B-030, B-030a, written by the local coder): open any page with `?fps` to see the frame
   rate on screen (for phones, which have no console); a favicon in the night palette.
 - Label layout for the galaxy (B-025d, B-025e, written by the local coder, from the ui-audit): labels stay inside

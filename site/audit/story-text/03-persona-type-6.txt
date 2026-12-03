@@ -1,0 +1,13 @@
+3 · WHY DOES A 30% CUSTOMER STILL SAY NO?
+
+What the numbers can't see
+
+An algorithm learns from the past which types of customer are likely to say yes. But it can't see the person: a customer it gives a 30% chance can still say no, and it can't say why.
+
+Here AI simulates each customer as a persona, from who they are (their real bank data), their situation (a synthetic financial background) and the moment the offer arrives, and lets each one answer in their own words.
+
+Coming next
+
+Before an offer can persuade anyone, the message has to be opened. Where does it lose people?
+
+Chapter 4: Why they say yes or no →

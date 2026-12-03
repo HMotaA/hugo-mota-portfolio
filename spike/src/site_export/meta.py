@@ -16,13 +16,15 @@ OUT = DATA / "meta.json"
 CONTRACT = "site-data/v1"
 LICENCE = "UCI Bank Marketing (Moro, Cortez and Rita, 2014), CC BY 4.0"
 INPUTS = ["data/raw/bank-additional-full.csv", "design/story/galaxy.json", "generated/simulator/memberships.csv.gz",
-          "reports/persona_types.json"]
+          "reports/persona_types.json", "generated/spike-v0.9/history.csv.gz", "reports/simulator_pilot.json"]
 PROVENANCE: dict[str, dict[str, str]] = {
     "galaxy": {"n": "real", "scale": "illustrative", "layout": "illustrative", "positions": "illustrative",
                "type_id": "real", "said_yes": "real"},
     "types": {"sampling": "illustrative", "types[].name": "real", "types[].size": "real", "types[].yes_rate": "real",
               "types[].customers[].customer_id": "real", "types[].customers[].galaxy_index": "real",
               "types[].customers[].real.said_yes": "real"},
+    "engine": {"n_types": "real", "levels": "synthetic", "cells": "synthetic", "constants": "illustrative",
+               "example_offer": "illustrative"},
 }
 
 
@@ -40,7 +42,7 @@ def build_meta(data_dir: Path) -> dict[str, Any]:
         "datasets": {name: {"file": f"{name}.json",
                              "sha256": sha256(data_dir / f"{name}.json"),
                              "provenance": PROVENANCE[name]}
-                     for name in ("galaxy", "types")},
+                     for name in ("galaxy", "types", "engine")},
     }
 
 

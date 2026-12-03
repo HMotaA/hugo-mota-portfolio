@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, test } from "vitest";
-import { App, AppRoutes } from "../src/App";
+import { App, AppRoutes, ChapterLoading } from "../src/App";
 import { CHAPTERS } from "../src/app/chapters";
 import { pageTitle } from "../src/app/Shell";
 
@@ -57,18 +57,18 @@ describe("the shell", () => {
 });
 
 describe("chapters and cold links", () => {
-  test.each(CHAPTERS.filter((c) => c.n > 2).map((c) => [c.path, c] as const))("%s shows its chapter", (path, chapter) => {
+  test.each(CHAPTERS.filter((c) => c.arrives !== null).map((c) => [c.path, c] as const))("%s shows its placeholder", async (path, chapter) => {
     at(path);
-    expect(screen.getByRole("heading", { level: 1, name: chapter.title })).toBeTruthy();
+    expect(await screen.findByRole("heading", { level: 1, name: chapter.title })).toBeTruthy();
     expect(screen.getByText(chapter.question)).toBeTruthy();
-    expect(screen.getByText(`Chapter ${chapter.n} of 7`)).toBeTruthy();
-    expect(screen.getByText(`Coming in ${chapter.arrives ?? "M3"}`)).toBeTruthy();
+    expect(document.querySelector(".eyebrow")?.textContent).toBe(`${chapter.n} · ${chapter.question}`);
+    expect(screen.getByText("Coming next")).toBeTruthy();
     expect(document.title).toBe(`${chapter.title} · Customer Behavior Lab`);
   });
 
   test("/ shows chapter 1, the galaxy page", () => {
     at("/");
-    expect(screen.getByRole("heading", { level: 1, name: "31,294 real customers. Ten kinds of people." })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "31,294 customers. Ten kinds of people." })).toBeTruthy();
     expect(document.title).toBe("Meet them · Customer Behavior Lab");
   });
 
@@ -85,10 +85,23 @@ describe("chapters and cold links", () => {
     expect(document.title).toBe("Page not found · Customer Behavior Lab");
   });
 
-  test("following a chapter link moves to that chapter", () => {
+  test("following a chapter link moves to that chapter", async () => {
     at("/persona");
     fireEvent.click(screen.getByRole("link", { name: "7How it's built" }));
-    expect(screen.getByRole("heading", { level: 1, name: "How it's built" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { level: 1, name: "How it's built" })).toBeTruthy();
+  });
+
+  test("the loading status shown while a lazy chapter loads", () => {
+    render(<ChapterLoading />);
+    expect(screen.getByRole("status").textContent).toBe("Loading the chapter…");
+  });
+
+  test("chapters 3 and 6 are not lazy: their placeholder shows at once", () => {
+    at("/persona");
+    expect(screen.getByRole("heading", { level: 1, name: "What the numbers can't see" })).toBeTruthy();
+    cleanup();
+    at("/trust");
+    expect(screen.getByRole("heading", { level: 1, name: "Can we trust it?" })).toBeTruthy();
   });
 
   test("pageTitle", () => {

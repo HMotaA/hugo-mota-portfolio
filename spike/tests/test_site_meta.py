@@ -50,18 +50,19 @@ def test_document_is_schema_valid(doc: dict) -> None:
 
 def test_inputs_are_fingerprinted(doc: dict) -> None:
     assert list(doc["inputs"]) == M.INPUTS
+    assert "generated/spike-v0.9/history.csv.gz" in M.INPUTS and "reports/simulator_pilot.json" in M.INPUTS
     for name, digest in doc["inputs"].items():
         assert digest == hashlib.sha256((M.REPO / name).read_bytes()).hexdigest()
 
 
 def test_datasets_point_at_the_written_files(doc: dict) -> None:
-    assert list(doc["datasets"]) == ["galaxy", "types"]
+    assert list(doc["datasets"]) == ["galaxy", "types", "engine"]
     for name, entry in doc["datasets"].items():
         assert entry["file"] == f"{name}.json"
         assert entry["sha256"] == hashlib.sha256((M.DATA / entry["file"]).read_bytes()).hexdigest()
 
 
-@pytest.mark.parametrize("name", ["galaxy", "types"])
+@pytest.mark.parametrize("name", ["galaxy", "types", "engine"])
 def test_provenance_repeats_the_schema(doc: dict, name: str) -> None:
     """Every annotated field, except the forest and AI lenses, which are reserved until M4-M5 and hold no data yet."""
     reserved = (".forest.", ".ai.")

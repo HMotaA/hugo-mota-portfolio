@@ -1,8 +1,10 @@
 // A static file server for dist/ that behaves like Cloudflare Pages without a catch-all: /path serves
-// /path/index.html, a missing file serves 404.html with status 404. Used by the end-to-end tests only.
+// /path/index.html, a missing file serves 404.html with status 404, and text is Brotli-compressed when the browser
+// accepts it (as Pages does), so Lighthouse sees real transfer sizes. Used by the end-to-end tests and Lighthouse.
 import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
+import { brotliCompressSync } from "node:zlib";
 
 const ROOT = "dist";
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
@@ -16,6 +18,7 @@ createServer((req, res) => {
   const found = existsSync(file) && statSync(file).isFile();
   const body = readFileSync(found ? file : join(ROOT, "404.html"));
   const type = found ? (TYPES[extname(file)] ?? "application/octet-stream") : "text/html";
-  res.writeHead(found ? 200 : 404, { "content-type": type });
-  res.end(body);
+  const brotli = /\bbr\b/.test(String(req.headers["accept-encoding"] ?? "")) && !/woff2?$/.test(file);
+  res.writeHead(found ? 200 : 404, { "content-type": type, ...(brotli ? { "content-encoding": "br" } : {}) });
+  res.end(brotli ? brotliCompressSync(body) : body);
 }).listen(port, "127.0.0.1");

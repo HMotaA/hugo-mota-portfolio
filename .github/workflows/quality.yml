@@ -32,6 +32,7 @@ jobs:
         run: |
           python -m spike.src.site_export.cli
           python -m spike.src.site_export.tokens --check
+          python site/fixtures/make_engine_fixtures.py --check
           git diff --exit-code -- site/public/data site/src/tokens.ts
       - name: Security (bandit, no medium or high findings)
         run: bandit -r spike/src -ll -q
@@ -78,3 +79,5 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: End-to-end (cold links, 404, axe on every route, galaxy draws, memory flat, no-WebGL list, chapter 2)
         run: npm run e2e
+      - name: Lighthouse (every route, phone and desktop, median of 3; accessibility 95, performance 90, best practices 95)
+        run: CHROME_PATH="$(node -e 'console.log(require("@playwright/test").chromium.executablePath())')" npm run lighthouse

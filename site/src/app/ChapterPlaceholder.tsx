@@ -1,15 +1,28 @@
-/** What a chapter shows until its content is built, and the page for any unknown path. */
+/** What a chapter shows until its content is built (the story it will tell, from the judge's story.json, and the
+ * hand-off to the next chapter), and the page for any unknown path. */
 import { Link } from "react-router";
+import story from "../content/story.json";
 import type { Chapter } from "./chapters";
+import { NextChapter } from "./NextChapter";
+
+const TEASERS: Record<string, string[]> = story.placeholders;
 
 export function ChapterPlaceholder({ chapter }: { chapter: Chapter }) {
+  const teaser = TEASERS[String(chapter.n)] ?? [];
   return (
     <section className="ch" aria-labelledby={`chapter-${chapter.n}`}>
       <div className="wrap">
-        <p className="eyebrow">Chapter {chapter.n} of 7</p>
+        <p className="eyebrow">
+          {chapter.n} · <span className="q">{chapter.question}</span>
+        </p>
         <h1 id={`chapter-${chapter.n}`}>{chapter.title}</h1>
-        <p className="lede">{chapter.question}</p>
-        <p className="chip">Coming in {chapter.arrives ?? "M3"}</p>
+        {teaser.map((text) => (
+          <p key={text} className="teaser">
+            {text}
+          </p>
+        ))}
+        <p className="chip">{story.coming}</p>
+        <NextChapter from={chapter.n} />
       </div>
     </section>
   );

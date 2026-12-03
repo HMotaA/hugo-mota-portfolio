@@ -1,10 +1,18 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "lmstudio/qwen3.6-27b-mlx",
+  "model": "lmstudio/qwen/qwen3.6-35b-a3b",
   "providers": {
     "lmstudio": {
       "models": {
         "qwen3.6-27b-mlx": {
+          "body": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0
+          }
+        },
+        "qwen/qwen3.6-35b-a3b": {
           "body": {
             "temperature": 0.6,
             "top_p": 0.95,
@@ -349,6 +357,16 @@
     {
       "action": "write",
       "resource": "site/playwright.config.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/src/content/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/src/content/**",
       "effect": "deny"
     }
   ]

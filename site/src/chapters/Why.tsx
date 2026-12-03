@@ -1,0 +1,57 @@
+/** Chapter 4, Why they say yes or no: for the chosen type and the story's example offer, out of 100 contacted on each
+ * channel, how many open the message and how many say yes (the rivers), averaged over the engine's 200 futures.
+ * Loaded lazily with the engine data. */
+import { useMemo } from "react";
+import { NextChapter } from "../app/NextChapter";
+import { useSelectedType } from "../app/selectedType";
+import { useEngineData } from "../data/engineData";
+import { useTypesData } from "../data/typesData";
+import { runCached } from "../engine/run";
+import { riverRows } from "./rivers";
+import { RiversChart } from "./RiversChart";
+import { shownType, TypePicker } from "./TypePicker";
+
+export default function Why() {
+  const site = useTypesData();
+  const engine = useEngineData();
+  const [selected, select] = useSelectedType();
+  const types = site.data?.types ?? [];
+  const type = shownType(selected, types);
+  const name = types.find((t) => t.type_id === type)?.name ?? `Type ${type}`;
+  const doc = engine.data;
+  const rows = useMemo(() => (doc ? riverRows(runCached(doc, doc.constants.seed), doc, type - 1) : null), [doc, type]);
+  const error = site.error ?? engine.error;
+
+  return (
+    <section className="ch" aria-labelledby="chapter-4">
+      <div className="wrap">
+        <p className="eyebrow">
+          4 · <span className="q">Where does the offer lose people?</span>
+        </p>
+        <h1 id="chapter-4">
+          Who opens the message, and who says yes <span className="chip syn">◇ Synthetic</span>
+        </h1>
+        <p className="lede">
+          <b>{name}</b>
+          {selected === null ? " (the type that says yes most often; pick another below)" : ""}: out of 100 contacted on
+          each channel with a plain 3-month offer at 2%, sent after payday, how many open the message and how many say
+          yes: the rivers below. The message history is simulated, so these numbers show the method, not real behaviour.
+        </p>
+        {types.length > 0 ? <TypePicker types={types} value={type} onChange={select} /> : null}
+        {error ? <p className="note">The data could not load: {error}</p> : null}
+        {!rows && !error ? <p className="note">Loading the engine…</p> : null}
+        {rows ? <RiversChart rows={rows} type={type} /> : null}
+        {rows ? (
+          <p className="note">
+            Averages over 200 possible futures (chapter 5 shows them one by one). Yes on a call-back counts people who
+            never opened the message but said yes when the bank called. These rates come from a simulated history of a
+            different offer, and how each channel does follows the simulator's stated rules (chapter 7), not real
+            campaigns, so they don't match the real yes-rates in chapter 2: compare the channels with each other. What
+            the AI personas say about this offer, and why some refuse, comes with chapter 3.
+          </p>
+        ) : null}
+        {rows ? <NextChapter from={4} /> : null}
+      </div>
+    </section>
+  );
+}

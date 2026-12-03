@@ -1,0 +1,61 @@
+7 · WHAT'S REAL, WHAT'S SYNTHETIC?
+
+How it's built
+
+Three layers, kept apart on purpose. Real data says who; a simulated history shows how a bank could choose a channel; AI personas offer reasons. Each number below names the file it comes from.
+
+● Real
+
+A Portuguese bank's phone campaigns for a term deposit, May 2008 to November 2010: who each customer was and whether they said yes. Public data (UCI Bank Marketing, CC BY 4.0; Moro, Cortez & Rita, 2014). Real means it comes from this data, including the models fitted on it.
+
+The galaxy and the ten customer types (chapters 1 and 2). The random forest's score for each customer comes with chapter 3.
+
+◇ Synthetic
+
+A simulated message history: channels, timing, wording, lock-in and rate. The bank's data holds none of these, so the project generates them from stated rules and checks that the engine recovers the rules it was given.
+
+The rivers and the 200 futures (chapters 4 and 5). They show the method, not real behaviour, until a real pilot replaces them.
+
+✦ AI
+
+AI personas: persona cards answered by a local language model: why a customer like this might say no, how to reach them, and when. The answers are recorded once and kept in their own field.
+
+Chapter 3 (coming next). The site's data contract rejects any number that mixes the forest with the AI personas.
+
+The numbers, and where they come from
+Every number on this page, with its source file
+WHAT	VALUE	LAYER	SOURCE
+Rows in the bank's file	41,188	● Real	reports/data_quality.json
+Exact duplicate rows dropped	12	● Real	reports/data_quality.json
+Customers used to build the models (2008–09, 80%)	31,294	● Real	reports/data_quality.json
+Customers held back for testing (2008–09, 20%)	7,824	● Real	reports/data_quality.json
+Customers of 2010, locked until the final test	2,058	● Real	reports/data_quality.json
+Said yes, 2008–09 model-building customers	9.1%	● Real	reports/data_quality.json
+Customer types (latent class analysis)	10	● Real	reports/persona_types.json
+Average share of a customer's strongest type	82%	● Real	reports/persona_types.json
+Random forest: trees	50	● Real	reports/forest.json
+Random forest: maximum depth of a tree	6	● Real	reports/forest.json
+Random forest: ranking quality out of fold (AUC, 5 folds)	0.73	● Real	reports/forest.json
+Real customers given a simulated message history	31,294	◇ Synthetic	reports/simulator_pilot.json
+Possible futures per run	200	◇ Synthetic	reports/simulator_pilot.json
+Check 1: largest bias of any cell (logit scale)	0.058	◇ Synthetic	reports/simulator_pilot.json
+Model-error noise added to every cell (logit scale)	0.035	◇ Synthetic	reports/simulator_pilot.json
+Check 2: known effects recovered with the right sign	100%	◇ Synthetic	reports/simulator_pilot.json
+Check 2: 90% ranges that contain the true effect	92%	◇ Synthetic	reports/simulator_pilot.json
+Check 3: Robust calls that were right	40 of 40	◇ Synthetic	reports/simulator_pilot.json
+How it was done
+2010 was locked before any model was built, and opened once, on 2 December 2026, under rules written on 30 November; its results are chapter 6.
+The 2008–09 customers were split 80/20, keeping the share of yeses and of each campaign the same in both parts.
+Columns that leak the answer were dropped (call length, contacts in the same campaign); economic indicators were left out.
+The forest's settings were chosen by 5-fold cross-validation over 100 candidates, by the lowest log-loss.
+The ten customer types come from latent class analysis on age, job, family, education, loans and past campaigns.
+The simulator had to pass three checks, written before it ran, before any chapter used it.
+A local model (Qwen) wrote the site's code; Claude wrote the plans, the tests, the hidden references and the checks, and judged every run.
+Limits
+One bank, one product (a term deposit sold by phone), 2008 to 2010. There is no client id, so returning clients can't be followed.
+The message history is simulated. Channel, timing, wording, lock-in and rate never appear in the bank's data.
+Check 3 only saw Robust calls; Leaning and Depends on assumptions were never tested against a known answer.
+One planted pattern is real in the simulator but doesn't show in the history it produces (reports/generator_checks.json, P2).
+The AI personas' backgrounds (finances, history, notes) are synthetic. Only the forest's inputs and the outcomes are real.
+
+Can the layers predict a year they never saw? The 2010 test, with all its results, is chapter 6. Chapter 6: Can we trust it? (coming next).

@@ -1,0 +1,65 @@
+{
+  "contract": "site-data/v1",
+  "written_by": "judge",
+  "lede": "Three layers, kept apart on purpose. Real data says who; a simulated history shows how a bank could choose a channel; AI personas offer reasons. Each number below names the file it comes from.",
+  "layers": [
+    {
+      "source": "real",
+      "mark": "●",
+      "name": "Real",
+      "what": "A Portuguese bank's phone campaigns for a term deposit, May 2008 to November 2010: who each customer was and whether they said yes. Public data (UCI Bank Marketing, CC BY 4.0; Moro, Cortez & Rita, 2014). Real means it comes from this data, including the models fitted on it.",
+      "used_for": "The galaxy and the ten customer types (chapters 1 and 2). The random forest's score for each customer comes with chapter 3."
+    },
+    {
+      "source": "synthetic",
+      "mark": "◇",
+      "name": "Synthetic",
+      "what": "A simulated message history: channels, timing, wording, lock-in and rate. The bank's data holds none of these, so the project generates them from stated rules and checks that the engine recovers the rules it was given.",
+      "used_for": "The rivers and the 200 futures (chapters 4 and 5). They show the method, not real behaviour, until a real pilot replaces them."
+    },
+    {
+      "source": "ai-inferred",
+      "mark": "✦",
+      "name": "AI",
+      "what": "AI personas: persona cards answered by a local language model: why a customer like this might say no, how to reach them, and when. The answers are recorded once and kept in their own field.",
+      "used_for": "Chapter 3 (coming next). The site's data contract rejects any number that mixes the forest with the AI personas."
+    }
+  ],
+  "facts": [
+    { "layer": "real", "label": "Rows in the bank's file", "display": "41,188", "file": "reports/data_quality.json", "pointer": "/source/files/0/rows", "value": 41188 },
+    { "layer": "real", "label": "Exact duplicate rows dropped", "display": "12", "file": "reports/data_quality.json", "pointer": "/duplicates/exact_dropped", "value": 12 },
+    { "layer": "real", "label": "Customers used to build the models (2008–09, 80%)", "display": "31,294", "file": "reports/data_quality.json", "pointer": "/split/rows/dev", "value": 31294 },
+    { "layer": "real", "label": "Customers held back for testing (2008–09, 20%)", "display": "7,824", "file": "reports/data_quality.json", "pointer": "/split/rows/test", "value": 7824 },
+    { "layer": "real", "label": "Customers of 2010, locked until the final test", "display": "2,058", "file": "reports/data_quality.json", "pointer": "/split/rows/locked", "value": 2058 },
+    { "layer": "real", "label": "Said yes, 2008–09 model-building customers", "display": "9.1%", "file": "reports/data_quality.json", "pointer": "/dev_only/base_rate", "value": 0.09116763596855627 },
+    { "layer": "real", "label": "Customer types (latent class analysis)", "display": "10", "file": "reports/persona_types.json", "pointer": "/n_types", "value": 10 },
+    { "layer": "real", "label": "Average share of a customer's strongest type", "display": "82%", "file": "reports/persona_types.json", "pointer": "/membership/mean_top_probability", "value": 0.8220569884612825 },
+    { "layer": "real", "label": "Random forest: trees", "display": "50", "file": "reports/forest.json", "pointer": "/n_trees", "value": 50 },
+    { "layer": "real", "label": "Random forest: maximum depth of a tree", "display": "6", "file": "reports/forest.json", "pointer": "/chosen/max_depth", "value": 6 },
+    { "layer": "real", "label": "Random forest: ranking quality out of fold (AUC, 5 folds)", "display": "0.73", "file": "reports/forest.json", "pointer": "/held_out/auc", "value": 0.7327370195027929 },
+    { "layer": "synthetic", "label": "Real customers given a simulated message history", "display": "31,294", "file": "reports/simulator_pilot.json", "pointer": "/n_customers", "value": 31294 },
+    { "layer": "synthetic", "label": "Possible futures per run", "display": "200", "file": "reports/simulator_pilot.json", "pointer": "/n_scenarios", "value": 200 },
+    { "layer": "synthetic", "label": "Check 1: largest bias of any cell (logit scale)", "display": "0.058", "file": "reports/simulator_pilot.json", "pointer": "/check_1_structural/max_abs_bias", "value": 0.057986473468697675 },
+    { "layer": "synthetic", "label": "Model-error noise added to every cell (logit scale)", "display": "0.035", "file": "reports/simulator_pilot.json", "pointer": "/check_1_structural/sigma_model", "value": 0.035250135847232626 },
+    { "layer": "synthetic", "label": "Check 2: known effects recovered with the right sign", "display": "100%", "file": "reports/simulator_pilot.json", "pointer": "/check_2_estimation/sign_agreement", "value": 1.0 },
+    { "layer": "synthetic", "label": "Check 2: 90% ranges that contain the true effect", "display": "92%", "file": "reports/simulator_pilot.json", "pointer": "/check_2_estimation/coverage_90", "value": 0.92 },
+    { "layer": "synthetic", "label": "Check 3: Robust calls that were right", "display": "40 of 40", "file": "reports/simulator_pilot.json", "pointer": "/check_3_labels/by_label/Robust/right", "value": 40 }
+  ],
+  "protocol": [
+    "2010 was locked before any model was built, and opened once, on 2 December 2026, under rules written on 30 November; its results are chapter 6.",
+    "The 2008–09 customers were split 80/20, keeping the share of yeses and of each campaign the same in both parts.",
+    "Columns that leak the answer were dropped (call length, contacts in the same campaign); economic indicators were left out.",
+    "The forest's settings were chosen by 5-fold cross-validation over 100 candidates, by the lowest log-loss.",
+    "The ten customer types come from latent class analysis on age, job, family, education, loans and past campaigns.",
+    "The simulator had to pass three checks, written before it ran, before any chapter used it.",
+    "A local model (Qwen) wrote the site's code; Claude wrote the plans, the tests, the hidden references and the checks, and judged every run."
+  ],
+  "limits": [
+    "One bank, one product (a term deposit sold by phone), 2008 to 2010. There is no client id, so returning clients can't be followed.",
+    "The message history is simulated. Channel, timing, wording, lock-in and rate never appear in the bank's data.",
+    "Check 3 only saw Robust calls; Leaning and Depends on assumptions were never tested against a known answer.",
+    "One planted pattern is real in the simulator but doesn't show in the history it produces (reports/generator_checks.json, P2).",
+    "The AI personas' backgrounds (finances, history, notes) are synthetic. Only the forest's inputs and the outcomes are real."
+  ],
+  "next": "Can the layers predict a year they never saw? The 2010 test, with all its results, is chapter 6."
+}

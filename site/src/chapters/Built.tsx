@@ -1,0 +1,75 @@
+/** Chapter 7, How it's built: the judge's data and model card (src/content/model-card.json). Three layers kept apart,
+ * every number with the file it comes from, how the work was done, and its limits. The 2010 result is left to
+ * chapter 6, which frames it. Loaded lazily. */
+import { Link } from "react-router";
+import card from "../content/model-card.json";
+
+const MARK: Record<string, string> = Object.fromEntries(card.layers.map((layer) => [layer.source, `${layer.mark} ${layer.name}`]));
+
+export default function Built() {
+  return (
+    <section className="ch" aria-labelledby="chapter-7">
+      <div className="wrap">
+        <p className="eyebrow">
+          7 · <span className="q">What's real, what's synthetic?</span>
+        </p>
+        <h1 id="chapter-7">How it's built</h1>
+        <p className="lede">{card.lede}</p>
+        <ul className="layers">
+          {card.layers.map((layer) => (
+            <li key={layer.source} className="layer" data-source={layer.source}>
+              <h2>
+                <span className="chip" data-source={layer.source}>
+                  {layer.mark} {layer.name}
+                </span>
+              </h2>
+              <p>{layer.what}</p>
+              <p className="note">{layer.used_for}</p>
+            </li>
+          ))}
+        </ul>
+        <h2 className="sub">The numbers, and where they come from</h2>
+        <div className="tablewrap" role="region" aria-label="The numbers and their sources" tabIndex={0}>
+          <table className="facts">
+            <caption>Every number on this page, with its source file</caption>
+            <thead>
+              <tr>
+                <th scope="col">What</th>
+                <th scope="col">Value</th>
+                <th scope="col">Layer</th>
+                <th scope="col">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {card.facts.map((fact) => (
+                <tr key={fact.label}>
+                  <th scope="row">{fact.label}</th>
+                  <td className="val">{fact.display}</td>
+                  <td>{MARK[fact.layer]}</td>
+                  <td>
+                    <code>{fact.file}</code>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h2 className="sub">How it was done</h2>
+        <ol className="steps">
+          {card.protocol.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+        <h2 className="sub">Limits</h2>
+        <ul className="limits">
+          {card.limits.map((limit) => (
+            <li key={limit}>{limit}</li>
+          ))}
+        </ul>
+        <p className="next">
+          {card.next} <Link to="/trust">Chapter 6: Can we trust it? (coming next)</Link>.
+        </p>
+      </div>
+    </section>
+  );
+}

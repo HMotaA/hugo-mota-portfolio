@@ -61,7 +61,8 @@ export function decodeGalaxy(doc: GalaxyDoc): Galaxy {
   return { n: doc.n, positions, typeId, saidYes, scale: doc.scale, layout: doc.layout };
 }
 
-const defaultFetch: FetchJson = async (url) => {
+/** fetch() returning the parsed JSON; throws on an HTTP error. */
+export const defaultFetch: FetchJson = async (url) => {
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`${url}: HTTP ${response.status}`);

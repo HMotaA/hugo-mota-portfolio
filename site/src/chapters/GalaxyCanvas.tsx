@@ -87,7 +87,7 @@ export function GalaxyCanvas({ galaxy, names, selected, onSelect, reducedMotion 
       <canvas
         ref={canvas}
         role="img"
-        aria-label="31,294 real bank customers as points, gathered into ten persona types. Height shows how likely each type is to say yes."
+        aria-label="31,294 bank customers as points, gathered into ten customer types. Height shows how likely each type is to say yes."
       />
       <div className="labels">
         {names.map((name, i) => (

@@ -1,5 +1,6 @@
 /** Chapter 2, Ten kinds of people: each type as 100 real customers, a filled figure for each who said yes. Picking a
  * card chooses the type for every chapter (?type=). A table gives the same numbers for screen readers and keyboards. */
+import { NextChapter } from "../app/NextChapter";
 import { useSelectedType } from "../app/selectedType";
 import { useSiteData } from "../data/useSiteData";
 import { figures, galleryOrder, timesAsOften } from "./gallery";
@@ -17,7 +18,7 @@ export function TenKinds() {
           2 · <span className="q">Who says yes?</span>
         </p>
         <h1 id="chapter-2">
-          {data ? `Some groups say yes ${timesAsOften(data.types.types)} times as often as others.` : "Who says yes?"}
+          {data ? `Some types say yes ${timesAsOften(data.types.types)} times as often as others.` : "Who says yes?"}
         </h1>
         <p className="lede">
           Each type as 100 of its real customers; a filled figure said yes. <span className="chip">● Real</span> Types
@@ -57,7 +58,7 @@ export function TenKinds() {
           <details className="astable">
             <summary>Show as a table</summary>
             <table>
-              <caption>The ten persona types, real customers of 2008–09</caption>
+              <caption>The ten customer types, real customers of 2008–09</caption>
               <thead>
                 <tr>
                   <th scope="col">Type</th>
@@ -80,6 +81,7 @@ export function TenKinds() {
           </details>
         ) : null}
         {data ? <p className="note">{data.types.sampling.rule}</p> : null}
+        {data ? <NextChapter from={2} /> : null}
       </div>
     </section>
   );

@@ -47,7 +47,7 @@ describe("chapter 2 page", () => {
   test("ten cards of 100 real figures; filled count matches the printed rate", async () => {
     page();
     await waitFor(() => expect(screen.getAllByRole("button", { pressed: false })).toHaveLength(10));
-    expect(screen.getByRole("heading", { level: 1, name: "Some groups say yes 10 times as often as others." })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Some types say yes 10 times as often as others." })).toBeTruthy();
     const cards = document.querySelectorAll(".tcard");
     expect(cards).toHaveLength(10);
     cards.forEach((card, i) => {
@@ -75,7 +75,7 @@ describe("chapter 2 page", () => {
   test("a table with the same numbers: 10 rows", async () => {
     page();
     await waitFor(() => expect(screen.getByRole("table")).toBeTruthy());
-    const table = screen.getByRole("table", { name: "The ten persona types, real customers of 2008–09" });
+    const table = screen.getByRole("table", { name: "The ten customer types, real customers of 2008–09" });
     const rows = within(table).getAllByRole("row");
     expect(rows).toHaveLength(11);
     expect(rows[10]?.textContent).toBe("10 · Previous responders61755");
