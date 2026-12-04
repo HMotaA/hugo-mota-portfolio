@@ -236,3 +236,27 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
   .tfig .chart { min-width: 560px }
   .tfig .chart.calib { min-width: 400px }
 }
+
+/* chapters 4-5: the offer builder and whom to contact */
+.switches { border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px 14px; margin: 0 0 16px; display: grid; gap: 10px; max-width: 760px }
+.switches legend { font: 600 0.95rem var(--font-body); padding: 0 6px; display: inline-flex; gap: 8px; align-items: center }
+.lever { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px }
+.lever .eyebrow { min-width: 128px }
+.lever label { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; color: var(--dust); font-size: 0.9rem }
+.lever label.on { color: var(--night); background: var(--accent); border-color: var(--accent) }
+.lever input { position: absolute; opacity: 0; width: 1px; height: 1px }
+.lever label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px }
+.contact { margin: 28px 0 8px; max-width: 760px }
+.ratio { display: grid; gap: 6px; margin: 12px 0 }
+.ratio input { width: 100%; max-width: 420px; accent-color: var(--accent) }
+.decisions { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px }
+.decisions li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--rule) }
+.decisions .meta { grid-column: 2 / 4; color: var(--dust); font: 500 12px var(--font-data) }
+.decisions li.no b { color: var(--dust); font-weight: 500 }
+.refusals { margin: 28px 0 8px; max-width: 760px }
+.families { list-style: none; margin: 10px 0 6px; padding: 0; display: grid; gap: 6px }
+.families li { position: relative; padding: 4px 8px; border-radius: 8px; overflow: hidden }
+.families .bar { position: absolute; inset: 0 auto 0 0; background: var(--panel); border-right: 2px solid var(--dust); z-index: 0 }
+.families li > span:last-child { position: relative; z-index: 1 }
+.themes { margin: 8px 0 12px; padding-left: 20px; display: grid; gap: 6px }
+.calls { margin: 0 0 10px }

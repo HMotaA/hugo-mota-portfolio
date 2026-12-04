@@ -25,7 +25,7 @@ def toy() -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def test_constants():
-    assert D.ROBUST == 0.8 and D.LEANING == 0.5
+    assert D.ROBUST == 0.8 and D.LEANING == 0.6
 
 
 def test_type_rates_toy_exact():
@@ -66,6 +66,15 @@ def test_decide_labels_and_fields():
     assert out[1]["rate"] == pytest.approx(0.11)
     assert out[1]["rate_p05"] == pytest.approx(np.quantile(F[:, 1], 0.05))
     assert out[1]["rate_p95"] == pytest.approx(np.quantile(F[:, 1], 0.95))
+
+
+def test_decide_can_say_depends_on_assumptions():
+    """B-066: with LEANING at 0.5 the label could never be "Depends on assumptions" (the majority is at least half)."""
+    F = np.array([[0.2], [0.2], [0.2], [0.2], [0.2], [0.2], [0.05], [0.05], [0.05], [0.05]])   # 6 of 10 pay at ratio 10
+    assert D.decide(F, 10.0)[0]["label"] == "Leaning"
+    F55 = np.vstack([np.full((11, 1), 0.2), np.full((9, 1), 0.05)])                            # 11 of 20: 0.55
+    out = D.decide(F55, 10.0)[0]
+    assert out["contact"] is True and out["agree"] == pytest.approx(0.55) and out["label"] == "Depends on assumptions"
 
 
 def test_decide_exact_break_even_does_not_pay():

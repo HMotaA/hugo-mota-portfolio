@@ -14,8 +14,8 @@ from spike.tests.test_site_contract import validator
 
 
 @pytest.fixture(scope="module")
-def inputs() -> tuple[pd.DataFrame, pd.DataFrame, str]:
-    return pd.read_csv(X.HISTORY), pd.read_csv(X.MEMBERSHIPS), X.PILOT.read_text()
+def inputs() -> tuple[pd.DataFrame, pd.DataFrame, str, pd.DataFrame]:
+    return pd.read_csv(X.HISTORY), pd.read_csv(X.MEMBERSHIPS), X.PILOT.read_text(), pd.read_csv(X.STANDARDIZED)
 
 
 @pytest.fixture(scope="module")
@@ -30,7 +30,7 @@ def post(inputs: tuple) -> dict:
 
 def test_document_is_schema_valid(doc: dict) -> None:
     validator("engine").validate(doc)
-    assert list(doc) == ["contract", "n_types", "levels", "cells", "constants", "example_offer"]
+    assert list(doc) == ["contract", "n_types", "levels", "cells", "constants", "example_offer", "decision_b"]
 
 
 def test_levels_in_the_engine_order(doc: dict) -> None:
@@ -75,6 +75,17 @@ def test_constants_are_the_engine_s(doc: dict, inputs: tuple) -> None:
 def test_example_offer(doc: dict) -> None:
     assert doc["example_offer"] == {"timing": "after_payday", "clarity": "plain", "lock_in_months": 3, "rate_pct": 2.0}
     assert doc["n_types"] == 10 and doc["contract"] == "site-data/v1"
+
+
+def test_decision_b_block_is_the_type_rates(doc: dict, inputs: tuple) -> None:
+    """B-066: decision B's 20 x 10 rates, type 1 first, from the standardized forests (not the raw bootstrap file)."""
+    from spike.src.simulator import decision_b as D
+    rates = D.type_rates(inputs[1], inputs[3])
+    block = doc["decision_b"]
+    assert np.allclose(np.array(block["rates"]), rates, atol=5e-7)
+    assert np.array(block["rates"]).shape == (20, 10)
+    assert (block["robust"], block["leaning"]) == (0.8, 0.6)
+    assert block["source"] == "generated/simulator/standardized_forest.csv.gz"
 
 
 def test_size_budget(doc: dict) -> None:

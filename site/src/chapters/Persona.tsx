@@ -2,6 +2,7 @@
  * and what their AI personas said to the bank's call in three moments, with the card each persona was given. The
  * answers were recorded before 2010 was opened; a failing one is shown as left out, never replaced. Loaded lazily. */
 import { NextChapter } from "../app/NextChapter";
+import story from "../content/story.json";
 import { useSelectedType } from "../app/selectedType";
 import { usePersonaData } from "../data/personaData";
 import { useTypesData } from "../data/typesData";
@@ -9,6 +10,7 @@ import {
   bankLine, customersOf, footerLine, leftOutLabel, percent, personaLabel, sourceLabel, stoppedLabel, whoLine, WORDS,
   type PersonaAnswer, type PersonaCustomer,
 } from "./personaView";
+import { CallSwitch, familiesLine, useCall, type CallId } from "./CallSwitch";
 import { shownType, TypePicker } from "./TypePicker";
 
 /** One answer; a left-out one says why, and the first answer on a card (note) also says where the others are. */
@@ -34,8 +36,15 @@ function Answer({ answer, customerId, note = false }: { answer: PersonaAnswer; c
   );
 }
 
-function Person({ customer, typeRate }: { customer: PersonaCustomer; typeRate: number | null }) {
-  const first = customer.answers[0];
+/** The customer's three answers for the chosen call, each with its moment (the moments never change). */
+export function answersFor(customer: PersonaCustomer, call: CallId): PersonaAnswer[] {
+  if (call === "example") return customer.answers;
+  return customer.calls[call].map((a, i) => ({ ...a, moment: customer.answers[i]?.moment ?? "" }));
+}
+
+function Person({ customer, typeRate, call }: { customer: PersonaCustomer; typeRate: number | null; call: CallId }) {
+  const answers = answersFor(customer, call);
+  const first = answers[0];
   return (
     <li className="person">
       <h3>
@@ -56,7 +65,7 @@ function Person({ customer, typeRate }: { customer: PersonaCustomer; typeRate: n
         <summary>{WORDS.moments}</summary>
         <p className="note">{WORDS.moments_note}</p>
         <ol className="moments">
-          {customer.answers.map((answer) => (
+          {answers.map((answer) => (
             <li key={answer.moment}>
               <p className="when">{answer.moment}</p>
               <Answer answer={answer} customerId={customer.customer_id} />
@@ -83,6 +92,7 @@ export default function Persona() {
   const site = useTypesData();
   const persona = usePersonaData();
   const [selected, select] = useSelectedType();
+  const [call, chooseCall] = useCall();
   const types = site.data?.types ?? [];
   const type = shownType(selected, types);
   const info = types.find((t) => t.type_id === type);
@@ -116,15 +126,21 @@ export default function Persona() {
           <>
             <figure className="call">
               <figcaption className="eyebrow">{WORDS.call}</figcaption>
-              <blockquote>{doc.script}</blockquote>
+              <blockquote>{call === "example" ? doc.script : doc.calls.texts[call]}</blockquote>
             </figure>
+            <CallSwitch call={call} onChange={chooseCall} />
+            {call === "example" ? null : <p className="note">{story.calls.note}</p>}
+            {call === "12-months" ? <p className="honest">{story.calls.finding_12}</p> : null}
+            <p className="note reasons">
+              {story.calls.reasons}: {familiesLine(doc.calls.refusals[call])}
+            </p>
             <h2 className="sub">
               <b>{name}</b>
               {selected === null ? " (the type that says yes most often; pick another above)" : ""}: four customers
             </h2>
             <ul className="people">
               {customers.map((customer) => (
-                <Person key={customer.customer_id} customer={customer} typeRate={info?.yes_rate ?? null} />
+                <Person key={customer.customer_id} customer={customer} typeRate={info?.yes_rate ?? null} call={call} />
               ))}
             </ul>
             <p className="note sowhat">{WORDS.so_what}</p>

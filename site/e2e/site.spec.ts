@@ -309,6 +309,26 @@ test.describe("?bench", () => {
   });
 });
 
+test.describe("M5b: the offer builder, whom to contact, the calls and the refusals", () => {
+  test("chapter 5: a switch changes ?offer= and the next-chapter link keeps it; whom to contact lists ten types", async ({ page }) => {
+    await page.goto("/try?type=9&seed=42");
+    await expect(page.locator("canvas.fan")).toBeVisible();
+    await page.getByText("Bank jargon").first().click();
+    await expect(page).toHaveURL(/offer=after-jargon-3-2/);
+    await expect(page.locator(".decisions li")).toHaveCount(10);
+    await expect(page.locator(".contact .honest")).toContainText("did not hold");
+  });
+
+  test("chapter 3: the call switch shows another call's words; chapter 4 shows why the type refuses", async ({ page }) => {
+    await page.goto("/persona?type=9");
+    await page.getByText("At 3% a year").click();
+    await expect(page).toHaveURL(/call=3-percent/);
+    await expect(page.locator(".call blockquote")).toContainText("it earns 3% a year");
+    await page.goto("/why?type=9");
+    await expect(page.locator(".refusals .themes li")).toHaveCount(3);
+  });
+});
+
 test.describe("chapter 6", () => {
   test("the 2010 rules, the charts, the AI section; only evidence.json loads", async ({ page }) => {
     const data: string[] = [];

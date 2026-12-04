@@ -21,6 +21,15 @@ TYPE
 10 · Previous responders
 THE BANK'S CALL, WORD FOR WORD
 Phone call from your bank, the agent says: 'Hello, I'm calling about a simple savings option: you put aside from 100 euros for 3 months, it earns 2% a year, no fees, and you get it all back at the end. Would that interest you?'
+THE CALL
+The example call
+The same call, asked again
+In bank jargon
+Locked for 12 months
+At 3% a year
+
+Why the four customers of each type, 40 in all, said no to this call: Money right now 89% · The offer doesn't fit 7% · The message 4% (91 refusals)
+
 Married graduates: four customers
 Customer #22675
 49, management, married, university degree

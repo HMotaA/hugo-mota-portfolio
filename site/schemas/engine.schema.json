@@ -11,7 +11,8 @@
     "levels",
     "cells",
     "constants",
-    "example_offer"
+    "example_offer",
+    "decision_b"
   ],
   "properties": {
     "contract": {
@@ -187,6 +188,47 @@
         }
       },
       "x-source": "illustrative"
+    },
+    "decision_b": {
+      "description": "Decision B, whom to contact (real data): each of the 20 bootstrap forests' rate of a yes per type, with every customer standardized to one contact and campaign type (generated/simulator/standardized_forest.csv.gz via decision_b.type_rates). The ratio a reader sets is illustrative.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rates",
+        "robust",
+        "leaning",
+        "source"
+      ],
+      "properties": {
+        "rates": {
+          "type": "array",
+          "minItems": 20,
+          "maxItems": 20,
+          "items": {
+            "type": "array",
+            "minItems": 10,
+            "maxItems": 10,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "x-source": "real"
+        },
+        "robust": {
+          "type": "number",
+          "x-source": "illustrative"
+        },
+        "leaning": {
+          "type": "number",
+          "x-source": "illustrative"
+        },
+        "source": {
+          "type": "string",
+          "x-source": "illustrative"
+        }
+      }
     }
   },
   "$defs": {

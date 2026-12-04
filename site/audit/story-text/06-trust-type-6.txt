@@ -70,7 +70,7 @@ Cases worth a second look. 120 of the 169 customers the algorithm wrongly called
 Something a bank can act on. The reasons point at levers a bank controls, such as timing, wording and lock-in, which chapters 4 and 5 explore. A number alone points at nothing.
 It works where history doesn't. The algorithm can only score what the bank already did; a persona can meet a new wording, channel or product.
 
-The personas also disagreed with the algorithm where it was right, about as often. So their doubts are a reason to look closer and test, not a verdict on any one customer.
+The personas also disagreed with the algorithm where it was right, slightly more often: they doubted 78% of its correct “likely” calls and 71% of its wrong ones. So their doubts are a reason to look closer and test, not a verdict on any one customer.
 
 In their own words
 

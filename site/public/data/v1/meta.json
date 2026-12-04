@@ -15,7 +15,11 @@
     "reports/e8/result_2010.json": "d6ca46a23257e2aba75afb62942f9f296ff808126cac538a4bb26acbd0f28eaf",
     "reports/e8/ai_layer_2010.json": "9eec385987f4357d593ec219079d0c55595dd2225772e481e6f2f2b079aab9df",
     "reports/forest.json": "c705df02c93d889cf2dc0a8663e2ace43aa84e4f7210f73a6868351d5966db7a",
-    "reports/e1/result_test_block.json": "045e5b7a87427c14a0a6e525374074c4e525a0132f765e668ebfbcb0698fc98d"
+    "reports/e1/result_test_block.json": "045e5b7a87427c14a0a6e525374074c4e525a0132f765e668ebfbcb0698fc98d",
+    "generated/simulator/standardized_forest.csv.gz": "a06e70a2e86cae789694a793e693c54e511b283e182cad8a3902542ffeb6498c",
+    "reports/m5b/calls.jsonl.gz": "67220bb4730f601812ece5edb504650bde1c061995aee471c2c341c16356e75e",
+    "reports/m5b/themes.jsonl.gz": "a801d4b6d70115c16e2521afec54589329aec365286f1f92a3a2b839a78b0c01",
+    "reports/m5b/hand_check.json": "037caacca22bbd6c308f8ebeac68e7fe632ebf75c5643afae93d9f371ff8dbf6"
   },
   "datasets": {
     "galaxy": {
@@ -45,18 +49,22 @@
     },
     "engine": {
       "file": "engine.json",
-      "sha256": "639ae08df56e38c22216f363d8cad4008c220a40d88e9bbb56f4bdfd2a6ed2ff",
+      "sha256": "5144b77c494d870965ddad96309d3fea4817381395a40f1fcf3ead6666716f2a",
       "provenance": {
         "n_types": "real",
         "levels": "synthetic",
         "cells": "synthetic",
         "constants": "illustrative",
-        "example_offer": "illustrative"
+        "example_offer": "illustrative",
+        "decision_b.rates": "real",
+        "decision_b.robust": "illustrative",
+        "decision_b.leaning": "illustrative",
+        "decision_b.source": "illustrative"
       }
     },
     "persona": {
       "file": "persona.json",
-      "sha256": "83c7a346e8274aafcfa4350eb7591ee52a3471e74ae75f5eab4e995ff729dddc",
+      "sha256": "43a09bf67190e4c3e66c65fd71bfce14b23a78523c3ebe51e04b260e16f4372b",
       "provenance": {
         "recording.model": "illustrative",
         "recording.card": "illustrative",
@@ -82,7 +90,23 @@
         "types[].customers[].answers[].moment": "synthetic",
         "types[].customers[].answers[].stopped_at": "ai-inferred",
         "types[].customers[].answers[].thought": "ai-inferred",
-        "types[].customers[].answers[].left_out": "ai-inferred"
+        "types[].customers[].answers[].left_out": "ai-inferred",
+        "types[].customers[].calls": "ai-inferred",
+        "types[].refusals": "ai-inferred",
+        "calls.texts": "illustrative",
+        "calls.refusals": "ai-inferred",
+        "types[].customers[].calls.same[].stopped_at": "ai-inferred",
+        "types[].customers[].calls.same[].thought": "ai-inferred",
+        "types[].customers[].calls.same[].left_out": "ai-inferred",
+        "types[].customers[].calls.jargon[].stopped_at": "ai-inferred",
+        "types[].customers[].calls.jargon[].thought": "ai-inferred",
+        "types[].customers[].calls.jargon[].left_out": "ai-inferred",
+        "types[].customers[].calls.12-months[].stopped_at": "ai-inferred",
+        "types[].customers[].calls.12-months[].thought": "ai-inferred",
+        "types[].customers[].calls.12-months[].left_out": "ai-inferred",
+        "types[].customers[].calls.3-percent[].stopped_at": "ai-inferred",
+        "types[].customers[].calls.3-percent[].thought": "ai-inferred",
+        "types[].customers[].calls.3-percent[].left_out": "ai-inferred"
       }
     },
     "evidence": {

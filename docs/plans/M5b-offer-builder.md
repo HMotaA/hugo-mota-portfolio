@@ -154,3 +154,12 @@ The example call, as recorded (`reports/e8/ai_layer_run.py`, `OFFER_TEXT`):
    Would that interest you?'"
 3. **12 months** (lock-in only): the example with "for 3 months" changed to "for 12 months".
 4. **3% a year** (rate only): the example with "it earns 2% a year" changed to "it earns 3% a year".
+
+## 11. Status (2026-12-03)
+
+Built on branch `m5b`: B-066 to B-070 by the local coder (B-071's wiring folded into B-070). The recorded run (480
+answers, no failures), the theme run (5,419 refusals, in four parts with one run's seeds) and both hand checks (78
+answers left out; themes 39 of 40) are committed under `reports/m5b/`. Every gate passes (Python 521, site 389 unit
+and 58 end-to-end, budgets, Lighthouse 14/14, ui-audit). One design change during the build: chapter 5's switches sit
+under the verdict so the 200 futures stay above the fold.
+
