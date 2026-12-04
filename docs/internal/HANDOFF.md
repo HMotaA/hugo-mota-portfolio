@@ -33,7 +33,7 @@ Data: `.venv/bin/python -m design.story.build_story` (from the repo root) rebuil
 fan draws and the rejection map). Local preview: `python3 -m http.server` in `design/story/`.
 
 ## Next, in order
-1. Read `docs/MORNING-REPORT.md`; the user decides the open points there (opening 2010, re-hueing types 6/7, R1 re-run, Cloudflare).
+1. Read `docs/internal/MORNING-REPORT.md`; the user decides the open points there (opening 2010, re-hueing types 6/7, R1 re-run, Cloudflare).
 2. When the E8 run completes: commit its output, then **open 2010 once, with the user**, scoring the four systems under the locked rules (`docs/spike/e8-pass-rules.md`). The scorer is not written yet: write it (tests first) before opening.
 3. M2: draw the type numerals (B2), resolve the colour gaps, storyboard read by 2–3 outsiders.
 4. M3 (production site by the coder, Cloudflare Pages: the user must connect the account).

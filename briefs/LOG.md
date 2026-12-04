@@ -134,3 +134,4 @@
 | B-069 chapter 3's data gains the four calls and the refusals' themes (exact-code brief; M5b §4-5) | Qwen3.6-35B-A3B | 434 s | **Pass** | code and generated files identical to the reference | — |
 | B-070 chapter 3's call switch, chapter 4's refusals, the offer kept across chapters (exact-code brief; M5b §1, 4-5) | Qwen3.6-35B-A3B | 239 s | **Pass** | the reference's code, two lines in another order; 389/389 unit, 58/58 end-to-end, Lighthouse 14/14, budgets | — |
 | B-071 whom to contact starts at 10 (exact-code brief; from the seventh story audit) | Qwen3.6-35B-A3B | 15 s | **Pass** | identical to the reference; 389/389 unit, 58/58 end-to-end | — |
+| B-072 chapter 6's badge class and phone chart widths (exact-code brief; M6b F1-F2) | Qwen3.6-35B-A3B | 60 s | **Pass** | identical to the reference (`compare`: changed lines equal); 391/391 unit, 67/67 end-to-end, layout check 7/7 chapters, Lighthouse pass; dry run passed before the run | — |

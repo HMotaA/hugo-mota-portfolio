@@ -6,6 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed (M6b: three findings of the studio's new guards)
+- Chapter 5's verdict sentence showed as an 11 px uppercase pill since B-064: chapter 6's Pass/Miss badge reused the
+  class `verdict`. The badge is now `rbadge` (B-072, written by the local coder, identical to the reference).
+- Chapter 6's chart labels rendered at 10.5 px on phones; the charts keep a 600 px (calibration 420 px) width inside
+  their scroll frame, so labels render at about 11.2 px (B-072).
+- The M6 ui-audit's one-minute summary claimed the personas doubted the algorithm equally when right and wrong; it now
+  gives 78% and 71%.
+
+### Added
+- `README.md`: what the project is, the live link, the 2010 result, how it was built, what's real vs synthetic.
+- Tests: one owner per CSS class (`site/tests/styles.test.ts`), the layout floors in the end-to-end suite (signature
+  above the fold, no text under 11 px at 375 px, chapter 5's verdict stays a sentence).
+- `.gates` (mirrors CI) and the studio's pre-push hook: no push without a gate stamp on that commit.
+
+### Changed
+- Session notes moved to `docs/internal/` (`HANDOFF.md`, `MORNING-REPORT.md`).
+- The repo is public (2026-12-03): secret scanning with push protection, Dependabot alerts, CodeQL, main protected.
+
 ### Added (M5b: the offer builder, whom to contact, the calls and the refusals)
 - **The offer builder** on chapters 4 and 5 (B-067, B-068, B-070): four switches (when it's sent, wording, lock-in,
   rate) over the 16 offers the engine already held; the choice lives in `?offer=` and the next-chapter link keeps it.

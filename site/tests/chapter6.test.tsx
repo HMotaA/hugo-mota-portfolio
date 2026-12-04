@@ -50,7 +50,10 @@ describe("chapter 6, the page", () => {
     page();
     await waitFor(() => expect(document.querySelector(".rules")).not.toBeNull());
     const first = document.querySelectorAll(".rules")[0] as HTMLElement;
-    expect(Array.from(first.querySelectorAll(".verdict")).map((v) => v.textContent)).toEqual(["Pass", "Miss", "Miss", "Result"]);
+    expect(Array.from(first.querySelectorAll(".rbadge")).map((v) => v.textContent)).toEqual(["Pass", "Miss", "Miss", "Result"]);
+    expect(Array.from(first.querySelectorAll(".rbadge")).map((v) => v.className))
+      .toEqual(["rbadge pass", "rbadge miss", "rbadge miss", "rbadge result"]);
+    expect(document.querySelector(".verdict")).toBeNull(); // chapter 5 owns .verdict (M6b)
   });
 
   test("the results table: one row per real-data system, every rule marked", async () => {
@@ -100,7 +103,7 @@ describe("chapter 6, the page", () => {
   test("before 2010, the meaning, and the hand-off to chapter 7", async () => {
     page();
     await waitFor(() => expect(document.querySelector(".meaning")).not.toBeNull());
-    expect(Array.from(document.querySelectorAll(".rules")[1]?.querySelectorAll(".verdict") ?? []).map((v) => v.textContent))
+    expect(Array.from(document.querySelectorAll(".rules")[1]?.querySelectorAll(".rbadge") ?? []).map((v) => v.textContent))
       .toEqual(["Pass", "Pass", "Pass"]);
     expect(screen.getByText(WORDS.simulator)).toBeTruthy();
     expect(screen.getByText(WORDS.answer_key)).toBeTruthy();

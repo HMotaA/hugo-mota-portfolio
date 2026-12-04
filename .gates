@@ -1,0 +1,17 @@
+# Local gates before every push (studio judge-review/scripts/gate.sh); mirrors .github/workflows/quality.yml.
+# The pre-push hook refuses any commit these didn't pass on a clean tree (F-014, F-015, F-017).
+# outputs: site/audit/lighthouse.json
+.venv/bin/ruff check spike
+.venv/bin/python -m mypy spike/src
+.venv/bin/python -m pytest spike/tests -q --cov=spike/src --cov-fail-under=90
+.venv/bin/python -m spike.src.site_export.cli && .venv/bin/python -m spike.src.site_export.tokens --check && .venv/bin/python site/fixtures/make_engine_fixtures.py --check && git diff --exit-code -- site/public/data site/src/tokens.ts
+.venv/bin/bandit -r spike/src -ll -q
+test -z "$(.venv/bin/radon cc spike/src -n D -s)"
+cd site && npm run gen:types && git diff --exit-code -- src/data/schema-types.ts
+npm --prefix site run typecheck
+npm --prefix site run lint
+npm --prefix site run test
+npm --prefix site run build
+npm --prefix site run budgets
+npm --prefix site run e2e
+cd site && CHROME_PATH="$(node -e 'console.log(require("@playwright/test").chromium.executablePath())')" npm run lighthouse

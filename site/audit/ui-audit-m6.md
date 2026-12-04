@@ -30,5 +30,6 @@ Built site served like Cloudflare Pages (`site/scripts/serve-dist.mjs`). Screen:
 1. **Five seconds:** "A results page for a year the models never saw: the algorithm came close on the overall rate,
    missed on ranking."
 2. **One minute:** "The algorithm got the 2010 level about right but not who or which types; the AI personas are a
-   separate layer that gives reasons and flags cases worth a second look, and they disagree with it as often when it's
-   right as when it's wrong."
+   separate layer that gives reasons and flags cases worth a second look; they doubted 78% of its correct 'likely'
+   calls and 71% of its wrong ones, so their doubts point to where to look, not to who is wrong." (Corrected in M6b:
+   the first version claimed equal rates, which the numbers don't support.)
