@@ -15,7 +15,7 @@ function Rules({ lines }: { lines: readonly RuleLine[] }) {
     <ul className="rules">
       {lines.map((line) => (
         <li key={line.rule}>
-          <span className={`verdict ${line.passes === null ? "result" : line.passes ? "pass" : "miss"}`}>
+          <span className={`rbadge ${line.passes === null ? "result" : line.passes ? "pass" : "miss"}`}>
             {line.passes === null ? "Result" : line.passes ? "Pass" : "Miss"}
           </span>
           <b>{line.rule}.</b> {line.text}

@@ -199,8 +199,8 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 /* chapter 6: can we trust it? */
 .rules { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; max-width: 72ch }
 .rules li { line-height: 1.5 }
-.verdict { display: inline-block; min-width: 44px; margin-right: 8px; padding: 1px 8px; border-radius: 999px; font: 600 11px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em; text-align: center; border: 1px solid var(--rule) }
-.verdict.pass { color: var(--star) } .verdict.miss { color: var(--dust); border-style: dashed } .verdict.result { color: var(--dust) }
+.rbadge { display: inline-block; min-width: 44px; margin-right: 8px; padding: 1px 8px; border-radius: 999px; font: 600 11px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em; text-align: center; border: 1px solid var(--rule) }
+.rbadge.pass { color: var(--star) } .rbadge.miss { color: var(--dust); border-style: dashed } .rbadge.result { color: var(--dust) }
 .tfig { margin: 8px 0 20px; max-width: 760px }
 .chart { width: 100%; height: auto; display: block }
 .chart text { font: 12px var(--font-data); fill: var(--dust) }
@@ -233,8 +233,8 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .chart.calib { max-width: 460px }
 @media (max-width: 600px) {
   .tfig { overflow-x: auto }
-  .tfig .chart { min-width: 560px }
-  .tfig .chart.calib { min-width: 400px }
+  .tfig .chart { min-width: 600px }
+  .tfig .chart.calib { min-width: 420px }
 }
 
 /* chapters 4-5: the offer builder and whom to contact */
