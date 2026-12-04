@@ -1,5 +1,6 @@
 # Local gates before every push (studio judge-review/scripts/gate.sh); mirrors .github/workflows/quality.yml.
 # The pre-push hook refuses any commit these didn't pass on a clean tree (F-014, F-015, F-017).
+# outputs: site/audit/lighthouse.json
 .venv/bin/ruff check spike
 .venv/bin/python -m mypy spike/src
 .venv/bin/python -m pytest spike/tests -q --cov=spike/src --cov-fail-under=90
