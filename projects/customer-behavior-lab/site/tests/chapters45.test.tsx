@@ -133,6 +133,26 @@ describe("chapter 4, the rivers", () => {
 describe("chapter 5, the 200 futures", () => {
   const verdictFor = (seed: number, type: number) => `${verdictText(fanData(runEngine(doc, seed), doc, type - 1), nameOf(type))}.`;
 
+  test("M6c: the label thresholds are stated in the same counts as the verdict (whole sentence)", async () => {
+    page(Try, "/try?type=3&seed=42");
+    const lede = (await screen.findByText(/The label says how often/)).textContent?.replace(/\s+/g, " ");
+    expect(lede).toContain(
+      "The label says how often the leading channel stays within 1 point of the best: Robust (160 of 200 futures or more), Leaning (100 to 159), Depends on assumptions (under 100).",
+    );
+  });
+
+  test("M6c: the verdict says the exact count, so its number never contradicts its label (type 5: 159 of 200 is Leaning)", () => {
+    const fan = fanData(runEngine(doc, doc.constants.seed), doc, 4);
+    expect(verdictText(fan, nameOf(5))).toBe("App push leads for Missing-data group: within 1 point of the best in 159 of 200 futures (Leaning)");
+    for (let t = 0; t < 10; t++) {
+      const v = verdictText(fanData(runEngine(doc, doc.constants.seed), doc, t), nameOf(t + 1));
+      const m = v.match(/in (\d+) of 200 futures \((Robust|Leaning|Depends on assumptions)\)/);
+      expect(m, v).not.toBeNull();
+      const share = Number(m?.[1]) / 200;
+      expect(m?.[2]).toBe(share >= doc.constants.robust ? "Robust" : share >= doc.constants.leaning ? "Leaning" : "Depends on assumptions");
+    }
+  });
+
   test("heading with the Synthetic badge; the offer in words; the builder and whom to call, named", async () => {
     page(Try, "/try?type=3&seed=42");
     const h1 = screen.getByRole("heading", { level: 1 });
@@ -166,7 +186,7 @@ describe("chapter 5, the 200 futures", () => {
         row.label,
         `${row.median.toFixed(1)}%`,
         `${row.p10.toFixed(1)}–${row.p90.toFixed(1)}%`,
-        `${Math.round(row.pWithin * 100)}% of futures`,
+        `${Math.round(row.pWithin * fan.n)} of ${fan.n}`,
         labelFor(row.pWithin, doc.constants),
       ]),
     );

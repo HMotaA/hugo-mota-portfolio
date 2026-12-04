@@ -122,15 +122,15 @@ function smallFan(over: Partial<Fan> = {}): Fan {
 }
 
 describe("verdictText", () => {
-  test("the leader, its p_within as a whole percent, the label and the equivalents", () => {
+  test("the leader, its p_within as a count of futures (M6c), the label and the equivalents", () => {
     expect(verdictText(smallFan(), "Careful savers")).toBe(
-      "Phone call leads for Careful savers: within 1 point of the best in 85% of 3 futures (Robust), as good: App push",
+      "Phone call leads for Careful savers: within 1 point of the best in 3 of 3 futures (Robust), as good: App push",
     );
   });
 
   test("no equivalents, no tail", () => {
     expect(verdictText(smallFan({ equivalents: [], label: "Leaning", leader: 1 }), "Students")).toBe(
-      "SMS leads for Students: within 1 point of the best in 40% of 3 futures (Leaning)",
+      "SMS leads for Students: within 1 point of the best in 1 of 3 futures (Leaning)",
     );
   });
 
