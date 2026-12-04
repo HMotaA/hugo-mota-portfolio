@@ -336,7 +336,7 @@ test.describe("chapter 6", () => {
       if (request.url().includes("/data/v1/")) data.push(new URL(request.url()).pathname);
     });
     await page.goto("/trust");
-    await expect(page.locator(".rules").first().locator(".verdict")).toHaveText(["Pass", "Miss", "Miss", "Result"]);
+    await expect(page.locator(".rules").first().locator(".rbadge")).toHaveText(["Pass", "Miss", "Miss", "Result"]);
     await expect(page.locator(".chart.level .row")).toHaveCount(3);
     await expect(page.locator(".chart.pertype .row")).toHaveCount(8);
     await expect(page.locator(".examples li")).toHaveCount(6);
@@ -364,6 +364,55 @@ test.describe("chapter 7 layout", () => {
       await expect(page.locator(".layers > li")).toHaveCount(3);
       const tops = await page.locator(".layers > li").evaluateAll((items) => items.map((li) => Math.round(li.getBoundingClientRect().top)));
       expect(new Set(tops).size).toBe(rows);
+    });
+  }
+});
+
+test.describe("M6b: layout floors", () => {
+  test("/try: the 200-futures chart starts above the fold on a laptop", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto("/try");
+    await page.waitForLoadState("networkidle");
+    const top = await page.locator("canvas.fan").evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    expect(top).toBeLessThan(720);
+  });
+
+  test("/try: chapter 5's verdict is a sentence, not a badge", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/try?type=9&seed=42");
+    await page.waitForLoadState("networkidle");
+    const style = await page.locator("p.verdict").evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { transform: s.textTransform, size: parseFloat(s.fontSize), display: s.display };
+    });
+    expect(style).toEqual({ transform: "none", size: expect.any(Number), display: "block" });
+    expect(style.size).toBeGreaterThanOrEqual(14);
+  });
+
+  for (const path of ["/", "/types", "/persona", "/why", "/try", "/trust", "/built"]) {
+    test(`${path}: no visible text under 11 px at 375 px, chart labels included`, async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      const small = await page.evaluate(() => {
+        const found: string[] = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          const el = n.parentElement;
+          if (!el || !n.textContent?.trim()) continue;
+          const r = el.getBoundingClientRect();
+          const s = getComputedStyle(el);
+          if (!r.width || !r.height || s.visibility === "hidden" || el.closest("[aria-hidden='true']")) continue;
+          let px = parseFloat(s.fontSize);
+          if (el instanceof SVGElement) {
+            const m = el.getScreenCTM();
+            if (m) px *= Math.hypot(m.a, m.b);
+          }
+          if (px < 11) found.push(`${px.toFixed(1)} px: ${n.textContent.trim().slice(0, 30)}`);
+        }
+        return found;
+      });
+      expect(small).toEqual([]);
     });
   }
 });
