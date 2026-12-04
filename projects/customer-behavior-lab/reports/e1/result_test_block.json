@@ -1,0 +1,101 @@
+{
+  "n_customers": 7824,
+  "observed_rate": 0.09112985685071574,
+  "mean_predicted": 0.09134599304192229,
+  "ranking": {
+    "auc": 0.7254290460841045,
+    "auc_95": [
+      0.7022419072864341,
+      0.7468038268146762
+    ],
+    "bar": 0.7,
+    "passes": true
+  },
+  "level": {
+    "gap": 0.00021613619120654237,
+    "gap_95": [
+      -0.005736590808314177,
+      0.005827580298696324
+    ],
+    "bar": 0.02,
+    "passes": true
+  },
+  "calibration": {
+    "deciles": [
+      {
+        "decile": 0,
+        "predicted": 0.028642908909730362,
+        "observed": 0.04337631887456037,
+        "n": 853,
+        "passes": true
+      },
+      {
+        "decile": 1,
+        "predicted": 0.033904422765363124,
+        "observed": 0.03770949720670391,
+        "n": 716,
+        "passes": true
+      },
+      {
+        "decile": 2,
+        "predicted": 0.03916862116071428,
+        "observed": 0.039540816326530615,
+        "n": 784,
+        "passes": true
+      },
+      {
+        "decile": 3,
+        "predicted": 0.04603151111681643,
+        "observed": 0.04621309370988447,
+        "n": 779,
+        "passes": true
+      },
+      {
+        "decile": 4,
+        "predicted": 0.06080548486238532,
+        "observed": 0.05504587155963303,
+        "n": 872,
+        "passes": true
+      },
+      {
+        "decile": 5,
+        "predicted": 0.06966400024637681,
+        "observed": 0.07246376811594203,
+        "n": 690,
+        "passes": true
+      },
+      {
+        "decile": 6,
+        "predicted": 0.07476577563297351,
+        "observed": 0.0647693817468106,
+        "n": 1019,
+        "passes": true
+      },
+      {
+        "decile": 7,
+        "predicted": 0.07886326419064749,
+        "observed": 0.09712230215827339,
+        "n": 556,
+        "passes": true
+      },
+      {
+        "decile": 8,
+        "predicted": 0.101897485374677,
+        "observed": 0.09043927648578812,
+        "n": 774,
+        "passes": true
+      },
+      {
+        "decile": 9,
+        "predicted": 0.38338391613316264,
+        "observed": 0.3764404609475032,
+        "n": 781,
+        "passes": true
+      }
+    ],
+    "bar": 0.05,
+    "passes": true
+  },
+  "seed": 20251207,
+  "resamples": 2000
+}

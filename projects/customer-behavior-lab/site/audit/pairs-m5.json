@@ -1,0 +1,306 @@
+{
+ "pairs": [
+  {
+   "fg": "--night",
+   "bg": "--accent",
+   "kind": "text"
+  },
+  {
+   "fg": "--accent",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--accent",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--faint",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--star",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--accent",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--grid",
+   "bg": "--panel",
+   "kind": "texture",
+   "reason": "Fan gridlines: decoration only; every tick is labelled in --faint at 4.5:1 and the table gives the numbers"
+  },
+  {
+   "fg": "--rule",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "Chip and table borders: decoration; the badge is always its words and mark (\u25c7 Synthetic)"
+  },
+  {
+   "fg": "--type-1",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-1-dim",
+   "bg": "--panel",
+   "kind": "texture",
+   "reason": "Rivers 'opened' fill; its extent is carried by the type-colour outline at 3:1 on the panel, the aria sentence and the table"
+  },
+  {
+   "fg": "--type-2",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-2-dim",
+   "bg": "--panel",
+   "kind": "texture",
+   "reason": "Rivers 'opened' fill; its extent is carried by the type-colour outline at 3:1 on the panel, the aria sentence and the table"
+  },
+  {
+   "fg": "--type-3",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-3-dim",
+   "bg": "--panel",
+   "kind": "texture",
+   "reason": "Rivers 'opened' fill; its extent is carried by the type-colour outline at 3:1 on the panel, the aria sentence and the table"
+  },
+  {
+   "fg": "--type-4",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-4-dim",
+   "bg": "--panel",
+   "kind": "texture",
+   "reason": "Rivers 'opened' fill; its extent is carried by the type-colour outline at 3:1 on the panel, the aria sentence and the table"
+  },
+  {
+   "fg": "--type-5",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-5-dim",
+   "bg": "--panel",
+   "kind": "texture",
+   "reason": "Rivers 'opened' fill; its extent is carried by the type-colour outline at 3:1 on the panel, the aria sentence and the table"
+  },
+  {
+   "fg": "--type-6",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-6-dim",
+   "bg": "--panel",
+   "kind": "texture",
+   "reason": "Rivers 'opened' fill; its extent is carried by the type-colour outline at 3:1 on the panel, the aria sentence and the table"
+  },
+  {
+   "fg": "--type-7",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-7-dim",
+   "bg": "--panel",
+   "kind": "texture",
+   "reason": "Rivers 'opened' fill; its extent is carried by the type-colour outline at 3:1 on the panel, the aria sentence and the table"
+  },
+  {
+   "fg": "--type-8",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-8-dim",
+   "bg": "--panel",
+   "kind": "texture",
+   "reason": "Rivers 'opened' fill; its extent is carried by the type-colour outline at 3:1 on the panel, the aria sentence and the table"
+  },
+  {
+   "fg": "--type-9",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-9-dim",
+   "bg": "--panel",
+   "kind": "texture",
+   "reason": "Rivers 'opened' fill; its extent is carried by the type-colour outline at 3:1 on the panel, the aria sentence and the table"
+  },
+  {
+   "fg": "--type-10",
+   "bg": "--panel",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-10-dim",
+   "bg": "--panel",
+   "kind": "texture",
+   "reason": "Rivers 'opened' fill; its extent is carried by the type-colour outline at 3:1 on the panel, the aria sentence and the table"
+  },
+  {
+   "fg": "--type-1",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-1",
+   "bg": "--type-1-dim",
+   "kind": "texture",
+   "reason": "Rivers yes segment against the opened fill: never adjacent since every yes segment ends in a 2 px --night edge (the type colour on --night is the checked pair); the call-back stripes alternate the two on purpose, as texture"
+  },
+  {
+   "fg": "--type-2",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-2",
+   "bg": "--type-2-dim",
+   "kind": "texture",
+   "reason": "Rivers yes segment against the opened fill: never adjacent since every yes segment ends in a 2 px --night edge (the type colour on --night is the checked pair); the call-back stripes alternate the two on purpose, as texture"
+  },
+  {
+   "fg": "--type-3",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-3",
+   "bg": "--type-3-dim",
+   "kind": "texture",
+   "reason": "Rivers yes segment against the opened fill: never adjacent since every yes segment ends in a 2 px --night edge (the type colour on --night is the checked pair); the call-back stripes alternate the two on purpose, as texture"
+  },
+  {
+   "fg": "--type-4",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-4",
+   "bg": "--type-4-dim",
+   "kind": "texture",
+   "reason": "Rivers yes segment against the opened fill: never adjacent since every yes segment ends in a 2 px --night edge (the type colour on --night is the checked pair); the call-back stripes alternate the two on purpose, as texture"
+  },
+  {
+   "fg": "--type-5",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-5",
+   "bg": "--type-5-dim",
+   "kind": "texture",
+   "reason": "Rivers yes segment against the opened fill: never adjacent since every yes segment ends in a 2 px --night edge (the type colour on --night is the checked pair); the call-back stripes alternate the two on purpose, as texture"
+  },
+  {
+   "fg": "--type-6",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-6",
+   "bg": "--type-6-dim",
+   "kind": "texture",
+   "reason": "Rivers yes segment against the opened fill: never adjacent since every yes segment ends in a 2 px --night edge (the type colour on --night is the checked pair); the call-back stripes alternate the two on purpose, as texture"
+  },
+  {
+   "fg": "--type-7",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-7",
+   "bg": "--type-7-dim",
+   "kind": "texture",
+   "reason": "Rivers yes segment against the opened fill: never adjacent since every yes segment ends in a 2 px --night edge (the type colour on --night is the checked pair); the call-back stripes alternate the two on purpose, as texture"
+  },
+  {
+   "fg": "--type-8",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-8",
+   "bg": "--type-8-dim",
+   "kind": "texture",
+   "reason": "Rivers yes segment against the opened fill: never adjacent since every yes segment ends in a 2 px --night edge (the type colour on --night is the checked pair); the call-back stripes alternate the two on purpose, as texture"
+  },
+  {
+   "fg": "--type-9",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-9",
+   "bg": "--type-9-dim",
+   "kind": "texture",
+   "reason": "Rivers yes segment against the opened fill: never adjacent since every yes segment ends in a 2 px --night edge (the type colour on --night is the checked pair); the call-back stripes alternate the two on purpose, as texture"
+  },
+  {
+   "fg": "--type-10",
+   "bg": "--night",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--type-10",
+   "bg": "--type-10-dim",
+   "kind": "texture",
+   "reason": "Rivers yes segment against the opened fill: never adjacent since every yes segment ends in a 2 px --night edge (the type colour on --night is the checked pair); the call-back stripes alternate the two on purpose, as texture"
+  },
+  {
+   "fg": "--star",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--dust",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--faint",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--star",
+   "bg": "--panel",
+   "kind": "text",
+   "where": "chapter 3: customer headings, the honest line, persona thoughts"
+  },
+  {
+   "fg": "--dust",
+   "bg": "--panel",
+   "kind": "text",
+   "where": "chapter 3: who-line, bank facts, estimate, left-out answers, moments and card notes, card source labels"
+  },
+  {
+   "fg": "--accent",
+   "bg": "--panel",
+   "kind": "graphic",
+   "where": "chapter 3: the honest line's left rule"
+  },
+  {
+   "fg": "--rule",
+   "bg": "--panel",
+   "kind": "texture",
+   "reason": "chapter 3: the dotted/dashed outline around each answer only groups it; the answer's label and text carry the meaning at 4.5:1 or more"
+  }
+ ],
+ "distinct": []
+}

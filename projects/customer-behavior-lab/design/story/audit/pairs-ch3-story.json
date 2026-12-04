@@ -1,0 +1,85 @@
+{
+ "pairs": [
+  {
+   "fg": "--star",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--star",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--dust",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--dust",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--faint",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--faint",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--accent",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--night",
+   "bg": "--accent",
+   "kind": "text"
+  },
+  {
+   "fg": "--real",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--synthetic",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--ai",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--grid",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "gridlines only"
+  },
+  {
+   "fg": "--rule",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "dividers, axis baseline and the phone outline only; histogram bars use --faint (5.3:1)"
+  }
+ ],
+ "distinct": [
+  [
+   "--real",
+   "--synthetic"
+  ],
+  [
+   "--synthetic",
+   "--ai"
+  ],
+  [
+   "--real",
+   "--ai"
+  ]
+ ]
+}

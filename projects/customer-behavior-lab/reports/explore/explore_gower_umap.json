@@ -1,0 +1,114 @@
+[
+ {
+  "method": "gower",
+  "k_requested": 4,
+  "types_1pct": 3,
+  "stability": 0.9363513701331971,
+  "stability_min": 0.8938372881701491,
+  "silhouette": 0.3303136804067074,
+  "usefulness": 0.04154663647539436,
+  "yes_rate_range": [
+   0.07982437198589218,
+   1.0
+  ],
+  "seconds": 29
+ },
+ {
+  "method": "gower",
+  "k_requested": 6,
+  "types_1pct": 4,
+  "stability": 0.9935407017015148,
+  "stability_min": 0.9929762880379182,
+  "silhouette": 0.12904867508861614,
+  "usefulness": 0.0416583880196576,
+  "yes_rate_range": [
+   0.06841339155749636,
+   1.0
+  ],
+  "seconds": 24
+ },
+ {
+  "method": "gower",
+  "k_requested": 8,
+  "types_1pct": 4,
+  "stability": 0.9080673086193741,
+  "stability_min": 0.5667195332931105,
+  "silhouette": 0.08868598014244711,
+  "usefulness": 0.041389627119855055,
+  "yes_rate_range": [
+   0.06758832565284179,
+   1.0
+  ],
+  "seconds": 25
+ },
+ {
+  "method": "gower",
+  "k_requested": 10,
+  "types_1pct": 5,
+  "stability": 0.6132792203287065,
+  "stability_min": 0.36177382664136504,
+  "silhouette": 0.06955522213271034,
+  "usefulness": 0.041611890243378746,
+  "yes_rate_range": [
+   0.06758832565284179,
+   1.0
+  ],
+  "seconds": 23
+ },
+ {
+  "method": "gower",
+  "k_requested": 12,
+  "types_1pct": 5,
+  "stability": 0.5730323722783756,
+  "stability_min": 0.3594926045435165,
+  "silhouette": 0.06640266688790339,
+  "usefulness": 0.04176199876857101,
+  "yes_rate_range": [
+   0.06758832565284179,
+   1.0
+  ],
+  "seconds": 24
+ },
+ {
+  "method": "umap_hdbscan",
+  "k_requested": 300,
+  "types_1pct": 8,
+  "stability": 0.6832137187260072,
+  "stability_min": 0.47862588393763444,
+  "silhouette": 0.06471610173428478,
+  "usefulness": 0.022840314867194622,
+  "yes_rate_range": [
+   0.048657187993680885,
+   0.18086040386303776
+  ],
+  "seconds": 118
+ },
+ {
+  "method": "umap_hdbscan",
+  "k_requested": 600,
+  "types_1pct": 4,
+  "stability": 0.5086599546775983,
+  "stability_min": 0.4042710357316071,
+  "silhouette": 0.09982751578470503,
+  "usefulness": 0.015720043714780085,
+  "yes_rate_range": [
+   0.07817685670034663,
+   0.18086040386303776
+  ],
+  "seconds": 83
+ },
+ {
+  "method": "umap_hdbscan",
+  "k_requested": 1200,
+  "types_1pct": 2,
+  "stability": 0.821049298337817,
+  "stability_min": 0.27567790305430706,
+  "silhouette": 0.3543778563979474,
+  "usefulness": 0.01585540992858936,
+  "yes_rate_range": [
+   0.08018072937210886,
+   0.18086040386303776
+  ],
+  "seconds": 84
+ }
+]

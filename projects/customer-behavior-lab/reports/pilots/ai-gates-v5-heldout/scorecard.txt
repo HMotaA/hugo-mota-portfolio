@@ -1,0 +1,29 @@
+# AI-persona scorecard (pilot v5, held-out, 360 answers)
+
+Weights: reliability 20, grounding 15, evidence_accuracy 35, discrimination 15, assumption_agreement 15
+
+reliability              91.7
+grounding                88.6
+evidence_accuracy        88.3
+discrimination           43.6
+assumption_agreement     68.8
+total                    79.4
+
+## Per persona (parts that can't be computed for one person are left out and reweighted)
+
+       two_loans  reliability  grounding  evidence_accuracy  discrimination  assumption_agreement  total
+36446       True         91.7       95.8              100.0             NaN                  89.9   95.5
+8541        True         95.8       91.7              100.0             NaN                  85.6   95.0
+33673      False         95.8       91.7              100.0             NaN                  66.8   91.7
+10007      False         95.8       83.3              100.0             NaN                  66.8   90.2
+21470      False         91.7       87.5              100.0             NaN                  66.8   90.0
+26464      False         91.7       87.5              100.0             NaN                  60.6   88.9
+13091      False         91.7       70.8              100.0             NaN                  66.8   87.0
+14304      False         91.7       83.3              100.0             NaN                  54.3   87.0
+27514       True         95.8       91.7                NaN             NaN                  66.8   85.9
+5290       False         79.2       87.5               87.5             NaN                  81.8   84.5
+23489      False         91.7       91.7               87.5             NaN                  60.6   84.5
+29168       True         91.7       95.8                NaN             NaN                  60.6   83.6
+38620      False         91.7       95.8               62.5             NaN                  87.2   79.6
+9305        True         87.5       87.5                NaN             NaN                  54.3   77.5
+2455       False         91.7       87.5               62.5             NaN                  54.3   72.3

@@ -1,0 +1,100 @@
+{
+  "big_idea": "An algorithm learns from past data who is likely to say yes but can't see the person, so AI simulates each customer, from who they are, their situation and the moment, to understand how they might respond.",
+  "approved_by_owner": true,
+  "three_minute": "A bank's history shows who said yes to past offers, and an algorithm trained on it can rank 31,294 real customers by how likely they are to say yes. But an algorithm only knows the past and the numbers: it can't see the person, why a likely customer still says no, or how they would react to a new offer, channel or moment. So the lab gives every customer an AI persona built from who they are (real bank data), their situation (a synthetic financial background) and the moment the offer arrives, and lets each one answer in their own words. A simulated message history then tests channels across 200 possible futures. Every layer stays labelled, and chapter 6 tests all of it on a year no model saw.",
+  "abt": {
+    "and": "A bank's history shows who said yes, and an algorithm trained on it predicts who is likely to say yes next",
+    "but": "it only learns from the past: it can't see the person, why they say no, or how they would react to a new offer",
+    "therefore": "AI simulates each customer as a persona, from who they are, their situation and the moment, to understand how they might respond, with every layer labelled and tested on a year no model saw"
+  },
+  "audience": "A hiring manager or product leader reading a PM portfolio, on a phone or laptop",
+  "action": "Understand what an algorithm can and can't know, and how AI personas fill the gap, without mistaking a simulation for a prediction",
+  "protagonist": "the persona type the reader picks in chapter 1 or 2, carried through every chapter",
+  "protagonist_term": "type",
+  "keywords": [
+    "past",
+    "yes",
+    "persona",
+    "AI",
+    "simulated",
+    "real"
+  ],
+  "glossary": {
+    "customer type": [
+      "persona type",
+      "group",
+      "segment",
+      "cluster"
+    ],
+    "possible futures": [
+      "scenarios",
+      "simulations"
+    ],
+    "said yes": [
+      "converted",
+      "conversion"
+    ]
+  },
+  "chapters": [
+    {
+      "title": "Meet them",
+      "path": "/",
+      "file": "story-text/01-type-6.txt",
+      "question": "Who are the bank's customers?",
+      "answer": "31,294 customers, ten kinds of people; some kinds say yes far more often",
+      "role": "setup"
+    },
+    {
+      "title": "Ten kinds of people",
+      "path": "/types",
+      "file": "story-text/02-types-type-6.txt",
+      "question": "Who says yes?",
+      "answer": "Some groups say yes ten times as often as others",
+      "role": "setup"
+    },
+    {
+      "title": "What the numbers can't see",
+      "path": "/persona",
+      "file": "story-text/03-persona-type-6.txt",
+      "question": "Why would someone still say no?",
+      "answer": "The AI persona layer: each customer answers in their own words",
+      "role": "turn"
+    },
+    {
+      "title": "Why they say yes or no",
+      "path": "/why",
+      "file": "story-text/04-why-type-6.txt",
+      "question": "Where does the offer lose people?",
+      "answer": "Most open the message; very few say yes",
+      "role": "evidence"
+    },
+    {
+      "title": "Try it",
+      "path": "/try",
+      "file": "story-text/05-try-type-6-seed-42.txt",
+      "question": "What would my offer do?",
+      "answer": "One channel leads in most possible futures, and the label says how sure",
+      "role": "explore"
+    },
+    {
+      "title": "Can we trust it?",
+      "path": "/trust",
+      "file": "story-text/06-trust-type-6.txt",
+      "question": "Does it hold up?",
+      "answer": "The 2010 test on a year no model saw",
+      "role": "evidence"
+    },
+    {
+      "title": "How it's built",
+      "path": "/built",
+      "file": "story-text/07-built-type-6.txt",
+      "question": "What's real, what's synthetic?",
+      "answer": "Three layers kept apart; every number with its source",
+      "role": "appendix"
+    }
+  ],
+  "approval_note": "2026-12-03: the owner's idea in their words (\"an algorithm can't predict a persona or behaviour, only learn from historical data; AI fills that gap by simulating each person\"); wording by the judge.",
+  "names": [
+    "Missing-data group"
+  ]
+}

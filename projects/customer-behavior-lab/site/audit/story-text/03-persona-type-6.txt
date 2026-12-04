@@ -1,0 +1,95 @@
+3 · WHY WOULD SOMEONE STILL SAY NO?
+
+Four customers, and what their AI personas said ✦ AI
+
+An algorithm learns from the past which types of customer are likely to say yes. But it can't see the person: even a customer it rates as likely can still say no, and it can't say why.
+
+Here AI simulates each customer as a persona, from who they are (their real bank data), their situation (a synthetic financial background) and the moment the offer arrives, and lets each one answer in their own words.
+
+These are AI personas, not the customers' own words. They don't predict who will say yes; they add why someone might not. On 2010 they disagreed with the algorithm both where it was wrong and where it was right (chapter 6).
+
+TYPE
+1 · Older manual workers
+2 · Young manual workers
+3 · Service workers
+4 · Technicians
+5 · Missing-data group
+6 · Married graduates
+7 · Young single graduates
+8 · Young singles
+9 · Retirees
+10 · Previous responders
+THE BANK'S CALL, WORD FOR WORD
+Phone call from your bank, the agent says: 'Hello, I'm calling about a simple savings option: you put aside from 100 euros for 3 months, it earns 2% a year, no fees, and you get it all back at the end. Would that interest you?'
+THE CALL
+The example call
+The same call, asked again
+In bank jargon
+Locked for 12 months
+At 3% a year
+
+Why the four customers of each type, 40 in all, said no to this call: Money right now 89% · The offer doesn't fit 7% · The message 4% (91 refusals)
+
+Married graduates: four customers
+Customer #22675
+49, management, married, university degree
+
+● Real Housing loan: no · Personal loan: no · Earlier campaigns: never contacted before
+
+The algorithm's estimate: 4% chance of a yes; 8% of this type said yes in 2008–09.
+
+UNDERSTOOD IT, NOT INTERESTED
+
+“The terms are straightforward: lock away small chunks for three months at 2% with no fees. However, I don't need to lock up liquidity when my savings are already minimal and sit idle in my current account.”
+
+✦ AI persona of customer #22675, not their words
+Three moments
+Show the persona's card
+Customer #24461
+50, entrepreneur, married, university degree
+
+● Real Housing loan: yes · Personal loan: no · Earlier campaigns: never contacted before
+
+The algorithm's estimate: 5% chance of a yes; 8% of this type said yes in 2008–09.
+
+SAID NO: A DEAL-BREAKER
+
+“The terms are clear, but locking away cash for three months contradicts my need to keep liquidity high. I cannot afford reduced access to funds right now.”
+
+✦ AI persona of customer #24461, not their words
+Three moments
+Show the persona's card
+Customer #16536
+53, entrepreneur, divorced, university degree
+
+● Real Housing loan: yes · Personal loan: no · Earlier campaigns: never contacted before
+
+The algorithm's estimate: 7% chance of a yes; 8% of this type said yes in 2008–09.
+
+Left out: a figure that isn't in its facts
+This answer failed a check, so it isn't shown. The other moments are under Three moments.
+
+Three moments
+Show the persona's card
+Customer #25981
+57, management, married, university degree
+
+● Real Housing loan: yes · Personal loan: no · Earlier campaigns: never contacted before
+
+The algorithm's estimate: 9% chance of a yes; 8% of this type said yes in 2008–09.
+
+SAID NO: A DEAL-BREAKER
+
+“I don't see the point of locking away cash for three months when I prefer keeping it liquid at hand. Since I explicitly declined app setup and favor cash on hand, this product doesn't fit my habits.”
+
+✦ AI persona of customer #25981, not their words
+Three moments
+Show the persona's card
+
+Read the reasons, not the verdicts: the reason that comes up most is the next thing to test with real customers.
+
+Recorded 2 December 2026 with Qwen3.6-27B, before the 2010 data was opened. How the four were chosen: Fixed before any answer was read: from the 2008-09 customers whose answers the 2010 run recorded, minus every customer a pilot used, the type's 40 most typical members; then the four nearest the 12.5th, 37.5th, 62.5th and 87.5th percentiles of the forest's estimate. How the answers were checked: chapter 7.
+
+Before an offer can persuade anyone, the message has to be opened. Where does it lose people?
+
+Chapter 4: Why they say yes or no →

@@ -1,0 +1,136 @@
+6 · DOES IT HOLD UP?
+
+What held up on a year no model saw ● Real
+
+On 2010, a year no model saw, the algorithm's predictions were tested once, by rules written before the results were opened. The bank called a very different list that year: 52 in 100 said yes, against 9 in 100 before.
+
+The channel simulator of chapters 4 and 5 is synthetic and could not be tested on real outcomes.
+
+The 2010 test, rule by rule
+PASSLevel. Close enough: the algorithm predicted 45% against the real 52% (−6.9 points; range −8.9 points to −4.9 points). With the types: close enough (45%). The ten types alone: missed (26%).
+MISSRanking. Missed the 0.70 bar: 0.689 (with the types, 0.690). 0.5 is a coin toss; 1 is perfect.
+MISSType order. Missed the 0.8 bar for the order of the types (0.19), though its typical error per type was 2.4 points (under the 10-point bar).
+RESULTClosest overall. The algorithm with the types, with no measurable difference from the algorithm alone.
+PREDICTED SHARE OF YESES ON 2010, AGAINST WHAT HAPPENED
+0%
+20%
+40%
+60%
+80%
+100%
+What really happened: 52%
+The algorithm (random forest)
+45%
+The ten types alone
+26%
+The algorithm with the types
+45%
+The 2010 results, 2,058 customers
+SYSTEM	PREDICTED	LEVEL	RANKING	TYPE ORDER	TYPE ERROR	LOG-LOSS
+The algorithm (random forest)	45%	Close enough	0.689 (miss)	0.19 (miss)	2.4 pts (pass)	0.643
+The ten types alone	26%	Miss	0.667 (miss)	0.67 (miss)	27.5 pts (miss)	0.868
+The algorithm with the types	45%	Close enough	0.690 (miss)	0.21 (miss)	2.3 pts (pass)	0.642
+Type by type
+
+The 8 types with at least 50 customers in 2010. The rules ask for the right order of the types (rank correlation of 0.8 or more) and a typical error under 10 points.
+
+0%
+20%
+40%
+60%
+80%
+100%
+Type 2 (54)
+Type 3 (144)
+Type 4 (117)
+Type 6 (216)
+Type 7 (340)
+Type 8 (192)
+Type 9 (203)
+Type 10 (711)
+Real 2010 rate (in the type's colour)
+The algorithm (random forest)
+The ten types alone
+The algorithm with the types
+What the AI layer adds ✦ AI
+
+For every 2010 customer, an AI persona met the bank's call in three moments. The algorithm's number stays the prediction; the persona adds why. It is a separate layer, not a better or worse predictor.
+
+Where the personas disagreed with the algorithm, 2010
+THE ALGORITHM CALLED	WHAT HAPPENED	CUSTOMERS	THE PERSONA DISAGREED
+Likely	Said no	169	120 doubted it
+Unlikely	Said yes	565	80 leaned yes
+Likely	Said yes	508	395 doubted it
+Unlikely	Said no	816	131 leaned yes
+
+The algorithm “calls a yes” at 50% or more; a persona “leans yes” when it found no deal-breaker in at least 2 of its 3 moments. Looked at after 2010 was opened: a description, not a test.
+
+A reason, not just a number. For each of the algorithm's misses, the persona's own words say what might have stood in the way: cash before payday, money locked away, an offer that didn't fit. The algorithm can't say why.
+Cases worth a second look. 120 of the 169 customers the algorithm wrongly called likely had a persona with a doubt and a reason; 80 of the 565 it wrongly called unlikely had a persona leaning yes.
+Something a bank can act on. The reasons point at levers a bank controls, such as timing, wording and lock-in, which chapters 4 and 5 explore. A number alone points at nothing.
+It works where history doesn't. The algorithm can only score what the bank already did; a persona can meet a new wording, channel or product.
+
+The personas also disagreed with the algorithm where it was right, slightly more often: they doubted 78% of its correct “likely” calls and 71% of its wrong ones. So their doubts are a reason to look closer and test, not a verdict on any one customer.
+
+In their own words
+
+The algorithm: 64% chance · really: said no · the persona: Said no: a deal-breaker
+
+“I understand the terms, but locking away money for three months conflicts with my preference to keep cash on hand and manage my monthly budget carefully.”
+
+The algorithm: 54% chance · really: said no · the persona: Said no: a deal-breaker
+
+“The offer makes sense, but moving EUR 100 reduces my already thin emergency buffer right before payday.”
+
+The algorithm: 63% chance · really: said no · the persona: Understood it, not interested
+
+“The terms are clear and simple. I keep my money in the current account out of habit, so I am not interested.”
+
+The algorithm: 35% chance · really: said yes · the persona: Would consider it
+
+“The terms are clear and the low entry amount fits my budget. I am interested because it offers a risk-free way to earn interest on idle cash before my next payday.”
+
+The algorithm: 35% chance · really: said yes · the persona: Would consider it
+
+“The terms are clear: lock 100 EUR for 3 months at 2% interest with no fees. Since I have ample cash and prefer plain-language offers, this simple product fits my profile.”
+
+The algorithm: 33% chance · really: said yes · the persona: Would consider it
+
+“The terms are clear and fit my budget. I am interested in the offer.”
+
+Before 2010 was opened, the locked rules also scored the algorithm adjusted by the personas: it predicted 38% against the real 52%.
+
+Before 2010: the same years, customers it never saw
+
+Held out while tuning (5 folds): ranking 0.733. The test block, 7,824 customers set aside before any model was built and opened once:
+
+PASSRanking. Reached the 0.70 bar: 0.725 (range 0.702 to 0.747).
+PASSLevel. Within 2 points: predicted 9.1% against the real 9.1%.
+PASSCalibration. Every tenth of customers within 5 points of its prediction.
+PREDICTED AGAINST REAL YES-RATE, BY TENTH OF CUSTOMERS
+0%
+0%
+10%
+10%
+20%
+20%
+30%
+30%
+40%
+40%
+Held out
+Test block
+Dashed: exact
+
+The simulator passed the three checks written before it ran (chapter 7).
+
+Against our own answer key: in the pilots, the AI personas were also compared with this project's synthetic answer key (reports/pilots). That key is our own assumption, so matching it proves little. One finding is about the AI itself: handed a message, a persona couldn't simulate ignoring it (98% read it, against 40 to 60% in reality), so whether a message is opened comes from the message history, not the AI.
+
+What it means
+The algorithm carried to a very different year on its overall level, not on ranking people or ordering the types.
+The AI layer adds what a number can't: a reason for each customer, and the cases worth a second look.
+The next step, a proposal: a real pilot that records why customers say no, to check the personas' reasons against real ones.
+
+What is real, what is simulated, and what is AI? Every number, with the file it comes from.
+
+Chapter 7: How it's built →

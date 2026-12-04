@@ -1,0 +1,83 @@
+# Quality gates for every push and pull request. Each step fails the run.
+name: quality
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+      - name: Fetch and verify the UCI data (hash-checked)
+        run: scripts/fetch_data.sh
+      - name: Lint (ruff)
+        run: ruff check spike
+      - name: Types (mypy, 0 errors)
+        run: python -m mypy spike/src
+      - name: Tests and coverage (at least 90% of spike/src lines)
+        run: python -m pytest spike/tests -q --cov=spike/src --cov-report=term --cov-fail-under=90
+      - name: Site data is fresh (re-export, validate, 2010 guard; no change allowed)
+        run: |
+          python -m spike.src.site_export.cli
+          python -m spike.src.site_export.tokens --check
+          python site/fixtures/make_engine_fixtures.py --check
+          git diff --exit-code -- site/public/data site/src/tokens.ts
+      - name: Security (bandit, no medium or high findings)
+        run: bandit -r spike/src -ll -q
+      - name: Dependencies (pip-audit, no known vulnerabilities)
+        run: pip-audit -r requirements.txt
+      - name: Complexity (radon, no function graded D or worse)
+        run: |
+          worse="$(radon cc spike/src -n D -s)"
+          if [ -n "$worse" ]; then echo "$worse"; exit 1; fi
+
+  site:
+    # The production site (M3): written by the judge, so the coder never writes the gate that judges it.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install the pinned packages (no install scripts)
+        run: npm ci
+      - name: Generated schema types are fresh
+        run: |
+          npm run gen:types
+          git diff --exit-code -- src/data/schema-types.ts
+      - name: Types (tsc, strict)
+        run: npm run typecheck
+      - name: Lint (eslint)
+        run: npm run lint
+      - name: Tests (vitest)
+        run: npm run test
+      - name: Build (vite)
+        run: npm run build
+      - name: Dependencies (npm audit, no high or critical in shipped packages)
+        run: npm audit --omit=dev --audit-level=high
+      - name: Size budgets (first load 200 KB, three.js 180 KB, data 600 KB; gzip 9)
+        run: npm run budgets
+      - name: Browser for the end-to-end tests (Chromium, SwiftShader WebGL)
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end (cold links, 404, axe on every route, galaxy draws, memory flat, no-WebGL list, chapter 2)
+        run: npm run e2e
+      - name: Lighthouse (every route, phone and desktop, median of 3; accessibility 95, performance 90, best practices 95)
+        run: CHROME_PATH="$(node -e 'console.log(require("@playwright/test").chromium.executablePath())')" npm run lighthouse

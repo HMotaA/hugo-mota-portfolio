@@ -1,0 +1,15 @@
+Decisions: 100 paired (same customers, offers and moments)
+
+offer                gate                          v2 primed  v3 neutral   true
+TD-jargon-12m-call   read                           0.58 (n= 50)  0.74 (n= 50)  0.45
+TD-jargon-12m-call   understood | read              0.72 (n= 29)  0.78 (n= 37)  0.64
+TD-jargon-12m-call   no deal-breaker | understood   0.10 (n= 21)  0.14 (n= 29)  0.64
+TD-jargon-12m-call   all gates                      0.04 (n= 50)  0.08 (n= 50)  0.21
+TD-plain-3m-sms      read                           0.92 (n= 50)  0.98 (n= 50)  0.65
+TD-plain-3m-sms      understood | read              0.83 (n= 46)  0.86 (n= 49)  0.82
+TD-plain-3m-sms      no deal-breaker | understood   0.29 (n= 38)  0.43 (n= 42)  0.72
+TD-plain-3m-sms      all gates                      0.22 (n= 50)  0.36 (n= 50)  0.38
+
+v2 primed: all-gates correlation with truth 0.54, mean absolute error 0.197
+
+v3 neutral: all-gates correlation with truth 0.57, mean absolute error 0.194

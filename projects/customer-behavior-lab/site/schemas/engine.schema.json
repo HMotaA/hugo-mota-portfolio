@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://customer-behavior-lab/site-data/v1/engine.schema.json",
+  "title": "EngineDoc",
+  "description": "engine.json: chapters 4 and 5, the decision-A engine's cell posteriors (synthetic history) and its method constants. Arrays are flat, row-major, in the engine's order: type first (index 0-9, type_id - 1), then the rate's keys in `keys` order, each level in `levels` order.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "n_types",
+    "levels",
+    "cells",
+    "constants",
+    "example_offer",
+    "decision_b"
+  ],
+  "properties": {
+    "contract": {
+      "$ref": "common.schema.json#/$defs/contract"
+    },
+    "n_types": {
+      "const": 10,
+      "x-source": "real"
+    },
+    "levels": {
+      "description": "Option lists in the engine's (sorted) order; display order is the page's business.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "channel",
+        "timing",
+        "clarity",
+        "lock_in_months",
+        "rate_pct"
+      ],
+      "properties": {
+        "channel": {
+          "const": [
+            "app",
+            "call",
+            "email",
+            "sms"
+          ]
+        },
+        "timing": {
+          "const": [
+            "after_payday",
+            "before_payday"
+          ]
+        },
+        "clarity": {
+          "const": [
+            "jargon",
+            "plain"
+          ]
+        },
+        "lock_in_months": {
+          "const": [
+            3,
+            12
+          ]
+        },
+        "rate_pct": {
+          "const": [
+            2.0,
+            3.0
+          ]
+        }
+      },
+      "x-source": "synthetic"
+    },
+    "cells": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "R",
+        "B",
+        "S"
+      ],
+      "properties": {
+        "R": {
+          "$ref": "#/$defs/table"
+        },
+        "B": {
+          "$ref": "#/$defs/table"
+        },
+        "S": {
+          "$ref": "#/$defs/table"
+        }
+      },
+      "x-source": "synthetic",
+      "description": "R: open rate, type x channel x timing (80 cells). B: call-back yes-rate for people who never opened, type x channel (40). S: yes-rate once opened, type x channel x timing x clarity x lock-in x rate (640)."
+    },
+    "constants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_scenarios",
+        "seed",
+        "delta",
+        "robust",
+        "leaning",
+        "thin_n",
+        "thin_floor_sd",
+        "clip",
+        "tie_eps",
+        "sigma_model",
+        "sigma_model_source"
+      ],
+      "properties": {
+        "n_scenarios": {
+          "const": 200
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "delta": {
+          "const": 0.01,
+          "description": "1 percentage point on the 0-1 scale."
+        },
+        "robust": {
+          "const": 0.8
+        },
+        "leaning": {
+          "const": 0.5
+        },
+        "thin_n": {
+          "const": 100,
+          "description": "A cell with fewer weighted messages is thin."
+        },
+        "thin_floor_sd": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Minimum logit noise for a thin cell (0.5 / 1.645)."
+        },
+        "clip": {
+          "const": 1e-09
+        },
+        "tie_eps": {
+          "const": 1e-12
+        },
+        "sigma_model": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Model-error noise on the logit scale, from M1's check 1."
+        },
+        "sigma_model_source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "sha256"
+          ],
+          "properties": {
+            "file": {
+              "const": "reports/simulator_pilot.json"
+            },
+            "sha256": {
+              "$ref": "common.schema.json#/$defs/sha256"
+            }
+          }
+        }
+      },
+      "x-source": "illustrative"
+    },
+    "example_offer": {
+      "description": "The story's example offer: plain 3-month offer at 2%, sent after payday.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timing",
+        "clarity",
+        "lock_in_months",
+        "rate_pct"
+      ],
+      "properties": {
+        "timing": {
+          "const": "after_payday"
+        },
+        "clarity": {
+          "const": "plain"
+        },
+        "lock_in_months": {
+          "const": 3
+        },
+        "rate_pct": {
+          "const": 2.0
+        }
+      },
+      "x-source": "illustrative"
+    },
+    "decision_b": {
+      "description": "Decision B, whom to contact (real data): each of the 20 bootstrap forests' rate of a yes per type, with every customer standardized to one contact and campaign type (generated/simulator/standardized_forest.csv.gz via decision_b.type_rates). The ratio a reader sets is illustrative.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rates",
+        "robust",
+        "leaning",
+        "source"
+      ],
+      "properties": {
+        "rates": {
+          "type": "array",
+          "minItems": 20,
+          "maxItems": 20,
+          "items": {
+            "type": "array",
+            "minItems": 10,
+            "maxItems": 10,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "x-source": "real"
+        },
+        "robust": {
+          "type": "number",
+          "x-source": "illustrative"
+        },
+        "leaning": {
+          "type": "number",
+          "x-source": "illustrative"
+        },
+        "source": {
+          "type": "string",
+          "x-source": "illustrative"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "keys",
+        "shape",
+        "alpha",
+        "beta",
+        "n_w"
+      ],
+      "properties": {
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2
+        },
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2
+        },
+        "alpha": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "beta": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "n_w": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

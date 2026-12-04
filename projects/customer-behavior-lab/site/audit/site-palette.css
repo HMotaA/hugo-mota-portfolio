@@ -1,0 +1,239 @@
+:root { --night: #090d18; --night-2: #101524; --panel: #111725; --star: #eaeff5; --dust: #a3acb8; --faint: #7e8796; --rule: #353d4d; --grid: #222937; --rule-soft: #353d4d80; --track: #353d4d73; --veil: #090d18eb; --veil-mid: #090d18d1; --veil-soft: #090d188c; --veil-0: #090d1800; --primary: #f8ca65; --accent: #f8ca65; --real: #a3acb8; --synthetic: #a3acb8; --ai: #a3acb8; --type-1: #dea3a9; --type-2: #cceb9e; --type-3: #87d4c5; --type-4: #cab9e6; --type-5: #ffbca4; --type-6: #fdcbe9; --type-7: #94a6f0; --type-8: #5ebacc; --type-9: #a5e5ff; --type-10: #72bf89; --type-1-dim: #7b595c; --type-2-dim: #5d684c; --type-3-dim: #466c65; --type-4-dim: #685d79; --type-5-dim: #7a5b50; --type-6-dim: #76596b; --type-7-dim: #5b627d; --type-8-dim: #446a72; --type-9-dim: #4e667c; --type-10-dim: #506b57; }
+/* Base styles for the site: the night-first system of design/DESIGN.md. Colours only through var(--token): the
+   tokens are set by src/theme.ts from tokens.ts. Fonts are self-hosted (@fontsource, imported in main.tsx). */
+:root {
+  --font-display: "Epilogue", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: calc(52px + env(safe-area-inset-top, 0px)) }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+body { background: var(--night); color: var(--star); font-family: var(--font-body); margin: 0; line-height: 1.55 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--night) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 20; background: var(--accent); color: var(--night); padding: 8px 12px; border-radius: 999px; font: 600 13px var(--font-body); text-decoration: none }
+.skip:focus { left: max(16px, env(safe-area-inset-left, 0px)) }
+
+nav.chapters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--veil); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule) }
+nav.chapters .wrap { display: flex; gap: 4px; align-items: center; height: 48px; overflow-x: auto; scrollbar-width: none }
+nav.chapters a { font: 500 12px var(--font-data); color: var(--dust); text-decoration: none; padding: 6px 10px; border-radius: 999px; white-space: nowrap }
+nav.chapters a b { color: var(--faint); font-weight: 500; margin-right: 4px }
+nav.chapters a[aria-current="page"] { color: var(--night); background: var(--accent) }
+nav.chapters a[aria-current="page"] b { color: var(--night) }
+nav.chapters .brand { font: 800 14px var(--font-display); letter-spacing: -0.01em; color: var(--star); margin-right: 10px; white-space: nowrap; background: none; padding: 0 }
+
+section.ch { padding-block: 72px 24px }
+section.ch h1 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
+.eyebrow { font: 500 12px var(--font-data); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dust) }
+h1, h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; margin: 10px 0 12px }
+h1 { font-size: clamp(2rem, 5.4vw, 3.8rem); line-height: 0.98; max-width: 13ch }
+h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
+.lede { font-size: clamp(1rem, 1.7vw, 1.15rem); color: var(--dust); max-width: 62ch; margin: 0 0 28px }
+.lede b { color: var(--star); font-weight: 600 }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 500 12px var(--font-data); color: var(--dust); border: 1px solid var(--rule); border-radius: 999px; padding: 3px 10px }
+
+/* the type list (chapter 1) and the numeral chips */
+.typelist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px }
+.typelist button { width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; text-align: left; color: inherit; font: inherit; background: none; border: 1px solid var(--rule); border-radius: 14px; padding: 10px 12px; cursor: pointer }
+.typelist button:hover { background: var(--panel) }
+.typelist button[aria-pressed="true"] { background: var(--panel); border-color: var(--accent) }
+.typelist .num { grid-row: span 2 }
+.tname { font-weight: 600; font-size: 0.95rem; line-height: 1.25 }
+.tmeta { font: 500 12px var(--font-data); color: var(--dust) }
+.num { width: 26px; height: 26px; border-radius: 999px; display: inline-grid; place-items: center; font: 600 12px var(--font-data); color: var(--night); font-variant-numeric: tabular-nums }
+.num[data-type="1"] { background: var(--type-1) } .num[data-type="2"] { background: var(--type-2) }
+.num[data-type="3"] { background: var(--type-3) } .num[data-type="4"] { background: var(--type-4) }
+.num[data-type="5"] { background: var(--type-5) } .num[data-type="6"] { background: var(--type-6) }
+.num[data-type="7"] { background: var(--type-7) } .num[data-type="8"] { background: var(--type-8) }
+.num[data-type="9"] { background: var(--type-9) } .num[data-type="10"] { background: var(--type-10) }
+
+/* chapter 1: the galaxy (stage, labels, readout) */
+.stage { position: relative; height: min(84vh, 760px); min-height: 520px; overflow: hidden; background: radial-gradient(120% 80% at 60% 40%, var(--night-2), var(--night) 70%) }
+.stage::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 46%; pointer-events: none; background: linear-gradient(90deg, var(--night) 0%, var(--veil-mid) 55%, var(--veil-0) 100%) }
+.sky { position: absolute; inset: 0 }
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y }
+.labels { position: absolute; inset: 0; pointer-events: none }
+.labels button, .labels span { position: absolute; left: 0; top: 0; white-space: nowrap }
+.labels button { pointer-events: auto; font: 600 12px var(--font-body); color: var(--star); border: 0; padding: 2px 6px; border-radius: 999px; background: var(--veil-soft); cursor: pointer }
+.labels button.sel { color: var(--night); background: var(--accent) }
+.labels span.tick { font: 500 11px var(--font-data); color: var(--dust) }
+.copy { position: absolute; top: 0; left: 0; right: 0; z-index: 2; pointer-events: none; padding-block: 40px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.copy .inner { max-width: 1080px; margin: 0 auto }
+.copy .inner > * { width: fit-content }
+.copy .lede { max-width: 44ch; margin: 0; text-shadow: 0 0 6px var(--night), 0 0 14px var(--night), 0 0 24px var(--night) }
+.copy h1 { text-shadow: 0 0 18px var(--night) }
+.q { color: var(--accent) }
+.dock { padding-block: 20px 56px; display: grid; gap: 14px }
+.readout { font-family: var(--font-display); font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 44ch; line-height: 1.3; margin: 0; text-wrap: balance }
+.note { color: var(--dust); margin: 0 }
+@media (max-width: 640px) {
+  .stage::after { display: none }
+  .stage { height: auto; min-height: 0; display: flex; flex-direction: column }
+  .copy { position: static; padding-bottom: 8px }
+  .sky { position: relative; height: 420px; order: 1 }
+}
+
+/* chapter 2: 100 real customers per type */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 18px; margin-bottom: 24px }
+.tcard { display: grid; gap: 4px; background: none; border: 0; padding: 10px; border-radius: 14px; text-align: left; color: inherit; font: inherit; cursor: pointer }
+.tcard:hover, .tcard[aria-pressed="true"] { background: var(--panel) }
+.tcard[aria-pressed="true"] { outline: 1px solid var(--accent) }
+.figs { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 8px; max-width: 150px }
+.fig { aspect-ratio: 1; border-radius: 50%; display: block; background: var(--c) }
+.fig.no { background: var(--d); transform: scale(0.6) }
+.tcard[data-type="1"] { --c: var(--type-1); --d: var(--type-1-dim) } .tcard[data-type="2"] { --c: var(--type-2); --d: var(--type-2-dim) }
+.tcard[data-type="3"] { --c: var(--type-3); --d: var(--type-3-dim) } .tcard[data-type="4"] { --c: var(--type-4); --d: var(--type-4-dim) }
+.tcard[data-type="5"] { --c: var(--type-5); --d: var(--type-5-dim) } .tcard[data-type="6"] { --c: var(--type-6); --d: var(--type-6-dim) }
+.tcard[data-type="7"] { --c: var(--type-7); --d: var(--type-7-dim) } .tcard[data-type="8"] { --c: var(--type-8); --d: var(--type-8-dim) }
+.tcard[data-type="9"] { --c: var(--type-9); --d: var(--type-9-dim) } .tcard[data-type="10"] { --c: var(--type-10); --d: var(--type-10-dim) }
+.tcard .num { width: 18px; height: 18px; font-size: 10px; vertical-align: 1px }
+.astable { margin-bottom: 16px } .astable summary { cursor: pointer; color: var(--dust); font: 500 13px var(--font-data) }
+.astable table { border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums }
+.astable caption { text-align: left; color: var(--dust); padding-bottom: 6px }
+.astable th, .astable td { text-align: left; padding: 4px 16px 4px 0; border-bottom: 1px solid var(--rule) }
+
+/* type hue for any block: --c (the type), --d (its dim) */
+.tc[data-type="1"] { --c: var(--type-1); --d: var(--type-1-dim) } .tc[data-type="2"] { --c: var(--type-2); --d: var(--type-2-dim) }
+.tc[data-type="3"] { --c: var(--type-3); --d: var(--type-3-dim) } .tc[data-type="4"] { --c: var(--type-4); --d: var(--type-4-dim) }
+.tc[data-type="5"] { --c: var(--type-5); --d: var(--type-5-dim) } .tc[data-type="6"] { --c: var(--type-6); --d: var(--type-6-dim) }
+.tc[data-type="7"] { --c: var(--type-7); --d: var(--type-7-dim) } .tc[data-type="8"] { --c: var(--type-8); --d: var(--type-8-dim) }
+.tc[data-type="9"] { --c: var(--type-9); --d: var(--type-9-dim) } .tc[data-type="10"] { --c: var(--type-10); --d: var(--type-10-dim) }
+
+/* chapter 4: the rivers */
+.rivers { max-width: 760px; margin-bottom: 24px }
+.riverlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px }
+.river { display: grid; grid-template-columns: 84px minmax(0, 1fr) 56px; gap: 10px; align-items: center }
+.river .lab { color: var(--dust); font: 500 12px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap }
+.track { position: relative; height: 26px; border-radius: 6px; background: var(--panel); overflow: hidden; display: block }
+.track > span { position: absolute; top: 0; bottom: 0; left: 0 }
+.track .open { background: var(--d); border: 1.5px solid var(--c); border-radius: 6px; box-sizing: border-box }
+.track .yes-open { background: var(--c); min-width: 2px }
+.track .yes-call { background: repeating-linear-gradient(135deg, var(--c) 0 3px, var(--d) 3px 6px) }
+.track .yes-open, .track .yes-call { box-shadow: 2px 0 0 var(--night) }
+.rnum { font: 500 14px var(--font-data); text-align: right; font-variant-numeric: tabular-nums }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--dust); margin: 12px 0 14px }
+.legend .key { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px }
+.legend .key.open { background: var(--d); border: 1.5px solid var(--c); box-sizing: border-box }
+.legend .key.yes-open { background: var(--c) }
+.legend .key.yes-call { background: repeating-linear-gradient(135deg, var(--c) 0 3px, var(--d) 3px 6px) }
+@media (max-width: 480px) { .river { grid-template-columns: 80px minmax(0, 1fr) 44px; gap: 8px } }
+
+/* chapter 5: the fan */
+.fanfig { background: var(--panel); border-radius: 14px; padding: 12px 12px 4px; max-width: 860px; margin-bottom: 14px }
+canvas.fan { width: 100%; height: 300px; display: block }
+@media (max-width: 640px) { canvas.fan { height: 280px } }
+
+/* chapters 4 and 5: badges in headings, controls, the verdict */
+h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
+.chip.syn { border-style: dashed }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; margin: 0 0 16px }
+.picker { display: grid; justify-items: start; gap: 6px; margin: 0 0 16px }
+.controls .picker { margin: 0 }
+.picker select { font: 500 14px var(--font-body); color: var(--star); background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 8px 10px; max-width: 100% }
+.btn { font: 600 14px var(--font-body); color: var(--night); background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer }
+.btn:disabled { opacity: 0.5; cursor: default }
+.verdict { font-family: var(--font-display); font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.3; max-width: 52ch; margin: 0 0 14px; text-wrap: balance }
+.ch .note { max-width: 72ch }
+
+/* chapter 7: the model card */
+.layers { list-style: none; margin: 0 0 36px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px }
+.layer { background: var(--panel); border-radius: 14px; padding: 16px 18px; display: grid; gap: 8px; align-content: start }
+.layer h2 { margin: 0; font-size: 1rem }
+.layer p { margin: 0; max-width: 60ch }
+.chip[data-source="real"] { border-style: solid } .chip[data-source="synthetic"] { border-style: dashed } .chip[data-source="ai-inferred"] { border-style: dotted }
+.sub { font: 700 1.25rem/1.2 var(--font-display); letter-spacing: -0.01em; margin: 32px 0 12px }
+.tablewrap { overflow-x: auto; max-width: 900px }
+.facts { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100% }
+.facts caption { text-align: left; color: var(--dust); padding-bottom: 8px }
+.facts th, .facts td { text-align: left; vertical-align: top; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--rule) }
+.facts thead th { color: var(--dust); font: 500 12px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em }
+.facts tbody th { font-weight: 400 }
+.facts .val { font: 500 14px var(--font-data); white-space: nowrap }
+.facts td { white-space: nowrap; color: var(--dust) }
+.facts code { font: 12px var(--font-data) }
+.steps, .limits { max-width: 72ch; padding-left: 1.3em; display: grid; gap: 8px; margin: 0 }
+.next { font-family: var(--font-display); font-size: 1.1rem; max-width: 60ch; margin: 36px 0 0 }
+.next a { color: var(--accent) }
+/* speed meter (?fps), for checking the galaxy on a phone */
+.fps { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); z-index: 30; margin: 0; padding: 6px 12px; border-radius: 999px; background: var(--accent); color: var(--night); font: 600 13px var(--font-data); font-variant-numeric: tabular-nums }
+
+/* the story's thread: placeholder teasers and the hand-off at the end of every chapter */
+.teaser { max-width: 62ch; color: var(--star); margin: 0 0 14px }
+.nextch { max-width: 62ch; margin: 40px 0 8px; padding-top: 18px; border-top: 1px solid var(--rule); display: grid; gap: 8px }
+.nextch p { margin: 0; font-family: var(--font-display); font-size: 1.1rem; line-height: 1.35; text-wrap: balance }
+.nextch a { color: var(--accent); font: 600 14px var(--font-body); justify-self: start }
+
+.riverhead { margin: 0 0 10px; color: var(--faint); font: 500 11px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em }
+.riverhead span:last-child { text-align: right }
+
+
+/* chapter 3: the AI personas */
+.honest { max-width: 62ch; margin: 0 0 24px; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--panel); border-radius: 0 10px 10px 0 }
+.call { margin: 8px 0 28px; max-width: 70ch }
+.call blockquote { margin: 6px 0 0; font-size: 1.05rem; line-height: 1.5 }
+.people { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px }
+.person { background: var(--panel); border-radius: 14px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0 }
+.person h3 { margin: 0; font: 600 1rem var(--font-body) }
+.person .who { display: block; color: var(--dust); font-weight: 400 }
+.person .bank, .person .estimate { margin: 0; color: var(--dust); font-size: 0.92rem }
+.person .estimate b { color: var(--star); font: 600 1rem var(--font-data) }
+.answer { margin: 0; padding: 10px 12px; border: 1px dotted var(--rule); border-radius: 10px; display: grid; gap: 6px }
+.answer p { margin: 0 }
+.answer .said { font: 500 12px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em; color: var(--dust) }
+.answer footer .chip { white-space: normal }
+.answer.left { color: var(--dust); font-style: italic; border-style: dashed }
+.more summary { cursor: pointer; color: var(--dust); font: 500 13px var(--font-data) }
+.more[open] summary { margin-bottom: 8px }
+.more .note { margin-bottom: 8px; font-size: 0.9rem }
+.moments { margin: 0; padding-left: 18px; display: grid; gap: 12px }
+.moments .when { margin: 0 0 6px; color: var(--dust); font-size: 0.88rem }
+.card { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.9rem }
+.card .src { font: 500 11px var(--font-data); color: var(--dust); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px }
+.sowhat { margin-bottom: 10px }
+.recorded { font-size: 0.88rem; margin-bottom: 8px }
+.answer.left .why { font-style: normal }
+
+/* chapter 6: can we trust it? */
+.rules { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; max-width: 72ch }
+.rules li { line-height: 1.5 }
+.verdict { display: inline-block; min-width: 44px; margin-right: 8px; padding: 1px 8px; border-radius: 999px; font: 600 11px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em; text-align: center; border: 1px solid var(--rule) }
+.verdict.pass { color: var(--star) } .verdict.miss { color: var(--dust); border-style: dashed } .verdict.result { color: var(--dust) }
+.tfig { margin: 8px 0 20px; max-width: 760px }
+.chart { width: 100%; height: auto; display: block }
+.chart text { font: 12px var(--font-data); fill: var(--dust) }
+.chart .name { fill: var(--star); font-family: var(--font-body) }
+.chart .axis line { stroke: var(--grid) }
+.chart .band { fill: var(--grid) }
+.chart .observed { stroke: var(--faint); stroke-width: 2; stroke-dasharray: 4 3 }
+.chart .range { stroke: var(--dust); stroke-width: 2 }
+.chart .real { stroke-width: 3 }
+.chart .diagonal { stroke: var(--faint); stroke-dasharray: 4 3 }
+.results { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; margin-bottom: 8px }
+.results caption { text-align: left; color: var(--dust); padding-bottom: 8px }
+.results th, .results td { text-align: left; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--rule); white-space: nowrap }
+.results thead th { color: var(--dust); font: 500 12px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em }
+.results tbody th { font-weight: 400 }
+.value, .meaning { margin: 12px 0 16px; padding-left: 20px; display: grid; gap: 8px; max-width: 72ch }
+.sub3 { font: 600 1rem var(--font-body); margin: 20px 0 10px }
+.examples { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px }
+.examples li { background: var(--panel); border-radius: 12px; padding: 12px 14px }
+.examples .meta { margin: 0 0 6px; color: var(--dust); font: 500 12px var(--font-data) }
+.examples blockquote { margin: 0 }
+@media (max-width: 600px) {
+  .results thead { display: none }
+  .results tr { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--rule) }
+  .results th, .results td { border: 0; padding: 0; white-space: normal }
+  .results td::before { content: attr(data-label) ": "; color: var(--dust) }
+}
+.key { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--dust); font-size: 0.88rem }
+.key li { display: inline-flex; align-items: center; gap: 6px }
+.chart.calib { max-width: 460px }
+@media (max-width: 600px) {
+  .tfig { overflow-x: auto }
+  .tfig .chart { min-width: 560px }
+  .tfig .chart.calib { min-width: 400px }
+}

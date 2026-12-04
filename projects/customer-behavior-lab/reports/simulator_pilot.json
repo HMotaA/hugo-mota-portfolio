@@ -1,0 +1,282 @@
+{
+  "world": "spike-v0.9",
+  "n_customers": 31294,
+  "n_scenarios": 200,
+  "evaluation_month": "2025-10",
+  "check_1_structural": {
+    "max_abs_bias": 0.057986473468697675,
+    "mean_abs_bias": 0.004789355903979552,
+    "n_cells": 640,
+    "passed": true,
+    "sigma_model": 0.035250135847232626
+  },
+  "check_2_estimation": {
+    "sign_agreement": 1.0,
+    "n_contrasts_ge_delta": 49,
+    "coverage_90": 0.92,
+    "n_contrasts": 100,
+    "passed": true
+  },
+  "check_3_labels": {
+    "status": "pass",
+    "by_label": {
+      "Robust": {
+        "calls": 40,
+        "right": 40
+      },
+      "Leaning": {
+        "calls": 0,
+        "right": 0
+      },
+      "Depends on assumptions": {
+        "calls": 0,
+        "right": 0
+      }
+    },
+    "calls": [
+      {
+        "decision": "channel",
+        "type": 0,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "channel",
+        "type": 1,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "channel",
+        "type": 2,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "channel",
+        "type": 3,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "channel",
+        "type": 4,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "channel",
+        "type": 5,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "channel",
+        "type": 6,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "channel",
+        "type": 7,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "channel",
+        "type": 8,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "channel",
+        "type": 9,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "timing",
+        "type": 0,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "timing",
+        "type": 1,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "timing",
+        "type": 2,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "timing",
+        "type": 3,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "timing",
+        "type": 4,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "timing",
+        "type": 5,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "timing",
+        "type": 6,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "timing",
+        "type": 7,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "timing",
+        "type": 8,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "timing",
+        "type": 9,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "clarity",
+        "type": 0,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "clarity",
+        "type": 1,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "clarity",
+        "type": 2,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "clarity",
+        "type": 3,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "clarity",
+        "type": 4,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "clarity",
+        "type": 5,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "clarity",
+        "type": 6,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "clarity",
+        "type": 7,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "clarity",
+        "type": 8,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "clarity",
+        "type": 9,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "lock_in_months",
+        "type": 0,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "lock_in_months",
+        "type": 1,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "lock_in_months",
+        "type": 2,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "lock_in_months",
+        "type": 3,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "lock_in_months",
+        "type": 4,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "lock_in_months",
+        "type": 5,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "lock_in_months",
+        "type": 6,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "lock_in_months",
+        "type": 7,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "lock_in_months",
+        "type": 8,
+        "label": "Robust",
+        "right": true
+      },
+      {
+        "decision": "lock_in_months",
+        "type": 9,
+        "label": "Robust",
+        "right": true
+      }
+    ],
+    "passed": true,
+    "robust_threshold": 0.8
+  },
+  "passed": true
+}

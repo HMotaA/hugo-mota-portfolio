@@ -1,0 +1,54 @@
+{
+  "forest": {
+    "settings": {
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "max_features": 0.3,
+      "class_weight": null
+    },
+    "n_trees": 50
+  },
+  "types": {
+    "type_rates_2008_09": [
+      0.054213,
+      0.060275,
+      0.065509,
+      0.075027,
+      0.075058,
+      0.0819,
+      0.103917,
+      0.124572,
+      0.180699,
+      0.54653
+    ],
+    "membership_refit_max_diff": 0.0
+  },
+  "forest_types": {
+    "settings": {
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "max_features": 0.3,
+      "class_weight": null
+    },
+    "n_trees": 50,
+    "best_cv_log_loss": 0.26242608677850277
+  },
+  "forest_ai": {
+    "g_bar_2008_09": 0.1890184645286686,
+    "g_mean_2010": 0.22254616132167152
+  },
+  "inputs_sha256": {
+    "data": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
+    "decisions": "34d9d564de8bb606707db93a6771c798959f47aec0ad68021de82a24ed8b2b83",
+    "memberships": "298651c4f22a711da72ca0c6c5188481df6dfd05ea0549f96ef1faa7e9f0ac6f",
+    "forest_report": "c705df02c93d889cf2dc0a8663e2ace43aa84e4f7210f73a6868351d5966db7a"
+  },
+  "predictions_sha256": "29ca2c8dfca9677d94571b6e0d04532bb54ad7fdb5699526f401ca2d598777d7",
+  "means": {
+    "forest": 0.4527587078576392,
+    "types": 0.25716753319623237,
+    "forest_types": 0.45254808280101755,
+    "forest_ai": 0.37926109725739043
+  },
+  "seconds": 1144
+}

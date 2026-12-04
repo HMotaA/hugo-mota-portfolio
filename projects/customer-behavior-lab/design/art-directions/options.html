@@ -1,0 +1,386 @@
+<title>Direction 3 Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one comparison page. A shared persona-type picker, then three prototypes of the human-scale direction, each with its signature moment, then the assessment. */
+:root {
+  --field: oklch(0.975 0.004 250);
+  --surface: oklch(0.995 0.002 250);
+  --ink: oklch(0.25 0.02 260);
+  --ink-2: oklch(0.46 0.02 260);
+  --line: oklch(0.88 0.008 250);
+  --empty: oklch(0.86 0.01 255);           /* data: a person who did not say yes */
+  --yes: oklch(0.64 0.17 55);              /* data: said yes */
+  --yes-soft: oklch(0.64 0.17 55 / 0.25);
+  --river: oklch(0.8 0.03 250);            /* data: people still in the funnel */
+  --accent: oklch(0.42 0.14 262);          /* brand: action and focus only */
+  --on-accent: oklch(0.985 0.004 250);
+  --font-display: "Epilogue", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --step--1: 0.8rem; --step-0: 1rem; --step-1: 1.2rem; --step-2: 1.6rem; --step-3: clamp(2rem, 5vw, 3.2rem);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --field: oklch(0.19 0.015 262); --surface: oklch(0.23 0.017 262); --ink: oklch(0.94 0.006 250); --ink-2: oklch(0.76 0.012 250);
+  --line: oklch(0.32 0.015 262); --empty: oklch(0.36 0.015 262); --yes: oklch(0.8 0.15 70); --yes-soft: oklch(0.8 0.15 70 / 0.25);
+  --river: oklch(0.42 0.03 262); --accent: oklch(0.74 0.11 262); --on-accent: oklch(0.19 0.015 262); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --field: oklch(0.19 0.015 262); --surface: oklch(0.23 0.017 262); --ink: oklch(0.94 0.006 250); --ink-2: oklch(0.76 0.012 250);
+  --line: oklch(0.32 0.015 262); --empty: oklch(0.36 0.015 262); --yes: oklch(0.8 0.15 70); --yes-soft: oklch(0.8 0.15 70 / 0.25);
+  --river: oklch(0.42 0.03 262); --accent: oklch(0.74 0.11 262); --on-accent: oklch(0.19 0.015 262); color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--field); color: var(--ink); font-family: var(--font-body); font-size: var(--step-0); line-height: 1.55 }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 32px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.eyebrow { font-family: var(--font-data); font-size: var(--step--1); color: var(--ink-2); letter-spacing: 0.06em; text-transform: uppercase }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); line-height: 1; letter-spacing: -0.03em; margin: 8px 0 10px; text-wrap: balance }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); letter-spacing: -0.02em; margin: 0; text-wrap: balance }
+h3 { font-size: var(--step-0); margin: 0 0 6px }
+p { max-width: 68ch }
+.lede { color: var(--ink-2); font-size: var(--step-1); margin: 0 }
+.picker { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--field); border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding-block: 12px; margin: 18px 0 0 }
+select, button { font: 500 var(--step-0) var(--font-body); border-radius: 999px; padding: 8px 16px; min-height: 44px; border: 1px solid var(--line); background: var(--surface); color: var(--ink) }
+button.run { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; cursor: pointer }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+section.opt { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin-top: 22px }
+.opt header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 6px }
+.tag { font-family: var(--font-data); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px }
+.how { color: var(--ink-2); font-size: var(--step--1); margin: 0 0 14px }
+.verdict { font-family: var(--font-display); font-size: var(--step-1); margin: 14px 0 0; min-height: 1.5em; text-wrap: balance }
+.verdict b { color: var(--accent) }
+svg { display: block; max-width: 100% }
+.overview { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 12px; margin-bottom: 18px }
+.mini { border: 0; background: none; padding: 6px; border-radius: 6px; text-align: left; min-height: 0; cursor: pointer; font: inherit; color: inherit }
+.mini[aria-pressed="true"] { background: var(--field); box-shadow: inset 0 0 0 2px var(--accent) }
+.mini .n { font-size: var(--step--1); font-weight: 600; line-height: 1.25; display: block; margin-top: 4px }
+.mini .s { font-family: var(--font-data); font-size: 0.72rem; color: var(--ink-2) }
+.channels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+.chan h3 { display: flex; justify-content: space-between; gap: 6px } .chan h3 span { font-family: var(--font-data); font-weight: 500 }
+.chan.best h3 { color: var(--accent) }
+.flowers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px }
+.keyrow { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 16px }
+.strip { margin-top: 16px }
+.assess { margin-top: 28px }
+.stage3d { position: relative } .stage3d canvas { width: 100%; height: 420px; display: block; cursor: grab; touch-action: pan-y }
+.lab3d span { position: absolute; transform: translate(-50%, -50%); font: 600 11px var(--font-body); color: var(--ink); white-space: nowrap; pointer-events: none; text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface) }
+.lab3d span.ax { font: 500 10.5px var(--font-data); color: var(--ink-2) } .lab3d span.win { color: var(--accent) }
+table { border-collapse: collapse; width: 100%; font-size: var(--step--1) }
+.tw { overflow-x: auto; margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font-family: var(--font-data); font-weight: 500; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2) }
+.note { font-family: var(--font-data); font-size: 0.72rem; color: var(--ink-2); margin: 10px 0 0 }
+@media (max-width: 720px) { .overview, .flowers { grid-template-columns: repeat(2, minmax(0, 1fr)) } .channels { grid-template-columns: repeat(2, minmax(0, 1fr)) } .keyrow { grid-template-columns: 1fr } }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Customer Behavior Lab · direction 3, three ways</div>
+  <h1>Who are they, and how do we reach them?</h1>
+  <p class="lede">Three prototypes of the human-scale direction, all on the same real data. Pick a persona type once; each prototype shows it its own way. The assessment is at the end.</p>
+
+  <div class="picker">
+    <label for="type">Persona type</label>
+    <select id="type"></select>
+    <button class="run" id="run">Run 200 futures</button>
+  </div>
+
+  <section class="opt" aria-labelledby="ha">
+    <header><h2 id="ha">A · 100 people</h2><span class="tag">Icon arrays</span></header>
+    <p class="how">Every persona type as 100 people; filled figures said yes in 2008–09 (real). Run the futures and each channel's 100 people flicker through 200 futures, then settle on the typical one.</p>
+    <div class="overview" id="a-overview"></div>
+    <div class="channels" id="a-channels"></div>
+    <p class="verdict" id="a-verdict" aria-live="polite"></p>
+  </section>
+
+  <section class="opt" aria-labelledby="hb">
+    <header><h2 id="hb">B · Portraits</h2><span class="tag">One glyph per type</span></header>
+    <p class="how">Each persona type is a flower. Its size is how many customers it has; each petal is one fact about them, always in the same place. Read the key once, then compare at a glance.</p>
+    <div class="flowers" id="b-flowers"></div>
+    <div class="keyrow"><svg id="b-key" viewBox="-40 0 300 200" role="img" aria-label="Key: how to read a portrait"></svg>
+      <div><h3 id="b-title"></h3><svg id="b-strip" viewBox="0 0 640 170" role="img" aria-label="200 futures per channel"></svg></div></div>
+    <p class="verdict" id="b-verdict" aria-live="polite"></p>
+  </section>
+
+  <section class="opt" aria-labelledby="hc">
+    <header><h2 id="hc">C · Rivers</h2><span class="tag">The funnel as a flow</span></header>
+    <p class="how">Contact 100 people of this type by each channel. The river narrows at each step: how many open the message, then how many say yes. The mouth spreads to show the 200 futures.</p>
+    <svg id="c-river" viewBox="0 0 1000 420" role="img" aria-label="Funnel by channel"></svg>
+    <p class="verdict" id="c-verdict" aria-live="polite"></p>
+  </section>
+
+  <section class="opt" aria-labelledby="hd1">
+    <header><h2 id="hd1">D1 · Futures in 3D space</h2><span class="tag">Points in 3D · drag to turn</span></header>
+    <p class="how">Each dot is one of 200 futures for one channel, placed by three real model quantities: how many open the message, how many of those say yes, and how many accept overall. Each axis spans only the range the futures use. The grey sheet is opened × yes-once-opened, the funnel without call-backs. Watch which axis separates the channels.</p>
+    <div class="stage3d"><canvas id="d1" role="img" aria-label="800 futures as points in three dimensions"></canvas><div class="lab3d" id="d1-l" aria-hidden="true"></div></div>
+    <p class="verdict" id="d1-verdict" aria-live="polite"></p>
+  </section>
+
+  <section class="opt" aria-labelledby="hd2">
+    <header><h2 id="hd2">D2 · Customer galaxy</h2><span class="tag">31,294 real customers in 3D</span></header>
+    <p class="how">Every real customer is a point. Each persona type is an anchor on a ring, raised to its real yes-rate; a customer sits between the types they belong to, weighted by how strongly. So height is how likely people like them are to say yes, and customers who blend two types form bridges. Glowing points said yes.</p>
+    <div class="stage3d"><canvas id="d2" role="img" aria-label="31,294 customers as points in three dimensions"></canvas><div class="lab3d" id="d2-l" aria-hidden="true"></div></div>
+    <p class="verdict" id="d2-verdict" aria-live="polite"></p>
+  </section>
+
+  <p class="note" id="prov"></p>
+
+  <section class="assess" aria-labelledby="hs">
+    <h2 id="hs">Assessment</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Test</th><th>A · 100 people</th><th>B · Portraits</th><th>C · Rivers</th><th>D1 · Futures in 3D</th><th>D2 · Customer galaxy</th></tr></thead>
+      <tbody>
+        <tr><td>Five seconds: what is this?</td><td><b>Pass.</b> "Retirees: 19 of 100 said yes" needs no key</td><td><b>Fail.</b> Pretty, but meaningless until the key is read</td><td><b>Pass.</b> A funnel is familiar; the numbers sit on it</td><td><b>Fail.</b> Needs the caption and a turn</td><td><b>Partial.</b> Height = how likely to say yes reads fast; the ring needs the caption</td></tr>
+        <tr><td>One meaning per mark</td><td>Yes. A figure is a person; filled means yes</td><td>Mostly. Petals mix scales (shares, a rate, an age)</td><td>Yes. Width is people at each step</td><td>Yes. Three real model quantities</td><td>Yes. Position = type blend, height = real yes-rate</td></tr>
+        <tr><td>Explains <i>why</i>, not only what</td><td>No. Shows that calls win, not why</td><td>No. Who they are, not how to reach them</td><td><b>Yes.</b> Retirees answer calls (68% vs 43%); once opened, every channel converts alike</td><td>Partly. Clouds line up along <i>opened</i>, but the third axis is nearly the product of the other two, so it adds little</td><td>No. Who, not why</td></tr>
+        <tr><td>Human feel (the Fragapane reference)</td><td>High: you count people</td><td><b>Highest</b>: ten characters, organic</td><td>Medium: organic shapes, abstract people</td><td>Low: futures, not people</td><td><b>High</b>: 31,294 real people, with bridges between types</td></tr>
+        <tr><td>Signature moment</td><td>Good: 400 people flicker, then settle</td><td>Weak: the futures are a separate plain chart</td><td>Good: the mouth spreads into 200 futures</td><td>Good: 800 futures appear in space</td><td><b>Strong</b>: the galaxy turns, your type lights up</td></tr>
+        <tr><td>Phone width</td><td>Good (2 columns)</td><td>Good</td><td>Tight: 4 rivers stack, labels small</td><td>Poor: dragging fights scrolling</td><td>Fair: works at rest, labels crowd</td></tr>
+        <tr><td>Fits the product</td><td>The gallery of types</td><td>The type gallery, as a cover</td><td><b>The offer builder and simulator</b>, the core screens</td><td>An explainer, not a working view</td><td><b>The landing page's opening</b>, real 3D with meaning</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Recommendation: A and C for the working screens, D2 as the opening.</b> A shows <i>who</i> says yes (the type gallery); C shows <i>why a channel wins</i> (the simulator). Both pass the five-second test and keep one meaning per mark. D2 is real 3D with meaning: every real customer placed by the types they blend, raised to how likely people like them are to say yes. It is the most human view and makes a memorable landing moment, with A and C doing the explaining. D1 is honest 3D but adds little: acceptance is almost opened × yes-once-opened, so the third axis repeats the other two, which C already shows in 2D. B is left out: unreadable with real values.</p>
+  </section>
+</div>
+
+<script>
+const CH = ["App push", "SMS", "Email", "Phone call"];
+const NS = "http://www.w3.org/2000/svg";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+let D, T = 8, timers = [];
+
+const label = p => p >= 0.8 ? "Robust" : p >= 0.5 ? "Leaning" : "Depends on assumptions";
+const best = f => f.p_within.indexOf(Math.max(...f.p_within));
+const q = (arr, p) => { const s = arr.slice().sort((a, b) => a - b); return s[Math.round(p * (s.length - 1))]; };
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+// ---------- A: 100 people ----------
+const PERSON = "M4 0.4a1.7 1.7 0 1 1 0 3.4a1.7 1.7 0 1 1 0-3.4ZM1.3 9.6c0-3 1.1-4.8 2.7-4.8s2.7 1.8 2.7 4.8Z";
+function array100(filled, size) {
+  const s = el("svg", { viewBox: "0 0 80 100", width: size, "aria-hidden": "true" });
+  for (let i = 0; i < 100; i++) {
+    // fill from the bottom-left, so the count reads like a level
+    const row = 9 - Math.floor(i / 10), col = i % 10;
+    el("path", { d: PERSON, transform: `translate(${col * 8},${row * 10})`, fill: i < filled ? "var(--yes)" : "var(--empty)", "data-i": i }, s);
+  }
+  return s;
+}
+function setFilled(svg, n) { svg.querySelectorAll("path").forEach(p => p.setAttribute("fill", +p.dataset.i < n ? "var(--yes)" : "var(--empty)")); }
+
+function drawA() {
+  const ov = $("a-overview"); ov.innerHTML = "";
+  D.types.forEach((t, i) => {
+    const b = document.createElement("button"); b.className = "mini"; b.setAttribute("aria-pressed", i === T);
+    b.setAttribute("aria-label", `${t.name}: ${Math.round(t.yes * 100)} of 100 said yes`);
+    b.appendChild(array100(Math.round(t.yes * 100), "100%"));
+    b.insertAdjacentHTML("beforeend", `<span class="n">${t.name}</span><span class="s">${Math.round(t.yes * 100)} of 100 said yes</span>`);
+    b.onclick = () => select(i); ov.appendChild(b);
+  });
+  const ch = $("a-channels"); ch.innerHTML = "";
+  CH.forEach((c, k) => {
+    const d = document.createElement("div"); d.className = "chan"; d.id = "a-ch" + k;
+    d.innerHTML = `<h3>${c}<span id="a-n${k}">–</span></h3>`; d.appendChild(array100(0, "100%")); ch.appendChild(d);
+  });
+}
+function runA() {
+  const f = D.fan[T], b = best(f);
+  CH.forEach((c, k) => {
+    const svg = $("a-ch" + k).querySelector("svg"), med = Math.round(q(f.draws[k], 0.5)), lo = Math.round(q(f.draws[k], 0.05)), hi = Math.round(q(f.draws[k], 0.95));
+    $("a-ch" + k).classList.remove("best");
+    const settle = () => { setFilled(svg, med); $("a-n" + k).textContent = `${med} of 100 (${lo}–${hi})`; if (k === b) $("a-ch" + k).classList.add("best"); };
+    if (reduce) return settle();
+    // flicker through the futures, slowing down, then settle on the median
+    let j = 0; const tick = () => { if (j >= 40) return settle(); setFilled(svg, Math.round(f.draws[k][(j * 5) % 200])); $("a-n" + k).textContent = "…"; j++; timers.push(setTimeout(tick, 20 + j * j * 0.25)); };
+    tick();
+  });
+  const v = () => { $("a-verdict").innerHTML = `${D.types[T].name}: <b>${CH[b].toLowerCase()}</b> is within 1 point of the best channel in ${Math.round(f.p_within[b] * 100)}% of futures. ${label(f.p_within[b])}.`; };
+  reduce ? v() : timers.push(setTimeout(v, 1300));
+}
+
+// ---------- B: portraits ----------
+const PETALS = [["yes", "Said yes", t => t.yes / 0.6], ["university_share", "University degree", t => t.university_share],
+  ["married_share", "Married", t => t.married_share], ["previous_success_share", "Said yes before", t => t.previous_success_share],
+  ["median_age", "Age", t => (t.median_age - 17) / (70 - 17)]];
+function flower(t, R, parent, cx, cy, withLabels) {
+  const g = el("g", { transform: `translate(${cx},${cy})` }, parent);
+  PETALS.forEach(([key, name, fn], k) => {
+    const a = -Math.PI / 2 + k * 2 * Math.PI / PETALS.length, len = 8 + Math.max(0.04, Math.min(1, fn(t))) * R, w = 0.42;
+    const x = Math.cos(a) * len, y = Math.sin(a) * len, c1 = [Math.cos(a - w) * len * 0.6, Math.sin(a - w) * len * 0.6], c2 = [Math.cos(a + w) * len * 0.6, Math.sin(a + w) * len * 0.6];
+    el("path", { d: `M0 0Q${c1}  ${x} ${y}Q${c2} 0 0Z`, fill: k === 0 ? "var(--yes)" : "var(--river)", stroke: "var(--ink-2)", "stroke-width": 0.6, opacity: 0.92 }, g);
+    if (withLabels) { const lx = Math.cos(a) * (R + 22), ly = Math.sin(a) * (R + 22);
+      el("text", { x: lx, y: ly, "text-anchor": Math.abs(lx) < 6 ? "middle" : lx > 0 ? "start" : "end", "dominant-baseline": "middle", "font-size": 10, fill: "var(--ink-2)", "font-family": "Inter, sans-serif" }, g).textContent = name; }
+  });
+  el("circle", { r: 2 + Math.sqrt(t.size) / 12, fill: "var(--ink)" }, g);
+  return g;
+}
+function drawB() {
+  const fl = $("b-flowers"); fl.innerHTML = "";
+  D.types.forEach((t, i) => {
+    const b = document.createElement("button"); b.className = "mini"; b.setAttribute("aria-pressed", i === T); b.setAttribute("aria-label", t.name);
+    const s = el("svg", { viewBox: "-60 -60 120 120", width: "100%" }); flower(t, 46, s, 0, 0, false); b.appendChild(s);
+    b.insertAdjacentHTML("beforeend", `<span class="n">${t.name}</span><span class="s">${t.size.toLocaleString("en")} people</span>`);
+    b.onclick = () => select(i); fl.appendChild(b);
+  });
+  const key = $("b-key"); key.innerHTML = ""; flower(D.types[T], 58, key, 110, 104, true);
+  $("b-title").textContent = `${D.types[T].name}: 200 futures per channel`;
+  drawStrip(0);
+}
+function drawStrip(n) {
+  const s = $("b-strip"), f = D.fan[T], hi = Math.ceil((Math.max(...f.draws.flat()) + 1) / 2) * 2; s.innerHTML = "";
+  const x = v => 100 + v / hi * 520;
+  CH.forEach((c, k) => { const y = 20 + k * 36;
+    el("text", { x: 0, y: y + 4, "font-size": 12, fill: k === best(f) && n === 200 ? "var(--accent)" : "var(--ink)", "font-family": "Inter, sans-serif", "font-weight": 600 }, s).textContent = c;
+    for (let j = 0; j < n; j++) el("circle", { cx: x(f.draws[k][j]), cy: y + ((j * 37) % 17) - 8, r: 1.8, fill: "var(--ink-2)", opacity: 0.6 }, s); });
+  for (let v = 0; v <= hi; v += 2) el("text", { x: x(v), y: 166, "font-size": 10, "text-anchor": "middle", fill: "var(--ink-2)", "font-family": "IBM Plex Mono, monospace" }, s).textContent = v + "%";
+}
+function runB() {
+  const f = D.fan[T], b = best(f), done = () => { drawStrip(200); $("b-verdict").innerHTML = `<b>${CH[b]}</b>: within 1 point of the best in ${Math.round(f.p_within[b] * 100)}% of futures. ${label(f.p_within[b])}.`; };
+  if (reduce) return done();
+  let n = 0; const tick = () => { n = Math.min(200, n + 10); drawStrip(n); n < 200 ? timers.push(setTimeout(tick, 40)) : done(); }; tick();
+}
+
+// ---------- C: rivers ----------
+function drawC(progress) {
+  const s = $("c-river"), f = D.fan[T], fun = D.funnel[T], b = best(f); s.innerHTML = "";
+  const X = [150, 430, 700], laneH = 100, scale = 0.7;   // 100 people = 70 px
+  ["Contacted", "Opened the message", "Said yes"].forEach((t, i) => el("text", { x: X[i], y: 14, "font-size": 12, "text-anchor": "middle", fill: "var(--ink-2)", "font-family": "IBM Plex Mono, monospace" }, s).textContent = t);
+  CH.forEach((c, k) => {
+    const cy = 60 + k * laneH, w0 = 100 * scale, w1 = fun[k].opened * scale, w2 = Math.max(2, fun[k].yes * scale);
+    const band = (xa, wa, xb, wb) => { const m = (xa + xb) / 2; return `M${xa} ${cy - wa / 2}C${m} ${cy - wa / 2} ${m} ${cy - wb / 2} ${xb} ${cy - wb / 2}L${xb} ${cy + wb / 2}C${m} ${cy + wb / 2} ${m} ${cy + wa / 2} ${xa} ${cy + wa / 2}Z`; };
+    el("path", { d: band(X[0], w0, X[1], w1), fill: "var(--river)" }, s);
+    el("path", { d: band(X[1], w1, X[2], w2), fill: "var(--river)" }, s);
+    el("path", { d: band(X[1], 0, X[2], w2), fill: "var(--yes)" }, s);
+    // the mouth: 200 futures spread to the right of "said yes"
+    const lo = q(f.draws[k], 0.05), hi = q(f.draws[k], 0.95), spread = progress * 110;
+    el("path", { d: `M${X[2]} ${cy - w2 / 2}L${X[2] + spread} ${cy - hi * scale / 2}L${X[2] + spread} ${cy + hi * scale / 2}L${X[2]} ${cy + w2 / 2}Z`, fill: "var(--yes-soft)" }, s);
+    if (progress > 0) el("path", { d: `M${X[2] + spread} ${cy - lo * scale / 2}L${X[2] + spread} ${cy + lo * scale / 2}`, stroke: "var(--yes)", "stroke-width": 2 }, s);
+    const isBest = progress === 1 && k === b;
+    el("text", { x: 0, y: cy + 4, "font-size": 13, "font-weight": 600, fill: isBest ? "var(--accent)" : "var(--ink)", "font-family": "Inter, sans-serif" }, s).textContent = c;
+    el("text", { x: X[0] + 4, y: cy + w0 / 2 + 14, "font-size": 11, fill: "var(--ink-2)", "font-family": "IBM Plex Mono, monospace" }, s).textContent = "100";
+    el("text", { x: X[1], y: cy - w1 / 2 - 6, "font-size": 11, "text-anchor": "middle", fill: "var(--ink)", "font-family": "IBM Plex Mono, monospace" }, s).textContent = Math.round(fun[k].opened);
+    el("text", { x: X[2], y: cy - 12, "font-size": 11, "text-anchor": "middle", fill: "var(--ink)", "font-family": "IBM Plex Mono, monospace" }, s).textContent = fun[k].yes.toFixed(1);
+    if (progress === 1) el("text", { x: X[2] + spread + 8, y: cy + 4, "font-size": 11, fill: "var(--ink-2)", "font-family": "IBM Plex Mono, monospace" }, s).textContent = `${lo.toFixed(0)}–${hi.toFixed(0)} in 90% of futures`;
+  });
+}
+function runC() {
+  const f = D.fan[T], b = best(f), fun = D.funnel[T];
+  const done = () => { drawC(1); const ord = fun.map((x, i) => [x.opened, i]).sort((a, c) => c[0] - a[0]);
+    $("c-verdict").innerHTML = `<b>${CH[b]}</b> wins for ${D.types[T].name.toLowerCase()} (${label(f.p_within[b]).toLowerCase()}): ${Math.round(fun[b].opened)} of 100 open it, and once opened every channel converts at ${Math.min(...fun.map(x => x.yes_if_opened)).toFixed(0)}–${Math.max(...fun.map(x => x.yes_if_opened)).toFixed(0)}%. Reach decides, not persuasion.`; };
+  if (reduce) return done();
+  const t0 = performance.now(); const step = now => { const p = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - p, 3); drawC(e); p < 1 ? timers.push(requestAnimationFrame(step)) : done(); }; requestAnimationFrame(step);
+}
+
+// ---------- D1 / D2: real 3D points ----------
+let SP = null;
+function tokenRGB(name) {   // resolve an OKLCH token to RGB through a 1-pixel canvas
+  const c = document.createElement("canvas"); c.width = c.height = 1; const x = c.getContext("2d");
+  x.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); x.fillRect(0, 0, 1, 1);
+  const [r, g, b] = x.getImageData(0, 0, 1, 1).data; return new THREE.Color(r / 255, g / 255, b / 255);
+}
+function view3d(canvasId, labelsId) {
+  const cv = $(canvasId), H = 420, v = { labels: [] };
+  v.renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); v.renderer.setPixelRatio(devicePixelRatio || 1);
+  v.scene = new THREE.Scene(); v.camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100); v.group = new THREE.Group(); v.scene.add(v.group);
+  v.yaw = -0.7; v.pitch = 0.35; v.vy = 0; v.vp = 0; v.dist = 3.4;
+  let drag = null, lx = 0, ly = 0, lt = 0;
+  cv.addEventListener("pointerdown", e => { drag = e.pointerId; lx = e.clientX; ly = e.clientY; lt = performance.now(); v.vy = v.vp = 0; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; });
+  cv.addEventListener("pointermove", e => { if (drag !== e.pointerId) return; const now = performance.now(), dx = e.clientX - lx, dy = e.clientY - ly, dt = Math.max(1, now - lt) / 16;
+    v.yaw += dx * 0.009; v.pitch = Math.max(-0.2, Math.min(1.3, v.pitch + dy * 0.006)); v.vy = dx * 0.009 / dt; v.vp = dy * 0.006 / dt; lx = e.clientX; ly = e.clientY; lt = now; });
+  const up = () => { drag = null; cv.style.cursor = "grab"; }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  v.frame = () => {
+    const w = cv.getBoundingClientRect().width; v.renderer.setSize(w, H, false); v.camera.aspect = w / H; v.camera.updateProjectionMatrix();
+    if (!drag) { v.yaw += v.vy; v.pitch = Math.max(-0.2, Math.min(1.3, v.pitch + v.vp)); v.vy *= 0.94; v.vp *= 0.9; }   // momentum, then friction
+    v.camera.position.set(Math.sin(v.yaw) * Math.cos(v.pitch) * v.dist, Math.sin(v.pitch) * v.dist + 0.5, Math.cos(v.yaw) * Math.cos(v.pitch) * v.dist);
+    v.camera.lookAt(0.5, 0.4, 0.5); v.renderer.render(v.scene, v.camera);
+    $(labelsId).innerHTML = v.labels.map(l => { const p = l.pos.clone().project(v.camera); if (p.z > 1) return "";
+      return `<span class="${l.cls || ""}" style="left:${(p.x + 1) / 2 * w}px;top:${(1 - p.y) / 2 * H}px">${l.text}</span>`; }).join("");
+  };
+  return v;
+}
+function axes(v, names, ticks) {
+  const line = tokenRGB("--line"), ink = tokenRGB("--ink-2"), mat = new THREE.LineBasicMaterial({ color: ink });
+  const L = (a, b, m) => v.group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), m || mat));
+  const O = new THREE.Vector3(0, 0, 0); L(O, new THREE.Vector3(1, 0, 0)); L(O, new THREE.Vector3(0, 1, 0)); L(O, new THREE.Vector3(0, 0, 1));
+  const gm = new THREE.LineBasicMaterial({ color: line });
+  for (let i = 1; i <= 4; i++) { const t = i / 4; L(new THREE.Vector3(t, 0, 0), new THREE.Vector3(t, 0, 1), gm); L(new THREE.Vector3(0, 0, t), new THREE.Vector3(1, 0, t), gm); }
+  v.labels.push({ pos: new THREE.Vector3(1.12, 0, 0), text: names[0], cls: "ax" }, { pos: new THREE.Vector3(0, 1.08, 0), text: names[1], cls: "ax" }, { pos: new THREE.Vector3(0, 0, 1.14), text: names[2], cls: "ax" });
+  (ticks || []).forEach(t => v.labels.push({ pos: t.pos, text: t.text, cls: "ax" }));
+}
+function cloud(v, positions, colors, size) {
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  const p = new THREE.Points(g, new THREE.PointsMaterial({ size, vertexColors: true, sizeAttenuation: true, transparent: true, opacity: 0.95, depthWrite: false })); v.group.add(p); return p;
+}
+
+// D1: x = opened, y = accept overall, z = yes when opened (each scaled to its own range, ranges labelled)
+const D1 = {};
+function buildD1(progress) {
+  const v = D1.v; while (v.group.children.length) v.group.remove(v.group.children[0]); v.labels = [];
+  const pts = SP.space[T], f = D.fan[T], b = best(f), all = pts.flat();
+  const rng = i => { const v2 = all.map(p => p[i]); const lo = Math.floor(Math.min(...v2)), hi = Math.ceil(Math.max(...v2)); return [lo, hi]; };
+  const rx = rng(0), ry = rng(2), rz = rng(1), n01 = (v2, r) => (v2 - r[0]) / (r[1] - r[0]);
+  const P = p => [n01(p[0], rx), n01(p[2], ry), n01(p[1], rz)];
+  axes(v, ["Opened the message", "Accept overall", "Say yes once opened"], [
+    { pos: new THREE.Vector3(0, -0.06, 0), text: `${rx[0]}% · ${rz[0]}%` }, { pos: new THREE.Vector3(1, -0.06, 0), text: rx[1] + "%" },
+    { pos: new THREE.Vector3(-0.08, 1, 0), text: ry[1] + "%" }, { pos: new THREE.Vector3(-0.08, 0, 0), text: ry[0] + "%" }, { pos: new THREE.Vector3(0, -0.06, 1), text: rz[1] + "%" }]);
+  // the sheet: accept = opened x yes-when-opened (call-backs ignored), so the cloud's height is read against it
+  const seg = 16, verts = [], idx = [];
+  for (let i = 0; i <= seg; i++) for (let j = 0; j <= seg; j++) { const o = rx[0] + i / seg * (rx[1] - rx[0]), s2 = rz[0] + j / seg * (rz[1] - rz[0]), a = o * s2 / 100; verts.push(i / seg, Math.max(-0.05, Math.min(1.05, n01(a, ry))), j / seg); }
+  for (let i = 0; i < seg; i++) for (let j = 0; j < seg; j++) { const k = i * (seg + 1) + j; idx.push(k, k + 1, k + seg + 1, k + 1, k + seg + 2, k + seg + 1); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.Float32BufferAttribute(verts, 3)); sg.setIndex(idx);
+  v.group.add(new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ color: tokenRGB("--river"), transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false })));
+  v.group.add(new THREE.LineSegments(new THREE.WireframeGeometry(sg), new THREE.LineBasicMaterial({ color: tokenRGB("--river"), transparent: true, opacity: 0.35 })));
+  const cols = [tokenRGB("--ink-2"), tokenRGB("--ink-2"), tokenRGB("--ink-2"), tokenRGB("--ink-2")]; cols[b] = tokenRGB("--yes");
+  const pos = [], col = [], n = Math.round(progress * 200);
+  pts.forEach((row, k) => { row.slice(0, n).forEach(p => { pos.push(...P(p)); col.push(cols[k].r, cols[k].g, cols[k].b); });
+    const cx = row.reduce((a, p) => a + p[0], 0) / 200, cy = row.reduce((a, p) => a + p[2], 0) / 200, cz = row.reduce((a, p) => a + p[1], 0) / 200;
+    v.labels.push({ pos: new THREE.Vector3(...P([cx, cz, cy])).add(new THREE.Vector3(0, 0.09, 0)), text: CH[k], cls: progress >= 1 && k === b ? "win" : "" }); });
+  cloud(v, pos, col, 0.03);
+}
+function runD1() {
+  const f = D.fan[T], b = best(f), fun = D.funnel[T];
+  const done = () => { buildD1(1); $("d1-verdict").innerHTML = `<b>${CH[b]}</b> sits furthest along <i>opened</i>; along <i>say yes once opened</i> the four clouds overlap. Reach decides. ${label(f.p_within[b])}.`; };
+  if (reduce) return done();
+  let p = 0; const tick = () => { p = Math.min(1, p + 0.05); buildD1(p); p < 1 ? timers.push(setTimeout(tick, 40)) : done(); }; tick();
+}
+
+// D2: the galaxy of real customers
+const D2 = {};
+function buildD2() {
+  const v = D2.v; while (v.group.children.length) v.group.remove(v.group.children[0]); v.labels = [];
+  const g = SP.galaxy, n = g.length / 11, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  const yes = tokenRGB("--yes"), no = tokenRGB("--ink-2"), dim = tokenRGB("--empty");
+  for (let i = 0; i < n; i++) {
+    const o = i * 11, x = +g.slice(o, o + 3) / 999, y = +g.slice(o + 3, o + 6) / 999, z = +g.slice(o + 6, o + 9) / 999, t = +g[o + 9], ys = g[o + 10] === "1";
+    pos.set([x, y, z], i * 3); const c = t !== T ? dim : ys ? yes : no; col.set([c.r, c.g, c.b], i * 3);
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  v.group.add(new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.016, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false })));
+  const ax = new THREE.LineBasicMaterial({ color: tokenRGB("--ink-2") });
+  v.group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0.5, 0, 0.5), new THREE.Vector3(0.5, 1, 0.5)]), ax));
+  [0, 0.2, 0.4, 0.6].forEach(r => v.labels.push({ pos: new THREE.Vector3(0.5, r / 0.6, 0.5), text: Math.round(r * 100) + "% yes", cls: "ax" }));
+  SP.galaxy_anchors.forEach((a, t) => v.labels.push({ pos: new THREE.Vector3(a[0], a[1] + 0.05, a[2]), text: D.types[t].name, cls: t === T ? "win" : "" }));
+  const ty = D.types[T];
+  $("d2-verdict").innerHTML = `<b>${ty.name}</b>: ${ty.size.toLocaleString("en")} real customers, ${Math.round(ty.yes * 100)}% said yes. Points between anchors are customers who blend types.`;
+}
+
+function init3d() {
+  if (!window.THREE) { $("d1-verdict").textContent = "3D library did not load."; return; }
+  D1.v = view3d("d1", "d1-l"); D2.v = view3d("d2", "d2-l"); D2.v.dist = 2.1; D2.v.pitch = 0.28;
+  const loop = () => { D1.v.frame(); D2.v.frame(); requestAnimationFrame(loop); }; loop();
+}
+function runD() { if (!SP || !D1.v) return; runD1(); buildD2(); }
+
+function select(i) { T = i; $("type").value = i; render(); runAll(); }
+function render() { drawA(); drawB(); drawC(0); ["a", "b", "c", "d1", "d2"].forEach(x => $(x + "-verdict").textContent = ""); }
+function runAll() { timers.forEach(clearTimeout); timers = []; runA(); runB(); runC(); runD(); }
+
+Promise.all([fetch("data.json").then(r => r.json()), fetch("space.json").then(r => r.json())]).then(([d, sp]) => {
+  SP = sp;
+  D = d; const s = $("type"); d.types.forEach((t, i) => s.add(new Option(t.name, i))); s.value = T;
+  s.onchange = () => select(+s.value); $("run").onclick = runAll;
+  $("prov").textContent = `Real: persona types, sizes and "said yes" (UCI Bank Marketing, 2008–09). Synthetic and preliminary: opened rates, futures and channel verdicts (${d.fan_offer.toLowerCase()}; simulator not yet validated).`;
+  render(); init3d(); runAll();
+});
+</script>

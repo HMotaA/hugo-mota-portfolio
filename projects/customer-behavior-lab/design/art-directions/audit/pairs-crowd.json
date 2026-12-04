@@ -1,0 +1,45 @@
+{
+ "pairs": [
+  {
+   "fg": "--ink",
+   "bg": "--surface",
+   "kind": "text"
+  },
+  {
+   "fg": "--ink-2",
+   "bg": "--field",
+   "kind": "text"
+  },
+  {
+   "fg": "--accent",
+   "bg": "--surface",
+   "kind": "text"
+  },
+  {
+   "fg": "--on-accent",
+   "bg": "--accent",
+   "kind": "text"
+  },
+  {
+   "fg": "--dot-yes",
+   "bg": "--surface",
+   "kind": "graphic"
+  },
+  {
+   "fg": "--dot-no",
+   "bg": "--surface",
+   "kind": "texture",
+   "reason": "31,294 dots form each cluster's mass; yes vs no passes the colour-blind check, and every cluster prints its count and yes-rate"
+  }
+ ],
+ "distinct": [
+  [
+   "--dot-yes",
+   "--dot-no"
+  ],
+  [
+   "--dot-yes",
+   "--ink-2"
+  ]
+ ]
+}

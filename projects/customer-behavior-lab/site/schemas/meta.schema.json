@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://customer-behavior-lab/site-data/v1/meta.schema.json",
+  "title": "MetaDoc",
+  "description": "No timestamps: the export must be byte-identical when re-run (CI freshness test).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "licence",
+    "inputs",
+    "datasets"
+  ],
+  "properties": {
+    "contract": {
+      "$ref": "common.schema.json#/$defs/contract"
+    },
+    "licence": {
+      "const": "UCI Bank Marketing (Moro, Cortez and Rita, 2014), CC BY 4.0"
+    },
+    "inputs": {
+      "description": "SHA-256 of every input file, by repo-relative path.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/sha256"
+      }
+    },
+    "datasets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "galaxy",
+        "types",
+        "engine",
+        "persona",
+        "evidence"
+      ],
+      "properties": {
+        "galaxy": {
+          "$ref": "#/$defs/dataset"
+        },
+        "types": {
+          "$ref": "#/$defs/dataset"
+        },
+        "engine": {
+          "$ref": "#/$defs/dataset"
+        },
+        "persona": {
+          "$ref": "#/$defs/dataset"
+        },
+        "evidence": {
+          "$ref": "#/$defs/dataset"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "sha256",
+        "provenance"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^[a-z]+\\.json$"
+        },
+        "sha256": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        },
+        "provenance": {
+          "description": "Field path -> source, repeated from the schema's x-source so the page can badge without reading schemas.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "common.schema.json#/$defs/source"
+          }
+        }
+      }
+    }
+  }
+}

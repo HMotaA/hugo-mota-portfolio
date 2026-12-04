@@ -1,0 +1,498 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://customer-behavior-lab/site-data/v1/evidence.schema.json",
+  "title": "EvidenceDoc",
+  "description": "Written by the judge (M6 plan v3, section 3). Chapter 6: aggregates only, never a customer row. The 2010 challenge for the three real-data systems by the locked rules; the AI layer as a separate, descriptive section (the owner's framing); the forest on 2008-09 (held out, and E1 on the test block); the simulator's checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "e8",
+    "ai_layer",
+    "held_out",
+    "e1",
+    "simulator"
+  ],
+  "properties": {
+    "contract": {
+      "$ref": "common.schema.json#/$defs/contract"
+    },
+    "e8": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observed",
+        "n",
+        "systems",
+        "closest",
+        "closest_vs_forest",
+        "types_scored"
+      ],
+      "properties": {
+        "observed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "x-source": "real"
+        },
+        "n": {
+          "type": "integer",
+          "x-source": "real"
+        },
+        "systems": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "predicted",
+              "gap",
+              "gap_95",
+              "level_label",
+              "auc",
+              "auc_95",
+              "auc_passes",
+              "spearman",
+              "spearman_passes",
+              "median_error",
+              "median_error_passes",
+              "log_loss",
+              "per_type"
+            ],
+            "properties": {
+              "id": {
+                "enum": [
+                  "forest",
+                  "types",
+                  "forest_types"
+                ]
+              },
+              "predicted": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "gap": {
+                "type": "number"
+              },
+              "gap_95": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "level_label": {
+                "enum": [
+                  "Excellent",
+                  "Close enough",
+                  "Miss"
+                ]
+              },
+              "auc": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "auc_95": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "auc_passes": {
+                "type": "boolean"
+              },
+              "spearman": {
+                "type": "number"
+              },
+              "spearman_passes": {
+                "type": "boolean"
+              },
+              "median_error": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "median_error_passes": {
+                "type": "boolean"
+              },
+              "log_loss": {
+                "type": "number"
+              },
+              "per_type": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 10,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type_id",
+                    "predicted"
+                  ],
+                  "properties": {
+                    "type_id": {
+                      "$ref": "common.schema.json#/$defs/type_id"
+                    },
+                    "predicted": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "x-source": "real"
+        },
+        "closest": {
+          "enum": [
+            "forest",
+            "types",
+            "forest_types"
+          ],
+          "x-source": "real"
+        },
+        "closest_vs_forest": {
+          "type": "string",
+          "x-source": "real"
+        },
+        "types_scored": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type_id",
+              "n",
+              "observed"
+            ],
+            "properties": {
+              "type_id": {
+                "$ref": "common.schema.json#/$defs/type_id"
+              },
+              "n": {
+                "type": "integer"
+              },
+              "observed": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "x-source": "real"
+        }
+      },
+      "description": "The 2010 challenge (reports/e8/result_2010.json), opened once on 2026-12-02 under rules locked on 2026-11-30. Type keys there count from 0; here from 1."
+    },
+    "ai_layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n",
+        "forest_cut",
+        "persona_cut",
+        "cells",
+        "examples",
+        "hand_left_out",
+        "combined"
+      ],
+      "properties": {
+        "n": {
+          "type": "integer",
+          "x-source": "ai-inferred"
+        },
+        "forest_cut": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "x-source": "illustrative"
+        },
+        "persona_cut": {
+          "type": "string",
+          "x-source": "illustrative"
+        },
+        "cells": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "forest_call",
+              "outcome",
+              "n",
+              "disagreed"
+            ],
+            "properties": {
+              "forest_call": {
+                "enum": [
+                  "likely",
+                  "unlikely"
+                ]
+              },
+              "outcome": {
+                "enum": [
+                  "yes",
+                  "no"
+                ]
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "disagreed": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "x-source": "ai-inferred"
+        },
+        "examples": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cell",
+              "forest_p",
+              "stopped_at",
+              "thought"
+            ],
+            "properties": {
+              "cell": {
+                "enum": [
+                  "likely-no",
+                  "unlikely-yes"
+                ]
+              },
+              "forest_p": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "stopped_at": {
+                "enum": [
+                  "understanding",
+                  "deal-breaker",
+                  "interest",
+                  "considering"
+                ]
+              },
+              "thought": {
+                "type": "string",
+                "minLength": 10
+              }
+            }
+          },
+          "x-source": "ai-inferred"
+        },
+        "hand_left_out": {
+          "type": "integer",
+          "minimum": 0,
+          "x-source": "ai-inferred"
+        },
+        "combined": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "predicted",
+            "observed"
+          ],
+          "properties": {
+            "predicted": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "observed": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "x-source": "ai-inferred"
+        }
+      },
+      "description": "The AI persona layer on 2010 (reports/e8/ai_layer_2010.json): a separate layer, never scored as better or worse than the forest; descriptive, looked at after 2010 was opened."
+    },
+    "held_out": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "auc",
+        "calibration"
+      ],
+      "properties": {
+        "auc": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "x-source": "real"
+        },
+        "calibration": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "predicted",
+              "observed"
+            ],
+            "properties": {
+              "predicted": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "observed": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "x-source": "real"
+        }
+      },
+      "description": "The forest's held-out quality on 2008-09 (reports/forest.json held_out)."
+    },
+    "e1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n",
+        "observed",
+        "predicted",
+        "auc",
+        "auc_95",
+        "auc_passes",
+        "gap",
+        "gap_95",
+        "level_passes",
+        "calibration",
+        "calibration_passes"
+      ],
+      "properties": {
+        "n": {
+          "type": "integer",
+          "x-source": "real"
+        },
+        "observed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "x-source": "real"
+        },
+        "predicted": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "x-source": "real"
+        },
+        "auc": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "x-source": "real"
+        },
+        "auc_95": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "x-source": "real"
+        },
+        "auc_passes": {
+          "type": "boolean",
+          "x-source": "real"
+        },
+        "gap": {
+          "type": "number",
+          "x-source": "real"
+        },
+        "gap_95": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "x-source": "real"
+        },
+        "level_passes": {
+          "type": "boolean",
+          "x-source": "real"
+        },
+        "calibration": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "predicted",
+              "observed",
+              "passes"
+            ],
+            "properties": {
+              "predicted": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "observed": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "passes": {
+                "type": "boolean"
+              }
+            }
+          },
+          "x-source": "real"
+        },
+        "calibration_passes": {
+          "type": "boolean",
+          "x-source": "real"
+        }
+      },
+      "description": "E1: the 2008-09 test block, opened once on 2026-12-03 under rules fixed in the M6 plan (reports/e1/result_test_block.json)."
+    },
+    "simulator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checks_passed"
+      ],
+      "properties": {
+        "checks_passed": {
+          "type": "boolean",
+          "x-source": "synthetic"
+        }
+      },
+      "description": "The simulator's three checks (reports/simulator_pilot.json)."
+    }
+  }
+}

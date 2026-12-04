@@ -1,0 +1,112 @@
+{
+ "pairs": [
+  {
+   "fg": "--star",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--star",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--dust",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--dust",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--faint",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--faint",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--accent",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--night",
+   "bg": "--accent",
+   "kind": "text"
+  },
+  {
+   "fg": "--real",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--synthetic",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--ai",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--grid",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "gridlines only"
+  },
+  {
+   "fg": "--real",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--synthetic",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--accent",
+   "bg": "--panel",
+   "kind": "large"
+  },
+  {
+   "fg": "--rule",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "dividers, axis baselines, the phone outline and the dashed 'lost' box in chapter 4 only; every data bar is --star, --accent or --faint"
+  },
+  {
+   "fg": "--rule-soft",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "section dividers only"
+  },
+  {
+   "fg": "--track",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "empty river track behind the bars; the opened bar has a 1.5px type-hue outline (\u22653:1) and the number is printed"
+  }
+ ],
+ "distinct": [
+  [
+   "--real",
+   "--synthetic"
+  ],
+  [
+   "--synthetic",
+   "--ai"
+  ],
+  [
+   "--real",
+   "--ai"
+  ]
+ ]
+}

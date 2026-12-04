@@ -1,0 +1,74 @@
+{
+  "n_customers": 2058,
+  "forest_cut": 0.5,
+  "persona_cut": "accepted in at least 2 of 3 moments",
+  "cells": [
+    {
+      "forest_call": "likely",
+      "outcome": "no",
+      "n": 169,
+      "disagreed": 120
+    },
+    {
+      "forest_call": "unlikely",
+      "outcome": "yes",
+      "n": 565,
+      "disagreed": 80
+    },
+    {
+      "forest_call": "likely",
+      "outcome": "yes",
+      "n": 508,
+      "disagreed": 395
+    },
+    {
+      "forest_call": "unlikely",
+      "outcome": "no",
+      "n": 816,
+      "disagreed": 131
+    }
+  ],
+  "examples": [
+    {
+      "cell": "likely-no",
+      "forest_p": 0.636,
+      "stopped_at": "deal-breaker",
+      "thought": "I understand the terms, but locking away money for three months conflicts with my preference to keep cash on hand and manage my monthly budget carefully."
+    },
+    {
+      "cell": "likely-no",
+      "forest_p": 0.543,
+      "stopped_at": "deal-breaker",
+      "thought": "The offer makes sense, but moving EUR 100 reduces my already thin emergency buffer right before payday."
+    },
+    {
+      "cell": "likely-no",
+      "forest_p": 0.628,
+      "stopped_at": "interest",
+      "thought": "The terms are clear and simple. I keep my money in the current account out of habit, so I am not interested."
+    },
+    {
+      "cell": "unlikely-yes",
+      "forest_p": 0.346,
+      "stopped_at": "considering",
+      "thought": "The terms are clear and the low entry amount fits my budget. I am interested because it offers a risk-free way to earn interest on idle cash before my next payday."
+    },
+    {
+      "cell": "unlikely-yes",
+      "forest_p": 0.35,
+      "stopped_at": "considering",
+      "thought": "The terms are clear: lock 100 EUR for 3 months at 2% interest with no fees. Since I have ample cash and prefer plain-language offers, this simple product fits my profile."
+    },
+    {
+      "cell": "unlikely-yes",
+      "forest_p": 0.325,
+      "stopped_at": "considering",
+      "thought": "The terms are clear and fit my budget. I am interested in the offer."
+    }
+  ],
+  "hand_left_out": 1,
+  "combined": {
+    "predicted": 0.37926139110787177,
+    "observed": 0.5213799805636541
+  }
+}

@@ -1,0 +1,79 @@
+{
+ "pairs": [
+  {
+   "fg": "--star",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--star",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--dust",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--dust",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--faint",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--faint",
+   "bg": "--panel",
+   "kind": "text"
+  },
+  {
+   "fg": "--accent",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--night",
+   "bg": "--accent",
+   "kind": "text"
+  },
+  {
+   "fg": "--real",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--synthetic",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--ai",
+   "bg": "--night",
+   "kind": "text"
+  },
+  {
+   "fg": "--rule",
+   "bg": "--night",
+   "kind": "texture",
+   "reason": "dividers, table rules and the timeline spine only; no data is carried by them"
+  }
+ ],
+ "distinct": [
+  [
+   "--real",
+   "--synthetic"
+  ],
+  [
+   "--synthetic",
+   "--ai"
+  ],
+  [
+   "--real",
+   "--ai"
+  ]
+ ]
+}
