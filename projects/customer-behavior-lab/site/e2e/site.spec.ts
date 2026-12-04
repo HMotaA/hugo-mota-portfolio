@@ -428,6 +428,33 @@ test.describe("M6c: chapter 5's table", () => {
   });
 });
 
+test.describe("M6d: chapters 3-5 don't jump while their data loads", () => {
+  for (const path of ["/persona?type=9", "/why?type=9", "/try?type=9&seed=42"]) {
+    for (const [width, height] of [[1350, 940], [412, 823]] as const) {
+      test(`${path} at ${width} px: layout shift under 0.02 on five slowed loads`, async ({ browser }) => {
+        for (let run = 0; run < 5; run++) {
+          const page = await browser.newPage({ viewport: { width, height } });
+          await page.addInitScript(() => {
+            (window as unknown as { shift: number }).shift = 0;
+            new PerformanceObserver((list) => {
+              for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) {
+                if (!e.hadRecentInput) (window as unknown as { shift: number }).shift += e.value;
+              }
+            }).observe({ type: "layout-shift", buffered: true });
+          });
+          await page.route("**/data/v1/types.json", async (r) => { await new Promise((ok) => setTimeout(ok, 300 + run * 150)); await r.continue(); });
+          await page.route("**/data/v1/engine.json", async (r) => { await new Promise((ok) => setTimeout(ok, 600 + run * 200)); await r.continue(); });
+          await page.goto(path);
+          await page.waitForLoadState("networkidle");
+          await page.waitForTimeout(1500);
+          expect(await page.evaluate(() => (window as unknown as { shift: number }).shift)).toBeLessThan(0.02);
+          await page.close();
+        }
+      });
+    }
+  }
+});
+
 test.describe("phones", () => {
   for (const path of ["/persona?type=9", "/why?type=9", "/try?type=9&seed=42", "/trust", "/built"]) {
     test(`${path} fits a 375 px screen without sideways scrolling`, async ({ page }) => {
