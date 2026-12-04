@@ -38,19 +38,42 @@ The bank called a very different list in 2010 (52% said yes, against 9% in 2008�
 2008–09 test block, opened once under its own rules, passed all three of its rules (ranking 0.725; 9.13% predicted
 against 9.11% real). Chapter 6 shows both results, with the AI layer in its own section.
 
+## Decisions and trade-offs
+
+| Decision | Trade-off |
+|---|---|
+| Seal 2010 before building, commit the pass bars, open it once | An honest test that could, and partly did, fail in public |
+| Ten customer types from a pre-registered clustering rule, beside the forest | Types are easy to read and act on, but on 2010 their order didn't hold |
+| AI personas as a second view of *why*, never scored against the forest | No "AI predicts better" claim. Instead, the cases where the two disagree, each with a reason a bank can test |
+| Recorded persona answers, no API key needed | Free to visit and traceable; no live questions on the site |
+| Simulated message history for channels and wording, labelled Synthetic | Chapters 4–5 can show the method, but not real behaviour, and can't be tested on 2010 |
+
+## What we learned, and what's next
+
+- **Level held, order didn't.** 2010's callers reached a very different list (52% said yes, against 9% before). The
+  forest predicted the overall rate within the bar (45% against 52%) but missed the ranking bar (0.689 against 0.70)
+  and the type order. A model trained on one calling strategy transfers its level better than its ranking.
+- **The personas' doubts are a pointer, not a verdict.** On 2010 they doubted 78% of the forest's correct "likely"
+  calls and 71% of its wrong ones. Useful for "where to look", not for "who is wrong".
+- **Next:** a small real pilot that records why customers say no, to test the personas' reasons against real
+  answers. Then the fairness check (E6) and a design review.
+
 ## How it was built
 
 - **Product method:** a story spine and a Big Idea first. Every plan was reviewed (Elephant–Goldfish), and decision
   rules were pre-registered before results existed.
 - **Two roles:** Claude planned the work, wrote the tests and a hidden reference solution, and judged every result.
   A **local open-source model** (Qwen3.6 in LM Studio, through OpenCode) wrote the production code. Every brief,
-  result and failure is in [`briefs/LOG.md`](briefs/LOG.md): 123 briefs, 113 passed first time. Each failure has a
+  result and failure is in [`briefs/LOG.md`](briefs/LOG.md): 125 briefs, 115 passed first time. Each failure has a
   root cause and a prevention rule.
 - **Recorded AI:** the site shows recorded persona answers (6,174 for the 2010 test, with format checks and a hand
   check), so it costs nothing to visit and every answer can be traced.
 - **Quality gates in CI** ([`customer-behavior-lab.yml`](../../.github/workflows/customer-behavior-lab.yml)), on every push:
   - Python: ruff, mypy, pytest with at least 90% coverage, bandit, pip-audit and radon.
   - Site: strict TypeScript, eslint, vitest, Playwright end-to-end tests with axe accessibility checks, and Lighthouse.
+- **Every interactive state checked:** before release, every picker, switch and slider is driven through all its options at
+  phone and laptop width (1,712 states). What each state shows is recomputed from the published data and compared
+  ([`site/audit/content_check.mjs`](site/audit/content_check.mjs)).
 
 ## What's real, what's synthetic
 
