@@ -124,7 +124,8 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 /* chapter 5: the fan */
 .fanfig { background: var(--panel); border-radius: 14px; padding: 12px 12px 4px; max-width: 860px; margin-bottom: 14px }
 canvas.fan { width: 100%; height: 300px; display: block }
-@media (max-width: 640px) { canvas.fan { height: 280px } }
+.fanwait { height: 300px; margin: 0; display: grid; place-items: center }
+@media (max-width: 640px) { canvas.fan, .fanwait { height: 280px } }
 
 /* chapters 4 and 5: badges in headings, controls, the verdict */
 h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }

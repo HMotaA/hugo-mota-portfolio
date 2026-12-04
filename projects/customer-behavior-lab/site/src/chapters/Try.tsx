@@ -51,13 +51,17 @@ export default function Try() {
           the offer below the chart.
         </p>
         <div className="controls">
-          {types.length > 0 ? <TypePicker types={types} value={type} onChange={select} /> : null}
+          <TypePicker types={types} value={type} onChange={select} />
           <button type="button" className="btn" onClick={runAgain} disabled={!fan}>
             Run again
           </button>
         </div>
         {error ? <p className="note">The data could not load: {error}</p> : null}
-        {!fan && !error ? <p className="note">Loading the engine…</p> : null}
+        {!fan && !error ? (
+          <div className="fanfig" aria-busy="true">
+            <p className="note fanwait">Loading the engine…</p>
+          </div>
+        ) : null}
         {fan && doc ? (
           <>
             <div className="fanfig">
@@ -113,7 +117,7 @@ export default function Try() {
             </p>
           </>
         ) : null}
-        {doc ? <WhomToContact block={doc.decision_b} names={names} /> : null}
+        {fan && doc ? <WhomToContact block={doc.decision_b} names={names} /> : null}
         <BenchNote doc={doc} />
         {fan ? <NextChapter from={5} /> : null}
       </div>

@@ -119,7 +119,7 @@ export default function Persona() {
           </p>
         ))}
         <p className="honest">{WORDS.honest}</p>
-        {types.length > 0 ? <TypePicker types={types} value={type} onChange={select} /> : null}
+        <TypePicker types={types} value={type} onChange={select} />
         {error ? <p className="note">The data could not load: {error}</p> : null}
         {!doc && !error ? <p className="note">Loading the personas…</p> : null}
         {doc ? (

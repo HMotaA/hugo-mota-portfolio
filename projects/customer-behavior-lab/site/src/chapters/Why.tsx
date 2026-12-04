@@ -44,7 +44,7 @@ export default function Why() {
           each channel with {describeOffer(offer)}, how many open the message and how many say
           yes: the rivers below. The message history is simulated, so these numbers show the method, not real behaviour.
         </p>
-        {types.length > 0 ? <TypePicker types={types} value={type} onChange={select} /> : null}
+        <TypePicker types={types} value={type} onChange={select} />
         <OfferSwitches offer={offer} onChange={chooseOffer} />
         {error ? <p className="note">The data could not load: {error}</p> : null}
         {!rows && !error ? <p className="note">Loading the engine…</p> : null}
