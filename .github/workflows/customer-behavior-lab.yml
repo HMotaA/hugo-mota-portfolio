@@ -1,9 +1,12 @@
 # Quality gates for every push and pull request. Each step fails the run.
-name: quality
+name: customer-behavior-lab
 
+# Runs only when this project (or this workflow) changes: the other portfolio pieces have their own workflows.
 on:
   push:
+    paths: ["projects/customer-behavior-lab/**", ".github/workflows/customer-behavior-lab.yml"]
   pull_request:
+    paths: ["projects/customer-behavior-lab/**", ".github/workflows/customer-behavior-lab.yml"]
 
 permissions:
   contents: read
@@ -12,12 +15,16 @@ jobs:
   gates:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: projects/customer-behavior-lab
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
           cache: pip
+          cache-dependency-path: projects/customer-behavior-lab/requirements.txt
       - name: Install pinned dependencies
         run: pip install -r requirements.txt
       - name: Fetch and verify the UCI data (hash-checked)
@@ -49,14 +56,14 @@ jobs:
     timeout-minutes: 15
     defaults:
       run:
-        working-directory: site
+        working-directory: projects/customer-behavior-lab/site
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version-file: site/.nvmrc
+          node-version-file: projects/customer-behavior-lab/site/.nvmrc
           cache: npm
-          cache-dependency-path: site/package-lock.json
+          cache-dependency-path: projects/customer-behavior-lab/site/package-lock.json
       - name: Install the pinned packages (no install scripts)
         run: npm ci
       - name: Generated schema types are fresh

@@ -368,6 +368,371 @@
       "action": "write",
       "resource": "site/src/content/**",
       "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/spike/tests/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/spike/tests/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/data/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/data/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/opencode.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/briefs/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/docs/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/sealed/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/sealed/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/config/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/config/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/tests/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/tests/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/schemas/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/schemas/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/fixtures/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/fixtures/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/public/data/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/public/data/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/package.json",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/package.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/package-lock.json",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/package-lock.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/.npmrc",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/.npmrc",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/.nvmrc",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/.nvmrc",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/.github/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/.github/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/design/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/design/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/generated/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/generated/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/reports/e8/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/reports/e8/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/briefs/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/docs/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/.gitignore",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/.gitignore",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/requirements.txt",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/requirements.txt",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/scripts/run_coder.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/scripts/run_coder.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/scripts/lms_guard.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/scripts/lms_guard.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/scripts/fetch_data.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/scripts/fetch_data.sh",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/tsconfig.json",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/tsconfig.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/vite.config.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/vite.config.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/vitest.config.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/vitest.config.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/eslint.config.js",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/eslint.config.js",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/src/tokens.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/src/tokens.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/scripts/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/scripts/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/src/data/schema-types.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/src/data/schema-types.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/e2e/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/e2e/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/playwright.config.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/playwright.config.ts",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "projects/customer-behavior-lab/site/src/content/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "projects/customer-behavior-lab/site/src/content/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "hub/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "README.md",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "LICENSE",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "hub/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "README.md",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "LICENSE",
+      "effect": "deny"
     }
   ]
 }
