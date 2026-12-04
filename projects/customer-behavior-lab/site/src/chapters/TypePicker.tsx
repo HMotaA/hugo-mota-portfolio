@@ -20,7 +20,9 @@ export function TypePicker({ types, value, onChange }:
   return (
     <label className="picker">
       <span className="eyebrow">Type</span>
-      <select value={value} onChange={(event) => onChange(Number(event.target.value))}>
+      {/* While the types load, the same control, disabled, holds its place so nothing below moves (M6d). */}
+      <select value={value} disabled={sorted.length === 0} onChange={(event) => onChange(Number(event.target.value))}>
+        {sorted.length === 0 ? <option value={value}>Loading…</option> : null}
         {sorted.map((t) => (
           <option key={t.type_id} value={t.type_id}>
             {t.type_id} · {t.name}

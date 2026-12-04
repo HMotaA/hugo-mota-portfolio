@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed (M6d: layout shift while loading)
+- Chapters 3-5 no longer jump while their data loads. Under slowed loads, chapter 5's layout shift fell from 0.109
+  (laptop) and 0.202 (phone) to 0.000 and 0.003; chapters 3-4 to 0.000-0.001. The type picker is always drawn
+  (disabled, "Loading…", until the types arrive), the chart's space is reserved, and "Whom to contact" appears with
+  the chart (B-074, written by the local coder, identical to the reference). This had failed CI's Lighthouse check
+  on `main` (desktop `/try` 89 against 90) and skipped a deploy.
+
 ### Fixed (M6c: found by the first interaction sweep)
 - Chapter 5's verdict rounded 159 of 200 futures to "80%" beside the label "Leaning" (80% or more is Robust). The
   verdict, the table and the label explanation now say the exact count ("159 of 200"; Robust is 160 or more)
