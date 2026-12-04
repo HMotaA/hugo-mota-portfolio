@@ -7,6 +7,7 @@ on:
     paths: ["projects/customer-behavior-lab/**", ".github/workflows/customer-behavior-lab.yml"]
   pull_request:
     paths: ["projects/customer-behavior-lab/**", ".github/workflows/customer-behavior-lab.yml"]
+  workflow_dispatch:   # run the full suite by hand (the first push of a new repo has no base to filter against)
 
 permissions:
   contents: read
