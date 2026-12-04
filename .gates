@@ -1,0 +1,4 @@
+# Root gates (README, LICENSE, workflows). A change inside projects/<name>/ runs that project's own .gates instead.
+python3 scripts/check_links.py
+python3 ../studio/skills/story-audit/scripts/claim_check.py README.md
+python3 -c "import yaml,glob; [yaml.safe_load(open(f)) for f in glob.glob('.github/workflows/*.yml')]"

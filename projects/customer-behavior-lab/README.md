@@ -48,7 +48,7 @@ against 9.11% real). Chapter 6 shows both results, with the AI layer in its own 
   root cause and a prevention rule.
 - **Recorded AI:** the site shows recorded persona answers (6,174 for the 2010 test, with format checks and a hand
   check), so it costs nothing to visit and every answer can be traced.
-- **Quality gates in CI** ([`quality.yml`](.github/workflows/quality.yml)), on every push:
+- **Quality gates in CI** ([`customer-behavior-lab.yml`](../../.github/workflows/customer-behavior-lab.yml)), on every push:
   - Python: ruff, mypy, pytest with at least 90% coverage, bandit, pip-audit and radon.
   - Site: strict TypeScript, eslint, vitest, Playwright end-to-end tests with axe accessibility checks, and Lighthouse.
 
@@ -71,6 +71,8 @@ against 9.11% real). Chapter 6 shows both results, with the AI layer in its own 
 | `design/` | Design system and story previews |
 
 ## Run it
+
+From `projects/customer-behavior-lab/`:
 
 ```bash
 scripts/fetch_data.sh                   # downloads the UCI data and checks its hashes
