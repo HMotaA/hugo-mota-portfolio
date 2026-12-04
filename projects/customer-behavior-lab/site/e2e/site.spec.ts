@@ -254,7 +254,7 @@ test.describe("chapter 5", () => {
     await page.goto("/try?type=9&seed=42");
     await expect(page.locator("canvas.fan")).toHaveAttribute("data-done", "true", { timeout: 10_000 });
     expect(await drawn(page)).toBeGreaterThan(1000);
-    await expect(page.locator(".verdict")).toHaveText(/leads for Retirees: within 1 point of the best in \d+% of 200 futures \((Robust|Leaning|Depends on assumptions)\)/);
+    await expect(page.locator(".verdict")).toHaveText(/leads for Retirees: within 1 point of the best in \d+ of 200 futures \((Robust|Leaning|Depends on assumptions)\)/);
     await page.getByText("Show as a table").click();
     await expect(page.getByRole("table").getByRole("row")).toHaveCount(5);
   });
@@ -415,6 +415,17 @@ test.describe("M6b: layout floors", () => {
       expect(small).toEqual([]);
     });
   }
+});
+
+test.describe("M6c: chapter 5's table", () => {
+  test("rows say the exact count, and opening the table adds no sideways scroll at 375 px", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/try?type=5");
+    await page.waitForLoadState("networkidle");
+    await page.getByText("Show as a table").click();
+    await expect(page.locator(".astable tbody td:nth-child(4)").first()).toHaveText(/^\d+ of 200$/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
 });
 
 test.describe("phones", () => {

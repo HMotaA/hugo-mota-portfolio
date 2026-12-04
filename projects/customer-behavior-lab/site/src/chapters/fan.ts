@@ -128,8 +128,9 @@ export function fanData(run: Run, doc: EngineDoc, t: number, offer: Offer = doc.
 
 export function verdictText(fan: Fan, typeName: string): string {
   const lead = fan.rows[fan.leader];
-  const p = Math.round((lead?.pWithin ?? 0) * 100);
-  let text = `${lead?.label ?? ""} leads for ${typeName}: within 1 point of the best in ${p}% of ${fan.n} futures (${fan.label})`;
+  // The exact count of futures (M6c): a rounded percentage could cross the label's threshold (159 of 200 showed as 80%).
+  const k = Math.round((lead?.pWithin ?? 0) * fan.n);
+  let text = `${lead?.label ?? ""} leads for ${typeName}: within 1 point of the best in ${k} of ${fan.n} futures (${fan.label})`;
   if (fan.equivalents.length > 0) {
     const eqLabels = fan.equivalents.map((i) => fan.rows[i]?.label ?? "");
     text += `, as good: ${eqLabels.join(", ")}`;

@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed (M6c: found by the first interaction sweep)
+- Chapter 5's verdict rounded 159 of 200 futures to "80%" beside the label "Leaning" (80% or more is Robust). The
+  verdict, the table and the label explanation now say the exact count ("159 of 200"; Robust is 160 or more)
+  (B-073, written by the local coder, identical to the reference).
+- On phones, "Show as a table" pushed the page 44 px sideways; the table now scrolls in its own labelled frame (B-073).
+
+### Added
+- `site/audit/content_check.mjs`: content rules for the studio's interaction sweep. In every state, the numbers on
+  screen are recomputed from the published data (contact decisions from the 20 forests, yes-rates, offer wording,
+  label thresholds) and compared. First full sweep: 1,712 states, 7 chapters, 2 widths.
+
+### Changed
+- The project lives in the portfolio repo `hugo-mota-portfolio` under `projects/customer-behavior-lab/`, with its full
+  history. CI runs only when this folder changes, and deploys to the same Cloudflare Pages project, so the URL is
+  unchanged.
+
 ### Fixed (M6b: three findings of the studio's new guards)
 - Chapter 5's verdict sentence showed as an 11 px uppercase pill since B-064: chapter 6's Pass/Miss badge reused the
   class `verdict`. The badge is now `rbadge` (B-072, written by the local coder, identical to the reference).

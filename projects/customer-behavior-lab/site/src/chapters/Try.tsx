@@ -46,8 +46,8 @@ export default function Try() {
         <p className="lede">
           One offer ({describeOffer(offer)}), four channels, and 200 possible futures drawn from the simulated message
           history. Each dot is one future's acceptance rate. The label says how often the leading
-          channel stays within 1 point of the best: <b>Robust</b> (80% of futures or more), <b>Leaning</b> (50–80%),
-          <b> Depends on assumptions</b> (under 50%). The numbers show the method, not real behaviour. Change
+          channel stays within 1 point of the best: <b>Robust</b> (160 of 200 futures or more), <b>Leaning</b> (100
+          to 159), <b>Depends on assumptions</b> (under 100). The numbers show the method, not real behaviour. Change
           the offer below the chart.
         </p>
         <div className="controls">
@@ -75,33 +75,37 @@ export default function Try() {
             <p className="note">{hasRecordedCall(offer) ? story.builder.recorded : story.builder.not_recorded}</p>
             <details className="astable">
               <summary>Show as a table</summary>
-              <table>
-                <caption>
-                  {name}: acceptance over {fan.n} futures
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Channel</th>
-                    <th scope="col">Median</th>
-                    <th scope="col">Middle 80%</th>
-                    <th scope="col">Within 1 point of the best</th>
-                    <th scope="col">Label</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {fan.rows.map((row) => (
-                    <tr key={row.channel}>
-                      <th scope="row">{row.label}</th>
-                      <td>{row.median.toFixed(1)}%</td>
-                      <td>
-                        {row.p10.toFixed(1)}–{row.p90.toFixed(1)}%
-                      </td>
-                      <td>{Math.round(row.pWithin * 100)}% of futures</td>
-                      <td>{labelFor(row.pWithin, doc.constants)}</td>
+              <div className="tablewrap" role="region" aria-label="The 200 futures as a table" tabIndex={0}>
+                <table>
+                  <caption>
+                    {name}: acceptance over {fan.n} futures
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Channel</th>
+                      <th scope="col">Median</th>
+                      <th scope="col">Middle 80%</th>
+                      <th scope="col">Within 1 point of the best</th>
+                      <th scope="col">Label</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {fan.rows.map((row) => (
+                      <tr key={row.channel}>
+                        <th scope="row">{row.label}</th>
+                        <td>{row.median.toFixed(1)}%</td>
+                        <td>
+                          {row.p10.toFixed(1)}–{row.p90.toFixed(1)}%
+                        </td>
+                        <td>
+                          {Math.round(row.pWithin * fan.n)} of {fan.n}
+                        </td>
+                        <td>{labelFor(row.pWithin, doc.constants)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </details>
             <p className="note">
               White ticks are medians; the ring marks the leading channel's middle 80%. Futures from seed {seed}: Run
