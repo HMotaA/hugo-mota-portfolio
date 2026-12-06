@@ -2,3 +2,7 @@ node_modules/
 __pycache__/
 .DS_Store
 .venv/
+
+# iCloud conflict copies ("name 2.ext"): never real files here; ignored so they never block the clean-tree guards
+* 2.*
+* 2
