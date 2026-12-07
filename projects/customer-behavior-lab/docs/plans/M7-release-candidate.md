@@ -51,6 +51,7 @@ cited.
 | F5 | Chapter 5's slider in the browser's default grey | `token_drift.mjs` |
 | F6 | Cluster labels shown about 300 ms before their dots gather (chapter 1) | contact sheet |
 | F7 | Clusters without a visible label on chapter 1 (a cold reader counted 7 named of 10 in the README image) | review |
+| F8 | **Amendment 1 (2026-12-06, found while starting A1):** on the live site chapters 2–7 mark no current chapter at all. Pages redirects `/types` to `/types/`, and the bar matched paths exactly. The tests missed it because the local server didn't redirect | live check, `site/audit/ui-audit-2026-12-06.md` |
 
 ## 3. A1: fixes that don't depend on later work (about 3 briefs)
 
@@ -58,6 +59,7 @@ cited.
 |---|---|
 | **F1:** on load and on every route change, the chapter bar scrolls the current link fully into view (`scrollIntoView({ inline: "nearest", block: "nearest" })`, no motion under reduced motion). The labels stay as they are; their wording is A2's call | End-to-end: the current link is 100% inside `nav.chapters` on all 7 paths at 375, 768, 1,280 and 1,440 px. Poster check: 0 "marks where the reader is" failures |
 | **F5:** the slider styled from tokens: track `rule`, filled part and thumb `accent`. Non-text contrast of the filled part and the thumb against `night` is at least 3:1 (they measure 12.6:1) | Token drift: 0 off-token colours on `/try`. Unit test on the computed style |
+| **F8:** the bar marks the current chapter with the same slash-tolerant lookup as the page title, and `scripts/serve-dist.mjs` redirects `/x` to `/x/` like Pages, so every test runs the way the live site behaves | End-to-end: each chapter, with and without the slash, marks itself current (36 of these fail on the old code); the server's 308 is tested |
 | **F6:** a cluster's label fades in (200 ms) once its fly-in has reached 90%. Under reduced motion, labels show with the end state at once | End-to-end with the motion hook the galaxy tests already use: a label's opacity is 0 before its cluster reaches 90% and 1 after. The contact sheet is read |
 
 ## 4. B: E6, the fairness test (pre-registered here; run under `recorded-ai-run`)
