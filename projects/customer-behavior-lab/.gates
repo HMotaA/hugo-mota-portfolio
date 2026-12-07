@@ -15,3 +15,5 @@ npm --prefix site run build
 npm --prefix site run budgets
 npm --prefix site run e2e
 cd site && CHROME_PATH="$(node -e 'console.log(require("@playwright/test").chromium.executablePath())')" npm run lighthouse
+# Every dynamic state (ui-audit 2b, the owner's rule): drive every control, check it works and agrees with the data.
+cd site && (node scripts/serve-dist.mjs 4191 >/dev/null 2>&1 & echo $! > ../.git-sweep-pid) && sleep 2 && node ../../../../studio/skills/ui-audit/scripts/interaction_sweep.mjs http://127.0.0.1:4191 / /types /persona /why /try /trust /built --content audit/content_check.mjs --out /tmp/cbl-sweep-failures; s=$?; kill "$(cat ../.git-sweep-pid)"; rm -f ../.git-sweep-pid; exit $s
