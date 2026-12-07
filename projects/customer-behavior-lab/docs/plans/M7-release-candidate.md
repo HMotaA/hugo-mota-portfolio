@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft v2, for the owner's approval.** v1 went through an EGM review (design, implementation readiness, zoom-out): 7 blockers and 19 majors, all addressed in section 9 |
+| Status | **Approved by the owner on 2026-12-06 (all decisions M7-1 to M7-6, as recommended).** v1 went through an EGM review (design, implementation readiness, zoom-out): 7 blockers and 19 majors, all addressed in section 9 |
 | Date | 2026-12-06 |
 | Parent | PR Plan #1 v4.5 (M7, "Quality and case study"); M6-3 (E6, the fairness test); M3-5 and M5b-4 (the galaxy generator and `make live`, both moved out of M7 here) |
 | Branches | `m7-a1`, `m7-b`, `m7-a2`, `m7-e` in `hugo-mota-portfolio`, one PR each into `main`. Every push to a branch deploys a preview at `<branch>.customer-behavior-lab.pages.dev`, where the ui-audit checks run before merge |
