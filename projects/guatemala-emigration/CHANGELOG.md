@@ -4,6 +4,10 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-08
 
+- **feat(data):** step 2 of the plan: Cuadros 16 and 17 (households with someone who left the country in
+  1992–2002, by department and area). Rule committed before the blind read; two readers agree on 71 of 72 cells,
+  the one disagreement settled by the column and row checks; every check passes. Adds the department rate used as
+  "earlier emigration" (count ÷ households of Cuadro C2).
 - **feat(data):** step 1 of the plan, the 2018 → 2002 municipality crosswalk: 9 new municipalities, each mapped to a
   single 2002 parent from written sources and confirmed by a 2002–2018 population check; decree texts not read
   (stated limit). Decision: go.
