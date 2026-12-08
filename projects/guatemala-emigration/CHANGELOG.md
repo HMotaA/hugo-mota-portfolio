@@ -4,6 +4,9 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-08
 
+- **feat(config):** step 3 of the plan: 4 test departments locked by the rule and seed committed in 49cc0e0
+  (one per stratum of earlier-emigration rate × size): San Marcos, El Progreso, Suchitepéquez, Baja Verapaz. Their
+  2018 outcomes are opened once, at step 9.
 - **feat(data):** step 2 of the plan: Cuadros 16 and 17 (households with someone who left the country in
   1992–2002, by department and area). Rule committed before the blind read; two readers agree on 71 of 72 cells,
   the one disagreement settled by the column and row checks; every check passes. Adds the department rate used as
