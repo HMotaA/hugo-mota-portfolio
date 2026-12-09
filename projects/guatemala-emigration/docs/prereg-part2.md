@@ -266,3 +266,43 @@ are drawn from the unmeasured-income node the diagram already had; no new node, 
   structure learning, which plan §5 step 0 rules out.
 
 **Disclosed.** The amendment follows outcome-free results only; no 2018 outcome was read.
+
+## Amendment 2 — 2026-12-08, before any outcome model: how each model is implemented
+
+**What happened.** The plan names model families; the machine has no `lme4`, `INLA`, `lightgbm` or GP library with
+priors, and nothing is downloaded for this. The choices below use what is installed (R 4.4.2 with `mgcv`; Python with
+scikit-learn 1.9 and statsmodels 0.14). They were tested on a synthetic outcome only (true slope 0.40 recovered as
+0.37; department SD 0.40 as 0.36; municipality SD 0.50 as 0.52). No real outcome was read.
+
+**Change.**
+1. **Binomial multilevel model (plan §5 step 4).** R `mgcv::gam`, `family = binomial`, `method = "REML"`, outcome
+   `cbind(households with an emigrant 2008–2018, other households)`, department random intercept
+   `s(departamento, bs = "re")` and municipality random effect `s(muni, bs = "re")` for overdispersion. Intervals are
+   Wald intervals from the Bayesian covariance `Vp`. Inputs are z-scored over the development municipalities, so each
+   coefficient is per 1 SD (log-odds).
+2. **Per-theme models (§3).** Same form, with only the theme, its measured parents and their department means. A
+   node with two variables (Geography, Identity) enters with both; each is reported.
+3. **Spatial term.** If Moran's I (999 permutations, capped Delaunay graph) on the municipality random effects of the
+   all-themes model has p < 0.05, a BYM-type term is added: `s(muni, bs = "mrf")` on the capped graph plus the iid
+   effect. `mgcv` has no BYM2 parameterisation; BYM has the same two parts.
+4. **Gradient boosting (plan (d)).** scikit-learn `GradientBoostingClassifier`, binomial deviance, each municipality as
+   two weighted rows (emigrant households, other households), learning rate 0.05, depth 2 or 3, `min_samples_leaf`
+   40 rows (20 municipalities), up to 2,000 trees; depth and tree count chosen by inner leave-one-department-out on
+   the training departments: the tree count is the first at which 50 more trees lower the inner deviance by nothing.
+5. **Gaussian process (plan (e)).** scikit-learn `GaussianProcessRegressor` on the empirical logit
+   `log((k + 0.5) / (N − k + 0.5))`, with each municipality's binomial sampling variance as a known noise term
+   (`alpha`), kernel `Constant × RBF(one length scale per input) + White`, 10 optimiser restarts, inputs standardised
+   inside each fold. **scikit-learn has no priors on kernel parameters:** the gamma priors of plan §5 (e) and
+   pre-registration §5 are replaced by bounds (length scales 0.01–1,000; noise 1e-6–10) and maximum marginal
+   likelihood. The variant with earlier emigration as a linear mean term fits ordinary least squares of the logit on
+   it, then the GP on the residuals. Predictions are back-transformed with the inverse logit of the mean.
+6. **Prediction intervals (90%), needed for calibration.**
+   - (a) and (b): the training residual SD of the logit around the model, times ±1.645.
+   - (c) the mixed model: fixed-part variance plus the department and municipality variances.
+   - (d) boosting: the inner leave-one-department-out residual SD of the logit.
+   - (e) the GP's predictive SD, including the white-noise term.
+7. **Comparison rule (plan §5 step 7).** The 18 fold-wise improvements over (b), each fold one department, are
+   resampled 2,000 times (seed stream 1 of 20261208) for the 95% interval.
+
+**Unchanged.** Validation (18 folds), scores, calibration limits, the comparison threshold of 0.5 points, the
+stability rule, the labels of §3 and amendment 1, and the locked test departments.

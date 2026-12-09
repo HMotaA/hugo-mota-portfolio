@@ -4,6 +4,11 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-08
 
+- **feat(dag):** theme indices (`src/themes.py`, B-004) and the outcome-free checks of the causal diagram
+  (`src/dagchecks.py`, B-005), both accepted first attempt. Results in `reports/dag_checks.csv`: 4 of 21 tests failed
+  (Farm and Age tied to Education and Services), so pre-registration amendment 1 adds income → Farm and income → Age;
+  4 of 10 themes stay readable as effects. Round 2: no failures (all underpowered). Amendment 2 records how each model
+  is implemented with the installed tools (R `mgcv`, scikit-learn), before any outcome model.
 - **docs(prereg): pre-registration of part 2 committed** (`docs/prereg-part2.md`, renamed from the draft) before any
   outcome model. Hugo's decision: the 4 unidentified themes are labelled adjusted associations, and every theme's
   model adds department means (Mundlak terms; plan amendment 3). Edges and fixed values set under Hugo's standing

@@ -57,3 +57,14 @@ prevention.
 - **Tool log:** read the test file; listed `src`, `tests`, and checked that two data files exist (harmless); wrote only
   `src/themes.py`; ran the two checks.
 - **Exact comparison:** the full development index table is identical to the hidden reference's.
+
+## B-005: outcome-free checks of the causal diagram (2026-12-08)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; **exact-code brief** (the statistics are pre-registered decisions, so the
+  code is the specification); 5 functions + `main`.
+- **Time:** 58 s. **First attempt: accepted.** Ran its own final checks.
+- **Tests:** 7/7; ruff clean. Eight planted bugs (no intercept, ICC not floored, power ignoring the conditioning set,
+  row bootstrap, Holm only on powered rows, low power counted as a pass, no p floor, unadjusted failures) each failed
+  the tests on the reference. One test error of mine (a hand-computed ICC, 1/3 for 2/3) was fixed before the run.
+- **Tool log:** read the test file, wrote only `src/dagchecks.py`, ran the checks.
+- **Exact comparison:** source identical to the reference; `reports/dag_checks.csv` identical to the reference output.
