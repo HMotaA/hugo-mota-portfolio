@@ -4,6 +4,8 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-09
 
+- **docs(part4):** Hugo approved the three deviations from plan §6b (household traits for head traits, identity and
+  language combined, scikit-learn for LightGBM/PyTorch) (`docs/design-part4.md` §6).
 - **results(step9):** the 4 test departments opened once (`src/step9.py`, B-013, accepted first attempt;
   `reports/prueba/`). All models consistent with development; the development conclusion is **questioned**: gradient
   boosting misses 0.79 points less than (b) on the test departments (no interval with 4 departments).

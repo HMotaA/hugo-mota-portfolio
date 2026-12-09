@@ -1,4 +1,4 @@
-# Design note: Part 4, probability of leaving by traits (draft v2, 2026-12-09)
+# Design note: Part 4, probability of leaving by traits (v2, deviations approved 2026-12-09)
 
 This note implements plan §6b (approved 2026-12-08). The plan asks for a short note like this before Part 4 starts.
 It turns §6b into concrete variables, codes and steps, and records what the 2018 files allow. The rules that pick a
@@ -176,5 +176,5 @@ not the plan's §4 amendment 2.
    It becomes one 4-level variable, not two, so the cells stay populated.
 3. **Tools:** scikit-learn in place of LightGBM and PyTorch (§4 above).
 
-These wait for Hugo's word before the pre-registration is committed. None of them changes the question, the window, the models' roles
+**Approved by Hugo, 2026-12-09 ("Approve all three"),** before any Part 4 outcome was read. None of them changes the question, the window, the models' roles
 or the winner rule.
