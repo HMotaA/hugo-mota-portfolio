@@ -4,6 +4,9 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-08
 
+- **feat(target):** `src/target2018.py` written by the local model (B-001, accepted first time, output identical to
+  the hidden reference) and the 2018 target for the 266 development municipalities (`data/derived/`); the 65 test
+  municipalities are sealed, with their file's hash recorded.
 - **test(target):** brief B-001 (2018 target per municipality on 2002 boundaries) with its acceptance tests;
   crosswalk gains each parent's 2018 code (checked against the 2018 catalogue); plan amendment 1 (bounds include
   emigrants without details; 2009–2018 sensitivity), both before any 2018 outcome was read; coder setup for this
