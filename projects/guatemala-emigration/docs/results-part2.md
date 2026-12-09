@@ -16,7 +16,7 @@ the sign holds in at least 80% of 200 refits that each leave out 3 departments.
 |---|---|---|---|---|---|
 | Distance to the Mexican border | total effect, within departments | 58.8 km | −0.52 (−0.94 to −0.10) | 0.60 | 100% |
 | Urban share | total effect, within departments | 26.7 points | −0.29 (−0.43 to −0.15) | 0.75 | 100% |
-| Earlier emigration 1992–2002 | adjusted association, between 18 departments | 3.37 points | +0.72 (+0.32 to +1.12) | 2.05 | 100% |
+| Earlier emigration 1992–2002 | adjusted association, between 18 departments | 3.37 points | +0.72 (+0.32 to +1.11) | 2.05 | 100% |
 | Education index | adjusted association, within departments | 1 SD of the index | +0.23 (+0.05 to +0.40) | 1.25 | 100% |
 
 In words, within the same department, a municipality 59 km farther from the Mexican border has about 40% lower odds of
@@ -63,10 +63,10 @@ reproduces the first prototype exactly; no stability refits: each fit takes abou
 
 | Theme | Without spatial term (pre-registered) | With spatial term (sensitivity) |
 |---|---|---|
-| Urban share | −0.29 (−0.43 to −0.15) | −0.28 (−0.41 to −0.15) |
+| Urban share | −0.29 (−0.43 to −0.15) | −0.28 (−0.40 to −0.15) |
 | Education | +0.23 (+0.05 to +0.40) | +0.20 (+0.03 to +0.36) |
 | Distance to the Mexican border | −0.52 (−0.94 to −0.10) | −0.19 (−0.77 to +0.40) |
-| Earlier emigration 1992–2002 | +0.72 (+0.32 to +1.12) | +0.33 (−0.10 to +0.76) |
+| Earlier emigration 1992–2002 | +0.72 (+0.32 to +1.11) | +0.33 (−0.10 to +0.76) |
 | Distance to the capital | +0.04 (−0.33 to +0.40) | +0.56 (+0.01 to +1.12) |
 
 **Reading.** The spatial term uses 202 to 222 effective degrees of freedom out of 266 municipalities: it can absorb
@@ -77,7 +77,37 @@ correlation; with it, geography is partly absorbed by a term that has no meaning
 
 **Decision (confirmed by the owner, 2026-12-09):** the pre-registered models stay primary (rules before results);
 the spatial models are kept and reported beside them as a reference; the claims are graded by robustness.
-- **Robust to both specifications:** urban share (effect, within departments) and education (association).
+- **Robust to both specifications:** urban share (effect, within departments) and education (association). With
+  the pre-registered k = 5 graph (below), only urban share holds; education's interval reaches 0.
 - **Not robust:** distance to the Mexican border and earlier emigration are reported as "stable in the pre-registered
   model, not robust to a spatial term". Distance to the capital's positive estimate appears only with the spatial term
   and is not claimed.
+
+### The pre-registered graph sensitivity: k = 5 nearest neighbours (2026-12-09)
+
+`prereg-part2.md` §5 names a k = 5 nearest-neighbour graph as the sensitivity check for the Delaunay graph. It was
+missed until the first `ds-audit` (`docs/ds-audit-parts1-3.md`, E1) and run on 2026-12-09, after the results above
+were known; the graph is fixed by the pre-registration, so no choice was made after seeing results.
+- **The graph:** each development municipality's 5 nearest centres by great-circle distance, joined as a union:
+  833 edges, 832 after the same 100 km cap, connected, at least 4 neighbours each (`data/derived/vecinos_knn5_dev.csv`,
+  `src/knn_graph.py`, B-016).
+- **Moran's I:** 0.14 (p = 0.001, 999 permutations; `reports/espacial_knn5/moran.json`): the trigger fires on this
+  graph too.
+- **Per-theme refits** (`reports/espacial_knn5/sensibilidad_espacial.csv`; R printed no warnings, checked by
+  `fit_warnings.py`):
+
+| Theme | Without spatial term | Delaunay spatial term | k = 5 spatial term |
+|---|---|---|---|
+| Urban share | −0.29 (−0.43 to −0.15) | −0.28 (−0.40 to −0.15) | −0.27 (−0.40 to −0.14) |
+| Education | +0.23 (+0.05 to +0.40) | +0.20 (+0.03 to +0.36) | +0.14 (−0.02 to +0.31) |
+| Distance to the Mexican border | −0.52 (−0.94 to −0.10) | −0.19 (−0.77 to +0.40) | −0.18 (−0.78 to +0.41) |
+| Earlier emigration 1992–2002 | +0.72 (+0.32 to +1.11) | +0.33 (−0.10 to +0.76) | +0.20 (−0.21 to +0.61) |
+| Distance to the capital | +0.04 (−0.33 to +0.40) | +0.56 (+0.01 to +1.12) | +0.63 (+0.10 to +1.16) |
+
+The spatial term uses 217 to 251 effective degrees of freedom of 266 on this graph (202 to 222 on Delaunay).
+
+**What changed.** Education's interval now includes 0, so it is no longer robust to both specifications. With the
+graph sensitivity, **urban share is the only estimate that holds in all three fits.** The other readings are
+unchanged. The stability refits (200 department subsets) were not run for either spatial version: each fit takes
+about 100 s of processor time, so 2,000 fits per graph would take about 55 processor-hours. **Open:** spatial
+stability refits.

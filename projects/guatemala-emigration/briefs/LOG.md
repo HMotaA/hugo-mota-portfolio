@@ -150,3 +150,14 @@ prevention.
   numbered by raw label; a 12-row fixture, asymmetric values and spies on the fit and numbering closed them).
 - **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 6 passed, ruff clean.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-016: k = 5 nearest-neighbour graph (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 1 function + `main`. **Time:** 43 s. **First attempt:
+  accepted.** Tool log: read the test file, wrote the file once, ran pytest and ruff.
+- **Tests:** 8/8; ruff clean. 11 planted bugs, 10 caught. The one missed (`quicksort` for `stable`) is equivalent
+  here: NumPy sorts arrays this small by insertion sort, and the real graph has no ties at the 5th neighbour. A first
+  tie test missed 2 plants, because the tied point's choice did not change the edge set; a 5-point fixture where it
+  does closed them. My first expected k = 2 edge list was wrong; the reference was right.
+- **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 8 passed, ruff clean.
+- **Exact comparison:** source identical to the hidden reference.

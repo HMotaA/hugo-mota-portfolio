@@ -3,6 +3,14 @@
 Newest first. Every change gets an entry.
 
 
+
+## 2026-12-09: pre-registered k = 5 graph sensitivity (ds-audit E1)
+- `src/knn_graph.py` (B-016) and `data/derived/vecinos_knn5_dev.csv` (833 edges). The Part 2 spatial sensitivity
+  was rerun on this graph (`reports/espacial_knn5/`): Moran's I 0.14 (p = 0.001). Education's interval now reaches
+  0, so **only urban share holds in all three fits**. Results in `docs/results-part2.md`. R stderr was kept and
+  scanned: no warnings.
+- Fixed two rounding errors in `results-part2.md`, found by checking every interval against the report files:
+  earlier emigration's upper bound is +1.11, not +1.12, and the Delaunay urban lower bound is −0.40, not −0.41.
 ## 2026-12-09: first ds-audit of Parts 1–3
 - `docs/ds-audit-parts1-3.md`: the studio `ds-audit` card. A cold audit corrected 7 of 29 rows. Fails: E1 (the
   pre-registered k = 5 nearest-neighbour sensitivity was never run), E2 (GP and Part 3 ARI on one seed) and F4 (no
