@@ -5,6 +5,10 @@ Newest first. Every change gets an entry.
 
 
 
+
+## 2026-12-09: interval checks in the gates
+- `.gates` runs the studio's `interval_check.py` on the three results docs: every interval must come from a report
+  row (46 intervals, all found). A planted +1.12 made the gate fail.
 ## 2026-12-09: ds-audit fix list (Parts 1–3)
 - **Seeds** (`docs/rule-seeds.md`, `src/seed_check.py`, B-017; `reports/semillas/`): 3 more seeds for the GP and the
   Part 3 stability change no verdict (e_lineal MAE 3.13–3.20; k = 2 ARI 0.84–0.90; k = 3 ARI 0.62–0.71).

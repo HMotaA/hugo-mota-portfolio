@@ -7,3 +7,6 @@ cd data/crosswalk && shasum -a 256 -c --quiet SHA256SUMS
 /opt/anaconda3/bin/python3 -m pytest -q
 cd data/derived && shasum -a 256 -c --quiet SHA256SUMS
 cd data/geo && shasum -a 256 -c --quiet SHA256SUMS
+python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-part2.md --source reports/part2_models.csv --source reports/espacial/sensibilidad_espacial.csv --source reports/espacial_knn5/sensibilidad_espacial.csv --pair estimado:ee
+python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-prediction.md --source reports/prediccion/comparacion.csv
+python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-part3-municipios.md --source reports/tipos_municipios/cuotas.csv --percent
