@@ -120,3 +120,14 @@ prevention.
   accepted**; it ran its final checks (did not open the test file).
 - **Tests:** 4/4; 6 planted bugs caught after adding a tie check (the name tie-break first slipped through).
 - **Exact comparison:** source identical to the reference; official outputs equal the prototype readings.
+
+## B-013: step 9, opening the test departments once (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 6 functions + `main`. **Time:** 70 s. **First attempt:
+  accepted.** Tool log: read the test file, wrote `src/step9.py` once, ran pytest, ruff and a final-newline check.
+- **Tests:** 8/8; ruff clean. 18 planted bugs, 18 caught (seed stream, overlap and column checks, sort, department
+  restore, pooling, GP variant and seed, gain sign and absolute value, `<=` vs `<`, max vs mean, `>=` vs `>`,
+  conclusion swap, run-once guard, train/test swap for model c).
+- **Dry run:** `dry_run_brief.py` only lints diff briefs; the brief's own commands were run by hand on a scratch
+  worktree of the brief's commit with the brief's code block: 8 passed, ruff clean, file ends with a newline.
+- **Exact comparison:** source identical to the hidden reference.
