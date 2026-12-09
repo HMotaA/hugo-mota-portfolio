@@ -47,5 +47,37 @@ More educated municipalities had higher odds, but with income unmeasured this is
   department random intercept already absorb it; it cannot move a within-department estimate.
 - **Engines:** the main fits use `gam` (REML); the 200 refits use `bam` (fREML), which on the real Services model differed
   from `gam` by at most 0.0004 in the 5 coefficients compared.
-- **Not done yet:** the spatial check of amendment 2 (Moran's I on the municipality effects) and the prediction
-  comparison (a)–(e). Until the spatial check is run, intervals assume no spatial correlation beyond departments.
+- **Not done yet:** the prediction comparison (a)–(e).
+
+## Spatial check and sensitivity (prototype, 2026-12-09; to be reproduced by tested code)
+
+**The pre-registered trigger fired.** Moran's I on the municipality random effects of the primary (all-inputs) model
+is 0.18 (expected under no correlation −0.004; permutation p = 0.001, 999 permutations, 728 neighbour links after
+dropping links over 100 km). Neighbouring municipalities stay alike after the department effect. Per amendment 2, the
+primary model gets a spatial term (`s(muni, bs = "mrf")` on that graph, plus the iid effect).
+
+**The rule names the primary model, not the per-theme models.** As a disclosed sensitivity analysis (computed after,
+not pre-registered), each per-theme model was refitted once with the same spatial term
+(`reports/prototype/part2_spatial_sensitivity.csv`, script `reports/prototype/spatial_sensitivity.R`; no stability
+refits: each fit takes about 2 minutes).
+
+| Theme | Without spatial term (pre-registered) | With spatial term (sensitivity) |
+|---|---|---|
+| Urban share | −0.29 (−0.43 to −0.15) | −0.28 (−0.41 to −0.15) |
+| Education | +0.23 (+0.05 to +0.40) | +0.20 (+0.03 to +0.36) |
+| Distance to the Mexican border | −0.52 (−0.94 to −0.10) | −0.19 (−0.77 to +0.40) |
+| Earlier emigration 1992–2002 | +0.72 (+0.32 to +1.12) | +0.33 (−0.10 to +0.76) |
+| Distance to the capital | +0.04 (−0.33 to +0.40) | +0.56 (+0.01 to +1.12) |
+
+**Reading.** The spatial term uses 202 to 222 effective degrees of freedom out of 266 municipalities: it can absorb
+almost any pattern that varies smoothly over the map. Inputs that are themselves smooth over the map (distances, a
+department-level rate) then compete with it, and their estimates move (spatial confounding; Hodges and Reich 2010,
+*The American Statistician* 64(4)). Neither version is "the truth": without the term, the intervals ignore spatial
+correlation; with it, geography is partly absorbed by a term that has no meaning of its own.
+
+**Decision (provisional, for the owner to confirm):** the pre-registered models stay primary (rules before results);
+the claims are graded by robustness.
+- **Robust to both specifications:** urban share (effect, within departments) and education (association).
+- **Not robust:** distance to the Mexican border and earlier emigration are reported as "stable in the pre-registered
+  model, not robust to a spatial term". Distance to the capital's positive estimate appears only with the spatial term
+  and is not claimed.
