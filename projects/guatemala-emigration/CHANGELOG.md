@@ -4,6 +4,9 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-08
 
+- **test(dataset):** row key for the 2002 tables (`data/crosswalk/filas_2002_a_codigo.csv`; A2 prints two Santa Rosa
+  municipalities in the opposite order, found by names and confirmed by 14 exact identities); brief B-002 and its
+  tests for the development dataset.
 - **feat(target):** `src/target2018.py` written by the local model (B-001, accepted first time, output identical to
   the hidden reference) and the 2018 target for the 266 development municipalities (`data/derived/`); the 65 test
   municipalities are sealed, with their file's hash recorded.

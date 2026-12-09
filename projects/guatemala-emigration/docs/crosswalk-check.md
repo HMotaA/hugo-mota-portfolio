@@ -41,3 +41,16 @@ robust z-score of their log ratio across all 331 municipalities).
 
 Single-parent mapping holds for all 9. The analysis uses 2002 boundaries: each new municipality's 2018 counts are
 added to its parent. The plan's sensitivity run (results without the 9 affected parents) still applies.
+
+## Row key for the 2002 tables (added 2026-12-08)
+
+The 2002 tables are stored by row position inside each department, and 172 of the 331 rows are spelled differently
+from one table to another, so names cannot join them. [`../data/crosswalk/filas_2002_a_codigo.csv`](../data/crosswalk/filas_2002_a_codigo.csv)
+gives every (table, department, row) its municipality code. Built from the A1 names, then checked two ways:
+- **names:** in every table, each row's name matches the A1 row at the same position best, except Cuadro A2 in
+  Santa Rosa, which prints Guazacapán and Santa María Ixhuatán in the opposite order (the key swaps them);
+- **numbers:** 14 exact identities hold through the key at every municipality (e.g. A2 Indigenous + non-Indigenous =
+  A1 population; households equal in A3, B1–B4 and C2; population aged 7+ equal in A4, A5 and A7; A6, A8–A10 tie
+  to A7; A11 ages 7–14 to A1; D1 and D2 dwellings). Before the swap, A2 failed for exactly those two rows.
+- C1 has no numeric anchor; its names match A1 at every position. Its municipal averages lost their decimal point
+  in the scan (547 for 5.47) and are not used.
