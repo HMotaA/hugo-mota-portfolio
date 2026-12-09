@@ -30,6 +30,22 @@
         "name": "data/derived/dataset_dev.csv",
         "sha256": "e9d1a57a1dc36adf67bab6411bc4d755a6be94878999e4c78fe8593830e7fa77",
         "rows": 266
+      },
+      {
+        "name": "data/geo/frontera_mexico_ne10m.csv (Natural Earth 1:10m, public domain)",
+        "sha256": "b2de636beb7ef0471f5d43bd4937ccc8c91d0515201efd1e9f0652a9e2f17a46",
+        "rows": 259,
+        "downloaded_sha256": "74d9c16229c095fde65943a9919e337682f044bcebccb120764f38edf3b70f4a"
+      },
+      {
+        "name": "data/derived/geo_2002.csv",
+        "sha256": "2ea1ffdbe31c2a0584b6fc0f72102f5d971ed24177458793db892d1aff1989f5",
+        "rows": 331
+      },
+      {
+        "name": "data/derived/vecinos_2002.csv",
+        "sha256": "ccd2a4aa8f836993cc3a4ecbe5ca2c9f69d950581a1137d70adca2c1394a65dd",
+        "rows": 976
       }
     ],
     "license": "INE terms of use not checked; only municipal aggregates are committed",
@@ -195,7 +211,46 @@
     }
   },
   "pending": [
-    "2018 distance inputs and neighbour list: audit before any model (D-16)",
-    "INE terms of use"
-  ]
+    "INE terms of use",
+    "DAG and pre-registration commit (plan §5 step 0), then the models"
+  ],
+  "geography_2018": {
+    "scope": "all 331 municipalities (inputs only; no outcome column read)",
+    "coordinates": "one point per populated place: 19,713 distinct points",
+    "households_without_coordinates": 28782,
+    "municipalities_over_5pct_blank": 9,
+    "worst_blank": {
+      "muni_2002": 808,
+      "share": 0.277
+    },
+    "centre_shift_km": {
+      "median": 0.882,
+      "p90": 2.94,
+      "max": 22.325,
+      "max_muni": 1704
+    },
+    "independent_recompute": {
+      "centre_max_abs_deg": 5e-07,
+      "capital_km_max_abs": 0.0006,
+      "border_km_max_abs": 0.34
+    },
+    "dist_capital_km": {
+      "min": 0.0,
+      "max": 297.05
+    },
+    "dist_border_km": {
+      "min": 3.119,
+      "max": 236.53
+    },
+    "neighbours": {
+      "method": "Delaunay on centres",
+      "edges": 976,
+      "degree_min": 4,
+      "degree_max": 10,
+      "connected_all": true,
+      "connected_dev_only": true,
+      "dev_degree_min": 2,
+      "edges_over_100km": 11
+    }
+  }
 }

@@ -4,6 +4,11 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-08
 
+- **feat(geo):** 2018 geography inputs on 2002 municipalities (`src/geo2018.py`, brief B-003): household-weighted
+  centres, distance to the capital and to the Mexico border (Natural Earth 1:10m line, `data/geo/`), and a Delaunay
+  neighbour list. Output byte-identical to the hidden reference; audited (D-16, D-18 to D-20) and pinned by
+  `tests/test_geo_contract.py`. The coder run hit its time limit after LM Studio's context filled; logged in
+  `briefs/LOG.md`.
 - **docs(audit):** owner decision: no fresh `HOGAR_BDP.csv` download. The content check against INE's table B2.2
   (340 of 340 municipalities equal) is enough; the hash difference stays unexplained and disclosed (D-02).
 - **fix(audit):** cold review of the data audit, 10 findings applied. HOGAR_BDP checked against INE's published

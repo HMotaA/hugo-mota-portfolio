@@ -23,3 +23,22 @@ the ignored `sealed/target_2018_test.csv`, opened once at step 9 of the plan. It
 
 Independent check: the development totals (2,835,795 households; 108,601 with an emigrant in 2008–2018) were
 recomputed with SQL straight from the raw files.
+
+## Geography inputs (all 331 municipalities)
+
+Built by `src/geo2018.py` from the 2018 household file's coordinates (one point per populated place; only
+`MUNICIPIO`, `Long`, `Lat` are read) and the Natural Earth border line in `data/geo/`. Inputs only: no outcome.
+
+`geo_2002.csv`, one row per 2002 municipality:
+
+| Column | Meaning |
+|---|---|
+| `hogares_con_coord`, `hogares_sin_coord` | 2018 households with and without coordinates |
+| `lon`, `lat` | household-weighted centre (degrees WGS84; 6 decimals) |
+| `lon_lugares`, `lat_lugares` | mean of the distinct populated-place points, each counted once |
+| `desplazamiento_km` | distance between the two centres |
+| `dist_capital_km` | great-circle distance to the household-weighted centre of 101 (Guatemala City) |
+| `dist_frontera_mx_km` | shortest distance to the Guatemala–Mexico border line |
+
+`vecinos_2002.csv`: one row per neighbour pair (`muni_a` < `muni_b`, `km` between centres), from a Delaunay
+triangulation of the centres (decision D-20 in `docs/data-decisions.md`).

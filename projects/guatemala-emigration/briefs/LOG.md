@@ -25,3 +25,23 @@ prevention.
   only `src/dataset.py`; ran the brief's checks after each edit.
 - **Exact comparison:** full output byte-identical to the hidden reference (`e9d1a57a…`).
 - **Judge notes:** adds `fillna("")` before the `promedio` test (harmless). No failure to log.
+
+## B-003: 2018 centres, distances and neighbours (2026-12-08)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (65,536-token context, 4 parallel slots); spec brief with the algorithm;
+  6 functions + `main`.
+- **Time:** 900 s, **time limit hit (exit 142).** The file was complete at 324 s; it was accepted on judgment, as B-005
+  was in the portfolio.
+- **What happened:** the write step used 12,859 reasoning tokens, which OpenCode keeps in the history (input rose from
+  20,233 to 35,622 tokens). Every later request failed with LM Studio's "Context size has been exceeded", and OpenCode
+  retried until the limit. The coder never ran the brief's final checks.
+- **Tests:** 8/8 and ruff clean, run by the judge. Nine planted bugs (weighting, parent mapping, joined parts, no
+  clip, no cos-latitude, degrees, directed edges, blanks, an outcome column read) each failed the tests on the
+  reference before the run.
+- **Tool log:** read the test file; listed the folder and read `pyproject.toml`; wrote only `src/geo2018.py`; one edit.
+- **Exact comparison:** full output byte-identical to the hidden reference (`2ea1ffdb…`, `ccd2a4aa…`).
+- **Failure (F-019 candidate, `too-much-context`):** root cause: a brief with numeric geometry invites long reasoning,
+  and the loaded context is shared by 4 slots; nothing stops the run when the provider reports a full context.
+  Prevention, proposed to the owner: `run_coder.sh` stops at the first "Context size has been exceeded" and reports
+  it, instead of retrying to the time limit; geometry-heavy briefs give the exact formulas (as this one did) and
+  stay at 4 or fewer functions.
