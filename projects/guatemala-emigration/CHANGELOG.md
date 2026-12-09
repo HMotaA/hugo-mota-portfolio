@@ -4,6 +4,8 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-09
 
+- **docs(part2):** spatial grading confirmed by the owner: pre-registered models primary, spatial models kept as a
+  reference, claims graded by robustness (`docs/results-part2.md`).
 - **feat(summaries):** GP length-scale rule and errors per held-out department (`src/summaries.py`, B-012,
   accepted first attempt). Border distance, capital distance and earlier emigration pass the rule; no theme does.
 - **feat(spatial):** Moran's I and the per-theme spatial sensitivity as tested code (`src/spatial.py`,

@@ -75,8 +75,8 @@ department-level rate) then compete with it, and their estimates move (spatial c
 *The American Statistician* 64(4)). Neither version is "the truth": without the term, the intervals ignore spatial
 correlation; with it, geography is partly absorbed by a term that has no meaning of its own.
 
-**Decision (provisional, for the owner to confirm):** the pre-registered models stay primary (rules before results);
-the claims are graded by robustness.
+**Decision (confirmed by the owner, 2026-12-09):** the pre-registered models stay primary (rules before results);
+the spatial models are kept and reported beside them as a reference; the claims are graded by robustness.
 - **Robust to both specifications:** urban share (effect, within departments) and education (association).
 - **Not robust:** distance to the Mexican border and earlier emigration are reported as "stable in the pre-registered
   model, not robust to a spatial term". Distance to the capital's positive estimate appears only with the spatial term
