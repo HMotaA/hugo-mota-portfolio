@@ -81,3 +81,23 @@ prevention.
 - **Tool log:** read the test file, wrote only the two files, ran the checks.
 - **Exact comparison:** `part2.py` identical to the reference; `glmm.R` identical except a missing final newline (added
   by the judge). Full-data output compared after the official run.
+
+## B-007 to B-010: prediction comparison (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; four **exact-code briefs** run one after another, each with its own test
+  file committed with it (F-016): B-007 fold frames and baselines (6 functions), B-008 model (c) in R, B-009 models
+  (d) and (e) (4 functions), B-010 scores and comparison (4 functions).
+- **Time:** 29 s, 41 s, 47 s, 41 s. **All accepted on the first attempt**; each ran its own final checks.
+- **Tests:** 6, 2, 4 and 7. Planted bugs caught: 8/8, 9/9, 9/11, 8/8 (after fixes below). Not caught, accepted:
+  the boosting stop rule `>=` vs `>` (differs only on an exact deviance tie) and 3 vs 10 GP restarts (same optimum on
+  the test data); the exact comparison covers both.
+- **Test gaps found by planting, fixed before the runs:** the municipality and department variances of (c) were
+  absorbed by the spatial term on a synthetic line (departments interleaved, noise raised); the comparison rule
+  needed uneven folds, a gain exactly at the threshold and a seed-sensitive interval. One expected value of mine was
+  wrong (a bootstrap quantile, 1.5 for 1.125) and was corrected with its derivation.
+- **Tool logs:** each wrote only its files and ran the checks; B-008 made one edit and B-007 did not read the test file.
+- **Exact comparison:** all source identical to the reference except `glmm_pred.R`'s missing final newline (second
+  time after B-006; added by the judge). The four output files of the full run are byte-identical to the reference.
+- **Judge's own failure:** the first reference run used 6 processes that each started a full set of BLAS threads
+  (load average 112); stopped after 27 minutes before writing any result. `compare.main` now sets one math thread
+  per worker. Lesson proposed for the studio skills.

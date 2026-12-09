@@ -2,6 +2,16 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-09
+
+- **results(prediction):** five models compared by leaving out one development department at a time
+  (`src/predict_base.py`, `src/predict_glmm.py`, `src/predict_ml.py`, `src/glmm_pred.R`, `src/compare.py`; B-007 to
+  B-010, all accepted first attempt). No model beats the earlier-emigration baseline (b) (MAE 3.45 points; best gain
+  +0.32, 95% interval −0.13 to +0.72); only (b) is calibrated. `docs/results-prediction.md`, `reports/prediccion/`.
+- **results(part2):** the pre-registered spatial trigger fired (Moran's I 0.18, p = 0.001). Spatial sensitivity of the
+  per-theme models: urban share and education hold; border distance and earlier emigration do not (provisional
+  grading, owner to confirm). Prereg amendment 3 fixes the comparison details before scoring. D-21, D-22 recorded.
+
 ## 2026-12-08
 
 - **feat(part2):** per-theme binomial multilevel models with department means and stability (`src/part2.py`,
