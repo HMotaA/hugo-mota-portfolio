@@ -4,6 +4,10 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-08
 
+- **docs(prereg): pre-registration of part 2 committed** (`docs/prereg-part2.md`, renamed from the draft) before any
+  outcome model. Hugo's decision: the 4 unidentified themes are labelled adjusted associations, and every theme's
+  model adds department means (Mundlak terms; plan amendment 3). Edges and fixed values set under Hugo's standing
+  instruction; changeable by dated amendment until the first outcome model.
 - **docs(prereg):** draft v2 of the part-2 pre-registration (`docs/prereg-part2-draft.md`): a 42-edge causal diagram
   with latent income and department factors, one model per theme, 14 outcome-free checks with an exact power rule,
   and proposed fixed values. Cold-reviewed (13 findings, all applied). Under the diagram, 4 of 10 themes (earlier

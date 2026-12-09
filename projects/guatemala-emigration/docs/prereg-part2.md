@@ -1,7 +1,10 @@
-# Pre-registration draft, part 2: causal diagram and fixed values (DRAFT v2, 2026-12-08)
+# Pre-registration, part 2: causal diagram and fixed values (committed 2026-12-08, before any outcome model)
 
-**Status: a draft for Hugo's review; it binds nothing.** The rules bind only when Hugo approves them and they are
-committed as the pre-registration (plan §5). v2 applies a cold review (3 blockers, 5 major, 5 minor findings; §7).
+**Status: binding.** Committed before any outcome model was fitted; it changes only by dated amendments appended at
+the end (the `pre-registration` skill). Hugo decided the identification question on 2026-12-08 (§6); the edges and the
+values in §5 are set on Claude's recommendation under Hugo's standing instruction of the same day ("don't wait for my
+approval, only if you find a major issue"). v2 of the draft applied a cold review (3 blockers, 5 major, 5 minor; §7).
+The comparison rules and thresholds stay those of plan §5 (committed in `93920e0`, amendments in the plan).
 
 **Disclosure (plan §5 step 0 says "drawn before any data is opened"):** this diagram was drawn after the data audit,
 which read the 2002 inputs, the 2018 geography and one outcome number: the correlation of 0.52 between the 1992–2002
@@ -156,9 +159,23 @@ models come from the single PCA fit on the development departments (plan §4); p
 
 **What this means.** Under this diagram, 6 of 10 themes have a measured adjustment set and are read as total effects.
 Earlier, Education, Housing and Services do not: income or department factors open a back-door path no measured
-variable closes. Their coefficients are written "goes with, after adjusting for …", never "causes". The department
-random intercept adjusts for Dept only if Dept is unrelated to the themes, which is implausible for Earlier; the
-**Mundlak option** (add department means of each municipal theme) is open for Hugo (§6).
+variable closes. Their coefficients are written "goes with, after adjusting for …", never "causes".
+
+**Department means (Mundlak terms; Hugo, 2026-12-08; plan amendment 3).** The department random intercept adjusts for
+department factors only if they are unrelated to the themes, which is implausible (drought and violence follow
+geography and poverty). So each theme's model also includes, for the theme and for every municipal variable in its
+adjustment set, its **department mean** (unweighted mean over the department's development municipalities, from the
+same development PCA fit). Each municipal coefficient then measures the association **within departments**, and
+department factors cannot bias it. Earlier is itself a department value, so it has no department mean and its model
+gets none: department factors still confound it, and it stays an adjusted association between 18 departments.
+Unmeasured income varies within departments, so Mundlak terms do not change the labels of Education, Housing and
+Services. Labels, final:
+- **Total effect, within departments:** Geography, Identity, Urban, Age, Farm, Labour.
+- **Adjusted association, within departments:** Education, Housing, Services (unmeasured income).
+- **Adjusted association, between 18 departments:** Earlier (department factors).
+
+The department means enter the per-theme coefficient models only. The all-themes prediction model (plan §5 (c)) and
+the comparison models stay as the plan states, so the comparison rule is unchanged.
 
 Earlier's path through Housing (Earlier → Housing → Y) belongs to **Earlier's** total, not Housing's: Housing's model
 adjusts for Earlier.
@@ -192,7 +209,7 @@ effective n minus the size of the conditioning set; below 0.8, the check is "uni
 | 13 | Age ⟂ Housing | Earlier, Farm, Identity, Urban |
 | 14 | Age ⟂ Services | Earlier, Identity, Urban |
 
-## 5. Values to fix in the pre-registration (proposed)
+## 5. Fixed values
 
 | Item | Proposed value |
 |---|---|
@@ -203,11 +220,12 @@ effective n minus the size of the conditioning set; below 0.8, the check is "uni
 | Seeds | one master seed 20261208; separate streams per use derived with `numpy.random.SeedSequence(20261208).spawn` |
 | Stability | 200 distinct subsets (drawn without repeats) of the 816 ways to drop 3 of the 18 development departments |
 
-## 6. Open for Hugo
+## 6. Decisions
 
-1. The 4 unidentified themes: accept "adjusted association" labels (recommended), or add the Mundlak terms.
-2. The 24 assumption edges: approve or change.
-3. Approve the values in §5.
+1. **The 4 unidentified themes (Hugo, 2026-12-08): both.** They are labelled adjusted associations, and every
+   theme's model adds department means (§3, plan amendment 3).
+2. **The 24 assumption edges and the values in §5:** set on Claude's recommendation (see Status). Hugo may change them
+   by a dated amendment until the first outcome model is fitted; after that, only under the amendment rules.
 
 ## 7. What the cold review changed (v1 → v2)
 

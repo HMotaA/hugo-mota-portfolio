@@ -135,6 +135,11 @@ only as a secondary view, with false-discovery-rate control and a spatial block 
    narrow and the gap map would flag almost everything). Residual
    spatial check: if Moran's I on residuals has p < 0.05, a spatial random effect (BYM2, from municipal centroids'
    neighbours) is added. This is stated now, not decided later.
+   **Amendment 3 (2026-12-08, before any outcome model; Hugo's decision):** each theme's own coefficient model
+   (step 0) also includes the department mean of the theme and of each municipal variable in its adjustment set
+   (Mundlak terms), so its coefficient is a within-department association that department factors cannot bias.
+   Earlier emigration, a department value, gets none. Labels per theme, the causal diagram and all fixed values are
+   in `docs/prereg-part2.md`. The prediction models and the comparison rule (steps 5 to 7) are unchanged.
 5. **Prediction comparison (secondary), each defined as it runs in a fold:**
    - (a) national mean of the training departments, household-weighted;
    - (b) earlier emigration only: a logit fit from the 1992–2002 department rate (known for the held-out department,
