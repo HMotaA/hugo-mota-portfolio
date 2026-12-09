@@ -69,8 +69,8 @@ deviation). Types are numbered by urban share, which uses no outcome.
 | 2 | test | 12 | **8.28% (5.13 to 11.75)** | 6.50% |
 
 **Reading (descriptive, computed after the types).**
-- In development, households in type 2 municipalities had an emigrant who left in 2008–2018 about twice as often as
-  those in type 1 (6.0% against 2.9%), and the intervals do not overlap. The 65 test municipalities, assigned
+- In development, 6.0% of households in type 2 municipalities had an emigrant who left in 2008–2018, against 2.9%
+  in type 1 (a ratio of 2.1), and the intervals do not overlap. The 65 test municipalities, assigned
   afterwards, show the same gap (8.3% against 3.8%).
 - Earlier emigration, a department-level figure, is about the same in both types (6.2% and 6.3%). The 2018 gap is
   therefore not simply "places that already sent people", though a department-level rate is a coarse measure.

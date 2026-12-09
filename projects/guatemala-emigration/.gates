@@ -1,6 +1,6 @@
 # Gates for projects/guatemala-emigration (studio judge-review/scripts/gate.sh; run from this folder).
 python3 ../../scripts/check_links.py README.md data/ine2002/README.md docs/crosswalk-check.md
-python3 ../../../studio/skills/story-audit/scripts/claim_check.py README.md CHANGELOG.md docs/crosswalk-check.md
+python3 ../../../studio/skills/story-audit/scripts/claim_check.py README.md CHANGELOG.md docs/crosswalk-check.md docs/results-part2.md docs/results-prediction.md docs/results-part3-municipios.md
 cd data/ine2002 && shasum -a 256 -c --quiet SHA256SUMS
 cd data/crosswalk && shasum -a 256 -c --quiet SHA256SUMS
 /opt/anaconda3/bin/python3 -m ruff check src tests
