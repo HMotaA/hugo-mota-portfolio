@@ -70,7 +70,7 @@ named user for a 15-minute round by 2027-01-06 → portfolio-only.
 - **Earlier emigration:** 2002 households with someone who left in 1992–2002 (Cuadro 16 × total households;
   department level). Definitions are compared in a short table: 2002 asked per household for the last 10 years; 2018
   lists each emigrant with a year.
-- **Inputs:** about 150 verified 2002 variables (22 tables), grouped into **pre-registered theme indices** (§4);
+- **Inputs:** 228 verified 2002 variables from 22 tables (counted in the data audit; first estimated at about 150), grouped into **pre-registered theme indices** (§4);
   distance to the Mexico border and to the capital from household-weighted centroids of 2018 dwellings, on 2002
   boundaries. **The centroids are a 2018 measurement** (stated on the page); settlement patterns move little in
   16 years, so the leak is small, but it is disclosed.

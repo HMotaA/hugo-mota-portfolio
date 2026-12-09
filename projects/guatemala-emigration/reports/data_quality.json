@@ -13,7 +13,13 @@
         "rows": 3275931,
         "matches_ine_published_hash": false,
         "ine_published_sha256": "ef418687bf3997f43f5f876af0a8a0c95409b5360abaa9a1c0dae83563f6b5c2",
-        "note": "same size as INE's listing, different content; household total equals INE's published 3,275,931"
+        "note": "same size as INE's listing, different bytes (file starts with a byte-order mark; cause unconfirmed). Households per municipality equal INE table B2.2 in all 340 municipalities (largest gap 0)",
+        "content_check": {
+          "against": "INE Cuadro B2.2 (households by municipality)",
+          "municipalities": 340,
+          "disagree": 0,
+          "max_abs_gap": 0
+        }
       },
       {
         "name": "censo2002_municipios_formato_largo.csv (INE 2002 report, extracted)",
@@ -59,7 +65,8 @@
         "value": "0",
         "count": 27212
       }
-    }
+    },
+    "sentinels_scope": "national counts (include the 4 test departments); never broken down below the national total"
   },
   "duplicates": {
     "exact_dropped": 0,
@@ -81,7 +88,7 @@
         "source": "documented"
       },
       {
-        "rule": "14 exact 2002 identities across tables through the row key (see docs/crosswalk-check.md)",
+        "rule": "19 exact 2002 identities across tables through the row key",
         "violations": 0,
         "source": "documented"
       },
@@ -94,7 +101,34 @@
           2.36
         ]
       }
-    ]
+    ],
+    "category_sums": {
+      "blocks_checked": 32,
+      "municipalities": 331,
+      "blocks_failing": 4,
+      "failures": {
+        "d1 desocupados": {
+          "1301": -6,
+          "1302": 64,
+          "1304": 2,
+          "1307": -60
+        },
+        "d5 piso": {
+          "2009": -3,
+          "2010": 3
+        },
+        "a2 idioma (test dept)": {
+          "1503": -3,
+          "1508": 3
+        },
+        "a8 rama (test dept)": {
+          "1221": 11,
+          "1226": -8,
+          "1227": -3
+        }
+      },
+      "note": "each failing block holds a cell derived from the department total or resolved by the column sum; pinned in tests"
+    }
   },
   "order_and_entities": {
     "ordered_by": "municipality code",
@@ -107,20 +141,21 @@
     "seed": 20261208,
     "rows": {
       "dev": 266,
-      "test": 65,
-      "locked": 65
+      "test_locked": 65
     },
     "test_sha256": "e0ca362b939ff3c9ac300672188cc7d0baf3661e288a34ea338e4750ff97405f",
-    "near_duplicates_across_split": 0
+    "near_duplicates_across_split": 0,
+    "test_inputs_read": "2002 inputs of test departments read for completeness, sum and drift checks; no 2018 value"
   },
   "drift": {
     "max_psi": 1.178,
     "n_features_psi_over_0_1": 207,
     "n_features": 223,
     "adversarial_auc": 0.868,
-    "basis": "2002 inputs as shares of population, no outcomes",
+    "basis": "223 of 228 inputs (5 A3 columns with empty cells left out), each divided by municipal population; check-only base",
     "passed": null,
-    "note": "group split by department: drift expected and reported, not a pass/fail gate"
+    "note": "group split by department: drift expected and reported, not a pass/fail gate",
+    "n_inputs_total": 228
   },
   "dev_only": {
     "informative_sentinels": [],
@@ -139,6 +174,29 @@
       "median": 0.96,
       "max": 6.1
     },
-    "municipalities_under_1000_households": 6
-  }
+    "municipalities_under_1000_households": 6,
+    "lowest_target": {
+      "muni_2002": 1608,
+      "name": "Senahú",
+      "hogares": 16573,
+      "hogares_emig_2008_2018": 2,
+      "hogares_emig_cota_sup": 69,
+      "recomputed_by_sql": 2
+    },
+    "municipalities_per_department": {
+      "min": 5,
+      "max": 31
+    },
+    "averages_dropped_cells": 1655,
+    "outcome_association_disclosed": {
+      "what": "department-level correlation, 1992-2002 rate vs 2018 target, 18 dev departments",
+      "value": 0.52,
+      "status": "disclosed, not a result"
+    }
+  },
+  "pending": [
+    "2018 distance inputs and neighbour list: audit before any model (D-16)",
+    "fresh HOGAR_BDP from INE",
+    "INE terms of use"
+  ]
 }

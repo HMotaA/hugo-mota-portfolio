@@ -4,6 +4,11 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-08
 
+- **fix(audit):** cold review of the data audit, 10 findings applied. HOGAR_BDP checked against INE's published
+  households per municipality (340 of 340 equal). 32 category-sum blocks checked: 4 fail in 11 rows that hold a derived
+  cell (kept, flagged, pinned by a test). Contract now hard-codes both hashes, tests all 19 identities, the split's
+  coverage and the category sums. The outcome correlation moved to a disclosure; 2018 distance inputs to be audited
+  before any model.
 - **feat(data):** development dataset (266 municipalities × 239 columns) from `src/dataset.py`, written by the local
   model (B-002, accepted first time, identical to the hidden reference). Data audit: `reports/data_quality.json`,
   `docs/data-decisions.md` (16 decisions; open: HOGAR_BDP's hash differs from INE's published one, though its
