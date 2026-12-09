@@ -173,3 +173,13 @@ prevention.
 - **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 10 passed, ruff clean.
 - **Exact comparison:** source identical to the hidden reference.
 - **Runs:** `ari` 19 s; `gp` 2 min 52 s on 9 workers (108 GP fits), with thread variables set before Python started.
+
+## B-018: residual checks (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 4 functions + `main`. **Time:** 91 s. **First attempt:
+  accepted.** Tool log: read the test file, wrote the file once, ran pytest and ruff.
+- **Tests:** 8/8; ruff clean. 16 planted bugs, 16 caught after strengthening. A first pass missed "curvature from the
+  raw p-value instead of Holm"; a planted weak curvature (raw p 0.005, Holm 0.08) closed it.
+- **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 8 passed, ruff clean.
+- **Exact comparison:** source identical to the hidden reference.
+- **Run:** 52 s; R run with `LANGUAGE=en`, stderr kept, scanned by `fit_warnings.py`: no warnings in 12 fits.

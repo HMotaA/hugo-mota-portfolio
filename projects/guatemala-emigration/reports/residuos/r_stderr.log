@@ -1,0 +1,24 @@
+=== dist_capital_km,dist_frontera_mx_km,m_dist_capital_km,m_dist_frontera_mx_km
+
+=== Identity__maya,Identity__idioma_maya,dist_capital_km,dist_frontera_mx_km,m_Identity__maya,m_Identity__idioma_maya,m_dist_capital_km,m_dist_frontera_mx_km
+
+=== emig_previa_1992_2002_pct,dist_capital_km,dist_frontera_mx_km,Identity__maya,Identity__idioma_maya,m_dist_capital_km,m_dist_frontera_mx_km,m_Identity__maya,m_Identity__idioma_maya
+
+=== Education,emig_previa_1992_2002_pct,Identity__maya,Identity__idioma_maya,Urban__urbana,m_Education,m_Identity__maya,m_Identity__idioma_maya,m_Urban__urbana
+
+=== Age,emig_previa_1992_2002_pct,Identity__maya,Identity__idioma_maya,Urban__urbana,m_Age,m_Identity__maya,m_Identity__idioma_maya,m_Urban__urbana
+
+=== Urban__urbana,emig_previa_1992_2002_pct,dist_capital_km,dist_frontera_mx_km,m_Urban__urbana,m_dist_capital_km,m_dist_frontera_mx_km
+
+=== Labour,emig_previa_1992_2002_pct,Education,Farm,Urban__urbana,m_Labour,m_Education,m_Farm,m_Urban__urbana
+
+=== Farm,emig_previa_1992_2002_pct,dist_capital_km,dist_frontera_mx_km,Identity__maya,Identity__idioma_maya,Urban__urbana,m_Farm,m_dist_capital_km,m_dist_frontera_mx_km,m_Identity__maya,m_Identity__idioma_maya,m_Urban__urbana
+
+=== dist_capital_km,dist_frontera_mx_km,emig_previa_1992_2002_pct,m_dist_capital_km,m_dist_frontera_mx_km
+
+=== Identity__maya,Identity__idioma_maya,dist_capital_km,dist_frontera_mx_km,emig_previa_1992_2002_pct,m_Identity__maya,m_Identity__idioma_maya,m_dist_capital_km,m_dist_frontera_mx_km
+
+=== Services,emig_previa_1992_2002_pct,Identity__maya,Identity__idioma_maya,Urban__urbana,m_Services,m_Identity__maya,m_Identity__idioma_maya,m_Urban__urbana
+
+=== Housing,emig_previa_1992_2002_pct,Farm,Identity__maya,Identity__idioma_maya,Urban__urbana,m_Housing,m_Farm,m_Identity__maya,m_Identity__idioma_maya,m_Urban__urbana
+
