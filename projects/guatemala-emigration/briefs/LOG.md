@@ -183,3 +183,25 @@ prevention.
 - **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 8 passed, ruff clean.
 - **Exact comparison:** source identical to the hidden reference.
 - **Run:** 52 s; R run with `LANGUAGE=en`, stderr kept, scanned by `fit_warnings.py`: no warnings in 12 fits.
+
+## B-019: R in English, stderr kept (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 1 function. **Time:** 20 s. **First attempt: accepted.**
+  It wrote the file without a final newline, saw it, added one with `printf`, and re-ran the checks.
+- **Tests:** 6/6, against real `Rscript` (an English warning even with `LANGUAGE=es`; the log appends; a warning
+  without a log; failure raises with R's message; environment kept). 10 planted bugs, 10 caught.
+- **Dry run:** the brief's code block and commands on a scratch worktree: 6 passed, ruff clean. The first attempt to
+  start the coder was refused by `run_coder.sh` because the repo had uncommitted work (the guard working).
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-020: every R call through rlog (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; diff brief across 3 files (2 edits each). **Time:** 3 min 58 s, most of it
+  the tests' three real R fits. **First attempt: accepted.** 9 edits rather than 6, with the same end result. The
+  reads, glob and grep stayed inside the three files and `src/`.
+- **Tests:** `tests/test_r_calls.py` (no direct `subprocess` in `src/` outside `rlog.py`; each call site writes the
+  named log) plus the three modules' existing tests.
+- **Dry run:** `dry_run_brief.py` (the diff applies; the brief's commands pass on the reference).
+- **Exact comparison:** all three files identical to the reference.
+- **Brief rule check:** a refactor across 3 files goes against "one file each" (F-006). It worked here because
+  every change was an exact diff of 2 lines per file. Logged as an exception, not a new rule.

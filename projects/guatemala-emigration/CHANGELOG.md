@@ -4,6 +4,18 @@ Newest first. Every change gets an entry.
 
 
 
+
+## 2026-12-09: ds-audit fix list (Parts 1–3)
+- **Seeds** (`docs/rule-seeds.md`, `src/seed_check.py`, B-017; `reports/semillas/`): 3 more seeds for the GP and the
+  Part 3 stability change no verdict (e_lineal MAE 3.13–3.20; k = 2 ARI 0.84–0.90; k = 3 ARI 0.62–0.71).
+- **Residual checks** (`docs/rule-residuals.md`, `src/residual_checks.py`, B-018; `reports/residuos/`): no curvature
+  after Holm; every model's residuals cluster on the map (Moran's I 0.19–0.22).
+- **Disclosures** in the three results docs: Holm and BH for Part 2 (computed after), residuals, GP limits, boosting
+  at its smallest tree count, calibration-in-the-large, (c)'s median-type target, the bootstrap limit, test-easier
+  departments, the weak step-9 consistency check, Part 3 interval and covariance caveats.
+  `reports/disclosed_warnings.json` lists every Python fit warning with its reason.
+- **R logging** (`src/rlog.py`, B-019; B-020): every R call runs with English messages and keeps stderr, in the
+  log named by `R_STDERR_LOG` or as a Python warning.
 ## 2026-12-09: pre-registered k = 5 graph sensitivity (ds-audit E1)
 - `src/knn_graph.py` (B-016) and `data/derived/vecinos_knn5_dev.csv` (833 edges). The Part 2 spatial sensitivity
   was rerun on this graph (`reports/espacial_knn5/`): Moran's I 0.14 (p = 0.001). Education's interval now reaches
