@@ -140,3 +140,13 @@ prevention.
   seed streams that do not change results on easy data); a spy test on the calls closed them.
 - **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 7 passed, ruff clean.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-015: municipality types (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 3 functions + `main`. **Time:** 44 s. **First attempt:
+  accepted.** Tool log: read the test file, wrote the file once, ran pytest and ruff.
+- **Tests:** 6/6; ruff clean. 18 planted bugs, 18 caught after strengthening (a first pass missed 6: seed and
+  resample choices invisible on 3-row groups, median vs mean on symmetric values, unstandardised inputs, and test rows
+  numbered by raw label; a 12-row fixture, asymmetric values and spies on the fit and numbering closed them).
+- **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 6 passed, ruff clean.
+- **Exact comparison:** source identical to the hidden reference.
