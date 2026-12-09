@@ -4,6 +4,10 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-08
 
+- **feat(part2):** per-theme binomial multilevel models with department means and stability (`src/part2.py`,
+  `src/glmm.R`, B-006, accepted first attempt). Development departments only: 4 of 10 themes stable (Mexican border
+  distance, urban share, earlier emigration, education). Results in `reports/part2_models.csv` and
+  `docs/results-part2.md`; spatial check and prediction comparison still to do.
 - **feat(dag):** theme indices (`src/themes.py`, B-004) and the outcome-free checks of the causal diagram
   (`src/dagchecks.py`, B-005), both accepted first attempt. Results in `reports/dag_checks.csv`: 4 of 21 tests failed
   (Farm and Age tied to Education and Services), so pre-registration amendment 1 adds income → Farm and income → Age;
