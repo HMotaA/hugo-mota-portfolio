@@ -4,6 +4,8 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-09
 
+- **docs(step9):** rule for opening the 4 test departments once, committed before opening (`docs/rule-step9.md`,
+  Hugo's word 2026-12-09).
 - **docs(part4):** design note draft (`docs/design-part4.md`): variables with dictionary codes, household rebuild,
   person-year cells in DuckDB, scikit-learn in place of LightGBM/PyTorch (not installed). Corrects §6b: the census does
   not say whether an emigrant was the head, so the 2018 head is used as a proxy.
