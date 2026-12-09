@@ -4,6 +4,10 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-09
 
+- **results(part3):** municipality types (`src/gmm_types.py` B-014, `src/types_muni.py` B-015, both accepted first
+  attempt; `reports/tipos_municipios/`, `docs/results-part3-municipios.md`). No k passes the rule; k = 2 reported as
+  unstable. Type 2 (Maya-majority, poorer, nearer the Mexican border) had 6.0% of households with a 2008–2018
+  emigrant against 2.9% in type 1 (development); test municipalities show the same gap.
 - **docs(part3):** Hugo approved the Part 3 design note and its three deviations; two implementation details fixed
   before any fit (BIC edge case, type numbering by urban share).
 - **docs(part3):** design note draft (`docs/design-part3.md`): municipality GMM, household LCA on pattern counts,
