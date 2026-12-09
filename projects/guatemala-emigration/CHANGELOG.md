@@ -2,6 +2,14 @@
 
 Newest first. Every change gets an entry.
 
+
+## 2026-12-09: first ds-audit of Parts 1–3
+- `docs/ds-audit-parts1-3.md`: the studio `ds-audit` card. A cold audit corrected 7 of 29 rows. Fails: E1 (the
+  pre-registered k = 5 nearest-neighbour sensitivity was never run), E2 (GP and Part 3 ARI on one seed) and F4 (no
+  multiple-comparison control in Part 2: under Holm, computed after, only Urban and Earlier emigration remain).
+  Flags: C3, C4, C5, D3, F2. The card lists the blocked claims and a 5-item fix list.
+- C1: every R fit discarded its stderr; all 51 R fits were rerun with stderr kept, and there were no warnings. The
+  capture was proven by planting a warning, which exposed a scanner bug (Spanish "Aviso:"), fixed in studio PR #11.
 ## 2026-12-09
 
 - **results(part3):** municipality types (`src/gmm_types.py` B-014, `src/types_muni.py` B-015, both accepted first
