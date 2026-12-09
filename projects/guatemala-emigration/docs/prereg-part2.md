@@ -240,3 +240,29 @@ effective n minus the size of the conditioning set; below 0.8, the check is "uni
 | 7 | Drawn after the audit, not disclosed | disclosure at the top |
 | 8 | Overdispersion effect and PCA source missing | stated (§3) |
 | 9–13 | assumption count, sources, roles, §5 values, Holm | fixed |
+
+## Amendment 1 — 2026-12-08, after the outcome-free checks of §4, before any outcome model
+
+**What happened.** The §4 checks were run on the development data (a prototype first; the tested module
+`src/dagchecks.py` re-runs them, `reports/dag_checks.csv`). Department clustering is strong: effective n ranged from
+21 to 96 municipalities, so only 1 of 21 tests reached power 0.8 at a partial correlation of 0.3. Four tests failed
+after Holm across all 21 (bootstrap p < 0.001 each): Farm ⟂ Age (partial r 0.40), Farm ⟂ Education (−0.36),
+Farm ⟂ Services (−0.50), Age ⟂ Services (−0.36). Eight failed before correction.
+
+**Reading of the rule.** Plan §5 step 0 says a low-power check is "reported as uninformative, never as passed": low
+power stops a check from counting as passed; it does not excuse a failure. Failures are therefore counted at any
+power, and Holm runs across all tests. Nodes with two variables (Geography, Identity) are tested one variable at a
+time, inside the same Holm family.
+
+**Change.** All four failures tie Farm and Age to the income-linked themes, the pattern of one missing common cause.
+Two edges are added: Income → Farm (poverty and farm dependence) and Income → Age (poverty and household size). Both
+are drawn from the unmeasured-income node the diagram already had; no new node, no edge removed.
+
+**Consequences, recomputed by d-separation.**
+- Farm and Age lose identification. **Total effects (within departments): Geography, Identity, Urban, Labour.**
+  **Adjusted associations: Earlier (between departments), Education, Housing, Services, Farm, Age.**
+- The amended diagram implies 7 independences (13 tests). They are run once (round 2). If any fails after Holm, it
+  is reported as a known misfit and the diagram is **not** amended again: further edges chosen from the data would be
+  structure learning, which plan §5 step 0 rules out.
+
+**Disclosed.** The amendment follows outcome-free results only; no 2018 outcome was read.
