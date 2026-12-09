@@ -4,6 +4,11 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-08
 
+- **feat(data):** development dataset (266 municipalities × 239 columns) from `src/dataset.py`, written by the local
+  model (B-002, accepted first time, identical to the hidden reference). Data audit: `reports/data_quality.json`,
+  `docs/data-decisions.md` (16 decisions; open: HOGAR_BDP's hash differs from INE's published one, though its
+  household total matches), contract tests; plan amendment 2 (household size from D1 and C2); census month corrected
+  to July–August 2018. Disclosed: one department-level outcome correlation computed during the audit (D-16).
 - **test(dataset):** row key for the 2002 tables (`data/crosswalk/filas_2002_a_codigo.csv`; A2 prints two Santa Rosa
   municipalities in the opposite order, found by names and confirmed by 14 exact identities); brief B-002 and its
   tests for the development dataset.

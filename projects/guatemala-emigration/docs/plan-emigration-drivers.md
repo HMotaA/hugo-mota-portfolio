@@ -65,7 +65,7 @@ named user for a 15-minute round by 2027-01-06 → portfolio-only.
     household if it has a listed emigrant in the window, **or** answered yes and has a 9999 year or an emigrant
     without details. The lower bound (the primary target) counts declared years in the window only.
   - **Window note (same amendment):** "2008–2018" means calendar years 2008 to 2018 inclusive (the owner's decision;
-    about 10.9 years up to the November 2018 count, against 10 years in 2002). A 2009–2018 version is kept as a
+    about 10.6 years up to the July–August 2018 count, against 10 years in 2002; corrected the same day from "10.9 years up to the November 2018 count", which had the census month wrong). A 2009–2018 version is kept as a
     sensitivity check.
 - **Earlier emigration:** 2002 households with someone who left in 1992–2002 (Cuadro 16 × total households;
   department level). Definitions are compared in a short table: 2002 asked per household for the last 10 years; 2018
@@ -84,11 +84,15 @@ named user for a 15-minute round by 2027-01-06 → portfolio-only.
 | Education | literacy, schooling, attendance (A4, A5) | PC1 |
 | Farm work | agriculture share of jobs, own-account and unpaid family work (A7–A9) | PC1 |
 | Labour market | activity and unemployment (A6, A10, A11) | PC1 |
-| Age and households | share 15–17 and 18–59, sex ratio, household size (A1, A3, C1) | PC1 |
+| Age and households | share 15–17 and 18–59, sex ratio, household size (A1; household size = D1 population in private dwellings ÷ C2 households, amendment 2) | PC1 |
 | Urban | urban share (A1) | the share itself |
 | Identity and language | Maya share, Mayan language share (A2) | the shares themselves (2 inputs) |
 | Geography | border distance, capital distance | 2 inputs |
 | Earlier emigration | 1992–2002 department rate | 1 input |
+
+**Amendment 2 (2026-12-08, data audit, before any model):** household size comes from D1 and C2 (complete for all
+331 municipalities) instead of A3 and C1: A3 has 74 doubtful cells and C1's municipal averages lost their decimal point
+in the scan (`docs/data-decisions.md` D-06 to D-08).
 
 Each PC1 is fitted **inside each training fold only** and its loadings are published. **Sign anchor:** PCA can
 flip PC1 between folds, so each PC1 is turned to give its anchor variable a positive loading: Services = share with

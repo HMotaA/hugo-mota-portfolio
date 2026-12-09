@@ -14,3 +14,14 @@ prevention.
 - **Independent recompute:** development totals matched by SQL on the raw files (2,835,795; 108,601).
 - **Judge notes:** the upper-bound line relies on `&` binding tighter than `|`; correct, slightly harder to read. No
   failure to log.
+
+## B-002: development dataset (2026-12-08)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief with the algorithm; 4 functions + `main`.
+- **Time:** 87 s. **First attempt: accepted.**
+- **Tests:** 7/7; ruff clean after its own docstring-length edits. Five planted bugs (averages kept, lower-case names,
+  test-row guard, two-column key, dropped unkeyed rows) each failed the tests on the reference.
+- **Tool log:** read the test file; also listed the folder and read `pyproject.toml` (harmless, not denied); wrote
+  only `src/dataset.py`; ran the brief's checks after each edit.
+- **Exact comparison:** full output byte-identical to the hidden reference (`e9d1a57a…`).
+- **Judge notes:** adds `fillna("")` before the `promedio` test (harmless). No failure to log.
