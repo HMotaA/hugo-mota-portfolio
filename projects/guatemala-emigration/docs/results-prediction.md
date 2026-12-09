@@ -41,5 +41,19 @@ mean absolute error with a 95% interval above zero. The best gain was 0.32 point
   equal to six decimals.
 - **Rules before results:** amendment 3 (comparison details) was committed and pushed before any prediction was
   scored; one run was stopped for processor overload before it wrote any result, and restarted with the same models and only one math thread per worker.
-- **Not done:** the length-scale reading of plan §5 (e) and per-department errors are in `predicciones.csv` and
-  `ajustes.json` but not yet summarised; the test departments stay locked until step 9.
+- **Test departments** stay locked until plan step 9.
+
+## Second readings (`src/summaries.py`, B-012)
+
+**Length-scale rule (plan §5 (e), first GP run).** An input is read only if it ranks in the top 3 by shortest length
+scale in at least 80% of the 18 folds (`reports/prediccion/escalas_gp.csv`): distance to the Mexican border (18 of 18),
+distance to the capital (17) and earlier emigration (17). No theme index passes (Services and Mayan language 1 each).
+**Caveat:** this run is the miscalibrated one (slope 0.06), so the reading says what that GP leaned on, not what drives
+emigration; it agrees with the per-theme models only in pointing at geography and earlier emigration.
+
+**Errors per held-out department** (`reports/prediccion/errores_departamento.csv`, mean absolute error in points):
+- Department 13 (31 municipalities, the largest fold) has the largest misses for every model: 5.7 (e, linear) to
+  9.5 (a); department 9 (24 municipalities) is next, 5.0 to 8.1.
+- Model (c) fails on department 17 (12 municipalities): 7.1 points against 0.75 to 1.6 for the others; its fixed part
+  extrapolates badly there. Model (d) fails on department 8 (8 municipalities): 6.5 against 1.7 for (a).
+- No model is best everywhere, which is what the wide intervals of the comparison already say.

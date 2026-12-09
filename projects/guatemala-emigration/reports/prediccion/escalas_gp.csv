@@ -1,0 +1,13 @@
+entrada,pliegues_top,proporcion,se_lee
+dist_frontera_mx_km,18,1.0,True
+dist_capital_km,17,0.9444444444444444,True
+emig_previa_1992_2002_pct,17,0.9444444444444444,True
+Identity__idioma_maya,1,0.05555555555555555,False
+Services,1,0.05555555555555555,False
+Age,0,0.0,False
+Education,0,0.0,False
+Farm,0,0.0,False
+Housing,0,0.0,False
+Identity__maya,0,0.0,False
+Labour,0,0.0,False
+Urban__urbana,0,0.0,False

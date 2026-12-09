@@ -113,3 +113,10 @@ prevention.
   newline to the R file itself; both files are identical to the reference.
 - **Judge's own failure:** I planted bugs into `src/spatial.R` while the reference run read that same file; the run
   was killed and rerun from a scratch copy of the script. Rule: never edit files a running job reads.
+
+## B-012: second readings of the comparison (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 3 functions + `main`. **Time:** 19 s. **First attempt:
+  accepted**; it ran its final checks (did not open the test file).
+- **Tests:** 4/4; 6 planted bugs caught after adding a tie check (the name tie-break first slipped through).
+- **Exact comparison:** source identical to the reference; official outputs equal the prototype readings.

@@ -4,6 +4,8 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-09
 
+- **feat(summaries):** GP length-scale rule and errors per held-out department (`src/summaries.py`, B-012,
+  accepted first attempt). Border distance, capital distance and earlier emigration pass the rule; no theme does.
 - **feat(spatial):** Moran's I and the per-theme spatial sensitivity as tested code (`src/spatial.py`,
   `src/spatial.R`, B-011, accepted first attempt); outputs in `reports/espacial/` replace the prototype files.
 - **results(prediction):** five models compared by leaving out one development department at a time
