@@ -4,6 +4,9 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-09
 
+- **docs(part4):** design note draft (`docs/design-part4.md`): variables with dictionary codes, household rebuild,
+  person-year cells in DuckDB, scikit-learn in place of LightGBM/PyTorch (not installed). Corrects §6b: the census does
+  not say whether an emigrant was the head, so the 2018 head is used as a proxy.
 - **docs(part2):** spatial grading confirmed by the owner: pre-registered models primary, spatial models kept as a
   reference, claims graded by robustness (`docs/results-part2.md`).
 - **feat(summaries):** GP length-scale rule and errors per held-out department (`src/summaries.py`, B-012,
