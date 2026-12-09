@@ -131,3 +131,12 @@ prevention.
 - **Dry run:** `dry_run_brief.py` only lints diff briefs; the brief's own commands were run by hand on a scratch
   worktree of the brief's commit with the brief's code block: 8 passed, ruff clean, file ends with a newline.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-014: number of mixture types (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 5 functions. **Time:** 41 s. **First attempt: accepted.**
+- **Tests:** 7/7; ruff clean. 20 planted bugs, 19 caught; the one missed (`spawn(5)` for `spawn(6)`) is not a bug,
+  because NumPy's spawned children do not depend on how many are spawned. A first pass missed 3 more (start counts and
+  seed streams that do not change results on easy data); a spy test on the calls closed them.
+- **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 7 passed, ruff clean.
+- **Exact comparison:** source identical to the hidden reference.
