@@ -59,6 +59,14 @@ named user for a 15-minute round by 2027-01-06 → portfolio-only.
     share is **never an input to any prediction model** (it would leak the target back in). They are handled only by
     two bounding runs: all of them inside the window, none of them. Base of the share, if it is described: 9999
     departures ÷ all 2018 emigrant records of the municipality.
+  - **Amendment 1 (2026-12-08, before any 2018 outcome was read):** the 2018 files show a second unknown. 27,212
+    households answered that someone left since 2002 but listed nobody, and households report 301,069 emigrants
+    against 242,203 listed with details (58,866 without year, sex or age). The upper bound therefore counts a
+    household if it has a listed emigrant in the window, **or** answered yes and has a 9999 year or an emigrant
+    without details. The lower bound (the primary target) counts declared years in the window only.
+  - **Window note (same amendment):** "2008–2018" means calendar years 2008 to 2018 inclusive (the owner's decision;
+    about 10.9 years up to the November 2018 count, against 10 years in 2002). A 2009–2018 version is kept as a
+    sensitivity check.
 - **Earlier emigration:** 2002 households with someone who left in 1992–2002 (Cuadro 16 × total households;
   department level). Definitions are compared in a short table: 2002 asked per household for the last 10 years; 2018
   lists each emigrant with a year.

@@ -3,3 +3,5 @@ python3 ../../scripts/check_links.py README.md data/ine2002/README.md docs/cross
 python3 ../../../studio/skills/story-audit/scripts/claim_check.py README.md CHANGELOG.md docs/crosswalk-check.md
 cd data/ine2002 && shasum -a 256 -c --quiet SHA256SUMS
 cd data/crosswalk && shasum -a 256 -c --quiet SHA256SUMS
+/opt/anaconda3/bin/python3 -m ruff check src tests
+/opt/anaconda3/bin/python3 -m pytest -q

@@ -1,0 +1,170 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "lmstudio/qwen/qwen4-35b-a3b",
+  "providers": {
+    "lmstudio": {
+      "models": {
+        "qwen/qwen4-35b-a3b": {
+          "body": {
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0
+          }
+        }
+      }
+    }
+  },
+  "permissions": [
+    {
+      "action": "*",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "tests/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "tests/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "data/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "data/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "config/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "config/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "docs/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "docs/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "briefs/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "briefs/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "sealed/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "sealed/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "scripts/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "scripts/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "opencode.json",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "opencode.json",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "pyproject.toml",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "pyproject.toml",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".gitignore",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": ".gitignore",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".gates",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": ".gates",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "README.md",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "README.md",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "CHANGELOG.md",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "CHANGELOG.md",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "src/__init__.py",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "src/__init__.py",
+      "effect": "deny"
+    }
+  ]
+}
