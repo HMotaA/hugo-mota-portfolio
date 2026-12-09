@@ -1,0 +1,240 @@
+{
+  "_note": "Theme definitions (plan §4), fixed 2026-12-08 before any outcome model. Each share = sum(num) / den, all columns of data/derived/dataset_dev.csv (or geo_2002.csv for Geography). 'anchor' is the share whose PC1 loading is made positive. Themes with method 'shares' enter as their shares, not a PC1. Dropped before any outcome: Housing's 'rancho_o_improvisada' (PC1 loading 0.00 on the development data; D-22).",
+  "themes": {
+    "Services": {
+      "method": "pc1",
+      "anchor": "agua_entubada",
+      "shares": {
+        "agua_entubada": {
+          "num": [
+            "b2__chorro_uso_exclusivo",
+            "b2__chorro_varios_hogares"
+          ],
+          "den": "b2__total_hogares"
+        },
+        "drenaje": {
+          "num": [
+            "b3__exclusivo_inodoro_drenaje",
+            "b3__compartido_inodoro_drenaje"
+          ],
+          "den": "b3__total_hogares"
+        },
+        "sin_servicio_sanitario": {
+          "num": [
+            "b3__no_disponen"
+          ],
+          "den": "b3__total_hogares"
+        },
+        "alumbrado_electrico": {
+          "num": [
+            "b4__alumbrado_electrico"
+          ],
+          "den": "b4__total_hogares"
+        },
+        "cocina_lena": {
+          "num": [
+            "b4__cocina_lena"
+          ],
+          "den": "b4__total_hogares"
+        },
+        "basura_servicio": {
+          "num": [
+            "c2__servicio_municipal",
+            "c2__servicio_privado"
+          ],
+          "den": "c2__total_hogares"
+        }
+      }
+    },
+    "Housing": {
+      "method": "pc1",
+      "anchor": "piso_tierra",
+      "shares": {
+        "piso_tierra": {
+          "num": [
+            "d5__tierra"
+          ],
+          "den": "d5__total_viviendas"
+        },
+        "pared_block_concreto_ladrillo": {
+          "num": [
+            "d3__block",
+            "d3__concreto",
+            "d3__ladrillo"
+          ],
+          "den": "d3__total_viviendas"
+        },
+        "pared_adobe": {
+          "num": [
+            "d3__adobe"
+          ],
+          "den": "d3__total_viviendas"
+        },
+        "techo_lamina": {
+          "num": [
+            "d4__lamina_metalica"
+          ],
+          "den": "d4__total_viviendas"
+        },
+        "techo_concreto": {
+          "num": [
+            "d4__concreto"
+          ],
+          "den": "d4__total_viviendas"
+        },
+        "hogar_propietario": {
+          "num": [
+            "b1__en_propiedad"
+          ],
+          "den": "b1__total_hogares"
+        }
+      }
+    },
+    "Education": {
+      "method": "pc1",
+      "anchor": "alfabeta",
+      "shares": {
+        "alfabeta": {
+          "num": [
+            "a4__alfabeta_total"
+          ],
+          "den": "a4__pob_7mas_total"
+        },
+        "sin_escolaridad": {
+          "num": [
+            "a4__esc_ninguno"
+          ],
+          "den": "a4__pob_7mas_total"
+        },
+        "media_o_superior": {
+          "num": [
+            "a4__esc_media_1_3",
+            "a4__esc_media_4_7",
+            "a4__esc_superior"
+          ],
+          "den": "a4__pob_7mas_total"
+        },
+        "asiste": {
+          "num": [
+            "a5__asist_publico",
+            "a5__asist_privado"
+          ],
+          "den": "a5__asist_total_7mas"
+        }
+      }
+    },
+    "Farm": {
+      "method": "pc1",
+      "anchor": "agricultura",
+      "shares": {
+        "agricultura": {
+          "num": [
+            "a8__r01_agricultura_caza_silvicultura_pesca"
+          ],
+          "den": "a8__total"
+        },
+        "agricultores_calificados": {
+          "num": [
+            "a9__o06_agricultores_calificados"
+          ],
+          "den": "a9__total"
+        },
+        "cuenta_propia": {
+          "num": [
+            "a7__cuenta_propia"
+          ],
+          "den": "a7__categoria_total"
+        },
+        "familiar_no_remunerado": {
+          "num": [
+            "a7__familiar_no_remunerado"
+          ],
+          "den": "a7__categoria_total"
+        }
+      }
+    },
+    "Labour": {
+      "method": "pc1",
+      "anchor": "tasa_actividad",
+      "shares": {
+        "tasa_actividad": {
+          "num": [
+            "a7__activa_total"
+          ],
+          "den": "a4__pob_7mas_total"
+        },
+        "actividad_mujeres": {
+          "num": [
+            "a7__activa_mujeres"
+          ],
+          "den": "a4__mujeres"
+        },
+        "desempleo": {
+          "num": [
+            "a6__desocupada_primera_vez",
+            "a6__desocupada_trabajo_antes"
+          ],
+          "den": "a6__pea_total"
+        }
+      }
+    },
+    "Age": {
+      "method": "pc1",
+      "anchor": "tamano_hogar",
+      "shares": {
+        "edad_15_17": {
+          "num": [
+            "a1__edad_15_17"
+          ],
+          "den": "a1__poblacion_total"
+        },
+        "edad_18_59": {
+          "num": [
+            "a1__edad_18_59"
+          ],
+          "den": "a1__poblacion_total"
+        },
+        "razon_hombres_mujeres": {
+          "num": [
+            "a1__hombres"
+          ],
+          "den": "a1__mujeres"
+        },
+        "tamano_hogar": {
+          "num": [
+            "d1__poblacion_particulares"
+          ],
+          "den": "c2__total_hogares"
+        }
+      }
+    },
+    "Urban": {
+      "method": "shares",
+      "shares": {
+        "urbana": {
+          "num": [
+            "a1__urbana"
+          ],
+          "den": "a1__poblacion_total"
+        }
+      }
+    },
+    "Identity": {
+      "method": "shares",
+      "shares": {
+        "maya": {
+          "num": [
+            "a2__pert_maya"
+          ],
+          "den": "a2__poblacion_total"
+        },
+        "idioma_maya": {
+          "num": [
+            "a2__idioma_maya"
+          ],
+          "den": "a2__idioma_total_3mas"
+        }
+      }
+    }
+  }
+}
