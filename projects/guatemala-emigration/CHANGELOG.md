@@ -4,6 +4,9 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-09
 
+- **results(step9):** the 4 test departments opened once (`src/step9.py`, B-013, accepted first attempt;
+  `reports/prueba/`). All models consistent with development; the development conclusion is **questioned**: gradient
+  boosting misses 0.79 points less than (b) on the test departments (no interval with 4 departments).
 - **docs(step9):** rule for opening the 4 test departments once, committed before opening (`docs/rule-step9.md`,
   Hugo's word 2026-12-09).
 - **docs(part4):** design note draft (`docs/design-part4.md`): variables with dictionary codes, household rebuild,

@@ -1,0 +1,82 @@
+{
+ "ajustes": {
+  "d": {
+   "depth": 3,
+   "trees": 50
+  },
+  "e": {
+   "length_scales": {
+    "Age": 1000.0,
+    "Education": 4.108321,
+    "Farm": 3.358498,
+    "Housing": 2.618817,
+    "Identity__idioma_maya": 3.593143,
+    "Identity__maya": 5.43415,
+    "Labour": 1000.0,
+    "Services": 4.047271,
+    "Urban__urbana": 2.713781,
+    "dist_capital_km": 0.852617,
+    "dist_frontera_mx_km": 0.866262,
+    "emig_previa_1992_2002_pct": 0.105392
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 2.103367,
+    "Education": 4.110303,
+    "Farm": 1.171977,
+    "Housing": 2.20014,
+    "Identity__idioma_maya": 0.189943,
+    "Identity__maya": 2.110222,
+    "Labour": 0.672415,
+    "Services": 0.445551,
+    "Urban__urbana": 100.807429,
+    "dist_capital_km": 0.529337,
+    "dist_frontera_mx_km": 0.501788
+   }
+  }
+ },
+ "conclusion": "questioned",
+ "mejora_vs_b": {
+  "a": -0.3052427464107833,
+  "c": 0.49986542898359154,
+  "d": 0.7851367977162251,
+  "e": 0.06410570679150308,
+  "e_lineal": 0.1274316631584016
+ },
+ "modelos": {
+  "a": {
+   "consistente": true,
+   "mae_prueba": 3.1203042837581503,
+   "peor_desarrollo": 9.480389384381102
+  },
+  "b": {
+   "consistente": true,
+   "mae_prueba": 2.815061537347366,
+   "peor_desarrollo": 7.129118203174417
+  },
+  "c": {
+   "consistente": true,
+   "mae_prueba": 2.3151961083637755,
+   "peor_desarrollo": 7.102643094271694
+  },
+  "d": {
+   "consistente": true,
+   "mae_prueba": 2.0299247396311415,
+   "peor_desarrollo": 6.530348233509595
+  },
+  "e": {
+   "consistente": true,
+   "mae_prueba": 2.7509558305558635,
+   "peor_desarrollo": 8.12799252792407
+  },
+  "e_lineal": {
+   "consistente": true,
+   "mae_prueba": 2.6876298741889655,
+   "peor_desarrollo": 6.469033684545069
+  }
+ },
+ "supera_b_por_umbral": [
+  "d"
+ ]
+}

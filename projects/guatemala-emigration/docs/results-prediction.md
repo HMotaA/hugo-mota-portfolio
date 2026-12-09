@@ -7,7 +7,8 @@ not used.
 
 ## Answer
 
-**No model beat the baseline that uses only earlier emigration (b).** The rule needed a gain of at least 0.5 points in
+**In development, no model beat the baseline that uses only earlier emigration (b).** The 4 test departments,
+opened once afterwards, **question** that finding (step 9 below). The rule needed a gain of at least 0.5 points in
 mean absolute error with a 95% interval above zero. The best gain was 0.32 points, with an interval from −0.13 to
 +0.72: "no detectable improvement at this sample size".
 
@@ -41,7 +42,7 @@ mean absolute error with a 95% interval above zero. The best gain was 0.32 point
   equal to six decimals.
 - **Rules before results:** amendment 3 (comparison details) was committed and pushed before any prediction was
   scored; one run was stopped for processor overload before it wrote any result, and restarted with the same models and only one math thread per worker.
-- **Test departments** stay locked until plan step 9.
+- **Test departments** were locked until plan step 9 (below).
 
 ## Second readings (`src/summaries.py`, B-012)
 
@@ -57,3 +58,45 @@ emigration; it agrees with the per-theme models only in pointing at geography an
 - Model (c) fails on department 17 (12 municipalities): 7.1 points against 0.75 to 1.6 for the others; its fixed part
   extrapolates badly there. Model (d) fails on department 8 (8 municipalities): 6.5 against 1.7 for (a).
 - No model is best everywhere, which is what the wide intervals of the comparison already say.
+
+## Step 9: the 4 test departments, opened once (2026-12-09)
+
+Rule committed before opening: `docs/rule-step9.md`. Each model was fitted once on all 266 development municipalities
+and scored on the 65 municipalities of San Marcos, El Progreso, Suchitepéquez and Baja Verapaz (test base rate
+4.82%, against 3.83% in development). With 4 departments there is no interval and no ranking (plan §5 step 9).
+Source: `reports/prueba/` (`src/step9.py`, B-013).
+
+| Model | Test MAE, points (municipality-weighted) | Worst development department | Gain over (b) on test | Calibration slope | 90% coverage | Calibrated |
+|---|---|---|---|---|---|---|
+| (a) national mean | 3.12 | 9.48 | −0.31 | 0.51 | 98% | no |
+| (b) earlier emigration only | 2.82 | 7.13 | — | 1.54 | 97% | no (slope) |
+| (c) multilevel model, spatial term | 2.32 | 7.10 | +0.50* | 0.90 | 97% | yes |
+| (d) gradient boosting | **2.03** | 6.53 | **+0.79** | 1.05 | 98% | no (coverage) |
+| (e) Gaussian process, all inputs | 2.75 | 8.13 | +0.06 | 1.14 | 92% | yes |
+| (e) Gaussian process, earlier emigration linear | 2.69 | 6.47 | +0.13 | 1.07 | 91% | yes |
+
+\* +0.49987, just under the 0.5-point threshold.
+
+**What the pre-registered rule says.**
+- **Consistent:** every model's test error is well inside its range across the 18 development departments, so
+  nothing broke between development and test.
+- **Development conclusion "questioned":** on the test departments, gradient boosting (d) misses by 0.79 points
+  less than (b), at or above the 0.5-point threshold. The rule says this questions the development finding; it does
+  not declare a winner.
+
+**Reading (descriptive, computed after the rule).**
+- Gradient boosting's error is lower than (b)'s in all 4 test departments. In development it was lower in 12 of 18,
+  with a mean gain of +0.19 points (95% interval −0.59 to +0.78).
+- Taken together, the richer models may help a little, but 18 + 4 departments cannot show it at the
+  pre-registered bar. The honest claim is: "no detectable improvement over earlier emigration in development; the
+  test departments lean towards the richer models (gradient boosting and the multilevel model)".
+- On the test departments (b) is the model that fails calibration (slope 1.54), while (c) and both GP variants pass.
+  This reverses the development pattern and is read only as a warning that 4 departments make calibration unstable.
+- No model or rule changes because of these numbers, and nothing is refitted.
+
+**Checks.**
+- **Exact reproduction:** the accepted code's outputs (4 files and the combined dataset) are byte-identical to an
+  independent reference run.
+- **Independent recompute in R:** all test MAEs, gains and per-department errors equal to six decimals. The observed
+  counts match `sealed/target_2018_test.csv` (65 municipalities).
+- The GP printed convergence warnings (length scales and noise level at their bounds), as in development.
