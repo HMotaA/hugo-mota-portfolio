@@ -101,3 +101,15 @@ prevention.
 - **Judge's own failure:** the first reference run used 6 processes that each started a full set of BLAS threads
   (load average 112); stopped after 27 minutes before writing any result. `compare.main` now sets one math thread
   per worker. Lesson proposed for the studio skills.
+
+## B-011: spatial step (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, two files (`src/spatial.py` 5 functions, `src/spatial.R`).
+- **Time:** 57 s. **First attempt: accepted.** Ran its own final checks.
+- **Tests:** 6/6; ruff clean. 12 planted bugs caught (no cap, one-way links, unweighted rows, no isolation check,
+  p without +1, two-sided p, wrong seed stream, no centring, no cap in R, no department effect, wrong covariance, no
+  spatial term). Two expected values of mine were wrong before the run (Moran's I on a 4-chain is 0.4, not 1/3).
+- **New brief rule tried: "every file ends with a newline".** The coder checked its files' last bytes and added the
+  newline to the R file itself; both files are identical to the reference.
+- **Judge's own failure:** I planted bugs into `src/spatial.R` while the reference run read that same file; the run
+  was killed and rerun from a scratch copy of the script. Rule: never edit files a running job reads.
