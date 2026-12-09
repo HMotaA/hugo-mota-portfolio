@@ -68,3 +68,16 @@ prevention.
   the tests on the reference. One test error of mine (a hand-computed ICC, 1/3 for 2/3) was fixed before the run.
 - **Tool log:** read the test file, wrote only `src/dagchecks.py`, ran the checks.
 - **Exact comparison:** source identical to the reference; `reports/dag_checks.csv` identical to the reference output.
+
+## B-006: per-theme multilevel models and stability (2026-12-08)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; **exact-code brief** (every modelling choice is pre-registered); two files
+  (`src/part2.py`, 6 functions; `src/glmm.R`).
+- **Time:** 60 s. **First attempt: accepted.** Ran its own final checks.
+- **Tests:** 6/6; ruff clean. 13 planted bugs (no z-score, sample SD, mean for the department-level column, no
+  department means, subsets with replacement, 0.5 sign rule, interval-only stability, wrong label, no municipality
+  effect, no department effect, two wrong covariance choices) each failed the tests on the reference. The covariance
+  plants slipped through at first; the reference SE and SDs on synthetic data were pinned before the run.
+- **Tool log:** read the test file, wrote only the two files, ran the checks.
+- **Exact comparison:** `part2.py` identical to the reference; `glmm.R` identical except a missing final newline (added
+  by the judge). Full-data output compared after the official run.
