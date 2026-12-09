@@ -4,6 +4,8 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-09
 
+- **feat(spatial):** Moran's I and the per-theme spatial sensitivity as tested code (`src/spatial.py`,
+  `src/spatial.R`, B-011, accepted first attempt); outputs in `reports/espacial/` replace the prototype files.
 - **results(prediction):** five models compared by leaving out one development department at a time
   (`src/predict_base.py`, `src/predict_glmm.py`, `src/predict_ml.py`, `src/glmm_pred.R`, `src/compare.py`; B-007 to
   B-010, all accepted first attempt). No model beats the earlier-emigration baseline (b) (MAE 3.45 points; best gain

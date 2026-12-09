@@ -49,17 +49,17 @@ More educated municipalities had higher odds, but with income unmeasured this is
   from `gam` by at most 0.0004 in the 5 coefficients compared.
 - **Not done yet:** the prediction comparison (a)–(e).
 
-## Spatial check and sensitivity (prototype, 2026-12-09; to be reproduced by tested code)
+## Spatial check and sensitivity (2026-12-09)
 
 **The pre-registered trigger fired.** Moran's I on the municipality random effects of the primary (all-inputs) model
 is 0.18 (expected under no correlation −0.004; permutation p = 0.001, 999 permutations, 728 neighbour links after
-dropping links over 100 km). Neighbouring municipalities stay alike after the department effect. Per amendment 2, the
+dropping links over 100 km; `reports/espacial/moran.json`, `src/spatial.py`, B-011). Neighbouring municipalities stay alike after the department effect. Per amendment 2, the
 primary model gets a spatial term (`s(muni, bs = "mrf")` on that graph, plus the iid effect).
 
 **The rule names the primary model, not the per-theme models.** As a disclosed sensitivity analysis (computed after,
 not pre-registered), each per-theme model was refitted once with the same spatial term
-(`reports/prototype/part2_spatial_sensitivity.csv`, script `reports/prototype/spatial_sensitivity.R`; no stability
-refits: each fit takes about 2 minutes).
+(`reports/espacial/sensibilidad_espacial.csv`, `src/spatial.py` and `src/spatial.R`, B-011; the tested code
+reproduces the first prototype exactly; no stability refits: each fit takes about 2 minutes).
 
 | Theme | Without spatial term (pre-registered) | With spatial term (sensitivity) |
 |---|---|---|
