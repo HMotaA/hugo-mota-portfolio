@@ -1,0 +1,28 @@
+{
+ "disclosed": [
+  {
+   "category": "ConvergenceWarning",
+   "contains": "length_scale is close to the specified upper bound",
+   "reason": "GP automatic input weighting switched irrelevant inputs off (Labour 16 of 18 folds, Age 11)",
+   "where": "docs/results-prediction.md (Disclosures from the ds-audit, GP limits)"
+  },
+  {
+   "category": "ConvergenceWarning",
+   "contains": "length_scale is close to the specified lower bound",
+   "reason": "earlier emigration acts as a department label in (e); the known slope-0.06 failure",
+   "where": "docs/results-prediction.md (Reading; Disclosures, GP limits)"
+  },
+  {
+   "category": "ConvergenceWarning",
+   "contains": "noise_level is close to the specified lower bound",
+   "reason": "noise floor in 39 of 108 fits: near-interpolation, intervals from the kernel; (e) coverage 78.6% development",
+   "where": "docs/results-prediction.md (Disclosures from the ds-audit, GP limits)"
+  },
+  {
+   "category": "RankWarning",
+   "contains": "Polyfit may be poorly conditioned",
+   "reason": "model (a) predicts one value per fold, so its calibration slope fits 18 fold means; shown, not read",
+   "where": "docs/results-prediction.md (footnote to the score table)"
+  }
+ ]
+}

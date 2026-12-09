@@ -31,8 +31,13 @@ The threshold is 10% of the gain from 1 to 2 types (1,184.7), which is 118.5.
 - **Two types:** stable under resampling (0.84) and both large (108 and 158 municipalities). They fail only the BIC
   test, because adding a third type still improves the fit a lot.
 - **Three or more types:** they never reproduce under resampling (0.66–0.76).
-- **Together:** the 2002 conditions hold more structure than two types capture, but 266 municipalities are not
-  enough to pin down a finer split that holds.
+- **Together:** a finer split fits better, but 266 municipalities are not enough to pin one down that holds.
+  "Fits better" is not proof of more types. The mixture treats the inputs as uncorrelated within a type, while some
+  are strongly correlated (Maya identity and Mayan language r = 0.93; services and urban share 0.79). Extra types can
+  then just model those correlations. A full-covariance check was not run.
+- **Seeds (descriptive, computed after; `docs/rule-seeds.md`):** with 3 more seed streams, the k = 2 stability is
+  0.88 to 0.90 (0.84 originally) and k = 3 is 0.62 to 0.63 (0.71 originally). The verdicts do not change
+  (`reports/semillas/ari.csv`).
 
 ## The two types
 
@@ -70,7 +75,9 @@ deviation). Types are numbered by urban share, which uses no outcome.
 
 **Reading (descriptive, computed after the types).**
 - In development, 6.0% of households in type 2 municipalities had an emigrant who left in 2008–2018, against 2.9%
-  in type 1 (a ratio of 2.1), and the intervals do not overlap. The 65 test municipalities, assigned
+  in type 1 (a ratio of 2.1), and the intervals do not overlap. Those intervals resample municipalities, not
+  departments, and 88 of the 108 type-2 municipalities sit in 5 departments (13, 14, 7, 16 and 9). Part of the gap
+  may be department-level, so the intervals are narrower than a department-aware interval would be. The 65 test municipalities, assigned
   afterwards, show the same gap (8.3% against 3.8%).
 - Earlier emigration, a department-level figure, is about the same in both types (6.2% and 6.3%). The 2018 gap is
   therefore not simply "places that already sent people", though a department-level rate is a coarse measure.

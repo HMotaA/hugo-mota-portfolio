@@ -23,6 +23,9 @@ In words, within the same department, a municipality 59 km farther from the Mexi
 a household with a recent emigrant, and one with a 27-point higher urban share about 25% lower odds. Departments with
 more emigration in 1992–2002 had more in 2008–2018 (a between-department association across only 18 departments).
 More educated municipalities had higher odds, but with income unmeasured this is an association, not an effect.
+**How firm each one is** (see "Multiple comparisons" and the spatial sections below): only the urban share holds
+under every check. The border distance and education do not survive a Holm adjustment across the 12 coefficients,
+and the border distance and earlier emigration lose their signal once a spatial term is added.
 
 ## Not stable
 
@@ -48,6 +51,37 @@ More educated municipalities had higher odds, but with income unmeasured this is
 - **Engines:** the main fits use `gam` (REML); the 200 refits use `bam` (fREML), which on the real Services model differed
   from `gam` by at most 0.0004 in the 5 coefficients compared.
 - **Not done yet:** the prediction comparison (a)–(e).
+
+## Multiple comparisons (descriptive, computed after; ds-audit F4a)
+
+The pre-registration graded each row by its own interval and sign stability, with no adjustment across rows. The DAG
+checks used Holm. Applied afterwards to the 12 distinct coefficients (each from its own theme's model; normal
+p-values from the estimate and its standard error):
+
+| Coefficient | p | Holm | Benjamini–Hochberg |
+|---|---|---|---|
+| Urban share | 0.00004 | 0.0005 | 0.0005 |
+| Earlier emigration 1992–2002 | 0.0004 | 0.005 | 0.003 |
+| Education | 0.011 | 0.11 | 0.046 |
+| Distance to the Mexican border | 0.016 | 0.14 | 0.047 |
+| Every other coefficient | ≥ 0.07 | ≥ 0.59 | ≥ 0.15 |
+
+Under Holm (family-wise error), only urban share and earlier emigration remain. Under Benjamini–Hochberg (false
+discovery rate, the usual choice for exploratory work), all 4 "stable" rows remain, with education and the border at
+the edge. The pre-registered labels stand, because rules come before results; this table is shown beside them so a
+reader can weigh the four findings.
+
+## Residual checks (diagnostic, computed after; `docs/rule-residuals.md`, B-018)
+
+Each model's municipality random effect (the part of each municipality's outcome the model does not explain) was
+checked (`reports/residuos/`):
+- **Curvature:** none after Holm across the 16 model-input pairs. Before adjustment, education (p = 0.004) and
+  housing (p = 0.005) bend downward at their high end (Holm 0.07 and 0.08). Their linear form is not rejected, but
+  is the first place to look if a later model adds curves.
+- **Map:** the residuals of every one of the 12 models cluster on the map (Moran's I 0.19 to 0.22, p = 0.001 each),
+  so the spatial pattern found for the all-inputs model affects every claim, not just one. The spatial sensitivity
+  below is the response.
+- R printed no warnings in any of the 12 fits (`reports/residuos/r_stderr.log`, checked by `fit_warnings.py`).
 
 ## Spatial check and sensitivity (2026-12-09)
 
@@ -105,6 +139,8 @@ were known; the graph is fixed by the pre-registration, so no choice was made af
 | Distance to the capital | +0.04 (−0.33 to +0.40) | +0.56 (+0.01 to +1.12) | +0.63 (+0.10 to +1.16) |
 
 The spatial term uses 217 to 251 effective degrees of freedom of 266 on this graph (202 to 222 on Delaunay).
+The model carries both an independent and a neighbour-smoothed municipality term (a BYM-type model, not the BYM2
+form). How the variation splits between the two is weakly identified, so the spatial term's share is not read.
 
 **What changed.** Education's interval now includes 0, so it is no longer robust to both specifications. With the
 graph sensitivity, **urban share is the only estimate that holds in all three fits.** The other readings are
