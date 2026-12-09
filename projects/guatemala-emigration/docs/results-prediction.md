@@ -24,8 +24,8 @@ mean absolute error with a 95% interval above zero. The best gain was 0.32 point
 
 ## Reading
 
-- Base rate is 3.83%; a typical miss of 3.1 to 3.5 points is close to the rate itself. Municipal emigration varies
-  far more than 2002 conditions explain once a department is unseen.
+- Base rate is 3.83%; a typical miss of 3.1 to 3.5 points is close to the rate itself. Once a department is
+  unseen, the 2002 inputs account for little of how municipal emigration varies.
 - The richer models (c, d, e-linear) do better on the **household-weighted** score (2.3–2.5 vs 2.95 points): they
   fit large municipalities better. That score is secondary by pre-registration and decides nothing.
 - They are **over-confident in spread**: slopes 0.70–0.76 mean their predictions vary more than the outcomes do.
