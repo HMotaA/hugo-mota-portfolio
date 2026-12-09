@@ -1,0 +1,152 @@
+# Coder runs: Guatemala emigration
+
+One entry per brief: model, time, first-attempt result, tests, judge notes, and any failure with its root cause and
+prevention.
+
+## B-001: 2018 target per municipality (2026-12-08)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b via OpenCode; spec brief with the algorithm; 6 functions + `main`.
+- **Time:** 110 s. **First attempt: accepted.**
+- **Tests:** 7/7 (including real-data totals); ruff clean. Six planted bugs (window, parent mapping, two-column key,
+  missing details, sealing, blank handling) each failed the tests on the reference before the run.
+- **Tool log:** read only the test file, wrote only `src/target2018.py`, ran exactly the brief's two checks.
+- **Exact comparison:** full-data output byte-identical to the hidden reference (dev `dfe58081…`, sealed `e0ca362b…`).
+- **Independent recompute:** development totals matched by SQL on the raw files (2,835,795; 108,601).
+- **Judge notes:** the upper-bound line relies on `&` binding tighter than `|`; correct, slightly harder to read. No
+  failure to log.
+
+## B-002: development dataset (2026-12-08)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief with the algorithm; 4 functions + `main`.
+- **Time:** 87 s. **First attempt: accepted.**
+- **Tests:** 7/7; ruff clean after its own docstring-length edits. Five planted bugs (averages kept, lower-case names,
+  test-row guard, two-column key, dropped unkeyed rows) each failed the tests on the reference.
+- **Tool log:** read the test file; also listed the folder and read `pyproject.toml` (harmless, not denied); wrote
+  only `src/dataset.py`; ran the brief's checks after each edit.
+- **Exact comparison:** full output byte-identical to the hidden reference (`e9d1a57a…`).
+- **Judge notes:** adds `fillna("")` before the `promedio` test (harmless). No failure to log.
+
+## B-003: 2018 centres, distances and neighbours (2026-12-08)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (65,536-token context, 4 parallel slots); spec brief with the algorithm;
+  6 functions + `main`.
+- **Time:** 900 s, **time limit hit (exit 142).** The file was complete at 324 s; it was accepted on judgment, as B-005
+  was in the portfolio.
+- **What happened:** the write step used 12,859 reasoning tokens, which OpenCode keeps in the history (input rose from
+  20,233 to 35,622 tokens). Every later request failed with LM Studio's "Context size has been exceeded", and OpenCode
+  retried until the limit. The coder never ran the brief's final checks.
+- **Tests:** 8/8 and ruff clean, run by the judge. Nine planted bugs (weighting, parent mapping, joined parts, no
+  clip, no cos-latitude, degrees, directed edges, blanks, an outcome column read) each failed the tests on the
+  reference before the run.
+- **Tool log:** read the test file; listed the folder and read `pyproject.toml`; wrote only `src/geo2018.py`; one edit.
+- **Exact comparison:** full output byte-identical to the hidden reference (`2ea1ffdb…`, `ccd2a4aa…`).
+- **Failure (F-019 candidate, `too-much-context`):** root cause: a brief with numeric geometry invites long reasoning,
+  and the loaded context is shared by 4 slots; nothing stops the run when the provider reports a full context.
+  Prevention, proposed to the owner: `run_coder.sh` stops at the first "Context size has been exceeded" and reports
+  it, instead of retrying to the time limit; geometry-heavy briefs give the exact formulas (as this one did) and
+  stay at 4 or fewer functions.
+
+## B-004: theme indices (2026-12-08)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief with the algorithm; 5 small functions (sized after F-019).
+- **Time:** 25 s. **First attempt: accepted.** It ran its own final checks.
+- **Tests:** 7/7; ruff clean. Seven planted bugs (sample SD, no anchor flip, NaN skipped, fit on all rows,
+  re-standardised new rows, PC2, first numerator only) each failed the tests on the reference; PC2 first slipped
+  through and a direction test was added before the run. Writing the tests also caught a reference bug: pandas `sum`
+  turned a missing input into a share of 0 (`min_count` added).
+- **Tool log:** read the test file; listed `src`, `tests`, and checked that two data files exist (harmless); wrote only
+  `src/themes.py`; ran the two checks.
+- **Exact comparison:** the full development index table is identical to the hidden reference's.
+
+## B-005: outcome-free checks of the causal diagram (2026-12-08)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; **exact-code brief** (the statistics are pre-registered decisions, so the
+  code is the specification); 5 functions + `main`.
+- **Time:** 58 s. **First attempt: accepted.** Ran its own final checks.
+- **Tests:** 7/7; ruff clean. Eight planted bugs (no intercept, ICC not floored, power ignoring the conditioning set,
+  row bootstrap, Holm only on powered rows, low power counted as a pass, no p floor, unadjusted failures) each failed
+  the tests on the reference. One test error of mine (a hand-computed ICC, 1/3 for 2/3) was fixed before the run.
+- **Tool log:** read the test file, wrote only `src/dagchecks.py`, ran the checks.
+- **Exact comparison:** source identical to the reference; `reports/dag_checks.csv` identical to the reference output.
+
+## B-006: per-theme multilevel models and stability (2026-12-08)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; **exact-code brief** (every modelling choice is pre-registered); two files
+  (`src/part2.py`, 6 functions; `src/glmm.R`).
+- **Time:** 60 s. **First attempt: accepted.** Ran its own final checks.
+- **Tests:** 6/6; ruff clean. 13 planted bugs (no z-score, sample SD, mean for the department-level column, no
+  department means, subsets with replacement, 0.5 sign rule, interval-only stability, wrong label, no municipality
+  effect, no department effect, two wrong covariance choices) each failed the tests on the reference. The covariance
+  plants slipped through at first; the reference SE and SDs on synthetic data were pinned before the run.
+- **Tool log:** read the test file, wrote only the two files, ran the checks.
+- **Exact comparison:** `part2.py` identical to the reference; `glmm.R` identical except a missing final newline (added
+  by the judge). Full-data output compared after the official run.
+
+## B-007 to B-010: prediction comparison (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; four **exact-code briefs** run one after another, each with its own test
+  file committed with it (F-016): B-007 fold frames and baselines (6 functions), B-008 model (c) in R, B-009 models
+  (d) and (e) (4 functions), B-010 scores and comparison (4 functions).
+- **Time:** 29 s, 41 s, 47 s, 41 s. **All accepted on the first attempt**; each ran its own final checks.
+- **Tests:** 6, 2, 4 and 7. Planted bugs caught: 8/8, 9/9, 9/11, 8/8 (after fixes below). Not caught, accepted:
+  the boosting stop rule `>=` vs `>` (differs only on an exact deviance tie) and 3 vs 10 GP restarts (same optimum on
+  the test data); the exact comparison covers both.
+- **Test gaps found by planting, fixed before the runs:** the municipality and department variances of (c) were
+  absorbed by the spatial term on a synthetic line (departments interleaved, noise raised); the comparison rule
+  needed uneven folds, a gain exactly at the threshold and a seed-sensitive interval. One expected value of mine was
+  wrong (a bootstrap quantile, 1.5 for 1.125) and was corrected with its derivation.
+- **Tool logs:** each wrote only its files and ran the checks; B-008 made one edit and B-007 did not read the test file.
+- **Exact comparison:** all source identical to the reference except `glmm_pred.R`'s missing final newline (second
+  time after B-006; added by the judge). The four output files of the full run are byte-identical to the reference.
+- **Judge's own failure:** the first reference run used 6 processes that each started a full set of BLAS threads
+  (load average 112); stopped after 27 minutes before writing any result. `compare.main` now sets one math thread
+  per worker. Lesson proposed for the studio skills.
+
+## B-011: spatial step (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, two files (`src/spatial.py` 5 functions, `src/spatial.R`).
+- **Time:** 57 s. **First attempt: accepted.** Ran its own final checks.
+- **Tests:** 6/6; ruff clean. 12 planted bugs caught (no cap, one-way links, unweighted rows, no isolation check,
+  p without +1, two-sided p, wrong seed stream, no centring, no cap in R, no department effect, wrong covariance, no
+  spatial term). Two expected values of mine were wrong before the run (Moran's I on a 4-chain is 0.4, not 1/3).
+- **New brief rule tried: "every file ends with a newline".** The coder checked its files' last bytes and added the
+  newline to the R file itself; both files are identical to the reference.
+- **Judge's own failure:** I planted bugs into `src/spatial.R` while the reference run read that same file; the run
+  was killed and rerun from a scratch copy of the script. Rule: never edit files a running job reads.
+
+## B-012: second readings of the comparison (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 3 functions + `main`. **Time:** 19 s. **First attempt:
+  accepted**; it ran its final checks (did not open the test file).
+- **Tests:** 4/4; 6 planted bugs caught after adding a tie check (the name tie-break first slipped through).
+- **Exact comparison:** source identical to the reference; official outputs equal the prototype readings.
+
+## B-013: step 9, opening the test departments once (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 6 functions + `main`. **Time:** 70 s. **First attempt:
+  accepted.** Tool log: read the test file, wrote `src/step9.py` once, ran pytest, ruff and a final-newline check.
+- **Tests:** 8/8; ruff clean. 18 planted bugs, 18 caught (seed stream, overlap and column checks, sort, department
+  restore, pooling, GP variant and seed, gain sign and absolute value, `<=` vs `<`, max vs mean, `>=` vs `>`,
+  conclusion swap, run-once guard, train/test swap for model c).
+- **Dry run:** `dry_run_brief.py` only lints diff briefs; the brief's own commands were run by hand on a scratch
+  worktree of the brief's commit with the brief's code block: 8 passed, ruff clean, file ends with a newline.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-014: number of mixture types (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 5 functions. **Time:** 41 s. **First attempt: accepted.**
+- **Tests:** 7/7; ruff clean. 20 planted bugs, 19 caught; the one missed (`spawn(5)` for `spawn(6)`) is not a bug,
+  because NumPy's spawned children do not depend on how many are spawned. A first pass missed 3 more (start counts and
+  seed streams that do not change results on easy data); a spy test on the calls closed them.
+- **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 7 passed, ruff clean.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-015: municipality types (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 3 functions + `main`. **Time:** 44 s. **First attempt:
+  accepted.** Tool log: read the test file, wrote the file once, ran pytest and ruff.
+- **Tests:** 6/6; ruff clean. 18 planted bugs, 18 caught after strengthening (a first pass missed 6: seed and
+  resample choices invisible on 3-row groups, median vs mean on symmetric values, unstandardised inputs, and test rows
+  numbered by raw label; a 12-row fixture, asymmetric values and spies on the fit and numbering closed them).
+- **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 6 passed, ruff clean.
+- **Exact comparison:** source identical to the hidden reference.

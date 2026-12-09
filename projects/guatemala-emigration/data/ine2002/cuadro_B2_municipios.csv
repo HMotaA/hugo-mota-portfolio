@@ -1,0 +1,332 @@
+departamento,municipio_ocr,fila,total_hogares,chorro_uso_exclusivo,chorro_varios_hogares,chorro_publico,pozo,camion_tonel,rio_lago_manantial,otro_tipo,promedio_cuartos_por_hogar,promedio_personas_por_dormitorio
+Guatemala,Guatemala,0,221969,180800,17346,6213,3304,6110,443,7753,337,191
+Guatemala,Santa Catarina Pinula,1,13623,9898,427,421,2128,206,181,362,325,221
+Guatemala,San José Pinula,2,9515,6400,205,308,1443,77,762,320,282,257
+Guatemala,San José del Golfo,3,1102,1000,6,7,60,2,15,12,277,228
+Guatemala,Palencia,4,9315,5977,281,109,1733,218,605,392,227,301
+Guatemala,Chinautla,5,20195,15644,1189,283,791,1116,167,1005,255,253
+Guatemala,San Pedro Ayampuc,6,9265,5404,506,1168,1187,424,72,504,231,290
+Guatemala,Мixco,7,92426,69779,6619,2347,1355,11037,63,1226,330,197
+Guatemala,San Pedro Sacatepéquez,8,5887,2228,355,361,1911,837,159,36,229,312
+Guatemala,San Juan Sacatepéquez,9,28297,15151,1948,341,6934,2801,777,345,233,302
+Guatemala,San Raimundo,10,4262,3375,37,60,577,50,88,75,249,298
+Guatemala,Chuarrancho,11,1887,1189,6,305,328,4,35,20,232,329
+Guatemala,Fraijanes,12,6186,4882,107,138,561,35,218,245,329,243
+Guatemala,Amatitlán,13,17868,14544,1320,718,526,195,358,207,263,240
+Guatemala,Villa Nueva,14,78969,55114,8054,1966,1582,10127,56,2070,280,228
+Guatemala,Villa Canales,15,22327,15582,1049,1394,1421,1272,570,1039,236,260
+Guatemala,Petapa,16,22760,19018,1319,538,375,284,395,831,298,215
+El Progreso,Guastatoya,0,4267,3928,85,100,31,6,16,101,262,232
+El Progreso,Morazán,1,2387,1992,10,43,64,1,182,95,244,271
+El Progreso,San Agustin Acasaguastlán,2,6980,5998,145,180,138,52,262,205,187,325
+El Progreso,San CristóbalAcasaguastián,3,1324,1169,35,1,2,0,51,66,219,298
+El Progreso,El Jicaro,4,2386,2007,15,145,167,0,8,44,223,269
+El Progreso,Sansare,5,2248,1414,10,92,510,0,199,23,234,263
+El Progreso,Sanarate,6,7264,5201,96,343,1099,153,273,99,272,236
+El Progreso,San Antonio La Paz,7,3182,2333,46,105,301,28,310,59,241,268
+Sacatepéquez,Antigua Guatemala,0,8732,6661,1064,723,41,44,8,191,284,217
+Sacatepéquez,Jocotenango,1,3929,3169,467,211,18,0,15,49,301,206
+Sacatepéquez,Pastores,2,2402,2087,99,97,1,1,4,113,204,285
+Sacatepéquez,Sumpango,3,5238,3719,60,858,262,69,7,263,236,277
+Sacatepéquez,Santo Domingo Xenacoj,4,1433,1024,208,127,37,11,10,16,250,292
+Sacatepéquez,Santiago Sacatepéquez,5,4312,2994,816,198,209,23,8,64,261,239
+Sacatepéquez,San Bartolomé Milpas Altas,6,1039,615,307,9,53,4,39,12,255,266
+Sacatepéquez,San Lucas Sacatepéquez,7,3978,2612,486,279,497,19,17,68,284,221
+Sacatepéquez,Santa Lucía Milpas Altas,8,2121,1757,134,35,138,11,1,45,258,256
+Sacatepéquez,Magdalena Milpas Altas,9,1569,1392,14,82,18,29,4,30,220,280
+Sacatepéquez,Santa Maria de Jesús,10,2514,1364,128,1004,6,2,0,10,246,274
+Sacatepéquez,Ciudad Vieja,11,5041,3980,703,270,36,27,6,19,225,271
+Sacatepéquez,San Miguel Dueñas,12,1849,1300,353,130,23,0,2,41,219,275
+Sacatepéquez,Alotenango,13,3124,1988,765,113,41,12,64,141,188,306
+Sacatepéquez,San Antonio Aguas Calientes,14,1774,1583,15,138,3,19,0,16,236,249
+Sacatepéquez,Santa Catarina Barahona,15,632,597,0,28,0,1,5,1,211,252
+Chimaltenango,Chimaltenango,0,14367,10609,1007,1189,680,365,126,391,272,250
+Chimaltenango,San José Poaquil,1,3610,3361,10,5,206,0,1,27,183,363
+Chimaltenango,San Martin Jilotepeque,2,10747,6589,117,364,2803,7,590,277,219,323
+Chimaltenango,Comalapa,3,6938,4233,406,1011,1092,9,84,103,242,281
+Chimaltenango,Santa Apolonia,4,1897,1550,14,11,276,0,15,31,186,382
+Chimaltenango,Tecpán Guatemala,5,10253,7138,44,483,1933,12,511,132,195,358
+Chimaltenango,Patzún,6,8134,3714,485,1845,1937,9,84,60,208,304
+Chimaltenango,Pochuta,7,1647,893,31,340,65,0,53,265,198,402
+Chimaltenango,Patzicia,8,4628,1311,26,534,2555,14,95,93,199,305
+Chimaltenango,Santa Cruz Balanyá,9,1227,877,31,151,141,2,6,19,216,302
+Chimaltenango,Acatenango,10,3621,2870,60,412,76,36,103,64,183,333
+Chimaltenango,Yepocapa,11,4125,2928,307,301,129,87,158,215,172,376
+Chimaltenango,San Andrés Itzapa,12,4105,3092,267,387,257,6,31,65,258,253
+Chimaltenango,Parramos,13,1863,1432,136,47,204,9,10,25,224,283
+Chimaltenango,Zaragoza,14,3599,2918,68,107,418,3,31,54,229,295
+Chimaltenango,El Tejar,15,2755,2473,7,93,109,10,11,52,248,269
+Escuintla,Escuintla,0,26235,17402,2621,872,4188,215,514,423,233,273
+Escuintla,Santa Lucia Cotzumalguapa,1,18072,8802,1307,413,7069,27,365,89,218,302
+Escuintla,La Democracia,2,4285,1327,61,28,2748,57,30,34,187,300
+Escuintla,Siquinalá,3,3340,1962,145,59,736,0,431,7,194,295
+Escuintla,Masagua,4,7120,2209,322,83,4353,37,41,75,180,299
+Escuintla,Tiquisate,5,9654,4534,403,53,4487,11,13,153,223,284
+Escuintla,La Gomera,6,10471,4424,484,92,4900,206,35,330,182,318
+Escuintla,Guanagazapa,7,2499,1291,57,177,678,2,217,77,164,377
+Escuintla,San José,8,9145,4263,554,75,4162,21,34,36,209,280
+Escuintla,Iztapa,9,2434,1327,23,47,998,1,3,35,184,286
+Escuintla,Palin,10,7900,4807,394,142,1863,39,159,496,219,293
+Escuintla,San Vicente Pacaya,11,2712,2121,204,36,44,18,117,172,218,293
+Escuintla,Nueva Concepción,12,12176,1245,130,278,10312,29,15,167,207,306
+Santa Rosa,Cuilapa,0,6488,3539,483,842,779,240,378,227,233,286
+Santa Rosa,Barberena,1,8195,5005,114,600,1315,704,343,114,229,285
+Santa Rosa,Santa Rosa de Lima,2,3096,2442,60,49,342,5,108,90,260,266
+Santa Rosa,Casillas,3,4072,3022,38,153,648,4,143,64,251,269
+Santa Rosa,San Rafael Las Flores,4,1831,1568,45,3,125,1,43,46,244,288
+Santa Rosa,Oratorio,5,4080,3235,132,67,270,9,229,138,211,309
+Santa Rosa,San Juan Tecuaco,6,1473,1173,46,49,68,1,114,22,165,410
+Santa Rosa,Chiquimulilla,7,9212,4381,339,447,3483,37,369,156,190,309
+Santa Rosa,Taxisco,8,4825,2589,85,15,1821,7,190,118,178,321
+Santa Rosa,Santa Maria Ixhuatán,9,4077,2409,14,371,801,3,433,46,185,336
+Santa Rosa,Guazacapán,10,2854,2180,232,10,279,5,67,81,186,325
+Santa Rosa,Santa Cruz Naranjo,11,2273,1807,49,57,156,8,99,97,258,263
+Santa Rosa,Pueblo Nuevo Viñas,12,4165,2796,224,281,330,6,347,181,201,315
+Santa Rosa,Nueva Santa Rosa,13,5918,3786,158,914,601,5,245,209,269,255
+Sololá,Sololá,0,10148,8855,325,128,401,6,354,79,289,286
+Sololá,San José Chacayá,1,428,373,37,0,5,0,1,12,238,273
+Sololá,Santa María Visitación,2,350,325,9,1,1,0,10,4,310,258
+Sololá,Santa Lucia Utatlán,3,3310,2525,148,224,320,1,16,76,250,309
+Sololá,Nahualá,4,8890,8363,35,74,289,2,60,67,176,412
+Sololá,Santa Catarina Ixtahuacán,5,6995,6560,88,95,144,1,84,23,159,431
+Sololá,Santa Clara La Laguna,6,1254,994,229,10,12,0,7,2,194,363
+Sololá,Concepción,7,606,574,8,6,2,0,15,1,227,344
+Sololá,San Andrés Semetabaj,8,1683,1374,36,214,24,0,6,29,263,284
+Sololá,Panajachel,9,2302,1830,255,63,70,1,15,68,253,239
+Sololá,Santa Catarina Palopó,10,505,413,34,45,2,0,11,0,214,295
+Sololá,San Antonio Palopó,11,2081,1859,83,40,56,0,16,27,197,309
+Sololá,San Lucas Tolimán,12,3864,2839,415,401,1,0,138,70,206,319
+Sololá,Santa Cruz La Laguna,13,780,700,14,31,4,1,14,16,164,357
+Sololá,San Pablo La Laguna,14,1135,827,200,107,0,0,0,1,174,322
+Sololá,San Marcos La Laguna,15,429,354,58,7,0,0,3,7,200,302
+Sololá,San Juan La Laguna,16,1487,1430,13,8,13,5,3,15,218,311
+Sololá,San Pedro La Laguna,17,1987,1792,101,19,11,0,31,33,273,238
+Sololá,Santiago Atitlán,18,6681,5026,771,221,7,2,444,210,202,304
+Totonicapán,Totonicapán,0,18496,16240,387,1119,607,5,39,99,248,311
+Totonicapán,San Cristóbal Totonicapán,1,5729,2911,268,287,1646,4,539,74,263,300
+Totonicapán,San Francisco el Alto,2,7310,5409,72,114,1403,16,221,75,227,362
+Totonicapán,San Andrés Xecul,3,3831,1990,69,156,1216,6,374,20,245,313
+Totonicapán,Momostenango,4,13902,9596,47,133,3428,10,545,143,213,354
+Totonicapán,Santa Maria Chiquimula,5,5843,5053,39,43,563,3,88,54,205,412
+Totonicapán,Santa Lucia La Reforma,6,2211,1114,12,34,588,6,446,11,189,437
+Totonicapán,San Bartolo,7,1443,1110,0,1,313,1,10,8,198,391
+Quetzaltenango,Quetzaltenango,0,26516,20037,3264,1521,988,263,56,387,333,205
+Quetzaltenango,Salcajá,1,3213,2791,255,22,101,1,2,41,350,222
+Quetzaltenango,Olintepeque,2,4269,2837,349,312,567,3,162,39,248,274
+Quetzaltenango,San Carlos Sija,3,5261,4212,25,6,953,4,24,37,242,329
+Quetzaltenango,Sibilia,4,1580,1202,58,21,222,1,54,22,246,295
+Quetzaltenango,Cabricán,5,3027,2477,44,19,469,4,6,8,177,437
+Quetzaltenango,Cajolá,6,2144,1222,445,146,283,4,32,12,208,301
+Quetzaltenango,San Miguel Sigüilá,7,1301,694,316,137,121,0,19,14,195,315
+Quetzaltenango,Ostuncalco,8,7254,6183,131,369,451,4,59,57,218,327
+Quetzaltenango,San Mateo,9,967,766,96,1,12,2,2,88,281,251
+Quetzaltenango,Concepción Chiquirichapa,10,2663,2427,93,131,3,0,2,7,244,335
+Quetzaltenango,San Martin Sacatepéquez,11,3593,3067,80,251,48,0,57,90,185,382
+Quetzaltenango,Almolonga,12,2793,1964,374,160,208,0,1,86,234,271
+Quetzaltenango,Cantel,13,6003,4343,1109,419,80,1,17,34,229,311
+Quetzaltenango,Huitán,14,1693,1375,95,32,169,4,7,11,173,413
+Quetzaltenango,Zunil,15,2178,1899,204,54,9,0,3,9,220,302
+Quetzaltenango,Colomba,16,7376,5038,220,989,752,13,300,64,213,318
+Quetzaltenango,San Francisco La Unión,17,1268,541,20,10,459,8,178,52,258,319
+Quetzaltenango,El Palmar,18,4195,3518,186,102,200,4,166,19,180,378
+Quetzaltenango,Coatepeque,19,18540,7551,1039,107,8985,219,382,257,227,295
+Quetzaltenango,Génova,20,5609,1141,13,35,3655,16,562,187,171,386
+Quetzaltenango,Flores Costa Cuca,21,3443,2351,82,26,585,4,384,11,186,371
+Quetzaltenango,La Esperanza,22,2925,2536,263,67,26,0,0,33,310,225
+Quetzaltenango,Palestina de Los Altos,23,2040,1479,29,89,409,3,12,19,174,407
+Suchitepéquez,Mazatenango,0,13728,7793,309,236,5231,9,63,87,250,275
+Suchitepéquez,Cuyotenango,1,7780,2763,67,101,4397,18,290,144,186,367
+Suchitepéquez,San Francisco Zapotitlán,2,3114,2212,223,206,382,0,42,49,229,318
+Suchitepéquez,San Bernardino,3,2199,1174,63,24,886,14,14,24,174,355
+Suchitepéquez,San José El idolo,4,1503,922,16,7,484,2,56,16,183,363
+Suchitepéquez,Santo Domingo Suchitepéquez,5,6117,1324,20,72,4496,19,48,138,158,413
+Suchitepéquez,San Lorenzo,6,1911,716,33,2,1078,1,51,30,132,440
+Suchitepéquez,Samayac,7,3484,2686,76,21,625,3,28,45,198,358
+Suchitepéquez,San Pablo Jocopilas,8,3134,2608,262,8,187,0,17,52,201,339
+Suchitepéquez,San Antonio Suchitepéquez,9,7182,2814,112,178,3837,8,153,80,178,379
+Suchitepéquez,San Miguel Panán,10,1339,955,5,172,112,0,66,29,156,412
+Suchitepéquez,San Gabriel,11,833,728,14,5,44,0,1,41,172,341
+Suchitepéquez,Chicacao,12,7944,5959,233,595,601,1,330,225,168,391
+Suchitepéquez,Patulul,13,5997,3500,291,485,608,57,676,380,191,343
+Suchitepéquez,Santa Bárbara,14,3630,2330,91,133,706,2,322,46,170,369
+Suchitepéquez,San Juan Bautista,15,1297,958,50,57,122,0,92,18,166,371
+Suchitepéquez,Santo Tomás La Unión,16,1885,1519,173,5,55,0,22,111,224,321
+Suchitepéquez,Zunilito,17,1009,985,0,8,8,0,1,7,191,353
+Suchitepéquez,Pueblo Nuevo,18,1603,1262,220,11,14,1,8,87,173,404
+Suchitepéquez,Rio Bravo,19,3502,1461,13,213,1417,3,344,51,177,357
+Retalhuleu,Retalhuleu,0,14563,6714,607,163,6791,24,54,210,232,287
+Retalhuleu,San Sebastián,1,4221,2407,229,17,1517,6,14,31,195,329
+Retalhuleu,Santa Cruz Muluá,2,2095,1080,72,0,677,1,199,66,193,352
+Retalhuleu,San Martin Zapotitlán,3,1623,1392,60,13,122,1,20,15,217,317
+Retalhuleu,San Felipe,4,3394,2535,241,215,234,1,54,114,231,315
+Retalhuleu,San Andrés Villa Seca,5,6302,1614,68,45,4138,8,310,119,155,390
+Retalhuleu,Champerico,6,5241,2110,122,52,2878,7,3,69,184,342
+Retalhuleu,Nuevo San Carlos,7,5222,2721,57,199,1725,4,464,52,182,356
+Retalhuleu,El Asintal,8,5105,1569,78,117,3053,6,207,75,184,366
+San Marcos,San Marcos,0,6771,5689,484,142,156,6,122,172,287,263
+San Marcos,San Pedro Sacatepéquez,1,11419,8820,690,411,1120,11,114,253,241,298
+San Marcos,San Antonio Sacatepéquez,2,2725,1375,75,60,1088,8,84,35,173,387
+San Marcos,Comitancillo,3,7410,5311,43,196,1647,7,44,162,141,513
+San Marcos,San Miguel Ixtahuacán,4,4644,3313,29,35,934,6,131,196,133,526
+San Marcos,Concepción Tutuapa,5,7969,4079,28,51,2876,34,708,193,125,536
+San Marcos,Tacaná,6,9644,6899,33,28,1966,16,441,261,157,495
+San Marcos,Sibinal,7,1798,1590,2,3,52,1,121,29,161,550
+San Marcos,Tajumulco,8,6713,5204,55,17,472,11,301,653,121,540
+San Marcos,Tejutla,9,4818,4177,101,21,250,4,163,102,176,406
+San Marcos,San Rafael Pie de La Cuesta,10,2444,2041,108,76,37,1,162,19,211,333
+San Marcos,Nuevo Progreso,11,4791,3748,44,110,486,13,264,126,155,417
+San Marcos,El Tumbador,12,6678,4209,475,485,853,3,355,298,170,377
+San Marcos,El Rodeo,13,2691,1850,48,130,473,2,164,24,170,369
+San Marcos,Malacatán,14,12953,6865,161,144,4550,25,1028,180,200,342
+San Marcos,Catarina,15,4912,1291,51,41,3267,11,141,110,188,333
+San Marcos,Ayutla,16,5561,1657,49,92,3616,41,38,68,232,284
+San Marcos,Ocós,17,5609,1505,70,85,3663,9,8,269,184,349
+San Marcos,San Pablo,18,6577,4658,137,321,400,2,668,391,192,361
+San Marcos,El Quetzal,19,3493,2563,126,127,385,5,229,58,168,378
+San Marcos,La Reforma,20,2649,2126,100,36,263,1,49,74,168,377
+San Marcos,Pajapita,21,3230,1939,89,54,829,14,200,105,195,333
+San Marcos,Ixchiguán,22,3092,2269,77,16,530,2,126,72,152,497
+San Marcos,San José Ojetenam,23,2435,1888,6,5,333,0,117,86,132,570
+San Marcos,San Cristóbal Cucho,24,2419,2046,19,163,60,0,17,114,172,418
+San Marcos,Sipacapa,25,2248,1554,3,5,570,2,72,42,143,499
+San Marcos,Esquipulas Paio Gordo,26,1538,1152,0,95,204,0,36,51,195,379
+San Marcos,Rio Blanco,27,871,816,1,0,24,0,19,11,223,360
+San Marcos,San Lorenzo,28,1581,1182,18,4,335,6,18,18,150,487
+Huehuetenango,Huehuetenango,0,15992,9356,729,99,5024,39,381,364,312,226
+Huehuetenango,Chiantla,1,12294,6773,250,2929,1185,13,816,328,180,408
+Huehuetenango,Malacatancito,2,2817,1283,25,17,1144,7,313,28,214,335
+Huehuetenango,Cuilco,3,7604,5889,28,168,621,12,600,286,188,404
+Huehuetenango,Nentón,4,4861,3513,102,331,410,3,357,145,180,392
+Huehuetenango,San Pedro Necta,5,4277,3520,41,32,499,0,84,101,179,398
+Huehuetenango,Jacaitenango,6,6890,6103,285,104,82,27,139,150,204,351
+Huehuetenango,Soloma,7,5910,4487,107,46,986,57,85,142,169,408
+Huehuetenango,Ixtahuacân,8,5135,3377,82,165,837,17,579,78,172,402
+Huehuetenango,Santa Bárbara,9,2531,1233,4,22,1094,11,144,23,134,493
+Huehuetenango,La Libertad,10,4849,3799,17,90,331,10,506,96,181,377
+Huehuetenango,La Democracia,11,6319,4913,112,159,418,7,535,175,243,296
+Huehuetenango,San Miguel Acatán,12,3250,2031,45,284,179,20,621,70,167,463
+Huehuetenango,San Rafael La Independencia,13,1641,1251,11,206,86,1,46,40,178,456
+Huehuetenango,Todos Santos Cuchumatán,14,4299,3314,27,130,457,81,59,231,152,456
+Huehuetenango,San Juan Atitán,15,2491,2304,1,5,54,0,101,26,146,408
+Huehuetenango,Santa Eulalia,16,4567,2519,32,138,535,8,1060,275,139,545
+Huehuetenango,San Mateo Ixtatán,17,4833,3837,35,29,400,21,405,106,126,545
+Huehuetenango,Colotenango,18,3478,3066,2,19,212,1,102,76,166,405
+Huehuetenango,San Sebastián Huehuetenango,19,3388,2415,46,34,664,5,149,75,150,482
+Huehuetenango,Tectitán,20,1152,1018,9,2,87,0,29,7,218,381
+Huehuetenango,Concepción Huista,21,2840,2408,92,43,229,7,16,45,182,394
+Huehuetenango,San Juan Ixcoy,22,3074,1677,13,83,713,9,227,352,141,504
+Huehuetenango,San Antonio Huista,23,2509,1919,60,259,89,0,135,47,214,313
+Huehuetenango,San Sebastián Coatán,24,2887,2310,37,167,169,2,115,87,194,394
+Huehuetenango,Barillas,25,12747,6938,277,510,2707,233,1120,962,142,476
+Huehuetenango,Aguacatán,26,7097,4664,103,516,1313,4,396,101,200,356
+Huehuetenango,San Rafael Petzal,27,1096,1034,4,2,27,0,12,17,179,373
+Huehuetenango,San Gaspar Ixchit,28,906,229,0,6,309,0,355,7,152,449
+Huehuetenango,Santiago Chimaltenango,29,1143,1088,0,5,43,1,3,3,192,345
+Huehuetenango,Santa Ana Huista,30,1508,1308,8,40,72,0,27,53,211,322
+Quiché,Santa Cruz del Quiché,0,11720,7872,138,296,1604,1057,536,217,247,295
+Quiché,Chiché,1,3296,2037,96,36,962,4,130,31,266,322
+Quiché,Chinique,2,1503,1162,19,13,250,3,26,30,249,298
+Quiché,Zacualpa,3,4177,2606,15,25,1005,11,435,80,198,341
+Quiché,Chajul,4,5334,3687,179,252,314,5,146,751,122,
+Quiché,Chichicastenango,5,16308,14604,219,89,914,17,355,110,243,343
+Quiché,Patzité,6,763,645,14,16,74,0,12,2,213,391
+Quiché,San Antonio llotenango,7,2731,2437,85,11,178,2,0,18,204,380
+Quiché,San Pedro Jocopilas,8,3559,1975,24,51,1440,6,49,14,205,373
+Quiché,Cunén,9,4103,3084,53,46,783,5,92,40,162,460
+Quiché,San Juan Cotzal,10,3476,2717,90,374,151,54,29,61,138,464
+Quiché,Joyabaj,11,9175,6352,91,147,2238,14,197,136,216,326
+Quiché,Nebaj,12,9404,7996,279,297,495,2,222,113,145,440
+Quiché,San Andrés Sajcabajá,13,3603,2522,15,75,576,3,376,36,178,367
+Quiché,Uspantán,14,7479,3778,57,259,1748,37,1470,130,151,425
+Quiché,Sacapulas (,15,5902,4361,57,180,674,5,484,141,169,437
+Quiché,San Bartolomé Jocotenango,16,1482,1195,15,3,115,0,138,16,159,437
+Quiché,Canillá,17,1757,893,7,2,244,1,175,435,226,313
+Quiché,Chicamán,18,4494,2004,37,191,647,26,528,1061,149,443
+Quiché,Ixcán,19,10105,1726,23,127,6538,57,1439,195,147,467
+Quiché,Pachalum,20,1430,1178,2,9,157,1,47,36,248,276
+Baja Verapaz,Salamá,0,9347,6937,127,601,475,24,896,287,243,276
+Baja Verapaz,San Miguel Chicaj,1,4226,3120,92,169,501,1,309,34,215,334
+Baja Verapaz,Rabinal,2,6541,4936,127,207,589,2,576,104,214,305
+Baja Verapaz,Cubuico,3,8273,5389,80,98,1636,19,825,226,180,389
+Baja Verapaz,Granados,4,2435,2081,25,4,94,0,204,27,229,292
+Baja Verapaz,El Chol,5,1765,1478,7,5,41,7,212,15,206,313
+Baja Verapaz,San Jerónimo,6,3568,3031,49,43,125,0,224,96,244,277
+Baja Verapaz,Purulhá,7,5727,3478,36,279,775,9,978,172,160,435
+Alta Verapaz,Cobán,0,26392,9262,661,1474,5078,1203,5242,3472,219,317
+Alta Verapaz,Santa Cruz Verapaz,1,3308,2528,164,76,361,8,92,79,213,348
+Alta Verapaz,San Cristóbal Verapaz,2,7344,3642,135,806,2223,68,133,337,211,365
+Alta Verapaz,Tactic,3,4671,3647,100,300,386,5,121,112,218,323
+Alta Verapaz,Tamahú,4,2102,1731,4,2,125,3,159,78,152,467
+Alta Verapaz,Tucurú,5,4801,3602,106,232,197,10,415,239,162,444
+Alta Verapaz,Panzós,6,7535,5445,95,95,258,1,1297,344,158,442
+Alta Verapaz,Senahú,7,9593,4533,83,1003,322,44,3040,568,164,443
+Alta Verapaz,San Pedro Carchá,8,25116,4225,88,1167,2724,4596,4354,7962,179,406
+Alta Verapaz,San Juan Chamelco,9,7043,3696,109,217,1547,29,1174,271,181,395
+Alta Verapaz,Lanquin,10,2661,810,6,16,676,289,649,215,193,437
+Alta Verapaz,Cahabón,11,6773,2725,70,279,1342,120,1981,256,188,444
+Alta Verapaz,Chisec,12,11206,3071,35,454,3685,239,3035,687,164,445
+Alta Verapaz,Chahal,13,2776,1345,5,15,761,33,604,13,164,466
+Alta Verapaz,Fray Bartolomé de Las Casas,14,7549,2358,48,201,2180,73,2264,425,152,456
+Alta Verapaz,Santa Catalina La Tinta,15,4698,3408,165,56,145,0,697,227,158,449
+Petén,Flores,0,5994,4415,356,166,195,16,340,506,237,302
+Petén,San José,1,611,533,7,2,0,0,19,50,206,376
+Petén,San Benito,2,6025,5352,139,265,105,55,13,96,242,276
+Petén,San Andrés,3,3842,1737,5,11,1163,23,778,125,169,394
+Petén,La Libertad,4,12204,5036,63,475,4337,179,1416,698,168,405
+Petén,San Francisco,5,1776,1190,36,243,254,3,41,9,214,344
+Petén,Santa Ana,6,2671,1651,48,47,434,9,86,396,183,397
+Petén,Dolores,7,5909,3091,21,280,1296,7,1134,80,178,385
+Petén,San Luis,8,8579,2351,12,145,3621,28,2281,141,166,424
+Petén,Sayaxché,9,9779,2453,109,98,3884,121,2755,359,154,431
+Petén,Melchor de Mencos,10,3784,2495,24,58,477,7,506,217,216,295
+Petén,Poptún,11,6923,3528,27,138,1632,11,1510,77,231,310
+Izabal,Puerto Barrios,0,18274,9787,293,710,5695,630,478,681,242,252
+Izabal,Livingston,1,9493,5432,160,118,1598,18,1844,323,176,359
+Izabal,El Estor,2,7408,5006,138,250,145,3,1743,123,160,452
+Izabal,Morales,3,17853,12290,489,525,3057,14,1217,261,210,293
+Izabal,Los Amates,4,11036,8247,661,311,1073,13,529,202,217,309
+Zacapa,Zacapa,0,13066,9462,184,857,1115,75,905,468,235,262
+Zacapa,Estanzuela,1,2457,2138,83,60,125,0,25,26,267,234
+Zacapa,Rio Hondo,2,4346,3735,278,31,29,3,50,220,255,230
+Zacapa,Gualán,3,8394,6105,255,528,789,6,444,267,213,285
+Zacapa,Teculután,4,3255,2561,498,87,12,4,68,25,215,262
+Zacapa,Usumatián,5,1887,1632,75,17,3,6,103,51,207,302
+Zacapa,Cabañas,6,2254,1889,35,238,12,3,33,44,201,314
+Zacapa,San Diego,7,1170,1041,35,64,10,0,5,15,236,288
+Zacapa,La Unión,8,4316,3322,366,88,231,1,260,48,187,371
+Zacapa,Huité,9,1694,1117,63,363,62,1,72,16,209,335
+Chiquimula,Chiquimula,0,16451,9509,617,2855,1687,80,1407,296,237,264
+Chiquimula,San José La Arada,1,1619,1022,16,48,228,13,124,168,227,287
+Chiquimula,San Juan Ermita,2,2308,1813,33,88,314,1,32,27,166,374
+Chiquimula,Jocotán,3,7694,3936,276,462,2043,9,759,209,144,406
+Chiquimula,Camotán,4,6347,4051,108,549,759,2,363,515,168,392
+Chiquimula,Olopa,5,3319,1796,29,231,676,3,510,74,162,406
+Chiquimula,Esquipulas,6,8581,6783,367,395,517,16,240,263,237,294
+Chiquimula,Concepción Las Minas,7,2662,2281,61,31,87,0,147,55,266,252
+Chiquimula,Quezaltepeque,8,4895,3406,142,437,526,1,325,58,210,306
+Chiquimula,San Jacinto,9,2005,1491,24,278,84,0,110,18,185,350
+Chiquimula,Ipala,10,3991,1969,83,576,1105,3,191,64,243,284
+Jalapa,Jalapa,0,20115,14985,888,601,2354,29,993,265,228,299
+Jalapa,San Pedro Pinula,1,7790,3357,23,1545,2253,7,548,57,182,382
+Jalapa,San Luis Jilotepeque,2,4226,3288,84,599,168,1,48,38,210,327
+Jalapa,San Manuel Chaparrón,3,1612,1434,19,15,99,2,20,23,268,258
+Jalapa,San Carlos Alzatate,4,2086,1491,94,37,408,7,39,10,206,362
+Jalapa,Monjas,5,4267,3457,65,135,430,9,137,34,291,255
+Jalapa,Mataquescuintia,6,6163,4388,270,195,885,5,252,168,242,310
+Jutiapa,Jutiapa,0,21237,10650,141,2569,5437,142,1691,607,229,303
+Jutiapa,El Progreso,1,4115,3585,363,33,62,1,30,41,293,227
+Jutiapa,Santa Catarina Mita,2,5110,4303,160,144,224,12,160,107,259,275
+Jutiapa,Agua Blanca,3,3128,1832,19,45,806,4,369,53,243,281
+Jutiapa,Asunción Mita,4,8851,6500,289,684,542,16,708,112,236,267
+Jutiapa,Yupiltepeque,5,2591,1607,7,459,404,1,82,31,171,385
+Jutiapa,Atescatempa,6,3344,2904,24,121,123,25,102,45,238,277
+Jutiapa,Jerez,7,1224,1036,2,17,79,1,42,47,219,281
+Jutiapa,El Adelanto,8,1088,592,27,111,6,0,343,9,173,375
+Jutiapa,Zapotitlán,9,1708,440,6,397,472,1,388,4,188,369
+Jutiapa,Comapa,10,4828,1064,30,481,2204,7,1003,39,161,392
+Jutiapa,Jalpatagua,11,4827,3959,99,208,254,8,188,111,231,295
+Jutiapa,Conguaco,12,2824,1655,19,411,334,3,393,9,142,467
+Jutiapa,Moyuta,13,7047,3527,119,409,2398,16,416,162,204,337
+Jutiapa,Pasaco,14,1724,1249,17,9,301,4,96,48,178,352
+Jutiapa,San José Acatempa,15,2731,2437,128,17,29,2,43,75,265,287
+Jutiapa,Quezada,16,3597,2985,59,102,167,5,210,69,239,277

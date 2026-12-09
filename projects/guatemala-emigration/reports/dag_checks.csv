@@ -1,0 +1,35 @@
+ronda,nodo_a,nodo_b,var_a,var_b,dado,r_parcial,n_efectivo,potencia,p_boot,ic_inf,ic_sup,falla_holm,falla_sin_ajuste,estado
+1,Geography,Age,dist_capital_km,Age,Earlier+Identity+Urban,0.1566,21.79,0.2208,0.255,-0.1053,0.3073,False,False,no informativa
+1,Geography,Age,dist_frontera_mx_km,Age,Earlier+Identity+Urban,-0.0723,25.54,0.2652,0.406,-0.2328,0.087,False,False,no informativa
+1,Geography,Education,dist_capital_km,Education,Earlier+Identity+Urban,0.0485,21.79,0.2208,0.549,-0.118,0.1877,False,False,no informativa
+1,Geography,Education,dist_frontera_mx_km,Education,Earlier+Identity+Urban,-0.1824,25.54,0.2652,0.015,-0.3201,-0.0389,False,True,no informativa
+1,Geography,Labour,dist_capital_km,Labour,Earlier+Education+Farm+Urban,-0.0479,21.88,0.2219,0.485,-0.2109,0.094,False,False,no informativa
+1,Geography,Labour,dist_frontera_mx_km,Labour,Earlier+Education+Farm+Urban,0.0632,20.7,0.2077,0.554,-0.1134,0.2648,False,False,no informativa
+1,Geography,Housing,dist_capital_km,Housing,Earlier+Farm+Identity+Urban,-0.0205,22.14,0.213,0.884,-0.2544,0.1975,False,False,no informativa
+1,Geography,Housing,dist_frontera_mx_km,Housing,Earlier+Farm+Identity+Urban,0.2178,25.46,0.2525,0.166,-0.0889,0.3756,False,False,no informativa
+1,Geography,Services,dist_capital_km,Services,Earlier+Identity+Urban,-0.3463,21.79,0.2208,0.021,-0.5396,-0.0358,False,True,no informativa
+1,Geography,Services,dist_frontera_mx_km,Services,Earlier+Identity+Urban,0.0244,25.54,0.2652,0.867,-0.2682,0.3366,False,False,no informativa
+1,Identity,Urban,Identity__maya,Urban__urbana,Earlier+Geography,-0.1174,41.4,0.4529,0.296,-0.2781,0.0817,False,False,no informativa
+1,Identity,Urban,Identity__idioma_maya,Urban__urbana,Earlier+Geography,-0.2499,38.23,0.4196,0.022,-0.364,-0.0287,False,True,no informativa
+1,Identity,Labour,Identity__maya,Labour,Earlier+Education+Farm+Urban,-0.1071,31.2,0.3309,0.237,-0.2433,0.0815,False,False,no informativa
+1,Identity,Labour,Identity__idioma_maya,Labour,Earlier+Education+Farm+Urban,-0.1591,32.14,0.3416,0.101,-0.2917,0.0351,False,False,no informativa
+1,Farm,Age,Farm,Age,Earlier+Identity+Urban,0.3968,60.52,0.6196,0.0005,0.2117,0.5695,True,True,falla
+1,Farm,Education,Farm,Education,Earlier+Identity+Urban,-0.3553,60.52,0.6196,0.0005,-0.489,-0.2139,True,True,falla
+1,Farm,Services,Farm,Services,Earlier+Identity+Urban,-0.498,60.52,0.6196,0.0005,-0.6911,-0.3346,True,True,falla
+1,Age,Education,Age,Education,Earlier+Identity+Urban,-0.2119,96.02,0.8316,0.007,-0.3524,-0.0511,False,True,pasa
+1,Age,Labour,Age,Labour,Earlier+Education+Farm+Urban,-0.1446,46.0,0.4892,0.083,-0.293,0.0151,False,False,no informativa
+1,Age,Housing,Age,Housing,Earlier+Farm+Identity+Urban,0.162,40.98,0.4276,0.065,-0.0043,0.2983,False,False,no informativa
+1,Age,Services,Age,Services,Earlier+Identity+Urban,-0.3576,80.82,0.7579,0.0005,-0.5056,-0.1875,True,True,falla
+2,Geography,Age,dist_capital_km,Age,Earlier+Identity+Urban,0.1566,21.79,0.2208,0.255,-0.1053,0.3073,False,False,no informativa
+2,Geography,Age,dist_frontera_mx_km,Age,Earlier+Identity+Urban,-0.0723,25.54,0.2652,0.406,-0.2328,0.087,False,False,no informativa
+2,Geography,Education,dist_capital_km,Education,Earlier+Identity+Urban,0.0485,21.79,0.2208,0.549,-0.118,0.1877,False,False,no informativa
+2,Geography,Education,dist_frontera_mx_km,Education,Earlier+Identity+Urban,-0.1824,25.54,0.2652,0.015,-0.3201,-0.0389,False,True,no informativa
+2,Geography,Labour,dist_capital_km,Labour,Earlier+Education+Farm+Urban,-0.0479,21.88,0.2219,0.485,-0.2109,0.094,False,False,no informativa
+2,Geography,Labour,dist_frontera_mx_km,Labour,Earlier+Education+Farm+Urban,0.0632,20.7,0.2077,0.554,-0.1134,0.2648,False,False,no informativa
+2,Geography,Services,dist_capital_km,Services,Earlier+Identity+Urban,-0.3463,21.79,0.2208,0.021,-0.5396,-0.0358,False,True,no informativa
+2,Geography,Services,dist_frontera_mx_km,Services,Earlier+Identity+Urban,0.0244,25.54,0.2652,0.867,-0.2682,0.3366,False,False,no informativa
+2,Identity,Urban,Identity__maya,Urban__urbana,Earlier+Geography,-0.1174,41.4,0.4529,0.296,-0.2781,0.0817,False,False,no informativa
+2,Identity,Urban,Identity__idioma_maya,Urban__urbana,Earlier+Geography,-0.2499,38.23,0.4196,0.022,-0.364,-0.0287,False,True,no informativa
+2,Identity,Labour,Identity__maya,Labour,Earlier+Education+Farm+Urban,-0.1071,31.2,0.3309,0.237,-0.2433,0.0815,False,False,no informativa
+2,Identity,Labour,Identity__idioma_maya,Labour,Earlier+Education+Farm+Urban,-0.1591,32.14,0.3416,0.101,-0.2917,0.0351,False,False,no informativa
+2,Age,Labour,Age,Labour,Earlier+Education+Farm+Urban,-0.1446,46.0,0.4892,0.083,-0.293,0.0151,False,False,no informativa

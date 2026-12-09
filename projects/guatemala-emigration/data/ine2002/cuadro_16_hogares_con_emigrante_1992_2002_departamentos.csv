@@ -1,0 +1,23 @@
+departamento,pct_total,pct_urbana,pct_rural,hogares_con_emigrante_aprox,total_hogares_C2,tasa_hogares_con_emigrante_pct,estado
+Guatemala,22.5,41.8,4.1,29751,565853,5.26,verificado: dos lectores + suma + fila
+El Progreso,1.5,1.1,1.8,1983,30038,6.6,verificado: dos lectores + suma + fila
+Sacatepéquez,0.9,1.5,0.2,1190,49687,2.39,verificado: dos lectores + suma + fila
+Chimaltenango,2.3,2.1,2.5,3041,83516,3.64,verificado: dos lectores + suma + fila
+Escuintla,3.8,4.0,3.7,5025,116043,4.33,verificado: dos lectores + suma + fila
+Santa Rosa,2.1,1.3,2.8,2777,62559,4.44,verificado: dos lectores + suma + fila
+Sololá,0.9,0.8,1.0,1190,54915,2.17,verificado: dos lectores + suma + fila
+Totonicapán,5.0,4.3,5.5,6611,58765,11.25,verificado: dos lectores + suma + fila
+Quetzaltenango,10.3,11.0,9.6,13619,119851,11.36,verificado: dos lectores + suma + fila
+Suchitepéquez,2.7,2.8,2.5,3570,79191,4.51,verificado: dos lectores + suma + fila
+Retalhuleu,2.7,1.8,3.6,3570,47766,7.47,verificado: dos lectores + suma + fila
+San Marcos,8.6,3.5,13.6,11372,139683,8.14,verificado: dos lectores + suma + fila
+Huehuetenango,12.2,6.2,17.8,16132,144385,11.17,verificado: dos lectores + suma + fila
+Quiché,4.0,2.5,5.5,5289,111801,4.73,verificado: dos lectores + suma + fila
+Baja Verapaz,1.6,0.9,2.3,2116,41882,5.05,verificado: dos lectores + suma + fila
+Alta Verapaz,1.2,1.1,1.2,1587,133568,1.19,verificado: dos lectores + suma + fila
+Petén,1.9,1.6,2.2,2512,68097,3.69,verificado: dos lectores + suma + fila
+Izabal,2.4,1.7,3.1,3173,64064,4.95,verificado: dos lectores + suma + fila
+Zacapa,2.3,2.3,2.4,3041,42839,7.1,verificado: lector ciego + suma + fila (OCR leyó mal)
+Chiquimula,3.8,2.9,4.8,5025,59872,8.39,verificado: dos lectores + suma + fila
+Jalapa,2.6,2.0,3.2,3438,46259,7.43,verificado: dos lectores + suma + fila
+Jutiapa,4.7,2.8,6.6,6215,79974,7.77,verificado: dos lectores + suma + fila

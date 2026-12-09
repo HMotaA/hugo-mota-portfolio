@@ -1,0 +1,36 @@
+A2 Sololá col 9: None -> 252291 (leído en la imagen; = total columna − suma)
+A2 Sololá col 11: None -> 1 (leído en la imagen; fila: total = maya+xinka+garífuna+español+otro)
+A2 Sololá col 12: None -> 29465 (leído en la imagen; = total columna − suma)
+A2 Alta Verapaz col 11: None -> 9 (leído en la imagen; fila cuadra)
+A8 Retalhuleu col 12: None -> 8 (= total columna − suma; fila: total = suma de ramas)
+B1 San Marcos col 0: 137265 -> 137269 (OCR leyó 137,265; D1 (ocupadas con personas presentes) da 137,269 y la columna cuadra)
+C2 Zacapa col 4: None -> 10456 (= total columna − suma; fila: total = suma de formas)
+D1 Huehuetenango col 0: None -> 196283 (leído en la imagen; = colectivos + particulares)
+D1 Totonicapán col 5: None -> 5 (leído en la imagen)
+D1 Petén col 5: None -> 1 (leído en la imagen)
+A1 (p67): 11 columnas verificadas por suma, 0 promedios
+A2 (p75): 14 columnas verificadas por suma, 0 promedios
+A3 (p83): 11 columnas verificadas por suma, 0 promedios
+A4 (p91): 13 columnas verificadas por suma, 0 promedios
+A5 (p99): 13 columnas verificadas por suma, 0 promedios
+A6 (p107): 10 columnas verificadas por suma, 0 promedios
+A7 (p115): 12 columnas verificadas por suma, 0 promedios
+A8 (p123): 14 columnas verificadas por suma, 0 promedios
+A9 (p131): 11 columnas verificadas por suma, 0 promedios
+A10 (p139): 5 columnas verificadas por suma, 0 promedios
+A11 (p147): 10 columnas verificadas por suma, 0 promedios
+A12 (p155): 8 columnas verificadas por suma, 0 promedios
+B1 (p163): 6 columnas verificadas por suma, 0 promedios
+B2 (p171): 8 columnas verificadas por suma, 2 promedios
+B3 (p179): 13 columnas verificadas por suma, 0 promedios
+B4 (p187): 14 columnas verificadas por suma, 0 promedios
+C1 (p195): 6 columnas verificadas por suma, 3 promedios
+C2 (p203): 9 columnas verificadas por suma, 0 promedios
+D1 (p211): 14 columnas verificadas por suma, 0 promedios
+D2 (p219): 7 columnas verificadas por suma, 0 promedios
+D3 (p227): 10 columnas verificadas por suma, 0 promedios
+D4 (p235): 7 columnas verificadas por suma, 0 promedios
+D5 (p243): 10 columnas verificadas por suma, 0 promedios
+Cuadro 3 (p14): las tres columnas suman el Total; 2002 coincide con A1 en los 22 departamentos
+Cuadro 12 (p25): 8 columnas suman el Total; saldo = inmigrantes − emigrantes en las 23 filas; 2002 coincide con A12
+Cuadro 13 (p26): 1994 leído a ojo; 4 columnas suman el Total y saldo = inm − emi en 23 filas; 2002 tomado de A12 (verificado)

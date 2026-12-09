@@ -1,0 +1,256 @@
+{
+  "source": {
+    "files": [
+      {
+        "name": "MIGRACION_BDP.csv (INE 2018)",
+        "sha256": "b864f7c65c38735aa75bb30c37366fcb7889a1a86cbad1378572911e48f2c88a",
+        "rows": 242203,
+        "matches_ine_published_hash": true
+      },
+      {
+        "name": "HOGAR_BDP.csv (INE 2018)",
+        "sha256": "acefbcc15c8b859eded4b8bc0101bde5c6c513a4dcdd57dcfab325dcc84ceef2",
+        "rows": 3275931,
+        "matches_ine_published_hash": false,
+        "ine_published_sha256": "ef418687bf3997f43f5f876af0a8a0c95409b5360abaa9a1c0dae83563f6b5c2",
+        "note": "same size as INE's listing, different bytes (file starts with a byte-order mark; cause unconfirmed). Households per municipality equal INE table B2.2 in all 340 municipalities (largest gap 0)",
+        "content_check": {
+          "against": "INE Cuadro B2.2 (households by municipality)",
+          "municipalities": 340,
+          "disagree": 0,
+          "max_abs_gap": 0
+        }
+      },
+      {
+        "name": "censo2002_municipios_formato_largo.csv (INE 2002 report, extracted)",
+        "sha256": "e3fe0df4e2e0fa0a186526cbe7d2f0d99e560ba7665c129e1bf077320726fbeb",
+        "rows": 77123
+      },
+      {
+        "name": "data/derived/dataset_dev.csv",
+        "sha256": "e9d1a57a1dc36adf67bab6411bc4d755a6be94878999e4c78fe8593830e7fa77",
+        "rows": 266
+      },
+      {
+        "name": "data/geo/frontera_mexico_ne10m.csv (Natural Earth 1:10m, public domain)",
+        "sha256": "b2de636beb7ef0471f5d43bd4937ccc8c91d0515201efd1e9f0652a9e2f17a46",
+        "rows": 259,
+        "downloaded_sha256": "74d9c16229c095fde65943a9919e337682f044bcebccb120764f38edf3b70f4a"
+      },
+      {
+        "name": "data/derived/geo_2002.csv",
+        "sha256": "2ea1ffdbe31c2a0584b6fc0f72102f5d971ed24177458793db892d1aff1989f5",
+        "rows": 331
+      },
+      {
+        "name": "data/derived/vecinos_2002.csv",
+        "sha256": "ccd2a4aa8f836993cc3a4ecbe5ca2c9f69d950581a1137d70adca2c1394a65dd",
+        "rows": 976
+      }
+    ],
+    "license": "INE terms of use not checked; only municipal aggregates are committed",
+    "citation": "INE Guatemala, censuses 2002 and 2018",
+    "overlapping_files": [
+      "HOGAR and MIGRACION share the household key (municipio, vivienda, hogar): every listed emigrant's household is in HOGAR (167,767 of 167,767)"
+    ]
+  },
+  "schema": {
+    "passed": true,
+    "problems": []
+  },
+  "missing": {
+    "nan_cells": 74,
+    "nan_columns": {
+      "a3__esposo_companero": 11,
+      "a3__hijo_hijastro": 16,
+      "a3__jefe_hogar": 21,
+      "a3__nieto": 15,
+      "a3__padre_madre": 11
+    },
+    "nan_municipalities": "26 municipalities: all 21 of Zacapa (19) and Chiquimula (20) plus 5 of Izabal (18); Cuadro A3 on blurry page 89",
+    "sentinels": {
+      "PEI5 (departure year)": {
+        "value": "9999",
+        "count": 12368
+      },
+      "emigrants without details (PEI2 - PEI2_E)": {
+        "value": "not listed",
+        "count": 58866
+      },
+      "households yes without any listed emigrant (PEI2_E = 0)": {
+        "value": "0",
+        "count": 27212
+      }
+    },
+    "sentinels_scope": "national counts (include the 4 test departments); never broken down below the national total"
+  },
+  "duplicates": {
+    "exact_dropped": 0,
+    "dropped_row_ids": [],
+    "look_alike_rows": 0,
+    "look_alike_columns": [],
+    "key_unique": true
+  },
+  "consistency": {
+    "rules": [
+      {
+        "rule": "hogares_emig_2009_2018 <= hogares_emig_2008_2018 <= hogares_emig_cota_sup <= hogares_pei1 <= hogares",
+        "violations": 0,
+        "source": "documented (definitions)"
+      },
+      {
+        "rule": "emigrantes_2008_2018 >= hogares_emig_2008_2018",
+        "violations": 0,
+        "source": "documented"
+      },
+      {
+        "rule": "19 exact 2002 identities across tables through the row key",
+        "violations": 0,
+        "source": "documented"
+      },
+      {
+        "rule": "2018 households / 2002 households within 0.9-3.0",
+        "violations": 0,
+        "source": "assumption",
+        "observed": [
+          1.02,
+          2.36
+        ]
+      }
+    ],
+    "category_sums": {
+      "blocks_checked": 32,
+      "municipalities": 331,
+      "blocks_failing": 4,
+      "failures": {
+        "d1 desocupados": {
+          "1301": -6,
+          "1302": 64,
+          "1304": 2,
+          "1307": -60
+        },
+        "d5 piso": {
+          "2009": -3,
+          "2010": 3
+        },
+        "a2 idioma (test dept)": {
+          "1503": -3,
+          "1508": 3
+        },
+        "a8 rama (test dept)": {
+          "1221": 11,
+          "1226": -8,
+          "1227": -3
+        }
+      },
+      "note": "each failing block holds a cell derived from the department total or resolved by the column sum; pinned in tests"
+    }
+  },
+  "order_and_entities": {
+    "ordered_by": "municipality code",
+    "entity_key": "muni_2002 (grouped by departamento)",
+    "limitation": "municipalities in a department share department-level inputs (earlier emigration) and context"
+  },
+  "split": {
+    "method": "group: 4 whole departments locked, stratified by earlier-emigration rate x size",
+    "reason": "docs/rule-test-lock.md",
+    "seed": 20261208,
+    "rows": {
+      "dev": 266,
+      "test_locked": 65
+    },
+    "test_sha256": "e0ca362b939ff3c9ac300672188cc7d0baf3661e288a34ea338e4750ff97405f",
+    "near_duplicates_across_split": 0,
+    "test_inputs_read": "2002 inputs of test departments read for completeness, sum and drift checks; no 2018 value"
+  },
+  "drift": {
+    "max_psi": 1.178,
+    "n_features_psi_over_0_1": 207,
+    "n_features": 223,
+    "adversarial_auc": 0.868,
+    "basis": "223 of 228 inputs (5 A3 columns with empty cells left out), each divided by municipal population; check-only base",
+    "passed": null,
+    "note": "group split by department: drift expected and reported, not a pass/fail gate",
+    "n_inputs_total": 228
+  },
+  "dev_only": {
+    "informative_sentinels": [],
+    "comparisons": 0,
+    "rare_levels_merged": {},
+    "leakage_dropped": [
+      "9999 share and no-detail share: from the 2018 roster, never inputs"
+    ],
+    "base_rate": 0.0383,
+    "target_pct_by_municipality": {
+      "min": 0.01,
+      "median": 3.26,
+      "max": 32.41
+    },
+    "upper_minus_lower_pp": {
+      "median": 0.96,
+      "max": 6.1
+    },
+    "municipalities_under_1000_households": 6,
+    "lowest_target": {
+      "muni_2002": 1608,
+      "name": "Senahú",
+      "hogares": 16573,
+      "hogares_emig_2008_2018": 2,
+      "hogares_emig_cota_sup": 69,
+      "recomputed_by_sql": 2
+    },
+    "municipalities_per_department": {
+      "min": 5,
+      "max": 31
+    },
+    "averages_dropped_cells": 1655,
+    "outcome_association_disclosed": {
+      "what": "department-level correlation, 1992-2002 rate vs 2018 target, 18 dev departments",
+      "value": 0.52,
+      "status": "disclosed, not a result"
+    }
+  },
+  "pending": [
+    "INE terms of use",
+    "DAG and pre-registration commit (plan §5 step 0), then the models"
+  ],
+  "geography_2018": {
+    "scope": "all 331 municipalities (inputs only; no outcome column read)",
+    "coordinates": "one point per populated place: 19,713 distinct points",
+    "households_without_coordinates": 28782,
+    "municipalities_over_5pct_blank": 9,
+    "worst_blank": {
+      "muni_2002": 808,
+      "share": 0.277
+    },
+    "centre_shift_km": {
+      "median": 0.882,
+      "p90": 2.94,
+      "max": 22.325,
+      "max_muni": 1704
+    },
+    "independent_recompute": {
+      "centre_max_abs_deg": 5e-07,
+      "capital_km_max_abs": 0.0006,
+      "border_km_max_abs": 0.34
+    },
+    "dist_capital_km": {
+      "min": 0.0,
+      "max": 297.05
+    },
+    "dist_border_km": {
+      "min": 3.119,
+      "max": 236.53
+    },
+    "neighbours": {
+      "method": "Delaunay on centres",
+      "edges": 976,
+      "degree_min": 4,
+      "degree_max": 10,
+      "connected_all": true,
+      "connected_dev_only": true,
+      "dev_degree_min": 2,
+      "edges_over_100km": 11
+    }
+  }
+}

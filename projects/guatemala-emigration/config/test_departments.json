@@ -1,0 +1,45 @@
+{
+  "rule": "docs/rule-test-lock.md",
+  "seed": 20261208,
+  "python": "3.14.6",
+  "median_rate_pct": 5.154999999999999,
+  "median_households": 66080.5,
+  "strata": {
+    "high_rate_large": [
+      "Guatemala",
+      "Huehuetenango",
+      "Jutiapa",
+      "Quetzaltenango",
+      "San Marcos"
+    ],
+    "high_rate_small": [
+      "Chiquimula",
+      "El Progreso",
+      "Jalapa",
+      "Retalhuleu",
+      "Totonicapán",
+      "Zacapa"
+    ],
+    "low_rate_large": [
+      "Alta Verapaz",
+      "Chimaltenango",
+      "Escuintla",
+      "Petén",
+      "Quiché",
+      "Suchitepéquez"
+    ],
+    "low_rate_small": [
+      "Baja Verapaz",
+      "Izabal",
+      "Sacatepéquez",
+      "Santa Rosa",
+      "Sololá"
+    ]
+  },
+  "test_departments": [
+    "San Marcos",
+    "El Progreso",
+    "Suchitepéquez",
+    "Baja Verapaz"
+  ]
+}

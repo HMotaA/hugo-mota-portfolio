@@ -1,0 +1,98 @@
+# Changelog: Guatemala emigration
+
+Newest first. Every change gets an entry.
+
+## 2026-12-09
+
+- **results(part3):** municipality types (`src/gmm_types.py` B-014, `src/types_muni.py` B-015, both accepted first
+  attempt; `reports/tipos_municipios/`, `docs/results-part3-municipios.md`). No k passes the rule; k = 2 reported as
+  unstable. Type 2 (Maya-majority, poorer, nearer the Mexican border) had 6.0% of households with a 2008–2018
+  emigrant against 2.9% in type 1 (development); test municipalities show the same gap.
+- **docs(part3):** Hugo approved the Part 3 design note and its three deviations; two implementation details fixed
+  before any fit (BIC edge case, type numbering by urban share).
+- **docs(part3):** design note draft (`docs/design-part3.md`): municipality GMM, household LCA on pattern counts,
+  emigrant cross-tabs, look-alike counts and the "pushed to leave" definition, before any Part 3 result.
+- **docs(part4):** Hugo approved the three deviations from plan §6b (household traits for head traits, identity and
+  language combined, scikit-learn for LightGBM/PyTorch) (`docs/design-part4.md` §6).
+- **results(step9):** the 4 test departments opened once (`src/step9.py`, B-013, accepted first attempt;
+  `reports/prueba/`). All models consistent with development; the development conclusion is **questioned**: gradient
+  boosting misses 0.79 points less than (b) on the test departments (no interval with 4 departments).
+- **docs(step9):** rule for opening the 4 test departments once, committed before opening (`docs/rule-step9.md`,
+  Hugo's word 2026-12-09).
+- **docs(part4):** design note draft (`docs/design-part4.md`): variables with dictionary codes, household rebuild,
+  person-year cells in DuckDB, scikit-learn in place of LightGBM/PyTorch (not installed). Corrects §6b: the census does
+  not say whether an emigrant was the head, so the 2018 head is used as a proxy.
+- **docs(part2):** spatial grading confirmed by the owner: pre-registered models primary, spatial models kept as a
+  reference, claims graded by robustness (`docs/results-part2.md`).
+- **feat(summaries):** GP length-scale rule and errors per held-out department (`src/summaries.py`, B-012,
+  accepted first attempt). Border distance, capital distance and earlier emigration pass the rule; no theme does.
+- **feat(spatial):** Moran's I and the per-theme spatial sensitivity as tested code (`src/spatial.py`,
+  `src/spatial.R`, B-011, accepted first attempt); outputs in `reports/espacial/` replace the prototype files.
+- **results(prediction):** five models compared by leaving out one development department at a time
+  (`src/predict_base.py`, `src/predict_glmm.py`, `src/predict_ml.py`, `src/glmm_pred.R`, `src/compare.py`; B-007 to
+  B-010, all accepted first attempt). No model beats the earlier-emigration baseline (b) (MAE 3.45 points; best gain
+  +0.32, 95% interval −0.13 to +0.72); only (b) is calibrated. `docs/results-prediction.md`, `reports/prediccion/`.
+- **results(part2):** the pre-registered spatial trigger fired (Moran's I 0.18, p = 0.001). Spatial sensitivity of the
+  per-theme models: urban share and education hold; border distance and earlier emigration do not (provisional
+  grading, owner to confirm). Prereg amendment 3 fixes the comparison details before scoring. D-21, D-22 recorded.
+
+## 2026-12-08
+
+- **feat(part2):** per-theme binomial multilevel models with department means and stability (`src/part2.py`,
+  `src/glmm.R`, B-006, accepted first attempt). Development departments only: 4 of 10 themes stable (Mexican border
+  distance, urban share, earlier emigration, education). Results in `reports/part2_models.csv` and
+  `docs/results-part2.md`; spatial check and prediction comparison still to do.
+- **feat(dag):** theme indices (`src/themes.py`, B-004) and the outcome-free checks of the causal diagram
+  (`src/dagchecks.py`, B-005), both accepted first attempt. Results in `reports/dag_checks.csv`: 4 of 21 tests failed
+  (Farm and Age tied to Education and Services), so pre-registration amendment 1 adds income → Farm and income → Age;
+  4 of 10 themes stay readable as effects. Round 2: no failures (all underpowered). Amendment 2 records how each model
+  is implemented with the installed tools (R `mgcv`, scikit-learn), before any outcome model.
+- **docs(prereg): pre-registration of part 2 committed** (`docs/prereg-part2.md`, renamed from the draft) before any
+  outcome model. Hugo's decision: the 4 unidentified themes are labelled adjusted associations, and every theme's
+  model adds department means (Mundlak terms; plan amendment 3). Edges and fixed values set under Hugo's standing
+  instruction; changeable by dated amendment until the first outcome model.
+- **docs(prereg):** draft v2 of the part-2 pre-registration (`docs/prereg-part2-draft.md`): a 42-edge causal diagram
+  with latent income and department factors, one model per theme, 14 outcome-free checks with an exact power rule,
+  and proposed fixed values. Cold-reviewed (13 findings, all applied). Under the diagram, 4 of 10 themes (earlier
+  emigration, education, housing, services) are not identified and are labelled adjusted associations. **Draft only:
+  nothing binds until Hugo approves the pre-registration commit.**
+- **feat(geo):** 2018 geography inputs on 2002 municipalities (`src/geo2018.py`, brief B-003): household-weighted
+  centres, distance to the capital and to the Mexico border (Natural Earth 1:10m line, `data/geo/`), and a Delaunay
+  neighbour list. Output byte-identical to the hidden reference; audited (D-16, D-18 to D-20) and pinned by
+  `tests/test_geo_contract.py`. The coder run hit its time limit after LM Studio's context filled; logged in
+  `briefs/LOG.md`.
+- **docs(audit):** owner decision: no fresh `HOGAR_BDP.csv` download. The content check against INE's table B2.2
+  (340 of 340 municipalities equal) is enough; the hash difference stays unexplained and disclosed (D-02).
+- **fix(audit):** cold review of the data audit, 10 findings applied. HOGAR_BDP checked against INE's published
+  households per municipality (340 of 340 equal). 32 category-sum blocks checked: 4 fail in 11 rows that hold a derived
+  cell (kept, flagged, pinned by a test). Contract now hard-codes both hashes, tests all 19 identities, the split's
+  coverage and the category sums. The outcome correlation moved to a disclosure; 2018 distance inputs to be audited
+  before any model.
+- **feat(data):** development dataset (266 municipalities × 239 columns) from `src/dataset.py`, written by the local
+  model (B-002, accepted first time, identical to the hidden reference). Data audit: `reports/data_quality.json`,
+  `docs/data-decisions.md` (16 decisions; open: HOGAR_BDP's hash differs from INE's published one, though its
+  household total matches), contract tests; plan amendment 2 (household size from D1 and C2); census month corrected
+  to July–August 2018. Disclosed: one department-level outcome correlation computed during the audit (D-16).
+- **test(dataset):** row key for the 2002 tables (`data/crosswalk/filas_2002_a_codigo.csv`; A2 prints two Santa Rosa
+  municipalities in the opposite order, found by names and confirmed by 14 exact identities); brief B-002 and its
+  tests for the development dataset.
+- **feat(target):** `src/target2018.py` written by the local model (B-001, accepted first time, output identical to
+  the hidden reference) and the 2018 target for the 266 development municipalities (`data/derived/`); the 65 test
+  municipalities are sealed, with their file's hash recorded.
+- **test(target):** brief B-001 (2018 target per municipality on 2002 boundaries) with its acceptance tests;
+  crosswalk gains each parent's 2018 code (checked against the 2018 catalogue); plan amendment 1 (bounds include
+  emigrants without details; 2009–2018 sensitivity), both before any 2018 outcome was read; coder setup for this
+  project (OpenCode config, runner, build log).
+- **feat(config):** step 3 of the plan: 4 test departments locked by the rule and seed committed in 49cc0e0
+  (one per stratum of earlier-emigration rate × size): San Marcos, El Progreso, Suchitepéquez, Baja Verapaz. Their
+  2018 outcomes are opened once, at step 9.
+- **feat(data):** step 2 of the plan: Cuadros 16 and 17 (households with someone who left the country in
+  1992–2002, by department and area). Rule committed before the blind read; two readers agree on 71 of 72 cells,
+  the one disagreement settled by the column and row checks; every check passes. Adds the department rate used as
+  "earlier emigration" (count ÷ households of Cuadro C2).
+- **feat(data):** step 1 of the plan, the 2018 → 2002 municipality crosswalk: 9 new municipalities, each mapped to a
+  single 2002 parent from written sources and confirmed by a 2002–2018 population check; decree texts not read
+  (stated limit). Decision: go.
+- **docs(plan):** the approved emigration plan (v4), with the owner's decisions and two cold reviews applied.
+- **feat(data):** the checked 2002 census annex tables (INE report, extracted from a scan; 5,008 of 5,016 columns
+  sum to the report's printed totals; 74 doubtful cells left empty), with SHA-256 checksums.
