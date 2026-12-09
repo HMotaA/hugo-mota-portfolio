@@ -1,4 +1,4 @@
-# Design note: Part 3, types of municipalities, households and emigrants (draft v2, 2026-12-09)
+# Design note: Part 3, types of municipalities, households and emigrants (v2, approved 2026-12-09)
 
 This note implements plan §6 (approved 2026-12-08). The plan asks for a short design note, approved by Hugo, before
 Part 3 starts. The note fixes the inputs, codes, tools, seeds and order. It carries over the Part 4 deviations Hugo
@@ -50,7 +50,8 @@ an exact comparison.
       the index is computed against the original modal types;
     - (c) every type has at least 15 municipalities by modal type.
 
-    If no k passes, k = 2 is reported as unstable.
+    If no k passes, k = 2 is reported as unstable. Edge case, fixed before any fit: if the gain from 1 to 2 is not
+    positive, test (a) passes for every k. Types are numbered by descending mean urban share, which uses no outcome.
 - **Assignment:** fitted on the 266 development municipalities. The 65 test municipalities are assigned afterwards
   (step 9 has opened them) and shown apart.
 - **Outputs per type:**
@@ -177,7 +178,7 @@ The base is `SeedSequence(20261210)`, used only in Part 3:
 | 4 | LCA bootstrap refits, spawned once per refit |
 | 5 | LCA share intervals, spawned once per type |
 
-## 8. Deviations from plan §6 (for Hugo's word, before any Part 3 result)
+## 8. Deviations from plan §6 (approved by Hugo 2026-12-09, "Approve Part 3", before any Part 3 result)
 
 1. **Schooling is described, not clustered.** The plan lists the head's schooling among the clustering traits.
    Departures can lower a household's 2018 schooling, so as an input it would carry emigration into the types and
