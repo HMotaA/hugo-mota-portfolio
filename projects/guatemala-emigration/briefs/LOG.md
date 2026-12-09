@@ -45,3 +45,15 @@ prevention.
   Prevention, proposed to the owner: `run_coder.sh` stops at the first "Context size has been exceeded" and reports
   it, instead of retrying to the time limit; geometry-heavy briefs give the exact formulas (as this one did) and
   stay at 4 or fewer functions.
+
+## B-004: theme indices (2026-12-08)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief with the algorithm; 5 small functions (sized after F-019).
+- **Time:** 25 s. **First attempt: accepted.** It ran its own final checks.
+- **Tests:** 7/7; ruff clean. Seven planted bugs (sample SD, no anchor flip, NaN skipped, fit on all rows,
+  re-standardised new rows, PC2, first numerator only) each failed the tests on the reference; PC2 first slipped
+  through and a direction test was added before the run. Writing the tests also caught a reference bug: pandas `sum`
+  turned a missing input into a share of 0 (`min_count` added).
+- **Tool log:** read the test file; listed `src`, `tests`, and checked that two data files exist (harmless); wrote only
+  `src/themes.py`; ran the two checks.
+- **Exact comparison:** the full development index table is identical to the hidden reference's.
