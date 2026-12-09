@@ -306,3 +306,37 @@ scikit-learn 1.9 and statsmodels 0.14). They were tested on a synthetic outcome 
 
 **Unchanged.** Validation (18 folds), scores, calibration limits, the comparison threshold of 0.5 points, the
 stability rule, the labels of §3 and amendment 1, and the locked test departments.
+
+## Amendment 3 — 2026-12-09, before any prediction is scored: details of the comparison left open
+
+**What happened.** Writing the code for plan §5 steps 5–7 showed choices that the plan and amendment 2 leave open.
+They are fixed here before any held-out prediction is computed. The spatial trigger of amendment 2 (item 3) fired
+(Moran's I 0.18, permutation p = 0.001; `docs/results-part2.md`), so model (c) carries the spatial term.
+
+1. **Inputs (all models except (a) and (b)).** The 12 primary inputs: the six PC1 themes, urban share, the two
+   Identity shares, earlier emigration and the two distances. **Theme PC1s and z-scores are refitted on each fold's
+   training municipalities** (`build_indices(..., fit_rows = training rows)`), never on the held-out department.
+2. **Observed logit** for calibration and residual SDs: empirical logit `log((k + 0.5) / (N − k + 0.5))`.
+3. **Primary score and comparison statistic.** Improvement over (b) = pooled municipality-weighted MAE of (b) minus
+   that of the model, over all 266 held-out predictions (each municipality counts once, so larger folds weigh more,
+   as in the primary score). Its 95% interval: 2,000 resamples of whole folds (departments) with replacement, seed
+   stream 1 of 20261208, recomputing both pooled MAEs (percentile interval). Household-weighted MAE is reported beside
+   it, never used for the rule.
+4. **Calibration.** Slope: one least-squares regression of observed logit on predicted logit over all held-out
+   municipalities pooled. Coverage: share of held-out municipalities whose observed share lies inside the 90%
+   interval. Residual SDs use `ddof = 1`.
+5. **(b)** is a binomial GLM (statsmodels, logit link) of household counts on the department's 1992–2002 rate.
+6. **(c)** uses the primary form with the spatial term on the capped graph rebuilt over the training municipalities.
+   A held-out municipality's department, municipality and spatial effects are 0. Its 90% interval variance = fixed-part
+   variance (from `Vp`) + department variance + municipality variance + the variance of the fitted spatial effects
+   over the training municipalities (the spatial term has no single marginal variance; this is its empirical one).
+7. **(d)** inner tuning uses the outer fold's indices (inputs only, no outcome of the held-out department). Tree
+   count: on the inner deviance pooled over the inner folds, the first count `t` (a multiple of 50) at which the
+   deviance at `t + 50` is not lower; 2,000 if none. Depth 2 or 3: the lower pooled inner deviance at its chosen
+   count; ties go to depth 2. Refit on all training departments with the chosen depth and count.
+8. **(e)** `normalize_y = True` (the prior mean is the training mean of the logit); `random_state` from seed stream 3
+   of 20261208 spawned per fold; noise per municipality `alpha = 1 / (k + 0.5) + 1 / (N − k + 0.5)`. The second run
+   leaves earlier emigration out of the kernel and uses it only in the linear mean. Length-scale rule of plan §5 (e)
+   applies to the first run.
+
+**Unchanged.** Models, folds, the 0.5-point threshold, calibration limits, and the locked test departments.
