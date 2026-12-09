@@ -4,6 +4,11 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-08
 
+- **docs(prereg):** draft v2 of the part-2 pre-registration (`docs/prereg-part2-draft.md`): a 42-edge causal diagram
+  with latent income and department factors, one model per theme, 14 outcome-free checks with an exact power rule,
+  and proposed fixed values. Cold-reviewed (13 findings, all applied). Under the diagram, 4 of 10 themes (earlier
+  emigration, education, housing, services) are not identified and are labelled adjusted associations. **Draft only:
+  nothing binds until Hugo approves the pre-registration commit.**
 - **feat(geo):** 2018 geography inputs on 2002 municipalities (`src/geo2018.py`, brief B-003): household-weighted
   centres, distance to the capital and to the Mexico border (Natural Earth 1:10m line, `data/geo/`), and a Delaunay
   neighbour list. Output byte-identical to the hidden reference; audited (D-16, D-18 to D-20) and pinned by
