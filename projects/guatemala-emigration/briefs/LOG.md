@@ -161,3 +161,15 @@ prevention.
   does closed them. My first expected k = 2 edge list was wrong; the reference was right.
 - **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 8 passed, ruff clean.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-017: seed sensitivity (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 5 functions + `main`. **Time:** 52 s. **First attempt:
+  accepted.** Tool log: read the test file, wrote the file once, ran pytest and ruff.
+- **Tests:** 10/10; ruff clean. 26 planted bugs, 24 caught; the 2 missed are equivalent (`s + 0`, and a spawn count,
+  which NumPy's children do not depend on). A first pass missed 3 more (the `>=` at an interval bound, the 0.97
+  coverage cut, unstandardised inputs); a boundary fixture, a slope-bound fixture and a check on the fitted inputs'
+  means closed them.
+- **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 10 passed, ruff clean.
+- **Exact comparison:** source identical to the hidden reference.
+- **Runs:** `ari` 19 s; `gp` 2 min 52 s on 9 workers (108 GP fits), with thread variables set before Python started.
