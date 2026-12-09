@@ -4,6 +4,8 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-09
 
+- **docs(part3):** design note draft (`docs/design-part3.md`): municipality GMM, household LCA on pattern counts,
+  emigrant cross-tabs, look-alike counts and the "pushed to leave" definition, before any Part 3 result.
 - **docs(part4):** Hugo approved the three deviations from plan §6b (household traits for head traits, identity and
   language combined, scikit-learn for LightGBM/PyTorch) (`docs/design-part4.md` §6).
 - **results(step9):** the 4 test departments opened once (`src/step9.py`, B-013, accepted first attempt;
