@@ -4,6 +4,8 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-08
 
+- **docs(audit):** owner decision: no fresh `HOGAR_BDP.csv` download. The content check against INE's table B2.2
+  (340 of 340 municipalities equal) is enough; the hash difference stays unexplained and disclosed (D-02).
 - **fix(audit):** cold review of the data audit, 10 findings applied. HOGAR_BDP checked against INE's published
   households per municipality (340 of 340 equal). 32 category-sum blocks checked: 4 fail in 11 rows that hold a derived
   cell (kept, flagged, pinned by a test). Contract now hard-codes both hashes, tests all 19 identities, the split's

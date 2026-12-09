@@ -13,7 +13,7 @@ One line per decision: what, why, and the number behind it. Counts are in `repor
 | # | Decision | Why (the number) |
 |---|---|---|
 | D-01 | `MIGRACION_BDP.csv` is used as is | Its SHA-256 equals INE's published hash |
-| D-02 | `HOGAR_BDP.csv` is used | Its SHA-256 differs from INE's published hash at the same size (417,491,714 bytes); the file starts with a byte-order mark, a likely but unconfirmed cause. **Content checked against INE's published table B2.2:** households per municipality are equal in all 340 municipalities (0 disagree, largest gap 0), total 3,275,931; every listed emigrant's household is in it (167,767 of 167,767). Open: compare with a fresh download from INE |
+| D-02 | `HOGAR_BDP.csv` is used | Its SHA-256 differs from INE's published hash at the same size (417,491,714 bytes); the file starts with a byte-order mark, a likely but unconfirmed cause. **Content checked against INE's published table B2.2:** households per municipality are equal in all 340 municipalities (0 disagree, largest gap 0), total 3,275,931; every listed emigrant's household is in it (167,767 of 167,767). Owner decision (2026-12-08): no fresh download; the content check is enough. The cause of the hash difference stays unconfirmed |
 | D-03 | Only municipal aggregates are committed; raw 2018 rows stay outside the repo | Privacy rule; INE's terms of use not yet checked (open) |
 | D-04 | Unit = municipality on 2002 boundaries, keyed by its parent's 2018 code (`muni_2002`) | The 9 municipalities created after 2002 are folded into their parent (`docs/crosswalk-check.md`) |
 | D-05 | 2002 tables joined through the row key `filas_2002_a_codigo.csv`, never by name or row alone | 172 of 331 rows are spelled differently across tables; A2 prints two Santa Rosa municipalities in the opposite order. 19 exact identities between tables hold at every development municipality (all tested) |
@@ -39,4 +39,4 @@ the 1992–2002 rate and the 2018 target, over the 18 development departments, i
   amendment 1 in `65128c2`. None has changed since.
 - No further outcome association is computed until the pre-registration commit.
 
-**Open, for the owner:** fresh `HOGAR_BDP.csv` from INE (D-02); INE's terms of use (D-03).
+**Open, for the owner:** INE's terms of use (D-03). Closed: no fresh `HOGAR_BDP.csv` download (D-02, owner decision 2026-12-08).
