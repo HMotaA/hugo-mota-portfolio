@@ -46,11 +46,11 @@ export function typeErrors(doc: EvidenceDoc, s: System): number[] {
     .sort((a, b) => b - a);
 }
 
-/** ", but 2 of 8 types were off by more than 10 points (up to 12.1)", or "" when none was. */
+/** ", but 2 of 8 types were off by more than 10 points (up to 12.1 points)", or "" when none was. */
 export function bigErrorsClause(errors: readonly number[]): string {
   const big = errors.filter((e) => e > 0.1);
   if (big.length === 0) return "";
-  return `, but ${big.length} of ${errors.length} types were off by more than 10 points (up to ${((big[0] ?? 0) * 100).toFixed(1)})`;
+  return `, but ${big.length} of ${errors.length} types were off by more than 10 points (up to ${((big[0] ?? 0) * 100).toFixed(1)} points)`;
 }
 
 export interface RuleLine {

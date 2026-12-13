@@ -264,12 +264,14 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 
 /* the chapter bar on narrower screens: every chapter keeps its number, only the current one shows its title (the
    others keep theirs for screen readers), so the bar fits without a hidden scroll */
-@media (max-width: 1359px) {
+@media (max-width: 1279px) {
   nav.chapters a:not([aria-current="page"]) .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
   nav.chapters a:not([aria-current="page"]) b { margin-right: 0 }
 }
 @media (max-width: 640px) {
   nav.chapters .brand { display: none }
+  nav.chapters a[aria-current="page"] .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+  nav.chapters a[aria-current="page"] b { margin-right: 0 }
 }
 
 /* who made it: under every chapter, kept below the first screen so a chapter loading its data doesn't push it */

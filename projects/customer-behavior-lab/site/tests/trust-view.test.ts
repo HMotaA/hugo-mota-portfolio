@@ -24,13 +24,13 @@ describe("the helpers", () => {
     expect(ruleLines(doc).map((l) => [l.rule, l.passes, l.text])).toEqual([
       ["Level", true, "Close enough: the algorithm predicted 45% against the real 52% (−6.9 points; range −8.9 points to −4.9 points). With the types: close enough (45%). The ten types alone: missed (26%)."],
       ["Ranking", false, "Missed the 0.70 bar: 0.689 (with the types, 0.690). 0.5 is a coin toss; 1 is perfect."],
-      ["Type order", false, "Missed the 0.8 bar for the order of the types (0.19). Its middle error per type was 2.4 points (under the 10-point bar), but 2 of 8 types were off by more than 10 points (up to 12.1)."],
+      ["Type order", false, "Missed the 0.8 bar for the order of the types (0.19). Its middle error per type was 2.4 points (under the 10-point bar), but 2 of 8 types were off by more than 10 points (up to 12.1 points)."],
       ["Closest overall", null, "The algorithm with the types, with no measurable difference from the algorithm alone."],
     ]);
   });
 
   test("the large type errors the median hides", () => {
-    expect(bigErrorsClause([0.121, 0.118, 0.077, 0.02])).toBe(", but 2 of 4 types were off by more than 10 points (up to 12.1)");
+    expect(bigErrorsClause([0.121, 0.118, 0.077, 0.02])).toBe(", but 2 of 4 types were off by more than 10 points (up to 12.1 points)");
     expect(bigErrorsClause([0.05, 0.02])).toBe("");
   });
 
