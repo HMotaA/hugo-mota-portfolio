@@ -19,7 +19,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 nav.chapters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--veil); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule) }
 nav.chapters .wrap { display: flex; gap: 4px; align-items: center; height: 48px; overflow-x: auto; scrollbar-width: none; max-width: 1320px }
-nav.chapters a { font: 500 12px var(--font-data); color: var(--dust); text-decoration: none; padding: 6px 10px; border-radius: 999px; white-space: nowrap }
+nav.chapters a { position: relative; font: 500 12px var(--font-data); color: var(--dust); text-decoration: none; padding: 6px 10px; border-radius: 999px; white-space: nowrap }
 nav.chapters a b { color: var(--faint); font-weight: 500; margin-right: 4px }
 nav.chapters a[aria-current="page"] { color: var(--night); background: var(--accent) }
 nav.chapters a[aria-current="page"] b { color: var(--night) }
@@ -272,12 +272,13 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
   nav.chapters .brand { display: none }
 }
 
-/* who made it: under every chapter */
+/* who made it: under every chapter, kept below the first screen so a chapter loading its data doesn't push it */
+main#main { min-height: 100vh }
 .byline { border-top: 1px solid var(--rule); padding-block: 20px 28px; color: var(--dust); font: 500 13px var(--font-body) }
 .byline a { color: var(--star) }
 
-/* chapter 1: the result, under the lede */
-.result1 { margin: 14px 0 0; max-width: 52ch; color: var(--star); font: 500 0.95rem var(--font-body); text-shadow: 0 0 6px var(--night), 0 0 14px var(--night); pointer-events: auto }
+/* chapter 1: the result, first under the galaxy, so the stage's labels keep their room */
+.result1 { margin: 0; max-width: 60ch; color: var(--star); font: 500 1rem var(--font-body); line-height: 1.45 }
 .result1 a { color: var(--star) }
 
 /* chapter 6: the three locked rules at a glance, before the detail */

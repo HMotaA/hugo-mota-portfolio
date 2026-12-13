@@ -39,14 +39,14 @@ export function MeetThem() {
               Each point in this galaxy is one customer of a Portuguese bank, 2008–09. The higher a type floats, the more
               likely its people were to say yes to a savings offer. The bright ones did. <span className="chip">● Real</span>
             </p>
-            <p className="result1">
-              {story.meet.result} <Link to={`/trust${withType("", selected)}`}>{story.meet.to_trust}</Link> ·{" "}
-              <Link to={`/try${withType("", selected)}`}>{story.meet.to_contact}</Link>
-            </p>
           </div>
         </div>
       </div>
       <div className="wrap dock">
+        <p className="result1">
+          {story.meet.result} <Link to={`/trust${withType("", selected)}`}>{story.meet.to_trust}</Link> ·{" "}
+          <Link to={`/try${withType("", selected)}`}>{story.meet.to_contact}</Link>
+        </p>
         <p className="readout" aria-live="polite">
           {data ? readout(data.types.types, selected) : error ? `The data could not load: ${error}` : "Loading the customers…"}
         </p>
