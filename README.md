@@ -2,15 +2,19 @@
 
 **Senior Product Manager · AI products, built end to end.**
 
-<!-- TODO (owner): two lines of background here (current or recent role, company, years, domain), then LinkedIn and
-contact. Left out on purpose until the owner supplies them; nothing in this README is invented. -->
+Product Manager at WillowTree, where I own Agent Simulator, an AI platform that trains call-centre agents on soft and
+hard skills by simulating their processes and internal tools: strategy, build direction and each client rollout.
+Before that I worked in consulting and led multi-country projects across Latin America. Since 2021 I have also taught
+Business Analytics and AI for Leaders at INCAE as a part-time Assistant Professor.
+
+<!-- TODO (owner): add LinkedIn and contact here. -->
 
 I build AI products from the question to a live site. Each one sets its test before the data is opened, and shows
 the misses next to the passes. The first, Customer Behavior Lab, is below; more are in progress.
 
 [![Customer Behavior Lab: 31,294 bank customers as a galaxy, coloured by type. Click to open the live site.](projects/customer-behavior-lab/docs/img/chapter1.jpg)](https://customer-behavior-lab.pages.dev)
 
-**▶ [Try the live site: customer-behavior-lab.pages.dev](https://customer-behavior-lab.pages.dev)**: seven short
+**[Try the live site: customer-behavior-lab.pages.dev](https://customer-behavior-lab.pages.dev)**: seven short
 chapters, on a phone or a laptop, nothing to install.
 
 ## Review it in 5 minutes
@@ -27,6 +31,7 @@ chapters, on a phone or a laptop, nothing to install.
 | Project | The question | Result |
 |---|---|---|
 | [**Customer Behavior Lab**](projects/customer-behavior-lab/) · [live](https://customer-behavior-lab.pages.dev) | A Portuguese bank's savings offer ([public UCI data](https://archive.ics.uci.edu/dataset/222/bank+marketing), 2008–10): who is likely to say yes, and why might someone still say no? Built for a bank's marketing team deciding whom to contact and how to word the offer (a demo on public data) | Built on 2008–09; tested once on **2010, a later year held back from every model**. **Pass** on the overall yes-rate (45% predicted, 52% real; the bar, set in advance, was within 10 points; within 5 would have been "excellent"). **Miss** on ranking customers (AUC 0.689 against a 0.70 bar) and on ordering the ten customer types |
+| [**Guatemala emigration**](projects/guatemala-emigration/) · in progress | Guatemala's 2002 and 2018 censuses (INE): which 2002 municipality conditions went with more emigration in 2008–2018, beyond what earlier emigration already predicts? About municipalities and groups, not a family or a person | In progress. Parts 1 to 3 have results, each judged by rules written down before its models were fitted; Part 4 (probability of leaving by household traits) is designed but not run. No headline finding is claimed until the write-up |
 
 ## Decisions I'd defend
 

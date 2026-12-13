@@ -1,7 +1,8 @@
 # Guatemala emigration: what 2002 conditions went with leaving, 2008–2018
 
-**Status: plan approved, no results yet.** Every rule the analysis will be judged by is written down and committed
-here before any model is fitted, so anyone can check the rules came first.
+**Status: in progress.** Parts 1 to 3 have results (see the [CHANGELOG](CHANGELOG.md)); Part 4, the probability of
+leaving by household traits, is designed but not yet run. Every rule a part is judged by is committed here before its
+models are fitted, so anyone can check the rules came first.
 
 ## The question
 
@@ -19,6 +20,7 @@ a person is ever computed for publication, stored or shown.
 |---|---|
 | [`docs/plan-emigration-drivers.md`](docs/plan-emigration-drivers.md) | The approved plan: four parts (predict, what matters, types, probability by traits), the models and the rules that pick between them, and what two cold reviews changed |
 | [`docs/crosswalk-check.md`](docs/crosswalk-check.md) | Step 1 of the plan: mapping the 9 municipalities created after 2002 back to their 2002 parent |
+| [`docs/results-prediction.md`](docs/results-prediction.md), [`docs/results-part2.md`](docs/results-part2.md), [`docs/results-part3-municipios.md`](docs/results-part3-municipios.md) | Results so far: Part 1 (predicting emigration), Part 2 (which conditions matter) and Part 3 (municipality types) |
 | [`data/ine2002/`](data/ine2002/) | The 2002 census report's annex tables, extracted from a scan and checked against the report's own printed totals (5,008 of 5,016 columns sum exactly) |
 | [`data/crosswalk/`](data/crosswalk/) | The 2018 → 2002 municipality crosswalk and the population check behind it |
 | [`CHANGELOG.md`](CHANGELOG.md) | Every change, newest first |
