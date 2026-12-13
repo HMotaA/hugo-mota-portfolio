@@ -2,11 +2,13 @@
  * every number with the file it comes from, how the work was done, and its limits. The 2010 result is left to
  * chapter 6, which frames it. Loaded lazily. */
 import { Link } from "react-router";
+import { useSelectedType, withType } from "../app/selectedType";
 import card from "../content/model-card.json";
 
 const MARK: Record<string, string> = Object.fromEntries(card.layers.map((layer) => [layer.source, `${layer.mark} ${layer.name}`]));
 
 export default function Built() {
+  const [selected] = useSelectedType();
   return (
     <section className="ch" aria-labelledby="chapter-7">
       <div className="wrap">
@@ -67,7 +69,7 @@ export default function Built() {
           ))}
         </ul>
         <p className="next">
-          {card.next} <Link to="/trust">Chapter 6: Can we trust it?</Link>
+          {card.next} <Link to={`/trust${withType("", selected)}`}>Chapter 6: Can we trust it?</Link>
         </p>
       </div>
     </section>

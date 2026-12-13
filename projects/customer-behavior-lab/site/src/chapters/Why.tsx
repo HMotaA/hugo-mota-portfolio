@@ -23,7 +23,8 @@ export default function Why() {
   const [offer, chooseOffer] = useOffer();
   const types = site.data?.types ?? [];
   const type = shownType(selected, types);
-  const name = types.find((t) => t.type_id === type)?.name ?? `Type ${type}`;
+  const known = types.find((t) => t.type_id === type);
+  const name = known?.name ?? `Type ${type}`;
   const doc = engine.data;
   const run = useRun(doc, doc?.constants.seed ?? 0);
   const rows = useMemo(() => (doc && run ? riverRows(run, doc, type - 1, offer) : null), [doc, run, type, offer]);
@@ -40,7 +41,7 @@ export default function Why() {
         </h1>
         <p className="lede">
           <b>{name}</b>
-          {selected === null ? " (the type that says yes most often; pick another below)" : ""}: out of 100 contacted on
+          {selected === null && known ? " (the type that says yes most often; pick another below)" : ""}: out of 100 contacted on
           each channel with {describeOffer(offer)}, how many open the message and how many say
           yes: the rivers below. The message history is simulated, so these numbers show the method, not real behaviour.
         </p>

@@ -37,6 +37,22 @@ function byId(doc: EvidenceDoc, id: SystemId): System {
   return s;
 }
 
+/** Each scored type's error in points of share (absolute), largest first: the median alone can hide a large miss. */
+export function typeErrors(doc: EvidenceDoc, s: System): number[] {
+  const observed = new Map(doc.e8.types_scored.map((t) => [t.type_id, t.observed]));
+  return s.per_type
+    .filter((p) => observed.has(p.type_id))
+    .map((p) => Math.abs(p.predicted - (observed.get(p.type_id) ?? 0)))
+    .sort((a, b) => b - a);
+}
+
+/** ", but 2 of 8 types were off by more than 10 points (up to 12.1)", or "" when none was. */
+export function bigErrorsClause(errors: readonly number[]): string {
+  const big = errors.filter((e) => e > 0.1);
+  if (big.length === 0) return "";
+  return `, but ${big.length} of ${errors.length} types were off by more than 10 points (up to ${((big[0] ?? 0) * 100).toFixed(1)})`;
+}
+
 export interface RuleLine {
   rule: string;
   /** null for a result that is not a pass/miss rule (which system came closest). */
@@ -72,9 +88,9 @@ export function ruleLines(doc: EvidenceDoc): RuleLine[] {
       rule: "Type order",
       passes: f.spearman_passes,
       text:
-        `${f.spearman_passes ? "Reached" : "Missed"} the 0.8 bar for the order of the types (${f.spearman.toFixed(2)}), ` +
-        `${f.median_error_passes ? "though" : "and"} its typical error per type was ${(f.median_error * 100).toFixed(1)} ` +
-        `points (${f.median_error_passes ? "under" : "over"} the 10-point bar).`,
+        `${f.spearman_passes ? "Reached" : "Missed"} the 0.8 bar for the order of the types (${f.spearman.toFixed(2)}). ` +
+        `Its middle error per type was ${(f.median_error * 100).toFixed(1)} points (${f.median_error_passes ? "under" : "over"} ` +
+        `the 10-point bar)${bigErrorsClause(typeErrors(doc, f))}.`,
     },
     {
       rule: "Closest overall",

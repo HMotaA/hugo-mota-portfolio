@@ -27,6 +27,23 @@ function Rules({ lines }: { lines: readonly RuleLine[] }) {
 
 const yesNo = (passes: boolean) => (passes ? "pass" : "miss");
 
+/** The three locked rules at a glance, before the detail: what each rule tested, and pass or miss. */
+function Scoreboard({ lines }: { lines: readonly RuleLine[] }) {
+  return (
+    <ul className="scoreboard" aria-label="The 2010 test at a glance">
+      {lines
+        .filter((line) => line.passes !== null)
+        .map((line) => (
+          <li key={line.rule}>
+            <span className="what">{line.rule}</span>
+            <span className="verdict6">{line.passes ? "Pass" : "Miss"}</span>
+            <span className="why6">{WORDS.glance[line.rule as keyof typeof WORDS.glance]}</span>
+          </li>
+        ))}
+    </ul>
+  );
+}
+
 export default function Trust() {
   const evidence = useEvidenceData();
   const doc = evidence.data;
@@ -52,6 +69,7 @@ export default function Trust() {
         {!doc && !evidence.error ? <p className="note">Loading the results…</p> : null}
         {doc ? (
           <>
+            <Scoreboard lines={ruleLines(doc)} />
             <h2 className="sub">{WORDS.rules_title}</h2>
             <Rules lines={ruleLines(doc)} />
             <figure className="tfig" tabIndex={0} aria-label={WORDS.chart_title}>

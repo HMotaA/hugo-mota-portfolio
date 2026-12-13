@@ -33,6 +33,21 @@ describe("the shell", () => {
     expect(current.map((a) => a.textContent)).toEqual(["4Why they say yes or no"]);
   });
 
+  test("a cold link with a trailing slash, as the host serves it, still marks its chapter", () => {
+    at("/types/");
+    const nav = screen.getByRole("navigation", { name: "Chapters" });
+    const current = within(nav).getAllByRole("link").filter((a) => a.getAttribute("aria-current") === "page");
+    expect(current.map((a) => a.textContent)).toEqual(["2Ten kinds of people"]);
+  });
+
+  test("a byline names who built it and links to the portfolio", () => {
+    at("/");
+    const footer = screen.getByRole("contentinfo");
+    expect(footer.textContent).toContain("Built by Hugo Mota");
+    expect(within(footer).getByRole("link", { name: "Portfolio and code" }).getAttribute("href"))
+      .toBe("https://github.com/HMotaA/hugo-mota-portfolio");
+  });
+
   test("chapter 1 is current only at /", () => {
     at("/types");
     const first = within(screen.getByRole("navigation", { name: "Chapters" })).getAllByRole("link")[0];

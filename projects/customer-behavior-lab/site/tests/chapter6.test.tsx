@@ -56,6 +56,14 @@ describe("chapter 6, the page", () => {
     expect(document.querySelector(".verdict")).toBeNull(); // chapter 5 owns .verdict (M6b)
   });
 
+  test("a scoreboard of the three locked rules comes before the detail", async () => {
+    page();
+    const board = await screen.findByRole("list", { name: "The 2010 test at a glance" });
+    const cells = within(board).getAllByRole("listitem").map((li) => li.querySelector(".verdict6")?.textContent);
+    expect(cells).toEqual(["Pass", "Miss", "Miss"]);
+    expect(board.compareDocumentPosition(document.querySelector(".rules") as Node) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   test("the results table: one row per real-data system, every rule marked", async () => {
     page();
     const table = await screen.findByRole("table", { name: "The 2010 results, 2,058 customers" });

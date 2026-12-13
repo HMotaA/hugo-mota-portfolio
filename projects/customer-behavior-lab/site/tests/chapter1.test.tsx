@@ -6,6 +6,10 @@ import galaxyJson from "../public/data/v1/galaxy.json";
 import metaJson from "../public/data/v1/meta.json";
 import typesJson from "../public/data/v1/types.json";
 import { MeetThem, readout } from "../src/chapters/MeetThem";
+import evidenceJson from "../public/data/v1/evidence.json";
+import story from "../src/content/story.json";
+import { ruleLines } from "../src/chapters/trustView";
+import type { EvidenceDoc } from "../src/data/schema-types";
 import { resetSiteData } from "../src/data/useSiteData";
 import type { TypesDoc } from "../src/data/schema-types";
 import { hasWebGL } from "../src/galaxy/webgl";
@@ -25,6 +29,27 @@ beforeEach(() => resetSiteData());
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+});
+
+describe("the result on the first screen", () => {
+  test("its pass and miss counts are the locked 2010 rules' own", () => {
+    const lines = ruleLines(evidenceJson as unknown as EvidenceDoc).filter((l) => l.passes !== null);
+    const passes = lines.filter((l) => l.passes).length;
+    const misses = lines.filter((l) => l.passes === false).length;
+    expect(story.meet.result).toContain(`${passes} pass (`);
+    expect(story.meet.result).toContain(`${misses} misses (`);
+  });
+
+  test("links to the test and to whom to contact, keeping the chosen type", () => {
+    serveData();
+    render(
+      <MemoryRouter initialEntries={["/?type=3"]}>
+        <MeetThem />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("link", { name: story.meet.to_trust }).getAttribute("href")).toBe("/trust?type=3");
+    expect(screen.getByRole("link", { name: story.meet.to_contact }).getAttribute("href")).toBe("/try?type=3");
+  });
 });
 
 describe("readout", () => {

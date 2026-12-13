@@ -1,6 +1,11 @@
 {
   "written_by": "judge",
   "big_idea": "An algorithm learns from past data who is likely to say yes but can't see the person, so AI simulates each customer, from who they are, their situation and the moment, to understand how they might respond.",
+  "meet": {
+    "result": "Tested once on 2010, a year no model saw, by rules written first: 1 pass (the overall yes-rate) and 2 misses (ranking customers, ordering the types).",
+    "to_trust": "The test, chapter 6",
+    "to_contact": "Whom to contact, chapter 5"
+  },
   "next": {
     "1": "Every point is a person, but a yes-rate hides them. What does it look like as a hundred people, and how far apart are the types?",
     "2": "But the data only shows who said yes in the past. It can't see the person behind each figure, or why a likely customer still says no.",
@@ -57,6 +62,11 @@
       "The channel simulator of chapters 4 and 5 is synthetic and could not be tested on real outcomes."
     ],
     "rules_title": "The 2010 test, rule by rule",
+    "glance": {
+      "Level": "The overall yes-rate, within 10 points",
+      "Ranking": "Who is more likely than whom",
+      "Type order": "Which types say yes most"
+    },
     "systems": {
       "forest": "The algorithm (random forest)",
       "types": "The ten types alone",
@@ -141,7 +151,7 @@
       "3-percent": "At 3% a year"
     },
     "note": "One thing changes at a time; the cards and moments stay the same. “Asked again” shows how much answers change by chance alone: compare the other calls with it. AI-inferred, not a forecast.",
-    "reasons": "Why the four customers of each type, 40 in all, said no to this call",
+    "reasons": "All ten types together, four customers each in three moments: why the personas said no to this call",
     "finding_12": "A finding about the wording: with “for 12 months”, many personas read the call as a monthly plan of 100 euros, which it isn't; the same words with “for 3 months” rarely were. Those answers are left out, and the misreading is a reason to test the wording with real customers."
   },
   "refusals": {

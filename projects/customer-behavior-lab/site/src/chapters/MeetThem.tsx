@@ -1,7 +1,9 @@
 /** Chapter 1, Meet them: the galaxy of 31,294 real customers, with the type list as its keyboard and no-3D twin. */
 import { useMemo, useState } from "react";
+import { Link } from "react-router";
 import { NextChapter } from "../app/NextChapter";
-import { useSelectedType } from "../app/selectedType";
+import { useSelectedType, withType } from "../app/selectedType";
+import story from "../content/story.json";
 import { useSiteData } from "../data/useSiteData";
 import { hasWebGL } from "../galaxy/webgl";
 import { GalaxyCanvas } from "./GalaxyCanvas";
@@ -36,6 +38,10 @@ export function MeetThem() {
             <p className="lede">
               Each point in this galaxy is one customer of a Portuguese bank, 2008–09. The higher a type floats, the more
               likely its people were to say yes to a savings offer. The bright ones did. <span className="chip">● Real</span>
+            </p>
+            <p className="result1">
+              {story.meet.result} <Link to={`/trust${withType("", selected)}`}>{story.meet.to_trust}</Link> ·{" "}
+              <Link to={`/try${withType("", selected)}`}>{story.meet.to_contact}</Link>
             </p>
           </div>
         </div>
