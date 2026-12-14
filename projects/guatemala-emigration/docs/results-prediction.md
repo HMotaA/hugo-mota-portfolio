@@ -9,8 +9,8 @@ not used.
 
 **In development, no model beat the baseline that uses only earlier emigration (b).** The 4 test departments,
 opened once afterwards, **question** that finding (step 9 below). The rule needed a gain of at least 0.5 points in
-mean absolute error with a 95% interval above zero. The best gain was 0.32 points, with an interval from −0.13 to
-+0.72: "no detectable improvement at this sample size".
+mean absolute error with a 95% interval above zero. The best gain was +0.32 points (−0.13 to +0.72, 95% interval):
+"no detectable improvement at this sample size".
 
 | Model | MAE, points (municipality-weighted, primary) | MAE, points (household-weighted) | Gain over (b), 95% interval | Calibration slope | 90% interval coverage | Calibrated |
 |---|---|---|---|---|---|---|
@@ -117,7 +117,7 @@ Source: `reports/prueba/` (`src/step9.py`, B-013).
 
 **Reading (descriptive, computed after the rule).**
 - Gradient boosting's error is lower than (b)'s in all 4 test departments. In development it was lower in 12 of 18,
-  with a mean gain of +0.19 points (95% interval −0.59 to +0.78).
+  with a mean gain of +0.19 (−0.59 to +0.78) points, 95% interval.
 - Taken together, the richer models may help a little, but 18 + 4 departments cannot show it at the
   pre-registered bar. The honest claim is: "no detectable improvement over earlier emigration in development; the
   test departments lean towards the richer models (gradient boosting and the multilevel model)".
