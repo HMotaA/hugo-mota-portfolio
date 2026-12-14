@@ -10,7 +10,7 @@ only. The 4 test departments stay locked for Part 4 (D-30); their rows are kept 
 
 **Number of types: 3, stable.** Latent class analysis on 2,835,795 rebuilt 2008 households (175 of 192 answer
 patterns seen). The plan's rule picks the smallest k whose BIC gain to k + 1 is under 10% of the 1 → 2 gain
-(1,551,420, so under 155,142): k = 3 (gain to 4: 126,481), with a median bootstrap ARI of 0.996 (200 refits) and a
+(1,551,420, so under 155,142; k = 1 has a closed form, so its BIC, 24,235,400, is not in the table): k = 3 (gain to 4: 126,481), with a median bootstrap ARI of 0.996 (200 refits) and a
 smallest type of 464,597 households (`seleccion_k.csv`).
 
 | Type | Households | Profile (2008, after the rebuild) | Rural | Maya, Mayan-speaking |
@@ -30,7 +30,17 @@ resamples; amendment-1 upper bound beside it):
 
 Development share: 3.83%.
 
-**How to read it.** Type 3 households sent an emigrant about twice as often as the others. This is a per-household
+**How sure (ds-audit; descriptive, computed after).** The intervals resample municipalities. Emigration clusters by
+department, so they are too narrow. Resampling the 18 development departments instead (4,000 draws), type 3's share
+spans 4.1% to 10.7%, and its ratio to the development share spans 1.51 to 2.22 (point 1.89). Within each of the 18
+departments, type 3's share is above the department's own share
+(`docs/checks/part3_households/department_bootstrap.txt`). Refitting k = 3 with each development department left out in turn gives
+the same types (ARI 0.980–1.000) and a type-3 share between 5.9% (without Huehuetenango) and 8.3% (without Alta
+Verapaz), above the 3.83% development share every time. The types separate mainly on size and children; area and
+identity differ less between them. k = 3 is the rule's choice, not a BIC minimum: BIC keeps falling up to k = 9, and
+k = 4 also passes every test (`seleccion_k.csv`).
+
+**How to read it.** Type 3 households had an emigrant about twice as often as the others. This is a per-household
 share. A household of 7 has more people who could leave than a household of 2, so part of the gap is size alone. The
 per-person risk by household size is Part 4's question, not this table's. The types describe groups and must not be
 used to screen people.
@@ -38,16 +48,26 @@ used to screen people.
 **Robustness.**
 - **Without unlisted households:** the same types (ARI 0.9997) and the same shares.
 - **Without the rebuild** (2018 members as recorded): the rule picks k = 4 (k = 3 refit: ARI 0.973 against the main
-  types), and type 3's share falls to 4.1%. The rebuild matters. Without it, households that lost members look
-  smaller and move into types 1–2, which carries emigration out of type 3. This is the bias the rebuild was designed
-  to remove.
+  types), and type 3's share falls to 4.1%, while type 3 grows to 701,648 households. 2018 membership counts the
+  children born after 2008 and drops the emigrants, so many households without an emigrant become large ones.
+- **Without adding emigrants back** (descriptive, computed after; found by the cold audit): keep the rebuild's
+  2008 members (people born by 2008 and still present in 2018) but do not put the emigrants back. Type 3's share is
+  then 3.95%, barely above the 3.83% development share, and type 2 has the highest share (4.71%). With the rebuild,
+  33,668 households with an emigrant are in type 3; without the add-back, 17,719 are
+  (`docs/checks/part3_households/without_add_back.txt`).
+  - **Why it matters:** the rebuild can put back emigrants, but not members who moved within Guatemala or died, and
+    it assumes each listed emigrant lived in the household in 2008. If those assumptions fail, emigrant households
+    look larger than they were, which pushes them into type 3. Leaving the emigrants out errs the other way.
+  - **Reading:** the pre-registered rebuild gives 7.2%; the two versions bound type 3's share between 3.95% and
+    7.2%. **That type 3 is the high-emigration type depends on the rebuild.**
 - **Check method (agglomerative clustering, Hamming, average linkage, k = 3): weak agreement, ARI 0.27.** On 192
   patterns, average linkage groups by different answers than the size gradient the latent classes find. The types
   are a reading of these data, not the only partition.
 
 **Adult schooling (described, not clustered; deviation 1):** the most-schooled adult in 2018 has secondary or more
 in 27% of type-3 households, against 50% (type 1) and 44% (type 2); none or pre-primary in 22% against 13%
-(`escolaridad.csv`). Schooling is measured in 2018 and may be shaped by who left.
+(`escolaridad.csv`; the base includes households with no member aged 25+, 6.0% of type 1 and 0.3% of type 3).
+Schooling is measured in 2018 and may be shaped by who left.
 
 **Housing and appliances (described, not clustered; D-32):** each household takes the type of its 2008 pattern, as
 in the schooling table; the items are measured in 2018. Every development household has a declared answer on all 18
@@ -65,21 +85,30 @@ model uses them as inputs. The floor comes from the dwelling file, whose hash di
 160,887 listed emigrants of the development departments: 150,278 who left in 2008–2018 and 10,609 with the year not
 declared. Every table sums to Part 1's development totals; no cell was under 10.
 - Men 18–29 are the largest group: 15,637 in 2008–2012 and 42,091 in 2013–2018 (`emigrantes_sexo_edad.csv`).
-- Departures in 2013–2018 outnumber 2008–2012 by 2.75 to 1 overall: from 2.0 (men and women 30–44) to 6.3 (boys
-  under 15) and 8.3 (girls under 15). The rise is steepest among minors.
+- Departures in 2013–2018 outnumber 2008–2012 by 2.75 to 1 overall: from 2.0 (men 30–44) and 2.1 (women 30–44)
+  to 6.3 (boys under 15) and 8.3 (girls under 15). The rise is steepest among minors. The periods are 6 and 5 years,
+  so per year the overall ratio is 2.29. Earlier departures are more likely to be forgotten or to have left with
+  their whole household, so part of the rise may be recall.
 - Rural 91,797 and urban 58,481 in 2008–2018 (`emigrantes_area.csv`).
 
 ## 3. Look-alikes and the decision-4 label (3.6)
 
-- **High-emigration types** (interval entirely above 3.83%): **type 3 only.**
+- **High-emigration types** (interval entirely above 3.83%): **type 3 only**, under the rebuild (§1: without the
+  add-back, type 3 is at 3.95%).
 - **Decision-4 label:** type 3 qualifies. Its rural share is 59.3% (development 39.5%), and its households live in
   municipalities with a lower 2002 Education index (household-weighted mean −0.18 against 0.87).
-  - **Public wording:** "high emigration, rural profile in lower-schooling municipalities".
+  - **Public wording** (fixed in the design): "high emigration, rural profile in lower-schooling municipalities".
+    Type 3 is defined mainly by size and children (5+ people, 3+ children under 10); its rural and schooling
+    differences are the two decision-4 tests, not what sets it apart. Any page shows the size and children first.
 - **Look-alikes:** 449,116 households without an emigrant in 2008–2018 (upper-bound test) are expected to belong to
-  type 3. The 95% interval over 200 matched refits is 447,111 to 453,602.
+  type 3. That is 97% of type 3's 464,597 households: in practice, large families with young children in 2008
+  that had no emigrant. The 95% interval over 200 matched refits is 447,111 to 453,602; it covers refit noise
+  only, not department clustering, the rebuild, or the choice of the high type.
   - Per municipality: `parecidos_municipio.csv`. All 266 counts are at least 50 (the smallest is 93.5), so no cell
     is hidden.
-  - **Independent check:** recomputed from the published pattern table, the total lies between 386,013 and 449,117.
+  - **Two counts from the published pattern table, which gives only each pattern's modal type and its
+    probability:** households in type-3 patterns, 419,025; the same weighted by that probability, 386,013. The main
+    figure is larger because it also adds type 3's probability in patterns whose modal type is another one.
 - **Decisions in force:** D-30 (development only) and D-31 (the 50 applies to the look-alike count).
 
 **What a look-alike is not.** It is a household with the profile of a high-emigration group. It is not a forecast

@@ -2,6 +2,20 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-14: Part 4 code complete; housing and appliances per type; Part 3 audit
+- **Part 4 code, B-031 to B-041,** all written by the local model and identical to the hidden references: scores and
+  winner rule, boosting and MLP, bake-off pieces and runner, published crossings with the publication rule, final
+  fit and 200 department refits, odds ratios in R, the output runner, the robustness runs (extended model, run (b),
+  sensitivity) and the locked-department check (refuses a second opening). The bake-off is running.
+- **Fixes found by the gates:** Part 4's R call bypassed `rlog.run_rscript` and dropped R's warnings (B-035; caught by
+  the full suite, before any fold finished); a missing final newline in an R file led to `tests/test_src_hygiene.py`.
+- **Hand check** (prereg §6, `docs/checks/part4_hand_check.py`): three crossing-2 cells recomputed from the raw CSVs
+  by a separate query; person-years and events equal.
+- **Housing and appliances per household type** (D-32 fixed first; B-042; `reports/tipos_hogares/bienes.csv`): type
+  3 has the fewest goods (earth floor 42% against 23%) and the most remittances (10.8% against 7.2% and 8.7%).
+- **ds-audit card for the household part** (`docs/ds-audit-part3-households.md`); the doc now gives the
+  department leave-out range for type 3 (5.9% to 8.3%) beside the municipality-resample intervals.
+
 ## 2026-12-13: Part 3 households, emigrant tables, look-alikes; Part 4 cells and pre-registration
 - **Audit 3.2:** 2018 data contract (`tests/test_data_contract_2018.py`), D-23 to D-28.
 - **Part 3 (3.4–3.6), B-021 to B-027,** all written by the local model, identical to the hidden references:
