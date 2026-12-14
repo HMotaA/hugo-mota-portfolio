@@ -19,7 +19,7 @@ smallest type of 464,597 households (`seleccion_k.csv`).
 | 2 | 1,030,548 | 3–4 people (68%), 1–2 children | 36% | 22% |
 | 3 | 464,597 | 5+ people (99%), 3+ children (75%) | 59% | 50% |
 
-**Share of households with an emigrant who left in 2008–2018** (lower bound; 95% interval from 2,000 municipality
+**Share of households with an emigrant who left in 2008–2018** (lower bound; 95% intervals by 2,000 municipality
 resamples; amendment-1 upper bound beside it):
 
 | Type | Main run | Upper bound | Without unlisted households | Without the rebuild |
@@ -100,9 +100,9 @@ declared. Every table sums to Part 1's development totals; no cell was under 10.
   - **Public wording** (fixed in the design): "high emigration, rural profile in lower-schooling municipalities".
     Type 3 is defined mainly by size and children (5+ people, 3+ children under 10); its rural and schooling
     differences are the two decision-4 tests, not what sets it apart. Any page shows the size and children first.
-- **Look-alikes:** 449,116 households without an emigrant in 2008–2018 (upper-bound test) are expected to belong to
+- **Look-alikes:** 449,116 (447,111–453,602) households without an emigrant in 2008–2018 (upper-bound test) are expected to belong to
   type 3. That is 97% of type 3's 464,597 households: in practice, large families with young children in 2008
-  that had no emigrant. The 95% interval over 200 matched refits is 447,111 to 453,602; it covers refit noise
+  that had no emigrant. That 95% interval, by 200 matched refits, covers refit noise
   only, not department clustering, the rebuild, or the choice of the high type.
   - Per municipality: `parecidos_municipio.csv`. All 266 counts are at least 50 (the smallest is 93.5), so no cell
     is hidden.
