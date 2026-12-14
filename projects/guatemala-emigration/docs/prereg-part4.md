@@ -154,3 +154,23 @@ to the scores and outputs (§4); the 1% test was ambiguous (§3); municipality w
 seeds were not fully derived (§8); the risk set was not copied in (§1); duplicated departments in refits were
 undefined (§5). Five minor ones were fixed too: table layout, the Brier formula, the MLP spread, the weights note,
 and the PCA span.
+
+## 10. Amendment 1 (2026-12-14): the final recalibration map (after results; Hugo's decision)
+
+**What changes.** §4's last rule fitted the final map on 3 development departments (stream 1, child 18). From
+now on the final map, used by the final fit, the 200 refits, the extended model, run (b), the sensitivity run and
+the locked departments, is fitted **once** on the pooled held-out predictions of the 18 bake-off folds: for each
+fold, the winner's raw predictions for the held-out department from the model fitted on the other 17; a binomial
+fit of logit E[ev/py] = a + b · logit p over all 18 departments' cells. The same (a, b) is applied everywhere,
+including to the extended model (a disclosed approximation: its own held-out predictions do not exist).
+
+**Why, and what was seen first.** This amendment was made **after** the pre-registered outputs were computed, and
+it is disclosed as such. The 3 departments drawn (1, 14 and 22) gave a = 0.336, b = 0.948. Applied to the final
+fit, it predicted 199,966 events in 2008–2017 against 126,202 observed (+58%). Department 14 alone had 2.42 times
+its held-out prediction, and the 18 departments range from 0.26 to 6.65 times, so a 3-department map inherits one
+draw's noise. The pooled map uses every held-out department; computed before this amendment as a check, it gives
+a = −0.847, b = 0.836 and 117,883 expected events (−7%). The pre-registered outputs are kept (in `sealed/`) and
+are shown beside the amended ones, labelled.
+
+**What does not change:** the winner (decided on the per-fold maps of §4), the bake-off scores, the refit draws,
+the seeds, the publication rules and the wording rules.
