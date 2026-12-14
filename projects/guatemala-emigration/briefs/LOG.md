@@ -506,3 +506,14 @@ sized by memory, room left for Qwen, no needless disk writes, the same answers a
   is equivalent.
 - **Exact comparison:** source identical to the hidden reference. **Tool log:** 1 read, 3 edits, pytest then ruff;
   nothing outside scope.
+
+## B-047: robustness fits delete their temp files (2026-12-14)
+
+- **Why:** the same leftover as B-046: each run (b) imputation and each extended or sensitivity fit kept about 1.2 GB
+  of CSV files in `workdir/.../fit`.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief (diff), 2 edits, 127 s. **First attempt: accepted.**
+- **Tests:** every mode removes each fit's `fit` folder after predicting; 23 fits, 16 output files unchanged.
+  **Planted bugs:** 2; 1 caught; the miss (removing the whole per-fit work folder) is equivalent, since nothing else
+  lives there.
+- **Exact comparison:** source identical to the hidden reference. **Tool log:** 2 reads, 2 edits, pytest and ruff
+  chained; nothing outside scope.

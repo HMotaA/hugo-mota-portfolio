@@ -2,6 +2,7 @@
 
 import json
 import os
+import shutil
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -19,9 +20,10 @@ N_IMP = 20
 
 
 def predict(name: str, frame: pd.DataFrame, keys: list[str], recalibrate: bool, workdir: Path) -> np.ndarray:
-    """Fit on all of frame and predict it; recalibrated models get their child-18 map fitted on this frame."""
+    """Fit on all of frame and predict it; recalibrated models get fn.final_map; workdir/fit is then removed."""
     ab = fn.final_map(name, frame, keys, recalibrate, workdir / "map")
     p = fn.fit_full(name, frame, frame, keys, workdir / "fit")
+    shutil.rmtree(workdir / "fit", ignore_errors=True)
     return p if ab == (0.0, 1.0) else pf.apply_map(p, ab)
 
 
