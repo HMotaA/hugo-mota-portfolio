@@ -494,3 +494,15 @@ sized by memory, room left for Qwen, no needless disk writes, the same answers a
   4; 3 caught; the miss (accepting too few arguments) is equivalent, as the unpacking raises the same error.
 - **Exact comparison:** source identical to the hidden reference. **Tool log:** 1 read, 2 edits, pytest and ruff
   chained; nothing outside scope.
+
+## B-046: each refit deletes its own temp files once saved (2026-12-14)
+
+- **Why:** the amended final run left 200 temp folders of 1.2 GB (240 GB) under `sealed/`, inside the iCloud-synced
+  Documents folder. Root cause: B-044's reference gave each parallel refit its own temp folder (the serial version
+  reused one) and never removed it; no test looked at disk use. Hugo approved moving the folder to the Trash.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief (diff), 3 edits, 90 s. **First attempt: accepted.**
+- **Tests:** a finished refit removes only its own `tmp/{b:03d}` (a second refit running at the same time still has
+  its files); a failed refit keeps its folder. **Planted bugs:** 3; 2 caught; the miss (deleting before the rename)
+  is equivalent.
+- **Exact comparison:** source identical to the hidden reference. **Tool log:** 1 read, 3 edits, pytest then ruff;
+  nothing outside scope.

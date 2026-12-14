@@ -1,6 +1,7 @@
 """Part 4 final fit and department-cluster refits (prereg-part4 §4-§5, §8; amendment 1, §10)."""
 
 import os
+import shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -61,7 +62,7 @@ def final_map(name: str, frame: pd.DataFrame, keys: list[str], recalibrate: bool
 
 def refit(b: int, name: str, frame: pd.DataFrame, target: pd.DataFrame, keys: list[str],
           ab: tuple[float, float], workdir: Path) -> Path:
-    """Refit b as float32 workdir/refit_{b:03d}.npy (kept if present); temp files in workdir/tmp/{b:03d}.
+    """Refit b as float32 workdir/refit_{b:03d}.npy (kept if present); temp dir workdir/tmp/{b:03d}, removed once saved.
 
     Fit on resample(frame, draw(b, departments)), predict target, apply ab unless identity; the MLP is one network
     with seed seed6(5, b, N_REFITS), other models get no seed. Written to a part file, then renamed.
@@ -76,6 +77,7 @@ def refit(b: int, name: str, frame: pd.DataFrame, target: pd.DataFrame, keys: li
         part = workdir / f"refit_{b:03d}.part.npy"
         np.save(part, p.astype(np.float32))
         os.replace(part, path)
+        shutil.rmtree(workdir / "tmp" / f"{b:03d}", ignore_errors=True)
     return path
 
 
