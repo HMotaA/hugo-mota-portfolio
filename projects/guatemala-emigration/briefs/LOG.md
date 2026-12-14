@@ -437,3 +437,13 @@ prevention.
   computed its expected values with the module's own `combine`, so a median in place of the mean moved both sides.
   The expected values are now recomputed directly, and the imputations are skewed so mean and median differ.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-041: Part 4 locked departments (2026-12-14)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 2 functions. **First attempt: accepted.** The brief
+  told it never to run the module itself (it opens the locked data); the tool log shows only the tests and lint.
+- **Tests:** 3 (locked cells only, inputs from the development-only PCA fit and z-scores, which differ from a pooled
+  fit; the run with map, scores, crossing 1 and the refusal of a second opening; the not-recalibrated path).
+  **Planted bugs:** 7 valid; 7 caught. One fixture fix: a constant prediction makes the calibration GLM drop its
+  constant, which real predictions never are.
+- **Exact comparison:** source identical to the hidden reference.
