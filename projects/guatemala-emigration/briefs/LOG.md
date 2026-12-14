@@ -363,3 +363,15 @@ prevention.
   recalibration was not disqualified, the comparison could use raw predictions, and the seed was not pinned. With 4
   departments there are only 256 resamples, so the percentiles barely depend on the seed; a spy on `draws` pins it.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-035: Part 4 R calls through run_rscript (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-edit brief, 3 edits. **Time:** 35 s. **First attempt: accepted.**
+- **Why:** the full gate failed `test_r_calls.py::test_no_direct_subprocess`. B-033's `part4_folds.py` (my reference,
+  copied exactly by Qwen) called `subprocess.run` itself and dropped R's warnings, against the project rule from
+  B-020 that every R call goes through `rlog.run_rscript`. **Root cause (mine, not the coder's):** before B-031 to
+  B-034 I ran only each brief's own test file on the reference, not the full suite, although coder-brief already
+  says to (F-009). The dry run runs only the brief's commands, so it could not see it. The bake-off had started on
+  this code; it was stopped before any fold finished and restarted after the fix with `R_STDERR_LOG` set.
+- **Tests:** the logistic test now checks that the R log gets its header; the convergence test fakes `run_rscript`.
+- **Exact comparison:** source identical to the hidden reference.

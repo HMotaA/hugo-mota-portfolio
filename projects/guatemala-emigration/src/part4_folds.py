@@ -1,7 +1,6 @@
 """Part 4 bake-off pieces (prereg-part4 §2-§4, §8): seeds, fit-and-predict per model, recalibration, deciles."""
 
 import json
-import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +9,7 @@ import statsmodels.api as sm
 from scipy.special import expit, logit
 
 from src import part4_ml as ml
+from src.rlog import run_rscript
 
 SEED = 20261209
 N_MLP = 5
@@ -34,8 +34,7 @@ def fit_predict(name: str, tr: pd.DataFrame, te: pd.DataFrame, keys: list[str],
         paths = [workdir / n for n in ("tr.csv", "te.csv", "pred.csv", "info.json")]
         tr.to_csv(paths[0], index=False)
         te.to_csv(paths[1], index=False)
-        subprocess.run(["Rscript", str(R_SCRIPT), *map(str, paths), "TRUE", ",".join(keys)], check=True,
-                       capture_output=True)
+        run_rscript(["Rscript", str(R_SCRIPT), *map(str, paths), "TRUE", ",".join(keys)])
         if not json.loads(paths[3].read_text(encoding="utf-8"))["convergio"]:
             raise RuntimeError("logistic fit did not converge")
         return pd.read_csv(paths[2])["p"].to_numpy(), []
