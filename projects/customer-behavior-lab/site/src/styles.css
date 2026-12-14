@@ -18,8 +18,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .skip:focus { left: max(16px, env(safe-area-inset-left, 0px)) }
 
 nav.chapters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--veil); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule) }
-nav.chapters .wrap { display: flex; gap: 4px; align-items: center; height: 48px; overflow-x: auto; scrollbar-width: none }
-nav.chapters a { font: 500 12px var(--font-data); color: var(--dust); text-decoration: none; padding: 6px 10px; border-radius: 999px; white-space: nowrap }
+nav.chapters .wrap { display: flex; gap: 4px; align-items: center; height: 48px; overflow-x: auto; scrollbar-width: none; max-width: 1320px }
+nav.chapters a { position: relative; font: 500 12px var(--font-data); color: var(--dust); text-decoration: none; padding: 6px 10px; border-radius: 999px; white-space: nowrap }
 nav.chapters a b { color: var(--faint); font-weight: 500; margin-right: 4px }
 nav.chapters a[aria-current="page"] { color: var(--night); background: var(--accent) }
 nav.chapters a[aria-current="page"] b { color: var(--night) }
@@ -59,7 +59,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .labels button, .labels span { position: absolute; left: 0; top: 0; white-space: nowrap }
 .labels button { pointer-events: auto; font: 600 12px var(--font-body); color: var(--star); border: 0; padding: 2px 6px; border-radius: 999px; background: var(--veil-soft); cursor: pointer }
 .labels button.sel { color: var(--night); background: var(--accent) }
-.labels span.tick { font: 500 11px var(--font-data); color: var(--dust) }
+.labels span.tick { font: 500 12px var(--font-data); color: var(--dust) }
 .copy { position: absolute; top: 0; left: 0; right: 0; z-index: 2; pointer-events: none; padding-block: 40px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
 .copy .inner { max-width: 1080px; margin: 0 auto }
 .copy .inner > * { width: fit-content }
@@ -167,7 +167,7 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .nextch p { margin: 0; font-family: var(--font-display); font-size: 1.1rem; line-height: 1.35; text-wrap: balance }
 .nextch a { color: var(--accent); font: 600 14px var(--font-body); justify-self: start }
 
-.riverhead { margin: 0 0 10px; color: var(--faint); font: 500 11px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em }
+.riverhead { margin: 0 0 10px; color: var(--faint); font: 500 12px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em }
 .riverhead span:last-child { text-align: right }
 
 
@@ -192,7 +192,7 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .moments { margin: 0; padding-left: 18px; display: grid; gap: 12px }
 .moments .when { margin: 0 0 6px; color: var(--dust); font-size: 0.88rem }
 .card { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.9rem }
-.card .src { font: 500 11px var(--font-data); color: var(--dust); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px }
+.card .src { font: 500 12px var(--font-data); color: var(--dust); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px }
 .sowhat { margin-bottom: 10px }
 .recorded { font-size: 0.88rem; margin-bottom: 8px }
 .answer.left .why { font-style: normal }
@@ -200,7 +200,7 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 /* chapter 6: can we trust it? */
 .rules { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; max-width: 72ch }
 .rules li { line-height: 1.5 }
-.rbadge { display: inline-block; min-width: 44px; margin-right: 8px; padding: 1px 8px; border-radius: 999px; font: 600 11px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em; text-align: center; border: 1px solid var(--rule) }
+.rbadge { display: inline-block; min-width: 44px; margin-right: 8px; padding: 1px 8px; border-radius: 999px; font: 600 12px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em; text-align: center; border: 1px solid var(--rule) }
 .rbadge.pass { color: var(--star) } .rbadge.miss { color: var(--dust); border-style: dashed } .rbadge.result { color: var(--dust) }
 .tfig { margin: 8px 0 20px; max-width: 760px }
 .chart { width: 100%; height: auto; display: block }
@@ -244,7 +244,7 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .lever { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px }
 .lever .eyebrow { min-width: 128px }
 .lever label { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; color: var(--dust); font-size: 0.9rem }
-.lever label.on { color: var(--night); background: var(--accent); border-color: var(--accent) }
+.lever label.on { color: var(--star); background: var(--panel); border-color: var(--star); font-weight: 600 }
 .lever input { position: absolute; opacity: 0; width: 1px; height: 1px }
 .lever label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px }
 .contact { margin: 28px 0 8px; max-width: 760px }
@@ -257,7 +257,35 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .refusals { margin: 28px 0 8px; max-width: 760px }
 .families { list-style: none; margin: 10px 0 6px; padding: 0; display: grid; gap: 6px }
 .families li { position: relative; padding: 4px 8px; border-radius: 8px; overflow: hidden }
-.families .bar { position: absolute; inset: 0 auto 0 0; background: var(--panel); border-right: 2px solid var(--dust); z-index: 0 }
+.families .bar { position: absolute; inset: 0 auto 0 0; background: var(--panel); z-index: 0 }
 .families li > span:last-child { position: relative; z-index: 1 }
 .themes { margin: 8px 0 12px; padding-left: 20px; display: grid; gap: 6px }
 .calls { margin: 0 0 10px }
+
+/* the chapter bar on narrower screens: every chapter keeps its number, only the current one shows its title (the
+   others keep theirs for screen readers), so the bar fits without a hidden scroll */
+@media (max-width: 1279px) {
+  nav.chapters a:not([aria-current="page"]) .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+  nav.chapters a:not([aria-current="page"]) b { margin-right: 0 }
+}
+@media (max-width: 640px) {
+  nav.chapters .brand { display: none }
+  nav.chapters a[aria-current="page"] .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+  nav.chapters a[aria-current="page"] b { margin-right: 0 }
+}
+
+/* who made it: under every chapter, kept below the first screen so a chapter loading its data doesn't push it */
+main#main { min-height: 100vh }
+.byline { border-top: 1px solid var(--rule); padding-block: 20px 28px; color: var(--dust); font: 500 13px var(--font-body) }
+.byline a { color: var(--star) }
+
+/* chapter 1: the result, first under the galaxy, so the stage's labels keep their room */
+.result1 { margin: 0; max-width: 60ch; color: var(--star); font: 500 1rem var(--font-body); line-height: 1.45 }
+.result1 a { color: var(--star) }
+
+/* chapter 6: the three locked rules at a glance, before the detail */
+.scoreboard { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; max-width: 760px }
+.scoreboard li { border: 1px solid var(--rule); border-radius: 14px; padding: 12px 14px; display: grid; gap: 4px }
+.scoreboard .what { font: 500 12px var(--font-data); color: var(--dust); text-transform: uppercase; letter-spacing: 0.04em }
+.scoreboard .verdict6 { font: 800 1.3rem var(--font-display) }
+.scoreboard .why6 { color: var(--dust); font-size: 0.9rem }

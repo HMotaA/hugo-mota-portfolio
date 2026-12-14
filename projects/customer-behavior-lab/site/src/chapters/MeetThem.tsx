@@ -1,7 +1,9 @@
 /** Chapter 1, Meet them: the galaxy of 31,294 real customers, with the type list as its keyboard and no-3D twin. */
 import { useMemo, useState } from "react";
+import { Link } from "react-router";
 import { NextChapter } from "../app/NextChapter";
-import { useSelectedType } from "../app/selectedType";
+import { useSelectedType, withType } from "../app/selectedType";
+import story from "../content/story.json";
 import { useSiteData } from "../data/useSiteData";
 import { hasWebGL } from "../galaxy/webgl";
 import { GalaxyCanvas } from "./GalaxyCanvas";
@@ -41,6 +43,10 @@ export function MeetThem() {
         </div>
       </div>
       <div className="wrap dock">
+        <p className="result1">
+          {story.meet.result} <Link to={`/trust${withType("", selected)}`}>{story.meet.to_trust}</Link> ·{" "}
+          <Link to={`/try${withType("", selected)}`}>{story.meet.to_contact}</Link>
+        </p>
         <p className="readout" aria-live="polite">
           {data ? readout(data.types.types, selected) : error ? `The data could not load: ${error}` : "Loading the customers…"}
         </p>

@@ -136,7 +136,7 @@ export default function Persona() {
             </p>
             <h2 className="sub">
               <b>{name}</b>
-              {selected === null ? " (the type that says yes most often; pick another above)" : ""}: four customers
+              {selected === null && info ? " (the type that says yes most often; pick another above)" : ""}: four customers
             </h2>
             <ul className="people">
               {customers.map((customer) => (
