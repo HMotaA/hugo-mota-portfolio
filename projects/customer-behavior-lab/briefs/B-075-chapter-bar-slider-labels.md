@@ -13,6 +13,7 @@ passing. **Do not edit any test.**
 ## Files to read (only these)
 - `site/src/chapters/GalaxyCanvas.tsx`, `site/src/galaxy/scene.ts`, `site/src/galaxy/view.ts` and
   `site/src/styles.css`, only to apply the edits. **Do not open any other file.** Don't `cd`.
+- Do not read `docs/`, `briefs/` or `site/tests/`: everything you need is in this brief.
 
 ## Apply exactly this diff; change nothing else
 ```diff
@@ -117,5 +118,6 @@ index 74006c7..7953560 100644
 
 ## Rules
 - Only these four files; exactly the lines in the diff, with small targeted edits (never rewrite a whole file).
+- Every file ends with a newline.
 - **After your last edit, run all of these again and stop only when that final run passes:**
-  `npm --prefix site run typecheck`, `npm --prefix site run lint`, `npm --prefix site run test`.
+  `npm --prefix site run test && npm --prefix site run typecheck && npm --prefix site run lint`
