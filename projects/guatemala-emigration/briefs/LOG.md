@@ -241,3 +241,14 @@ prevention.
 - **Planted bugs:** 20; 20 caught after two fixes to my tests. The first spy's median always landed on 1.0, and the
   first share fixture had 2 municipalities, so every seed and every quantile gave the same interval.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-024: household types runner (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 6 functions. **Time:** 48 s. **First attempt:
+  accepted.** One write, the checks; nothing else.
+- **Tests:** 6 (numbering through `types_of`, the share frame per run and sample, profiles, schooling, the
+  agglomerative check, and `main` with spies on `select` and `fit`).
+- **Planted bugs:** 16; 16 caught after two fixes to my tests: the first fixture gave every run the same types and
+  the same household total, so four plants (wrong fit reused, unlisted filter dropped, wrong total, a hard-coded ARI)
+  passed.
+- **Exact comparison:** source identical to the hidden reference; the real-data run is the judge's (about 20 min).
