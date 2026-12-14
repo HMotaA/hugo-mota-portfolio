@@ -56,12 +56,16 @@ def crossings(frame: pd.DataFrame, p: np.ndarray, refits: np.ndarray | None, num
 
 
 def main(argv: list[str]) -> int:
-    """CLI: cells dataset_dev geo themes test_json bakeoff_json workdir out_dir; aggregates only in out_dir.
+    """CLI: cells dataset_dev geo themes test_json bakeoff_json workdir out_dir [workers]; aggregates only in out_dir.
 
     Writes cruce_1.csv .. cruce_8.csv, coeficientes.csv and resumen.json. The final predictions are kept in
-    workdir/final_p.npy and read back if present (resume), like the refits.
+    workdir/final_p.npy and read back if present (resume), like the refits. workers (default 1) is the number of
+    refits run at once; the output does not depend on it.
     """
-    cells_path, dataset_csv, geo_csv, themes_json, test_json, bakeoff_json, workdir, out_dir = argv
+    if len(argv) not in (8, 9):
+        raise ValueError("expected 8 or 9 arguments")
+    cells_path, dataset_csv, geo_csv, themes_json, test_json, bakeoff_json, workdir, out_dir = argv[:8]
+    workers = int(argv[8]) if len(argv) == 9 else 1
     win = json.loads(Path(bakeoff_json).read_text(encoding="utf-8"))
     name = win["ganador"]
     frame = dev_frame(cells_path, dataset_csv, geo_csv, themes_json, test_json, p4.CORE, False)
@@ -73,7 +77,7 @@ def main(argv: list[str]) -> int:
         p = fn.fit_full(name, frame, frame, p4.CORE, work / "final")
         np.save(path, p if ab == (0.0, 1.0) else pf.apply_map(p, ab))
     p = np.load(path)
-    refits = fn.refits(name, frame, frame, p4.CORE, ab, work / "refits")
+    refits = fn.refits(name, frame, frame, p4.CORE, ab, work / "refits", workers=workers)
     tables = crossings(frame, p, refits, list(range(1, 9)))
     coef, info = coefficients(frame, p4.CORE, work / "coef")
     out = Path(out_dir)

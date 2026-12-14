@@ -481,5 +481,13 @@ prevention.
   never the inner fit; parallel refits equal serial ones; two refits in progress at once; per-refit temp folders;
   part files and failures. **Planted bugs:** 12; 12 caught. Full suite with the reference: 286 passed.
 - **Exact comparison:** source identical to the hidden reference. **Tool log:** read the test and the module, 2
-  edits, pytest; **it did not run ruff**, which the brief's final-run rule requires. The judge's ruff run passes,
-  so the run is accepted; the slip is logged (second time the final-run rule was half followed).
+  edits, then pytest and ruff chained in one command, both passing. (Corrected: the first version of this entry
+  said ruff was not run; the judge had read the tool log cut at 90 characters. The audit now prints whole commands.)
+
+## B-045: refit workers in the Part 4 output runner (2026-12-14)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief (diff), 2 edits. **First attempt: accepted.**
+- **Tests:** an optional 9th argument sets the workers (default 1); other argument counts refused. **Planted bugs:**
+  4; 3 caught; the miss (accepting too few arguments) is equivalent, as the unpacking raises the same error.
+- **Exact comparison:** source identical to the hidden reference. **Tool log:** 1 read, 2 edits, pytest and ruff
+  chained; nothing outside scope.
