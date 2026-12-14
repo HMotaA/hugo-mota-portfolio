@@ -219,3 +219,15 @@ prevention.
 - **Reference bug found before the brief:** a household with nobody present in 2008 got no row, and its missing size
   fell into "7+". `coalesce` added; none on the real data, one in the fixture.
 - **Exact comparison:** source identical to the hidden reference. The tool log shows one write and the checks only.
+
+## B-022: latent class analysis by EM (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 7 small functions. **Time:** 37 s. **First attempt:
+  accepted.** One write, the checks, the final newline, the checks again.
+- **Tests:** 10 (draw order, a log-joint and a posterior by hand, BIC parameter count, recovery of known classes
+  from exact expected counts, log-likelihood never falls, the stop rule on both sides of TOL, the iteration cap, the
+  floor, best-of-starts with the first winning a tie, the weighted ARI against sklearn on expanded households).
+- **Planted bugs:** 15; 14 caught. The first tests missed a missing renormalisation after the floor (rows summed to
+  1 + 1e-10 and `allclose` passed); the check is now exact to 1e-13. The one left is equivalent (class sizes are
+  rescaled to sum to 1 on the next line).
+- **Exact comparison:** source identical to the hidden reference.
