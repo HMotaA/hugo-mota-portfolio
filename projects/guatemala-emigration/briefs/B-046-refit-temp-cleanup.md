@@ -6,7 +6,8 @@ Do not edit any test.
 
 ## Files to read (only these; everything else you need is in this brief)
 - `src/part4_final.py`, `tests/test_part4_final.py`
-- Nothing else: everything you need is in this brief. The judge runs the module on the real data.
+- **Do not read** `docs/`, `data/`, `config/`, `briefs/`, `reports/` or any other source file: everything you need
+  is in this brief. The judge runs the module on the real data.
 
 ## Context
 Each refit writes about 1.2 GB of CSV files to its own temp folder `workdir/tmp/{b:03d}`. The last run left 200 of
@@ -40,6 +41,8 @@ them (240 GB). A refit now deletes its own temp folder once its result file is s
          os.replace(part, path)
 +        shutil.rmtree(workdir / "tmp" / f"{b:03d}", ignore_errors=True)
      return path
+ 
+ 
 ```
 
 ## How to work
