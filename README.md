@@ -7,7 +7,6 @@ hard skills by simulating their processes and internal tools: strategy, build di
 Before that I worked in consulting and led multi-country projects across Latin America. Since 2021 I have also taught
 Business Analytics and AI for Leaders at INCAE as a part-time Assistant Professor.
 
-<!-- TODO (owner): add LinkedIn and contact here. -->
 
 I build AI products from the question to a live site. Each one sets its test before the data is opened, and shows
 the misses next to the passes. The first, Customer Behavior Lab, is below; more are in progress.
