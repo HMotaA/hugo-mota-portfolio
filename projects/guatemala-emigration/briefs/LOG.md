@@ -413,3 +413,16 @@ prevention.
   two random intercepts; the SE recomputed by a plain statsmodels GLM, ratio within 0.8-1.25). **Planted bugs:** 6;
   6 caught after adding the GLM recomputation (a variance in place of the SE first passed).
 - **Exact comparison:** `src/part4_coef.R` identical to the hidden reference.
+
+## B-039: Part 4 final outputs runner (2026-12-14)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 4 functions. **First attempt: accepted** (the first
+  call was refused because ReelSaver had a model loaded; a retry loop started it once ReelSaver was idle).
+- **Tests:** 7 (development frame, the run in order with the map, refits and coefficients, resume, the
+  not-recalibrated path, the R call and a non-converged fit, the crossings' window and override). **Planted bugs:**
+  12; 12 caught after adding the override test (the first set missed a dropped override).
+- **Process slip (mine):** while the run was queued I wrote B-040's test file into the repo, against "the repo must
+  not change while the coder runs". The tool log shows Qwen never read it, and the output is identical, so there
+  was no effect. **Prevention:** while a coder run is queued or running, new tests are written in the scratchpad
+  and copied in after the judge's commit.
+- **Exact comparison:** source identical to the hidden reference.
