@@ -352,3 +352,14 @@ prevention.
   the one left is equivalent (`spawn(18)` and `spawn(19)` give the same child). Two real gaps closed before the
   brief: no test for a non-converged R fit, and departments already sorted in the fixture.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-034: Part 4 bake-off runner (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 3 functions. **Time:** 52 s. **First attempt:
+  accepted.**
+- **Tests:** 6 with a fake fit (folds and resume, per-fold recalibration, development only, the outputs, the
+  comparison recomputed from the saved folds, the comparison seed, disqualification after a failed recalibration).
+- **Planted bugs:** 10; 10 caught after three fixes to my tests: a model still outside the limits after
+  recalibration was not disqualified, the comparison could use raw predictions, and the seed was not pinned. With 4
+  departments there are only 256 resamples, so the percentiles barely depend on the seed; a spy on `draws` pins it.
+- **Exact comparison:** source identical to the hidden reference.
