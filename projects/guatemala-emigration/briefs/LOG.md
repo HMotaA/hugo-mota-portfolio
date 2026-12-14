@@ -387,3 +387,12 @@ prevention.
 - **Process gap found and closed:** one of my expected answers was wrong, and the planting tool still reported 15 of
   15 because it never ran the clean code first. It now refuses unless the unplanted code passes.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-037: Part 4 final fit and department-cluster refits (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 5 functions. **Time:** 45 s. **First attempt:
+  accepted.**
+- **Tests:** 5 (stream-4 draws, distinct levels for a department drawn twice, routing of each model and the
+  single-MLP seed, the child-18 map, refits with stream-5 seeds, the map, float32 files and resume). **Planted
+  bugs:** 13; 13 caught. The full suite was run on the reference before the brief (255 passed, 1 skipped).
+- **Exact comparison:** source identical to the hidden reference.
