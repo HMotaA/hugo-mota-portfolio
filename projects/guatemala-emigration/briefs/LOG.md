@@ -265,3 +265,16 @@ prevention.
 - **Decision (disclosed in the results doc):** development departments only. The design names no sample; the 4 test
   departments stay locked for Part 4 and are added after its final evaluation.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-026: look-alike counts library (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 6 functions. **Time:** 39 s. **First attempt:
+  accepted.** One read of the test, one write, the checks.
+- **Run note:** the first start was refused by `run_coder.sh` (exit 4, uncommitted `reports/emigrantes/`), as it
+  should be; committed, then started again. Not a coder failure.
+- **Tests:** 7 (national share and rural share, strict "above" for high types, Hungarian matching by household weight,
+  the refits' seeds and column reordering via spies, expected counts on households without an emigrant, suppression
+  at the minimum).
+- **Planted bugs:** 14; 14 caught. My first high-types fixture had a wrong expected answer (a type above the share I
+  had not noticed); fixed before the brief.
+- **Exact comparison:** source identical to the hidden reference.
