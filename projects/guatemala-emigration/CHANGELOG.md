@@ -2,6 +2,16 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-13: Part 3 households, emigrant tables, look-alikes; Part 4 cells and pre-registration
+- **Audit 3.2:** 2018 data contract (`tests/test_data_contract_2018.py`), D-23 to D-28.
+- **Part 3 (3.4–3.6), B-021 to B-027,** all written by the local model, identical to the hidden references:
+  3 stable household types; type 3 (large households) sent emigrants at 7.2% (6.1–8.5) against 3.83%; it is the one
+  high-emigration type and meets the decision-4 label; 449,116 expected look-alikes. Results:
+  `docs/results-part3-households.md`. Development departments only (D-30); D-31.
+- **Part 4:** person-year cells (B-028; 100,444,352 person-years, 173,925 events, equal to an independent recount),
+  model frame (B-029), logistic model in R (B-030). Timing run 39.4 s: the municipality random intercept stays.
+  `docs/prereg-part4.md` committed after a cold review, before any model is scored; D-29.
+
 
 
 
