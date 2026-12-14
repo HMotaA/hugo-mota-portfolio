@@ -313,3 +313,14 @@ prevention.
 - **Tests:** 5, including Part 2's inputs reproduced exactly when every municipality is in development, and the fit
   and standardisation using development rows only. **Planted bugs:** 8; 8 caught.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-030: Part 4 logistic model in R (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, one R script. **Time:** 30 s. **First attempt:
+  accepted.**
+- **Tests:** 5, through `Rscript` on synthetic cells from a known logistic model: held-out predictions equal the
+  fixed part (random intercepts 0) within 0.004, one or two smooth terms, fit-only mode, row order, a held-out frame
+  missing the first levels.
+- **Planted bugs:** 9; 7 caught. The 2 left are equivalent: R drops a duplicated formula term, and mgcv's `predict`
+  matches factor levels by name, so the explicit `levels =` is a safeguard the tests keep pinned.
+- **Exact comparison:** source identical to the hidden reference.
