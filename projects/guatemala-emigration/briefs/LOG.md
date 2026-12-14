@@ -3,6 +3,9 @@
 One entry per brief: model, time, first-attempt result, tests, judge notes, and any failure with its root cause and
 prevention.
 
+**Standing rule (Hugo, 2026-12-14):** briefs for heavy jobs follow `docs/rule-compute.md`: parallel across cores,
+sized by memory, room left for Qwen, no needless disk writes, the same answers as a serial run.
+
 ## B-001: 2018 target per municipality (2026-12-08)
 
 - **Model:** lmstudio/qwen/qwen4-35b-a3b via OpenCode; spec brief with the algorithm; 6 functions + `main`.
