@@ -6,8 +6,7 @@ Do not edit any test.
 
 ## Files to read (only these; everything else you need is in this brief)
 - `src/part4_final.py`, `tests/test_part4_final.py`
-- **Do not read `docs/`, `data/`, `config/`, `briefs/`, `sealed/`, `reports/`** or any other file in `src/`.
-- **Never open, print or run anything on `sealed/` or the raw census files**; the judge runs the module.
+- Nothing else: everything you need is in this brief. The judge runs the module on the real data.
 
 ## Context
 Each refit writes about 1.2 GB of CSV files to its own temp folder `workdir/tmp/{b:03d}`. The last run left 200 of
@@ -48,7 +47,9 @@ them (240 GB). A refit now deletes its own temp folder once its result file is s
 - Run commands from the current folder; don't `cd`. Keep your reasoning short.
 
 ## Rules
-- Only edit `src/part4_final.py`. No other file. The file ends with exactly one newline.
-- After your last edit, run **both** of these again, pytest **and** ruff, and stop only when that final run passes:
+- Do not open, print or run anything in `docs/`, `data/`, `config/`, `briefs/`, `sealed/`, `reports/` or the raw census
+  files.
+- Only edit `src/part4_final.py`. No other file. Every file ends with a newline.
+- After your last edit, run all of these again and stop only when that final run passes:
   `/opt/anaconda3/bin/python3 -m pytest -q tests/test_part4_final.py tests/test_src_hygiene.py tests/test_r_calls.py::test_no_direct_subprocess`
   and `/opt/anaconda3/bin/python3 -m ruff check src tests`
