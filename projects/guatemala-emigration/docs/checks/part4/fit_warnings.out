@@ -1,0 +1,3 @@
+DISCLOSED    RWarning x460: In bam(f, family = binomial, data = tr, method = "fREML", discrete = TRUE,  : openMP not available: single threaded computation only  (sealed/part4/r_stderr_bakeoff.log:2)
+DISCLOSED    RWarning x4: 1: In bam(f, family = binomial, data = tr, method = "fREML", discrete = TRUE,  : openMP not available: single threaded computation only 2: In sqrt(family$dev.re  (sealed/part4/r_stderr_final.log:432)
+PASS  2 distinct warning(s), 464 in all; 0 undisclosed; 0 bad entr(ies); 0 missing log(s); 0 empty log(s)

@@ -1,0 +1,19 @@
+WARN  docs/results-part4.md: certainty word "never": confirm against the data
+      “These are associations, not causes, and never a prediction for a named person or household.”
+WARN  docs/results-part4.md: certainty word "never": confirm against the data
+      “The paired comparison never ran, because no other model qualified.”
+WARN  docs/results-part4.md: ranking word "worse": confirm against the data
+      “It was excluded only on calibration: its probabilities were too spread out, and recalibration on 3 inner departments made its intercept worse (−0.400).”
+WARN  docs/results-part4.md: ranking word "worse": confirm against the data
+      “- **Recalibration made the logistic model's log loss slightly worse** (0.011137 to 0.011253, +1.0%) while it fixed the slope.”
+WARN  docs/results-part4.md: agency word "predicts": confirm against the data
+      “With it the model predicts **117,883** departures against 126,202 observed (−6.6%).”
+WARN  docs/results-part4.md: agency word "predict": confirm against the data
+      “Over all cells, the 200 refits predict a median of 122,267 departures (2.5th–97.5th percentile 104,807 to 223,258).”
+WARN  docs/results-part4.md: agency word "predict": confirm against the data
+      “Resamples that draw high-emigration departments several times predict much more; the percentile interval keeps that skew.”
+WARN  docs/results-part4.md: size wording "most rates" with no percentage beside it
+      “Run (b) adds departures the main run leaves out, so most rates rise; but the model is refitted, so rates for "other" identity households and four departments fall, and run (b) is not an upper bound for those cells.”
+WARN  docs/results-part4.md: agency word "predicts": confirm against the data
+      “Pooled over the 4 departments, the model is calibrated and under-predicts by −7.6% (−6.6% in development).”
+PASS  0 fail(s), 9 warning(s)

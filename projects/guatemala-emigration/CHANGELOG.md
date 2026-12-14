@@ -2,6 +2,23 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-14 (later): Part 4 results, robustness, locked departments, audit; temp-file cleanup
+- **Bake-off:** logistic regression wins as the only calibrated model (held-out log loss 0.011253 recalibrated); the
+  MLP ensemble had the lowest raw log loss (0.010975) but failed calibration. Baselines computed after: one rate
+  0.012447, sex and age 0.011768.
+- **Amendment 1 (Hugo):** the pre-registered 3-department map predicted 199,966 departures in 2008–2017 against
+  126,202 observed (+58%); the final map is now fitted on all 18 held-out departments (117,883, −6.6%). Both are
+  published (`reports/probabilidades/`, `reports/probabilidades_prereg/`).
+- **Robustness** (`reports/robustez/`): run (b), the sensitivity run and the extended model keep the pattern by sex,
+  age, area and year; run (b) moves identity and department rates by −20% to +29%.
+- **Locked departments, opened once** (`reports/part4_bloqueados/`): slope 1.04, intercept 0.069, −7.6% in total; age
+  misfit of 0.68 to 3.52 times.
+- **Results doc and audit:** `docs/results-part4.md`, card `docs/ds-audit-part4.md`, checks in `docs/checks/part4/`;
+  a cold audit found 14 issues (5 major), all fixed. Gates now cover the new doc and the Part 4 warning disclosures.
+- **Temp files:** the amended run left 240 GB of fit files in `sealed/` (iCloud-synced). Moved to the Trash with
+  Hugo's approval, with 5 GB of other leftovers and 24 GB from run (b); refits and robustness fits now delete their
+  own temp files (B-046, B-047, written by the local model, identical to the references).
+
 ## 2026-12-14: Part 4 code complete; housing and appliances per type; Part 3 audit
 - **Part 4 code, B-031 to B-041,** all written by the local model and identical to the hidden references: scores and
   winner rule, boosting and MLP, bake-off pieces and runner, published crossings with the publication rule, final

@@ -9,8 +9,9 @@ section 6.
 **How to read every number here.** A rate is "people with these traits in 2008–2017 left at about X% a year": the
 share of person-years that ended in a departure that year, counting only people who were still abroad in 2018 and
 listed by their household. Household traits (area, size, children, identity and language) are 2018 values applied
-back to 2008–2017; municipal traits are 2002 values. These are associations, not causes, and never a prediction
-for a named person or household.
+back to 2008–2017, and municipal traits are 2002 values: both are proxies for the conditions people left from. These
+are associations, not causes, and never a prediction for a named person or household. The wording rule of prereg §7
+names the window 2008–2018; the published rates use 2008–2017 because §5 leaves out 2018, a partial year.
 
 ## 1. Which model (the bake-off, prereg §3–§4)
 
@@ -35,6 +36,11 @@ Two things the table shows and the rule does not reward:
 - **Recalibration made the logistic model's log loss slightly worse** (0.011137 to 0.011253, +1.0%) while it fixed
   the slope. The rule asks for calibrated probabilities first, because the published numbers are probabilities.
 
+**Baselines (descriptive, computed after; `docs/checks/part4/audit_checks.txt`).** One rate for everyone, taken from
+the other 17 departments, scores 0.012447; a rate per sex and 5-year age band scores 0.011768. The logistic model
+(0.011137 raw, 0.011253 recalibrated) is 5.4% and 4.4% below the sex-and-age baseline. Of the raw model's gain over one rate,
+sex and age alone give 52%.
+
 All three models were too confident: a slope below 1 means the predicted differences between groups were larger than
 the observed ones in a department the model had not seen.
 
@@ -43,12 +49,16 @@ the observed ones in a department the model had not seen.
 The pre-registration fitted the final map on 3 development departments drawn at random (1, 14 and 22). Applied to the
 final model, it predicted **199,966** departures in 2008–2017 against **126,202** observed (+58%). Held out, the
 departments differ a lot: observed departures were 0.26 times (department 16) to 6.65 times (department 7) the
-model's prediction, and department 14, one of the three drawn, was 2.42 times
+model's raw held-out prediction, before any map, and department 14, one of the three drawn, was 2.42 times
 (`docs/checks/part4/heldout_departments.txt`). A map from 3 departments carries that one draw's noise.
 
 **Amendment 1 (Hugo, 2026-12-14, after these results, disclosed):** the final map is fitted once on the pooled
 held-out predictions of all 18 departments: a = −0.847, b = 0.836. With it the model predicts **117,883** departures
-against 126,202 observed (−6.6%). Both versions are published; the amended one is the main result.
+against 126,202 observed (−6.6%). As prereg §10 records, this pooled map was computed as a check before the
+amendment, so its result (117,883, close to the observed total) was seen before it was chosen. Both versions are
+published; the amended one is the main result. Refitting the pooled map with each department left out in turn gives
+109,247 (without department 14) to 125,559 (without department 16) expected departures, 7.3% below to 6.5% above
+117,883 and all below the observed 126,202 (descriptive, computed after).
 
 | | Pre-registered map (3 departments) | Amended map (18 departments) |
 |---|---|---|
@@ -59,10 +69,18 @@ against 126,202 observed (−6.6%). Both versions are published; the amended one
 The last row is descriptive, computed after: these are the development cells the model was fitted on, so it is a
 check of fit, not of prediction.
 
-## 3. How often people with given traits left (amended map)
+## 3. How often people with given traits left, and were still abroad in 2018 (amended map)
 
 Rates are per year, 2008–2017, in the 18 development departments. "Model" is the person-year-weighted mean predicted
-probability; the interval is the 2.5th to 97.5th percentile of 200 department-cluster refits.
+probability; the interval is the 2.5th to 97.5th percentile of 200 department-cluster refits. Every refit uses the
+same map (a, b), so the intervals leave out the map's own uncertainty (−7.3% to +6.5% in total departures, section 2)
+and the choice between maps (+58% with the pre-registered one).
+
+**Which place a rate describes.** Every prediction sets the department and municipality random intercepts to 0, as
+the bake-off did for held-out departments; for the development cells this is a choice made in the code (B-037), not
+stated in the pre-registration. In a logistic model that gives the rate in a typical department and municipality,
+not the average over places: without the map, the model expects 107,298 departures against 126,202 observed (−15%),
+and part of what the map corrects is this gap.
 
 **By sex and age** (`reports/probabilidades/cruce_1.csv`, selected rows):
 
@@ -84,8 +102,8 @@ about 0.13% a year.
 listed in 2018 than one in 2008, and people who left in 2008 and came back are not counted.
 
 **By rural or urban home** (`cruce_2.csv`): rural men 15–19 left at 0.70% a year against 0.25% for urban men of the
-same age; the model gives 0.48% and 0.28%. The model narrows the gap because it excludes the department and
-municipality intercepts (prereg §2), so part of the rural gap is where rural households are.
+same age; the model gives 0.48% and 0.28%. The model narrows the gap, possibly because the place intercepts are set to 0 or
+because the municipal inputs (urban share and the indices) absorb part of it; no run separates the two.
 
 **Intervals are skewed upward.** Of the 286 intervals, 63% have the point estimate in their lowest 25%, and 96% below their midpoint. Over all cells, the
 200 refits predict a median of 122,267 departures (2.5th–97.5th percentile 104,807 to 223,258). Resamples that draw
@@ -99,18 +117,23 @@ From the logistic model on all 18 development departments, before the recalibrat
 log odds ratio by b = 0.836, so each odds ratio after the map is its value here raised to 0.836 (for example, 0.23
 becomes 0.29). Each one compares groups that share the other listed traits; none is an effect.
 
-| Trait | Compared with | Odds ratio (95% interval) |
-|---|---|---|
-| Woman | man | 0.23 (0.23–0.23) |
-| Age 20–24 | 10–14 | 10.0 (9.7–10.3) |
-| Age 45–49 | 10–14 | 2.6 (2.5–2.8) |
-| Rural home | urban | 1.25 (1.23–1.27) |
-| Maya, Spanish-speaking household | Maya, Mayan-speaking | 0.72 (0.70–0.74) |
-| Ladino household | Maya, Mayan-speaking | 0.99 (0.97–1.01) |
-| Household of 5–6 people | 1–2 people | 7.3 (7.1–7.6) |
-| 3 or more children under 10 | none | 0.42 (0.42–0.43) |
-| Earlier emigration 1992–2002, per SD (department level) | | 1.76 (1.51–2.04) |
-| Urban share of the municipality, per SD | | 0.78 (0.63–0.97) |
+| Trait | Compared with | Odds ratio (95% interval) | Holm (municipal inputs only) |
+|---|---|---|---|
+| Woman | man | 0.23 (0.23–0.23) | |
+| Age 20–24 | 10–14 | 10.0 (9.7–10.3) | |
+| Age 45–49 | 10–14 | 2.6 (2.5–2.8) | |
+| Rural home | urban | 1.25 (1.23–1.27) | |
+| Maya, Spanish-speaking household | Maya, Mayan-speaking | 0.72 (0.70–0.74) | |
+| Ladino household | Maya, Mayan-speaking | 0.99 (0.97–1.01) | |
+| Household of 5–6 people | 1–2 people | 7.3 (7.1–7.6) | |
+| 3 or more children under 10 | none | 0.42 (0.42–0.43) | |
+| Earlier emigration 1992–2002, per SD (department level) | | 1.76 (1.51–2.04) | survives (p < 0.0001) |
+| Education index (higher = more literate), per SD | | 1.49 (1.21–1.85) | survives (p = 0.002) |
+| Farm-work index (higher = more farm work), per SD | | 1.43 (1.20–1.70) | survives (p = 0.0006) |
+| Urban share of the municipality, per SD | | 0.78 (0.63–0.97) | does not survive (p = 0.17) |
+
+Each 2002 index is the first principal component of its theme's shares, signed so that a named share loads
+positively (`config/themes.json`): literacy for education, agricultural work for farm work.
 
 **Household size is the largest association, and the least trustworthy.** Household size is rebuilt for each year by
 adding listed emigrants back to their household (Part 3 rebuild). Every person who left is therefore counted in a
@@ -125,25 +148,27 @@ urban share (p = 0.17), services (p = 0.09) and housing (p = 0.07) do not. The u
 Part 2 (more urban, fewer departures). Earlier emigration varies only between the 18 departments, so it is a between-department
 association resting on 18 values, as in Part 2.
 
-## 5. Robustness (prereg §5; all with the amended map; `reports/robustez/`)
+## 5. Robustness, people who left and were still abroad in 2018 (prereg §5; all with the amended map; `reports/robustez/`)
 
 | Run | What changes | Model rates against the main run |
 |---|---|---|
-| (b) bounding run | emigrants with an unknown year (9999) given a year drawn from their municipality's declared years, 20 imputations | 1% to 12% higher in crossings 1, 2, 5, 6 and 7; 0.83 to 1.13 times by identity and language; 0.80 to 1.29 times by department; the 20 imputations differ by under 1% |
+| (b) bounding run | emigrants with an unknown year (9999) given a year drawn from their municipality's declared years, 20 imputations | 1% to 12% higher in crossings 1, 2, 5, 6 and 7; 6% to 13% lower for "other" identity households (0.87 to 0.94 times) and up to 13% higher for the rest; 0.80 to 1.29 times by department (8% to 20% lower in departments 6, 20, 21 and 22); the 20 imputations differ by up to 2.2% (crossing 1) |
 | Without unlisted households | households that declared more emigrants than they listed are left out | from 2.4% lower to 0.5% higher (crossings 1 and 2) |
 | Extended model | adult schooling added | from 3.9% lower to 3.0% higher (crossings 1 and 2) |
 
-**Finding held.** None of the three runs changes the pattern by sex, age, area or year. Run (b) raises the rates
-because it adds departures the main run leaves out (it is an upper bound, not a correction).
+**What changes and what does not** (no pass rule was pre-registered for these runs). The pattern by sex, age, area
+and year is the same in all three. Run (b) adds departures the main run leaves out, so most rates rise; but the model
+is refitted, so rates for "other" identity households and four departments fall, and run (b) is not an upper bound
+for those cells.
 
 **Adult schooling (extended model, crossing 9), "possibly shaped by who left":** schooling is the highest level
 among household members aged 25 and over in 2018, after the emigrants had gone. Men 20–29 in households whose adults
-had no schooling left at 1.24% a year, against 0.21% where an adult had secondary school or more (model 0.63% and
+had no schooling or only pre-primary left at 1.24% a year, against 0.21% where an adult had secondary school or more (model 0.63% and
 0.25%). The "no adult aged 25+ or not declared" group is not a schooling level and is not read: for men 30–44 it
 shows 16.4% a year on 4,351 person-years, because a household whose only adult left has, by construction, no adult
 left to report.
 
-## 6. The locked departments (opened once, 2026-12-14, after all other Part 4 outputs were committed)
+## 6. The locked departments, people who left and were still abroad in 2018 (opened once, 2026-12-14, after all other Part 4 outputs were committed)
 
 The final model (amended map, fitted on the 18 development departments) was scored on the 4 test departments drawn
 on 2026-12-08 (2, 10, 12 and 15): 536,566 cells, 13,476,163 person-years, 29,286 departures in 2008–2018
@@ -153,22 +178,26 @@ on 2026-12-08 (2, 10, 12 and 15): 536,566 cells, 13,476,163 person-years, 29,286
 |---|---|---|
 | Calibration slope | 1.04 | 0.9–1.1 |
 | Calibration intercept | 0.069 | within ±0.1 |
-| Log loss per person-year | 0.013970 | (development held-out: 0.011253; the locked departments have a higher base rate) |
+| Log loss per person-year | 0.013970 | (development held-out, with the pre-registered per-fold maps: 0.011253; the locked departments have a higher base rate) |
 | Departures 2008–2017, predicted against observed | 23,879 against 25,835 (−7.6%) | |
 
-The model held up outside the departments it was built on: calibrated, and under-predicting by
-−7.6% against −6.6% in development. By age (`bloqueados_cruce_1.csv`), it under-predicts men and women aged 15–24 (men 15–19:
-0.48% against 0.60% observed) and over-predicts people over 45 (men 50–54: 0.11% against 0.06%). This is a sanity
-check only; nothing was changed after it.
+Pooled over the 4 departments, the model is calibrated and under-predicts by −7.6% (−6.6% in development). By age it
+fits less well (`bloqueados_cruce_1.csv`, model over observed): men 15–29 are under-predicted (0.81 to 0.88 times),
+women 15–24 too (0.68 to 0.75 times); men 10–14 are over-predicted 2.39 times, women from 30–34 on 1.23 to 3.52 times,
+and men from 45–49 on 1.25 to 2.00 times. The over-predicted groups have few departures, so they weigh little in the
+pooled slope. This is a sanity check only; nothing was changed after it. The opening is guarded by the code, which refuses a second run; no separate access log was kept.
 
 ## 7. Fit warnings and other disclosures (ds-audit)
 
 - **mgcv on this Mac has no OpenMP, so each bam fit runs on one thread; the fit itself is unchanged, and parallel fits run as separate R processes.** Every R fit printed this note (bake-off, final fit and refits, robustness and locked runs).
-- **2 of the 200 refits (84 and 151) logged NaNs in sqrt(family$dev.resids) during fitting; every prediction of both is finite and between 0 and 1, and their mean predictions rank 26th and 134th of the 200 refits.**
+- **2 of the 200 refits (84 and 151) logged NaNs in sqrt(family$dev.resids) during fitting; every prediction of both is finite and between 0 and 1, and their expected departures in 2008–2017 rank 41st and 135th of the 200 refits, from the lowest.**
 - **Amendment 1 was made after the pre-registered outputs were seen.** Both versions are published side by side
   (section 2).
-- **The refits are department resamples:** 6 of the 200 have a mean prediction above twice the median, which is what
+- **The refits are department resamples:** 4 of the 200 expect more than twice the median number of departures in
+2008–2017, which is what
   drawing a high-emigration department several times does. They are kept; they make the intervals skew upward.
+- **The random-effect variances were not checked for collapse to zero,** and the 200 refits' own convergence flags were
+  deleted with their temp files; only their predictions (finite, between 0 and 1) were checked.
 - **Temporary files:** the amended run first left 240 GB of fit files on disk; they were moved to the Trash and the
   code now removes each fit's files once its result is saved (briefs B-046, B-047). No result changed.
 
@@ -180,8 +209,11 @@ check only; nothing was changed after it.
   time is partly recall.
 - **Traits are 2018 values** applied back to 2008–2017. Household size, children and schooling are measured after the
   emigrants left; size is rebuilt with them added back (section 4).
+- **No outside check:** no published figure gives departures per person-year to compare with; the totals tie to the
+  census file.
 - **No person-level reading.** A rate for a group is not a probability for any person in it, and the model is not a
   screening tool.
 - **Department differences are large and mostly not explained by the listed traits** (held out, 0.26 to 6.65 times
-  the prediction). The published rates exclude the department and municipality intercepts, so a group's rate is the
-  average over places, not the rate in any one department.
+  the prediction). The published rates set the department and municipality intercepts to 0, so a group's rate is the
+  rate in a typical place, not the average over places and not the rate in any one department.
+- **The intervals hold the map fixed** (section 3): they cover department resampling, not the map's uncertainty.

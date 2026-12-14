@@ -3,7 +3,7 @@
   {
    "category": "RWarning",
    "contains": "sqrt(family$dev.resids",
-   "reason": "2 of the 200 refits (84 and 151) logged NaNs in sqrt(family$dev.resids) during fitting; every prediction of both is finite and between 0 and 1, and their mean predictions rank 26th and 134th of the 200 refits",
+   "reason": "2 of the 200 refits (84 and 151) logged NaNs in sqrt(family$dev.resids) during fitting; every prediction of both is finite and between 0 and 1, and their expected departures in 2008–2017 rank 41st and 135th of the 200 refits, from the lowest",
    "where": "docs/results-part4.md"
   },
   {
