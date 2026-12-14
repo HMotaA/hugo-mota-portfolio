@@ -1,6 +1,7 @@
 """Acceptance tests for src/part4_final.py (briefs B-037, B-044): resamples, final fit, the map, refits."""
 
 import threading
+import time
 from pathlib import Path
 
 import numpy as np
@@ -186,3 +187,32 @@ def test_refit_part_file_and_failure(tmp_path: Path, monkeypatch: pytest.MonkeyP
     got = fn.refits("logistica", f, f, ["sex"], (0.0, 1.0), tmp_path / "r", count=4, workers=2)
     assert got.shape == (12, 4) and np.load(tmp_path / "r/refit_001.npy").shape == (12,)
     assert not list((tmp_path / "r").glob("*.part.npy"))
+
+
+def test_refit_removes_its_temp_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """B-046: a finished refit deletes only its own workdir/tmp/{b:03d}; a failed one keeps it; results stay."""
+    gate = threading.Barrier(2, timeout=10)
+
+    def fake(name: str, tr: pd.DataFrame, te: pd.DataFrame, keys: list[str], workdir: Path,
+             mlp_seed: int | None = None) -> np.ndarray:
+        workdir.mkdir(parents=True, exist_ok=True)
+        tr.to_csv(workdir / "tr.csv", index=False)
+        if workdir.name in ("000", "001"):
+            gate.wait()
+        if workdir.name == "001":  # refit 000 finishes first; refit 001 still needs its files
+            time.sleep(0.5)
+            if not (workdir / "tr.csv").exists():
+                raise RuntimeError("another refit deleted my temp files")
+        if workdir.name == "003":
+            raise RuntimeError("planted")
+        return np.full(len(te), 0.01)
+
+    monkeypatch.setattr(fn, "fit_full", fake)
+    f = _frame()
+    got = fn.refits("logistica", f, f, ["sex"], (0.0, 1.0), tmp_path / "r", count=3, workers=2)
+    assert got.shape == (12, 3)
+    assert [(tmp_path / "r" / f"refit_{b:03d}.npy").exists() for b in range(3)] == [True] * 3
+    assert not list((tmp_path / "r").rglob("tr.csv"))
+    with pytest.raises(RuntimeError, match="planted"):
+        fn.refits("logistica", f, f, ["sex"], (0.0, 1.0), tmp_path / "r", count=4)
+    assert (tmp_path / "r/tmp/003/tr.csv").exists() and not (tmp_path / "r/refit_003.npy").exists()
