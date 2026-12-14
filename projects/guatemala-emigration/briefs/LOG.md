@@ -447,3 +447,15 @@ prevention.
   **Planted bugs:** 7 valid; 7 caught. One fixture fix: a constant prediction makes the calibration GLM drop its
   constant, which real predictions never are.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-042: housing and appliances per household type (2026-12-14)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 5 functions. **First attempt: accepted.**
+- **Tests:** 6 on hand-built raw files (yes, no and outside-the-base codes; a floor shared by a dwelling's two
+  households; a dwelling with no row; 2008 patterns with a household absent in 2008; development only; patterns
+  matched as text; a pattern without a type; a duplicated dwelling stops the run). **Planted bugs:** 14; 14 caught
+  after adding the duplicate-dwelling test.
+- **Exact comparison:** source identical to the hidden reference; `reports/tipos_hogares/bienes.csv` from Qwen's
+  code is byte-identical to the reference's full-data run. Type totals equal Part 3's (1,340,650 / 1,030,548 /
+  464,597). Recomputed by a separate raw-file query: remittances 8.3% and earth floor 26.0% of the 2,835,795
+  development households, both equal.
