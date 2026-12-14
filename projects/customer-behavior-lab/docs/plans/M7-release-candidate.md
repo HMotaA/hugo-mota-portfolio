@@ -53,6 +53,8 @@ cited.
 | F7 | Clusters without a visible label on chapter 1 (a cold reader counted 7 named of 10 in the README image) | review |
 | F8 | **Amendment 1 (2026-12-06, found while starting A1):** on the live site chapters 2–7 mark no current chapter at all. Pages redirects `/types` to `/types/`, and the bar matched paths exactly. The tests missed it because the local server didn't redirect | live check, `site/audit/ui-audit-2026-12-06.md` |
 
+**Amendment 2 (2026-12-14, found while resuming A1):** PR #9 (`fix/cbl-ui-polish`, merged 2026-12-13, outside this plan) already marks the current chapter with the slash-tolerant lookup and scrolls it into view. On the rebased `m7-a1`, the F1 and F8 tests pass on `main`'s code (40 of 43 A1 end-to-end tests; only F5 and F6 fail), so B-075 is rescoped to F5 and F6. F1's "no motion under reduced motion" holds: PR #9's scroll has no smooth behaviour.
+
 ## 3. A1: fixes that don't depend on later work (about 3 briefs)
 
 | Fix | Test, written first |

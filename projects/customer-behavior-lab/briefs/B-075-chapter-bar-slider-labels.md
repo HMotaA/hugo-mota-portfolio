@@ -1,94 +1,21 @@
-# Brief B-075: the chapter bar always shows where you are; the slider and the galaxy labels (exact-code brief; M7 A1)
+# Brief B-075: the slider's background and the galaxy labels (exact-code brief; M7 A1, rescoped)
 
 ## Goal
-Four fixes from M7 part A1 (plan `docs/plans/M7-release-candidate.md`, approved):
-1. **F8:** on the live site, chapters 2–7 marked no current chapter, because Pages serves `/types/` and the bar matched
-   paths exactly. The bar now uses the same slash-tolerant lookup as the page title.
-2. **F1:** the bar scrolls the current chapter fully into view, on load, on every chapter change, and once the fonts are
-   in.
-3. **F5:** the slider gets a transparent background (the accent draws its fill and thumb).
-4. **F6:** a galaxy label stays hidden until its cluster has gathered, then fades in over 200 ms.
+Two fixes from M7 part A1 (plan `docs/plans/M7-release-candidate.md`, approved; amendment 2 rescoped this brief):
+1. **F5:** the slider gets a transparent background (the accent draws its fill and thumb).
+2. **F6:** a galaxy label stays hidden until its cluster has gathered, then fades in over 200 ms.
+
+(F1 and F8, the chapter bar, landed with PR #9 before this brief ran; their tests already pass.)
 
 Apply exactly the diff below. The tests in `site/tests/galaxy-view.test.ts` must pass, and all other tests keep
 passing. **Do not edit any test.**
 
 ## Files to read (only these)
-- `site/src/app/Shell.tsx`, `site/src/chapters/GalaxyCanvas.tsx`, `site/src/galaxy/scene.ts`,
-  `site/src/galaxy/view.ts` and `site/src/styles.css`, only to apply the edits. **Do not open any other file.** Don't
-  `cd`.
+- `site/src/chapters/GalaxyCanvas.tsx`, `site/src/galaxy/scene.ts`, `site/src/galaxy/view.ts` and
+  `site/src/styles.css`, only to apply the edits. **Do not open any other file.** Don't `cd`.
 
 ## Apply exactly this diff; change nothing else
 ```diff
-diff --git a/site/src/app/Shell.tsx b/site/src/app/Shell.tsx
-index 5e67da5..7af0ea1 100644
---- a/site/src/app/Shell.tsx
-+++ b/site/src/app/Shell.tsx
-@@ -1,6 +1,6 @@
- /** The frame around every chapter: skip link, chapter bar (the chosen type travels with every link), main landmark. */
--import { useEffect } from "react";
--import { NavLink, Outlet, useLocation } from "react-router";
-+import { useEffect, useRef } from "react";
-+import { Link, Outlet, useLocation } from "react-router";
- import { CHAPTERS, chapterByPath } from "./chapters";
- import { FpsMeter } from "./FpsMeter";
- import { useSelectedType, withType } from "./selectedType";
-@@ -15,22 +15,50 @@ export function pageTitle(pathname: string): string {
- export function Shell() {
-   const { pathname } = useLocation();
-   const [selected] = useSelectedType();
-+  const current = chapterByPath(pathname)?.n;
- 
-   useEffect(() => {
-     document.title = pageTitle(pathname);
-   }, [pathname]);
- 
-+  // The current chapter is always fully visible in the bar (M7 A1, F1): the bar scrolls itself, never the page. Again
-+  // once the web fonts are in, since they change the labels' widths.
-+  const bar = useRef<HTMLDivElement>(null);
-+  useEffect(() => {
-+    const reveal = () => {
-+      const el = bar.current;
-+      const link = el?.querySelector<HTMLElement>("a[aria-current='page']");
-+      if (!el || !link) return;
-+      const b = el.getBoundingClientRect();
-+      const l = link.getBoundingClientRect();
-+      if (l.right > b.right) el.scrollLeft += l.right - b.right + 8;
-+      else if (l.left < b.left) el.scrollLeft -= b.left - l.left + 8;
-+    };
-+    reveal();
-+    void document.fonts?.ready.then(reveal);
-+  }, [pathname]);
-+
-   return (
-     <>
-       <a className="skip" href="#main">Skip to content</a>
-       <nav className="chapters" aria-label="Chapters">
--        <div className="wrap">
-+        <div className="wrap" ref={bar}>
-           <span className="brand">{SITE_NAME}</span>
--          {CHAPTERS.map((chapter) => (
--            <NavLink key={chapter.n} to={{ pathname: chapter.path, search: withType("", selected) }} end>
--              <b>{chapter.n}</b>{chapter.title}
--            </NavLink>
--          ))}
-+          {CHAPTERS.map((chapter) => {
-+            // The current chapter by the same slash-tolerant lookup as the page title: Pages serves /types/, and an
-+            // exact path match marked no chapter there (M7 A1).
-+            const here = chapter.n === current;
-+            return (
-+              <Link
-+                key={chapter.n}
-+                to={{ pathname: chapter.path, search: withType("", selected) }}
-+                aria-current={here ? "page" : undefined}
-+                className={here ? "active" : undefined}
-+              >
-+                <b>{chapter.n}</b>{chapter.title}
-+              </Link>
-+            );
-+          })}
-         </div>
-       </nav>
-       <main id="main" tabIndex={-1}>
 diff --git a/site/src/chapters/GalaxyCanvas.tsx b/site/src/chapters/GalaxyCanvas.tsx
 index 713a515..05944b4 100644
 --- a/site/src/chapters/GalaxyCanvas.tsx
@@ -174,7 +101,7 @@ index 751c27a..ec89198 100644
  export function flyInProgress(elapsedMs: number, reducedMotion: boolean): number {
    if (reducedMotion) return 1;
 diff --git a/site/src/styles.css b/site/src/styles.css
-index 3a89a19..d368f65 100644
+index 74006c7..7953560 100644
 --- a/site/src/styles.css
 +++ b/site/src/styles.css
 @@ -249,7 +249,7 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
@@ -189,6 +116,6 @@ index 3a89a19..d368f65 100644
 ```
 
 ## Rules
-- Only these five files; exactly the lines in the diff, with small targeted edits (never rewrite a whole file).
+- Only these four files; exactly the lines in the diff, with small targeted edits (never rewrite a whole file).
 - **After your last edit, run all of these again and stop only when that final run passes:**
   `npm --prefix site run typecheck`, `npm --prefix site run lint`, `npm --prefix site run test`.
