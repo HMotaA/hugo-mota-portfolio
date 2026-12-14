@@ -324,3 +324,13 @@ prevention.
 - **Planted bugs:** 9; 7 caught. The 2 left are equivalent: R drops a duplicated formula term, and mgcv's `predict`
   matches factor levels by name, so the explicit `levels =` is a safeguard the tests keep pinned.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-031: Part 4 scores, calibration and the winner rule (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 6 functions. **Time:** 37 s. **First attempt:
+  accepted.**
+- **Tests:** 7 (clipped log loss, calibration slope and intercept on exact counts, the limits at their edges, the
+  ratio-of-sums bootstrap, both arms of the rule, order and qualification). **Planted bugs:** 15; 13 caught. The 2
+  left are equivalent (groupby already sorts; one `integers` call draws the same numbers as successive calls). One
+  real gap was found and closed before the brief: no case had a large mean gain with an interval crossing 0.
+- **Exact comparison:** source identical to the hidden reference.
