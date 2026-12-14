@@ -231,3 +231,13 @@ prevention.
   1 + 1e-10 and `allclose` passed); the check is now exact to 1e-13. The one left is equivalent (class sizes are
   rescaled to sum to 1 on the next line).
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-023: household types, rule for k and shares (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 6 functions. **Time:** 51 s. **First attempt:
+  accepted.** Read the test, wrote the file once, ran the checks, added the final newline.
+- **Tests:** 8, with spies on `lca.fit`, `lca.posterior` and `stability` (seed stream and child per k and per refit,
+  starts, the same rng after the resample, BIC's n, smallest type by households, the floor of 1,000).
+- **Planted bugs:** 20; 20 caught after two fixes to my tests. The first spy's median always landed on 1.0, and the
+  first share fixture had 2 municipalities, so every seed and every quantile gave the same interval.
+- **Exact comparison:** source identical to the hidden reference.
