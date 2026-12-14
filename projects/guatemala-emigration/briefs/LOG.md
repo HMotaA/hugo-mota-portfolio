@@ -205,3 +205,17 @@ prevention.
 - **Exact comparison:** all three files identical to the reference.
 - **Brief rule check:** a refactor across 3 files goes against "one file each" (F-006). It worked here because
   every change was an exact diff of 2 lines per file. Logged as an exception, not a new rule.
+
+## B-021: household rebuild for Parts 3 and 4 (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief (DuckDB SQL), 5 functions. **Time:** 1 min 40 s.
+  **First attempt: accepted.** Wrote the file once, ran the checks, added the final newline, re-ran them.
+- **Tests:** 7, on an 11-household fixture worked out by hand plus one tie-out on the real files (every household in
+  both versions; emigrant flags per development municipality equal Part 1's target in all 266).
+- **Planted bugs:** 24; 22 caught. My first fixture missed 8, all boundaries (identity tie, ages 9/10 and 59/60, PCP15
+  22/23, 2 children, the unlisted path into the upper bound). Fixed by 4 more households and 2 more members. The 2
+  left are equivalent on the real data, checked: no household that said "no" lists or reports an emigrant, and no
+  crosswalk child crosses a department.
+- **Reference bug found before the brief:** a household with nobody present in 2008 got no row, and its missing size
+  fell into "7+". `coalesce` added; none on the real data, one in the fixture.
+- **Exact comparison:** source identical to the hidden reference. The tool log shows one write and the checks only.
