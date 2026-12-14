@@ -305,3 +305,11 @@ prevention.
   Two of my hand-worked expected rows were wrong (a child at home in 2018; two people sharing an age band) and were
   corrected against a recount.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-029: Part 4 model frame (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 3 functions. **Time:** 29 s. **First attempt:
+  accepted.**
+- **Tests:** 5, including Part 2's inputs reproduced exactly when every municipality is in development, and the fit
+  and standardisation using development rows only. **Planted bugs:** 8; 8 caught.
+- **Exact comparison:** source identical to the hidden reference.
