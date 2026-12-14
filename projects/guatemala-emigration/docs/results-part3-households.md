@@ -49,8 +49,16 @@ used to screen people.
 in 27% of type-3 households, against 50% (type 1) and 44% (type 2); none or pre-primary in 22% against 13%
 (`escolaridad.csv`). Schooling is measured in 2018 and may be shaped by who left.
 
-**Not done:** housing and appliances per type (design §3). It needs the dwelling file (D-24 set it aside); left as
-an open item.
+**Housing and appliances (described, not clustered; D-32):** each household takes the type of its 2008 pattern, as
+in the schooling table; the items are measured in 2018. Every development household has a declared answer on all 18
+items, so each base is the type's households (`bienes.csv`). Type 3 has the fewest goods and the most remittances:
+- earth floor in 42% of type-3 households, against 23% (type 1) and 23% (type 2);
+- cooking with firewood 79%, against 45% and 49%;
+- a fridge 30%, against 53% and 53%; internet 9%, against 20% and 21%;
+- regular remittances 10.8%, against 7.2% and 8.7%.
+
+Goods bought with remittances would raise these shares where emigration is high, so they describe the types; no
+model uses them as inputs. The floor comes from the dwelling file, whose hash differs from INE's listing (D-24).
 
 ## 2. Emigrant cross-tabulations (3.5)
 
@@ -79,6 +87,5 @@ that anyone in it will leave.
 
 ## 4. Open items
 
-- Housing and appliances per type (above).
 - Part 3.1 spatial stability refits and the full-covariance check (carried from the Part 3.1 results).
 - The test departments' rows are released after Part 4's single opening.
