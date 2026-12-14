@@ -250,3 +250,25 @@ def test_workers_argument(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> No
     with pytest.raises(ValueError):
         rb.main(["b", *args[:-1]])
     assert rb.main(["sensibilidad", *args, "4"]) == 0
+
+
+def test_fit_temp_files_removed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """B-046: every mode deletes each fit's temp folder (workdir .../fit) once it has predicted; results unchanged."""
+    args, _ = _setup(tmp_path, monkeypatch, "boosting", ["boosting"])
+    fit = fn.fit_full
+    seen: list[Path] = []
+
+    def writes(name: str, tr: pd.DataFrame, te: pd.DataFrame, keys: list[str], workdir: Path,
+               mlp_seed: int | None = None, _fit=fit) -> np.ndarray:
+        workdir.mkdir(parents=True, exist_ok=True)
+        (workdir / "tr.csv").write_text("x", encoding="utf-8")
+        seen.append(workdir)
+        return _fit(name, tr, te, keys, workdir)
+
+    monkeypatch.setattr(fn, "fit_full", writes)
+    for mode, extra in (("b", ["3"]), ("extendido", []), ("sensibilidad", [])):
+        assert rb.main([mode, *args, *extra]) == 0
+    assert len(seen) == 23 and all(w.name == "fit" for w in seen)
+    assert not list((tmp_path / "w").rglob("tr.csv")) and not any(w.exists() for w in seen)
+    assert len(list((tmp_path / "w/b").glob("p_*.npy"))) == 20
+    assert len(list((tmp_path / "out").glob("*.csv"))) == 8 + 6 + 2
