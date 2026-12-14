@@ -37,23 +37,26 @@ def test_constants_and_seed6() -> None:
     assert pf.R_SCRIPT.name == "part4_glm.R" and pf.R_SCRIPT.parent.name == "src"
 
 
-def test_fit_predict_logistic(tmp_path: Path) -> None:
-    """The R model with the municipality intercept predicts held-out cells close to the truth."""
+def test_fit_predict_logistic(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The R model with the municipality intercept predicts held-out cells close to the truth; R's log is kept."""
+    log = tmp_path / "r.log"
+    monkeypatch.setenv("R_STDERR_LOG", str(log))
     rng = np.random.default_rng(1)
     tr, _ = _frame(rng, range(1, 11), 200_000)
     te, truth = _frame(rng, range(40, 42), 1)
     p, members = pf.fit_predict("logistica", tr, te, KEYS, tmp_path / "w")
     assert members == [] and np.abs(p - truth).max() < 0.004
     assert '"suaves": 2' in (tmp_path / "w/info.json").read_text(encoding="utf-8")
+    assert log.read_text(encoding="utf-8").startswith(f"=== Rscript {pf.R_SCRIPT} {tmp_path / 'w/tr.csv'}\n")
 
 
 def test_fit_predict_logistic_not_converged(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A fit R reports as not converged stops the run."""
-    def fake_run(cmd: list[str], check: bool, capture_output: bool) -> None:
+    def fake_run(cmd: list[str]) -> None:
         Path(cmd[4]).write_text("p\n0.1\n", encoding="utf-8")
         Path(cmd[5]).write_text('{"segundos": 1.0, "convergio": false, "suaves": 2}', encoding="utf-8")
 
-    monkeypatch.setattr(pf.subprocess, "run", fake_run)
+    monkeypatch.setattr(pf, "run_rscript", fake_run)
     rng = np.random.default_rng(5)
     tr, _ = _frame(rng, range(1, 3), 100)
     with pytest.raises(RuntimeError, match="did not converge"):
