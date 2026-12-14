@@ -240,7 +240,7 @@ def test_b_part_files_and_failures(tmp_path: Path, monkeypatch: pytest.MonkeyPat
 
 
 def test_workers_argument(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """The workers argument must be a whole number of at least 1; no more than 11 arguments; the other modes accept it."""
+    """Workers is a whole number of at least 1; at most 11 arguments; the other modes accept it."""
     args, _ = _setup(tmp_path, monkeypatch, "logistica", [])
     for bad in ("0", "-2"):
         with pytest.raises(ValueError):
