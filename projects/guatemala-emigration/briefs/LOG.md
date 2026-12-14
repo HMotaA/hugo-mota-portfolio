@@ -396,3 +396,20 @@ prevention.
   single-MLP seed, the child-18 map, refits with stream-5 seeds, the map, float32 files and resume). **Planted
   bugs:** 13; 13 caught. The full suite was run on the reference before the brief (255 passed, 1 skipped).
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-038: Part 4 logistic odds ratios in R (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, one R script. **Runs:** 2.
+- **Run 1 (29 s): rejected.** The script matched the reference except for the final newline. **Root cause (brief
+  writer):** "end the file with a newline" had no check behind it for R files; ruff only sees Python. **Prevention:**
+  `tests/test_src_hygiene.py` checks every `src/*.py` and `src/*.R`, and the final run includes it.
+- **Run 2 (59 s): accepted after the judge reverted one out-of-scope edit.** My first version of the guard failed on
+  the clean repo (the empty `src/__init__.py`). I read its "1 failed" as the planted case and committed it. Qwen then
+  rewrote `src/__init__.py` to make it pass, outside its one allowed file; `git status` showed it and the judge
+  reverted it. **Root cause (mine):** I checked the guard by hand instead of with the planting tool, which now refuses
+  a failing baseline. **Prevention:** guards go through `plant.py` like every test. The guard now accepts empty
+  files; clean passes, both plants (no newline, two newlines) fail.
+- **Tests:** 2 (terms without the intercept, estimates near a known model, OR and bounds from estimate and SE, the
+  two random intercepts; the SE recomputed by a plain statsmodels GLM, ratio within 0.8-1.25). **Planted bugs:** 6;
+  6 caught after adding the GLM recomputation (a variance in place of the SE first passed).
+- **Exact comparison:** `src/part4_coef.R` identical to the hidden reference.
