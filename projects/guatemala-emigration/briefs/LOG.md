@@ -342,3 +342,13 @@ prevention.
 - **Tests:** 5 (levels, codes with unseen values, one-hot, weighted rows, both models' pre-registered settings, seeds,
   and recovery of a known model). **Planted bugs:** 10; 10 caught.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-033: Part 4 bake-off pieces (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 5 functions. **Time:** 62 s. **First attempt:
+  accepted.**
+- **Tests:** 8 (seeds, the R model through `Rscript`, a non-converged fit stopping the run, boosting equal to a
+  direct fit, the MLP seeds and mean, the inner split and map, the map, deciles). **Planted bugs:** 13; 12 caught;
+  the one left is equivalent (`spawn(18)` and `spawn(19)` give the same child). Two real gaps closed before the
+  brief: no test for a non-converged R fit, and departments already sorted in the fixture.
+- **Exact comparison:** source identical to the hidden reference.
