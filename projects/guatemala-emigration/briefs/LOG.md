@@ -252,3 +252,16 @@ prevention.
   the same household total, so four plants (wrong fit reused, unlisted filter dropped, wrong total, a hard-coded ARI)
   passed.
 - **Exact comparison:** source identical to the hidden reference; the real-data run is the judge's (about 20 min).
+
+## B-025: emigrant cross-tabulations (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 4 functions. **Time:** 35 s. **First attempt:
+  accepted.**
+- **Tests:** 7, including every age-band edge (14/15, 17/18, 29/30, 44/45, age 0), every year edge (2007 out,
+  2012/2013, 9999), primary and complementary suppression traced by hand, and a real-data tie-out (150,278 emigrants
+  in 2008–2018 and 10,609 with year 9999, equal to Part 1's development totals in all three tables).
+- **Planted bugs:** 18; 18 caught. My first suppression test had a wrong expected answer (the cascade went further
+  than I traced); replaced by a table whose result I traced completely.
+- **Decision (disclosed in the results doc):** development departments only. The design names no sample; the 4 test
+  departments stay locked for Part 4 and are added after its final evaluation.
+- **Exact comparison:** source identical to the hidden reference.
