@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed (M7 A1: the chapter bar, the slider, the galaxy labels)
+- Chapter 5's slider no longer shows the browser's default grey; the accent draws its fill and thumb (F5, B-075,
+  written by the local coder, identical to the reference).
+- On chapter 1, each galaxy label stays hidden until its cluster has gathered, then fades in over 200 ms; with reduced
+  motion the labels show at once (F6, B-075).
+- Chapter 2's type numerals are 11 px instead of 10 px. The studio's interaction sweep gained an 11 px text minimum on
+  2026-12-14 and failed on `/types`; the site's own floor test skipped this text because it is hidden from screen
+  readers, though read by sight (F9, B-076, identical to the reference; plan amendment 3).
+- The current chapter is marked and scrolled into view on the live site's `/x/` paths (F1, F8). The fix itself came
+  with PR #9; A1 adds its tests at 375, 768, 1,280 and 1,440 px, and the test server now redirects `/x` to `/x/` like
+  Pages (plan amendment 2).
+
 ### Fixed (M6d: layout shift while loading)
 - Chapters 3-5 no longer jump while their data loads. Under slowed loads, chapter 5's layout shift fell from 0.109
   (laptop) and 0.202 (phone) to 0.000 and 0.003; chapters 3-4 to 0.000-0.001. The type picker is always drawn
