@@ -7,7 +7,7 @@ the evidence column. Numbers computed for this audit and not pre-registered are 
 
 | Check | Verdict | Evidence | Disclosure or fix |
 |---|---|---|---|
-| A1 same inputs, same outputs | pass | Full rerun of `src.household_types_run` (32.7 min) with fixed seeds: all 7 outputs byte-identical to `sealed/tipos_hogares_completo/`; the public `cuotas.csv` equals its development rows (test rows stay sealed, D-30) | — |
+| A1 same inputs, same outputs | pass | Full rerun of `src.household_types_run` (32.7 min) with fixed seeds: all 7 outputs byte-identical to `sealed/tipos_hogares_completo/`; the public `cuotas.csv` holds its development rows (test rows stay sealed, D-30), equal to within 1e-17 (the public copy prints 16 digits) | — |
 | A2 headline numbers by another path | pass | Type shares recomputed with pandas from `sealed/hogares_patrones.csv` and `patrones.csv` (not `household_types.shares`): type 3 0.072467, upper 0.098089; types 1–2 0.026834 and 0.037803, equal to `cuotas.csv`. Emigrant totals by a DuckDB query on `MIGRACION_BDP.csv`: 150,278 (2008–2018) and 10,609 (year not declared) in development, equal to the three tables' 160,887. Housing: remittances 8.3% and earth floor 26.0% by a raw-file query, equal to `bienes.csv`. `interval_check.py` on the doc: 3 intervals, all found | — |
 | A3 data as planned; locked block untouched | pass | 2,835,795 development households (rebuilt 2008 patterns, size not 0); types sum to it (1,340,650 + 1,030,548 + 464,597). Test-department rows only in `sealed/` (D-30) | — |
 | B1 rows through each step | pass | 3,275,931 households → 2,835,795 in development; `household_assets.main` stops unless the asset rows equal the households (3,275,931 = 3,275,931) | — |
