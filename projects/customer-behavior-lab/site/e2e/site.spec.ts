@@ -456,6 +456,18 @@ test.describe("M6d: chapters 3-5 don't jump while their data loads", () => {
 });
 
 test.describe("M7 A1: the chapter bar, the slider, the galaxy labels", () => {
+  test("chapter 2's type numerals are at least 11 px, like all visible text (F9)", async ({ page }) => {
+    // The 375 px text floor skips aria-hidden text; these numerals are hidden from screen readers but read by sight.
+    for (const width of [375, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/types");
+      await expect(page.locator(".tcard .num").first()).toBeVisible();
+      const sizes = await page.locator(".tcard .num").evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+      expect(sizes.length).toBe(10);
+      for (const px of sizes) expect(px).toBeGreaterThanOrEqual(11);
+    }
+  });
+
   for (const [path] of CHAPTERS) {
     for (const width of [375, 768, 1280, 1440]) {
       test(`${path} at ${width} px: the current chapter is fully visible in the bar (F1)`, async ({ page }) => {
