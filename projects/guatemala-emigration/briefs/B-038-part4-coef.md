@@ -5,7 +5,7 @@ Create `src/part4_coef.R` exactly as written below. The tests in `tests/test_par
 Do not edit any test.
 
 ## Files to read (only these; everything else you need is in this brief)
-- `tests/test_part4_coef.py`
+- `tests/test_part4_coef.py`, `tests/test_src_hygiene.py`
 - **Do not read `docs/`, `data/`, `config/`, `briefs/`, `sealed/`, `reports/`.** Do not open other files in `src/`.
 
 ## Context
@@ -49,5 +49,5 @@ writeLines(sprintf("{\"segundos\": %.1f, \"convergio\": %s, \"suaves\": %d, \"fi
 ## Rules
 - Only create `src/part4_coef.R`. No other file. Every file ends with a newline.
 - After your last edit, run all of these again and stop only when that final run passes:
-  `/opt/anaconda3/bin/python3 -m pytest -q tests/test_part4_coef.py` and
+  `/opt/anaconda3/bin/python3 -m pytest -q tests/test_part4_coef.py tests/test_src_hygiene.py` and
   `/opt/anaconda3/bin/python3 -m ruff check src tests`
