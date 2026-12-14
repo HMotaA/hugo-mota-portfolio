@@ -35,6 +35,20 @@ One line per decision: what, why, and the number behind it. Counts are in `repor
 | D-21 | Municipality 906 kept with its 8.5% activity rate (1,245 economically active of 14,629 aged 7 and over), the lowest of the development set | The value is the printed figure and agrees with its department total; an extreme is not an error (data-audit A6). It enters the Labour theme like any other municipality |
 | D-22 | Theme definitions fixed in `config/themes.json` before any outcome model; Housing's `rancho_o_improvisada` share dropped | Its first-component loading was 0.00 on the development data, so it added nothing to the index. Explained variance of each theme's first component on development: Services 0.57, Housing 0.55, Education 0.75, Farm 0.50, Labour 0.62, Age 0.49 |
 
+
+## 2018 microdata for Parts 3 and 4 (audit 3.2, 2026-12-13)
+
+National aggregate queries only (`reports/data_quality_part4.json`; contract `tests/test_data_contract_2018.py`).
+
+| # | Decision | Why (the number) |
+|---|---|---|
+| D-23 | `PERSONA - BDP.csv` is used | Its SHA-256 and size differ from INE's listing (3,181,672,941 bytes against 3,510,737,511; cause unknown, likely a re-save). **Content checked against INE's published table A1:** 14,901,286 rows, the census total; persons and men equal A1 in all 340 municipalities, and every department by sex and by each of 21 five-year age bands (0 of 462 cells disagree) |
+| D-24 | `VIVIENDA_BDP.csv` is not needed downstream | `PCP5` = 15 marks exactly the 43,752 people in collective dwellings (42,536) or with no dwelling (1,216), and they are the only people outside a household. All 3,275,931 households are in private dwellings (`PCV1` 1–6). Its hash also differs from INE's listing; it was used only for this check |
+| D-25 | Universe: the 14,857,534 people with `PCP5` ≠ 15, in 3,275,931 households; no household excluded | Exactly one head (`PCP5` = 1) in every household; each household's person rows equal its `TOTAL_PERS`; 0 duplicate keys. The design's exclusion rule for headless households drops nothing |
+| D-26 | Ages kept as recorded | `PCP7` runs 0–124 (1,173 people aged 100+); the risk set uses only ages 10–59. `PEI4` runs 0–106, with 38 emigrants aged 90+ at departure; the dictionary has no "not declared" code for it. They never enter the risk set and count only as adults 60+ in the rebuild |
+| D-27 | Blank `PCP15` and `PCP17_A` are skip logic, not missing | Blank for exactly the 1,334,389 people aged 0–3 (asked from age 4). Identity and language use members aged 10+, and schooling members aged 25+, so no blank enters. `PCP15` = 98 ("does not speak", 13,996) falls in "other", as the design says |
+| D-28 | Emigrant counts tie out | `PEI2_E` equals the number of emigrant rows in every household (0 of 3,275,931 differ). 30,076 households report more emigrants than they listed (58,866 unlisted, D-09) |
+
 ## Disclosure (not a decision)
 
 During the first version of this audit one outcome association was computed. The department-level correlation between
