@@ -291,3 +291,17 @@ prevention.
   goes through complementary suppression with the type cells; the 2002 Education index is rebuilt from
   `dataset_dev.csv` (equal to Part 3.1's values in all 266 municipalities, largest difference 0).
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-028: Part 4 person-year cells and the year-9999 imputation (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 5 functions. **Time:** 48 s. **First attempt:
+  accepted.** One write, the checks.
+- **Tests:** 7 on a 4-household hand fixture (ages 9/10 and 59/60, departure at 60, 2007, 9999, a child who left
+  under 10, a collective member, the crosswalk child, the national fallback), the imputation order and window over
+  20 seeds, and `main` compared cell by cell with a fresh rebuild.
+- **Planted bugs:** 20; 17 caught. The 3 left are equivalent code: `spawn(3)[0]` and `spawn(6)[0]` give the same
+  child; the event's age filter repeats the row filter; a 2007 departure has no rows from 2008 on. My first fixture
+  missed the draw order, the in-window count and a missing rebuild in `main`; tests strengthened before the brief.
+  Two of my hand-worked expected rows were wrong (a child at home in 2018; two people sharing an age band) and were
+  corrected against a recount.
+- **Exact comparison:** source identical to the hidden reference.
