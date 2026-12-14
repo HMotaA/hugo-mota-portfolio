@@ -44,6 +44,7 @@ def _setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, recal: list[str]) ->
     (tmp_path / "t.json").write_text(json.dumps({"test_departments": ["Prueba"]}), encoding="utf-8")
     (tmp_path / "g.json").write_text(json.dumps({"ganador": "boosting", "recalibrados": recal}), encoding="utf-8")
     calls: list = []
+    used_workers.clear()
 
     def fake_fit(name: str, tr: pd.DataFrame, te: pd.DataFrame, keys: list[str], workdir: Path,
                  mlp_seed: int | None = None) -> np.ndarray:
@@ -55,8 +56,9 @@ def _setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, recal: list[str]) ->
         return (0.2, 0.9) if recalibrate else (0.0, 1.0)
 
     def fake_refits(name: str, frame: pd.DataFrame, target: pd.DataFrame, keys: list[str], ab: tuple,
-                    workdir: Path, count: int = 200) -> np.ndarray:
+                    workdir: Path, count: int = 200, workers: int = 1) -> np.ndarray:
         calls.append(("refits", name, len(frame), len(target), ab, workdir))
+        used_workers.append(workers)
         return np.column_stack([np.full(len(target), 0.001 * (b + 1)) for b in range(10)])
 
     def fake_coef(frame: pd.DataFrame, keys: list[str], workdir: Path) -> tuple:
@@ -70,6 +72,20 @@ def _setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, recal: list[str]) ->
     args = [str(tmp_path / "c.parquet"), *DATA, str(tmp_path / "t.json"), str(tmp_path / "g.json"),
             str(tmp_path / "w"), str(tmp_path / "out")]
     return args, calls
+
+
+used_workers: list[int] = []
+
+
+def test_main_workers(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """An optional 9th argument sets the refit workers (default 1); other argument counts are refused."""
+    args, _ = _setup(tmp_path, monkeypatch, ["boosting"])
+    po.main(args)
+    po.main([*args, "4"])
+    assert used_workers == [1, 4]
+    for bad in (args[:-1], [*args, "2", "x"]):
+        with pytest.raises(ValueError):
+            po.main(bad)
 
 
 def test_dev_frame(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
