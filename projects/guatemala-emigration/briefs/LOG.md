@@ -459,3 +459,16 @@ prevention.
   code is byte-identical to the reference's full-data run. Type totals equal Part 3's (1,340,650 / 1,030,548 /
   464,597). Recomputed by a separate raw-file query: remittances 8.3% and earth floor 26.0% of the 2,835,795
   development households, both equal.
+
+## B-043: run (b)'s imputation fits in parallel (2026-12-14, Hugo's request)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief (a diff applied with 5 targeted edits), 124 s. **First
+  attempt: accepted.**
+- **Tests:** 4 new: parallel output byte-identical to serial on imputations that differ in rows and events, with
+  the early fits finishing last; two fits provably in progress at once (a 2-party barrier); a leftover part file is
+  not taken as done and a failed fit leaves no finished file; the workers argument checked. **Planted bugs:** 8; 7
+  caught; the miss (allowing 0 workers) is equivalent, because the thread pool refuses 0 itself. The first version
+  missed results gathered out of order; the fixture's imputations were made to differ, as real ones do.
+- **Dry run:** caught a lint error in my own test (the scratchpad copy had no ruff settings); fixed before the run.
+- **Exact comparison:** source identical to the hidden reference. Tool log: 2 reads (the brief's two files), 5 edits
+  to `src/part4_robust.py`, the brief's checks; nothing outside scope.
