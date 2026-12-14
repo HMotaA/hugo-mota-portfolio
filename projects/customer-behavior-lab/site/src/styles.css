@@ -89,7 +89,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .tcard[data-type="5"] { --c: var(--type-5); --d: var(--type-5-dim) } .tcard[data-type="6"] { --c: var(--type-6); --d: var(--type-6-dim) }
 .tcard[data-type="7"] { --c: var(--type-7); --d: var(--type-7-dim) } .tcard[data-type="8"] { --c: var(--type-8); --d: var(--type-8-dim) }
 .tcard[data-type="9"] { --c: var(--type-9); --d: var(--type-9-dim) } .tcard[data-type="10"] { --c: var(--type-10); --d: var(--type-10-dim) }
-.tcard .num { width: 18px; height: 18px; font-size: 10px; vertical-align: 1px }
+.tcard .num { width: 18px; height: 18px; font-size: 11px; vertical-align: 1px }
 .astable { margin-bottom: 16px } .astable summary { cursor: pointer; color: var(--dust); font: 500 13px var(--font-data) }
 .astable table { border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums }
 .astable caption { text-align: left; color: var(--dust); padding-bottom: 6px }
