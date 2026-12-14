@@ -426,3 +426,14 @@ prevention.
   was no effect. **Prevention:** while a coder run is queued or running, new tests are written in the scratchpad
   and copied in after the judge's commit.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-040: Part 4 robustness runs (2026-12-14)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 4 functions. **Time:** 56 s. **First attempt:
+  accepted.**
+- **Tests:** 5 (the map per frame, run (a)'s mask matched as text with absent groups hidden, combining across
+  imputations, the extended model for logistic and the winner, run (b) combined, masked and resumable, the
+  sensitivity frame, an unknown mode). **Planted bugs:** 14; 14 caught after one real fix: the run (b) test
+  computed its expected values with the module's own `combine`, so a median in place of the mean moved both sides.
+  The expected values are now recomputed directly, and the imputations are skewed so mean and median differ.
+- **Exact comparison:** source identical to the hidden reference.
