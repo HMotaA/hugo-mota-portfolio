@@ -472,3 +472,14 @@ prevention.
 - **Dry run:** caught a lint error in my own test (the scratchpad copy had no ruff settings); fixed before the run.
 - **Exact comparison:** source identical to the hidden reference. Tool log: 2 reads (the brief's two files), 5 edits
   to `src/part4_robust.py`, the brief's checks; nothing outside scope.
+
+## B-044: the amended final map (amendment 1) and parallel refits (2026-12-14)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief (diff), 2 large edits. **First attempt: accepted.**
+- **Tests:** `pooled_map` checked through the binomial score equations (an independent property, not a refit the
+  same way) and against a planted map; it reads every fold and the named column; `final_map` uses `FOLDS_DIR` and
+  never the inner fit; parallel refits equal serial ones; two refits in progress at once; per-refit temp folders;
+  part files and failures. **Planted bugs:** 12; 12 caught. Full suite with the reference: 286 passed.
+- **Exact comparison:** source identical to the hidden reference. **Tool log:** read the test and the module, 2
+  edits, pytest; **it did not run ruff**, which the brief's final-run rule requires. The judge's ruff run passes,
+  so the run is accepted; the slip is logged (second time the final-run rule was half followed).

@@ -1,14 +1,19 @@
-"""Part 4 final fit and department-cluster refits (prereg-part4 §4-§5, §8)."""
+"""Part 4 final fit and department-cluster refits (prereg-part4 §4-§5, §8; amendment 1, §10)."""
 
+import os
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import statsmodels.api as sm
+from scipy.special import logit
 
 from src import part4_folds as pf
 from src import part4_ml as ml
 
 N_REFITS = 200
+FOLDS_DIR = Path("sealed/part4/bakeoff")
 
 
 def draw(b: int, n_dep: int) -> np.ndarray:
@@ -36,28 +41,53 @@ def fit_full(name: str, tr: pd.DataFrame, te: pd.DataFrame, keys: list[str], wor
     return pf.fit_predict(name, tr, te, keys, workdir)[0]
 
 
+def pooled_map(name: str, folds_dir: Path) -> tuple[float, float]:
+    """Amendment 1: (a, b) of logit E[ev/py] = a + b logit p over every fold_*.parquet's held-out column `name`."""
+    files = sorted(Path(folds_dir).glob("fold_*.parquet"))
+    if not files:
+        raise FileNotFoundError(f"no fold_*.parquet in {folds_dir}")
+    d = pd.concat([pd.read_parquet(f, columns=["ev", "py", name]) for f in files], ignore_index=True)
+    lp = logit(np.clip(d[name].to_numpy(float), 1e-12, 1 - 1e-12))
+    res = sm.GLM(np.column_stack([d["ev"], d["py"] - d["ev"]]), sm.add_constant(lp),
+                 family=sm.families.Binomial()).fit()
+    return float(res.params[0]), float(res.params[1])
+
+
 def final_map(name: str, frame: pd.DataFrame, keys: list[str], recalibrate: bool,
               workdir: Path) -> tuple[float, float]:
-    """Recalibration map for the final fit: (0.0, 1.0) unless recalibrate, else inner_map with child 18."""
-    return pf.inner_map(name, frame, keys, 18, workdir) if recalibrate else (0.0, 1.0)
+    """Return (0.0, 1.0) unless recalibrate, else pooled_map(name, FOLDS_DIR); frame, keys, workdir are unused."""
+    return pooled_map(name, FOLDS_DIR) if recalibrate else (0.0, 1.0)
+
+
+def refit(b: int, name: str, frame: pd.DataFrame, target: pd.DataFrame, keys: list[str],
+          ab: tuple[float, float], workdir: Path) -> Path:
+    """Refit b as float32 workdir/refit_{b:03d}.npy (kept if present); temp files in workdir/tmp/{b:03d}.
+
+    Fit on resample(frame, draw(b, departments)), predict target, apply ab unless identity; the MLP is one network
+    with seed seed6(5, b, N_REFITS), other models get no seed. Written to a part file, then renamed.
+    """
+    path = workdir / f"refit_{b:03d}.npy"
+    if not path.exists():
+        seed = pf.seed6(5, b, N_REFITS) if name == "mlp" else None
+        p = fit_full(name, resample(frame, draw(b, frame["dep"].nunique())), target, keys,
+                     workdir / "tmp" / f"{b:03d}", seed)
+        p = p if ab == (0.0, 1.0) else pf.apply_map(p, ab)
+        workdir.mkdir(parents=True, exist_ok=True)
+        part = workdir / f"refit_{b:03d}.part.npy"
+        np.save(part, p.astype(np.float32))
+        os.replace(part, path)
+    return path
 
 
 def refits(name: str, frame: pd.DataFrame, target: pd.DataFrame, keys: list[str], ab: tuple[float, float],
-           workdir: Path, count: int = N_REFITS) -> np.ndarray:
-    """Columns b < count: fit on resample(frame, draw(b, departments)), predict target, apply ab (unless identity).
-
-    Each column is saved as float32 `refit_{b:03d}.npy` in workdir and read back if present (resume). The MLP
-    refit is one network with seed seed6(5, b, N_REFITS); other models get no seed.
-    """
-    n = frame["dep"].nunique()
-    cols = []
-    for b in range(count):
-        path = workdir / f"refit_{b:03d}.npy"
-        if not path.exists():
-            seed = pf.seed6(5, b, N_REFITS) if name == "mlp" else None
-            p = fit_full(name, resample(frame, draw(b, n)), target, keys, workdir / "tmp", seed)
-            p = p if ab == (0.0, 1.0) else pf.apply_map(p, ab)
-            workdir.mkdir(parents=True, exist_ok=True)
-            np.save(path, p.astype(np.float32))
-        cols.append(np.load(path))
-    return np.column_stack(cols)
+           workdir: Path, count: int = N_REFITS, workers: int = 1) -> np.ndarray:
+    """Columns b < count from refit(b, ...), in order; workers > 1 runs the missing refits in a thread pool."""
+    if workers < 1:
+        raise ValueError("workers must be at least 1")
+    if workers == 1:
+        paths = [refit(b, name, frame, target, keys, ab, workdir) for b in range(count)]
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            jobs = [pool.submit(refit, b, name, frame, target, keys, ab, workdir) for b in range(count)]
+            paths = [j.result() for j in jobs]
+    return np.column_stack([np.load(p) for p in paths])
