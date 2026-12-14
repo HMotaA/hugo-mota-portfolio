@@ -278,3 +278,16 @@ prevention.
 - **Planted bugs:** 14; 14 caught. My first high-types fixture had a wrong expected answer (a type above the share I
   had not noticed); fixed before the brief.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-027: look-alike runner and decision-4 label (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 5 functions. **Time:** 60 s. **First attempt:
+  accepted.** One read of the test, one write, the checks.
+- **Tests:** 6 (type-ordered posterior, profile per type, the label's strict tests, the wide table with intervals and
+  suppression, `main` with spies on the fit and the refits, and the no-high-type path).
+- **Planted bugs:** 17; 17 caught.
+- **Decisions in this code (disclosed in the results doc):** development municipalities only (the 2018 outcome of the
+  test departments stays locked); "at least 50" applies to the look-alike count itself; the per-municipality total
+  goes through complementary suppression with the type cells; the 2002 Education index is rebuilt from
+  `dataset_dev.csv` (equal to Part 3.1's values in all 266 municipalities, largest difference 0).
+- **Exact comparison:** source identical to the hidden reference.
