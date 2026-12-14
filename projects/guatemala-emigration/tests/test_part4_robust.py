@@ -1,6 +1,7 @@
 """Acceptance tests for src/part4_robust.py (brief B-040): extended model, run (b) and the sensitivity run."""
 
 import json
+import time
 from pathlib import Path
 
 import numpy as np
@@ -168,3 +169,84 @@ def test_sensibilidad_and_unknown(tmp_path: Path, monkeypatch: pytest.MonkeyPatc
     with pytest.raises(ValueError, match="unknown mode"):
         rb.main(["otro", *args])
     assert rb.N_IMP == 20 and tb.CROSSINGS[9][1] == ["school"]
+
+
+def test_b_parallel_matches_serial(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Run (b) with 3 workers writes the same files, byte for byte, as the serial run; one fit per imputation."""
+    out = {}
+    for w in ("1", "3"):
+        (tmp_path / w).mkdir()
+        args, calls = _setup(tmp_path / w, monkeypatch, "logistica", ["logistica"])
+        for i in range(20):  # imputations differ in their cells and events, as real ones do
+            c = _cells(0).iloc[i:].assign(ev=lambda d, i=i: d["ev"] + i)
+            c.to_parquet(tmp_path / w / f"cells/cells_b_{i:02d}.parquet")
+        fit = fn.fit_full
+
+        def slow(name: str, tr: pd.DataFrame, te: pd.DataFrame, keys: list[str], workdir: Path,
+                 mlp_seed: int | None = None, _fit=fit) -> np.ndarray:
+            time.sleep(0.05 * (20 - int(workdir.parent.name[-2:])))
+            return _fit(name, tr, te, keys, workdir)
+
+        monkeypatch.setattr(fn, "fit_full", slow)
+        assert rb.main(["b", *args, w]) == 0
+        assert len([c for c in calls if c[0] == "fit"]) == 20
+        out[w] = {p.name: p.read_bytes() for p in sorted((tmp_path / w / "out").iterdir())}
+        out[w + "p"] = [np.load(tmp_path / w / f"w/b/p_{i:02d}.npy") for i in range(20)]
+    assert out["1"] == out["3"] and len(out["1"]) == 8
+    assert all(np.array_equal(a, b) for a, b in zip(out["1p"], out["3p"], strict=True))
+    assert not list((tmp_path / "3/w/b").glob("*.part.npy"))
+
+
+def test_b_workers_run_at_once(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """With 2 workers, two fits are in progress at the same time (a 2-party barrier would time out if serial)."""
+    import threading
+    args, _ = _setup(tmp_path, monkeypatch, "logistica", [])
+    gate = threading.Barrier(2, timeout=10)
+    seen: list[int] = []
+
+    def fit(name: str, tr: pd.DataFrame, te: pd.DataFrame, keys: list[str], workdir: Path,
+            mlp_seed: int | None = None) -> np.ndarray:
+        i = int(workdir.parent.name[-2:])
+        if i < 2:
+            gate.wait()
+        seen.append(i)
+        return _fake_fit(name, tr, te, keys, workdir)
+
+    monkeypatch.setattr(fn, "fit_full", fit)
+    assert rb.main(["b", *args, "2"]) == 0
+    assert sorted(seen) == list(range(20))
+
+
+def test_b_part_files_and_failures(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A leftover part file is not taken as done; a failed fit leaves no finished file and stops the run."""
+    args, calls = _setup(tmp_path, monkeypatch, "logistica", [])
+    wb = tmp_path / "w/b"
+    wb.mkdir(parents=True)
+    np.save(wb / "p_04.part.npy", np.zeros(3))
+
+    def fit(name: str, tr: pd.DataFrame, te: pd.DataFrame, keys: list[str], workdir: Path,
+            mlp_seed: int | None = None) -> np.ndarray:
+        if workdir.parent.name == "imp_07":
+            raise RuntimeError("planted")
+        return _fake_fit(name, tr, te, keys, workdir)
+
+    monkeypatch.setattr(fn, "fit_full", fit)
+    with pytest.raises(RuntimeError, match="planted"):
+        rb.main(["b", *args, "3"])
+    assert not (wb / "p_07.npy").exists() and not (wb / "p_07.part.npy").exists()
+    monkeypatch.setattr(fn, "fit_full", lambda *a, **k: _fake_fit(*a[:5]))
+    assert rb.main(["b", *args, "3"]) == 0
+    assert np.load(wb / "p_04.npy").shape != (3,) and not list(wb.glob("*.part.npy"))
+
+
+def test_workers_argument(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """workers must be a whole number of at least 1; no more than 11 arguments; the other modes accept it."""
+    args, _ = _setup(tmp_path, monkeypatch, "logistica", [])
+    for bad in ("0", "-2"):
+        with pytest.raises(ValueError):
+            rb.main(["b", *args, bad])
+    with pytest.raises(ValueError):
+        rb.main(["b", *args, "2", "x"])
+    with pytest.raises(ValueError):
+        rb.main(["b", *args[:-1]])
+    assert rb.main(["sensibilidad", *args, "4"]) == 0
