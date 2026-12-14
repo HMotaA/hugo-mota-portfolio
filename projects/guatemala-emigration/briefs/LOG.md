@@ -334,3 +334,11 @@ prevention.
   left are equivalent (groupby already sorts; one `integers` call draws the same numbers as successive calls). One
   real gap was found and closed before the brief: no case had a large mean gain with an interval crossing 0.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-032: Part 4 gradient boosting and MLP ensemble (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 6 functions. **Time:** 61 s. **First attempt:
+  accepted.**
+- **Tests:** 5 (levels, codes with unseen values, one-hot, weighted rows, both models' pre-registered settings, seeds,
+  and recovery of a known model). **Planted bugs:** 10; 10 caught.
+- **Exact comparison:** source identical to the hidden reference.
