@@ -375,3 +375,15 @@ prevention.
   this code; it was stopped before any fold finished and restarted after the fix with `R_STDERR_LOG` set.
 - **Tests:** the logistic test now checks that the R log gets its header; the convergence test fakes `run_rscript`.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-036: Part 4 published crossings (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 4 functions. **Time:** 58 s. **First attempt:
+  accepted.**
+- **Tests:** 7 (constants and window, grouped weighted means, both primary thresholds at their edges, complementary
+  suppression by rows, by a single column and on ties, an absent combination, the table with refit percentiles and
+  an override mask). **Planted bugs:** 15; 14 caught; the one left is equivalent (an absent cell is already empty).
+  One real gap closed: no case failed on events alone.
+- **Process gap found and closed:** one of my expected answers was wrong, and the planting tool still reported 15 of
+  15 because it never ran the clean code first. It now refuses unless the unplanted code passes.
+- **Exact comparison:** source identical to the hidden reference.
