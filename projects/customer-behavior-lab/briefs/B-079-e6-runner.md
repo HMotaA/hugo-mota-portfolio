@@ -12,7 +12,7 @@ the rest. The tests in `spike/tests/test_e6_cards.py` call no model and must pas
 
 ## Create exactly this file; change nothing else
 ```diff
-diff --git a/private/tmp/claude-501/s/394892380519/scratchpad/ref-e6-files/run_part1.py b/reports/e6/run.py
+diff --git a/reports/e6/run.py b/reports/e6/run.py
 new file mode 100644
 index 0000000..3c2bf41
 --- /dev/null
