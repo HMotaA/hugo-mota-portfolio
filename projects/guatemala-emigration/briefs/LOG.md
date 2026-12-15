@@ -530,3 +530,36 @@ sized by memory, room left for Qwen, no needless disk writes, the same answers a
   docstring, error messages) and in building the table column by column.
 - **Tool log:** 4 calls (2 reads, 1 write, 1 shell). `log_audit.py` flags the single shell call twice ("names src",
   "reaches /opt/anaconda3"): that call is the brief's own required final run, so both are expected, not escapes.
+
+## B-049: the spatial stability refits runner (2026-12-15)
+
+- **Why:** P3 T-P308 (ds-audit E1 open item). Rule first: `docs/rule-spatial-stability.md`.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 3 functions plus `main`, 180 s. **First attempt: accepted.**
+- **Tests:** 12, with a stub fitter (no R). **Planted bugs:** 7; 6 caught. The seventh (writing the result directly
+  instead of a part file then a rename) is an atomicity property a test cannot see; reviewed by reading instead.
+- **Comparison:** the source differs from the reference only in wording and an inline lambda for the pool call.
+- **Tool log:** 4 calls. `log_audit.py` flags the brief's own final command (expected, as in B-048).
+
+## B-050: municipal remittance share (2026-12-15)
+
+- **Why:** P3 T-P305 (the municipal `PCH15` share). Rule first: `docs/rule-remittances.md`, revised the same day
+  before the module existed (1,000-household base; complementary step per set).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 4 functions plus `main`, 443 s (sharing the model with another
+  session's run). **First attempt: accepted.**
+- **Tests:** 10 (11 with hygiene). **Planted bugs:** 14 over the two rule versions, all caught.
+- **Comparison:** on the real household file the summary is byte-identical; the table is equal value for value. The
+  bytes differ because the reference wrote the yes-count as a decimal (a reference slip); the coder kept integers.
+- **Tool log:** 5 calls; only the expected final-command finding.
+
+## B-052: suppression audit across published tables (2026-12-15)
+
+- **Why:** P3 T-P305a. Rule first: `docs/rule-suppression.md` (D-33).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 4 functions plus `main`, 188 s. **First attempt: accepted.**
+- **Tests:** 14 (15 with hygiene), planting a hidden cell under a published total, a cross-table subtraction, a
+  lone hidden cell in a set, a hidden cell with no relation, inconsistent shown cells, and a clean look-alike.
+  **Planted bugs:** 10; 9 caught. The tenth (not dropping duplicate fine cells) gives the same ranges, so it is
+  equivalent.
+- **Comparison:** on the real tables the coder's `reports/suppression_audit.json` is byte-identical to the
+  reference's. Real-data plants: a lone hidden test municipality is reported recoverable (exit 1); an event count of 9
+  in `cruce_4.csv` is reported under its minimum (exit 1).
+- **Tool log:** 6 calls (one glob of `src/*.py`, names only); only the expected final-command finding.

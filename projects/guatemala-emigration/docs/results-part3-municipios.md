@@ -133,3 +133,40 @@ Gaps are in percentage points, observed minus predicted (`reports/gap_map.csv`, 
 **Checks.** `src/gap_map.py` (B-048) matched the hidden reference byte for byte on the real files. The flag counts at
 90% and 95% and every gap were recomputed independently in R from the two prediction files; they agree (gaps to
 1e-14).
+
+## Remittances: households receiving them regularly, by municipality (T-P305)
+
+Descriptive, a 2018 description of places, under `docs/rule-remittances.md` (committed before the module existed).
+The share is households answering "yes" to `PCH15` ("¿Recibe remesas con regularidad por parte de personas que viven
+en el extranjero?") out of those answering yes or no, with a Wilson 95% interval (`reports/remesas/`). It is never an
+input to any model: remittances follow emigration.
+
+**What it shows.**
+- **Nationally, 278,057 of 3,275,931 households (8.5%) receive remittances regularly;** no household left the
+  question unanswered. In the development departments it is 235,726 of 2,835,795 (8.3%), the same total as the
+  household types' table (`reports/tipos_hogares/bienes.csv`).
+- **The middle municipality's share is 8.25%;** one in ten is below 2.64% and one in ten above 20.29% (325
+  municipalities shown).
+- **The highest shares are where the gap map found more emigration than predicted:** San Miguel Sigüilá, 39.66%
+  (37.19% to 42.18%), and Cajolá, 37.28% (35.54% to 39.05%), both in Quetzaltenango, then three municipalities of
+  Huehuetenango's Cuchumatanes (Todos Santos Cuchumatán 36.86% (35.65% to 38.08%)).
+- **The lowest are in Alta Verapaz,** where the gap map found less emigration than predicted: Lanquín 0.37%
+  (0.22% to 0.59%), Senahú 0.42% (0.33% to 0.53%) and Tamahú 0.58% (0.38% to 0.89%).
+- Remittances and emigration describe the same places from two sides; this agreement is expected and is not a test
+  of the gap map.
+
+**Hidden.** 6 municipalities, all with fewer than 1,000 households (Santa Catarina Barahona in Sacatepéquez; San José
+Chacayá, Santa María Visitación, Concepción, Santa Catarina Palopó and San Marcos La Laguna in Sololá): their base
+and not-declared count are shown, the share is not. All 6 are in development departments, so the complementary step
+was not needed. The suppression audit (`docs/rule-suppression.md`) finds no hidden value recoverable from the
+published totals: each hidden count can lie anywhere from 0 to at least 10.
+
+**Limits.**
+- "Regularly" is self-reported: households that receive money now and then answer "no", so this is a lower bound on
+  households that ever receive remittances.
+- Remittances can come from emigrants who left before 2008, so the share is not a measure of 2008–2018 emigration.
+- Places, not people: the share says nothing about which households in a municipality receive money.
+
+**Checks.** `src/remittances.py` (B-050) matched the hidden reference value for value on the real household file (the
+reference wrote the yes-count as a decimal, a formatting slip; the coder kept whole numbers). The development total
+equals the one published in `bienes.csv`, computed by another module.

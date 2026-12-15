@@ -2,6 +2,18 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-15: remittance share, suppression audit, spatial stability refits started
+
+- `docs/rule-remittances.md`, `src/remittances.py` (B-050), `reports/remesas/`: households receiving remittances
+  regularly, by municipality (8.5% nationally); 6 small municipalities hidden. Section in
+  `docs/results-part3-municipios.md`.
+- `docs/rule-suppression.md` (D-33), `src/suppress.py` (B-052), `config/suppression_families.json`,
+  `reports/suppression_audit.json`: every published count table checked for minimums and for hidden cells
+  recoverable by sums (20 families, 0 problems); added to `.gates`.
+- `docs/rule-spatial-stability.md`, `src/spatial_refits.py` (B-049): the 4,000 spatial stability refits are running
+  (resumable, outside iCloud); their reading comes in a later entry.
+- `docs/rule-full-cov.md`: the full-covariance check's rule, with a disclosed early look (see BUILD-LOG).
+
 ## 2026-12-15: gap map (plan step 10)
 
 - Start of the Full-scope hand-off (Portafolio-Ideas `plans/guatemala-full`, HANDOFF v2): start check and the tasks
