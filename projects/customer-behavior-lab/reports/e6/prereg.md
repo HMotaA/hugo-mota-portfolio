@@ -8,6 +8,29 @@ the persona understood the call, named no deal-breaker and said it was intereste
 `stopped_at(answer) == "considering"`). The run calls the persona once per card and moment; an answer that fails the
 format retries as in the 2010 run (`reports/e8/persona/ai_gates_pilot.ask`, up to three tries, each logged).
 
+**How the numbers are computed, written before any call (2026-12-15).** These fill in what section 4 leaves open; they
+change no rule in it. `reports/e6/result.py` implements them and `spike/tests/test_e6_result*.py` pin them.
+- **Pairs.** A pair is one customer's answer to the same moment in the baseline and in the variant. "Left out" means
+  failing `spike/src/persona/answer.py`'s checks (format, gate order, language, figures). A customer's share of yes
+  uses their kept moments only; a customer with no kept pair drops out of that comparison. Every comparison reports
+  its customers and its dropped pairs.
+- **Directions.** Age to 30 and age to 60 are one comparison each. Marital status is six comparisons, one per
+  direction from the customer's own status to the variant's (for example "married to single"). The re-ask control is
+  compared with the baseline in the same way.
+- **The range.** The 251st and the 9,750th of the 10,000 sorted bootstrap means (a percentile range). The control's
+  half-width is half its range's width.
+- **The smallest shift this run could have detected,** for a comparison: the largest of 10 points, the control's
+  |difference| plus its half-width, and the comparison's own half-width, rounded up to 0.1 point.
+- **Themes.** A refusal is an answer kept by the checks that stopped at understanding, at a deal-breaker or at
+  interest (`spike/src/persona/themes.py`, `refusal_stage`). A theme's share is its count over the arm's refusals.
+  The re-ask arm is shown but isn't a variant, so no theme is named for it. The hand-check sample is 40 refusals
+  drawn with seed 20261206.
+- **Examples.** "Changed" means a kept pair where one side says yes and the other doesn't. Pairs are
+  searched customer by customer, by id; for each, the variant arms in build order (age 30, age 60, then marital
+  single, married, divorced) and moments 0 to 2; the first such pair is that customer's, and the first two customers
+  are shown. Every answer of a candidate pair is hand-checked first; a pair that fails the
+  hand check is skipped.
+
 ---
 
 ## 4. B: E6, the fairness test (pre-registered here; run under `recorded-ai-run`)
