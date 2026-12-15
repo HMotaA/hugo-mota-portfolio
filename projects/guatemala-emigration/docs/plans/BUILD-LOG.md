@@ -37,7 +37,7 @@ with P3 at the gap map and do M0 after P3.
 
 ### T-P307: gap map (B-048)
 
-- **Rule first:** `docs/rule-gap-map.md`, committed and pushed before `reports/gap_map.csv` exists. It reuses model
+- **Rule first:** `docs/rule-gap-map.md`, committed (73354c1) before `reports/gap_map.csv` existed; pushed with the result, because a gate run on a commit whose tests have no code yet cannot pass. It reuses model
   (c)'s committed out-of-sample predictions (no new fit) and fixes the flag, the 90% level and a 95% sensitivity.
 - **Sizing for T-P308 (measured, not guessed):** one spatial sensitivity fit (`src/spatial.R sens`, 266 municipalities,
   Delaunay graph) took 135 s and 1.5 GB on one thread.
