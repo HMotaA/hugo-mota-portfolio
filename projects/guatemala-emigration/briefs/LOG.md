@@ -563,3 +563,15 @@ sized by memory, room left for Qwen, no needless disk writes, the same answers a
   reference's. Real-data plants: a lone hidden test municipality is reported recoverable (exit 1); an event count of 9
   in `cruce_4.csv` is reported under its minimum (exit 1).
 - **Tool log:** 6 calls (one glob of `src/*.py`, names only); only the expected final-command finding.
+
+## B-051 and B-051a: full-covariance check of the municipality types (2026-12-15)
+
+- **Why:** P3 T-P308 (ds-audit C5 open item). Rule: `docs/rule-full-cov.md`, with a disclosed early look (BUILD-LOG).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b. B-051: spec brief, 4 functions plus `main`, 97 s. B-051a: exact-code brief
+  (one line: the shares also as CSV, because `interval_check` reads CSV sources only), 55 s. **Both first attempt.**
+- **Tests:** 9 plus 1 assertion added for B-051a. **Planted bugs (B-051):** checked on the reference before the run.
+- **Comparison:** on the real data `full_cov.csv` and `full_cov_resumen.json` are byte-identical to the reference's
+  (before and after B-051a); the B-051a diff equals the brief's. One difference in kind: the coder looks up the
+  diagonal types with `reindex` (a missing municipality would become a blank) where the reference raises; every
+  development municipality is present, so the outputs agree. Noted, not changed.
+- **Tool log:** only the expected final-command finding.
