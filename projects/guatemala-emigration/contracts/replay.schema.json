@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gtm/replay.schema.json",
+  "title": "Replay v1 (one page's recorded desk run)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "page",
+    "image",
+    "threshold",
+    "run_id",
+    "steps"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 278
+    },
+    "image": {
+      "type": "string"
+    },
+    "threshold": {
+      "type": "number"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^r-[0-9a-f]{12}$"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cell_id",
+          "box",
+          "outcome",
+          "readings"
+        ],
+        "properties": {
+          "cell_id": {
+            "type": "string",
+            "pattern": "^[A-D][0-9]{1,2}\\|[^|]+\\|[0-9]+\\|[a-z0-9_]+$"
+          },
+          "box": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "outcome": {
+            "enum": [
+              "accepted_network",
+              "accepted_agreement",
+              "escalated",
+              "unresolved"
+            ]
+          },
+          "readings": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "explanation_cause": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "column_closed": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

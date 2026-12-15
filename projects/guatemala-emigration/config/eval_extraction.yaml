@@ -1,0 +1,36 @@
+# Copied into docs/prereg-extraction.md (T-106). Changing this after the prereg commit needs a dated amendment.
+seed: 20261213
+test_pages: every_5th_page_with_verified_cells   # pages sorted ascending, pages[::5], as method/export_cells.py
+representative:
+  n: 2500
+  from_status: ["verificado", "verificado A1"]
+  exclude: [derived, A4, page_89, averages]
+  own_reading_rule: skip_cells_whose_accepted_value_used_this_reader   # from `lectores`
+  strata:
+    table_family: [A, B, C, D]
+    digits: ["1-2", "3", "4", "5+"]
+    tilt: [tilted, flat]            # tilted = page listed in extraction/records/tilt
+  min_per_stratum: 30
+  allocation: proportional_largest_remainder
+hard_set:
+  rule: estado mentions Hugo's reading, reconciled with extraction/records/manual_read*/
+  truth: hugo_typed_answer        # joined by the key's column indices; differences from the published value counted
+  exclude: [decoys, no_cuenta]
+column_sets:
+  test: 120          # whole columns with a printed check, test pages
+  validation: 120    # whole columns with a printed check, validation pages; M3 threshold chosen here only
+  truth: printed_check
+decoys:
+  share_per_family: 0.10
+  gate: pre-registered in docs/prereg-extraction.md   # a round that fails it does not count
+claude_sheets:
+  crops_per_sheet: 24
+  keys_dir: ~/gtm-private/sheet-keys
+readers: [vision_ocr, qwen, claude_blind, row_qwen, vote3]
+bootstrap: {unit: page, resamples: 2000, seed: 20261213}
+bars:
+  near_perfect_error_max: 0.005
+  near_perfect_error_upper_ci_max: 0.010
+judge:
+  control_share: 0.10
+  max_control_disagreement: 0.01

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gtm/explanation.schema.json",
+  "title": "Explanation v1 (desk explainer output)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "cell_id",
+    "readings",
+    "cause",
+    "text",
+    "model"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "cell_id": {
+      "type": "string",
+      "pattern": "^[A-D][0-9]{1,2}\\|[^|]+\\|[0-9]+\\|[a-z0-9_]+$"
+    },
+    "readings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "cause": {
+      "enum": [
+        "edge_cut",
+        "merged_ink",
+        "faint_ink",
+        "broken_stroke",
+        "smudge",
+        "tilt_row_shift",
+        "separator",
+        "neighbour_bleed",
+        "unclear"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "model": {
+      "type": "string"
+    }
+  }
+}

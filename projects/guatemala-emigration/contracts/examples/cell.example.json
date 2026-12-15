@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "cell_id": "A2|Huehuetenango|0|idioma_garifuna",
+  "cuadro": "A2",
+  "departamento": "Huehuetenango",
+  "municipio_ocr": "Huehuetenango",
+  "fila": 0,
+  "variable": "idioma_garifuna",
+  "page": 79,
+  "box": [
+    0.612,
+    0.233,
+    0.664,
+    0.2514
+  ],
+  "box_missing_reason": null,
+  "value": 9,
+  "estado": "verificado A1: dos lectores + suma (lectura de Hugo, A2)",
+  "lectores": "V+Q",
+  "tilted_page": false,
+  "split": "test"
+}
