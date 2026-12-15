@@ -18,9 +18,18 @@ remittances. This file fixes the definition, the base and the publication rule b
 ## Publication
 
 - A municipality's share and interval are shown only if **both** counts behind it (households answering 1 and
-  households answering 2) are at least 10, the cell minimum of design-part3 §6. The base is published, so either
+  households answering 2) are at least 10, the cell minimum of design-part3 §6, **and** the base is at least 1,000
+  households (the municipal minimum of the hand-off's `config/suppression.yaml`). The base is published, so either
   count can be recovered from the share; both must therefore meet the minimum. Otherwise the share and interval are
   blank and `mostrado` is false; the base and the not-declared count stay.
+- **Complementary suppression:** the development total of households receiving remittances is already published
+  (`reports/tipos_hogares/bienes.csv`, row `todos`, indicator `remesas`), and the national totals are published
+  here. Within each set (development, test), if exactly one municipality with a non-zero base is hidden, the shown
+  municipality of that set with the fewest households answering 1 (first by code on a tie) is hidden too, so no
+  hidden count can be found by subtraction. `src/suppress.py` (T-P305a) re-checks this across tables.
+- **Revision before any result (2026-12-15):** the 1,000-household condition and the complementary rule were added the same day, before the
+  module existed, after the judge found the hand-off's municipal minimum; committed with this file's first version
+  unpushed, so both versions are in the history.
 - Only aggregates are written; the script prints totals only.
 
 ## What it is and is not
