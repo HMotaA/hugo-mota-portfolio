@@ -170,3 +170,26 @@ published totals: each hidden count can lie anywhere from 0 to at least 10.
 **Checks.** `src/remittances.py` (B-050) matched the hidden reference value for value on the real household file (the
 reference wrote the yes-count as a decimal, a formatting slip; the coder kept whole numbers). The development total
 equals the one published in `bienes.csv`, computed by another module.
+
+## Full-covariance check of the two types (robustness check, computed after)
+
+Under `docs/rule-full-cov.md`. The types come from a mixture with a separate variance per input and no correlations
+(diagonal covariance). Some inputs move together (the Maya and Mayan-language shares, for example), and a diagonal
+model can split such inputs into extra types. The check refits the same 266 development municipalities with full
+covariance matrices, using the same seeds (`reports/tipos_municipios/full_cov.csv`, `full_cov_resumen.json`).
+
+**What it shows.**
+- **At two types, the split holds:** the full-covariance assignment agrees with the diagonal one with an adjusted Rand
+  index of 0.81 (bar: 0.8). The full-covariance type matching type 2 again has the higher share of households with an
+  emigrant: 5.78% (4.59% to 7.11%) against 2.81% (2.32% to 3.51%), close to the main run's 6.03% and 2.87%. The types
+  hold 121 and 145 municipalities, against 108 and 158.
+- **The best number of types moves:** with full covariance, the BIC is lowest at 4 types; with diagonal covariance
+  it keeps falling up to 9. The main run did not choose k by the lowest BIC (its rule needs a gain, stability and a
+  minimum size), so this does not change it, but it shows that the diagonal model's preference for many types is
+  partly correlation between inputs.
+
+**Limits.** The ARI is just over its bar, so "holds" is close. The main run's status ("unstable by the rule") is not
+changed by this check.
+
+**Disclosure.** The judge saw the reference's result once before the rule was committed (`docs/rule-full-cov.md`,
+`docs/plans/BUILD-LOG.md`); the rule was not changed after it.

@@ -119,6 +119,9 @@ def test_main_with_synthetic_frames(tmp_path, monkeypatch, capsys):
     s = json.loads((out / "full_cov_resumen.json").read_text())
     assert s["ari_k2"] == pytest.approx(1.0) and s["lectura"] == "se mantiene"
     assert s["k_mejor_full"] == int(t.loc[t["bic_full"].idxmin(), "k"])
+    c = pd.read_csv(out / "full_cov_cuotas.csv")
+    assert list(c.columns) == ["tipo", "municipios", "emig_previa_media", "cuota_2018", "ic_inf", "ic_sup"]
+    assert c.to_dict("records") == pytest.approx(s["cuotas"])
     printed = json.loads(capsys.readouterr().out)
     assert printed == {"ari_k2": 1.0, "k_mejor_full": s["k_mejor_full"], "lectura": "se mantiene"}
 
