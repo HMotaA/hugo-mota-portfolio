@@ -7,7 +7,8 @@ must pass. Do not edit any test.
 ## Files to read (only these; everything else you need is in this brief)
 - `tests/test_gap_map.py`
 - **Do not read `docs/`, `data/`, `config/`, `briefs/`, `sealed/`, `reports/`** or any file in `src/`.
-- **Never open, print or run anything on the raw census files, `reports/` or `sealed/`**; the judge runs the module.
+- **Never open, print or run anything on the raw census files or the sealed and reports folders**; the judge runs
+  the module.
 
 ## Context
 Model (c) already predicted every municipality's share of households with an emigrant from 2002 conditions, out of
@@ -80,7 +81,7 @@ End the file with `if __name__ == "__main__": sys.exit(main(sys.argv[1:]))`.
 
 ## Rules
 - Only create `src/gap_map.py`. No other file. Type hints and a one-line docstring on every function (the docstrings
-  above, word for word). The file ends with exactly one newline.
+  above, word for word). Every file ends with a newline.
 - After your last edit, run all of these again and stop only when that final run passes:
   `/opt/anaconda3/bin/python3 -m pytest -q tests/test_gap_map.py tests/test_src_hygiene.py`
   and `/opt/anaconda3/bin/python3 -m ruff check src tests`
