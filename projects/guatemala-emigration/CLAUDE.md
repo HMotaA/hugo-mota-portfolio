@@ -78,6 +78,29 @@ exact comparison with the reference, code reading, decide and log). Brief number
 `briefs/` (B-021 at 884ef51). Numeric briefs: 4 functions plus `main` at most (F-019). The coder fixes its own code
 through fix briefs; you never patch production code. Log every run in `briefs/LOG.md` in its existing format.
 
+### Protected paths (the coder may not edit or write them)
+
+`opencode.json` denies both `edit` and `write` on each path below, and `tests/test_opencode_rules.py` reads this list
+and fails if a rule is missing. To protect a new path, add it here and to `opencode.json` in the same commit.
+
+- `tests/**`
+- `data/**`
+- `config/**`
+- `docs/**`
+- `briefs/**`
+- `sealed/**`
+- `scripts/**`
+- `contracts/**`
+- `extraction/**`
+- `site/schemas/**`
+- `opencode.json`
+- `pyproject.toml`
+- `.gitignore`
+- `.gates`
+- `README.md`
+- `CHANGELOG.md`
+- `src/__init__.py`
+
 ### What you write yourself
 
 Tests, hidden references, plants, evaluation scorers (`src/eval_*.py`), split and seal guards, `src/suppress.py`,
