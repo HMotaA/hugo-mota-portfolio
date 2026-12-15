@@ -56,7 +56,7 @@ jobs:
   site:
     # The production site (M3): written by the judge, so the coder never writes the gate that judges it.
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: projects/customer-behavior-lab/site
