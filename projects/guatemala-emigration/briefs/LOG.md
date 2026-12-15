@@ -577,3 +577,13 @@ sized by memory, room left for Qwen, no needless disk writes, the same answers a
   diagonal types with `reindex` (a missing municipality would become a blank) where the reference raises; every
   development municipality is present, so the outputs agree. Noted, not changed.
 - **Tool log:** only the expected final-command finding.
+
+## B-053: reading the spatial stability refits (2026-12-15)
+
+- **Why:** P3 T-P308 (the summary half; B-049 is the runner). Rule: `docs/rule-spatial-stability.md`.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 3 functions plus `main`, 147 s. **First attempt: accepted.**
+- **Tests:** 8 (9 with hygiene), synthetic refit folders. **Planted bugs:** 8, all caught (the own-terms filter after
+  a replant: the first plant's text did not match the reference, so it never ran).
+- **Comparison:** the source differs only in wording, type hints and one list comprehension for `isin`. The output
+  comparison on the real refits waits for the 4,000-fit run to finish.
+- **Tool log:** 6 calls; only the expected final-command finding.
