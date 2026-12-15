@@ -1,4 +1,4 @@
-# Brief B-077: run_coder.sh warns about a busy or unloaded model (exact-code brief; process fix, 2026-12-15)
+# Brief B-077 (failed 2026-12-15, F-021: these files are the judge's; see LOG.md): run_coder.sh warns about a busy or unloaded model (exact-code brief; process fix, 2026-12-15)
 
 ## Goal
 B-075 ran at 4.7 tokens a second because another job was already using the same model, and it hit the 900 s limit.

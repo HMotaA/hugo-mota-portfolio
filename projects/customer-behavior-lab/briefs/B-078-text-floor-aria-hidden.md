@@ -1,4 +1,4 @@
-# Brief B-078: the text floor counts text hidden from screen readers (exact-code brief; process fix, 2026-12-15)
+# Brief B-078 (withdrawn 2026-12-15: `site/e2e/**` is the judge's; see LOG.md, F-021): the text floor counts text hidden from screen readers (exact-code brief; process fix, 2026-12-15)
 
 ## Goal
 The end-to-end test "no visible text under 11 px" skipped any text inside `aria-hidden="true"`, so chapter 2's 10 px
