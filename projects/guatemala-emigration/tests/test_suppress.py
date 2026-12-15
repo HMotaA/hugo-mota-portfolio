@@ -1,0 +1,164 @@
+"""Tests for src/suppress.py (B-052): the suppression audit plants recoverable cells and must catch each one."""
+
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from src import suppress as sp
+
+
+def write(tmp_path, name: str, df: pd.DataFrame) -> str:
+    """Write a CSV under tmp_path; return its name relative to tmp_path."""
+    df.to_csv(tmp_path / name, index=False)
+    return name
+
+
+def test_load_long_melts_filters_and_marks_hidden(tmp_path):
+    """Wide period columns become rows; blanks are hidden; filters keep only matching rows; keys are text."""
+    df = pd.DataFrame({"sexo": ["h", "m", "x"], "edad": [1, 2, 3], "p1": [12, None, 40], "p2": [30, 11, 50]})
+    spec = {"path": write(tmp_path, "t.csv", df), "keys": ["sexo", "edad"], "melt": ["p1", "p2"],
+            "melt_key": "periodo", "filter": {"edad": "1"}}
+    t = sp.load_long(spec, tmp_path)
+    assert list(t.columns) == ["sexo", "edad", "periodo", "valor", "mostrado"]
+    assert t[["sexo", "edad", "periodo"]].values.tolist() == [["h", "1", "p1"], ["h", "1", "p2"]]
+    spec.pop("filter")
+    t = sp.load_long(spec, tmp_path)
+    assert len(t) == 6 and t["mostrado"].tolist() == [True, False, True, True, True, True]
+    assert np.isnan(t.loc[1, "valor"]) and t.loc[0, "valor"] == 12.0
+
+
+def test_load_long_value_column_without_keys(tmp_path):
+    """A single value column with no keys (a published total) is one cell."""
+    df = pd.DataFrame({"tipo": ["1", "todos"], "indicador": ["remesas", "remesas"], "si": [5, 99]})
+    spec = {"path": write(tmp_path, "b.csv", df), "value": "si", "filter": {"tipo": "todos"}}
+    t = sp.load_long(spec, tmp_path)
+    assert list(t.columns) == ["valor", "mostrado"] and t["valor"].tolist() == [99.0]
+
+
+def test_cell_matrix_matches_on_keys_only():
+    """A cell covers the fine cells equal to it on its own keys; no keys covers all."""
+    fine = pd.DataFrame({"a": ["1", "1", "2", "2"], "b": ["x", "y", "x", "y"]})
+    cells = pd.DataFrame({"a": ["2", "1"]})
+    assert sp.cell_matrix(cells, ["a"], fine).tolist() == [[0, 0, 1, 1], [1, 1, 0, 0]]
+    assert sp.cell_matrix(pd.DataFrame(index=[0]), [], fine).tolist() == [[1, 1, 1, 1]]
+
+
+def grid() -> pd.DataFrame:
+    """Fine cells: 2 sexes x 3 departments."""
+    return pd.DataFrame([(s, d) for s in ("h", "m") for d in ("1", "2", "3")], columns=["sexo", "dep"])
+
+
+def long(keys: list[str], rows: list[tuple]) -> pd.DataFrame:
+    """Cells in long form; a None value is hidden."""
+    if keys:
+        df = pd.DataFrame([r[:-1] for r in rows], columns=keys).astype(str)
+    else:
+        df = pd.DataFrame(index=range(len(rows)))
+    df["valor"] = [np.nan if r[-1] is None else float(r[-1]) for r in rows]
+    df["mostrado"] = df["valor"].notna()
+    return df.reset_index(drop=True)
+
+
+def test_single_hidden_cell_with_a_published_total_is_exact():
+    """Plant 1: one hidden cell in a line whose total is published is recovered exactly."""
+    full = long(["sexo", "dep"], [("h", "1", 20), ("h", "2", None), ("h", "3", 30),
+                                  ("m", "1", 15), ("m", "2", 25), ("m", "3", 35)])
+    total = long(["sexo"], [("h", 57), ("m", 75)])
+    r = sp.feasible_ranges([("full", full, ["sexo", "dep"]), ("tot", total, ["sexo"])], grid())
+    assert r["minimo"].tolist() == pytest.approx([7.0]) and r["maximo"].tolist() == pytest.approx([7.0])
+    assert r.loc[0, "tabla"] == "full" and r.loc[0, "celda"] == "sexo=h, dep=2"
+
+
+def test_cross_table_subtraction_is_exact():
+    """Plant 2: a department table with one hidden cell, recovered from a fully shown table by sex (same total)."""
+    by_dep = long(["dep"], [("1", 35), ("2", None), ("3", 65)])
+    by_sex = long(["sexo"], [("h", 57), ("m", 75)])
+    r = sp.feasible_ranges([("dep", by_dep, ["dep"]), ("sexo", by_sex, ["sexo"])], grid())
+    assert r["minimo"].iloc[0] == pytest.approx(32.0) and r["maximo"].iloc[0] == pytest.approx(32.0)
+
+
+def test_two_hidden_cells_are_protected():
+    """Clean look-alike: two hidden cells sharing the remainder have a wide range and are not flagged."""
+    by_dep = long(["dep"], [("1", 100), ("2", None), ("3", None)])
+    total = long([], [(130,)])
+    r = sp.feasible_ranges([("dep", by_dep, ["dep"]), ("tot", total, [])], grid())
+    assert r["minimo"].tolist() == pytest.approx([0.0, 0.0]) and r["maximo"].tolist() == pytest.approx([30.0, 30.0])
+
+
+def test_hidden_cell_without_any_relation_is_unbounded():
+    """A hidden cell no shown cell constrains has no upper bound."""
+    by_dep = long(["dep"], [("1", 100), ("2", None), ("3", 4)])
+    r = sp.feasible_ranges([("dep", by_dep, ["dep"])], grid())
+    assert r["minimo"].iloc[0] == pytest.approx(0.0) and r["maximo"].iloc[0] == np.inf
+
+
+def test_inconsistent_shown_cells_are_refused():
+    """Shown cells that cannot all hold together are an error, not a pass."""
+    by_dep = long(["dep"], [("1", 10), ("2", None), ("3", 10)])
+    total = long([], [(5,)])
+    with pytest.raises(ValueError):
+        sp.feasible_ranges([("dep", by_dep, ["dep"]), ("tot", total, [])], grid())
+
+
+def family(tmp_path, dep_values: list, minimum: int) -> dict:
+    """Write a family: a department table (with a minimum) and a table by sex."""
+    write(tmp_path, "dep.csv", pd.DataFrame({"dep": [1, 2, 3], "n": dep_values}))
+    write(tmp_path, "sexo.csv", pd.DataFrame({"sexo": ["h", "m"], "n": [57, 75]}))
+    return {"levels": {"sexo": ["h", "m"], "dep": ["1", "2", "3"]},
+            "tables": [{"name": "dep", "path": "dep.csv", "keys": ["dep"], "value": "n", "minimum": minimum},
+                       {"name": "sexo", "path": "sexo.csv", "keys": ["sexo"], "value": "n"}]}
+
+
+def test_audit_family_reports_recoverable_and_small_cells(tmp_path):
+    """The audit lists the exact hidden cell and a shown cell under the minimum."""
+    r = sp.audit_family(family(tmp_path, [35, None, 65], 40), tmp_path)
+    assert r["ocultas"] == 1
+    assert r["recuperables"] == ["dep: dep=2 = 32"]
+    assert len(r["bajo_minimo"]) == 1 and "35" in r["bajo_minimo"][0]
+
+
+def test_audit_family_clean(tmp_path):
+    """No hidden cells and every shown cell at or above the minimum: nothing reported."""
+    r = sp.audit_family(family(tmp_path, [35, 32, 65], 32), tmp_path)
+    assert r == {"ocultas": 0, "bajo_minimo": [], "recuperables": []}
+
+
+def test_main_exit_codes_and_report(tmp_path, capsys):
+    """Exit 1 with a problem, 0 without; the report is written either way."""
+    f = tmp_path / "f.json"
+    out = tmp_path / "r.json"
+    f.write_text(json.dumps({"emig": family(tmp_path, [35, None, 65], 0)}))
+    assert sp.main([str(f), str(tmp_path), str(out)]) == 1
+    assert json.loads(out.read_text())["emig"]["recuperables"] == ["dep: dep=2 = 32"]
+    assert json.loads(capsys.readouterr().out) == {"familias": 1, "ocultas": 1, "problemas": 1}
+    f.write_text(json.dumps({"emig": family(tmp_path, [35, 32, 65], 0)}))
+    assert sp.main([str(f), str(tmp_path), str(out)]) == 0
+
+
+def test_main_refuses_wrong_argument_count():
+    """The CLI refuses a wrong argument count."""
+    with pytest.raises(ValueError):
+        sp.main(["a"])
+
+
+def test_load_long_reads_a_json_total_and_adds_constant_keys(tmp_path):
+    """A published JSON summary is one row; const adds a fixed key column, after the table's own keys."""
+    (tmp_path / "r.json").write_text(json.dumps({"hogares_si": 46, "municipios": 4}))
+    t = sp.load_long({"path": "r.json", "value": "hogares_si", "const": {"conjunto": "desarrollo"}}, tmp_path)
+    assert list(t.columns) == ["conjunto", "valor", "mostrado"]
+    assert t.values.tolist() == [["desarrollo", 46.0, True]]
+
+
+def test_audit_family_fine_cells_from_a_table(tmp_path):
+    """fine_from builds the fine cells from the real combinations only; a set total then exposes a lone hidden cell."""
+    write(tmp_path, "m.csv", pd.DataFrame({"muni": [101, 102, 103, 201, 202], "set": ["d", "d", "d", "p", "p"],
+                                           "si": [10, None, 30, None, None]}))
+    write(tmp_path, "tot.csv", pd.DataFrame({"tipo": ["1", "todos"], "si": [5, 60]}))
+    fam = {"fine_from": {"path": "m.csv", "columns": ["set", "muni"]},
+           "tables": [{"name": "m", "path": "m.csv", "keys": ["set", "muni"], "value": "si"},
+                      {"name": "tot", "path": "tot.csv", "value": "si", "filter": {"tipo": "todos"},
+                       "const": {"set": "d"}}]}
+    r = sp.audit_family(fam, tmp_path)
+    assert r["ocultas"] == 3 and r["recuperables"] == ["m: set=d, muni=102 = 20"]
