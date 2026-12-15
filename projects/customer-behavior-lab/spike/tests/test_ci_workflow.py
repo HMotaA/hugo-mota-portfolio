@@ -14,7 +14,7 @@ GATES = (ROOT / ".gates").read_text()
 
 def job(name: str) -> str:
     """The text of one top-level job: from its `  name:` line to the next job or the end."""
-    match = re.search(rf"^  {name}:\n(.*?)(?=^  \w[\w-]*:\n|\Z)", WORKFLOW, re.M | re.S)
+    match = re.search(rf"^  {name}:\n(.*?)(?=^  \w[\w-]*:\n|\Z)", WORKFLOW, re.MULTILINE | re.DOTALL)
     assert match, f"no job {name!r} in the workflow"
     return match.group(1)
 
@@ -29,14 +29,14 @@ def sweep_args(text: str) -> list[str]:
 def test_ci_has_a_sweep_job_that_reads_the_studio_at_a_pinned_commit():
     sweep = job("sweep")
     assert "repository: HMotaA/portfolio-studio" in sweep
-    assert re.search(r"^\s+ref: [0-9a-f]{40}$", sweep, re.M), "the studio commit must be pinned by its full hash"
+    assert re.search(r"^\s+ref: [0-9a-f]{40}$", sweep, re.MULTILINE), "the studio commit must be pinned by its full hash"
     assert "ssh-key: ${{ secrets.STUDIO_READ_KEY }}" in sweep
     assert "persist-credentials: false" in sweep
 
 
 def test_the_sweep_job_fails_when_the_key_is_missing():
     sweep = job("sweep")
-    check = re.search(r"- name: The studio read key is set\n(.*?)(?=\n\s+- )", sweep, re.S)
+    check = re.search(r"- name: The studio read key is set\n(.*?)(?=\n\s+- )", sweep, re.DOTALL)
     assert check, "a step named 'The studio read key is set' must come before the studio checkout"
     assert sweep.index("The studio read key is set") < sweep.index("repository: HMotaA/portfolio-studio")
     assert "STUDIO_READ_KEY: ${{ secrets.STUDIO_READ_KEY }}" in check.group(1)
