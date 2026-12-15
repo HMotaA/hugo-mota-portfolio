@@ -2,3 +2,9 @@ sealed/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+.venv/
+data/work/
+data/cells/crops/
+logs/
+run/
+config/paths.yaml

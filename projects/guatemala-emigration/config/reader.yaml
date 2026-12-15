@@ -1,0 +1,25 @@
+split: {by: page, val_share: 0.10, seed: 20261214, min_train_cells: 30000}
+input: {height: 64, width: 150, channels: 1}
+alphabet: "0123456789,"
+model:
+  type: crnn_ctc
+  max_params: 2000000
+  cnn_channels: [32, 64, 128]
+  lstm_hidden: 128
+  lstm_layers: 2
+train:
+  device: mps
+  batch_size: 256
+  max_epochs: 60
+  early_stop_patience: 6
+  lr: 0.001
+  seeds: [1, 2, 3]
+  weights: {verificado: 1.0, "verificado A1": 1.0, "verificado A4": 1.0}
+augment:
+  blur_sigma: [0.0, 1.2]
+  ink_bleed: 0.3
+  tilt_degrees: 2.0
+  jpeg_quality: [40, 95]
+  edge_cut_px: 4
+calibration: {method: temperature, fit_on: validation_pages, ece_bins: 15}
+bars: {R1_error_max: 0.010, R1_upper_ci_max: 0.015, R2_hard_exact_min: 0.50, R3_ece_max: 0.02}

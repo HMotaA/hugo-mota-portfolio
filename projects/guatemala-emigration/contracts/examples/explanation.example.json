@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "cell_id": "A2|Huehuetenango|0|idioma_garifuna",
+  "readings": {
+    "vision_ocr": "6",
+    "qwen": "9",
+    "network": "9"
+  },
+  "cause": "faint_ink",
+  "text": "The top loop of the digit is faint, so it reads as 6 or 9.",
+  "model": "qwen/qwen4-35b-a3b"
+}
