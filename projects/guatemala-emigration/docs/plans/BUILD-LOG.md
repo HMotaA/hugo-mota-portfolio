@@ -99,3 +99,17 @@ with P3 at the gap map and do M0 after P3.
   the shares are now also written as CSV (B-051a). Proposed lesson for the retrospective: interval_check should read
   JSON sources (all numbers, nested) or refuse a non-CSV source.
 
+## M0
+
+### T-000: hand-off package (branch `feat/gtm-m0-setup`)
+
+- Copied in a separate worktree (the refits read this checkout). Every target path was new. Additive edits:
+  `.gitignore` (the five folders, plus `config/paths.yaml` for T-002), deny rules for `contracts/**`, `extraction/**`,
+  `site/schemas/**`, and `tests/test_opencode_rules.py` (a removed deny rule fails it).
+- **Plan gap:** BUILD-ORDER asks the test to assert "every deny rule CLAUDE.md lists", but the hand-off CLAUDE.md lists
+  none. The test holds the list itself (today's protected paths plus the three new ones). For Hugo: say whether
+  CLAUDE.md should carry the list.
+- **Caught on the way:** a link to `sealed/` made for the worktree's gate was committed (`.gitignore`'s `sealed/`
+  matches folders, not links); removed from the unpushed commit and excluded locally.
+- **Stop S1:** Hugo merges the PR.
+
