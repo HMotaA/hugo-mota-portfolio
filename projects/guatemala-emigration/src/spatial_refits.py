@@ -2,7 +2,6 @@
 
 import json
 import os
-import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -11,6 +10,7 @@ import pandas as pd
 
 from src import part2 as p2
 from src import spatial as sp
+from src.rlog import RError
 from src.themes import load_config
 
 N_MODELS = 10
@@ -33,7 +33,7 @@ def run_job(frame: pd.DataFrame, drop: tuple[int, ...], grafo: str, nb_csv: Path
     out.parent.mkdir(parents=True, exist_ok=True)
     try:
         t = sp.run_r(r_script, "sens", frame[~frame["departamento"].isin(drop)], nb_csv, terms, modelo)
-    except subprocess.CalledProcessError as e:
+    except RError as e:
         part = fail.with_name(f"{k:03d}.part.fail")
         part.write_text(str(e.stderr or e), encoding="utf-8")
         os.replace(part, fail)
