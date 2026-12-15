@@ -12,7 +12,7 @@ the persona model, once, and 40 of them are drawn for the judge's hand check. Th
 
 ## Create exactly this file; change nothing else
 ```diff
-diff --git a/private/tmp/claude-501/s/394892380519/scratchpad/ref-e6-files/themes.py b/reports/e6/themes.py
+diff --git a/reports/e6/themes.py b/reports/e6/themes.py
 new file mode 100644
 index 0000000..c01b165
 --- /dev/null

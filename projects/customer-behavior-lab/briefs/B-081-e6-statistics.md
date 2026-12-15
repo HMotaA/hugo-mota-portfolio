@@ -12,7 +12,7 @@ The tests in `spike/tests/test_e6_result.py` must pass. **Do not edit any test.*
 
 ## Create exactly this file; change nothing else
 ```diff
-diff --git a/private/tmp/claude-501/s/394892380519/scratchpad/ref-e6-files/result_part1.py b/reports/e6/result.py
+diff --git a/reports/e6/result.py b/reports/e6/result.py
 new file mode 100644
 index 0000000..bfd65d2
 --- /dev/null
