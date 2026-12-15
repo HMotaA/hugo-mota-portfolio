@@ -57,5 +57,5 @@ def test_the_sweep_runs_on_the_built_site_and_blocks_the_deploy():
 
 
 def test_the_run_coder_test_runs_locally_and_in_ci():
-    assert "bash scripts/test_run_coder.sh" in GATES
-    assert "bash scripts/test_run_coder.sh" in job("gates")
+    assert "bash scripts/tests/test_run_coder.sh" in GATES
+    assert "bash scripts/tests/test_run_coder.sh" in job("gates")

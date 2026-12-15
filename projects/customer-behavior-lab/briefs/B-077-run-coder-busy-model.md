@@ -6,11 +6,11 @@ Before a run, `scripts/run_coder.sh` must now warn when its model is already gen
 model is not loaded at all (LM Studio would load it just in time, on a Mac whose memory other jobs share). It warns;
 it never refuses, loads or unloads anything. `OPENCODE` lets the test use a stub coder.
 
-Apply exactly the diff below. `scripts/test_run_coder.sh` must pass. **Do not edit any test.**
+Apply exactly the diff below. `scripts/tests/test_run_coder.sh` must pass. **Do not edit any test.**
 
 ## Files to read (only these)
 - `scripts/run_coder.sh` and `scripts/lms_guard.sh`, only to apply the edits. **Do not open any other file.** Don't `cd`.
-- Do not read `docs/`, `briefs/`, `site/`, `spike/` or `reports/`: everything you need is in this brief.
+- Do not read `docs/`, `briefs/`, `site/`, `spike/`, `reports/` or `scripts/tests/`: everything you need is in this brief.
 
 ## Apply exactly this diff; change nothing else
 ```diff
@@ -75,5 +75,5 @@ index 38d3ba8..594847c 100755
 - Only these lines of these two files; small targeted edits (never rewrite a file). Keep the files executable.
 - Never run `scripts/run_coder.sh` yourself, and never run `lms` or `opencode`: the test runs them as stubs.
 - Every file ends with a newline.
-- **After your last edit, run this again and stop only when that final run passes:**
-  `bash scripts/test_run_coder.sh`
+- **After your last edit, run all of these again and stop only when that final run passes:**
+  `bash scripts/tests/test_run_coder.sh`

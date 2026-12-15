@@ -3,10 +3,10 @@
 # generating for another job (B-075 ran at 4.7 tokens/s on a shared model and hit the time limit) and when the model
 # is not loaded (LM Studio would load it just in time, on a Mac whose memory other jobs share).
 # Never calls the real LM Studio or OpenCode: both are stubs (LMS and OPENCODE), and the run happens in a scratch repo.
-# Usage: bash scripts/test_run_coder.sh   (prints "N passed"; exit 1 on any failure)
+# Usage: bash scripts/tests/test_run_coder.sh   (prints "N passed"; exit 1 on any failure)
 set -uo pipefail
 
-HERE="$(cd "$(dirname "$0")" && pwd)"
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
 if ! grep -q 'OPENCODE:-' "$HERE/run_coder.sh"; then
   # Without the OPENCODE override the real coder would run; stop before anything is called.
   echo "FAIL: run_coder.sh does not take OPENCODE from the environment; no case was run"
