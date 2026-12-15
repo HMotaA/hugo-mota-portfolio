@@ -83,5 +83,4 @@ End the file with `if __name__ == "__main__": sys.exit(main(sys.argv[1:]))`.
 - Only create `src/gap_map.py`. No other file. Type hints and a one-line docstring on every function (the docstrings
   above, word for word). Every file ends with a newline.
 - After your last edit, run all of these again and stop only when that final run passes:
-  `/opt/anaconda3/bin/python3 -m pytest -q tests/test_gap_map.py tests/test_src_hygiene.py`
-  and `/opt/anaconda3/bin/python3 -m ruff check src tests`
+  `/opt/anaconda3/bin/python3 -m ruff check src tests && /opt/anaconda3/bin/python3 -m pytest -q tests/test_gap_map.py tests/test_src_hygiene.py`
