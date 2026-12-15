@@ -2,6 +2,17 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-15: gap map (plan step 10)
+
+- Start of the Full-scope hand-off (Portafolio-Ideas `plans/guatemala-full`, HANDOFF v2): start check and the tasks
+  already done are in `docs/plans/BUILD-LOG.md`.
+- `docs/rule-gap-map.md` (committed before the map), `src/gap_map.py` (B-048), `reports/gap_map.csv` and
+  `reports/gap_map_resumen.json`: model (c)'s out-of-sample prediction against the observed share, 90% interval.
+  33 of 331 municipalities flagged (15 more, 18 less); 24 at 95%. Section added to
+  `docs/results-part3-municipios.md`, with its miscalibration and department-level limits beside the numbers.
+  Descriptive, computed after the comparison.
+- `.gates`: the results doc's `interval_check` line also reads `reports/gap_map.csv`.
+
 ## 2026-12-14 (later): Part 4 results, robustness, locked departments, audit; temp-file cleanup
 - **Bake-off:** logistic regression wins as the only calibrated model (held-out log loss 0.011253 recalibrated); the
   MLP ensemble had the lowest raw log loss (0.010975) but failed calibration. Baselines computed after: one rate

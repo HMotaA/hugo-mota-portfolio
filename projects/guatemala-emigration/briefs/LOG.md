@@ -517,3 +517,16 @@ sized by memory, room left for Qwen, no needless disk writes, the same answers a
   lives there.
 - **Exact comparison:** source identical to the hidden reference. **Tool log:** 2 reads, 2 edits, pytest and ruff
   chained; nothing outside scope.
+
+## B-048: the gap map of plan step 10 (2026-12-15)
+
+- **Why:** P3 T-P307 (HANDOFF v2). Rule first: `docs/rule-gap-map.md`, committed before any output.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief (signatures, constants, algorithm as comments), 4 functions plus
+  `main`, 165 s. **First attempt: accepted.**
+- **Tests:** 15 (16 with the hygiene test), synthetic prediction rows shaped like `predicciones.csv`. **Planted bugs:**
+  9; 8 caught at first, the ninth (dropping zero counts from the summary) after a test that every key is present.
+- **Comparison:** spec brief, so outputs, not source: on the real prediction files the coder's `gap_map.csv` and
+  `gap_map_resumen.json` are byte-identical to the hidden reference's. The source differs only in wording (module
+  docstring, error messages) and in building the table column by column.
+- **Tool log:** 4 calls (2 reads, 1 write, 1 shell). `log_audit.py` flags the single shell call twice ("names src",
+  "reaches /opt/anaconda3"): that call is the brief's own required final run, so both are expected, not escapes.

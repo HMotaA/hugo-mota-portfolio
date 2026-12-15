@@ -95,4 +95,41 @@ deviation). Types are numbered by urban share, which uses no outcome.
   the dataset, and agree to 8 decimals. BIC was recomputed from the log-likelihood and parameter count
   (2kd + k − 1). It equals scikit-learn's value at k = 2 and k = 3.
 - **Tests:** 13 tests; 38 planted bugs, 37 caught. The one missed is equivalent code, not a bug.
-- **Not done yet:** the map of the two types (with the gap map and the site work).
+- **Not done yet:** the map of the two types (site work). The gap map's numbers are in the next section.
+
+## Gap map: more or less emigration than 2002 conditions predicted (plan step 10)
+
+Descriptive, computed after the comparison, under `docs/rule-gap-map.md` (committed before the map). Each
+municipality's share of households with an emigrant (2008–2018, lower bound) is compared with model (c)'s prediction
+from 2002 conditions, made without its own department's 2018 outcomes (development: the fold that left the
+department out; test: the step-9 fit). A municipality is flagged only when the 90% interval of the gap excludes 0.
+Gaps are in percentage points, observed minus predicted (`reports/gap_map.csv`, `reports/gap_map_resumen.json`).
+
+**What the map shows.**
+- **33 of 331 municipalities are flagged at 90%:** 15 with more emigration than predicted and 18 with less. At 95%,
+  24 are flagged (10 more, 14 less). The other 298 are within their interval and stay uncoloured.
+- **Less than predicted is mostly one department:** 11 of Alta Verapaz's 16 municipalities are flagged "less",
+  for example Cahabón, −5.55 (−19.92 to −1.28) points, and Lanquín, −4.66 (−16.84 to −1.14) points. The
+  prediction sets every department's own effect to 0, so a whole department that emigrated less than the national
+  pattern shows up as many flagged municipalities. This is a department-wide difference, not 11 separate findings.
+- **More than predicted clusters in the western highlands:** Sololá (5), Quiché (5) and Quetzaltenango (2) hold 12
+  of the 15. The largest gaps are both in Quetzaltenango: San Miguel Sigüilá, +30.35 (+20.51 to +32.08) points,
+  and Cajolá, +27.61 (+8.89 to +31.42) points, where 32% of households reported an emigrant against about 2–5%
+  predicted.
+- **Test departments:** 2 of 65 municipalities are flagged, both "less" (El Jícaro in El Progreso and Zunilito in
+  Suchitepéquez); at 95%, only El Jícaro.
+
+**Limits, beside the numbers.**
+- Model (c) is miscalibrated on the development folds (pooled slope 0.70, outside 0.8–1.2), and its 90% intervals
+  covered 88.3% of development and 96.9% of test municipalities. The flags inherit that: a slope below 1 means the
+  model's predictions spread less than the outcomes, so large observed shares tend to sit above their prediction.
+- The intervals are wide and lopsided (they are built on the logit scale), so a flag says the gap's sign is clear,
+  not that its size is known.
+- The interval leaves out the binomial noise of the observed share; every municipality has at least 545 households,
+  so this matters only at the margin.
+- This describes places, not people: a flagged municipality had a larger or smaller share of households with an
+  emigrant than its 2002 conditions predicted. It does not say why, or who left.
+
+**Checks.** `src/gap_map.py` (B-048) matched the hidden reference byte for byte on the real files. The flag counts at
+90% and 95% and every gap were recomputed independently in R from the two prediction files; they agree (gaps to
+1e-14).

@@ -41,3 +41,10 @@ with P3 at the gap map and do M0 after P3.
   (c)'s committed out-of-sample predictions (no new fit) and fixes the flag, the 90% level and a 95% sensitivity.
 - **Sizing for T-P308 (measured, not guessed):** one spatial sensitivity fit (`src/spatial.R sens`, 266 municipalities,
   Delaunay graph) took 135 s and 1.5 GB on one thread.
+- **Result:** B-048 accepted on the first attempt (see `briefs/LOG.md`). 33 of 331 flagged at 90% (15 more, 18 less),
+  24 at 95%; recomputed in R by a second path (same counts; gaps equal to 1e-14). Section in
+  `docs/results-part3-municipios.md`; `interval_check` reads its 4 gap intervals (a planted wrong digit fails).
+- **Caught on the way:** `interval_check` did not see intervals written "−5.55 points (−19.92 to −1.28)" or wrapped
+  across a line: they were silently skipped, and the check still passed on the other 4. Rewritten as
+  "−5.55 (−19.92 to −1.28) points" on one line, now read. Proposed lesson for the retrospective: interval_check could
+  count numbers followed by a bracketed pair it did not read.
