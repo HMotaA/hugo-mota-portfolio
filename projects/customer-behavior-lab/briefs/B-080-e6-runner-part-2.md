@@ -8,7 +8,7 @@ tests in `spike/tests/test_e6_run.py` and `spike/tests/test_e6_cards.py` call no
 
 ## Files to read (only these)
 - `reports/e6/run.py`, only to apply the edits. **Do not open any other file.** Don't `cd`.
-- Do not read `docs/`, `briefs/`, `spike/`, `site/` or `reports/e8/`: everything you need is in this brief.
+- Do not read `docs/`, `briefs/`, `site/`, `spike/src/` or `reports/e8/`: everything you need is in this brief.
 
 ## Apply exactly this diff; change nothing else
 ```diff
