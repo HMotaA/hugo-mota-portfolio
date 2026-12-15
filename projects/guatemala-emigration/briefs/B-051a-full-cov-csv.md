@@ -2,8 +2,8 @@
 
 ## Goal
 `src/gmm_full_check.py` (from B-051) writes the type shares only inside `full_cov_resumen.json`. Add one line so
-`main` also writes them as `full_cov_cuotas.csv`. The tests in `tests/test_gmm_full_check.py` must pass. Do not edit
-any test.
+`main` also writes them as `full_cov_cuotas.csv`. The tests in `tests/test_gmm_full_check.py` must pass.
+Do not edit any test.
 
 ## Files to read (only these)
 - `src/gmm_full_check.py`, only to apply the edit. Do not open any other file. Don't `cd`.
