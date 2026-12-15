@@ -75,6 +75,7 @@ def main(argv: list[str]) -> int:
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
     table.to_csv(out_path / "full_cov.csv", index=False)
+    pd.DataFrame(out["cuotas"]).to_csv(out_path / "full_cov_cuotas.csv", index=False)
     (out_path / "full_cov_resumen.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n",
                                                     encoding="utf-8")
     print(json.dumps({"ari_k2": round(out["ari_k2"], 4), "k_mejor_full": out["k_mejor_full"],
