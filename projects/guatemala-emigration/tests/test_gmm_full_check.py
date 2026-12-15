@@ -122,6 +122,7 @@ def test_main_with_synthetic_frames(tmp_path, monkeypatch, capsys):
     c = pd.read_csv(out / "full_cov_cuotas.csv")
     assert list(c.columns) == ["tipo", "municipios", "emig_previa_media", "cuota_2018", "ic_inf", "ic_sup"]
     assert c.to_dict("records") == pytest.approx(s["cuotas"])
+    assert c["tipo"].tolist() == [1, 2] and set(s["emparejamiento"]) == {"1", "2"}
     printed = json.loads(capsys.readouterr().out)
     assert printed == {"ari_k2": 1.0, "k_mejor_full": s["k_mejor_full"], "lectura": "se mantiene"}
 

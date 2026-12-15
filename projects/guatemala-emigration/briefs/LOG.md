@@ -569,7 +569,9 @@ sized by memory, room left for Qwen, no needless disk writes, the same answers a
 - **Why:** P3 T-P308 (ds-audit C5 open item). Rule: `docs/rule-full-cov.md`, with a disclosed early look (BUILD-LOG).
 - **Model:** lmstudio/qwen/qwen4-35b-a3b. B-051: spec brief, 4 functions plus `main`, 97 s. B-051a: exact-code brief
   (one line: the shares also as CSV, because `interval_check` reads CSV sources only), 55 s. **Both first attempt.**
-- **Tests:** 9 plus 1 assertion added for B-051a. **Planted bugs (B-051):** checked on the reference before the run.
+- **Tests:** 9, plus assertions added for B-051a. **Planted bugs (B-051), run after the coder (a step missed before
+  the run, caught while writing this entry):** 7; 6 caught at first. Leaving the full labels at 0/1 instead of 1/2
+  passed every test; an assertion on the type numbers now catches it. The coder's code shifts them.
 - **Comparison:** on the real data `full_cov.csv` and `full_cov_resumen.json` are byte-identical to the reference's
   (before and after B-051a); the B-051a diff equals the brief's. One difference in kind: the coder looks up the
   diagonal types with `reindex` (a missing municipality would become a blank) where the reference raises; every
