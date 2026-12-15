@@ -587,3 +587,17 @@ sized by memory, room left for Qwen, no needless disk writes, the same answers a
 - **Comparison:** the source differs only in wording, type hints and one list comprehension for `isin`. The output
   comparison on the real refits waits for the 4,000-fit run to finish.
 - **Tool log:** 6 calls; only the expected final-command finding.
+
+## B-049a: the refit runner catches R errors through `src/rlog.py` (2026-12-15)
+
+- **Failure (brief writer's):** B-049's brief told the runner to catch `subprocess.CalledProcessError`, which breaks
+  the project rule that only `src/rlog.py` uses `subprocess` (`tests/test_r_calls.py::test_no_direct_subprocess`,
+  B-020). The brief's final run named only its own test files, so neither the coder nor the dry run ran that test;
+  the full gate found it.
+- **Root cause:** a project-wide test about `src/` was outside the brief's final run. `test_src_hygiene.py` was
+  included; `test_r_calls.py`'s source scan was not.
+- **Fix:** exact-code brief, `rlog.RError` alias and `except RError`; 2 files, the diff equal to the brief's,
+  first attempt. Behaviour unchanged (the running refits had imported the old module; same exception class).
+- **Prevention (this project):** every brief's final run includes the source-scan tests
+  (`tests/test_src_hygiene.py tests/test_r_calls.py::test_no_direct_subprocess`). Proposed for the studio: the dry
+  run also runs every test that reads `src/` as text.
