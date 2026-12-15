@@ -21,7 +21,7 @@ def job(name: str) -> str:
 
 def sweep_args(text: str) -> list[str]:
     """The arguments after interaction_sweep.mjs, up to --out (the routes, the base URL and the content rules)."""
-    match = re.search(r"interaction_sweep\.mjs (.*?) --out", text)
+    match = re.search(r"interaction_sweep\.mjs\"? (.*?) --out", text)   # CI quotes the script's path
     assert match, "no interaction_sweep.mjs command"
     return match.group(1).split()
 
