@@ -221,3 +221,5 @@ The bars alone, for `make check-prereg`:
 near_perfect_error_max: 0.005
 near_perfect_error_upper_ci_max: 0.010
 ```
+
+Prereg commit: 6e399ed (pushed to origin/feat/gtm-m1-extraction on 2026-12-16, before any reading).

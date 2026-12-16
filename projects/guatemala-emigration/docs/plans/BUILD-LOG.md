@@ -331,8 +331,8 @@ modules), asked in the M0 PR.
 ### T-106: extraction pre-registration (2026-12-16)
 
 - `docs/prereg-extraction.md`, from the studio rule template; `check_prereg.py` PASS (bars equal
-  `config/eval_extraction.yaml`), studio `rule_check.py` content PASS. Its git-order check cannot pass in this project
-  (like `prereg-part4.md`): `reports/` is shared with Parts 1 to 4, whose files predate every M1 rule.
+  `config/eval_extraction.yaml`), studio `rule_check.py`
+  with `--require-pushed`: PASS after the hash commit (rule commit 6e399ed, content SHA-256 62595a94...).
 - Cold review (fresh subagent, 12 findings), all applied before the commit. The main ones:
   - the own-reading rule leaves Vision OCR almost no eligible cells (70,567 verified cells have an empty `lectores`,
     meaning the page OCR supplied them), so vision_ocr's H1 and H3 are "not testable" below 500 eligible cells. This
