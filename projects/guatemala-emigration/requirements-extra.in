@@ -1,0 +1,6 @@
+# T-003: only the packages the new work needs that /opt/anaconda3/bin/python3 lacks (import test, 2026-12-15).
+# Installed into .venv (--system-site-packages) after Hugo's yes (stop S3), from requirements-extra.lock with hashes.
+torch        # reader network on Apple's GPU (M2); not used for Part 4
+pip-tools    # writes requirements-extra.lock with hashes
+bandit       # code-audit security scan
+pip-audit    # code-audit dependency check
