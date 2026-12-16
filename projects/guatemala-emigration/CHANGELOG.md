@@ -2,6 +2,11 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-15: footnote for baseline (b)'s "calibrated" (M0 T-005)
+
+- `docs/results-prediction.md`: (b)'s "yes" now says it is the pre-registered slope and coverage rule only, and that
+  (b) under-predicts the municipal mean by 1.28 points like every model. No pre-registered number changes.
+
 ## 2026-12-15: spatial stability refits read (ds-audit E1 closed)
 
 - `src/spatial_stability.py` (B-053) on the 4,000 refits (none failed, no R warnings; a planted warning was caught):

@@ -15,13 +15,17 @@ mean absolute error with a 95% interval above zero. The best gain was +0.32 poin
 | Model | MAE, points (municipality-weighted, primary) | MAE, points (household-weighted) | Gain over (b), 95% interval | Calibration slope | 90% interval coverage | Calibrated |
 |---|---|---|---|---|---|---|
 | (a) national mean | 4.00 | 3.39 | −0.56 (−1.11 to +0.02) | not meaningful* | 90% | no |
-| **(b) earlier emigration only** | **3.45** | 2.95 | — | 1.16 | 89% | **yes** |
+| **(b) earlier emigration only** | **3.45** | 2.95 | — | 1.16 | 89% | **yes**† |
 | (c) multilevel model, all inputs, spatial term | 3.46 | 2.53 | −0.01 (−0.80 to +0.57) | 0.70 | 88% | no (slope) |
 | (d) gradient boosting | 3.25 | 2.33 | +0.19 (−0.59 to +0.78) | 0.75 | 89% | no (slope) |
 | (e) Gaussian process, all inputs | 3.95 | 3.19 | −0.51 (−1.26 to +0.01) | 0.06 | 79% | no |
 | (e) Gaussian process, earlier emigration as linear mean | 3.13 | 2.31 | +0.32 (−0.13 to +0.72) | 0.76 | 83% | no (slope) |
 
 \* (a) predicts one value per fold, so its slope only reflects 18 fold means; it is shown, not read.
+† "Calibrated" means the pre-registered rule only: a slope within 0.8–1.2 (1.16) and 90% intervals covering 80–97%
+of held-out municipalities (89%). It does not cover the level: like every model, (b)'s municipality-weighted mean
+prediction is 1.28 points below the mean municipal share (calibration-in-the-large, below). Footnote added
+2026-12-15 (T-005); no number changed.
 
 ## Reading
 

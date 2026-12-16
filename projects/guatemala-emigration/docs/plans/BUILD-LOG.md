@@ -163,3 +163,10 @@ with P3 at the gap map and do M0 after P3.
   the same once ruff's binary was linked (the first venv run of the lint line failed: ruff's launcher found no binary
   in the venv); printed output identical on all 14 other lines, pytest 376 passed on both. `.gates` and the Makefile
   now use `.venv/bin/python`. The other Guatemala checkout got the same `.venv` link.
+
+### T-005: footnote for baseline (b)
+
+- `docs/results-prediction.md`: (b)'s "calibrated: yes" gets a † footnote: the pre-registered rule only (slope
+  1.16 in 0.8–1.2, coverage 89% in 80–97%, `plan-emigration-drivers.md` step 6), not the level (−1.28 points,
+  calibration-in-the-large). The card's fix list named the gap but not the wording; the content comes from the
+  doc's own D3 paragraph. No number changed; `interval_check` 6 of 6, `claim_check` pass.
