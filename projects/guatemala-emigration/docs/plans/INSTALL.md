@@ -32,3 +32,11 @@ wheel, so plan for under 1 GB (an estimate; T-003 measures the real size after i
   sees the Apple GPU (MPS).
 - `.venv/bin/ruff` links to `/opt/anaconda3/bin/ruff` (0.15.1): ruff's launcher looks for its binary beside the
   venv's Python. Nothing installed for it.
+
+## Added (2026-12-16, after Hugo's yes to option A of the M0 code-audit question)
+
+- mypy 2.4.1, radon 6.0.1 and pytest-cov 7.1.0, with 6 pinned dependencies (ast_serialize, colorama, coverage,
+  librt, mando, mypy_extensions), appended to `requirements-extra.lock` from pip's resolver report and installed with
+  `--require-hashes --no-deps`. `pip check` is clean; numpy 2.4.6 and pandas 3.0.3 still load from `/opt/anaconda3`.
+- `requirements-ci.txt` was renamed `requirements.txt`: the hashed lock CI installs, which code-audit's pip-audit
+  reads.

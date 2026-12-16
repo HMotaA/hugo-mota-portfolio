@@ -208,12 +208,12 @@
     },
     {
       "action": "edit",
-      "resource": "requirements-*",
+      "resource": "requirements*",
       "effect": "deny"
     },
     {
       "action": "write",
-      "resource": "requirements-*",
+      "resource": "requirements*",
       "effect": "deny"
     },
     {

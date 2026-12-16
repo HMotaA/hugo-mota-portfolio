@@ -9,3 +9,6 @@ data/cells/crops/
 logs/
 run/
 config/paths.yaml
+.coverage
+.coverage.*
+.mypy_cache/

@@ -3,7 +3,8 @@ python3 ../../scripts/check_links.py README.md data/ine2002/README.md docs/cross
 python3 ../../../studio/skills/story-audit/scripts/claim_check.py README.md CHANGELOG.md docs/crosswalk-check.md docs/results-part2.md docs/results-prediction.md docs/results-part3-municipios.md docs/results-part3-households.md docs/results-part4.md
 cd data/ine2002 && shasum -a 256 -c --quiet SHA256SUMS
 cd data/crosswalk && shasum -a 256 -c --quiet SHA256SUMS
-.venv/bin/python -m ruff check src tests scripts
+.venv/bin/python -m ruff check src tests scripts --select E,F,W,I,B,UP,D
+.venv/bin/python scripts/quality_ratchet.py
 .venv/bin/python -m pytest -q
 cd data/derived && shasum -a 256 -c --quiet SHA256SUMS
 cd data/geo && shasum -a 256 -c --quiet SHA256SUMS

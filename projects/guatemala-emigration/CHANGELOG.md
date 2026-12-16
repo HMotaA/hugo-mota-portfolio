@@ -11,7 +11,7 @@ Newest first. Every change gets an entry.
   (`scripts/check_prereg.py`) compares the bars a prereg copies with `config/*.yaml`; it is also a gate.
 - Linux CI (`.github/workflows/guatemala-emigration.yml`): ruff, the tests that need no R and no microdata, data
   checksums, contract schemas (`src/validate_contracts.py`, also a gate) and prereg bars, with hash-pinned packages
-  at the study's versions (`requirements-ci.txt`).
+  at the study's versions (`requirements.txt`).
 
 ## 2026-12-16: what the prediction comparison could detect (M0 T-007)
 

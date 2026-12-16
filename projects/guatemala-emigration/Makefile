@@ -14,8 +14,9 @@ paths:  ## find and verify the raw files; write config/paths.yaml (git-ignored)
 test:  ## pytest with the gates' Python
 	$(PY) -m pytest -q
 
-lint:  ## ruff with the gates' Python
-	$(PY) -m ruff check src tests scripts
+lint:  ## ruff (the gate's rules) and the code-audit ratchet, with the gates' Python
+	$(PY) -m ruff check src tests scripts --select E,F,W,I,B,UP,D
+	$(PY) scripts/quality_ratchet.py
 
 check-prereg:  ## bars copied into docs/prereg-*.md must equal config/*.yaml
 	$(PY) scripts/check_prereg.py .

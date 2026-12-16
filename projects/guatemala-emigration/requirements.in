@@ -1,4 +1,4 @@
-# Linux CI only (M0 T-011): the study's packages at the versions it runs on (T-003, /opt/anaconda3), no R.
+# The hashed lock CI installs (M0 T-011; code-audit reads requirements.txt): the study's packages at the versions it runs on (T-003, /opt/anaconda3), no R.
 numpy==2.4.6
 pandas==3.0.3
 pyarrow==23.0.1

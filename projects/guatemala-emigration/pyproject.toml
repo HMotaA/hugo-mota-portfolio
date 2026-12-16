@@ -2,10 +2,39 @@
 pythonpath = ["."]
 testpaths = ["tests"]
 
+# code-audit standard (studio templates/pyproject-quality.toml), adopted 2026-12-16 (Hugo: option A). Findings that
+# predate it are a baseline in config/quality_baseline.json: scripts/quality_ratchet.py (a gate) fails if any grows.
 [tool.ruff]
 line-length = 120
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "D"]
-ignore = ["D203", "D213", "D100", "D104"]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PL", "N", "S", "T20", "NPY", "BLE", "ANN", "D", "ERA", "PT",
+          "C90"]
+ignore = ["D203", "D213", "D100", "D104"]  # one of each conflicting docstring pair; no module or package docstring
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "D", "ANN", "PLR2004"]
+"**/scripts/**" = ["T20"]
+
+[tool.mypy]
+strict = true
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["duckdb.*", "statsmodels.*", "sklearn.*", "scipy.*", "yaml.*", "jsonschema.*", "networkx.*", "pandas.*"]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+skip_covered = true

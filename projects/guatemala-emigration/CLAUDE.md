@@ -102,7 +102,7 @@ and fails if a rule is missing. To protect a new path, add it here and to `openc
 - `src/__init__.py`
 - `src/validate_contracts.py`
 - `Makefile`
-- `requirements-*`
+- `requirements*`
 
 ### What you write yourself
 
