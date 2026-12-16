@@ -1,5 +1,10 @@
 """Extraction test sets (M1, judge-written). T-105: the hard set from Hugo's hand reads in extraction/records/.
 
+T-107 (`python -m src.eval_sets draw`): page split, representative set, column sets and decoy pools, as fixed in
+docs/prereg-extraction.md (commit 6e399ed); the draw refuses to run when that file differs from its last commit. Seeds:
+page split default_rng(20261214); the rest SeedSequence(20261213).spawn(4): 0 representative, 1 test columns, 2
+validation columns, 3 decoys.
+
 Truth is Hugo's typed answer, not the published value. Excluded: decoys, the "no cuenta" cell, and round-2 reads of
 D1 column 4 in Retalhuleu and Suchitepéquez, whose boxes showed the wrong column (round 3 re-read them re-boxed). A
 cell read in more than one round stays only when every answer agrees (its latest read is kept); when Hugo's answers
@@ -9,14 +14,30 @@ disagree, the cell leaves the set as ambiguous and every answer is listed.
 import csv
 import json
 import re
+import subprocess
 import sys
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
+
+import numpy as np
 
 ROUNDS = {"r1": 1, "r2": 2, "r3": 3}
 NO_CUENTA = "no cuenta"
 BOX_BUG = (("D1", "Retalhuleu", 4), ("D1", "Suchitepéquez", 4))  # (cuadro, departamento, column index), round 2
 PAGE_89 = 89
+PREREG = "docs/prereg-extraction.md"
+SPLIT_SEED = 20261214
+SET_SEED = 20261213
+N_REPRESENTATIVE = 2500
+MIN_PER_STRATUM = 30
+N_COLUMNS = 120
+VALIDATION_SHARE = 0.10
+MIN_TRAIN_CELLS = 30000
+DECOY_SHARE = 0.10
+OK_HEADS = ("verificado: suma de municipios = departamento", "verificado A1: dos lectores + suma")
+NOT_REPRESENTATIVE = ("derivado", "tomado de", "resuelto: lectura que cuadra", "A4", "página 89")
+DIGITS = ("1-2", "3", "4", "5+")
 DEFAULT_ARGS = [
     "extraction/records",
     "data/ine2002",
@@ -148,8 +169,226 @@ def hard_set(
     return rows, excluded
 
 
+Cell = dict[str, Any]
+ColumnKey = tuple[str, str, str]
+Stratum = tuple[str, int, bool]
+
+
+def prereg_commit(root: Path) -> str:
+    """Return the short hash of the prereg's last commit; raise if the working copy differs from it."""
+    git = ["git", "-C", str(root)]
+    diff = subprocess.run([*git, "diff", "--quiet", "HEAD", "--", PREREG], check=False)  # noqa: S603
+    if diff.returncode != 0:
+        raise RuntimeError(f"{PREREG} differs from its last commit; commit it (as an amendment) before drawing")
+    out = subprocess.run([*git, "log", "-1", "--format=%h", "--", PREREG], check=True, capture_output=True, text=True)  # noqa: S603
+    if not out.stdout.strip():
+        raise RuntimeError(f"{PREREG} has no commit")
+    return out.stdout.strip()
+
+
+def verified(cell: Cell) -> bool:
+    """Return True for a cell whose status starts with 'verificado'."""
+    return str(cell["estado"]).startswith("verificado")
+
+
+def page_split(cells: list[Cell], hard_ids: set[str]) -> dict[int, str]:
+    """Return page -> 'test' / 'validation' / 'train' for every page holding a verified cell with a box.
+
+    P sorted ascending; test = P[::5] plus every page holding a hard-set cell; validation = round(0.10 * n) of the n
+    remaining pages by default_rng(20261214).choice(sorted remaining, size, replace=False); train = the rest.
+    """
+    pages = sorted({c["page"] for c in cells if verified(c) and c["box"] is not None})
+    test = set(pages[::5]) | {c["page"] for c in cells if c["cell_id"] in hard_ids}
+    rest = [p for p in pages if p not in test]
+    size = round(VALIDATION_SHARE * len(rest))
+    validation = {int(p) for p in np.random.default_rng(SPLIT_SEED).choice(rest, size, replace=False)}
+    split = {p: "test" for p in test}
+    split.update({p: ("validation" if p in validation else "train") for p in rest})
+    return split
+
+
+def digits(value: int) -> str:
+    """Return the digit-count stratum of a published value: '1-2', '3', '4' or '5+'."""
+    n = len(str(abs(int(value))))
+    return "1-2" if n <= 2 else ("5+" if n >= 5 else str(n))  # noqa: PLR2004 - stratum edges
+
+
+def representative_strata(cells: list[Cell], split: dict[int, str], hard_ids: set[str]) -> dict[Stratum, list[str]]:
+    """Return (family, digits index, tilted) -> sorted ids of the test-page cells the representative set may draw."""
+    strata: dict[Stratum, list[str]] = defaultdict(list)
+    for c in cells:
+        head = str(c["estado"]).split(" (")[0]
+        barred = any(word in c["estado"] for word in NOT_REPRESENTATIVE)
+        if split.get(c["page"]) != "test" or c["box"] is None or c["cell_id"] in hard_ids or head not in OK_HEADS:
+            continue
+        if not barred:
+            strata[(c["cuadro"][0], DIGITS.index(digits(c["value"])), bool(c["tilted_page"]))].append(c["cell_id"])
+    return {k: sorted(v) for k, v in sorted(strata.items())}
+
+
+def allocate(sizes: dict[Stratum, int], n: int, minimum: int) -> dict[Stratum, int]:
+    """Return cells per stratum: min(minimum, size) first, the rest of n by largest remainder (ties in key order)."""
+    keys = sorted(sizes)
+    take = {k: min(minimum, sizes[k]) for k in keys}
+    left = n - sum(take.values())
+    room = {k: sizes[k] - take[k] for k in keys}
+    quota = {k: left * room[k] / sum(room.values()) for k in keys}
+    extra = {k: int(quota[k]) for k in keys}
+    order = sorted(keys, key=lambda k: (-(quota[k] - extra[k]), keys.index(k)))
+    for k in order[: left - sum(extra.values())]:
+        extra[k] += 1
+    return {k: take[k] + extra[k] for k in keys}
+
+
+def representative(
+    cells: list[Cell], split: dict[int, str], hard_ids: set[str], rng: np.random.Generator
+) -> list[Cell]:
+    """Draw the stratified representative set (prereg Definitions); return rows with cell_id and stratum.
+
+    Strata in sort order (family, digits, flat before tilted), each drawn without replacement from its sorted ids,
+    all from one generator.
+    """
+    strata = representative_strata(cells, split, hard_ids)
+    counts = allocate({k: len(v) for k, v in strata.items()}, N_REPRESENTATIVE, MIN_PER_STRATUM)
+    rows = []
+    for k, ids in strata.items():
+        name = f"{k[0]}|{DIGITS[k[1]]}|{'tilted' if k[2] else 'flat'}"
+        rows += [{"cell_id": str(cid), "stratum": name} for cid in sorted(rng.choice(ids, counts[k], replace=False))]
+    return rows
+
+
+def eligible_columns(cells: list[Cell], split: dict[int, str], part: str, hard_ids: set[str]) -> list[ColumnKey]:
+    """Return the sorted whole columns whose cells are all verified, boxed, on a `part` page and not in the hard set."""
+    bad: set[ColumnKey] = set()
+    seen: set[ColumnKey] = set()
+    for c in cells:
+        key = (c["cuadro"], c["departamento"], c["variable"])
+        seen.add(key)
+        ok = verified(c) and c["box"] is not None and split.get(c["page"]) == part and c["cell_id"] not in hard_ids
+        if not ok:
+            bad.add(key)
+    return sorted(seen - bad)
+
+
+def decoy_candidates(cells: list[Cell], family: str, page_89: bool, used: set[str], split: dict[int, str]) -> list[str]:
+    """Return sorted ids of verified cells of a family in no set: page-89 cells, or boxed cells on other test pages."""
+
+    def fits(c: Cell) -> bool:
+        if page_89:
+            return bool(c["page"] == PAGE_89)
+        return c["box"] is not None and split.get(c["page"]) == "test"
+
+    return sorted(
+        c["cell_id"] for c in cells if c["cuadro"][0] == family and verified(c) and c["cell_id"] not in used and fits(c)
+    )
+
+
+def decoy_pool(
+    cells: list[Cell], set_rows: list[Cell], used: set[str], split: dict[int, str], rng: np.random.Generator
+) -> list[str]:
+    """Draw round(10%) decoys per (table family, page 89 or not) of one set; add them to `used`."""
+    need: dict[tuple[str, bool], int] = defaultdict(int)
+    for r in set_rows:
+        need[(r["cuadro"][0], r["page"] == PAGE_89)] += 1
+    out = []
+    for (family, page_89), n in sorted(need.items()):
+        pool = decoy_candidates(cells, family, page_89, used, split)
+        out += sorted(str(x) for x in rng.choice(pool, min(len(pool), round(DECOY_SHARE * n)), replace=False))
+    used.update(out)
+    return out
+
+
+def printed_checks(ine_dir: Path) -> dict[ColumnKey, int]:
+    """Return (cuadro, departamento, variable) -> the printed department value from each report table's CSV."""
+    out = {}
+    for p in sorted(ine_dir.glob("cuadro_*_departamentos.csv")):
+        code = p.name.split("_")[1]
+        with p.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                out.update(
+                    {(code, row["departamento"], k): int(float(v)) for k, v in row.items() if k != "departamento" and v}
+                )
+    return out
+
+
+def column_set(
+    cells: list[Cell], keys: list[ColumnKey], checks: dict[ColumnKey, int], rng: np.random.Generator
+) -> list[dict[str, Any]]:
+    """Draw 120 whole columns uniformly from the sorted eligible keys; return each with its printed check and cells."""
+    members: dict[ColumnKey, list[str]] = defaultdict(list)
+    for c in cells:
+        members[(c["cuadro"], c["departamento"], c["variable"])].append(c["cell_id"])
+    picks = sorted(int(i) for i in rng.choice(len(keys), N_COLUMNS, replace=False))
+    return [
+        {
+            "cuadro": k[0],
+            "departamento": k[1],
+            "variable": k[2],
+            "printed_check": checks[k],
+            "cell_ids": sorted(members[k]),
+        }
+        for k in (keys[i] for i in picks)
+    ]
+
+
+def draw_sets(cells: list[Cell], hard_ids: set[str], checks: dict[ColumnKey, int]) -> dict[str, Any]:
+    """Return the page split, train cell count, representative rows, both column sets and the decoy pools."""
+    by_id = {c["cell_id"]: c for c in cells}
+    split = page_split(cells, hard_ids)
+    train_cells = sum(1 for c in cells if split.get(c["page"]) == "train" and verified(c) and c["box"] is not None)
+    if train_cells < MIN_TRAIN_CELLS:
+        raise RuntimeError(f"train holds {train_cells} cells, fewer than {MIN_TRAIN_CELLS}")
+    streams = [np.random.default_rng(s) for s in np.random.SeedSequence(SET_SEED).spawn(4)]
+    rep = representative(cells, split, hard_ids, streams[0])
+    cols = {
+        part: column_set(cells, eligible_columns(cells, split, part, hard_ids), checks, rng)
+        for part, rng in (("test", streams[1]), ("validation", streams[2]))
+    }
+    sets = {
+        "representative": [by_id[r["cell_id"]] for r in rep],
+        "hard": [by_id[h] for h in sorted(hard_ids)],
+        "columns_test": [by_id[i] for col in cols["test"] for i in col["cell_ids"]],
+        "columns_validation": [by_id[i] for col in cols["validation"] for i in col["cell_ids"]],
+    }
+    used = {c["cell_id"] for rows in sets.values() for c in rows}
+    decoys = [
+        {"set": name, "cell_id": cid}
+        for name, rows in sets.items()
+        for cid in decoy_pool(cells, rows, used, split, streams[3])
+    ]
+    return {"split": split, "train_cells": train_cells, "representative": rep, "columns": cols, "decoys": decoys}
+
+
+def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
+    path.write_text("".join(json.dumps(r, ensure_ascii=False, allow_nan=False) + "\n" for r in rows), encoding="utf-8")
+
+
+def draw_main(argv: list[str]) -> int:
+    """CLI `draw [index_jsonl hard_set_jsonl ine_dir out_dir]`: writes the split, the sets and the decoy pools."""
+    defaults = ["data/cells/index.jsonl", "data/eval/hard_set.jsonl", "data/ine2002", "data/eval"]
+    index, hard, ine_dir, out = [Path(a) for a in (argv or defaults)]
+    commit = prereg_commit(Path.cwd())
+    cells = [json.loads(line) for line in index.read_text(encoding="utf-8").splitlines()]
+    hard_ids = {json.loads(line)["cell_id"] for line in hard.read_text(encoding="utf-8").splitlines()}
+    d = draw_sets(cells, hard_ids, printed_checks(ine_dir))
+    out.mkdir(parents=True, exist_ok=True)
+    pages = {str(p): v for p, v in sorted(d["split"].items())}
+    meta = {"prereg_commit": commit, "train_cells": d["train_cells"]}
+    (out / "page_split.json").write_text(json.dumps({**meta, "pages": pages}, indent=1) + "\n", encoding="utf-8")
+    _write_jsonl(out / "representative.jsonl", d["representative"])
+    _write_jsonl(out / "columns_test.jsonl", d["columns"]["test"])
+    _write_jsonl(out / "columns_validation.jsonl", d["columns"]["validation"])
+    _write_jsonl(out / "decoys.jsonl", d["decoys"])
+    count = {s: sum(v == s for v in pages.values()) for s in ("test", "validation", "train")}
+    summary = {**meta, "pages": count, "representative": len(d["representative"]), "decoys": len(d["decoys"])}
+    print(json.dumps(summary))  # noqa: T201 - one result line
+    return 0
+
+
 def main(argv: list[str]) -> int:
-    """CLI: [records_dir ine_dir index_jsonl out_jsonl excluded_jsonl]; writes the hard set and its exclusions."""
+    """CLI: [records_dir ine_dir index_jsonl out_jsonl excluded_jsonl] writes the hard set; `draw` the T-107 sets."""
+    if argv[:1] == ["draw"]:
+        return draw_main(argv[1:])
     records, ine_dir, index, out, out_excluded = [Path(a) for a in (argv or DEFAULT_ARGS)]
     cells = {}
     for line in index.read_text(encoding="utf-8").splitlines():
