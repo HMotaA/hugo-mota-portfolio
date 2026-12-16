@@ -99,6 +99,16 @@ with P3 at the gap map and do M0 after P3.
   the shares are now also written as CSV (B-051a). Proposed lesson for the retrospective: interval_check should read
   JSON sources (all numbers, nested) or refuse a non-CSV source.
 
+### T-P308a (finished): reading the spatial refits (B-053)
+
+- The refits ran to the end: 2 × 2,000 fits, 0 failed, 14 workers after a restart from 8 (resumable, nothing refitted).
+- Judge: `src.spatial_stability` (Qwen) and the scratch reference gave byte-identical outputs on the real refits
+  (sha256 d8532ac0…, f5393aba…, c84fd109…). Sign shares recomputed by DuckDB over the 4,000 files: equal.
+- C1: the stderr log holds 4,000 empty entries; `fit_warnings.py` passes on it and fails on a copy with a warning
+  planted through `src/rlog.py`.
+- `interval_check` rejected my first wording of one interval ("(+0.04, −0.33 to +0.40)") as unreadable; rewritten.
+  48 intervals pass; a planted wrong digit fails.
+
 ## M0
 
 ### T-000: hand-off package (branch `feat/gtm-m0-setup`)

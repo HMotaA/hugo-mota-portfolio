@@ -40,7 +40,7 @@ Verdicts:
 | D4 errors by group; worst named | pass | `errores_departamento.csv` (development and test); the worst development department is used in the step-9 rule | — |
 | D5 paired comparison at the independent level | pass with a limit, disclosed | Department-level bootstrap of paired gains. The percentile cluster bootstrap with 18 unequal clusters (5–31 municipalities each) tends to give intervals that are too narrow; "no detectable gain" stands, but the intervals are approximate | add the limit to `results-prediction.md` |
 | D6 nonsense numbers explained | pass | (a)'s slope (−7.76) is footnoted: one value per fold, so the slope reflects 18 fold means and is not read | — |
-| E1 promised sensitivity runs | pass, with one item open (was: fail) | `prereg-part2.md` §5 (line 216) promises a k = 5 nearest-neighbour graph sensitivity; it was never run (no code, no report). The stability refits for the spatial sensitivity were also skipped, and `results-part2.md` does not list them as open | run the k = 5 sensitivity and the spatial stability refits, or record a dated amendment; add an "open" list to `results-part2.md` (fix list item 1) |
+| E1 promised sensitivity runs | pass (was: fail; the last open item, the spatial stability refits, ran on 2026-12-15) | `prereg-part2.md` §5 (line 216) promises a k = 5 nearest-neighbour graph sensitivity; it was never run (no code, no report). The stability refits for the spatial sensitivity were also skipped, and `results-part2.md` does not list them as open (superseded 2026-12-15: both run) | run the k = 5 sensitivity and the spatial stability refits, or record a dated amendment; add an "open" list to `results-part2.md` (fix list item 1) |
 | E2 seeds | pass (was: fail) | The skill asks for at least 3 more seeds or a shown spread. GP (e): one seed per fold. Part 3: the k = 2 bootstrap ARI is 0.84, close to the 0.8 bar, on one seed | rerun both with 3 more seeds and report the spread (fix list item 2) |
 | E3 disagreements investigated | pass | Spatial vs. non-spatial estimates are reported side by side; development "no model beats (b)" vs. test "questioned" are both reported, with the reason (4 test departments) | — |
 | F1 plausible against outside numbers | **flag** | The development frame has 2,835,795 households. The INE counted 3,275,931 in 2018 (all departments; via a secondary source), so the development share is plausible. No outside figure for the share of households with a 2008–2018 emigrant was found | check against the INE table of households by number of emigrants (Anzueto, UN migration-statistics forum 2023) during audit 3.2 |
@@ -67,7 +67,7 @@ covariance.
 
 | Item | What was done | Result |
 |---|---|---|
-| E1: the pre-registered k = 5 graph | `src/knn_graph.py` (B-016); the spatial sensitivity rerun on it (`reports/espacial_knn5/`) | Moran's I 0.14 (p = 0.001). Education's interval reaches 0, so **only urban share holds in every fit**. The spatial stability refits stay open, listed in `results-part2.md` (about 55 processor-hours per graph) |
+| E1: the pre-registered k = 5 graph | `src/knn_graph.py` (B-016); the spatial sensitivity rerun on it (`reports/espacial_knn5/`) | Moran's I 0.14 (p = 0.001). Education's interval reaches 0, so **only urban share holds in every fit**. The spatial stability refits stayed open then; superseded 2026-12-15: run, see `results-part2.md`, last section |
 | E2: seeds | `docs/rule-seeds.md` committed first; `src/seed_check.py` (B-017; `reports/semillas/`) | No verdict changed: e_lineal MAE 3.13–3.20; (e) slope 0.04–0.14; k = 2 ARI 0.84–0.90; k = 3 ARI 0.62–0.71 |
 | C4: residual checks | `docs/rule-residuals.md` committed first; `src/residual_checks.py` (B-018; `reports/residuos/`) | No curvature after Holm (education and housing bend at raw p 0.004 and 0.005; Holm 0.07 and 0.08). Every model's residuals cluster on the map (Moran's I 0.19–0.22) |
 | C3, C5, D3, D5, F2, F4: disclosures | Written into `results-part2.md`, `results-prediction.md` and `results-part3-municipios.md`; `reports/disclosed_warnings.json` | `fit_warnings.py` on the step-9 and seed logs: 11 distinct warnings (182 in all), every one disclosed |
@@ -87,7 +87,10 @@ audit's 83 counted a different set of 5.
 
 ## Still open
 
-1. The spatial stability refits (200 subsets per spatial model): about 55 processor-hours per graph.
+1. ~~The spatial stability refits (200 subsets per spatial model).~~ Done 2026-12-15 (`docs/rule-spatial-stability.md`,
+   B-049, B-053): 4,000 fits, none failed, no R warnings. Urban share held on both graphs; education held on Delaunay
+   only; the border and earlier-emigration findings changed (their full-fit intervals reach 0; signs kept in at least
+   90.5% of refits). `results-part2.md`, last section.
 2. F1: an outside figure for the share of households with an emigrant. Check the INE table of households by number of
    emigrants during audit 3.2. 2026-12-15: the source was found (Anzueto, UN migration-statistics forum 2023, slides
    PDF; also UNFPA and INE, "Caracterización de la migración internacional en Guatemala", 2021), but its text is

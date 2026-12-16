@@ -2,6 +2,15 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-15: spatial stability refits read (ds-audit E1 closed)
+
+- `src/spatial_stability.py` (B-053) on the 4,000 refits (none failed, no R warnings; a planted warning was caught):
+  `reports/espacial_estabilidad/`. Coder output byte-identical to the hidden reference; sign shares recomputed by SQL.
+- `docs/results-part2.md`, new last section (sensitivity, computed after): urban share held on both graphs, education
+  on Delaunay only; the border and earlier-emigration findings changed (full-fit intervals reach 0; signs kept in at
+  least 90.5% of refits). Card row E1 and "Still open" item 1 in `docs/ds-audit-parts1-3.md` updated; the two tables
+  added to the interval gate.
+
 ## 2026-12-15: remittance share, suppression audit, spatial stability refits started
 
 - `docs/rule-remittances.md`, `src/remittances.py` (B-050), `reports/remesas/`: households receiving remittances
