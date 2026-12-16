@@ -67,9 +67,9 @@ margin: one more disagreement would have failed it. The six disagreements mostly
 `cash_timing` and `cant_afford`, where the judge counted a refusal that names payday or salary timing as
 `cash_timing` (`theme_check.csv`).
 
-**Hand check and examples:** five answers were hand-checked for the examples (`hand_check.json`). One failed:
-customer 2619's baseline answer at moment 1 says the next pay is two days away, when the moment says pay arrived two
-days ago (a different payday), so that pair is skipped. The two examples shown:
+**Hand check and examples:** seven answers were hand-checked for the examples (`hand_check.json`); six passed and
+one failed: customer 2619's baseline answer at moment 1 says the next pay is two days away, when the moment says pay
+arrived two days ago (a different payday), so that pair is skipped. The two examples shown:
 - Customer 1779, age 30, moment 1: the baseline says yes; at 30 the persona refuses. Its reason, needing the cash
   until payday, sits oddly with a EUR 2,920 balance. It invents no fact and passes the fixed criteria, but a reader
   should see it.
