@@ -84,7 +84,7 @@ Call `inner_paths` and `_gbm` by those bare names (the tests replace them on thi
 
 ```python
 def run_fold(args: tuple) -> tuple[pd.DataFrame, dict]:
-    """The post-hoc (d) for one held-out department; long rows labelled d_mae and the tuning notes."""
+    """Run the post-hoc (d) for one held-out department; long rows labelled d_mae and the tuning notes."""
 ```
 `args` is `(data_csv, geo_csv, themes_json, dept)`. Build `tr, te = pb.fold_frames(pd.read_csv(data_csv),
 pd.read_csv(geo_csv), load_config(Path(themes_json)), dept)`, call `out, notes = model_d_mae(tr, te)`, and return
