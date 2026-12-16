@@ -10,7 +10,9 @@ not used.
 **In development, no model beat the baseline that uses only earlier emigration (b).** The 4 test departments,
 opened once afterwards, **question** that finding (step 9 below). The rule needed a gain of at least 0.5 points in
 mean absolute error with a 95% interval above zero. The best gain was +0.32 points (−0.13 to +0.72, 95% interval):
-"no detectable improvement at this sample size".
+"no detectable improvement at this sample size". How large a gain could it have detected? By simulation (computed
+after, 2026-12-16; last section), the rule finds a real gain 4 times in 5 only from **0.70 to 1.31 points**,
+depending on the model; the observed gains (+0.19 and +0.32) are well below that.
 
 | Model | MAE, points (municipality-weighted, primary) | MAE, points (household-weighted) | Gain over (b), 95% interval | Calibration slope | 90% interval coverage | Calibrated |
 |---|---|---|---|---|---|---|
@@ -161,3 +163,32 @@ trees, then depth 2). It never replaces the pre-registered (d) above.
   second run gives the same hashes. MAEs, coverage, the gain's point estimate and the slope were recomputed in
   DuckDB and agree to 12 decimals; the pre-registered (d) row equals `puntajes.csv` and `comparacion.csv`. The run
   printed no warnings; a warning planted through the same capture path was found (ds-audit C1).
+
+## What the comparison could detect: minimum detectable effect (computed after, 2026-12-16)
+
+Rule committed and pushed first: `docs/rule-mde.md` (commit efc8546). Code `src/mde.py` (B-055); output
+`reports/prediccion/mde.json`. For each model, the per-municipality error differences from (b) are centred (true gain
+0, the observed spread and department clustering kept). 1,000 samples of 18 departments drawn with replacement each
+get the pre-registered rule (gain at least 0.5 points, lower bound of 2,000 department resamples above 0). A true
+gain shifts the estimate and every resample by the same amount, so each sample has an exact gain above which the rule
+fires; the minimum detectable effect (MDE) is the gain at which it fires in 80% of samples.
+
+| Model | Observed gain over (b), points | MDE at 80% power, points | Chance the rule fires if the true gain equals the observed one | SD of the simulated estimate, points |
+|---|---|---|---|---|
+| (a) national mean | −0.56 | 0.80 | 0% | 0.30 |
+| (c) multilevel model, spatial term | −0.01 | 1.31 | 4% | 0.37 |
+| (d) gradient boosting | +0.19 | 1.10 | 15% | 0.36 |
+| (e) Gaussian process, all inputs | −0.51 | 1.23 | 0% | 0.36 |
+| (e) Gaussian process, earlier emigration as linear mean | +0.32 | 0.70 | 20% | 0.22 |
+
+- **Reading:** with 18 departments, the rule needs a real gain of about 0.7 to 1.3 points, about a fifth to two fifths
+  of (b)'s 3.45-point error, to be found reliably. Even if the observed gains were the true ones, the rule would have
+  fired only 15% (boosting) to 20% (GP with the linear mean) of the time. "No model beat (b)" therefore says the
+  design could not detect gains of the size seen; it does not show that the richer models do not help.
+- The MDE exceeds the 0.5-point bar for every model: the interval condition, not the bar, sets what can be detected.
+- **Limits:** the simulation treats the 18 departments as exchangeable and resamples them with their observed
+  municipality counts; it uses the errors already read, so it is descriptive, not pre-registered.
+- **Checks:** the accepted code's output is byte-identical to an independent reference run, and a rerun gives the
+  same hash. For 100 samples each of (d) and e_lineal, the rule applied directly at municipality level, just above
+  and just below each sample's threshold, agreed in 400 of 400 cases. The run printed no warnings; a warning planted
+  through the same capture path was found (ds-audit C1).

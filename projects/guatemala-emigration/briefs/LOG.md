@@ -623,3 +623,17 @@ brief's command, and should have been named.
 - **Tool log** (merged `log_audit.py --brief`): 5 calls; the brief's own command listed as INFO. One variant: the
   coder appended the final newline with `printf '\n' >> src/predict_ml_posthoc.py` before its final command, a shell
   write to its own allowed file instead of the edit tool. Harmless; named here.
+
+## B-055: minimum detectable effect of the comparison rule (2026-12-16)
+
+- **Why:** M0 T-007 (GT-002). Rule: `docs/rule-mde.md` (efc8546, pushed before the run).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 4 functions plus `main`, 39 s. **First attempt: accepted.**
+- **Tests:** 12 (14 with the source-scan tests), passed twice (second run in reverse order); ruff clean.
+  **Planted bugs:** 14, all caught (after one test added for the strict `<`).
+- **Comparison:** source equal to the reference except the module docstring and one line break. `mde.json` is
+  byte-identical to the reference's, and a rerun gives the same hash.
+- **Tool log** (merged `log_audit.py --brief`): 5 calls; the brief's command listed as INFO. Two variants, both
+  harmless: `ls src/` (folder names, no file opened) and, as in B-054, the final newline appended with
+  `printf '\n' >> src/mde.py` instead of the edit tool. **Second brief in a row with that shell append:** the write
+  tool seems to drop the final newline and the hygiene test catches it. Proposed (retrospective): briefs say "if the
+  file lacks a final newline, add it with the edit tool".

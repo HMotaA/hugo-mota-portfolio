@@ -2,6 +2,13 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-16: what the prediction comparison could detect (M0 T-007)
+
+- `docs/results-prediction.md`: the Answer now says how large a gain the rule could find, and a new last section
+  (computed after) gives the minimum detectable effect by simulation: 0.70 to 1.31 points at 80% power, against
+  observed gains of +0.19 and +0.32. "No model beat (b)" reads as "the design could not detect gains of that size".
+  Rule `docs/rule-mde.md` pushed first. No pre-registered result changes.
+
 ## 2026-12-16: post-hoc model (d) tuned on municipality MAE (M0 T-006)
 
 - `docs/results-prediction.md`, new last section, labelled "post hoc, computed after": tuned on the metric it is

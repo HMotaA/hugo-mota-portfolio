@@ -199,3 +199,16 @@ with P3 at the gap map and do M0 after P3.
   rerun same hashes, DuckDB recompute agrees, C1 proved with a planted warning. Run time 60 s on 18 workers.
 - The shared studio checkout is still on PR #15's branch, so `../../../studio` runs the old `log_audit.py`; the
   judge used the merged one from the lessons worktree (5556e68). The gate is unaffected (it does not run log_audit).
+
+### T-007: minimum detectable effect (2026-12-16)
+
+- Rule `docs/rule-mde.md` pushed alone first (efc8546). Seed: stream 7 of SeedSequence(20261208); streams 0–6 are
+  used (`rule-seeds.md` lists 0–6; `src/` uses 1–6).
+- Method (mine, in the rule): a true gain shifts the estimate and every bootstrap mean equally, so each simulated
+  sample has an exact threshold; no grid of gains. Checked on the real data at municipality level: 400 of 400 agree.
+- Brief B-055 (spec, 4 functions plus `main`), 12 tests, 14 planted bugs all caught after one added test (power at the
+  observed gain used `<=`; only an exact tie shows it).
+- Result: MDE 0.70 to 1.31 points; power at the observed gain 15% (d) and 20% (e_lineal). Run time 3 s.
+- **Judge's own slip, twice today (T-006 and T-007):** I wrote a test file while `gate.sh` ran, so the gate passed
+  but could not stamp, and the rule commit had to be gated again (about 5 minutes each time). Rule for myself: no file
+  writes in the worktree while a gate runs; work in the scratch copy until it ends.
