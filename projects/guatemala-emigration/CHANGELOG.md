@@ -2,6 +2,17 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-16: results-first README, Makefile targets, Linux CI (M0 T-009 to T-011)
+
+- `README.md` now leads with the five findings, each with its limit, the ecological sentence and a 5-minute review
+  path; the repository's root README gains a Guatemala row ("results; site in progress").
+- `make help` lists every command of CLAUDE.md; targets of later milestones say "not built yet (<milestone>)" and
+  exit 2; `make open-part4-test` refuses (opened once on 2026-12-14). `make check-prereg`
+  (`scripts/check_prereg.py`) compares the bars a prereg copies with `config/*.yaml`; it is also a gate.
+- Linux CI (`.github/workflows/guatemala-emigration.yml`): ruff, the tests that need no R and no microdata, data
+  checksums, contract schemas (`src/validate_contracts.py`, also a gate) and prereg bars, with hash-pinned packages
+  at the study's versions (`requirements-ci.txt`).
+
 ## 2026-12-16: what the prediction comparison could detect (M0 T-007)
 
 - `docs/results-prediction.md`: the Answer now says how large a gain the rule could find, and a new last section

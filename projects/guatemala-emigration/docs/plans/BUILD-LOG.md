@@ -212,3 +212,17 @@ with P3 at the gap map and do M0 after P3.
 - **Judge's own slip, twice today (T-006 and T-007):** I wrote a test file while `gate.sh` ran, so the gate passed
   but could not stamp, and the rule commit had to be gated again (about 5 minutes each time). Rule for myself: no file
   writes in the worktree while a gate runs; work in the scratch copy until it ends.
+
+### T-009 to T-011: README, Makefile, CI (2026-12-16)
+
+- T-009: results-first README (claim_check pass; no parenthesised intervals, so no interval_check line is needed).
+  Root README row added. claim_check on the root README fails on two glyphs (▶, ©) in the Customer Behavior Lab
+  section that were there before; not this project's, left for Hugo.
+- T-010: 18 targets. `rebuild` points to P3 instead of rerunning on the microdata: rewiring it could overwrite a
+  sealed output whose arguments I have not verified. `check-prereg` defines a bars block format (now in the
+  `prereg-and-open` project skill); no prereg declares bars yet, so it lists 4 config bars as INFO. 23 tests;
+  6 planted prereg differences and 5 planted script bugs, all caught.
+- T-011 (Hugo: "add CI"): `requirements-ci.txt` hash-locked by pip-compile, every package pinned to the Mac's
+  version. Simulated before pushing on a clean checkout with no R, no `sealed/`, no `.venv` and an empty HOME:
+  390 passed, 34 skipped with reasons, 0 failed; checksums, contracts and prereg bars pass. `Makefile`,
+  `requirements-*` and `src/validate_contracts.py` added to the protected paths (CLAUDE.md and opencode.json).
