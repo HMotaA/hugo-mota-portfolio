@@ -123,3 +123,18 @@ with P3 at the gap map and do M0 after P3.
   matches folders, not links); removed from the unpushed commit and excluded locally.
 - **Stop S1:** Hugo merges the PR.
 
+- **Merged** by Hugo's word (relayed, then confirmed against the PR's real content): PR #13, 2026-12-15.
+
+### T-002: `make paths` (judge; `scripts/**` is denied to the coder)
+
+- `scripts/find_paths.py`, `Makefile` (`paths`, `test`, `lint` stubs), `tests/test_find_paths.py` (15 synthetic
+  cases). Looks only under the three roots of `config/paths.example.yaml`, depth 4; does not follow symlinks; skips
+  hidden folders, `Library`, and iCloud conflict copies (`name 2.ext`, `folder 2`); records names, sizes and the PDF's
+  hash, never a CSV's contents.
+- **Plants:** 8 bugs planted in the script; the first tests caught 3 of 5 (following symlinks was hidden by the
+  real-path dedupe; "any" instead of "all" three CSVs had no test). Four tests added; all 8 now fail the suite.
+- **Real run** (0.6 s): the 2002 PDF resolves to one file in `~/Downloads` (SHA-256 `5ecb14a493961466d42f…`, full hash
+  in the git-ignored `config/paths.yaml`); the 2018 folder to `~/Documents/Datos Guatemala/db_csv_` (sizes 3,181,672,941,
+  417,491,714 and 8,950,185 bytes); `extraction_work` is null (no `muni_verified.json` under the roots, nor in the Cline
+  workspace or `~/gtm-work`): not a stop; T-102 handles it. `extraction_worktree` does not exist yet (M1).
+- `.gates`: ruff now also checks `scripts/`.
