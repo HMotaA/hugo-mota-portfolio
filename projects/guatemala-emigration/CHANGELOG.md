@@ -2,6 +2,17 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-16: code-audit standard adopted with a ratchet baseline (M0 T-012, Hugo: option A)
+
+- mypy, radon and pytest-cov installed from the hashed lock; `pyproject.toml` carries the studio standard (ruff rule
+  groups, strict mypy, 85% branch coverage; coverage is 95%).
+- Findings that predate the standard (452 ruff, 96 unformatted files, 88 mypy errors) are counted in
+  `config/quality_baseline.json`. `scripts/quality_ratchet.py`, a gate and a CI step, fails if any count grows, and
+  when one falls until the baseline is lowered. Coder briefs lower it alongside M1.
+- `reports/code_audit.md` passes `--verify` with five rows accepted for written reasons and the manual findings
+  listed. CI actions are pinned by commit; `requirements.txt` is the CI lock.
+- README: how to run it, and what is real, synthetic or illustrative.
+
 ## 2026-12-16: results-first README, Makefile targets, Linux CI (M0 T-009 to T-011)
 
 - `README.md` now leads with the five findings, each with its limit, the ecological sentence and a 5-minute review

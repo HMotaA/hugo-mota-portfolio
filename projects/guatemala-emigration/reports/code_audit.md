@@ -1,40 +1,44 @@
 # Code audit
 
 Project: guatemala-emigration
-Commit: 48bbfc760956253743b0aabf527212544f5e3a60
+Commit: 9fbef5452c469c2023f574f91906f7842e7347ba
 Date: 2026-12-16
 
 Written by code-audit's `run_audit.py`. Read the manual checklist against the code, tick each item, write the
 findings, then run `run_audit.py --verify`: it sets the result to PASS only when every check below passes or is
 accepted with a reason, every item is ticked, and the commit is still the one audited.
 
-Result: FAIL - 10 of 13 checks fail: pyproject settings, ruff format, ruff check, mypy, tests and coverage, bandit, pip-audit, complexity, maintainability, workflows
+Result: NOT RUN - the manual checklist is not done yet; tick it, then run run_audit.py --verify
 
 ## Automated checks
 
 | # | Check | Command | Result | Detail |
 |---|---|---|---|---|
-| 1 | pyproject settings | `(settings read from pyproject.toml)` | FAIL | ruff does not select SIM, RUF, PL, N, S, T20, NPY, BLE, ANN, ERA, PT, C90; mypy is not strict = true; coverage fail_under is below 85; coverage does not measure branches (branch = true) |
-| 2 | ruff format | `ruff format --check .` | FAIL | exit 1: 104 files would be reformatted, 12 files already formatted |
-| 3 | ruff check | `ruff check .` | FAIL | exit 1: [*] 10 fixable with the `--fix` option (2 hidden fixes can be enabled with the `--unsafe-fixes` option). |
-| 4 | mypy | `mypy src` | FAIL | mypy is not installed: add it to requirements.txt with an exact version |
-| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | FAIL | exit 4: rootdir: /Users/hm/Documents/Claude Code/pm-portfolio/gtm-m0/projects/guatemala-emigration |
-| 6 | bandit | `bandit -r src -q -ll` | FAIL | exit 1: Files skipped (0): |
-| 7 | pip-audit | `pip-audit -r requirements.txt` | FAIL | no requirements.txt to audit |
-| 8 | complexity | `radon cc src -s -n C` | FAIL | radon is not installed: add it to requirements.txt with an exact version |
-| 9 | maintainability | `radon mi src -s` | FAIL | radon is not installed: add it to requirements.txt with an exact version |
-| 10 | md fences | `python3 md_fence_check.py .claude/skills/agent-eval/SKILL.md .claude/skills/blind-read/SKILL.md .claude/skills/extrac...` | PASS | PASS  0 problem(s) in 110 file(s) |
+| 1 | pyproject settings | `(settings read from pyproject.toml)` | PASS | rule groups, mypy strict, branch coverage set |
+| 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 103 files would be reformatted, 15 files already formatted |
+| 3 | ruff check | `ruff check .` | ACCEPTED | accepted (see Accepted findings); exit 1: [*] 25 fixable with the `--fix` option (330 hidden fixes can be enabled with the `--unsafe-fixes` option). |
+| 4 | mypy | `mypy src` | ACCEPTED | accepted (see Accepted findings); exit 1: Found 88 errors in 36 files (checked 48 source files) |
+| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 436 passed, 22 warnings in 355.40s (0:05:55) |
+| 6 | bandit | `bandit -r src -q -ll` | ACCEPTED | accepted (see Accepted findings); exit 1: Files skipped (0): |
+| 7 | pip-audit | `pip-audit -r requirements.txt` | PASS | No known vulnerabilities found |
+| 8 | complexity | `radon cc src -s -n C` | PASS | no D or worse; 4 at grade C (each needs a reason under Manual findings) |
+| 9 | maintainability | `radon mi src -s` | PASS | reported, not a gate: 0 module(s) below grade A |
+| 10 | md fences | `python3 md_fence_check.py .claude/skills/agent-eval/SKILL.md .claude/skills/blind-read/SKILL.md .claude/skills/extrac...` | PASS | PASS  0 problem(s) in 111 file(s) |
 | 11 | repo hazards | `python3 repo_hazards.py` | PASS | PASS  0 hazard(s) |
 | 12 | sql hazards | `python3 sql_hazards.py src/__init__.py src/compare.py src/dagchecks.py src/dataset.py src/emigrant_tables.py src/gap_...` | PASS | PASS  0 hazard(s) in 48 file(s) |
-| 13 | workflows | `python3 workflow_check.py` | FAIL | exit 1: FAIL  .github/workflows/customer-behavior-lab.yml:23: `actions/checkout@v5` is not pinned to a full commit SHA |
+| 13 | workflows | `python3 workflow_check.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  .github/workflows/customer-behavior-lab.yml:23: `actions/checkout@v5` is not pinned to a full commit SHA |
 
-Rows-SHA256: 4013c88a7bb943271ee9d8e9fecf0fcb7abf44742ce5aeaf861ade044ff86e3f (written by run_audit.py; `--verify` fails a row edited by hand)
+Rows-SHA256: ac35444c231a27376a51781a8728787e5e1d719dc7a85b5c73f875904ab03806 (written by run_audit.py; `--verify` fails a row edited by hand)
 
 ## Accepted findings
 
 A failing check is accepted only with `run_audit.py --accept "bandit=why it is accepted"` (the check name, then the reason), which writes it here.
 
-None: no failing check was accepted.
+- ruff format: 96 files in src, tests and scripts predate the standard (baseline adopted 2026-12-16 (Hugo: option A)); config/quality_baseline.json lists them and scripts/quality_ratchet.py (a gate and a CI step) fails if one more appears; the other 7 are one-off judge checks under docs/checks. Formatted by coder briefs alongside M1
+- ruff check: 452 findings in src, tests and scripts predate the standard (baseline adopted 2026-12-16 (Hugo: option A)), counted per file and rule in config/quality_baseline.json; the ratchet fails if any count grows. 266 are PT018 in tests, 32 T201 one-line CLI prints. docs/checks (31) are one-off judge checks. Fixed by coder briefs alongside M1
+- mypy: 88 strict-mode errors in 36 modules predate the standard (baseline adopted 2026-12-16 (Hugo: option A)), counted per file and code in config/quality_baseline.json; the ratchet fails if any grows. The call-arg and arg-type errors in part4_robust.py and part4_bakeoff.py were read by hand: annotation mismatches, not wrong values. Typed by coder briefs alongside M1
+- bandit: 10 B608 in rebuild.py, person_years.py and household_assets.py: f-string SQL that inserts only paths from config/paths.yaml and module constants, never user or model text; the project builds no SQL from user or model text yet (M6 will, under the sandbox test). Paths to become bound parameters in a coder brief
+- workflows: this project's workflow passes; the remaining failures are customer-behavior-lab.yml (another project, edited only in its own PR) and two repository-wide items (a gitleaks step, Dependabot) that change every project's CI, left for Hugo; GitHub secret scanning and push protection are on
 
 ## Manual checklist (the Part 1 rules no tool checks)
 
@@ -64,17 +68,17 @@ The end of each command's output, for the record.
 ### pyproject settings
 
 ```text
-ruff does not select SIM, RUF, PL, N, S, T20, NPY, BLE, ANN, ERA, PT, C90; mypy is not strict = true; coverage fail_under is below 85; coverage does not measure branches (branch = true)
+rule groups, mypy strict, branch coverage set
 ```
 
 ### ruff format
 
 ```text
+Would reformat: tests/test_household_types_run.py
 Would reformat: tests/test_knn_graph.py
 Would reformat: tests/test_lca.py
 Would reformat: tests/test_lookalikes.py
 Would reformat: tests/test_lookalikes_run.py
-Would reformat: tests/test_makefile.py
 Would reformat: tests/test_mde.py
 Would reformat: tests/test_opencode_rules.py
 Would reformat: tests/test_part2.py
@@ -109,68 +113,142 @@ Would reformat: tests/test_suppress.py
 Would reformat: tests/test_target2018.py
 Would reformat: tests/test_themes.py
 Would reformat: tests/test_types_muni.py
-104 files would be reformatted, 12 files already formatted
+103 files would be reformatted, 15 files already formatted
 ```
 
 ### ruff check
 
 ```text
-7 |   RAW = Path.home() / "Documents/Datos Guatemala/db_csv_"
-  |
-help: Organize imports
+82 |     cuotas = pd.read_csv(out / "cuotas.csv")
+83 |     dev = cuotas[cuotas["muestra"] == "desarrollo"]
+   |
+help: Break down assertion into multiple parts
 
-I001 [*] Import block is un-sorted or un-formatted
-  --> docs/checks/part4_hand_check.py:11:1
+PLC0415 `import` should be at the top-level of a file
+  --> tests/test_types_muni.py:89:5
    |
- 9 | proj = Path(sys.argv[1])
-10 | sys.path.insert(0, str(proj))
-11 | from src.dataset import DEPT_CODES  # noqa: E402
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-12 | test = sorted(DEPT_CODES[n] for n in json.loads((proj / "config/test_departments.json").read_text())["test_departments"])
-13 | CELLS = [("hombres 15-19 rural", 1, 15, 19, 2), ("mujeres 20-29 urbana", 2, 20, 29, 1), ("hombres 30-44 rural", 1, 30, 44, 2)]
-   |
-help: Organize imports
-
-E501 Line too long (121 > 120)
-  --> docs/checks/part4_hand_check.py:12:121
-   |
-10 | sys.path.insert(0, str(proj))
-11 | from src.dataset import DEPT_CODES  # noqa: E402
-12 | test = sorted(DEPT_CODES[n] for n in json.loads((proj / "config/test_departments.json").read_text())["test_departments"])
-   |                                                                                                                         ^
-13 | CELLS = [("hombres 15-19 rural", 1, 15, 19, 2), ("mujeres 20-29 urbana", 2, 20, 29, 1), ("hombres 30-44 rural", 1, 30, 44, 2)]
-14 | con = duckdb.connect()
+87 | def test_main_standardises_and_numbers_test_rows(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+88 |     """Profiles are of development-standardised inputs; test rows get the same raw-to-type mapping as development."""
+89 |     from src.step9 import test_frames
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+90 |     from src.themes import load_config
    |
 
-E501 Line too long (126 > 120)
-  --> docs/checks/part4_hand_check.py:13:121
+PLC0415 `import` should be at the top-level of a file
+  --> tests/test_types_muni.py:90:5
    |
-11 | from src.dataset import DEPT_CODES  # noqa: E402
-12 | test = sorted(DEPT_CODES[n] for n in json.loads((proj / "config/test_departments.json").read_text())["test_departments"])
-13 | CELLS = [("hombres 15-19 rural", 1, 15, 19, 2), ("mujeres 20-29 urbana", 2, 20, 29, 1), ("hombres 30-44 rural", 1, 30, 44, 2)]
-   |                                                                                                                         ^^^^^^
-14 | con = duckdb.connect()
-15 | con.execute(f"""CREATE TABLE hog AS SELECT trim(MUNICIPIO)::INT mun, trim(NUM_VIVIENDA)::BIGINT viv,
+88 |     """Profiles are of development-standardised inputs; test rows get the same raw-to-type mapping as development."""
+89 |     from src.step9 import test_frames
+90 |     from src.themes import load_config
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+91 |
+92 |     monkeypatch.setattr(gt, "N_BOOT", 4)
    |
 
-Found 31 errors.
-[*] 10 fixable with the `--fix` option (2 hidden fixes can be enabled with the `--unsafe-fixes` option).
+RUF059 Unpacked variable `xtr` is never used
+   --> tests/test_types_muni.py:119:5
+    |
+117 |     k = json.loads((out / "resumen.json").read_text(encoding="utf-8"))["k"]
+118 |     tr, te = test_frames(data, geo, load_config(ROOT / "config/themes.json"), {13, 17})
+119 |     xtr, xte = pb.standardise(tr, te, tm.INPUTS)
+    |     ^^^
+120 |     model = [m for n, kk, ni, m in fitted if n == len(tr) and kk == k and ni == 2][-1]
+121 |     asg = pd.read_csv(out / "asignacion.csv")
+    |
+help: Prefix it with an underscore or any other dummy variable pattern
+
+Found 530 errors.
+[*] 25 fixable with the `--fix` option (330 hidden fixes can be enabled with the `--unsafe-fixes` option).
 ```
 
 ### mypy
 
 ```text
-could not start /Users/hm/Documents/Claude Code/pm-portfolio/gtm-m0/projects/guatemala-emigration/.venv/bin/mypy: [Errno 2] No such file or directory: '/Users/hm/Documents/Claude Code/pm-portfolio/gtm-m0/projects/guatemala-emigration/.venv/bin/mypy'
+src/compare.py:25: error: Missing type arguments for generic type "dict"  [type-arg]
+src/part4_folds.py:69: error: Returning Any from function declared to return "ndarray[tuple[Any, ...], dtype[Any]]"  [no-any-return]
+src/spatial_refits.py:73: error: Argument 1 to "load_config" has incompatible type "str"; expected "Path"  [arg-type]
+src/residual_checks.py:28: error: Missing type arguments for generic type "dict"  [type-arg]
+src/lookalikes_run.py:18: error: Missing type arguments for generic type "dict"  [type-arg]
+src/step9.py:41: error: Missing type arguments for generic type "dict"  [type-arg]
+src/step9.py:51: error: Missing type arguments for generic type "dict"  [type-arg]
+src/step9.py:73: error: Missing type arguments for generic type "dict"  [type-arg]
+src/predict_ml_posthoc.py:43: error: Missing type arguments for generic type "dict"  [type-arg]
+src/predict_ml_posthoc.py:57: error: Missing type arguments for generic type "tuple"  [type-arg]
+src/predict_ml_posthoc.py:57: error: Missing type arguments for generic type "dict"  [type-arg]
+src/mde.py:53: error: Missing type arguments for generic type "dict"  [type-arg]
+src/part4_final.py:41: error: Returning Any from function declared to return "ndarray[tuple[Any, ...], dtype[Any]]"  [no-any-return]
+src/part4_bakeoff.py:46: error: Returning Any from function declared to return "ndarray[tuple[Any, ...], dtype[Any]]"  [no-any-return]
+src/part4_bakeoff.py:77: error: Argument 2 to "winner" has incompatible type "dict[str, float]"; expected "dict[str, bool]"  [arg-type]
+src/part4_outputs.py:33: error: Missing type arguments for generic type "dict"  [type-arg]
+src/seed_check.py:42: error: Missing type arguments for generic type "tuple"  [type-arg]
+src/seed_check.py:54: error: Missing type arguments for generic type "dict"  [type-arg]
+src/gmm_full_check.py:46: error: Missing type arguments for generic type "dict"  [type-arg]
+src/part4_robust.py:34: error: Too many arguments for "dev_frame"  [call-arg]
+src/part4_robust.py:34: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "list[str]"  [arg-type]
+src/part4_robust.py:34: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+src/part4_robust.py:34: note: Consider using "Sequence" instead, which is covariant
+src/part4_robust.py:34: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "bool"  [arg-type]
+src/part4_robust.py:94: error: Too many arguments for "dev_frame"  [call-arg]
+src/part4_robust.py:94: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "list[str]"  [arg-type]
+src/part4_robust.py:94: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+src/part4_robust.py:94: note: Consider using "Sequence" instead, which is covariant
+src/part4_robust.py:94: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "bool"  [arg-type]
+src/part4_robust.py:103: error: Too many arguments for "dev_frame"  [call-arg]
+src/part4_robust.py:103: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "list[str]"  [arg-type]
+src/part4_robust.py:103: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+src/part4_robust.py:103: note: Consider using "Sequence" instead, which is covariant
+src/part4_robust.py:103: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "bool"  [arg-type]
+src/part4_robust.py:111: error: Too many arguments for "dev_frame"  [call-arg]
+src/part4_robust.py:111: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "list[str]"  [arg-type]
+src/part4_robust.py:111: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+src/part4_robust.py:111: note: Consider using "Sequence" instead, which is covariant
+src/part4_robust.py:111: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "bool"  [arg-type]
+Found 88 errors in 36 files (checked 48 source files)
 ```
 
 ### tests and coverage
 
 ```text
-ERROR: usage: python -m pytest [options] [file_or_dir] [file_or_dir] [...]
-python -m pytest: error: unrecognized arguments: --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85
-  inifile: /Users/hm/Documents/Claude Code/pm-portfolio/gtm-m0/projects/guatemala-emigration/pyproject.toml
-  rootdir: /Users/hm/Documents/Claude Code/pm-portfolio/gtm-m0/projects/guatemala-emigration
+Name                         Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------
+src/compare.py                  77     31      6      1    61%   27-39, 80-97, 101
+src/dagchecks.py                80      1     12      1    98%   110
+src/dataset.py                  46      2      8      2    93%   53, 74
+src/emigrant_tables.py          52      1     14      1    97%   82
+src/gap_map.py                  55      1     10      1    97%   80
+src/geo2018.py                 105      1     16      1    98%   142
+src/gmm_full_check.py           61      1      8      1    97%   87
+src/household_assets.py         53      1      6      1    97%   92
+src/household_types_run.py      79      1     10      1    98%   112
+src/knn_graph.py                32      1      6      1    95%   45
+src/lookalikes_run.py           88      1      8      1    98%   127
+src/mde.py                      49      1      6      1    96%   75
+src/part2.py                    83     13     14      1    86%   109-120, 124
+src/part4_bakeoff.py            72      1     16      1    98%   95
+src/part4_locked.py             40      1      4      1    95%   61
+src/part4_outputs.py            68      1     12      1    98%   98
+src/part4_robust.py             84      1     28      1    98%   121
+src/person_years.py             57      1      6      1    97%   104
+src/predict_ml_posthoc.py       77      3     14      2    95%   84-85, 102
+src/rebuild.py                  44      1      2      1    96%   108
+src/remittances.py              67      1      8      1    97%   102
+src/residual_checks.py          55      1      6      1    97%   80
+src/seed_check.py               84      3     14      2    95%   87-88, 113
+src/spatial.py                  60     18      6      1    71%   63-80, 84
+src/spatial_refits.py           60      1     18      1    97%   83
+src/spatial_stability.py        66      1     18      1    98%   95
+src/step9.py                    78     19     10      2    76%   92-110, 114
+src/summaries.py                35      1      8      1    95%   50
+src/suppress.py                 76      1     26      1    98%   104
+src/target2018.py               58      1      6      1    97%   114
+src/types_muni.py               67      1      8      1    97%   90
+src/validate_contracts.py       49      1     14      1    97%   73
+------------------------------------------------------------------------
+TOTAL                         2688    114    460     36    95%
 
+16 files skipped due to complete coverage.
+Required test coverage of 85% reached. Total coverage: 95.24%
+436 passed, 22 warnings in 355.40s (0:05:55)
 ```
 
 ### bandit
@@ -200,7 +278,7 @@ python -m pytest: error: unrecognized arguments: --cov=src --cov-branch --cov-re
 --------------------------------------------------
 
 Code scanned:
-	Total lines of code: 3318
+	Total lines of code: 3325
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 
@@ -221,25 +299,71 @@ Files skipped (0):
 ### pip-audit
 
 ```text
-ERROR:pip_audit._cli:invalid requirements input: requirements.txt
+No known vulnerabilities found
 ```
 
 ### complexity
 
 ```text
-could not start /Users/hm/Documents/Claude Code/pm-portfolio/gtm-m0/projects/guatemala-emigration/.venv/bin/radon: [Errno 2] No such file or directory: '/Users/hm/Documents/Claude Code/pm-portfolio/gtm-m0/projects/guatemala-emigration/.venv/bin/radon'
+src/part4_robust.py
+    F 72:0 main - C (13)
+src/spatial_stability.py
+    F 38:0 stability - C (11)
+src/suppress.py
+    F 44:0 feasible_ranges - C (11)
+src/part2.py
+    F 59:0 model_specs - C (11)
 ```
 
 ### maintainability
 
 ```text
-could not start /Users/hm/Documents/Claude Code/pm-portfolio/gtm-m0/projects/guatemala-emigration/.venv/bin/radon: [Errno 2] No such file or directory: '/Users/hm/Documents/Claude Code/pm-portfolio/gtm-m0/projects/guatemala-emigration/.venv/bin/radon'
+src/types_muni.py - A (40.63)
+src/lookalikes.py - A (55.77)
+src/part4_robust.py - A (51.28)
+src/spatial_stability.py - A (36.18)
+src/rlog.py - A (60.29)
+src/part4_outputs.py - A (54.71)
+src/part4_tables.py - A (64.22)
+src/part4_folds.py - A (66.32)
+src/part4_ml.py - A (73.47)
+src/part4_bakeoff.py - A (52.27)
+src/target2018.py - A (41.14)
+src/predict_ml.py - A (37.20)
+src/spatial_refits.py - A (40.44)
+src/__init__.py - A (100.00)
+src/seed_check.py - A (36.75)
+src/part4_final.py - A (54.26)
+src/predict_ml_posthoc.py - A (36.08)
+src/gap_map.py - A (41.01)
+src/spatial.py - A (39.69)
+src/geo2018.py - A (31.00)
+src/part4_score.py - A (58.80)
+src/predict_base.py - A (46.57)
+src/suppress.py - A (34.26)
+src/dataset.py - A (47.96)
+src/emigrant_tables.py - A (61.42)
+src/predict_glmm.py - A (60.62)
+src/remittances.py - A (36.99)
+src/household_assets.py - A (61.05)
+src/household_types_run.py - A (35.96)
+src/part4_data.py - A (81.55)
+src/lookalikes_run.py - A (49.75)
+src/household_types.py - A (50.81)
+src/validate_contracts.py - A (63.28)
+src/summaries.py - A (48.06)
+src/compare.py - A (43.04)
+src/part2.py - A (33.26)
+src/rebuild.py - A (48.08)
+src/part4_locked.py - A (67.24)
+src/person_years.py - A (63.28)
+src/gmm_types.py - A (47.84)
 ```
 
 ### md fences
 
 ```text
-PASS  0 problem(s) in 110 file(s)
+PASS  0 problem(s) in 111 file(s)
 ```
 
 ### repo hazards
@@ -268,10 +392,7 @@ FAIL  .github/workflows/customer-behavior-lab.yml:107: actions/checkout without 
 FAIL  .github/workflows/customer-behavior-lab.yml:108: `actions/setup-node@v5` is not pinned to a full commit SHA
 FAIL  .github/workflows/customer-behavior-lab.yml:118: `cloudflare/wrangler-action@v4.1.3` is not pinned to a full commit SHA
 FAIL  .github/workflows/customer-behavior-lab.yml:30: `pip install` without --require-hashes (install from a hashed lock)
-FAIL  .github/workflows/guatemala-emigration.yml:24: `actions/checkout@v5` is not pinned to a full commit SHA
-FAIL  .github/workflows/guatemala-emigration.yml:24: actions/checkout without `persist-credentials: false`
-FAIL  .github/workflows/guatemala-emigration.yml:25: `actions/setup-python@v6` is not pinned to a full commit SHA
 FAIL  no secret-scanning step (gitleaks or trufflehog) that can fail the run in any workflow (`continue-on-error: true` and `|| true` do not count)
 FAIL  no .github/dependabot.yml or renovate.json: nothing proposes updates to the pins
-FAIL  16 problem(s) in 2 workflow file(s)
+FAIL  13 problem(s) in 2 workflow file(s)
 ```

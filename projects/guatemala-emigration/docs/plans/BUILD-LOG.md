@@ -246,3 +246,19 @@ has no template tables), so most rows fail on settings, not on new defects:
   no Dependabot.
 Nothing here was fixed in M0: conformance is a scope decision for Hugo (installs plus fix briefs across about 48
 modules), asked in the M0 PR.
+
+### T-012 (continued): Hugo chose option A (2026-12-16)
+
+- Hugo's words, relayed by the session he answered: "A, and yes to fixes" (A: install the three tools, adopt the
+  settings, accept today's findings as a baseline, fix them alongside M1; the fixes: the three studio process fixes,
+  now studio PR #17).
+- Installed mypy 2.4.1, radon 6.0.1, pytest-cov 7.1.0 and 6 dependencies with hashes (INSTALL.md "Added").
+- Baseline at 9fbef54: ruff 452 (266 PT018 in tests, 37 PLR2004, 34 PLR0913, 32 T201...), format 96 files, mypy 88
+  in 36 files. The ratchet's tests catch 6 of 6 planted bugs; the sixth (a crashing tool read as zero findings)
+  escaped until a test was added. Coverage 95%; pip-audit clean on `requirements.txt`; radon 4 functions at C,
+  none at D.
+- Read by hand: mypy's `call-arg` errors in `part4_robust.py` (`*data` always unpacks exactly 4 paths) and the
+  `arg-type` error in `part4_bakeoff.py` (`calibrado` is a real bool in a dict annotated as floats) are annotation
+  mismatches; no published number is affected.
+- The judge-written `src/validate_contracts.py` was split into three functions (it graded C) and made mypy-clean;
+  the new and changed judge files have no findings.

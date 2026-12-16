@@ -67,6 +67,23 @@ left. Households that left entirely and people who came back are not in the cens
 | `reports/` | The aggregate tables every number comes from |
 | [`CHANGELOG.md`](CHANGELOG.md) | Every change, newest first |
 
+## Run it
+
+From this folder, on a Mac with the study's Python (`/opt/anaconda3`) and the project's `.venv`:
+
+- `make help` lists every target. `make test` runs the tests; `make lint` runs ruff and the code-audit ratchet.
+- `bash ../../../studio/skills/judge-review/scripts/gate.sh` runs every check in `.gates` before a push.
+- `make paths` finds the raw files on this Mac. Each results doc names the command that produced its numbers.
+
+Without R or the 2018 microdata (Linux CI, for example), the tests that need them skip and say why.
+
+## What is real and what is synthetic
+
+- **Real:** every number in the results docs, from the INE 2002 census report and the 2018 census. The 2018
+  microdata stays on Hugo's Mac; only aggregates leave it, and published tables pass the suppression rules.
+- **Synthetic:** the test fixtures. No test reads a 2018 record.
+- **Illustrative:** the examples in `contracts/examples/`; their values are not results.
+
 ## Sources
 
 - INE Guatemala, *Censos Nacionales XI de Población y VI de Habitación 2002: Características de la población y de
