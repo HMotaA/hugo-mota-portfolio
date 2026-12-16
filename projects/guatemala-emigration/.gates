@@ -14,3 +14,5 @@ python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-p
 python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-part4.md --source reports/probabilidades/cruce_1.csv --source reports/probabilidades/coeficientes.csv --percent
 python3 ../../../studio/skills/ds-audit/scripts/fit_warnings.py sealed/part4/r_stderr_bakeoff.log sealed/part4/r_stderr_final.log sealed/part4/r_stderr_final_a1.log sealed/part4/r_stderr_robust_b.log sealed/part4/r_stderr_robust_extendido.log sealed/part4/r_stderr_robust_sensibilidad.log sealed/part4/r_stderr_locked.log --disclosed reports/disclosed_warnings_part4.json
 .venv/bin/python -m src.suppress config/suppression_families.json . reports/suppression_audit.json
+.venv/bin/python scripts/check_prereg.py .
+.venv/bin/python -m src.validate_contracts .

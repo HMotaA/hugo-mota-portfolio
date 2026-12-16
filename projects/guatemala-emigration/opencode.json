@@ -195,6 +195,36 @@
       "action": "write",
       "resource": "site/schemas/**",
       "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "Makefile",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "Makefile",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "requirements-*",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "requirements-*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "src/validate_contracts.py",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "src/validate_contracts.py",
+      "effect": "deny"
     }
   ]
 }

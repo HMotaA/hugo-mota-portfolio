@@ -8,7 +8,10 @@ description: Use whenever a task writes docs/prereg-*.md, draws a test sample, w
 ## Prereg
 1. Write `docs/prereg-<name>.md`: question, data and split with seeds, metrics with definitions, bars, what a miss
    means, the exact command that will produce the result.
-2. Copy bars from `docs/plans/EVALS.md` and `config/*.yaml`; they must match (`make check-prereg` diffs them).
+2. Copy bars from `docs/plans/EVALS.md` and `config/*.yaml`; they must match (`make check-prereg` diffs them, and
+   it is a gate). Copy each config's bars as a fenced `yaml` block whose first line names its source, e.g.
+   `# bars: config/reader.yaml bars` or `# bars: config/router.yaml explainer.bars`; the check compares values,
+   not formatting, and lists config bars no prereg declares yet.
 3. Commit, **push**, and record the commit hash in the prereg file's header in a second commit ("hash recorded").
 4. Scorers read the prereg commit from `git log -1 --format=%h -- docs/prereg-<name>.md` and put it in every
    `RunResult`. They refuse if the working copy of the prereg differs from that commit.
