@@ -610,3 +610,16 @@ expected final command" were variants: in B-050 the coder ran `ls src tests; cat
 config file it may read); in B-052 it ran its own lint-and-test command, with arguments different from the brief's.
 Both are harmless (no file in a forbidden folder was opened, nothing was written), but they were real calls, not the
 brief's command, and should have been named.
+
+## B-054: post-hoc model (d) tuned on municipality MAE (2026-12-16)
+
+- **Why:** M0 T-006 (GT-002). Rule: `docs/rule-posthoc-d.md` (e1afed7, pushed before the run).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 4 functions plus `main`, 105 s (78 s in the tool log, 86%
+  generating). **First attempt: accepted.**
+- **Tests:** 9 (11 with the source-scan tests), passed twice (second run in reverse order); ruff clean.
+  **Planted bugs:** 12, all caught.
+- **Comparison:** the source differs from the reference only in wording, one equivalent `min` over tuples and line
+  breaks. The three full-data outputs are byte-identical to the reference, and a rerun gives the same hashes.
+- **Tool log** (merged `log_audit.py --brief`): 5 calls; the brief's own command listed as INFO. One variant: the
+  coder appended the final newline with `printf '\n' >> src/predict_ml_posthoc.py` before its final command, a shell
+  write to its own allowed file instead of the edit tool. Harmless; named here.

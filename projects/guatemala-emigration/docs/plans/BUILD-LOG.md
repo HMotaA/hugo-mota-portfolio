@@ -184,3 +184,18 @@ with P3 at the gap map and do M0 after P3.
   hidden from PATH (found by running the suite with a PATH that keeps every /usr/local/bin tool except R and Rscript).
   Without R: 354 passed, 22 skipped with "Rscript not found; runs on the Mac", 0 failures. With R: the gate's
   pytest line.
+
+### T-006: post-hoc (d) tuned on municipality MAE (2026-12-16)
+
+- Hugo's yes to T-006 came through the portfolio session; his "Load Qwen and go" was the go-ahead to load
+  qwen/qwen4-35b-a3b (no model was loaded; the runbook says stop and ask, which I did).
+- Rule `docs/rule-posthoc-d.md` committed and pushed alone (e1afed7) before the reference touched real data: the full
+  gate cannot pass with tests whose module is not written yet, so the rule commit was gated and pushed detached.
+- Decision (mine, in the rule): the lowest inner MAE over the whole grid rather than the pre-registered first-stop
+  rule, because it is the setting most favourable to (d), so the harder test of "no model beat (b)".
+- Brief B-054 (spec, 4 functions plus `main`), 9 tests, 12 planted bugs all caught. The synthetic fixture picks 50
+  trees under every rule, so the choice rule is tested with forced MAE paths (3 cases), not by the pinned fixture.
+- Result: verdict held; slope 0.75 to 0.83 (calibrated under the rule). Outputs byte-identical to the reference,
+  rerun same hashes, DuckDB recompute agrees, C1 proved with a planted warning. Run time 60 s on 18 workers.
+- The shared studio checkout is still on PR #15's branch, so `../../../studio` runs the old `log_audit.py`; the
+  judge used the merged one from the lessons worktree (5556e68). The gate is unaffected (it does not run log_audit).

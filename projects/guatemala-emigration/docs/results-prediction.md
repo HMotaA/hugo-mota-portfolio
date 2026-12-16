@@ -136,3 +136,28 @@ Source: `reports/prueba/` (`src/step9.py`, B-013).
   counts match `sealed/target_2018_test.csv` (65 municipalities).
 - The GP printed convergence warnings (length scales and noise level at their bounds), as in development; they are
   explained under "Disclosures from the ds-audit" above and listed in `reports/disclosed_warnings.json`.
+
+## Post hoc: model (d) tuned on the scored metric (post hoc, computed after, 2026-12-16)
+
+The pre-registered (d) chose its depth and tree count by the inner binomial deviance, which weights municipalities
+by their households, while the comparison scores the municipality-weighted MAE. This run asks whether tuning (d) on
+the scored metric changes the verdict. Rule committed and pushed first: `docs/rule-posthoc-d.md` (commit e1afed7).
+Code `src/predict_ml_posthoc.py` (B-054); output `reports/prediccion/posthoc_d_mae.csv`. Same 18 folds, fold frames
+and boosting settings; only the choice changes, to the lowest pooled inner MAE over the whole grid (ties to fewer
+trees, then depth 2). It never replaces the pre-registered (d) above.
+
+| Model | MAE, points (municipality-weighted) | MAE, points (household-weighted) | Gain over (b), 95% interval | Calibration slope | 90% interval coverage | Calibrated |
+|---|---|---|---|---|---|---|
+| (d) gradient boosting, pre-registered | 3.25 | 2.33 | +0.19 (−0.59 to +0.78) | 0.75 | 89% | no (slope) |
+| (d) tuned on municipality MAE, post hoc | 3.23 | 2.31 | +0.22 (−0.62 to +0.82) | 0.83 | 89% | yes |
+
+- **The verdict held:** tuned on the metric it is scored on, (d) still does not beat (b). The gain moves by 0.02
+  points and its interval still spans 0.
+- **The calibration slope moved into the pre-registered range** (0.75 to 0.83), so the post-hoc (d) passes the
+  calibration rule. This is a post-hoc reading and does not change the pre-registered result; it does show that
+  (d)'s calibration verdict depends on a tuning choice.
+- The chosen settings are small in every fold: 50 to 350 trees, depth 2 in 13 of 18 folds.
+- **Checks:** the accepted code's three output files are byte-identical to an independent reference run, and a
+  second run gives the same hashes. MAEs, coverage, the gain's point estimate and the slope were recomputed in
+  DuckDB and agree to 12 decimals; the pre-registered (d) row equals `puntajes.csv` and `comparacion.csv`. The run
+  printed no warnings; a warning planted through the same capture path was found (ds-audit C1).

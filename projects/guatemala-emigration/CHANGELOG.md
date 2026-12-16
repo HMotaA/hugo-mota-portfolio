@@ -2,6 +2,13 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-16: post-hoc model (d) tuned on municipality MAE (M0 T-006)
+
+- `docs/results-prediction.md`, new last section, labelled "post hoc, computed after": tuned on the metric it is
+  scored on, boosting still does not beat (b) (gain +0.22, −0.62 to +0.82 points). Its calibration slope moves from
+  0.75 to 0.83, inside the pre-registered range. Rule `docs/rule-posthoc-d.md` pushed first. The pre-registered
+  result is unchanged.
+
 ## 2026-12-15: Part 4 locked-department disclosure (M0 T-008, D-34)
 
 - `docs/design-part4.md` §7 and a line in `docs/results-part4.md` §6: the 4 test departments' municipal emigration
