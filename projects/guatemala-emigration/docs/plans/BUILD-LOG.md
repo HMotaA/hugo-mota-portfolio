@@ -226,3 +226,23 @@ with P3 at the gap map and do M0 after P3.
   version. Simulated before pushing on a clean checkout with no R, no `sealed/`, no `.venv` and an empty HOME:
   390 passed, 34 skipped with reasons, 0 failed; checksums, contracts and prereg bars pass. `Makefile`,
   `requirements-*` and `src/validate_contracts.py` added to the protected paths (CLAUDE.md and opencode.json).
+
+### T-012: code-audit before the M0 PR (2026-12-16)
+
+`run_audit.py` (studio main, 5556e68) on 48bbfc7: **Result FAIL, 10 of 13 rows** (`reports/code_audit.md`). Three
+passed: md fences, repo hazards, sql hazards. The project never adopted the code-audit standard (`pyproject.toml`
+has no template tables), so most rows fail on settings, not on new defects:
+- Not installed, so a fail by rule: mypy, radon (complexity, maintainability), pytest-cov (tests and coverage).
+  They are not on Hugo's approved install list (INSTALL.md); adding them is stop S3.
+- pyproject settings: the template's ruff groups, mypy strict and 85% branch coverage are absent.
+- ruff format: 104 files would be reformatted (the gates use `ruff check` only).
+- ruff check on `.`: 31 findings, all in judge-written `docs/checks/*.py` (outside the gate's `src tests scripts`).
+- bandit: 10 B608 (SQL built with f-strings) in `src/rebuild.py`, `src/person_years.py`, `src/household_assets.py`.
+  Each interpolates a path from `config/paths.yaml` or a module constant; no user or model text reaches the SQL.
+  A real but minor risk: a raw-file path containing `'` would break the query.
+- pip-audit: no `requirements.txt`. Run by hand on `requirements-ci.txt`: no known vulnerabilities.
+- workflows: `workflow_check.py` reads the whole repository and fails on actions pinned by tag, not SHA, in
+  `customer-behavior-lab.yml` and in this project's new workflow (the same pattern), with no gitleaks step and
+  no Dependabot.
+Nothing here was fixed in M0: conformance is a scope decision for Hugo (installs plus fix briefs across about 48
+modules), asked in the M0 PR.
