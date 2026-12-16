@@ -106,6 +106,6 @@ End the file with `if __name__ == "__main__":` and `raise SystemExit(main(sys.ar
 
 ## Rules
 - Only create `src/cells.py`. No other file. Type hints and a one-line docstring on every function (the docstrings
-  above, word for word). Every file ends with exactly one newline.
+  above, word for word). Every file ends with a newline.
 - After your last edit, run all of these again and stop only when that final run passes:
   `.venv/bin/python -m ruff format --check src/cells.py && .venv/bin/python -m ruff check src/cells.py tests/test_cells.py && .venv/bin/python -m mypy src/cells.py && .venv/bin/python -m pytest -q tests/test_cells.py tests/test_src_hygiene.py`
