@@ -1,7 +1,7 @@
 # Code audit
 
 Project: guatemala-emigration
-Commit: 0be92d6bf7fae0cf03fdf0a242d2979cb229627e
+Commit: 201ff38e6e06e0ff2566d41205a7792df06dd407
 Date: 2026-12-16
 
 Written by code-audit's `run_audit.py`. Read the manual checklist against the code, tick each item, write the
@@ -18,7 +18,7 @@ Result: PASS - 8 checks pass, 5 accepted; manual checklist ticked
 | 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 103 files would be reformatted, 15 files already formatted |
 | 3 | ruff check | `ruff check .` | ACCEPTED | accepted (see Accepted findings); exit 1: [*] 25 fixable with the `--fix` option (330 hidden fixes can be enabled with the `--unsafe-fixes` option). |
 | 4 | mypy | `mypy src` | ACCEPTED | accepted (see Accepted findings); exit 1: Found 88 errors in 36 files (checked 48 source files) |
-| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 436 passed, 22 warnings in 368.35s (0:06:08) |
+| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 436 passed, 22 warnings in 337.83s (0:05:37) |
 | 6 | bandit | `bandit -r src -q -ll` | ACCEPTED | accepted (see Accepted findings); exit 1: Files skipped (0): |
 | 7 | pip-audit | `pip-audit -r requirements.txt` | PASS | No known vulnerabilities found |
 | 8 | complexity | `radon cc src -s -n C` | PASS | no D or worse; 4 at grade C (each needs a reason under Manual findings) |
@@ -28,7 +28,7 @@ Result: PASS - 8 checks pass, 5 accepted; manual checklist ticked
 | 12 | sql hazards | `python3 sql_hazards.py src/__init__.py src/compare.py src/dagchecks.py src/dataset.py src/emigrant_tables.py src/gap_...` | PASS | PASS  0 hazard(s) in 48 file(s) |
 | 13 | workflows | `python3 workflow_check.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  .github/workflows/customer-behavior-lab.yml:23: `actions/checkout@v5` is not pinned to a full commit SHA |
 
-Rows-SHA256: b8636702ddc3ef81eeaecc0cffb9095ad7d264f6d9d7c845b45010477852e971 (written by run_audit.py; `--verify` fails a row edited by hand)
+Rows-SHA256: a3505040da4888a772c9c92c528ce2a33a93969c7668927bb688d5b08df9c3eb (written by run_audit.py; `--verify` fails a row edited by hand)
 
 ## Accepted findings
 
@@ -258,7 +258,7 @@ TOTAL                         2688    114    460     36    95%
 
 16 files skipped due to complete coverage.
 Required test coverage of 85% reached. Total coverage: 95.24%
-436 passed, 22 warnings in 368.35s (0:06:08)
+436 passed, 22 warnings in 337.83s (0:05:37)
 ```
 
 ### bandit
