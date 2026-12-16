@@ -303,6 +303,8 @@ def printed_checks(ine_dir: Path) -> dict[ColumnKey, int]:
     out = {}
     for p in sorted(ine_dir.glob("cuadro_*_departamentos.csv")):
         code = p.name.split("_")[1]
+        if not re.fullmatch(r"[A-D]\d{1,2}", code):
+            continue  # report tables only, as column_variables
         with p.open(encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f):
                 out.update(

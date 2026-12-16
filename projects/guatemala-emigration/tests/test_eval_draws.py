@@ -135,6 +135,9 @@ def test_printed_checks_and_column_set(tmp_path):
     (tmp_path / "cuadro_A3_departamentos.csv").write_text(
         "departamento,jefe_hogar,hijo\nTotal País,10,20\nZacapa,1684,\n", encoding="utf-8"
     )
+    (tmp_path / "cuadro_16_hogares_con_emigrante_1992_2002_departamentos.csv").write_text(
+        "departamento,pct_total,estado\nZacapa,3.1,verificado: dos lectores + suma + fila\n", encoding="utf-8"
+    )
     checks = es.printed_checks(tmp_path)
     assert checks == {
         ("A3", "Total País", "jefe_hogar"): 10,
