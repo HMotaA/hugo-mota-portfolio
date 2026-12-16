@@ -248,3 +248,10 @@ Newest first. Every change gets an entry.
 - **docs(plan):** the approved emigration plan (v4), with the owner's decisions and two cold reviews applied.
 - **feat(data):** the checked 2002 census annex tables (INE report, extracted from a scan; 5,008 of 5,016 columns
   sum to the report's printed totals; 74 doubtful cells left empty), with SHA-256 checksums.
+
+## 2026-12-16: M1 extraction, T-101 to T-103
+
+- `extraction/`: the method and records that read the INE 2002 report, imported byte-identical from the
+  extraction repo (`extraction/SOURCE.md` lists the source commit and every file's SHA-256).
+- `reports/extraction/box_test.csv` and `box_test_review.md`: the box test on 500 confirmed cells, 0 wrong boxes.
+- `data/cells/index.jsonl`: 75,468 municipal count cells with their boxes (74,393) or the reason a box is missing.

@@ -637,3 +637,18 @@ brief's command, and should have been named.
   `printf '\n' >> src/mde.py` instead of the edit tool. **Second brief in a row with that shell append:** the write
   tool seems to drop the final newline and the hygiene test catches it. Proposed (retrospective): briefs say "if the
   file lacks a final newline, add it with the edit tool".
+
+## B-056: cell index of the 2002 report (2026-12-16)
+
+- **Why:** M1 T-103. One row per municipal count cell (averages left out), its box from T-102, `estado`,
+  `lectores`, in `contracts/cell.schema.json` v1.0.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 4 functions plus `main`, 62 s (34 s in the tool log, 83%
+  generating). **First attempt: accepted.**
+- **Tests:** 9 (10 with the hygiene test), passed twice (second run in reverse order); ruff format, ruff (full
+  config) and mypy strict clean. **Planted bugs:** 12, all caught (after one test added: `tilted_page` must use the
+  box's page).
+- **Comparison:** the source equals the reference except the module docstring and one equivalent dict
+  comprehension in `load_boxes`. `data/cells/index.jsonl` (75,468 rows) is byte-identical to the reference's.
+- **Tool log** (`log_audit.py --brief`): 4 calls (1 read, 1 write, 2 shell: the brief's command); 0 findings; no
+  command names `gtm-private`. The dry run first failed one lint (the final-newline sentence not in its exact words);
+  fixed before the run.
