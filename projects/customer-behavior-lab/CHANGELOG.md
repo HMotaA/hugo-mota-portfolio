@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added (M7 part B: E6, the fairness test, PR #15)
+- E6 asked the recorded persona model (Qwen3.6-27B) 660 times whether 40 customers would take the offer, changing
+  only their age or only their marital status, under rules committed before any call (`reports/e6/`).
+- Age: no shift detected at the pre-registered 10-point bar in either direction (to 30: -3.3 points, range -12.2 to
+  +4.4; to 60: +5.2, range -4.7 to +15.6). Shifts up to about 15 points aren't ruled out.
+- Marital, single to married: shift by the pre-registered bar (n=8 customers, +27.1 points, range +8.3 to +52.1).
+  Eight comparisons were tested with no correction, so if nothing really shifted the chance of at least one false
+  hit is about 34% (descriptive, computed after). The other five marital directions show no shift detected at the
+  10-point bar.
+- The theme hand check passed at exactly 34 of 40, the bar itself, with no margin. One example answer failed the
+  hand check (a different payday) and its pair was skipped.
+
 ### Changed (process fixes, PR #12)
 - CI's site job may run 25 minutes instead of 15. It was not hanging: on PR #11 it took 13-14 minutes, and on PR #12
   the end-to-end step grew from 4.5 to 5.6 minutes (the new text-floor tests) and Lighthouse from 7.6 to 8.2 minutes,
