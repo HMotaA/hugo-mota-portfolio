@@ -255,6 +255,8 @@ Newest first. Every change gets an entry.
   extraction repo (`extraction/SOURCE.md` lists the source commit and every file's SHA-256).
 - `reports/extraction/box_test.csv` and `box_test_review.md`: the box test on 500 confirmed cells, 0 wrong boxes.
 - `data/cells/index.jsonl`: 75,468 municipal count cells with their boxes (74,393) or the reason a box is missing.
+- Extraction pre-registration `docs/prereg-extraction.md` (6e399ed, pushed before any reading) and the drawn sets
+  in `data/eval/`: page split, 2,500 representative cells, 120 + 120 whole columns, 647 decoys (Amendment 1).
 - `data/eval/hard_set.jsonl` and `HARD-SET.md`: 209 cells read by Hugo, his typed answer as truth; exclusions and
   differences from the published values listed.
 - `make cells`: rebuilds the working layout, boxes, index and crops (crops stay on the Mac; `data/cells/crops.sha256` is

@@ -223,3 +223,29 @@ near_perfect_error_upper_ci_max: 0.010
 ```
 
 Prereg commit: 6e399ed (pushed to origin/feat/gtm-m1-extraction on 2026-12-16, before any reading).
+
+## Amendment 1 — 2026-12-16, before results
+
+**What happened.** The sets were drawn (T-107) by `python scripts/m1_draw_sets.py` at commit 8f49b58, under this rule
+as committed in 6a72664; no reading exists yet. Two fixes came first, neither touching a rule. The first draw attempt
+(code at 19ef311) stopped before writing anything, because the printed-check reader also opened the national table
+`cuadro_16_...`; f1ae00d limits it to tables A1 to D5. Then the gate found that the prereg git check sat in `src/`,
+where no module may call subprocess; 8f49b58 moves it to the script. The draw run at f1ae00d and the run at 8f49b58
+gave byte-identical files.
+**Change.** No rule changes. Recorded here: the sets and their SHA-256s (bytes as committed):
+- `data/eval/page_split.json` a777d06ab427fb742098d3cf03db345c65457ca1c9e472776ea54cce609de960: 38 test, 9
+  validation and 85 train pages; train holds 48,372 verified boxed cells (stop rule 30,000: passed).
+- `data/eval/representative.jsonl` 918f0740e25f13092aff301b257507aba34d07cb828ee2f09f02f5c6466bdd33: 2,500 cells in
+  28 strata (smallest 8, the whole stratum; largest 289) from 21,367 eligible cells.
+- `data/eval/columns_test.jsonl` dd3acbdc7b59164fe5e92a1e73fa4748eb16b3c950e8464c61861914eaecb9c9: 120 columns,
+  1,941 cells; `data/eval/columns_validation.jsonl`
+  5765d663b1d43fcd0c3ef785151a83cef2b4dd4c965840f8b5a5163d25bf63ed: 120 columns, 1,809 cells. Every column's cells
+  sum to its printed check (checked by a second script).
+- `data/eval/decoys.jsonl` 3ed83d8eddf5b33976ffe09fbc0d1c42f4847ccaae2d438e1226f140388af43d: 647 decoys
+  (representative 251, hard 21 of which 10 from page 89, test columns 194, validation columns 181), none in any set.
+- `data/eval/hard_set.jsonl` unchanged (92af864a...).
+- Eligible representative cells per reader (from `lectores`, not from any reading): qwen 2,315, claude_blind 2,452
+  (both 2,311), vision_ocr 44. So vision_ocr is "not testable" on H1 and H3 is "not testable", as the rule says.
+- The comparison with `export_cells.py`'s old page split, promised in Definitions, cannot be made exactly: it needs
+  the method's intermediate `muni_verified.json`, which is not in the imported records. The old 300-cell held-out
+  set is only cited, never re-scored, so no M1 result depends on it.

@@ -345,3 +345,23 @@ modules), asked in the M0 PR.
   - a failed decoy round is kept beside its re-run.
 - Power, computed now: with 2,500 eligible cells the bar passes at most 12 errors, with a pass chance of 0.998 at a
   true error of 0.2%, 0.958 at 0.3% and 0.519 at 0.5%.
+
+### T-107: sets drawn (2026-12-16)
+
+- Draw code is judge-written in `src/eval_sets.py`: `draw`, 17 tests, 18 planted bugs caught. It was committed
+  before the draw (19ef311, f1ae00d, 8f49b58). The first run stopped on `cuadro_16` before any output (fixed in
+  f1ae00d). The gate's `test_no_direct_subprocess` then failed on the git check in `src/`; it moved to
+  `scripts/m1_draw_sets.py` (8f49b58). I undid my unpushed sets commit, re-drew through the script and got
+  byte-identical files.
+- Results:
+  - pages: 38 test, 9 validation, 85 train; 48,372 train cells;
+  - representative: 2,500 cells in 28 strata;
+  - columns: 120 + 120 whole columns, all summing to their printed check;
+  - decoys: 647.
+- A second script (pandas) rechecked all of these: test pages only, no barred status, no hard-set overlap, column sums
+  equal to the printed checks, no decoy in any set.
+- Hashes are in prereg Amendment 1 ("sets drawn, no rule change", before results).
+- vision_ocr has 44 eligible representative cells, so H1 and H3 are "not testable" for it, as the rule said before
+  the draw.
+- Radon: draw_sets C (19) and page_split C (12), both from comprehensions and guard clauses. Each is one linear pass,
+  so no split.
