@@ -1,5 +1,5 @@
 # Stubs from M0 (CLAUDE.md "Commands"); each milestone fills its own targets.
-PY := /opt/anaconda3/bin/python3
+PY := .venv/bin/python
 
 .PHONY: paths test lint
 

@@ -19,3 +19,16 @@ Approving this list lets Claude Code, on this Mac, in projects/guatemala-emigrat
 Nothing else is installed. No model is downloaded. A package not on this list needs a new yes.
 Disk: about 0.15 GB to download (wheel sizes on PyPI, 2026-12-15); installed, torch unpacks to several times its
 wheel, so plan for under 1 GB (an estimate; T-003 measures the real size after install). The disk has 1.2 TB free.
+
+## Done (2026-12-15, after Hugo's yes)
+
+- `.venv` is a link to `~/gtm-work/venv-guatemala` (outside iCloud-synced Documents; Hugo's rule for big files), made
+  with `--system-site-packages`. `.gitignore` ignores both `.venv/` and the link `.venv`.
+- `requirements-extra.lock`: 14 wheels with SHA-256 from pip's resolver report: the 4 approved packages and 10 pinned
+  dependencies (cyclonedx-python-lib, license-expression, packageurl-python, py-serializable, boolean.py,
+  CacheControl, pip 26.3.1 inside the venv only, pip_api, pip-requirements-parser, stevedore). Installed with
+  `--require-hashes --no-deps` in 15 s. Measured size: 652 MB.
+- The study's packages still load from `/opt/anaconda3` at the recorded versions; `pip check` is clean; PyTorch 2.15.0
+  sees the Apple GPU (MPS).
+- `.venv/bin/ruff` links to `/opt/anaconda3/bin/ruff` (0.15.1): ruff's launcher looks for its binary beside the
+  venv's Python. Nothing installed for it.

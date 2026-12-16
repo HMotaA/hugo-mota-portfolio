@@ -154,3 +154,12 @@ with P3 at the gap map and do M0 after P3.
   found `reports/parecidos/resumen.json` in the `results-part3-households.md` line: read as CSV, it had checked
   nothing. Without it, all 3 intervals still match `reports/tipos_hogares/cuotas.csv`, so no number was hidden.
   Removed from `.gates`.
+
+### T-003 (finished): installs after stop S3
+
+- Hugo approved the list (relayed from another session with the question he answered; 2026-12-15). Installed as
+  `docs/plans/INSTALL.md` "Done" says.
+- **Switch check:** every `.gates` line run on `/opt/anaconda3/bin/python3` and on `.venv/bin/python`: 15 of 15 exit
+  the same once ruff's binary was linked (the first venv run of the lint line failed: ruff's launcher found no binary
+  in the venv); printed output identical on all 14 other lines, pytest 376 passed on both. `.gates` and the Makefile
+  now use `.venv/bin/python`. The other Guatemala checkout got the same `.venv` link.
