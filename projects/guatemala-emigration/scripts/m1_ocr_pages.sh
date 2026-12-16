@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 WORKERS="${1:-6}"
 MIN_FREE_GB=10
 W=data/work
-LOCK=run/heavy.lock
+LOCK="$PWD/run/heavy.lock"  # absolute: the script cds into data/work before its exit trap runs
 PY=/opt/anaconda3/bin/python3
 
 free_gb() {
