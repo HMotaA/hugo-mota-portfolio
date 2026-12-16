@@ -601,3 +601,12 @@ sized by memory, room left for Qwen, no needless disk writes, the same answers a
 - **Prevention (this project):** every brief's final run includes the source-scan tests
   (`tests/test_src_hygiene.py tests/test_r_calls.py::test_no_direct_subprocess`). Proposed for the studio: the dry
   run also runs every test that reads `src/` as text.
+
+## Correction to B-050 and B-052 tool-log notes (2026-12-15)
+
+The studio's new `log_audit.py --brief` (portfolio-studio PR #16) lists the brief's own final command as INFO and
+still fails any variant. Rerun on the saved logs: B-048 and B-053 pass. Two findings that I had logged as "only the
+expected final command" were variants: in B-050 the coder ran `ls src tests; cat pyproject.toml` (folder names and a
+config file it may read); in B-052 it ran its own lint-and-test command, with arguments different from the brief's.
+Both are harmless (no file in a forbidden folder was opened, nothing was written), but they were real calls, not the
+brief's command, and should have been named.
