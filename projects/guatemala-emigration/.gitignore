@@ -5,6 +5,7 @@ __pycache__/
 .venv/
 .venv
 data/work/
+data/work
 data/cells/crops/
 logs/
 run/
