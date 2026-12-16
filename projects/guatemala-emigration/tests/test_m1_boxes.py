@@ -34,7 +34,7 @@ def test_recorded_box_wins_over_rebuilt():
     special = {
         "A1|Sololá|3|1": {"image": "page", "page": 71, "box": [0.1, 0.2, 0.3, 0.4], "source": "tilt/boxes_v2.json"}
     }
-    rec = boxes.cell_record(CELL, 1, ROW, (special, {}), False)
+    rec = boxes.cell_record(CELL, 1, {"page": 70, "box": [0, 0, 1, 1], "source": "rebuilt"}, (special, {}), False)
     assert rec["source"] == "tilt/boxes_v2.json"
     assert rec["page"] == 71
     assert rec["box"] == [0.1, 0.2, 0.3, 0.4]
@@ -49,14 +49,29 @@ def test_recovered_row_takes_its_lost_row_box():
     assert rec["page"] == 70
 
 
-def test_rebuilt_box_is_the_method_cell_box():
-    rec = boxes.cell_record(CELL, 1, ROW, ({}, {}), False)
-    assert rec["source"] == "rebuilt"
+def test_rebuilt_box_falls_back_to_the_export_box():
+    rec = boxes.cell_record(CELL, 1, boxes.rebuilt_box(None, ("A1", "Sololá", 3, 1), ROW), ({}, {}), False)
+    assert rec["source"] == "rebuilt export box"
+    assert rec["page"] == 70
     left, top, right, bottom = rec["box"]
     assert abs(left - 0.35) < 1e-9  # cols[1] - 0.05, wider than cols[0] + 0.004
     assert abs(right - 0.404) < 1e-9
     assert abs(top - (0.5 - 0.0092)) < 1e-9
     assert abs(bottom - (0.5 + 0.0092)) < 1e-9
+
+
+def test_rebuilt_box_prefers_the_method_row_fit():
+    def boxer(code, dept, i, j):
+        assert (code, dept, i, j) == ("A1", "Sololá", 3, 1)
+        return [72, 0.31, 0.49, 0.36, 0.5, "row fit"]
+
+    got = boxes.rebuilt_box(boxer, ("A1", "Sololá", 3, 1), ROW)
+    assert got == {"page": 72, "box": [0.31, 0.49, 0.36, 0.5], "source": "rebuilt v3 (row fit)"}
+
+
+def test_no_row_label_falls_back_to_the_export_box():
+    got = boxes.rebuilt_box(lambda *k: None, ("A1", "Sololá", 3, 1), ROW)
+    assert got["source"] == "rebuilt export box"
 
 
 def test_no_geometry_gives_no_box():

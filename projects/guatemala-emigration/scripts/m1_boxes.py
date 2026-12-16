@@ -12,9 +12,13 @@ Prints one summary line (JSON); writes data/work/boxes.jsonl and data/work/boxes
 """
 
 import csv
+import importlib.util
 import json
+import os
+import shutil
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -22,7 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "extraction" / "method"))
 from export_cells import cell_box  # noqa: E402
 
+METHOD = ROOT / "extraction" / "method"
 REC = ROOT / "extraction" / "records"
+Boxer = Callable[[str, str, int, int], list[Any] | None]
 Recorded = tuple[dict[str, dict[str, object]], dict[str, list[list[float]]]]
 LONG = ROOT / "data" / "ine2002" / "censo2002_municipios_formato_largo.csv"
 
@@ -66,7 +72,7 @@ def block_rows(raw: dict[str, Any], code: str, dept: str) -> list[dict[str, Any]
 
 
 def cell_record(
-    c: dict[str, str], j: int, m: dict[str, Any] | None, recorded: Recorded, recovered: bool
+    c: dict[str, str], j: int, rebuilt: dict[str, Any] | None, recorded: Recorded, recovered: bool
 ) -> dict[str, Any]:
     """Return the box record of one published cell; the method's recorded boxes win over the rebuilt geometry."""
     special, lost = recorded
@@ -91,9 +97,38 @@ def cell_record(
             "box": lost[f"{code}|{dept}|{label}"][j],
             "source": "lost_rows_boxes.json",
         }
-    if m is not None:
-        return rec | {"image": "page", "page": m["page"], "box": list(cell_box(m, j)), "source": "rebuilt"}
+    if rebuilt is not None:
+        return rec | {"image": "page"} | rebuilt
     return rec | {"image": None, "box": None, "source": "none"}
+
+
+def rebuilt_box(boxer: Boxer | None, key: tuple[str, str, int, int], m: dict[str, Any]) -> dict[str, Any]:
+    """Return the method's final per-row box (tilt_boxes_v3.make_box) for a rebuilt row, else its export box."""
+    found = boxer(*key) if boxer is not None else None
+    if found is not None:
+        return {"page": found[0], "box": list(found[1:5]), "source": f"rebuilt v3 ({found[5]})"}
+    return {"page": m["page"], "box": list(cell_box(m, key[3])), "source": "rebuilt export box"}
+
+
+def load_boxer(work: Path) -> Boxer:
+    """Return tilt_boxes_v3.make_box, run inside work/v3 (the relative layout the method's script expects)."""
+    base = work / "v3"  # work/ocr is the compiled OCR tool, so the method's layout goes one level down
+    ocr = base / "ocr"
+    ocr.mkdir(parents=True, exist_ok=True)
+    for name, target in (("muni_raw.json", "../../muni_raw.json"), ("mh", "../../mh")):
+        if not (ocr / name).exists():
+            (ocr / name).symlink_to(target)
+    for name in ("export_cells.py",):
+        shutil.copyfile(METHOD / name, ocr / name)
+    (ocr / "muni_a1_r3.json").write_text("{}", encoding="utf-8")  # read at import, used only by the method's CLI
+    os.chdir(base)
+    spec = importlib.util.spec_from_file_location("tilt_boxes_v3", METHOD / "manual_read3" / "tilt_boxes_v3.py")
+    if spec is None or spec.loader is None:
+        raise ImportError("tilt_boxes_v3.py not found")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    boxer: Boxer = mod.make_box
+    return boxer
 
 
 def build(work: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -101,6 +136,7 @@ def build(work: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     raw = json.loads((work / "muni_raw.json").read_text(encoding="utf-8"))
     lost = json.loads((REC / "lost_rows_boxes.json").read_text(encoding="utf-8"))
     special, cols = special_boxes(), columns()
+    boxer = load_boxer(work)
     records: list[dict[str, Any]] = []
     unmatched: list[dict[str, Any]] = []
     agree: Counter[bool] = Counter()
@@ -111,7 +147,8 @@ def build(work: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         ocr_rows = block_rows(raw, code, dept)
         lost_here = {k.split("|", 2)[2] for k in lost if k.startswith(f"{code}|{dept}|")}
         n_ocr = sum(1 for i in rows if rows[i][0]["municipio_ocr"] not in lost_here)
-        if ocr_rows is None or len(ocr_rows) != n_ocr:
+        every_row = ocr_rows is not None and len(ocr_rows) == len(rows)  # the OCR found the recovered rows too
+        if ocr_rows is None or len(ocr_rows) not in (n_ocr, len(rows)):
             unmatched.append(
                 {
                     "cuadro": code,
@@ -126,14 +163,14 @@ def build(work: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         for i in sorted(rows):
             label = rows[i][0]["municipio_ocr"]
             m = None
-            if label not in lost_here and ocr_rows is not None:
+            if ocr_rows is not None and (every_row or label not in lost_here):
                 m, k = ocr_rows[k], k + 1
             for c in rows[i]:
-                rec = cell_record(c, cols[code].index(c["variable"]), m, (special, lost), label in lost_here)
-                if rec["source"] == "rebuilt" and c["valor"] != "" and m is not None:
-                    j = rec["col"]
-                    if m["cells"][j] is not None:
-                        agree[m["cells"][j] == int(c["valor"])] += 1
+                j = cols[code].index(c["variable"])
+                box = rebuilt_box(boxer, (code, dept, k - 1, j), m) if m is not None else None
+                rec = cell_record(c, j, box, (special, lost), label in lost_here)
+                if m is not None and c["valor"] != "" and m["cells"][j] is not None:
+                    agree[m["cells"][j] == int(c["valor"])] += 1
                 records.append(rec)
     summary = {
         "cells": len(records),

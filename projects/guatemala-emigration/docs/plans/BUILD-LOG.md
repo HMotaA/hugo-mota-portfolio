@@ -277,3 +277,25 @@ modules), asked in the M0 PR.
 - Commit 1 (8434684): byte-identical copy, checked file by file with SHA-256, plus `tests/test_vision_reader.py`
   and its fixture (12 crops). Commit 2: only the test's import path; 9 tests pass. Commit 3: the imported test's 7
   ruff findings and its formatting are added to the code-audit baseline (it predates the standard).
+
+### T-102: working layout and box test (2026-12-16)
+
+- `make paths` found no extraction working folder (`extraction_work: null`), and `muni_verified.json` is nowhere on
+  the Mac, so the boxes were rebuilt in `data/work` (a link to `~/gtm-work/m1-work`, ignored):
+  pages rendered at the method's scale 2.2 (278 pages, 46 s); Vision OCR with the method's t2 and t3 tilings and
+  merge (`scripts/m1_ocr_pages.sh`, 6 workers, 161 municipal pages, 1,872 s; it waited 17 minutes for 10 GB free
+  while the Consultant session's Llama ran); the method's `combine.py` (all 23 tables; A3 17 of 22 departments,
+  page 89 as before).
+- `scripts/m1_boxes.py`: 75,468 count cells (averages left out). Boxes: v3 row fit 72,404, v3 page model 1,278,
+  export-box fallback 295, recorded re-boxes 517 (tilt v2 320, page 89 101, recovered rows 67, D1 29), none 974
+  (9 blocks the rebuild did not parse: A3 Izabal, Zacapa, Chiquimula, Jalapa, Jutiapa; B3 Guatemala, El Progreso;
+  C2 El Progreso, Sacatepéquez). The rebuilt rows read the published value in 63,549 of 63,702 cells (99.8%).
+- **First attempt failed the box test: 13.8% wrong.** It boxed the bulk with `export_cells.cell_box`, which is
+  ±0.0092 of the page tall while printed rows are about 0.011 apart, so every box also held the row above or below.
+  Fix: the method's final box function (`manual_read3/tilt_boxes_v3.make_box`, row fit ±0.0048) for every rebuilt
+  cell. The box test did its job; the brief already said "the method's final box sources", I had applied them only
+  to the cells the method re-boxed.
+- Box test (`scripts/m1_box_test.py`, seed 20261216, 500 of 74,393 confirmed cells): 419 right, 80 no number,
+  1 wrong, 0 one row off; under the 2% stop. Hand review of all 81 (`reports/extraction/box_test_review.md`): 0
+  wrong boxes; 6 fallback boxes clip a thin digit at the right edge, so T-104 crops add 0.004 page widths on the
+  right. Cells with no box (974) are excluded from crops and listed in `data/work/boxes_summary.json`.
