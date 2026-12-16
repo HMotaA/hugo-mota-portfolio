@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed (process fixes, PR #12)
+- CI's site job may run 25 minutes instead of 15. It was not hanging: on PR #11 it took 13-14 minutes, and on PR #12
+  the end-to-end step grew from 4.5 to 5.6 minutes (the new text-floor tests) and Lighthouse from 7.6 to 8.2 minutes,
+  which pushed the job past 15 on both runs. Splitting Lighthouse into its own job is in the BACKLOG.
+
 ### Fixed (M7 A1: the chapter bar, the slider, the galaxy labels)
 - Chapter 5's slider no longer shows the browser's default grey; the accent draws its fill and thumb (F5, B-075,
   written by the local coder, identical to the reference).
