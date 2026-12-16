@@ -142,6 +142,6 @@ End the file with `if __name__ == "__main__": raise SystemExit(main(sys.argv[1:]
 
 ## Rules
 - Only create `src/predict_ml_posthoc.py`. No other file. Type hints and a one-line docstring on every function (the
-  docstrings above, word for word). The file ends with a newline.
+  docstrings above, word for word). Every file ends with a newline.
 - After your last edit, run all of these again and stop only when that final run passes:
   `.venv/bin/python -m ruff check src tests && .venv/bin/python -m pytest -q tests/test_predict_ml_posthoc.py tests/test_src_hygiene.py tests/test_r_calls.py::test_no_direct_subprocess`
