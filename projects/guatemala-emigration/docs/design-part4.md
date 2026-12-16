@@ -178,3 +178,15 @@ not the plan's §4 amendment 2.
 
 **Approved by Hugo, 2026-12-09 ("Approve all three"),** before any Part 4 outcome was read. None of them changes the question, the window, the models' roles
 or the winner rule.
+
+## 7. Disclosure: the locked departments were not clean for Part 4's municipal level (dated 2026-12-15, after Part 4's results)
+
+At step 9 of the plan (Part 2 prediction, `docs/results-prediction.md`, test table), the 4 test departments' 2018
+outcomes were opened: the municipal share of households with an emigrant who left in 2008–2018. Part 4's outcome is
+built from the same 2018 emigration records, so its municipal level was already seen for those departments when the
+Part 4 locked test was designed. The locked test is therefore not a clean holdout for the outcome's municipal level;
+the person-level traits (age, sex, household traits) of those departments had not been opened.
+
+This disclosure was due before any Part 4 outcome (hand-off task T-008) and is added after them: Part 4 was finished
+on 2026-12-14, before M0 ran. The design is not changed. Whether to amend the Part 4 locked-test claim is Hugo's
+decision (hand-off stop S4).

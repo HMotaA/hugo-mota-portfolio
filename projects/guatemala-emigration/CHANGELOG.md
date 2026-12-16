@@ -2,6 +2,12 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-15: Part 4 locked-department disclosure (M0 T-008, D-34)
+
+- `docs/design-part4.md` §7 and a line in `docs/results-part4.md` §6: the 4 test departments' municipal emigration
+  shares were opened at Part 2's step 9, so Part 4's locked test is not clean for the outcome's municipal level.
+  Disclosed after Part 4's results (it was due before). No number or rule changed.
+
 ## 2026-12-15: footnote for baseline (b)'s "calibrated" (M0 T-005)
 
 - `docs/results-prediction.md`: (b)'s "yes" now says it is the pre-registered slope and coverage rule only, and that

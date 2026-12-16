@@ -170,3 +170,10 @@ with P3 at the gap map and do M0 after P3.
   1.16 in 0.8–1.2, coverage 89% in 80–97%, `plan-emigration-drivers.md` step 6), not the level (−1.28 points,
   calibration-in-the-large). The card's fix list named the gap but not the wording; the content comes from the
   doc's own D3 paragraph. No number changed; `interval_check` 6 of 6, `claim_check` pass.
+
+### T-008: Part 4 locked-department disclosure (late)
+
+- `docs/design-part4.md` §7, a line in `results-part4.md` §6, D-34, CHANGELOG. The task's acceptance (committed and
+  pushed before any Part 4 outcome) could not be met: Part 4 finished on 2026-12-14, before M0 ran, and none of its
+  docs named the step-9 opening. Disclosed as late, with no change to the design. Stop S4 (amend or keep the
+  locked-test claim) stays for Hugo at M7.
