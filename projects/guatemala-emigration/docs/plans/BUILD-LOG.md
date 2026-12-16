@@ -138,3 +138,12 @@ with P3 at the gap map and do M0 after P3.
   417,491,714 and 8,950,185 bytes); `extraction_work` is null (no `muni_verified.json` under the roots, nor in the Cline
   workspace or `~/gtm-work`): not a stop; T-102 handles it. `extraction_worktree` does not exist yet (M1).
 - `.gates`: ruff now also checks `scripts/`.
+
+### T-003: install list (stop S3)
+
+- Import test only: missing are torch, pip-tools, bandit and pip-audit; jsonschema, pypdfium2 and pyyaml are present.
+  LightGBM is missing but not needed (design-part4 §4). R 4.4.2, mgcv 1.9.1, no renv. `docs/plans/INSTALL.md` and
+  `requirements-extra.in` written; wheel sizes read from PyPI.
+- **Mistake found:** the F1 note said no PDF reader was installed; pypdfium2 is. Root cause: I checked two tools by
+  name (pypdf, poppler) instead of import-testing the template's list. Corrected on the card. Lesson: check "is a tool
+  installed" by importing every candidate on the plan's list, not the ones that come to mind.
