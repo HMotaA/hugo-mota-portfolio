@@ -35,6 +35,7 @@ def _neighbours(path: Path) -> Path:
     return path
 
 
+@pytest.mark.needs_r
 def test_model_c_shapes_and_interval(tmp_path: Path) -> None:
     """Held-out department (a factor level unseen in training) gets finite predictions inside their intervals."""
     f = _frame()
@@ -45,6 +46,7 @@ def test_model_c_shapes_and_interval(tmp_path: Path) -> None:
     assert ((out["lo"] < out["pred"]) & (out["pred"] < out["hi"])).all()
 
 
+@pytest.mark.needs_r
 def test_model_c_pinned_reference_values(tmp_path: Path) -> None:
     """Values pinned from the reference: fixed part only, variance = fixed + department + municipality + spatial."""
     f = _frame()

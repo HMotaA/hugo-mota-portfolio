@@ -37,6 +37,7 @@ def test_constants_and_seed6() -> None:
     assert pf.R_SCRIPT.name == "part4_glm.R" and pf.R_SCRIPT.parent.name == "src"
 
 
+@pytest.mark.needs_r
 def test_fit_predict_logistic(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """The R model with the municipality intercept predicts held-out cells close to the truth; R's log is kept."""
     log = tmp_path / "r.log"

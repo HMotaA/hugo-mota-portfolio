@@ -177,3 +177,10 @@ with P3 at the gap map and do M0 after P3.
   pushed before any Part 4 outcome) could not be met: Part 4 finished on 2026-12-14, before M0 ran, and none of its
   docs named the step-9 opening. Disclosed as late, with no change to the design. Stop S4 (amend or keep the
   locked-test claim) stays for Hugo at M7.
+
+### T-004: R guard
+
+- `tests/conftest.py` and a `needs_r` marker on the 21 test functions (22 cases) that fail when `Rscript` is
+  hidden from PATH (found by running the suite with a PATH that keeps every /usr/local/bin tool except R and Rscript).
+  Without R: 354 passed, 22 skipped with "Rscript not found; runs on the Mac", 0 failures. With R: the gate's
+  pytest line.

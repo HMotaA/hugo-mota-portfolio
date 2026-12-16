@@ -43,6 +43,7 @@ def _run(tmp_path: Path, tr: pd.DataFrame, te: pd.DataFrame, muni_re: str) -> tu
     return json.loads(paths[3].read_text(encoding="utf-8")), pred
 
 
+@pytest.mark.needs_r
 def test_predicts_fixed_part_for_held_out(tmp_path: Path) -> None:
     """Held-out department: predictions equal the fixed part (random intercepts 0), close to the true model."""
     rng = np.random.default_rng(1)
@@ -56,6 +57,7 @@ def test_predicts_fixed_part_for_held_out(tmp_path: Path) -> None:
     assert info["segundos"] >= 0
 
 
+@pytest.mark.needs_r
 def test_department_only_and_fit_only(tmp_path: Path) -> None:
     """muni_re FALSE: one smooth term; an empty test frame writes no predictions."""
     rng = np.random.default_rng(2)
@@ -64,6 +66,7 @@ def test_department_only_and_fit_only(tmp_path: Path) -> None:
     assert pred is None and info["suaves"] == 1 and info["filas_prueba"] == 0
 
 
+@pytest.mark.needs_r
 @pytest.mark.parametrize("muni_re", ["TRUE", "FALSE"])
 def test_level_order_kept(tmp_path: Path, muni_re: str) -> None:
     """Test rows in a different order from training still get their own levels' effects."""
@@ -76,6 +79,7 @@ def test_level_order_kept(tmp_path: Path, muni_re: str) -> None:
     assert np.abs(pred["p"].to_numpy() - truth[order]).max() < 0.004
 
 
+@pytest.mark.needs_r
 def test_missing_levels_in_held_out(tmp_path: Path) -> None:
     """A held-out frame without the first levels (no men, no age 10) keeps the training coding."""
     rng = np.random.default_rng(4)
