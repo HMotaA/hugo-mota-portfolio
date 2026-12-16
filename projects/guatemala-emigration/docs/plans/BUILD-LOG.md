@@ -299,3 +299,17 @@ modules), asked in the M0 PR.
   1 wrong, 0 one row off; under the 2% stop. Hand review of all 81 (`reports/extraction/box_test_review.md`): 0
   wrong boxes; 6 fallback boxes clip a thin digit at the right edge, so T-104 crops add 0.004 page widths on the
   right. Cells with no box (974) are excluded from crops and listed in `data/work/boxes_summary.json`.
+
+### T-103 and T-104: cell index and crops (2026-12-16)
+
+- T-103 (B-056): `data/cells/index.jsonl`, 75,468 cells, 0 duplicate ids, 0 schema errors; every verified cell has a
+  box (74,393) or a reason (974 unparsed blocks, 101 page-89 screenshot cells). Tracked, 34 MB.
+- T-104 (B-057): the working files `export_cells.py` needs are gone, so the acceptance ran the method's own
+  `export_cells.crop` on 200 seeded cells (seed 20261216): 200 of 200 equal. Right margin 0.004 page widths: on
+  3,000 boxes it adds no wrong reading and recovers 5 clipped digits (v3 had narrowed the margin to 0.001 for the D1
+  column bug; next-column numbers start at least about 0.02 of the page away). 4.4 renders of the 161 municipal pages
+  (227 MB) in `data/work/mh/png44`. Crops (581 MB) in `data/cells/crops`, a link to `~/gtm-work/m1-work/crops`,
+  ignored; `data/cells/crops.sha256` tracked (148,786 lines). 30 random crops looked at: each shows its value.
+- `make cells` now runs the chain (`scripts/m1_ocr_pages.sh` sets up `data/work` itself: method copies, the OCR
+  tool, renders, OCR, combine). A re-run skipped the done work and rebuilt `muni_raw.json` byte-identically. Fixed on
+  the way: the OCR script left a stale `run/heavy.lock` (relative path in its exit trap after a `cd`).

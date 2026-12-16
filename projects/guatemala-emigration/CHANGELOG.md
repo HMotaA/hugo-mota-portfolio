@@ -255,3 +255,5 @@ Newest first. Every change gets an entry.
   extraction repo (`extraction/SOURCE.md` lists the source commit and every file's SHA-256).
 - `reports/extraction/box_test.csv` and `box_test_review.md`: the box test on 500 confirmed cells, 0 wrong boxes.
 - `data/cells/index.jsonl`: 75,468 municipal count cells with their boxes (74,393) or the reason a box is missing.
+- `make cells`: rebuilds the working layout, boxes, index and crops (crops stay on the Mac; `data/cells/crops.sha256` is
+  tracked).

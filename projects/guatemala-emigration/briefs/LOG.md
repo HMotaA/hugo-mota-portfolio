@@ -652,3 +652,19 @@ brief's command, and should have been named.
 - **Tool log** (`log_audit.py --brief`): 4 calls (1 read, 1 write, 2 shell: the brief's command); 0 findings; no
   command names `gtm-private`. The dry run first failed one lint (the final-newline sentence not in its exact words);
   fixed before the run.
+
+## B-057: cell crops at scales 2.2 and 4.4 (2026-12-16)
+
+- **Why:** M1 T-104. 64x150 right-aligned crops at scale 2.2 (the method's `export_cells.crop`) and plain crops at
+  scale 4.4 for the vision readers, each box widened 0.004 page widths to the right (T-102 box review).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 4 functions plus `main`, 41 s (37.5 s in the tool log, 84%
+  generating). **First attempt: accepted.**
+- **Tests:** 10 (11 with the hygiene test), passed twice (second run in reverse order); ruff format, ruff (full
+  config) and mypy strict clean. **Planted bugs:** 12, all caught.
+- **Comparison:** the source equals the reference except the module docstring. On the full data (74,393 cells,
+  148,786 PNGs, 47 s) `crops.sha256` is byte-identical to the reference's. The s22 crops equal the method's
+  `export_cells.crop` on 200 of 200 seeded cells.
+- **Tool log** (`log_audit.py --brief`): 6 calls; 0 findings; no command names `gtm-private`. Variants, all
+  harmless and on its own file: `ruff format src/crops.py` (a formatter write) with `git diff --stat`, and
+  `grep`/`tail | xxd` to check the noqa comment and the final newline. The dry run first failed one lint (the brief
+  named a file in a folder it forbids); reworded before the run.

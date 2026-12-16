@@ -1,6 +1,8 @@
 #!/bin/bash
-# M1 T-102 (judge-written): Vision OCR of the 161 municipal pages with the method's own tilings (t2, t3, merged tm),
-# in data/work (a link to ~/gtm-work/m1-work, outside iCloud). Resumable: a page whose .tsv exists is skipped.
+# M1 T-102 (judge-written): the working layout in data/work (a link to ~/gtm-work/m1-work, outside iCloud): copies
+# the method's scripts, compiles its Vision OCR tool, renders the pages at scale 2.2 (all) and 4.4 (municipal), runs
+# Vision OCR with the method's own tilings (t2, t3, merged tm) and the method's combine step (muni_raw.json).
+# Resumable: a render or .tsv that exists is skipped.
 # Takes run/heavy.lock (docs/runbooks/mac.md) and waits until at least MIN_FREE_GB of memory is free.
 # usage: bash scripts/m1_ocr_pages.sh [workers]
 set -euo pipefail
@@ -32,7 +34,15 @@ EOF
 )
 start=$(date +%s)
 echo "start $(date -u +%FT%TZ) pages $(echo $PAGES | wc -w) workers $WORKERS free ${MIN_FREE_GB}+GB"
+PDF=$($PY -c "import yaml; print(yaml.safe_load(open('config/paths.yaml'))['pdf_2002']['path'])")
+cp extraction/method/*.py extraction/method/*.swift "$W"/
 cd "$W"
+mkdir -p mh/png mh/png44 mh/t2 mh/t3 mh/tm
+[ -x ocr ] || swiftc -O -o ocr ocr.swift
+[ "$(ls mh/png | wc -l | tr -d ' ')" -ge 278 ] || $PY render.py "$PDF" mh/png
+todo44=""
+for p in $PAGES; do [ -s "mh/png44/p$p.png" ] || todo44="$todo44 $((10#$p))"; done
+[ -z "$todo44" ] || echo $todo44 | tr ' ' '\n' | xargs -P "$WORKERS" -n 21 $PY render_hi.py "$PDF" mh/png44
 for tiling in t2 t3; do
   todo=""
   for p in $PAGES; do [ -s "mh/$tiling/p$p.tsv" ] || todo="$todo mh/png/p$p.png"; done
@@ -41,4 +51,5 @@ for tiling in t2 t3; do
   [ "$n" -eq 0 ] || echo $todo | tr ' ' '\n' | xargs -P "$WORKERS" -n 4 $PY "tile${tiling#t}.py"
 done
 $PY merge_tiles.py
+$PY combine.py > combine.log
 echo "end $(date -u +%FT%TZ) seconds $(( $(date +%s) - start )) t2 $(ls mh/t2 | wc -l | tr -d ' ') t3 $(ls mh/t3 | wc -l | tr -d ' ') tm $(ls mh/tm | wc -l | tr -d ' ')"
