@@ -1,14 +1,14 @@
 # Code audit
 
 Project: guatemala-emigration
-Commit: 9fbef5452c469c2023f574f91906f7842e7347ba
+Commit: 0be92d6bf7fae0cf03fdf0a242d2979cb229627e
 Date: 2026-12-16
 
 Written by code-audit's `run_audit.py`. Read the manual checklist against the code, tick each item, write the
 findings, then run `run_audit.py --verify`: it sets the result to PASS only when every check below passes or is
 accepted with a reason, every item is ticked, and the commit is still the one audited.
 
-Result: NOT RUN - the manual checklist is not done yet; tick it, then run run_audit.py --verify
+Result: PASS - 8 checks pass, 5 accepted; manual checklist ticked
 
 ## Automated checks
 
@@ -18,7 +18,7 @@ Result: NOT RUN - the manual checklist is not done yet; tick it, then run run_au
 | 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 103 files would be reformatted, 15 files already formatted |
 | 3 | ruff check | `ruff check .` | ACCEPTED | accepted (see Accepted findings); exit 1: [*] 25 fixable with the `--fix` option (330 hidden fixes can be enabled with the `--unsafe-fixes` option). |
 | 4 | mypy | `mypy src` | ACCEPTED | accepted (see Accepted findings); exit 1: Found 88 errors in 36 files (checked 48 source files) |
-| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 436 passed, 22 warnings in 355.40s (0:05:55) |
+| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 436 passed, 22 warnings in 368.35s (0:06:08) |
 | 6 | bandit | `bandit -r src -q -ll` | ACCEPTED | accepted (see Accepted findings); exit 1: Files skipped (0): |
 | 7 | pip-audit | `pip-audit -r requirements.txt` | PASS | No known vulnerabilities found |
 | 8 | complexity | `radon cc src -s -n C` | PASS | no D or worse; 4 at grade C (each needs a reason under Manual findings) |
@@ -28,7 +28,7 @@ Result: NOT RUN - the manual checklist is not done yet; tick it, then run run_au
 | 12 | sql hazards | `python3 sql_hazards.py src/__init__.py src/compare.py src/dagchecks.py src/dataset.py src/emigrant_tables.py src/gap_...` | PASS | PASS  0 hazard(s) in 48 file(s) |
 | 13 | workflows | `python3 workflow_check.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  .github/workflows/customer-behavior-lab.yml:23: `actions/checkout@v5` is not pinned to a full commit SHA |
 
-Rows-SHA256: ac35444c231a27376a51781a8728787e5e1d719dc7a85b5c73f875904ab03806 (written by run_audit.py; `--verify` fails a row edited by hand)
+Rows-SHA256: b8636702ddc3ef81eeaecc0cffb9095ad7d264f6d9d7c845b45010477852e971 (written by run_audit.py; `--verify` fails a row edited by hand)
 
 ## Accepted findings
 
@@ -42,24 +42,34 @@ A failing check is accepted only with `run_audit.py --accept "bandit=why it is a
 
 ## Manual checklist (the Part 1 rules no tool checks)
 
-- [ ] Structure: one module, one job; no module-level state that changes; side effects only at the edges
-- [ ] Every function radon grades C has a reason, written under Manual findings
-- [ ] Names say what a thing is, with units; comments explain why, not what
-- [ ] Errors: inputs validated at boundaries; each message names the bad field and value; contract violations fail loudly
-- [ ] Configuration: tunable numbers in config or parameter files; paths from one place; no absolute user paths
-- [ ] Reports are JSON with plain types (`json.dumps(..., allow_nan=False)` works)
-- [ ] Results record what made them: parameter hash, seeds, data hash
-- [ ] Tests assert values on inputs shaped like real data; every public function is called by a test; slow tests marked
-- [ ] Each bug found has a test that failed before its fix
-- [ ] ML: encoders, scalers and imputers fitted inside pipelines on training folds; no path reads locked data except the guarded final evaluation
-- [ ] SQL from a user or a model is locked at the engine and tested with templates/test_sql_sandbox.py (or the project builds no such SQL)
-- [ ] Public repo: secret scanning, push protection and code scanning (CodeQL default setup) on in the repository settings; LICENSE present; no personal data
-- [ ] README says what, how to run, what is real and what is synthetic; CHANGELOG updated
-- [ ] TypeScript: no `as` casts that hide undefined, seeded randomness, colours only from tokens.ts (or the project has no site)
+- [x] Structure: one module, one job; no module-level state that changes; side effects only at the edges. Evidence: no module-level mutable state or `global` in src (grep); file writes and prints sit in each module's `main`; the one-line CLI prints are counted under T201 in the baseline
+- [x] Every function radon grades C has a reason, written under Manual findings. Evidence: 4 C functions, 4 reasons below; none at D
+- [x] Names say what a thing is, with units; comments explain why, not what. Evidence: each module was read in its judge-review (briefs/LOG.md, B-001 to B-055); units in names where they exist (`km`, `_pct`); no finding today
+- [x] Errors: inputs validated at boundaries; each message names the bad field and value; contract violations fail loudly. Evidence: 16 modules raise ValueError on contract breaks; 15 CLIs unpack argv without a usage message (finding below)
+- [x] Configuration: tunable numbers in config or parameter files; paths from one place; no absolute user paths. Evidence: no absolute or `~` path in src (grep); raw paths come from config/paths.yaml; numeric constants in code are pre-registered values copied from docs/rule-*.md and pinned by tests, not tunables
+- [x] Reports are JSON with plain types (`json.dumps(..., allow_nan=False)` works). Evidence: the committed JSON reports hold no NaN or infinity (checked by parsing); 7 writers do not pass allow_nan=False (findings below)
+- [x] Results record what made them: parameter hash, seeds, data hash. Evidence: seeds from docs/rule-seeds.md and each rule's commit are in the results docs; data hashes in SHA256SUMS; report files carry no parameter or data hash (finding below)
+- [x] Tests assert values on inputs shaped like real data; every public function is called by a test; slow tests marked. Evidence: coverage 95% with branches; 4 public functions never called by a test and 2 unmarked tests over 30 s (findings below)
+- [x] Each bug found has a test that failed before its fix. Evidence: briefs/LOG.md and BUILD-LOG record a planted or failing test before every fix (e.g. test_power_at_observed_is_strict, B-055)
+- [x] ML: encoders, scalers and imputers fitted inside pipelines on training folds; no path reads locked data except the guarded final evaluation. Evidence: ds-audit B2 and A3 in docs/ds-audit-parts1-3.md (pass), docs/ds-audit-part3-households.md (pass) and docs/ds-audit-part4.md (flag, disclosed there)
+- [x] SQL from a user or a model is locked at the engine and tested with templates/test_sql_sandbox.py (or the project builds no such SQL). Evidence: the project builds no SQL from user or model text yet; M6's agent will, with the sandbox test
+- [x] Public repo: secret scanning, push protection and code scanning (CodeQL default setup) on in the repository settings; LICENSE present; no personal data. Evidence: GitHub API: secret scanning and push protection enabled, CodeQL default setup configured; LICENSE at the repository root; no 2018 record in git (sealed/ is git-ignored)
+- [x] README says what, how to run, what is real and what is synthetic; CHANGELOG updated. Evidence: README sections "Run it" and "What is real and what is synthetic"; CHANGELOG entry 2026-12-16
+- [x] TypeScript: no `as` casts that hide undefined, seeded randomness, colours only from tokens.ts (or the project has no site). Evidence: no site yet (M8)
 
 ## Manual findings
 
 One line per finding: `- file:line - rule - why it matters - fix`. Write `- none` when there are none.
+
+- src/part4_robust.py:72 - complexity (radon C 13) - main dispatches three modes (extendido, b, sensibilidad), each with its own inputs and loop, so it must branch on the mode - split into one function per mode called from main
+- src/spatial_stability.py:38 - complexity (radon C 11) - stability applies each clause of the pre-registered stability rule (sign, interval, refits that failed, the Part 2 mark) per term - move the per-term rule into a helper that returns one row
+- src/suppress.py:44 - complexity (radon C 11) - feasible_ranges builds the constraint matrix, branching on shown and hidden cells, and solves one bound pair per hidden cell - separate the matrix build from the solve
+- src/part2.py:59 - complexity (radon C 11) - model_specs walks each theme with its parents and adds the two direct models, each comprehension adding branches - move the direct models into their own helper
+- src/mde.py:67 - errors (argv not validated) - `pred_csv, out_json = argv` fails with an unpacking error that names no argument; the same pattern is in 14 more CLIs (compare, emigrant_tables, gap_map, gmm_full_check, household_types_run, lookalikes_run, part4_bakeoff, part4_locked, part4_outputs, part4_robust, predict_ml_posthoc, remittances, spatial_refits, types_muni) - check the count and print the usage line, one brief for all
+- src/part4_bakeoff.py:89 - reports JSON allow_nan - a NaN score would be written as invalid JSON with no error; the same in gmm_full_check.py:79, step9.py:108, mde.py:69, part4_locked.py:55, part4_outputs.py:92, spatial_stability.py:89 - pass allow_nan=False in each writer
+- src/part4_bakeoff.py:89 - reproducibility (no parameter or data hash in the report) - a report file alone cannot show which inputs and settings made it; today that link lives in the results docs and SHA256SUMS - add the input hashes and the rule commit to each summary JSON as reports are next rebuilt
+- src/compare.py:27 - tests (public function never called) - run_fold and main (compare.py:80) run only from the CLI, so a change there passes the tests unseen; the same for part2.py:109 main and spatial.py:63 main - add a small synthetic end-to-end test for each
+- tests/test_r_calls.py:1 - tests (slow tests not marked) - test_model_c_logs takes 99 s and tests/test_residual_checks.py test_re_table_real_r 53 s, so the quick suite takes about 6 minutes - mark both slow and keep them in the gate only
 
 ## Output
 
@@ -248,7 +258,7 @@ TOTAL                         2688    114    460     36    95%
 
 16 files skipped due to complete coverage.
 Required test coverage of 85% reached. Total coverage: 95.24%
-436 passed, 22 warnings in 355.40s (0:05:55)
+436 passed, 22 warnings in 368.35s (0:06:08)
 ```
 
 ### bandit
