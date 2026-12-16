@@ -8,7 +8,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools", "ine2002"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "extraction"))
 
 import vision_reader as vr  # noqa: E402
 
