@@ -1,0 +1,3 @@
+departments where type 3 is above the department's share: 18 of 18
+type-3 share 95%: [0.0405 0.1072]
+ratio to the development share 95%: [1.513 2.215] point 1.892

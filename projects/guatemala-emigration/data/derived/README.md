@@ -42,3 +42,11 @@ Built by `src/geo2018.py` from the 2018 household file's coordinates (one point 
 
 `vecinos_2002.csv`: one row per neighbour pair (`muni_a` < `muni_b`, `km` between centres), from a Delaunay
 triangulation of the centres (decision D-20 in `docs/data-decisions.md`).
+
+## k = 5 nearest-neighbour graph (development municipalities)
+
+`vecinos_knn5_dev.csv`: the sensitivity graph of `docs/prereg-part2.md` §5. For each of the 266 development
+municipalities, its 5 nearest centres (great-circle km from `geo_2002.csv`) among the development municipalities,
+joined as a union. Same columns as `vecinos_2002.csv`; 833 edges, one over 100 km (103.9 km). Built by
+`src/knn_graph.py` (B-016): `python -m src.knn_graph data/derived/geo_2002.csv data/derived/dataset_dev.csv
+data/derived/vecinos_knn5_dev.csv`.

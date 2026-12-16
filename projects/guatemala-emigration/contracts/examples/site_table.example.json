@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "table": "emigration_share_2018",
+  "source_files": [
+    "reports/summaries/municipal_share.csv"
+  ],
+  "suppression": {
+    "rule": "municipal",
+    "suppressed_primary": 2,
+    "suppressed_complementary": 1
+  },
+  "columns": [
+    {
+      "name": "muni2002",
+      "type": "string"
+    },
+    {
+      "name": "share_pct",
+      "type": "number",
+      "unit": "% of households"
+    },
+    {
+      "name": "ci_low",
+      "type": "number"
+    },
+    {
+      "name": "ci_high",
+      "type": "number"
+    }
+  ],
+  "rows": [
+    [
+      "Example municipality A",
+      7.4,
+      6.9,
+      7.9
+    ],
+    [
+      "Example municipality B (suppressed)",
+      null,
+      null,
+      null
+    ]
+  ]
+}

@@ -1,0 +1,12 @@
+municipal:
+  min_households: 1000
+  min_emigrant_households: 10
+part3:               # design-part3.md thresholds, applied by src/suppress.py (T-P305a)
+  min_emigrants: 10
+  min_expected: 50
+  min_households_national: 1000
+part4:
+  min_person_years: 1000
+  min_events: 10
+complementary: true    # across every published table, including Part 3 look-alike tables
+label: "too few households to publish"

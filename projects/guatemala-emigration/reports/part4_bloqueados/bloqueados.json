@@ -1,0 +1,1 @@
+{"brier": 0.002158917784662605, "calibrado": true, "celdas": 536566, "departamentos": [2, 10, 12, 15], "eventos": 29286, "intercepto": 0.0693414231334747, "log_loss": 0.013969847443288054, "modelo": "logistica", "pendiente": 1.0407130869336412, "persona_anios": 13476163}

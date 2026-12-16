@@ -3,6 +3,9 @@
 One entry per brief: model, time, first-attempt result, tests, judge notes, and any failure with its root cause and
 prevention.
 
+**Standing rule (Hugo, 2026-12-14):** briefs for heavy jobs follow `docs/rule-compute.md`: parallel across cores,
+sized by memory, room left for Qwen, no needless disk writes, the same answers as a serial run.
+
 ## B-001: 2018 target per municipality (2026-12-08)
 
 - **Model:** lmstudio/qwen/qwen4-35b-a3b via OpenCode; spec brief with the algorithm; 6 functions + `main`.
@@ -150,3 +153,451 @@ prevention.
   numbered by raw label; a 12-row fixture, asymmetric values and spies on the fit and numbering closed them).
 - **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 6 passed, ruff clean.
 - **Exact comparison:** source identical to the hidden reference.
+
+## B-016: k = 5 nearest-neighbour graph (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 1 function + `main`. **Time:** 43 s. **First attempt:
+  accepted.** Tool log: read the test file, wrote the file once, ran pytest and ruff.
+- **Tests:** 8/8; ruff clean. 11 planted bugs, 10 caught. The one missed (`quicksort` for `stable`) is equivalent
+  here: NumPy sorts arrays this small by insertion sort, and the real graph has no ties at the 5th neighbour. A first
+  tie test missed 2 plants, because the tied point's choice did not change the edge set; a 5-point fixture where it
+  does closed them. My first expected k = 2 edge list was wrong; the reference was right.
+- **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 8 passed, ruff clean.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-017: seed sensitivity (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 5 functions + `main`. **Time:** 52 s. **First attempt:
+  accepted.** Tool log: read the test file, wrote the file once, ran pytest and ruff.
+- **Tests:** 10/10; ruff clean. 26 planted bugs, 24 caught; the 2 missed are equivalent (`s + 0`, and a spawn count,
+  which NumPy's children do not depend on). A first pass missed 3 more (the `>=` at an interval bound, the 0.97
+  coverage cut, unstandardised inputs); a boundary fixture, a slope-bound fixture and a check on the fitted inputs'
+  means closed them.
+- **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 10 passed, ruff clean.
+- **Exact comparison:** source identical to the hidden reference.
+- **Runs:** `ari` 19 s; `gp` 2 min 52 s on 9 workers (108 GP fits), with thread variables set before Python started.
+
+## B-018: residual checks (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 4 functions + `main`. **Time:** 91 s. **First attempt:
+  accepted.** Tool log: read the test file, wrote the file once, ran pytest and ruff.
+- **Tests:** 8/8; ruff clean. 16 planted bugs, 16 caught after strengthening. A first pass missed "curvature from the
+  raw p-value instead of Holm"; a planted weak curvature (raw p 0.005, Holm 0.08) closed it.
+- **Dry run:** the brief's code block and commands on a scratch worktree of its commit: 8 passed, ruff clean.
+- **Exact comparison:** source identical to the hidden reference.
+- **Run:** 52 s; R run with `LANGUAGE=en`, stderr kept, scanned by `fit_warnings.py`: no warnings in 12 fits.
+
+## B-019: R in English, stderr kept (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 1 function. **Time:** 20 s. **First attempt: accepted.**
+  It wrote the file without a final newline, saw it, added one with `printf`, and re-ran the checks.
+- **Tests:** 6/6, against real `Rscript` (an English warning even with `LANGUAGE=es`; the log appends; a warning
+  without a log; failure raises with R's message; environment kept). 10 planted bugs, 10 caught.
+- **Dry run:** the brief's code block and commands on a scratch worktree: 6 passed, ruff clean. The first attempt to
+  start the coder was refused by `run_coder.sh` because the repo had uncommitted work (the guard working).
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-020: every R call through rlog (2026-12-09)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; diff brief across 3 files (2 edits each). **Time:** 3 min 58 s, most of it
+  the tests' three real R fits. **First attempt: accepted.** 9 edits rather than 6, with the same end result. The
+  reads, glob and grep stayed inside the three files and `src/`.
+- **Tests:** `tests/test_r_calls.py` (no direct `subprocess` in `src/` outside `rlog.py`; each call site writes the
+  named log) plus the three modules' existing tests.
+- **Dry run:** `dry_run_brief.py` (the diff applies; the brief's commands pass on the reference).
+- **Exact comparison:** all three files identical to the reference.
+- **Brief rule check:** a refactor across 3 files goes against "one file each" (F-006). It worked here because
+  every change was an exact diff of 2 lines per file. Logged as an exception, not a new rule.
+
+## B-021: household rebuild for Parts 3 and 4 (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief (DuckDB SQL), 5 functions. **Time:** 1 min 40 s.
+  **First attempt: accepted.** Wrote the file once, ran the checks, added the final newline, re-ran them.
+- **Tests:** 7, on an 11-household fixture worked out by hand plus one tie-out on the real files (every household in
+  both versions; emigrant flags per development municipality equal Part 1's target in all 266).
+- **Planted bugs:** 24; 22 caught. My first fixture missed 8, all boundaries (identity tie, ages 9/10 and 59/60, PCP15
+  22/23, 2 children, the unlisted path into the upper bound). Fixed by 4 more households and 2 more members. The 2
+  left are equivalent on the real data, checked: no household that said "no" lists or reports an emigrant, and no
+  crosswalk child crosses a department.
+- **Reference bug found before the brief:** a household with nobody present in 2008 got no row, and its missing size
+  fell into "7+". `coalesce` added; none on the real data, one in the fixture.
+- **Exact comparison:** source identical to the hidden reference. The tool log shows one write and the checks only.
+
+## B-022: latent class analysis by EM (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 7 small functions. **Time:** 37 s. **First attempt:
+  accepted.** One write, the checks, the final newline, the checks again.
+- **Tests:** 10 (draw order, a log-joint and a posterior by hand, BIC parameter count, recovery of known classes
+  from exact expected counts, log-likelihood never falls, the stop rule on both sides of TOL, the iteration cap, the
+  floor, best-of-starts with the first winning a tie, the weighted ARI against sklearn on expanded households).
+- **Planted bugs:** 15; 14 caught. The first tests missed a missing renormalisation after the floor (rows summed to
+  1 + 1e-10 and `allclose` passed); the check is now exact to 1e-13. The one left is equivalent (class sizes are
+  rescaled to sum to 1 on the next line).
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-023: household types, rule for k and shares (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 6 functions. **Time:** 51 s. **First attempt:
+  accepted.** Read the test, wrote the file once, ran the checks, added the final newline.
+- **Tests:** 8, with spies on `lca.fit`, `lca.posterior` and `stability` (seed stream and child per k and per refit,
+  starts, the same rng after the resample, BIC's n, smallest type by households, the floor of 1,000).
+- **Planted bugs:** 20; 20 caught after two fixes to my tests. The first spy's median always landed on 1.0, and the
+  first share fixture had 2 municipalities, so every seed and every quantile gave the same interval.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-024: household types runner (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 6 functions. **Time:** 48 s. **First attempt:
+  accepted.** One write, the checks; nothing else.
+- **Tests:** 6 (numbering through `types_of`, the share frame per run and sample, profiles, schooling, the
+  agglomerative check, and `main` with spies on `select` and `fit`).
+- **Planted bugs:** 16; 16 caught after two fixes to my tests: the first fixture gave every run the same types and
+  the same household total, so four plants (wrong fit reused, unlisted filter dropped, wrong total, a hard-coded ARI)
+  passed.
+- **Exact comparison:** source identical to the hidden reference; the real-data run is the judge's (about 20 min).
+
+## B-025: emigrant cross-tabulations (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 4 functions. **Time:** 35 s. **First attempt:
+  accepted.**
+- **Tests:** 7, including every age-band edge (14/15, 17/18, 29/30, 44/45, age 0), every year edge (2007 out,
+  2012/2013, 9999), primary and complementary suppression traced by hand, and a real-data tie-out (150,278 emigrants
+  in 2008–2018 and 10,609 with year 9999, equal to Part 1's development totals in all three tables).
+- **Planted bugs:** 18; 18 caught. My first suppression test had a wrong expected answer (the cascade went further
+  than I traced); replaced by a table whose result I traced completely.
+- **Decision (disclosed in the results doc):** development departments only. The design names no sample; the 4 test
+  departments stay locked for Part 4 and are added after its final evaluation.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-026: look-alike counts library (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 6 functions. **Time:** 39 s. **First attempt:
+  accepted.** One read of the test, one write, the checks.
+- **Run note:** the first start was refused by `run_coder.sh` (exit 4, uncommitted `reports/emigrantes/`), as it
+  should be; committed, then started again. Not a coder failure.
+- **Tests:** 7 (national share and rural share, strict "above" for high types, Hungarian matching by household weight,
+  the refits' seeds and column reordering via spies, expected counts on households without an emigrant, suppression
+  at the minimum).
+- **Planted bugs:** 14; 14 caught. My first high-types fixture had a wrong expected answer (a type above the share I
+  had not noticed); fixed before the brief.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-027: look-alike runner and decision-4 label (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 5 functions. **Time:** 60 s. **First attempt:
+  accepted.** One read of the test, one write, the checks.
+- **Tests:** 6 (type-ordered posterior, profile per type, the label's strict tests, the wide table with intervals and
+  suppression, `main` with spies on the fit and the refits, and the no-high-type path).
+- **Planted bugs:** 17; 17 caught.
+- **Decisions in this code (disclosed in the results doc):** development municipalities only (the 2018 outcome of the
+  test departments stays locked); "at least 50" applies to the look-alike count itself; the per-municipality total
+  goes through complementary suppression with the type cells; the 2002 Education index is rebuilt from
+  `dataset_dev.csv` (equal to Part 3.1's values in all 266 municipalities, largest difference 0).
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-028: Part 4 person-year cells and the year-9999 imputation (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 5 functions. **Time:** 48 s. **First attempt:
+  accepted.** One write, the checks.
+- **Tests:** 7 on a 4-household hand fixture (ages 9/10 and 59/60, departure at 60, 2007, 9999, a child who left
+  under 10, a collective member, the crosswalk child, the national fallback), the imputation order and window over
+  20 seeds, and `main` compared cell by cell with a fresh rebuild.
+- **Planted bugs:** 20; 17 caught. The 3 left are equivalent code: `spawn(3)[0]` and `spawn(6)[0]` give the same
+  child; the event's age filter repeats the row filter; a 2007 departure has no rows from 2008 on. My first fixture
+  missed the draw order, the in-window count and a missing rebuild in `main`; tests strengthened before the brief.
+  Two of my hand-worked expected rows were wrong (a child at home in 2018; two people sharing an age band) and were
+  corrected against a recount.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-029: Part 4 model frame (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 3 functions. **Time:** 29 s. **First attempt:
+  accepted.**
+- **Tests:** 5, including Part 2's inputs reproduced exactly when every municipality is in development, and the fit
+  and standardisation using development rows only. **Planted bugs:** 8; 8 caught.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-030: Part 4 logistic model in R (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, one R script. **Time:** 30 s. **First attempt:
+  accepted.**
+- **Tests:** 5, through `Rscript` on synthetic cells from a known logistic model: held-out predictions equal the
+  fixed part (random intercepts 0) within 0.004, one or two smooth terms, fit-only mode, row order, a held-out frame
+  missing the first levels.
+- **Planted bugs:** 9; 7 caught. The 2 left are equivalent: R drops a duplicated formula term, and mgcv's `predict`
+  matches factor levels by name, so the explicit `levels =` is a safeguard the tests keep pinned.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-031: Part 4 scores, calibration and the winner rule (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 6 functions. **Time:** 37 s. **First attempt:
+  accepted.**
+- **Tests:** 7 (clipped log loss, calibration slope and intercept on exact counts, the limits at their edges, the
+  ratio-of-sums bootstrap, both arms of the rule, order and qualification). **Planted bugs:** 15; 13 caught. The 2
+  left are equivalent (groupby already sorts; one `integers` call draws the same numbers as successive calls). One
+  real gap was found and closed before the brief: no case had a large mean gain with an interval crossing 0.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-032: Part 4 gradient boosting and MLP ensemble (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 6 functions. **Time:** 61 s. **First attempt:
+  accepted.**
+- **Tests:** 5 (levels, codes with unseen values, one-hot, weighted rows, both models' pre-registered settings, seeds,
+  and recovery of a known model). **Planted bugs:** 10; 10 caught.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-033: Part 4 bake-off pieces (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 5 functions. **Time:** 62 s. **First attempt:
+  accepted.**
+- **Tests:** 8 (seeds, the R model through `Rscript`, a non-converged fit stopping the run, boosting equal to a
+  direct fit, the MLP seeds and mean, the inner split and map, the map, deciles). **Planted bugs:** 13; 12 caught;
+  the one left is equivalent (`spawn(18)` and `spawn(19)` give the same child). Two real gaps closed before the
+  brief: no test for a non-converged R fit, and departments already sorted in the fixture.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-034: Part 4 bake-off runner (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 3 functions. **Time:** 52 s. **First attempt:
+  accepted.**
+- **Tests:** 6 with a fake fit (folds and resume, per-fold recalibration, development only, the outputs, the
+  comparison recomputed from the saved folds, the comparison seed, disqualification after a failed recalibration).
+- **Planted bugs:** 10; 10 caught after three fixes to my tests: a model still outside the limits after
+  recalibration was not disqualified, the comparison could use raw predictions, and the seed was not pinned. With 4
+  departments there are only 256 resamples, so the percentiles barely depend on the seed; a spy on `draws` pins it.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-035: Part 4 R calls through run_rscript (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-edit brief, 3 edits. **Time:** 35 s. **First attempt: accepted.**
+- **Why:** the full gate failed `test_r_calls.py::test_no_direct_subprocess`. B-033's `part4_folds.py` (my reference,
+  copied exactly by Qwen) called `subprocess.run` itself and dropped R's warnings, against the project rule from
+  B-020 that every R call goes through `rlog.run_rscript`. **Root cause (mine, not the coder's):** before B-031 to
+  B-034 I ran only each brief's own test file on the reference, not the full suite, although coder-brief already
+  says to (F-009). The dry run runs only the brief's commands, so it could not see it. The bake-off had started on
+  this code; it was stopped before any fold finished and restarted after the fix with `R_STDERR_LOG` set.
+- **Tests:** the logistic test now checks that the R log gets its header; the convergence test fakes `run_rscript`.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-036: Part 4 published crossings (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 4 functions. **Time:** 58 s. **First attempt:
+  accepted.**
+- **Tests:** 7 (constants and window, grouped weighted means, both primary thresholds at their edges, complementary
+  suppression by rows, by a single column and on ties, an absent combination, the table with refit percentiles and
+  an override mask). **Planted bugs:** 15; 14 caught; the one left is equivalent (an absent cell is already empty).
+  One real gap closed: no case failed on events alone.
+- **Process gap found and closed:** one of my expected answers was wrong, and the planting tool still reported 15 of
+  15 because it never ran the clean code first. It now refuses unless the unplanted code passes.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-037: Part 4 final fit and department-cluster refits (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 5 functions. **Time:** 45 s. **First attempt:
+  accepted.**
+- **Tests:** 5 (stream-4 draws, distinct levels for a department drawn twice, routing of each model and the
+  single-MLP seed, the child-18 map, refits with stream-5 seeds, the map, float32 files and resume). **Planted
+  bugs:** 13; 13 caught. The full suite was run on the reference before the brief (255 passed, 1 skipped).
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-038: Part 4 logistic odds ratios in R (2026-12-13)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, one R script. **Runs:** 2.
+- **Run 1 (29 s): rejected.** The script matched the reference except for the final newline. **Root cause (brief
+  writer):** "end the file with a newline" had no check behind it for R files; ruff only sees Python. **Prevention:**
+  `tests/test_src_hygiene.py` checks every `src/*.py` and `src/*.R`, and the final run includes it.
+- **Run 2 (59 s): accepted after the judge reverted one out-of-scope edit.** My first version of the guard failed on
+  the clean repo (the empty `src/__init__.py`). I read its "1 failed" as the planted case and committed it. Qwen then
+  rewrote `src/__init__.py` to make it pass, outside its one allowed file; `git status` showed it and the judge
+  reverted it. **Root cause (mine):** I checked the guard by hand instead of with the planting tool, which now refuses
+  a failing baseline. **Prevention:** guards go through `plant.py` like every test. The guard now accepts empty
+  files; clean passes, both plants (no newline, two newlines) fail.
+- **Tests:** 2 (terms without the intercept, estimates near a known model, OR and bounds from estimate and SE, the
+  two random intercepts; the SE recomputed by a plain statsmodels GLM, ratio within 0.8-1.25). **Planted bugs:** 6;
+  6 caught after adding the GLM recomputation (a variance in place of the SE first passed).
+- **Exact comparison:** `src/part4_coef.R` identical to the hidden reference.
+
+## B-039: Part 4 final outputs runner (2026-12-14)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 4 functions. **First attempt: accepted** (the first
+  call was refused because ReelSaver had a model loaded; a retry loop started it once ReelSaver was idle).
+- **Tests:** 7 (development frame, the run in order with the map, refits and coefficients, resume, the
+  not-recalibrated path, the R call and a non-converged fit, the crossings' window and override). **Planted bugs:**
+  12; 12 caught after adding the override test (the first set missed a dropped override).
+- **Process slip (mine):** while the run was queued I wrote B-040's test file into the repo, against "the repo must
+  not change while the coder runs". The tool log shows Qwen never read it, and the output is identical, so there
+  was no effect. **Prevention:** while a coder run is queued or running, new tests are written in the scratchpad
+  and copied in after the judge's commit.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-040: Part 4 robustness runs (2026-12-14)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 4 functions. **Time:** 56 s. **First attempt:
+  accepted.**
+- **Tests:** 5 (the map per frame, run (a)'s mask matched as text with absent groups hidden, combining across
+  imputations, the extended model for logistic and the winner, run (b) combined, masked and resumable, the
+  sensitivity frame, an unknown mode). **Planted bugs:** 14; 14 caught after one real fix: the run (b) test
+  computed its expected values with the module's own `combine`, so a median in place of the mean moved both sides.
+  The expected values are now recomputed directly, and the imputations are skewed so mean and median differ.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-041: Part 4 locked departments (2026-12-14)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 2 functions. **First attempt: accepted.** The brief
+  told it never to run the module itself (it opens the locked data); the tool log shows only the tests and lint.
+- **Tests:** 3 (locked cells only, inputs from the development-only PCA fit and z-scores, which differ from a pooled
+  fit; the run with map, scores, crossing 1 and the refusal of a second opening; the not-recalibrated path).
+  **Planted bugs:** 7 valid; 7 caught. One fixture fix: a constant prediction makes the calibration GLM drop its
+  constant, which real predictions never are.
+- **Exact comparison:** source identical to the hidden reference.
+
+## B-042: housing and appliances per household type (2026-12-14)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 5 functions. **First attempt: accepted.**
+- **Tests:** 6 on hand-built raw files (yes, no and outside-the-base codes; a floor shared by a dwelling's two
+  households; a dwelling with no row; 2008 patterns with a household absent in 2008; development only; patterns
+  matched as text; a pattern without a type; a duplicated dwelling stops the run). **Planted bugs:** 14; 14 caught
+  after adding the duplicate-dwelling test.
+- **Exact comparison:** source identical to the hidden reference; `reports/tipos_hogares/bienes.csv` from Qwen's
+  code is byte-identical to the reference's full-data run. Type totals equal Part 3's (1,340,650 / 1,030,548 /
+  464,597). Recomputed by a separate raw-file query: remittances 8.3% and earth floor 26.0% of the 2,835,795
+  development households, both equal.
+
+## B-043: run (b)'s imputation fits in parallel (2026-12-14, Hugo's request)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief (a diff applied with 5 targeted edits), 124 s. **First
+  attempt: accepted.**
+- **Tests:** 4 new: parallel output byte-identical to serial on imputations that differ in rows and events, with
+  the early fits finishing last; two fits provably in progress at once (a 2-party barrier); a leftover part file is
+  not taken as done and a failed fit leaves no finished file; the workers argument checked. **Planted bugs:** 8; 7
+  caught; the miss (allowing 0 workers) is equivalent, because the thread pool refuses 0 itself. The first version
+  missed results gathered out of order; the fixture's imputations were made to differ, as real ones do.
+- **Dry run:** caught a lint error in my own test (the scratchpad copy had no ruff settings); fixed before the run.
+- **Exact comparison:** source identical to the hidden reference. Tool log: 2 reads (the brief's two files), 5 edits
+  to `src/part4_robust.py`, the brief's checks; nothing outside scope.
+
+## B-044: the amended final map (amendment 1) and parallel refits (2026-12-14)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief (diff), 2 large edits. **First attempt: accepted.**
+- **Tests:** `pooled_map` checked through the binomial score equations (an independent property, not a refit the
+  same way) and against a planted map; it reads every fold and the named column; `final_map` uses `FOLDS_DIR` and
+  never the inner fit; parallel refits equal serial ones; two refits in progress at once; per-refit temp folders;
+  part files and failures. **Planted bugs:** 12; 12 caught. Full suite with the reference: 286 passed.
+- **Exact comparison:** source identical to the hidden reference. **Tool log:** read the test and the module, 2
+  edits, then pytest and ruff chained in one command, both passing. (Corrected: the first version of this entry
+  said ruff was not run; the judge had read the tool log cut at 90 characters. The audit now prints whole commands.)
+
+## B-045: refit workers in the Part 4 output runner (2026-12-14)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief (diff), 2 edits. **First attempt: accepted.**
+- **Tests:** an optional 9th argument sets the workers (default 1); other argument counts refused. **Planted bugs:**
+  4; 3 caught; the miss (accepting too few arguments) is equivalent, as the unpacking raises the same error.
+- **Exact comparison:** source identical to the hidden reference. **Tool log:** 1 read, 2 edits, pytest and ruff
+  chained; nothing outside scope.
+
+## B-046: each refit deletes its own temp files once saved (2026-12-14)
+
+- **Why:** the amended final run left 200 temp folders of 1.2 GB (240 GB) under `sealed/`, inside the iCloud-synced
+  Documents folder. Root cause: B-044's reference gave each parallel refit its own temp folder (the serial version
+  reused one) and never removed it; no test looked at disk use. Hugo approved moving the folder to the Trash.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief (diff), 3 edits, 90 s. **First attempt: accepted.**
+- **Tests:** a finished refit removes only its own `tmp/{b:03d}` (a second refit running at the same time still has
+  its files); a failed refit keeps its folder. **Planted bugs:** 3; 2 caught; the miss (deleting before the rename)
+  is equivalent.
+- **Exact comparison:** source identical to the hidden reference. **Tool log:** 1 read, 3 edits, pytest then ruff;
+  nothing outside scope.
+
+## B-047: robustness fits delete their temp files (2026-12-14)
+
+- **Why:** the same leftover as B-046: each run (b) imputation and each extended or sensitivity fit kept about 1.2 GB
+  of CSV files in `workdir/.../fit`.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief (diff), 2 edits, 127 s. **First attempt: accepted.**
+- **Tests:** every mode removes each fit's `fit` folder after predicting; 23 fits, 16 output files unchanged.
+  **Planted bugs:** 2; 1 caught; the miss (removing the whole per-fit work folder) is equivalent, since nothing else
+  lives there.
+- **Exact comparison:** source identical to the hidden reference. **Tool log:** 2 reads, 2 edits, pytest and ruff
+  chained; nothing outside scope.
+
+## B-048: the gap map of plan step 10 (2026-12-15)
+
+- **Why:** P3 T-P307 (HANDOFF v2). Rule first: `docs/rule-gap-map.md`, committed before any output.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief (signatures, constants, algorithm as comments), 4 functions plus
+  `main`, 165 s. **First attempt: accepted.**
+- **Tests:** 15 (16 with the hygiene test), synthetic prediction rows shaped like `predicciones.csv`. **Planted bugs:**
+  9; 8 caught at first, the ninth (dropping zero counts from the summary) after a test that every key is present.
+- **Comparison:** spec brief, so outputs, not source: on the real prediction files the coder's `gap_map.csv` and
+  `gap_map_resumen.json` are byte-identical to the hidden reference's. The source differs only in wording (module
+  docstring, error messages) and in building the table column by column.
+- **Tool log:** 4 calls (2 reads, 1 write, 1 shell). `log_audit.py` flags the single shell call twice ("names src",
+  "reaches /opt/anaconda3"): that call is the brief's own required final run, so both are expected, not escapes.
+
+## B-049: the spatial stability refits runner (2026-12-15)
+
+- **Why:** P3 T-P308 (ds-audit E1 open item). Rule first: `docs/rule-spatial-stability.md`.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 3 functions plus `main`, 180 s. **First attempt: accepted.**
+- **Tests:** 12, with a stub fitter (no R). **Planted bugs:** 7; 6 caught. The seventh (writing the result directly
+  instead of a part file then a rename) is an atomicity property a test cannot see; reviewed by reading instead.
+- **Comparison:** the source differs from the reference only in wording and an inline lambda for the pool call.
+- **Tool log:** 4 calls. `log_audit.py` flags the brief's own final command (expected, as in B-048).
+
+## B-050: municipal remittance share (2026-12-15)
+
+- **Why:** P3 T-P305 (the municipal `PCH15` share). Rule first: `docs/rule-remittances.md`, revised the same day
+  before the module existed (1,000-household base; complementary step per set).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 4 functions plus `main`, 443 s (sharing the model with another
+  session's run). **First attempt: accepted.**
+- **Tests:** 10 (11 with hygiene). **Planted bugs:** 14 over the two rule versions, all caught.
+- **Comparison:** on the real household file the summary is byte-identical; the table is equal value for value. The
+  bytes differ because the reference wrote the yes-count as a decimal (a reference slip); the coder kept integers.
+- **Tool log:** 5 calls; only the expected final-command finding.
+
+## B-052: suppression audit across published tables (2026-12-15)
+
+- **Why:** P3 T-P305a. Rule first: `docs/rule-suppression.md` (D-33).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 4 functions plus `main`, 188 s. **First attempt: accepted.**
+- **Tests:** 14 (15 with hygiene), planting a hidden cell under a published total, a cross-table subtraction, a
+  lone hidden cell in a set, a hidden cell with no relation, inconsistent shown cells, and a clean look-alike.
+  **Planted bugs:** 10; 9 caught. The tenth (not dropping duplicate fine cells) gives the same ranges, so it is
+  equivalent.
+- **Comparison:** on the real tables the coder's `reports/suppression_audit.json` is byte-identical to the
+  reference's. Real-data plants: a lone hidden test municipality is reported recoverable (exit 1); an event count of 9
+  in `cruce_4.csv` is reported under its minimum (exit 1).
+- **Tool log:** 6 calls (one glob of `src/*.py`, names only); only the expected final-command finding.
+
+## B-051 and B-051a: full-covariance check of the municipality types (2026-12-15)
+
+- **Why:** P3 T-P308 (ds-audit C5 open item). Rule: `docs/rule-full-cov.md`, with a disclosed early look (BUILD-LOG).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b. B-051: spec brief, 4 functions plus `main`, 97 s. B-051a: exact-code brief
+  (one line: the shares also as CSV, because `interval_check` reads CSV sources only), 55 s. **Both first attempt.**
+- **Tests:** 9, plus assertions added for B-051a. **Planted bugs (B-051), run after the coder (a step missed before
+  the run, caught while writing this entry):** 7; 6 caught at first. Leaving the full labels at 0/1 instead of 1/2
+  passed every test; an assertion on the type numbers now catches it. The coder's code shifts them.
+- **Comparison:** on the real data `full_cov.csv` and `full_cov_resumen.json` are byte-identical to the reference's
+  (before and after B-051a); the B-051a diff equals the brief's. One difference in kind: the coder looks up the
+  diagonal types with `reindex` (a missing municipality would become a blank) where the reference raises; every
+  development municipality is present, so the outputs agree. Noted, not changed.
+- **Tool log:** only the expected final-command finding.
+
+## B-053: reading the spatial stability refits (2026-12-15)
+
+- **Why:** P3 T-P308 (the summary half; B-049 is the runner). Rule: `docs/rule-spatial-stability.md`.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 3 functions plus `main`, 147 s. **First attempt: accepted.**
+- **Tests:** 8 (9 with hygiene), synthetic refit folders. **Planted bugs:** 8, all caught (the own-terms filter after
+  a replant: the first plant's text did not match the reference, so it never ran).
+- **Comparison:** the source differs only in wording, type hints and one list comprehension for `isin`. The output
+  comparison on the real refits waits for the 4,000-fit run to finish.
+- **Tool log:** 6 calls; only the expected final-command finding.
+
+## B-049a: the refit runner catches R errors through `src/rlog.py` (2026-12-15)
+
+- **Failure (brief writer's):** B-049's brief told the runner to catch `subprocess.CalledProcessError`, which breaks
+  the project rule that only `src/rlog.py` uses `subprocess` (`tests/test_r_calls.py::test_no_direct_subprocess`,
+  B-020). The brief's final run named only its own test files, so neither the coder nor the dry run ran that test;
+  the full gate found it.
+- **Root cause:** a project-wide test about `src/` was outside the brief's final run. `test_src_hygiene.py` was
+  included; `test_r_calls.py`'s source scan was not.
+- **Fix:** exact-code brief, `rlog.RError` alias and `except RError`; 2 files, the diff equal to the brief's,
+  first attempt. Behaviour unchanged (the running refits had imported the old module; same exception class).
+- **Prevention (this project):** every brief's final run includes the source-scan tests
+  (`tests/test_src_hygiene.py tests/test_r_calls.py::test_no_direct_subprocess`). Proposed for the studio: the dry
+  run also runs every test that reads `src/` as text.

@@ -2,7 +2,6 @@
 
 import json
 import os
-import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -13,6 +12,7 @@ import pandas as pd
 
 from src.part2 import model_frame, model_specs
 from src.predict_base import INPUTS
+from src.rlog import run_rscript
 from src.themes import load_config
 
 SEED = 20261208
@@ -54,7 +54,7 @@ def run_r(r_script: Path, mode: str, frame: pd.DataFrame, neighbours: Path, term
         t = Path(tmp)
         frame.to_csv(t / "d.csv", index=False)
         cmd = ["Rscript", str(r_script), mode, str(t / "d.csv"), str(neighbours), str(t / "o.csv"), ",".join(terms)]
-        subprocess.run(cmd + ([name] if name else []), check=True, capture_output=True)
+        run_rscript(cmd + ([name] if name else []))
         return pd.read_csv(t / "o.csv")
 
 

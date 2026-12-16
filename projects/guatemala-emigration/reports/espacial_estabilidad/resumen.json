@@ -1,0 +1,20 @@
+{
+ "delaunay": {
+  "ajustes_fallidos": 0,
+  "cambia": 2,
+  "estables_espaciales": 3,
+  "estables_parte2": 4,
+  "no_evaluable": 0,
+  "se_mantiene": 2,
+  "terminos": 12
+ },
+ "knn5": {
+  "ajustes_fallidos": 0,
+  "cambia": 3,
+  "estables_espaciales": 2,
+  "estables_parte2": 4,
+  "no_evaluable": 0,
+  "se_mantiene": 1,
+  "terminos": 12
+ }
+}

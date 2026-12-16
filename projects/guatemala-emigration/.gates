@@ -1,9 +1,16 @@
 # Gates for projects/guatemala-emigration (studio judge-review/scripts/gate.sh; run from this folder).
 python3 ../../scripts/check_links.py README.md data/ine2002/README.md docs/crosswalk-check.md
-python3 ../../../studio/skills/story-audit/scripts/claim_check.py README.md CHANGELOG.md docs/crosswalk-check.md docs/results-part2.md docs/results-prediction.md docs/results-part3-municipios.md
+python3 ../../../studio/skills/story-audit/scripts/claim_check.py README.md CHANGELOG.md docs/crosswalk-check.md docs/results-part2.md docs/results-prediction.md docs/results-part3-municipios.md docs/results-part3-households.md docs/results-part4.md
 cd data/ine2002 && shasum -a 256 -c --quiet SHA256SUMS
 cd data/crosswalk && shasum -a 256 -c --quiet SHA256SUMS
 /opt/anaconda3/bin/python3 -m ruff check src tests
 /opt/anaconda3/bin/python3 -m pytest -q
 cd data/derived && shasum -a 256 -c --quiet SHA256SUMS
 cd data/geo && shasum -a 256 -c --quiet SHA256SUMS
+python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-part2.md --source reports/part2_models.csv --source reports/espacial/sensibilidad_espacial.csv --source reports/espacial_knn5/sensibilidad_espacial.csv --source reports/espacial_estabilidad/estabilidad_delaunay.csv --source reports/espacial_estabilidad/estabilidad_knn5.csv --pair estimado:ee
+python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-prediction.md --source reports/prediccion/comparacion.csv
+python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-part3-municipios.md --source reports/tipos_municipios/cuotas.csv --source reports/gap_map.csv --source reports/remesas/remesas_municipio.csv --source reports/tipos_municipios/full_cov_cuotas.csv --percent
+python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-part3-households.md --source reports/tipos_hogares/cuotas.csv --source reports/parecidos/resumen.json --percent
+python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-part4.md --source reports/probabilidades/cruce_1.csv --source reports/probabilidades/coeficientes.csv --percent
+python3 ../../../studio/skills/ds-audit/scripts/fit_warnings.py sealed/part4/r_stderr_bakeoff.log sealed/part4/r_stderr_final.log sealed/part4/r_stderr_final_a1.log sealed/part4/r_stderr_robust_b.log sealed/part4/r_stderr_robust_extendido.log sealed/part4/r_stderr_robust_sensibilidad.log sealed/part4/r_stderr_locked.log --disclosed reports/disclosed_warnings_part4.json
+/opt/anaconda3/bin/python3 -m src.suppress config/suppression_families.json . reports/suppression_audit.json

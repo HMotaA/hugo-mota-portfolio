@@ -9,8 +9,8 @@ not used.
 
 **In development, no model beat the baseline that uses only earlier emigration (b).** The 4 test departments,
 opened once afterwards, **question** that finding (step 9 below). The rule needed a gain of at least 0.5 points in
-mean absolute error with a 95% interval above zero. The best gain was 0.32 points, with an interval from −0.13 to
-+0.72: "no detectable improvement at this sample size".
+mean absolute error with a 95% interval above zero. The best gain was +0.32 points (−0.13 to +0.72, 95% interval):
+"no detectable improvement at this sample size".
 
 | Model | MAE, points (municipality-weighted, primary) | MAE, points (household-weighted) | Gain over (b), 95% interval | Calibration slope | 90% interval coverage | Calibrated |
 |---|---|---|---|---|---|---|
@@ -34,6 +34,36 @@ mean absolute error with a 95% interval above zero. The best gain was 0.32 point
   like a department label, which a held-out department cannot use. Putting it in the linear mean fixes that, as the
   plan anticipated.
 - Boosting's inner tuning stopped early in every fold (50 to 200 trees at learning rate 0.05; depth 2 in 11 folds).
+  **50 is the smallest count tried** (the search steps by 50), and it was chosen in 7 of 18 folds and on the test
+  fit, so the best count may be lower than the grid allows.
+
+## Disclosures from the ds-audit (descriptive, computed after; `docs/ds-audit-parts1-3.md`)
+
+- **GP limits (C3).** The automatic input weighting switched some inputs off, with their length scales at the
+  1,000 upper bound: Labour in 16 of 18 folds and Age in 11. In the seed rerun, the noise level sat at its 10⁻⁶
+  floor in 39 of 108 fits. There the GP fits training points almost exactly, so its intervals come from the kernel
+  alone. (e)'s 90% coverage is 78.6% in development (too narrow) and 92.3% on test. In the stored notes, earlier
+  emigration's length scale in (e) reached its 0.01 floor in fold 9: the department-label failure above. The seed
+  rerun hit the 0.01 floor in 4 of 108 fits, on input 9. That is earlier emigration in (e) or distance to the
+  capital in e_lineal; the log does not say which model.
+- **Seeds (E2;** `docs/rule-seeds.md`, B-017**).** Three more seeds per fold change nothing. e_lineal's MAE is 3.13
+  to 3.20 points over 4 seeds, and (e)'s slope is 0.04 to 0.14. Neither is calibrated with any seed
+  (`reports/semillas/`).
+- **Calibration-in-the-large (D3).** Every model's municipality-weighted mean prediction is below the mean
+  municipal share, by 0.8 to 1.5 points in development: (a) −1.50, (b) −1.28, (c) −1.24, (d) −0.81, (e) −1.35,
+  e_lineal −1.08. Household-weighted, the gaps are small (−0.45 to +0.19). The models fit the household rate (3.83%),
+  but small municipalities have higher shares (mean municipal share 5.29%), so the municipality-weighted score
+  carries a level gap. This is part of every model's MAE, and it is the same for all.
+- **What (c) predicts (D).** For a held-out department, (c) sets the department and municipality effects to zero.
+  That predicts a typical municipality (median prediction 3.07%, against a median observed share of 3.26%), not the
+  mean. It suits a median-type error such as MAE, but it is a different target from (b) and (d).
+- **The interval method (D5).** The gain intervals resample 18 unequal departments (5 to 31 municipalities each). A
+  percentile bootstrap over so few clusters tends to give intervals that are too narrow. "No detectable gain" stands,
+  but the intervals are approximate.
+- **Test better than development (F2).** All six models miss by less on the test departments than in development
+  (for example (d): 2.03 against 3.25 points). Two development departments, 13 and 9 (55 municipalities), carry
+  much of the development error. Without them, development MAE is 2.4 to 3.1 points, close to the test values. The
+  4 test departments are easier, not the models better.
 
 ## Checks
 
@@ -78,15 +108,16 @@ Source: `reports/prueba/` (`src/step9.py`, B-013).
 \* +0.49987, just under the 0.5-point threshold.
 
 **What the pre-registered rule says.**
-- **Consistent:** every model's test error is well inside its range across the 18 development departments, so
-  nothing broke between development and test.
+- **Consistent:** every model's test error is well inside its range across the 18 development departments.
+  This check is weak by design: it could only fail above each model's worst development department (6.5 to
+  9.5 points), against test errors of 2.0 to 3.1. It rules out a breakdown, not a small shift.
 - **Development conclusion "questioned":** on the test departments, gradient boosting (d) misses by 0.79 points
   less than (b), at or above the 0.5-point threshold. The rule says this questions the development finding; it does
   not declare a winner.
 
 **Reading (descriptive, computed after the rule).**
 - Gradient boosting's error is lower than (b)'s in all 4 test departments. In development it was lower in 12 of 18,
-  with a mean gain of +0.19 points (95% interval −0.59 to +0.78).
+  with a mean gain of +0.19 (−0.59 to +0.78) points, 95% interval.
 - Taken together, the richer models may help a little, but 18 + 4 departments cannot show it at the
   pre-registered bar. The honest claim is: "no detectable improvement over earlier emigration in development; the
   test departments lean towards the richer models (gradient boosting and the multilevel model)".
@@ -99,4 +130,5 @@ Source: `reports/prueba/` (`src/step9.py`, B-013).
   independent reference run.
 - **Independent recompute in R:** all test MAEs, gains and per-department errors equal to six decimals. The observed
   counts match `sealed/target_2018_test.csv` (65 municipalities).
-- The GP printed convergence warnings (length scales and noise level at their bounds), as in development.
+- The GP printed convergence warnings (length scales and noise level at their bounds), as in development; they are
+  explained under "Disclosures from the ds-audit" above and listed in `reports/disclosed_warnings.json`.

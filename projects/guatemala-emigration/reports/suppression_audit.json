@@ -1,0 +1,102 @@
+{
+ "cruce_1_eventos": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruce_1_persona_anios": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruce_2_eventos": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruce_2_persona_anios": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruce_3_eventos": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruce_3_persona_anios": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruce_4_eventos": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruce_4_persona_anios": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruce_5_eventos": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruce_5_persona_anios": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruce_6_eventos": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruce_6_persona_anios": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruce_7_eventos": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruce_7_persona_anios": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruce_8_eventos": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruce_8_persona_anios": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "emigrantes_area": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "emigrantes_departamento": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "emigrantes_sexo_edad": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "remesas": {
+  "bajo_minimo": [],
+  "ocultas": 6,
+  "recuperables": []
+ }
+}

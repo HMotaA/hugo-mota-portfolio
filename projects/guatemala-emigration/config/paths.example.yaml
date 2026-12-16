@@ -1,0 +1,17 @@
+# Copy is written by `make paths` to config/paths.yaml (git-ignored). Never commit real paths.
+pdf_2002:            # INE Censo 2002 report, 278 pages; SHA-256 must start with 5ecb14a493961466
+  path: null
+  sha256: null
+microdata_2018:      # folder with the three INE 2018 files below; read in place, never copied
+  dir: null
+  files: ["PERSONA - BDP.csv", "HOGAR_BDP.csv", "MIGRACION_BDP.csv"]
+extraction_worktree: # git worktree of Portafolio-Ideas at origin/feat/emigration-drivers, OUTSIDE the repo (read-only)
+  path: ~/gtm-extraction-src
+  commit: null
+extraction_work:     # working folder of the 7-8 Dec 2026 extraction (muni_raw.json, muni_verified.json, mh/png); may be null
+  path: null
+studio: ../../../studio   # resolved from projects/guatemala-emigration, as .gates does
+search_roots:        # make paths (T-002) looks only here, depth 4
+  - ~/pm-portfolio
+  - ~/Documents
+  - ~/Downloads

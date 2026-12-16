@@ -16,13 +16,16 @@ the sign holds in at least 80% of 200 refits that each leave out 3 departments.
 |---|---|---|---|---|---|
 | Distance to the Mexican border | total effect, within departments | 58.8 km | −0.52 (−0.94 to −0.10) | 0.60 | 100% |
 | Urban share | total effect, within departments | 26.7 points | −0.29 (−0.43 to −0.15) | 0.75 | 100% |
-| Earlier emigration 1992–2002 | adjusted association, between 18 departments | 3.37 points | +0.72 (+0.32 to +1.12) | 2.05 | 100% |
+| Earlier emigration 1992–2002 | adjusted association, between 18 departments | 3.37 points | +0.72 (+0.32 to +1.11) | 2.05 | 100% |
 | Education index | adjusted association, within departments | 1 SD of the index | +0.23 (+0.05 to +0.40) | 1.25 | 100% |
 
 In words, within the same department, a municipality 59 km farther from the Mexican border has about 40% lower odds of
 a household with a recent emigrant, and one with a 27-point higher urban share about 25% lower odds. Departments with
 more emigration in 1992–2002 had more in 2008–2018 (a between-department association across only 18 departments).
 More educated municipalities had higher odds, but with income unmeasured this is an association, not an effect.
+**How firm each one is** (see "Multiple comparisons" and the spatial sections below): only the urban share holds
+under every check. The border distance and education do not survive a Holm adjustment across the 12 coefficients,
+and the border distance and earlier emigration lose their signal once a spatial term is added.
 
 ## Not stable
 
@@ -49,6 +52,37 @@ More educated municipalities had higher odds, but with income unmeasured this is
   from `gam` by at most 0.0004 in the 5 coefficients compared.
 - **Not done yet:** the prediction comparison (a)–(e).
 
+## Multiple comparisons (descriptive, computed after; ds-audit F4a)
+
+The pre-registration graded each row by its own interval and sign stability, with no adjustment across rows. The DAG
+checks used Holm. Applied afterwards to the 12 distinct coefficients (each from its own theme's model; normal
+p-values from the estimate and its standard error):
+
+| Coefficient | p | Holm | Benjamini–Hochberg |
+|---|---|---|---|
+| Urban share | 0.00004 | 0.0005 | 0.0005 |
+| Earlier emigration 1992–2002 | 0.0004 | 0.005 | 0.003 |
+| Education | 0.011 | 0.11 | 0.046 |
+| Distance to the Mexican border | 0.016 | 0.14 | 0.047 |
+| Every other coefficient | ≥ 0.07 | ≥ 0.59 | ≥ 0.15 |
+
+Under Holm (family-wise error), only urban share and earlier emigration remain. Under Benjamini–Hochberg (false
+discovery rate, the usual choice for exploratory work), all 4 "stable" rows remain, with education and the border at
+the edge. The pre-registered labels stand, because rules come before results; this table is shown beside them so a
+reader can weigh the four findings.
+
+## Residual checks (diagnostic, computed after; `docs/rule-residuals.md`, B-018)
+
+Each model's municipality random effect (the part of each municipality's outcome the model does not explain) was
+checked (`reports/residuos/`):
+- **Curvature:** none after Holm across the 16 model-input pairs. Before adjustment, education (p = 0.004) and
+  housing (p = 0.005) bend downward at their high end (Holm 0.07 and 0.08). Their linear form is not rejected, but
+  is the first place to look if a later model adds curves.
+- **Map:** the residuals of every one of the 12 models cluster on the map (Moran's I 0.19 to 0.22, p = 0.001 each),
+  so the spatial pattern found for the all-inputs model affects every claim, not just one. The spatial sensitivity
+  below is the response.
+- R printed no warnings in any of the 12 fits (`reports/residuos/r_stderr.log`, checked by `fit_warnings.py`).
+
 ## Spatial check and sensitivity (2026-12-09)
 
 **The pre-registered trigger fired.** Moran's I on the municipality random effects of the primary (all-inputs) model
@@ -63,10 +97,10 @@ reproduces the first prototype exactly; no stability refits: each fit takes abou
 
 | Theme | Without spatial term (pre-registered) | With spatial term (sensitivity) |
 |---|---|---|
-| Urban share | −0.29 (−0.43 to −0.15) | −0.28 (−0.41 to −0.15) |
+| Urban share | −0.29 (−0.43 to −0.15) | −0.28 (−0.40 to −0.15) |
 | Education | +0.23 (+0.05 to +0.40) | +0.20 (+0.03 to +0.36) |
 | Distance to the Mexican border | −0.52 (−0.94 to −0.10) | −0.19 (−0.77 to +0.40) |
-| Earlier emigration 1992–2002 | +0.72 (+0.32 to +1.12) | +0.33 (−0.10 to +0.76) |
+| Earlier emigration 1992–2002 | +0.72 (+0.32 to +1.11) | +0.33 (−0.10 to +0.76) |
 | Distance to the capital | +0.04 (−0.33 to +0.40) | +0.56 (+0.01 to +1.12) |
 
 **Reading.** The spatial term uses 202 to 222 effective degrees of freedom out of 266 municipalities: it can absorb
@@ -77,7 +111,82 @@ correlation; with it, geography is partly absorbed by a term that has no meaning
 
 **Decision (confirmed by the owner, 2026-12-09):** the pre-registered models stay primary (rules before results);
 the spatial models are kept and reported beside them as a reference; the claims are graded by robustness.
-- **Robust to both specifications:** urban share (effect, within departments) and education (association).
+- **Robust to both specifications:** urban share (effect, within departments) and education (association). With
+  the pre-registered k = 5 graph (below), only urban share holds; education's interval reaches 0.
 - **Not robust:** distance to the Mexican border and earlier emigration are reported as "stable in the pre-registered
   model, not robust to a spatial term". Distance to the capital's positive estimate appears only with the spatial term
   and is not claimed.
+
+### The pre-registered graph sensitivity: k = 5 nearest neighbours (2026-12-09)
+
+`prereg-part2.md` §5 names a k = 5 nearest-neighbour graph as the sensitivity check for the Delaunay graph. It was
+missed until the first `ds-audit` (`docs/ds-audit-parts1-3.md`, E1) and run on 2026-12-09, after the results above
+were known; the graph is fixed by the pre-registration, so no choice was made after seeing results.
+- **The graph:** each development municipality's 5 nearest centres by great-circle distance, joined as a union:
+  833 edges, 832 after the same 100 km cap, connected, at least 4 neighbours each (`data/derived/vecinos_knn5_dev.csv`,
+  `src/knn_graph.py`, B-016).
+- **Moran's I:** 0.14 (p = 0.001, 999 permutations; `reports/espacial_knn5/moran.json`): the trigger fires on this
+  graph too.
+- **Per-theme refits** (`reports/espacial_knn5/sensibilidad_espacial.csv`; R printed no warnings, checked by
+  `fit_warnings.py`):
+
+| Theme | Without spatial term | Delaunay spatial term | k = 5 spatial term |
+|---|---|---|---|
+| Urban share | −0.29 (−0.43 to −0.15) | −0.28 (−0.40 to −0.15) | −0.27 (−0.40 to −0.14) |
+| Education | +0.23 (+0.05 to +0.40) | +0.20 (+0.03 to +0.36) | +0.14 (−0.02 to +0.31) |
+| Distance to the Mexican border | −0.52 (−0.94 to −0.10) | −0.19 (−0.77 to +0.40) | −0.18 (−0.78 to +0.41) |
+| Earlier emigration 1992–2002 | +0.72 (+0.32 to +1.11) | +0.33 (−0.10 to +0.76) | +0.20 (−0.21 to +0.61) |
+| Distance to the capital | +0.04 (−0.33 to +0.40) | +0.56 (+0.01 to +1.12) | +0.63 (+0.10 to +1.16) |
+
+The spatial term uses 217 to 251 effective degrees of freedom of 266 on this graph (202 to 222 on Delaunay).
+The model carries both an independent and a neighbour-smoothed municipality term (a BYM-type model, not the BYM2
+form). How the variation splits between the two is weakly identified, so the spatial term's share is not read.
+
+**What changed.** Education's interval now includes 0, so it is no longer robust to both specifications. With the
+graph sensitivity, **urban share is the only estimate that holds in all three fits.** The other readings are
+unchanged. The stability refits (200 department subsets) were not run for either spatial version: each fit takes
+about 100 s of processor time, so 2,000 fits per graph would take about 55 processor-hours. **Open:** spatial
+stability refits. (Run on 2026-12-15: see the next section.)
+
+### Stability refits of the spatial sensitivity (sensitivity, computed after, 2026-12-15)
+
+The rule was committed before any refit (`docs/rule-spatial-stability.md`). Each of the 10 per-theme spatial models
+was refitted on the same 200 subsets as Part 2's stability check (each drops 3 whole development departments), on both
+graphs: 4,000 fits, **none failed**. R printed no warnings in any of them (`fit_warnings.py` on the kept stderr; a
+warning planted through the same capture path was caught). A Part 2 finding **held** on a graph if the full spatial
+fit's 95% interval excludes 0 and at least 80% of the refits keep its sign; otherwise it **changed**
+(`reports/espacial_estabilidad/`, B-053; the summary was recomputed by a second path, a SQL query over the 4,000
+fits, and agrees).
+
+| Part 2 finding | Delaunay: estimate (95% interval), sign kept | Reading | k = 5: estimate (95% interval), sign kept | Reading |
+|---|---|---|---|---|
+| Urban share | −0.28 (−0.40 to −0.15), 100% | held | −0.27 (−0.40 to −0.14), 100% | held |
+| Education | +0.20 (+0.03 to +0.36), 100% | held | +0.14 (−0.02 to +0.31), 99.5% | changed |
+| Distance to the Mexican border | −0.19 (−0.77 to +0.40), 91.5% | changed | −0.18 (−0.78 to +0.41), 93.5% | changed |
+| Earlier emigration 1992–2002 | +0.33 (−0.10 to +0.76), 96% | changed | +0.20 (−0.21 to +0.61), 90.5% | changed |
+
+**What it means.** No Part 2 finding falls below the 80% sign rule in the refits: each keeps its sign in at least
+90.5% of the department subsets on both graphs (so up to 9.5% of refits do flip, e.g. 19 of 200 refits for earlier
+emigration on the k = 5 graph). Every "changed" comes from the full spatial fit's interval reaching 0, which the
+section above already reported. So the reading stands as it was: **urban share is the only finding that holds in all
+three fits and in the refits on both graphs**; education holds on the Delaunay graph only.
+
+**Not a Part 2 finding.** Distance to the capital is not stable in Part 2: +0.04 (−0.33 to +0.40), but with a spatial
+term it is: +0.56 (+0.01 to +1.12) on Delaunay and +0.63 (+0.10 to +1.16) on k = 5, sign kept in 100% of refits on
+both. It is not read as a finding. Distance to the capital is itself a smooth spatial pattern, so the spatial term
+competes with it in every fit (spatial confounding), and the 200 refits all share that confounding: a 100% sign share
+cannot rule it out. Also, the neighbour-smoothed term's split with the independent term is weakly identified (above),
+the lower bounds are +0.01 (Delaunay) and +0.10 (k = 5), and no adjustment for the 24 terms checked here (12 per graph)
+was made. The other 7 terms are stable on neither graph.
+
+**Limits.**
+- The spatial term uses 83 to 224 effective degrees of freedom across the refits (each refit has fewer municipalities
+  than the full fit's 266).
+- The refits use `gam` (REML), the same engine as the full spatial fit; Part 2's non-spatial refits used `bam` (fREML),
+  so the spatial and non-spatial sign shares come from different engines.
+- Dropping 3 departments can break the graph (checked after the cold audit, computed after): on k = 5 it splits into 2
+  or 3 pieces in 74 of the 200 refits, 30 of them with one municipality left without neighbours; on Delaunay it splits
+  in 6, none isolated. No reading changes when only connected refits are counted (each Part 2 finding keeps its sign
+  in at least 91% of them). Earlier emigration is the weak spot: its sign holds in 79.7% of the 74 split k = 5 refits
+  and in 4 of the 6 split Delaunay refits.
+- Cost: one refit measured 135 s on one thread (`docs/rule-spatial-stability.md`), more than the 100 s estimated above.

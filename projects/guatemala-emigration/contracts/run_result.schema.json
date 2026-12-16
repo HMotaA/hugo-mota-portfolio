@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gtm/run_result.schema.json",
+  "title": "RunResult v1 (one evaluation run)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "evaluation",
+    "split",
+    "prereg_commit",
+    "created",
+    "system",
+    "metrics",
+    "n"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^r-[0-9a-f]{12}$"
+    },
+    "evaluation": {
+      "enum": [
+        "extraction",
+        "reader",
+        "desk",
+        "explainer",
+        "agent",
+        "budget",
+        "part4"
+      ]
+    },
+    "split": {
+      "enum": [
+        "heldout300",
+        "hard",
+        "representative",
+        "validation",
+        "test",
+        "dev",
+        "sealed",
+        "lodo",
+        "test_departments",
+        "test_columns",
+        "validation_columns"
+      ]
+    },
+    "prereg_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{7,40}$"
+    },
+    "created": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "system": {
+      "type": "string"
+    },
+    "n": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "ci_low": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ci_high": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "bars": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "rule",
+          "result"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "miss",
+              "not_evaluated"
+            ]
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}

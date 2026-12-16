@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "answer_id": "a-00112233445566ab",
+  "qid": "dev-041",
+  "language": "en",
+  "as_of": "2026-12-28",
+  "refused": true,
+  "refusal_reason": "causal",
+  "closest_honest_answer": "Municipalities with higher schooling in 2002 had different 2008–2018 emigration shares, as an association at municipal level; the study does not say schooling causes anyone to leave.",
+  "answer_short": "The study can't say what makes people leave. It describes municipal patterns.",
+  "claims": [],
+  "citations": [],
+  "pipeline": {
+    "model": "qwen/qwen4-35b-a3b",
+    "tool_calls": 0,
+    "recorded": true
+  }
+}

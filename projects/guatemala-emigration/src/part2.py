@@ -2,7 +2,6 @@
 
 import itertools
 import json
-import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -11,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.rlog import run_rscript
 from src.themes import build_indices, load_config
 
 SEED = 20261208
@@ -74,8 +74,7 @@ def fit(frame: pd.DataFrame, specs: list[tuple[str, list[str]]], r_script: Path,
         t = Path(tmp)
         frame.to_csv(t / "d.csv", index=False)
         (t / "s.tsv").write_text("".join(f"{n}\t{','.join(v)}\n" for n, v in specs), encoding="utf-8")
-        subprocess.run(["Rscript", str(r_script), str(t / "d.csv"), str(t / "s.tsv"), str(t / "o.csv"), engine],
-                       check=True, capture_output=True)
+        run_rscript(["Rscript", str(r_script), str(t / "d.csv"), str(t / "s.tsv"), str(t / "o.csv"), engine])
         return pd.read_csv(t / "o.csv")
 
 

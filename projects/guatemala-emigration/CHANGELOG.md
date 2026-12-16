@@ -2,6 +2,111 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-15: spatial stability refits read (ds-audit E1 closed)
+
+- `src/spatial_stability.py` (B-053) on the 4,000 refits (none failed, no R warnings; a planted warning was caught):
+  `reports/espacial_estabilidad/`. Coder output byte-identical to the hidden reference; sign shares recomputed by SQL.
+- `docs/results-part2.md`, new last section (sensitivity, computed after): urban share held on both graphs, education
+  on Delaunay only; the border and earlier-emigration findings changed (full-fit intervals reach 0; signs kept in at
+  least 90.5% of refits). Card row E1 and "Still open" item 1 in `docs/ds-audit-parts1-3.md` updated; the two tables
+  added to the interval gate.
+
+## 2026-12-15: remittance share, suppression audit, spatial stability refits started
+
+- `docs/rule-remittances.md`, `src/remittances.py` (B-050), `reports/remesas/`: households receiving remittances
+  regularly, by municipality (8.5% nationally); 6 small municipalities hidden. Section in
+  `docs/results-part3-municipios.md`.
+- `docs/rule-suppression.md` (D-33), `src/suppress.py` (B-052), `config/suppression_families.json`,
+  `reports/suppression_audit.json`: every published count table checked for minimums and for hidden cells
+  recoverable by sums (20 families, 0 problems); added to `.gates`.
+- `docs/rule-spatial-stability.md`, `src/spatial_refits.py` (B-049): the 4,000 spatial stability refits are running
+  (resumable, outside iCloud); their reading comes in a later entry.
+- `docs/rule-full-cov.md`: the full-covariance check's rule, with a disclosed early look (see BUILD-LOG).
+
+## 2026-12-15: gap map (plan step 10)
+
+- Start of the Full-scope hand-off (Portafolio-Ideas `plans/guatemala-full`, HANDOFF v2): start check and the tasks
+  already done are in `docs/plans/BUILD-LOG.md`.
+- `docs/rule-gap-map.md` (committed before the map), `src/gap_map.py` (B-048), `reports/gap_map.csv` and
+  `reports/gap_map_resumen.json`: model (c)'s out-of-sample prediction against the observed share, 90% interval.
+  33 of 331 municipalities flagged (15 more, 18 less); 24 at 95%. Section added to
+  `docs/results-part3-municipios.md`, with its miscalibration and department-level limits beside the numbers.
+  Descriptive, computed after the comparison.
+- `.gates`: the results doc's `interval_check` line also reads `reports/gap_map.csv`.
+
+## 2026-12-14 (later): Part 4 results, robustness, locked departments, audit; temp-file cleanup
+- **Bake-off:** logistic regression wins as the only calibrated model (held-out log loss 0.011253 recalibrated); the
+  MLP ensemble had the lowest raw log loss (0.010975) but failed calibration. Baselines computed after: one rate
+  0.012447, sex and age 0.011768.
+- **Amendment 1 (Hugo):** the pre-registered 3-department map predicted 199,966 departures in 2008–2017 against
+  126,202 observed (+58%); the final map is now fitted on all 18 held-out departments (117,883, −6.6%). Both are
+  published (`reports/probabilidades/`, `reports/probabilidades_prereg/`).
+- **Robustness** (`reports/robustez/`): run (b), the sensitivity run and the extended model keep the pattern by sex,
+  age, area and year; run (b) moves identity and department rates by −20% to +29%.
+- **Locked departments, opened once** (`reports/part4_bloqueados/`): slope 1.04, intercept 0.069, −7.6% in total; age
+  misfit of 0.68 to 3.52 times.
+- **Results doc and audit:** `docs/results-part4.md`, card `docs/ds-audit-part4.md`, checks in `docs/checks/part4/`;
+  a cold audit found 14 issues (5 major), all fixed. Gates now cover the new doc and the Part 4 warning disclosures.
+- **Temp files:** the amended run left 240 GB of fit files in `sealed/` (iCloud-synced). Moved to the Trash with
+  Hugo's approval, with 5 GB of other leftovers and 24 GB from run (b); refits and robustness fits now delete their
+  own temp files (B-046, B-047, written by the local model, identical to the references).
+
+## 2026-12-14: Part 4 code complete; housing and appliances per type; Part 3 audit
+- **Part 4 code, B-031 to B-041,** all written by the local model and identical to the hidden references: scores and
+  winner rule, boosting and MLP, bake-off pieces and runner, published crossings with the publication rule, final
+  fit and 200 department refits, odds ratios in R, the output runner, the robustness runs (extended model, run (b),
+  sensitivity) and the locked-department check (refuses a second opening). The bake-off is running.
+- **Fixes found by the gates:** Part 4's R call bypassed `rlog.run_rscript` and dropped R's warnings (B-035; caught by
+  the full suite, before any fold finished); a missing final newline in an R file led to `tests/test_src_hygiene.py`.
+- **Hand check** (prereg §6, `docs/checks/part4_hand_check.py`): three crossing-2 cells recomputed from the raw CSVs
+  by a separate query; person-years and events equal.
+- **Housing and appliances per household type** (D-32 fixed first; B-042; `reports/tipos_hogares/bienes.csv`): type
+  3 has the fewest goods (earth floor 42% against 23%) and the most remittances (10.8% against 7.2% and 8.7%).
+- **ds-audit card for the household part** (`docs/ds-audit-part3-households.md`); the doc now gives the
+  department leave-out range for type 3 (5.9% to 8.3%) beside the municipality-resample intervals.
+
+## 2026-12-13: Part 3 households, emigrant tables, look-alikes; Part 4 cells and pre-registration
+- **Audit 3.2:** 2018 data contract (`tests/test_data_contract_2018.py`), D-23 to D-28.
+- **Part 3 (3.4–3.6), B-021 to B-027,** all written by the local model, identical to the hidden references:
+  3 stable household types; type 3 (large households) sent emigrants at 7.2% (6.1–8.5) against 3.83%; it is the one
+  high-emigration type and meets the decision-4 label; 449,116 expected look-alikes. Results:
+  `docs/results-part3-households.md`. Development departments only (D-30); D-31.
+- **Part 4:** person-year cells (B-028; 100,444,352 person-years, 173,925 events, equal to an independent recount),
+  model frame (B-029), logistic model in R (B-030). Timing run 39.4 s: the municipality random intercept stays.
+  `docs/prereg-part4.md` committed after a cold review, before any model is scored; D-29.
+
+
+
+
+
+## 2026-12-09: interval checks in the gates
+- `.gates` runs the studio's `interval_check.py` on the three results docs: every interval must come from a report
+  row (46 intervals, all found). A planted +1.12 made the gate fail.
+## 2026-12-09: ds-audit fix list (Parts 1–3)
+- **Seeds** (`docs/rule-seeds.md`, `src/seed_check.py`, B-017; `reports/semillas/`): 3 more seeds for the GP and the
+  Part 3 stability change no verdict (e_lineal MAE 3.13–3.20; k = 2 ARI 0.84–0.90; k = 3 ARI 0.62–0.71).
+- **Residual checks** (`docs/rule-residuals.md`, `src/residual_checks.py`, B-018; `reports/residuos/`): no curvature
+  after Holm; every model's residuals cluster on the map (Moran's I 0.19–0.22).
+- **Disclosures** in the three results docs: Holm and BH for Part 2 (computed after), residuals, GP limits, boosting
+  at its smallest tree count, calibration-in-the-large, (c)'s median-type target, the bootstrap limit, test-easier
+  departments, the weak step-9 consistency check, Part 3 interval and covariance caveats.
+  `reports/disclosed_warnings.json` lists every Python fit warning with its reason.
+- **R logging** (`src/rlog.py`, B-019; B-020): every R call runs with English messages and keeps stderr, in the
+  log named by `R_STDERR_LOG` or as a Python warning.
+## 2026-12-09: pre-registered k = 5 graph sensitivity (ds-audit E1)
+- `src/knn_graph.py` (B-016) and `data/derived/vecinos_knn5_dev.csv` (833 edges). The Part 2 spatial sensitivity
+  was rerun on this graph (`reports/espacial_knn5/`): Moran's I 0.14 (p = 0.001). Education's interval now reaches
+  0, so **only urban share holds in all three fits**. Results in `docs/results-part2.md`. R stderr was kept and
+  scanned: no warnings.
+- Fixed two rounding errors in `results-part2.md`, found by checking every interval against the report files:
+  earlier emigration's upper bound is +1.11, not +1.12, and the Delaunay urban lower bound is −0.40, not −0.41.
+## 2026-12-09: first ds-audit of Parts 1–3
+- `docs/ds-audit-parts1-3.md`: the studio `ds-audit` card. A cold audit corrected 7 of 29 rows. Fails: E1 (the
+  pre-registered k = 5 nearest-neighbour sensitivity was never run), E2 (GP and Part 3 ARI on one seed) and F4 (no
+  multiple-comparison control in Part 2: under Holm, computed after, only Urban and Earlier emigration remain).
+  Flags: C3, C4, C5, D3, F2. The card lists the blocked claims and a 5-item fix list.
+- C1: every R fit discarded its stderr; all 51 R fits were rerun with stderr kept, and there were no warnings. The
+  capture was proven by planting a warning, which exposed a scanner bug (Spanish "Aviso:"), fixed in studio PR #11.
 ## 2026-12-09
 
 - **results(part3):** municipality types (`src/gmm_types.py` B-014, `src/types_muni.py` B-015, both accepted first

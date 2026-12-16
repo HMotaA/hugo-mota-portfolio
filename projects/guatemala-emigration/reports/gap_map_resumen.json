@@ -1,0 +1,41 @@
+{
+ "municipios": 331,
+ "total": {
+  "marca": {
+   "mas": 15,
+   "menos": 18,
+   "ninguno": 298
+  },
+  "marca_95": {
+   "mas": 10,
+   "menos": 14,
+   "ninguno": 307
+  }
+ },
+ "por_conjunto": {
+  "desarrollo": {
+   "marca": {
+    "mas": 15,
+    "menos": 16,
+    "ninguno": 235
+   },
+   "marca_95": {
+    "mas": 10,
+    "menos": 13,
+    "ninguno": 243
+   }
+  },
+  "prueba": {
+   "marca": {
+    "mas": 0,
+    "menos": 2,
+    "ninguno": 63
+   },
+   "marca_95": {
+    "mas": 0,
+    "menos": 1,
+    "ninguno": 64
+   }
+  }
+ }
+}

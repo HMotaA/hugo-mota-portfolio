@@ -1,0 +1,12 @@
+endpoint: http://127.0.0.1:1234/v1     # LM Studio, local only. Any non-loopback host is refused by agent_loop.py
+model: qwen/qwen4-35b-a3b
+temperature: 0.0
+max_tool_calls: 6
+tools: [query_aggregates, lookup_study, scan_cell]
+aggregates_db: agent/aggregates.duckdb
+allowed_tables: []      # filled in T-602 from the published table list; nothing else is queryable
+row_limit: 50
+questions: {total: 150, dev: 75, sealed: 75, seed: 20261216}
+bars: {numeric_exact_min: 0.95, citation_min: 0.95, trap_recall_min: 0.95, refusal_precision_min: 0.90,
+       suppressed_max: 0, wording_violations_max: 0, schema_valid_min: 1.0}
+max_dev_iterations: 5

@@ -165,6 +165,36 @@
       "action": "write",
       "resource": "src/__init__.py",
       "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "contracts/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "contracts/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "extraction/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "extraction/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "site/schemas/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/schemas/**",
+      "effect": "deny"
     }
   ]
 }
