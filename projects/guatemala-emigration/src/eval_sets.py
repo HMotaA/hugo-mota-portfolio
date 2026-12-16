@@ -1,7 +1,8 @@
 """Extraction test sets (M1, judge-written). T-105: the hard set from Hugo's hand reads in extraction/records/.
 
 T-107 (`python -m src.eval_sets draw`): page split, representative set, column sets and decoy pools, as fixed in
-docs/prereg-extraction.md (commit 6e399ed); the draw refuses to run when that file differs from its last commit. Seeds:
+docs/prereg-extraction.md (commit 6e399ed); run it through scripts/m1_draw_sets.py, which refuses when that file differs
+from its last commit. Seeds:
 page split default_rng(20261214); the rest SeedSequence(20261213).spawn(4): 0 representative, 1 test columns, 2
 validation columns, 3 decoys.
 
@@ -14,7 +15,6 @@ disagree, the cell leaves the set as ambiguous and every answer is listed.
 import csv
 import json
 import re
-import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -26,7 +26,6 @@ ROUNDS = {"r1": 1, "r2": 2, "r3": 3}
 NO_CUENTA = "no cuenta"
 BOX_BUG = (("D1", "Retalhuleu", 4), ("D1", "Suchitepéquez", 4))  # (cuadro, departamento, column index), round 2
 PAGE_89 = 89
-PREREG = "docs/prereg-extraction.md"
 SPLIT_SEED = 20261214
 SET_SEED = 20261213
 N_REPRESENTATIVE = 2500
@@ -172,18 +171,6 @@ def hard_set(
 Cell = dict[str, Any]
 ColumnKey = tuple[str, str, str]
 Stratum = tuple[str, int, bool]
-
-
-def prereg_commit(root: Path) -> str:
-    """Return the short hash of the prereg's last commit; raise if the working copy differs from it."""
-    git = ["git", "-C", str(root)]
-    diff = subprocess.run([*git, "diff", "--quiet", "HEAD", "--", PREREG], check=False)  # noqa: S603
-    if diff.returncode != 0:
-        raise RuntimeError(f"{PREREG} differs from its last commit; commit it (as an amendment) before drawing")
-    out = subprocess.run([*git, "log", "-1", "--format=%h", "--", PREREG], check=True, capture_output=True, text=True)  # noqa: S603
-    if not out.stdout.strip():
-        raise RuntimeError(f"{PREREG} has no commit")
-    return out.stdout.strip()
 
 
 def verified(cell: Cell) -> bool:
@@ -366,10 +353,15 @@ def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
 
 
 def draw_main(argv: list[str]) -> int:
-    """CLI `draw [index_jsonl hard_set_jsonl ine_dir out_dir]`: writes the split, the sets and the decoy pools."""
+    """CLI `draw COMMIT [index_jsonl hard_set_jsonl ine_dir out_dir]`: writes the split, the sets and the decoy pools.
+
+    COMMIT is the prereg commit that scripts/m1_draw_sets.py checked (the sanctioned way to run the draw).
+    """
+    if not argv or not re.fullmatch(r"[0-9a-f]{7,40}", argv[0]):
+        raise ValueError(f"draw needs the prereg commit first; got {argv[:1]}")
     defaults = ["data/cells/index.jsonl", "data/eval/hard_set.jsonl", "data/ine2002", "data/eval"]
-    index, hard, ine_dir, out = [Path(a) for a in (argv or defaults)]
-    commit = prereg_commit(Path.cwd())
+    commit = argv[0]
+    index, hard, ine_dir, out = [Path(a) for a in (argv[1:] or defaults)]
     cells = [json.loads(line) for line in index.read_text(encoding="utf-8").splitlines()]
     hard_ids = {json.loads(line)["cell_id"] for line in hard.read_text(encoding="utf-8").splitlines()}
     d = draw_sets(cells, hard_ids, printed_checks(ine_dir))

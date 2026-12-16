@@ -1,7 +1,5 @@
 """Tests for the T-107 draws in src/eval_sets.py (page split, representative set, column sets, decoys). Synthetic."""
 
-import subprocess
-
 import numpy as np
 import pytest
 
@@ -159,17 +157,8 @@ def test_draw_sets_stops_on_small_train():
         es.draw_sets(cells, set(), {})
 
 
-def test_prereg_commit_refuses_a_changed_file(tmp_path):
-    def git(*a):
-        subprocess.run(["git", "-C", str(tmp_path), *a], check=True, capture_output=True)  # noqa: S603, S607
-
-    git("init", "-q")
-    (tmp_path / "docs").mkdir()
-    rule = tmp_path / es.PREREG
-    rule.write_text("rule\n", encoding="utf-8")
-    git("add", ".")
-    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "rule")
-    assert len(es.prereg_commit(tmp_path)) >= 7
-    rule.write_text("rule changed\n", encoding="utf-8")
-    with pytest.raises(RuntimeError, match="differs from its last commit"):
-        es.prereg_commit(tmp_path)
+def test_draw_needs_a_commit():
+    with pytest.raises(ValueError, match="prereg commit first"):
+        es.draw_main([])
+    with pytest.raises(ValueError, match="prereg commit first"):
+        es.draw_main(["data/cells/index.jsonl"])
