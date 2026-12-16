@@ -32,7 +32,7 @@ jobs:
       - name: Install the pinned packages (hash-checked, the study's versions)
         run: pip install --require-hashes --no-deps -r requirements.txt
       - name: Lint (ruff, the gate's rules)
-        run: python -m ruff check src tests scripts --select E,F,W,I,B,UP,D
+        run: python -m ruff check src tests scripts --select E,F,W,I,B,UP,D --ignore D203,D213,D100,D104
       - name: Code-audit ratchet (ruff and format findings may only fall)
         run: python scripts/quality_ratchet.py --tools ruff,format
       - name: Tests (R and microdata tests skip with a reason)

@@ -15,7 +15,7 @@ test:  ## pytest with the gates' Python
 	$(PY) -m pytest -q
 
 lint:  ## ruff (the gate's rules) and the code-audit ratchet, with the gates' Python
-	$(PY) -m ruff check src tests scripts --select E,F,W,I,B,UP,D
+	$(PY) -m ruff check src tests scripts --select E,F,W,I,B,UP,D --ignore D203,D213,D100,D104
 	$(PY) scripts/quality_ratchet.py
 
 check-prereg:  ## bars copied into docs/prereg-*.md must equal config/*.yaml

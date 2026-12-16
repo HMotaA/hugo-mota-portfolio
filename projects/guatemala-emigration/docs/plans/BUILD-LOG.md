@@ -262,3 +262,6 @@ modules), asked in the M0 PR.
   mismatches; no published number is affected.
 - The judge-written `src/validate_contracts.py` was split into three functions (it graded C) and made mypy-clean;
   the new and changed judge files have no findings.
+- My slip: the gate's lint line `ruff check ... --select E,F,W,I,B,UP,D` drops the config's ignore list, so it
+  flagged D104 at the gate. I had changed the line without running it once. Fixed with `--ignore D203,D213,D100,D104`
+  in `.gates`, the Makefile and CI; the audit was re-run on the fixed commit.
