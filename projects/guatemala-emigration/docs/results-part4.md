@@ -185,7 +185,8 @@ Pooled over the 4 departments, the model is calibrated and under-predicts by −
 fits less well (`bloqueados_cruce_1.csv`, model over observed): men 15–29 are under-predicted (0.81 to 0.88 times),
 women 15–24 too (0.68 to 0.75 times); men 10–14 are over-predicted 2.39 times, women from 30–34 on 1.23 to 3.52 times,
 and men from 45–49 on 1.25 to 2.00 times. The over-predicted groups have few departures, so they weigh little in the
-pooled slope. This is a sanity check only; nothing was changed after it. The opening is guarded by the code, which refuses a second run; no separate access log was kept.
+pooled slope. This is a sanity check only; nothing was changed after it. These departments' municipal emigration shares had already been opened at Part 2's step 9,
+so this is not a clean holdout for the outcome's municipal level (`docs/design-part4.md` §7, disclosed 2026-12-15, after the results). The opening is guarded by the code, which refuses a second run; no separate access log was kept.
 
 ## 7. Fit warnings and other disclosures (ds-audit)
 

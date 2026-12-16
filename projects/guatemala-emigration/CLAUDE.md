@@ -100,6 +100,9 @@ and fails if a rule is missing. To protect a new path, add it here and to `openc
 - `README.md`
 - `CHANGELOG.md`
 - `src/__init__.py`
+- `src/validate_contracts.py`
+- `Makefile`
+- `requirements*`
 
 ### What you write yourself
 

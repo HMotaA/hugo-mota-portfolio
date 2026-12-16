@@ -64,6 +64,7 @@ def _synthetic(seed: int = 4) -> pd.DataFrame:
                          "y": rng.binomial(n, 1 / (1 + np.exp(-eta))), "n": n})
 
 
+@pytest.mark.needs_r
 def test_fit_recovers_a_known_slope_with_both_engines() -> None:
     """The R fitter returns estimate, SE and both SDs per term; gam and bam agree and recover the slope."""
     d = _synthetic()

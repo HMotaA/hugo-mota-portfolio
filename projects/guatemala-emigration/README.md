@@ -1,7 +1,7 @@
 # Guatemala emigration: what 2002 conditions went with leaving, 2008–2018
 
-**Status: plan approved, no results yet.** Every rule the analysis will be judged by is written down and committed
-here before any model is fitted, so anyone can check the rules came first.
+**Status: results for all four parts; the site is in progress.** Every rule below was committed before the result
+it judges, and every result was audited afterwards. Where a check came after, it says so.
 
 ## The question
 
@@ -10,18 +10,79 @@ Guatemala's 2018 census lists, for each household, the members who left the coun
 distance to the border. **Which 2002 conditions went with more emigration in 2008–2018, beyond what earlier
 emigration already predicts?**
 
-The answer is about **municipalities and groups, never about a family or a person.** No score for a household or
-a person is ever computed for publication, stored or shown.
+These are municipal patterns, not facts about any person or household. Not for screening people.
+
+## What we found
+
+1. **Nothing predicted detectably better than earlier emigration** ([prediction](docs/results-prediction.md)). Predicting
+   a held-out department, no richer model beat the baseline that uses only the department's 1992–2002 emigration.
+   The best gain was 0.32 points of mean absolute error. But with 18 departments the rule could only find gains of
+   0.70 to 1.31 points (computed after), so this reads "not detectable here", not "the richer models do not help";
+   the 4 test departments lean towards the richer models.
+2. **The urban share is the only association that holds under every check** ([Part 2](docs/results-part2.md)).
+   Within the same department, municipalities with a 27-point higher urban share had about 25% lower odds of a
+   household with a recent emigrant. Education and the distance to the Mexican border do not survive a Holm
+   adjustment across the 12 coefficients; education's interval reaches 0 on the k = 5 neighbour graph; the border
+   distance and earlier emigration lose their signal once a spatial term is added.
+3. **Municipalities do not fall into stable types** ([Part 3, municipalities](docs/results-part3-municipios.md)).
+   No number of types passes the rule; the 2-type fallback is reported as unstable. The gap map flags 33 of 331
+   municipalities as having more or less emigration than their 2002 conditions predicted: less in 11 of Alta
+   Verapaz's 16 municipalities, more in the western highlands (12 of the 15 flagged "more").
+4. **Large households with young children had an emigrant about twice as often**
+   ([Part 3, households](docs/results-part3-households.md)). Of 3 household types, the one with 5 or more people
+   and 3 or more children under 10 had an emigrant who left in 2008–2018 in 7.2% of households, against 3.83%
+   overall (4.1% to 10.7% when whole departments are resampled). Part of that gap is size alone: a bigger household
+   has more people who could leave.
+5. **Men aged 15–29 in 2008–2017 left at about 0.4% a year, and were still abroad in 2018** ([Part 4](docs/results-part4.md)),
+   roughly four times the rate of women of the same age. On the 4 locked departments the model was calibrated
+   (slope 1.04) and predicted 7.6% fewer departures than observed. Those departments' municipal shares had already
+   been opened in Part 2, so they are not a clean holdout for the municipal level (disclosed after the results).
+
+Every finding is an association at the municipal or group level, never a cause and never a trait of the people who
+left. Households that left entirely and people who came back are not in the census, so every share is a lower bound.
+
+## Review it in 5 minutes
+
+1. **The prediction answer** and what the design could detect:
+   [results-prediction.md](docs/results-prediction.md), "Answer" and the last section.
+2. **The audit card** that turned several first readings into flags and fixes:
+   [ds-audit-parts1-3.md](docs/ds-audit-parts1-3.md) (also [Part 3 households](docs/ds-audit-part3-households.md)
+   and [Part 4](docs/ds-audit-part4.md)).
+3. **A rule written before its result,** then the result: [rule-step9.md](docs/rule-step9.md), then "Step 9" in
+   the prediction results.
+4. **The build log:** [briefs/LOG.md](briefs/LOG.md), every coding brief a local model was given, whether its first
+   run was accepted, and the root cause of each failure.
 
 ## What is here
 
 | Path | What |
 |---|---|
-| [`docs/plan-emigration-drivers.md`](docs/plan-emigration-drivers.md) | The approved plan: four parts (predict, what matters, types, probability by traits), the models and the rules that pick between them, and what two cold reviews changed |
-| [`docs/crosswalk-check.md`](docs/crosswalk-check.md) | Step 1 of the plan: mapping the 9 municipalities created after 2002 back to their 2002 parent |
-| [`data/ine2002/`](data/ine2002/) | The 2002 census report's annex tables, extracted from a scan and checked against the report's own printed totals (5,008 of 5,016 columns sum exactly) |
-| [`data/crosswalk/`](data/crosswalk/) | The 2018 → 2002 municipality crosswalk and the population check behind it |
+| [`docs/plan-emigration-drivers.md`](docs/plan-emigration-drivers.md) | The approved plan: four parts, the models and the rules that pick between them |
+| `docs/prereg-*.md`, `docs/rule-*.md`, `docs/design-part*.md` | The rules, each committed before its result |
+| `docs/results-*.md` | The results: [prediction](docs/results-prediction.md), [Part 2](docs/results-part2.md), [Part 3 municipalities](docs/results-part3-municipios.md), [Part 3 households](docs/results-part3-households.md), [Part 4](docs/results-part4.md) |
+| `docs/ds-audit-*.md` | The audit cards, one row per check with its evidence |
+| [`docs/data-decisions.md`](docs/data-decisions.md) | Every data decision with the number behind it |
+| [`data/ine2002/`](data/ine2002/) | The 2002 report's annex tables, extracted from a scan and checked against its own printed totals |
+| [`data/crosswalk/`](data/crosswalk/) | The 2018 → 2002 municipality crosswalk |
+| `reports/` | The aggregate tables every number comes from |
 | [`CHANGELOG.md`](CHANGELOG.md) | Every change, newest first |
+
+## Run it
+
+From this folder, on a Mac with the study's Python (`/opt/anaconda3`) and the project's `.venv`:
+
+- `make help` lists every target. `make test` runs the tests; `make lint` runs ruff and the code-audit ratchet.
+- `bash ../../../studio/skills/judge-review/scripts/gate.sh` runs every check in `.gates` before a push.
+- `make paths` finds the raw files on this Mac. Each results doc names the command that produced its numbers.
+
+Without R or the 2018 microdata (Linux CI, for example), the tests that need them skip and say why.
+
+## What is real and what is synthetic
+
+- **Real:** every number in the results docs, from the INE 2002 census report and the 2018 census. The 2018
+  microdata stays on Hugo's Mac; only aggregates leave it, and published tables pass the suppression rules.
+- **Synthetic:** the test fixtures. No test reads a 2018 record.
+- **Illustrative:** the examples in `contracts/examples/`; their values are not results.
 
 ## Sources
 
@@ -31,11 +92,5 @@ a person is ever computed for publication, stored or shown.
   from it are kept here; no record-level data is in this repository.
 
 Cite INE as the source of every figure.
-
-## Limits, stated before any result
-
-- Results are associations at the municipal level, never causes and never traits of the people who left.
-- Households that emigrated entirely are missing from the 2018 count, most likely where emigration was highest.
-- Earlier emigration (1992–2002) is known only by department.
 
 Copyright HMotaA. All rights reserved (see the repository [LICENSE](../../LICENSE)).

@@ -94,8 +94,8 @@ audit's 83 counted a different set of 5.
 2. F1: an outside figure for the share of households with an emigrant. Check the INE table of households by number of
    emigrants during audit 3.2. 2026-12-15: the source was found (Anzueto, UN migration-statistics forum 2023, slides
    PDF; also UNFPA and INE, "Caracterización de la migración internacional en Guatemala", 2021), but its text is
-   compressed and no PDF reader is installed on the Mac; still a flag. A PDF text tool is added to the T-003 install
-   list.
+   compressed; still a flag. Correction (T-003, 2026-12-15): a PDF reader is installed (pypdfium2, found by T-003's
+   import test; only pypdf and poppler had been checked), so F1 needs no install.
 3. ~~A full-covariance check of the Part 3 mixture.~~ Done 2026-12-15 (`docs/rule-full-cov.md`, B-051): at k = 2 the
    split holds (ARI 0.81 against the diagonal assignment; the matching type again has the higher share, 5.78% against
    2.81%); with full covariance the BIC is lowest at k = 4. The judge saw the result once before the rule was

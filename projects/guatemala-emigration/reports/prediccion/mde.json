@@ -1,0 +1,40 @@
+{
+ "etiqueta": "computed after",
+ "modelos": {
+  "a": {
+   "de_estimacion": 0.296328,
+   "ganancia_observada": -0.55581,
+   "mde": 0.797539,
+   "potencia_en_observada": 0.0
+  },
+  "c": {
+   "de_estimacion": 0.365744,
+   "ganancia_observada": -0.01386,
+   "mde": 1.307415,
+   "potencia_en_observada": 0.044
+  },
+  "d": {
+   "de_estimacion": 0.364234,
+   "ganancia_observada": 0.19413,
+   "mde": 1.102276,
+   "potencia_en_observada": 0.148
+  },
+  "e": {
+   "de_estimacion": 0.357242,
+   "ganancia_observada": -0.507055,
+   "mde": 1.228777,
+   "potencia_en_observada": 0.0
+  },
+  "e_lineal": {
+   "de_estimacion": 0.218013,
+   "ganancia_observada": 0.315554,
+   "mde": 0.700418,
+   "potencia_en_observada": 0.197
+  }
+ },
+ "n_boot": 2000,
+ "n_sim": 1000,
+ "potencia": 0.8,
+ "semilla": "SeedSequence(20261208) stream 7",
+ "umbral": 0.5
+}

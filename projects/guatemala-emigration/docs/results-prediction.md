@@ -10,18 +10,24 @@ not used.
 **In development, no model beat the baseline that uses only earlier emigration (b).** The 4 test departments,
 opened once afterwards, **question** that finding (step 9 below). The rule needed a gain of at least 0.5 points in
 mean absolute error with a 95% interval above zero. The best gain was +0.32 points (−0.13 to +0.72, 95% interval):
-"no detectable improvement at this sample size".
+"no detectable improvement at this sample size". How large a gain could it have detected? By simulation (computed
+after, 2026-12-16; last section), the rule finds a real gain 4 times in 5 only from **0.70 to 1.31 points**,
+depending on the model; the observed gains (+0.19 and +0.32) are well below that.
 
 | Model | MAE, points (municipality-weighted, primary) | MAE, points (household-weighted) | Gain over (b), 95% interval | Calibration slope | 90% interval coverage | Calibrated |
 |---|---|---|---|---|---|---|
 | (a) national mean | 4.00 | 3.39 | −0.56 (−1.11 to +0.02) | not meaningful* | 90% | no |
-| **(b) earlier emigration only** | **3.45** | 2.95 | — | 1.16 | 89% | **yes** |
+| **(b) earlier emigration only** | **3.45** | 2.95 | — | 1.16 | 89% | **yes**† |
 | (c) multilevel model, all inputs, spatial term | 3.46 | 2.53 | −0.01 (−0.80 to +0.57) | 0.70 | 88% | no (slope) |
 | (d) gradient boosting | 3.25 | 2.33 | +0.19 (−0.59 to +0.78) | 0.75 | 89% | no (slope) |
 | (e) Gaussian process, all inputs | 3.95 | 3.19 | −0.51 (−1.26 to +0.01) | 0.06 | 79% | no |
 | (e) Gaussian process, earlier emigration as linear mean | 3.13 | 2.31 | +0.32 (−0.13 to +0.72) | 0.76 | 83% | no (slope) |
 
 \* (a) predicts one value per fold, so its slope only reflects 18 fold means; it is shown, not read.
+† "Calibrated" means the pre-registered rule only: a slope within 0.8–1.2 (1.16) and 90% intervals covering 80–97%
+of held-out municipalities (89%). It does not cover the level: like every model, (b)'s municipality-weighted mean
+prediction is 1.28 points below the mean municipal share (calibration-in-the-large, below). Footnote added
+2026-12-15 (T-005); no number changed.
 
 ## Reading
 
@@ -132,3 +138,57 @@ Source: `reports/prueba/` (`src/step9.py`, B-013).
   counts match `sealed/target_2018_test.csv` (65 municipalities).
 - The GP printed convergence warnings (length scales and noise level at their bounds), as in development; they are
   explained under "Disclosures from the ds-audit" above and listed in `reports/disclosed_warnings.json`.
+
+## Post hoc: model (d) tuned on the scored metric (post hoc, computed after, 2026-12-16)
+
+The pre-registered (d) chose its depth and tree count by the inner binomial deviance, which weights municipalities
+by their households, while the comparison scores the municipality-weighted MAE. This run asks whether tuning (d) on
+the scored metric changes the verdict. Rule committed and pushed first: `docs/rule-posthoc-d.md` (commit e1afed7).
+Code `src/predict_ml_posthoc.py` (B-054); output `reports/prediccion/posthoc_d_mae.csv`. Same 18 folds, fold frames
+and boosting settings; only the choice changes, to the lowest pooled inner MAE over the whole grid (ties to fewer
+trees, then depth 2). It never replaces the pre-registered (d) above.
+
+| Model | MAE, points (municipality-weighted) | MAE, points (household-weighted) | Gain over (b), 95% interval | Calibration slope | 90% interval coverage | Calibrated |
+|---|---|---|---|---|---|---|
+| (d) gradient boosting, pre-registered | 3.25 | 2.33 | +0.19 (−0.59 to +0.78) | 0.75 | 89% | no (slope) |
+| (d) tuned on municipality MAE, post hoc | 3.23 | 2.31 | +0.22 (−0.62 to +0.82) | 0.83 | 89% | yes |
+
+- **The verdict held:** tuned on the metric it is scored on, (d) still does not beat (b). The gain moves by 0.02
+  points and its interval still spans 0.
+- **The calibration slope moved into the pre-registered range** (0.75 to 0.83), so the post-hoc (d) passes the
+  calibration rule. This is a post-hoc reading and does not change the pre-registered result; it does show that
+  (d)'s calibration verdict depends on a tuning choice.
+- The chosen settings are small in every fold: 50 to 350 trees, depth 2 in 13 of 18 folds.
+- **Checks:** the accepted code's three output files are byte-identical to an independent reference run, and a
+  second run gives the same hashes. MAEs, coverage, the gain's point estimate and the slope were recomputed in
+  DuckDB and agree to 12 decimals; the pre-registered (d) row equals `puntajes.csv` and `comparacion.csv`. The run
+  printed no warnings; a warning planted through the same capture path was found (ds-audit C1).
+
+## What the comparison could detect: minimum detectable effect (computed after, 2026-12-16)
+
+Rule committed and pushed first: `docs/rule-mde.md` (commit efc8546). Code `src/mde.py` (B-055); output
+`reports/prediccion/mde.json`. For each model, the per-municipality error differences from (b) are centred (true gain
+0, the observed spread and department clustering kept). 1,000 samples of 18 departments drawn with replacement each
+get the pre-registered rule (gain at least 0.5 points, lower bound of 2,000 department resamples above 0). A true
+gain shifts the estimate and every resample by the same amount, so each sample has an exact gain above which the rule
+fires; the minimum detectable effect (MDE) is the gain at which it fires in 80% of samples.
+
+| Model | Observed gain over (b), points | MDE at 80% power, points | Chance the rule fires if the true gain equals the observed one | SD of the simulated estimate, points |
+|---|---|---|---|---|
+| (a) national mean | −0.56 | 0.80 | 0% | 0.30 |
+| (c) multilevel model, spatial term | −0.01 | 1.31 | 4% | 0.37 |
+| (d) gradient boosting | +0.19 | 1.10 | 15% | 0.36 |
+| (e) Gaussian process, all inputs | −0.51 | 1.23 | 0% | 0.36 |
+| (e) Gaussian process, earlier emigration as linear mean | +0.32 | 0.70 | 20% | 0.22 |
+
+- **Reading:** with 18 departments, the rule needs a real gain of about 0.7 to 1.3 points, about a fifth to two fifths
+  of (b)'s 3.45-point error, to be found reliably. Even if the observed gains were the true ones, the rule would have
+  fired only 15% (boosting) to 20% (GP with the linear mean) of the time. "No model beat (b)" therefore says the
+  design could not detect gains of the size seen; it does not show that the richer models do not help.
+- The MDE exceeds the 0.5-point bar for every model: the interval condition, not the bar, sets what can be detected.
+- **Limits:** the simulation treats the 18 departments as exchangeable and resamples them with their observed
+  municipality counts; it uses the errors already read, so it is descriptive, not pre-registered.
+- **Checks:** the accepted code's output is byte-identical to an independent reference run, and a rerun gives the
+  same hash. For 100 samples each of (d) and e_lineal, the rule applied directly at municipality level, just above
+  and just below each sample's threshold, agreed in 400 of 400 cases. The run printed no warnings; a warning planted
+  through the same capture path was found (ds-audit C1).

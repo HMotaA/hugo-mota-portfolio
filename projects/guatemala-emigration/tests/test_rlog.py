@@ -17,6 +17,7 @@ def test_constant() -> None:
     assert rlog.LOG_VAR == "R_STDERR_LOG"
 
 
+@pytest.mark.needs_r
 def test_log_appends_english(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """With the log named: stderr is appended under a header, in English even if the shell asks for Spanish."""
     log = tmp_path / "r.log"
@@ -33,6 +34,7 @@ def test_log_appends_english(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
     assert text.count("=== ") == 2 and "=== Rscript -e invisible(1)\n" in text
 
 
+@pytest.mark.needs_r
 def test_warns_without_log(monkeypatch: pytest.MonkeyPatch) -> None:
     """Without the log: R's stderr becomes a Python RuntimeWarning (so run logs and fit_warnings.py see it)."""
     monkeypatch.delenv("R_STDERR_LOG", raising=False)
@@ -40,6 +42,7 @@ def test_warns_without_log(monkeypatch: pytest.MonkeyPatch) -> None:
         rlog.run_rscript(WARN)
 
 
+@pytest.mark.needs_r
 def test_clean_run_is_silent(monkeypatch: pytest.MonkeyPatch) -> None:
     """No stderr, no warning; the completed process is returned with its output as text."""
     monkeypatch.delenv("R_STDERR_LOG", raising=False)
@@ -49,6 +52,7 @@ def test_clean_run_is_silent(monkeypatch: pytest.MonkeyPatch) -> None:
     assert r.stdout == "ok" and r.returncode == 0
 
 
+@pytest.mark.needs_r
 def test_failure_raises_with_stderr(monkeypatch: pytest.MonkeyPatch) -> None:
     """A failing script raises CalledProcessError carrying the exit code and R's message."""
     monkeypatch.delenv("R_STDERR_LOG", raising=False)
@@ -57,6 +61,7 @@ def test_failure_raises_with_stderr(monkeypatch: pytest.MonkeyPatch) -> None:
     assert err.value.returncode == 1 and "boom" in err.value.stderr
 
 
+@pytest.mark.needs_r
 def test_environment_kept(monkeypatch: pytest.MonkeyPatch) -> None:
     """Other environment variables reach R (thread limits must)."""
     monkeypatch.delenv("R_STDERR_LOG", raising=False)

@@ -28,6 +28,7 @@ def _frame() -> pd.DataFrame:
     return part2.model_frame(pd.read_csv(DEV), pd.read_csv(GEO), load_config(CFG))
 
 
+@pytest.mark.needs_r
 def test_part2_fit_logs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """part2.fit runs R through run_rscript: the named log gets its header."""
     log = tmp_path / "r.log"
@@ -37,6 +38,7 @@ def test_part2_fit_logs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
     assert log.read_text(encoding="utf-8").startswith(f"=== Rscript {ROOT / 'src/glmm.R'} ")
 
 
+@pytest.mark.needs_r
 def test_spatial_run_r_logs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """spatial.run_r runs R through run_rscript."""
     log = tmp_path / "r.log"
@@ -46,6 +48,7 @@ def test_spatial_run_r_logs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> 
     assert log.read_text(encoding="utf-8").startswith(f"=== Rscript {ROOT / 'src/spatial.R'} re\n")
 
 
+@pytest.mark.needs_r
 def test_model_c_logs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """predict_glmm.model_c runs R through run_rscript."""
     log = tmp_path / "r.log"

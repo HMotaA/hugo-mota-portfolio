@@ -1,0 +1,28 @@
+# The hashed lock CI installs (M0 T-011; code-audit reads requirements.txt): the study's packages at the versions it runs on (T-003, /opt/anaconda3), no R.
+numpy==2.4.6
+pandas==3.0.3
+pyarrow==23.0.1
+scipy==1.18.0
+scikit-learn==1.9.0
+statsmodels==0.14.6
+duckdb==2.0.1
+pyyaml==6.0.3
+jsonschema==4.25.1
+pytest==9.0.3
+ruff==0.15.1
+# Transitive packages pinned to the Mac's versions so CI resolves the same set
+attrs==26.1.0
+cloudpickle==3.1.2
+iniconfig==2.3.0
+joblib==1.5.3
+jsonschema-specifications==2025.9.1
+narwhals==2.23.0
+packaging==26.0
+patsy==1.0.2
+pluggy==1.6.0
+pygments==2.20.0
+python-dateutil==2.9.0.post0
+referencing==0.37.0
+rpds-py==0.28.0
+threadpoolctl==3.5.0
+tzdata==2026.2

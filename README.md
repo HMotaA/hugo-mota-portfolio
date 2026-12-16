@@ -27,6 +27,7 @@ chapters, on a phone or a laptop, nothing to install.
 | Project | The question | Result |
 |---|---|---|
 | [**Customer Behavior Lab**](projects/customer-behavior-lab/) · [live](https://customer-behavior-lab.pages.dev) | A Portuguese bank's savings offer ([public UCI data](https://archive.ics.uci.edu/dataset/222/bank+marketing), 2008–10): who is likely to say yes, and why might someone still say no? Built for a bank's marketing team deciding whom to contact and how to word the offer (a demo on public data) | Built on 2008–09; tested once on **2010, a later year held back from every model**. **Pass** on the overall yes-rate (45% predicted, 52% real; the bar, set in advance, was within 10 points; within 5 would have been "excellent"). **Miss** on ranking customers (AUC 0.689 against a 0.70 bar) and on ordering the ten customer types |
+| [**Guatemala emigration**](projects/guatemala-emigration/) · results; site in progress | Which 2002 municipal conditions went with more emigration in 2008–2018 ([INE censuses](projects/guatemala-emigration/README.md#sources)), beyond what earlier emigration already predicts? Municipal patterns only, never a score for a person or household | Rules committed before each result. **Nothing predicted a held-out department detectably better than earlier emigration**, but the design could only detect gains of 0.70 to 1.31 points. The urban share is the only association that holds under every check |
 
 ## Decisions I'd defend
 

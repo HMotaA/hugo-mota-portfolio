@@ -123,3 +123,145 @@ with P3 at the gap map and do M0 after P3.
   matches folders, not links); removed from the unpushed commit and excluded locally.
 - **Stop S1:** Hugo merges the PR.
 
+- **Merged** by Hugo's word (relayed, then confirmed against the PR's real content): PR #13, 2026-12-15.
+
+### T-002: `make paths` (judge; `scripts/**` is denied to the coder)
+
+- `scripts/find_paths.py`, `Makefile` (`paths`, `test`, `lint` stubs), `tests/test_find_paths.py` (15 synthetic
+  cases). Looks only under the three roots of `config/paths.example.yaml`, depth 4; does not follow symlinks; skips
+  hidden folders, `Library`, and iCloud conflict copies (`name 2.ext`, `folder 2`); records names, sizes and the PDF's
+  hash, never a CSV's contents.
+- **Plants:** 8 bugs planted in the script; the first tests caught 3 of 5 (following symlinks was hidden by the
+  real-path dedupe; "any" instead of "all" three CSVs had no test). Four tests added; all 8 now fail the suite.
+- **Real run** (0.6 s): the 2002 PDF resolves to one file in `~/Downloads` (SHA-256 `5ecb14a493961466d42f…`, full hash
+  in the git-ignored `config/paths.yaml`); the 2018 folder to `~/Documents/Datos Guatemala/db_csv_` (sizes 3,181,672,941,
+  417,491,714 and 8,950,185 bytes); `extraction_work` is null (no `muni_verified.json` under the roots, nor in the Cline
+  workspace or `~/gtm-work`): not a stop; T-102 handles it. `extraction_worktree` does not exist yet (M1).
+- `.gates`: ruff now also checks `scripts/`.
+
+### T-003: install list (stop S3)
+
+- Import test only: missing are torch, pip-tools, bandit and pip-audit; jsonschema, pypdfium2 and pyyaml are present.
+  LightGBM is missing but not needed (design-part4 §4). R 4.4.2, mgcv 1.9.1, no renv. `docs/plans/INSTALL.md` and
+  `requirements-extra.in` written; wheel sizes read from PyPI.
+- **Mistake found:** the F1 note said no PDF reader was installed; pypdfium2 is. Root cause: I checked two tools by
+  name (pypdf, poppler) instead of import-testing the template's list. Corrected on the card. Lesson: check "is a tool
+  installed" by importing every candidate on the plan's list, not the ones that come to mind.
+
+### Gate fix: a JSON source in the households interval line
+
+- The studio's stricter `interval_check` (lessons PR, 2026-12-15) refuses a source it can read no numbers from. It
+  found `reports/parecidos/resumen.json` in the `results-part3-households.md` line: read as CSV, it had checked
+  nothing. Without it, all 3 intervals still match `reports/tipos_hogares/cuotas.csv`, so no number was hidden.
+  Removed from `.gates`.
+
+### T-003 (finished): installs after stop S3
+
+- Hugo approved the list (relayed from another session with the question he answered; 2026-12-15). Installed as
+  `docs/plans/INSTALL.md` "Done" says.
+- **Switch check:** every `.gates` line run on `/opt/anaconda3/bin/python3` and on `.venv/bin/python`: 15 of 15 exit
+  the same once ruff's binary was linked (the first venv run of the lint line failed: ruff's launcher found no binary
+  in the venv); printed output identical on all 14 other lines, pytest 376 passed on both. `.gates` and the Makefile
+  now use `.venv/bin/python`. The other Guatemala checkout got the same `.venv` link.
+
+### T-005: footnote for baseline (b)
+
+- `docs/results-prediction.md`: (b)'s "calibrated: yes" gets a † footnote: the pre-registered rule only (slope
+  1.16 in 0.8–1.2, coverage 89% in 80–97%, `plan-emigration-drivers.md` step 6), not the level (−1.28 points,
+  calibration-in-the-large). The card's fix list named the gap but not the wording; the content comes from the
+  doc's own D3 paragraph. No number changed; `interval_check` 6 of 6, `claim_check` pass.
+
+### T-008: Part 4 locked-department disclosure (late)
+
+- `docs/design-part4.md` §7, a line in `results-part4.md` §6, D-34, CHANGELOG. The task's acceptance (committed and
+  pushed before any Part 4 outcome) could not be met: Part 4 finished on 2026-12-14, before M0 ran, and none of its
+  docs named the step-9 opening. Disclosed as late, with no change to the design. Stop S4 (amend or keep the
+  locked-test claim) stays for Hugo at M7.
+
+### T-004: R guard
+
+- `tests/conftest.py` and a `needs_r` marker on the 21 test functions (22 cases) that fail when `Rscript` is
+  hidden from PATH (found by running the suite with a PATH that keeps every /usr/local/bin tool except R and Rscript).
+  Without R: 354 passed, 22 skipped with "Rscript not found; runs on the Mac", 0 failures. With R: the gate's
+  pytest line.
+
+### T-006: post-hoc (d) tuned on municipality MAE (2026-12-16)
+
+- Hugo's yes to T-006 came through the portfolio session; his "Load Qwen and go" was the go-ahead to load
+  qwen/qwen4-35b-a3b (no model was loaded; the runbook says stop and ask, which I did).
+- Rule `docs/rule-posthoc-d.md` committed and pushed alone (e1afed7) before the reference touched real data: the full
+  gate cannot pass with tests whose module is not written yet, so the rule commit was gated and pushed detached.
+- Decision (mine, in the rule): the lowest inner MAE over the whole grid rather than the pre-registered first-stop
+  rule, because it is the setting most favourable to (d), so the harder test of "no model beat (b)".
+- Brief B-054 (spec, 4 functions plus `main`), 9 tests, 12 planted bugs all caught. The synthetic fixture picks 50
+  trees under every rule, so the choice rule is tested with forced MAE paths (3 cases), not by the pinned fixture.
+- Result: verdict held; slope 0.75 to 0.83 (calibrated under the rule). Outputs byte-identical to the reference,
+  rerun same hashes, DuckDB recompute agrees, C1 proved with a planted warning. Run time 60 s on 18 workers.
+- The shared studio checkout is still on PR #15's branch, so `../../../studio` runs the old `log_audit.py`; the
+  judge used the merged one from the lessons worktree (5556e68). The gate is unaffected (it does not run log_audit).
+
+### T-007: minimum detectable effect (2026-12-16)
+
+- Rule `docs/rule-mde.md` pushed alone first (efc8546). Seed: stream 7 of SeedSequence(20261208); streams 0–6 are
+  used (`rule-seeds.md` lists 0–6; `src/` uses 1–6).
+- Method (mine, in the rule): a true gain shifts the estimate and every bootstrap mean equally, so each simulated
+  sample has an exact threshold; no grid of gains. Checked on the real data at municipality level: 400 of 400 agree.
+- Brief B-055 (spec, 4 functions plus `main`), 12 tests, 14 planted bugs all caught after one added test (power at the
+  observed gain used `<=`; only an exact tie shows it).
+- Result: MDE 0.70 to 1.31 points; power at the observed gain 15% (d) and 20% (e_lineal). Run time 3 s.
+- **Judge's own slip, twice today (T-006 and T-007):** I wrote a test file while `gate.sh` ran, so the gate passed
+  but could not stamp, and the rule commit had to be gated again (about 5 minutes each time). Rule for myself: no file
+  writes in the worktree while a gate runs; work in the scratch copy until it ends.
+
+### T-009 to T-011: README, Makefile, CI (2026-12-16)
+
+- T-009: results-first README (claim_check pass; no parenthesised intervals, so no interval_check line is needed).
+  Root README row added. claim_check on the root README fails on two glyphs (▶, ©) in the Customer Behavior Lab
+  section that were there before; not this project's, left for Hugo.
+- T-010: 18 targets. `rebuild` points to P3 instead of rerunning on the microdata: rewiring it could overwrite a
+  sealed output whose arguments I have not verified. `check-prereg` defines a bars block format (now in the
+  `prereg-and-open` project skill); no prereg declares bars yet, so it lists 4 config bars as INFO. 23 tests;
+  6 planted prereg differences and 5 planted script bugs, all caught.
+- T-011 (Hugo: "add CI"): `requirements-ci.txt` hash-locked by pip-compile, every package pinned to the Mac's
+  version. Simulated before pushing on a clean checkout with no R, no `sealed/`, no `.venv` and an empty HOME:
+  390 passed, 34 skipped with reasons, 0 failed; checksums, contracts and prereg bars pass. `Makefile`,
+  `requirements-*` and `src/validate_contracts.py` added to the protected paths (CLAUDE.md and opencode.json).
+
+### T-012: code-audit before the M0 PR (2026-12-16)
+
+`run_audit.py` (studio main, 5556e68) on 48bbfc7: **Result FAIL, 10 of 13 rows** (`reports/code_audit.md`). Three
+passed: md fences, repo hazards, sql hazards. The project never adopted the code-audit standard (`pyproject.toml`
+has no template tables), so most rows fail on settings, not on new defects:
+- Not installed, so a fail by rule: mypy, radon (complexity, maintainability), pytest-cov (tests and coverage).
+  They are not on Hugo's approved install list (INSTALL.md); adding them is stop S3.
+- pyproject settings: the template's ruff groups, mypy strict and 85% branch coverage are absent.
+- ruff format: 104 files would be reformatted (the gates use `ruff check` only).
+- ruff check on `.`: 31 findings, all in judge-written `docs/checks/*.py` (outside the gate's `src tests scripts`).
+- bandit: 10 B608 (SQL built with f-strings) in `src/rebuild.py`, `src/person_years.py`, `src/household_assets.py`.
+  Each interpolates a path from `config/paths.yaml` or a module constant; no user or model text reaches the SQL.
+  A real but minor risk: a raw-file path containing `'` would break the query.
+- pip-audit: no `requirements.txt`. Run by hand on `requirements-ci.txt`: no known vulnerabilities.
+- workflows: `workflow_check.py` reads the whole repository and fails on actions pinned by tag, not SHA, in
+  `customer-behavior-lab.yml` and in this project's new workflow (the same pattern), with no gitleaks step and
+  no Dependabot.
+Nothing here was fixed in M0: conformance is a scope decision for Hugo (installs plus fix briefs across about 48
+modules), asked in the M0 PR.
+
+### T-012 (continued): Hugo chose option A (2026-12-16)
+
+- Hugo's words, relayed by the session he answered: "A, and yes to fixes" (A: install the three tools, adopt the
+  settings, accept today's findings as a baseline, fix them alongside M1; the fixes: the three studio process fixes,
+  now studio PR #17).
+- Installed mypy 2.4.1, radon 6.0.1, pytest-cov 7.1.0 and 6 dependencies with hashes (INSTALL.md "Added").
+- Baseline at 9fbef54: ruff 452 (266 PT018 in tests, 37 PLR2004, 34 PLR0913, 32 T201...), format 96 files, mypy 88
+  in 36 files. The ratchet's tests catch 6 of 6 planted bugs; the sixth (a crashing tool read as zero findings)
+  escaped until a test was added. Coverage 95%; pip-audit clean on `requirements.txt`; radon 4 functions at C,
+  none at D.
+- Read by hand: mypy's `call-arg` errors in `part4_robust.py` (`*data` always unpacks exactly 4 paths) and the
+  `arg-type` error in `part4_bakeoff.py` (`calibrado` is a real bool in a dict annotated as floats) are annotation
+  mismatches; no published number is affected.
+- The judge-written `src/validate_contracts.py` was split into three functions (it graded C) and made mypy-clean;
+  the new and changed judge files have no findings.
+- My slip: the gate's lint line `ruff check ... --select E,F,W,I,B,UP,D` drops the config's ignore list, so it
+  flagged D104 at the gate. I had changed the line without running it once. Fixed with `--ignore D203,D213,D100,D104`
+  in `.gates`, the Makefile and CI; the audit was re-run on the fixed commit.

@@ -2,6 +2,53 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-16: code-audit standard adopted with a ratchet baseline (M0 T-012, Hugo: option A)
+
+- mypy, radon and pytest-cov installed from the hashed lock; `pyproject.toml` carries the studio standard (ruff rule
+  groups, strict mypy, 85% branch coverage; coverage is 95%).
+- Findings that predate the standard (452 ruff, 96 unformatted files, 88 mypy errors) are counted in
+  `config/quality_baseline.json`. `scripts/quality_ratchet.py`, a gate and a CI step, fails if any count grows, and
+  when one falls until the baseline is lowered. Coder briefs lower it alongside M1.
+- `reports/code_audit.md` passes `--verify` with five rows accepted for written reasons and the manual findings
+  listed. CI actions are pinned by commit; `requirements.txt` is the CI lock.
+- README: how to run it, and what is real, synthetic or illustrative.
+
+## 2026-12-16: results-first README, Makefile targets, Linux CI (M0 T-009 to T-011)
+
+- `README.md` now leads with the five findings, each with its limit, the ecological sentence and a 5-minute review
+  path; the repository's root README gains a Guatemala row ("results; site in progress").
+- `make help` lists every command of CLAUDE.md; targets of later milestones say "not built yet (<milestone>)" and
+  exit 2; `make open-part4-test` refuses (opened once on 2026-12-14). `make check-prereg`
+  (`scripts/check_prereg.py`) compares the bars a prereg copies with `config/*.yaml`; it is also a gate.
+- Linux CI (`.github/workflows/guatemala-emigration.yml`): ruff, the tests that need no R and no microdata, data
+  checksums, contract schemas (`src/validate_contracts.py`, also a gate) and prereg bars, with hash-pinned packages
+  at the study's versions (`requirements.txt`).
+
+## 2026-12-16: what the prediction comparison could detect (M0 T-007)
+
+- `docs/results-prediction.md`: the Answer now says how large a gain the rule could find, and a new last section
+  (computed after) gives the minimum detectable effect by simulation: 0.70 to 1.31 points at 80% power, against
+  observed gains of +0.19 and +0.32. "No model beat (b)" reads as "the design could not detect gains of that size".
+  Rule `docs/rule-mde.md` pushed first. No pre-registered result changes.
+
+## 2026-12-16: post-hoc model (d) tuned on municipality MAE (M0 T-006)
+
+- `docs/results-prediction.md`, new last section, labelled "post hoc, computed after": tuned on the metric it is
+  scored on, boosting still does not beat (b) (gain +0.22, −0.62 to +0.82 points). Its calibration slope moves from
+  0.75 to 0.83, inside the pre-registered range. Rule `docs/rule-posthoc-d.md` pushed first. The pre-registered
+  result is unchanged.
+
+## 2026-12-15: Part 4 locked-department disclosure (M0 T-008, D-34)
+
+- `docs/design-part4.md` §7 and a line in `docs/results-part4.md` §6: the 4 test departments' municipal emigration
+  shares were opened at Part 2's step 9, so Part 4's locked test is not clean for the outcome's municipal level.
+  Disclosed after Part 4's results (it was due before). No number or rule changed.
+
+## 2026-12-15: footnote for baseline (b)'s "calibrated" (M0 T-005)
+
+- `docs/results-prediction.md`: (b)'s "yes" now says it is the pre-registered slope and coverage rule only, and that
+  (b) under-predicts the municipal mean by 1.28 points like every model. No pre-registered number changes.
+
 ## 2026-12-15: spatial stability refits read (ds-audit E1 closed)
 
 - `src/spatial_stability.py` (B-053) on the 4,000 refits (none failed, no R warnings; a planted warning was caught):

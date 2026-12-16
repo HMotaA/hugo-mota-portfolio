@@ -40,6 +40,7 @@ def _run(tmp_path: Path, tr: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     return pd.read_csv(paths[1]), json.loads(paths[2].read_text(encoding="utf-8"))
 
 
+@pytest.mark.needs_r
 def test_odds_ratios(tmp_path: Path) -> None:
     """Terms in model order without the intercept; estimates near the truth; OR and bounds from estimate and SE."""
     tr = _frame(np.random.default_rng(1), 200_000)
@@ -58,6 +59,7 @@ def test_odds_ratios(tmp_path: Path) -> None:
     assert info["suaves"] == 2
 
 
+@pytest.mark.needs_r
 def test_standard_error_matches_plain_glm(tmp_path: Path) -> None:
     """Recomputed by another path: a plain binomial GLM gives nearly the same SE for a cell key."""
     tr = _frame(np.random.default_rng(3), 50_000)

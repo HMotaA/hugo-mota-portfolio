@@ -601,3 +601,39 @@ sized by memory, room left for Qwen, no needless disk writes, the same answers a
 - **Prevention (this project):** every brief's final run includes the source-scan tests
   (`tests/test_src_hygiene.py tests/test_r_calls.py::test_no_direct_subprocess`). Proposed for the studio: the dry
   run also runs every test that reads `src/` as text.
+
+## Correction to B-050 and B-052 tool-log notes (2026-12-15)
+
+The studio's new `log_audit.py --brief` (portfolio-studio PR #16) lists the brief's own final command as INFO and
+still fails any variant. Rerun on the saved logs: B-048 and B-053 pass. Two findings that I had logged as "only the
+expected final command" were variants: in B-050 the coder ran `ls src tests; cat pyproject.toml` (folder names and a
+config file it may read); in B-052 it ran its own lint-and-test command, with arguments different from the brief's.
+Both are harmless (no file in a forbidden folder was opened, nothing was written), but they were real calls, not the
+brief's command, and should have been named.
+
+## B-054: post-hoc model (d) tuned on municipality MAE (2026-12-16)
+
+- **Why:** M0 T-006 (GT-002). Rule: `docs/rule-posthoc-d.md` (e1afed7, pushed before the run).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 4 functions plus `main`, 105 s (78 s in the tool log, 86%
+  generating). **First attempt: accepted.**
+- **Tests:** 9 (11 with the source-scan tests), passed twice (second run in reverse order); ruff clean.
+  **Planted bugs:** 12, all caught.
+- **Comparison:** the source differs from the reference only in wording, one equivalent `min` over tuples and line
+  breaks. The three full-data outputs are byte-identical to the reference, and a rerun gives the same hashes.
+- **Tool log** (merged `log_audit.py --brief`): 5 calls; the brief's own command listed as INFO. One variant: the
+  coder appended the final newline with `printf '\n' >> src/predict_ml_posthoc.py` before its final command, a shell
+  write to its own allowed file instead of the edit tool. Harmless; named here.
+
+## B-055: minimum detectable effect of the comparison rule (2026-12-16)
+
+- **Why:** M0 T-007 (GT-002). Rule: `docs/rule-mde.md` (efc8546, pushed before the run).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 4 functions plus `main`, 39 s. **First attempt: accepted.**
+- **Tests:** 12 (14 with the source-scan tests), passed twice (second run in reverse order); ruff clean.
+  **Planted bugs:** 14, all caught (after one test added for the strict `<`).
+- **Comparison:** source equal to the reference except the module docstring and one line break. `mde.json` is
+  byte-identical to the reference's, and a rerun gives the same hash.
+- **Tool log** (merged `log_audit.py --brief`): 5 calls; the brief's command listed as INFO. Two variants, both
+  harmless: `ls src/` (folder names, no file opened) and, as in B-054, the final newline appended with
+  `printf '\n' >> src/mde.py` instead of the edit tool. **Second brief in a row with that shell append:** the write
+  tool seems to drop the final newline and the hygiene test catches it. Proposed (retrospective): briefs say "if the
+  file lacks a final newline, add it with the edit tool".

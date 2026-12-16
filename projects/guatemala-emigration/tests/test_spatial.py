@@ -77,6 +77,7 @@ def _neighbours(path: Path) -> Path:
     return path
 
 
+@pytest.mark.needs_r
 def test_run_r_random_effects_are_spatial(tmp_path: Path) -> None:
     """Mode re: one effect per municipality, in id order; they carry the planted spatial pattern (Moran's I > 0.3)."""
     f = _frame()
@@ -88,6 +89,7 @@ def test_run_r_random_effects_are_spatial(tmp_path: Path) -> None:
     assert re["re"].round(6).tolist()[:4] == pytest.approx(RE_FIRST4, rel=1e-3)
 
 
+@pytest.mark.needs_r
 def test_run_r_sensitivity_pinned(tmp_path: Path) -> None:
     """Mode sens: the model with the spatial term returns its terms' estimate, SE and the spatial edf; pinned."""
     out = sp.run_r(R_SCRIPT, "sens", _frame(), _neighbours(tmp_path / "nb.csv"), ["x"], "M")
