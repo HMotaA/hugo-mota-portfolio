@@ -147,3 +147,10 @@ with P3 at the gap map and do M0 after P3.
 - **Mistake found:** the F1 note said no PDF reader was installed; pypdfium2 is. Root cause: I checked two tools by
   name (pypdf, poppler) instead of import-testing the template's list. Corrected on the card. Lesson: check "is a tool
   installed" by importing every candidate on the plan's list, not the ones that come to mind.
+
+### Gate fix: a JSON source in the households interval line
+
+- The studio's stricter `interval_check` (lessons PR, 2026-12-15) refuses a source it can read no numbers from. It
+  found `reports/parecidos/resumen.json` in the `results-part3-households.md` line: read as CSV, it had checked
+  nothing. Without it, all 3 intervals still match `reports/tipos_hogares/cuotas.csv`, so no number was hidden.
+  Removed from `.gates`.
