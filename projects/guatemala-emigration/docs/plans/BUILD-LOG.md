@@ -265,3 +265,15 @@ modules), asked in the M0 PR.
 - My slip: the gate's lint line `ruff check ... --select E,F,W,I,B,UP,D` drops the config's ignore list, so it
   flagged D104 at the gate. I had changed the line without running it once. Fixed with `--ignore D203,D213,D100,D104`
   in `.gates`, the Makefile and CI; the audit was re-run on the fixed commit.
+
+## M1: Evaluated extraction
+
+### T-101: import the extraction method and records (2026-12-16)
+
+- Stop S1b: Hugo, relayed by the session he answered: "Records can go public".
+- Scanned before import (Portafolio-Ideas 290dd6a, `tools/ine2002/`, 164 files, 16 MB): no keys, tokens or e-mail
+  addresses; I looked at the screenshots, the reading sheets and sample crops: only the report's tables. Two method
+  scripts name a Mac data folder (`/Users/hm/...`), kept for byte identity and noted in `extraction/SOURCE.md`.
+- Commit 1 (8434684): byte-identical copy, checked file by file with SHA-256, plus `tests/test_vision_reader.py`
+  and its fixture (12 crops). Commit 2: only the test's import path; 9 tests pass. Commit 3: the imported test's 7
+  ruff findings and its formatting are added to the code-audit baseline (it predates the standard).
