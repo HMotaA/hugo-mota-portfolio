@@ -327,3 +327,21 @@ modules), asked in the M0 PR.
   the column-checked published value and round 2 different, so "latest wins" would have contradicted a checked
   value); round-2 D1 column-4 reads are out because they show another column.
 - Open for T-107/T-108: the 102 page-89 cells have no rendered-page box; their crops come from the screenshots.
+
+### T-106: extraction pre-registration (2026-12-16)
+
+- `docs/prereg-extraction.md`, from the studio rule template; `check_prereg.py` PASS (bars equal
+  `config/eval_extraction.yaml`), studio `rule_check.py` content PASS. Its git-order check cannot pass in this project
+  (like `prereg-part4.md`): `reports/` is shared with Parts 1 to 4, whose files predate every M1 rule.
+- Cold review (fresh subagent, 12 findings), all applied before the commit. The main ones:
+  - the own-reading rule leaves Vision OCR almost no eligible cells (70,567 verified cells have an empty `lectores`,
+    meaning the page OCR supplied them), so vision_ocr's H1 and H3 are "not testable" below 500 eligible cells. This
+    is stated before any reading;
+  - a vote abstention counts as wrong;
+  - H3 is defined by intervals against +0.5 / +3 points;
+  - the H1 upper bound is the larger of the page bootstrap and Wilson;
+  - the hard-set bootstrap is stratified on page 89;
+  - decoys on page-89 sets come from page 89;
+  - a failed decoy round is kept beside its re-run.
+- Power, computed now: with 2,500 eligible cells the bar passes at most 12 errors, with a pass chance of 0.998 at a
+  true error of 0.2%, 0.958 at 0.3% and 0.519 at 0.5%.
