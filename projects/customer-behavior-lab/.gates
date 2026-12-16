@@ -5,6 +5,7 @@
 .venv/bin/python -m mypy spike/src
 .venv/bin/python -m pytest spike/tests -q --cov=spike/src --cov-fail-under=90
 .venv/bin/python -m spike.src.site_export.cli && .venv/bin/python -m spike.src.site_export.tokens --check && .venv/bin/python site/fixtures/make_engine_fixtures.py --check && git diff --exit-code -- site/public/data site/src/tokens.ts
+bash scripts/tests/test_run_coder.sh
 .venv/bin/bandit -r spike/src -ll -q
 test -z "$(.venv/bin/radon cc spike/src -n D -s)"
 cd site && npm run gen:types && git diff --exit-code -- src/data/schema-types.ts

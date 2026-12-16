@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import {
-  AUTO_SPIN, cameraPosition, clearType, dragBy, flyInProgress, initialView, labelAnchor, PITCH_MAX, PITCH_MIN,
+  AUTO_SPIN, cameraPosition, clearType, dragBy, flyInProgress, initialView, labelAnchor, labelOpacity, PITCH_MAX, PITCH_MIN,
   ringPoints, selectType, stepView, tickAnchorAngle, viewDistance,
 } from "../src/galaxy/view";
 
@@ -123,5 +123,31 @@ describe("rings and labels", () => {
   test("labels sit 0.12 above their anchor; tick labels follow the camera", () => {
     expect(labelAnchor([0.5, -0.3, 0.2])).toEqual([0.5, -0.3 + 0.12, 0.2]);
     expect(tickAnchorAngle(0.6)).toBeCloseTo(Math.atan2(Math.cos(0.6), Math.sin(0.6)) - 0.5, 12);
+  });
+});
+
+describe("labelOpacity (M7 A1, F6: a label never shows before its cluster has gathered)", () => {
+  test("0 until the fly-in is 90% done, then a 200 ms fade to 1", () => {
+    expect(labelOpacity(0)).toBe(0);
+    expect(labelOpacity(0.5)).toBe(0);
+    expect(labelOpacity(0.9)).toBe(0);
+    const mid = labelOpacity(0.9 + 100 / 2600);
+    expect(mid).toBeGreaterThan(0.45);
+    expect(mid).toBeLessThan(0.55);
+    expect(labelOpacity(0.9 + 200 / 2600)).toBeCloseTo(1, 9);
+    expect(labelOpacity(1)).toBe(1);
+  });
+
+  test("with reduced motion the fly-in is already done, so labels show at once", () => {
+    expect(labelOpacity(flyInProgress(0, true))).toBe(1);
+  });
+
+  test("never decreases as the fly-in goes on", () => {
+    let last = 0;
+    for (let p = 0; p <= 1.0001; p += 0.01) {
+      const o = labelOpacity(Math.min(1, p));
+      expect(o).toBeGreaterThanOrEqual(last);
+      last = o;
+    }
   });
 });

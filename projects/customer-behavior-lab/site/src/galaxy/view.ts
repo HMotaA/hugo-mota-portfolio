@@ -93,6 +93,15 @@ export function clearType(v: View, reducedMotion: boolean): View {
   return { ...v, fadeTo: 0 };
 }
 
+/** How long a type label takes to fade in once its cluster has gathered (M7 A1, F6). */
+export const LABEL_FADE_MS = 200;
+
+/** A label's opacity for a fly-in progress: 0 until the fly-in is 90% done, then a LABEL_FADE_MS fade to 1, so a label
+ * never floats over a cluster that hasn't gathered yet. With reduced motion the progress is already 1. */
+export function labelOpacity(progress: number): number {
+  return Math.min(1, Math.max(0, (progress - 0.9) / (LABEL_FADE_MS / FLY_IN_MS)));
+}
+
 /** Fly-in progress 0..1 after elapsedMs; always 1 with reduced motion. */
 export function flyInProgress(elapsedMs: number, reducedMotion: boolean): number {
   if (reducedMotion) return 1;

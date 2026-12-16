@@ -7,6 +7,7 @@ set -euo pipefail
 BRIEF="$1"
 LOG_DIR="$2"
 MODEL="${3:-lmstudio/qwen/qwen3.6-35b-a3b}"
+OPENCODE="${OPENCODE:-opencode}"
 TIME_LIMIT_SECONDS=900
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -20,6 +21,15 @@ if [[ -n "$(git status --porcelain)" ]]; then
   exit 4
 fi
 
+# Warn when the model is shared or not loaded (B-075 ran at 4.7 tokens/s on a model another job was using).
+MODEL_ID="${MODEL#lmstudio/}"
+case "$(model_status "$MODEL_ID")" in
+  generating)
+    echo "WARNING: $MODEL_ID is already generating for another job; this run shares it, so it will be slower and its time is not comparable." >&2 ;;
+  not-loaded)
+    echo "WARNING: $MODEL_ID is not loaded; LM Studio may load it just in time. Check free memory first." >&2 ;;
+esac
+
 NAME="$(basename "$BRIEF" .md)"
 mkdir -p "$LOG_DIR"
 export PATH="/opt/homebrew/bin:$PATH"
@@ -32,7 +42,7 @@ set +e
 # OpenCode takes its project folder from $PWD, so set it explicitly (failure F-001).
 # macOS has no `timeout`; perl's alarm gives the same time limit.
 PWD="$REPO" perl -e "alarm $TIME_LIMIT_SECONDS; exec @ARGV" \
-  opencode run --standalone --auto --archived --format json -m "$MODEL" --title "$NAME" "$PROMPT" \
+  "$OPENCODE" run --standalone --auto --archived --format json -m "$MODEL" --title "$NAME" "$PROMPT" \
   > "$LOG_DIR/$NAME.jsonl" 2> "$LOG_DIR/$NAME.err"
 STATUS=$?
 set -e

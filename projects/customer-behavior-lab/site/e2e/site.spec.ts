@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { smallText } from "./text-floor";
 
 const CHAPTERS = [
   ["/", "Meet them"], ["/types", "Ten kinds of people"], ["/persona", "What the numbers can't see"],
@@ -226,7 +227,7 @@ test.describe("chapter 4", () => {
     await page.goto("/why?type=9");
     await expect(page.locator(".riverlist .river")).toHaveCount(4);
     await page.getByRole("combobox", { name: "Type" }).selectOption("3");
-    await expect(page).toHaveURL(/\/why\?type=3$/);
+    await expect(page).toHaveURL(/\/why\/?\?type=3$/); // live serves /why/ (Pages redirect)
     const numbers = await page.locator(".riverlist .rnum").allTextContents();
     await page.reload();
     await expect(page.locator(".riverlist .rnum")).toHaveText(numbers);
@@ -263,7 +264,7 @@ test.describe("chapter 5", () => {
     await page.goto("/try?type=9&seed=42");
     await expect(page.locator("canvas.fan")).toHaveAttribute("data-done", "true", { timeout: 10_000 });
     await page.getByRole("button", { name: "Run again" }).click();
-    await expect(page).toHaveURL(/\/try\?type=9&seed=1083814273$/);
+    await expect(page).toHaveURL(/\/try\/?\?type=9&seed=1083814273$/); // live serves /try/
     await expect(page.getByText(/Futures from seed 1083814273/)).toBeVisible();
     const verdict = await page.locator(".verdict").textContent();
     const table = await page.locator("table td").allTextContents();
@@ -390,31 +391,36 @@ test.describe("M6b: layout floors", () => {
   });
 
   for (const path of ["/", "/types", "/persona", "/why", "/try", "/trust", "/built"]) {
-    test(`${path}: no visible text under 11 px at 375 px, chart labels included`, async ({ page }) => {
+    test(`${path}: no visible text under 11 px at 375 px, chart labels and aria-hidden text included`, async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(path);
       await page.waitForLoadState("networkidle");
-      const small = await page.evaluate(() => {
-        const found: string[] = [];
-        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-          const el = n.parentElement;
-          if (!el || !n.textContent?.trim()) continue;
-          const r = el.getBoundingClientRect();
-          const s = getComputedStyle(el);
-          if (!r.width || !r.height || s.visibility === "hidden" || el.closest("[aria-hidden='true']")) continue;
-          let px = parseFloat(s.fontSize);
-          if (el instanceof SVGElement) {
-            const m = el.getScreenCTM();
-            if (m) px *= Math.hypot(m.a, m.b);
-          }
-          if (px < 11) found.push(`${px.toFixed(1)} px: ${n.textContent.trim().slice(0, 30)}`);
-        }
-        return found;
-      });
-      expect(small).toEqual([]);
+      expect(await smallText(page)).toEqual([]);
     });
   }
+});
+
+test.describe("the text floor itself (process fix, 2026-12-15)", () => {
+  // The floor once skipped aria-hidden text, so chapter 2's 10 px numerals (hidden from screen readers, read by sight)
+  // passed it; the interaction sweep caught them (F9). These plant small text and check what the floor reports.
+  const plant = (markup: string) => document.body.insertAdjacentHTML("beforeend", markup);
+  test("the text floor reports small text that is hidden from screen readers but visible", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(plant, '<p style="font-size:10px">planted-plain</p><span aria-hidden="true" style="font-size:10px">planted-hidden-from-readers</span><div aria-hidden="true"><b style="font-size:9px">planted-inside</b></div>');
+    const small = (await smallText(page)).join("\n");
+    expect(small).toContain("10.0 px: planted-plain");
+    expect(small).toContain("10.0 px: planted-hidden-from-readers");
+    expect(small).toContain("9.0 px: planted-inside");
+  });
+
+  test("the text floor skips small text nobody can see", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(plant, '<div style="opacity:0"><span style="font-size:10px">planted-transparent</span></div><span style="font-size:10px;visibility:hidden">planted-invisible</span><span style="font-size:10px;display:none">planted-not-shown</span><p style="font-size:11px">planted-at-the-floor</p>');
+    const small = (await smallText(page)).join("\n");
+    expect(small).not.toContain("planted");
+  });
 });
 
 test.describe("M6c: chapter 5's table", () => {
@@ -453,6 +459,105 @@ test.describe("M6d: chapters 3-5 don't jump while their data loads", () => {
       });
     }
   }
+});
+
+test.describe("M7 A1: the chapter bar, the slider, the galaxy labels", () => {
+  test("chapter 2's type numerals are at least 11 px, like all visible text (F9)", async ({ page }) => {
+    // The 375 px text floor skipped aria-hidden text until 2026-12-15; these numerals are hidden from screen readers but read by sight.
+    for (const width of [375, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/types");
+      await expect(page.locator(".tcard .num").first()).toBeVisible();
+      const sizes = await page.locator(".tcard .num").evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+      expect(sizes.length).toBe(10);
+      for (const px of sizes) expect(px).toBeGreaterThanOrEqual(11);
+    }
+  });
+
+  for (const [path] of CHAPTERS) {
+    for (const width of [375, 768, 1280, 1440]) {
+      test(`${path} at ${width} px: the current chapter is fully visible in the bar (F1)`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(path);
+        await page.waitForLoadState("networkidle");
+        const shown = await page.evaluate(() => {
+          const link = document.querySelector("nav.chapters a[aria-current='page']");
+          const bar = document.querySelector("nav.chapters .wrap");
+          if (!link || !bar) return -1;
+          const l = link.getBoundingClientRect();
+          const b = bar.getBoundingClientRect();
+          const w = Math.max(0, Math.min(l.right, b.right) - Math.max(l.left, b.left));
+          return w / l.width;
+        });
+        expect(shown).toBeGreaterThanOrEqual(0.999);
+      });
+    }
+  }
+
+  for (const [path, title] of CHAPTERS) {
+    for (const asked of path === "/" ? [path] : [path, `${path}/`]) {
+      test(`${asked}: the bar marks this chapter as the current one (live redirects /x to /x/)`, async ({ page }) => {
+        await page.goto(asked);
+        const current = page.getByRole("navigation", { name: "Chapters" }).locator("a[aria-current='page']");
+        await expect(current).toHaveCount(1);
+        await expect(current).toContainText(title);
+      });
+    }
+  }
+
+  test("the test server redirects a chapter path to its folder, like Pages, keeping the query", async ({ request }) => {
+    const res = await request.get("/try?type=3", { maxRedirects: 0 });
+    expect(res.status()).toBe(308);
+    expect(res.headers()["location"]).toBe("/try/?type=3");
+  });
+
+  test("following a chapter link brings the new current chapter into view (F1)", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.getByRole("navigation", { name: "Chapters" }).getByRole("link", { name: /How it's built/ }).click();
+    await expect(page).toHaveURL(/\/built/);
+    await expect.poll(() => page.evaluate(() => {
+      const link = document.querySelector("nav.chapters a[aria-current='page']");
+      const bar = document.querySelector("nav.chapters .wrap");
+      if (!link || !bar) return false;
+      const l = link.getBoundingClientRect();
+      const b = bar.getBoundingClientRect();
+      return l.left >= b.left - 0.5 && l.right <= b.right + 0.5;
+    })).toBe(true);
+  });
+
+  test("the slider is drawn from tokens, not the browser's default grey (F5)", async ({ page }) => {
+    await page.goto("/try?type=9&seed=42");
+    await page.waitForLoadState("networkidle");
+    const style = await page.locator(".ratio input[type=range]").evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { background: s.backgroundColor, accent: s.accentColor };
+    });
+    expect(style.background).toBe("rgba(0, 0, 0, 0)");
+    expect(style.accent).toBe("rgb(248, 202, 101)");
+  });
+
+  test("galaxy labels wait for their clusters: hidden on the first frames, shown once gathered (F6)", async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { firstLabelOpacity?: string };
+      new MutationObserver(() => {
+        const el = document.querySelector<HTMLElement>(".sky .labels");
+        if (el && el.style.opacity !== "" && w.firstLabelOpacity === undefined) w.firstLabelOpacity = el.style.opacity;
+      }).observe(document, { subtree: true, attributes: true, attributeFilter: ["style"] });
+    });
+    await page.goto("/");
+    await expect.poll(() => page.evaluate(() => (window as unknown as { firstLabelOpacity?: string }).firstLabelOpacity), { timeout: 10_000 }).toBe("0");
+    await expect.poll(() => page.locator(".sky .labels").evaluate((el) => (el as HTMLElement).style.opacity), { timeout: 10_000 }).toBe("1");
+  });
+
+  test("with reduced motion the galaxy labels show at once (F6)", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect.poll(() => page.locator(".sky .labels").evaluate((el) => (el as HTMLElement).style.opacity), { timeout: 10_000 }).toBe("1");
+    await context.close();
+  });
 });
 
 test.describe("phones", () => {

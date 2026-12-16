@@ -9,7 +9,7 @@ import type { Galaxy } from "../data/load";
 import { color } from "../tokens";
 import { delays, heightOf, mulberry32, pointColours, startPositions, worldPositions } from "./geometry";
 import {
-  cameraPosition, clearType, dragBy, flyInProgress, initialView, LOOK_AT, RING_RADIUS, RING_RATES, ringPoints,
+  cameraPosition, clearType, dragBy, flyInProgress, initialView, labelOpacity, LOOK_AT, RING_RADIUS, RING_RATES, ringPoints,
   labelAnchor, selectType, stepView, tickAnchorAngle, viewDistance, type View,
 } from "./view";
 
@@ -32,8 +32,9 @@ export interface GalaxyScene {
 
 export interface SceneOptions {
   reducedMotion: boolean;
-  /** Called every frame: ten type label places (type 1 first), then the ring tick places (5%, 10%, 20%, 40%). */
-  onLabels: (types: LabelPlace[], ticks: LabelPlace[]) => void;
+  /** Called every frame: ten type label places (type 1 first), the ring tick places (5%, 10%, 20%, 40%), and the labels'
+   * opacity (0 until the clusters have gathered). */
+  onLabels: (types: LabelPlace[], ticks: LabelPlace[], opacity: number) => void;
 }
 
 const VERTEX = `attribute vec3 aStart; attribute vec3 color; attribute float aType; attribute float aYes; attribute float aDelay;
@@ -120,6 +121,7 @@ export function createGalaxyScene(canvas: HTMLCanvasElement, galaxy: Galaxy, opt
     options.onLabels(
       galaxy.layout.anchors.map((a) => place(...labelAnchor(a))),
       RING_RATES.map((rate) => place(Math.cos(angle) * RING_RADIUS, heightOf(rate, galaxy.layout.height), Math.sin(angle) * RING_RADIUS)),
+      labelOpacity(uniforms.uProg.value),
     );
     frameId = requestAnimationFrame(frame);
   };
