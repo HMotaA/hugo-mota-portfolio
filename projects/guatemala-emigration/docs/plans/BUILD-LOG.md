@@ -313,3 +313,17 @@ modules), asked in the M0 PR.
 - `make cells` now runs the chain (`scripts/m1_ocr_pages.sh` sets up `data/work` itself: method copies, the OCR
   tool, renders, OCR, combine). A re-run skipped the done work and rebuilt `muni_raw.json` byte-identically. Fixed on
   the way: the OCR script left a stale `run/heavy.lock` (relative path in its exit trap after a `cd`).
+
+### T-105: hard set (2026-12-16)
+
+- `src/eval_sets.py` (judge-written, `src/eval_*`), 11 tests, 13 planted bugs all caught (one test fix on the way:
+  my first pinned header guess for A3 was wrong; the test also caught that `cuadro_16_...` matched the glob, so
+  `column_variables` now keeps report tables A1 to D5 only).
+- **209 cells** (page 89: 102, other: 107) from 279 typed answers: -30 decoys, -29 round-2 reads of D1 column 4
+  (box bug; round 3 re-read them re-boxed), -1 "no cuenta" cell, -6 reads of 3 cells where Hugo's two answers
+  disagree, -4 earlier reads repeated with the same answer. Reconciled against the 333 `estado` rows in
+  `data/eval/HARD-SET.md`.
+- Two rules I set, recorded there: a cell read twice stays only if the answers agree (one case had round 1 equal to
+  the column-checked published value and round 2 different, so "latest wins" would have contradicted a checked
+  value); round-2 D1 column-4 reads are out because they show another column.
+- Open for T-107/T-108: the 102 page-89 cells have no rendered-page box; their crops come from the screenshots.
