@@ -517,3 +517,87 @@ sized by memory, room left for Qwen, no needless disk writes, the same answers a
   lives there.
 - **Exact comparison:** source identical to the hidden reference. **Tool log:** 2 reads, 2 edits, pytest and ruff
   chained; nothing outside scope.
+
+## B-048: the gap map of plan step 10 (2026-12-15)
+
+- **Why:** P3 T-P307 (HANDOFF v2). Rule first: `docs/rule-gap-map.md`, committed before any output.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief (signatures, constants, algorithm as comments), 4 functions plus
+  `main`, 165 s. **First attempt: accepted.**
+- **Tests:** 15 (16 with the hygiene test), synthetic prediction rows shaped like `predicciones.csv`. **Planted bugs:**
+  9; 8 caught at first, the ninth (dropping zero counts from the summary) after a test that every key is present.
+- **Comparison:** spec brief, so outputs, not source: on the real prediction files the coder's `gap_map.csv` and
+  `gap_map_resumen.json` are byte-identical to the hidden reference's. The source differs only in wording (module
+  docstring, error messages) and in building the table column by column.
+- **Tool log:** 4 calls (2 reads, 1 write, 1 shell). `log_audit.py` flags the single shell call twice ("names src",
+  "reaches /opt/anaconda3"): that call is the brief's own required final run, so both are expected, not escapes.
+
+## B-049: the spatial stability refits runner (2026-12-15)
+
+- **Why:** P3 T-P308 (ds-audit E1 open item). Rule first: `docs/rule-spatial-stability.md`.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 3 functions plus `main`, 180 s. **First attempt: accepted.**
+- **Tests:** 12, with a stub fitter (no R). **Planted bugs:** 7; 6 caught. The seventh (writing the result directly
+  instead of a part file then a rename) is an atomicity property a test cannot see; reviewed by reading instead.
+- **Comparison:** the source differs from the reference only in wording and an inline lambda for the pool call.
+- **Tool log:** 4 calls. `log_audit.py` flags the brief's own final command (expected, as in B-048).
+
+## B-050: municipal remittance share (2026-12-15)
+
+- **Why:** P3 T-P305 (the municipal `PCH15` share). Rule first: `docs/rule-remittances.md`, revised the same day
+  before the module existed (1,000-household base; complementary step per set).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 4 functions plus `main`, 443 s (sharing the model with another
+  session's run). **First attempt: accepted.**
+- **Tests:** 10 (11 with hygiene). **Planted bugs:** 14 over the two rule versions, all caught.
+- **Comparison:** on the real household file the summary is byte-identical; the table is equal value for value. The
+  bytes differ because the reference wrote the yes-count as a decimal (a reference slip); the coder kept integers.
+- **Tool log:** 5 calls; only the expected final-command finding.
+
+## B-052: suppression audit across published tables (2026-12-15)
+
+- **Why:** P3 T-P305a. Rule first: `docs/rule-suppression.md` (D-33).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 4 functions plus `main`, 188 s. **First attempt: accepted.**
+- **Tests:** 14 (15 with hygiene), planting a hidden cell under a published total, a cross-table subtraction, a
+  lone hidden cell in a set, a hidden cell with no relation, inconsistent shown cells, and a clean look-alike.
+  **Planted bugs:** 10; 9 caught. The tenth (not dropping duplicate fine cells) gives the same ranges, so it is
+  equivalent.
+- **Comparison:** on the real tables the coder's `reports/suppression_audit.json` is byte-identical to the
+  reference's. Real-data plants: a lone hidden test municipality is reported recoverable (exit 1); an event count of 9
+  in `cruce_4.csv` is reported under its minimum (exit 1).
+- **Tool log:** 6 calls (one glob of `src/*.py`, names only); only the expected final-command finding.
+
+## B-051 and B-051a: full-covariance check of the municipality types (2026-12-15)
+
+- **Why:** P3 T-P308 (ds-audit C5 open item). Rule: `docs/rule-full-cov.md`, with a disclosed early look (BUILD-LOG).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b. B-051: spec brief, 4 functions plus `main`, 97 s. B-051a: exact-code brief
+  (one line: the shares also as CSV, because `interval_check` reads CSV sources only), 55 s. **Both first attempt.**
+- **Tests:** 9, plus assertions added for B-051a. **Planted bugs (B-051), run after the coder (a step missed before
+  the run, caught while writing this entry):** 7; 6 caught at first. Leaving the full labels at 0/1 instead of 1/2
+  passed every test; an assertion on the type numbers now catches it. The coder's code shifts them.
+- **Comparison:** on the real data `full_cov.csv` and `full_cov_resumen.json` are byte-identical to the reference's
+  (before and after B-051a); the B-051a diff equals the brief's. One difference in kind: the coder looks up the
+  diagonal types with `reindex` (a missing municipality would become a blank) where the reference raises; every
+  development municipality is present, so the outputs agree. Noted, not changed.
+- **Tool log:** only the expected final-command finding.
+
+## B-053: reading the spatial stability refits (2026-12-15)
+
+- **Why:** P3 T-P308 (the summary half; B-049 is the runner). Rule: `docs/rule-spatial-stability.md`.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 3 functions plus `main`, 147 s. **First attempt: accepted.**
+- **Tests:** 8 (9 with hygiene), synthetic refit folders. **Planted bugs:** 8, all caught (the own-terms filter after
+  a replant: the first plant's text did not match the reference, so it never ran).
+- **Comparison:** the source differs only in wording, type hints and one list comprehension for `isin`. The output
+  comparison on the real refits waits for the 4,000-fit run to finish.
+- **Tool log:** 6 calls; only the expected final-command finding.
+
+## B-049a: the refit runner catches R errors through `src/rlog.py` (2026-12-15)
+
+- **Failure (brief writer's):** B-049's brief told the runner to catch `subprocess.CalledProcessError`, which breaks
+  the project rule that only `src/rlog.py` uses `subprocess` (`tests/test_r_calls.py::test_no_direct_subprocess`,
+  B-020). The brief's final run named only its own test files, so neither the coder nor the dry run ran that test;
+  the full gate found it.
+- **Root cause:** a project-wide test about `src/` was outside the brief's final run. `test_src_hygiene.py` was
+  included; `test_r_calls.py`'s source scan was not.
+- **Fix:** exact-code brief, `rlog.RError` alias and `except RError`; 2 files, the diff equal to the brief's,
+  first attempt. Behaviour unchanged (the running refits had imported the old module; same exception class).
+- **Prevention (this project):** every brief's final run includes the source-scan tests
+  (`tests/test_src_hygiene.py tests/test_r_calls.py::test_no_direct_subprocess`). Proposed for the studio: the dry
+  run also runs every test that reads `src/` as text.

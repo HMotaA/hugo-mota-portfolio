@@ -6,6 +6,7 @@ import warnings
 from pathlib import Path
 
 LOG_VAR = "R_STDERR_LOG"
+RError = subprocess.CalledProcessError
 
 
 def run_rscript(cmd: list[str]) -> subprocess.CompletedProcess:

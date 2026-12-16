@@ -1,0 +1,104 @@
+"""B-052: suppression audit across published tables: hidden cells recoverable by addition and subtraction."""
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.optimize import linprog
+
+TOL = 0.5
+
+
+def load_long(spec: dict, root: Path) -> pd.DataFrame:
+    """One published table in long form: its key columns, valor (float, NaN when hidden) and mostrado (bool)."""
+    path = root / spec["path"]
+    if path.suffix == ".json":
+        t = pd.DataFrame([json.loads(path.read_text(encoding="utf-8"))])
+    else:
+        t = pd.read_csv(path, dtype={k: str for k in spec.get("keys", [])})
+    for col, val in spec.get("filter", {}).items():
+        t = t[t[col].astype(str) == str(val)]
+    t = t.assign(**{k: str(v) for k, v in spec.get("const", {}).items()})
+    keys = list(spec.get("keys", [])) + list(spec.get("const", {}))
+    if "melt" in spec:
+        t = t.melt(id_vars=keys, value_vars=spec["melt"], var_name=spec["melt_key"], value_name="valor")
+        keys = keys + [spec["melt_key"]]
+    else:
+        t = t.rename(columns={spec["value"]: "valor"})
+    out = t[keys].astype(str).reset_index(drop=True)
+    out["valor"] = pd.to_numeric(t["valor"], errors="coerce").to_numpy()
+    out["mostrado"] = out["valor"].notna().to_numpy()
+    return out
+
+
+def cell_matrix(cells: pd.DataFrame, keys: list[str], fine: pd.DataFrame) -> np.ndarray:
+    """0/1 matrix: row i covers every fine cell equal to cells row i on `keys` (no keys: every fine cell)."""
+    m = np.ones((len(cells), len(fine)))
+    for k in keys:
+        m *= (cells[k].astype(str).to_numpy()[:, None] == fine[k].astype(str).to_numpy()[None, :])
+    return m
+
+
+def feasible_ranges(tables: list[tuple[str, pd.DataFrame, list[str]]], fine: pd.DataFrame) -> pd.DataFrame:
+    """Min and max of every hidden cell over non-negative fine cells that reproduce every shown cell exactly."""
+    rows, b, hidden = [], [], []
+    for name, cells, keys in tables:
+        m = cell_matrix(cells, keys, fine)
+        for i in range(len(cells)):
+            if cells["mostrado"].iloc[i]:
+                rows.append(m[i])
+                b.append(float(cells["valor"].iloc[i]))
+            else:
+                label = ", ".join(f"{k}={cells[k].iloc[i]}" for k in keys) or "total"
+                hidden.append((name, label, m[i]))
+    a_eq = np.array(rows) if rows else np.zeros((0, len(fine)))
+    out = []
+    for name, label, c in hidden:
+        lo = linprog(c, A_eq=a_eq, b_eq=b, bounds=(0, None), method="highs")
+        hi = linprog(-c, A_eq=a_eq, b_eq=b, bounds=(0, None), method="highs")
+        if lo.status == 2 or hi.status == 2:
+            raise ValueError("the shown cells are inconsistent with each other")
+        top = np.inf if hi.status == 3 else -hi.fun
+        out.append({"tabla": name, "celda": label, "minimo": float(lo.fun), "maximo": float(top)})
+    return pd.DataFrame(out, columns=["tabla", "celda", "minimo", "maximo"])
+
+
+def audit_family(family: dict, root: Path) -> dict:
+    """Shown cells below each table's minimum, and hidden cells whose feasible range is narrower than TOL."""
+    if "fine_from" in family:
+        src = family["fine_from"]
+        fine = pd.read_csv(root / src["path"], usecols=src["columns"], dtype=str)[src["columns"]]
+        fine = fine.drop_duplicates().reset_index(drop=True)
+    else:
+        fine = pd.DataFrame(list(pd.MultiIndex.from_product(family["levels"].values()).to_flat_index()),
+                            columns=list(family["levels"]))
+    tables, low = [], []
+    for spec in family["tables"]:
+        cells = load_long(spec, root)
+        keys = [c for c in cells.columns if c not in ("valor", "mostrado")]
+        small = cells[cells["mostrado"] & (cells["valor"] < spec.get("minimum", 0))]
+        low += [f"{spec['name']}: {r.to_dict()}" for _, r in small.iterrows()]
+        tables.append((spec["name"], cells, keys))
+    ranges = feasible_ranges(tables, fine)
+    exposed = ranges[(ranges["maximo"] - ranges["minimo"]) < TOL]
+    return {"ocultas": int(len(ranges)), "bajo_minimo": low,
+            "recuperables": [f"{r.tabla}: {r.celda} = {r.minimo:g}" for r in exposed.itertuples()]}
+
+
+def main(argv: list[str]) -> int:
+    """CLI: families_json root out_json; exit 1 if any shown cell is under its minimum or any hidden cell is exact."""
+    if len(argv) != 3:
+        raise ValueError("expected 3 arguments")
+    families = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
+    report = {name: audit_family(f, Path(argv[1])) for name, f in families.items()}
+    Path(argv[2]).write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    bad = sum(len(r["bajo_minimo"]) + len(r["recuperables"]) for r in report.values())
+    print(json.dumps({"familias": len(report), "ocultas": sum(r["ocultas"] for r in report.values()),
+                      "problemas": bad}))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

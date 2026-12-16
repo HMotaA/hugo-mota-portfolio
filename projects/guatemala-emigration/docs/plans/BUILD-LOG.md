@@ -1,0 +1,125 @@
+# BUILD-LOG: the Full-scope plan (HANDOFF v2, Portafolio-Ideas branch `plans/guatemala-full`)
+
+One entry per task: what was done, the commit, the checks and any failure with its root cause and prevention rule.
+The plan files themselves (PLAN, BUILD-ORDER, EVALS, SITE) arrive with T-000 (M0); Hugo asked on 15 Dec 2026 to start
+with P3 at the gap map and do M0 after P3.
+
+## Start check (HANDOFF §0), 2026-12-15
+
+| Item | Result |
+|---|---|
+| 1. One session at a time | No coder run (`opencode run` absent; only the `opencode serve` service, up since 14 Dec). Tree clean. The Consultant portfolio session may share the loaded Qwen for a rubric calibration (Hugo, 15 Dec): the model is shared, not waited for |
+| 2. Study branch | `feat/guatemala-emigration` at `38e5b71`, equal to `origin`; 80 commits past `884ef51`. Done tasks marked below |
+| 3. Part 3 | Steps 3.2–3.6 have results (below). P3 starts at plan step 10, the gap map (T-P307) |
+| 4. Studio | `../../../studio` on `main` (4c2448c, PRs #12–#14 merged); `skills/ds-audit/scripts/interval_check.py` present |
+| 5. Skills linked | All 13 present after linking `goldfish-review` (the only missing link), with the loop of studio `skills/README.md` |
+| 6. Gate baseline (T-001) | `gate.sh`: all 14 gates passed, stamped `38e5b71`; pytest 289 tests in 332 s |
+
+## Tasks already done on `feat/guatemala-emigration` (checked against their acceptance lines)
+
+| Task | Done by | Acceptance check |
+|---|---|---|
+| T-001 | this check | 14 of 14 gates pass |
+| T-P301 (step 3.2, 2018 audit) | B-021, B-022; `reports/data_quality_part4.json`, `tests/test_data_contract_2018.py` | Counts and aggregates only. **F1 outside figure still a flag** on both cards (`docs/ds-audit-part3-households.md`, `docs/ds-audit-part4.md`): no outside figure found |
+| T-P302 (step 3.3, rebuild) | `src/rebuild.py`, `src/person_years.py` | Done for Parts 3 and 4 |
+| T-P303 (household-types rule) | B-023 commit `b68d92d` (rule before fit) | Rule committed before the fit |
+| T-P304 (step 3.4, LCA) | B-023, B-024; `src/lca.py`, `src/household_types*.py` | Card rows filled (`docs/ds-audit-part3-households.md`) |
+| T-P305 (step 3.5, cross-tabs) | B-025 `src/emigrant_tables.py` | Cross-tabs done with their own suppression. **Open:** the municipal remittance-receiving share from `PCH15` (site chapter 7); `PCH15` is used so far only per household type (D-32, B-042) |
+| T-P306 (step 3.6, look-alikes) | B-026, B-027 | Done |
+| T-P309, Part 3 half | `docs/results-part3-households.md`, `docs/ds-audit-part3-households.md` | `claim_check` and `interval_check` pass in `.gates` |
+| M7 build tasks (Part 4) | B-028 to B-047, `docs/ds-audit-part4.md` | Done; M7 keeps only what feeds the site and cards |
+
+**Still open in P3:** T-P307 gap map; T-P305a `src/suppress.py` (suppression exists in three modules, `emigrant_tables`,
+`lookalikes` and `part4_tables`, but not as one module checked across every published table); the remittance share
+(T-P305); T-P308 spatial stability refits and the full-covariance check; T-P309 gap-map section and card; T-P310 PR.
+
+## P3
+
+### T-P307: gap map (B-048)
+
+- **Rule first:** `docs/rule-gap-map.md`, committed (73354c1) before `reports/gap_map.csv` existed; pushed with the result, because a gate run on a commit whose tests have no code yet cannot pass. It reuses model
+  (c)'s committed out-of-sample predictions (no new fit) and fixes the flag, the 90% level and a 95% sensitivity.
+- **Sizing for T-P308 (measured, not guessed):** one spatial sensitivity fit (`src/spatial.R sens`, 266 municipalities,
+  Delaunay graph) took 135 s and 1.5 GB on one thread.
+- **Result:** B-048 accepted on the first attempt (see `briefs/LOG.md`). 33 of 331 flagged at 90% (15 more, 18 less),
+  24 at 95%; recomputed in R by a second path (same counts; gaps equal to 1e-14). Section in
+  `docs/results-part3-municipios.md`; `interval_check` reads its 4 gap intervals (a planted wrong digit fails).
+- **Caught on the way:** `interval_check` did not see intervals written "−5.55 points (−19.92 to −1.28)" or wrapped
+  across a line: they were silently skipped, and the check still passed on the other 4. Rewritten as
+  "−5.55 (−19.92 to −1.28) points" on one line, now read. Proposed lesson for the retrospective: interval_check could
+  count numbers followed by a bracketed pair it did not read.
+
+### T-P308a: spatial stability refits (B-049)
+
+- **Rule first:** `docs/rule-spatial-stability.md` (with the remittance and full-covariance rules) committed before
+  any refit ran.
+- **Result:** B-049 accepted on the first attempt; differs from the reference only in wording and a lambda for the
+  local `one` helper.
+- **Checked before the night run:** subsets keep 192 to 244 of 266 municipalities (median 223). With the Delaunay
+  graph no subset leaves a municipality without neighbours; with the k = 5 graph, 30 of 200 subsets leave one
+  isolated municipality. One such fit (subset 0, model Geography) ran cleanly in 37 s, so isolated nodes are not
+  treated as a failure.
+- **Run:** 4,000 fits in `~/gtm-work/espacial_estabilidad` (outside iCloud), R stderr to
+  `sealed/part3/r_stderr_espacial_estabilidad.log` for `fit_warnings` (ds-audit C1). Workers sized to memory beside
+  the loaded Qwen (43 GB of 64 GB): fits measured at 0.4 to 0.6 GB each in parallel.
+
+### T-P305: remittance share (B-050)
+
+- **Rule revised before any result:** the judge found the hand-off's municipal minimum (`config/suppression.yaml`:
+  1,000 households) and that a development total of remittance households is already published
+  (`reports/tipos_hogares/bienes.csv`). Both were added to `docs/rule-remittances.md` the same day, before the module
+  existed: a share needs a base of 1,000 households, and a single hidden municipality in a set is complemented by
+  hiding the smallest shown one. The first version is in the history (unpushed commit), so the change is visible.
+
+### T-P308b: full-covariance check (B-051), and a process mistake
+
+- **What happened:** the judge ran the hidden reference on the real data (in the scratch folder) 37 seconds after
+  writing the rule's draft there, and saw the reading (ARI 0.81, "se mantiene") before the rule was committed.
+  The bar is not new: ARI 0.8 is the Part 3 stability bar already in code (`gmm_types.ARI_MIN`, used to choose k).
+  The matching rule (largest overlap) and the "held" reading were written into the rule file before the run but
+  committed after it; neither was changed after the result was seen. The rule discloses the order in its own text,
+  and the result is labelled accordingly in the results doc.
+- **Root cause:** the coder-brief method says "run the reference on the full real data and save its output" (step
+  1.4) but not "after the rule is committed". For a result-producing module the two orders differ.
+- **Proposed lesson (for Hugo, retrospective):** coder-brief step 1.4 and pre-registration: a reference run on real
+  data happens only after the rule that reads it is committed; before that, references run on synthetic fixtures only.
+  A guard could compare the rule commit time with the reference output's file time.
+
+### T-P305a: suppression audit (B-052)
+
+- **Rule first:** `docs/rule-suppression.md` (D-33), committed before the module existed or ran.
+- **Result:** 20 families audited (remittances; the three emigrant tables; 8 Part 4 cross-tabs by events and by
+  person-years); 6 hidden cells (all remittance municipalities), none recoverable (each from 0 to at least 10); no shown
+  cell under its minimum. It is a gate line. `config/suppression_families.json` was generated by the judge from the
+  tables' key values (a script kept in the session scratch, not production code).
+- **Result (B-051, B-051a):** at k = 2 the split holds (ARI 0.81; the type matching type 2 has the higher share,
+  5.78% against 2.81%); the full form's BIC is lowest at k = 4. Coder output byte-identical to the reference run.
+- **Caught on the way:** `interval_check` reads every `--source` as CSV. A JSON source (`full_cov_resumen.json`, and
+  the existing gate's `reports/parecidos/resumen.json`) is parsed as a CSV header and checks nothing, silently. Here
+  the shares are now also written as CSV (B-051a). Proposed lesson for the retrospective: interval_check should read
+  JSON sources (all numbers, nested) or refuse a non-CSV source.
+
+### T-P308a (finished): reading the spatial refits (B-053)
+
+- The refits ran to the end: 2 × 2,000 fits, 0 failed, 14 workers after a restart from 8 (resumable, nothing refitted).
+- Judge: `src.spatial_stability` (Qwen) and the scratch reference gave byte-identical outputs on the real refits
+  (sha256 d8532ac0…, f5393aba…, c84fd109…). Sign shares recomputed by DuckDB over the 4,000 files: equal.
+- C1: the stderr log holds 4,000 empty entries; `fit_warnings.py` passes on it and fails on a copy with a warning
+  planted through `src/rlog.py`.
+- `interval_check` rejected my first wording of one interval ("(+0.04, −0.33 to +0.40)") as unreadable; rewritten.
+  48 intervals pass; a planted wrong digit fails.
+
+## M0
+
+### T-000: hand-off package (branch `feat/gtm-m0-setup`)
+
+- Copied in a separate worktree (the refits read this checkout). Every target path was new. Additive edits:
+  `.gitignore` (the five folders, plus `config/paths.yaml` for T-002), deny rules for `contracts/**`, `extraction/**`,
+  `site/schemas/**`, and `tests/test_opencode_rules.py` (a removed deny rule fails it).
+- **Plan gap:** BUILD-ORDER asks the test to assert "every deny rule CLAUDE.md lists", but the hand-off CLAUDE.md lists
+  none. The test holds the list itself (today's protected paths plus the three new ones). For Hugo: say whether
+  CLAUDE.md should carry the list.
+- **Caught on the way:** a link to `sealed/` made for the worktree's gate was committed (`.gitignore`'s `sealed/`
+  matches folders, not links); removed from the unpushed commit and excluded locally.
+- **Stop S1:** Hugo merges the PR.
+

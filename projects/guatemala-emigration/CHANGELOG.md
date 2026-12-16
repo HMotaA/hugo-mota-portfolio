@@ -2,6 +2,38 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-15: spatial stability refits read (ds-audit E1 closed)
+
+- `src/spatial_stability.py` (B-053) on the 4,000 refits (none failed, no R warnings; a planted warning was caught):
+  `reports/espacial_estabilidad/`. Coder output byte-identical to the hidden reference; sign shares recomputed by SQL.
+- `docs/results-part2.md`, new last section (sensitivity, computed after): urban share held on both graphs, education
+  on Delaunay only; the border and earlier-emigration findings changed (full-fit intervals reach 0; signs kept in at
+  least 90.5% of refits). Card row E1 and "Still open" item 1 in `docs/ds-audit-parts1-3.md` updated; the two tables
+  added to the interval gate.
+
+## 2026-12-15: remittance share, suppression audit, spatial stability refits started
+
+- `docs/rule-remittances.md`, `src/remittances.py` (B-050), `reports/remesas/`: households receiving remittances
+  regularly, by municipality (8.5% nationally); 6 small municipalities hidden. Section in
+  `docs/results-part3-municipios.md`.
+- `docs/rule-suppression.md` (D-33), `src/suppress.py` (B-052), `config/suppression_families.json`,
+  `reports/suppression_audit.json`: every published count table checked for minimums and for hidden cells
+  recoverable by sums (20 families, 0 problems); added to `.gates`.
+- `docs/rule-spatial-stability.md`, `src/spatial_refits.py` (B-049): the 4,000 spatial stability refits are running
+  (resumable, outside iCloud); their reading comes in a later entry.
+- `docs/rule-full-cov.md`: the full-covariance check's rule, with a disclosed early look (see BUILD-LOG).
+
+## 2026-12-15: gap map (plan step 10)
+
+- Start of the Full-scope hand-off (Portafolio-Ideas `plans/guatemala-full`, HANDOFF v2): start check and the tasks
+  already done are in `docs/plans/BUILD-LOG.md`.
+- `docs/rule-gap-map.md` (committed before the map), `src/gap_map.py` (B-048), `reports/gap_map.csv` and
+  `reports/gap_map_resumen.json`: model (c)'s out-of-sample prediction against the observed share, 90% interval.
+  33 of 331 municipalities flagged (15 more, 18 less); 24 at 95%. Section added to
+  `docs/results-part3-municipios.md`, with its miscalibration and department-level limits beside the numbers.
+  Descriptive, computed after the comparison.
+- `.gates`: the results doc's `interval_check` line also reads `reports/gap_map.csv`.
+
 ## 2026-12-14 (later): Part 4 results, robustness, locked departments, audit; temp-file cleanup
 - **Bake-off:** logistic regression wins as the only calibrated model (held-out log loss 0.011253 recalibrated); the
   MLP ensemble had the lowest raw log loss (0.010975) but failed calibration. Baselines computed after: one rate

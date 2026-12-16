@@ -95,4 +95,101 @@ deviation). Types are numbered by urban share, which uses no outcome.
   the dataset, and agree to 8 decimals. BIC was recomputed from the log-likelihood and parameter count
   (2kd + k − 1). It equals scikit-learn's value at k = 2 and k = 3.
 - **Tests:** 13 tests; 38 planted bugs, 37 caught. The one missed is equivalent code, not a bug.
-- **Not done yet:** the map of the two types (with the gap map and the site work).
+- **Not done yet:** the map of the two types (site work). The gap map's numbers are in the next section.
+
+## Gap map: more or less emigration than 2002 conditions predicted (plan step 10)
+
+Descriptive, computed after the comparison, under `docs/rule-gap-map.md` (committed before the map). Each
+municipality's share of households with an emigrant (2008–2018, lower bound) is compared with model (c)'s prediction
+from 2002 conditions, made without its own department's 2018 outcomes (development: the fold that left the
+department out; test: the step-9 fit). A municipality is flagged only when the 90% interval of the gap excludes 0.
+Gaps are in percentage points, observed minus predicted (`reports/gap_map.csv`, `reports/gap_map_resumen.json`).
+
+**What the map shows.**
+- **33 of 331 municipalities are flagged at 90%:** 15 with more emigration than predicted and 18 with less. At 95%,
+  24 are flagged (10 more, 14 less). The other 298 are within their interval and stay uncoloured.
+- **Less than predicted is mostly one department:** 11 of Alta Verapaz's 16 municipalities are flagged "less",
+  for example Cahabón, −5.55 (−19.92 to −1.28) points, and Lanquín, −4.66 (−16.84 to −1.14) points. The
+  prediction sets every department's own effect to 0, so a whole department that emigrated less than the national
+  pattern shows up as many flagged municipalities. This is a department-wide difference, not 11 separate findings.
+- **More than predicted clusters in the western highlands:** Sololá (5), Quiché (5) and Quetzaltenango (2) hold 12
+  of the 15. The largest gaps are both in Quetzaltenango: San Miguel Sigüilá, +30.35 (+20.51 to +32.08) points,
+  and Cajolá, +27.61 (+8.89 to +31.42) points, where 32% of households reported an emigrant against about 2–5%
+  predicted.
+- **Test departments:** 2 of 65 municipalities are flagged, both "less" (El Jícaro in El Progreso and Zunilito in
+  Suchitepéquez); at 95%, only El Jícaro.
+
+**Limits, beside the numbers.**
+- Model (c) is miscalibrated on the development folds (pooled slope 0.70, outside 0.8–1.2), and its 90% intervals
+  covered 88.3% of development and 96.9% of test municipalities. The flags inherit that: a slope below 1 means the
+  model's predictions spread less than the outcomes, so large observed shares tend to sit above their prediction.
+- The intervals are wide and lopsided (they are built on the logit scale), so a flag says the gap's sign is clear,
+  not that its size is known.
+- The interval leaves out the binomial noise of the observed share; every municipality has at least 545 households,
+  so this matters only at the margin.
+- This describes places, not people: a flagged municipality had a larger or smaller share of households with an
+  emigrant than its 2002 conditions predicted. It does not say why, or who left.
+
+**Checks.** `src/gap_map.py` (B-048) matched the hidden reference byte for byte on the real files. The flag counts at
+90% and 95% and every gap were recomputed independently in R from the two prediction files; they agree (gaps to
+1e-14).
+
+## Remittances: households receiving them regularly, by municipality (T-P305)
+
+Descriptive, a 2018 description of places, under `docs/rule-remittances.md` (committed before the module existed).
+The share is households answering "yes" to `PCH15` ("¿Recibe remesas con regularidad por parte de personas que viven
+en el extranjero?") out of those answering yes or no, with a Wilson 95% interval (`reports/remesas/`). It is never an
+input to any model: remittances follow emigration.
+
+**What it shows.**
+- **Nationally, 278,057 of 3,275,931 households (8.5%) receive remittances regularly;** no household left the
+  question unanswered. In the development departments it is 235,726 of 2,835,795 (8.3%), the same total as the
+  household types' table (`reports/tipos_hogares/bienes.csv`).
+- **The middle municipality's share is 8.25%;** one in ten is below 2.64% and one in ten above 20.29% (325
+  municipalities shown).
+- **The highest shares are where the gap map found more emigration than predicted:** San Miguel Sigüilá, 39.66%
+  (37.19% to 42.18%), and Cajolá, 37.28% (35.54% to 39.05%), both in Quetzaltenango, then three municipalities of
+  Huehuetenango's Cuchumatanes (Todos Santos Cuchumatán 36.86% (35.65% to 38.08%)).
+- **The lowest are in Alta Verapaz,** where the gap map found less emigration than predicted: Lanquín 0.37%
+  (0.22% to 0.59%), Senahú 0.42% (0.33% to 0.53%) and Tamahú 0.58% (0.38% to 0.89%).
+- Remittances and emigration describe the same places from two sides; this agreement is expected and is not a test
+  of the gap map.
+
+**Hidden.** 6 municipalities, all with fewer than 1,000 households (Santa Catarina Barahona in Sacatepéquez; San José
+Chacayá, Santa María Visitación, Concepción, Santa Catarina Palopó and San Marcos La Laguna in Sololá): their base
+and not-declared count are shown, the share is not. All 6 are in development departments, so the complementary step
+was not needed. The suppression audit (`docs/rule-suppression.md`) finds no hidden value recoverable from the
+published totals: each hidden count can lie anywhere from 0 to at least 10.
+
+**Limits.**
+- "Regularly" is self-reported: households that receive money now and then answer "no", so this is a lower bound on
+  households that ever receive remittances.
+- Remittances can come from emigrants who left before 2008, so the share is not a measure of 2008–2018 emigration.
+- Places, not people: the share says nothing about which households in a municipality receive money.
+
+**Checks.** `src/remittances.py` (B-050) matched the hidden reference value for value on the real household file (the
+reference wrote the yes-count as a decimal, a formatting slip; the coder kept whole numbers). The development total
+equals the one published in `bienes.csv`, computed by another module.
+
+## Full-covariance check of the two types (robustness check, computed after)
+
+Under `docs/rule-full-cov.md`. The types come from a mixture with a separate variance per input and no correlations
+(diagonal covariance). Some inputs move together (the Maya and Mayan-language shares, for example), and a diagonal
+model can split such inputs into extra types. The check refits the same 266 development municipalities with full
+covariance matrices, using the same seeds (`reports/tipos_municipios/full_cov.csv`, `full_cov_resumen.json`).
+
+**What it shows.**
+- **At two types, the split holds:** the full-covariance assignment agrees with the diagonal one with an adjusted Rand
+  index of 0.81 (bar: 0.8). The full-covariance type matching type 2 again has the higher share of households with an
+  emigrant: 5.78% (4.59% to 7.11%) against 2.81% (2.32% to 3.51%), close to the main run's 6.03% and 2.87%. The types
+  hold 121 and 145 municipalities, against 108 and 158.
+- **The best number of types moves:** with full covariance, the BIC is lowest at 4 types; with diagonal covariance
+  it keeps falling up to 9. The main run did not choose k by the lowest BIC (its rule needs a gain, stability and a
+  minimum size), so this does not change it, but it shows that the diagonal model's preference for many types is
+  partly correlation between inputs.
+
+**Limits.** The ARI is just over its bar, so "holds" is close. The main run's status ("unstable by the rule") is not
+changed by this check.
+
+**Disclosure.** The judge saw the reference's result once before the rule was committed (`docs/rule-full-cov.md`,
+`docs/plans/BUILD-LOG.md`); the rule was not changed after it.
