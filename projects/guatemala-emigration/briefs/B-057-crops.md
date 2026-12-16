@@ -7,8 +7,8 @@ pass. Do not edit any test.
 ## Files to read (only these; everything else you need is in this brief)
 - `tests/test_crops.py`
 - **Do not read `docs/`, `data/`, `config/`, `briefs/`, `sealed/`, `reports/`, `extraction/`, `contracts/`** or any
-  other file in `src/`. The test imports `extraction/method/export_cells.py`; you do not need to open it, its rule is
-  copied below.
+  other file in `src/`. The test imports the method's crop function from another folder; you do not need to open
+  it, its rule is copied below.
 - **Never run `main` or `python -m src.crops`** on real files; the judge runs it.
 
 ## Context
