@@ -6,8 +6,8 @@ Chapter 7 will show E6, the fairness test (`docs/plans/M7-B-site.md`). This brie
 the rows (the control first), the "What it shows" sentences and the example pairs. The copy is already in
 `site/src/content/story.json` (key `e6`) and the data in `evidence.json`.
 
-Apply exactly the diff below. The tests in `site/tests/e6-view.test.ts` must pass, and all other tests keep passing. **Do not edit any
-test.**
+Apply exactly the diff below. The tests in `site/tests/e6-view.test.ts` must pass, and all other tests keep passing.
+**Do not edit any test.**
 
 ## Files to read (only these)
 - `site/src/chapters/e6View.ts` is new, created whole from the diff. **Do not open any other file.** Don't `cd`.
