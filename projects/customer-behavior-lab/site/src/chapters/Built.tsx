@@ -4,6 +4,7 @@
 import { Link } from "react-router";
 import { useSelectedType, withType } from "../app/selectedType";
 import card from "../content/model-card.json";
+import E6Section from "./E6";
 
 const MARK: Record<string, string> = Object.fromEntries(card.layers.map((layer) => [layer.source, `${layer.mark} ${layer.name}`]));
 
@@ -62,6 +63,7 @@ export default function Built() {
             <li key={step}>{step}</li>
           ))}
         </ol>
+        <E6Section />
         <h2 className="sub">Limits</h2>
         <ul className="limits">
           {card.limits.map((limit) => (

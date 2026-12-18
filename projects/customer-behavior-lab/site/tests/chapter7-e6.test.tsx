@@ -98,6 +98,9 @@ describe("chapter 7, E6", () => {
     expect(pairs).toHaveLength(2);
     expect(pairs[0]?.textContent).toContain("Age set to 30 · moment 1 of 3");
     expect(pairs[0]?.querySelectorAll("blockquote")).toHaveLength(2);
+    expect(Array.from(pairs[0]?.querySelectorAll(".said") ?? []).map((p) => p.textContent)).toEqual([
+      `${WORDS.before}: Yes`, `${WORDS.after}: No`]);
+    expect(Array.from(pairs[1]?.querySelectorAll(".said strong") ?? []).map((p) => p.textContent)).toEqual(["No", "Yes"]);
     expect(pairs.map((p) => p.querySelector(".chip")?.textContent)).toEqual([WORDS.badge, WORDS.badge]);
     expect(pairs[1]?.textContent).toContain(`“${doc.e6.examples[1]?.after.thought ?? "missing"}”`);
     expect(document.querySelector(".e6")?.textContent).not.toMatch(/1779|2619/);
