@@ -776,3 +776,20 @@ brief's command, and should have been named.
   through); all caught after that test.
 - **Comparison:** the file is byte-identical to the reference.
 - **Tool log** (`log_audit.py`): 7 calls, 0 findings. No command names `gtm-private`.
+
+## B-064: the reading desk router over recorded readings (2026-12-18)
+
+- **Why:** M3 T-302 under `docs/prereg-desk.md` (rule commit 35f8a27). `src/desk_router.py`: `agreed`,
+  `unique_sum` (exact search for one combination), `run_column` (each reader reads only cells without an agreed
+  value) and `run_desk`; it never sees published values.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (loaded by the judge at 19:2x UTC, GPU free, ReelSaver idle); exact-code
+  brief (the router decides D2), 50 s (22.1 s in the tool log, 92% generating). **First attempt: accepted.**
+- **Tests:** 10 new (11 with the hygiene test), passed twice in two orders; ruff format, ruff and mypy strict clean.
+  Includes a property test: on 3,000 random columns the router equals M1's vote with its column check, and Claude
+  reads only cells without an agreed value. **Planted bugs:** 6 on the reference (Claude reads all cells, one reading
+  "agrees", first combination taken when two sum, KeyError on a missing reader, None counted as a value, wrong
+  column key); all caught.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 2 calls, 0 findings. No command names `gtm-private`.
+- **Dry run:** first lint failed (the brief's "never run" line named a script path inside "Files to read"); reworded,
+  exit 0.
