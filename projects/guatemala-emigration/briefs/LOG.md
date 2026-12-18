@@ -686,3 +686,19 @@ brief's command, and should have been named.
   the reference.
 - **Tool log** (`log_audit.py --brief`): 4 calls (read the test, write the file, run the checks); 0 findings; no
   command names `gtm-private`.
+
+## B-059: training cells for the reader network (2026-12-18)
+
+- **Why:** M2 T-202. `src/reader_data.py`: printed label text, CTC targets, the 32 x 160 input array from the s44
+  crop, and the train/validation cell lists with a guard that refuses any evaluation-set page in the split.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (loaded by the Consultant portfolio session and shared, per Hugo's rule);
+  spec brief, 4 functions plus `main`, 165 s (137.3 s in the tool log, 87% generating). **First attempt: accepted.**
+- **Tests:** 40 (41 with the hygiene test), passed twice; ruff format, ruff and mypy strict clean. **Planted bugs:**
+  16 on the reference; 15 caught at first, and the missed one (filtering only `dudoso` instead of keeping only
+  `verificado*`) led to a new test before the commit.
+- **Comparison:** same behaviour as the reference; differences are the module docstring, a variable name and the
+  guard written as `pages.get(str(page_of.get(cell_id)))` (equivalent: a missing id gives "None", never a page key).
+  On the full data `main` prints the reference's output exactly: 48,372 train cells (hash c3459b5f...) and 4,152
+  validation cells (hash a61360f0...).
+- **Tool log** (`log_audit.py`): 16 calls, 0 findings; one warning: the same call 3 times in a row (re-running the
+  checks after edits). No command names `gtm-private`.
