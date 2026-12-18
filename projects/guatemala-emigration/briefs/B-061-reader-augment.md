@@ -69,7 +69,7 @@ return out.copy()
   don't `cd`. Keep your reasoning short.
 
 ## Rules
-- Only edit `src/reader_data.py`. Change nothing already in it. Type hints and the one-line docstring above, word
+- Only edit `src/reader_data.py`. Change nothing already in it. Every file ends with a newline. Type hints and the one-line docstring above, word
   for word.
 - After your last edit, run all of these again and stop only when that final run passes:
   `.venv/bin/python -m ruff format --check src/reader_data.py && .venv/bin/python -m ruff check src/reader_data.py tests/test_reader_augment.py && .venv/bin/python -m mypy src/reader_data.py && .venv/bin/python -m pytest -q tests/test_reader_augment.py tests/test_reader_data.py tests/test_src_hygiene.py`
