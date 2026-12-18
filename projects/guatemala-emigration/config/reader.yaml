@@ -1,5 +1,5 @@
 split: {by: page, val_share: 0.10, seed: 20261214, min_train_cells: 30000}
-input: {height: 64, width: 150, channels: 1}
+input: {height: 32, width: 160, channels: 1, crop: s44}
 alphabet: "0123456789,"
 model:
   type: crnn_ctc
