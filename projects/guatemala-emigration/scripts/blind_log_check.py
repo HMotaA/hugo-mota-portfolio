@@ -4,7 +4,8 @@ Usage: python scripts/blind_log_check.py <manifest.tsv>
 The manifest has a header and one row per reader: sheet, log (the subagent's JSONL transcript), folder, sheet_png,
 answer. A sheet is blind when every tool call is Read, Write, Edit or Bash; every file path those calls name is the
 sheet image, a path inside the reader's own folder, its answer file
-or that file's folder (exactly); and no shell command lists or searches. Paths
+or that file's folder (exactly); and no shell command lists or searches
+(a bare `ls` after `cd` into the reader's own folder is allowed, Amendment 2). Paths
 of programs (python, sips) are allowed. Prints one TSV row per sheet: sheet, tool_uses, blind, reason.
 """
 
@@ -41,6 +42,17 @@ def tool_calls(log: Path) -> list[tuple[str, dict[str, object]]]:
     return calls
 
 
+def own_ls(cmd: str, folder: str) -> str:
+    """Return cmd without bare `ls` runs that follow a `cd` into the reader's own folder (Amendment 2)."""
+    cd = re.search(r"cd\s+[\"']?" + re.escape(folder.rstrip("/")) + r"/?[\"']?(?=[\s;&|]|$)", cmd)
+    if not cd:
+        return cmd
+    head, tail = cmd[: cd.end()], cmd[cd.end() :]
+    if re.search(r"(^|[;&|(]\s*)(cd|pushd)\b", tail):
+        return cmd  # a later `cd` may leave the folder
+    return head + re.sub(r"(^|[;&|]\s*)ls(?=\s*(?:[;&|]|$))", r"\1", tail)
+
+
 def problems(calls: list[tuple[str, dict[str, object]]], folder: str, sheet_png: str, answer: str) -> list[str]:
     """Return a list of reasons the reader is not blind (empty when it is)."""
     folder = folder.rstrip("/") + "/"
@@ -55,7 +67,7 @@ def problems(calls: list[tuple[str, dict[str, object]]], folder: str, sheet_png:
                 out.append(f"{name} {path}")
         elif name == "Bash":
             cmd = str(inp.get("command", ""))
-            if LISTING.search(cmd):
+            if LISTING.search(own_ls(cmd, folder)):
                 out.append("lists or searches files")
             rest = re.sub(re.escape(folder.rstrip("/")) + r"(?=[/\s'\"]|$)", " ", cmd)
             for a in sorted(allowed, key=len, reverse=True):

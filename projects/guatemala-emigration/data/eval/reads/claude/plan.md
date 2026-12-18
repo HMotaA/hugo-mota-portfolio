@@ -71,3 +71,18 @@ sheets are read under the new instruction. Everything else in this plan stays th
 
 **Disclosed.** No answer has been scored or joined to a key, and the orchestrator has not seen any answer, so the
 change cannot be fitted to results. The cost is about 80,000 tokens per sheet, about 22 million in all.
+
+## Amendment 2 — 2026-12-18, during the run (no key joined, no answer seen)
+
+**What happened.** The first version of `scripts/blind_log_check.py` failed any `ls`. Two second-round readers
+(hard-001.r2 and hard-010.r2) ran a bare `ls` after `cd` into their own folder, to see their own zoom files. The
+instruction forbids listing "any other file or folder", so listing one's own folder is allowed by its words, and it
+shows nothing but the reader's own copies of its own sheet.
+
+**Change.** The checker allows a bare `ls` (no argument) that follows a `cd` into the reader's own folder, with no
+later `cd` or `pushd` in that command. Every other listing or search still fails. Tests: a bare `ls` with no `cd`,
+`ls ..`, `ls -R /`, a `cd` into a look-alike folder and a `cd ..` before `ls` all fail.
+
+**Disclosed.** Made before any answer file was opened by the orchestrator or joined to a key. With it, both
+readers count; without it, they would not, and their sheets would have no scored Claude read (the plan allows one
+re-read only).
