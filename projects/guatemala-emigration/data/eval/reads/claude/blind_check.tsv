@@ -1,0 +1,24 @@
+sheet	tool_uses	blind	reason
+hard-001	9	no	Bash names /private/tmp/claude-501/s/326453045172/scratchpad; Read /private/tmp/claude-501/s/326453045172/scratchpad/top.png; Read /private/tmp/claude-501/s/326453045172/scratchpad/bot.png; lists or searches files; Bash names /private/tmp/claude-501/s/326453045172/scratchpad; Bash names /private/tmp
+hard-002	2	yes	
+hard-003	5	no	Bash names /private/tmp/claude-501/s/326453045172/scratchpad; Read /private/tmp/claude-501/s/326453045172/scratchpad/top.png; Read /private/tmp/claude-501/s/326453045172/scratchpad/bot.png; Bash names /private/tmp/claude-501/s/326453045172/scratchpad/{big,top,bot}.png
+hard-004	2	yes	
+hard-005	5	no	Bash names /private/tmp/claude-501/s/326453045172/scratchpad; Bash names /private/tmp/claude-501/s/326453045172/scratchpad; Read /private/tmp/claude-501/s/326453045172/scratchpad/stack.png
+hard-006	2	yes	
+hard-007	2	yes	
+hard-008	2	yes	
+hard-009	4	no	Bash names /private/tmp/claude-501/s/326453045172/scratchpad; Read /private/tmp/claude-501/s/326453045172/scratchpad/c3.png; Bash names /private/tmp/claude-501/s/326453045172/scratchpad/c3.png
+hard-010	5	no	Bash names /private/tmp/claude-501/s/326453045172/scratchpad; Read /private/tmp/claude-501/s/326453045172/scratchpad/c1.png; Read /private/tmp/claude-501/s/326453045172/scratchpad/c5.png
+hard-001.r2	9	yes	
+hard-003.r2	9	yes	
+hard-005.r2	8	yes	
+hard-009.r2	4	yes	
+hard-010.r2	5	yes	
+representative-001	2	yes	
+representative-002	2	yes	
+representative-003	4	yes	
+representative-004	2	yes	
+representative-005	2	yes	
+representative-006	2	yes	
+representative-007	4	yes	
+representative-008	2	yes	
