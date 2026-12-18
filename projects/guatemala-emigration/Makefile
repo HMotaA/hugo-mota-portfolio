@@ -37,8 +37,8 @@ cells:  ## cell index and crops (OCR waits for 10 GB free and takes run/heavy.lo
 eval-extraction:  ## score readers on the M1 sets
 	@echo "not built yet (M1)"; exit 2
 
-train-reader:  ## train the network (night window)
-	@echo "not built yet (M2)"; exit 2
+train-reader:  ## the five pre-registered runs, readings and score (night window; refuses until the prereg is pushed)
+	bash scripts/m2_train_all.sh
 
 desk:  ## router, explanations, speed-accuracy curve
 	@echo "not built yet (M3)"; exit 2

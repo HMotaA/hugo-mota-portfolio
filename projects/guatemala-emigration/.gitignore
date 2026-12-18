@@ -15,3 +15,7 @@ config/paths.yaml
 .coverage.*
 .mypy_cache/
 data/eval/sheets/
+
+# M2: only the median seed's weights are committed (the rule reads the bars on it); the other runs keep cards, readings and logs
+models/reader/*/weights.pt
+!models/reader/seed1/weights.pt

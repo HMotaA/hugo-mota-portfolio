@@ -686,3 +686,93 @@ brief's command, and should have been named.
   the reference.
 - **Tool log** (`log_audit.py --brief`): 4 calls (read the test, write the file, run the checks); 0 findings; no
   command names `gtm-private`.
+
+## B-059: training cells for the reader network (2026-12-18)
+
+- **Why:** M2 T-202. `src/reader_data.py`: printed label text, CTC targets, the 32 x 160 input array from the s44
+  crop, and the train/validation cell lists with a guard that refuses any evaluation-set page in the split.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (loaded by the Consultant portfolio session and shared, per Hugo's rule);
+  spec brief, 4 functions plus `main`, 165 s (137.3 s in the tool log, 87% generating). **First attempt: accepted.**
+- **Tests:** 40 (41 with the hygiene test), passed twice; ruff format, ruff and mypy strict clean. **Planted bugs:**
+  16 on the reference; 15 caught at first, and the missed one (filtering only `dudoso` instead of keeping only
+  `verificado*`) led to a new test before the commit.
+- **Comparison:** same behaviour as the reference; differences are the module docstring, a variable name and the
+  guard written as `pages.get(str(page_of.get(cell_id)))` (equivalent: a missing id gives "None", never a page key).
+  On the full data `main` prints the reference's output exactly: 48,372 train cells (hash c3459b5f...) and 4,152
+  validation cells (hash a61360f0...).
+- **Tool log** (`log_audit.py`): 16 calls, 0 findings; one warning: the same call 3 times in a row (re-running the
+  checks after edits). No command names `gtm-private`.
+
+## B-060: the reader network, decoder and confidence (2026-12-18)
+
+- **Why:** M2 T-203. `src/reader_model.py`: the CRNN (3 conv blocks, 2-layer bidirectional LSTM, 1,148,876
+  parameters, under the 2 M cap), greedy CTC decoding, the sequence probability at a temperature, and the parser
+  from printed text to an integer.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (shared); spec brief, a class and 3 functions, 184 s (179.7 s in the tool
+  log, 91% generating). **First attempt: accepted.**
+- **Tests:** 27 at the run (28 with the hygiene test), passed twice; ruff format, ruff and mypy strict clean.
+  **Planted bugs:** 15 on the reference; 14 caught. The miss (permuting the conv output's height before its width)
+  keeps every shape, so a test on the LSTM's input order was added after the run; the coder's code passes it.
+- **Comparison:** the source equals the reference except the module docstring, comments copied from the brief and
+  two type annotations.
+- **Tool log** (`log_audit.py`): 12 calls, 0 findings. No command names `gtm-private`.
+
+## B-061: training augmentations (2026-12-18)
+
+- **Why:** M2 T-202. `augment` added to `src/reader_data.py`: seeded blur, ink bleed, tilt, JPEG loss and edge cuts,
+  six draws per call in a fixed order (the values of `config/reader.yaml`).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (shared); edit brief, one function and six constants, 24.9 s in the tool
+  log (79% generating). **First attempt: accepted.**
+- **Tests:** 48 new (89 with the data and hygiene tests), passed twice; ruff format, ruff and mypy strict clean.
+  **Planted bugs:** 10 (draw order, bleed direction, fill colour, resampling, JPEG range, cut bounds, read-only
+  output), all caught.
+- **Comparison:** the file is byte-identical to the reference. `main` on the full data still prints 48,372 and
+  4,152 cells with the same hashes.
+- **Tool log** (`log_audit.py`): 6 calls, 0 findings. No command names `gtm-private`.
+
+## B-062: training helpers, attempt 1 (2026-12-18): rejected
+
+- **Why:** M2 T-204. `src/reader_train.py` part 1: loading crops, character error rate, one batch of inputs and CTC
+  targets, the temperature fit on validation pages.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (shared with the Consultant session); spec brief, 4 functions and 2
+  constants. **Hit the 900 s limit (exit 142); rejected.**
+- **What it wrote:** the 4 functions pass their 15 tests, ruff and mypy strict, and equal the reference apart from
+  line wrapping and one type annotation; only `ruff format --check` failed, on a missing final newline.
+- **Tool log** (`log_audit.py`): 55 calls, 22 errors, 3 permission denials, **4 escape findings**: to find out why
+  the file had no final newline it wrote probe files in `/tmp` and the system temp folder and
+  `.gitignore_probe_tmp` in the repo, and looped (the same call up to 5 times in a row); 820 of 893 s generating.
+  No command names `gtm-private`. Its files went to the Trash; a copy of its code is kept with the run log.
+- **Root cause (brief writer):** OpenCode's write tool leaves a file without its final newline, so
+  `ruff format --check` fails once on every new file. The brief said "add it with the edit tool, never with a shell
+  command", which forbade the one command that fixes it. B-061 edited an existing file, so it never met the problem.
+- **Prevention:** every brief that creates a file names `ruff format <that file>` as the way to fix formatting, and
+  says never to create a probe file anywhere, in or outside the repo. Proposed for the studio's `coder-brief` sizing
+  table and `coder-failures.md` (studio edits wait for Hugo).
+
+## B-062: training helpers, attempt 2 (2026-12-18): accepted
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (shared); the same brief with the formatter named, 53 s (25.4 s in the
+  tool log, 84% generating). **Second attempt: accepted.**
+- **Tests:** 15 (16 with the hygiene test), passed twice; ruff format, ruff and mypy strict clean. **Planted bugs**
+  on the reference: Levenshtein insertion cost, the division, the augment flag, the channel axis, target lengths, the
+  tie rule and the grid size, all caught.
+- **Comparison:** equal to the reference except three comments copied from the brief and one line the formatter
+  keeps whole at the project's line length.
+- **Tool log** (`log_audit.py`): 3 calls (read, write, one checks command that starts with `ruff format`), 0
+  findings. No command names `gtm-private`. The prevention from attempt 1 worked.
+
+## B-063: training loop and run card (2026-12-18)
+
+- **Why:** M2 T-204. `run_epoch`, `evaluate`, `train` and `main` added to `src/reader_train.py`: seeded order and
+  augmentation, weighted CTC loss on the CPU, early stop on validation character error rate (strictly lower, patience
+  from the config), best weights restored, temperature fitted on validation pages, `weights.pt` and `card.json` with
+  data, split, config and weight hashes.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (shared); exact-code edit brief (the training loop is a decision about
+  seeds and draw order), 70 s (65.9 s in the tool log, 85% generating). **First attempt: accepted.**
+- **Tests:** 17 new (33 with the helpers and hygiene tests), passed twice; ruff format, ruff and mypy strict clean.
+  **Planted bugs:** 14 on the reference (fixed order, no augmentation, unweighted loss, plain mean, train mode in
+  evaluate, `<=` on the best rate, patience off by one, best weights not restored, unseeded torch, numpy seed off by
+  one, drop_a1 ignored, wrong cell count, state dict not copied, and the seed test added after the numpy plant got
+  through); all caught after that test.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 7 calls, 0 findings. No command names `gtm-private`.

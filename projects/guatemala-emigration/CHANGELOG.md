@@ -2,6 +2,25 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-18: M2 results, the reader network (T-204 to T-207)
+
+- Results in `docs/results-reader.md`, under the rule committed before training (68cabbb). The network read 28 of
+  2,500 representative cells wrong (1.12%), just over its 1.0% bar, so by the rule it does not join M3 as a reader.
+  It passed the other bars: 133 of 209 hard cells right, calibrated confidence, a vote that covers more cells, and a
+  lower hard-set error than Vision OCR. It is far ahead of the POC's SVM reader (12.36% wrong).
+- One non-blind look at the 28 misses after results: in 20 of them the crop's box cuts off part of the number or
+  holds no digit. Every reader saw the same crops; the look is descriptive, not a measurement.
+- Audit card `docs/ds-audit-reader.md`; a 20-crop gallery in `reports/reader/gallery.md`.
+
+## 2026-12-18: M2 reader network, rule and training code (T-201 to T-204, before any run)
+
+- A small reader network (1.15 million parameters) will be trained on the train pages of the scanned 2002 report and
+  scored on M1's sets. Its bars (at most 1.0% wrong on the 2,500 representative cells, at least 50% of the 209 hard
+  cells right, calibrated confidence, a vote that covers more cells) are fixed in `docs/prereg-reader.md`, committed
+  before any training run, with the script that scores it.
+- The training code was written by the local coder (`src/reader_data.py`, `src/reader_model.py`,
+  `src/reader_train.py`); the POC's SVM digit reader is retrained on the same pages as the baseline.
+
 ## 2026-12-18: M1 results (T-109 to T-116)
 
 - Results in `docs/results-extraction.md`. The readers work, but not yet without a person: Qwen and Claude read 97%
