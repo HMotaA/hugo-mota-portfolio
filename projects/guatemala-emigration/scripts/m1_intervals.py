@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def rows() -> list[dict[str, object]]:
     """Return name, estimate, low and high (shares, not percentages) for each quoted interval."""
-    s = json.loads((ROOT / "results/extraction/summary.json").read_text(encoding="utf-8"))
+    s = json.loads((ROOT / "results/extraction/run_result.json").read_text(encoding="utf-8"))
     c = json.loads((ROOT / "results/extraction/compensating.json").read_text(encoding="utf-8"))
     out: list[dict[str, object]] = [
         {

@@ -1,7 +1,7 @@
 """M1 T-113: compensating-error rate by planted pairs (prereg Amendment 2; descriptive, no bar).
 
 Reads the 120 test columns, the published values (`data/cells/index.jsonl`), the cell neighbours as the scorer
-defines them, and the measured error types (`reports/extraction/errors.csv`, representative and hard sets, pooled
+defines them, and the measured error types (`reports/extraction/error_types.csv`, representative and hard sets, pooled
 over the single readers). Writes `results/extraction/compensating.json`.
 """
 
@@ -42,7 +42,7 @@ def main(out_root: Path = ROOT) -> dict[str, object]:
     off = [c for c in cols if sum(values[i] for i in c["cell_ids"]) != c["printed_check"]]
     if off:
         raise ValueError(f"{len(off)} test columns whose published values do not sum to the printed check")
-    counts = type_counts(ROOT / "reports/extraction/errors.csv")
+    counts = type_counts(ROOT / "reports/extraction/error_types.csv")
     got = ec.rate(cols, values, nb, counts)
     lo, hi = ev.wilson(int(got["unchanged"]), int(got["pairs"]))
     res = {

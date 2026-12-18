@@ -2,80 +2,114 @@
 
 **Rules:** `docs/prereg-extraction.md`, rule commit 6e399ed, rule content SHA-256
 62595a947d2eeb3347ba0f61c4e70310423454e4c6e7b6729ad43d3e79c0d20c, with Amendment 1 (240bcbb, the sets), Amendment 2
-(66a11a0, error types and the compensating-error method) and Amendment 3 (200c3e2, the mismatch review), all
-committed and pushed before any reading was scored. **Scorer:** `src/eval_extraction.py` and `scripts/m1_score.py`,
-run once (93d46bd). **Results:** `results/extraction/summary.json`, `reports/extraction/readers.csv`,
-`strata.csv`, `errors.csv`, `intervals.csv`, `results/extraction/compensating.json` and `review.json`. **Runs:** one
-run record per reader under `data/eval/reads/<reader>/run.json`.
+(66a11a0, error types and the compensating-error method) and Amendment 3 (200c3e2, the mismatch review), committed
+and pushed before any reading was scored, and Amendment 4 (500e034, **after results**: the scorer fixed to follow the
+rule's own text; section 6). **Scorer:** `src/eval_extraction.py` and `scripts/m1_score.py` (00d77af). **Results:**
+`results/extraction/run_result.json`, `compensating.json`, `review.json`; `reports/extraction/scores.csv`,
+`strata.csv`, `error_types.csv`, `coverage.csv`, `vote_calibration.csv`, `decoy_rounds.csv`, `mismatch_review.csv`,
+`intervals.csv`. The first scoring is kept, unedited, in the `first_scoring/` folders beside them.
 
 **How to read every number here.** A reader is scored only on cells whose published value did not use its own
-reading (its eligible cells), and an empty or unreadable answer counts as wrong. The truth is the published,
-column-checked value on the representative set, Hugo's typed answer on the hard set, and the printed department total
-for the column sets. Counts were recomputed by a second path (DuckDB SQL and a plain loop) and match.
+reading (its eligible cells), and only in rounds that pass the decoy gate. An empty or unreadable answer counts as
+wrong. The truth is the published, column-checked value on the representative set, Hugo's typed answer on the hard
+set, and the printed department total for the column sets. The counts of H1, H2 and the column sets were recomputed
+by a second path (DuckDB SQL and a plain loop) and match. These results describe one scanned report; they do not
+touch the census data, and the 4 test departments of Parts 2 to 4 (opened at step 9, so not a clean holdout) play
+no part here.
 
 ## 1. The verdicts
 
 - **H1, near-perfect reading (error at most 0.5% and upper bound at most 1.0% on the representative set): no reader
-  meets it.** Qwen misread 64 of 2,315 eligible cells (2.8%, upper bound 4.0%); Claude 51 of 2,351 (2.2%, upper
-  bound 3.0%); the whole-row Qwen baseline 283 of 2,315 (12.2%, upper bound 20.8%). Vision OCR has no score (below).
-- **H2, is a 2-of-3 vote more accurate than the best single reader on the hard set: inconclusive.** The best single reader is
-  Claude. The vote minus Claude is −2.7 (−7.4 to +1.7) points, a paired, page-stratified bootstrap interval that
-  crosses 0, on the 187 hard cells both could be scored on.
-- **H3, can Vision OCR stand in for the others: not testable.** Vision OCR got 80% to 85% of its decoys right in
-  every set, under the 90% gate, so it has no score on any set.
+  meets it; each is "not near perfect".** Qwen misread 64 of 2,315 eligible cells (2.8%, upper bound 4.0%); Claude 51
+  of 2,351 (2.2%, upper bound 3.0%); the whole-row Qwen baseline 283 of 2,315 (12.2%, upper bound 20.8%). Vision OCR
+  has no score.
+- **H2, is a 2-of-3 vote more accurate than the best single reader on the hard set: a miss.** The best single
+  reader is Claude. With Vision OCR's readings out (its rounds do not count), the vote can only agree when Qwen and
+  Claude give the same value, and it abstains on the rest. The vote minus Claude is −17.1 (−22.6 to −10.6) points on
+  the 187 hard cells both could be scored on, a paired, page-stratified bootstrap interval wholly below 0. The vote
+  was right on 118 of 209 hard cells, Claude on 150 of 187.
+- **H3, can Vision OCR stand in for the others: not testable.** It got 79.9% to 84.5% of its decoys right in every
+  set, under the 90% gate, so no Vision round counts; and before any reading, only 44 representative cells were
+  eligible for it (Amendment 1), under the 500 the rule needs. Its "upper bound on all cells" has no counting round to
+  be computed from.
 
 ## 2. What each reader did
 
-| Reader | Representative, eligible | Wrong | Error | Upper bound | Hard set right | Seconds per 1,000 cells |
+| Reader | Representative, eligible | Wrong | Error | Upper bound | Hard set right | Wall clock per 1,000 cells |
 |---|---|---|---|---|---|---|
-| Vision OCR | no score (decoy gate) | | | | no score | 41 |
-| Qwen (cell crops) | 2,315 | 64 | 2.8% | 4.0% | 151 of 209 | 2,959 |
-| Claude (blind sheets) | 2,351 | 51 | 2.2% | 3.0% | 150 of 187 | 4,479 |
-| Qwen (whole rows), failed | 2,315 | 283 | 12.2% | 20.8% | no score (decoy gate) | 5,309 |
-| 2-of-3 vote | descriptive only | | | | 167 of 209 | |
+| Vision OCR | no score (decoy gate) | | | | no score | 4.4 s |
+| Qwen (cell crops) | 2,315 | 64 | 2.8% | 4.0% | 151 of 209 | 1,483 s |
+| Claude (blind sheets) | 2,351 | 51 | 2.2% | 3.0% | 150 of 187 | 81.9 session minutes |
+| Qwen (whole rows), failed run | 2,315 | 283 | 12.2% | 20.8% | no score (decoy gate) | 1,874 s |
+| 2-of-3 vote | descriptive only | | | | 118 of 209 | |
 
-- **The hard set splits by page.** Page 89, a screenshot rather than a scan, is where every reader loses most:
-  Qwen 62 of 102 there against 89 of 107 elsewhere, Claude 72 of 102 against 78 of 85, the vote 74 of 102 against 93
-  of 107.
-- **Most errors are blanks, not wrong digits.** On the representative and hard sets together, 406 of the 493 measured
-  errors (82%) are empty answers and 18 are separator problems; the commonest wrong digits are 6 read as 9 (7) and 6 as 8
-  (6) (`reports/extraction/errors.csv`).
+- **Claude's eligible cells.** 2,452 representative cells were eligible for Claude (Amendment 1); 101 of them sat on
+  sheets that do not count, which leaves 2,351. Of 288 sheets, 283 were blind, 278 had every decoy right and 274 were
+  both, so 274 count.
+- **The hard set splits by page.** Page 89, a screenshot rather than a scan, is where every reader loses most: Qwen
+  62 of 102 there against 89 of 107 elsewhere, Claude 72 of 102 against 78 of 85.
+- **Most errors of the counting readers are blanks.** Over the representative and hard sets, 406 of the 493 measured
+  errors are empty answers, 273 of them from the whole-row reader; without it, 133 of 220 errors are empty (60%).
+  The commonest wrong digits are 6 read as 9 (7) and 6 read as 8 (6) (`reports/extraction/error_types.csv`).
+- **Coverage and confidence.** Claude answered "?" on 28 of 187 hard cells and was right on 150 of the 159 it
+  answered; Qwen has no way to abstain, so it counts as always confident. The vote agreed on 121 of 209 hard cells and was right on 118 of those; it never had
+  three counting voters (`coverage.csv`, `vote_calibration.csv`).
+- **Decoy rounds.** Qwen passed every round (97.6% to 100% of decoys right); the whole-row reader passed three and
+  failed the hard set (11 of 21); Vision failed all four. Every Claude sheet's rate is in `decoy_rounds.csv`.
+- **Re-read hard sheets.** The 5 hard sheets read twice (Claude run plan, Amendment 1) scored 78 of 99 cells right in
+  the first round and 78 of 99 in the second, the one scored.
 - **Repeat runs gave the same answers.** Vision 6,891 of 6,891 cells, Qwen 50 of 50, the row reader 20 of 20 rows,
-  Claude 445 of 445 crops on 19 repeat sheets (descriptive; never scored).
+  Claude 445 of 445 crops on 19 repeat sheets (descriptive).
 
 ## 3. Columns and compensating errors
 
-- **The column check accepts most test columns.** A column is accepted when every cell has 2 of 3 readers agreeing
-  and the agreed values sum to the printed total: 70.8% (62.2 to 78.2) of the 120 test columns, and
-  80.0% (72.0 to 86.2) of the 120 validation columns.
+- **The column check accepts about two thirds of columns.** A column is accepted when every cell has two counting
+  readers agreeing and the agreed values sum to the printed total: 63.3% (54.4 to 71.4) of the 120 test columns and
+  66.7% (57.8 to 74.5) of the 120 validation columns.
 - **Two errors rarely cancel in a column sum.** Planting two errors drawn from the measured error types into two
   cells of a test column left the sum equal to the printed total in 0.53% (0.41 to 0.69) of 10,000 pairs
   (Amendment 2; descriptive, no bar). It says how often the check could accept two wrong cells, not how often
   accepted columns are wrong.
 
-## 4. The mismatch review (not independent of the Claude reader)
+## 4. The mismatch review: failed its control bar, verdicts unused
 
 Fresh Claude subagents, none of which read for the Claude reader, looked at the 60 distinct (cell, reader value)
 mismatches and 262 planted controls, wrote their own reading first (hashed and committed, 9062109) and then chose
-between two unlabelled candidates. On the controls they chose the truth 258 times of 262 and never the planted value.
-On the 60 items: the reader was wrong 14 times, the crop could not be read 38 times, 4 stayed unresolved, and 4
-times the reviewer's own reading and choice agreed with the reader against the published value. Those 4 are
-proposed corrections for Hugo; no data was changed (`reports/extraction/review_items.csv`). Many unreadable crops
-cut off the number's leading digits, so part of what the readers got wrong is the crop, not the reading.
+between two unlabelled candidates. They chose the truth on 258 controls and marked 4 "unreadable", which counts as
+disagreement: 1.5%, above the rule's 1% bar. Under the rule, their verdicts on the 60 mismatches are not used, and
+no proposed correction comes from them. The verdicts stay in `reports/extraction/mismatch_review.csv` for reference,
+labelled "not independent of the Claude reader".
 
-## 5. What this does not show, and what was disclosed
+## 5. What this does not show
 
-- **Vision OCR still votes.** The rule makes Vision OCR one of the three voters in the 2-of-3 vote and the column
-  check, gate or not; the vote and column numbers above include it as written.
+- **The vote had two voters, not three.** Because no Vision round counts, every vote above is "Qwen and Claude
+  agree". The H2 miss says that this two-reader agreement rule abstains too often to beat Claude alone on the hard
+  cells; it does not test a three-reader vote with a counting third reader.
 - **The whole-row reader failed its run plan.** Only 90.7% of its cells were valid against a 95% bar. 203 of the 205
-  rows with a short reply used the full 400-token cap set in the plan; the cause was recorded before scoring
+  rows with a short reply used the full 400-token cap the plan set; the cause was recorded before scoring
   (`data/eval/reads/row_qwen/hand_check.md`). Its numbers are shown only beside that statement.
-- **Claude's reads:** 5 of 288 sheets were not blind and are never scored; 274 sheets passed the decoy rule. The
-  run record cannot hold the seed, temperature or token fields a subagent does not expose; they are listed as
-  deviations.
-- **Dry run:** the scorer was run once on a scratch copy with only Claude's reads present, before any scoring, to
-  check that it runs; no number was read (Amendment 2).
-- **Review instructions:** the first message to 12 of the 13 reviewers named the wrong file numbers, so they read
-  nothing and wrote nothing; they were sent the right names before any reading.
-- **Scope:** these numbers describe reading this one report's printed tables at these scales; they say nothing about
-  other scans.
+- **Speed** is wall clock for one job at a time: Vision and the row reader ran alone; Qwen ran with 2 workers. Claude's
+  figure is the sum of its sheet readers' minutes, which ran many at a time.
+- **Scope:** these numbers describe reading this one report's printed tables at these scales, not other scans.
+
+## 6. Amendment 4 and the first scoring (disclosed)
+
+The scorer was run once (93d46bd) before a cold review found that it did not follow the rule in five places
+(Amendment 4): the vote and column check used readings from rounds that do not count (Vision's in every set, and
+Claude's from sheets that do not count); speed summed per-cell seconds; the coverage curve, the vote's calibration,
+every round's decoy rate and the 5 first-round hard sheets were missing; and the file names differed. The rule text
+did not change; the scorer was fixed and every reader re-scored (00d77af). What changed:
+
+| Result | First scoring (kept in `first_scoring/`) | Re-scored under Amendment 4 |
+|---|---|---|
+| H2: vote minus Claude, hard set | −2.7 (−7.4 to +1.7), inconclusive | −17.1 (−22.6 to −10.6), miss |
+| Vote, hard cells right | 167 of 209 | 118 of 209 |
+| Test columns accepted | 70.8% (62.2 to 78.2) | 63.3% (54.4 to 71.4) |
+| Validation columns accepted | 80.0% (72.0 to 86.2) | 66.7% (57.8 to 74.5) |
+
+H1, the single readers' scores, the error types and the compensating-error rate did not change. The first-scoring
+H2 and column numbers used Vision readings that the rule says do not count; they are shown only here. Other
+disclosures: the scorer was dry-run once on Claude's reads alone before any scoring, with no number read
+(Amendment 2); 5 of 288 Claude sheets were not blind and are never scored; Claude's run record cannot hold the seed,
+temperature or token fields a subagent does not expose, and lists them as deviations; the first message to 12 of the
+13 reviewers named the wrong file numbers, so they read nothing until sent the right names.

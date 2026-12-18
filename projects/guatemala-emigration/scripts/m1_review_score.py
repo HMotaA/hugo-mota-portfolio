@@ -1,7 +1,7 @@
 """M1 T-114: score the mismatch review (prereg Definitions and Amendment 3; judge-written).
 
 Joins the reviewers' committed own readings and choices to the key in `~/gtm-private/review-keys/key.json` and
-writes `results/extraction/review.json` and `reports/extraction/review_items.csv`. Every verdict is labelled
+writes `results/extraction/review.json` and `reports/extraction/mismatch_review.csv`. Every verdict is labelled
 "not independent of the Claude reader" (the reviewers are the same model family). A "truth wrong" verdict never
 changes data; it is a proposed correction for Hugo.
 """
@@ -92,7 +92,7 @@ def main() -> int:
         choice |= parse_tsv(JUDGE / "choice" / f.name)
     summary, rows = score(key, own, choice)
     (ROOT / "results/extraction/review.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    with (ROOT / "reports/extraction/review_items.csv").open("w", encoding="utf-8", newline="") as fh:
+    with (ROOT / "reports/extraction/mismatch_review.csv").open("w", encoding="utf-8", newline="") as fh:
         fh.write("# rule_commit 6e399ed (Amendment 3); " + LABEL + "\n")
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
