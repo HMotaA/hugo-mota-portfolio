@@ -232,6 +232,12 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .key { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--dust); font-size: 0.88rem }
 .key li { display: inline-flex; align-items: center; gap: 6px }
 .chart.calib { max-width: 460px }
+.e6 { max-width: 760px }
+.chart.e6 .zero { stroke: var(--faint); stroke-width: 1.5 }
+.chart.e6 .dot { fill: var(--star) }
+.chart.e6 .bandlabel, .chart.e6 .verdict { fill: var(--dust) }
+.chart.e6 .shift .verdict, .chart.e6 .shift .name { fill: var(--star); font-weight: 700 }
+.e6pairs .said { margin: 8px 0 2px; font: 500 12px var(--font-data); color: var(--dust) }
 @media (max-width: 600px) {
   .tfig { overflow-x: auto }
   .tfig .chart { min-width: 600px }
