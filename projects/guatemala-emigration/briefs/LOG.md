@@ -748,3 +748,15 @@ brief's command, and should have been named.
 - **Prevention:** every brief that creates a file names `ruff format <that file>` as the way to fix formatting, and
   says never to create a probe file anywhere, in or outside the repo. Proposed for the studio's `coder-brief` sizing
   table and `coder-failures.md` (studio edits wait for Hugo).
+
+## B-062: training helpers, attempt 2 (2026-12-18): accepted
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (shared); the same brief with the formatter named, 53 s (25.4 s in the
+  tool log, 84% generating). **Second attempt: accepted.**
+- **Tests:** 15 (16 with the hygiene test), passed twice; ruff format, ruff and mypy strict clean. **Planted bugs**
+  on the reference: Levenshtein insertion cost, the division, the augment flag, the channel axis, target lengths, the
+  tie rule and the grid size, all caught.
+- **Comparison:** equal to the reference except three comments copied from the brief and one line the formatter
+  keeps whole at the project's line length.
+- **Tool log** (`log_audit.py`): 3 calls (read, write, one checks command that starts with `ruff format`), 0
+  findings. No command names `gtm-private`. The prevention from attempt 1 worked.
