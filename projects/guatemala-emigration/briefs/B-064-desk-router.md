@@ -8,7 +8,7 @@ Do not edit any test.
 - `tests/test_desk_router.py`
 - **Do not read `docs/`, `data/`, `config/`, `briefs/`, `sealed/`, `reports/`, `results/`, `scripts/`, `extraction/`,
   `contracts/`** or any other file in `src/` (the tests import `src/eval_extraction.py`; you do not need to read it).
-- **Never run `scripts/m3_score.py`**; the judge does.
+- **Never run any script under the scripts folder**; the judge does.
 
 ## Context
 M3 T-302. The desk replays readings already recorded in M1 (Vision OCR, Qwen, Claude) column by column. Each
