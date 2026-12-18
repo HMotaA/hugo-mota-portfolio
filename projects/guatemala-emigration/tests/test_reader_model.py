@@ -150,3 +150,17 @@ def test_sequence_prob_rejects_a_text_count_mismatch():
 )
 def test_text_value(text, value):
     assert rm.text_value(text) == value
+
+
+def test_crnn_feeds_columns_left_to_right_into_the_lstm():
+    """The LSTM input at step t is conv column t, with channels then rows flattened."""
+    torch.manual_seed(4)
+    net = rm.CRNN(layers=1).eval()
+    x = torch.rand(2, 1, 32, 160)
+    seen = {}
+    net.rnn.register_forward_pre_hook(lambda _m, args: seen.setdefault("seq", args[0].detach().clone()))
+    with torch.no_grad():
+        net(x)
+        f = net.conv(x)
+    assert torch.equal(seen["seq"], f.permute(3, 0, 1, 2).reshape(40, 2, 512))
+    assert torch.equal(seen["seq"][7, 1, :4], f[1, 0, :, 7])

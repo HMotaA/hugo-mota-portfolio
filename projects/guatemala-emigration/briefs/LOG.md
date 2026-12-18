@@ -702,3 +702,17 @@ brief's command, and should have been named.
   validation cells (hash a61360f0...).
 - **Tool log** (`log_audit.py`): 16 calls, 0 findings; one warning: the same call 3 times in a row (re-running the
   checks after edits). No command names `gtm-private`.
+
+## B-060: the reader network, decoder and confidence (2026-12-18)
+
+- **Why:** M2 T-203. `src/reader_model.py`: the CRNN (3 conv blocks, 2-layer bidirectional LSTM, 1,148,876
+  parameters, under the 2 M cap), greedy CTC decoding, the sequence probability at a temperature, and the parser
+  from printed text to an integer.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (shared); spec brief, a class and 3 functions, 184 s (179.7 s in the tool
+  log, 91% generating). **First attempt: accepted.**
+- **Tests:** 27 at the run (28 with the hygiene test), passed twice; ruff format, ruff and mypy strict clean.
+  **Planted bugs:** 15 on the reference; 14 caught. The miss (permuting the conv output's height before its width)
+  keeps every shape, so a test on the LSTM's input order was added after the run; the coder's code passes it.
+- **Comparison:** the source equals the reference except the module docstring, comments copied from the brief and
+  two type annotations.
+- **Tool log** (`log_audit.py`): 12 calls, 0 findings. No command names `gtm-private`.
