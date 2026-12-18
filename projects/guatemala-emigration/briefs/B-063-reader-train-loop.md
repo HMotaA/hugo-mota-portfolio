@@ -2,8 +2,8 @@
 
 ## Goal
 Add the imports, two constants, three functions and `main` below to `src/reader_train.py`, which exists already
-(B-062). The tests in `tests/test_reader_train_loop.py` and `tests/test_reader_train_parts.py` must pass. Do not edit
-any test.
+(B-062). The tests in `tests/test_reader_train_loop.py` and `tests/test_reader_train_parts.py` must pass.
+Do not edit any test.
 
 ## Files to read (only these; everything else you need is in this brief)
 - `src/reader_train.py` (the file you edit)
@@ -225,7 +225,7 @@ if __name__ == "__main__":
   test or probe file anywhere, in the repo, in `/tmp` or elsewhere.
 
 ## Rules
-- Only edit `src/reader_train.py`; no other file, inside or outside the repo. Change nothing already in it except the import block. Every file ends with a
-  newline.
+- Only edit `src/reader_train.py`; no other file, inside or outside the repo. Change nothing already in it except the import block.
+  Every file ends with a newline.
 - After your last edit, run all of these again and stop only when that final run passes:
   `.venv/bin/python -m ruff format --check src/reader_train.py && .venv/bin/python -m ruff check src/reader_train.py tests/test_reader_train_loop.py && .venv/bin/python -m mypy src/reader_train.py && .venv/bin/python -m pytest -q tests/test_reader_train_loop.py tests/test_reader_train_parts.py tests/test_src_hygiene.py`
