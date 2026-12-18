@@ -1,0 +1,62 @@
+# rule_commit 6e399ed (Amendment 3); not independent of the Claude reader
+item,control,cell,readers,own_reading,verdict
+1,False,A3|Zacapa|7|esposo_companero,claude_blind,?,unreadable
+19,False,D1|Suchitepéquez|14|poblacion_colectivos,qwen,?,unreadable
+22,False,A3|Chiquimula|0|esposo_companero,qwen,"11,874",reader wrong
+32,False,B1|Escuintla|12|total_hogares,qwen,?,unreadable
+33,False,A3|Zacapa|2|nieto,qwen,?,unreadable
+48,False,C2|Chimaltenango|14|actividad_economica_urbana,qwen,7,reader wrong
+52,False,A8|Quiché|11|r02_minas_canteras,qwen,9,reader wrong
+54,False,B4|Quetzaltenango|7|alumbrado_electrico,claude_blind,?,unreadable
+57,False,D5|Izabal|0|total_viviendas,row_qwen,?,unreadable
+63,False,A3|Izabal|2|hijo_hijastro,qwen,?,reader wrong
+64,False,A3|Zacapa|0|jefe_hogar,qwen,?,unreadable
+67,False,D1|Retalhuleu|1|poblacion_sin_local,qwen,?,unreadable
+76,False,A8|Quiché|5|r11_servicios_comunales_sociales_personales,claude_blind+qwen,?,unreadable
+79,False,A3|Chiquimula|9|padre_madre,qwen,?,unresolved
+83,False,D4|Totonicapán|0|total_viviendas,row_qwen,?,unreadable
+84,False,A7|Guatemala|1|empleado_publico,claude_blind,?,unreadable
+87,False,A3|Chiquimula|3|jefe_hogar,qwen,?,reader wrong
+94,False,C2|Escuintla|12|total_hogares,row_qwen,?,unreadable
+96,False,A3|Chiquimula|8|hijo_hijastro,claude_blind,?,unresolved
+97,False,C2|Guatemala|16|total_hogares,row_qwen,?,unreadable
+103,False,D1|Quetzaltenango|9|locales_total,claude_blind,?,unreadable
+111,False,D1|Retalhuleu|7|poblacion_sin_local,claude_blind,?,unreadable
+112,False,D1|Quiché|5|ocupados_total,qwen,?,unreadable
+114,False,A3|Chiquimula|9|hijo_hijastro,qwen,?,unreadable
+125,False,D3|Totonicapán|4|lamina_metalica,qwen,?,unreadable
+126,False,A3|Izabal|4|yerno_nuera,qwen,?,unreadable
+129,False,A3|Zacapa|7|nieto,claude_blind+qwen,?,unresolved
+132,False,A3|Chiquimula|10|esposo_companero,qwen,?,unreadable
+137,False,A3|Jalapa|1|padre_madre,qwen,?,unreadable
+142,False,C2|Jutiapa|15|la_queman,claude_blind,?,reader wrong
+151,False,A3|Chiquimula|8|jefe_hogar,qwen,?,unreadable
+154,False,D1|Quiché|2|ocupados_uso_temporal,qwen,2,reader wrong
+157,False,A8|San Marcos|26|r13_no_especificada,claude_blind+qwen+row_qwen,9,truth wrong
+162,False,D1|Retalhuleu|6|poblacion_sin_local,qwen,?,unreadable
+165,False,A3|Chiquimula|8|padre_madre,qwen,233,reader wrong
+166,False,A3|Izabal|4|padre_madre,qwen,?,unreadable
+170,False,C2|Jutiapa|3|la_queman,claude_blind,?,reader wrong
+180,False,A3|Izabal|4|nieto,qwen,?,unreadable
+182,False,C2|Izabal|3|total_hogares,row_qwen,?,unreadable
+186,False,C2|Jutiapa|16|actividad_economica_urbana,qwen,5,reader wrong
+194,False,C2|Izabal|4|total_hogares,qwen+row_qwen,?,unreadable
+203,False,B4|Huehuetenango|8|cocina_carbon,qwen,?,reader wrong
+209,False,A3|Zacapa|1|esposo_companero,qwen,"1,750",reader wrong
+222,False,C2|Jutiapa|11|la_tiran_cualquier_lugar,claude_blind,?,unreadable
+233,False,C2|Jutiapa|8|servicio_privado,qwen,2,reader wrong
+237,False,A3|Izabal|1|nieto,claude_blind+qwen,"2,873",truth wrong
+239,False,A3|Zacapa|5|jefe_hogar,claude_blind,?,unreadable
+244,False,C2|Jutiapa|13|la_queman,claude_blind,?,unreadable
+249,False,A3|Chiquimula|3|esposo_companero,claude_blind+qwen,"6,077",truth wrong
+253,False,C2|Escuintla|7|la_queman,claude_blind,?,unreadable
+255,False,D1|Retalhuleu|4|poblacion_sin_local,claude_blind,?,unreadable
+257,False,C2|Jutiapa|15|actividad_economica_urbana,claude_blind+qwen+row_qwen,9,truth wrong
+258,False,C2|Guatemala|11|actividad_economica_urbana,qwen,39,reader wrong
+261,False,A3|Izabal|2|nieto,claude_blind,?,unreadable
+265,False,A3|Zacapa|1|nieto,qwen,?,unreadable
+271,False,D4|Sololá|9|teja,qwen,?,unreadable
+303,False,A3|Zacapa|2|jefe_hogar,qwen,?,unresolved
+315,False,C2|Escuintla|9|la_queman,claude_blind,?,unreadable
+316,False,A3|Izabal|2|nieto,qwen,?,unreadable
+321,False,A3|Izabal|0|suegro_suegra,qwen,?,unreadable

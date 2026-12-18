@@ -1,0 +1,501 @@
+cell,source,page,value,ocr_in_box,verdict
+A10|Alta Verapaz|5|3,rebuilt v3 (row fit),144,7975,7975,right
+A10|Baja Verapaz|4|1,rebuilt v3 (row fit),144,238,238,right
+A10|Chimaltenango|0|1,rebuilt v3 (row fit),140,5495,5495,right
+A10|Chiquimula|5|0,rebuilt v3 (row fit),145,7228,7228,right
+A10|Guatemala|0|2,rebuilt v3 (row fit),140,22467,22467,right
+A10|Guatemala|3|3,rebuilt v3 (row fit),140,1492,1492,right
+A10|San Marcos|20|1,rebuilt v3 (row fit),143,1031,1031,right
+A10|San Marcos|27|2,rebuilt v3 (row fit),143,0,,no number
+A10|Sololá|12|2,rebuilt v3 (row fit),141,147,147,right
+A10|Sololá|7|4,rebuilt v3 (row fit),141,494,494,right
+A11|Chimaltenango|10|7,rebuilt v3 (row fit),148,229,229,right
+A11|Chiquimula|6|0,rebuilt v3 (row fit),153,9187,9187,right
+A11|Escuintla|0|9,rebuilt v3 (row fit),149,21869,21869,right
+A11|Escuintla|1|8,rebuilt v3 (row fit),149,108,108,right
+A11|Guatemala|13|6,rebuilt v3 (row fit),148,368,368,right
+A11|Huehuetenango|22|3,rebuilt v3 (row fit),151,1,,no number
+A11|Huehuetenango|5|6,rebuilt v3 (row fit),151,102,102,right
+A11|Izabal|4|8,rebuilt v3 (row fit),153,413,413,right
+A11|Jutiapa|10|3,rebuilt v3 (row fit),153,0,,no number
+A11|Petén|3|4,rebuilt v3 (row fit),152,2,,no number
+A11|Petén|9|6,rebuilt v3 (row fit),152,851,851,right
+A11|Quetzaltenango|16|8,rebuilt v3 (row fit),150,118,118,right
+A11|Quetzaltenango|23|3,rebuilt v3 (row fit),150,0,,no number
+A11|Quetzaltenango|9|2,rebuilt v3 (row fit),150,98,98,right
+A11|Quiché|1|3,rebuilt v3 (row fit),152,2,2,right
+A11|Retalhuleu|5|2,rebuilt v3 (row fit),150,1200,1200,right
+A11|Retalhuleu|5|4,rebuilt v3 (row fit),150,9,,no number
+A11|San Marcos|14|6,rebuilt v3 (row fit),151,382,,no number
+A11|San Marcos|27|4,rebuilt v3 (row fit),151,0,,no number
+A11|Santa Rosa|8|8,rebuilt v3 (row fit),149,31,31,right
+A11|Suchitepéquez|0|6,rebuilt v3 (row fit),150,268,,no number
+A11|Suchitepéquez|14|2,rebuilt v3 (row fit),150,777,777,right
+A11|Zacapa|1|8,rebuilt v3 (row fit),153,2,2,right
+A1|Alta Verapaz|6|5,rebuilt v3 (row fit),72,3035,3035,right
+A1|Baja Verapaz|3|6,rebuilt v3 (row fit),72,17696,17696,right
+A1|Chiquimula|0|2,rebuilt v3 (row fit),73,41463,41463,right
+A1|Guatemala|0|8,rebuilt v3 (row fit),68,60143,60143,right
+A1|Huehuetenango|1|4,rebuilt v3 (row fit),71,17485,17485,right
+A1|Huehuetenango|20|5,rebuilt v3 (row fit),71,454,454,right
+A1|Huehuetenango|24|0,rebuilt v3 (row fit),71,18022,18022,right
+A1|Huehuetenango|9|9,rebuilt v3 (row fit),71,896,896,right
+A1|Izabal|2|2,rebuilt v3 (row fit),73,21472,21472,right
+A1|Jutiapa|13|1,rebuilt v3 (row fit),73,17433,17433,right
+A1|Jutiapa|16|2,rebuilt v3 (row fit),73,8806,8806,right
+A1|Jutiapa|8|7,rebuilt v3 (row fit),73,150,150,right
+A1|Petén|3|4,rebuilt v3 (row fit),72,4943,4943,right
+A1|Petén|4|9,rebuilt v3 (row fit),72,7112,7112,right
+A1|Quetzaltenango|13|1,rebuilt v3 (row fit),70,15477,15477,right
+A1|Quetzaltenango|13|5,rebuilt v3 (row fit),70,1979,1979,right
+A1|Quetzaltenango|22|0,rebuilt v3 (row fit),70,14497,14497,right
+A1|Quetzaltenango|22|10,rebuilt v3 (row fit),70,3239,3239,right
+A1|Quetzaltenango|23|10,rebuilt v3 (row fit),70,10239,10239,right
+A1|Quetzaltenango|4|6,rebuilt v3 (row fit),70,3241,3241,right
+A1|Quetzaltenango|5|1,rebuilt v3 (row fit),70,9333,9333,right
+A1|Sacatepéquez|15|9,rebuilt v3 (row fit),68,2957,2957,right
+A1|Santa Rosa|13|5,rebuilt v3 (row fit),69,1903,1903,right
+A1|Santa Rosa|6|2,rebuilt v3 (row fit),69,3895,3895,right
+A1|Santa Rosa|7|10,rebuilt v3 (row fit),69,31622,31622,right
+A1|Santa Rosa|8|6,rebuilt v3 (row fit),69,10011,10011,right
+A1|Sololá|10|8,rebuilt v3 (row fit),69,68,68,right
+A1|Sololá|1|7,rebuilt v3 (row fit),69,52,52,right
+A1|Suchitepéquez|6|7,rebuilt v3 (row fit),70,169,169,right
+A1|Zacapa|3|0,rebuilt v3 (row fit),73,39871,39871,right
+A2|Alta Verapaz|13|9,rebuilt v3 (row fit),80,13887,13887,right
+A2|Alta Verapaz|3|2,rebuilt v3 (row fit),80,3179,3179,right
+A2|Alta Verapaz|5|5,rebuilt v3 (row fit),80,0,,no number
+A2|Alta Verapaz|9|11,rebuilt v3 (row fit),80,0,,no number
+A2|Baja Verapaz|2|9,rebuilt v3 (row fit),80,18560,18560,right
+A2|Chimaltenango|11|7,rebuilt v3 (row fit),76,22,22,right
+A2|Chimaltenango|4|10,rebuilt v3 (row fit),76,0,,no number
+A2|Chimaltenango|9|11,rebuilt v3 (row fit),76,0,,no number
+A2|Guatemala|4|10,rebuilt v3 (row fit),76,5,,no number
+A2|Huehuetenango|17|6,rebuilt v3 (row fit),79,1200,1200,right
+A2|Huehuetenango|21|5,rebuilt v3 (row fit),79,0,,no number
+A2|Huehuetenango|23|13,rebuilt v3 (row fit),79,0,,no number
+A2|Jutiapa|14|8,rebuilt v3 (row fit),81,7706,7706,right
+A2|Jutiapa|5|0,rebuilt v3 (row fit),81,13079,13079,right
+A2|Quetzaltenango|14|1,rebuilt v3 (row fit),78,9216,9216,right
+A2|Quetzaltenango|20|11,rebuilt v3 (row fit),78,2,2,right
+A2|Quetzaltenango|2|1,rebuilt v3 (row fit),78,19861,19861,right
+A2|Quetzaltenango|7|10,rebuilt v3 (row fit),78,0,,no number
+A2|Quetzaltenango|7|3,rebuilt v3 (row fit),78,6148,6148,right
+A2|Quiché|10|6,rebuilt v3 (row fit),80,669,669,right
+A2|Quiché|15|7,rebuilt v3 (row fit),80,2,2,right
+A2|Quiché|19|13,rebuilt v3 (row fit),80,15,15,right
+A2|Retalhuleu|1|4,rebuilt v3 (row fit),78,2,2,right
+A2|Retalhuleu|4|7,rebuilt v3 (row fit),78,12,12,right
+A2|Retalhuleu|5|7,rebuilt v3 (row fit),78,51,51,right
+A2|San Marcos|10|12,rebuilt v3 (row fit),79,11863,11863,right
+A2|San Marcos|22|2,rebuilt v3 (row fit),79,3557,3557,right
+A2|San Marcos|27|12,rebuilt v3 (row fit),79,2847,2847,right
+A2|San Marcos|5|13,rebuilt v3 (row fit),79,4,,no number
+A2|Santa Rosa|3|2,rebuilt v3 (row fit),77,20298,20298,right
+A2|Santa Rosa|5|6,rebuilt v3 (row fit),77,19415,19415,right
+A2|Sololá|18|9,rebuilt v3 (row fit),77,29066,29066,right
+A2|Sololá|1|10,rebuilt v3 (row fit),77,0,,no number
+A2|Suchitepéquez|14|13,rebuilt v3 (row fit),78,9,9,right
+A3|Alta Verapaz|11|8,rebuilt v3 (row fit),88,64,,no number
+A3|Alta Verapaz|13|5,rebuilt v3 (row fit),88,715,715,right
+A3|Alta Verapaz|15|2,rebuilt v3 (row fit),88,3909,3909,right
+A3|Chimaltenango|0|10,rebuilt v3 (row fit),84,935,935,right
+A3|Chimaltenango|5|7,rebuilt v3 (row fit),84,620,620,right
+A3|Chimaltenango|8|8,rebuilt v3 (row fit),84,24,,no number
+A3|El Progreso|0|6,rebuilt v3 (row fit),84,167,167,right
+A3|Escuintla|4|1,rebuilt v3 (row fit),85,7120,7120,right
+A3|Escuintla|4|6,rebuilt v3 (row fit),85,277,277,right
+A3|Guatemala|7|0,rebuilt v3 (row fit),84,403172,403172,right
+A3|Quetzaltenango|19|4,rebuilt v3 (row fit),86,1412,1412,right
+A3|Quetzaltenango|7|0,rebuilt v3 (row fit),86,6501,6501,right
+A3|Quiché|1|3,rebuilt v3 (row fit),88,11267,11267,right
+A3|Retalhuleu|0|7,rebuilt v3 (row fit),86,806,806,right
+A3|Retalhuleu|1|2,rebuilt v3 (row fit),86,3080,3080,right
+A3|Sacatepéquez|15|8,rebuilt v3 (row fit),84,13,13,right
+A3|Sacatepéquez|6|6,rebuilt v3 (row fit),84,76,76,right
+A3|Sacatepéquez|8|5,rebuilt v3 (row fit),84,506,506,right
+A3|San Marcos|6|8,rebuilt v3 (row fit),87,171,171,right
+A3|Suchitepéquez|2|8,rebuilt v3 (row fit),86,72,72,right
+A3|Suchitepéquez|3|7,rebuilt v3 (row fit),86,173,173,right
+A3|Suchitepéquez|5|10,rebuilt v3 (row fit),86,212,212,right
+A4|Baja Verapaz|1|2,rebuilt v3 (row fit),96,9372,9372,right
+A4|Chimaltenango|13|4,rebuilt v3 (row fit),92,31,31,right
+A4|El Progreso|1|9,rebuilt v3 (row fit),92,110,110,right
+A4|El Progreso|4|9,rebuilt v3 (row fit),92,121,121,right
+A4|Huehuetenango|27|12,rebuilt v3 (row fit),95,1409,1409,right
+A4|Izabal|1|4,rebuilt v3 (row fit),97,216,216,right
+A4|Jalapa|4|2,rebuilt v3 (row fit),97,4468,4468,right
+A4|Jutiapa|11|2,rebuilt v3 (row fit),97,9211,9211,right
+A4|Jutiapa|13|1,rebuilt v3 (row fit),97,13707,13707,right
+A4|Quetzaltenango|5|2,rebuilt v3 (row fit),94,7606,7606,right
+A4|Quiché|13|5,rebuilt v3 (row fit),96,3092,3092,right
+A4|Quiché|4|8,rebuilt v3 (row fit),96,266,266,right
+A4|San Marcos|10|5,rebuilt v3 (row fit),95,3794,3794,right
+A4|San Marcos|21|9,rebuilt v3 (row fit),95,176,176,right
+A4|San Marcos|7|6,rebuilt v3 (row fit),95,2723,2723,right
+A4|Suchitepéquez|10|7,rebuilt v3 (row fit),94,141,141,right
+A4|Suchitepéquez|14|10,rebuilt v3 (row fit),94,7705,7705,right
+A4|Zacapa|5|10,rebuilt v3 (row fit),97,5761,5761,right
+A4|Zacapa|9|4,rebuilt v3 (row fit),97,226,226,right
+A5|Baja Verapaz|4|9,rebuilt v3 (row fit),104,22,22,right
+A5|Escuintla|3|5,rebuilt v3 (row fit),101,143,143,right
+A5|Huehuetenango|16|5,rebuilt v3 (row fit),103,429,429,right
+A5|Huehuetenango|1|7,rebuilt v3 (row fit),103,64,64,right
+A5|Huehuetenango|21|12,rebuilt v3 (row fit),103,112,112,right
+A5|Huehuetenango|3|5,rebuilt v3 (row fit),103,589,589,right
+A5|Izabal|0|11,rebuilt v3 (row fit),105,19,19,right
+A5|Jutiapa|9|11,rebuilt v3 (row fit),105,3,,no number
+A5|Quetzaltenango|12|8,rebuilt v3 (row fit),102,57,,no number
+A5|Quetzaltenango|1|1,rebuilt v3 (row fit),102,3942,3942,right
+A5|Quiché|13|7,rebuilt v3 (row fit),104,38,38,right
+A5|Quiché|15|6,rebuilt v3 (row fit),104,208,208,right
+A5|Quiché|18|7,rebuilt v3 (row fit),104,65,65,right
+A5|Quiché|2|1,rebuilt v3 (row fit),104,1812,1812,right
+A5|Quiché|2|3,rebuilt v3 (row fit),104,4170,4170,right
+A5|Quiché|3|8,rebuilt v3 (row fit),104,223,223,right
+A5|Sacatepéquez|2|10,rebuilt v3 (row fit),100,38,,no number
+A5|Sacatepéquez|9|6,rebuilt v3 (row fit),100,11,11,right
+A5|San Marcos|11|8,rebuilt v3 (row fit),103,75,,no number
+A5|San Marcos|19|12,rebuilt v3 (row fit),103,88,88,right
+A5|San Marcos|24|0,rebuilt v3 (row fit),103,10949,10949,right
+A5|Sololá|10|9,rebuilt v3 (row fit),101,9,9,right
+A5|Sololá|14|3,rebuilt v3 (row fit),101,3032,3032,right
+A5|Sololá|18|7,rebuilt v3 (row fit),101,12,,no number
+A5|Sololá|3|2,rebuilt v3 (row fit),101,251,251,right
+A5|Suchitepéquez|0|10,rebuilt v3 (row fit),102,392,392,right
+A5|Zacapa|6|12,rebuilt v3 (row fit),105,53,53,right
+A5|Zacapa|9|5,rebuilt v3 (row fit),105,73,73,right
+A6|Alta Verapaz|11|6,rebuilt v3 (row fit),112,12461,12461,right
+A6|Alta Verapaz|2|5,rebuilt v3 (row fit),112,10708,10708,right
+A6|Alta Verapaz|6|4,rebuilt v3 (row fit),112,742,742,right
+A6|Chimaltenango|4|7,rebuilt v3 (row fit),108,3231,3231,right
+A6|Chiquimula|7|7,rebuilt v3 (row fit),113,2958,2958,right
+A6|Guatemala|7|0,rebuilt v3 (row fit),108,299889,299889,right
+A6|Huehuetenango|13|8,rebuilt v3 (row fit),111,5,,no number
+A6|Huehuetenango|14|2,rebuilt v3 (row fit),111,4623,4623,right
+A6|Huehuetenango|16|5,rebuilt v3 (row fit),111,7316,7316,right
+A6|Izabal|0|5,rebuilt v3 (row fit),113,22437,22437,right
+A6|Jalapa|6|2,rebuilt v3 (row fit),113,7578,7578,right
+A6|Jutiapa|7|8,rebuilt v3 (row fit),113,6,,no number
+A6|Jutiapa|8|1,rebuilt v3 (row fit),113,246,246,right
+A6|Petén|3|3,rebuilt v3 (row fit),112,190,190,right
+A6|Quetzaltenango|10|2,rebuilt v3 (row fit),110,2790,2790,right
+A6|Quetzaltenango|10|5,rebuilt v3 (row fit),110,4072,4072,right
+A6|Quetzaltenango|14|9,rebuilt v3 (row fit),110,23,23,right
+A6|Quetzaltenango|16|7,rebuilt v3 (row fit),110,12813,12813,right
+A6|Quetzaltenango|23|6,rebuilt v3 (row fit),110,2926,2926,right
+A6|Quetzaltenango|2|5,rebuilt v3 (row fit),110,6253,6253,right
+A6|Quiché|12|7,rebuilt v3 (row fit),112,11130,11130,right
+A6|Quiché|5|4,rebuilt v3 (row fit),112,2800,2800,right
+A6|San Marcos|1|5,rebuilt v3 (row fit),111,16251,16251,right
+A6|San Marcos|20|6,rebuilt v3 (row fit),111,3895,3895,right
+A6|San Marcos|3|1,rebuilt v3 (row fit),111,7272,7272,right
+A6|Santa Rosa|7|9,rebuilt v3 (row fit),109,43,43,right
+A6|Suchitepéquez|1|0,rebuilt v3 (row fit),110,26690,26690,right
+A6|Zacapa|6|0,rebuilt v3 (row fit),113,7265,7265,right
+A7|Alta Verapaz|12|1,rebuilt v3 (row fit),120,14338,14338,right
+A7|Alta Verapaz|12|4,rebuilt v3 (row fit),120,11368,11368,right
+A7|Alta Verapaz|8|10,rebuilt v3 (row fit),120,11989,11989,right
+A7|Chimaltenango|5|8,rebuilt v3 (row fit),116,7725,7725,right
+A7|Chiquimula|1|1,rebuilt v3 (row fit),121,1576,1576,right
+A7|Chiquimula|4|4,rebuilt v3 (row fit),121,5775,5775,right
+A7|Chiquimula|5|10,rebuilt v3 (row fit),121,1082,1082,right
+A7|Escuintla|6|3,rebuilt v3 (row fit),117,24324,24324,right
+A7|Guatemala|11|9,rebuilt v3 (row fit),116,94,94,right
+A7|Huehuetenango|10|4,rebuilt v3 (row fit),119,4362,4362,right
+A7|Huehuetenango|24|0,rebuilt v3 (row fit),119,3598,3598,right
+A7|Huehuetenango|29|0,rebuilt v3 (row fit),119,1230,1230,right
+A7|Huehuetenango|2|10,rebuilt v3 (row fit),119,817,817,right
+A7|Jalapa|6|2,rebuilt v3 (row fit),121,1399,1399,right
+A7|Jutiapa|11|4,rebuilt v3 (row fit),121,3993,3993,right
+A7|Petén|2|2,rebuilt v3 (row fit),120,2604,2604,right
+A7|Quetzaltenango|7|11,rebuilt v3 (row fit),118,1125,1125,right
+A7|Quetzaltenango|8|1,rebuilt v3 (row fit),118,8539,8539,right
+A7|Quiché|19|10,rebuilt v3 (row fit),120,2360,2360,right
+A7|Quiché|3|7,rebuilt v3 (row fit),120,201,201,right
+A7|Retalhuleu|1|1,rebuilt v3 (row fit),118,4334,4334,right
+A7|Sacatepéquez|0|1,rebuilt v3 (row fit),116,10278,10278,right
+A7|Sacatepéquez|2|8,rebuilt v3 (row fit),116,477,477,right
+A7|Sacatepéquez|6|2,rebuilt v3 (row fit),116,568,568,right
+A7|San Marcos|10|2,rebuilt v3 (row fit),119,982,982,right
+A7|San Marcos|6|10,rebuilt v3 (row fit),119,1090,1090,right
+A7|Santa Rosa|5|9,rebuilt v3 (row fit),117,380,380,right
+A7|Sololá|16|0,rebuilt v3 (row fit),117,2596,2596,right
+A7|Suchitepéquez|4|3,rebuilt v3 (row fit),118,4373,4373,right
+A7|Suchitepéquez|8|9,rebuilt v3 (row fit),118,247,247,right
+A7|Zacapa|6|8,rebuilt v3 (row fit),121,1351,1351,right
+A8|Alta Verapaz|10|2,rebuilt v3 (row fit),128,1,,no number
+A8|Alta Verapaz|13|6,rebuilt v3 (page model),128,157,,no number
+A8|Alta Verapaz|8|0,rebuilt v3 (row fit),128,44967,44967,right
+A8|Baja Verapaz|1|6,rebuilt v3 (row fit),128,432,,no number
+A8|Chimaltenango|1|9,rebuilt v3 (row fit),124,51,51,right
+A8|Chimaltenango|7|4,rebuilt v3 (row fit),124,4,4,right
+A8|Chiquimula|4|1,rebuilt v3 (row fit),129,7772,7772,right
+A8|El Progreso|7|12,rebuilt v3 (row fit),124,0,,no number
+A8|Escuintla|11|0,rebuilt v3 (row fit),125,4223,4223,right
+A8|Escuintla|11|9,rebuilt v3 (row fit),125,62,62,right
+A8|Escuintla|2|5,rebuilt v3 (row fit),125,123,123,right
+A8|Escuintla|6|11,rebuilt v3 (row fit),125,493,493,right
+A8|Guatemala|7|2,rebuilt v3 (row fit),124,177,177,right
+A8|Huehuetenango|17|12,rebuilt v3 (page model),127,0,,no number
+A8|Huehuetenango|5|13,rebuilt v3 (row fit),127,29,29,right
+A8|Petén|6|5,rebuilt v3 (row fit),128,104,104,right
+A8|Quetzaltenango|10|5,rebuilt v3 (row fit),126,188,188,right
+A8|Quetzaltenango|19|7,rebuilt v3 (row fit),126,1111,1111,right
+A8|Quetzaltenango|5|13,rebuilt v3 (row fit),126,17,17,right
+A8|Quiché|0|0,rebuilt v3 (row fit),128,17064,17064,right
+A8|Quiché|3|9,rebuilt v3 (row fit),128,28,28,right
+A8|San Marcos|11|8,rebuilt v3 (row fit),127,38,38,right
+A8|San Marcos|16|10,rebuilt v3 (row fit),127,128,,no number
+A8|San Marcos|3|8,rebuilt v3 (row fit),127,31,31,right
+A8|San Marcos|5|12,rebuilt v3 (row fit),127,0,,no number
+A8|Santa Rosa|0|6,rebuilt v3 (row fit),125,1272,1272,right
+A8|Santa Rosa|7|5,rebuilt v3 (row fit),125,681,681,right
+A8|Santa Rosa|9|2,rebuilt v3 (row fit),125,1,1,right
+A8|Sololá|7|3,rebuilt v3 (row fit),125,22,22,right
+A8|Suchitepéquez|11|2,rebuilt v3 (row fit),126,0,,no number
+A8|Totonicapán|5|3,rebuilt v3 (row fit),125,2247,2247,right
+A9|Baja Verapaz|6|0,rebuilt v3 (row fit),136,5370,5370,right
+A9|Baja Verapaz|7|5,rebuilt v3 (row fit),136,269,269,right
+A9|Chimaltenango|9|0,rebuilt v3 (row fit),132,2492,2492,right
+A9|Chimaltenango|9|9,rebuilt v3 (row fit),132,1718,1718,right
+A9|Huehuetenango|9|10,rebuilt v3 (row fit),135,1,,no number
+A9|Jalapa|0|8,rebuilt v3 (row fit),137,744,744,right
+A9|Jalapa|3|9,rebuilt v3 (row fit),137,2555,2555,right
+A9|Quetzaltenango|0|2,rebuilt v3 (row fit),134,3072,3072,right
+A9|Quetzaltenango|21|8,rebuilt v3 (row fit),134,189,189,right
+A9|Quiché|19|1,rebuilt v3 (row fit),136,43,43,right
+A9|Quiché|2|6,rebuilt v3 (row fit),136,472,472,right
+A9|Retalhuleu|5|3,rebuilt v3 (row fit),134,75,75,right
+A9|San Marcos|12|10,rebuilt v3 (row fit),135,6,,no number
+A9|San Marcos|23|0,rebuilt v3 (row fit),135,4776,4776,right
+A9|Santa Rosa|12|4,rebuilt v3 (row fit),133,93,93,right
+A9|Santa Rosa|13|9,rebuilt v3 (row fit),133,5240,,no number
+A9|Sololá|2|4,rebuilt v3 (row fit),133,30,30,right
+A9|Sololá|4|6,rebuilt v3 (row fit),133,1351,1351,right
+A9|Sololá|4|8,rebuilt v3 (row fit),133,302,302,right
+A9|Sololá|7|8,rebuilt v3 (row fit),133,15,15,right
+A9|Suchitepéquez|17|0,rebuilt v3 (row fit),134,1957,1957,right
+A9|Suchitepéquez|18|6,rebuilt v3 (row fit),134,300,300,right
+B1|El Progreso|6|5,rebuilt v3 (row fit),164,43,,no number
+B1|Huehuetenango|29|1,rebuilt v3 (row fit),167,1143,1143,right
+B1|Petén|9|2,rebuilt v3 (row fit),168,8779,8779,right
+B1|Quetzaltenango|8|3,rebuilt v3 (row fit),166,222,222,right
+B1|Quiché|3|0,rebuilt v3 (row fit),168,4163,4163,right
+B1|Sololá|15|1,rebuilt v3 (row fit),165,429,429,right
+B1|Suchitepéquez|1|4,rebuilt v3 (row fit),166,965,965,right
+B1|Totonicapán|6|4,rebuilt v3 (row fit),165,25,25,right
+B2|Alta Verapaz|10|4,rebuilt v3 (row fit),176,676,676,right
+B2|Alta Verapaz|1|7,rebuilt v3 (row fit),176,79,79,right
+B2|Escuintla|4|6,rebuilt v3 (row fit),173,41,41,right
+B2|Guatemala|11|6,rebuilt v3 (row fit),172,35,35,right
+B2|Guatemala|2|3,rebuilt v3 (row fit),172,308,308,right
+B2|Huehuetenango|23|1,rebuilt v3 (row fit),175,1919,1919,right
+B2|Huehuetenango|26|3,rebuilt v3 (row fit),175,516,516,right
+B2|Huehuetenango|9|4,rebuilt v3 (row fit),175,1094,1094,right
+B2|Jutiapa|2|7,rebuilt v3 (row fit),177,107,107,right
+B2|Jutiapa|7|4,rebuilt v3 (row fit),177,79,79,right
+B2|Jutiapa|9|7,rebuilt v3 (row fit),177,4,4,right
+B2|Quetzaltenango|15|4,rebuilt v3 (row fit),174,9,9,right
+B2|Quetzaltenango|18|5,rebuilt v3 (row fit),174,4,4,right
+B2|Quetzaltenango|5|2,rebuilt v3 (row fit),174,44,44,right
+B2|Quiché|6|4,rebuilt v3 (row fit),176,74,74,right
+B2|Retalhuleu|3|7,rebuilt v3 (row fit),174,15,15,right
+B2|Sacatepéquez|1|5,rebuilt v3 (row fit),172,0,,no number
+B2|Sacatepéquez|4|5,rebuilt v3 (row fit),172,11,11,right
+B2|Santa Rosa|5|5,rebuilt v3 (row fit),173,9,,no number
+B2|Santa Rosa|7|1,rebuilt v3 (row fit),173,4381,4381,right
+B2|Suchitepéquez|0|3,rebuilt v3 (row fit),174,236,236,right
+B3|Alta Verapaz|2|9,rebuilt v3 (row fit),184,5,,no number
+B3|Alta Verapaz|5|1,rebuilt v3 (row fit),184,4379,4379,right
+B3|Baja Verapaz|0|7,rebuilt v3 (row fit),184,140,140,right
+B3|Chimaltenango|10|9,rebuilt v3 (row fit),180,1,,no number
+B3|Chiquimula|0|2,rebuilt v3 (row fit),185,10940,10940,right
+B3|Chiquimula|7|6,rebuilt v3 (row fit),185,324,324,right
+B3|Escuintla|1|4,rebuilt v3 (row fit),181,555,555,right
+B3|Escuintla|2|5,rebuilt v3 (row fit),181,502,502,right
+B3|Huehuetenango|20|7,rebuilt v3 (row fit),183,9,9,right
+B3|Huehuetenango|5|10,tilt/boxes_v2.json,183,6,,no number
+B3|Huehuetenango|9|0,rebuilt v3 (row fit),183,2531,2531,right
+B3|Jutiapa|10|8,rebuilt v3 (row fit),185,5,,no number
+B3|Quetzaltenango|18|12,rebuilt v3 (row fit),182,207,207,right
+B3|Quetzaltenango|19|4,rebuilt v3 (row fit),182,891,891,right
+B3|Quetzaltenango|2|10,rebuilt v3 (row fit),182,11,11,right
+B3|Retalhuleu|2|4,rebuilt v3 (row fit),182,141,141,right
+B3|Sacatepéquez|13|1,rebuilt v3 (row fit),180,3039,3039,right
+B3|San Marcos|28|6,rebuilt v3 (row fit),183,1342,1342,right
+B3|Sololá|10|8,rebuilt v3 (row fit),181,0,,no number
+B3|Sololá|14|4,rebuilt v3 (row fit),181,41,41,right
+B3|Sololá|17|8,rebuilt v3 (row fit),181,1,,no number
+B3|Suchitepéquez|10|1,rebuilt v3 (row fit),182,618,618,right
+B3|Suchitepéquez|18|1,rebuilt v3 (row fit),182,1518,1518,right
+B3|Suchitepéquez|4|10,rebuilt v3 (row fit),182,0,,no number
+B3|Suchitepéquez|8|8,rebuilt v3 (row fit),182,176,176,right
+B3|Zacapa|8|7,rebuilt v3 (row fit),185,322,322,right
+B4|Baja Verapaz|7|12,rebuilt v3 (row fit),192,15,15,right
+B4|Huehuetenango|22|2,rebuilt v3 (row fit),191,12,12,right
+B4|Huehuetenango|2|10,rebuilt v3 (row fit),191,2501,2501,right
+B4|Huehuetenango|9|13,rebuilt v3 (row fit),191,2144,2144,right
+B4|Izabal|2|0,rebuilt v3 (row fit),193,7408,7408,right
+B4|Jalapa|5|2,rebuilt v3 (row fit),193,6,6,right
+B4|Petén|3|4,rebuilt v3 (row fit),192,389,389,right
+B4|Quetzaltenango|21|12,rebuilt v3 (row fit),190,55,55,right
+B4|Quetzaltenango|9|13,rebuilt v3 (row fit),190,916,916,right
+B4|Quiché|15|3,rebuilt v3 (row fit),192,784,784,right
+B4|Sacatepéquez|15|4,rebuilt v3 (row fit),188,55,55,right
+B4|San Marcos|0|6,rebuilt v3 (row fit),191,6719,6719,right
+B4|San Marcos|17|7,rebuilt v3 (row fit),191,167,167,right
+B4|San Marcos|1|7,rebuilt v3 (row fit),191,207,207,right
+B4|San Marcos|21|2,rebuilt v3 (row fit),191,4,4,right
+B4|San Marcos|24|9,rebuilt v3 (row fit),191,12,12,right
+B4|San Marcos|27|9,rebuilt v3 (row fit),191,2,,no number
+B4|San Marcos|7|8,rebuilt v3 (row fit),191,15,15,right
+B4|Sololá|7|11,rebuilt v3 (row fit),189,4,4,right
+B4|Suchitepéquez|19|1,rebuilt v3 (row fit),190,2618,2618,right
+B4|Suchitepéquez|19|11,rebuilt v3 (row fit),190,2,2,right
+B4|Suchitepéquez|19|3,rebuilt v3 (row fit),190,391,391,right
+C1|Alta Verapaz|0|8,rebuilt v3 (row fit),200,296,296,right
+C1|El Progreso|0|5,rebuilt v3 (row fit),196,42,42,right
+C1|El Progreso|4|4,rebuilt v3 (row fit),196,30,30,right
+C1|El Progreso|7|7,rebuilt v3 (row fit),196,54,,no number
+C1|Guatemala|13|7,rebuilt v3 (row fit),196,102,102,right
+C1|Huehuetenango|10|8,rebuilt v3 (row fit),199,66,66,right
+C1|Jutiapa|13|7,rebuilt v3 (row fit),201,66,,no number
+C1|Jutiapa|4|8,rebuilt v3 (row fit),201,107,,no number
+C1|Quetzaltenango|13|5,rebuilt v3 (row fit),198,197,197,right
+C1|Quetzaltenango|7|6,rebuilt v3 (row fit),198,6,,no number
+C1|Quiché|12|5,rebuilt v3 (row fit),200,314,314,right
+C1|Quiché|8|8,rebuilt v3 (row fit),200,23,23,right
+C1|Retalhuleu|1|4,rebuilt v3 (row fit),198,74,74,right
+C1|Suchitepéquez|12|4,rebuilt v3 (row fit),198,179,179,right
+C1|Suchitepéquez|3|4,rebuilt v3 (row fit),198,110,110,right
+C1|Totonicapán|6|6,rebuilt v3 (row fit),197,33,,no number
+C2|Alta Verapaz|4|4,rebuilt v3 (row fit),208,1444,1444,right
+C2|Chiquimula|5|4,rebuilt v3 (row fit),209,2386,2386,right
+C2|Chiquimula|6|0,rebuilt v3 (row fit),209,8581,8581,right
+C2|Escuintla|4|7,rebuilt v3 (row fit),205,29,29,right
+C2|Escuintla|7|0,rebuilt v3 (row fit),205,2499,2499,right
+C2|Guatemala|4|7,rebuilt v3 (row fit),204,20,20,right
+C2|Huehuetenango|14|2,rebuilt v3 (row fit),207,22,,no number
+C2|Huehuetenango|16|4,rebuilt v3 (row fit),207,3182,3182,right
+C2|Jalapa|4|0,rebuilt v3 (row fit),209,2086,2086,right
+C2|Jalapa|4|3,rebuilt v3 (row fit),209,273,273,right
+C2|Jalapa|5|2,rebuilt v3 (row fit),209,356,356,right
+C2|Jutiapa|15|3,rebuilt v3 (row fit),209,1385,1385,right
+C2|Petén|3|4,rebuilt v3 (row fit),208,673,673,right
+C2|Quiché|5|5,rebuilt v3 (row fit),208,2884,2884,right
+C2|San Marcos|17|4,rebuilt v3 (row fit),207,207,207,right
+C2|San Marcos|23|4,rebuilt v3 (row fit),207,760,760,right
+C2|San Marcos|8|1,rebuilt v3 (row fit),207,43,43,right
+C2|Santa Rosa|9|6,rebuilt v3 (page model),205,3,,no number
+C2|Suchitepéquez|0|4,rebuilt v3 (row fit),206,1235,,no number
+C2|Totonicapán|7|2,rebuilt v3 (row fit),205,17,17,right
+C2|Zacapa|7|5,rebuilt v3 (row fit),209,38,38,right
+C2|Zacapa|8|0,rebuilt v3 (row fit),209,4316,4316,right
+D1|Alta Verapaz|11|11,rebuilt v3 (row fit),216,25,8888852,wrong
+D1|Chimaltenango|7|1,rebuilt v3 (row fit),212,11,11,right
+D1|El Progreso|1|12,rebuilt v3 (page model),212,73,,no number
+D1|Escuintla|10|6,rebuilt v3 (row fit),213,7753,7753,right
+D1|Guatemala|14|1,rebuilt v3 (row fit),212,15,15,right
+D1|Huehuetenango|10|10,rebuilt v3 (row fit),215,1007,1007,right
+D1|Huehuetenango|22|9,rebuilt v3 (row fit),215,453,453,right
+D1|Huehuetenango|26|12,rebuilt v3 (row fit),215,246,246,right
+D1|Huehuetenango|9|3,rebuilt v3 (row fit),215,15318,15318,right
+D1|Izabal|1|10,rebuilt v3 (row fit),216,1154,1154,right
+D1|Izabal|3|10,rebuilt v3 (row fit),216,4075,4075,right
+D1|Jutiapa|11|8,rebuilt v3 (row fit),217,30,30,right
+D1|Quetzaltenango|16|12,rebuilt v3 (row fit),214,161,161,right
+D1|Quetzaltenango|22|2,rebuilt v3 (row fit),214,3509,3509,right
+D1|Quiché|13|6,rebuilt v3 (row fit),216,3984,3984,right
+D1|Quiché|5|8,rebuilt v3 (row fit),216,125,125,right
+D1|Quiché|8|5,rebuilt v3 (row fit),216,0,,no number
+D1|Retalhuleu|0|5,tilt/boxes_v2.json,214,0,,no number
+D1|Retalhuleu|3|3,rebuilt v3 (row fit),214,8096,8096,right
+D1|Retalhuleu|5|8,rebuilt v3 (row fit),214,62,62,right
+D1|Retalhuleu|7|10,rebuilt v3 (row fit),214,677,677,right
+D1|San Marcos|11|2,rebuilt v3 (row fit),215,6270,6270,right
+D1|San Marcos|25|0,rebuilt v3 (row fit),215,3366,3366,right
+D1|San Marcos|2|11,rebuilt v3 (row fit),215,31,31,right
+D1|Santa Rosa|0|5,rebuilt v3 (row fit),213,2,,no number
+D1|Santa Rosa|1|6,rebuilt v3 (row fit),213,8265,8265,right
+D1|Sololá|13|12,rebuilt v3 (row fit),213,38,,no number
+D1|Suchitepéquez|0|10,rebuilt v3 (row fit),214,1676,1676,right
+D1|Suchitepéquez|9|10,rebuilt v3 (row fit),214,967,967,right
+D1|Zacapa|8|13,rebuilt v3 (row fit),217,158,158,right
+D2|Chimaltenango|6|2,rebuilt v3 (row fit),220,13,13,right
+D2|Chimaltenango|9|5,rebuilt v3 (page model),220,11,,no number
+D2|Chiquimula|3|0,rebuilt v3 (row fit),225,8007,8007,right
+D2|El Progreso|2|6,rebuilt v3 (row fit),220,29,,no number
+D2|Escuintla|0|3,rebuilt v3 (row fit),221,917,917,right
+D2|Escuintla|6|1,rebuilt v3 (row fit),221,9279,9279,right
+D2|Huehuetenango|10|6,rebuilt v3 (row fit),223,10,,no number
+D2|Huehuetenango|3|3,rebuilt v3 (row fit),223,7,,no number
+D2|Jutiapa|16|2,rebuilt v3 (row fit),225,6,,no number
+D2|Petén|7|3,rebuilt v3 (row fit),224,25,25,right
+D2|Quiché|18|1,rebuilt v3 (row fit),224,4565,4565,right
+D2|Quiché|7|3,rebuilt v3 (row fit),224,5,5,right
+D2|Retalhuleu|5|2,rebuilt v3 (page model),222,23,23,right
+D2|Santa Rosa|0|2,rebuilt v3 (row fit),221,58,58,right
+D2|Sololá|6|4,rebuilt v3 (row fit),221,4,,no number
+D3|Alta Verapaz|11|9,rebuilt v3 (row fit),232,4,,no number
+D3|Alta Verapaz|2|0,rebuilt v3 (row fit),232,8311,8311,right
+D3|Alta Verapaz|2|2,rebuilt v3 (row fit),232,3269,3269,right
+D3|Chimaltenango|9|5,rebuilt v3 (row fit),228,223,223,right
+D3|Chiquimula|7|1,rebuilt v3 (row fit),233,32,32,right
+D3|El Progreso|3|3,rebuilt v3 (row fit),228,5,5,right
+D3|El Progreso|7|3,rebuilt v3 (row fit),228,4,,no number
+D3|Escuintla|4|3,rebuilt v3 (row fit),229,357,357,right
+D3|Huehuetenango|10|4,rebuilt v3 (row fit),231,4171,4171,right
+D3|Huehuetenango|19|8,rebuilt v3 (row fit),231,102,,no number
+D3|Huehuetenango|25|1,rebuilt v3 (row fit),231,35,35,right
+D3|Huehuetenango|6|1,rebuilt v3 (row fit),231,12,12,right
+D3|Izabal|4|5,rebuilt v3 (row fit),233,3707,3707,right
+D3|Petén|1|1,rebuilt v3 (row fit),232,3,3,right
+D3|Petén|2|8,rebuilt v3 (row fit),232,202,202,right
+D3|Quetzaltenango|12|5,rebuilt v3 (row fit),230,29,29,right
+D3|Retalhuleu|4|4,rebuilt v3 (row fit),230,31,,no number
+D3|Sacatepéquez|14|5,rebuilt v3 (row fit),228,70,70,right
+D3|San Marcos|14|3,rebuilt v3 (row fit),231,1370,1370,right
+D3|San Marcos|19|7,rebuilt v3 (row fit),231,7,,no number
+D3|San Marcos|21|5,rebuilt v3 (row fit),231,1110,1110,right
+D3|San Marcos|5|1,rebuilt v3 (row fit),231,21,21,right
+D3|Santa Rosa|2|0,rebuilt v3 (row fit),229,3866,3866,right
+D3|Sololá|17|7,rebuilt v3 (row fit),229,6,,no number
+D3|Suchitepéquez|0|5,rebuilt v3 (row fit),230,4429,4429,right
+D3|Suchitepéquez|4|8,rebuilt v3 (row fit),230,57,,no number
+D4|Alta Verapaz|5|5,rebuilt v3 (row fit),240,644,644,right
+D4|Baja Verapaz|6|1,rebuilt v3 (row fit),240,72,72,right
+D4|Chimaltenango|12|5,rebuilt v3 (row fit),236,1,,no number
+D4|Chiquimula|10|2,rebuilt v3 (row fit),241,3101,3101,right
+D4|Chiquimula|6|3,rebuilt v3 (row fit),241,213,213,right
+D4|Escuintla|2|4,rebuilt v3 (row fit),237,108,108,right
+D4|Huehuetenango|4|6,rebuilt v3 (row fit),239,239,239,right
+D4|Huehuetenango|6|1,rebuilt v3 (row fit),239,822,822,right
+D4|Izabal|1|0,rebuilt v3 (row fit),241,11294,11294,right
+D4|Petén|3|5,rebuilt v3 (row fit),240,1698,1698,right
+D4|Quiché|3|0,rebuilt v3 (row fit),240,5484,5484,right
+D4|San Marcos|6|6,rebuilt v3 (row fit),239,31,31,right
+D4|San Marcos|9|4,rebuilt v3 (row fit),239,719,719,right
+D4|Santa Rosa|11|0,rebuilt v3 (row fit),237,2752,2752,right
+D5|Alta Verapaz|3|0,rebuilt v3 (row fit),248,5437,5437,right
+D5|Chimaltenango|12|8,rebuilt v3 (row fit),244,0,,no number
+D5|Chimaltenango|12|9,rebuilt v3 (row fit),244,565,565,right
+D5|Chimaltenango|14|0,rebuilt v3 (row fit),244,4205,4205,right
+D5|Chimaltenango|15|3,rebuilt v3 (row fit),244,124,124,right
+D5|Chimaltenango|1|7,rebuilt v3 (row fit),244,2095,2095,right
+D5|Chimaltenango|2|1,rebuilt v3 (row fit),244,436,436,right
+D5|Chiquimula|10|9,rebuilt v3 (row fit),249,1123,1123,right
+D5|Chiquimula|2|4,rebuilt v3 (row fit),249,501,501,right
+D5|Chiquimula|5|1,rebuilt v3 (row fit),249,14,14,right
+D5|El Progreso|3|2,rebuilt v3 (row fit),244,266,266,right
+D5|Huehuetenango|17|5,rebuilt v3 (row fit),247,0,,no number
+D5|Jutiapa|4|1,rebuilt v3 (row fit),249,425,425,right
+D5|Petén|5|2,rebuilt v3 (row fit),248,61,61,right
+D5|Quetzaltenango|7|8,rebuilt v3 (row fit),246,0,0,right
+D5|Quiché|15|6,rebuilt v3 (row fit),248,61,61,right
+D5|Sacatepéquez|1|4,rebuilt v3 (row fit),244,1745,1745,right
+D5|San Marcos|20|5,rebuilt v3 (row fit),247,1,,no number
+D5|San Marcos|4|7,rebuilt v3 (row fit),247,4026,4026,right
+D5|Sololá|2|4,rebuilt v3 (row fit),245,214,214,right
+D5|Sololá|5|4,rebuilt v3 (row fit),245,1783,1783,right
+D5|Suchitepéquez|14|1,rebuilt v3 (row fit),246,38,38,right

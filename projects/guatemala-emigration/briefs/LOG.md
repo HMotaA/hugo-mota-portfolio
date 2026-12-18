@@ -637,3 +637,52 @@ brief's command, and should have been named.
   `printf '\n' >> src/mde.py` instead of the edit tool. **Second brief in a row with that shell append:** the write
   tool seems to drop the final newline and the hygiene test catches it. Proposed (retrospective): briefs say "if the
   file lacks a final newline, add it with the edit tool".
+
+## B-056: cell index of the 2002 report (2026-12-16)
+
+- **Why:** M1 T-103. One row per municipal count cell (averages left out), its box from T-102, `estado`,
+  `lectores`, in `contracts/cell.schema.json` v1.0.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 4 functions plus `main`, 62 s (34 s in the tool log, 83%
+  generating). **First attempt: accepted.**
+- **Tests:** 9 (10 with the hygiene test), passed twice (second run in reverse order); ruff format, ruff (full
+  config) and mypy strict clean. **Planted bugs:** 12, all caught (after one test added: `tilted_page` must use the
+  box's page).
+- **Comparison:** the source equals the reference except the module docstring and one equivalent dict
+  comprehension in `load_boxes`. `data/cells/index.jsonl` (75,468 rows) is byte-identical to the reference's.
+- **Tool log** (`log_audit.py --brief`): 4 calls (1 read, 1 write, 2 shell: the brief's command); 0 findings; no
+  command names `gtm-private`. The dry run first failed one lint (the final-newline sentence not in its exact words);
+  fixed before the run.
+
+## B-057: cell crops at scales 2.2 and 4.4 (2026-12-16)
+
+- **Why:** M1 T-104. 64x150 right-aligned crops at scale 2.2 (the method's `export_cells.crop`) and plain crops at
+  scale 4.4 for the vision readers, each box widened 0.004 page widths to the right (T-102 box review).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; spec brief, 4 functions plus `main`, 41 s (37.5 s in the tool log, 84%
+  generating). **First attempt: accepted.**
+- **Tests:** 10 (11 with the hygiene test), passed twice (second run in reverse order); ruff format, ruff (full
+  config) and mypy strict clean. **Planted bugs:** 12, all caught.
+- **Comparison:** the source equals the reference except the module docstring. On the full data (74,393 cells,
+  148,786 PNGs, 47 s) `crops.sha256` is byte-identical to the reference's. The s22 crops equal the method's
+  `export_cells.crop` on 200 of 200 seeded cells.
+- **Tool log** (`log_audit.py --brief`): 6 calls; 0 findings; no command names `gtm-private`. Variants, all
+  harmless and on its own file: `ruff format src/crops.py` (a formatter write) with `git diff --stat`, and
+  `grep`/`tail | xxd` to check the noqa comment and the final newline. The dry run first failed one lint (the brief
+  named a file in a folder it forbids); reworded before the run.
+
+## B-058: whole-row baseline, pure functions (2026-12-17)
+
+- **Why:** M1 T-111. row_qwen reads a printed row's strip and maps the numbers to cells by position; this brief is
+  the pure part (`row_groups`, `strip_box`, `parse_row`, `map_row`). The LM Studio runner is judge-written
+  (`scripts/m1_read_rows.py`, tested with the model stubbed).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b, loaded by Claude on Hugo's word of 2026-12-18 once no other model was
+  loaded; spec brief, 4 functions, 54 s (26.5 s in the tool log, 80% generating). **First attempt: accepted.**
+- **Tests:** 32 (33 with the hygiene test), passed twice; ruff format, ruff and mypy strict clean. **Planted bugs:**
+  7. Six were caught; sorting by right edge passed, but it gives the same order as left edge when boxes don't overlap.
+  One plant (sort by cell id) first passed because the fixture's ids were in left-to-right order; the fixture was
+  reordered before the commit. The full-width digit case found `\d` matching "１" in the first reference; the brief
+  says `[0-9]`.
+- **Comparison:** the source equals the reference except for the module docstring, a loop variable's name and one
+  type annotation. On the full index it gives the same 2,355 row groups, the same strip boxes and the same parses as
+  the reference.
+- **Tool log** (`log_audit.py --brief`): 4 calls (read the test, write the file, run the checks); 0 findings; no
+  command names `gtm-private`.

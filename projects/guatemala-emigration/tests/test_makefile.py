@@ -14,7 +14,6 @@ import check_prereg as cp  # noqa: E402
 
 pytestmark = pytest.mark.skipif(shutil.which("make") is None, reason="make not installed")
 STUBS = {
-    "cells": "M1",
     "eval-extraction": "M1",
     "train-reader": "M2",
     "desk": "M3",
@@ -138,3 +137,12 @@ def test_check_prereg_on_this_repo(capsys: pytest.CaptureFixture[str]) -> None:
     out = capsys.readouterr().out
     for cfg in ("config/agent.yaml bars", "config/reader.yaml bars", "config/router.yaml explainer.bars"):
         assert cfg in out
+
+
+def test_cells_runs_the_m1_chain_in_order() -> None:
+    """`make -n cells` lists the T-102 to T-104 steps in their order."""
+    out = _make("-n", "cells").stdout
+    steps = ["scripts/m1_ocr_pages.sh", "scripts/m1_boxes.py", "scripts/m1_box_test.py", "-m src.cells", "-m src.crops"]
+    positions = [out.find(s) for s in steps]
+    assert -1 not in positions
+    assert positions == sorted(positions)

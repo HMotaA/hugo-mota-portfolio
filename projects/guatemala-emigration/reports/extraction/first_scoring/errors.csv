@@ -1,0 +1,43 @@
+# rule_commit 6e399ed
+reader,set,type,n
+qwen,representative,dropped digit,3
+qwen,representative,empty,44
+qwen,representative,other,2
+qwen,representative,s:2>4,1
+qwen,representative,s:2>7,1
+qwen,representative,s:3>0,1
+qwen,representative,s:5>3,1
+qwen,representative,s:6>9,2
+qwen,representative,s:7>1,1
+qwen,representative,s:9>3,1
+qwen,representative,s:9>7,1
+qwen,representative,separator,6
+qwen,hard,empty,22
+qwen,hard,extra digit,3
+qwen,hard,other,5
+qwen,hard,s:0>7,1
+qwen,hard,s:0>9,1
+qwen,hard,s:5>6,1
+qwen,hard,s:5>8,1
+qwen,hard,s:5>9,2
+qwen,hard,s:6>5,2
+qwen,hard,s:6>8,4
+qwen,hard,s:6>9,1
+qwen,hard,s:8>6,3
+qwen,hard,s:9>0,1
+qwen,hard,s:9>3,1
+qwen,hard,separator,10
+claude_blind,representative,dropped digit,10
+claude_blind,representative,empty,39
+claude_blind,representative,s:6>9,2
+claude_blind,hard,dropped digit,2
+claude_blind,hard,empty,28
+claude_blind,hard,s:0>7,1
+claude_blind,hard,s:5>6,1
+claude_blind,hard,s:5>9,1
+claude_blind,hard,s:6>8,2
+claude_blind,hard,s:8>6,2
+row_qwen,representative,dropped digit,6
+row_qwen,representative,empty,273
+row_qwen,representative,s:6>9,2
+row_qwen,representative,separator,2

@@ -1,0 +1,74 @@
+{
+  "run_id": "r-3fbf2de22ea0",
+  "commit": "66a11a0fde9ba5e3420e682bab4deb24e86ed8f2",
+  "run_seed": 1,
+  "started": "2026-12-18T05:00:30Z",
+  "ended": "2026-12-18T07:50:52Z",
+  "rule": {
+    "file": "./docs/prereg-extraction.md",
+    "commit": "6e399ed",
+    "content_hash": "62595a947d2eeb3347ba0f61c4e70310423454e4c6e7b6729ad43d3e79c0d20c",
+    "amendments": [
+      "240bcbb",
+      "66a11a0"
+    ]
+  },
+  "plan": {
+    "file": "./data/eval/reads/qwen/plan.md",
+    "content_hash": "943cd8576968b93f9f274bd2b84572901f490bc7b34ab57b9d552191adf7b5e2"
+  },
+  "selection": {
+    "script": "scripts/m1_read_list.py",
+    "output": "data/eval/reads/qwen/record_selection.txt",
+    "content_hash": "59cd27b879d064556f14050d35deca73d687466150d98142a5e243e5df72a3bc",
+    "source": "data/eval/read_list.jsonl",
+    "source_hash": "870df688a5a5d2d8a876269edad9d315869742e2c3d4820e3fc24493f072f30b"
+  },
+  "prompt": {
+    "file": "data/eval/reads/qwen/prompt.txt",
+    "content_hash": "7e8e3b615c2ff909f3f957408ca604a41d3f579d24dbf236dd828706d5a6618e",
+    "source": "extraction/vision_reader.py PROMPT"
+  },
+  "model": {
+    "id": "qwen/qwen4-35b-a3b",
+    "reader_version": "qwen/qwen4-35b-a3b path qwen/qwen4-35b-a3b Q4_K_M gguf",
+    "quantisation": "Q4_K_M gguf",
+    "temperature": 0,
+    "max_tokens": 400,
+    "server": "LM Studio  at 127.0.0.1:1234"
+  },
+  "counts": {
+    "asked": 6891,
+    "answered": 6891,
+    "dropped": 0,
+    "retried": 0,
+    "null_values": 169,
+    "resumes": 0
+  },
+  "output": {
+    "file": "data/eval/reads/qwen/record_answers.jsonl",
+    "content_hash": "aa08836ba620c999a1ddf49f3077d40611927da6f7ed05a234ffc4938739a214",
+    "also": [
+      "data/eval/reads/qwen/reads.jsonl",
+      "data/eval/reads/qwen/reads_usage.jsonl",
+      "data/eval/reads/qwen/reads_repeat.jsonl"
+    ],
+    "note": "record_answers.jsonl joins reads.jsonl and reads_usage.jsonl by cell id, in the shape the run-record checker reads; the scorer reads reads.jsonl"
+  },
+  "repeat": {
+    "n": 50,
+    "identical_share": 1.0,
+    "how": "50 cells by default_rng(20261217) from the sorted read list, read after the main run, compared on value and raw; never scored"
+  },
+  "usage": {
+    "tokens_in": 550892,
+    "tokens_out": 592667,
+    "cost_usd": 0.0,
+    "latency_ms_p50": 2560,
+    "latency_ms_p95": 4319
+  },
+  "deviations": [
+    "None for this run. The checker's view files (record_answers.jsonl, record_selection.txt) are derived from the run's own outputs."
+  ],
+  "commit_note": "the commit checked out when the run started (05:00Z); later commits added no runner change"
+}

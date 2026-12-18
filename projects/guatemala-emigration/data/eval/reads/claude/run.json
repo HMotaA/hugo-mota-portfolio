@@ -1,0 +1,91 @@
+{
+  "run_id": "r-0acf623ecc2a",
+  "commit": "d232678a711ea666b1fcc7bc2daafe4effa2b2a8",
+  "run_seed": null,
+  "started": "2026-12-17T20:48:09-06:00",
+  "ended": "2026-12-17T22:34:10-06:00",
+  "rule": {
+    "file": "docs/prereg-extraction.md",
+    "commit": "6e399ed",
+    "content_hash": "4df5de3fd64103472e12617ba153ba931808247f2f4dd687a45bfa8da64b815f",
+    "amendments": [
+      "240bcbb"
+    ]
+  },
+  "plan": {
+    "file": "data/eval/reads/claude/plan.md",
+    "content_hash": "28a407fba3982d49b9cf864b24e4918f3456dc1ce36eed2170ace72bf730e9c1",
+    "amendments": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "selection": {
+    "script": "scripts/m1_read_list.py",
+    "output": "data/eval/read_list.jsonl",
+    "content_hash": "870df688a5a5d2d8a876269edad9d315869742e2c3d4820e3fc24493f072f30b"
+  },
+  "prompt": {
+    "file": "data/eval/reads/claude/prompt.txt",
+    "content_hash": "ed7fbc13f4c33a8cde83ff1f92af00a9d5f589c2c97bdf3329bfe6ba636be6a4"
+  },
+  "model": {
+    "id": "claude-opus-5-5",
+    "quantisation": "n/a (hosted in Claude Code on Hugo's plan; no API key)",
+    "temperature": null,
+    "max_tokens": null,
+    "server": "Claude Code subagents (blind-read skill)"
+  },
+  "counts": {
+    "asked": 6891,
+    "answered": 6891,
+    "dropped": 0,
+    "retried": 0,
+    "sheets": 288,
+    "sheets_blind": 283,
+    "sheets_not_blind": 5,
+    "reads_scored": 6137,
+    "reads_not_blind": 107,
+    "decoys": 647,
+    "hard_sheets_reread": 5,
+    "unreadable_answers": 153
+  },
+  "output": {
+    "file": "data/eval/reads/claude/reads.jsonl",
+    "content_hash": "8e5179967bbd208d6beb54a93dd24114263f1bc8b1ea27922a90a3dff419f341",
+    "also": [
+      "data/eval/reads/claude/reads_not_blind.jsonl",
+      "data/eval/reads/claude/decoys.jsonl",
+      "data/eval/reads/claude/reads_first_round.jsonl",
+      "data/eval/reads/claude/sheets.jsonl"
+    ]
+  },
+  "repeat": {
+    "n": 19,
+    "drawn": 20,
+    "unit": "sheet",
+    "crops": 445,
+    "identical_share": 1.0,
+    "left_out": [
+      "columns_test-080 (reader not blind)"
+    ],
+    "plan": "Amendment 5"
+  },
+  "usage": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "cost_usd": 0.0,
+    "latency_ms_p50": null,
+    "latency_ms_p95": null,
+    "note": "Claude subagents report no per-crop tokens or latency; per-sheet wall seconds are in sheets.jsonl (min 5.5 s, median 11.1 s, max 943.2 s)."
+  },
+  "deviations": [
+    "No per-record tokens, latency or seed: a subagent read is one sheet of crops, and Claude Code does not expose tokens per crop.",
+    "Repeat sample n=19 usable of 20 drawn (min 20 in the checker): one repeat reader was not blind.",
+    "Temperature and max_tokens are not settable for Claude Code subagents.",
+    "selection output uses cell_id, not id."
+  ]
+}

@@ -27,8 +27,12 @@ audit2018:  ## 2018 data contract on the microdata, counts and aggregates only (
 rebuild:  ## household rebuild, aggregates only (done in P3)
 	@echo "done in P3: src/rebuild.py (B-021); outputs and run notes in docs/plans/BUILD-LOG.md (T-P302)"; exit 2
 
-cells:  ## cell index and crops
-	@echo "not built yet (M1)"; exit 2
+cells:  ## cell index and crops (OCR waits for 10 GB free and takes run/heavy.lock)
+	bash scripts/m1_ocr_pages.sh
+	$(PY) scripts/m1_boxes.py
+	$(PY) scripts/m1_box_test.py
+	$(PY) -m src.cells
+	$(PY) -m src.crops
 
 eval-extraction:  ## score readers on the M1 sets
 	@echo "not built yet (M1)"; exit 2

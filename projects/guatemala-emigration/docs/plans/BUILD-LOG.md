@@ -265,3 +265,176 @@ modules), asked in the M0 PR.
 - My slip: the gate's lint line `ruff check ... --select E,F,W,I,B,UP,D` drops the config's ignore list, so it
   flagged D104 at the gate. I had changed the line without running it once. Fixed with `--ignore D203,D213,D100,D104`
   in `.gates`, the Makefile and CI; the audit was re-run on the fixed commit.
+
+## M1: Evaluated extraction
+
+### T-101: import the extraction method and records (2026-12-16)
+
+- Stop S1b: Hugo, relayed by the session he answered: "Records can go public".
+- Scanned before import (Portafolio-Ideas 290dd6a, `tools/ine2002/`, 164 files, 16 MB): no keys, tokens or e-mail
+  addresses; I looked at the screenshots, the reading sheets and sample crops: only the report's tables. Two method
+  scripts name a Mac data folder (`/Users/hm/...`), kept for byte identity and noted in `extraction/SOURCE.md`.
+- Commit 1 (8434684): byte-identical copy, checked file by file with SHA-256, plus `tests/test_vision_reader.py`
+  and its fixture (12 crops). Commit 2: only the test's import path; 9 tests pass. Commit 3: the imported test's 7
+  ruff findings and its formatting are added to the code-audit baseline (it predates the standard).
+
+### T-102: working layout and box test (2026-12-16)
+
+- `make paths` found no extraction working folder (`extraction_work: null`), and `muni_verified.json` is nowhere on
+  the Mac, so the boxes were rebuilt in `data/work` (a link to `~/gtm-work/m1-work`, ignored):
+  pages rendered at the method's scale 2.2 (278 pages, 46 s); Vision OCR with the method's t2 and t3 tilings and
+  merge (`scripts/m1_ocr_pages.sh`, 6 workers, 161 municipal pages, 1,872 s; it waited 17 minutes for 10 GB free
+  while the Consultant session's Llama ran); the method's `combine.py` (all 23 tables; A3 17 of 22 departments,
+  page 89 as before).
+- `scripts/m1_boxes.py`: 75,468 count cells (averages left out). Boxes: v3 row fit 72,404, v3 page model 1,278,
+  export-box fallback 295, recorded re-boxes 517 (tilt v2 320, page 89 101, recovered rows 67, D1 29), none 974
+  (9 blocks the rebuild did not parse: A3 Izabal, Zacapa, Chiquimula, Jalapa, Jutiapa; B3 Guatemala, El Progreso;
+  C2 El Progreso, Sacatepéquez). The rebuilt rows read the published value in 63,549 of 63,702 cells (99.8%).
+- **First attempt failed the box test: 13.8% wrong.** It boxed the bulk with `export_cells.cell_box`, which is
+  ±0.0092 of the page tall while printed rows are about 0.011 apart, so every box also held the row above or below.
+  Fix: the method's final box function (`manual_read3/tilt_boxes_v3.make_box`, row fit ±0.0048) for every rebuilt
+  cell. The box test did its job; the brief already said "the method's final box sources", I had applied them only
+  to the cells the method re-boxed.
+- Box test (`scripts/m1_box_test.py`, seed 20261216, 500 of 74,393 confirmed cells): 419 right, 80 no number,
+  1 wrong, 0 one row off; under the 2% stop. Hand review of all 81 (`reports/extraction/box_test_review.md`): 0
+  wrong boxes; 6 fallback boxes clip a thin digit at the right edge, so T-104 crops add 0.004 page widths on the
+  right. Cells with no box (974) are excluded from crops and listed in `data/work/boxes_summary.json`.
+
+### T-103 and T-104: cell index and crops (2026-12-16)
+
+- T-103 (B-056): `data/cells/index.jsonl`, 75,468 cells, 0 duplicate ids, 0 schema errors; every verified cell has a
+  box (74,393) or a reason (974 unparsed blocks, 101 page-89 screenshot cells). Tracked, 34 MB.
+- T-104 (B-057): the working files `export_cells.py` needs are gone, so the acceptance ran the method's own
+  `export_cells.crop` on 200 seeded cells (seed 20261216): 200 of 200 equal. Right margin 0.004 page widths: on
+  3,000 boxes it adds no wrong reading and recovers 5 clipped digits (v3 had narrowed the margin to 0.001 for the D1
+  column bug; next-column numbers start at least about 0.02 of the page away). 4.4 renders of the 161 municipal pages
+  (227 MB) in `data/work/mh/png44`. Crops (581 MB) in `data/cells/crops`, a link to `~/gtm-work/m1-work/crops`,
+  ignored; `data/cells/crops.sha256` tracked (148,786 lines). 30 random crops looked at: each shows its value.
+- `make cells` now runs the chain (`scripts/m1_ocr_pages.sh` sets up `data/work` itself: method copies, the OCR
+  tool, renders, OCR, combine). A re-run skipped the done work and rebuilt `muni_raw.json` byte-identically. Fixed on
+  the way: the OCR script left a stale `run/heavy.lock` (relative path in its exit trap after a `cd`).
+
+### T-105: hard set (2026-12-16)
+
+- `src/eval_sets.py` (judge-written, `src/eval_*`), 11 tests, 13 planted bugs all caught (one test fix on the way:
+  my first pinned header guess for A3 was wrong; the test also caught that `cuadro_16_...` matched the glob, so
+  `column_variables` now keeps report tables A1 to D5 only).
+- **209 cells** (page 89: 102, other: 107) from 279 typed answers: -30 decoys, -29 round-2 reads of D1 column 4
+  (box bug; round 3 re-read them re-boxed), -1 "no cuenta" cell, -6 reads of 3 cells where Hugo's two answers
+  disagree, -4 earlier reads repeated with the same answer. Reconciled against the 333 `estado` rows in
+  `data/eval/HARD-SET.md`.
+- Two rules I set, recorded there: a cell read twice stays only if the answers agree (one case had round 1 equal to
+  the column-checked published value and round 2 different, so "latest wins" would have contradicted a checked
+  value); round-2 D1 column-4 reads are out because they show another column.
+- Open for T-107/T-108: the 102 page-89 cells have no rendered-page box; their crops come from the screenshots.
+
+### T-106: extraction pre-registration (2026-12-16)
+
+- `docs/prereg-extraction.md`, from the studio rule template; `check_prereg.py` PASS (bars equal
+  `config/eval_extraction.yaml`), studio `rule_check.py`
+  with `--require-pushed`: PASS after the hash commit (rule commit 6e399ed, content SHA-256 62595a94...).
+- Cold review (fresh subagent, 12 findings), all applied before the commit. The main ones:
+  - the own-reading rule leaves Vision OCR almost no eligible cells (70,567 verified cells have an empty `lectores`,
+    meaning the page OCR supplied them), so vision_ocr's H1 and H3 are "not testable" below 500 eligible cells. This
+    is stated before any reading;
+  - a vote abstention counts as wrong;
+  - H3 is defined by intervals against +0.5 / +3 points;
+  - the H1 upper bound is the larger of the page bootstrap and Wilson;
+  - the hard-set bootstrap is stratified on page 89;
+  - decoys on page-89 sets come from page 89;
+  - a failed decoy round is kept beside its re-run.
+- Power, computed now: with 2,500 eligible cells the bar passes at most 12 errors, with a pass chance of 0.998 at a
+  true error of 0.2%, 0.958 at 0.3% and 0.519 at 0.5%.
+
+### T-107: sets drawn (2026-12-16)
+
+- Draw code is judge-written in `src/eval_sets.py`: `draw`, 17 tests, 18 planted bugs caught. It was committed
+  before the draw (19ef311, f1ae00d, 8f49b58). The first run stopped on `cuadro_16` before any output (fixed in
+  f1ae00d). The gate's `test_no_direct_subprocess` then failed on the git check in `src/`; it moved to
+  `scripts/m1_draw_sets.py` (8f49b58). I undid my unpushed sets commit, re-drew through the script and got
+  byte-identical files.
+- Results:
+  - pages: 38 test, 9 validation, 85 train; 48,372 train cells;
+  - representative: 2,500 cells in 28 strata;
+  - columns: 120 + 120 whole columns, all summing to their printed check;
+  - decoys: 647.
+- A second script (pandas) rechecked all of these: test pages only, no barred status, no hard-set overlap, column sums
+  equal to the printed checks, no decoy in any set.
+- Hashes are in prereg Amendment 1 ("sets drawn, no rule change", before results).
+- vision_ocr has 44 eligible representative cells, so H1 and H3 are "not testable" for it, as the rule said before
+  the draw.
+- Radon: draw_sets C (19) and page_split C (12), both from comprehensions and guard clauses. Each is one linear pass,
+  so no split.
+
+### T-110: Claude blind reads (2026-12-17 to 2026-12-18)
+
+- Run plan `data/eval/reads/claude/plan.md` (d98fe71), committed before the first read, with five dated amendments:
+  1. own folder per reader, blindness judged from the tool log, re-read of 5 hard sheets (949740d);
+  2. a bare `ls` inside the reader's own folder is allowed;
+  3. the checker follows `cd` through a shell variable, and representative-058's answers were seen after hashing
+     (disclosed);
+  4. a bare `~` in a shell comment is not a home path (710ec57, Hugo's approval of 2026-12-18); only columns_test-071
+     changed, to blind;
+  5. a 20-sheet repeat sample for rerun agreement, decided after the join, descriptive (3d25276).
+- 288 sheets, 6,891 crops (6,244 cells and 647 decoys), read by fresh subagents under the `blind-read` skill. Every
+  answer file was hashed and committed before any key was opened.
+- Blindness from the tool logs (`scripts/blind_log_check.py`): 283 sheets blind, 5 not blind (representative-058 and
+  083, columns_test-002, columns_validation-003 and 005). The 5 are kept in `reads_not_blind.jsonl` and never scored.
+- Join (`scripts/m1_join_claude.py`, b49a76a): 6,137 scored reads, 107 not-blind reads, 647 decoys, 99 first-round
+  reads of the re-read hard sheets. Every row passes the cell_read contract; every answer matched its hash. 153
+  answers are "?" (9 sheets with more than 3, flagged for Hugo's hand check). Sheet time: median 11.1 s, maximum
+  943.2 s (one outlier, disclosed).
+- Repeat (d232678): 19 of 20 repeat readers blind (columns_test-080's named the parent scratchpad folder and is left
+  out); 445 of 445 crops identical to the first answers. Compared with the first answers only, never with a key.
+- run.json (r-0acf623ecc2a): `run_record_check.py` fails 7 fields Claude Code subagents cannot give (seed,
+  temperature, max_tokens, tokens, latency); listed as deviations, the check output committed beside it.
+- CI lesson: the Pillow failure (c58a0dd) was found only by looking at CI after a push; CI is now checked after every
+  push.
+
+### T-108: Vision OCR reads (2026-12-18, night window)
+
+- `scripts/m1_read_vision.py` read the 6,891 read-list cells in 29 s (r-8014e9b16668): 0 contract failures, 494
+  null values. A second full pass gave 6,891 of 6,891 identical readings (descriptive repeat, not kept). run.json
+  lists the fields Apple Vision does not have (seed, temperature, tokens) as deviations (915500d).
+- `scripts/flag_reads.py` (judge-written, 4 tests, 4 planted bugs caught) lists the hand-check flags each run plan
+  fixed in advance: Vision 331, Claude 40 (including the 9 sheets with more than 3 "?"). Hugo's decisions go in
+  `flags.csv`; a flag never changes a value or a score.
+
+### T-111, T-112, T-113: row reader, scorer, compensating errors (2026-12-17 to 18)
+
+- B-058 (`src/row_reader.py`) by the local coder, accepted on the first attempt; the runner
+  `scripts/m1_read_rows.py` and the row_qwen run plan (17b94e0) are judge-written and committed before its first
+  call. qwen/qwen4-35b-a3b was loaded by Claude on Hugo's word of 2026-12-18, once no other model was loaded.
+- `scripts/m1_read_qwen.py` gained `--repeat`: the Qwen run plan promised a 50-cell repeat that the runner had no
+  step for; added before its first call (8dc9e92).
+- The scorer `src/eval_extraction.py` and `scripts/m1_score.py` (c1ad2ab) and prereg Amendment 2 (error-type order,
+  the compensating-error method; 66a11a0) were committed before any reader was scored. Amendment 2 discloses one dry
+  run of the scorer on Claude's reads alone, whose numbers were not read. Two hand values in the first scorer tests
+  were wrong (Wilson 0/500 upper and 12/2500 upper); an independent check (closed form and statsmodels) caught them
+  before the commit.
+- Night order (heavy.lock, 07:00 stop): Vision, Qwen main run, Qwen repeat, row reads with a 20-row repeat.
+
+### T-109, T-111 runs, T-112 scores, T-113, T-114, T-115 (2026-12-18)
+
+- T-109 Qwen reads (27a415f): 6,891 cells, 169 null, repeat 50 of 50 identical, run-record check PASS.
+- T-111 whole-row reads (e578eb6): run plan **failed**, 90.7% valid cells against a 95% bar. Root cause: the plan
+  capped replies at 400 tokens; 203 of the 205 short replies hit the cap. Prevention (proposed, studio change needs
+  Hugo): size max_tokens for whole-row prompts from a measured reply length plus margin, and dry-run 20 rows first.
+- T-112 first scoring (93d46bd), compensating errors (8d121fd), mismatch review (600bacd to 082eb80).
+- T-114 failure: the first message to 12 of 13 reviewers named packet-local item numbers, but items are numbered
+  globally, so they read nothing. Root cause: the instruction was written from memory of the packet layout, not from
+  the files. Fix: resent the exact file names. Prevention: review instructions name exact file paths, checked by
+  `ls` before sending.
+- T-115 results doc, then two cold reviews. The first found that the scorer did not follow the rule's own text
+  (failed rounds still voted; speed not wall clock; coverage, calibration, decoy rounds and first-round hard sheets
+  missing; file names) and that the review fails its 1% control bar (4 of 262). Root cause: the scorer was written
+  from the hypotheses section and never checked line by line against Selection steps and Results. Prevention: before
+  a scorer is committed, a checklist built by grep of the rule for "do not count", "published", "per", "wall" and
+  every Results path, each ticked against code. Amendment 4 (500e034, after results, rule text unchanged), fixed
+  scorer with 3 tests and 4 plants (00d77af), re-scored (fb0cf8c). H2 moved from inconclusive to a miss by
+  construction; columns from 85 and 96 to 76 and 80 of 120. Second cold review: one wrong count (133 of 220, fixed to
+  133 of 210), plus wording; all fixed.
+- Hugo's wording decisions (2026-12-18, after results, relayed from his chat): H2 reported as "not run" rather than
+  the scorer's mechanical "miss"; no "failed" for readers or the vote, framed as working with a human in the loop;
+  the pre-registered words "not near perfect" kept; added limits on the POC's page OCR (not tested) and scan quality
+  (a possible factor, not measured).

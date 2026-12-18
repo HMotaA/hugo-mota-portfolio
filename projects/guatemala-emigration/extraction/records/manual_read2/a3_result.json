@@ -1,0 +1,116 @@
+{
+ "A3|Chiquimula|1": {
+  "accepted": false,
+  "ref": 59872,
+  "unbacked_cells": 0,
+  "one_digit": []
+ },
+ "A3|Chiquimula|2": {
+  "accepted": false,
+  "ref": 42956,
+  "unbacked_cells": 0,
+  "one_digit": []
+ },
+ "A3|Chiquimula|3": {
+  "accepted": false,
+  "ref": 159526,
+  "unbacked_cells": 0,
+  "one_digit": []
+ },
+ "A3|Chiquimula|7": {
+  "accepted": false,
+  "ref": 2501,
+  "unbacked_cells": 0,
+  "one_digit": []
+ },
+ "A3|Izabal|3": {
+  "accepted": false,
+  "ref": 161245,
+  "unbacked_cells": 0,
+  "one_digit": []
+ },
+ "A3|Izabal|4": {
+  "accepted": true,
+  "ref": 4026,
+  "unbacked_cells": 0,
+  "one_digit": [
+   "A3|Izabal|4|4"
+  ]
+ },
+ "A3|Izabal|5": {
+  "accepted": false,
+  "ref": 22041,
+  "unbacked_cells": 0,
+  "one_digit": []
+ },
+ "A3|Izabal|7": {
+  "accepted": true,
+  "ref": 2491,
+  "unbacked_cells": 0,
+  "one_digit": [
+   "A3|Izabal|4|7"
+  ]
+ },
+ "A3|Jalapa|3": {
+  "accepted": false,
+  "ref": 133685,
+  "unbacked_cells": 0,
+  "one_digit": []
+ },
+ "A3|Zacapa|1": {
+  "accepted": false,
+  "ref": 42839,
+  "unbacked_cells": 0,
+  "one_digit": []
+ },
+ "A3|Zacapa|2": {
+  "accepted": true,
+  "ref": 30282,
+  "unbacked_cells": 0,
+  "one_digit": [
+   "A3|Zacapa|7|2"
+  ]
+ },
+ "A3|Zacapa|5": {
+  "accepted": false,
+  "ref": 14582,
+  "unbacked_cells": 2,
+  "one_digit": []
+ },
+ "C2|Sololá|5": {
+  "accepted": false,
+  "ref": 11148,
+  "unbacked_cells": 0,
+  "one_digit": []
+ },
+ "D1|Retalhuleu|4": {
+  "accepted": false,
+  "ref": 204,
+  "unbacked_cells": 0,
+  "one_digit": []
+ },
+ "D1|Retalhuleu|5": {
+  "accepted": true,
+  "ref": 35,
+  "unbacked_cells": 0,
+  "one_digit": []
+ },
+ "D1|Suchitepéquez|4": {
+  "accepted": false,
+  "ref": 1380,
+  "unbacked_cells": 0,
+  "one_digit": []
+ },
+ "D1|Suchitepéquez|5": {
+  "accepted": true,
+  "ref": 122,
+  "unbacked_cells": 0,
+  "one_digit": []
+ },
+ "D4|Sololá|4": {
+  "accepted": false,
+  "ref": 1454,
+  "unbacked_cells": 0,
+  "one_digit": []
+ }
+}

@@ -1,0 +1,21 @@
+sheet	tool_uses	blind	reason
+columns_test-006	4	yes	
+columns_test-016	5	yes	
+columns_test-032	2	yes	
+columns_test-058	4	yes	
+columns_test-080	5	no	Bash names /private/tmp/claude-501/s/326453045172/scratchpad
+columns_validation-007	2	yes	
+columns_validation-008	2	yes	
+columns_validation-014	2	yes	
+columns_validation-040	7	yes	
+columns_validation-046	2	yes	
+columns_validation-053	2	yes	
+columns_validation-083	2	yes	
+representative-012	2	yes	
+representative-020	2	yes	
+representative-034	2	yes	
+representative-045	4	yes	
+representative-049	2	yes	
+representative-097	6	yes	
+representative-100	4	yes	
+representative-115	2	yes	

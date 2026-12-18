@@ -361,6 +361,10 @@
    "PT018": 6,
    "RUF059": 1,
    "SIM300": 1
+  },
+  "tests/test_vision_reader.py": {
+   "PT018": 6,
+   "RUF100": 1
   }
  },
  "format": [
@@ -459,7 +463,8 @@
   "tests/test_suppress.py",
   "tests/test_target2018.py",
   "tests/test_themes.py",
-  "tests/test_types_muni.py"
+  "tests/test_types_muni.py",
+  "tests/test_vision_reader.py"
  ],
  "mypy": {
   "src/compare.py": {

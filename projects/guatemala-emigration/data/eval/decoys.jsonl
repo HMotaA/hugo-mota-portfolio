@@ -1,0 +1,647 @@
+{"set": "representative", "cell_id": "A10|Quetzaltenango|6|inactiva_total"}
+{"set": "representative", "cell_id": "A11|Escuintla|5|categoria_total"}
+{"set": "representative", "cell_id": "A11|Santa Rosa|11|familiar_no_remunerado"}
+{"set": "representative", "cell_id": "A11|Sololá|0|empleado"}
+{"set": "representative", "cell_id": "A11|Sololá|16|pob_7_14"}
+{"set": "representative", "cell_id": "A11|Sololá|2|pob_7_14"}
+{"set": "representative", "cell_id": "A11|Sololá|7|pob_7_14"}
+{"set": "representative", "cell_id": "A11|Sololá|8|familiar_no_remunerado"}
+{"set": "representative", "cell_id": "A11|Totonicapán|1|empleado"}
+{"set": "representative", "cell_id": "A11|Totonicapán|3|pob_7_14"}
+{"set": "representative", "cell_id": "A11|Totonicapán|6|desocupada_primera_vez"}
+{"set": "representative", "cell_id": "A11|Totonicapán|7|desocupada_primera_vez"}
+{"set": "representative", "cell_id": "A1|Chimaltenango|10|edad_0_6"}
+{"set": "representative", "cell_id": "A1|Chimaltenango|5|edad_60_64"}
+{"set": "representative", "cell_id": "A1|Chimaltenango|7|rural"}
+{"set": "representative", "cell_id": "A1|Chiquimula|10|edad_7_14"}
+{"set": "representative", "cell_id": "A1|Chiquimula|2|edad_60_64"}
+{"set": "representative", "cell_id": "A1|Guatemala|14|poblacion_total"}
+{"set": "representative", "cell_id": "A1|Guatemala|3|mujeres"}
+{"set": "representative", "cell_id": "A1|Jalapa|3|edad_7_14"}
+{"set": "representative", "cell_id": "A1|Jalapa|4|edad_18_59"}
+{"set": "representative", "cell_id": "A1|Jutiapa|0|edad_60_64"}
+{"set": "representative", "cell_id": "A1|Jutiapa|4|hombres"}
+{"set": "representative", "cell_id": "A1|Zacapa|0|mujeres"}
+{"set": "representative", "cell_id": "A1|Zacapa|2|poblacion_total"}
+{"set": "representative", "cell_id": "A2|Alta Verapaz|10|pert_otra"}
+{"set": "representative", "cell_id": "A2|Alta Verapaz|3|poblacion_total"}
+{"set": "representative", "cell_id": "A2|Baja Verapaz|1|pert_maya"}
+{"set": "representative", "cell_id": "A2|Baja Verapaz|7|poblacion_total"}
+{"set": "representative", "cell_id": "A2|Huehuetenango|13|no_indigena"}
+{"set": "representative", "cell_id": "A2|Huehuetenango|17|pert_ladina"}
+{"set": "representative", "cell_id": "A2|Huehuetenango|24|indigena"}
+{"set": "representative", "cell_id": "A2|Quiché|11|pert_otra"}
+{"set": "representative", "cell_id": "A2|San Marcos|28|pert_xinka"}
+{"set": "representative", "cell_id": "A3|Huehuetenango|0|hijo_hijastro"}
+{"set": "representative", "cell_id": "A3|Huehuetenango|12|esposo_companero"}
+{"set": "representative", "cell_id": "A3|Huehuetenango|16|padre_madre"}
+{"set": "representative", "cell_id": "A3|Huehuetenango|21|jefe_hogar"}
+{"set": "representative", "cell_id": "A3|Huehuetenango|27|suegro_suegra"}
+{"set": "representative", "cell_id": "A3|Huehuetenango|3|suegro_suegra"}
+{"set": "representative", "cell_id": "A3|San Marcos|27|hermano"}
+{"set": "representative", "cell_id": "A3|San Marcos|8|no_parientes"}
+{"set": "representative", "cell_id": "A4|Huehuetenango|23|alfabeta_mujeres"}
+{"set": "representative", "cell_id": "A4|Huehuetenango|27|esc_superior"}
+{"set": "representative", "cell_id": "A4|San Marcos|12|esc_preprimaria"}
+{"set": "representative", "cell_id": "A4|San Marcos|28|esc_media_1_3"}
+{"set": "representative", "cell_id": "A4|San Marcos|5|esc_preprimaria"}
+{"set": "representative", "cell_id": "A5|Quetzaltenango|11|causa_falta_dinero"}
+{"set": "representative", "cell_id": "A5|Quetzaltenango|23|causa_no_le_gusta"}
+{"set": "representative", "cell_id": "A5|Quetzaltenango|4|causa_padres_no_quieren"}
+{"set": "representative", "cell_id": "A5|Suchitepéquez|13|causa_padres_no_quieren"}
+{"set": "representative", "cell_id": "A5|Suchitepéquez|14|asist_publico"}
+{"set": "representative", "cell_id": "A5|Suchitepéquez|16|causa_no_hay_escuela"}
+{"set": "representative", "cell_id": "A6|Escuintla|4|casado"}
+{"set": "representative", "cell_id": "A6|Escuintla|5|desocupada_trabajo_antes"}
+{"set": "representative", "cell_id": "A6|Santa Rosa|2|viudo"}
+{"set": "representative", "cell_id": "A6|Totonicapán|2|desocupada_trabajo_antes"}
+{"set": "representative", "cell_id": "A7|Chimaltenango|1|familiar_no_remunerado"}
+{"set": "representative", "cell_id": "A7|Chiquimula|4|activa_total"}
+{"set": "representative", "cell_id": "A7|Chiquimula|7|activa_mujeres"}
+{"set": "representative", "cell_id": "A7|Chiquimula|7|inactiva_total"}
+{"set": "representative", "cell_id": "A7|Guatemala|8|activa_hombres"}
+{"set": "representative", "cell_id": "A7|Jalapa|0|patrono"}
+{"set": "representative", "cell_id": "A7|Jalapa|4|inactiva_mujeres"}
+{"set": "representative", "cell_id": "A7|Jalapa|6|inactiva_total"}
+{"set": "representative", "cell_id": "A7|Jutiapa|13|inactiva_total"}
+{"set": "representative", "cell_id": "A7|Jutiapa|1|categoria_total"}
+{"set": "representative", "cell_id": "A7|Sacatepéquez|3|inactiva_total"}
+{"set": "representative", "cell_id": "A8|Alta Verapaz|14|r05_construccion"}
+{"set": "representative", "cell_id": "A8|Alta Verapaz|3|r08_financieros_seguros_inmuebles_servicios_empresas"}
+{"set": "representative", "cell_id": "A8|Baja Verapaz|3|r01_agricultura_caza_silvicultura_pesca"}
+{"set": "representative", "cell_id": "A8|Baja Verapaz|3|r13_no_especificada"}
+{"set": "representative", "cell_id": "A8|Baja Verapaz|5|r09_administracion_publica_defensa"}
+{"set": "representative", "cell_id": "A8|Huehuetenango|10|r08_financieros_seguros_inmuebles_servicios_empresas"}
+{"set": "representative", "cell_id": "A8|Huehuetenango|23|r12_organizaciones_extraterritoriales"}
+{"set": "representative", "cell_id": "A8|Huehuetenango|27|r06_comercio_restaurantes_hoteles"}
+{"set": "representative", "cell_id": "A8|Huehuetenango|3|r09_administracion_publica_defensa"}
+{"set": "representative", "cell_id": "A8|Huehuetenango|5|r06_comercio_restaurantes_hoteles"}
+{"set": "representative", "cell_id": "A8|Petén|9|r09_administracion_publica_defensa"}
+{"set": "representative", "cell_id": "A8|Petén|9|total"}
+{"set": "representative", "cell_id": "A8|Quiché|12|r03_industria_manufacturera"}
+{"set": "representative", "cell_id": "A8|Quiché|17|r10_ensenanza"}
+{"set": "representative", "cell_id": "A8|Quiché|19|r05_construccion"}
+{"set": "representative", "cell_id": "A8|Quiché|1|total"}
+{"set": "representative", "cell_id": "A8|Quiché|2|r10_ensenanza"}
+{"set": "representative", "cell_id": "A8|San Marcos|25|r01_agricultura_caza_silvicultura_pesca"}
+{"set": "representative", "cell_id": "A8|San Marcos|4|r02_minas_canteras"}
+{"set": "representative", "cell_id": "A9|Huehuetenango|15|o07_oficiales_operarios_artesanos"}
+{"set": "representative", "cell_id": "A9|Huehuetenango|18|o08_operadores_maquinas_montadores"}
+{"set": "representative", "cell_id": "A9|Huehuetenango|25|o07_oficiales_operarios_artesanos"}
+{"set": "representative", "cell_id": "A9|San Marcos|27|o04_empleados_oficina"}
+{"set": "representative", "cell_id": "B1|El Progreso|1|otra_condicion"}
+{"set": "representative", "cell_id": "B1|El Progreso|2|total_hogares"}
+{"set": "representative", "cell_id": "B1|El Progreso|3|en_propiedad"}
+{"set": "representative", "cell_id": "B1|Guatemala|14|viviendas_ocupadas_personas_presentes"}
+{"set": "representative", "cell_id": "B1|Guatemala|2|viviendas_ocupadas_personas_presentes"}
+{"set": "representative", "cell_id": "B1|Jalapa|1|otra_condicion"}
+{"set": "representative", "cell_id": "B1|Jalapa|1|viviendas_ocupadas_personas_presentes"}
+{"set": "representative", "cell_id": "B1|Sacatepéquez|0|cedido_prestado"}
+{"set": "representative", "cell_id": "B1|Santa Rosa|12|cedido_prestado"}
+{"set": "representative", "cell_id": "B1|Santa Rosa|6|viviendas_ocupadas_personas_presentes"}
+{"set": "representative", "cell_id": "B1|Sololá|4|viviendas_ocupadas_personas_presentes"}
+{"set": "representative", "cell_id": "B1|Zacapa|5|cedido_prestado"}
+{"set": "representative", "cell_id": "B1|Zacapa|7|total_hogares"}
+{"set": "representative", "cell_id": "B2|Baja Verapaz|7|rio_lago_manantial"}
+{"set": "representative", "cell_id": "B2|Petén|0|chorro_publico"}
+{"set": "representative", "cell_id": "B2|Quiché|6|rio_lago_manantial"}
+{"set": "representative", "cell_id": "B2|Quiché|7|camion_tonel"}
+{"set": "representative", "cell_id": "B3|Alta Verapaz|11|exclusivo_total"}
+{"set": "representative", "cell_id": "B3|Baja Verapaz|4|compartido_total"}
+{"set": "representative", "cell_id": "B3|Baja Verapaz|5|compartido_excusado_lavable"}
+{"set": "representative", "cell_id": "B3|Escuintla|0|exclusivo_letrina_pozo_ciego"}
+{"set": "representative", "cell_id": "B3|Escuintla|11|compartido_letrina_pozo_ciego"}
+{"set": "representative", "cell_id": "B3|Escuintla|8|disponen_servicio"}
+{"set": "representative", "cell_id": "B3|Huehuetenango|25|exclusivo_letrina_pozo_ciego"}
+{"set": "representative", "cell_id": "B3|Huehuetenango|30|exclusivo_inodoro_drenaje"}
+{"set": "representative", "cell_id": "B3|Huehuetenango|3|compartido_excusado_lavable"}
+{"set": "representative", "cell_id": "B3|Huehuetenango|9|exclusivo_inodoro_fosa_septica"}
+{"set": "representative", "cell_id": "B3|Izabal|2|exclusivo_inodoro_drenaje"}
+{"set": "representative", "cell_id": "B3|Jalapa|2|exclusivo_inodoro_fosa_septica"}
+{"set": "representative", "cell_id": "B3|Jutiapa|11|total_hogares"}
+{"set": "representative", "cell_id": "B3|Petén|8|exclusivo_letrina_pozo_ciego"}
+{"set": "representative", "cell_id": "B3|Petén|9|compartido_excusado_lavable"}
+{"set": "representative", "cell_id": "B3|Quiché|13|exclusivo_letrina_pozo_ciego"}
+{"set": "representative", "cell_id": "B3|Quiché|16|compartido_excusado_lavable"}
+{"set": "representative", "cell_id": "B3|Quiché|17|compartido_inodoro_fosa_septica"}
+{"set": "representative", "cell_id": "B3|Quiché|2|exclusivo_inodoro_drenaje"}
+{"set": "representative", "cell_id": "B3|Quiché|7|compartido_excusado_lavable"}
+{"set": "representative", "cell_id": "B3|San Marcos|16|compartido_inodoro_drenaje"}
+{"set": "representative", "cell_id": "B3|Santa Rosa|13|disponen_servicio"}
+{"set": "representative", "cell_id": "B3|Santa Rosa|7|no_disponen"}
+{"set": "representative", "cell_id": "B3|Sololá|16|exclusivo_letrina_pozo_ciego"}
+{"set": "representative", "cell_id": "B3|Sololá|17|compartido_letrina_pozo_ciego"}
+{"set": "representative", "cell_id": "B3|Sololá|18|exclusivo_inodoro_fosa_septica"}
+{"set": "representative", "cell_id": "B3|Sololá|2|disponen_servicio"}
+{"set": "representative", "cell_id": "B3|Sololá|3|compartido_excusado_lavable"}
+{"set": "representative", "cell_id": "B3|Totonicapán|0|compartido_inodoro_drenaje"}
+{"set": "representative", "cell_id": "B4|Huehuetenango|17|total_hogares"}
+{"set": "representative", "cell_id": "B4|Huehuetenango|19|alumbrado_electrico"}
+{"set": "representative", "cell_id": "B4|Huehuetenango|1|cocinan_total"}
+{"set": "representative", "cell_id": "B4|Huehuetenango|24|alumbrado_gas_corriente"}
+{"set": "representative", "cell_id": "B4|Huehuetenango|24|cocina_gas_propano"}
+{"set": "representative", "cell_id": "B4|Huehuetenango|26|cocina_carbon"}
+{"set": "representative", "cell_id": "B4|Huehuetenango|8|alumbrado_gas_corriente"}
+{"set": "representative", "cell_id": "B4|Quetzaltenango|22|alumbrado_electrico"}
+{"set": "representative", "cell_id": "B4|Quetzaltenango|2|cocina_gas_propano"}
+{"set": "representative", "cell_id": "B4|Quetzaltenango|3|alumbrado_electrico"}
+{"set": "representative", "cell_id": "B4|Quetzaltenango|3|cocina_gas_propano"}
+{"set": "representative", "cell_id": "B4|Quetzaltenango|5|cocina_gas_corriente"}
+{"set": "representative", "cell_id": "B4|Retalhuleu|2|alumbrado_panel_solar"}
+{"set": "representative", "cell_id": "B4|Retalhuleu|3|alumbrado_gas_corriente"}
+{"set": "representative", "cell_id": "B4|San Marcos|0|alumbrado_otro"}
+{"set": "representative", "cell_id": "B4|San Marcos|10|cocina_carbon"}
+{"set": "representative", "cell_id": "B4|San Marcos|17|cocina_lena"}
+{"set": "representative", "cell_id": "B4|San Marcos|27|no_cocinan"}
+{"set": "representative", "cell_id": "B4|San Marcos|8|no_cocinan"}
+{"set": "representative", "cell_id": "B4|Suchitepéquez|11|cocina_gas_corriente"}
+{"set": "representative", "cell_id": "B4|Suchitepéquez|13|cocina_carbon"}
+{"set": "representative", "cell_id": "B4|Suchitepéquez|13|cocina_electricidad"}
+{"set": "representative", "cell_id": "B4|Suchitepéquez|6|no_cocinan"}
+{"set": "representative", "cell_id": "C1|Escuintla|5|ceguera"}
+{"set": "representative", "cell_id": "C1|Santa Rosa|13|otra_discapacidad"}
+{"set": "representative", "cell_id": "C1|Santa Rosa|2|ceguera"}
+{"set": "representative", "cell_id": "C1|Santa Rosa|4|extremidades"}
+{"set": "representative", "cell_id": "C1|Santa Rosa|7|otra_discapacidad"}
+{"set": "representative", "cell_id": "C1|Sololá|18|otra_discapacidad"}
+{"set": "representative", "cell_id": "C2|Chimaltenango|15|servicio_municipal"}
+{"set": "representative", "cell_id": "C2|Chimaltenango|2|otra"}
+{"set": "representative", "cell_id": "C2|Chiquimula|0|actividad_economica_urbana"}
+{"set": "representative", "cell_id": "C2|Chiquimula|10|otra"}
+{"set": "representative", "cell_id": "C2|Chiquimula|3|la_queman"}
+{"set": "representative", "cell_id": "C2|Chiquimula|4|servicio_municipal"}
+{"set": "representative", "cell_id": "C2|Chiquimula|6|la_queman"}
+{"set": "representative", "cell_id": "C2|Escuintla|0|servicio_privado"}
+{"set": "representative", "cell_id": "C2|Escuintla|10|actividad_economica_rural"}
+{"set": "representative", "cell_id": "C2|Escuintla|2|la_tiran_cualquier_lugar"}
+{"set": "representative", "cell_id": "C2|Escuintla|3|la_tiran_cualquier_lugar"}
+{"set": "representative", "cell_id": "C2|Escuintla|7|total_hogares"}
+{"set": "representative", "cell_id": "C2|Escuintla|8|actividad_economica_rural"}
+{"set": "representative", "cell_id": "C2|Guatemala|15|otra"}
+{"set": "representative", "cell_id": "C2|Guatemala|3|otra"}
+{"set": "representative", "cell_id": "C2|Jutiapa|16|la_tiran_cualquier_lugar"}
+{"set": "representative", "cell_id": "C2|Jutiapa|4|la_entierran"}
+{"set": "representative", "cell_id": "C2|Jutiapa|4|la_queman"}
+{"set": "representative", "cell_id": "C2|Jutiapa|5|la_tiran_cualquier_lugar"}
+{"set": "representative", "cell_id": "C2|Santa Rosa|11|la_queman"}
+{"set": "representative", "cell_id": "C2|Santa Rosa|12|total_hogares"}
+{"set": "representative", "cell_id": "C2|Santa Rosa|5|actividad_economica_urbana"}
+{"set": "representative", "cell_id": "C2|Sololá|2|total_hogares"}
+{"set": "representative", "cell_id": "C2|Sololá|3|actividad_economica_urbana"}
+{"set": "representative", "cell_id": "C2|Sololá|6|servicio_municipal"}
+{"set": "representative", "cell_id": "C2|Totonicapán|1|actividad_economica_urbana"}
+{"set": "representative", "cell_id": "C2|Zacapa|5|la_tiran_cualquier_lugar"}
+{"set": "representative", "cell_id": "D1|Alta Verapaz|15|locales_colectivos"}
+{"set": "representative", "cell_id": "D1|Alta Verapaz|7|ocupados_total"}
+{"set": "representative", "cell_id": "D1|Petén|11|locales_total"}
+{"set": "representative", "cell_id": "D1|Quetzaltenango|10|ocupados_uso_temporal"}
+{"set": "representative", "cell_id": "D1|Quetzaltenango|13|desocupados_total"}
+{"set": "representative", "cell_id": "D1|Quetzaltenango|18|desocupados_en_construccion"}
+{"set": "representative", "cell_id": "D1|Quetzaltenango|3|locales_particulares"}
+{"set": "representative", "cell_id": "D1|Quetzaltenango|4|desocupados_en_construccion"}
+{"set": "representative", "cell_id": "D1|Quetzaltenango|8|poblacion_sin_local"}
+{"set": "representative", "cell_id": "D1|Quiché|15|desocupados_abandonado"}
+{"set": "representative", "cell_id": "D1|Quiché|1|locales_total"}
+{"set": "representative", "cell_id": "D1|Quiché|4|desocupados_en_construccion"}
+{"set": "representative", "cell_id": "D1|Suchitepéquez|10|poblacion_particulares"}
+{"set": "representative", "cell_id": "D1|Suchitepéquez|2|desocupados_en_construccion"}
+{"set": "representative", "cell_id": "D1|Suchitepéquez|3|desocupados_alquilar_vender"}
+{"set": "representative", "cell_id": "D1|Suchitepéquez|9|poblacion_particulares"}
+{"set": "representative", "cell_id": "D2|Huehuetenango|23|casa_improvisada"}
+{"set": "representative", "cell_id": "D2|San Marcos|6|apartamento"}
+{"set": "representative", "cell_id": "D3|Escuintla|9|ladrillo"}
+{"set": "representative", "cell_id": "D3|Quetzaltenango|0|adobe"}
+{"set": "representative", "cell_id": "D3|Quetzaltenango|11|lamina_metalica"}
+{"set": "representative", "cell_id": "D3|Quetzaltenango|17|lepa_palo_cana"}
+{"set": "representative", "cell_id": "D3|Quetzaltenango|20|ladrillo"}
+{"set": "representative", "cell_id": "D3|Quetzaltenango|22|madera"}
+{"set": "representative", "cell_id": "D3|Quetzaltenango|5|otro"}
+{"set": "representative", "cell_id": "D3|Quetzaltenango|6|madera"}
+{"set": "representative", "cell_id": "D3|Retalhuleu|0|block"}
+{"set": "representative", "cell_id": "D3|Retalhuleu|2|bajareque"}
+{"set": "representative", "cell_id": "D3|Sololá|11|adobe"}
+{"set": "representative", "cell_id": "D3|Sololá|12|block"}
+{"set": "representative", "cell_id": "D3|Sololá|3|lamina_metalica"}
+{"set": "representative", "cell_id": "D3|Suchitepéquez|11|adobe"}
+{"set": "representative", "cell_id": "D3|Suchitepéquez|14|lamina_metalica"}
+{"set": "representative", "cell_id": "D3|Suchitepéquez|18|ladrillo"}
+{"set": "representative", "cell_id": "D3|Suchitepéquez|2|ladrillo"}
+{"set": "representative", "cell_id": "D3|Totonicapán|3|lamina_metalica"}
+{"set": "representative", "cell_id": "D3|Totonicapán|5|otro"}
+{"set": "representative", "cell_id": "D4|Escuintla|12|asbesto_cemento"}
+{"set": "representative", "cell_id": "D4|Escuintla|3|otro"}
+{"set": "representative", "cell_id": "D4|Santa Rosa|11|otro"}
+{"set": "representative", "cell_id": "D4|Santa Rosa|7|total_viviendas"}
+{"set": "representative", "cell_id": "D4|Santa Rosa|8|otro"}
+{"set": "representative", "cell_id": "D4|Sololá|9|total_viviendas"}
+{"set": "representative", "cell_id": "D4|Totonicapán|2|otro"}
+{"set": "representative", "cell_id": "D4|Totonicapán|7|concreto"}
+{"set": "representative", "cell_id": "D5|Chimaltenango|7|otro"}
+{"set": "representative", "cell_id": "D5|Chimaltenango|8|otro"}
+{"set": "representative", "cell_id": "D5|Chiquimula|3|total_viviendas"}
+{"set": "representative", "cell_id": "D5|Chiquimula|4|otro"}
+{"set": "representative", "cell_id": "D5|Guatemala|11|tierra"}
+{"set": "representative", "cell_id": "D5|Guatemala|14|ladrillo_barro"}
+{"set": "representative", "cell_id": "D5|Guatemala|5|torta_cemento"}
+{"set": "representative", "cell_id": "D5|Jutiapa|12|parque"}
+{"set": "representative", "cell_id": "D5|Jutiapa|8|total_viviendas"}
+{"set": "representative", "cell_id": "D5|Sacatepéquez|4|otro"}
+{"set": "representative", "cell_id": "D5|Sacatepéquez|9|otro"}
+{"set": "representative", "cell_id": "D5|Zacapa|3|parque"}
+{"set": "representative", "cell_id": "D5|Zacapa|4|tierra"}
+{"set": "hard", "cell_id": "A3|Chiquimula|8|poblacion_locales_particulares"}
+{"set": "hard", "cell_id": "A3|Izabal|0|poblacion_locales_particulares"}
+{"set": "hard", "cell_id": "A3|Jalapa|3|yerno_nuera"}
+{"set": "hard", "cell_id": "A3|Jalapa|6|hermano"}
+{"set": "hard", "cell_id": "A3|Jalapa|6|otro_pariente"}
+{"set": "hard", "cell_id": "A3|Jutiapa|3|hermano"}
+{"set": "hard", "cell_id": "A3|Jutiapa|9|otro_pariente"}
+{"set": "hard", "cell_id": "A3|Zacapa|0|poblacion_locales_particulares"}
+{"set": "hard", "cell_id": "A3|Zacapa|5|hijo_hijastro"}
+{"set": "hard", "cell_id": "A3|Zacapa|6|hijo_hijastro"}
+{"set": "hard", "cell_id": "B2|Quiché|4|rio_lago_manantial"}
+{"set": "hard", "cell_id": "C1|Sololá|6|ceguera"}
+{"set": "hard", "cell_id": "C2|Jalapa|3|otra"}
+{"set": "hard", "cell_id": "D1|Retalhuleu|5|desocupados_alquilar_vender"}
+{"set": "hard", "cell_id": "D2|San Marcos|22|casa_formal"}
+{"set": "hard", "cell_id": "D3|Sololá|8|otro"}
+{"set": "hard", "cell_id": "D3|Suchitepéquez|0|otro"}
+{"set": "hard", "cell_id": "D3|Suchitepéquez|2|concreto"}
+{"set": "hard", "cell_id": "D5|Chimaltenango|10|madera"}
+{"set": "hard", "cell_id": "D5|Chimaltenango|1|otro"}
+{"set": "hard", "cell_id": "D5|Sacatepéquez|3|tierra"}
+{"set": "columns_test", "cell_id": "A10|Suchitepéquez|13|solo_estudio"}
+{"set": "columns_test", "cell_id": "A10|Suchitepéquez|16|solo_renta_jubilacion"}
+{"set": "columns_test", "cell_id": "A11|Santa Rosa|13|cuenta_propia"}
+{"set": "columns_test", "cell_id": "A11|Sololá|2|cuenta_propia"}
+{"set": "columns_test", "cell_id": "A11|Sololá|8|activa_total"}
+{"set": "columns_test", "cell_id": "A11|Sololá|8|categoria_total"}
+{"set": "columns_test", "cell_id": "A11|Sololá|9|cuenta_propia"}
+{"set": "columns_test", "cell_id": "A1|Guatemala|8|rural"}
+{"set": "columns_test", "cell_id": "A1|Guatemala|9|edad_60_64"}
+{"set": "columns_test", "cell_id": "A1|Izabal|2|edad_0_6"}
+{"set": "columns_test", "cell_id": "A1|Izabal|4|edad_0_6"}
+{"set": "columns_test", "cell_id": "A1|Sacatepéquez|3|edad_60_64"}
+{"set": "columns_test", "cell_id": "A1|Sacatepéquez|5|edad_7_14"}
+{"set": "columns_test", "cell_id": "A1|Sacatepéquez|8|urbana"}
+{"set": "columns_test", "cell_id": "A1|Zacapa|8|edad_18_59"}
+{"set": "columns_test", "cell_id": "A1|Zacapa|8|urbana"}
+{"set": "columns_test", "cell_id": "A2|Alta Verapaz|0|pert_xinka"}
+{"set": "columns_test", "cell_id": "A2|Alta Verapaz|5|pert_ladina"}
+{"set": "columns_test", "cell_id": "A2|Baja Verapaz|1|pert_garifuna"}
+{"set": "columns_test", "cell_id": "A2|Huehuetenango|15|idioma_xinka"}
+{"set": "columns_test", "cell_id": "A2|Huehuetenango|3|pert_maya"}
+{"set": "columns_test", "cell_id": "A2|Petén|2|idioma_otro"}
+{"set": "columns_test", "cell_id": "A2|Petén|7|pert_otra"}
+{"set": "columns_test", "cell_id": "A2|Quiché|10|idioma_xinka"}
+{"set": "columns_test", "cell_id": "A2|Quiché|10|pert_garifuna"}
+{"set": "columns_test", "cell_id": "A2|Quiché|15|pert_otra"}
+{"set": "columns_test", "cell_id": "A2|San Marcos|0|idioma_espanol"}
+{"set": "columns_test", "cell_id": "A2|San Marcos|15|idioma_total_3mas"}
+{"set": "columns_test", "cell_id": "A2|San Marcos|17|idioma_total_3mas"}
+{"set": "columns_test", "cell_id": "A2|San Marcos|27|indigena"}
+{"set": "columns_test", "cell_id": "A2|San Marcos|8|pert_garifuna"}
+{"set": "columns_test", "cell_id": "A3|Huehuetenango|26|hijo_hijastro"}
+{"set": "columns_test", "cell_id": "A3|Huehuetenango|27|poblacion_locales_particulares"}
+{"set": "columns_test", "cell_id": "A3|Huehuetenango|28|otro_pariente"}
+{"set": "columns_test", "cell_id": "A3|San Marcos|17|esposo_companero"}
+{"set": "columns_test", "cell_id": "A3|San Marcos|9|poblacion_locales_particulares"}
+{"set": "columns_test", "cell_id": "A4|Huehuetenango|10|esc_primaria_1_3"}
+{"set": "columns_test", "cell_id": "A4|Huehuetenango|15|esc_superior"}
+{"set": "columns_test", "cell_id": "A4|Huehuetenango|16|esc_superior"}
+{"set": "columns_test", "cell_id": "A4|Huehuetenango|26|esc_preprimaria"}
+{"set": "columns_test", "cell_id": "A4|Huehuetenango|26|esc_superior"}
+{"set": "columns_test", "cell_id": "A4|Huehuetenango|5|alfabeta_mujeres"}
+{"set": "columns_test", "cell_id": "A4|Huehuetenango|6|esc_primaria_1_3"}
+{"set": "columns_test", "cell_id": "A4|San Marcos|18|alfabeta_mujeres"}
+{"set": "columns_test", "cell_id": "A5|Retalhuleu|1|no_asistio"}
+{"set": "columns_test", "cell_id": "A5|Suchitepéquez|12|causa_otra"}
+{"set": "columns_test", "cell_id": "A5|Suchitepéquez|4|causa_falta_dinero"}
+{"set": "columns_test", "cell_id": "A6|Escuintla|0|unido"}
+{"set": "columns_test", "cell_id": "A6|Escuintla|6|desocupada_trabajo_antes"}
+{"set": "columns_test", "cell_id": "A6|Escuintla|8|pea_ocupada"}
+{"set": "columns_test", "cell_id": "A6|Santa Rosa|11|viudo"}
+{"set": "columns_test", "cell_id": "A6|Santa Rosa|5|divorciado_separado"}
+{"set": "columns_test", "cell_id": "A6|Santa Rosa|7|pea_ocupada"}
+{"set": "columns_test", "cell_id": "A6|Sololá|18|desocupada_trabajo_antes"}
+{"set": "columns_test", "cell_id": "A6|Totonicapán|0|divorciado_separado"}
+{"set": "columns_test", "cell_id": "A6|Totonicapán|3|casado"}
+{"set": "columns_test", "cell_id": "A6|Totonicapán|7|casado"}
+{"set": "columns_test", "cell_id": "A6|Totonicapán|7|desocupada_primera_vez"}
+{"set": "columns_test", "cell_id": "A7|Chimaltenango|5|activa_hombres"}
+{"set": "columns_test", "cell_id": "A7|Chimaltenango|6|activa_total"}
+{"set": "columns_test", "cell_id": "A7|El Progreso|1|activa_hombres"}
+{"set": "columns_test", "cell_id": "A7|Guatemala|13|activa_mujeres"}
+{"set": "columns_test", "cell_id": "A7|Guatemala|14|familiar_no_remunerado"}
+{"set": "columns_test", "cell_id": "A7|Guatemala|1|empleado_privado"}
+{"set": "columns_test", "cell_id": "A7|Guatemala|5|inactiva_hombres"}
+{"set": "columns_test", "cell_id": "A7|Guatemala|7|patrono"}
+{"set": "columns_test", "cell_id": "A7|Izabal|4|patrono"}
+{"set": "columns_test", "cell_id": "A7|Jalapa|0|empleado_publico"}
+{"set": "columns_test", "cell_id": "A7|Jutiapa|12|activa_hombres"}
+{"set": "columns_test", "cell_id": "A7|Jutiapa|16|activa_hombres"}
+{"set": "columns_test", "cell_id": "A7|Sacatepéquez|5|empleado_privado"}
+{"set": "columns_test", "cell_id": "A8|Alta Verapaz|0|r09_administracion_publica_defensa"}
+{"set": "columns_test", "cell_id": "A8|Alta Verapaz|13|r03_industria_manufacturera"}
+{"set": "columns_test", "cell_id": "A8|Alta Verapaz|3|r02_minas_canteras"}
+{"set": "columns_test", "cell_id": "A8|Baja Verapaz|0|r06_comercio_restaurantes_hoteles"}
+{"set": "columns_test", "cell_id": "A8|Huehuetenango|14|r09_administracion_publica_defensa"}
+{"set": "columns_test", "cell_id": "A8|Huehuetenango|21|r01_agricultura_caza_silvicultura_pesca"}
+{"set": "columns_test", "cell_id": "A8|Huehuetenango|5|r08_financieros_seguros_inmuebles_servicios_empresas"}
+{"set": "columns_test", "cell_id": "A8|Petén|6|r06_comercio_restaurantes_hoteles"}
+{"set": "columns_test", "cell_id": "A8|Quiché|14|r06_comercio_restaurantes_hoteles"}
+{"set": "columns_test", "cell_id": "A8|Quiché|16|r04_electricidad_gas_agua"}
+{"set": "columns_test", "cell_id": "A8|Quiché|9|r04_electricidad_gas_agua"}
+{"set": "columns_test", "cell_id": "A8|San Marcos|0|r03_industria_manufacturera"}
+{"set": "columns_test", "cell_id": "A8|San Marcos|12|r03_industria_manufacturera"}
+{"set": "columns_test", "cell_id": "A8|San Marcos|13|total"}
+{"set": "columns_test", "cell_id": "A8|San Marcos|17|r03_industria_manufacturera"}
+{"set": "columns_test", "cell_id": "A8|San Marcos|7|r12_organizaciones_extraterritoriales"}
+{"set": "columns_test", "cell_id": "A9|Huehuetenango|27|o03_tecnicos_nivel_medio"}
+{"set": "columns_test", "cell_id": "A9|Huehuetenango|30|o09_no_calificados"}
+{"set": "columns_test", "cell_id": "A9|San Marcos|0|o03_tecnicos_nivel_medio"}
+{"set": "columns_test", "cell_id": "A9|San Marcos|11|o01_directivos_poder_ejecutivo_legislativo"}
+{"set": "columns_test", "cell_id": "A9|San Marcos|11|o06_agricultores_calificados"}
+{"set": "columns_test", "cell_id": "A9|San Marcos|16|o04_empleados_oficina"}
+{"set": "columns_test", "cell_id": "A9|San Marcos|18|o09_no_calificados"}
+{"set": "columns_test", "cell_id": "B1|Chimaltenango|8|cedido_prestado"}
+{"set": "columns_test", "cell_id": "B1|Chiquimula|9|en_propiedad"}
+{"set": "columns_test", "cell_id": "B1|Guatemala|3|otra_condicion"}
+{"set": "columns_test", "cell_id": "B1|Jutiapa|10|total_hogares"}
+{"set": "columns_test", "cell_id": "B1|Jutiapa|13|en_propiedad"}
+{"set": "columns_test", "cell_id": "B1|Sacatepéquez|7|total_hogares"}
+{"set": "columns_test", "cell_id": "B1|Santa Rosa|9|cedido_prestado"}
+{"set": "columns_test", "cell_id": "B1|Totonicapán|2|cedido_prestado"}
+{"set": "columns_test", "cell_id": "B2|Alta Verapaz|14|total_hogares"}
+{"set": "columns_test", "cell_id": "B2|Alta Verapaz|8|chorro_publico"}
+{"set": "columns_test", "cell_id": "B2|Baja Verapaz|5|camion_tonel"}
+{"set": "columns_test", "cell_id": "B2|Quiché|17|chorro_publico"}
+{"set": "columns_test", "cell_id": "B2|Quiché|8|chorro_publico"}
+{"set": "columns_test", "cell_id": "B3|Chiquimula|0|compartido_inodoro_drenaje"}
+{"set": "columns_test", "cell_id": "B3|Chiquimula|7|compartido_letrina_pozo_ciego"}
+{"set": "columns_test", "cell_id": "B3|Escuintla|0|exclusivo_total"}
+{"set": "columns_test", "cell_id": "B3|Escuintla|10|compartido_excusado_lavable"}
+{"set": "columns_test", "cell_id": "B3|Escuintla|8|total_hogares"}
+{"set": "columns_test", "cell_id": "B3|Huehuetenango|11|exclusivo_letrina_pozo_ciego"}
+{"set": "columns_test", "cell_id": "B3|Huehuetenango|15|compartido_total"}
+{"set": "columns_test", "cell_id": "B3|Huehuetenango|9|compartido_excusado_lavable"}
+{"set": "columns_test", "cell_id": "B3|Izabal|0|compartido_inodoro_fosa_septica"}
+{"set": "columns_test", "cell_id": "B3|Jalapa|5|compartido_excusado_lavable"}
+{"set": "columns_test", "cell_id": "B3|Jutiapa|5|compartido_inodoro_fosa_septica"}
+{"set": "columns_test", "cell_id": "B3|Petén|4|compartido_inodoro_fosa_septica"}
+{"set": "columns_test", "cell_id": "B3|Petén|5|exclusivo_inodoro_fosa_septica"}
+{"set": "columns_test", "cell_id": "B3|Quiché|10|exclusivo_inodoro_drenaje"}
+{"set": "columns_test", "cell_id": "B3|Quiché|13|disponen_servicio"}
+{"set": "columns_test", "cell_id": "B3|Quiché|15|exclusivo_letrina_pozo_ciego"}
+{"set": "columns_test", "cell_id": "B3|Quiché|17|exclusivo_inodoro_fosa_septica"}
+{"set": "columns_test", "cell_id": "B3|Quiché|2|compartido_inodoro_fosa_septica"}
+{"set": "columns_test", "cell_id": "B3|Quiché|3|exclusivo_inodoro_fosa_septica"}
+{"set": "columns_test", "cell_id": "B3|Quiché|3|total_hogares"}
+{"set": "columns_test", "cell_id": "B3|San Marcos|22|exclusivo_excusado_lavable"}
+{"set": "columns_test", "cell_id": "B3|San Marcos|25|exclusivo_letrina_pozo_ciego"}
+{"set": "columns_test", "cell_id": "B3|San Marcos|28|total_hogares"}
+{"set": "columns_test", "cell_id": "B3|San Marcos|6|compartido_inodoro_drenaje"}
+{"set": "columns_test", "cell_id": "B3|San Marcos|6|total_hogares"}
+{"set": "columns_test", "cell_id": "B3|Santa Rosa|10|exclusivo_letrina_pozo_ciego"}
+{"set": "columns_test", "cell_id": "B3|Sololá|0|exclusivo_letrina_pozo_ciego"}
+{"set": "columns_test", "cell_id": "B4|Huehuetenango|12|cocina_gas_corriente"}
+{"set": "columns_test", "cell_id": "B4|Huehuetenango|12|total_hogares"}
+{"set": "columns_test", "cell_id": "B4|Huehuetenango|3|alumbrado_gas_corriente"}
+{"set": "columns_test", "cell_id": "B4|Huehuetenango|3|alumbrado_otro"}
+{"set": "columns_test", "cell_id": "B4|Quetzaltenango|12|alumbrado_candela"}
+{"set": "columns_test", "cell_id": "B4|Suchitepéquez|15|total_hogares"}
+{"set": "columns_test", "cell_id": "B4|Suchitepéquez|6|cocina_carbon"}
+{"set": "columns_test", "cell_id": "C1|Sololá|7|hogares_con_discapacidad"}
+{"set": "columns_test", "cell_id": "C2|Chiquimula|8|servicio_privado"}
+{"set": "columns_test", "cell_id": "C2|Guatemala|6|actividad_economica_rural"}
+{"set": "columns_test", "cell_id": "C2|Jalapa|3|servicio_municipal"}
+{"set": "columns_test", "cell_id": "C2|Jutiapa|16|otra"}
+{"set": "columns_test", "cell_id": "C2|Santa Rosa|4|actividad_economica_rural"}
+{"set": "columns_test", "cell_id": "C2|Santa Rosa|6|servicio_municipal"}
+{"set": "columns_test", "cell_id": "C2|Zacapa|0|la_queman"}
+{"set": "columns_test", "cell_id": "D1|Alta Verapaz|8|locales_total"}
+{"set": "columns_test", "cell_id": "D1|Petén|10|poblacion_particulares"}
+{"set": "columns_test", "cell_id": "D1|Petén|2|ocupados_total"}
+{"set": "columns_test", "cell_id": "D1|Petén|3|ocupados_personas_presentes"}
+{"set": "columns_test", "cell_id": "D1|Petén|3|ocupados_total"}
+{"set": "columns_test", "cell_id": "D1|Quetzaltenango|17|ocupados_uso_temporal"}
+{"set": "columns_test", "cell_id": "D1|Quetzaltenango|20|ocupados_personas_presentes"}
+{"set": "columns_test", "cell_id": "D1|Quiché|0|desocupados_abandonado"}
+{"set": "columns_test", "cell_id": "D1|Quiché|0|desocupados_alquilar_vender"}
+{"set": "columns_test", "cell_id": "D1|Quiché|0|desocupados_total"}
+{"set": "columns_test", "cell_id": "D1|Quiché|17|ocupados_personas_presentes"}
+{"set": "columns_test", "cell_id": "D1|Quiché|4|poblacion_sin_local"}
+{"set": "columns_test", "cell_id": "D1|Quiché|5|ocupados_uso_temporal"}
+{"set": "columns_test", "cell_id": "D1|Retalhuleu|3|desocupados_abandonado"}
+{"set": "columns_test", "cell_id": "D1|Suchitepéquez|0|desocupados_alquilar_vender"}
+{"set": "columns_test", "cell_id": "D1|Suchitepéquez|1|ocupados_uso_temporal"}
+{"set": "columns_test", "cell_id": "D1|Suchitepéquez|5|ocupados_uso_temporal"}
+{"set": "columns_test", "cell_id": "D1|Suchitepéquez|9|ocupados_total"}
+{"set": "columns_test", "cell_id": "D2|Huehuetenango|4|total_viviendas"}
+{"set": "columns_test", "cell_id": "D2|San Marcos|0|otro_tipo"}
+{"set": "columns_test", "cell_id": "D2|San Marcos|16|casa_improvisada"}
+{"set": "columns_test", "cell_id": "D2|San Marcos|20|cuarto_casa_vecindad"}
+{"set": "columns_test", "cell_id": "D2|San Marcos|20|rancho"}
+{"set": "columns_test", "cell_id": "D3|Quetzaltenango|15|madera"}
+{"set": "columns_test", "cell_id": "D3|Quetzaltenango|1|lepa_palo_cana"}
+{"set": "columns_test", "cell_id": "D3|Quetzaltenango|3|lepa_palo_cana"}
+{"set": "columns_test", "cell_id": "D3|Quetzaltenango|4|otro"}
+{"set": "columns_test", "cell_id": "D3|Retalhuleu|4|concreto"}
+{"set": "columns_test", "cell_id": "D3|Santa Rosa|0|concreto"}
+{"set": "columns_test", "cell_id": "D3|Santa Rosa|6|madera"}
+{"set": "columns_test", "cell_id": "D3|Santa Rosa|8|concreto"}
+{"set": "columns_test", "cell_id": "D3|Sololá|11|lamina_metalica"}
+{"set": "columns_test", "cell_id": "D3|Suchitepéquez|13|madera"}
+{"set": "columns_test", "cell_id": "D3|Totonicapán|3|bajareque"}
+{"set": "columns_test", "cell_id": "D4|Sololá|18|paja_palma"}
+{"set": "columns_test", "cell_id": "D4|Sololá|4|concreto"}
+{"set": "columns_test", "cell_id": "D4|Sololá|5|asbesto_cemento"}
+{"set": "columns_test", "cell_id": "D4|Totonicapán|5|paja_palma"}
+{"set": "columns_test", "cell_id": "D5|Chimaltenango|0|otro"}
+{"set": "columns_test", "cell_id": "D5|Chiquimula|10|no_establecido"}
+{"set": "columns_test", "cell_id": "D5|Guatemala|7|tierra"}
+{"set": "columns_test", "cell_id": "D5|Guatemala|8|parque"}
+{"set": "columns_test", "cell_id": "D5|Jalapa|5|torta_cemento"}
+{"set": "columns_test", "cell_id": "D5|Jutiapa|14|ladrillo_cemento"}
+{"set": "columns_test", "cell_id": "D5|Sacatepéquez|9|no_establecido"}
+{"set": "columns_validation", "cell_id": "A10|Retalhuleu|7|inactiva_total"}
+{"set": "columns_validation", "cell_id": "A10|Suchitepéquez|1|no_trabajo"}
+{"set": "columns_validation", "cell_id": "A11|Escuintla|1|categoria_total"}
+{"set": "columns_validation", "cell_id": "A11|Escuintla|5|familiar_no_remunerado"}
+{"set": "columns_validation", "cell_id": "A11|Santa Rosa|0|pob_7_14"}
+{"set": "columns_validation", "cell_id": "A11|Santa Rosa|12|categoria_total"}
+{"set": "columns_validation", "cell_id": "A11|Santa Rosa|4|familiar_no_remunerado"}
+{"set": "columns_validation", "cell_id": "A11|Santa Rosa|9|cuenta_propia"}
+{"set": "columns_validation", "cell_id": "A11|Sololá|16|inactiva"}
+{"set": "columns_validation", "cell_id": "A11|Sololá|6|categoria_total"}
+{"set": "columns_validation", "cell_id": "A11|Totonicapán|4|familiar_no_remunerado"}
+{"set": "columns_validation", "cell_id": "A1|Chimaltenango|10|edad_18_59"}
+{"set": "columns_validation", "cell_id": "A1|Chimaltenango|14|edad_18_59"}
+{"set": "columns_validation", "cell_id": "A1|Chimaltenango|5|edad_65_mas"}
+{"set": "columns_validation", "cell_id": "A1|Chiquimula|2|edad_7_14"}
+{"set": "columns_validation", "cell_id": "A1|El Progreso|3|rural"}
+{"set": "columns_validation", "cell_id": "A1|Guatemala|10|edad_15_17"}
+{"set": "columns_validation", "cell_id": "A1|Guatemala|14|edad_18_59"}
+{"set": "columns_validation", "cell_id": "A1|Guatemala|2|edad_7_14"}
+{"set": "columns_validation", "cell_id": "A1|Guatemala|4|rural"}
+{"set": "columns_validation", "cell_id": "A1|Guatemala|5|poblacion_total"}
+{"set": "columns_validation", "cell_id": "A1|Izabal|2|rural"}
+{"set": "columns_validation", "cell_id": "A1|Jalapa|0|rural"}
+{"set": "columns_validation", "cell_id": "A1|Jalapa|6|edad_7_14"}
+{"set": "columns_validation", "cell_id": "A1|Jutiapa|12|hombres"}
+{"set": "columns_validation", "cell_id": "A1|Sacatepéquez|10|hombres"}
+{"set": "columns_validation", "cell_id": "A1|Zacapa|0|edad_0_6"}
+{"set": "columns_validation", "cell_id": "A2|Alta Verapaz|1|idioma_otro"}
+{"set": "columns_validation", "cell_id": "A2|Alta Verapaz|2|no_indigena"}
+{"set": "columns_validation", "cell_id": "A2|Alta Verapaz|6|pert_maya"}
+{"set": "columns_validation", "cell_id": "A2|Alta Verapaz|7|idioma_otro"}
+{"set": "columns_validation", "cell_id": "A2|Baja Verapaz|0|poblacion_total"}
+{"set": "columns_validation", "cell_id": "A2|Baja Verapaz|3|indigena"}
+{"set": "columns_validation", "cell_id": "A2|Baja Verapaz|5|no_indigena"}
+{"set": "columns_validation", "cell_id": "A2|Baja Verapaz|7|idioma_xinka"}
+{"set": "columns_validation", "cell_id": "A2|Huehuetenango|11|idioma_garifuna"}
+{"set": "columns_validation", "cell_id": "A2|Huehuetenango|14|pert_maya"}
+{"set": "columns_validation", "cell_id": "A2|Huehuetenango|15|idioma_espanol"}
+{"set": "columns_validation", "cell_id": "A2|Huehuetenango|1|idioma_maya"}
+{"set": "columns_validation", "cell_id": "A2|Huehuetenango|24|pert_garifuna"}
+{"set": "columns_validation", "cell_id": "A2|Huehuetenango|5|idioma_total_3mas"}
+{"set": "columns_validation", "cell_id": "A2|Petén|1|idioma_total_3mas"}
+{"set": "columns_validation", "cell_id": "A2|Petén|7|idioma_maya"}
+{"set": "columns_validation", "cell_id": "A2|Quiché|11|poblacion_total"}
+{"set": "columns_validation", "cell_id": "A2|Quiché|1|pert_maya"}
+{"set": "columns_validation", "cell_id": "A2|Quiché|3|pert_ladina"}
+{"set": "columns_validation", "cell_id": "A2|Quiché|5|idioma_maya"}
+{"set": "columns_validation", "cell_id": "A2|Quiché|7|idioma_xinka"}
+{"set": "columns_validation", "cell_id": "A2|San Marcos|11|idioma_xinka"}
+{"set": "columns_validation", "cell_id": "A2|San Marcos|13|pert_maya"}
+{"set": "columns_validation", "cell_id": "A2|San Marcos|14|idioma_maya"}
+{"set": "columns_validation", "cell_id": "A2|San Marcos|16|pert_garifuna"}
+{"set": "columns_validation", "cell_id": "A2|San Marcos|3|pert_garifuna"}
+{"set": "columns_validation", "cell_id": "A2|San Marcos|4|poblacion_total"}
+{"set": "columns_validation", "cell_id": "A3|Huehuetenango|0|otro_pariente"}
+{"set": "columns_validation", "cell_id": "A3|Huehuetenango|11|hijo_hijastro"}
+{"set": "columns_validation", "cell_id": "A3|Huehuetenango|11|otro_pariente"}
+{"set": "columns_validation", "cell_id": "A3|Huehuetenango|13|poblacion_locales_particulares"}
+{"set": "columns_validation", "cell_id": "A3|Huehuetenango|15|poblacion_locales_particulares"}
+{"set": "columns_validation", "cell_id": "A3|Huehuetenango|8|jefe_hogar"}
+{"set": "columns_validation", "cell_id": "A3|San Marcos|14|nieto"}
+{"set": "columns_validation", "cell_id": "A3|San Marcos|20|yerno_nuera"}
+{"set": "columns_validation", "cell_id": "A3|San Marcos|27|padre_madre"}
+{"set": "columns_validation", "cell_id": "A3|San Marcos|6|esposo_companero"}
+{"set": "columns_validation", "cell_id": "A4|Huehuetenango|16|hombres"}
+{"set": "columns_validation", "cell_id": "A4|Huehuetenango|18|esc_ninguno"}
+{"set": "columns_validation", "cell_id": "A4|Huehuetenango|23|esc_ninguno"}
+{"set": "columns_validation", "cell_id": "A4|Huehuetenango|24|esc_ninguno"}
+{"set": "columns_validation", "cell_id": "A4|Huehuetenango|25|mujeres"}
+{"set": "columns_validation", "cell_id": "A4|Huehuetenango|29|esc_ninguno"}
+{"set": "columns_validation", "cell_id": "A4|San Marcos|20|esc_primaria_4_6"}
+{"set": "columns_validation", "cell_id": "A4|San Marcos|22|esc_primaria_4_6"}
+{"set": "columns_validation", "cell_id": "A4|San Marcos|5|hombres"}
+{"set": "columns_validation", "cell_id": "A4|San Marcos|8|hombres"}
+{"set": "columns_validation", "cell_id": "A5|Quetzaltenango|0|inasist_total_7_14"}
+{"set": "columns_validation", "cell_id": "A5|Quetzaltenango|11|causa_otra"}
+{"set": "columns_validation", "cell_id": "A5|Quetzaltenango|2|asist_publico"}
+{"set": "columns_validation", "cell_id": "A5|Quetzaltenango|5|no_asistio"}
+{"set": "columns_validation", "cell_id": "A5|Retalhuleu|4|causa_otra"}
+{"set": "columns_validation", "cell_id": "A5|Suchitepéquez|11|causa_otra"}
+{"set": "columns_validation", "cell_id": "A5|Suchitepéquez|14|asist_privado"}
+{"set": "columns_validation", "cell_id": "A5|Suchitepéquez|16|asist_publico"}
+{"set": "columns_validation", "cell_id": "A5|Suchitepéquez|1|asist_publico"}
+{"set": "columns_validation", "cell_id": "A6|Santa Rosa|4|soltero"}
+{"set": "columns_validation", "cell_id": "A6|Santa Rosa|7|desocupada_trabajo_antes"}
+{"set": "columns_validation", "cell_id": "A6|Sololá|11|divorciado_separado"}
+{"set": "columns_validation", "cell_id": "A6|Sololá|9|desocupada_primera_vez"}
+{"set": "columns_validation", "cell_id": "A7|Chimaltenango|8|empleado_privado"}
+{"set": "columns_validation", "cell_id": "A7|Chiquimula|0|empleado_privado"}
+{"set": "columns_validation", "cell_id": "A7|Chiquimula|10|inactiva_mujeres"}
+{"set": "columns_validation", "cell_id": "A7|Chiquimula|1|inactiva_total"}
+{"set": "columns_validation", "cell_id": "A7|El Progreso|7|inactiva_hombres"}
+{"set": "columns_validation", "cell_id": "A7|Guatemala|11|activa_hombres"}
+{"set": "columns_validation", "cell_id": "A7|Guatemala|15|activa_mujeres"}
+{"set": "columns_validation", "cell_id": "A7|Guatemala|5|activa_mujeres"}
+{"set": "columns_validation", "cell_id": "A7|Guatemala|5|activa_total"}
+{"set": "columns_validation", "cell_id": "A7|Guatemala|7|familiar_no_remunerado"}
+{"set": "columns_validation", "cell_id": "A7|Izabal|1|empleado_publico"}
+{"set": "columns_validation", "cell_id": "A7|Jalapa|1|familiar_no_remunerado"}
+{"set": "columns_validation", "cell_id": "A7|Jalapa|3|patrono"}
+{"set": "columns_validation", "cell_id": "A7|Jutiapa|13|categoria_total"}
+{"set": "columns_validation", "cell_id": "A7|Jutiapa|7|activa_total"}
+{"set": "columns_validation", "cell_id": "A7|Sacatepéquez|1|activa_mujeres"}
+{"set": "columns_validation", "cell_id": "A7|Sacatepéquez|3|categoria_total"}
+{"set": "columns_validation", "cell_id": "A7|Sacatepéquez|4|familiar_no_remunerado"}
+{"set": "columns_validation", "cell_id": "A7|Sacatepéquez|9|activa_total"}
+{"set": "columns_validation", "cell_id": "A7|Sacatepéquez|9|familiar_no_remunerado"}
+{"set": "columns_validation", "cell_id": "A7|Sacatepéquez|9|inactiva_mujeres"}
+{"set": "columns_validation", "cell_id": "A7|Zacapa|8|cuenta_propia"}
+{"set": "columns_validation", "cell_id": "A8|Alta Verapaz|11|r11_servicios_comunales_sociales_personales"}
+{"set": "columns_validation", "cell_id": "A8|Alta Verapaz|9|r08_financieros_seguros_inmuebles_servicios_empresas"}
+{"set": "columns_validation", "cell_id": "A8|Baja Verapaz|1|r10_ensenanza"}
+{"set": "columns_validation", "cell_id": "A8|Huehuetenango|12|r10_ensenanza"}
+{"set": "columns_validation", "cell_id": "A8|Huehuetenango|13|r09_administracion_publica_defensa"}
+{"set": "columns_validation", "cell_id": "A8|Huehuetenango|17|r01_agricultura_caza_silvicultura_pesca"}
+{"set": "columns_validation", "cell_id": "A8|Huehuetenango|20|r07_transporte_almacenamiento_comunicaciones"}
+{"set": "columns_validation", "cell_id": "A8|Huehuetenango|7|r03_industria_manufacturera"}
+{"set": "columns_validation", "cell_id": "A8|Huehuetenango|8|r03_industria_manufacturera"}
+{"set": "columns_validation", "cell_id": "A8|Huehuetenango|9|r11_servicios_comunales_sociales_personales"}
+{"set": "columns_validation", "cell_id": "A8|Petén|0|r09_administracion_publica_defensa"}
+{"set": "columns_validation", "cell_id": "A8|Petén|4|r12_organizaciones_extraterritoriales"}
+{"set": "columns_validation", "cell_id": "A8|Petén|5|r06_comercio_restaurantes_hoteles"}
+{"set": "columns_validation", "cell_id": "A8|Quiché|0|r01_agricultura_caza_silvicultura_pesca"}
+{"set": "columns_validation", "cell_id": "A8|Quiché|20|r07_transporte_almacenamiento_comunicaciones"}
+{"set": "columns_validation", "cell_id": "A8|Quiché|3|total"}
+{"set": "columns_validation", "cell_id": "A8|Quiché|4|r03_industria_manufacturera"}
+{"set": "columns_validation", "cell_id": "A8|Quiché|7|r11_servicios_comunales_sociales_personales"}
+{"set": "columns_validation", "cell_id": "A8|San Marcos|16|r13_no_especificada"}
+{"set": "columns_validation", "cell_id": "A8|San Marcos|19|r01_agricultura_caza_silvicultura_pesca"}
+{"set": "columns_validation", "cell_id": "A8|San Marcos|27|r07_transporte_almacenamiento_comunicaciones"}
+{"set": "columns_validation", "cell_id": "A8|San Marcos|2|r07_transporte_almacenamiento_comunicaciones"}
+{"set": "columns_validation", "cell_id": "A9|Huehuetenango|11|o02_profesionales_cientificos_intelectuales"}
+{"set": "columns_validation", "cell_id": "A9|Huehuetenango|15|o05_servicios_y_vendedores"}
+{"set": "columns_validation", "cell_id": "A9|Huehuetenango|24|o05_servicios_y_vendedores"}
+{"set": "columns_validation", "cell_id": "A9|San Marcos|23|o01_directivos_poder_ejecutivo_legislativo"}
+{"set": "columns_validation", "cell_id": "A9|San Marcos|6|o02_profesionales_cientificos_intelectuales"}
+{"set": "columns_validation", "cell_id": "B1|Escuintla|2|en_propiedad"}
+{"set": "columns_validation", "cell_id": "B1|Escuintla|8|en_alquiler"}
+{"set": "columns_validation", "cell_id": "B1|Jalapa|2|viviendas_ocupadas_personas_presentes"}
+{"set": "columns_validation", "cell_id": "B2|Quiché|17|rio_lago_manantial"}
+{"set": "columns_validation", "cell_id": "B3|Escuintla|9|disponen_servicio"}
+{"set": "columns_validation", "cell_id": "B3|Jutiapa|6|exclusivo_inodoro_fosa_septica"}
+{"set": "columns_validation", "cell_id": "B3|Quiché|0|compartido_inodoro_drenaje"}
+{"set": "columns_validation", "cell_id": "B3|Santa Rosa|7|total_hogares"}
+{"set": "columns_validation", "cell_id": "B4|Huehuetenango|29|no_cocinan"}
+{"set": "columns_validation", "cell_id": "B4|Quetzaltenango|10|cocina_lena"}
+{"set": "columns_validation", "cell_id": "B4|Quetzaltenango|15|no_cocinan"}
+{"set": "columns_validation", "cell_id": "B4|Retalhuleu|2|alumbrado_gas_corriente"}
+{"set": "columns_validation", "cell_id": "B4|San Marcos|21|total_hogares"}
+{"set": "columns_validation", "cell_id": "D1|Izabal|1|ocupados_personas_presentes"}
+{"set": "columns_validation", "cell_id": "D1|Petén|11|ocupados_personas_presentes"}
+{"set": "columns_validation", "cell_id": "D1|Petén|3|poblacion_colectivos"}
+{"set": "columns_validation", "cell_id": "D1|Quetzaltenango|0|ocupados_total"}
+{"set": "columns_validation", "cell_id": "D1|Quetzaltenango|19|locales_total"}
+{"set": "columns_validation", "cell_id": "D1|Quetzaltenango|9|locales_particulares"}
+{"set": "columns_validation", "cell_id": "D1|Quiché|10|locales_total"}
+{"set": "columns_validation", "cell_id": "D1|Retalhuleu|0|desocupados_abandonado"}
+{"set": "columns_validation", "cell_id": "D1|Suchitepéquez|16|desocupados_abandonado"}
+{"set": "columns_validation", "cell_id": "D1|Suchitepéquez|18|desocupados_total"}
+{"set": "columns_validation", "cell_id": "D2|Huehuetenango|17|cuarto_casa_vecindad"}
+{"set": "columns_validation", "cell_id": "D2|San Marcos|19|total_viviendas"}
+{"set": "columns_validation", "cell_id": "D2|San Marcos|24|apartamento"}
+{"set": "columns_validation", "cell_id": "D3|Escuintla|8|adobe"}
+{"set": "columns_validation", "cell_id": "D3|Quetzaltenango|3|block"}
+{"set": "columns_validation", "cell_id": "D3|Quetzaltenango|9|adobe"}
+{"set": "columns_validation", "cell_id": "D3|Santa Rosa|3|otro"}
+{"set": "columns_validation", "cell_id": "D3|Suchitepéquez|8|total_viviendas"}
+{"set": "columns_validation", "cell_id": "D3|Totonicapán|0|lepa_palo_cana"}
+{"set": "columns_validation", "cell_id": "D4|Escuintla|0|otro"}
+{"set": "columns_validation", "cell_id": "D4|Santa Rosa|11|paja_palma"}
+{"set": "columns_validation", "cell_id": "D4|Santa Rosa|3|otro"}
+{"set": "columns_validation", "cell_id": "D4|Sololá|0|paja_palma"}
+{"set": "columns_validation", "cell_id": "D4|Totonicapán|1|concreto"}
+{"set": "columns_validation", "cell_id": "D5|Chimaltenango|6|ladrillo_ceramico"}
+{"set": "columns_validation", "cell_id": "D5|Chimaltenango|8|ladrillo_cemento"}
+{"set": "columns_validation", "cell_id": "D5|Chiquimula|8|otro"}
+{"set": "columns_validation", "cell_id": "D5|El Progreso|6|ladrillo_cemento"}
+{"set": "columns_validation", "cell_id": "D5|Guatemala|16|ladrillo_ceramico"}
+{"set": "columns_validation", "cell_id": "D5|Jutiapa|0|madera"}
+{"set": "columns_validation", "cell_id": "D5|Jutiapa|10|tierra"}
+{"set": "columns_validation", "cell_id": "D5|Jutiapa|7|parque"}

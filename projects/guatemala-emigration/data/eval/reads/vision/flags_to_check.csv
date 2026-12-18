@@ -1,0 +1,332 @@
+item,rule,raw
+A10|Escuintla|12|solo_renta_jubilacion,more than one number,3 19
+A10|Escuintla|1|solo_renta_jubilacion,text but no value,",221"
+A10|Escuintla|7|solo_renta_jubilacion,more than one number,4 3
+A10|Huehuetenango|19|no_trabajo,text but no value,",308"
+A10|Huehuetenango|25|no_trabajo,text but no value,",909"
+A10|Huehuetenango|27|no_trabajo,text but no value,",476"
+A10|Huehuetenango|28|no_trabajo,text but no value,",731"
+A10|Huehuetenango|30|no_trabajo,text but no value,",391"
+A10|San Marcos|13|no_trabajo,text but no value,:573
+A10|San Marcos|14|no_trabajo,text but no value,",854"
+A10|San Marcos|15|solo_estudio,text but no value,",283"
+A10|San Marcos|17|no_trabajo,text but no value,"i,269"
+A10|San Marcos|20|no_trabajo,text but no value,",108"
+A10|San Marcos|21|no_trabajo,text but no value,",833"
+A10|Santa Rosa|2|no_trabajo,text but no value,",308"
+A10|Sololá|11|solo_quehaceres_hogar,text but no value,",193"
+A10|Sololá|13|solo_renta_jubilacion,zero from ink near threshold,ink 32
+A10|Sololá|16|solo_quehaceres_hogar,text but no value,:262
+A10|Suchitepéquez|13|solo_estudio,text but no value,",483"
+A11|Alta Verapaz|13|empleado,more than one number,4. 4
+A11|Alta Verapaz|13|empleado,text but no value,4. 4
+A11|Baja Verapaz|0|activa_total,text but no value,",263"
+A11|Petén|11|desocupada_primera_vez,more than one number,1 1
+A11|Petén|4|cuenta_propia,text but no value,",137"
+A11|Petén|9|desocupada_primera_vez,more than one number,9 1
+A11|Quiché|0|activa_total,text but no value,",129"
+A11|Quiché|0|categoria_total,text but no value,",112"
+A11|Quiché|11|categoria_total,text but no value,",162"
+A11|Quiché|14|activa_total,text but no value,",131"
+A11|Quiché|14|desocupada_primera_vez,more than one number,1 4
+A11|Quiché|15|categoria_total,text but no value,",965"
+A11|Quiché|2|empleado,more than one number,7 4
+A11|Quiché|5|categoria_total,text but no value,:756
+A11|Retalhuleu|4|desocupada_trabajo_antes,zero from ink near threshold,ink 30
+A11|Sololá|14|pob_7_14,text but no value,",280"
+A11|Sololá|7|pob_7_14,more than one number,"1,099 2156"
+A11|Sololá|7|pob_7_14,text but no value,"1,099 2156"
+A11|Suchitepéquez|3|empleado,more than one number,9 9
+A2|Alta Verapaz|12|idioma_garifuna,zero from ink near threshold,ink 39
+A2|Alta Verapaz|12|pert_otra,more than one number,1 1
+A2|Alta Verapaz|13|idioma_garifuna,zero from ink near threshold,ink 35
+A2|Alta Verapaz|3|pert_xinka,zero from ink near threshold,ink 31
+A2|Alta Verapaz|5|idioma_garifuna,zero from ink near threshold,ink 34
+A2|Alta Verapaz|8|idioma_garifuna,zero from ink near threshold,ink 32
+A2|Alta Verapaz|8|idioma_total_3mas,text but no value,"133,084 AnatiL"
+A2|Alta Verapaz|8|poblacion_total,more than one number,"148,344 2R 072"
+A2|Alta Verapaz|8|poblacion_total,text but no value,"148,344 2R 072"
+A2|Baja Verapaz|2|idioma_garifuna,zero from ink near threshold,ink 37
+A2|Huehuetenango|10|idioma_otro,zero from ink near threshold,ink 39
+A2|Huehuetenango|15|pert_garifuna,zero from ink near threshold,ink 36
+A2|Huehuetenango|4|pert_garifuna,zero from ink near threshold,ink 36
+A2|Huehuetenango|7|pert_garifuna,zero from ink near threshold,ink 35
+A2|Petén|4|idioma_xinka,zero from ink near threshold,ink 30
+A2|Quiché|12|idioma_garifuna,zero from ink near threshold,ink 36
+A2|Quiché|15|pert_otra,zero from ink near threshold,ink 30
+A2|Quiché|4|idioma_xinka,zero from ink near threshold,ink 38
+A2|Quiché|7|idioma_xinka,zero from ink near threshold,ink 36
+A2|Quiché|8|idioma_xinka,zero from ink near threshold,ink 39
+A2|San Marcos|0|pert_garifuna,zero from ink near threshold,ink 34
+A2|San Marcos|11|pert_otra,zero from ink near threshold,ink 35
+A2|San Marcos|13|idioma_maya,more than one number,1 4
+A2|San Marcos|13|pert_otra,zero from ink near threshold,ink 33
+A2|San Marcos|17|pert_otra,more than one number,1 7
+A2|San Marcos|20|pert_otra,zero from ink near threshold,ink 39
+A2|San Marcos|21|pert_otra,zero from ink near threshold,ink 32
+A2|San Marcos|23|pert_otra,zero from ink near threshold,ink 30
+A2|San Marcos|24|no_indigena,text but no value,",172"
+A2|San Marcos|25|pert_otra,zero from ink near threshold,ink 36
+A2|San Marcos|28|idioma_otro,zero from ink near threshold,ink 37
+A2|San Marcos|4|pert_otra,zero from ink near threshold,ink 30
+A2|San Marcos|7|pert_otra,zero from ink near threshold,ink 34
+A2|San Marcos|8|pert_garifuna,zero from ink near threshold,ink 33
+A2|San Marcos|8|pert_otra,zero from ink near threshold,ink 30
+A3|Chiquimula|5|jefe_hogar,text but no value,BE'E
+A3|Huehuetenango|0|no_parientes,text but no value,",267"
+A3|Huehuetenango|8|jefe_hogar,text but no value,\135
+A3|Huehuetenango|9|nieto,text but no value,",313"
+A3|Izabal|1|padre_madre,text but no value,$13
+A3|San Marcos|21|suegro_suegra,more than one number,1 9
+A3|Zacapa|6|esposo_companero,text but no value,.532
+A4|Huehuetenango|24|esc_ninguno,more than one number,"7,002 02 760"
+A4|Huehuetenango|24|esc_ninguno,text but no value,"7,002 02 760"
+A4|Huehuetenango|24|esc_primaria_1_3,more than one number,"4,221 40 770"
+A4|Huehuetenango|24|esc_primaria_1_3,text but no value,"4,221 40 770"
+A4|Huehuetenango|24|esc_primaria_4_6,more than one number,"2,136 1A017"
+A4|Huehuetenango|24|esc_primaria_4_6,text but no value,"2,136 1A017"
+A4|Huehuetenango|25|alfabeta_total,text but no value,",152"
+A4|San Marcos|18|esc_media_4_7,text but no value,",103"
+A4|San Marcos|20|esc_media_4_7,text but no value,339-
+A4|Santa Rosa|2|esc_superior,more than one number,9 16
+A4|Santa Rosa|4|alfabeta_mujeres,text but no value,·319
+A4|Santa Rosa|4|esc_preprimaria,more than one number,1 7
+A4|Santa Rosa|6|alfabeta_mujeres,text but no value,",100"
+A4|Santa Rosa|7|esc_media_1_3,text but no value,"\,130"
+A4|Sololá|15|esc_media_1_3,zero from ink near threshold,ink 34
+A4|Sololá|16|esc_primaria_4_6,text but no value,",720"
+A5|Chimaltenango|8|causa_ya_termino,zero from ink near threshold,ink 36
+A5|El Progreso|5|causa_no_hay_escuela,more than one number,1 4
+A5|Guatemala|8|asist_privado,more than one number,"1,404 6 907"
+A5|Guatemala|8|asist_privado,text but no value,"1,404 6 907"
+A5|Guatemala|8|asist_publico,more than one number,"6,602 21 01A"
+A5|Guatemala|8|asist_publico,text but no value,"6,602 21 01A"
+A5|Guatemala|8|causa_falta_dinero,text but no value,296 AE
+A5|Guatemala|8|causa_tiene_que_trabajar,text but no value,aruru 22
+A5|Guatemala|8|inasist_total_7_14,text but no value,644 E nna
+A5|Quetzaltenango|1|causa_quehaceres_hogar,zero from ink near threshold,ink 31
+A5|Quetzaltenango|20|causa_quehaceres_hogar,more than one number,4 1
+A5|Quetzaltenango|22|causa_quehaceres_hogar,zero from ink near threshold,ink 39
+A5|Quetzaltenango|4|causa_padres_no_quieren,zero from ink near threshold,ink 38
+A5|Quetzaltenango|9|causa_quehaceres_hogar,zero from ink near threshold,ink 34
+A5|Retalhuleu|2|causa_tiene_que_trabajar,zero from ink near threshold,ink 35
+A5|Retalhuleu|3|causa_tiene_que_trabajar,zero from ink near threshold,ink 38
+A5|Sacatepéquez|11|causa_otra,zero from ink near threshold,ink 39
+A5|Sacatepéquez|12|causa_quehaceres_hogar,zero from ink near threshold,ink 38
+A5|Sacatepéquez|14|causa_otra,text but no value,- 15
+A5|Sacatepéquez|15|causa_no_hay_escuela,zero from ink near threshold,ink 33
+A5|Sacatepéquez|1|causa_no_hay_escuela,zero from ink near threshold,ink 33
+A5|Sacatepéquez|3|causa_no_hay_escuela,zero from ink near threshold,ink 39
+A5|Sacatepéquez|6|causa_quehaceres_hogar,zero from ink near threshold,ink 30
+A5|Suchitepéquez|10|causa_ya_termino,zero from ink near threshold,ink 37
+A5|Suchitepéquez|15|causa_ya_termino,zero from ink near threshold,ink 35
+A5|Suchitepéquez|6|causa_ya_termino,zero from ink near threshold,ink 37
+A5|Suchitepéquez|8|causa_no_hay_escuela,zero from ink near threshold,ink 33
+A5|Suchitepéquez|9|causa_ya_termino,zero from ink near threshold,ink 36
+A6|Sololá|9|desocupada_primera_vez,more than one number,1 1
+A7|Chiquimula|5|familiar_no_remunerado,text but no value,",094"
+A7|Guatemala|1|empleado_publico,text but no value,",186"
+A7|Guatemala|8|categoria_total,text but no value,:703
+A7|Zacapa|1|activa_hombres,more than one number,"2,769 A 420"
+A7|Zacapa|1|activa_hombres,text but no value,"2,769 A 420"
+A7|Zacapa|1|patrono,text but no value,225 en.
+A8|Baja Verapaz|1|r07_transporte_almacenamiento_comunicaciones,more than one number,4 1
+A8|Baja Verapaz|7|r08_financieros_seguros_inmuebles_servicios_empresas,zero from ink near threshold,ink 36
+A8|Huehuetenango|14|r09_administracion_publica_defensa,more than one number,1 1
+A8|Huehuetenango|17|r04_electricidad_gas_agua,zero from ink near threshold,ink 34
+A8|Huehuetenango|1|r05_construccion,text but no value,",147"
+A8|Huehuetenango|20|r07_transporte_almacenamiento_comunicaciones,zero from ink near threshold,ink 31
+A8|Huehuetenango|27|r13_no_especificada,more than one number,9 1
+A8|Huehuetenango|6|r09_administracion_publica_defensa,zero from ink near threshold,ink 31
+A8|Petén|2|r05_construccion,text but no value,",118"
+A8|Petén|3|r11_servicios_comunales_sociales_personales,text but no value,",730"
+A8|Quiché|13|r04_electricidad_gas_agua,zero from ink near threshold,ink 34
+A8|Quiché|14|r02_minas_canteras,zero from ink near threshold,ink 34
+A8|Quiché|15|r02_minas_canteras,more than one number,1 1
+A8|Quiché|16|r04_electricidad_gas_agua,zero from ink near threshold,ink 39
+A8|Quiché|17|r10_ensenanza,more than one number,4 1
+A8|Quiché|5|r11_servicios_comunales_sociales_personales,text but no value,",128"
+A8|Quiché|9|r04_electricidad_gas_agua,zero from ink near threshold,ink 30
+A8|San Marcos|18|r04_electricidad_gas_agua,more than one number,4 3
+A8|San Marcos|22|r09_administracion_publica_defensa,more than one number,1 8
+A8|San Marcos|27|r09_administracion_publica_defensa,more than one number,9 1
+A8|San Marcos|2|r04_electricidad_gas_agua,zero from ink near threshold,ink 37
+A8|San Marcos|4|r08_financieros_seguros_inmuebles_servicios_empresas,more than one number,1 7
+A8|San Marcos|5|r02_minas_canteras,zero from ink near threshold,ink 35
+A8|San Marcos|5|r04_electricidad_gas_agua,zero from ink near threshold,ink 30
+A8|San Marcos|9|r07_transporte_almacenamiento_comunicaciones,more than one number,6 4
+A9|Huehuetenango|22|o10_fuerzas_armadas,zero from ink near threshold,ink 30
+A9|Huehuetenango|29|o10_fuerzas_armadas,zero from ink near threshold,ink 31
+A9|San Marcos|8|o10_fuerzas_armadas,zero from ink near threshold,ink 32
+B1|Chiquimula|2|en_alquiler,more than one number,1 1
+B1|Escuintla|12|total_hogares,text but no value,:176
+B1|Jalapa|2|viviendas_ocupadas_personas_presentes,text but no value,·160
+B1|Jalapa|3|viviendas_ocupadas_personas_presentes,text but no value,",600"
+B1|Quetzaltenango|9|cedido_prestado,more than one number,7 7
+B1|Quetzaltenango|9|total_hogares,text but no value,Wwwy 967
+B1|Quetzaltenango|9|viviendas_ocupadas_personas_presentes,text but no value,GPO G 913
+B1|Sololá|7|cedido_prestado,zero from ink near threshold,ink 30
+B2|Petén|1|chorro_varios_hogares,zero from ink near threshold,ink 31
+B2|Quiché|17|chorro_varios_hogares,zero from ink near threshold,ink 35
+B2|Quiché|6|otro_tipo,zero from ink near threshold,ink 32
+B2|Quiché|8|otro_tipo,more than one number,1 4
+B2|Quiché|9|otro_tipo,zero from ink near threshold,ink 38
+B3|Escuintla|3|compartido_inodoro_fosa_septica,zero from ink near threshold,ink 30
+B3|Huehuetenango|13|compartido_inodoro_drenaje,zero from ink near threshold,ink 37
+B3|Huehuetenango|27|compartido_inodoro_fosa_septica,zero from ink near threshold,ink 32
+B3|Huehuetenango|3|compartido_inodoro_drenaje,zero from ink near threshold,ink 37
+B3|Izabal|4|exclusivo_excusado_lavable,text but no value,",310"
+B3|Jalapa|4|compartido_inodoro_drenaje,zero from ink near threshold,ink 32
+B3|Jutiapa|10|no_disponen,more than one number,"3,045 1"
+B3|Jutiapa|10|no_disponen,text but no value,"3,045 1"
+B3|Jutiapa|14|disponen_servicio,text but no value,"1,0"
+B3|Jutiapa|4|exclusivo_letrina_pozo_ciego,text but no value,",137"
+B3|Petén|3|compartido_total,zero from ink near threshold,ink 38
+B3|Petén|5|total_hogares,more than one number,"1,776 9 274"
+B3|Petén|5|total_hogares,text but no value,"1,776 9 274"
+B3|Quiché|10|exclusivo_inodoro_drenaje,text but no value,",157"
+B3|San Marcos|25|exclusivo_total,text but no value,",791"
+B3|San Marcos|6|compartido_inodoro_drenaje,zero from ink near threshold,ink 36
+B3|Santa Rosa|5|compartido_excusado_lavable,more than one number,1 1
+B3|Santa Rosa|7|exclusivo_inodoro_fosa_septica,text but no value,",136"
+B3|Sololá|14|exclusivo_inodoro_drenaje,zero from ink near threshold,ink 35
+B3|Sololá|15|compartido_excusado_lavable,zero from ink near threshold,ink 36
+B3|Sololá|3|compartido_excusado_lavable,zero from ink near threshold,ink 31
+B3|Sololá|8|compartido_inodoro_fosa_septica,zero from ink near threshold,ink 37
+B3|Totonicapán|1|compartido_excusado_lavable,zero from ink near threshold,ink 33
+B3|Totonicapán|5|no_disponen,more than one number,"5 1,492"
+B3|Totonicapán|7|exclusivo_letrina_pozo_ciego,more than one number,"2 1,041"
+B3|Zacapa|7|compartido_excusado_lavable,zero from ink near threshold,ink 31
+B4|Huehuetenango|13|alumbrado_otro,zero from ink near threshold,ink 31
+B4|Huehuetenango|21|cocina_electricidad,more than one number,4 7
+B4|Huehuetenango|23|cocina_gas_corriente,more than one number,1 1
+B4|Huehuetenango|2|alumbrado_candela,text but no value,",160"
+B4|Huehuetenango|2|cocina_electricidad,more than one number,1 7
+B4|Huehuetenango|8|alumbrado_gas_corriente,text but no value,:386
+B4|Quetzaltenango|15|no_cocinan,zero from ink near threshold,ink 39
+B4|Quetzaltenango|4|cocinan_total,text but no value,",580"
+B4|Quetzaltenango|5|cocina_gas_corriente,zero from ink near threshold,ink 32
+B4|Quetzaltenango|7|alumbrado_electrico,text but no value,",193"
+B4|Quetzaltenango|9|alumbrado_gas_corriente,zero from ink near threshold,ink 32
+B4|San Marcos|15|alumbrado_panel_solar,more than one number,1 1
+B4|San Marcos|16|cocina_electricidad,more than one number,1 6
+B4|San Marcos|21|cocinan_total,text but no value,",197"
+B4|San Marcos|25|cocina_electricidad,zero from ink near threshold,ink 31
+B4|Suchitepéquez|11|alumbrado_gas_corriente,zero from ink near threshold,ink 31
+B4|Suchitepéquez|13|cocina_carbon,zero from ink near threshold,ink 38
+B4|Suchitepéquez|16|cocina_carbon,zero from ink near threshold,ink 36
+B4|Suchitepéquez|4|total_hogares,text but no value,",503"
+B4|Suchitepéquez|6|cocina_carbon,zero from ink near threshold,ink 30
+B4|Suchitepéquez|6|no_cocinan,zero from ink near threshold,ink 34
+C1|Escuintla|0|hogares_con_discapacidad,text but no value,",600"
+C1|Santa Rosa|13|extremidades,zero from ink near threshold,ink 33
+C1|Santa Rosa|8|sordera,zero from ink near threshold,ink 32
+C1|Sololá|17|deficiencia_mental,zero from ink near threshold,ink 31
+C2|Chimaltenango|10|actividad_economica_rural,more than one number,1 1
+C2|Chiquimula|10|otra,zero from ink near threshold,ink 32
+C2|Chiquimula|5|la_tiran_cualquier_lugar,text but no value,:386
+C2|Chiquimula|7|la_queman,text but no value,",156"
+C2|Escuintla|12|total_hogares,text but no value,",176"
+C2|Escuintla|2|actividad_economica_urbana,zero from ink near threshold,ink 34
+C2|Escuintla|7|la_queman,text but no value,",750"
+C2|Escuintla|9|la_queman,text but no value,",886"
+C2|Guatemala|16|la_queman,text but no value,",525"
+C2|Guatemala|16|total_hogares,text but no value,",760"
+C2|Guatemala|7|servicio_municipal,text but no value,",570"
+C2|Jalapa|5|otra,zero from ink near threshold,ink 35
+C2|Jalapa|6|la_queman,text but no value,",597"
+C2|Jutiapa|11|la_tiran_cualquier_lugar,text but no value,",144"
+C2|Jutiapa|13|la_queman,text but no value,",145"
+C2|Jutiapa|14|actividad_economica_rural,zero from ink near threshold,ink 33
+C2|Jutiapa|3|la_queman,text but no value,",705"
+C2|Jutiapa|5|otra,zero from ink near threshold,ink 30
+C2|Santa Rosa|4|servicio_municipal,zero from ink near threshold,ink 36
+C2|Sololá|14|servicio_municipal,zero from ink near threshold,ink 31
+C2|Sololá|17|otra,more than one number,7 9
+C2|Sololá|6|servicio_municipal,zero from ink near threshold,ink 30
+D1|Alta Verapaz|4|ocupados_uso_temporal,more than one number,4 7
+D1|Baja Verapaz|5|ocupados_personas_presentes,text but no value,",760"
+D1|Izabal|2|poblacion_colectivos,more than one number,1 4
+D1|Izabal|4|poblacion_particulares,text but no value,(145
+D1|Petén|5|ocupados_personas_presentes,text but no value,",755"
+D1|Quetzaltenango|13|locales_total,text but no value,"_6,218"
+D1|Quetzaltenango|14|locales_colectivos,zero from ink near threshold,ink 35
+D1|Quetzaltenango|4|desocupados_alquilar_vender,zero from ink near threshold,ink 30
+D1|Quetzaltenango|9|locales_total,text but no value,",109"
+D1|Quiché|15|locales_colectivos,zero from ink near threshold,ink 34
+D1|Quiché|5|ocupados_total,text but no value,;101
+D1|Quiché|7|ocupados_personas_ausentes,more than one number,4. 8
+D1|Quiché|7|ocupados_personas_ausentes,text but no value,4. 8
+D1|Quiché|8|ocupados_uso_temporal,more than one number,1 3
+D1|Quiché|9|locales_colectivos,zero from ink near threshold,ink 32
+D1|Retalhuleu|2|poblacion_colectivos,zero from ink near threshold,ink 35
+D1|Retalhuleu|2|poblacion_sin_local,more than one number,0 2
+D1|Retalhuleu|3|poblacion_colectivos,zero from ink near threshold,ink 36
+D1|Retalhuleu|4|poblacion_colectivos,more than one number,12 11
+D1|Retalhuleu|6|poblacion_sin_local,more than one number,2 5
+D1|Retalhuleu|7|poblacion_colectivos,more than one number,29 20
+D1|Retalhuleu|7|poblacion_sin_local,more than one number,5 0
+D1|Retalhuleu|8|ocupados_total,text but no value,"i,184"
+D1|Suchitepéquez|0|poblacion_colectivos,more than one number,293 1
+D1|Suchitepéquez|13|poblacion_colectivos,more than one number,195 3
+D1|Suchitepéquez|13|poblacion_sin_local,zero from ink near threshold,ink 32
+D1|Suchitepéquez|14|poblacion_colectivos,more than one number,3 6
+D1|Suchitepéquez|14|poblacion_sin_local,zero from ink near threshold,ink 38
+D1|Suchitepéquez|15|poblacion_colectivos,more than one number,1 2
+D1|Suchitepéquez|16|ocupados_personas_ausentes,more than one number,1 4
+D1|Suchitepéquez|8|ocupados_uso_temporal,zero from ink near threshold,ink 36
+D2|Chiquimula|4|apartamento,zero from ink near threshold,ink 33
+D2|Chiquimula|5|apartamento,zero from ink near threshold,ink 38
+D2|Huehuetenango|9|casa_formal,more than one number,"4,917 e 99Л"
+D2|Huehuetenango|9|casa_formal,text but no value,"4,917 e 99Л"
+D2|Izabal|0|total_viviendas,text but no value,",467"
+D2|Izabal|1|total_viviendas,text but no value,",294"
+D2|Izabal|2|total_viviendas,text but no value,"i,363"
+D2|Jutiapa|9|cuarto_casa_vecindad,zero from ink near threshold,ink 32
+D2|Quetzaltenango|10|apartamento,zero from ink near threshold,ink 30
+D2|Quetzaltenango|11|apartamento,zero from ink near threshold,ink 33
+D2|Quetzaltenango|14|apartamento,zero from ink near threshold,ink 37
+D2|Quetzaltenango|23|rancho,zero from ink near threshold,ink 32
+D2|Quetzaltenango|2|apartamento,zero from ink near threshold,ink 30
+D2|Quetzaltenango|3|rancho,more than one number,9 4
+D2|Quetzaltenango|4|apartamento,zero from ink near threshold,ink 36
+D2|Quetzaltenango|8|casa_improvisada,zero from ink near threshold,ink 34
+D2|Quetzaltenango|9|rancho,text but no value,ITU 2
+D2|Quetzaltenango|9|total_viviendas,text but no value,"rab b 1,109"
+D2|Retalhuleu|2|apartamento,zero from ink near threshold,ink 34
+D2|San Marcos|15|apartamento,zero from ink near threshold,ink 36
+D2|San Marcos|23|casa_improvisada,zero from ink near threshold,ink 35
+D2|San Marcos|27|casa_improvisada,zero from ink near threshold,ink 30
+D2|Suchitepéquez|16|cuarto_casa_vecindad,more than one number,1 1
+D2|Suchitepéquez|18|cuarto_casa_vecindad,zero from ink near threshold,ink 36
+D2|Zacapa|2|cuarto_casa_vecindad,zero from ink near threshold,ink 36
+D2|Zacapa|6|apartamento,zero from ink near threshold,ink 38
+D2|Zacapa|6|cuarto_casa_vecindad,zero from ink near threshold,ink 39
+D2|Zacapa|7|cuarto_casa_vecindad,zero from ink near threshold,ink 32
+D2|Zacapa|7|total_viviendas,text but no value,",444"
+D3|Escuintla|11|bajareque,zero from ink near threshold,ink 39
+D3|Escuintla|8|adobe,zero from ink near threshold,ink 34
+D3|Quetzaltenango|1|lepa_palo_cana,zero from ink near threshold,ink 38
+D3|Quetzaltenango|9|lepa_palo_cana,zero from ink near threshold,ink 33
+D3|Santa Rosa|11|lamina_metalica,more than one number,1 7
+D3|Sololá|3|lamina_metalica,zero from ink near threshold,ink 37
+D3|Suchitepéquez|16|lamina_metalica,zero from ink near threshold,ink 35
+D3|Suchitepéquez|3|adobe,zero from ink near threshold,ink 37
+D4|Escuintla|1|lamina_metalica,text but no value,",107"
+D4|Totonicapán|0|total_viviendas,text but no value,",177"
+D4|Totonicapán|7|teja,text but no value,",117"
+D5|Chimaltenango|10|madera,zero from ink near threshold,ink 31
+D5|Chimaltenango|3|parque,zero from ink near threshold,ink 37
+D5|Chimaltenango|8|ladrillo_barro,more than one number,1 1
+D5|El Progreso|2|parque,zero from ink near threshold,ink 30
+D5|Guatemala|8|ladrillo_cemento,text but no value,",517"
+D5|Jutiapa|14|otro,zero from ink near threshold,ink 33
+D5|Sacatepéquez|13|torta_cemento,text but no value,",200"
+D5|Sacatepéquez|15|parque,zero from ink near threshold,ink 33
+D5|Sacatepéquez|6|parque,zero from ink near threshold,ink 33
+D5|Sacatepéquez|7|total_viviendas,text but no value,:789
+D5|Sacatepéquez|8|parque,zero from ink near threshold,ink 32
+D5|Sacatepéquez|8|torta_cemento,text but no value,",114"
+D5|Sacatepéquez|9|otro,zero from ink near threshold,ink 33
+D5|Sacatepéquez|9|parque,zero from ink near threshold,ink 38
+D5|Zacapa|0|madera,zero from ink near threshold,ink 39

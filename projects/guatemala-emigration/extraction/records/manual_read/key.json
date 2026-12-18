@@ -1,0 +1,146 @@
+{
+ "B01": {
+  "key": "A6|Huehuetenango|29|6",
+  "decoy_value": 1230
+ },
+ "B02": {
+  "key": "A3|Jalapa|4|4",
+  "decoy_value": 141
+ },
+ "B03": {
+  "key": "A6|Huehuetenango|30|9",
+  "decoy_value": null
+ },
+ "B04": {
+  "key": "A3|Izabal|4|6",
+  "decoy_value": 499
+ },
+ "B05": {
+  "key": "A3|Izabal|4|3",
+  "decoy_value": null
+ },
+ "B06": {
+  "key": "B1|Sololá|16|5",
+  "decoy_value": null
+ },
+ "B07": {
+  "key": "D3|Quetzaltenango|2|7",
+  "decoy_value": null
+ },
+ "B08": {
+  "key": "B3|San Marcos|6|9",
+  "decoy_value": null
+ },
+ "B09": {
+  "key": "A3|Izabal|3|10",
+  "decoy_value": 960
+ },
+ "B10": {
+  "key": "B3|Sololá|14|8",
+  "decoy_value": null
+ },
+ "B11": {
+  "key": "A3|Izabal|0|4",
+  "decoy_value": null
+ },
+ "B12": {
+  "key": "B3|Jutiapa|6|7",
+  "decoy_value": 17
+ },
+ "B13": {
+  "key": "A3|Zacapa|7|2",
+  "decoy_value": null
+ },
+ "B14": {
+  "key": "A3|Zacapa|9|1",
+  "decoy_value": null
+ },
+ "B15": {
+  "key": "B3|Baja Verapaz|4|9",
+  "decoy_value": null
+ },
+ "B16": {
+  "key": "A3|Jalapa|0|5",
+  "decoy_value": null
+ },
+ "B17": {
+  "key": "B4|Huehuetenango|16|12",
+  "decoy_value": null
+ },
+ "B18": {
+  "key": "A3|Izabal|0|8",
+  "decoy_value": null
+ },
+ "B19": {
+  "key": "A3|Jalapa|0|2",
+  "decoy_value": null
+ },
+ "B20": {
+  "key": "C2|Sacatepéquez|4|8",
+  "decoy_value": null
+ },
+ "B21": {
+  "key": "A8|Huehuetenango|19|12",
+  "decoy_value": null
+ },
+ "B22": {
+  "key": "A3|Zacapa|9|8",
+  "decoy_value": 27
+ },
+ "B23": {
+  "key": "A3|Izabal|4|5",
+  "decoy_value": null
+ },
+ "B24": {
+  "key": "A3|Jalapa|1|7",
+  "decoy_value": null
+ },
+ "B25": {
+  "key": "B1|Sololá|18|2",
+  "decoy_value": 6219
+ },
+ "B26": {
+  "key": "B3|San Marcos|22|12",
+  "decoy_value": 225
+ },
+ "B27": {
+  "key": "C2|Sololá|1|6",
+  "decoy_value": 0
+ },
+ "B28": {
+  "key": "C2|Sololá|7|5",
+  "decoy_value": null
+ },
+ "B29": {
+  "key": "B3|Jutiapa|6|10",
+  "decoy_value": null
+ },
+ "B30": {
+  "key": "D3|Sololá|15|1",
+  "decoy_value": null
+ },
+ "B31": {
+  "key": "A3|Jalapa|6|1",
+  "decoy_value": 6163
+ },
+ "B32": {
+  "key": "A3|Zacapa|2|5",
+  "decoy_value": null
+ },
+ "B33": {
+  "key": "A3|Izabal|0|0",
+  "decoy_value": 80307
+ },
+ "B34": {
+  "key": "A2|Huehuetenango|18|11",
+  "decoy_value": null
+ },
+ "B35": {
+  "key": "D3|Quetzaltenango|8|6",
+  "decoy_value": 37
+ },
+ "B36": {
+  "key": "B3|San Marcos|7|10",
+  "decoy_value": null
+ }
+}

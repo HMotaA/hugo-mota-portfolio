@@ -5,10 +5,13 @@ __pycache__/
 .venv/
 .venv
 data/work/
+data/work
 data/cells/crops/
+data/cells/crops
 logs/
 run/
 config/paths.yaml
 .coverage
 .coverage.*
 .mypy_cache/
+data/eval/sheets/

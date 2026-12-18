@@ -1,0 +1,70 @@
+{"read": "M16", "round": "r1", "cell_id": "C2|Sacatepéquez|4|actividad_economica_rural", "reason": "the 'no cuenta' cell"}
+{"read": "H002", "round": "r2", "cell_id": "D1|Retalhuleu|3|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H007", "round": "r2", "cell_id": "D1|Suchitepéquez|10|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H009", "round": "r2", "cell_id": "A3|Jutiapa|5|nieto", "reason": "decoy"}
+{"read": "H015", "round": "r2", "cell_id": "D1|Suchitepéquez|1|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H019", "round": "r2", "cell_id": "D1|Retalhuleu|0|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H021", "round": "r2", "cell_id": "D1|Retalhuleu|6|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H022", "round": "r2", "cell_id": "D1|Suchitepéquez|6|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H023", "round": "r2", "cell_id": "D1|Suchitepéquez|0|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H028", "round": "r2", "cell_id": "D1|Suchitepéquez|8|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H031", "round": "r2", "cell_id": "A3|Chiquimula|6|otro_pariente", "reason": "decoy"}
+{"read": "H033", "round": "r2", "cell_id": "A3|Zacapa|4|hermano", "reason": "decoy"}
+{"read": "H037", "round": "r2", "cell_id": "A3|Zacapa|5|yerno_nuera", "reason": "decoy"}
+{"read": "H039", "round": "r2", "cell_id": "D4|Sololá|15|otro", "reason": "decoy"}
+{"read": "H040", "round": "r2", "cell_id": "C2|Sololá|12|actividad_economica_urbana", "reason": "decoy"}
+{"read": "H045", "round": "r2", "cell_id": "D4|Sololá|3|paja_palma", "reason": "decoy"}
+{"read": "H046", "round": "r2", "cell_id": "D4|Sololá|14|otro", "reason": "decoy"}
+{"read": "H051", "round": "r2", "cell_id": "D1|Suchitepéquez|12|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H054", "round": "r2", "cell_id": "C2|Sololá|15|actividad_economica_rural", "reason": "decoy"}
+{"read": "H065", "round": "r2", "cell_id": "D1|Suchitepéquez|14|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H067", "round": "r2", "cell_id": "D1|Suchitepéquez|9|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H080", "round": "r2", "cell_id": "A3|Chiquimula|4|suegro_suegra", "reason": "decoy"}
+{"read": "H088", "round": "r2", "cell_id": "D1|Suchitepéquez|17|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H089", "round": "r2", "cell_id": "D1|Suchitepéquez|11|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H093", "round": "r2", "cell_id": "D1|Suchitepéquez|13|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H096", "round": "r2", "cell_id": "D4|Sololá|2|otro", "reason": "decoy"}
+{"read": "H099", "round": "r2", "cell_id": "A3|Jutiapa|6|otro_pariente", "reason": "decoy"}
+{"read": "H107", "round": "r2", "cell_id": "D1|Suchitepéquez|15|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H111", "round": "r2", "cell_id": "D1|Suchitepéquez|3|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H114", "round": "r2", "cell_id": "D4|Sololá|2|paja_palma", "reason": "decoy"}
+{"read": "H119", "round": "r2", "cell_id": "D1|Retalhuleu|7|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H124", "round": "r2", "cell_id": "D1|Suchitepéquez|18|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H128", "round": "r2", "cell_id": "D4|Sololá|3|otro", "reason": "decoy"}
+{"read": "H131", "round": "r2", "cell_id": "C2|Sololá|0|actividad_economica_rural", "reason": "decoy"}
+{"read": "H132", "round": "r2", "cell_id": "D1|Suchitepéquez|4|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H134", "round": "r2", "cell_id": "D1|Suchitepéquez|2|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H136", "round": "r2", "cell_id": "D1|Suchitepéquez|19|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H139", "round": "r2", "cell_id": "A3|Jutiapa|14|poblacion_locales_particulares", "reason": "decoy"}
+{"read": "H154", "round": "r2", "cell_id": "D1|Retalhuleu|2|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H155", "round": "r2", "cell_id": "D1|Suchitepéquez|7|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H156", "round": "r2", "cell_id": "D1|Retalhuleu|4|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H167", "round": "r2", "cell_id": "D1|Suchitepéquez|5|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H175", "round": "r2", "cell_id": "A3|Jutiapa|11|esposo_companero", "reason": "decoy"}
+{"read": "H176", "round": "r2", "cell_id": "D1|Retalhuleu|1|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H186", "round": "r2", "cell_id": "D1|Retalhuleu|8|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H187", "round": "r2", "cell_id": "D1|Retalhuleu|5|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H195", "round": "r2", "cell_id": "A3|Chiquimula|0|otro_pariente", "reason": "decoy"}
+{"read": "H203", "round": "r2", "cell_id": "D4|Sololá|4|otro", "reason": "decoy"}
+{"read": "H204", "round": "r2", "cell_id": "D1|Suchitepéquez|16|poblacion_colectivos", "reason": "round 2, D1 column 4 box bug (re-read in round 3)"}
+{"read": "H205", "round": "r2", "cell_id": "A3|Jalapa|5|esposo_companero", "reason": "decoy"}
+{"read": "D02", "round": "r3", "cell_id": "D1|Quetzaltenango|1|poblacion_particulares", "reason": "decoy"}
+{"read": "D06", "round": "r3", "cell_id": "D1|Quetzaltenango|0|poblacion_colectivos", "reason": "decoy"}
+{"read": "D08", "round": "r3", "cell_id": "D1|Quetzaltenango|0|poblacion_particulares", "reason": "decoy"}
+{"read": "D09", "round": "r3", "cell_id": "D1|Quetzaltenango|21|poblacion_colectivos", "reason": "decoy"}
+{"read": "D15", "round": "r3", "cell_id": "D1|Suchitepéquez|7|ocupados_total", "reason": "decoy"}
+{"read": "D18", "round": "r3", "cell_id": "D1|Quetzaltenango|15|ocupados_total", "reason": "decoy"}
+{"read": "D20", "round": "r3", "cell_id": "D1|Quetzaltenango|17|poblacion_particulares", "reason": "decoy"}
+{"read": "D22", "round": "r3", "cell_id": "D1|Suchitepéquez|13|poblacion_particulares", "reason": "decoy"}
+{"read": "D24", "round": "r3", "cell_id": "D1|Quetzaltenango|12|poblacion_colectivos", "reason": "decoy"}
+{"read": "D32", "round": "r3", "cell_id": "D1|Quetzaltenango|5|poblacion_colectivos", "reason": "decoy"}
+{"read": "M15", "round": "r1", "cell_id": "A3|Izabal|0|yerno_nuera", "reason": "Hugo's answers disagree: [1103, 1903]"}
+{"read": "H005", "round": "r2", "cell_id": "A3|Izabal|0|yerno_nuera", "reason": "Hugo's answers disagree: [1103, 1903]"}
+{"read": "M05", "round": "r1", "cell_id": "A3|Izabal|4|hijo_hijastro", "reason": "Hugo's answers disagree: [29659, 29650]"}
+{"read": "H083", "round": "r2", "cell_id": "A3|Izabal|4|hijo_hijastro", "reason": "Hugo's answers disagree: [29659, 29650]"}
+{"read": "M07", "round": "r1", "cell_id": "A3|Izabal|4|nieto", "reason": "read again as H215, same answer"}
+{"read": "M04", "round": "r1", "cell_id": "A3|Zacapa|2|nieto", "reason": "read again as H079, same answer"}
+{"read": "M02", "round": "r1", "cell_id": "A3|Zacapa|7|esposo_companero", "reason": "read again as H008, same answer"}
+{"read": "M01", "round": "r1", "cell_id": "A3|Zacapa|9|jefe_hogar", "reason": "Hugo's answers disagree: [1684, 1634]"}
+{"read": "H020", "round": "r2", "cell_id": "A3|Zacapa|9|jefe_hogar", "reason": "Hugo's answers disagree: [1684, 1634]"}
+{"read": "M08", "round": "r1", "cell_id": "C2|Sololá|7|la_entierran", "reason": "read again as H087, same answer"}

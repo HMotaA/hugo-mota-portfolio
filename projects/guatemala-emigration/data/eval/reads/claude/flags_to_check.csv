@@ -1,0 +1,41 @@
+item,rule,raw
+A10|Escuintla|1|solo_renta_jubilacion,misplaced commas,",221"
+A10|Escuintla|4|solo_quehaceres_hogar,misplaced commas,",777"
+A10|Huehuetenango|27|no_trabajo,misplaced commas,",476"
+A10|Huehuetenango|28|no_trabajo,misplaced commas,",731"
+A10|Huehuetenango|30|no_trabajo,misplaced commas,",391"
+A10|Sololá|11|solo_quehaceres_hogar,misplaced commas,",193"
+A11|Quiché|0|activa_total,misplaced commas,",129"
+A11|Quiché|0|categoria_total,misplaced commas,",112"
+A11|Quiché|14|activa_total,misplaced commas,",131"
+A11|Quiché|15|categoria_total,misplaced commas,",965"
+A4|San Marcos|18|esc_media_4_7,misplaced commas,",103"
+A4|Sololá|16|esc_primaria_4_6,misplaced commas,",720"
+A5|Chimaltenango|6|asist_privado,not digits and commas,3.916
+A7|Guatemala|1|empleado_publico,misplaced commas,",186"
+A8|Petén|2|r05_construccion,misplaced commas,",118"
+A8|Petén|3|r11_servicios_comunales_sociales_personales,misplaced commas,",730"
+A8|Quiché|1|total,not digits and commas,4.182
+A8|Quiché|5|r11_servicios_comunales_sociales_personales,misplaced commas,",128"
+B3|Jutiapa|4|exclusivo_letrina_pozo_ciego,misplaced commas,",137"
+B3|San Marcos|25|exclusivo_total,misplaced commas,",791"
+B4|Quetzaltenango|4|cocinan_total,misplaced commas,",580"
+B4|Quetzaltenango|7|alumbrado_electrico,misplaced commas,",193"
+C2|Escuintla|7|la_queman,misplaced commas,",750"
+C2|Escuintla|9|la_queman,misplaced commas,",886"
+C2|Jutiapa|11|la_tiran_cualquier_lugar,misplaced commas,",144"
+C2|Jutiapa|13|la_queman,misplaced commas,",145"
+C2|Jutiapa|15|la_queman,misplaced commas,",385"
+C2|Jutiapa|3|la_queman,misplaced commas,",705"
+D1|Quetzaltenango|9|locales_total,misplaced commas,",109"
+D2|Zacapa|7|total_viviendas,misplaced commas,",444"
+D5|Guatemala|8|ladrillo_cemento,misplaced commas,",517"
+columns_test-071,more than 3 ?,10
+columns_validation-005,more than 3 ?,4
+columns_validation-006,more than 3 ?,4
+hard-001,more than 3 ?,5
+hard-002,more than 3 ?,5
+hard-003,more than 3 ?,8
+hard-004,more than 3 ?,4
+representative-057,more than 3 ?,4
+representative-107,more than 3 ?,4

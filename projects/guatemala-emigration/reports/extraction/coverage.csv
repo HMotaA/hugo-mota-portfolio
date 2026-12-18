@@ -1,0 +1,14 @@
+# rule_commit 6e399ed
+reader,set,confident_when,n,covered,right
+vision_ocr,hard,always,0,0,0
+qwen,hard,always,209,209,151
+claude_blind,hard,not ?,187,159,150
+row_qwen,hard,always,0,0,0
+vote3,hard,3 agree,209,0,0
+vote3,hard,2 agree,209,121,118
+vision_ocr,representative,always,0,0,0
+qwen,representative,always,2315,2315,2251
+claude_blind,representative,not ?,2351,2312,2300
+row_qwen,representative,always,2315,2315,2032
+vote3,representative,3 agree,0,0,0
+vote3,representative,2 agree,0,0,0

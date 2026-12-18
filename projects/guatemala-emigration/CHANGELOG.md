@@ -2,6 +2,27 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-18: M1 results (T-109 to T-116)
+
+- Results in `docs/results-extraction.md`. The readers work, but not yet without a person: Qwen and Claude read 97%
+  to 98% of cells right (2.8% and 2.2% wrong against a 0.5% bar), so published values still need human review, as in
+  the POC. H2 was not run: Vision OCR did not pass its quality check, so no three-reader vote was possible
+  (Hugo's choice, after results). H3: not testable. The column check accepts 76 and 80 of 120 columns.
+- New limits: M1 tested the POC's single-crop OCR, not its page OCR with column sums; the source scan is not of the
+  best quality, a possible factor in every reader's accuracy.
+- Prereg Amendment 4 (after results): the scorer now follows the rule's own text; the first scoring is kept in
+  `first_scoring/` and shown beside the re-scored numbers.
+- The mismatch review was over its 1% control limit (4 of 262); its verdicts are not used, and its 4 suggested
+  corrections stay for Hugo's review.
+
+## 2026-12-18: M1 readers, scorer and night runs (T-108 to T-113, in progress)
+
+- Claude's blind reads of the 288 sheets are joined to the keys: 283 sheets blind, 5 not blind and never scored;
+  every answer matched its hash. Rerun agreement on 19 repeat sheets: 445 of 445 crops identical (descriptive).
+- Vision OCR read all 6,891 cells; the Qwen and whole-row Qwen runs started in the night window.
+- Added before any scoring: the scorer (`src/eval_extraction.py`), the compensating-error method (prereg
+  Amendment 2), the whole-row reader (`src/row_reader.py`, written by the local coder) and the hand-check flags.
+
 ## 2026-12-16: code-audit standard adopted with a ratchet baseline (M0 T-012, Hugo: option A)
 
 - mypy, radon and pytest-cov installed from the hashed lock; `pyproject.toml` carries the studio standard (ruff rule
@@ -248,3 +269,16 @@ Newest first. Every change gets an entry.
 - **docs(plan):** the approved emigration plan (v4), with the owner's decisions and two cold reviews applied.
 - **feat(data):** the checked 2002 census annex tables (INE report, extracted from a scan; 5,008 of 5,016 columns
   sum to the report's printed totals; 74 doubtful cells left empty), with SHA-256 checksums.
+
+## 2026-12-16: M1 extraction, T-101 to T-103
+
+- `extraction/`: the method and records that read the INE 2002 report, imported byte-identical from the
+  extraction repo (`extraction/SOURCE.md` lists the source commit and every file's SHA-256).
+- `reports/extraction/box_test.csv` and `box_test_review.md`: the box test on 500 confirmed cells, 0 wrong boxes.
+- `data/cells/index.jsonl`: 75,468 municipal count cells with their boxes (74,393) or the reason a box is missing.
+- Extraction pre-registration `docs/prereg-extraction.md` (6e399ed, pushed before any reading) and the drawn sets
+  in `data/eval/`: page split, 2,500 representative cells, 120 + 120 whole columns, 647 decoys (Amendment 1).
+- `data/eval/hard_set.jsonl` and `HARD-SET.md`: 209 cells read by Hugo, his typed answer as truth; exclusions and
+  differences from the published values listed.
+- `make cells`: rebuilds the working layout, boxes, index and crops (crops stay on the Mac; `data/cells/crops.sha256` is
+  tracked).

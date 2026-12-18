@@ -1,0 +1,6 @@
+FAIL  run_seed is missing
+FAIL  model.temperature is missing
+FAIL  model.max_tokens is missing
+FAIL  usage.tokens_in is missing
+FAIL  usage.tokens_out is missing
+FAIL  data/eval/reads/vision/run.json: 5 problem(s)
