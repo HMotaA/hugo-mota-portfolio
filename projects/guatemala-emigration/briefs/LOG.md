@@ -668,3 +668,21 @@ brief's command, and should have been named.
   harmless and on its own file: `ruff format src/crops.py` (a formatter write) with `git diff --stat`, and
   `grep`/`tail | xxd` to check the noqa comment and the final newline. The dry run first failed one lint (the brief
   named a file in a folder it forbids); reworded before the run.
+
+## B-058: whole-row baseline, pure functions (2026-12-17)
+
+- **Why:** M1 T-111. row_qwen reads a printed row's strip and maps the numbers to cells by position; this brief is
+  the pure part (`row_groups`, `strip_box`, `parse_row`, `map_row`). The LM Studio runner is judge-written
+  (`scripts/m1_read_rows.py`, tested with the model stubbed).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b, loaded by Claude on Hugo's word of 2026-12-18 once no other model was
+  loaded; spec brief, 4 functions, 54 s (26.5 s in the tool log, 80% generating). **First attempt: accepted.**
+- **Tests:** 32 (33 with the hygiene test), passed twice; ruff format, ruff and mypy strict clean. **Planted bugs:**
+  7. Six were caught; sorting by right edge passed, but it gives the same order as left edge when boxes don't overlap.
+  One plant (sort by cell id) first passed because the fixture's ids were in left-to-right order; the fixture was
+  reordered before the commit. The full-width digit case found `\d` matching "１" in the first reference; the brief
+  says `[0-9]`.
+- **Comparison:** the source equals the reference except for the module docstring, a loop variable's name and one
+  type annotation. On the full index it gives the same 2,355 row groups, the same strip boxes and the same parses as
+  the reference.
+- **Tool log** (`log_audit.py --brief`): 4 calls (read the test, write the file, run the checks); 0 findings; no
+  command names `gtm-private`.
