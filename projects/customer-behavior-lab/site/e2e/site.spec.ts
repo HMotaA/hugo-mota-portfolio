@@ -570,3 +570,58 @@ test.describe("phones", () => {
     });
   }
 });
+
+test.describe("M7 B: E6 on chapter 7", () => {
+  test("the section loads from evidence.json: chart, table, four lines, two pairs; nothing else is fetched", async ({ page }) => {
+    const data: string[] = [];
+    page.on("request", (request) => {
+      if (request.url().includes("/data/v1/")) data.push(new URL(request.url()).pathname);
+    });
+    await page.goto("/built");
+    const section = page.locator("section.e6");
+    await expect(section.locator(".chart.e6 .row")).toHaveCount(9);
+    await expect(section.locator(".chart.e6 .row.shift .verdict")).toHaveText("shift");
+    await expect(section.locator(".e6shows > li")).toHaveCount(4);
+    await expect(section.locator(".e6pairs > li")).toHaveCount(2);
+    await expect(section.getByText("Loading the fairness test…")).toHaveCount(0);
+    await section.getByText("Show the numbers").click();
+    await expect(section.getByRole("table", { name: "Each comparison, from reports/e6/result.json" }).locator("tbody tr")).toHaveCount(9);
+    expect([...new Set(data)]).toEqual(["/data/v1/evidence.json"]);
+  });
+
+  for (const [width, height] of [[1440, 900], [375, 812]] as const) {
+    test(`at ${width} px the chart is readable and the section doesn't move the page while it loads`, async ({ browser }) => {
+      const page = await browser.newPage({ viewport: { width, height } });
+      await page.addInitScript(() => {
+        (window as unknown as { shift: number }).shift = 0;
+        new PerformanceObserver((list) => {
+          for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) {
+            if (!e.hadRecentInput) (window as unknown as { shift: number }).shift += e.value;
+          }
+        }).observe({ type: "layout-shift", buffered: true });
+      });
+      await page.route("**/data/v1/evidence.json", async (r) => { await new Promise((ok) => setTimeout(ok, 800)); await r.continue(); });
+      await page.goto("/built");
+      await expect(page.locator(".chart.e6 .row")).toHaveCount(9);
+      await page.waitForTimeout(500);
+      expect(await page.evaluate(() => (window as unknown as { shift: number }).shift)).toBeLessThan(0.02);
+      const sizes = await page.locator(".chart.e6 text").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+      expect(Math.min(...sizes)).toBeGreaterThanOrEqual(11);
+      await page.close();
+    });
+  }
+});
+
+test.describe("M7 B: every show-more toggle meets the 24 px tap minimum (WCAG 2.5.8)", () => {
+  for (const path of ["/types", "/persona?type=9", "/why?type=9", "/try?type=9&seed=42", "/built"]) {
+    test(`${path}: each details summary is at least 24 px tall and wide at 375 px`, async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      const boxes = await page.locator("details > summary").evaluateAll((els) =>
+        els.map((e) => { const r = e.getBoundingClientRect(); return [e.textContent?.trim() ?? "", r.width, r.height] as const; }));
+      expect(boxes.length).toBeGreaterThan(0);
+      expect(boxes.filter(([, w, h]) => w < 24 || h < 24)).toEqual([]);
+    });
+  }
+});
