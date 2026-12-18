@@ -1,0 +1,3 @@
+rule_commit,interval,estimate_pct,lower_pct,upper_pct
+35f8a27,"D3 agreement, Wilson",100,51,100
+35f8a27,"D3 attempt 1 agreement (rule as first written), Wilson",0,0,49

@@ -776,3 +776,49 @@ brief's command, and should have been named.
   through); all caught after that test.
 - **Comparison:** the file is byte-identical to the reference.
 - **Tool log** (`log_audit.py`): 7 calls, 0 findings. No command names `gtm-private`.
+
+## B-064: the reading desk router over recorded readings (2026-12-18)
+
+- **Why:** M3 T-302 under `docs/prereg-desk.md` (rule commit 35f8a27). `src/desk_router.py`: `agreed`,
+  `unique_sum` (exact search for one combination), `run_column` (each reader reads only cells without an agreed
+  value) and `run_desk`; it never sees published values.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (loaded by the judge at 19:2x UTC, GPU free, ReelSaver idle); exact-code
+  brief (the router decides D2), 50 s (22.1 s in the tool log, 92% generating). **First attempt: accepted.**
+- **Tests:** 10 new (11 with the hygiene test), passed twice in two orders; ruff format, ruff and mypy strict clean.
+  Includes a property test: on 3,000 random columns the router equals M1's vote with its column check, and Claude
+  reads only cells without an agreed value. **Planted bugs:** 6 on the reference (Claude reads all cells, one reading
+  "agrees", first combination taken when two sum, KeyError on a missing reader, None counted as a value, wrong
+  column key); all caught.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 2 calls, 0 findings. No command names `gtm-private`.
+- **Dry run:** first lint failed (the brief's "never run" line named a script path inside "Files to read"); reworded,
+  exit 0.
+
+## B-065: the desk explainer's prompt, request and answer parsing (2026-12-18)
+
+- **Why:** M3 T-303 under `docs/prereg-desk.md` (rule commit 35f8a27). `src/desk_explain.py`: `fill_prompt`
+  (parsable readings in order, with thousands commas), `request_body` (temperature 0, seed 1, 300 tokens, text then
+  image) and `parse_answer` (JSON object, fence removed, else the stripped text). The calls are the judge's runner.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (loaded by the judge); exact-code brief, 23 s (19.2 s in the tool log, 82%
+  generating). **First attempt: accepted.**
+- **Tests:** 5 new (6 with the hygiene test), passed twice in two orders; ruff format, ruff and mypy strict clean.
+  **Planted bugs:** 7 on the reference (no commas, None kept, a list accepted as an answer, the json fence kept,
+  token cap, no seed, raw text not stripped); the last got through, a test was added, then all caught. The first
+  reference failed its own no-side-effects test (the word "requests" in its docstring); fixed before the brief.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`.
+
+## B-066: raise the explainer's token cap (2026-12-18)
+
+- **Why:** M3, `docs/prereg-desk.md` Amendment 1 (during the run). The explainer's first run returned 4 empty
+  answers: each call spent the 300-token cap on hidden reasoning. Root cause (judge, brief B-065): the cap was copied
+  from M1's reader without measuring this prompt, although BUILD-LOG M1 already said to size `max_tokens` from a
+  measured reply. Measured on 10 crops outside the rule's data: up to 4,163 tokens. One-line fix brief to 10,000.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code edit brief, 13 s (10.5 s in the tool log). **First attempt:
+  accepted.**
+- **Tests:** the two pinned constants in `tests/test_desk_explain.py` updated by the judge; 6 passed twice in two
+  orders; ruff and mypy strict clean.
+- **Comparison:** byte-identical to the reference. **Tool log:** 4 calls, 0 findings.
+- **Prevention:** a brief that sets a model's token cap states the measured reply length it comes from (log here;
+  proposed for the studio's `recorded-ai-run` skill: "measure the reply length on cells outside the rule's data
+  before the run; cap at about twice the longest"; studio edits wait for Hugo).

@@ -2,6 +2,21 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-18: M3 results, the reading desk (T-301 to T-305)
+
+- Results in `docs/results-desk.md`, under the rule committed before any M3 result (35f8a27), with two disclosed
+  amendments made during the run and one after results (Amendment 3). With the network out (M2) and Vision OCR not
+  counting in the column sets (M1), the desk is M1's vote by construction; the router reproduces that vote exactly on
+  both column sets (D2 pass).
+- Readers gave different answers on 4 cells. The explainer's first allowed run returned empty answers, which the rule
+  scores as "unclear": 0 of 4, a miss. After a disclosed change to its token limit it ran once more, and a Claude
+  judge, after a blind first pass, agreed with all 4 explanations, with no invented numbers (pass on the bars; 95%
+  interval 51% to 100%). Hugo chose the first-written reading: D3 is a miss, the rerun is descriptive, and the site
+  shows readings without explanations. With 4 cells and one cause named for all of them, neither run shows a rate.
+- New: `src/desk_router.py` and `src/desk_explain.py` (local coder, briefs B-064 to B-066), the scorer
+  `scripts/m3_score.py`, the explainer runner `scripts/m3_explain.py` and its run record, and `scripts/m3_attempt1.py`
+  (attempt 1 scored as first written).
+
 ## 2026-12-18: M2 results, the reader network (T-204 to T-207)
 
 - Results in `docs/results-reader.md`, under the rule committed before training (68cabbb). The network read 28 of

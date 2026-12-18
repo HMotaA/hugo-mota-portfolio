@@ -1,0 +1,241 @@
+rule_commit,set,column,accepted,step,read_vision_ocr,read_qwen,read_claude_blind
+35f8a27,columns_test,A1|El Progreso|edad_65_mas,False,,8,8,8
+35f8a27,columns_test,A1|Guatemala|edad_65_mas,False,,17,17,17
+35f8a27,columns_test,A1|Sacatepéquez|edad_15_17,True,claude_blind,16,16,16
+35f8a27,columns_test,A1|Sacatepéquez|edad_18_59,True,claude_blind,16,16,16
+35f8a27,columns_test,A1|Sacatepéquez|mujeres,True,claude_blind,16,16,16
+35f8a27,columns_test,A10|Suchitepéquez|solo_quehaceres_hogar,False,,20,20,20
+35f8a27,columns_test,A11|Santa Rosa|ocupada,False,,14,14,14
+35f8a27,columns_test,A2|Alta Verapaz|idioma_garifuna,True,claude_blind,16,16,16
+35f8a27,columns_test,A2|Alta Verapaz|idioma_total_3mas,True,claude_blind,16,16,16
+35f8a27,columns_test,A2|Baja Verapaz|idioma_garifuna,True,claude_blind,8,8,8
+35f8a27,columns_test,A2|Petén|idioma_garifuna,True,claude_blind,12,12,12
+35f8a27,columns_test,A2|Petén|poblacion_total,True,claude_blind,12,12,12
+35f8a27,columns_test,A2|Quiché|idioma_espanol,True,claude_blind,21,21,21
+35f8a27,columns_test,A2|San Marcos|no_indigena,False,,29,29,29
+35f8a27,columns_test,A2|San Marcos|pert_otra,True,claude_blind,29,29,29
+35f8a27,columns_test,A3|Huehuetenango|nieto,False,,31,31,31
+35f8a27,columns_test,A3|Huehuetenango|no_parientes,False,,31,31,31
+35f8a27,columns_test,A3|San Marcos|suegro_suegra,True,claude_blind,29,29,29
+35f8a27,columns_test,A4|Huehuetenango|esc_primaria_4_6,False,,31,31,31
+35f8a27,columns_test,A4|San Marcos|esc_media_4_7,False,,29,29,29
+35f8a27,columns_test,A4|San Marcos|mujeres,True,claude_blind,29,29,29
+35f8a27,columns_test,A5|Quetzaltenango|causa_quehaceres_hogar,True,claude_blind,24,24,24
+35f8a27,columns_test,A5|Retalhuleu|causa_padres_no_quieren,True,claude_blind,9,9,9
+35f8a27,columns_test,A5|Retalhuleu|causa_tiene_que_trabajar,True,claude_blind,9,9,9
+35f8a27,columns_test,A5|Suchitepéquez|causa_no_le_gusta,True,claude_blind,20,20,20
+35f8a27,columns_test,A5|Suchitepéquez|causa_ya_termino,True,claude_blind,20,20,20
+35f8a27,columns_test,A6|Sololá|pea_total,False,,19,19,19
+35f8a27,columns_test,A6|Sololá|soltero,True,claude_blind,19,19,19
+35f8a27,columns_test,A7|Chimaltenango|activa_mujeres,True,claude_blind,16,16,16
+35f8a27,columns_test,A7|Chimaltenango|cuenta_propia,False,,16,16,16
+35f8a27,columns_test,A7|Chiquimula|familiar_no_remunerado,False,,11,11,11
+35f8a27,columns_test,A7|El Progreso|categoria_total,True,claude_blind,8,8,8
+35f8a27,columns_test,A7|Guatemala|categoria_total,False,,17,17,17
+35f8a27,columns_test,A7|Jalapa|activa_hombres,True,claude_blind,7,7,7
+35f8a27,columns_test,A7|Jalapa|empleado_privado,True,claude_blind,7,7,7
+35f8a27,columns_test,A7|Jutiapa|patrono,True,claude_blind,17,17,17
+35f8a27,columns_test,A7|Zacapa|activa_hombres,True,claude_blind,10,10,10
+35f8a27,columns_test,A7|Zacapa|patrono,True,claude_blind,10,10,10
+35f8a27,columns_test,A8|Alta Verapaz|r06_comercio_restaurantes_hoteles,True,claude_blind,16,16,16
+35f8a27,columns_test,A8|Alta Verapaz|r12_organizaciones_extraterritoriales,True,claude_blind,16,16,16
+35f8a27,columns_test,A8|Alta Verapaz|total,True,claude_blind,16,16,16
+35f8a27,columns_test,A8|Baja Verapaz|r02_minas_canteras,True,claude_blind,8,8,8
+35f8a27,columns_test,A8|Baja Verapaz|r07_transporte_almacenamiento_comunicaciones,True,claude_blind,8,8,8
+35f8a27,columns_test,A8|Huehuetenango|r05_construccion,False,,31,31,31
+35f8a27,columns_test,A8|Petén|r05_construccion,False,,12,12,12
+35f8a27,columns_test,A8|Petén|r07_transporte_almacenamiento_comunicaciones,True,claude_blind,12,12,12
+35f8a27,columns_test,A8|Petén|r11_servicios_comunales_sociales_personales,False,,12,12,12
+35f8a27,columns_test,A8|Quiché|r02_minas_canteras,False,,21,21,21
+35f8a27,columns_test,A8|San Marcos|r04_electricidad_gas_agua,True,claude_blind,29,29,29
+35f8a27,columns_test,A8|San Marcos|r06_comercio_restaurantes_hoteles,True,claude_blind,29,29,29
+35f8a27,columns_test,A8|San Marcos|r09_administracion_publica_defensa,True,claude_blind,29,29,29
+35f8a27,columns_test,A9|San Marcos|o07_oficiales_operarios_artesanos,False,,29,29,29
+35f8a27,columns_test,B1|Chimaltenango|en_alquiler,False,,16,16,16
+35f8a27,columns_test,B1|Chiquimula|cedido_prestado,True,claude_blind,11,11,11
+35f8a27,columns_test,B1|Chiquimula|en_alquiler,True,claude_blind,11,11,11
+35f8a27,columns_test,B1|Jalapa|en_propiedad,True,claude_blind,7,7,7
+35f8a27,columns_test,B1|Jutiapa|cedido_prestado,True,claude_blind,17,17,17
+35f8a27,columns_test,B1|Sacatepéquez|en_propiedad,True,claude_blind,16,16,16
+35f8a27,columns_test,B2|Baja Verapaz|chorro_uso_exclusivo,True,claude_blind,8,8,8
+35f8a27,columns_test,B2|Quiché|chorro_varios_hogares,True,claude_blind,21,21,21
+35f8a27,columns_test,B2|Quiché|otro_tipo,True,claude_blind,21,21,21
+35f8a27,columns_test,B3|Baja Verapaz|total_hogares,True,claude_blind,8,8,8
+35f8a27,columns_test,B3|Escuintla|compartido_inodoro_fosa_septica,True,claude_blind,13,13,13
+35f8a27,columns_test,B3|Escuintla|exclusivo_inodoro_drenaje,True,claude_blind,13,13,13
+35f8a27,columns_test,B3|Huehuetenango|compartido_inodoro_drenaje,True,claude_blind,31,31,31
+35f8a27,columns_test,B3|Izabal|exclusivo_excusado_lavable,False,,5,5,5
+35f8a27,columns_test,B3|Izabal|total_hogares,True,claude_blind,5,5,5
+35f8a27,columns_test,B3|Jalapa|compartido_inodoro_fosa_septica,True,claude_blind,7,7,7
+35f8a27,columns_test,B3|Jalapa|compartido_letrina_pozo_ciego,True,claude_blind,7,7,7
+35f8a27,columns_test,B3|Jutiapa|exclusivo_excusado_lavable,False,,17,17,17
+35f8a27,columns_test,B3|Jutiapa|exclusivo_letrina_pozo_ciego,False,,17,17,17
+35f8a27,columns_test,B3|Petén|compartido_total,True,claude_blind,12,12,12
+35f8a27,columns_test,B3|San Marcos|exclusivo_total,False,,29,29,29
+35f8a27,columns_test,B3|Totonicapán|compartido_total,False,,8,8,8
+35f8a27,columns_test,B3|Zacapa|compartido_excusado_lavable,True,claude_blind,10,10,10
+35f8a27,columns_test,B4|Huehuetenango|alumbrado_candela,False,,31,31,31
+35f8a27,columns_test,B4|Huehuetenango|cocina_electricidad,True,claude_blind,31,31,31
+35f8a27,columns_test,B4|Quetzaltenango|cocinan_total,False,,24,24,24
+35f8a27,columns_test,B4|Retalhuleu|alumbrado_electrico,True,claude_blind,9,9,9
+35f8a27,columns_test,B4|Retalhuleu|cocina_electricidad,True,claude_blind,9,9,9
+35f8a27,columns_test,B4|San Marcos|alumbrado_candela,False,,29,29,29
+35f8a27,columns_test,B4|San Marcos|cocina_electricidad,True,claude_blind,29,29,29
+35f8a27,columns_test,C1|Escuintla|hogares_con_discapacidad,False,,13,13,13
+35f8a27,columns_test,C2|Chimaltenango|actividad_economica_urbana,False,,16,16,16
+35f8a27,columns_test,C2|Escuintla|la_entierran,True,claude_blind,13,13,13
+35f8a27,columns_test,C2|Guatemala|la_queman,False,,17,17,17
+35f8a27,columns_test,C2|Izabal|la_entierran,True,claude_blind,5,5,5
+35f8a27,columns_test,C2|Sololá|actividad_economica_rural,True,claude_blind,19,19,19
+35f8a27,columns_test,D1|Alta Verapaz|ocupados_uso_temporal,True,claude_blind,16,16,16
+35f8a27,columns_test,D1|Alta Verapaz|poblacion_sin_local,False,,16,16,16
+35f8a27,columns_test,D1|Baja Verapaz|locales_total,True,claude_blind,8,8,8
+35f8a27,columns_test,D1|Baja Verapaz|ocupados_personas_presentes,False,,8,8,8
+35f8a27,columns_test,D1|Izabal|desocupados_abandonado,True,claude_blind,5,5,5
+35f8a27,columns_test,D1|Izabal|desocupados_alquilar_vender,True,claude_blind,5,5,5
+35f8a27,columns_test,D1|Izabal|poblacion_particulares,False,,5,5,5
+35f8a27,columns_test,D1|Quiché|ocupados_personas_ausentes,True,claude_blind,21,21,21
+35f8a27,columns_test,D1|Retalhuleu|locales_total,True,claude_blind,9,9,9
+35f8a27,columns_test,D1|Retalhuleu|poblacion_particulares,True,claude_blind,9,9,9
+35f8a27,columns_test,D2|Huehuetenango|casa_formal,True,claude_blind,31,31,31
+35f8a27,columns_test,D2|Huehuetenango|rancho,True,claude_blind,31,31,31
+35f8a27,columns_test,D3|Escuintla|block,True,claude_blind,13,13,13
+35f8a27,columns_test,D3|Santa Rosa|lamina_metalica,True,claude_blind,14,14,14
+35f8a27,columns_test,D3|Santa Rosa|total_viviendas,True,claude_blind,14,14,14
+35f8a27,columns_test,D3|Sololá|lepa_palo_cana,False,,19,19,19
+35f8a27,columns_test,D3|Suchitepéquez|block,False,,20,20,20
+35f8a27,columns_test,D3|Totonicapán|adobe,True,claude_blind,8,8,8
+35f8a27,columns_test,D4|Escuintla|lamina_metalica,False,,13,13,13
+35f8a27,columns_test,D4|Escuintla|teja,True,claude_blind,13,13,13
+35f8a27,columns_test,D4|Escuintla|total_viviendas,True,claude_blind,13,13,13
+35f8a27,columns_test,D4|Santa Rosa|lamina_metalica,False,,14,14,14
+35f8a27,columns_test,D4|Totonicapán|teja,False,,8,8,8
+35f8a27,columns_test,D5|Chimaltenango|ladrillo_barro,True,claude_blind,16,16,16
+35f8a27,columns_test,D5|Chiquimula|ladrillo_barro,True,claude_blind,11,11,11
+35f8a27,columns_test,D5|Guatemala|ladrillo_cemento,False,,17,17,17
+35f8a27,columns_test,D5|Jutiapa|otro,False,,17,17,17
+35f8a27,columns_test,D5|Jutiapa|torta_cemento,False,,17,17,17
+35f8a27,columns_test,D5|Sacatepéquez|parque,False,,16,16,16
+35f8a27,columns_test,D5|Sacatepéquez|torta_cemento,False,,16,16,16
+35f8a27,columns_test,D5|Sacatepéquez|total_viviendas,False,,16,16,16
+35f8a27,columns_test,D5|Zacapa|no_establecido,True,claude_blind,10,10,10
+35f8a27,columns_validation,A10|Escuintla|solo_quehaceres_hogar,False,,13,13,13
+35f8a27,columns_validation,A10|Escuintla|solo_renta_jubilacion,False,,13,13,13
+35f8a27,columns_validation,A10|Huehuetenango|no_trabajo,False,,31,31,31
+35f8a27,columns_validation,A10|Huehuetenango|solo_quehaceres_hogar,False,,31,31,31
+35f8a27,columns_validation,A10|San Marcos|no_trabajo,False,,29,29,29
+35f8a27,columns_validation,A10|San Marcos|solo_estudio,False,,29,29,29
+35f8a27,columns_validation,A10|Santa Rosa|inactiva_total,True,claude_blind,14,14,14
+35f8a27,columns_validation,A10|Santa Rosa|no_trabajo,False,,14,14,14
+35f8a27,columns_validation,A10|Santa Rosa|solo_estudio,True,claude_blind,14,14,14
+35f8a27,columns_validation,A10|Santa Rosa|solo_quehaceres_hogar,True,claude_blind,14,14,14
+35f8a27,columns_validation,A10|Sololá|no_trabajo,True,claude_blind,19,19,19
+35f8a27,columns_validation,A10|Sololá|solo_estudio,True,claude_blind,19,19,19
+35f8a27,columns_validation,A10|Sololá|solo_quehaceres_hogar,False,,19,19,19
+35f8a27,columns_validation,A10|Sololá|solo_renta_jubilacion,True,claude_blind,19,19,19
+35f8a27,columns_validation,A10|Totonicapán|no_trabajo,True,claude_blind,8,8,8
+35f8a27,columns_validation,A10|Totonicapán|solo_quehaceres_hogar,True,claude_blind,8,8,8
+35f8a27,columns_validation,A11|Alta Verapaz|cuenta_propia,True,claude_blind,16,16,16
+35f8a27,columns_validation,A11|Alta Verapaz|desocupada_trabajo_antes,True,claude_blind,16,16,16
+35f8a27,columns_validation,A11|Alta Verapaz|empleado,True,claude_blind,16,16,16
+35f8a27,columns_validation,A11|Alta Verapaz|familiar_no_remunerado,True,claude_blind,16,16,16
+35f8a27,columns_validation,A11|Baja Verapaz|activa_total,False,,8,8,8
+35f8a27,columns_validation,A11|Baja Verapaz|cuenta_propia,True,claude_blind,8,8,8
+35f8a27,columns_validation,A11|Baja Verapaz|desocupada_primera_vez,True,claude_blind,8,8,8
+35f8a27,columns_validation,A11|Petén|cuenta_propia,False,,12,12,12
+35f8a27,columns_validation,A11|Petén|desocupada_primera_vez,False,,12,12,12
+35f8a27,columns_validation,A11|Quetzaltenango|desocupada_primera_vez,True,claude_blind,24,24,24
+35f8a27,columns_validation,A11|Quetzaltenango|empleado,True,claude_blind,24,24,24
+35f8a27,columns_validation,A11|Quetzaltenango|inactiva,True,claude_blind,24,24,24
+35f8a27,columns_validation,A11|Quiché|activa_total,False,,21,21,21
+35f8a27,columns_validation,A11|Quiché|categoria_total,False,,21,21,21
+35f8a27,columns_validation,A11|Quiché|desocupada_primera_vez,False,,21,21,21
+35f8a27,columns_validation,A11|Quiché|empleado,True,claude_blind,21,21,21
+35f8a27,columns_validation,A11|Quiché|familiar_no_remunerado,True,claude_blind,21,21,21
+35f8a27,columns_validation,A11|Quiché|ocupada,True,claude_blind,21,21,21
+35f8a27,columns_validation,A11|Quiché|pob_7_14,False,,21,21,21
+35f8a27,columns_validation,A11|Retalhuleu|activa_total,True,claude_blind,9,9,9
+35f8a27,columns_validation,A11|Retalhuleu|desocupada_trabajo_antes,True,claude_blind,9,9,9
+35f8a27,columns_validation,A11|Retalhuleu|empleado,True,claude_blind,9,9,9
+35f8a27,columns_validation,A11|Retalhuleu|familiar_no_remunerado,True,claude_blind,9,9,9
+35f8a27,columns_validation,A11|Retalhuleu|inactiva,True,claude_blind,9,9,9
+35f8a27,columns_validation,A11|Suchitepéquez|empleado,True,claude_blind,20,20,20
+35f8a27,columns_validation,A11|Suchitepéquez|familiar_no_remunerado,True,claude_blind,20,20,20
+35f8a27,columns_validation,A4|Escuintla|esc_media_4_7,False,,13,13,13
+35f8a27,columns_validation,A4|Escuintla|esc_ninguno,False,,13,13,13
+35f8a27,columns_validation,A4|Escuintla|esc_superior,True,claude_blind,13,13,13
+35f8a27,columns_validation,A4|Escuintla|hombres,True,claude_blind,13,13,13
+35f8a27,columns_validation,A4|Santa Rosa|alfabeta_mujeres,False,,14,14,14
+35f8a27,columns_validation,A4|Santa Rosa|alfabeta_total,True,claude_blind,14,14,14
+35f8a27,columns_validation,A4|Santa Rosa|esc_media_1_3,False,,14,14,14
+35f8a27,columns_validation,A4|Santa Rosa|esc_ninguno,False,,14,14,14
+35f8a27,columns_validation,A4|Santa Rosa|esc_preprimaria,True,claude_blind,14,14,14
+35f8a27,columns_validation,A4|Santa Rosa|esc_superior,True,claude_blind,14,14,14
+35f8a27,columns_validation,A4|Santa Rosa|mujeres,True,claude_blind,14,14,14
+35f8a27,columns_validation,A4|Santa Rosa|pob_7mas_total,True,claude_blind,14,14,14
+35f8a27,columns_validation,A4|Sololá|alfabeta_hombres,True,claude_blind,19,19,19
+35f8a27,columns_validation,A4|Sololá|esc_media_1_3,False,,19,19,19
+35f8a27,columns_validation,A4|Sololá|esc_preprimaria,True,claude_blind,19,19,19
+35f8a27,columns_validation,A4|Sololá|esc_primaria_4_6,False,,19,19,19
+35f8a27,columns_validation,A4|Sololá|esc_superior,False,,19,19,19
+35f8a27,columns_validation,A4|Sololá|hombres,True,claude_blind,19,19,19
+35f8a27,columns_validation,A4|Sololá|mujeres,True,claude_blind,19,19,19
+35f8a27,columns_validation,A4|Totonicapán|esc_media_1_3,True,claude_blind,8,8,8
+35f8a27,columns_validation,A5|Chimaltenango|asist_privado,True,claude_blind,16,16,16
+35f8a27,columns_validation,A5|Chimaltenango|asist_publico,True,claude_blind,16,16,16
+35f8a27,columns_validation,A5|Chimaltenango|causa_padres_no_quieren,True,claude_blind,16,16,16
+35f8a27,columns_validation,A5|Chimaltenango|causa_quehaceres_hogar,True,claude_blind,16,16,16
+35f8a27,columns_validation,A5|Chimaltenango|causa_tiene_que_trabajar,True,claude_blind,16,16,16
+35f8a27,columns_validation,A5|Chimaltenango|causa_ya_termino,True,claude_blind,16,16,16
+35f8a27,columns_validation,A5|Chimaltenango|inasist_total_7_14,True,claude_blind,16,16,16
+35f8a27,columns_validation,A5|Chimaltenango|no_asistio,True,claude_blind,16,16,16
+35f8a27,columns_validation,A5|El Progreso|causa_no_hay_escuela,True,claude_blind,8,8,8
+35f8a27,columns_validation,A5|El Progreso|causa_otra,True,claude_blind,8,8,8
+35f8a27,columns_validation,A5|El Progreso|causa_quehaceres_hogar,False,,8,8,8
+35f8a27,columns_validation,A5|El Progreso|causa_tiene_que_trabajar,False,,8,8,8
+35f8a27,columns_validation,A5|Guatemala|asist_privado,False,,17,17,17
+35f8a27,columns_validation,A5|Guatemala|asist_publico,False,,17,17,17
+35f8a27,columns_validation,A5|Guatemala|causa_falta_dinero,False,,17,17,17
+35f8a27,columns_validation,A5|Guatemala|causa_tiene_que_trabajar,False,,17,17,17
+35f8a27,columns_validation,A5|Guatemala|inasist_total_7_14,False,,17,17,17
+35f8a27,columns_validation,A5|Sacatepéquez|asist_privado,False,,16,16,16
+35f8a27,columns_validation,A5|Sacatepéquez|asist_total_7mas,False,,16,16,16
+35f8a27,columns_validation,A5|Sacatepéquez|causa_falta_dinero,False,,16,16,16
+35f8a27,columns_validation,A5|Sacatepéquez|causa_no_hay_escuela,False,,16,16,16
+35f8a27,columns_validation,A5|Sacatepéquez|causa_otra,False,,16,16,16
+35f8a27,columns_validation,A5|Sacatepéquez|causa_quehaceres_hogar,False,,16,16,16
+35f8a27,columns_validation,B1|Quetzaltenango|cedido_prestado,True,claude_blind,24,24,24
+35f8a27,columns_validation,B1|Quetzaltenango|total_hogares,True,claude_blind,24,24,24
+35f8a27,columns_validation,B1|Quetzaltenango|viviendas_ocupadas_personas_presentes,True,claude_blind,24,24,24
+35f8a27,columns_validation,B1|Retalhuleu|cedido_prestado,True,claude_blind,9,9,9
+35f8a27,columns_validation,B1|Retalhuleu|en_propiedad,True,claude_blind,9,9,9
+35f8a27,columns_validation,B1|Retalhuleu|total_hogares,True,claude_blind,9,9,9
+35f8a27,columns_validation,B1|Retalhuleu|viviendas_ocupadas_personas_presentes,True,claude_blind,9,9,9
+35f8a27,columns_validation,B1|Suchitepéquez|cedido_prestado,True,claude_blind,20,20,20
+35f8a27,columns_validation,D2|Chiquimula|apartamento,True,claude_blind,11,11,11
+35f8a27,columns_validation,D2|Chiquimula|cuarto_casa_vecindad,False,,11,11,11
+35f8a27,columns_validation,D2|Izabal|casa_formal,True,claude_blind,5,5,5
+35f8a27,columns_validation,D2|Izabal|casa_improvisada,True,claude_blind,5,5,5
+35f8a27,columns_validation,D2|Izabal|otro_tipo,True,claude_blind,5,5,5
+35f8a27,columns_validation,D2|Izabal|rancho,True,claude_blind,5,5,5
+35f8a27,columns_validation,D2|Izabal|total_viviendas,False,,5,5,5
+35f8a27,columns_validation,D2|Jalapa|apartamento,True,claude_blind,7,7,7
+35f8a27,columns_validation,D2|Jalapa|casa_formal,True,claude_blind,7,7,7
+35f8a27,columns_validation,D2|Jalapa|cuarto_casa_vecindad,True,claude_blind,7,7,7
+35f8a27,columns_validation,D2|Jalapa|otro_tipo,True,claude_blind,7,7,7
+35f8a27,columns_validation,D2|Jalapa|rancho,True,claude_blind,7,7,7
+35f8a27,columns_validation,D2|Jalapa|total_viviendas,True,claude_blind,7,7,7
+35f8a27,columns_validation,D2|Jutiapa|casa_formal,True,claude_blind,17,17,17
+35f8a27,columns_validation,D2|Jutiapa|cuarto_casa_vecindad,True,claude_blind,17,17,17
+35f8a27,columns_validation,D2|Jutiapa|rancho,True,claude_blind,17,17,17
+35f8a27,columns_validation,D2|Quetzaltenango|apartamento,False,,24,24,24
+35f8a27,columns_validation,D2|Quetzaltenango|casa_improvisada,True,claude_blind,24,24,24
+35f8a27,columns_validation,D2|Quetzaltenango|rancho,True,claude_blind,24,24,24
+35f8a27,columns_validation,D2|Quetzaltenango|total_viviendas,True,claude_blind,24,24,24
+35f8a27,columns_validation,D2|Retalhuleu|apartamento,True,claude_blind,9,9,9
+35f8a27,columns_validation,D2|Suchitepéquez|cuarto_casa_vecindad,True,claude_blind,20,20,20
+35f8a27,columns_validation,D2|Suchitepéquez|rancho,True,claude_blind,20,20,20
+35f8a27,columns_validation,D2|Zacapa|apartamento,True,claude_blind,10,10,10
+35f8a27,columns_validation,D2|Zacapa|casa_formal,True,claude_blind,10,10,10
+35f8a27,columns_validation,D2|Zacapa|cuarto_casa_vecindad,True,claude_blind,10,10,10
+35f8a27,columns_validation,D2|Zacapa|total_viviendas,False,,10,10,10
