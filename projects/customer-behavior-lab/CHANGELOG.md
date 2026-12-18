@@ -70,8 +70,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   class `verdict`. The badge is now `rbadge` (B-072, written by the local coder, identical to the reference).
 - Chapter 6's chart labels rendered at 10.5 px on phones; the charts keep a 600 px (calibration 420 px) width inside
   their scroll frame, so labels render at about 11.2 px (B-072).
-- The M6 ui-audit's one-minute summary claimed the personas doubted the algorithm equally when right and wrong; it now
-  gives 78% and 71%.
+- The M6 ui-audit's one-minute summary claimed the personas showed no gap in doubting the algorithm when right and
+  when wrong; it now gives both figures: they doubted 78% of its correct "likely" calls and 71% of its wrong ones, a
+  7-point gap.
 
 ### Added
 - `README.md`: what the project is, the live link, the 2010 result, how it was built, what's real vs synthetic.
