@@ -1,0 +1,82 @@
+{
+ "rule_commit": "35f8a27",
+ "columns_test": {
+  "columns": 120,
+  "cells": 1941,
+  "accepted_columns": 76,
+  "accepted_cells": 1139,
+  "by_step": {
+   "vision_ocr": {
+    "columns": 0,
+    "cells": 0,
+    "wrong": 0
+   },
+   "qwen": {
+    "columns": 0,
+    "cells": 0,
+    "wrong": 0
+   },
+   "claude_blind": {
+    "columns": 76,
+    "cells": 1139,
+    "wrong": 2
+   }
+  },
+  "cost": {
+   "cells_read": {
+    "vision_ocr": 1941,
+    "qwen": 1941,
+    "claude_blind": 1941
+   },
+   "machine_seconds_per_1000": 1487.8000000000002,
+   "claude_minutes_per_1000": 81.9,
+   "m1_machine_seconds_per_1000": 1487.8000000000002,
+   "m1_claude_minutes_per_1000": 81.9
+  },
+  "identity_differences": []
+ },
+ "columns_validation": {
+  "columns": 120,
+  "cells": 1809,
+  "accepted_columns": 80,
+  "accepted_cells": 1142,
+  "by_step": {
+   "vision_ocr": {
+    "columns": 0,
+    "cells": 0,
+    "wrong": 0
+   },
+   "qwen": {
+    "columns": 0,
+    "cells": 0,
+    "wrong": 0
+   },
+   "claude_blind": {
+    "columns": 80,
+    "cells": 1142,
+    "wrong": 0
+   }
+  },
+  "cost": {
+   "cells_read": {
+    "vision_ocr": 1809,
+    "qwen": 1809,
+    "claude_blind": 1809
+   },
+   "machine_seconds_per_1000": 1487.8000000000002,
+   "claude_minutes_per_1000": 81.9,
+   "m1_machine_seconds_per_1000": 1487.8000000000002,
+   "m1_claude_minutes_per_1000": 81.9
+  },
+  "identity_differences": []
+ },
+ "D2": "pass",
+ "disagreements": 4,
+ "explain_sample": [
+  "A11|Quich\u00e9|1|desocupada_primera_vez",
+  "A4|Solol\u00e1|10|esc_superior",
+  "A8|Quich\u00e9|11|r02_minas_canteras",
+  "C2|Chimaltenango|14|actividad_economica_urbana"
+ ],
+ "D3": "pending: no blind check yet"
+}
