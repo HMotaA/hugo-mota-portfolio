@@ -41,6 +41,7 @@ OUT = ROOT / "data/eval/reads/qwen/reads.jsonl"
 LMS = Path.home() / ".lmstudio/bin/lms"
 TZ = ZoneInfo("America/Guatemala")
 RAW_MAX = 64
+REPEAT_SEED = 20261217
 
 
 def body(png: bytes) -> dict[str, Any]:
@@ -142,6 +143,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--stop-at", default=None)
+    ap.add_argument("--repeat", type=int, default=0, help="then read N cells again (run plan: 50)")
     args = ap.parse_args(argv)
     m = check_server()
     quant = m.get("quantization") or {}
@@ -178,6 +180,14 @@ def main(argv: list[str]) -> int:
 
         with ThreadPoolExecutor(args.workers) as pool:
             list(pool.map(work, range(args.workers)))
+    rep = out.with_name(out.stem + "_repeat.jsonl")
+    if args.repeat and n == len(todo) and not rep.exists():
+        # Run plan: drawn without replacement from the sorted read list by default_rng(20261217); never scored.
+        ordered = sorted(rows, key=lambda r: r["crop"])
+        pick = np.random.default_rng(REPEAT_SEED).choice(len(ordered), args.repeat, replace=False)
+        with rep.open("a", encoding="utf-8") as fr:
+            for i in sorted(pick.tolist()):
+                fr.write(json.dumps(read_one(ordered[i], version, run_id)["read"], ensure_ascii=False) + "\n")
     summary = {
         "run_id": run_id,
         "version": version,
