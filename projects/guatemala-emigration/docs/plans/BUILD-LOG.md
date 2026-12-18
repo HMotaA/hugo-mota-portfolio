@@ -472,3 +472,24 @@ modules), asked in the M0 PR.
   R and microdata pattern); CI green on 5f5e296. Prevention: `.gates` now collects every test file under the base
   Python (no torch); planted (the old `import torch` back) it exits 2, clean it exits 0. Proposed for the studio's
   `judge-review` gate (studio edits wait for Hugo).
+
+### 2026-12-18: T-204 to T-207, the run, the scores and the audit
+
+- Run: `make train-reader` 18:27:30Z to 18:50:22Z, exit 0 (daytime run on Hugo's word; `run/heavy.lock` held).
+  Five networks (seeds 1 to 3, a repeat of seed 1, seed 1 without the A1 cells) and the SVM, each with predictions on
+  23,790 cells, then `scripts/m2_score.py`. Every `.err` log was 0 bytes.
+- Verdicts (median seed 1, rule 68cabbb): R1 miss (28 of 2,500 wrong, upper end 1.61% against 1.5%); R2, R3, R4, R5
+  pass; repeatability within (gap 0.000341). By the rule, M3 goes ahead without the network as a reader.
+- Checked: the no-A1 run dropped exactly the 2,214 A1 train cells (48,372 to 46,158, equal to the index count). Its
+  validation CER equals the repeat's (0.003826) by coincidence: different train-id hashes and weights hashes.
+- Recomputed by DuckDB, another path than the scorer: 28 of 2,500 (network), 309 of 2,500 (SVM), 133 of 209 hard.
+- C1 capture proof: fit_warnings with no plant failed (12 empty logs, as it should); one planted warning appended to
+  each log after the run, all 12 found (`audit/fit_warnings.out`). Not as strong as a plant before the run; disclosed.
+- Judge's own look at all 28 representative misses (not blind, descriptive): 20 are box problems from M1 (cut-off
+  digits or an empty crop), 5 neighbour ink, 2 possible box or label mix-ups, 1 clean misread.
+- Added `scripts/m2_gallery.py` (seeded 20-crop gallery) and `scripts/m2_intervals.py` (intervals for
+  interval_check); `.gates` gains claim_check on the results doc and interval_check. Only seed 1's weights are
+  committed (4.6 MB); the others stay on the Mac, `.gitignore`d, with their cards and readings committed.
+- Card C6 first said "no family alone moves R1 below its bar"; recomputing showed that without family D the error is
+  17 of 1,924 (0.88%). Fixed to a flag before the cold audit. Lesson for the log only: a sentence written from
+  expectation, caught by recomputing it.

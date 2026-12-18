@@ -1,0 +1,101 @@
+{
+  "rule_commit": "68cabbb",
+  "first_read_utc": "2026-12-18T18:50:20+00:00",
+  "median_seed": "seed1",
+  "seed_order_by_rep_error": [
+    "seed2",
+    "seed1",
+    "seed3"
+  ],
+  "repeatability": {
+    "gap": 0.0003409999999999997,
+    "within": true
+  },
+  "verdicts": {
+    "R1": "miss",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass",
+    "R5": "pass"
+  },
+  "network": {
+    "rep_n": 2500,
+    "rep_wrong": 28,
+    "rep_error": 0.0112,
+    "rep_upper": 0.016139592349883547,
+    "hard_n": 209,
+    "hard_right": 133,
+    "hard_exact": 0.6363636363636364,
+    "hard_page89": "55 of 102",
+    "hard_other": "78 of 107",
+    "ece": 0.003820262568004944,
+    "mean_prob": 0.9893374536680459,
+    "accuracy": 0.9872879418354749,
+    "ece_t1": 0.00813798204733317,
+    "test_cells": 21869,
+    "rep_cer": 0.0038048343777976725
+  },
+  "svm": {
+    "rep_n": 2500,
+    "rep_wrong": 309,
+    "rep_error": 0.1236,
+    "rep_upper": 0.15040963733587395,
+    "hard_n": 209,
+    "hard_right": 87,
+    "hard_exact": 0.41626794258373206,
+    "hard_page89": "10 of 102",
+    "hard_other": "77 of 107"
+  },
+  "network_minus_svm": {
+    "diff": -0.1124,
+    "ci": [
+      -0.1368197258509452,
+      -0.08978509444334289
+    ],
+    "reading": "meaningful difference"
+  },
+  "vision_hard_error": 0.3875598086124402,
+  "R4": {
+    "covered_old": 2330,
+    "covered_new": 2460,
+    "coverage_diff_ci": [
+      0.020024729435159722,
+      0.08786053508976169
+    ],
+    "error_old": 0.0012875536480686696,
+    "error_new": 0.0016260162601626016,
+    "verdict": "pass"
+  },
+  "speed": {
+    "seed1": {
+      "device": "mps",
+      "cells": 23790,
+      "seconds_per_1000": 0.152,
+      "cpu_seconds_per_1000": 1.3845
+    },
+    "seed2": {
+      "device": "mps",
+      "cells": 23790,
+      "seconds_per_1000": 0.0898,
+      "cpu_seconds_per_1000": 1.3707
+    },
+    "seed3": {
+      "device": "mps",
+      "cells": 23790,
+      "seconds_per_1000": 0.0906,
+      "cpu_seconds_per_1000": 1.3633
+    }
+  },
+  "preds_sha256": {
+    "seed1": "12cdeb2c9635dbd16749c45ecb936388182be8adce653614cac5f583ea1c4d90",
+    "seed2": "ab04bf7b666f5fa5dd8ba6100b08f746b508ae1764890cdb62682aa5749f2372",
+    "seed3": "7cb87cca0e1dee5f9bd1a088abab0cc1f0932d5ed79095839b8424bb9338b5b6",
+    "seed1_repeat": "ae0cb64dca5df5d7991a367cbcefedf8df17235d0c7e72388e5b3fa3be3951f0",
+    "seed1_noa1": "0b5d6710b06d89b0ea8abd3586bc7e66eb5fe4172d305c1768fc62ff0ab65c6f",
+    "svm": "3d842431e69bf832d2f292124dac7b5b7a19f0d12a63ff275f1145e1e01cab28"
+  },
+  "misses_agreeing_with_qwen_and_claude": [
+    "A8|San Marcos|26|r13_no_especificada",
+    "C2|Jutiapa|15|actividad_economica_urbana"
+  ]
+}

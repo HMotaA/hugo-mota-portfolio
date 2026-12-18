@@ -1,0 +1,75 @@
+rule_commit,reader,set,type,count
+68cabbb,seed1,representative,dropped digit,8
+68cabbb,seed1,representative,empty,3
+68cabbb,seed1,representative,extra digit,4
+68cabbb,seed1,representative,other,4
+68cabbb,seed1,representative,s:1>4,1
+68cabbb,seed1,representative,s:3>4,1
+68cabbb,seed1,representative,s:3>6,1
+68cabbb,seed1,representative,s:5>6,1
+68cabbb,seed1,representative,s:6>9,3
+68cabbb,seed1,representative,s:9>0,1
+68cabbb,seed1,representative,separator,1
+68cabbb,seed1,hard,dropped digit,1
+68cabbb,seed1,hard,empty,11
+68cabbb,seed1,hard,extra digit,14
+68cabbb,seed1,hard,other,14
+68cabbb,seed1,hard,s:0>1,4
+68cabbb,seed1,hard,s:0>2,2
+68cabbb,seed1,hard,s:0>3,1
+68cabbb,seed1,hard,s:0>5,2
+68cabbb,seed1,hard,s:0>6,5
+68cabbb,seed1,hard,s:0>7,1
+68cabbb,seed1,hard,s:4>8,1
+68cabbb,seed1,hard,s:5>3,1
+68cabbb,seed1,hard,s:5>6,1
+68cabbb,seed1,hard,s:5>8,1
+68cabbb,seed1,hard,s:6>5,3
+68cabbb,seed1,hard,s:7>0,1
+68cabbb,seed1,hard,s:8>6,3
+68cabbb,seed1,hard,s:9>0,1
+68cabbb,seed1,hard,s:9>1,2
+68cabbb,seed1,hard,s:9>3,1
+68cabbb,seed1,hard,s:9>4,2
+68cabbb,seed1,hard,s:9>5,3
+68cabbb,seed1,hard,s:9>8,1
+68cabbb,svm,representative,dropped digit,71
+68cabbb,svm,representative,empty,153
+68cabbb,svm,representative,extra digit,28
+68cabbb,svm,representative,other,39
+68cabbb,svm,representative,s:0>1,1
+68cabbb,svm,representative,s:0>3,1
+68cabbb,svm,representative,s:1>4,3
+68cabbb,svm,representative,s:1>8,1
+68cabbb,svm,representative,s:2>4,1
+68cabbb,svm,representative,s:3>2,1
+68cabbb,svm,representative,s:3>5,1
+68cabbb,svm,representative,s:3>8,1
+68cabbb,svm,representative,s:4>1,1
+68cabbb,svm,representative,s:5>3,1
+68cabbb,svm,representative,s:6>9,2
+68cabbb,svm,representative,s:7>1,1
+68cabbb,svm,representative,s:8>3,1
+68cabbb,svm,representative,s:9>1,1
+68cabbb,svm,representative,s:9>3,1
+68cabbb,svm,hard,dropped digit,4
+68cabbb,svm,hard,empty,16
+68cabbb,svm,hard,extra digit,14
+68cabbb,svm,hard,other,68
+68cabbb,svm,hard,s:0>1,2
+68cabbb,svm,hard,s:0>2,2
+68cabbb,svm,hard,s:0>3,2
+68cabbb,svm,hard,s:0>4,1
+68cabbb,svm,hard,s:0>5,1
+68cabbb,svm,hard,s:0>6,1
+68cabbb,svm,hard,s:0>7,1
+68cabbb,svm,hard,s:5>0,1
+68cabbb,svm,hard,s:5>9,1
+68cabbb,svm,hard,s:6>0,1
+68cabbb,svm,hard,s:6>1,1
+68cabbb,svm,hard,s:6>8,1
+68cabbb,svm,hard,s:7>0,1
+68cabbb,svm,hard,s:8>1,1
+68cabbb,svm,hard,s:8>6,1
+68cabbb,svm,hard,s:9>1,1
+68cabbb,svm,hard,transposition,1

@@ -1,0 +1,2 @@
+PLANTED      UserWarning x12: planted capture check, appended after the run (ds-audit C1)  (models/reader/logs/score.err:1)
+PASS  0 distinct warning(s), 0 in all; 0 undisclosed; 0 bad entr(ies); 0 missing log(s); 0 empty log(s)
