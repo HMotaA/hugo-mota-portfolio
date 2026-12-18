@@ -231,6 +231,6 @@
     "limit": "One model, one wording and {customers} customers: this is a finding about this persona model, not about the bank's customers.",
     "source": "Source: reports/e6/result.json. Rules: reports/e6/prereg.md.",
     "loading": "Loading the fairness test…",
-    "error": "The fairness test couldn't load (evidence.json)."
+    "error": "The fairness test's data couldn't load. The rest of this chapter is unaffected."
   }
 }
