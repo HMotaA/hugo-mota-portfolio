@@ -19,6 +19,7 @@ python3 ../../../studio/skills/ds-audit/scripts/fit_warnings.py sealed/part4/r_s
 .venv/bin/python scripts/check_prereg.py .
 .venv/bin/python -m src.validate_contracts .
 python3 ../../../studio/skills/pre-registration/scripts/rule_check.py docs/prereg-reader.md
+python3 ../../../studio/skills/pre-registration/scripts/rule_check.py docs/prereg-desk.md
 # CI has no Mac-only packages (torch): every test file must at least collect under the base Python (M2, 2026-12-18)
 /opt/anaconda3/bin/python3 -m pytest -q --co -p no:cacheprovider
 python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-reader.md --source reports/reader/intervals.csv --percent

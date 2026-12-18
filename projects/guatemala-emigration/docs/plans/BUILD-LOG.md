@@ -493,3 +493,36 @@ modules), asked in the M0 PR.
 - Card C6 first said "no family alone moves R1 below its bar"; recomputing showed that without family D the error is
   17 of 1,924 (0.88%). Fixed to a flag before the cold audit. Lesson for the log only: a sentence written from
   expectation, caught by recomputing it.
+
+## M3: reading desk (branch feat/gtm-m3-desk, cut from feat/gtm-m2-reader while PR #20 is open)
+
+### 2026-12-18: T-301, the rule, and a design question for Hugo
+
+- First draft of `docs/prereg-desk.md` assumed the desk could save Claude reads. A cold review (fresh subagent, before
+  commit) found a blocker: under M1's Amendment 4, Vision OCR's readings are masked in both column sets (its decoy
+  gate failed: 155 of 194 and 153 of 181 right), so the only counting readers are Qwen and Claude, and Claude must
+  read every cell. With the network out (M2 R1 miss), the desk equals M1's vote by construction: it can neither save
+  reads nor accept more columns. My draft missed it because I checked the logic with three readers and never checked
+  which readers count in the column sets. Lesson: before writing a routing rule, list which readers count in the set
+  it runs on (log only; the cold review is the guard that caught it).
+- The committed rule keeps what does not depend on a new design: the router as a replay engine checked against M1
+  (D2), and the explanations of disagreements for the site (D3).
+
+**Open for Hugo (M3 design; recommendation first).** The planned desk test (more columns, or fewer Claude reads) is
+not testable with the readers that count. Options:
+1. *Recommended:* keep M3 as committed (router identity, explanations) and close it; carry the box problem from M2
+   (20 of 28 network misses were crops that cut the number) into a dated fix of M1's boxes before any new reader
+   test. Cheapest, no rule changed.
+2. A new acceptance rule "Qwen alone plus the column sum": a column accepted when Qwen's readings sum to the printed
+   total, Claude only for the rest. It changes EVALS section 3's acceptance rule ("two agreeing readers"), so it is
+   your call; it would get its own rule before any run.
+3. A new rule giving the network a role (for example as a voter: it passed R4), with new evidence. M2's rule keeps it
+   out of M3, so this needs your word and a new rule, not an amendment after results.
+Nothing else in M3 waits on this choice.
+- Cold review of the rule by one fresh subagent over four rounds, before commit: round 1 FAIL (the Vision mask
+  blocker; files missing from Results; D3 schema and judge open; phases), round 2 FAIL (the phase-1 freeze could be
+  skipped; the judge saw explainer answers within a batch), round 3 FAIL (D3 could be scored again by editing a
+  committed file), round 4 PASS with 4 minors: step 2 now says pushed and names the run record; the pass-A record
+  shows what it says it was given, not what it saw, and a history rewrite could defeat the git checks (both accepted:
+  force-push is banned and leaves a trace on GitHub). Scorer plants: 25 over the rounds, all caught except two
+  equivalent ones (a deleted tracked file is already "changed" to git diff; a malformed plant string).
