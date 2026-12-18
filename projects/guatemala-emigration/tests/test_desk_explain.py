@@ -37,7 +37,7 @@ def test_request_body() -> None:
         "model": "qwen/qwen4-35b-a3b",
         "temperature": 0,
         "seed": 1,
-        "max_tokens": 300,
+        "max_tokens": 10000,
         "messages": [
             {
                 "role": "user",
@@ -72,7 +72,7 @@ def test_parse_answer() -> None:
 
 
 def test_constants_and_no_side_effects() -> None:
-    assert (de.TEMPERATURE, de.SEED, de.MAX_TOKENS) == (0, 1, 300)
+    assert (de.TEMPERATURE, de.SEED, de.MAX_TOKENS) == (0, 1, 10000)  # Amendment 1 of prereg-desk.md
     src = (ROOT / "src" / "desk_explain.py").read_text(encoding="utf-8")
     for word in ("urllib", "requests", "subprocess", "open(", "index.jsonl", "print("):
         assert word not in src

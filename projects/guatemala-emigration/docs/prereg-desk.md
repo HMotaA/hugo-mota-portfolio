@@ -149,3 +149,19 @@ D3 miss means the site shows readings without explanations (EVALS section 3), re
 694b6141cc9a9718b4a7536376a22b35f9d8085349558e240e01afdd58d9444f; `docs/prompts/desk-judge.md`
 634dabd041058781cf1e822ef2105af035a1ef324a7d91623b2447b7035a9fcd. Pages are 1-based PDF page numbers. A column's key
 is `cuadro|departamento|variable` from the column-set file.
+
+## Amendment 1 — 2026-12-18, during the run
+
+**What happened.** The explainer's first run (selection step 2) returned an empty answer for all 4 disagreements:
+each call used its full 300-token cap (300 tokens out, finish at the cap) on the model's hidden reasoning before
+writing any answer. The 300 was copied from M1's reader runner without measuring this prompt. Measured afterwards on
+10 crops outside both column sets (drawn with seed 20261218 from the s44 crops of `data/eval/read_list.jsonl`, with a
+placeholder pair of readings and a 6,000-token cap), the replies took 1,063 to 4,163 tokens (median 2,363), all
+ending normally with a schema-valid answer. The first run's records are kept in `runs/desk-explain/attempt1/`.
+**Change.** The explainer's `max_tokens` becomes 10,000 (about 2.4 times the longest measured reply), set in
+`src/desk_explain.py` through a fix brief. Everything else stays: prompt, model, temperature 0, seed 1, the 4
+disagreements and their order. The explainer runs once more over all 4, and that second run is the one scored; its
+run record says attempt 2.
+**Disclosed.** No D3 outcome was seen: the blind judge had not run, and the empty answers say nothing about causes.
+The new cap is set from replies on cells outside the rule's data, not from the disagreements, so it is not fitted to
+any result.

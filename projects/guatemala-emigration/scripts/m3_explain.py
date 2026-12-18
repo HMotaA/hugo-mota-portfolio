@@ -31,6 +31,7 @@ PROMPT = ROOT / "config/desk_explain_prompt.txt"
 DISAGREE = ROOT / "data/eval/desk/disagreements.jsonl"
 OUT = ROOT / "data/eval/desk/explanations.jsonl"
 RUN = ROOT / "runs/desk-explain/run.json"
+ATTEMPT = 2  # Amendment 1 of docs/prereg-desk.md: attempt 1 is kept in runs/desk-explain/attempt1/
 
 
 def sha(data: bytes) -> str:
@@ -85,6 +86,7 @@ def main() -> int:
             {
                 "cell_id": c,
                 "attempts": 1,
+                "run_attempt": ATTEMPT,
                 "retries": 0,
                 "prompt_sha256": sha(prompt.encode("utf-8")),
                 "png_sha256": sha(png),
@@ -98,6 +100,7 @@ def main() -> int:
     RUN.parent.mkdir(parents=True, exist_ok=True)
     run = {
         "rule_commit": rows[0]["rule_commit"] if rows else None,
+        "attempt": ATTEMPT,
         "model": MODEL,
         "lms_record": {k: model.get(k) for k in ("identifier", "modelKey", "path", "contextLength", "quantization")},
         "settings": {"temperature": de.TEMPERATURE, "seed": de.SEED, "max_tokens": de.MAX_TOKENS},
