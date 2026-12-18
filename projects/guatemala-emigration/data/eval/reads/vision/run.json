@@ -1,0 +1,63 @@
+{
+  "run_id": "r-8014e9b16668",
+  "commit": "66a11a0fde9ba5e3420e682bab4deb24e86ed8f2",
+  "run_seed": null,
+  "started": "2026-12-18T05:00:00Z",
+  "ended": "2026-12-18T05:00:30Z",
+  "rule": {
+    "file": "docs/prereg-extraction.md",
+    "commit": "6e399ed",
+    "content_hash": "f0701dd163322f582766794ecdecc4fb094afe2f6e40004d8914a82e4c6fc829"
+  },
+  "plan": {
+    "file": "data/eval/reads/vision/plan.md",
+    "content_hash": "10249d520f7b0fc9c8b60cdcd41e3815e9e4be0c553aaceba6e7f70895c977b6"
+  },
+  "selection": {
+    "script": "scripts/m1_read_list.py",
+    "output": "data/eval/read_list.jsonl",
+    "content_hash": "870df688a5a5d2d8a876269edad9d315869742e2c3d4820e3fc24493f072f30b"
+  },
+  "prompt": {
+    "file": "extraction/method/cellocr2.swift",
+    "content_hash": "cb140898db4d86855fa177db3a1c02566923b21276294f345be22946f79ed631",
+    "note": "OCR program, no prompt"
+  },
+  "model": {
+    "id": "cellocr2 src cb140898db4d bin 538d13fe1c36 macOS 26.6.2",
+    "quantisation": "n/a (Apple Vision)",
+    "temperature": null,
+    "max_tokens": null,
+    "server": "local, macOS 26.6.2"
+  },
+  "counts": {
+    "asked": 6891,
+    "answered": 6891,
+    "dropped": 0,
+    "retried": 0,
+    "null_values": 494
+  },
+  "output": {
+    "file": "data/eval/reads/vision/reads.jsonl",
+    "content_hash": "a0ca732232e6f69f5abd78cd6b96c1241987ca1213394eadfc6dbd7a2757a289",
+    "also": [
+      "data/eval/reads/vision/reads_ink.jsonl"
+    ]
+  },
+  "repeat": {
+    "n": 6891,
+    "identical_share": 1.0,
+    "how": "a second full pass on 2026-12-18 into the scratchpad (not kept), compared on value and raw; never scored"
+  },
+  "usage": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "cost_usd": 0.0,
+    "latency_ms_p50": 38.8,
+    "latency_ms_p95": 56.1
+  },
+  "deviations": [
+    "Apple Vision has no seed, temperature, max_tokens or tokens; per-record seconds are in reads.jsonl.",
+    "The repeat pass ran while the Qwen reads used the GPU; speed may differ, answers did not (6,891 of 6,891 identical)."
+  ]
+}
