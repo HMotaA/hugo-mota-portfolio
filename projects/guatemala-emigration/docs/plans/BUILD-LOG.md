@@ -466,3 +466,9 @@ modules), asked in the M0 PR.
   couple of minutes on the CPU.
 - Deviation from `docs/runbooks/mac.md` (Training): no checkpoint every epoch. A run is at most about 22 minutes and
   `scripts/m2_train_all.sh` resumes at the run level (a run with a card is skipped), so a lost run costs one rerun.
+- CI failure after the first M2 push (run 50355921467): three torch test files failed to import on GitHub, where
+  only `requirements.txt` is installed; the Mac gate passed because `.venv` has torch. Caught by CI, not by the
+  gate. Root cause: no check ran the tests without the Mac-only extras. Fix: the torch tests skip with a reason (the
+  R and microdata pattern); CI green on 5f5e296. Prevention: `.gates` now collects every test file under the base
+  Python (no torch); planted (the old `import torch` back) it exits 2, clean it exits 0. Proposed for the studio's
+  `judge-review` gate (studio edits wait for Hugo).
