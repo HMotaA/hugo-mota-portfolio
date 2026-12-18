@@ -365,3 +365,51 @@ modules), asked in the M0 PR.
   the draw.
 - Radon: draw_sets C (19) and page_split C (12), both from comprehensions and guard clauses. Each is one linear pass,
   so no split.
+
+### T-110: Claude blind reads (2026-12-17 to 2026-12-18)
+
+- Run plan `data/eval/reads/claude/plan.md` (d98fe71), committed before the first read, with five dated amendments:
+  1. own folder per reader, blindness judged from the tool log, re-read of 5 hard sheets (949740d);
+  2. a bare `ls` inside the reader's own folder is allowed;
+  3. the checker follows `cd` through a shell variable, and representative-058's answers were seen after hashing
+     (disclosed);
+  4. a bare `~` in a shell comment is not a home path (710ec57, Hugo's approval of 2026-12-18); only columns_test-071
+     changed, to blind;
+  5. a 20-sheet repeat sample for rerun agreement, decided after the join, descriptive (3d25276).
+- 288 sheets, 6,891 crops (6,244 cells and 647 decoys), read by fresh subagents under the `blind-read` skill. Every
+  answer file was hashed and committed before any key was opened.
+- Blindness from the tool logs (`scripts/blind_log_check.py`): 283 sheets blind, 5 not blind (representative-058 and
+  083, columns_test-002, columns_validation-003 and 005). The 5 are kept in `reads_not_blind.jsonl` and never scored.
+- Join (`scripts/m1_join_claude.py`, b49a76a): 6,137 scored reads, 107 not-blind reads, 647 decoys, 99 first-round
+  reads of the re-read hard sheets. Every row passes the cell_read contract; every answer matched its hash. 153
+  answers are "?" (9 sheets with more than 3, flagged for Hugo's hand check). Sheet time: median 11.1 s, maximum
+  943.2 s (one outlier, disclosed).
+- Repeat (d232678): 19 of 20 repeat readers blind (columns_test-080's named the parent scratchpad folder and is left
+  out); 445 of 445 crops identical to the first answers. Compared with the first answers only, never with a key.
+- run.json (r-0acf623ecc2a): `run_record_check.py` fails 7 fields Claude Code subagents cannot give (seed,
+  temperature, max_tokens, tokens, latency); listed as deviations, the check output committed beside it.
+- CI lesson: the Pillow failure (c58a0dd) was found only by looking at CI after a push; CI is now checked after every
+  push.
+
+### T-108: Vision OCR reads (2026-12-18, night window)
+
+- `scripts/m1_read_vision.py` read the 6,891 read-list cells in 29 s (r-8014e9b16668): 0 contract failures, 494
+  null values. A second full pass gave 6,891 of 6,891 identical readings (descriptive repeat, not kept). run.json
+  lists the fields Apple Vision does not have (seed, temperature, tokens) as deviations (915500d).
+- `scripts/flag_reads.py` (judge-written, 4 tests, 4 planted bugs caught) lists the hand-check flags each run plan
+  fixed in advance: Vision 331, Claude 40 (including the 9 sheets with more than 3 "?"). Hugo's decisions go in
+  `flags.csv`; a flag never changes a value or a score.
+
+### T-111, T-112, T-113: row reader, scorer, compensating errors (2026-12-17 to 18)
+
+- B-058 (`src/row_reader.py`) by the local coder, accepted on the first attempt; the runner
+  `scripts/m1_read_rows.py` and the row_qwen run plan (17b94e0) are judge-written and committed before its first
+  call. qwen/qwen4-35b-a3b was loaded by Claude on Hugo's word of 2026-12-18, once no other model was loaded.
+- `scripts/m1_read_qwen.py` gained `--repeat`: the Qwen run plan promised a 50-cell repeat that the runner had no
+  step for; added before its first call (8dc9e92).
+- The scorer `src/eval_extraction.py` and `scripts/m1_score.py` (c1ad2ab) and prereg Amendment 2 (error-type order,
+  the compensating-error method; 66a11a0) were committed before any reader was scored. Amendment 2 discloses one dry
+  run of the scorer on Claude's reads alone, whose numbers were not read. Two hand values in the first scorer tests
+  were wrong (Wilson 0/500 upper and 12/2500 upper); an independent check (closed form and statsmodels) caught them
+  before the commit.
+- Night order (heavy.lock, 07:00 stop): Vision, Qwen main run, Qwen repeat, row reads with a 20-row repeat.

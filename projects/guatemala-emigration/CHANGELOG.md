@@ -2,6 +2,14 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-18: M1 readers, scorer and night runs (T-108 to T-113, in progress)
+
+- Claude's blind reads of the 288 sheets are joined to the keys: 283 sheets blind, 5 not blind and never scored;
+  every answer matched its hash. Rerun agreement on 19 repeat sheets: 445 of 445 crops identical (descriptive).
+- Vision OCR read all 6,891 cells; the Qwen and whole-row Qwen runs started in the night window.
+- Added before any scoring: the scorer (`src/eval_extraction.py`), the compensating-error method (prereg
+  Amendment 2), the whole-row reader (`src/row_reader.py`, written by the local coder) and the hand-check flags.
+
 ## 2026-12-16: code-audit standard adopted with a ratchet baseline (M0 T-012, Hugo: option A)
 
 - mypy, radon and pytest-cov installed from the hashed lock; `pyproject.toml` carries the studio standard (ruff rule
