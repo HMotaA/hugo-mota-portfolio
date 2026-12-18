@@ -793,3 +793,17 @@ brief's command, and should have been named.
 - **Tool log** (`log_audit.py`): 2 calls, 0 findings. No command names `gtm-private`.
 - **Dry run:** first lint failed (the brief's "never run" line named a script path inside "Files to read"); reworded,
   exit 0.
+
+## B-065: the desk explainer's prompt, request and answer parsing (2026-12-18)
+
+- **Why:** M3 T-303 under `docs/prereg-desk.md` (rule commit 35f8a27). `src/desk_explain.py`: `fill_prompt`
+  (parsable readings in order, with thousands commas), `request_body` (temperature 0, seed 1, 300 tokens, text then
+  image) and `parse_answer` (JSON object, fence removed, else the stripped text). The calls are the judge's runner.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (loaded by the judge); exact-code brief, 23 s (19.2 s in the tool log, 82%
+  generating). **First attempt: accepted.**
+- **Tests:** 5 new (6 with the hygiene test), passed twice in two orders; ruff format, ruff and mypy strict clean.
+  **Planted bugs:** 7 on the reference (no commas, None kept, a list accepted as an answer, the json fence kept,
+  token cap, no seed, raw text not stripped); the last got through, a test was added, then all caught. The first
+  reference failed its own no-side-effects test (the word "requests" in its docstring); fixed before the brief.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`.
