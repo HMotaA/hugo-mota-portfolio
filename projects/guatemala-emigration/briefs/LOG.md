@@ -807,3 +807,18 @@ brief's command, and should have been named.
   reference failed its own no-side-effects test (the word "requests" in its docstring); fixed before the brief.
 - **Comparison:** the file is byte-identical to the reference.
 - **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`.
+
+## B-066: raise the explainer's token cap (2026-12-18)
+
+- **Why:** M3, `docs/prereg-desk.md` Amendment 1 (during the run). The explainer's first run returned 4 empty
+  answers: each call spent the 300-token cap on hidden reasoning. Root cause (judge, brief B-065): the cap was copied
+  from M1's reader without measuring this prompt, although BUILD-LOG M1 already said to size `max_tokens` from a
+  measured reply. Measured on 10 crops outside the rule's data: up to 4,163 tokens. One-line fix brief to 10,000.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code edit brief, 13 s (10.5 s in the tool log). **First attempt:
+  accepted.**
+- **Tests:** the two pinned constants in `tests/test_desk_explain.py` updated by the judge; 6 passed twice in two
+  orders; ruff and mypy strict clean.
+- **Comparison:** byte-identical to the reference. **Tool log:** 4 calls, 0 findings.
+- **Prevention:** a brief that sets a model's token cap states the measured reply length it comes from (log here;
+  proposed for the studio's `recorded-ai-run` skill: "measure the reply length on cells outside the rule's data
+  before the run; cap at about twice the longest"; studio edits wait for Hugo).

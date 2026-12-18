@@ -12,7 +12,7 @@ from typing import Any
 
 TEMPERATURE = 0
 SEED = 1
-MAX_TOKENS = 300
+MAX_TOKENS = 10000  # Amendment 1 of docs/prereg-desk.md: measured replies took up to 4,163 tokens
 
 
 def fill_prompt(template: str, readings: Mapping[str, int | None]) -> str:
