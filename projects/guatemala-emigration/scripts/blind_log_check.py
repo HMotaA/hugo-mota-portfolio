@@ -5,7 +5,9 @@ The manifest has a header and one row per reader: sheet, log (the subagent's JSO
 answer. A sheet is blind when every tool call is Read, Write, Edit or Bash; every file path those calls name is the
 sheet image, a path inside the reader's own folder, its answer file
 or that file's folder (exactly); and no shell command lists or searches
-(a bare `ls` after `cd` into the reader's own folder is allowed, Amendment 2). Paths
+(a bare `ls` after `cd` into the reader's own folder is allowed, Amendment 2). A `~` counts as the home folder
+when it starts a path (`~/`, `~user`) or is a whole argument; a bare `~` inside a `#` comment with no shell
+separator after it does not (Amendment 4). Paths
 of programs (python, sips) are allowed. Prints one TSV row per sheet: sheet, tool_uses, blind, reason.
 """
 
@@ -20,7 +22,7 @@ ALLOWED_TOOLS = FILE_TOOLS | {"Bash", "SubagentHandback"}
 PROGRAM_DIRS = ("/opt/anaconda3/bin/", "/usr/bin/", "/bin/", "/usr/local/bin/", "/opt/homebrew/bin/")
 LISTING = re.compile(r"(^|[\s;&|(])(ls|find|grep|rg|fd|tree|locate|mdfind|glob)(\s|$)")
 PATHLIKE = re.compile(
-    r"(?:~|/(?:Users|private|tmp|var|Volumes|home|etc|opt))[^\s'\"<>|;&)]*|gtm-private|data/eval|sheet-keys"
+    r"(?:/(?:Users|private|tmp|var|Volumes|home|etc|opt))[^\s'\"<>|;&)]*|gtm-private|data/eval|sheet-keys"
 )
 
 
@@ -64,6 +66,26 @@ def own_ls(cmd: str, folder: str) -> str:
     return head + re.sub(r"(^|[;&|]\s*)ls(?=\s*(?:[;&|]|$))", r"\1", tail)
 
 
+HOME = re.compile(r"(?<![\w/~$.-])~([A-Za-z_][\w.-]*)?(?=[/\s'\";&|)]|$)")
+COMMENT = re.compile(r"(?m)(?:^|(?<=\s))#[^\n]*$")
+
+
+def home_refs(cmd: str) -> list[str]:
+    """Return each `~` that can mean the home folder (Amendment 4).
+
+    Path forms (`~/x`, `~user`) always count, comments included. A bare `~` is ignored only inside a `#` comment
+    whose rest of line holds no `;`, `&`, `|`, backtick or `$(`, so no shell command can hide after it.
+    """
+    safe = [m.span() for m in COMMENT.finditer(cmd) if not re.search(r"[;&|`]|\$\(", m.group(0))]
+    out = []
+    for m in HOME.finditer(cmd):
+        bare = m.group(1) is None and not cmd.startswith("/", m.end())
+        if bare and any(a <= m.start() < b for a, b in safe):
+            continue
+        out.append(m.group(0))
+    return out
+
+
 def problems(calls: list[tuple[str, dict[str, object]]], folder: str, sheet_png: str, answer: str) -> list[str]:
     """Return a list of reasons the reader is not blind (empty when it is)."""
     folder = folder.rstrip("/") + "/"
@@ -84,6 +106,7 @@ def problems(calls: list[tuple[str, dict[str, object]]], folder: str, sheet_png:
             for a in sorted(allowed, key=len, reverse=True):
                 rest = re.sub(re.escape(a) + r"(?=[\s'\";&|)]|$)", " ", rest)
             out += [f"Bash names {p}" for p in PATHLIKE.findall(rest) if not p.startswith(PROGRAM_DIRS)]
+            out += [f"Bash names {h}" for h in home_refs(rest)]
     return out
 
 

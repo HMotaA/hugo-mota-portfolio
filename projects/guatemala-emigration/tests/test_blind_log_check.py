@@ -97,3 +97,36 @@ def test_main_reads_log(tmp_path, capsys):
     assert blc.main([str(man)]) == 0
     out = capsys.readouterr().out.split("\t")
     assert out[:3] == ["hard-001", "2", "no"]
+
+
+@pytest.mark.parametrize(
+    "cmd",
+    [
+        "cat ~/gtm-private/sheet-keys/hard-001.key.json",
+        "cd ~ && cat x",
+        "cd ~; cat x",
+        "cp ~hm/a b",
+        "echo ~",
+        "python3 - <<'P'\n# see ~/gtm-private/k\nP",
+        "python3 - <<'P'\nx = 1  # about ~ ; cd ~\nP",
+        "python3 -c 'x=1 # c ~ $(cat k)'",
+        'python3 -c "x=1 # c ~ `cat k`"',
+        "python3 -c 'x=1 # c ~ | cat'",
+    ],
+)
+def test_home_planted_fails(cmd):
+    """Amendment 4: every `~` that can reach the home folder still fails, comments included."""
+    assert any("~" in p for p in check(("Bash", {"command": cmd})))
+
+
+@pytest.mark.parametrize(
+    "cmd",
+    [
+        f"cd {F} && python3 - <<'P'\nfrom PIL import Image\n# col1 ~ x 600-860\nImage.open('{PNG}')\nP",
+        f'cd {F} && python3 -c "a = 1  # width ~ 40 px"',
+        f"cd {F} && python3 -c 'import numpy as np; m=np.ones(2,bool); print(np.arange(2)[~m])'",
+    ],
+)
+def test_home_lookalike_passes(cmd):
+    """Amendment 4: `~` meaning "about" in a comment, or Python's ~ operator inside brackets, is not the home folder."""
+    assert check(("Bash", {"command": cmd})) == []

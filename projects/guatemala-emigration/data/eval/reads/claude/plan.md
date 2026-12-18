@@ -106,3 +106,25 @@ To find the cause the orchestrator printed only the reader's command fragments a
 For representative-058 the orchestrator printed the reader's commands before this filter existed and so saw that
 sheet's 24 answers, after they were hashed and committed (8d90295); no key was opened and nothing was edited.
 Representative-058 is not blind in any case, so its answers are not scored as Claude reads.
+
+## Amendment 4 — 2026-12-18, during the run (no key joined, no answer compared with anything)
+
+**What happened.** The log checker marked columns_test-071 not blind ("Bash names ~", twice). Seen from path tokens
+only: its reader's Python crop code had a comment `# col1 ~ x 600-860`, using `~` to mean "about". Every file it
+read or wrote was its own sheet, its own folder or its own answer file. The checker counted any `~` as the home
+folder. Hugo approved this amendment on 2026-12-18, before any key was joined.
+
+**Change.** A `~` counts as the home folder when it starts a path (`~/x`, `~user`), comments included, or when it is
+a bare argument (`cd ~`, `echo ~`). A bare `~` is ignored only inside a `#` comment whose rest of line holds no `;`,
+`&`, `|`, backtick or `$(`, so no shell command can hide behind the comment. Every other rule stays the same. New tests:
+10 plants fail (`~/` paths, `cd ~`, `~user`, `echo ~`, a `~/` path inside a comment, and a bare `~` in a comment
+followed by `;`, `|`, a backtick or `$(`); 3 look-alikes pass (`~` meaning "about" in a comment, and Python's `~`
+operator inside brackets). The old checker fails the 3 look-alikes; removing the new check lets all 10 plants through.
+The checker was re-run over all 283 registered readers: columns_test-071 is now blind, and no other verdict changed.
+The 5 other non-blind sheets (representative-058, representative-083, columns_test-002, columns_validation-003,
+columns_validation-005; each reader ran `cd` into the scratchpad's parent folder) stay not blind. The re-check is
+appended to blind_check.tsv as `columns_test-071.recheck`; the first verdict stays.
+
+**Disclosed.** Decided after the checker's verdict on columns_test-071 was seen and before any key was joined. This
+amendment narrows what the checker catches, so it was held for Hugo's word rather than applied by the orchestrator.
+The orchestrator saw only command path tokens from that reader's log, never its answers.
