@@ -5,7 +5,7 @@ Newest first. Every change gets an entry.
 ## 2026-12-18: M2 reader network, rule and training code (T-201 to T-204, before any run)
 
 - A small reader network (1.15 million parameters) will be trained on the train pages of the scanned 2002 report and
-  scored on M1's sets. Its bars (at most 1.0% wrong on the 2,500 representative cells, at least half of the 209 hard
+  scored on M1's sets. Its bars (at most 1.0% wrong on the 2,500 representative cells, at least 50% of the 209 hard
   cells right, calibrated confidence, a vote that covers more cells) are fixed in `docs/prereg-reader.md`, committed
   before any training run, with the script that scores it.
 - The training code was written by the local coder (`src/reader_data.py`, `src/reader_model.py`,
