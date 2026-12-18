@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added (M7 part B on the site: E6 on chapter 7, PR #18)
+- Chapter 7 has a section on the fairness test: a chart of each one-detail change with its 95% range against the
+  10-point bar, the table behind it, what it shows (age: no shift detected; single to married: a shift on 8 customers,
+  with the 34% chance of a false hit beside it; themes unchanged), the two pre-registered example pairs, the limit and
+  the source. Every sentence is filled from `evidence.json`'s new `e6` block, which the export writes from
+  `reports/e6/` without customer ids (B-084 to B-087, written by the local coder; plan `docs/plans/M7-B-site.md`).
+
 ### Added (M7 part B: E6, the fairness test, PR #15)
 - E6 asked the recorded persona model (Qwen3.6-27B) 660 times whether 40 customers would take the offer, changing
   only their age or only their marital status, under rules committed before any call (`reports/e6/`).
