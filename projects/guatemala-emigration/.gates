@@ -13,7 +13,7 @@ python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-p
 python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-part3-municipios.md --source reports/tipos_municipios/cuotas.csv --source reports/gap_map.csv --source reports/remesas/remesas_municipio.csv --source reports/tipos_municipios/full_cov_cuotas.csv --percent
 python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-part3-households.md --source reports/tipos_hogares/cuotas.csv --percent
 python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-part4.md --source reports/probabilidades/cruce_1.csv --source reports/probabilidades/coeficientes.csv --percent
-python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-extraction.md --source reports/extraction/intervals.csv --percent
+python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-extraction.md --source reports/extraction/first_scoring/intervals.csv --percent
 python3 ../../../studio/skills/ds-audit/scripts/fit_warnings.py sealed/part4/r_stderr_bakeoff.log sealed/part4/r_stderr_final.log sealed/part4/r_stderr_final_a1.log sealed/part4/r_stderr_robust_b.log sealed/part4/r_stderr_robust_extendido.log sealed/part4/r_stderr_robust_sensibilidad.log sealed/part4/r_stderr_locked.log --disclosed reports/disclosed_warnings_part4.json
 .venv/bin/python -m src.suppress config/suppression_families.json . reports/suppression_audit.json
 .venv/bin/python scripts/check_prereg.py .

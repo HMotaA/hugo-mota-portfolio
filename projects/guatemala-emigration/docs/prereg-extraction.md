@@ -297,3 +297,34 @@ any review exists.
   it sees the candidates (A or B, both wrong, unreadable). The key stays in `~/gtm-private/review-keys/`.
 - Verdicts: choosing the truth is "reader wrong"; choosing the reader's value is "truth wrong" only when its own
   reading equals that value, otherwise "unresolved"; "both wrong" and "unreadable" as written.
+
+## Amendment 4 — 2026-12-18, after results
+
+**What happened.** The scorer was run once (93d46bd). A cold review of the results doc then found that the scorer
+did not do what this rule already says, in five places: (1) Selection step 2 says rounds that fail the decoy gate "do
+not count", but the vote and the column check still used every reading, including Vision OCR's (it failed the gate in
+every set: 79.9% to 84.5% of decoys right) and Claude's readings from sheets that did not count; (2) speed was the sum
+of per-cell seconds, not "wall clock, one job at a time", and Claude session minutes were not given; (3) the coverage
+curve, the calibration of the vote's agreement levels and the decoy pass rate of every round (Claude: every sheet)
+were not written; (4) the first-round answers of the 5 re-read hard sheets (Claude run plan, Amendment 1) were not
+scored beside the second ones; (5) the result files were not written under the names in **Results**. Separately, the
+mismatch review's reviewers disagreed with 4 of 262 controls (1.5%, all "unreadable"), above the 1% bar, so under
+the rule as written its verdicts are not used.
+
+**Change.** The rule text is unchanged; the scorer is fixed to follow it. A reading from a round that does not count
+(a machine reader's round under 90% of decoys right, or a Claude sheet that is not blind or has a wrong decoy) is
+missing for the vote and for the column check, exactly as a missing reading: the vote needs two of the counting
+readings to agree. Speed: wall clock from each run record's start and end, per 1,000 asked cells; Claude: the sum of
+its sheet readers' wall times in minutes per 1,000 cells. The coverage curve (accuracy against coverage, a Claude "?"
+and a vote without agreement abstain; Qwen counts as always confident), the vote's calibration (accuracy per
+agreement level, with n), every round's decoy pass rate and the 5 first-round hard sheets are written. Files go under
+the names in **Results** (`run_result.json`, `scores.csv`, `error_types.csv`, `mismatch_review.csv`, `strata.csv`).
+The mismatch review is reported as failing its control bar, its verdicts unused.
+
+**Disclosed.** Results were seen: the first scoring gave H2 "inconclusive" (vote minus Claude −2.7 points, −7.4 to
++1.7) and 85 of 120 test columns accepted. The change follows the rule's own words, not those numbers, and its effect
+on them was not known when it was written. The first scoring is kept, unedited, in `results/extraction/first_scoring/`
+and `reports/extraction/first_scoring/`, and the results doc shows both.
+
+**Re-scored.** All candidates (every reader and the vote, every set) under the fixed scorer, into the names above;
+the compensating-error rate and the review items are recomputed from the re-scored files.
