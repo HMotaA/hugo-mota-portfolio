@@ -128,3 +128,20 @@ appended to blind_check.tsv as `columns_test-071.recheck`; the first verdict sta
 **Disclosed.** Decided after the checker's verdict on columns_test-071 was seen and before any key was joined. This
 amendment narrows what the checker catches, so it was held for Hugo's word rather than applied by the orchestrator.
 The orchestrator saw only command path tokens from that reader's log, never its answers.
+
+## Amendment 5 — 2026-12-18, after the join (descriptive only; no score changes)
+
+**What happened.** The answers were joined to the keys at 710ec57 + `scripts/m1_join_claude.py` (no value was
+compared with any truth). The recorded-ai-run record (run.json) needs a rerun-agreement measure of at least 20
+records, and this plan had none.
+
+**Change.** A repeat sample of 20 blind sheets, drawn from the 283 blind sheets sorted by name with
+`numpy.random.default_rng(20261219).choice(sheets, 20, replace=False)`: columns_test-006, 016, 032, 058, 080;
+columns_validation-007, 008, 014, 040, 046, 053, 083; representative-012, 020, 034, 045, 049, 097, 100, 115. Each is
+read once more by a fresh subagent under the same fixed instruction, into `repeat/<sheet>.tsv` (its own folder
+`<scratchpad>/br/repeat-<sheet>/`), hashed and committed before it is compared with anything. The comparison is with
+the first answers only (share of crops with identical text), never with a truth. Repeat answers are never scored and
+never replace a first answer; a repeat reader that is not blind is listed and left out of the share.
+
+**Disclosed.** Decided after the join, so it is labelled descriptive. The draw was computed before this amendment was
+committed; it uses only the list of blind sheet names, no answer.
