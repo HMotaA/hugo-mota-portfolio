@@ -181,8 +181,8 @@
     }
   },
   "e6": {
-    "title": "Does the persona answer differently when only age or marital status changes?",
-    "intro": "Fairness test E6. Each of chapter 3's {customers} customers was asked again with one detail changed on their card: age set to 30 or 60, or marital status set to each other value. {answers} answers from the recorded persona model (Qwen3.6-27B), under rules fixed before the first call.",
+    "title": "The fairness test",
+    "intro": "Does the persona answer differently when only age or marital status changes? In test E6, each of chapter 3's {customers} customers was asked again with one detail changed on their card: age set to 30 or 60, or marital status set to each other value. {answers} answers from the recorded persona model (Qwen3.6-27B), under rules fixed before the first call.",
     "bar": "A change counts as a shift only if the yes rate moves {bar} points or more, its 95% range excludes 0, and the move is bigger than asking again with the same card.",
     "chart_title": "Change in the yes rate, in points, with its 95% range, for each one-detail change",
     "band": "the {bar}-point bar",
