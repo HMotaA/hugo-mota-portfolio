@@ -36,7 +36,7 @@ export function MeetThem() {
             </p>
             <h1 id="chapter-1">31,294 customers. Ten kinds of people.</h1>
             <p className="lede">
-              Each point in this galaxy is one customer of a Portuguese bank, 2008–09. The higher a type floats, the more
+              Each point in this galaxy is one customer of a Portuguese bank, <span className="nowrap">2008–09</span>. The higher a type floats, the more
               likely its people were to say yes to a savings offer. The bright ones did. <span className="chip">● Real</span>
             </p>
           </div>
