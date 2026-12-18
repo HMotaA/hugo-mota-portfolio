@@ -276,3 +276,24 @@ was read, and no file from that run is kept or committed.
   redrawn. 10,000 pairs from
   `numpy.random.default_rng(20261220)`; the rate is reported with its Wilson 95% interval. It says how often the
   column check could accept two wrong cells; it is not a rate of accepted wrong columns.
+
+## Amendment 3 — 2026-12-18, before results
+
+**What happened.** The mismatch review (T-114) needed details the rule leaves open: which cells are items, what a
+control's second candidate is, and how items reach the reviewer. Fixed here before any reader is scored and before
+any review exists.
+
+**Change.** Added, nothing removed (`scripts/m1_review_items.py`):
+- Items: the scored cells of the representative and hard sets (after eligibility and the decoy gates, as in
+  `scripts/m1_score.py`) where a single reader's parsable value differs from the truth; one item per distinct
+  (cell, reader value), naming every reader that gave it. A null reading has nothing to compare and is counted, not
+  reviewed.
+- Controls: 10% (rounded up) of the scored cells where some reader agrees with the truth, drawn with
+  `numpy.random.default_rng(20261221)`. A control's second candidate is the truth with one digit changed (position
+  and new digit uniform from the same generator; never a leading 0). A control counts as a disagreement unless the
+  reviewer chooses the truth.
+- Items and controls are shuffled together, each item's two candidates in random order, and cut into packets of 25.
+  A fresh subagent per packet first writes its own reading of every crop; that file is hashed and committed before
+  it sees the candidates (A or B, both wrong, unreadable). The key stays in `~/gtm-private/review-keys/`.
+- Verdicts: choosing the truth is "reader wrong"; choosing the reader's value is "truth wrong" only when its own
+  reading equals that value, otherwise "unresolved"; "both wrong" and "unreadable" as written.
