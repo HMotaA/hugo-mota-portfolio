@@ -15,7 +15,6 @@ import check_prereg as cp  # noqa: E402
 pytestmark = pytest.mark.skipif(shutil.which("make") is None, reason="make not installed")
 STUBS = {
     "eval-extraction": "M1",
-    "train-reader": "M2",
     "desk": "M3",
     "budget": "M4",
     "agent-dev": "M6",
@@ -146,3 +145,12 @@ def test_cells_runs_the_m1_chain_in_order() -> None:
     positions = [out.find(s) for s in steps]
     assert -1 not in positions
     assert positions == sorted(positions)
+
+
+def test_train_reader_runs_the_m2_night_script() -> None:
+    """`make -n train-reader` runs the M2 script, which checks the pushed rule before it trains."""
+    out = _make("-n", "train-reader").stdout
+    assert "bash scripts/m2_train_all.sh" in out
+    script = (ROOT / "scripts" / "m2_train_all.sh").read_text(encoding="utf-8")
+    assert script.index("rule_check.py docs/prereg-reader.md --require-pushed") < script.index("src.reader_train")
+    assert "run/heavy.lock" in script
