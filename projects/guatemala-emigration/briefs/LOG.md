@@ -760,3 +760,19 @@ brief's command, and should have been named.
   keeps whole at the project's line length.
 - **Tool log** (`log_audit.py`): 3 calls (read, write, one checks command that starts with `ruff format`), 0
   findings. No command names `gtm-private`. The prevention from attempt 1 worked.
+
+## B-063: training loop and run card (2026-12-18)
+
+- **Why:** M2 T-204. `run_epoch`, `evaluate`, `train` and `main` added to `src/reader_train.py`: seeded order and
+  augmentation, weighted CTC loss on the CPU, early stop on validation character error rate (strictly lower, patience
+  from the config), best weights restored, temperature fitted on validation pages, `weights.pt` and `card.json` with
+  data, split, config and weight hashes.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (shared); exact-code edit brief (the training loop is a decision about
+  seeds and draw order), 70 s (65.9 s in the tool log, 85% generating). **First attempt: accepted.**
+- **Tests:** 17 new (33 with the helpers and hygiene tests), passed twice; ruff format, ruff and mypy strict clean.
+  **Planted bugs:** 14 on the reference (fixed order, no augmentation, unweighted loss, plain mean, train mode in
+  evaluate, `<=` on the best rate, patience off by one, best weights not restored, unseeded torch, numpy seed off by
+  one, drop_a1 ignored, wrong cell count, state dict not copied, and the seed test added after the numpy plant got
+  through); all caught after that test.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 7 calls, 0 findings. No command names `gtm-private`.
