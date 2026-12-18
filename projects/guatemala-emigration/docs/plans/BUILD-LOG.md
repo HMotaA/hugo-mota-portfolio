@@ -434,3 +434,7 @@ modules), asked in the M0 PR.
   scorer with 3 tests and 4 plants (00d77af), re-scored (fb0cf8c). H2 moved from inconclusive to a miss by
   construction; columns from 85 and 96 to 76 and 80 of 120. Second cold review: one wrong count (133 of 220, fixed to
   133 of 210), plus wording; all fixed.
+- Hugo's wording decisions (2026-12-18, after results, relayed from his chat): H2 reported as "not run" rather than
+  the scorer's mechanical "miss"; no "failed" for readers or the vote, framed as working with a human in the loop;
+  the pre-registered words "not near perfect" kept; added limits on the POC's page OCR (not tested) and scan quality
+  (a possible factor, not measured).

@@ -4,12 +4,16 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-18: M1 results (T-109 to T-116)
 
-- Results in `docs/results-extraction.md`. H1: no reader is near perfect (Qwen 2.8%, Claude 2.2% error). H2: a miss
-  by construction, since no Vision round passed its decoy gate and the vote had two counting voters. H3: not
-  testable. Column check accepts 76 and 80 of 120 columns.
+- Results in `docs/results-extraction.md`. The readers work, but not yet without a person: Qwen and Claude read 97%
+  to 98% of cells right (2.8% and 2.2% wrong against a 0.5% bar), so published values still need human review, as in
+  the POC. H2 was not run: Vision OCR did not pass its quality check, so no three-reader vote was possible
+  (Hugo's choice, after results). H3: not testable. The column check accepts 76 and 80 of 120 columns.
+- New limits: M1 tested the POC's single-crop OCR, not its page OCR with column sums; the source scan is not of the
+  best quality, a possible factor in every reader's accuracy.
 - Prereg Amendment 4 (after results): the scorer now follows the rule's own text; the first scoring is kept in
   `first_scoring/` and shown beside the re-scored numbers.
-- The mismatch review failed its 1% control bar (4 of 262); its verdicts are not used.
+- The mismatch review was over its 1% control limit (4 of 262); its verdicts are not used, and its 4 suggested
+  corrections stay for Hugo's review.
 
 ## 2026-12-18: M1 readers, scorer and night runs (T-108 to T-113, in progress)
 
