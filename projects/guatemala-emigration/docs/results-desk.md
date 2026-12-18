@@ -8,16 +8,16 @@ from `results/desk/run_result.json`, `reports/desk/columns.csv`, `reports/desk/e
 `reports/desk/intervals.csv` (written by hand from `run_result.json`; the scorer does not write it),
 `runs/desk-explain/run.json` (seconds, tokens), `runs/desk-explain/attempt1/run.json` (the first run) and
 `results/desk/d3_attempt1.json` (written by `scripts/m3_attempt1.py`, computed after). The `D3` verdict inside
-`run_result.json` is the reading after Amendment 1 only; code that reads it must also read `d3_attempt1.json`. The rule's
+`run_result.json` is the descriptive reading after Amendment 1; the confirmatory D3 verdict (miss) is the one in
+`d3_attempt1.json`, and code must read that one. The rule's
 content SHA-256 is printed by `rule_check.py docs/prereg-desk.md`.
 
 ## Verdicts
 
 - **D2 pass.** The router replays M1's vote exactly on both column sets: 0 columns differ on columns_test (120
   columns, 1,941 cells) and 0 on columns_validation (120 columns, 1,809 cells).
-- **D3: miss under the rule as first written; pass on its bars after Amendment 1. Which one stands is Hugo's call;
-  the recommendation is the conservative one: the first-written miss is the confirmatory result, and the second run
-  is descriptive.**
+- **D3 miss.** Hugo's decision on 2026-12-18, after results: the reading under the rule as first written is the
+  confirmatory result, and the run after Amendment 1 is descriptive.
   - *Rule as first written* (Amendment 3): the explainer's one allowed run returned 4 empty answers, which the
     Scorecard counts as "unclear". The blind judge saw a cause on all 4 cells, so 0 of 4 agree (0% (95% CI 0% to
     49%), Wilson): a miss.
@@ -27,8 +27,7 @@ content SHA-256 is printed by `rule_check.py docs/prereg-desk.md`.
     second reading is not a clean pre-registered pass. With 4 cells and one cause for all of them, neither reading
     shows how well the explainer tells causes apart.
   - The rule's Success line ends "and the site shows explanations"; its Failure line says the site shows readings
-    without explanations. Under the recommended reading (miss), the site shows no explanations. Showing the 4 as
-    examples marked "4 cells, not a measured rate" would be a disclosed departure from that line; it is left to Hugo.
+    without explanations. D3 is a miss, so by that line the site shows readings without explanations.
 
 ## What the desk is, after M1 and M2
 
@@ -82,7 +81,7 @@ on the explainer's answer.
 
 ## Limits and disclosures
 
-- **4 explanations.** The bar was met, but 4 cells cannot show a rate. The lower end of the interval (51%) is below
+- **4 explanations.** The rerun met the bar, but 4 cells cannot show a rate. The lower end of the interval (51%) is below
   the bar.
 - **Amendment 1:** the first explainer run gave 4 empty answers. That the 300-token cap was spent on hidden reasoning
   is inferred from 300 tokens out and an empty reply on every call; the finish reason was not recorded. It

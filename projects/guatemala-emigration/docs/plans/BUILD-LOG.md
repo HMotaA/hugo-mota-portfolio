@@ -557,3 +557,5 @@ Nothing else in M3 waits on this choice.
   into `results/desk/d3_attempt1.json` with its Wilson interval (0% to 49%) in `reports/desk/intervals.csv`; the
   Failure line's site consequence stated; CHANGELOG amendment count and "blind" wording; pass-B anchoring wording;
   short ids for both passes; the cap inference labelled; the 876629f diff kept in `runs/desk-explain/`.
+- **Decided by Hugo (2026-12-18, M3 D3):** "Your recommendation": the first-written reading stands. D3 is a miss;
+  the run after Amendment 1 is descriptive; by the rule's Failure line the site shows readings without explanations.

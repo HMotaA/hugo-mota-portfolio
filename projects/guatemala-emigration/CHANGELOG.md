@@ -11,8 +11,8 @@ Newest first. Every change gets an entry.
 - Readers gave different answers on 4 cells. The explainer's first allowed run returned empty answers, which the rule
   scores as "unclear": 0 of 4, a miss. After a disclosed change to its token limit it ran once more, and a Claude
   judge, after a blind first pass, agreed with all 4 explanations, with no invented numbers (pass on the bars; 95%
-  interval 51% to 100%). Which reading stands (recommended: the first-written miss) and whether the site shows
-  explanations is Hugo's call. With 4 cells and one cause named for all of them, neither shows a rate.
+  interval 51% to 100%). Hugo chose the first-written reading: D3 is a miss, the rerun is descriptive, and the site
+  shows readings without explanations. With 4 cells and one cause named for all of them, neither run shows a rate.
 - New: `src/desk_router.py` and `src/desk_explain.py` (local coder, briefs B-064 to B-066), the scorer
   `scripts/m3_score.py`, the explainer runner `scripts/m3_explain.py` and its run record, and `scripts/m3_attempt1.py`
   (attempt 1 scored as first written).
