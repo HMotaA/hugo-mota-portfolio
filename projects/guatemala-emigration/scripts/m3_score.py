@@ -81,6 +81,11 @@ def git(*args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=False)  # noqa: S603, S607
 
 
+def committed_text(rel: str) -> str:
+    """Return a file's text at HEAD; `./` makes the path relative to the project folder, not the repo's top."""
+    return git("show", f"HEAD:./{rel}").stdout
+
+
 def file_problem(rel: str) -> str | None:
     """Return why a file is not committed and unchanged at HEAD, or None when it is."""
     if git("ls-files", "--error-unmatch", "--", rel).returncode != 0:
@@ -335,7 +340,7 @@ def main() -> int:
         write(out, rows, dis, None)
         print(json.dumps({"phase": 1, "D2": out["D2"], "disagreements": out["disagreements"]}))
         return 0
-    old = json.loads(git("show", f"HEAD:{RESULT}").stdout)
+    old = json.loads(committed_text(RESULT))  # Amendment 2: HEAD:./ (the project is a subfolder)
     files = [file_problem(f) for f in (RESULT, DISAGREE_FILE, EXPLAIN_FILE, BLIND_FILE, JUDGE_FILE)]
     checks = {
         "explainer, pass A and pass B each committed once": all(

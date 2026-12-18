@@ -165,3 +165,17 @@ run record says attempt 2.
 **Disclosed.** No D3 outcome was seen: the blind judge had not run, and the empty answers say nothing about causes.
 The new cap is set from replies on cells outside the rule's data, not from the disagreements, so it is not fitted to
 any result.
+
+## Amendment 2 — 2026-12-18, during the run
+
+**What happened.** The first phase-2 run of `scripts/m3_score.py`, after judge pass B was committed, stopped with an
+error before writing anything: it read the phase-1 result with `git show HEAD:results/desk/run_result.json`, a path
+git reads from the repository's top, while the project sits two folders below it. The scorer's git test used a
+scratch repository whose top was the project folder, so it could not see this.
+**Change.** The scorer reads committed files with `git show HEAD:./` followed by the file path (relative to the project folder), through a
+new helper `committed_text`, with a test whose scratch repository has the project two levels down. A planted return to
+the old form fails that test. Nothing else in the scorer, the bars or the data changes; phase 2 runs once after this
+amendment is committed.
+**Disclosed.** Pass A and pass B outputs had been committed and read by the orchestrator (4 of 4 marked agree, all
+four explanations schema-valid as written in `data/eval/desk/explanations.jsonl`) before this change. The change is a
+path fix that cannot alter any score: the error happened before any D3 number was computed.

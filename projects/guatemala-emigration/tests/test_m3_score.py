@@ -249,3 +249,18 @@ def test_constants_match_the_rule() -> None:
     assert f"causes: [{', '.join(m3.CAUSES)}]" in router
     for f in m3.RESULT, m3.DISAGREE_FILE, m3.EXPLAIN_FILE, m3.BLIND_FILE, m3.JUDGE_FILE, "reports/desk/columns.csv":
         assert f in rule
+
+
+def test_committed_text_when_the_project_is_a_subfolder(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    proj = tmp_path / "projects" / "p"
+    (proj / "results").mkdir(parents=True)
+    monkeypatch.setattr(m3, "ROOT", proj)
+    init = subprocess.run(["git", "init", "-q", str(tmp_path)], check=False)  # noqa: S603, S607
+    assert init.returncode == 0  # the repo's top is two levels above the project, as in the real repo
+    m3.git("config", "user.email", "t@example.invalid")
+    m3.git("config", "user.name", "t")
+    (proj / "results" / "r.json").write_text('{"phase": 1}\n', encoding="utf-8")
+    m3.git("add", "results/r.json")
+    m3.git("commit", "-q", "-m", "r")
+    assert m3.committed_text("results/r.json") == '{"phase": 1}\n'
+    assert m3.committed_text("results/missing.json") == ""
