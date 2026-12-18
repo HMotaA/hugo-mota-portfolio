@@ -559,3 +559,24 @@ Nothing else in M3 waits on this choice.
   short ids for both passes; the cap inference labelled; the 876629f diff kept in `runs/desk-explain/`.
 - **Decided by Hugo (2026-12-18, M3 D3):** "Your recommendation": the first-written reading stands. D3 is a miss;
   the run after Amendment 1 is descriptive; by the rule's Failure line the site shows readings without explanations.
+
+## M4: error budget (branch feat/gtm-m4-budget, cut from feat/guatemala-emigration at b91d6e1)
+
+- 2026-12-18: Hugo merged M2 (#20, merge 20a0983) and M3 (#22, b91d6e1) on his word, both with CI green on their
+  heads; branches kept (deleting them waits for his word).
+- T-401 groundwork: `scripts/m4_inventory.py` classes every cell of the 2002 report by how it was accepted and
+  collects every value a reader recorded for it (A1 records, M1 reads; the A1 record keys' column numbers map to the
+  index's variables: 4,567 published values match, 0 differ, 19 unmapped). Of 75,468 cells: 68,997 accepted on one
+  Vision reading plus the column sum, 4,827 on two readers, 1,247 derived, 323 "one variant that makes the column
+  sum", 74 empty. Only 400, 530, 19 and 2 of them have another recorded value. So the sampler as written in EVALS
+  section 5 moves about 950 cells plus the 74 empty ones; cells checked by a printed column sum keep a draw only if
+  the sum still holds (rule 3), which is what protects the single-reading cells.
+- Vision OCR has no M1 representative error rate (masked by its decoy gate). Decision (judge, recorded): its sampler
+  weight is its error per table family computed from its M1 reads on the representative set, labelled a sampler
+  weight, not a reader score.
+- **Open for Hugo (stop S4, needed by T-704 in M7, does not block M4):** (1) Part 4 publication rule A (tables by
+  sex, age, year and area only) or B (also identity and language, with a stated purpose and the "never screen
+  people" line); (2) keep design-part4's locked test with the T-008 disclosure, or amend it. Recommendation: B and
+  keep. Part 4's pre-registration already reports identity and language (crossing 4 and the coefficients) with the
+  "never a probability for a named person" line, so B matches what PR #10 publishes; A would remove crossing 4 and
+  those coefficients.

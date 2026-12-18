@@ -19,3 +19,6 @@ data/eval/sheets/
 # M2: only the median seed's weights are committed (the rule reads the bars on it); the other runs keep cards, readings and logs
 models/reader/*/weights.pt
 !models/reader/seed1/weights.pt
+
+# M4 error budget: candidate inventory and the 200 draws (rebuilt by scripts/m4_inventory.py and T-402)
+data/budget/
