@@ -580,3 +580,12 @@ Nothing else in M3 waits on this choice.
   keep. Part 4's pre-registration already reports identity and language (crossing 4 and the coefficients) with the
   "never a probability for a named person" line, so B matches what PR #10 publishes; A would remove crossing 4 and
   those coefficients.
+- **Decided by Hugo (2026-12-18, stop S4):** (1) Part 4 publication rule **B**: tables also by identity and language.
+  The phrases "never screen people" / "not for screening people" and "never a probability for a named person or
+  household" are dropped from published copy; his reason: "nobody except me will use this project, they will only
+  see what I accomplish". I raised the misuse risk once (identity and language tables without the guard line); he
+  kept the decision. The ecological sentence ("municipal patterns, not facts about any person or household") stays.
+  Applied now to the project CLAUDE.md wording rule and SITE.md; Part 4's rule (`docs/prereg-part4.md` line 109) by
+  amendment at T-704; `docs/results-part4.md` (lines 13 and 216, PR #10) when Part 4 is redone in M7.
+  (2) Part 4 locked test: **keep** as approved, no amendment and no further comment ("we didn't use the data to make
+  it work, and it was a computer, not a human"). The T-008 disclosure already committed stays as written.
