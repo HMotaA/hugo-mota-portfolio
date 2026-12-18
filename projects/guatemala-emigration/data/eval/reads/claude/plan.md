@@ -86,3 +86,23 @@ later `cd` or `pushd` in that command. Every other listing or search still fails
 **Disclosed.** Made before any answer file was opened by the orchestrator or joined to a key. With it, both
 readers count; without it, they would not, and their sheets would have no scored Claude read (the plan allows one
 re-read only).
+
+## Amendment 3 — 2026-12-18, during the run (no key joined, no answer compared with anything)
+
+**What happened.** The log checker marked representative-078 not blind ("lists or searches files"). Its reader
+ran `D=<its own folder>; mkdir -p $D; cd $D; ...; ls`: a bare `ls` in its own folder, which Amendment 2 allows,
+but the checker matched `cd` only against the folder written out, not through a shell variable. Separately,
+representative-058 is not blind: its reader ran `cd` into the scratchpad's parent folder (it then wrote only
+into its own folder by relative path). That verdict stands; this amendment does not change it.
+**Change.** The checker first replaces `$NAME` and `${NAME}` with the value of a plain `NAME=value` assignment made
+in the same command (`expand_vars`), then applies the same rules as before. This can only make a check see more
+paths, never fewer. New tests plant a variable that points to a look-alike folder, to another sheet's folder, to
+the private keys, and a `cd ..` after the variable; all fail. A reader that uses a variable for its own folder
+passes. The checker was re-run over all 84 registered sheets: representative-078 is now blind; representative-058
+is the only registered sheet not blind. The committed first verdicts stay in blind_check.tsv; the re-check is
+appended as `representative-078.recheck`.
+**Disclosed.** Decided after the checker's verdict on representative-078 was seen, and before any key was joined.
+To find the cause the orchestrator printed only the reader's command fragments around `ls`, never its answers.
+For representative-058 the orchestrator printed the reader's commands before this filter existed and so saw that
+sheet's 24 answers, after they were hashed and committed (8d90295); no key was opened and nothing was edited.
+Representative-058 is not blind in any case, so its answers are not scored as Claude reads.

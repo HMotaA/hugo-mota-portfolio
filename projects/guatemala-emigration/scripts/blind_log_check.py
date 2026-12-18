@@ -42,6 +42,17 @@ def tool_calls(log: Path) -> list[tuple[str, dict[str, object]]]:
     return calls
 
 
+ASSIGN = re.compile(r"(?:^|[;&|]\s*)([A-Za-z_]\w*)=(\"[^\"]*\"|'[^']*'|[^\s;&|]+)")
+
+
+def expand_vars(cmd: str) -> str:
+    """Return cmd with $NAME and ${NAME} replaced by plain NAME=value assignments made in it (Amendment 3)."""
+    for name, raw in ASSIGN.findall(cmd):
+        value = raw.strip("\"'")
+        cmd = re.sub(r"\$\{" + name + r"\}|\$" + name + r"\b", lambda _m, v=value: v, cmd)
+    return cmd
+
+
 def own_ls(cmd: str, folder: str) -> str:
     """Return cmd without bare `ls` runs that follow a `cd` into the reader's own folder (Amendment 2)."""
     cd = re.search(r"cd\s+[\"']?" + re.escape(folder.rstrip("/")) + r"/?[\"']?(?=[\s;&|]|$)", cmd)
@@ -66,7 +77,7 @@ def problems(calls: list[tuple[str, dict[str, object]]], folder: str, sheet_png:
             if path not in allowed and not path.startswith(folder):
                 out.append(f"{name} {path}")
         elif name == "Bash":
-            cmd = str(inp.get("command", ""))
+            cmd = expand_vars(str(inp.get("command", "")))
             if LISTING.search(own_ls(cmd, folder)):
                 out.append("lists or searches files")
             rest = re.sub(re.escape(folder.rstrip("/")) + r"(?=[/\s'\"]|$)", " ", cmd)

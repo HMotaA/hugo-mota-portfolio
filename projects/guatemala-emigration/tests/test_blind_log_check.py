@@ -61,6 +61,10 @@ def test_clean_reader_passes():
         ("Grep", {"pattern": "x"}),
         ("Glob", {"pattern": "*.png"}),
         ("Agent", {"prompt": "x"}),
+        ("Bash", {"command": f"D={F}-x; cd $D; ls"}),
+        ("Bash", {"command": "D=/private/tmp/s/br/hard-002; cd $D; ls"}),
+        ("Bash", {"command": f"D={F}; cd $D; cd ..; ls"}),
+        ("Bash", {"command": 'K=/Users/hm/gtm-private/sheet-keys; cat "$K/hard-001.key.json"'}),
     ],
 )
 def test_planted_escapes_fail(call):
@@ -70,6 +74,11 @@ def test_planted_escapes_fail(call):
 def test_bare_ls_in_own_folder_passes():
     assert check(("Bash", {"command": f"cd {F} && sips -z 9 9 a.png --out b.png >/dev/null; ls"})) == []
     assert check(("Bash", {"command": f'cd "{F}" && ls'})) == []
+
+
+def test_own_folder_through_a_variable_passes():
+    cmd = f'D={F}; mkdir -p $D; cd $D; I="{PNG}"; sips -z 9 9 "$I" --out ${{D}}/b.png >/dev/null; ls'
+    assert check(("Bash", {"command": cmd})) == []
 
 
 def test_main_reads_log(tmp_path, capsys):
