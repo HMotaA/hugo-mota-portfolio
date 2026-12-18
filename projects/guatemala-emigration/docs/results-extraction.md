@@ -27,7 +27,11 @@ no part here.
   reader is Claude. With Vision OCR's readings out (its rounds do not count), the vote can only agree when Qwen and
   Claude give the same value, and it abstains on the rest. The vote minus Claude is −17.1 (−22.6 to −10.6) points on
   the 187 hard cells both could be scored on, a paired, page-stratified bootstrap interval wholly below 0. The vote
-  was right on 118 of 209 hard cells, Claude on 150 of 187.
+  was right on 118 of 209 hard cells, Claude on 150 of 187. This miss follows by construction: with two counting
+  voters, the vote is right only where Claude is right too, so it cannot beat Claude here. A three-reader vote with a
+  counting third reader was not tested. By page (descriptive): page 89, vote 53 and Claude 72 of 102 (−18.6 points);
+  elsewhere, vote 65 and Claude 78 of 85 (−15.3 points). On all 2,500 representative cells the vote was right on
+  2,327 (descriptive; 185 of those labels came partly from a Qwen reading and 48 partly from Claude, so it is not a clean score).
 - **H3, can Vision OCR stand in for the others: not testable.** It got 79.9% to 84.5% of its decoys right in every
   set, under the 90% gate, so no Vision round counts; and before any reading, only 44 representative cells were
   eligible for it (Amendment 1), under the 500 the rule needs. Its "upper bound on all cells" has no counting round to
@@ -49,7 +53,7 @@ no part here.
 - **The hard set splits by page.** Page 89, a screenshot rather than a scan, is where every reader loses most: Qwen
   62 of 102 there against 89 of 107 elsewhere, Claude 72 of 102 against 78 of 85.
 - **Most errors of the counting readers are blanks.** Over the representative and hard sets, 406 of the 493 measured
-  errors are empty answers, 273 of them from the whole-row reader; without it, 133 of 220 errors are empty (60%).
+  errors are empty answers, 273 of them from the whole-row reader; without it, 133 of 210 errors are empty (63%).
   The commonest wrong digits are 6 read as 9 (7) and 6 read as 8 (6) (`reports/extraction/error_types.csv`).
 - **Coverage and confidence.** Claude answered "?" on 28 of 187 hard cells and was right on 150 of the 159 it
   answered; Qwen has no way to abstain, so it counts as always confident. The vote agreed on 121 of 209 hard cells and was right on 118 of those; it never had
@@ -83,12 +87,14 @@ labelled "not independent of the Claude reader".
 ## 5. What this does not show
 
 - **The vote had two voters, not three.** Because no Vision round counts, every vote above is "Qwen and Claude
-  agree". The H2 miss says that this two-reader agreement rule abstains too often to beat Claude alone on the hard
-  cells; it does not test a three-reader vote with a counting third reader.
+  agree", which cannot be more accurate than Claude alone. The H2 miss is therefore no evidence about a three-reader
+  vote. Another reading of the rule, open for Hugo, is "H2 not testable", the way H3 is when Vision cannot be scored;
+  Amendment 4 chose to apply the rule's "do not count" text as written and did not name this alternative.
 - **The whole-row reader failed its run plan.** Only 90.7% of its cells were valid against a 95% bar. 203 of the 205
   rows with a short reply used the full 400-token cap the plan set; the cause was recorded before scoring
   (`data/eval/reads/row_qwen/hand_check.md`). Its numbers are shown only beside that statement.
-- **Speed** is wall clock for one job at a time: Vision and the row reader ran alone; Qwen ran with 2 workers. Claude's
+- **Speed** is wall clock: Vision and the row reader ran alone. Qwen ran with 2 parallel workers, a deviation from
+  the rule's "one job at a time", so its figure is lower than one worker would give. Claude's
   figure is the sum of its sheet readers' minutes, which ran many at a time.
 - **Scope:** these numbers describe reading this one report's printed tables at these scales, not other scans.
 
@@ -106,10 +112,12 @@ did not change; the scorer was fixed and every reader re-scored (00d77af). What 
 | Vote, hard cells right | 167 of 209 | 118 of 209 |
 | Test columns accepted | 70.8% (62.2 to 78.2) | 63.3% (54.4 to 71.4) |
 | Validation columns accepted | 80.0% (72.0 to 86.2) | 66.7% (57.8 to 74.5) |
+| Vote, hard cells by page | page 89: 74 of 102; other: 93 of 107 | page 89: 53 of 102; other: 65 of 107 |
 
 H1, the single readers' scores, the error types and the compensating-error rate did not change. The first-scoring
 H2 and column numbers used Vision readings that the rule says do not count; they are shown only here. Other
-disclosures: the scorer was dry-run once on Claude's reads alone before any scoring, with no number read
+disclosures: Amendment 4 names the first scoring's 85 of 120 test columns but not its 96 of 120 validation
+columns (both are in the table above); the scorer was dry-run once on Claude's reads alone before any scoring, with no number read
 (Amendment 2); 5 of 288 Claude sheets were not blind and are never scored; Claude's run record cannot hold the seed,
 temperature or token fields a subagent does not expose, and lists them as deviations; the first message to 12 of the
 13 reviewers named the wrong file numbers, so they read nothing until sent the right names.

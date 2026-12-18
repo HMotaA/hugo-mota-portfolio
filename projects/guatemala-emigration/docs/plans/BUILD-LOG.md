@@ -413,3 +413,24 @@ modules), asked in the M0 PR.
   were wrong (Wilson 0/500 upper and 12/2500 upper); an independent check (closed form and statsmodels) caught them
   before the commit.
 - Night order (heavy.lock, 07:00 stop): Vision, Qwen main run, Qwen repeat, row reads with a 20-row repeat.
+
+### T-109, T-111 runs, T-112 scores, T-113, T-114, T-115 (2026-12-18)
+
+- T-109 Qwen reads (27a415f): 6,891 cells, 169 null, repeat 50 of 50 identical, run-record check PASS.
+- T-111 whole-row reads (e578eb6): run plan **failed**, 90.7% valid cells against a 95% bar. Root cause: the plan
+  capped replies at 400 tokens; 203 of the 205 short replies hit the cap. Prevention (proposed, studio change needs
+  Hugo): size max_tokens for whole-row prompts from a measured reply length plus margin, and dry-run 20 rows first.
+- T-112 first scoring (93d46bd), compensating errors (8d121fd), mismatch review (600bacd to 082eb80).
+- T-114 failure: the first message to 12 of 13 reviewers named packet-local item numbers, but items are numbered
+  globally, so they read nothing. Root cause: the instruction was written from memory of the packet layout, not from
+  the files. Fix: resent the exact file names. Prevention: review instructions name exact file paths, checked by
+  `ls` before sending.
+- T-115 results doc, then two cold reviews. The first found that the scorer did not follow the rule's own text
+  (failed rounds still voted; speed not wall clock; coverage, calibration, decoy rounds and first-round hard sheets
+  missing; file names) and that the review fails its 1% control bar (4 of 262). Root cause: the scorer was written
+  from the hypotheses section and never checked line by line against Selection steps and Results. Prevention: before
+  a scorer is committed, a checklist built by grep of the rule for "do not count", "published", "per", "wall" and
+  every Results path, each ticked against code. Amendment 4 (500e034, after results, rule text unchanged), fixed
+  scorer with 3 tests and 4 plants (00d77af), re-scored (fb0cf8c). H2 moved from inconclusive to a miss by
+  construction; columns from 85 and 96 to 76 and 80 of 120. Second cold review: one wrong count (133 of 220, fixed to
+  133 of 210), plus wording; all fixed.

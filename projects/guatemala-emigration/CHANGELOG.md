@@ -2,6 +2,15 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-18: M1 results (T-109 to T-116)
+
+- Results in `docs/results-extraction.md`. H1: no reader is near perfect (Qwen 2.8%, Claude 2.2% error). H2: a miss
+  by construction, since no Vision round passed its decoy gate and the vote had two counting voters. H3: not
+  testable. Column check accepts 76 and 80 of 120 columns.
+- Prereg Amendment 4 (after results): the scorer now follows the rule's own text; the first scoring is kept in
+  `first_scoring/` and shown beside the re-scored numbers.
+- The mismatch review failed its 1% control bar (4 of 262); its verdicts are not used.
+
 ## 2026-12-18: M1 readers, scorer and night runs (T-108 to T-113, in progress)
 
 - Claude's blind reads of the 288 sheets are joined to the keys: 283 sheets blind, 5 not blind and never scored;
