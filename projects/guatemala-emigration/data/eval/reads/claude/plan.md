@@ -48,3 +48,26 @@ eligible representative cells only. Speed is session minutes per 1,000 cells, me
 parallel; it is not comparable with the Mac readers' seconds. Before this plan was committed, the orchestrator viewed
 one sheet (representative-001) to check the layout. It passes nothing to any reader except the fixed instruction and
 the two paths.
+
+## Amendment 1 — 2026-12-18, during the run (no key joined, no answer compared with anything)
+
+**What happened.** On the first 10 sheets (hard-001 to hard-010), 5 readers zoomed into their sheet with image
+tools in the session's shared scratch folder and used 4 to 9 tool calls, so they fail the 2-call rule above. Two of
+them (hard-001 and hard-003) wrote zoom files with the same names at the same moment: the hard-001 reader saw another
+sheet's crops once and says it ignored them, and the hard-003 reader may have read hard-001's crops. No reader opened a
+key, another reader's answers or any data file. The orchestrator has not read any answer file. Hugo chose this change
+on 2026-12-18 ("Fix and continue all").
+
+**Change.** (1) Each reader gets its own empty folder, `<scratchpad>/br/<sheet>/`, made before it starts. Two lines are
+added to the fixed instruction: "You may make enlarged or cropped copies of this one image, only inside <folder>, to
+read it better. Do not open, list or search any other file or folder." (2) The 2-call rule is replaced: a sheet counts
+as blind when every file path its reader's tool log names (file tools and shell commands) is its own sheet, its own
+folder or its own answer file, and it used no search or listing tool; `scripts/blind_log_check.py` decides this from
+the logs, and its verdicts go in `tool_uses.tsv`. (3) The 5 sheets that failed the old rule (hard-001, hard-003,
+hard-005, hard-009, hard-010) are read once more by fresh readers into `<sheet>.r2.tsv`, hashed and committed like the
+first answers. The first answers stay, unedited, and are reported beside the second ones; the second answers are the
+scored ones for those 5 sheets. The 5 sheets that passed the old rule are kept as they are. (4) Then the other 278
+sheets are read under the new instruction. Everything else in this plan stays the same.
+
+**Disclosed.** No answer has been scored or joined to a key, and the orchestrator has not seen any answer, so the
+change cannot be fitted to results. The cost is about 80,000 tokens per sheet, about 22 million in all.
