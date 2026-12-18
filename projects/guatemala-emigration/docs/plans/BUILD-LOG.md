@@ -438,3 +438,31 @@ modules), asked in the M0 PR.
   the scorer's mechanical "miss"; no "failed" for readers or the vote, framed as working with a human in the loop;
   the pre-registered words "not near perfect" kept; added limits on the POC's page OCR (not tested) and scan quality
   (a possible factor, not measured).
+
+## M2: reader network (branch feat/gtm-m2-reader, cut from feat/gtm-m1-extraction while PR #19 is open)
+
+### T-201 to T-204 and the rule (2026-12-18, day)
+
+- T-201 model plan `docs/model-plan-reader.md` (ds-review): three goldfish rounds, the last PASS (0 blockers, 7
+  majors closed). Hugo approved the full scope on 2026-12-15; his sign-off line on this plan is still open.
+- `config/reader.yaml` input changed before any run, from 64 x 150 (the s22 crop) to 32 x 160 from the s44 crop:
+  the s22 crops are 64 x 150 renders of a smaller scale, while the s44 crops (about 33 px tall) are the ones every
+  set's read list names. The bars did not change.
+- Measured on the Apple GPU before the rule: 2 epochs in about 51 s (about 22 s an epoch), 1.2 GB memory, 4.6 MB
+  of weights; a 60-epoch run is at most about 22 minutes. Runs 1 to 3 train at once.
+- B-059, B-060, B-061, B-062 (second attempt) and B-063 written by the local coder; see `briefs/LOG.md`. B-062's
+  first attempt wrote probe files in `/tmp` and the repo and hit the time limit (root cause and prevention there).
+- Rule `docs/prereg-reader.md` committed with its analysis script (`scripts/m2_score.py`), the readings runner and
+  the SVM baseline before any training run. Scorer checklist (the M1 T-115 prevention): every Results path, "counting
+  readings", "published", "per", "speed", "decoy", "tilted", "family" grepped from the rule and ticked against the
+  code. It found one gap: M1's vote labels each cell's set in the order hard, representative, column sets; the
+  scorer now does the same (215 representative cells are also in a column set; on this data the result is the
+  same either way). The rebuilt M1 vote gets 2,327 representative cells right, equal to M1's committed scoring
+  (test `test_old_vote_matches_m1_scoring`).
+- Plants on the scorer: 14, all caught after five tests were added (bin edges, a two-reader minimum, the
+  repeatability flag, the bootstrap upper bound, the network's vote in R4). The first dry run's planted errors sat
+  on the first cells, a few pages, which made the interval wide; they are now spread over the set.
+- SVM baseline timing (descriptive, train pages only): 8,000 train cells fit in 2.3 s; all 48,372 should take a
+  couple of minutes on the CPU.
+- Deviation from `docs/runbooks/mac.md` (Training): no checkpoint every epoch. A run is at most about 22 minutes and
+  `scripts/m2_train_all.sh` resumes at the run level (a run with a card is skipped), so a lost run costs one rerun.

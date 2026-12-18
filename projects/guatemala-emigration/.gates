@@ -18,3 +18,4 @@ python3 ../../../studio/skills/ds-audit/scripts/fit_warnings.py sealed/part4/r_s
 .venv/bin/python -m src.suppress config/suppression_families.json . reports/suppression_audit.json
 .venv/bin/python scripts/check_prereg.py .
 .venv/bin/python -m src.validate_contracts .
+python3 ../../../studio/skills/pre-registration/scripts/rule_check.py docs/prereg-reader.md
