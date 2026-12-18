@@ -1,7 +1,8 @@
 """M1 T-112: score every reader on the M1 sets with src/eval_extraction.py (judge-written).
 
-Writes results/extraction/summary.json (H1, H2, H3, gates, columns, speed; `rule_commit` cites the prereg) and
-reports/extraction/{readers,strata,errors,gates}.csv. A reader whose reads file is missing is reported as "not run".
+Writes results/extraction/run_result.json (H1, H2, H3, gates, columns, speed; `rule_commit` cites the prereg) and
+reports/extraction/{scores,strata,error_types,coverage,vote_calibration,decoy_rounds}.csv (Amendment 4 names).
+A reader whose reads file is missing is reported as "not run".
 Rules: docs/prereg-extraction.md (6e399ed, Amendment 1 at 240bcbb). Scores only; no reading is changed.
 """
 
@@ -10,6 +11,7 @@ import json
 import sys
 from collections import Counter, defaultdict
 from collections.abc import Callable
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -38,6 +40,7 @@ def jl(rel: str) -> list[dict[str, Any]]:
 
 
 RAW: dict[str, dict[str, str]] = {}
+VOTE_READS: dict[str, dict[str, int | None]] = {}
 
 
 def load_reads() -> dict[str, dict[str, int | None]]:
@@ -80,10 +83,38 @@ def usable(reader: str, set_name: str, rounds: dict, counted: set[str]) -> Calla
     return lambda c: ok
 
 
+def counting_reads(
+    reads: dict[str, dict[str, int | None]], rounds: dict[str, Any], counted: set[str], cell_set: dict[str, str]
+) -> dict[str, dict[str, int | None]]:
+    """Return the voters' readings with every reading from a round that does not count set to None (Amendment 4)."""
+    out: dict[str, dict[str, int | None]] = {}
+    for r in ev.VOTERS:
+        vals = reads.get(r, {})
+        if r == "claude_blind":
+            out[r] = {c: (v if c in counted else None) for c, v in vals.items()}
+        else:
+            ok = {s: rounds.get(r, {}).get(s, {}).get("counts", False) for s in SETS}
+            out[r] = {c: (v if ok.get(cell_set.get(c, ""), False) else None) for c, v in vals.items()}
+    return out
+
+
+def wall_speed(run: dict[str, Any], asked: int) -> float:
+    """Return wall-clock seconds per 1,000 asked cells from a run record's start and end times."""
+    start = datetime.fromisoformat(run["started"].replace("Z", "+00:00"))
+    end = datetime.fromisoformat(run["ended"].replace("Z", "+00:00"))
+    return round((end - start).total_seconds() / asked * 1000, 1)
+
+
+def coverage(values: list[int | None], truths: list[int], confident: list[bool]) -> dict[str, int]:
+    """Return n, covered (confident answers) and right among the covered."""
+    covered = [(v, t) for v, t, ok in zip(values, truths, confident, strict=True) if ok]
+    return {"n": len(values), "covered": len(covered), "right": sum(ev.right(v, t) for v, t in covered)}
+
+
 def scores(reads: dict, cells: list[str], truth: dict[str, int], reader: str) -> list[int]:
-    """Return 0/1 per cell for a reader (vote3 from the three voters)."""
+    """Return 0/1 per cell for a reader (vote3 from the voters' counting readings, VOTE_READS)."""
     if reader == "vote3":
-        vals = [ev.vote3([reads.get(r, {}).get(c) for r in ev.VOTERS])[0] for c in cells]
+        vals = [ev.vote3([VOTE_READS.get(r, {}).get(c) for r in ev.VOTERS])[0] for c in cells]
     else:
         vals = [reads.get(reader, {}).get(c) for c in cells]
     return [int(ev.right(v, truth[c])) for v, c in zip(vals, cells, strict=True)]
@@ -114,6 +145,12 @@ def main(argv: list[str]) -> int:  # noqa: C901, PLR0912, PLR0915 - one linear r
     htruth = {r["cell_id"]: r["truth"] for r in hard}
     reads = load_reads()
     rounds, sheets, counted = gates(reads, truth)
+    cell_set = {r["cell_id"]: "hard" for r in jl("data/eval/hard_set.jsonl")}
+    cell_set |= {r["cell_id"]: "representative" for r in jl("data/eval/representative.jsonl")}
+    for name in ("columns_test", "columns_validation"):
+        cell_set |= {c: name for col in jl(f"data/eval/{name}.jsonl") for c in col["cell_ids"]}
+    VOTE_READS.clear()
+    VOTE_READS.update(counting_reads(reads, rounds, counted, cell_set))
     readers = [*[r for r in READS if r in reads], "vote3"]
     summary: dict[str, Any] = {
         "rule_commit": RULE_COMMIT,
@@ -243,20 +280,28 @@ def main(argv: list[str]) -> int:  # noqa: C901, PLR0912, PLR0915 - one linear r
     for set_name in ("columns_test", "columns_validation"):
         cols = jl(f"data/eval/{set_name}.jsonl")
         acc = sum(
-            ev.column_accepted(c["cell_ids"], {r: reads.get(r, {}) for r in ev.VOTERS}, c["printed_check"])
+            ev.column_accepted(c["cell_ids"], {r: VOTE_READS.get(r, {}) for r in ev.VOTERS}, c["printed_check"])
             for c in cols
         )
         summary[set_name] = {"columns": len(cols), "accepted": acc, "wilson": ev.wilson(acc, len(cols))}
-    # Speed: seconds per 1,000 cells from each reader's own timing.
-    summary["speed_seconds_per_1000"] = {
-        r: round(sum(x["seconds"] for x in jl(READS[r])) / len(reads[r]) * 1000, 1) for r in READS if r in reads
-    }
+    # Speed (Amendment 4): wall clock from each run record; Claude: its sheet readers' minutes per 1,000 cells.
+    asked = len(jl("data/eval/read_list.jsonl"))
+    speed: dict[str, float] = {}
+    for r, folder in (("vision_ocr", "vision"), ("qwen", "qwen"), ("row_qwen", "row_qwen")):
+        run_file = ROOT / f"data/eval/reads/{folder}/run.json"
+        if r in reads and run_file.exists():
+            speed[r] = wall_speed(json.loads(run_file.read_text(encoding="utf-8")), asked)
+    summary["speed_wall_seconds_per_1000"] = speed
+    if sheets:
+        minutes = sum(s["seconds"] for s in jl("data/eval/reads/claude/sheets.jsonl")) / 60
+        summary["claude_session_minutes_per_1000"] = round(minutes / asked * 1000, 1)
+    extra_rows = required_extras(reads, rounds, sheets, truth, htruth, hard, by_id, counted, summary)
     out = out_root / "results/extraction"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    (out / "run_result.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     rep_dir = out_root / "reports/extraction"
     rep_dir.mkdir(parents=True, exist_ok=True)
-    for name, rows in (("readers", table), ("strata", strata_rows), ("errors", error_rows)):
+    for name, rows in (("scores", table), ("strata", strata_rows), ("error_types", error_rows), *extra_rows):
         with (rep_dir / f"{name}.csv").open("w", encoding="utf-8", newline="") as fh:
             fh.write(f"# rule_commit {RULE_COMMIT}\n")
             if rows:
@@ -265,6 +310,77 @@ def main(argv: list[str]) -> int:  # noqa: C901, PLR0912, PLR0915 - one linear r
                 w.writerows(rows)
     print(json.dumps({"readers": readers, "H2": summary["H2"]["verdict"], "H3": h3["verdict"]}))
     return 0
+
+
+def required_extras(  # noqa: PLR0913 - the scorer's state, passed explicitly
+    reads: dict[str, dict[str, int | None]],
+    rounds: dict[str, Any],
+    sheets: dict[str, Any],
+    truth: dict[str, int],
+    htruth: dict[str, int],
+    hard: list[dict[str, Any]],
+    by_id: dict[str, dict[str, Any]],
+    counted: set[str],
+    summary: dict[str, Any],
+) -> list[tuple[str, list[dict[str, Any]]]]:
+    """Return the coverage, vote calibration and decoy-round tables; add the first-round hard sheets to summary."""
+    rep = [r["cell_id"] for r in jl("data/eval/representative.jsonl")]
+    cov, cal = [], []
+    for set_name, tr, pool in (("hard", htruth, [r["cell_id"] for r in hard]), ("representative", truth, rep)):
+        for reader in [*[r for r in READS if r in reads], "vote3"]:
+            ok = usable(reader, set_name, rounds, counted)
+            cells = [c for c in pool if ok(c) and (set_name == "hard" or ev.eligible(by_id[c]["lectores"], reader))]
+            if reader == "vote3":
+                votes = [ev.vote3([VOTE_READS.get(r, {}).get(c) for r in ev.VOTERS]) for c in cells]
+                for level in (3, 2):
+                    pt = coverage([v for v, _ in votes], [tr[c] for c in cells], [k >= level for _, k in votes])
+                    cov.append({"reader": reader, "set": set_name, "confident_when": f"{level} agree", **pt})
+                for level in (3, 2, 0):
+                    sub = [(v, tr[c]) for (v, k), c in zip(votes, cells, strict=True) if k == level]
+                    cal.append(
+                        {
+                            "set": set_name,
+                            "agreement": level,
+                            "n": len(sub),
+                            "right": sum(ev.right(v, x) for v, x in sub),
+                        }
+                    )
+                continue
+            vals = [reads[reader].get(c) for c in cells]
+            conf = [RAW[reader].get(c, "").strip() != "?" if reader == "claude_blind" else True for c in cells]
+            pt = coverage(vals, [tr[c] for c in cells], conf)
+            cov.append(
+                {
+                    "reader": reader,
+                    "set": set_name,
+                    "confident_when": "always" if all(conf) or reader != "claude_blind" else "not ?",
+                    **pt,
+                }
+            )
+    rounds_rows = [{"reader": r, "round": s, **v} for r, by_set in rounds.items() for s, v in by_set.items()]
+    if sheets:
+        per_sheet = {s["sheet"]: s for s in jl("data/eval/reads/claude/sheet_cells.jsonl")}
+        for k, info in sorted(sheets.items()):
+            ds = per_sheet[k]["decoys"]
+            right_n = sum(ev.right(reads["claude_blind"].get(c), truth[c]) for c in ds)
+            rounds_rows.append(
+                {
+                    "reader": "claude_blind",
+                    "round": k,
+                    "decoys": len(ds),
+                    "right": right_n,
+                    "rate": right_n / len(ds) if ds else 0.0,
+                    "counts": info["counts"],
+                }
+            )
+    first = [r for r in jl("data/eval/reads/claude/reads_first_round.jsonl") if r["cell_id"] in htruth]
+    summary["hard_first_round"] = {
+        "sheets": 5,
+        "cells": len(first),
+        "right_first": sum(ev.right(r["value"], htruth[r["cell_id"]]) for r in first),
+        "right_second": sum(ev.right(reads["claude_blind"].get(r["cell_id"]), htruth[r["cell_id"]]) for r in first),
+    }
+    return [("coverage", cov), ("vote_calibration", cal), ("decoy_rounds", rounds_rows)]
 
 
 def by_hard(hard: list[dict[str, Any]], cell: str) -> str:
