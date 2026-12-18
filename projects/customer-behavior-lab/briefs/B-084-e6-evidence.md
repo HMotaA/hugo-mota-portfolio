@@ -155,5 +155,4 @@ index 642c0a9..b5b1ad1 100644
 - Never open or edit `reports/e6/`: the export only reads it.
 - Every file ends with a newline.
 - **After your last edit, run all of these again and stop only when that final run passes:**
-  `.venv/bin/ruff check spike`, `.venv/bin/python -m mypy spike/src`,
-  `.venv/bin/python -m pytest spike/tests/test_site_evidence.py spike/tests/test_site_cli.py spike/tests/test_site_meta.py -q`.
+  `.venv/bin/python -m pytest spike/tests/test_site_evidence.py spike/tests/test_site_cli.py spike/tests/test_site_meta.py -q && .venv/bin/ruff check spike/src && .venv/bin/python -m mypy spike/src`
