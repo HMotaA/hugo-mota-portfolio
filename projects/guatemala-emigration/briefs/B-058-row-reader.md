@@ -72,14 +72,12 @@ If `len(values) != len(cells)`, return `{c["cell_id"]: None for c in cells}`. Ot
 - No prints, no files, no network: these are pure functions.
 
 ## How to work
-- Write the file once with the write tool, then fix failing tests with small targeted edits using the edit tool;
-  never rewrite the whole file.
-- Run commands from the current folder; don't `cd`.
+- Create the file with the write tool, then run the checks. Fix a failing check with small targeted edits with the
+  edit tool. If the file lacks its final newline, add it with the edit tool, never with a shell command.
+- Run commands from the current folder; don't `cd`. Keep your reasoning short.
 
 ## Rules
-- Only create `src/row_reader.py`. Do not edit any test. Allowed libraries: the standard library imports above.
-- Follow the code standard: type hints, the one-line docstrings above, no prints.
-- Run `.venv/bin/python -m pytest tests/test_row_reader.py -q -p no:cacheprovider` and
-  `.venv/bin/ruff check src/row_reader.py tests/test_row_reader.py` and
-  `.venv/bin/ruff format --check src/row_reader.py`, and fix until all pass.
-- After your last edit, run all the checks again and stop only when that final run passes.
+- Only create `src/row_reader.py`. No other file. Do not edit any test. Type hints and a one-line docstring on every
+  function (the docstrings above, word for word). Every file ends with a newline.
+- After your last edit, run all of these again and stop only when that final run passes:
+  `.venv/bin/python -m ruff format --check src/row_reader.py && .venv/bin/python -m ruff check src/row_reader.py tests/test_row_reader.py && .venv/bin/python -m mypy src/row_reader.py && .venv/bin/python -m pytest -q tests/test_row_reader.py tests/test_src_hygiene.py`
