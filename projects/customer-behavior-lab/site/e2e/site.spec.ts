@@ -611,3 +611,17 @@ test.describe("M7 B: E6 on chapter 7", () => {
     });
   }
 });
+
+test.describe("M7 B: every show-more toggle meets the 24 px tap minimum (WCAG 2.5.8)", () => {
+  for (const path of ["/types", "/persona?type=9", "/why?type=9", "/try?type=9&seed=42", "/built"]) {
+    test(`${path}: each details summary is at least 24 px tall and wide at 375 px`, async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      const boxes = await page.locator("details > summary").evaluateAll((els) =>
+        els.map((e) => { const r = e.getBoundingClientRect(); return [e.textContent?.trim() ?? "", r.width, r.height] as const; }));
+      expect(boxes.length).toBeGreaterThan(0);
+      expect(boxes.filter(([, w, h]) => w < 24 || h < 24)).toEqual([]);
+    });
+  }
+});
