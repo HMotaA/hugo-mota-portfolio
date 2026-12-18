@@ -78,5 +78,16 @@
   "A8|Quich\u00e9|11|r02_minas_canteras",
   "C2|Chimaltenango|14|actividad_economica_urbana"
  ],
- "D3": "pending: no blind check yet"
+ "D3": {
+  "n": 4,
+  "agree": 4,
+  "share": 1.0,
+  "wilson": [
+   0.5101091635454027,
+   1.0
+  ],
+  "invented": 0,
+  "verdict": "pass"
+ },
+ "D3_cause_match": 0.75
 }
