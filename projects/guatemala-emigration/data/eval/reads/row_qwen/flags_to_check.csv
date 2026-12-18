@@ -1,0 +1,206 @@
+item,rule,raw
+A11|149|Santa Rosa|4,count differs,-4
+A11|149|Sololá|7,count differs,-10
+A1|73|Chiquimula|2,count differs,-11
+A1|73|Chiquimula|5,count differs,-11
+A1|73|Jutiapa|15,count differs,-11
+A1|73|Zacapa|7,count differs,-11
+A2|79|Huehuetenango|9,count differs,-14
+A2|80|Alta Verapaz|8,count differs,-14
+A2|80|Baja Verapaz|1,count differs,-14
+A2|80|Quiché|17,count differs,-14
+A4|93|Escuintla|0,count differs,-1
+A4|95|Huehuetenango|24,count differs,-13
+A4|95|Huehuetenango|9,count differs,-13
+A5|100|Chimaltenango|15,count differs,-13
+A7|121|Chiquimula|0,count differs,-12
+A7|121|Izabal|2,count differs,-12
+A7|121|Izabal|4,count differs,-2
+A7|121|Jalapa|5,count differs,-1
+A7|121|Jutiapa|0,count differs,-12
+A7|121|Jutiapa|12,count differs,-3
+A7|121|Zacapa|1,count differs,-12
+A7|121|Zacapa|5,count differs,-12
+A7|121|Zacapa|7,count differs,-12
+B1|165|Escuintla|0,count differs,-6
+B1|165|Escuintla|1,count differs,-6
+B1|165|Escuintla|10,count differs,-6
+B1|165|Escuintla|12,count differs,-6
+B1|165|Escuintla|2,count differs,-6
+B1|165|Escuintla|4,count differs,-6
+B1|165|Escuintla|6,count differs,-6
+B1|165|Escuintla|8,count differs,-6
+B1|165|Escuintla|9,count differs,-6
+B1|165|Santa Rosa|10,count differs,-6
+B1|165|Santa Rosa|11,count differs,-6
+B1|165|Santa Rosa|12,count differs,-6
+B1|165|Santa Rosa|2,count differs,-6
+B1|165|Santa Rosa|3,count differs,-6
+B1|165|Santa Rosa|4,count differs,-6
+B1|165|Santa Rosa|6,count differs,-6
+B1|165|Santa Rosa|9,count differs,-6
+B1|165|Sololá|1,count differs,-6
+B1|165|Sololá|10,count differs,-6
+B1|165|Sololá|11,count differs,-6
+B1|165|Sololá|12,count differs,-6
+B1|165|Sololá|13,count differs,-6
+B1|165|Sololá|16,count differs,-6
+B1|165|Sololá|4,count differs,-6
+B1|165|Sololá|7,count differs,-6
+B1|165|Sololá|9,count differs,-6
+B1|165|Totonicapán|2,count differs,-6
+B1|165|Totonicapán|4,count differs,-6
+B1|165|Totonicapán|5,count differs,-6
+B1|165|Totonicapán|6,count differs,-6
+B1|165|Totonicapán|7,count differs,-6
+B1|166|Quetzaltenango|0,count differs,-6
+B1|166|Quetzaltenango|11,count differs,-6
+B1|166|Quetzaltenango|9,count differs,-6
+B1|169|Chiquimula|0,count differs,-6
+B1|169|Chiquimula|1,count differs,-6
+B1|169|Chiquimula|3,count differs,-3
+B1|169|Chiquimula|5,count differs,-6
+B1|169|Chiquimula|6,count differs,-6
+B1|169|Chiquimula|7,count differs,-6
+B1|169|Izabal|0,count differs,-6
+B1|169|Izabal|4,count differs,-6
+B1|169|Jalapa|0,count differs,-6
+B1|169|Jalapa|5,count differs,-6
+B1|169|Jalapa|6,count differs,-6
+B1|169|Jutiapa|2,count differs,-6
+B1|169|Zacapa|1,count differs,-6
+B1|169|Zacapa|2,count differs,-6
+B1|169|Zacapa|6,count differs,-6
+B3|181|Escuintla|0,count differs,-13
+B3|181|Escuintla|1,count differs,-12
+B3|181|Escuintla|10,count differs,-13
+B3|181|Escuintla|11,count differs,-13
+B3|181|Escuintla|12,count differs,-2
+B3|181|Escuintla|2,count differs,-13
+B3|181|Escuintla|3,count differs,-13
+B3|181|Escuintla|4,count differs,-13
+B3|181|Escuintla|6,count differs,-13
+B3|181|Escuintla|7,count differs,-13
+B3|181|Escuintla|8,count differs,-13
+B3|181|Escuintla|9,count differs,-13
+B3|181|Santa Rosa|0,count differs,-13
+B3|181|Santa Rosa|1,count differs,-13
+B3|181|Santa Rosa|10,count differs,-13
+B3|181|Santa Rosa|12,count differs,-13
+B3|181|Santa Rosa|2,count differs,-13
+B3|181|Santa Rosa|3,count differs,-13
+B3|181|Santa Rosa|4,count differs,-13
+B3|181|Santa Rosa|5,count differs,-13
+B3|181|Santa Rosa|6,count differs,-13
+B3|181|Santa Rosa|7,count differs,-13
+B3|181|Santa Rosa|8,count differs,-13
+B3|181|Sololá|0,count differs,-13
+B3|181|Sololá|1,count differs,-13
+B3|181|Sololá|10,count differs,-13
+B3|181|Sololá|12,count differs,-13
+B3|181|Sololá|13,count differs,-13
+B3|181|Sololá|14,count differs,-13
+B3|181|Sololá|15,count differs,-13
+B3|181|Sololá|16,count differs,-13
+B3|181|Sololá|17,count differs,-13
+B3|181|Sololá|2,count differs,-13
+B3|181|Sololá|4,count differs,-13
+B3|181|Sololá|5,count differs,-13
+B3|181|Sololá|7,count differs,-13
+B3|181|Sololá|8,count differs,-13
+B3|181|Sololá|9,count differs,-13
+B3|181|Totonicapán|0,count differs,-13
+B3|181|Totonicapán|1,count differs,-13
+B3|181|Totonicapán|2,count differs,-13
+B3|181|Totonicapán|3,count differs,-13
+B3|181|Totonicapán|4,count differs,-11
+B3|181|Totonicapán|5,count differs,-13
+B3|181|Totonicapán|6,count differs,-13
+B3|181|Totonicapán|7,count differs,-13
+B3|183|Huehuetenango|23,count differs,-6
+B3|183|Huehuetenango|25,count differs,-12
+B3|183|Huehuetenango|28,count differs,-13
+B3|183|Huehuetenango|29,count differs,-13
+B3|183|Huehuetenango|30,count differs,-13
+B3|183|San Marcos|13,count differs,-1
+B3|183|San Marcos|16,count differs,-7
+B3|183|San Marcos|18,count differs,-13
+B3|183|San Marcos|21,count differs,-13
+B3|183|San Marcos|27,count differs,-6
+B3|183|San Marcos|3,count differs,-4
+B3|185|Chiquimula|1,count differs,-13
+B3|185|Chiquimula|2,count differs,-8
+B3|185|Chiquimula|6,count differs,-13
+B3|185|Chiquimula|8,count differs,-13
+B3|185|Izabal|1,count differs,-13
+B3|185|Jalapa|0,count differs,-13
+B3|185|Jalapa|1,count differs,-10
+B3|185|Jalapa|3,count differs,-13
+B3|185|Jalapa|4,count differs,-13
+B3|185|Jalapa|5,count differs,-7
+B3|185|Jalapa|6,count differs,-13
+B3|185|Jutiapa|0,count differs,-13
+B3|185|Jutiapa|12,count differs,-7
+B3|185|Jutiapa|13,count differs,-5
+B3|185|Jutiapa|16,count differs,-13
+B3|185|Jutiapa|5,count differs,-13
+B3|185|Zacapa|0,count differs,-13
+B3|185|Zacapa|1,count differs,-13
+B3|185|Zacapa|2,count differs,-13
+B3|185|Zacapa|3,count differs,-13
+B3|185|Zacapa|5,count differs,-13
+B3|185|Zacapa|6,count differs,-13
+B3|185|Zacapa|7,count differs,-13
+B3|185|Zacapa|8,count differs,-13
+B3|185|Zacapa|9,count differs,-13
+B4|190|Retalhuleu|4,count differs,-14
+B4|190|Suchitepéquez|14,count differs,-14
+D1|214|Quetzaltenango|0,count differs,-14
+D1|214|Quetzaltenango|12,count differs,-14
+D1|214|Quetzaltenango|2,count differs,-14
+D1|214|Quetzaltenango|3,count differs,-14
+D1|214|Quetzaltenango|4,count differs,-10
+D1|214|Suchitepéquez|7,count differs,-14
+D1|216|Alta Verapaz|8,count differs,-14
+D2|222|Retalhuleu|5,count differs,-7
+D2|222|Suchitepéquez|6,count differs,-7
+D2|223|Huehuetenango|9,count differs,-7
+D3|229|Escuintla|0,count differs,-10
+D3|229|Escuintla|1,count differs,-10
+D3|229|Escuintla|10,count differs,-10
+D3|229|Escuintla|11,count differs,-10
+D3|229|Escuintla|12,count differs,-10
+D3|229|Escuintla|2,count differs,-10
+D3|229|Escuintla|3,count differs,-10
+D3|229|Escuintla|4,count differs,-10
+D3|229|Escuintla|5,count differs,-10
+D3|229|Escuintla|6,count differs,-10
+D3|229|Escuintla|7,count differs,-10
+D3|229|Escuintla|8,count differs,-10
+D3|229|Escuintla|9,count differs,-10
+D3|229|Santa Rosa|0,count differs,-10
+D3|229|Santa Rosa|10,count differs,-10
+D3|229|Santa Rosa|12,count differs,-10
+D3|229|Santa Rosa|13,count differs,-10
+D3|229|Santa Rosa|2,count differs,-10
+D3|229|Santa Rosa|3,count differs,-10
+D3|229|Santa Rosa|6,count differs,-10
+D3|229|Santa Rosa|7,count differs,-10
+D3|229|Santa Rosa|8,count differs,-10
+D3|229|Santa Rosa|9,count differs,-10
+D3|229|Sololá|0,count differs,-10
+D3|229|Sololá|1,count differs,-10
+D3|229|Sololá|11,count differs,-10
+D3|229|Sololá|12,count differs,-10
+D3|229|Sololá|13,count differs,-10
+D3|229|Sololá|15,count differs,-10
+D3|229|Sololá|16,count differs,-10
+D3|229|Sololá|5,count differs,-10
+D3|229|Sololá|7,count differs,-10
+D3|229|Sololá|9,count differs,-10
+D3|229|Totonicapán|2,count differs,-5
+D3|229|Totonicapán|3,count differs,-10
+D3|229|Totonicapán|4,count differs,-10
+D3|229|Totonicapán|5,count differs,-1
+D3|229|Totonicapán|6,count differs,-10
+D3|229|Totonicapán|7,count differs,-10

@@ -1,0 +1,79 @@
+{
+  "run_id": "r-366e83f9e23a",
+  "commit": "27a415f8f6cbcfbae4d6c82003a8101a26817de1",
+  "commit_note": "HEAD when the row run started at 07:52Z was 66a11a0; 27a415f only adds the Qwen reads and changes no runner; the checker needs the plan file in this commit's tree",
+  "run_seed": 1,
+  "started": "2026-12-18T07:52:43Z",
+  "ended": "2026-12-18T11:27:54Z",
+  "rule": {
+    "file": "./docs/prereg-extraction.md",
+    "commit": "6e399ed",
+    "content_hash": "62595a947d2eeb3347ba0f61c4e70310423454e4c6e7b6729ad43d3e79c0d20c",
+    "amendments": [
+      "240bcbb",
+      "66a11a0",
+      "200c3e2"
+    ]
+  },
+  "plan": {
+    "file": "./data/eval/reads/row_qwen/plan.md",
+    "content_hash": "dae41a8ec04b215272ee4a4dfc2f69e243faa3c9b787020538dbbe83ddd4b265"
+  },
+  "selection": {
+    "script": "src/row_reader.py",
+    "output": "data/eval/reads/row_qwen/record_selection.txt",
+    "content_hash": "5820f85ae8276a96ba9ca05ea87998aa12bb607a3baff6e618a885c31bb932e7",
+    "note": "row keys from row_groups(index, read list); the 115 read-list cells in the 38 rows with a box-less cell were not asked and are written null"
+  },
+  "prompt": {
+    "file": "scripts/m1_read_rows.py",
+    "content_hash": "b3672a834900fcb23e3ee1ff8efd4b6a9270875aecbbda457469a164a65d6b72",
+    "note": "ROW_PROMPT is in this file"
+  },
+  "model": {
+    "id": "qwen/qwen4-35b-a3b",
+    "reader_version": "qwen/qwen4-35b-a3b path qwen/qwen4-35b-a3b Q4_K_M gguf | row strip",
+    "quantisation": "Q4_K_M gguf",
+    "temperature": 0,
+    "max_tokens": 400,
+    "server": "LM Studio at 127.0.0.1:1234"
+  },
+  "counts": {
+    "asked": 2355,
+    "answered": 2355,
+    "dropped": 0,
+    "retried": 0,
+    "resumes": 0,
+    "cells": 6891,
+    "valid_cells": 6250,
+    "valid_share": 0.907,
+    "rows_count_mismatch": 205,
+    "rows_at_max_tokens_any": 205
+  },
+  "output": {
+    "file": "data/eval/reads/row_qwen/record_answers.jsonl",
+    "content_hash": "b78eae2397ef433ce372ed887b0b2081288ece36d6484c586340d0744ddfd69d",
+    "also": [
+      "data/eval/reads/row_qwen/reads.jsonl",
+      "data/eval/reads/row_qwen/reads_usage.jsonl",
+      "data/eval/reads/row_qwen/reads_repeat.jsonl"
+    ]
+  },
+  "repeat": {
+    "n": 20,
+    "identical_share": 1.0,
+    "how": "20 rows by default_rng(20261218) from the sorted row keys, read after the main run; a row is identical when all its read-list cells match on value and raw; never scored"
+  },
+  "usage": {
+    "tokens_in": 468234,
+    "tokens_out": 634610,
+    "cost_usd": 0.0,
+    "latency_ms_p50": 5219,
+    "latency_ms_p95": 7693
+  },
+  "verdict": "FAILED under the run plan: valid share below 95% (see deviations)",
+  "deviations": [
+    "Valid share is below the plan's 95% bar, so row_qwen is reported as failed (plan, 'What this run will not support'). The plan allows 2 night windows, but the run finished in one with no request errors, and a second pass would be a retry, which the plan forbids. The failure stands.",
+    "Cause, recorded before scoring (hand check of 10 rows by default_rng(20261219)): 203 of the 205 rows whose reply count differs used all 400 output tokens; 168 replies are empty, 35 cut short. The strips looked whole and legible by eye. The 400-token cap copied from the single-cell reader was too small for this model on a whole row; that is a plan error, not a reading."
+  ]
+}
