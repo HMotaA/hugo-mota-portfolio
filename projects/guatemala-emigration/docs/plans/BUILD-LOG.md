@@ -526,3 +526,34 @@ Nothing else in M3 waits on this choice.
   shows what it says it was given, not what it saw, and a history rewrite could defeat the git checks (both accepted:
   force-push is banned and leaves a trace on GitHub). Scorer plants: 25 over the rounds, all caught except two
   equivalent ones (a deleted tracked file is already "changed" to git diff; a malformed plant string).
+
+### M3 run (2026-12-18)
+
+- T-302 router: B-064 accepted first attempt; phase 1 D2 pass, 4 disagreements (pushed d192b18).
+- T-303 explainer: B-065 accepted; first run returned 4 empty answers (the 300-token cap was spent on hidden
+  reasoning). Root cause: the cap was copied from M1's reader without measuring this prompt, although the M1 section
+  above already said to size max_tokens from a measured reply. Amendment 1 (cap 10,000, measured on 10 crops outside
+  the rule's data), B-066, re-run once. Proposed studio lesson for `recorded-ai-run` (waits for Hugo): measure reply
+  length outside the rule's data before any recorded run.
+- T-304 judge: pass A (blind, fresh Opus subagent) pushed at 20:10 UTC after a GitHub outage of about 30 minutes;
+  pass B 4 of 4 agree.
+- Phase 2: the scorer read a committed file with a repo-top path; Amendment 2 fixed it with a test whose planted old
+  form fails (the first version of the test did not fail on the plant: its repo top was the project folder; fixed).
+  My shell chain hid a rule_check FAIL behind `tail` and committed an amendment holding a placeholder-like word; caught
+  on the next line of output, amended before any push. Lesson (log only, already a workspace rule): never pipe a check
+  into `tail` in a chain that commits; check the exit code first.
+- D3 pass on its bars, 4 of 4 (95% CI 51% to 100%); cause match 3 of 4, descriptive.
+- Cold audit round 1 of `docs/results-desk.md`: FAIL, 3 majors (Amendment 1 understated that the rule scores the
+  empty answers as "unclear", so attempt 1 was a 0-of-4 miss; the post-result amend of 876629f was not verifiable; the
+  explainer named faint_ink for all 4 cells) and 6 minors. All fixed by disclosure: Amendment 3 (after results), both
+  D3 readings side by side, the one-line diff quoted, the judge texts committed in `data/eval/judge/prompts_given.md`.
+  Root cause of the first major: I read the empty answers as a broken run and never re-read the Scorecard's schema
+  clause before amending. Lesson (proposed for the `pre-registration` skill, waits for Hugo): before a "during the
+  run" amendment, score the current output under the rule as written and put that score in the amendment.
+- **Open for Hugo (M3 D3):** which D3 reading stands (as first written: miss; after Amendment 1: pass on the bars),
+  and whether the site shows explanations. Recommendation: report both, and show the 4 explanations on the site only
+  as examples marked "4 cells, not a measured rate".
+- Cold audit round 2: PASS (no blocker or major), 8 minors, all fixed: attempt 1 scored by `scripts/m3_attempt1.py`
+  into `results/desk/d3_attempt1.json` with its Wilson interval (0% to 49%) in `reports/desk/intervals.csv`; the
+  Failure line's site consequence stated; CHANGELOG amendment count and "blind" wording; pass-B anchoring wording;
+  short ids for both passes; the cap inference labelled; the 876629f diff kept in `runs/desk-explain/`.

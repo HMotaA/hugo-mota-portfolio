@@ -179,3 +179,21 @@ amendment is committed.
 **Disclosed.** Pass A and pass B outputs had been committed and read by the orchestrator (4 of 4 marked agree, all
 four explanations schema-valid as written in `data/eval/desk/explanations.jsonl`) before this change. The change is a
 path fix that cannot alter any score: the error happened before any D3 number was computed.
+
+## Amendment 3 — 2026-12-18, after results
+
+**What happened.** The cold audit of the results doc found that Amendment 1's disclosure was incomplete. The Scorecard
+says an answer that fails the schema counts as cause "unclear" with an empty note, and the Stopping rule allows one
+explainer run. Under the rule as first written, attempt 1 was a valid run whose 4 empty answers score as 4 "unclear".
+Blind judge pass A, committed later, named a visible cause (not "unclear") on all 4 cells, so by the agreement rule
+("agree" when the cause is visible, or when both say unclear) attempt 1 scores 0 of 4: a D3 miss.
+**Change.** No rule changes. The results doc reports both readings side by side: D3 under the rule as first written
+(attempt 1: 0 of 4, miss) and under Amendment 1 (attempt 2: 4 of 4, pass on the bars), and leaves to Hugo which one
+the site uses. Amendment 1 stands as written; this amendment corrects only its "Disclosed" line, which should have
+said that attempt 1 was scoreable and would probably have missed.
+**Disclosed.** Written after the D3 results and after the cold audit. When Amendment 1 was made, the explainer's empty
+answers had been seen, pass A had not run, and the schema clause was overlooked: the author read the empty answers as
+a broken run, not as a result. A rerun chosen while a miss was foreseeable is the kind of change pre-registration
+guards against, so neither reading is hidden.
+**Re-scored.** All candidates re-scored: both explainer attempts (the only candidate, run twice), against the same pass-A causes: attempt 1, 0 of 4 agree (all "unclear"
+against 4 visible causes); attempt 2, 4 of 4 agree (pass B). Both are in `docs/results-desk.md`.
