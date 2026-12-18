@@ -213,3 +213,13 @@ columns_test-080	5	yes
 columns_validation-001	2	yes	
 columns_validation-002	2	yes	
 columns_validation-003	6	no	Bash names /private/tmp/claude-501/s/326453045172/scratchpad
+columns_validation-004	2	yes	
+columns_validation-005	5	no	Bash names /private/tmp/claude-501/s/326453045172/scratchpad
+columns_validation-006	5	yes	
+columns_validation-007	2	yes	
+columns_validation-008	2	yes	
+columns_validation-009	4	yes	
+columns_validation-010	4	yes	
+columns_validation-011	2	yes	
+columns_validation-012	4	yes	
+columns_validation-013	2	yes	
