@@ -101,11 +101,14 @@ return best_t
 
 ## How to work
 - Create the file with the write tool, then run the checks. Fix a failing check with small targeted edits with the
-  edit tool. If the file lacks its final newline, add it with the edit tool, never with a shell command.
+  edit tool.
+- The write tool leaves the file without its final newline, so `ruff format --check` fails once. Fix that, and any
+  other formatting, with exactly this command: `.venv/bin/python -m ruff format src/reader_train.py`. Do not probe
+  how files end: never create a test or probe file anywhere, in the repo, in `/tmp` or elsewhere.
 - Run commands from the current folder; don't `cd`. Keep your reasoning short.
 
 ## Rules
-- Only create `src/reader_train.py`. No other file. Every file ends with a newline. Type hints and a one-line
+- Only create `src/reader_train.py`. No other file, inside or outside the repo. Every file ends with a newline. Type hints and a one-line
   docstring on every function (the docstrings above, word for word); the module docstring is
   `"""Train the reader network on train pages, stop early on validation pages and fit its temperature (M2 T-204)."""`.
 - After your last edit, run all of these again and stop only when that final run passes:

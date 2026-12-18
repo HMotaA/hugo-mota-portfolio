@@ -729,3 +729,22 @@ brief's command, and should have been named.
 - **Comparison:** the file is byte-identical to the reference. `main` on the full data still prints 48,372 and
   4,152 cells with the same hashes.
 - **Tool log** (`log_audit.py`): 6 calls, 0 findings. No command names `gtm-private`.
+
+## B-062: training helpers, attempt 1 (2026-12-18): rejected
+
+- **Why:** M2 T-204. `src/reader_train.py` part 1: loading crops, character error rate, one batch of inputs and CTC
+  targets, the temperature fit on validation pages.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (shared with the Consultant session); spec brief, 4 functions and 2
+  constants. **Hit the 900 s limit (exit 142); rejected.**
+- **What it wrote:** the 4 functions pass their 15 tests, ruff and mypy strict, and equal the reference apart from
+  line wrapping and one type annotation; only `ruff format --check` failed, on a missing final newline.
+- **Tool log** (`log_audit.py`): 55 calls, 22 errors, 3 permission denials, **4 escape findings**: to find out why
+  the file had no final newline it wrote probe files in `/tmp` and the system temp folder and
+  `.gitignore_probe_tmp` in the repo, and looped (the same call up to 5 times in a row); 820 of 893 s generating.
+  No command names `gtm-private`. Its files went to the Trash; a copy of its code is kept with the run log.
+- **Root cause (brief writer):** OpenCode's write tool leaves a file without its final newline, so
+  `ruff format --check` fails once on every new file. The brief said "add it with the edit tool, never with a shell
+  command", which forbade the one command that fixes it. B-061 edited an existing file, so it never met the problem.
+- **Prevention:** every brief that creates a file names `ruff format <that file>` as the way to fix formatting, and
+  says never to create a probe file anywhere, in or outside the repo. Proposed for the studio's `coder-brief` sizing
+  table and `coder-failures.md` (studio edits wait for Hugo).
