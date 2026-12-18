@@ -10,6 +10,8 @@ from pathlib import Path
 
 import pytest
 
+pytest.importorskip("torch", reason="torch is installed on the Mac only (requirements-extra.lock, M2)")
+
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("m2_score", ROOT / "scripts" / "m2_score.py")
 assert spec is not None

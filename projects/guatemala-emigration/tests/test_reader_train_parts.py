@@ -4,12 +4,14 @@ import math
 
 import numpy as np
 import pytest
-import torch
-from PIL import Image
 
-from src import reader_data as rd
-from src import reader_model as rm
-from src import reader_train as tr
+torch = pytest.importorskip("torch", reason="torch is installed on the Mac only (requirements-extra.lock, M2)")
+
+from PIL import Image  # noqa: E402 - after the torch skip
+
+from src import reader_data as rd  # noqa: E402 - after the torch skip
+from src import reader_model as rm  # noqa: E402 - after the torch skip
+from src import reader_train as tr  # noqa: E402 - after the torch skip
 
 
 def test_constants():

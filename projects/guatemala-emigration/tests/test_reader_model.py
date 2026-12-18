@@ -3,11 +3,13 @@
 import math
 
 import pytest
-import torch
-import yaml
-from torch import nn
 
-from src import reader_model as rm
+torch = pytest.importorskip("torch", reason="torch is installed on the Mac only (requirements-extra.lock, M2)")
+
+import yaml  # noqa: E402 - after the torch skip
+from torch import nn  # noqa: E402 - after the torch skip
+
+from src import reader_model as rm  # noqa: E402 - after the torch skip
 
 
 def _logits(paths, classes=12, high=8.0):
