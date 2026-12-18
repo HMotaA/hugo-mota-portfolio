@@ -249,3 +249,30 @@ gave byte-identical files.
 - The comparison with `export_cells.py`'s old page split, promised in Definitions, cannot be made exactly: it needs
   the method's intermediate `muni_verified.json`, which is not in the imported records. The old 300-cell held-out
   set is only cited, never re-scored, so no M1 result depends on it.
+
+## Amendment 2 — 2026-12-18, before results
+
+**What happened.** The rule names the compensating-error rate (T-113) but not its method, and the scorer's error
+types needed a fixed order. Both are fixed here before any reader is scored. Disclosed: the scorer was dry-run once
+on a scratch copy with only the Claude reads present (to check that it runs). Its one printed line showed H2 "miss"
+and H3 "not testable", placeholders that follow from one reader alone (vote3 abstains everywhere); no number
+was read, and no file from that run is kept or committed.
+
+**Change.** Added, nothing removed:
+- Error types (`src/eval_extraction.py` `error_type`, c1ad2ab) are checked in this order: empty (no parsable value),
+  separator (no parsable value but the same digits as the truth), substitution with its confusion pair (one digit
+  changed), transposition (two adjacent digits swapped), dropped digit, extra digit, wrong row (equals the cell above
+  or below in its column), wrong column (equals another cell of its printed row), other.
+- Compensating errors (T-113, `src/eval_compensating.py`, descriptive, no bar): the share of planted error pairs that
+  leave a column's sum equal to its printed check. Error model: the error types measured on the representative and
+  hard sets, pooled over the four single readers, without "empty", "separator" and "other" (they give no planted
+  value). Each planted pair takes one of the 120 test columns uniformly, two distinct cells of it uniformly, and for
+  each cell one error type drawn in proportion to the measured counts; the type is applied to the published value
+  (substitution: a uniformly chosen position holding the confusion pair's first digit, changed to its second, or
+  redrawn if the value has no such digit; transposition: a uniformly chosen adjacent pair of different digits;
+  dropped or extra digit: a uniformly chosen position, the extra digit uniform 0-9; wrong row or column: a uniformly
+  chosen neighbour value, redrawn if there is none or it equals the value). When the drawn type cannot apply to the
+  value or gives back the published value, a new type is drawn, up to 20 times per cell; after that the whole pair is
+  redrawn. 10,000 pairs from
+  `numpy.random.default_rng(20261220)`; the rate is reported with its Wilson 95% interval. It says how often the
+  column check could accept two wrong cells; it is not a rate of accepted wrong columns.
