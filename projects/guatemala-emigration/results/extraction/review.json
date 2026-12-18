@@ -1,0 +1,16 @@
+{
+  "label": "not independent of the Claude reader",
+  "items": 60,
+  "item_verdicts": {
+    "reader wrong": 14,
+    "truth wrong": 4,
+    "unreadable": 38,
+    "unresolved": 4
+  },
+  "controls": 262,
+  "controls_chose_truth": 258,
+  "controls_verdicts": {
+    "chose truth": 258,
+    "unreadable": 4
+  }
+}
