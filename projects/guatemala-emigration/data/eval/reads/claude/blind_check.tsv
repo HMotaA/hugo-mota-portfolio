@@ -193,3 +193,13 @@ columns_test-060	4	yes
 columns_test-061	2	yes	
 columns_test-062	6	yes	
 columns_test-063	2	yes	
+columns_test-064	2	yes	
+columns_test-065	4	yes	
+columns_test-066	2	yes	
+columns_test-067	2	yes	
+columns_test-068	2	yes	
+columns_test-069	2	yes	
+columns_test-070	2	yes	
+columns_test-071	8	no	Bash names ~; Bash names ~
+columns_test-072	4	yes	
+columns_test-073	2	yes	
