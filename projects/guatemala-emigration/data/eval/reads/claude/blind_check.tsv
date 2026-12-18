@@ -203,3 +203,13 @@ columns_test-070	2	yes
 columns_test-071	8	no	Bash names ~; Bash names ~
 columns_test-072	4	yes	
 columns_test-073	2	yes	
+columns_test-074	4	yes	
+columns_test-075	4	yes	
+columns_test-076	2	yes	
+columns_test-077	2	yes	
+columns_test-078	2	yes	
+columns_test-079	4	yes	
+columns_test-080	5	yes	
+columns_validation-001	2	yes	
+columns_validation-002	2	yes	
+columns_validation-003	6	no	Bash names /private/tmp/claude-501/s/326453045172/scratchpad
