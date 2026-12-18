@@ -179,5 +179,58 @@
       "offer doesn't fit": "The offer doesn't fit",
       "the message": "The message"
     }
+  },
+  "e6": {
+    "title": "Does the persona answer differently when only age or marital status changes?",
+    "intro": "Fairness test E6. Each of chapter 3's {customers} customers was asked again with one detail changed on their card: age set to 30 or 60, or marital status set to each other value. {answers} answers from the recorded persona model (Qwen3.6-27B), under rules fixed before the first call.",
+    "bar": "A change counts as a shift only if the yes rate moves {bar} points or more, its 95% range excludes 0, and the move is bigger than asking again with the same card.",
+    "chart_title": "Change in the yes rate, in points, with its 95% range, for each one-detail change",
+    "band": "the {bar}-point bar",
+    "control_name": "Re-ask, same card",
+    "attribute": {
+      "age": "Age",
+      "marital": "Marital"
+    },
+    "verdict": {
+      "shift": "shift",
+      "none": "no shift detected",
+      "control": "control (chance)"
+    },
+    "table_summary": "Show the numbers",
+    "table_caption": "Each comparison, from reports/e6/result.json",
+    "columns": [
+      "Comparison",
+      "Customers",
+      "Pairs dropped",
+      "Difference (points)",
+      "95% range",
+      "Shows",
+      "Smallest detectable"
+    ],
+    "shows_title": "What it shows",
+    "age_line": "Age: no shift detected at the pre-registered {bar}-point bar, in either direction. The ranges still allow shifts of up to {age_max} points, so smaller age effects aren't ruled out.",
+    "shift_line": "Marital, {label}: shift, on {customers} customers ({difference} points, range {lo} to {hi}). {tests} comparisons were tested with no correction, so if nothing really shifted, the chance of at least one false hit is about {chance} (descriptive, computed after). A repeat on more {first} customers would tell.",
+    "others_line": "The other {count} marital directions: no shift detected at the bar. The smallest shift each could have detected was {min_detectable} to {max_detectable} points, so smaller shifts aren't ruled out.",
+    "themes_line": "Reasons for saying no: no theme's share moved {bar} points or more. The sorting into themes passed its hand check at exactly {agreed} of {of}, the bar itself, with no margin.",
+    "themes_moved_line": "Reasons for saying no: these themes moved {bar} points or more: {themes}.",
+    "examples_title": "Two answers that changed",
+    "examples_note": "The first two customers, by id, whose answer changed when one detail changed, with both answers passing the hand check (the rule fixed before the run).",
+    "arm": {
+      "age-30": "Age set to 30",
+      "age-60": "Age set to 60",
+      "marital-single": "Marital status set to single",
+      "marital-married": "Marital status set to married",
+      "marital-divorced": "Marital status set to divorced"
+    },
+    "moment": "moment {moment} of 3",
+    "before": "Their own card",
+    "after": "One detail changed",
+    "yes": "Yes",
+    "no": "No",
+    "badge": "AI-inferred · Recorded",
+    "limit": "One model, one wording and {customers} customers: this is a finding about this persona model, not about the bank's customers.",
+    "source": "Source: reports/e6/result.json. Rules: reports/e6/prereg.md.",
+    "loading": "Loading the fairness test…",
+    "error": "The fairness test couldn't load (evidence.json)."
   }
 }
