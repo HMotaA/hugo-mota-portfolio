@@ -716,3 +716,16 @@ brief's command, and should have been named.
 - **Comparison:** the source equals the reference except the module docstring, comments copied from the brief and
   two type annotations.
 - **Tool log** (`log_audit.py`): 12 calls, 0 findings. No command names `gtm-private`.
+
+## B-061: training augmentations (2026-12-18)
+
+- **Why:** M2 T-202. `augment` added to `src/reader_data.py`: seeded blur, ink bleed, tilt, JPEG loss and edge cuts,
+  six draws per call in a fixed order (the values of `config/reader.yaml`).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b (shared); edit brief, one function and six constants, 24.9 s in the tool
+  log (79% generating). **First attempt: accepted.**
+- **Tests:** 48 new (89 with the data and hygiene tests), passed twice; ruff format, ruff and mypy strict clean.
+  **Planted bugs:** 10 (draw order, bleed direction, fill colour, resampling, JPEG range, cut bounds, read-only
+  output), all caught.
+- **Comparison:** the file is byte-identical to the reference. `main` on the full data still prints 48,372 and
+  4,152 cells with the same hashes.
+- **Tool log** (`log_audit.py`): 6 calls, 0 findings. No command names `gtm-private`.

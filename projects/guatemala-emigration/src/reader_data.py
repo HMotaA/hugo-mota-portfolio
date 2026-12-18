@@ -3,19 +3,26 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import sys
 from pathlib import Path
 from typing import Any
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ALPHABET = "0123456789,"
 HEIGHT, WIDTH = 32, 160
 IMAGE_NDIM = 2
 WEIGHTS = {"verificado": 1.0, "verificado A1": 1.0, "verificado A4": 1.0}
 SET_FILES = ("representative", "hard_set", "columns_test", "columns_validation")
+BLUR_SIGMA = (0.0, 1.2)
+INK_BLEED = 0.3
+TILT_DEGREES = 2.0
+JPEG_QUALITY = (40, 95)
+EDGE_CUT_PX = 4
+MIN_KEEP_PX = 8
 DEFAULT_ARGS = ["data/cells/index.jsonl", "data/eval/page_split.json", "data/eval"]
 
 
@@ -46,6 +53,31 @@ def prepare(gray: np.ndarray) -> np.ndarray:
     out = np.ones((HEIGHT, WIDTH), dtype=np.float32)
     out[:, WIDTH - new_w :] = np.asarray(img, dtype=np.float32) / 255.0
     return out
+
+
+def augment(gray: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """Return a uint8 copy of the crop with seeded blur, ink bleed, tilt, JPEG loss and edge cuts (training only)."""
+    if gray.ndim != IMAGE_NDIM or gray.shape[0] == 0 or gray.shape[1] == 0:
+        raise ValueError(f"crop must be a non-empty 2-D array, got shape {gray.shape}")
+    sigma = float(rng.uniform(BLUR_SIGMA[0], BLUR_SIGMA[1]))
+    bleed = bool(rng.random() < INK_BLEED)
+    angle = float(rng.uniform(-TILT_DEGREES, TILT_DEGREES))
+    quality = int(rng.integers(JPEG_QUALITY[0], JPEG_QUALITY[1] + 1))
+    left = int(rng.integers(0, EDGE_CUT_PX + 1))
+    right = int(rng.integers(0, EDGE_CUT_PX + 1))
+    img = Image.fromarray(gray.astype(np.uint8), mode="L")
+    if sigma > 0:
+        img = img.filter(ImageFilter.GaussianBlur(radius=sigma))
+    if bleed:
+        img = img.filter(ImageFilter.MinFilter(3))
+    img = img.rotate(angle, resample=Image.Resampling.BILINEAR, expand=False, fillcolor=255)
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=quality)
+    buf.seek(0)
+    out = np.asarray(Image.open(buf).convert("L"), dtype=np.uint8)
+    if out.shape[1] - left - right >= MIN_KEEP_PX:
+        out = out[:, left : out.shape[1] - right]
+    return out.copy()
 
 
 def load_cells(
