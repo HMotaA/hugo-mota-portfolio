@@ -941,3 +941,21 @@ brief's command, and should have been named.
   reference before the brief, and a third (an index guard) for the same reason.
 - **Comparison:** byte-identical to the reference.
 - **Tool log** (`log_audit.py`): 2 calls, 0 findings. No command names `gtm-private`.
+
+## B-074: the "Ask the study" loop (2026-12-19)
+
+- **Why:** M6 T-606. The loop over the local model: tool calls with citation ids, a call limit, the final JSON
+  checked against the answer contract (anything else becomes "invalid_output"), citations built by the loop, and
+  `numbers_checked` per claim from `src/agent_check.py`.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 80 s (75.2 s in the tool log, 88% generating).
+  **First attempt: accepted.**
+- **Tests:** 21 in `tests/test_agent_loop.py` (22 with the hygiene test), passed twice, the second shuffled; ruff
+  format, ruff and mypy strict clean; no function at radon grade C (the first draft's `finish` was C 13; the refusal
+  moved into its own function). A fake model drives every path; the main test builds the real database and checks
+  that the prompt's catalog placeholder is filled and the endpoint is loopback. **Planted bugs on the reference:** 9;
+  the extra-field check and the citation order first survived (the schema rejects most extra fields, and order only
+  differs past C9), two tests were added, then all caught. **Found while testing:** `SELECT y FROM gap_map` without
+  `n` is refused by `suppress.check_rows`, so the prompt now tells the model to select each count with its base
+  (iteration 0, before any dev answer).
+- **Comparison:** byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`.
