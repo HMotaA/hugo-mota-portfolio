@@ -343,7 +343,9 @@ test.describe("chapter 6", () => {
     await expect(page.locator(".examples li")).toHaveCount(6);
     await expect(page.locator(".honest")).toContainText("disagreed with the algorithm where it was right");
     await expect(page.getByText("Loading the chapter…")).toHaveCount(0);
-    expect([...new Set(data)]).toEqual(["/data/v1/evidence.json"]);
+    await expect(page.locator(".chart.pertype .name").first()).not.toHaveText(/^Type /);
+    // M7 A2: the type chart names the types, so chapter 6 also fetches types.json (69 KB, shared with chapters 2 to 5)
+    expect([...new Set(data)].sort()).toEqual(["/data/v1/evidence.json", "/data/v1/types.json"]);
   });
 });
 
