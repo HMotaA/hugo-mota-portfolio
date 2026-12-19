@@ -3,6 +3,7 @@
 import { NextChapter } from "../app/NextChapter";
 import story from "../content/story.json";
 import { useEvidenceData } from "../data/evidenceData";
+import { useTypesData } from "../data/typesData";
 import { CalibrationChart, LevelChart, PerTypeChart, SystemKey } from "./TrustCharts";
 import {
   cellRows, combinedLine, e1Lines, pct, ruleLines, secondLookLine, systemName, SYSTEM_ORDER, WORDS, type RuleLine,
@@ -27,6 +28,21 @@ function Rules({ lines }: { lines: readonly RuleLine[] }) {
 
 const yesNo = (passes: boolean) => (passes ? "pass" : "miss");
 
+type Example = NonNullable<ReturnType<typeof useEvidenceData>["data"]>["ai_layer"]["examples"][number];
+
+/** One persona answer the algorithm got wrong or right: the algorithm's chance, what really happened, the persona's words. */
+function example(e: Example) {
+  return (
+    <li key={e.thought}>
+      <p className="meta">
+        The algorithm: {pct(e.forest_p)} chance · really: {e.cell === "likely-no" ? "said no" : "said yes"} · the
+        persona: {STOPPED[e.stopped_at]}
+      </p>
+      <blockquote>“{e.thought}”</blockquote>
+    </li>
+  );
+}
+
 /** The three locked rules at a glance, before the detail: what each rule tested, and pass or miss. */
 function Scoreboard({ lines }: { lines: readonly RuleLine[] }) {
   return (
@@ -47,6 +63,8 @@ function Scoreboard({ lines }: { lines: readonly RuleLine[] }) {
 export default function Trust() {
   const evidence = useEvidenceData();
   const doc = evidence.data;
+  const types = useTypesData();
+  const names: Record<number, string> = Object.fromEntries((types.data?.types ?? []).map((t) => [t.type_id, t.name]));
 
   return (
     <section className="ch" aria-labelledby="chapter-6">
@@ -76,6 +94,8 @@ export default function Trust() {
               <figcaption className="eyebrow">{WORDS.chart_title}</figcaption>
               <LevelChart e8={doc.e8} />
             </figure>
+            <details className="more">
+            <summary>{WORDS.results_more}</summary>
             <div className="tablewrap" role="region" aria-label="The 2010 results by system" tabIndex={0}>
               <table className="results">
                 <caption>The 2010 results, {doc.e8.n.toLocaleString("en")} customers</caption>
@@ -87,7 +107,7 @@ export default function Trust() {
                     <th scope="col">Ranking</th>
                     <th scope="col">Type order</th>
                     <th scope="col">Type error</th>
-                    <th scope="col">Log-loss</th>
+                    <th scope="col">Log-loss (lower is better)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -102,18 +122,19 @@ export default function Trust() {
                         <td data-label="Ranking">{s.auc.toFixed(3)} ({yesNo(s.auc_passes)})</td>
                         <td data-label="Type order">{s.spearman.toFixed(2)} ({yesNo(s.spearman_passes)})</td>
                         <td data-label="Type error">{(s.median_error * 100).toFixed(1)} pts ({yesNo(s.median_error_passes)})</td>
-                        <td data-label="Log-loss">{s.log_loss.toFixed(3)}</td>
+                        <td data-label="Log-loss (lower is better)">{s.log_loss.toFixed(3)}</td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
             </div>
+            </details>
 
             <h2 className="sub">{WORDS.per_type_title}</h2>
             <p className="note">{WORDS.per_type_note}</p>
             <figure className="tfig" tabIndex={0} aria-label={WORDS.per_type_title}>
-              <PerTypeChart e8={doc.e8} />
+              <PerTypeChart e8={doc.e8} names={names} />
               <SystemKey />
             </figure>
 
@@ -124,6 +145,8 @@ export default function Trust() {
               </span>
             </h2>
             <p className="lede">{WORDS.ai_lede}</p>
+            <details className="more">
+            <summary>{WORDS.ai_more}</summary>
             <div className="tablewrap" role="region" aria-label={WORDS.ai_table_title} tabIndex={0}>
               <table className="results cells">
                 <caption>{WORDS.ai_table_title}</caption>
@@ -148,6 +171,7 @@ export default function Trust() {
               </table>
             </div>
             <p className="note">{WORDS.ai_cuts}</p>
+            </details>
             <ul className="value">
               <li>{WORDS.ai_value[0]}</li>
               <li>{secondLookLine(doc.ai_layer.cells)}</li>
@@ -157,20 +181,17 @@ export default function Trust() {
             </ul>
             <p className="honest">{WORDS.ai_limit}</p>
             <h3 className="sub3">{WORDS.ai_examples_title}</h3>
-            <ul className="examples">
-              {doc.ai_layer.examples.map((e) => (
-                <li key={e.thought}>
-                  <p className="meta">
-                    The algorithm: {pct(e.forest_p)} chance · really: {e.cell === "likely-no" ? "said no" : "said yes"} ·
-                    the persona: {STOPPED[e.stopped_at]}
-                  </p>
-                  <blockquote>“{e.thought}”</blockquote>
-                </li>
-              ))}
-            </ul>
+            <ul className="examples">{doc.ai_layer.examples.slice(0, 2).map(example)}</ul>
+            {doc.ai_layer.examples.length > 2 ? (
+              <details className="more">
+                <summary>{WORDS.more_examples.replace("{n}", String(doc.ai_layer.examples.length - 2))}</summary>
+                <ul className="examples">{doc.ai_layer.examples.slice(2).map(example)}</ul>
+              </details>
+            ) : null}
             <p className="note">{combinedLine(doc.ai_layer.combined)}</p>
 
-            <h2 className="sub">{WORDS.before_title}</h2>
+            <details className="more">
+            <summary>{WORDS.before_title}</summary>
             <p className="note">
               Held out while tuning (5 folds): ranking {doc.held_out.auc.toFixed(3)}. The test block,{" "}
               {doc.e1.n.toLocaleString("en")} customers set aside before any model was built and opened once:
@@ -182,6 +203,7 @@ export default function Trust() {
             </figure>
             <p className="note">{WORDS.simulator}</p>
             <p className="note">{WORDS.answer_key}</p>
+            </details>
 
             <h2 className="sub">What it means</h2>
             <ul className="meaning">
