@@ -1,7 +1,8 @@
-/** Chapter 4, Why they say yes or no: for the chosen type and the story's example offer, out of 100 contacted on each
+/** Chapter 4, Which channel reaches them?: for the chosen type and the story's example offer, out of 100 contacted on each
  * channel, how many open the message and how many say yes (the rivers), averaged over the engine's 200 futures.
  * Loaded lazily with the engine data. */
 import { useMemo } from "react";
+import { chapterNumber } from "../app/chapters";
 import { NextChapter } from "../app/NextChapter";
 import { useSelectedType } from "../app/selectedType";
 import { useEngineData } from "../data/engineData";
@@ -34,7 +35,7 @@ export default function Why() {
     <section className="ch" aria-labelledby="chapter-4">
       <div className="wrap">
         <p className="eyebrow">
-          4 · <span className="q">Where does the offer lose people?</span>
+          4 · <span className="q">{chapterNumber(4).title}</span>
         </p>
         <h1 id="chapter-4">
           Who opens the message, and who says yes <span className="chip syn">◇ Synthetic</span>

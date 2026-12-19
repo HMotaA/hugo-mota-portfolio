@@ -1,7 +1,8 @@
-/** Chapter 7, How it's built: the judge's data and model card (src/content/model-card.json). Three layers kept apart,
+/** Chapter 7, What's real, what's synthetic?: the judge's data and model card (src/content/model-card.json). Three layers kept apart,
  * every number with the file it comes from, how the work was done, and its limits. The 2010 result is left to
  * chapter 6, which frames it. Loaded lazily. */
 import { Link } from "react-router";
+import { chapterNumber } from "../app/chapters";
 import { useSelectedType, withType } from "../app/selectedType";
 import card from "../content/model-card.json";
 import E6Section from "./E6";
@@ -14,7 +15,7 @@ export default function Built() {
     <section className="ch" aria-labelledby="chapter-7">
       <div className="wrap">
         <p className="eyebrow">
-          7 · <span className="q">What's real, what's synthetic?</span>
+          7 · <span className="q">{chapterNumber(7).title}</span>
         </p>
         <h1 id="chapter-7">How it's built</h1>
         <p className="lede">{card.lede}</p>
@@ -71,7 +72,7 @@ export default function Built() {
           ))}
         </ul>
         <p className="next">
-          {card.next} <Link to={`/trust${withType("", selected)}`}>Chapter 6: Can we trust it?</Link>
+          {card.next} <Link to={`/trust${withType("", selected)}`}>Chapter 6: {chapterNumber(6).title}</Link>
         </p>
       </div>
     </section>

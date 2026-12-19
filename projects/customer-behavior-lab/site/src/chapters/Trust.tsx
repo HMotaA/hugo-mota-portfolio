@@ -1,5 +1,6 @@
-/** Chapter 6, Can we trust it?: the algorithm on 2010 by the locked rules, type by type; what the AI layer adds, as a
+/** Chapter 6, Did the algorithm hold up a year later?: the algorithm on 2010 by the locked rules, type by type; what the AI layer adds, as a
  * separate layer (the owner's framing); the 2008-09 checks, with E1; what it means. Loaded lazily. */
+import { chapterNumber } from "../app/chapters";
 import { NextChapter } from "../app/NextChapter";
 import story from "../content/story.json";
 import { useEvidenceData } from "../data/evidenceData";
@@ -70,7 +71,7 @@ export default function Trust() {
     <section className="ch" aria-labelledby="chapter-6">
       <div className="wrap">
         <p className="eyebrow">
-          6 · <span className="q">Does it hold up?</span>
+          6 · <span className="q">{chapterNumber(6).title}</span>
         </p>
         <h1 id="chapter-6">
           {WORDS.h1}{" "}

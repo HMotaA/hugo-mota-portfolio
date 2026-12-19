@@ -1,9 +1,10 @@
-/** Chapter 5, Try it: decision A for the chosen type and the story's example offer. 200 possible futures per channel
+/** Chapter 5, What would my offer do?: decision A for the chosen type and the story's example offer. 200 possible futures per channel
  * (one dot each), the medians, the leading channel and how sure it is. Run again draws 200 new futures and keeps them
  * in the link (?seed=). Loaded lazily with the engine data. */
 import { useMemo } from "react";
 import story from "../content/story.json";
 import { useSeed } from "../app/seed";
+import { chapterNumber } from "../app/chapters";
 import { NextChapter } from "../app/NextChapter";
 import { useSelectedType } from "../app/selectedType";
 import { useEngineData } from "../data/engineData";
@@ -38,7 +39,7 @@ export default function Try() {
     <section className="ch" aria-labelledby="chapter-5">
       <div className="wrap">
         <p className="eyebrow">
-          5 · <span className="q">What would my offer do?</span>
+          5 · <span className="q">{chapterNumber(5).title}</span>
         </p>
         <h1 id="chapter-5">
           How to reach this type: 200 possible futures <span className="chip syn">◇ Synthetic</span>
