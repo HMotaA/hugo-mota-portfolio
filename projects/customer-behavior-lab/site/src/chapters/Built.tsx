@@ -47,9 +47,9 @@ export default function Built() {
               {card.facts.map((fact) => (
                 <tr key={fact.label}>
                   <th scope="row">{fact.label}</th>
-                  <td className="val">{fact.display}</td>
-                  <td>{MARK[fact.layer]}</td>
-                  <td>
+                  <td className="val" data-label="Value">{fact.display}</td>
+                  <td data-label="Layer">{MARK[fact.layer]}</td>
+                  <td data-label="Source">
                     <code>{fact.file}</code>
                   </td>
                 </tr>
