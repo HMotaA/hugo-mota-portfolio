@@ -8,6 +8,8 @@ Newest first. Every change gets an entry.
   light only, and the new chapter order.
 - Municipal boundaries from geoBoundaries (CC BY 3.0 IGO), fetched and hash-checked by `scripts/fetch_geo.sh`;
   licence and attribution in `data/geo/LICENSES.md`.
+- Each of the 342 boundary polygons is matched to its municipality on 2002 boundaries (331, each once), to the
+  parent of the 9 municipalities created since, or marked as a lake: `data/geo/poligonos_a_muni2002.csv` (T-802a).
 
 ## 2026-12-19: M8 the site, direction "Salidas" (plan for Hugo's approval)
 

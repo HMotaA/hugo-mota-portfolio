@@ -977,3 +977,20 @@ brief's command, and should have been named.
 - **Tool log** (`log_audit.py`): 6 calls, 0 findings. No command names `gtm-private`.
 - **Quality baseline:** `src/rebuild.py` S608 from 7 to 8 (the new SQL interpolates only the module's constants
   FIRST, LAST and KEY, like the other seven).
+
+## B-076: match municipal polygons to the 2002 municipalities (M8 T-802)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 77 s (47.2 s in the tool log, 93% generating); exit 0.
+  **First attempt: accepted.**
+- **Brief:** one new file (`src/geo_match.py`), 4 functions plus `main`, standard library, numpy and pandas only.
+  The dry run first failed its lint (no "Reference ran:" line, no diff block: the studio checker had moved on since
+  B-075) and then its apply step (diff paths relative to the repo root, not the project folder); both fixed before
+  the run. Reference ran: the whole suite, 1157 of 1157.
+- **Tests:** `tests/test_geo_match.py`, 11 (accents and spaces, outer rings only, the parent looked up within its
+  department, nearest of two same-name municipalities, the lake, unknown name, matched twice, municipality left
+  over, the CLI summary), passed twice. **Planted bugs on the reference:** 9 (no accent strip, holes averaged, first
+  candidate not nearest, no twice check, no Int64, no left-over check, parent across departments, alias ignored,
+  "far" counting new municipalities); all caught.
+- **Comparison:** byte-identical to the reference; its output on the real file is byte-identical to the reference's.
+- **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`.
+

@@ -789,4 +789,18 @@ Nothing else in M3 waits on this choice.
   400 KB); T-804a (judge: the "board + gap map" and "years + periods" suppression families; coder: the department by
   year-of-leaving table); T-803 (judge: `site/design/DESIGN.md` and tokens, light only); T-804 (coder: `make
   site-data`); then the components, scroll map first.
+- **T-802a done (2026-12-19): polygons matched (B-076).** `data/geo/poligonos_a_muni2002.csv`: 342 polygons = 331
+  municipalities on 2002 boundaries (each once) + 9 created after 2002 (mapped to their parent from
+  `data/crosswalk/crosswalk_2018_to_2002.csv`) + 2 lakes. Matched by name through `config/geo_aliases.json` (22
+  spelling variants, e.g. "Barillas" for Santa Cruz Barillas); 6 names used twice resolved by the nearest centre.
+  A first try by centre alone failed for 40 municipalities: household-weighted centres near a border fall over it
+  (Huehuetenango's lies 1.07 km outside its polygon), so names lead and centres only break ties.
+  **Acceptance amended:** BUILD-ORDER's "centroids within 5 km for ≥ 95%" compared an area centroid with a
+  household-weighted centre, which differ by up to 33 km in large Petén municipalities without any error (74 of 331
+  over 5 km). Replaced by containment: `scripts/m8_geo_check.py` finds 312 of 331 centres inside their polygon and
+  the other 19 at most 4.22 km from its edge (Nahualá, whose border with Santa Catarina Ixtahuacán is disputed);
+  a swapped pair (Huehuetenango and Cobán) fails it (89 km) and fails `tests/test_geo_table.py`. The alias note's
+  "contains or borders" claim is checked by this script.
+- **T-802b next:** dissolve to 331 municipalities and 22 departments and write the TopoJSON with mapshaper, after
+  the site scaffold's package lock is shown to Hugo (INSTALL.md item 4).
 
