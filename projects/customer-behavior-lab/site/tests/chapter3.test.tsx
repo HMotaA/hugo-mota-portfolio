@@ -81,7 +81,7 @@ describe("chapter 3, the AI personas", () => {
     expect(people().map((p) => p.querySelector("h3")?.textContent)).toEqual([
       "Customer #8951 60, retired, married, professional course",
       "Customer #20354 58, retired, married, university degree",
-      "Customer #37425 66, retired, unknown, 9 years of school",
+      "Customer #37425 66, retired, marital status unknown, 9 years of school",
       "Customer #38007 71, retired, married, 4 years of school",
     ]);
   });
