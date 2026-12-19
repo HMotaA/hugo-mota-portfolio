@@ -620,3 +620,16 @@ Nothing else in M3 waits on this choice.
   disclosed in `reports/budget/disclosed_warnings.json` and the results doc; `fit_warnings.py` on both logs added
   to `.gates`. **Proposed studio lesson (Hugo's approval, studio edit):** ds-audit C1 "zero warnings for a family
   of fits needs every fit's stderr, or the rerun sample is named and the claim limited to it".
+
+## M5: cards and coder note (2026-12-19)
+
+- Branch `feat/gtm-m5-cards`, cut from `feat/guatemala-emigration` while the M4 PR (#23) waits for Hugo (stop S5, at
+  most two waiting). The cards cite the M4 files as arriving with that PR; `tests/test_cards.py` allows exactly those.
+- T-503 by the local coder (B-069). T-501, T-502, T-504 by the judge.
+- Cold read of the cards (fresh subagent, 2026-12-19): FAIL on 5 majors and 9 minors, all fixed: the data card's
+  reading-error line said more than the M4 results (now "by construction", with the 82 cells that only the totals
+  rule out); three 2018 hashes differ, not two, and the dwelling file was never checked; the test departments were
+  opened twice; Part 4's limits (returns, recall, 2018 traits) were missing; the Part 1 row lacked the step-9
+  result. Minors: spatial-sensitivity roles, four computed-after checks added as rows, look-alike rule (D-31),
+  Vision OCR's missing score, universe wording, suppression rules, and B-038's rejected first run in the coder note.
+

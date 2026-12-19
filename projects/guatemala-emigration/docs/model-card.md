@@ -1,0 +1,60 @@
+# Model card: Guatemala emigration study
+
+One row per model or AI component: what it does, its role, its headline result and where the rule and the numbers
+live. **Roles:** *pre-registered* (its rule was committed and pushed before any result), *sensitivity* (a check of a
+pre-registered result, said so where shown), *post hoc* (chosen after results; descriptive only). Every result is at
+the municipal or group level and describes association, not cause. The 4 test departments were opened at step 9 of
+the plan and are not a clean holdout for anything after it.
+
+## Parts 1 to 3: what 2002 conditions say about 2008–2018 emigration
+
+| Model | Role | Headline | Rule / results |
+|---|---|---|---|
+| Part 1: five predictors of a held-out department's emigration: (a) national mean, (b) earlier emigration only, (c) multilevel model with a spatial term, (d) gradient boosting, (e) Gaussian process | pre-registered | No model beat baseline (b) in development: the best gain was +0.32 points of MAE (−0.13 to +0.72), under the 0.5-point bar. The 4 test departments, opened once afterwards, question it: there (c) gained +0.49987, just under the bar (step 9) | `docs/plan-emigration-drivers.md` §5; `docs/results-prediction.md` |
+| (e) with earlier emigration as a linear mean | pre-registered (second GP form) | The best of the comparisons on MAE (3.13 points), still not a detectable gain over (b) | `docs/results-prediction.md` |
+| (d) tuned on municipality MAE | post hoc (its own rule committed first) | The verdict held: tuned on the metric it is scored on, (d) still does not beat (b) | `docs/rule-posthoc-d.md`; `docs/results-prediction.md` |
+| Part 2: one generalized additive model per theme, department and municipality random effects | pre-registered | 5 of 16 rows stable, 4 distinct associations: border distance and urban share (negative), earlier emigration and education (positive); only urban share holds under every check | `docs/prereg-part2.md`; `docs/results-part2.md` |
+| Part 2 with a spatial term (Delaunay and k = 5 graphs) | sensitivity (Delaunay: computed after; k = 5: pre-registered graph) | Border distance and earlier emigration lose their signal, and under k = 5 education too; urban share holds | `docs/results-part2.md` (spatial sections) |
+| Part 3.1: municipality types (Gaussian mixture on 11 standardised 2002 inputs) | pre-registered | By the rule no number of types is stable; 2 types reported as unstable | `docs/design-part3.md` §2; `docs/results-part3-municipios.md` |
+| Part 3.4: household types (latent class analysis on 2,835,795 rebuilt households) | pre-registered | 3 types, stable | `docs/design-part3.md`; `docs/results-part3-households.md` |
+| Part 3.6: look-alike municipalities | pre-registered | A label shows only where the look-alike count is at least 50 (D-31); all 266 counts are, so none is hidden | `docs/results-part3-households.md` |
+| Multiple-comparison adjustments of Part 2 (Holm, Benjamini–Hochberg) | post hoc (computed after) | Only 2 of the 4 distinct findings survive Holm | `docs/results-part2.md` (Multiple comparisons) |
+| Part 2 spatial stability refits | sensitivity (computed after) | No finding falls below the 80% sign rule | `docs/rule-spatial-stability.md`; `docs/results-part2.md` |
+| Part 3.1 full-covariance check of the municipality types | sensitivity (computed after) | At two types the split holds (adjusted Rand index 0.81 against the 0.8 bar) | `docs/rule-full-cov.md`; `docs/results-part3-municipios.md` |
+| Minimum detectable effect of the Part 1 rule | post hoc (computed after) | The rule finds a real gain 4 times in 5 only from 0.70 to 1.31 points | `docs/rule-mde.md`; `docs/results-prediction.md` |
+
+## Part 4: how often people with given traits left, 2008–2017
+
+| Model | Role | Headline | Rule / results |
+|---|---|---|---|
+| Bake-off: logistic regression, gradient boosting, MLP ensemble on 2,278,657 person-year cells | pre-registered | Logistic regression won, the only model inside the calibration limits after recalibration | `docs/prereg-part4.md`; `docs/results-part4.md` §1 |
+| Recalibration map, pooled over all held-out departments | post hoc (Amendment 1, after results, disclosed) | Replaces the pre-registered map fitted on 3 departments; both are published side by side | `docs/results-part4.md` §2 |
+| Robustness runs: bounding run (years not declared imputed), without unlisted households, extended model (adult schooling) | pre-registered sensitivity, no pass rule | The pattern by sex, age, area and year is the same in all three | `docs/results-part4.md` §5 |
+
+Rates read: "people with these traits in 2008–2017 left at about X% a year, and were still abroad in 2018".
+
+## Reading the scanned 2002 report
+
+| Component | Role | Headline | Rule / results |
+|---|---|---|---|
+| Readers: Vision OCR, Qwen (local), Claude (blind sheets), a whole-row Qwen baseline | pre-registered | Qwen misread 2.8% and Claude 2.2% of eligible cells; neither meets the 0.5% bar unaided, and Vision OCR has no score (it failed its decoy gate), so published values keep a human in the loop | `docs/prereg-extraction.md`; `docs/results-extraction.md` |
+| Reader network (convolutional and recurrent, trained on the Mac) | pre-registered | R1 miss: 28 of 2,500 wrong (1.12%) against the 1.0% bar; it does not join the desk | `docs/prereg-reader.md`; `docs/results-reader.md` |
+| Reading desk: router over recorded readings, local Qwen explainer | pre-registered | The router reproduces M1's vote; the explainer's first run is a miss (D3), the rerun descriptive | `docs/prereg-desk.md`; `docs/results-desk.md` |
+| Error budget: 200 draws of the recorded alternatives under the printed totals | pre-registered | Every graded claim held in 200 of 200 draws by construction (no draw changed a model input); it trusts the printed totals | `docs/prereg-error-budget.md`; `docs/results-error-budget.md` |
+
+## Not built yet
+
+| Component | Milestone | Status |
+|---|---|---|
+| "Ask the study": local Qwen agent with three read-only tools and a number checker | M6 | Rules and question set to come; its card row is added with its results |
+| Part 4 published tables by identity and language (option B) | M7 | Decided by Hugo at stop S4 (2026-12-18) |
+
+## Limits that apply to every row
+
+- Municipal and group results only; never a statement about a person or a household.
+- 266 development municipalities in 18 departments: comparisons at the department level rest on 18 independent
+  units, which limits what any comparison can detect (`docs/results-prediction.md`, minimum detectable effect).
+- The outcome misses households that left entirely, people who came back, and early departures forgotten by recall;
+  Part 4 applies 2018 traits back to 2008–2017 (`docs/data-card.md`, Known biases and limits).
+- Audit cards: `docs/ds-audit-parts1-3.md`, `docs/ds-audit-part3-households.md`, `docs/ds-audit-part4.md`,
+  `docs/ds-audit-reader.md`, `docs/ds-audit-error-budget.md`.
