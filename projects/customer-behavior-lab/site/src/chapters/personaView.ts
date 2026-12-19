@@ -22,9 +22,11 @@ export function percent(p: number): string {
   return p < 0.005 ? "under 1%" : `${Math.round(p * 100)}%`;
 }
 
-/** Who the customer is, in one line: "56, blue-collar, married, 6 years of school". */
+/** Who the customer is, in one line: "56, blue-collar, married, 6 years of school"; an unknown marital status reads
+ * "marital status unknown". */
 export function whoLine(c: PersonaCustomer): string {
-  return `${c.age}, ${c.job}, ${c.marital}, ${c.education}`;
+  const marital = c.marital === "unknown" ? "marital status unknown" : c.marital;
+  return `${c.age}, ${c.job}, ${marital}, ${c.education}`;
 }
 
 const yesNo = (value: boolean | null) => (value === null ? "unknown" : value ? "yes" : "no");

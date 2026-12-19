@@ -3,8 +3,9 @@ import { expect, test } from "@playwright/test";
 import { smallText } from "./text-floor";
 
 const CHAPTERS = [
-  ["/", "Meet them"], ["/types", "Ten kinds of people"], ["/persona", "What the numbers can't see"],
-  ["/why", "Why they say yes or no"], ["/try", "Try it"], ["/trust", "Can we trust it?"], ["/built", "How it's built"],
+  ["/", "Who are the customers?"], ["/types", "Who says yes?"], ["/persona", "Why do they say no? AI personas answer"],
+  ["/why", "Which channel reaches them?"], ["/try", "What would my offer do?"], ["/trust", "Did the algorithm hold up a year later?"],
+  ["/built", "What's real, what's synthetic?"],
 ] as const;
 
 test.describe("cold links", () => {
@@ -155,7 +156,7 @@ test.describe("chapter 2", () => {
     await expect(page.locator(".tcard")).toHaveCount(10);
     await expect(page.locator(".tcard").first().locator(".fig")).toHaveCount(100);
     await page.getByRole("button", { name: /Married graduates/ }).click();
-    await page.getByRole("navigation", { name: "Chapters" }).getByRole("link", { name: /Meet them/ }).click();
+    await page.getByRole("navigation", { name: "Chapters" }).getByRole("link", { name: /Who are the customers\?/ }).click();
     await expect(page).toHaveURL(/\/\?type=6$/);
     await expect(page.getByText(/^Married graduates: /)).toBeVisible();
   });
@@ -343,7 +344,9 @@ test.describe("chapter 6", () => {
     await expect(page.locator(".examples li")).toHaveCount(6);
     await expect(page.locator(".honest")).toContainText("disagreed with the algorithm where it was right");
     await expect(page.getByText("Loading the chapter…")).toHaveCount(0);
-    expect([...new Set(data)]).toEqual(["/data/v1/evidence.json"]);
+    await expect(page.locator(".chart.pertype .name").first()).not.toHaveText(/^Type /);
+    // M7 A2: the type chart names the types, so chapter 6 also fetches types.json (69 KB, shared with chapters 2 to 5)
+    expect([...new Set(data)].sort()).toEqual(["/data/v1/evidence.json", "/data/v1/types.json"]);
   });
 });
 
@@ -352,7 +355,7 @@ test.describe("chapter 7", () => {
     await page.goto("/built");
     await expect(page.locator(".layers > li")).toHaveCount(3);
     await expect(page.getByRole("table", { name: "Every number on this page, with its source file" }).locator("tbody tr")).toHaveCount(22);
-    await page.getByRole("link", { name: "Chapter 6: Can we trust it?" }).click();
+    await page.getByRole("main").getByRole("link", { name: "Chapter 6: Did the algorithm hold up a year later?" }).click();
     await expect(page).toHaveURL(/\/trust$/);
   });
 });
@@ -515,7 +518,7 @@ test.describe("M7 A1: the chapter bar, the slider, the galaxy labels", () => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto("/");
     await page.waitForLoadState("networkidle");
-    await page.getByRole("navigation", { name: "Chapters" }).getByRole("link", { name: /How it's built/ }).click();
+    await page.getByRole("navigation", { name: "Chapters" }).getByRole("link", { name: /What's real, what's synthetic\?/ }).click();
     await expect(page).toHaveURL(/\/built/);
     await expect.poll(() => page.evaluate(() => {
       const link = document.querySelector("nav.chapters a[aria-current='page']");
@@ -535,7 +538,7 @@ test.describe("M7 A1: the chapter bar, the slider, the galaxy labels", () => {
       return { background: s.backgroundColor, accent: s.accentColor };
     });
     expect(style.background).toBe("rgba(0, 0, 0, 0)");
-    expect(style.accent).toBe("rgb(248, 202, 101)");
+    expect(style.accent).toBe("rgb(234, 239, 245)"); // star: F3 (M7 A2) keeps the accent for chapter 5's decision only
   });
 
   test("galaxy labels wait for their clusters: hidden on the first frames, shown once gathered (F6)", async ({ page }) => {

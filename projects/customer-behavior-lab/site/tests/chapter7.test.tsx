@@ -16,7 +16,7 @@ const page = () =>
 describe("chapter 7, the model card", () => {
   test("eyebrow question, heading and the card's lede", () => {
     page();
-    expect(screen.getByRole("heading", { level: 1, name: "How it's built" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Real data says who; a simulation, how; AI, why" })).toBeTruthy();
     expect(screen.getByText("What's real, what's synthetic?")).toBeTruthy();
     expect(screen.getByText(card.lede)).toBeTruthy();
   });
@@ -57,11 +57,20 @@ describe("chapter 7, the model card", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Limits" })).toBeTruthy();
   });
 
+  test("the role line, word for word as the owner approved it (2026-12-19), is the last step of how it was done", () => {
+    const role =
+      "Hugo Mota framed the problem, signed off the rules for the 2010 test before that year's data was opened, and made each product decision. Claude wrote the plans, tests and checks and judged every run; a local model (Qwen) wrote the code.";
+    expect(card.protocol.at(-1)).toBe(role);
+    expect(card.protocol.filter((step) => step.includes("Qwen"))).toEqual([role]);
+    page();
+    expect(Array.from(document.querySelectorAll(".steps > li")).at(-1)?.textContent).toBe(role);
+  });
+
   test("the 2010 result is left to chapter 6, with a link to it", () => {
     page();
-    const link = screen.getByRole("link", { name: "Chapter 6: Can we trust it?" });
+    const link = screen.getByRole("link", { name: "Chapter 6: Did the algorithm hold up a year later?" });
     expect(link.getAttribute("href")).toBe("/trust");
-    expect(link.closest("p")?.textContent).toBe(`${card.next} Chapter 6: Can we trust it?`);
+    expect(link.closest("p")?.textContent).toBe(`${card.next} Chapter 6: Did the algorithm hold up a year later?`);
     const text = document.body.textContent ?? "";
     for (const result of ["52.1", "45.3", "0.689", "0.517"]) expect(text).not.toContain(result);
   });

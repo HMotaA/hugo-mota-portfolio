@@ -30,14 +30,26 @@ describe("the shell", () => {
     at("/why");
     const nav = screen.getByRole("navigation", { name: "Chapters" });
     const current = within(nav).getAllByRole("link").filter((a) => a.getAttribute("aria-current") === "page");
-    expect(current.map((a) => a.textContent)).toEqual(["4Why they say yes or no"]);
+    expect(current.map((a) => a.querySelector(".vh")?.textContent)).toEqual(["Chapter 4: Which channel reaches them?"]);
+  });
+
+  test("each bar link's accessible name is the whole chapter name, \"Chapter n: name\" (numbers alone mean nothing)", () => {
+    at("/");
+    const nav = screen.getByRole("navigation", { name: "Chapters" });
+    const links = within(nav).getAllByRole("link");
+    for (const c of CHAPTERS) expect(within(nav).getByRole("link", { name: `Chapter ${c.n}: ${c.title}` })).toBeTruthy();
+    expect(links).toHaveLength(7);
+    // The name comes from the link's own words, never an aria-label, so it always contains what the link shows
+    // (WCAG 2.5.3; axe's label-content-name-mismatch failed all 7 pages with an aria-label, 2026-12-19).
+    expect(links.filter((a) => a.hasAttribute("aria-label"))).toEqual([]);
+    expect(within(nav).getByRole("link", { name: "Chapter 5: What would my offer do?" })).toBeTruthy();
   });
 
   test("a cold link with a trailing slash, as the host serves it, still marks its chapter", () => {
     at("/types/");
     const nav = screen.getByRole("navigation", { name: "Chapters" });
     const current = within(nav).getAllByRole("link").filter((a) => a.getAttribute("aria-current") === "page");
-    expect(current.map((a) => a.textContent)).toEqual(["2Ten kinds of people"]);
+    expect(current.map((a) => a.querySelector(".vh")?.textContent)).toEqual(["Chapter 2: Who says yes?"]);
   });
 
   test("a byline names who built it and links to the portfolio", () => {
@@ -79,13 +91,13 @@ describe("chapters and cold links", () => {
   test("/ shows chapter 1, the galaxy page", () => {
     at("/");
     expect(screen.getByRole("heading", { level: 1, name: "31,294 customers. Ten kinds of people." })).toBeTruthy();
-    expect(document.title).toBe("Meet them · Customer Behavior Lab");
+    expect(document.title).toBe("Who are the customers? · Customer Behavior Lab");
   });
 
   test("/types shows chapter 2, the gallery page", () => {
     at("/types");
     expect(screen.getByRole("heading", { level: 1, name: "Who says yes?" })).toBeTruthy();
-    expect(document.title).toBe("Ten kinds of people · Customer Behavior Lab");
+    expect(document.title).toBe("Who says yes? · Customer Behavior Lab");
   });
 
   test("an unknown path shows the not-found page with a way back", () => {
@@ -97,8 +109,8 @@ describe("chapters and cold links", () => {
 
   test("following a chapter link moves to that chapter", async () => {
     at("/persona");
-    fireEvent.click(screen.getByRole("link", { name: "7How it's built" }));
-    expect(await screen.findByRole("heading", { level: 1, name: "How it's built" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("link", { name: "Chapter 7: What's real, what's synthetic?" }));
+    expect(await screen.findByRole("heading", { level: 1, name: "Real data says who; a simulation, how; AI, why" })).toBeTruthy();
   });
 
   test("the loading status shown while a lazy chapter loads", () => {
@@ -112,8 +124,8 @@ describe("chapters and cold links", () => {
   });
 
   test("pageTitle", () => {
-    expect(pageTitle("/")).toBe("Meet them · Customer Behavior Lab");
-    expect(pageTitle("/types/")).toBe("Ten kinds of people · Customer Behavior Lab");
+    expect(pageTitle("/")).toBe("Who are the customers? · Customer Behavior Lab");
+    expect(pageTitle("/types/")).toBe("Who says yes? · Customer Behavior Lab");
     expect(pageTitle("/x")).toBe("Page not found · Customer Behavior Lab");
   });
 

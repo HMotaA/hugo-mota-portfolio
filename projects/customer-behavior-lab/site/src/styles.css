@@ -39,7 +39,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .typelist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px }
 .typelist button { width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; text-align: left; color: inherit; font: inherit; background: none; border: 1px solid var(--rule); border-radius: 14px; padding: 10px 12px; cursor: pointer }
 .typelist button:hover { background: var(--panel) }
-.typelist button[aria-pressed="true"] { background: var(--panel); border-color: var(--accent) }
+.typelist button[aria-pressed="true"] { background: var(--panel); border-color: var(--star) }
 .typelist .num { grid-row: span 2 }
 .tname { font-weight: 600; font-size: 0.95rem; line-height: 1.25 }
 .tmeta { font: 500 12px var(--font-data); color: var(--dust) }
@@ -58,14 +58,15 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .labels { position: absolute; inset: 0; z-index: 1; pointer-events: none }
 .labels button, .labels span { position: absolute; left: 0; top: 0; white-space: nowrap }
 .labels button { pointer-events: auto; font: 600 12px var(--font-body); color: var(--star); border: 0; padding: 2px 6px; border-radius: 999px; background: var(--veil-mid); cursor: pointer }
-.labels button.sel { color: var(--night); background: var(--accent) }
+.labels button.sel { color: var(--night); background: var(--star) }
 .labels span.tick { font: 500 12px var(--font-data); color: var(--dust) }
 .copy { position: absolute; top: 0; left: 0; right: 0; z-index: 2; pointer-events: none; padding-block: 40px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
 .copy .inner { max-width: 1080px; margin: 0 auto }
 .copy .inner > * { width: fit-content }
-.copy .lede { max-width: 30ch; margin: 0; text-shadow: 0 0 6px var(--night), 0 0 14px var(--night), 0 0 24px var(--night) }
+.copy .lede { max-width: 30ch; margin: 0; color: var(--star); text-shadow: 0 0 6px var(--night), 0 0 14px var(--night), 0 0 24px var(--night) }
 .copy h1 { text-shadow: 0 0 18px var(--night) }
-.q { color: var(--accent) }
+.eyebrow:has(.q) { color: var(--star) }
+.q { color: var(--dust) }
 .dock { padding-block: 20px 56px; display: grid; gap: 14px }
 .readout { font-family: var(--font-display); font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 44ch; line-height: 1.3; margin: 0; text-wrap: balance }
 .note { color: var(--dust); margin: 0 }
@@ -81,7 +82,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 18px; margin-bottom: 24px }
 .tcard { display: grid; gap: 4px; background: none; border: 0; padding: 10px; border-radius: 14px; text-align: left; color: inherit; font: inherit; cursor: pointer }
 .tcard:hover, .tcard[aria-pressed="true"] { background: var(--panel) }
-.tcard[aria-pressed="true"] { outline: 1px solid var(--accent) }
+.tcard[aria-pressed="true"] { outline: 1px solid var(--star) }
 .figs { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 8px; max-width: 150px }
 .fig { aspect-ratio: 1; border-radius: 50%; display: block; background: var(--c) }
 .fig.no { background: var(--d); transform: scale(0.6) }
@@ -104,6 +105,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .tc[data-type="9"] { --c: var(--type-9); --d: var(--type-9-dim) } .tc[data-type="10"] { --c: var(--type-10); --d: var(--type-10-dim) }
 
 /* chapter 4: the rivers */
+.riversfig { margin: 0; display: grid; gap: 8px; max-width: 760px }
 .rivers { max-width: 760px; margin-bottom: 24px }
 .riverlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px }
 .river { display: grid; grid-template-columns: 84px minmax(0, 1fr) 56px; gap: 10px; align-items: center }
@@ -135,7 +137,8 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .picker { display: grid; justify-items: start; gap: 6px; margin: 0 0 16px }
 .controls .picker { margin: 0 }
 .picker select { font: 500 14px var(--font-body); color: var(--star); background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 8px 10px; max-width: 100% }
-.btn { font: 600 14px var(--font-body); color: var(--night); background: var(--accent); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer }
+.btn { font: 600 14px var(--font-body); color: var(--night); background: var(--star); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer }
+.btn:hover:not(:disabled) { background: var(--accent) }
 .btn:disabled { opacity: 0.5; cursor: default }
 .verdict { font-family: var(--font-display); font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.3; max-width: 52ch; margin: 0 0 14px; text-wrap: balance }
 .ch .note { max-width: 72ch }
@@ -156,6 +159,13 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .facts .val { font: 500 14px var(--font-data); white-space: nowrap }
 .facts td { white-space: nowrap; color: var(--dust) }
 .facts code { font: 12px var(--font-data) }
+@media (max-width: 640px) {
+  .facts thead { display: none }
+  .facts tr { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--rule) }
+  .facts th, .facts td { border: 0; padding: 0; white-space: normal }
+  .facts td::before { content: attr(data-label) ": "; color: var(--dust) }
+  .facts code { overflow-wrap: anywhere }
+}
 .steps, .limits { max-width: 72ch; padding-left: 1.3em; display: grid; gap: 8px; margin: 0 }
 .next { font-family: var(--font-display); font-size: 1.1rem; max-width: 60ch; margin: 36px 0 0 }
 .next a { color: var(--accent) }
@@ -167,13 +177,16 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .nextch { max-width: 62ch; margin: 40px 0 8px; padding-top: 18px; border-top: 1px solid var(--rule); display: grid; gap: 8px }
 .nextch p { margin: 0; font-family: var(--font-display); font-size: 1.1rem; line-height: 1.35; text-wrap: balance }
 .nextch a { color: var(--accent); font: 600 14px var(--font-body); justify-self: start }
+/* chapter 5's one accent is its decision (the leading channel on the fan), so its hand-off link is a plain link */
+.nextch[data-from="5"] a { color: var(--star); text-decoration: underline }
 
 .riverhead { margin: 0 0 10px; color: var(--faint); font: 500 12px var(--font-data); text-transform: uppercase; letter-spacing: 0.04em }
 .riverhead span:last-child { text-align: right }
 
 
 /* chapter 3: the AI personas */
-.honest { max-width: 62ch; margin: 0 0 24px; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--panel); border-radius: 0 10px 10px 0 }
+.honest { max-width: 62ch; margin: 0 0 24px; padding: 12px 16px; border: 1px solid var(--rule); background: var(--panel); border-radius: 10px }
+.honest::before { content: "Caveat"; display: block; margin-bottom: 4px; color: var(--dust); font: 500 12px var(--font-data); letter-spacing: 0.08em; text-transform: uppercase }
 .call { margin: 8px 0 28px; max-width: 70ch }
 .call blockquote { margin: 6px 0 0; font-size: 1.05rem; line-height: 1.5 }
 .people { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px }
@@ -256,7 +269,7 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .lever label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px }
 .contact { margin: 28px 0 8px; max-width: 760px }
 .ratio { display: grid; gap: 6px; margin: 12px 0 }
-.ratio input { width: 100%; max-width: 420px; accent-color: var(--accent); background: transparent }
+.ratio input { width: 100%; max-width: 420px; accent-color: var(--star); background: transparent }
 .decisions { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px }
 .decisions li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--rule) }
 .decisions .meta { grid-column: 2 / 4; color: var(--dust); font: 500 12px var(--font-data) }
@@ -269,16 +282,34 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
 .themes { margin: 8px 0 12px; padding-left: 20px; display: grid; gap: 6px }
 .calls { margin: 0 0 10px }
 
-/* the chapter bar on narrower screens: every chapter keeps its number, only the current one shows its title (the
-   others keep theirs for screen readers), so the bar fits without a hidden scroll */
-@media (max-width: 1279px) {
-  nav.chapters a:not([aria-current="page"]) .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
-  nav.chapters a:not([aria-current="page"]) b { margin-right: 0 }
+/* the chapter bar at every width: every chapter keeps its number and only the current one shows its name (the others
+   keep theirs for screen readers), so the bar fits without a hidden scroll; on a phone the current name wraps */
+nav.chapters a:not([aria-current="page"]) .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+nav.chapters a:not([aria-current="page"]) b { margin-right: 0 }
+/* each link's name is one hidden line, "Chapter n: name"; the number and name it shows are hidden from screen readers,
+   so the name is never split and no aria-label can disagree with what the link shows (WCAG 2.5.3) */
+nav.chapters .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+/* "Chapters" opens the list of all seven names, so the bar never needs every name to fit (the numbers alone failed
+   three cold readers, 2026-12-19) */
+nav.chapters button.menu { margin-left: auto; flex: none; font: 500 12px var(--font-data); color: var(--star); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 10px; min-height: 24px; cursor: pointer }
+nav.chapters button.menu[aria-expanded="true"] { background: var(--panel) }
+/* under 1,024 px the button reads "All" and keeps "All chapters" as its name (the hidden word is still read) */
+@media (max-width: 1023px) {
+  nav.chapters button.menu .wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 }
+nav.chapters .chapter-menu { position: absolute; top: 100%; right: max(16px, calc((100vw - 1320px) / 2)); margin: 4px 0 0; padding: 6px; list-style: none; background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; width: max-content; max-width: calc(100vw - 32px); z-index: 7 }
+nav.chapters .chapter-menu a { display: block; padding: 8px 12px; white-space: normal; text-align: left; border-radius: 8px; color: var(--star) }
+nav.chapters .chapter-menu a:hover { background: var(--veil-mid) }
+nav.chapters .chapter-menu a[aria-current="page"] { font-weight: 700; background: var(--veil-mid) }
+/* a number shows its chapter's name on hover and on keyboard focus: a label under the bar, centred, so it is never cut */
+nav.chapters a:not([aria-current="page"]) { position: static }
+nav.chapters a:not([aria-current="page"]):is(:hover, :focus-visible) .t { top: 100%; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); height: auto; overflow: visible; clip-path: none; white-space: normal; margin-top: 4px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); color: var(--star); z-index: 6 }
 @media (max-width: 640px) {
   nav.chapters .brand { display: none }
-  nav.chapters a[aria-current="page"] .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
-  nav.chapters a[aria-current="page"] b { margin-right: 0 }
+  nav.chapters button.menu { padding: 6px 8px }
+  nav.chapters .wrap { height: auto; min-height: 48px; padding-block: 4px; gap: 0 }
+  nav.chapters a { min-width: 24px; padding: 6px 4px; text-align: center }
+  nav.chapters a[aria-current="page"] { white-space: normal; min-width: 0; min-height: 24px; flex: 0 1 auto; line-height: 1.25; padding: 4px 6px; border-radius: 12px; text-align: left; display: flex; align-items: baseline }
 }
 
 /* who made it: under every chapter, kept below the first screen so a chapter loading its data doesn't push it */

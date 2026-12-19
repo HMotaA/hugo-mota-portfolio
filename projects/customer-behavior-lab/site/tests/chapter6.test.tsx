@@ -3,10 +3,12 @@ import { cleanup, render, screen, waitFor, within } from "@testing-library/react
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import evidenceJson from "../public/data/v1/evidence.json";
+import typesJson from "../public/data/v1/types.json";
 import Trust from "../src/chapters/Trust";
 import { combinedLine, pct, secondLookLine, WORDS } from "../src/chapters/trustView";
 import story from "../src/content/story.json";
 import { resetEvidenceData } from "../src/data/evidenceData";
+import { resetTypesData } from "../src/data/typesData";
 import type { EvidenceDoc } from "../src/data/schema-types";
 
 const doc = evidenceJson as unknown as EvidenceDoc;
@@ -17,9 +19,11 @@ beforeEach(() => {
   fail = false;
   asked = [];
   resetEvidenceData();
+  resetTypesData();
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
     asked.push(url);
-    return fail ? { ok: false, status: 500, json: async () => null } : { ok: true, status: 200, json: async () => doc };
+    const body = url.endsWith("/types.json") ? typesJson : doc;
+    return fail ? { ok: false, status: 500, json: async () => null } : { ok: true, status: 200, json: async () => body };
   }));
 });
 
@@ -37,13 +41,13 @@ function page() {
 }
 
 describe("chapter 6, the page", () => {
-  test("question, heading, lede; only evidence.json is fetched", async () => {
+  test("question, heading, lede; only evidence.json and types.json (the type names, M7 A2) are fetched", async () => {
     page();
-    expect(screen.getByText("Does it hold up?")).toBeTruthy();
+    expect(screen.getByText("Did the algorithm hold up a year later?")).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(`${WORDS.h1} ● Real`);
     expect(Array.from(document.querySelectorAll(".lede")).slice(0, 2).map((p) => p.textContent)).toEqual(WORDS.lede);
     await waitFor(() => expect(document.querySelector(".rules")).not.toBeNull());
-    expect(asked).toEqual(["/data/v1/evidence.json"]);
+    await waitFor(() => expect([...asked].sort()).toEqual(["/data/v1/evidence.json", "/data/v1/types.json"]));
   });
 
   test("the rule lines carry Pass, Miss or Result first", async () => {
@@ -127,5 +131,34 @@ describe("chapter 6, the page", () => {
     expect(screen.getByText("Loading the results…")).toBeTruthy();
     expect(await screen.findByText(/The data could not load: .*evidence/)).toBeTruthy();
     expect(screen.queryByRole("navigation", { name: "Next chapter" })).toBeNull();
+  });
+
+  // M7 A2 (design review findings 3 and 4): the page shows the story; the detail folds away; the type chart names the types
+  test("the detail folds away: the results table, the counts behind the AI section, four of six answers and Before 2010", async () => {
+    page();
+    await waitFor(() => expect(document.querySelector(".chart.pertype")).not.toBeNull());
+    const folded = (el: Element | null) => el?.closest("details.more") ?? null;
+    expect(folded(document.querySelector("table.results:not(.cells)"))?.querySelector("summary")?.textContent).toBe(WORDS.results_more);
+    expect(folded(document.querySelector("table.results.cells"))?.querySelector("summary")?.textContent).toBe(WORDS.ai_more);
+    expect(screen.queryByRole("heading", { name: WORDS.before_title })).toBeNull();
+    const before = [...document.querySelectorAll("details.more > summary")].find((s) => s.textContent === WORDS.before_title);
+    expect(before?.parentElement?.querySelector(".chart.calib")).not.toBeNull();
+    const shown = [...document.querySelectorAll("ul.examples")].filter((u) => !folded(u));
+    expect(shown).toHaveLength(1);
+    expect(shown[0]?.querySelectorAll("li")).toHaveLength(2);
+    const more = [...document.querySelectorAll("ul.examples")].find((u) => folded(u));
+    expect(more?.querySelectorAll("li")).toHaveLength(doc.ai_layer.examples.length - 2);
+    expect(folded(more ?? null)?.querySelector("summary")?.textContent).toBe(`Show ${doc.ai_layer.examples.length - 2} more answers`);
+    expect(document.querySelectorAll("details.more[open]")).toHaveLength(0);
+    expect([...document.querySelectorAll("table.results:not(.cells) th")].map((t) => t.textContent)).toContain("Log-loss (lower is better)");
+  });
+
+  test("the type chart names each type, with its count", async () => {
+    page();
+    const names = Object.fromEntries((typesJson as { types: { type_id: number; name: string }[] }).types.map((t) => [t.type_id, t.name]));
+    await waitFor(() => expect(document.querySelector(".chart.pertype .name")?.textContent).not.toMatch(/^Type /));
+    expect([...document.querySelectorAll(".chart.pertype .name")].map((n) => n.textContent)).toEqual(
+      doc.e8.types_scored.map((t) => `${names[t.type_id]} (${t.n})`),
+    );
   });
 });
