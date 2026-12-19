@@ -778,4 +778,15 @@ Nothing else in M3 waits on this choice.
   cover the 18 development departments. Cold review (fresh subagent): 2 blockers (suppressed municipalities in the
   board's base; single years undoing period suppression), 6 majors, 4 minors, all fixed in the plan. ui-audit and
   story-audit not run: no screen or site copy exists yet. Waiting for Hugo on D1 to D5.
+- **Approved (2026-12-19).** Hugo approved the storyline and D1 to D5 as recommended. SITE.md gets a dated
+  amendment at its top (light only, the Salidas chapter order); `docs/ui-plan.md` records the decisions.
+- **T-801 done (2026-12-19).** geoBoundaries gbOpen GTM ADM2 downloaded with Hugo's yes: 342 polygons, 5,048,077
+  bytes as announced, SHA-256 `8350055c…c224`, CC BY 3.0 IGO (CONRED and OCHA via geoBoundaries). Not committed:
+  `.gitignore` leaves it out and `scripts/fetch_geo.sh` refetches the pinned snapshot and fails on a hash difference
+  (planted a 1-byte file: exit 1). Licence and attribution in `data/geo/LICENSES.md`. The file holds names only
+  (no INE codes, no department), so T-802 matches polygons to the 331 municipalities by name and centroid.
+- **Next, in order:** T-802 (coder: match and dissolve to 331 municipalities and 22 departments, TopoJSON under
+  400 KB); T-804a (judge: the "board + gap map" and "years + periods" suppression families; coder: the department by
+  year-of-leaving table); T-803 (judge: `site/design/DESIGN.md` and tokens, light only); T-804 (coder: `make
+  site-data`); then the components, scroll map first.
 

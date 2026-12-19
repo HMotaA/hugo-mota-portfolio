@@ -2,6 +2,13 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-19: M8 Salidas approved; municipal boundaries (T-801)
+
+- Hugo approved the Salidas storyline and the five recommendations. `docs/plans/SITE.md` carries a dated amendment:
+  light only, and the new chapter order.
+- Municipal boundaries from geoBoundaries (CC BY 3.0 IGO), fetched and hash-checked by `scripts/fetch_geo.sh`;
+  licence and attribution in `data/geo/LICENSES.md`.
+
 ## 2026-12-19: M8 the site, direction "Salidas" (plan for Hugo's approval)
 
 - Hugo rejected the three directions as too generic and picked "Salidas": a departures board of the 22 departments,

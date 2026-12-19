@@ -11,7 +11,7 @@ Cost to undo: costly. It changes the chapter order and the theme rule in `docs/p
 | Boundaries | None in the repo; the municipal download waits for Hugo's yes | Municipal boundaries downloaded once, departments dissolved from them (D1) | `data/geo/`, `site/public/data/` TopoJSON |
 | Board columns | Not designed | Department, share of households, households with someone abroad in 2018, status against the national rate (D3), all from published municipalities only | The site export reads `reports/gap_map.csv`; a new "board + gap map" family in `config/suppression_families.json` |
 
-You decide: the storyline sentence above, D1 boundaries, D2 where the lines go, D3 the board's third column and the "near" rule, D4 manifest rows as groups, D5 where the other findings go. Each has a recommendation under "Decisions".
+Decided by Hugo on 2026-12-19, all as recommended: the storyline sentence above, D1 boundaries, D2 where the lines go, D3 the board's third column and the "near" rule, D4 manifest rows as groups, D5 where the other findings go. Each has a recommendation under "Decisions".
 
 What does not change: every number still comes from `make site-data` through `src/suppress.py`; the ecological sentence stays on every group view; no person or household row reaches the site; the study's results, rules and pre-registered numbers are untouched; the 4 test departments are named as such wherever they appear.
 
@@ -36,7 +36,7 @@ Workflow (`ui-design`):
 
 - [x] 1 UI plan written from templates/ui-plan.md; plan_check.py exits 0
 - [x] 2 Directions as mockups: three rejected (`site/design/directions.md`); "Salidas" from Hugo's chat prototype
-- [x] 3 Hugo picked "Salidas" (2026-12-19, main chat); this plan waits for his yes on D1 to D5
+- [x] 3 Hugo picked "Salidas" (2026-12-19, main chat) and approved the storyline and D1 to D5 as recommended (2026-12-19, this session)
 - [ ] 4 Project DESIGN.md (`site/design/DESIGN.md`): design_check.py, palette_check.py, @google/design.md lint
 - [ ] 5 Tokens exported; poster frame and storyboard drawn
 - [ ] 6 Build from tokens only; the scroll map first

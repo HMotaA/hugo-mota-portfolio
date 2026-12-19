@@ -14,3 +14,17 @@ river (14.546°N, 92.246°W) to the Belize tripoint (17.814°N, 89.160°W). Used
   naturalearthdata.com."
 - **Precision:** a 1:10m line; small border bends are simplified, an error of the order of 1 km, small against
   municipal distances of 3 to 240 km.
+
+# Geography source: municipal boundaries (T-801)
+
+`geoBoundaries-GTM-ADM2.geojson`: 342 municipal polygons of Guatemala (341 Polygon, 1 MultiPolygon; 111,574
+vertices; longitude −92.240 to −88.221, latitude 13.739 to 17.819). Properties: `shapeName`, `shapeID`,
+`shapeGroup`, `shapeISO`, `shapeType`; **no INE municipality code and no department**, so matching to the 331
+municipalities on 2002 boundaries is T-802's job (names checked against centroids in `data/derived/geo_2002.csv`).
+
+- **Source:** geoBoundaries gbOpen API, `https://www.geoboundaries.org/api/current/gbOpen/GTM/ADM2/`, downloaded
+  2026-12-19 with Hugo's yes (stop S5b answer), 5,048,077 bytes, SHA-256
+  `8350055c1f78aad5371e67335bcf896af0bec78d70bfcd45520467e19222c224`.
+- **License:** CC BY 3.0 IGO; attribution and citation in `LICENSES.md`.
+- **Not committed:** `.gitignore` leaves it out; `scripts/fetch_geo.sh` fetches the same snapshot and fails on any
+  hash difference.

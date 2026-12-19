@@ -26,3 +26,6 @@ data/budget/
 # M6: the agent database is rebuilt by src/publish_aggregates.py
 agent/aggregates.duckdb
 agent/aggregates.duckdb.wal
+
+# T-801: raw boundaries, fetched by scripts/fetch_geo.sh
+data/geo/geoBoundaries-GTM-ADM2.geojson
