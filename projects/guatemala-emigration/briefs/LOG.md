@@ -925,3 +925,19 @@ brief's command, and should have been named.
   quote injection in `scan_cell` are refused.
 - **Comparison:** the file is byte-identical to the reference.
 - **Tool log** (`log_audit.py`): 2 calls, 0 findings. No command names `gtm-private`.
+
+## B-073: the agent's runtime pieces (2026-12-19)
+
+- **Why:** M6 T-606. A chat call that refuses any endpoint but http on loopback, a tool dispatcher that turns a bad
+  call into an error the model can read, and the final-answer parser.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 24 s (20.9 s in the tool log, 92% generating).
+  **First attempt: accepted.**
+- **Tests:** 20 in `tests/test_agent_runtime.py` (21 with the hygiene test), passed twice, the second shuffled; ruff
+  format, ruff and mypy strict clean. A local stub server on 127.0.0.1 records the request; the refusal test replaces
+  `urlopen` so a broken host check fails at once instead of reaching the network (the first plant run hung on a
+  real connection to 10.0.0.5 and was stopped). **Planted bugs on the reference:** 5; the host and scheme checks and
+  the object check on arguments are caught. Two plants in the parser survived because their lines could not change
+  any result (a fence strip and a type check after a brace-to-brace parse); both lines were removed from the
+  reference before the brief, and a third (an index guard) for the same reason.
+- **Comparison:** byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 2 calls, 0 findings. No command names `gtm-private`.
