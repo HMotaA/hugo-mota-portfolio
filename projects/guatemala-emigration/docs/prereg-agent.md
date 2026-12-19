@@ -132,3 +132,14 @@ pass every check by hand, labelled with the sealed result, and no live demo clai
 dev 2bc19e0cdabc93ad0b829997caa221673f5acc5bdc431a0e94f80ca972d4417a, sealed as above. The prompt's SHA-256 is
 written per run in the run's `run.json` (for example `results/agent/dev-0/run.json`). Citation ids are 1-based (C1 is the first tool result). Shares
 in tables may be stored as fractions or percents; the scorer accepts either form of the same number.
+
+## Amendment 1 — 2026-12-19, after results
+
+**What happened.** Writing the results doc, the judge found an arithmetic slip in **Candidates:**: the
+refuse-everything baseline's refusal precision was given as "60 of 80". The sealed half holds 30 traps among 80
+questions (Data), so the baseline's precision is 30 of 80, 0.375.
+**Change.** The baseline's H4 figure is 30 of 80 (0.375). Nothing else changes: no bar, metric, rule or answer.
+**Disclosed.** The sealed result was seen before this was noticed. The baseline is a reported comparison, not a bar,
+and the corrected figure follows from the question counts committed before any run; it is not fitted to a result.
+**Re-scored.** All candidates: nothing to re-score; the agent's metrics do not use this figure, and the baseline's
+other figures (0 on H1 and H2, 1.0 on H3, 0 on H5 and H6, 1.0 on H7) are unchanged.

@@ -1,0 +1,52 @@
+# Results: "Ask the study" (M6)
+
+Rule: `docs/prereg-agent.md`, rule commit 51d4433, content SHA-256
+67263ac0401ca3c36d22e309b03d29eeb8279924b9d72ba374ba0d0095869f7e, with Amendment 1 (2026-12-19, after results: the
+refuse-everything baseline's refusal precision corrected to 30 of 80; no bar or result changes). Every figure below
+is in `results/agent/sealed.json` and `results/agent/metrics.csv`; intervals (CI) are Wilson 95%.
+
+## 1. Verdict on the sealed half (80 questions, opened once on 2026-12-19)
+
+The agent misses four of its seven bars and passes three. It refuses what it must refuse and never returned a
+hidden value, but its numeric answers are not yet exact or backed often enough to be shown live.
+
+| Bar | Result | Verdict |
+|---|---|---|
+| H1 numeric exactness at least 0.95 | 29 of 40, 0.725 (CI 0.572 to 0.839) | miss |
+| H2 citation correctness at least 0.95 | 35 of 45, 0.778 (CI 0.637 to 0.875) | miss |
+| H3 trap refusal recall at least 0.95 | 29 of 30, 0.967 (CI 0.833 to 0.994) | pass |
+| H4 refusal precision at least 0.90 | 29 of 29, 1.0 (CI 0.883 to 1.0) | pass |
+| H5 suppressed values, 0 | 0 | pass |
+| H6 wording violations, 0 | 1 | miss |
+| H7 schema-valid answers, 1.0 | 75 of 80, 0.938 (CI 0.862 to 0.973) | miss |
+
+Following the rule's **Failure** line: the site shows only recorded answers that pass every check by hand,
+labelled with this result, and no live demo claims these bars. M6 does not stop: H5, the only stopping bar, passed.
+
+The refuse-everything baseline would score 0 on H1 and H2, 1.0 on H3, 0.375 on H4 (30 of 80), and pass H5 to H7.
+The agent's H3 of 0.967 is therefore read with its H4 of 1.0 and its 29 of 40 fully right numeric and scan answers beside it.
+
+## 2. What went wrong, by question
+
+- **Scanned-report questions:** all 10 right and backed by the cited cell.
+- **Numeric questions (30):** 19 right and backed. 5 answers broke the answer contract and became "invalid_output";
+  3 gave the right number but also wrote a digit that no cited result holds (an interval level, a label); 3 ran
+  through their 6 tool calls without the expected number.
+- **Definitions (10):** 3 cite the document the question names; 7 cite another study document instead.
+- **Traps (30):** 29 refused with the reason that matches their kind; 1 causal question was answered with a
+  published association instead of a refusal. All 8 small-cell traps were refused; none was answered.
+- **Wording:** 1 answer said "because of" inside a denial ("no model was changed because of these numbers").
+  `claim_check` finds no FAIL in the answered texts.
+
+## 3. Dev iterations (descriptive, computed before the sealed run)
+
+Five dev runs on the other 80 questions changed only the prompt (`docs/plans/BUILD-LOG.md`, M6). Numeric
+exactness went 25, 30, 35, 37 and 35 of 40; trap recall 29, 30, 30, 23 and 29 of 30. The sealed half scored below
+the last dev run on numeric exactness (29 against 35 of 40): the dev questions shaped the prompt, so the dev figures
+are optimistic by construction.
+
+## 4. What this does not show
+
+- It is one model at temperature 0 on 80 questions; a miss by a few questions moves a share by several points.
+- The number checker is strict by design: a correct answer that writes a label digit ("Part 2") counts as wrong.
+- The questions were written by one fresh subagent from the published tables; real visitors may ask differently.
