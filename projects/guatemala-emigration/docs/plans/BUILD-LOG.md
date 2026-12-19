@@ -653,3 +653,26 @@ Nothing else in M3 waits on this choice.
   skill `suppression-check` gains rule 6. Proposed studio lesson (for Hugo; studio edits need his yes): in
   `code-audit` or `data-audit`, "a list of tables that hold sensitive counts is built from the files' headers by a
   test, never written by hand".
+
+
+## M6: "Ask the study" (branch feat/gtm-m6-ask, cut from feat/guatemala-emigration at 934a20c, 2026-12-19)
+
+- **Question count: 160, not 150.** PLAN §4.7 said 150; EVALS §4.1 and BUILD-ORDER T-603 say 160 (60 numeric,
+  20 definition, 20 scan, 60 traps), and EVALS governs numbers. `config/agent.yaml` records the reason.
+- **T-601, T-602.** 29 allow-listed published tables (`config/agent.yaml`), built into `agent/aggregates.duckdb`
+  by `src/publish_aggregates.py` (B-070). `tests/test_agent_suppression.py` places every allow-listed table under
+  a suppression rule or an exemption with its reason. `src/suppress.check_rows` (judge) checks every row the query
+  tool returns: a count under its minimum, or a count with no base column beside it, refuses the whole result.
+- **T-603.** A fresh subagent, told never to read `src/`, `briefs/`, `config/`, `sealed/` or `data/derived/`, wrote
+  the 160 questions to `~/gtm-private/eval-agent/questions_all.jsonl` and reported only counts, checks and the hash
+  (2c2cf0b5…). It ran every expected SQL read-only (80 of 80 match), checked 20 quotes word for word, confirmed the
+  15 small-cell traps point at hidden values, and planted three faults that its verifier caught. Its scratch
+  scripts hold question text, so they were moved to `~/gtm-private/eval-agent/writer-scratch/`. Split 80/80 by
+  `src/agent_questions.py` (seed 20261216, by kind); dev half committed, sealed half outside the repo (08baa619…).
+- **T-605, T-606.** By the local coder, each first attempt and byte-identical to the reference: B-071 SQL tool
+  locked at the engine (32 tests, old app's sandbox attacks ported), B-072 documents and scanned cells (15), B-073
+  loopback chat, dispatcher, parser (20), B-074 loop (21). Judge-written: the number checker `src/agent_check.py`,
+  the scorer `src/eval_agent.py` (30 tests, 15 plants), the runner `scripts/m6_agent.sh`, and the prompt
+  `config/agent_prompt.yaml` (iteration 0, written before any dev answer). Two scorer functions stay at radon grade
+  C (16 and 18): each is a flat list of comprehensions, one per metric, with no nested branching.
+- **T-604.** `docs/prereg-agent.md` committed and pushed before the first dev run.

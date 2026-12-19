@@ -29,3 +29,4 @@ python3 ../../../studio/skills/ds-audit/scripts/card_check.py docs/ds-audit-read
 python3 ../../../studio/skills/ds-audit/scripts/fit_warnings.py reports/budget/refits/r_stderr.log reports/budget/refits/python_stderr.log --disclosed reports/budget/disclosed_warnings.json
 python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-error-budget.md --source reports/budget/claims.csv --cols estimate_published:estimate_p2_5:estimate_p97_5
 python3 ../../../studio/skills/ds-audit/scripts/card_check.py docs/ds-audit-error-budget.md --results docs/results-error-budget.md
+python3 ../../../studio/skills/pre-registration/scripts/rule_check.py docs/prereg-agent.md
