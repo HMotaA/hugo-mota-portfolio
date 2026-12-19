@@ -46,15 +46,17 @@ describe("preloadChapter", () => {
     expect(screen.getByText("Loading the chapter…")).toBeTruthy();
   });
 
+  // Each test opens a chapter no other test here opens: a lazy chapter loads once per file, so sharing one made these
+  // two tests depend on their order (seen under --sequence.shuffle, 2026-12-19).
   test("a failed load never throws: the chapter falls back to loading lazily", async () => {
-    const original = CHAPTER_CODE["/why"];
-    CHAPTER_CODE["/why"] = () => Promise.reject(new Error("offline"));
+    const original = CHAPTER_CODE["/persona"];
+    CHAPTER_CODE["/persona"] = () => Promise.reject(new Error("offline"));
     try {
-      await expect(preloadChapter("/why")).resolves.toBeUndefined();
+      await expect(preloadChapter("/persona")).resolves.toBeUndefined();
     } finally {
-      if (original) CHAPTER_CODE["/why"] = original;
+      if (original) CHAPTER_CODE["/persona"] = original;
     }
-    at("/why");
+    at("/persona");
     expect(screen.getByText("Loading the chapter…")).toBeTruthy();
   });
 });
