@@ -1,12 +1,12 @@
-3 · WHY WOULD SOMEONE STILL SAY NO?
+3 · WHY DO THEY SAY NO? AI PERSONAS ANSWER
 
-Four customers, and what their AI personas said ✦ AI
+AI personas suggest why a likely customer might still say no ✦ AI
 
 An algorithm learns from the past which types of customer are likely to say yes. But it can't see the person: even a customer it rates as likely can still say no, and it can't say why.
 
 Here AI simulates each customer as a persona, from who they are (their real bank data), their situation (a synthetic financial background) and the moment the offer arrives, and lets each one answer in their own words.
 
-These are AI personas, not the customers' own words. They don't predict who will say yes; they add why someone might not. On 2010 they disagreed with the algorithm both where it was wrong and where it was right (chapter 6).
+These are AI personas, not the customers' own words. They don't predict who will say yes; they add why someone might not. In 2010 they disagreed with the algorithm both where it was wrong and where it was right (chapter 6).
 
 TYPE
 1 · Older manual workers
@@ -28,7 +28,7 @@ In bank jargon
 Locked for 12 months
 At 3% a year
 
-Why the four customers of each type, 40 in all, said no to this call: Money right now 89% · The offer doesn't fit 7% · The message 4% (91 refusals)
+Why the personas said no to this call, across all ten types (four customers each, at three moments): Money right now 89% · The offer doesn't fit 7% · The message 4% (91 refusals)
 
 Married graduates: four customers
 Customer #22675
@@ -92,4 +92,4 @@ Recorded 2 December 2026 with Qwen3.6-27B, before the 2010 data was opened. How 
 
 Before an offer can persuade anyone, the message has to be opened. Where does it lose people?
 
-Chapter 4: Why they say yes or no →
+Chapter 4: Which channel reaches them? →
