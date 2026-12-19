@@ -875,6 +875,91 @@ brief's command, and should have been named.
   folder, then the run started.
 
 
+## B-070: the agent's database of published tables (2026-12-19)
+
+- **Why:** M6 T-602. "Ask the study" may query only published tables; this module copies the 29 allow-listed tables
+  of `config/agent.yaml` into one DuckDB file, building the municipality list and the keyed 2002 report table.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 54 s (26.9 s in the tool log, 92% generating).
+  **First attempt: accepted.**
+- **Tests:** 12 in `tests/test_publish_aggregates.py` (13 with the hygiene test), passed twice, the second in a
+  shuffled order; ruff format, ruff and mypy strict clean. The real-data test builds the database from the real
+  allow-list: 331 municipalities, 75,394 accepted 2002 cells, 17 hidden gap-map counts (D-35), no shown count under
+  the limits, no hidden remittance count. **Planted bugs on the reference:** 4 (average cells kept, all tables'
+  rows taken as municipalities, an old database file kept, table names unchecked); all caught. The reference first
+  failed two of its own tests (an expected count that double-subtracted 13 empty average cells; a check that
+  counted the 6 hidden rows whose household count is still shown); both tests were wrong and fixed before the brief.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`.
+
+## B-071: the agent's SQL tool, locked at the engine (2026-12-19)
+
+- **Why:** M6 T-605. The local model may write SQL; this module is its only door to the data (engine lock, single
+  SELECT or WITH over allow-listed tables, 10-second stop, `suppress.check_rows` on every result).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 35 s (30.2 s in the tool log, 85% generating).
+  **First attempt: accepted.**
+- **Tests:** 32 in `tests/test_agent_tools.py` (33 with the hygiene test), passed twice, the second in a shuffled
+  order; ruff format, ruff and mypy strict clean. The old app's sandbox attacks are ported (a file outside the data,
+  a same-prefix sibling folder, frozen settings, COPY and SET inside a condition, reads through validated SQL), plus
+  INSTALL, ATTACH, CREATE, getenv, information_schema, a small-count result and a timeout. **Planted bugs on the
+  reference:** 6 (no configuration lock, external access open, no row check, Decimal kept, no keyword check, no
+  table check); all caught. The reference first returned `Decimal` values that JSON cannot carry, found by its own
+  test and fixed before the brief. The external-access plant let a `COPY` write `out.csv` into the project; the
+  test now aims it at the temp folder and asserts no file appears.
+- **Brief fix before the run:** the dry run failed on mypy following the import into `src/suppress.py` (two
+  baseline type-arg errors); the brief's mypy now uses `--follow-imports=silent`, as B-068 did.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`.
+
+## B-072: the agent's document and scan tools (2026-12-19)
+
+- **Why:** M6 T-605. `lookup_study` (study documents only: list, sections, one section, or a word search) and
+  `scan_cell` (accepted cells of the printed 2002 report, by query parameters through the locked connection).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 50 s (43.4 s in the tool log, 94% generating).
+  **First attempt: accepted.**
+- **Tests:** 15 in `tests/test_agent_docs.py` (16 with the hygiene test), passed twice, the second in a shuffled
+  order; ruff format, ruff and mypy strict clean; no function at radon grade C (the first draft's `lookup_study` was
+  C 17, so the search moved into its own function before the brief). **Planted bugs on the reference:** 6 (no
+  document check, level-1 headings, any word instead of every word, no hit cap, no municipality filter, a document
+  dropped from the list); the "any word" and "dropped document" plants first got through, a one-word-only query and
+  the decisions log were added to the tests, then all caught. Path traversal (`../CLAUDE`, `/etc/hosts`) and a
+  quote injection in `scan_cell` are refused.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 2 calls, 0 findings. No command names `gtm-private`.
+
+## B-073: the agent's runtime pieces (2026-12-19)
+
+- **Why:** M6 T-606. A chat call that refuses any endpoint but http on loopback, a tool dispatcher that turns a bad
+  call into an error the model can read, and the final-answer parser.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 24 s (20.9 s in the tool log, 92% generating).
+  **First attempt: accepted.**
+- **Tests:** 20 in `tests/test_agent_runtime.py` (21 with the hygiene test), passed twice, the second shuffled; ruff
+  format, ruff and mypy strict clean. A local stub server on 127.0.0.1 records the request; the refusal test replaces
+  `urlopen` so a broken host check fails at once instead of reaching the network (the first plant run hung on a
+  real connection to 10.0.0.5 and was stopped). **Planted bugs on the reference:** 5; the host and scheme checks and
+  the object check on arguments are caught. Two plants in the parser survived because their lines could not change
+  any result (a fence strip and a type check after a brace-to-brace parse); both lines were removed from the
+  reference before the brief, and a third (an index guard) for the same reason.
+- **Comparison:** byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 2 calls, 0 findings. No command names `gtm-private`.
+
+## B-074: the "Ask the study" loop (2026-12-19)
+
+- **Why:** M6 T-606. The loop over the local model: tool calls with citation ids, a call limit, the final JSON
+  checked against the answer contract (anything else becomes "invalid_output"), citations built by the loop, and
+  `numbers_checked` per claim from `src/agent_check.py`.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 80 s (75.2 s in the tool log, 88% generating).
+  **First attempt: accepted.**
+- **Tests:** 21 in `tests/test_agent_loop.py` (22 with the hygiene test), passed twice, the second shuffled; ruff
+  format, ruff and mypy strict clean; no function at radon grade C (the first draft's `finish` was C 13; the refusal
+  moved into its own function). A fake model drives every path; the main test builds the real database and checks
+  that the prompt's catalog placeholder is filled and the endpoint is loopback. **Planted bugs on the reference:** 9;
+  the extra-field check and the citation order first survived (the schema rejects most extra fields, and order only
+  differs past C9), two tests were added, then all caught. **Found while testing:** `SELECT y FROM gap_map` without
+  `n` is refused by `suppress.check_rows`, so the prompt now tells the model to select each count with its base
+  (iteration 0, before any dev answer).
+- **Comparison:** byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`.
+
 ## B-075: Part 4 household size without the add-back (M7 T-710)
 
 - **Model:** qwen/qwen4-35b-a3b (LM Studio), 91 s; exit 0.

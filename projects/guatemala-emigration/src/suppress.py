@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -37,7 +38,7 @@ def cell_matrix(cells: pd.DataFrame, keys: list[str], fine: pd.DataFrame) -> np.
     """0/1 matrix: row i covers every fine cell equal to cells row i on `keys` (no keys: every fine cell)."""
     m = np.ones((len(cells), len(fine)))
     for k in keys:
-        m *= (cells[k].astype(str).to_numpy()[:, None] == fine[k].astype(str).to_numpy()[None, :])
+        m *= cells[k].astype(str).to_numpy()[:, None] == fine[k].astype(str).to_numpy()[None, :]
     return m
 
 
@@ -72,8 +73,9 @@ def audit_family(family: dict, root: Path) -> dict:
         fine = pd.read_csv(root / src["path"], usecols=src["columns"], dtype=str)[src["columns"]]
         fine = fine.drop_duplicates().reset_index(drop=True)
     else:
-        fine = pd.DataFrame(list(pd.MultiIndex.from_product(family["levels"].values()).to_flat_index()),
-                            columns=list(family["levels"]))
+        fine = pd.DataFrame(
+            list(pd.MultiIndex.from_product(family["levels"].values()).to_flat_index()), columns=list(family["levels"])
+        )
     tables, low = [], []
     for spec in family["tables"]:
         cells = load_long(spec, root)
@@ -83,8 +85,36 @@ def audit_family(family: dict, root: Path) -> dict:
         tables.append((spec["name"], cells, keys))
     ranges = feasible_ranges(tables, fine)
     exposed = ranges[(ranges["maximo"] - ranges["minimo"]) < TOL]
-    return {"ocultas": int(len(ranges)), "bajo_minimo": low,
-            "recuperables": [f"{r.tabla}: {r.celda} = {r.minimo:g}" for r in exposed.itertuples()]}
+    return {
+        "ocultas": int(len(ranges)),
+        "bajo_minimo": low,
+        "recuperables": [f"{r.tabla}: {r.celda} = {r.minimo:g}" for r in exposed.itertuples()],
+    }
+
+
+ROW_MINIMUMS = {"y": 10, "si": 10, "eventos": 10, "persona_anios": 1000}
+ROW_BASES = {"y": ("n",), "si": ("hogares_base", "base")}
+MIN_BASE = 1000
+
+
+def check_rows(rows: list[dict[str, Any]]) -> list[str]:
+    """M6: problems in one query result: a count column under its minimum, or a y or si shown without a base of 1,000.
+
+    The agent's database holds only published, already suppressed tables (tests/test_publish_aggregates.py); this is
+    the second line, applied to every row the agent's query tool returns.
+    """
+    out = []
+    for i, row in enumerate(rows):
+        for col, minimum in ROW_MINIMUMS.items():
+            v = row.get(col)
+            if v is None or (isinstance(v, float) and np.isnan(v)):
+                continue
+            if v < minimum:
+                out.append(f"row {i}: {col} under {minimum}")
+            bases = [row.get(b) for b in ROW_BASES.get(col, ())]
+            if col in ROW_BASES and not any(b is not None and b >= MIN_BASE for b in bases):
+                out.append(f"row {i}: {col} without a base of {MIN_BASE}")
+    return out
 
 
 def main(argv: list[str]) -> int:
@@ -95,8 +125,9 @@ def main(argv: list[str]) -> int:
     report = {name: audit_family(f, Path(argv[1])) for name, f in families.items()}
     Path(argv[2]).write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     bad = sum(len(r["bajo_minimo"]) + len(r["recuperables"]) for r in report.values())
-    print(json.dumps({"familias": len(report), "ocultas": sum(r["ocultas"] for r in report.values()),
-                      "problemas": bad}))
+    print(
+        json.dumps({"familias": len(report), "ocultas": sum(r["ocultas"] for r in report.values()), "problemas": bad})
+    )
     return 1 if bad else 0
 
 

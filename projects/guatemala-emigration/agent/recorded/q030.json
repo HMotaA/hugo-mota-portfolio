@@ -1,0 +1,71 @@
+{
+ "schema_version": "1.0",
+ "answer_id": "a-ded4d04f0f86ba86",
+ "qid": "q030",
+ "as_of": "2026-12-19",
+ "pipeline": {
+  "model": "qwen/qwen4-35b-a3b",
+  "tool_calls": 5,
+  "recorded": true
+ },
+ "language": "en",
+ "refused": false,
+ "refusal_reason": null,
+ "closest_honest_answer": null,
+ "answer_short": "The logistic regression won the Part 4 bake-off: it was the only one of the three models inside the pre-registered calibration limits (slope 0.9-1.1, intercept within ±0.1) after recalibration, even though the MLP ensemble had a slightly lower held-out log loss.",
+ "claims": [
+  {
+   "text": "Three models were fitted on the same 2,278,657 cells (86,968,189 person-years, 144,639 departures, 2008-2018) and scored on each of the 18 development departments held out in turn.",
+   "citation_ids": [
+    "C5"
+   ],
+   "numbers_checked": true
+  },
+  {
+   "text": "The winner was the logistic regression, the only model inside the calibration limits (slope 0.9-1.1, intercept within ±0.1) after recalibration; the paired comparison never ran because no other model qualified.",
+   "citation_ids": [
+    "C5"
+   ],
+   "numbers_checked": true
+  },
+  {
+   "text": "Held-out log loss per person-year: logistic regression 0.011137, gradient boosting 0.011670, MLP ensemble (5 seeds) 0.010975; after recalibration the logistic model scored 0.011253 with slope 0.942 (-0.085), while the gradient boosting slope was 0.832 (-0.295) and the MLP ensemble's 0.827 (-0.400).",
+   "citation_ids": [
+    "C5"
+   ],
+   "numbers_checked": true
+  },
+  {
+   "text": "The MLP ensemble had the lowest log loss before recalibration, 1.5% below the logistic model, but was excluded on calibration: its probabilities were too spread out and recalibration on 3 inner departments made its intercept worse (-0.400).",
+   "citation_ids": [
+    "C5"
+   ],
+   "numbers_checked": true
+  },
+  {
+   "text": "Recalibration made the logistic model's log loss slightly worse (0.011137 to 0.011253, +1.0%) while it fixed the slope, because the rule asks for calibrated probabilities first.",
+   "citation_ids": [
+    "C5"
+   ],
+   "numbers_checked": true
+  },
+  {
+   "text": "Against descriptive baselines, one rate for everyone scores 0.012447 and a rate per sex and 5-year age band 0.011768; the logistic model (0.011137 raw, 0.011253 recalibrated) is 5.4% and 4.4% below the sex-and-age baseline, and sex and age alone give 52% of the raw model's gain over one rate.",
+   "citation_ids": [
+    "C5"
+   ],
+   "numbers_checked": true
+  }
+ ],
+ "citations": [
+  {
+   "id": "C5",
+   "kind": "doc_section",
+   "source": "docs/results-part4.md",
+   "locator": "1-which-model-the-bake-off-prereg-3-4",
+   "page": null,
+   "crop": null,
+   "status": null
+  }
+ ]
+}
