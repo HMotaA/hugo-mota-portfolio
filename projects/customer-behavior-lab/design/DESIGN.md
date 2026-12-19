@@ -225,6 +225,9 @@ each step; under 640 px the galaxy stacks above its controls, row layouts wrap, 
 widen. No horizontal page scroll at any width.
 On a phone not every type name fits on the galaxy (at 375 px one hides at the opening view); there the type list
 under the galaxy is the key: it names all ten types, and is also the galaxy's keyboard and no-3D twin.
+The chapter bar shows every chapter's number and only the current chapter's name, at every width (the seven names
+are questions of up to 39 characters; all seven don't fit in 1,320 px). Under 640 px the site name hides, each number
+is a 24 px tap target, and the current name wraps (at most 64 px tall at 320 px); it is never cut or scrolled away.
 
 ## Iteration Guide
 
