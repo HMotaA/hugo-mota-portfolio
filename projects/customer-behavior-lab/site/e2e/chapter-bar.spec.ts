@@ -45,7 +45,9 @@ for (const width of [320, 375, 414, 768, 1280, 1440]) {
       expect(m.overflow, `${path}: the bar has no hidden scroll`).toBeLessThanOrEqual(1);
       expect(m.numbersInView, `${path}: all 7 numbers in view`).toBe(7);
       expect(m.othersHidden, `${path}: only the current chapter shows its name`).toBe(true);
-      expect(m.navHeight, `${path}: the bar stays at most 64 px tall`).toBeLessThanOrEqual(64);
+      // B-101 tradeoff: the "All" button costs one more line on 320 px screens for the longest name (77 px measured).
+      const most = width === 320 ? 80 : 64;
+      expect(m.navHeight, `${path}: the bar stays at most ${most} px tall`).toBeLessThanOrEqual(most);
       expect(m.fontPx).toBeGreaterThanOrEqual(11);
     }
   });

@@ -227,7 +227,12 @@ On a phone not every type name fits on the galaxy (at 375 px one hides at the op
 under the galaxy is the key: it names all ten types, and is also the galaxy's keyboard and no-3D twin.
 The chapter bar shows every chapter's number and only the current chapter's name, at every width (the seven names
 are questions of up to 39 characters; all seven don't fit in 1,320 px). Under 640 px the site name hides, each number
-is a 24 px tap target, and the current name wraps (at most 64 px tall at 320 px); it is never cut or scrolled away.
+is a 24 px tap target, and the current name wraps (at most 64 px tall, 80 px at 320 px, where the longest name takes
+three lines beside the menu button); it is never cut or scrolled away. Each number's name ("Chapter n: name") is one
+visually hidden line, shown on hover and focus. A "Chapters" button at the bar's end ("All chapters", "All" under
+1,024 px) opens the list of all seven numbered names: a real button with aria-expanded, Escape closes it, and the
+current chapter is marked in bold on `veil-mid`, never with the accent (three cold readers couldn't find a chapter from
+the numbers alone, 2026-12-19).
 
 ## Iteration Guide
 
