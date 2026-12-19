@@ -2,6 +2,7 @@
  * channel, how many open the message and how many say yes (the rivers), averaged over the engine's 200 futures.
  * Loaded lazily with the engine data. */
 import { useMemo } from "react";
+import story from "../content/story.json";
 import { chapterNumber } from "../app/chapters";
 import { NextChapter } from "../app/NextChapter";
 import { useSelectedType } from "../app/selectedType";
@@ -38,7 +39,7 @@ export default function Why() {
           4 · <span className="q">{chapterNumber(4).title}</span>
         </p>
         <h1 id="chapter-4">
-          Who opens the message, and who says yes <span className="chip syn">◇ Synthetic</span>
+          {story.headlines["4"]} <span className="chip syn">◇ Synthetic</span>
         </h1>
         <p className="lede">
           <b>{name}</b>

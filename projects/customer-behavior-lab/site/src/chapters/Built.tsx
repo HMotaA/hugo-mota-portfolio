@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { chapterNumber } from "../app/chapters";
 import { useSelectedType, withType } from "../app/selectedType";
 import card from "../content/model-card.json";
+import story from "../content/story.json";
 import E6Section from "./E6";
 
 const MARK: Record<string, string> = Object.fromEntries(card.layers.map((layer) => [layer.source, `${layer.mark} ${layer.name}`]));
@@ -17,7 +18,7 @@ export default function Built() {
         <p className="eyebrow">
           7 · <span className="q">{chapterNumber(7).title}</span>
         </p>
-        <h1 id="chapter-7">How it's built</h1>
+        <h1 id="chapter-7">{story.headlines["7"]}</h1>
         <p className="lede">{card.lede}</p>
         <ul className="layers">
           {card.layers.map((layer) => (

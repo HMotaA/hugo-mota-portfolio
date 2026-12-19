@@ -42,7 +42,7 @@ export default function Try() {
           5 · <span className="q">{chapterNumber(5).title}</span>
         </p>
         <h1 id="chapter-5">
-          How to reach this type: 200 possible futures <span className="chip syn">◇ Synthetic</span>
+          {story.headlines["5"]} <span className="chip syn">◇ Synthetic</span>
         </h1>
         <p className="lede">
           One offer ({describeOffer(offer)}), four channels, and 200 possible futures drawn from the simulated message
