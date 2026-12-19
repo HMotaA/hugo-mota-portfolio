@@ -1,8 +1,13 @@
 {
   "written_by": "judge",
+  "headlines": {
+    "4": "App push or SMS reaches at least 8 of 10 types",
+    "5": "200 futures show whether one channel leads",
+    "7": "Real data says who; a simulation, how; AI, why"
+  },
   "big_idea": "An algorithm learns from past data who is likely to say yes but can't see the person, so AI simulates each customer, from who they are, their situation and the moment, to understand how they might respond.",
   "meet": {
-    "result": "Tested once on 2010, a year no model saw, by rules written first: 1 pass (the overall yes-rate) and 2 misses (ranking customers, ordering the types).",
+    "result": "Tested once in 2010, a year no model saw, by rules written first: 1 pass (the overall yes-rate) and 2 misses (ranking customers, ordering the types).",
     "to_trust": "The test, chapter 6",
     "to_contact": "Whom to contact, chapter 5"
   },
@@ -17,12 +22,12 @@
   "placeholders": {},
   "coming": "Coming next",
   "persona": {
-    "h1": "Four customers, and what their AI personas said",
+    "h1": "AI personas suggest why a likely customer might still say no",
     "lede": [
       "An algorithm learns from the past which types of customer are likely to say yes. But it can't see the person: even a customer it rates as likely can still say no, and it can't say why.",
       "Here AI simulates each customer as a persona, from who they are (their real bank data), their situation (a synthetic financial background) and the moment the offer arrives, and lets each one answer in their own words."
     ],
-    "honest": "These are AI personas, not the customers' own words. They don't predict who will say yes; they add why someone might not. On 2010 they disagreed with the algorithm both where it was wrong and where it was right (chapter 6).",
+    "honest": "These are AI personas, not the customers' own words. They don't predict who will say yes; they add why someone might not. In 2010 they disagreed with the algorithm both where it was wrong and where it was right (chapter 6).",
     "call": "The bank's call, word for word",
     "estimate": "The algorithm's estimate",
     "estimate_note": "chance of a yes",
@@ -31,7 +36,7 @@
     "moments": "Three moments",
     "moments_note": "The same call on three sampled days. The moments come from a synthetic background, so they show how circumstances change an answer, not how real people vary. The algorithm's estimate is the same for all three.",
     "card": "Show the persona's card",
-    "card_note": "Everything the persona was told, sentence by sentence. The money background, bank habits and staff notes are synthetic, written by this project's generator; the judge wrote the note templates.",
+    "card_note": "Everything the persona was told, sentence by sentence. The money background, bank habits and staff notes are synthetic, written by this project's generator; Claude, the project's reviewer, wrote the note templates.",
     "so_what": "Read the reasons, not the verdicts: the reason that comes up most is the next thing to test with real customers.",
     "footer": "Recorded {recorded} with {model}, before the 2010 data was opened. How the four were chosen: {rule} How the answers were checked: chapter 7.",
     "stopped": {
@@ -56,9 +61,9 @@
     "left_out_note": "This answer failed a check, so it isn't shown. The other moments are under Three moments."
   },
   "trust": {
-    "h1": "What held up on a year no model saw",
+    "h1": "It held its overall level, not its ranking",
     "lede": [
-      "On 2010, a year no model saw, the algorithm's predictions were tested once, by rules written before the results were opened. The bank called a very different list that year: 52 in 100 said yes, against 9 in 100 before.",
+      "In 2010, a year no model saw, the algorithm's predictions were tested once, by rules written before the results were opened. The bank called a very different list that year: 52 in 100 said yes, against 9 in 100 before.",
       "The channel simulator of chapters 4 and 5 is synthetic and could not be tested on real outcomes."
     ],
     "rules_title": "The 2010 test, rule by rule",
@@ -72,7 +77,7 @@
       "types": "The ten types alone",
       "forest_types": "The algorithm with the types"
     },
-    "chart_title": "Predicted share of yeses on 2010, against what happened",
+    "chart_title": "Predicted share of yeses in 2010, against what happened",
     "band": "Close enough: within 10 points",
     "observed": "What really happened",
     "per_type_title": "Type by type",
@@ -90,6 +95,9 @@
     "ai_limit": "The personas also disagreed with the algorithm where it was right, slightly more often: they doubted 78% of its correct “likely” calls and 71% of its wrong ones. So their doubts are a reason to look closer and test, not a verdict on any one customer.",
     "ai_combined": "Before 2010 was opened, the locked rules also scored the algorithm adjusted by the personas: it predicted {predicted} against the real {observed}.",
     "before_title": "Before 2010: the same years, customers it never saw",
+    "results_more": "Show every system's numbers for each rule",
+    "ai_more": "Show the counts behind this",
+    "more_examples": "Show {n} more answers",
     "calibration_title": "Predicted against real yes-rate, by tenth of customers",
     "held_out": "Held out while tuning (5 folds)",
     "test_block": "The test block, opened once",
@@ -127,19 +135,19 @@
     },
     "example": "the story's example",
     "assumptions": "Differences between offers follow this project's stated assumptions (chapter 7), not measured behaviour.",
-    "recorded": "AI persona answers to this call are on chapter 3.",
+    "recorded": "AI persona answers to this call are in chapter 3.",
     "not_recorded": "AI persona answers are recorded for the example call and three one-change calls (plain words or jargon, 3 or 12 months, 2% or 3%), all sent as the example is; this offer has none."
   },
   "contact": {
     "title": "Whom to contact",
-    "lede": "From real data: 20 random forests, each trained on a different resample of the 2008–09 customers, estimate each type's chance of a yes, with everyone set to the same contact and campaign so the types compare fairly. Contacting a type pays when that chance times the value of a yes is more than the cost of a contact.",
+    "lede": "From real data: 20 versions of the algorithm, each trained on a different resample of the 2008–09 customers, estimate each type's chance of a yes, with everyone set to the same contact and campaign so the types compare fairly. Contacting a type pays when that chance times the value of a yes is more than the cost of a contact.",
     "slider": "A yes is worth {r} times the cost of a contact",
     "illustrative": "Illustrative: set it to your own numbers.",
     "contact": "Contact",
     "skip": "Don't contact",
-    "agree": "{n} of 20 forests agree",
-    "break_even": "pays above {r}×",
-    "caveat": "The 20 forests agree with each other on 2008–09. On 2010, the algorithm's order of the types did not hold (chapter 6)."
+    "agree": "{n} of 20 versions agree",
+    "break_even": "worth contacting above {r}×",
+    "caveat": "The 20 versions agree with each other on 2008–09. In 2010, the algorithm's order of the types did not hold (chapter 6)."
   },
   "calls": {
     "label": "The call",
@@ -156,7 +164,7 @@
   },
   "refusals": {
     "title": "Why they refuse, in the personas' words",
-    "lede": "Every recorded refusal of the example call by this type's AI personas, sorted into fixed themes by the local model (the judge hand-checked a sample). Each theme has a lever a bank could try.",
+    "lede": "Every recorded refusal of the example call by this type's AI personas, sorted into fixed themes by the local model (Claude, the project's reviewer, hand-checked a sample). Each theme has a lever a bank could try.",
     "lever": "Untested idea",
     "caveat": "The personas were stricter than real customers in 2010 (chapter 6), so read these as reasons to test, not as shares of real customers.",
     "of": "{n} refusals, from every recorded customer of this type (chapter 3 shows four of them)",
@@ -232,5 +240,8 @@
     "source": "Source: reports/e6/result.json. Rules: reports/e6/prereg.md.",
     "loading": "Loading the fairness test…",
     "error": "The fairness test's data couldn't load. The rest of this chapter is unaffected."
+  },
+  "headlineScope": {
+    "4": "Whatever offer you build below, app push or SMS gets the most yeses for at least 8 of the 10 types. The bars show one type at a time."
   }
 }

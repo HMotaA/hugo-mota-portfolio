@@ -6,6 +6,7 @@ import galaxyJson from "../public/data/v1/galaxy.json";
 import metaJson from "../public/data/v1/meta.json";
 import typesJson from "../public/data/v1/types.json";
 import { nextSeed } from "../src/app/seed";
+import story from "../src/content/story.json";
 import { fanData, verdictText } from "../src/chapters/fan";
 import { riverRows } from "../src/chapters/rivers";
 import Try from "../src/chapters/Try";
@@ -75,18 +76,23 @@ describe("chapter 4, the rivers", () => {
   test("heading with the Synthetic badge, the method caveat, and the chosen type's rivers", async () => {
     page(Why, "/why?type=3");
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1.textContent).toBe("Who opens the message, and who says yes ◇ Synthetic");
+    expect(h1.textContent).toBe("App push or SMS reaches at least 8 of 10 types ◇ Synthetic");
     expect(h1.querySelector(".chip.syn")).not.toBeNull();
     await screen.findByRole("list");
     const lede = document.querySelector(".lede")?.textContent ?? "";
-    expect(lede.startsWith(`${nameOf(3)}: out of 100 contacted`)).toBe(true);
+    expect(lede.startsWith(`${story.headlineScope["4"]} ${nameOf(3)}: out of 100 contacted`)).toBe(true);
     expect(lede).toContain("show the method, not real behaviour");
     const expected = riverRows(runEngine(doc, doc.constants.seed), doc, 2);
     const shown = Array.from(document.querySelectorAll(".river .rnum")).map((e) => e.textContent);
     expect(shown).toEqual(expected.map((r) => `${r.yes.toFixed(1)}%`));
     expect(document.querySelector(".rivers")?.getAttribute("data-type")).toBe("3");
-    expect(screen.getByText(/each other\. What\s+AI personas said to this offer, and why some refused, is in chapter 3\./)).toBeTruthy();
-    expect(screen.getByText(/so they don't match the real yes-rates in chapter 2/)).toBeTruthy();
+    expect(screen.getByText(/not real\s+campaigns\. What AI personas said to this offer, and why some refused, is in chapter 3\./)).toBeTruthy();
+    // M7 A2 copy sweep: the caveat sits on the chart, as its caption
+    const caption = document.querySelector("figure.riversfig > figcaption")?.textContent ?? "";
+    expect(caption).toContain("don't match the real yes-rates in chapter 2");
+    expect(caption).toContain("Compare the channels with each other");
+    expect(document.querySelector("figure.riversfig .rivers")).not.toBeNull();
+    expect(lede).toContain("the bars below");
     expect(screen.getByText(/follows the simulator's stated rules \(chapter 7\), not real\s+campaigns/)).toBeTruthy();
     expect(screen.getByText(/chapter 5 shows them one by one/)).toBeTruthy();
   });
@@ -95,7 +101,7 @@ describe("chapter 4, the rivers", () => {
     page(Why, "/why");
     await screen.findByRole("list");
     const lede = document.querySelector(".lede")?.textContent ?? "";
-    expect(lede.startsWith(`${nameOf(topType)} (the type that says yes most often; pick another below)`)).toBe(true);
+    expect(lede.startsWith(`${story.headlineScope["4"]} ${nameOf(topType)} (the type that says yes most often; pick another below)`)).toBe(true);
     expect((screen.getByRole("combobox", { name: "Type" }) as HTMLSelectElement).value).toBe(String(topType));
   });
 
@@ -158,7 +164,7 @@ describe("chapter 5, the 200 futures", () => {
   test("heading with the Synthetic badge; the offer in words; the builder and whom to call, named", async () => {
     page(Try, "/try?type=3&seed=42");
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1.textContent).toBe("How to reach this type: 200 possible futures ◇ Synthetic");
+    expect(h1.textContent).toBe("200 futures show whether one channel leads ◇ Synthetic");
     expect(screen.getByText(/One offer \(a plain 3-month offer at 2%, sent after payday\), four channels/)).toBeTruthy();
     expect(screen.getByText(/Change\s+the offer below the chart\./)).toBeTruthy();
     await screen.findByRole("img");

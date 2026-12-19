@@ -1,6 +1,7 @@
-/** Chapter 3, What the numbers can't see: for the chosen type, four real customers, the algorithm's estimate for each,
+/** Chapter 3, Why do they say no? AI personas answer: for the chosen type, four real customers, the algorithm's estimate for each,
  * and what their AI personas said to the bank's call in three moments, with the card each persona was given. The
  * answers were recorded before 2010 was opened; a failing one is shown as left out, never replaced. Loaded lazily. */
+import { chapterNumber } from "../app/chapters";
 import { NextChapter } from "../app/NextChapter";
 import story from "../content/story.json";
 import { useSelectedType } from "../app/selectedType";
@@ -105,7 +106,7 @@ export default function Persona() {
     <section className="ch" aria-labelledby="chapter-3">
       <div className="wrap">
         <p className="eyebrow">
-          3 · <span className="q">Why would someone still say no?</span>
+          3 · <span className="q">{chapterNumber(3).title}</span>
         </p>
         <h1 id="chapter-3">
           {WORDS.h1}{" "}

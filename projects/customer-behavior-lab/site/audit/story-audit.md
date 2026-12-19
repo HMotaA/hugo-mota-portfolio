@@ -1,4 +1,96 @@
-# Story audit
+# Story audit, M7 part A2 (option A headlines), 2026-12-19
+
+Pages audited: the build of b46561e (chapter names, role line, option A headlines, bar names), served locally.
+Judge: Claude Code (Opus). Option A was decided by Claude on Hugo's delegation, 2026-12-19.
+
+- [x] 1 Spine written; Big Idea approved by Hugo (approved earlier; the spine's chapter titles and answers updated tonight)
+- [x] 2 Page text extracted; story_check.py passes
+- [ ] 3 claim_check.py and copy_numbers_check.py pass on the copy (see section 2: older glyph fails; the numbers check can't read TS tests)
+- [x] 3b Model grade of the spine (calibrated): 5 of 6 pass, C6 fails. Copy grade not run
+- [ ] 4 Three cold readers (three models): **fail** on both scorers
+- [ ] 5 Five-second test: pending, Hugo's first look
+- [ ] 6 Judge's reading: not done this round (the cold readers failed first)
+- [x] 7 Report written
+
+## 1. Spine changes tonight (`audit/story-spine.json`)
+
+| Change | Why |
+|---|---|
+| Chapter titles and questions = the approved names | B-096 |
+| Answers for persona, why, trust and built = the option A h1s | B-098 |
+| Chapter 1's answer: "31,294 real customers fall into ten kinds of people" | It repeated chapter 2's answer (spine grade C5) |
+| Three-minute story ends on the result ("held its overall level but not its ranking") | It ended on a pointer to chapter 6 (C4) |
+| Protagonist line: the picked type travels in the link | Wording; C6 still fails (section 3) |
+| Keyword "AI" became "AI persona" | `story_check` can't count a 2-letter word. A first swap to "algorithm" changed the meaning (the forest's word, not the "therefore") and was reverted; studio gap logged |
+
+## 2. Scripted checks
+
+| Check | Result | Evidence |
+|---|---|---|
+| `story_check.py` | PASS (warnings: long "sentences" are tables and lists without full stops) | `audit/story-check.md` |
+| `claim_check.py` on the 7 pages and the README | FAIL: 23 glyph fails (the ◇ ✦ ● badges, the README's ©), all older than tonight; 0 fails in tonight's new copy | run 2026-12-19 |
+| `claim_check.py` on `story.json` | 2 glyph fails, the same at HEAD before tonight | run 2026-12-19 |
+| `copy_numbers_check.py` | Can't run: it reads only Python tests (0 test files read). The new figures (8, 10, 200) are pinned by hand in `tests/headlines.test.tsx` | studio gap logged |
+
+## 3. Model grade of the spine (Qwen grading Claude's spine, calibrated, 3 samples)
+
+C1 to C5 pass 3 of 3. **C6 (one protagonist) fails 3 of 3**: the default type differs by chapter (chapter 3:
+Retirees, decision 3; chapters 4 and 5: the type that says yes most often). Older than tonight. The options for Hugo
+are in the morning batch; recomputing showed that for Retirees the phone call leads, so defaulting chapter 4 to
+Retirees would contradict its h1. Record: `grades/story-spine.story-spine.json`.
+
+Copy grade: not run. Its grader (Llama 70B, 43 GB) doesn't fit beside the loaded Qwen (37 GB) on 69 GB, and the judge
+doesn't unload a model it didn't load. Advisory by Hugo's decision.
+
+## 4. Cold readers (`audit/cold-reader.md`)
+
+Three readers (Sonnet, Haiku, Opus), text plus still screenshots, same prompt (sha256 430570abc1cf).
+
+| Question | Judge's score | Second scorer (Sonnet, strict) | Stands |
+|---|---|---|---|
+| 1 Central idea | 3 of 3 pass | 3 of 3 pass | **PASS** |
+| 2 Chapter jobs | 3 of 3 pass (each chapter gets a job) | 0 of 3 (topics, not jobs tied to the idea) | **MISS** (stricter) |
+| 3 Nothing removable | 0 of 3 (chapter 2 named by readers 1 and 3, chapter 4 by reader 2) | 0 of 3 | **MISS** |
+| 4 One minute ends on the answer | 0 of 3 (two end on weak spots, one on the next step) | 0 of 3 | **MISS** |
+| 5 Find chapter 5 from the bar | 0 of 3 from the bar alone | 0 of 3 | **MISS** |
+
+Baseline, the same test on main (1f39e72, before tonight): same three models, same prompt, same kind of material, same
+strict scorer (`audit/cold-reader-baseline-main.md`).
+
+| Question | Main 1f39e72 (strict) | Tonight (strict) | Option A made it worse? |
+|---|---|---|---|
+| 1 Central idea | PASS, 2 of 3 | PASS, 3 of 3 | No (one reader better) |
+| 2 Chapter jobs | MISS, 0 of 3 | MISS, 0 of 3 | No |
+| 3 Nothing removable | MISS, 0 of 3 (ch4 twice, ch2 once) | MISS, 0 of 3 (ch2 twice, ch4 once) | No |
+| 4 One minute ends on the answer | MISS, 0 of 3 | MISS, 0 of 3 | No |
+| 5 Find chapter 5 from the bar | MISS, 0 of 3 (every short name shown, but "Try it" doesn't say "offer"; found by elimination or the heading) | MISS, 0 of 3 (numbers only) | No, the same miss; the Chapters menu is the fix being built |
+| 5 rerun with the Chapters menu (B-101): bar plus one click | — | 2 of 3 Claude readers pass; the different-family reader (Qwen, text only) missed (`audit/cold-reader-q5-menu.md`) | — |
+
+So the FAIL is older than tonight: questions 2 to 5 missed on main too. Main's reader 3: "no single line on the site
+says it" (the central idea); tonight's option A headlines state each chapter's answer as a claim.
+
+What option A caused, and what was done:
+- **Chapter 4's h1 "8 of 10 types" wasn't visible on the page** (reader 1; reader 1's one-minute pitch ends on it).
+  Fixed in B-100: the lede opens "Whatever offer you build below, app push or SMS gets the most yeses for at least 8
+  of the 10 types. The bars show one type at a time." Pinned in `tests/headlines.test.tsx`.
+- **Question 5 is the bar change (B-097/B-099), not option A**: in still frames only the current chapter shows a name.
+  The hover and focus labels exist and pass e2e, but a reader scanning the bar can't see them. This was one of the
+  conditions for accepting the bar change, and it fails.
+
+Older than tonight: chapter 2 overlapping chapter 1 (readers 1 and 3), chapter 4 overlapping chapter 5 (readers 2 and
+3), chapter 6's density, "Missing-data group" not explained, chapter 7's last line pointing back to chapter 6.
+
+## 5. Five-second test
+
+Pending: Hugo's first look.
+
+Result: FAIL (cold readers miss questions 2 to 5 on the stricter score; spine grade C6; claim_check glyph fails older than tonight; the bar condition of the chapter-bar change fails)
+
+---
+
+# Previous round (kept as it was at HEAD)
+
+## Story audit (previous round)
 
 **Big Idea** (approved):
 > An algorithm learns from past data who is likely to say yes but can't see the person, so AI simulates each customer, from who they are, their situation and the moment, to understand how they might respond.

@@ -1,6 +1,7 @@
-/** Chapter 1, Meet them: the galaxy of 31,294 real customers, with the type list as its keyboard and no-3D twin. */
+/** Chapter 1, Who are the customers?: the galaxy of 31,294 real customers, with the type list as its keyboard and no-3D twin. */
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
+import { chapterNumber } from "../app/chapters";
 import { NextChapter } from "../app/NextChapter";
 import { useSelectedType, withType } from "../app/selectedType";
 import story from "../content/story.json";
@@ -32,7 +33,7 @@ export function MeetThem() {
         <div className="copy">
           <div className="inner">
             <p className="eyebrow">
-              1 · <span className="q">Who are the bank's customers?</span>
+              1 · <span className="q">{chapterNumber(1).title}</span>
             </p>
             <h1 id="chapter-1">31,294 customers. Ten kinds of people.</h1>
             <p className="lede">

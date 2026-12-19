@@ -15,7 +15,7 @@ export function NextChapter({ from }: { from: number }) {
   if (line === undefined) return null;
   const next = chapterNumber(from + 1);
   return (
-    <nav className="nextch" aria-label="Next chapter">
+    <nav className="nextch" aria-label="Next chapter" data-from={from}>
       <p>{line}</p>
       <Link to={`${next.path}${withOffer(withType("", selected), offer)}`}>
         Chapter {next.n}: {next.title} →

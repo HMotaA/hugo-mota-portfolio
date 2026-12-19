@@ -111,7 +111,7 @@ describe("the shared load", () => {
 describe("chapterNumber", () => {
   test("finds chapters 1-7 and refuses any other number", () => {
     expect(chapterNumber(4).path).toBe("/why");
-    expect(chapterNumber(5).title).toBe("Try it");
+    expect(chapterNumber(5).title).toBe("What would my offer do?");
     expect(chapterNumber(7).path).toBe("/built");
     expect(() => chapterNumber(8)).toThrow("No chapter 8");
     expect(() => chapterNumber(0)).toThrow("No chapter 0");

@@ -4,8 +4,9 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const SITE = "Customer Behavior Lab";
 const CHAPTERS = [
-  ["/", "Meet them"], ["/types", "Ten kinds of people"], ["/persona", "What the numbers can't see"],
-  ["/why", "Why they say yes or no"], ["/try", "Try it"], ["/trust", "Can we trust it?"], ["/built", "How it's built"],
+  ["/", "Who are the customers?"], ["/types", "Who says yes?"], ["/persona", "Why do they say no? AI personas answer"],
+  ["/why", "Which channel reaches them?"], ["/try", "What would my offer do?"], ["/trust", "Did the algorithm hold up a year later?"],
+  ["/built", "What's real, what's synthetic?"],
 ];
 const html = readFileSync("dist/index.html", "utf8");
 const titled = (title) => html.replace(/<title>[^<]*<\/title>/, `<title>${title.replace(/'/g, "&#39;")} · ${SITE}</title>`);
