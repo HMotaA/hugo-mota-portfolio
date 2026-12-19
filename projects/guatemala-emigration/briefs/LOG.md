@@ -874,3 +874,19 @@ brief's command, and should have been named.
   `run_coder.sh` (untracked `data/budget/`, ignored only on the M4 branch); the folder was moved to the scratch
   folder, then the run started.
 
+
+## B-070: the agent's database of published tables (2026-12-19)
+
+- **Why:** M6 T-602. "Ask the study" may query only published tables; this module copies the 29 allow-listed tables
+  of `config/agent.yaml` into one DuckDB file, building the municipality list and the keyed 2002 report table.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 54 s (26.9 s in the tool log, 92% generating).
+  **First attempt: accepted.**
+- **Tests:** 12 in `tests/test_publish_aggregates.py` (13 with the hygiene test), passed twice, the second in a
+  shuffled order; ruff format, ruff and mypy strict clean. The real-data test builds the database from the real
+  allow-list: 331 municipalities, 75,394 accepted 2002 cells, 17 hidden gap-map counts (D-35), no shown count under
+  the limits, no hidden remittance count. **Planted bugs on the reference:** 4 (average cells kept, all tables'
+  rows taken as municipalities, an old database file kept, table names unchecked); all caught. The reference first
+  failed two of its own tests (an expected count that double-subtracted 13 empty average cells; a check that
+  counted the 6 hidden rows whose household count is still shown); both tests were wrong and fixed before the brief.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`.
