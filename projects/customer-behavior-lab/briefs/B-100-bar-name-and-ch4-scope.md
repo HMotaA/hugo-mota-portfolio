@@ -15,7 +15,7 @@ Apply exactly the diff below. The unit tests (`site/tests/`) must all pass.
 - `site/src/app/Shell.tsx`, `site/src/styles.css` and `site/src/chapters/Why.tsx`, only to apply the edits.
   **Do not open any other file.** Don't `cd`.
 - Do not read `docs/`, `briefs/`, `design/`, `reports/`, `site/tests/`, `site/e2e/` or `site/src/content/`:
-  everything you need is in this brief (`site/src/content/story.json` already has the new sentence).
+  everything you need is in this brief (the content file already has the new sentence).
 - Edit files only with the edit tool. If the edit tool is refused, stop and report it; never write a file from the
   shell.
 
