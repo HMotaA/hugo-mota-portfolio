@@ -44,6 +44,7 @@ export function Shell() {
                 ref={isCurrent ? currentLink : undefined}
                 to={{ pathname: chapter.path, search: withType("", selected) }}
                 aria-current={isCurrent ? "page" : undefined}
+                aria-label={`Chapter ${chapter.n}: ${chapter.title}`}
               >
                 <b>{chapter.n}</b>
                 <span className="t">{chapter.title}</span>
