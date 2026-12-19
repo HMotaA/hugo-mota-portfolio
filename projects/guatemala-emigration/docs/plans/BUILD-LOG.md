@@ -689,3 +689,11 @@ Nothing else in M3 waits on this choice.
   claim cites, definitions searched and cited from the defining document, a tool-call plan, no "will leave" even in
   denial, no size or parity words without both numbers, and the Part 4 codes (sex, area, identity from
   `src/rebuild.py`, age bands, crossings).
+- **dev-1** (iteration 1, `results/agent/dev-1.json`): numeric exactness 30 of 40, citation 37 of 50, trap recall
+  30 of 30, refusal precision 30 of 30, suppressed 0, wording 2 scorer hits ("will leave", "because of") and 0
+  `claim_check` FAILs, schema-valid 80 of 80. Misses: label digits still written ("type 2", "90% flag", percentile
+  levels); age ranges written with an en dash ("30–44"), whose second number the frozen checker reads as a number
+  while the table's "30-44" hides it; totals the question expects (a department's two periods) added by hand or not
+  at all; definitions cited from a search call, whose citation names only "docs/"; one wrong value (q108).
+- **Iteration 2:** totals, differences and counts computed in SQL; labels copied exactly with a plain hyphen; open
+  the section a search found and cite that; a final digit and wording check before the answer.
