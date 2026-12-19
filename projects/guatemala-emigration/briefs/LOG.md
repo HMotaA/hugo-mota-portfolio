@@ -959,3 +959,21 @@ brief's command, and should have been named.
   (iteration 0, before any dev answer).
 - **Comparison:** byte-identical to the reference.
 - **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`.
+
+## B-075: Part 4 household size without the add-back (M7 T-710)
+
+- **Model:** qwen/qwen4-35b-a3b (LM Studio), 91 s; exit 0.
+- **First attempt:** accepted.
+- **Brief:** exact-code, one new file (`src/part4_addback.py`) and one targeted edit (`rebuild.members_at` gains
+  `added_back`, default unchanged). Rule `docs/rule-part4-addback.md` committed and pushed (018ac59) before the
+  tests, the brief and any run.
+- **Tests:** `tests/test_part4_addback.py`, 7 (a fifth household with no 2018 member alive in 2008-2012; the risk
+  set equal with and without the add-back, 86 person-years and 3 events; H2 in 2008 drops from 5-6 to 3-4 members),
+  plus the existing rebuild and person-year tests (21 in all), in two orders. **Planted bugs on the reference:** 5
+  (inner join in `compare`, `>=` in the reading rule, no zero rows for empty household-years, the flag inverted,
+  `drop_unlisted` True); all caught. One test number of the judge's was wrong (80 person-years in 2008-2017, not 82)
+  and was fixed against a hand count before the brief.
+- **Comparison:** both files byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 6 calls, 0 findings. No command names `gtm-private`.
+- **Quality baseline:** `src/rebuild.py` S608 from 7 to 8 (the new SQL interpolates only the module's constants
+  FIRST, LAST and KEY, like the other seven).

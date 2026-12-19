@@ -58,8 +58,19 @@ def household_traits(con: duckdb.DuckDBPyConnection) -> None:
     LEFT JOIN em USING (mun, viv, hog)""")
 
 
-def members_at(con: duckdb.DuckDBPyConnection) -> None:
-    """Create table hy: per household and year 2008-2018, size, kids (<10) and old (60+), emigrants added back."""
+def members_at(con: duckdb.DuckDBPyConnection, added_back: bool = True) -> None:
+    """Create table hy: per household and year 2008-2018, size, kids (<10) and old (60+), emigrants added back.
+
+    With added_back False, only the 2018 members count, and every household in ht gets all 11 years (0 if empty).
+    """
+    if not added_back:
+        con.execute(f"""CREATE OR REPLACE TABLE hy AS
+        WITH yrs AS (SELECT range::INT t FROM range({FIRST}, {LAST + 1})),
+        ppl AS (SELECT {KEY}, t, age - ({LAST} - t) a FROM p, yrs WHERE age - ({LAST} - t) >= 0)
+        SELECT {KEY}, t, count(ppl.a) size, count(ppl.a) FILTER (WHERE ppl.a < 10) kids,
+            count(ppl.a) FILTER (WHERE ppl.a >= 60) old
+        FROM (SELECT {KEY}, t FROM ht, yrs) hh LEFT JOIN ppl USING (mun, viv, hog, t) GROUP BY ALL""")
+        return
     con.execute(f"""CREATE OR REPLACE TABLE hy AS
     WITH yrs AS (SELECT range::INT t FROM range({FIRST}, {LAST + 1})),
     ppl AS (SELECT {KEY}, t, age - ({LAST} - t) a FROM p, yrs WHERE age - ({LAST} - t) >= 0

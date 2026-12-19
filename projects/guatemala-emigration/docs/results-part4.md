@@ -10,7 +10,7 @@ section 6.
 share of person-years that ended in a departure that year, counting only people who were still abroad in 2018 and
 listed by their household. Household traits (area, size, children, identity and language) are 2018 values applied
 back to 2008–2017, and municipal traits are 2002 values: both are proxies for the conditions people left from. These
-are associations, not causes, and never a prediction for a named person or household. The wording rule of prereg §7
+are associations, not causes: patterns for groups and places, not facts about any person or household. The wording rule of prereg §7
 names the window 2008–2018; the published rates use 2008–2017 because §5 leaves out 2018, a partial year.
 
 ## 1. Which model (the bake-off, prereg §3–§4)
@@ -140,7 +140,21 @@ adding listed emigrants back to their household (Part 3 rebuild). Every person w
 household that still includes them, while people who stayed are counted in households from which others may have
 left, moved within Guatemala or died. This pushes emigrants into larger size bands, so the odds ratio of 7.3 is shaped
 by how size is measured. Part 3 found the same problem for household types: without the add-back, the gap mostly
-disappeared. No run without the add-back exists for Part 4; until one does, size is reported but not read.
+disappeared.
+
+**Without the add-back, the size association reverses** (T-710, `docs/rule-part4-addback.md`, rule commit 018ac59,
+written before the run; descriptive, computed after). The same model on the same risk set (78,047,224 person-years
+and 126,202 departures in 2008–2017, equal to the main run), with each household counted only by the people listed
+in it in 2018, gives odds ratios against 1–2 members of 0.64 (CI 0.63 to 0.65) for 3–4, 0.43 (CI 0.42 to 0.44) for
+5–6 and 0.151 (CI 0.147 to 0.154) for 7 or more, against 4.57, 7.34 and 7.24 with the add-back. Crude rates in
+the development departments without the add-back fall from 2.23 to 0.74 departures per 1,000 person-years from the
+smallest band to the largest (`reports/robustez/sin_reagregar_tasas_crudas.csv`). Under the rule fixed before the
+run, size does not hold. The two counts are biased in opposite directions by construction: with the add-back, every
+person who left counts in a household that includes them; without it, each one counts in a household that leaves
+out themselves and every other emigrant, and a household whose 2018 members were all born later falls in the 1–2
+band. Neither count is shown to be a bound, so the true association with size is not identified, and size stays
+reported but not read. Children reverse too (1.44 and 1.65 against 0.73 and 0.42).
+The other traits were not refitted. Outputs: `reports/robustez/sin_reagregar_*.csv`.
 
 **Municipal inputs** (12 per-SD coefficients, descriptive, computed after; Holm adjustment across the 12): earlier
 emigration (adjusted p < 0.0001), the education index (p = 0.002) and the farm-work index (p = 0.0006) survive; the
@@ -212,8 +226,8 @@ so this is not a clean holdout for the outcome's municipal level (`docs/design-p
   emigrants left; size is rebuilt with them added back (section 4).
 - **No outside check:** no published figure gives departures per person-year to compare with; the totals tie to the
   census file.
-- **No person-level reading.** A rate for a group is not a probability for any person in it, and the model is not a
-  screening tool.
+- **No person-level reading.** A rate for a group is a pattern for the group, not a fact about any person in it
+  (prereg Amendment 2, 2026-12-19: published wording).
 - **Department differences are large and mostly not explained by the listed traits** (held out, 0.26 to 6.65 times
   the prediction). The published rates set the department and municipality intercepts to 0, so a group's rate is the
   rate in a typical place, not the average over places and not the rate in any one department.

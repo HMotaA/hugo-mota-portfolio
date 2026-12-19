@@ -726,3 +726,26 @@ Nothing else in M3 waits on this choice.
   database and re-derives every cited result; a changed number in a numeric and in a scan answer both fail it.
 - **Not built:** `make live` stays a stub. The rule's Failure line says no live demo claims the missed bars; a live
   page is Hugo's call at M8.
+
+## M7: Part 4 (2026-12-19)
+
+- **Scope:** Part 4's models, tables and locked opening were done on 2026-12-14 (B-028 to B-047). M7 kept what was
+  still owed: T-703 run list (`docs/plans/part4-runs.md`, every promised run done), T-704 Amendment 2 to
+  `docs/prereg-part4.md` (published wording, Hugo's stop S4 decision; words only), and T-710, the run never promised
+  but missing. T-705 to T-707 were done in December under B-034 to B-047; T-708's model-card section exists (M5).
+- **T-710:** rule `docs/rule-part4-addback.md` committed and pushed (018ac59) before tests, brief and run. B-075
+  accepted. `scripts/m7_addback.sh` ran once under `run/heavy.lock`: 6,666,563 cells, 100,444,352 person-years and
+  173,925 events in all; in the development frame 2008-2017, 78,047,224 and 126,202, equal to the main run. Size odds
+  ratios without the add-back: 0.64, 0.43, 0.15 (3-4, 5-6, 7+ against 1-2), so "size holds" is false under the rule.
+  Independent check: crude departures per 1,000 person-years by size band from the cells (DuckDB, a different path
+  from the model) fall 2.32, 2.10, 1.61, 0.78. R warning: openMP only, already disclosed (`fit_warnings.py` PASS; a
+  planted warning fails it). Card row B3 updated.
+- **Cold audit** (fresh subagent, 2026-12-19): 0 blockers, 3 majors, all fixed. (1) The crude rates had no file and
+  my first figures included the 4 test departments: now `reports/robustez/sin_reagregar_tasas_crudas.csv`,
+  development only; its totals equal the main run's (78,047,224 and 126,202). (2) "The two counts bound it from both
+  sides" overclaimed: now "biased in opposite directions by construction; neither is shown to be a bound", with the
+  self-exclusion named. (3) The README's household headline now says it depends on counting emigrants back.
+  Minors: "CI 0.15 to 0.15" given to three decimals; the risk-set check compares totals only (accepted: the rule's
+  wording); `dev_frame(..., False)` keeps unlisted households, the same call as `src/part4_outputs.py`.
+- **Gate fix:** the coder note's counts follow B-075 (69 log entries for 68 briefs, 63 accepted).
+

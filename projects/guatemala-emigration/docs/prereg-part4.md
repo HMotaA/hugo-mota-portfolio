@@ -174,3 +174,17 @@ are shown beside the amended ones, labelled.
 
 **What does not change:** the winner (decided on the per-fold maps of §4), the bake-off scores, the refit draws,
 the seeds, the publication rules and the wording rules.
+
+## 11. Amendment 2 (2026-12-19): published wording (after results; Hugo's decision at stop S4)
+
+**What happened.** At stop S4 (2026-12-18) Hugo chose publication rule B for the project: tables by identity and
+language are published, and the lines "never a probability for a named person or household" and "not for screening
+people" are dropped from published copy. His reason: the project is read as a record of the work, not used on
+anyone. §5 (publication rule) and §7 (wording) carry those lines.
+**Change.** The sentence "Never a probability for a named person or household." in §5 and "Never a prediction for a
+person." in §7 no longer bind published copy. Everything else stays: the thresholds (1,000 person-years, 10
+events), complementary suppression, the "still abroad in 2018" titles, the proxy statements, and the ecological
+sentence that a group's rate is a municipal pattern, not a fact about any person or household.
+**Disclosed.** The results were seen before this change. It changes words only: no threshold, cell, model, score or
+published number moves, so it cannot be fitted to a result.
+**Re-scored.** All candidates: nothing to re-score; no estimate depends on these sentences.
