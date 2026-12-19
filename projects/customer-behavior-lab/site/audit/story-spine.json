@@ -1,7 +1,7 @@
 {
   "big_idea": "An algorithm learns from past data who is likely to say yes but can't see the person, so AI simulates each customer, from who they are, their situation and the moment, to understand how they might respond.",
   "approved_by_owner": true,
-  "three_minute": "A bank's history shows who said yes to past offers, and an algorithm trained on it can rank 31,294 real customers by how likely they are to say yes. But an algorithm only knows the past and the numbers: it can't see the person, why a likely customer still says no, or how they would react to a new offer, channel or moment. So the lab gives every customer an AI persona built from who they are (real bank data), their situation (a synthetic financial background) and the moment the offer arrives, and lets each one answer in their own words. A simulated message history then tests channels across 200 possible futures. Every layer stays labelled, and chapter 6 tests all of it on a year no model saw.",
+  "three_minute": "A bank's history shows who said yes to past offers, and an algorithm trained on it can rank 31,294 real customers by how likely they are to say yes. But an algorithm only knows the past and the numbers: it can't see the person, why a likely customer still says no, or how they would react to a new offer, channel or moment. So the lab gives every customer an AI persona built from who they are (real bank data), their situation (a synthetic financial background) and the moment the offer arrives, and lets each one answer in their own words. A simulated message history then tests channels across 200 possible futures. Every layer stays labelled, and on 2010, a year no model saw, the algorithm held its overall level but not its ranking, and the personas give the reasons a number can't.",
   "abt": {
     "and": "A bank's history shows who said yes, and an algorithm trained on it predicts who is likely to say yes next",
     "but": "it only learns from the past: it can't see the person, why they say no, or how they would react to a new offer",
@@ -9,13 +9,13 @@
   },
   "audience": "A hiring manager or product leader reading a PM portfolio, on a phone or laptop",
   "action": "Understand what an algorithm can and can't know, and how AI personas fill the gap, without mistaking a simulation for a prediction",
-  "protagonist": "the persona type the reader picks in chapter 1 or 2, carried through every chapter",
+  "protagonist": "one customer type, which the reader picks from the ten; the pick travels in the link, so every chapter that shows one type shows that same type",
   "protagonist_term": "type",
   "keywords": [
     "past",
     "yes",
     "persona",
-    "AI",
+    "AI persona",
     "simulated",
     "real"
   ],
@@ -41,7 +41,7 @@
       "path": "/",
       "file": "story-text/01-type-6.txt",
       "question": "Who are the customers?",
-      "answer": "31,294 customers, ten kinds of people; some kinds say yes far more often",
+      "answer": "31,294 real customers fall into ten kinds of people",
       "role": "setup"
     },
     {
