@@ -1,11 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
+import { settle, stillShot, turnEighth } from "./galaxy-turn";
 
 // M7 A2, F7 (plan section 5): every cluster on chapter 1 carries its name. At laptop and desktop widths all ten type
 // labels and the four ring labels show at the opening view, inside the canvas, apart and off the text (the existing
 // collision rule). Each shown type label stays readable: over 8 frames of one turn (dragged, as in
 // galaxy-legibility.spec.ts), no label has more than 10% of its box under 4.5:1 against its text colour (12 px text).
 // On a phone, where not every name fits on the canvas, the list under the galaxy is the key: it names all ten types.
-const EIGHTH_PX = Math.round((2 * Math.PI) / 8 / 0.008);
 const STAR: [number, number, number] = [234, 239, 245];
 
 async function open(page: Page, width: number) {
@@ -13,7 +13,7 @@ async function open(page: Page, width: number) {
   await page.setViewportSize({ width, height: 900 });
   await page.goto("/");
   await expect.poll(() => page.locator(".labels button[style*='translate']").count(), { timeout: 15_000 }).toBe(10);
-  await page.waitForTimeout(800);
+  await settle(page);
 }
 
 const shownLabels = (page: Page) =>
@@ -45,17 +45,9 @@ test.describe("M7 A2 F7: every cluster is named", () => {
       const worst = new Map<string, number>();
       const seen = new Map<string, number>();
       for (let k = 0; k < 8; k++) {
-        if (k > 0) {
-          const x0 = width - 80, y = 760;
-          await page.mouse.move(x0, y);
-          await page.mouse.down();
-          await page.mouse.move(x0 - EIGHTH_PX, y, { steps: 40 });
-          await page.waitForTimeout(150);
-          await page.mouse.up();
-          await page.waitForTimeout(600);
-        }
+        if (k > 0) await turnEighth(page, width);
+        const png = (await stillShot(page)).toString("base64");
         const list = (await shownLabels(page)).filter((l) => l.shown && !l.tick);
-        const png = (await page.screenshot()).toString("base64");
         const shares = await page.evaluate(
           async ({ png, list, star }) => {
             const bm = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());

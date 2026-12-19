@@ -1,10 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
+import { settle, stillShot, turnEighth } from "./galaxy-turn";
 
 // M7 A2, F2 (plan section 5, amendment 4): chapter 1's words stay readable while the galaxy turns. With reduced motion the
 // galaxy rests at the opening view; the test turns it by dragging (0.008 rad a pixel, src/galaxy/view.ts), an eighth of
 // a turn (about 98 px) at a time, so 8 frames cover one full turn without drawing every frame of the spin. In each frame the text is made transparent (its halo kept) and every word's box is compared with the word's own
 // colour: more than 10% of a word under 3:1 in any frame fails.
-const EIGHTH_PX = Math.round((2 * Math.PI) / 8 / 0.008);
 const COLOURS: Record<string, [number, number, number]> = { q: [248, 202, 101], eyebrow: [163, 172, 184], chip: [163, 172, 184] };
 const STAR: [number, number, number] = [234, 239, 245];
 
@@ -32,7 +32,7 @@ async function words(page: Page): Promise<Word[]> {
 
 /** Share of each word's box under 3:1 against its colour, from one screenshot (decoded in the page). */
 async function shares(page: Page, list: Word[]): Promise<number[]> {
-  const png = (await page.screenshot()).toString("base64");
+  const png = (await stillShot(page)).toString("base64");
   return page.evaluate(
     async ({ png, list, colours, star }) => {
       const bm = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());
@@ -69,22 +69,13 @@ test.describe("M7 A2 F2: chapter 1's words stay readable over the turning galaxy
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
       await page.waitForSelector(".sky canvas");
-      await page.waitForTimeout(1500);
+      await settle(page);
       await page.addStyleTag({ content: ".copy, .copy * { color: transparent !important } .copy .chip { border-color: transparent !important }" });
       const list = await words(page);
       expect(list.length).toBeGreaterThan(20);
       const worst = new Map<string, number>();
       for (let k = 0; k < 8; k++) {
-        if (k > 0) {
-          // a slow drag from an empty corner of the stage, so the release leaves almost no momentum
-          const x0 = width - 80, y = 760;
-          await page.mouse.move(x0, y);
-          await page.mouse.down();
-          await page.mouse.move(x0 - EIGHTH_PX, y, { steps: 40 });
-          await page.waitForTimeout(150);
-          await page.mouse.up();
-          await page.waitForTimeout(600);
-        }
+        if (k > 0) await turnEighth(page, width);
         (await shares(page, list)).forEach((s, i) => {
           const key = `${list[i]?.text} (y ${Math.round(list[i]?.y ?? 0)})`;
           worst.set(key, Math.max(worst.get(key) ?? 0, s));
