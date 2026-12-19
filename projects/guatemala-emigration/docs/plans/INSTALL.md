@@ -49,5 +49,9 @@ wheel, so plan for under 1 GB (an estimate; T-003 measures the real size after i
   358 packages in 4 s, `ignore-scripts=true`, `npm audit` 0 vulnerabilities. Installed size 374 MB, kept out of iCloud
   in `site/.deps.nosync/node_modules` with `site/node_modules` a link to it (the folder must keep the name
   `node_modules`: Playwright compiles any file outside a `/node_modules/` path, which broke axe-core).
+- The first copy lost most of its `.bin` links after it was renamed and moved (it had sat for about a minute as a
+  plain `node_modules` in iCloud's folder), so it went to the Trash and the same lock was installed again with
+  `site/scripts/install.sh`, which runs `npm ci` inside `site/.deps.nosync/` and links `site/node_modules` to it.
+  Use that script, not `npm ci` in `site/`, which would put the packages back in iCloud.
 - Playwright's Chromium was already in the shared cache (`~/Library/Caches/ms-playwright`); nothing downloaded.
 
