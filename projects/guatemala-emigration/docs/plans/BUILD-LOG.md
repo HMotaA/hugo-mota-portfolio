@@ -559,3 +559,64 @@ Nothing else in M3 waits on this choice.
   short ids for both passes; the cap inference labelled; the 876629f diff kept in `runs/desk-explain/`.
 - **Decided by Hugo (2026-12-18, M3 D3):** "Your recommendation": the first-written reading stands. D3 is a miss;
   the run after Amendment 1 is descriptive; by the rule's Failure line the site shows readings without explanations.
+
+## M4: error budget (branch feat/gtm-m4-budget, cut from feat/guatemala-emigration at b91d6e1)
+
+- 2026-12-18: Hugo merged M2 (#20, merge 20a0983) and M3 (#22, b91d6e1) on his word, both with CI green on their
+  heads; branches kept (deleting them waits for his word).
+- T-401 groundwork: `scripts/m4_inventory.py` classes every cell of the 2002 report by how it was accepted and
+  collects every value a reader recorded for it (A1 records, M1 reads; the A1 record keys' column numbers map to the
+  index's variables: 4,567 published values match, 0 differ, 19 unmapped). Of 75,468 cells: 68,997 accepted on one
+  Vision reading plus the column sum, 4,827 on two readers, 1,247 derived, 323 "one variant that makes the column
+  sum", 74 empty. Only 400, 530, 19 and 2 of them have another recorded value. So the sampler as written in EVALS
+  section 5 moves about 950 cells plus the 74 empty ones; cells checked by a printed column sum keep a draw only if
+  the sum still holds (rule 3), which is what protects the single-reading cells.
+- Vision OCR has no M1 representative error rate (masked by its decoy gate). Decision (judge, recorded): its sampler
+  weight is its error per table family computed from its M1 reads on the representative set, labelled a sampler
+  weight, not a reader score.
+- **Open for Hugo (stop S4, needed by T-704 in M7, does not block M4):** (1) Part 4 publication rule A (tables by
+  sex, age, year and area only) or B (also identity and language, with a stated purpose and the "never screen
+  people" line); (2) keep design-part4's locked test with the T-008 disclosure, or amend it. Recommendation: B and
+  keep. Part 4's pre-registration already reports identity and language (crossing 4 and the coefficients) with the
+  "never a probability for a named person" line, so B matches what PR #10 publishes; A would remove crossing 4 and
+  those coefficients.
+- **Decided by Hugo (2026-12-18, stop S4):** (1) Part 4 publication rule **B**: tables also by identity and language.
+  The phrases "never screen people" / "not for screening people" and "never a probability for a named person or
+  household" are dropped from published copy; his reason: "nobody except me will use this project, they will only
+  see what I accomplish". I raised the misuse risk once (identity and language tables without the guard line); he
+  kept the decision. The ecological sentence ("municipal patterns, not facts about any person or household") stays.
+  Applied now to the project CLAUDE.md wording rule and SITE.md; Part 4's rule (`docs/prereg-part4.md` line 109) by
+  amendment at T-704; `docs/results-part4.md` (lines 13 and 216, PR #10) when Part 4 is redone in M7.
+  (2) Part 4 locked test: **keep** as approved, no amendment and no further comment ("we didn't use the data to make
+  it work, and it was a computer, not a human"). The T-008 disclosure already committed stays as written.
+- **Decided by Hugo (2026-12-19, relayed with his own words "Keep the note"):** the "not a clean holdout" note on the
+  4 test departments stays in CLAUDE.md, and the one-line disclosure stays in Part 4's design and results docs.
+- T-401 rule `docs/prereg-error-budget.md` and its scorer `scripts/m4_score.py` (judge), with cold reviews by fresh
+  subagents before the commit:
+  - Round 1 (2026-12-19, FAIL, 0 blockers, 5 majors). It confirmed the pre-run finding independently: it rebuilt
+    `data/derived/dataset_dev.csv` from the index (0 differences on the 266 development rows), found no model input
+    outside `config/themes.json`, and, adding the record sets the rule leaves out (doubtful-cell rounds, tilt Vision,
+    manual reads, row reader), found 38 movable columns, still none a model input. Majors fixed: sources in and out
+    of scope named; weights split per reader and the four reader rates on one base (parsable reads; Vision's rate had
+    counted 165 non-reads as errors), departures from EVALS listed; B1 checked by the judge's scorer with manifest
+    hashes; no reduced timing path (stop and amend); the line under each finding says what is not covered (table 16,
+    department totals, single misreads, readings not on record). The row reader was added as a fourth reader.
+  - Round 2 (2026-12-19, FAIL, 0 blockers, 1 major): nothing could catch a sampler that does nothing. Fixed with B0,
+    the number of draws that move a filled cell must lie in 22 to 58 (99.9% binomial range; exact probability per
+    draw 0.195446, `moving_chance` in `scripts/m4_inventory.py`, matching the reviewer's own estimate of about 39 of
+    200), and `check_draws` refuses values that are not candidates or equal the published value. Minors fixed:
+    draw-0 reproduction check in the scorer, field names, determinism pinned, PLAN 4.5 departure listed, dates UTC.
+  - The inventory now counts 961 cells with another value (row reader included), 421 columns with one, 28 movable.
+- T-402 to T-404 (2026-12-19): draws by B-067, refits by B-068 (both first attempt, byte-identical). Draw 0 refit
+  1,535 s; 0 draws changed a model input; scorer exit 0, every claim 200 of 200 (`docs/results-error-budget.md`).
+  A probe of the draw-0 refit started by the judge before B-068 was stopped by its PIDs once the runner existed,
+  to avoid running the same fit twice.
+- New warning found (improvement loop, CLAUDE.md section 2). **What:** the draw-0 refit kept every R stderr and
+  logged "NaNs produced" in mgcv's deviance residuals in 4 of Part 2's 200 department-subset refits. **Who caught
+  it:** the M4 run's own capture and `fit_warnings.py`, not a review. **Root cause:** the 2026-12-09 ds-audit C1
+  rerun 20 of the 200 subset refits with stderr kept and assumed the other 180 clean because they use the same
+  engine; a sample of a family of fits was read as proof for the whole family. **Fix here:** all 200 refitted one
+  per process with their own logs: 4 warn, the same count as the draw-0 log, every estimate, standard error and variance term finite;
+  disclosed in `reports/budget/disclosed_warnings.json` and the results doc; `fit_warnings.py` on both logs added
+  to `.gates`. **Proposed studio lesson (Hugo's approval, studio edit):** ds-audit C1 "zero warnings for a family
+  of fits needs every fit's stderr, or the rerun sample is named and the claim limited to it".

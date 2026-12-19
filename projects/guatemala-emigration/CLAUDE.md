@@ -55,7 +55,9 @@ below the municipality.
 
 **Wording** (`story-audit`). Municipal level only, association never cause, never a statement about a person or a
 household, never "people of type X leave". Part 4: "people with these traits in 2008–2017 left at about X% a year,
-and were still abroad in 2018". Every group view carries the ecological sentence and "not for screening people".
+and were still abroad in 2018". Every group view carries the ecological sentence. Part 4 publishes option B (tables by
+identity and language too); the "not for screening people" and "never a probability for a named person or
+household" lines are dropped from published copy (Hugo, stop S4, 2026-12-18).
 
 **Git.** Repo `HMotaA/hugo-mota-portfolio`. One branch and one PR per milestone, cut from and merged into
 `feat/guatemala-emigration` (HANDOFF §2). Never push to `main` or to `feat/guatemala-emigration` directly, never

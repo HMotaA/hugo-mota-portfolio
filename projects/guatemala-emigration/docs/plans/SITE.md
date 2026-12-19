@@ -27,7 +27,8 @@ boundaries). Legends say "% of households", never a bare "%".
 **Global rules:** every number comes from `site/public/data/*.json` produced by `make site-data` (no typed numbers);
 every chart has a text summary and a data table toggle; reduced motion swaps animation for the final state;
 checked at 375, 768, 1,024 and 1,440 px; keyboard reachable; every group view shows the ecological sentence:
-"These are municipal patterns, not facts about any person or household. Not for screening people."
+"These are municipal patterns, not facts about any person or household." (The "Not for screening people" sentence was
+dropped by Hugo at stop S4, 2026-12-18.)
 
 ## 0. First screen
 

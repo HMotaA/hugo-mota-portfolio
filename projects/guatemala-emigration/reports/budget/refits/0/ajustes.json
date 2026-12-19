@@ -1,0 +1,668 @@
+{
+ "1": {
+  "d": {
+   "depth": 3,
+   "trees": 50
+  },
+  "e": {
+   "length_scales": {
+    "Age": 1000.0,
+    "Education": 5.053672,
+    "Farm": 4.580381,
+    "Housing": 2.675094,
+    "Identity__idioma_maya": 3.503457,
+    "Identity__maya": 4.487872,
+    "Labour": 1000.0,
+    "Services": 4.013829,
+    "Urban__urbana": 2.870267,
+    "dist_capital_km": 0.888818,
+    "dist_frontera_mx_km": 0.868533,
+    "emig_previa_1992_2002_pct": 0.097512
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 2.081386,
+    "Education": 3.238306,
+    "Farm": 1.454066,
+    "Housing": 2.259242,
+    "Identity__idioma_maya": 0.168355,
+    "Identity__maya": 3.182306,
+    "Labour": 0.709897,
+    "Services": 0.519205,
+    "Urban__urbana": 220.660397,
+    "dist_capital_km": 0.616009,
+    "dist_frontera_mx_km": 0.447647
+   }
+  }
+ },
+ "11": {
+  "d": {
+   "depth": 2,
+   "trees": 100
+  },
+  "e": {
+   "length_scales": {
+    "Age": 1000.0,
+    "Education": 4.138791,
+    "Farm": 3.372589,
+    "Housing": 2.713258,
+    "Identity__idioma_maya": 3.629038,
+    "Identity__maya": 5.01093,
+    "Labour": 1000.0,
+    "Services": 3.945146,
+    "Urban__urbana": 2.657541,
+    "dist_capital_km": 0.848971,
+    "dist_frontera_mx_km": 0.885049,
+    "emig_previa_1992_2002_pct": 0.10078
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 2.026254,
+    "Education": 4.743963,
+    "Farm": 1.242993,
+    "Housing": 2.128987,
+    "Identity__idioma_maya": 0.183999,
+    "Identity__maya": 2.042454,
+    "Labour": 0.658527,
+    "Services": 0.448216,
+    "Urban__urbana": 9.134457,
+    "dist_capital_km": 0.517099,
+    "dist_frontera_mx_km": 0.51608
+   }
+  }
+ },
+ "13": {
+  "d": {
+   "depth": 2,
+   "trees": 50
+  },
+  "e": {
+   "length_scales": {
+    "Age": 1000.0,
+    "Education": 4.059326,
+    "Farm": 4.451576,
+    "Housing": 2.841327,
+    "Identity__idioma_maya": 3.567054,
+    "Identity__maya": 5.824627,
+    "Labour": 1000.0,
+    "Services": 3.787684,
+    "Urban__urbana": 2.75252,
+    "dist_capital_km": 0.805874,
+    "dist_frontera_mx_km": 0.87269,
+    "emig_previa_1992_2002_pct": 0.11269
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 1000.0,
+    "Education": 1000.0,
+    "Farm": 1.024237,
+    "Housing": 2.296159,
+    "Identity__idioma_maya": 0.202545,
+    "Identity__maya": 2.270187,
+    "Labour": 0.748792,
+    "Services": 0.465115,
+    "Urban__urbana": 1000.0,
+    "dist_capital_km": 0.416795,
+    "dist_frontera_mx_km": 0.586015
+   }
+  }
+ },
+ "14": {
+  "d": {
+   "depth": 3,
+   "trees": 100
+  },
+  "e": {
+   "length_scales": {
+    "Age": 3.990743,
+    "Education": 1.705726,
+    "Farm": 1.87268,
+    "Housing": 1.615671,
+    "Identity__idioma_maya": 1.184832,
+    "Identity__maya": 9.371672,
+    "Labour": 11.516646,
+    "Services": 0.990051,
+    "Urban__urbana": 2.784072,
+    "dist_capital_km": 1000.0,
+    "dist_frontera_mx_km": 0.848761,
+    "emig_previa_1992_2002_pct": 1.452499
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 0.994282,
+    "Education": 3.847546,
+    "Farm": 1.347645,
+    "Housing": 1.087262,
+    "Identity__idioma_maya": 0.211942,
+    "Identity__maya": 1.092091,
+    "Labour": 2.150615,
+    "Services": 0.456869,
+    "Urban__urbana": 302.180275,
+    "dist_capital_km": 8.877453,
+    "dist_frontera_mx_km": 0.610603
+   }
+  }
+ },
+ "16": {
+  "d": {
+   "depth": 3,
+   "trees": 100
+  },
+  "e": {
+   "length_scales": {
+    "Age": 14.432675,
+    "Education": 6.02191,
+    "Farm": 2.90782,
+    "Housing": 2.037452,
+    "Identity__idioma_maya": 4.181957,
+    "Identity__maya": 8.124154,
+    "Labour": 1000.0,
+    "Services": 4.713286,
+    "Urban__urbana": 2.443987,
+    "dist_capital_km": 1.230481,
+    "dist_frontera_mx_km": 0.6951,
+    "emig_previa_1992_2002_pct": 1.232109
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 1.651133,
+    "Education": 1000.0,
+    "Farm": 1.553677,
+    "Housing": 1.672608,
+    "Identity__idioma_maya": 0.186222,
+    "Identity__maya": 1.720325,
+    "Labour": 0.584093,
+    "Services": 0.436654,
+    "Urban__urbana": 1000.0,
+    "dist_capital_km": 0.728831,
+    "dist_frontera_mx_km": 0.539189
+   }
+  }
+ },
+ "17": {
+  "d": {
+   "depth": 3,
+   "trees": 50
+  },
+  "e": {
+   "length_scales": {
+    "Age": 1000.0,
+    "Education": 4.318747,
+    "Farm": 3.650123,
+    "Housing": 2.694318,
+    "Identity__idioma_maya": 3.706084,
+    "Identity__maya": 5.566581,
+    "Labour": 1000.0,
+    "Services": 4.220306,
+    "Urban__urbana": 2.783379,
+    "dist_capital_km": 0.980425,
+    "dist_frontera_mx_km": 0.839454,
+    "emig_previa_1992_2002_pct": 0.106574
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 2.033638,
+    "Education": 4.989801,
+    "Farm": 1.276224,
+    "Housing": 2.218321,
+    "Identity__idioma_maya": 0.184644,
+    "Identity__maya": 2.048514,
+    "Labour": 0.6567,
+    "Services": 0.448131,
+    "Urban__urbana": 957.594367,
+    "dist_capital_km": 0.657104,
+    "dist_frontera_mx_km": 0.490986
+   }
+  }
+ },
+ "18": {
+  "d": {
+   "depth": 2,
+   "trees": 100
+  },
+  "e": {
+   "length_scales": {
+    "Age": 594.079162,
+    "Education": 3.777925,
+    "Farm": 3.27551,
+    "Housing": 2.648602,
+    "Identity__idioma_maya": 3.716531,
+    "Identity__maya": 5.662005,
+    "Labour": 1000.0,
+    "Services": 4.167409,
+    "Urban__urbana": 2.672974,
+    "dist_capital_km": 0.79548,
+    "dist_frontera_mx_km": 0.978413,
+    "emig_previa_1992_2002_pct": 0.103152
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 2.271891,
+    "Education": 98.721541,
+    "Farm": 1.211332,
+    "Housing": 2.246801,
+    "Identity__idioma_maya": 0.172916,
+    "Identity__maya": 2.061677,
+    "Labour": 0.683394,
+    "Services": 0.443957,
+    "Urban__urbana": 182.41675,
+    "dist_capital_km": 0.4456,
+    "dist_frontera_mx_km": 0.570865
+   }
+  }
+ },
+ "19": {
+  "d": {
+   "depth": 2,
+   "trees": 100
+  },
+  "e": {
+   "length_scales": {
+    "Age": 474.92569,
+    "Education": 3.974231,
+    "Farm": 3.414645,
+    "Housing": 2.640676,
+    "Identity__idioma_maya": 3.619604,
+    "Identity__maya": 5.632773,
+    "Labour": 417.280824,
+    "Services": 4.085479,
+    "Urban__urbana": 2.654332,
+    "dist_capital_km": 0.825797,
+    "dist_frontera_mx_km": 0.856498,
+    "emig_previa_1992_2002_pct": 0.102872
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 1.854406,
+    "Education": 163.860337,
+    "Farm": 1.238655,
+    "Housing": 2.066331,
+    "Identity__idioma_maya": 0.185065,
+    "Identity__maya": 2.026622,
+    "Labour": 0.665599,
+    "Services": 0.449643,
+    "Urban__urbana": 5.063283,
+    "dist_capital_km": 0.475682,
+    "dist_frontera_mx_km": 0.550133
+   }
+  }
+ },
+ "20": {
+  "d": {
+   "depth": 2,
+   "trees": 100
+  },
+  "e": {
+   "length_scales": {
+    "Age": 1000.0,
+    "Education": 4.876977,
+    "Farm": 3.618639,
+    "Housing": 2.580602,
+    "Identity__idioma_maya": 3.652374,
+    "Identity__maya": 6.115316,
+    "Labour": 1000.0,
+    "Services": 3.983363,
+    "Urban__urbana": 2.809787,
+    "dist_capital_km": 0.816607,
+    "dist_frontera_mx_km": 0.899364,
+    "emig_previa_1992_2002_pct": 0.103075
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 2.402494,
+    "Education": 2.572032,
+    "Farm": 1.251428,
+    "Housing": 2.367291,
+    "Identity__idioma_maya": 0.175525,
+    "Identity__maya": 2.583124,
+    "Labour": 0.697055,
+    "Services": 0.545055,
+    "Urban__urbana": 34.954756,
+    "dist_capital_km": 0.594543,
+    "dist_frontera_mx_km": 0.454182
+   }
+  }
+ },
+ "21": {
+  "d": {
+   "depth": 2,
+   "trees": 100
+  },
+  "e": {
+   "length_scales": {
+    "Age": 1000.0,
+    "Education": 3.951021,
+    "Farm": 3.350409,
+    "Housing": 2.749171,
+    "Identity__idioma_maya": 3.803558,
+    "Identity__maya": 4.817865,
+    "Labour": 1000.0,
+    "Services": 3.957536,
+    "Urban__urbana": 2.737763,
+    "dist_capital_km": 0.838376,
+    "dist_frontera_mx_km": 0.890893,
+    "emig_previa_1992_2002_pct": 0.092734
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 2.510804,
+    "Education": 4.682912,
+    "Farm": 1.101541,
+    "Housing": 2.243296,
+    "Identity__idioma_maya": 0.191701,
+    "Identity__maya": 2.13673,
+    "Labour": 0.692795,
+    "Services": 0.438389,
+    "Urban__urbana": 327.556413,
+    "dist_capital_km": 0.485492,
+    "dist_frontera_mx_km": 0.509837
+   }
+  }
+ },
+ "22": {
+  "d": {
+   "depth": 3,
+   "trees": 100
+  },
+  "e": {
+   "length_scales": {
+    "Age": 1000.0,
+    "Education": 4.124809,
+    "Farm": 3.254126,
+    "Housing": 2.497963,
+    "Identity__idioma_maya": 3.801071,
+    "Identity__maya": 5.607847,
+    "Labour": 1000.0,
+    "Services": 3.759536,
+    "Urban__urbana": 2.659458,
+    "dist_capital_km": 0.832196,
+    "dist_frontera_mx_km": 1.023741,
+    "emig_previa_1992_2002_pct": 0.092384
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 221.503697,
+    "Education": 3.910451,
+    "Farm": 1.272763,
+    "Housing": 2.114822,
+    "Identity__idioma_maya": 0.176694,
+    "Identity__maya": 2.651036,
+    "Labour": 0.676965,
+    "Services": 0.496829,
+    "Urban__urbana": 4.135565,
+    "dist_capital_km": 0.621077,
+    "dist_frontera_mx_km": 0.503719
+   }
+  }
+ },
+ "3": {
+  "d": {
+   "depth": 2,
+   "trees": 100
+  },
+  "e": {
+   "length_scales": {
+    "Age": 1000.0,
+    "Education": 3.799583,
+    "Farm": 2.953478,
+    "Housing": 2.636225,
+    "Identity__idioma_maya": 3.074907,
+    "Identity__maya": 1000.0,
+    "Labour": 1000.0,
+    "Services": 1000.0,
+    "Urban__urbana": 2.847397,
+    "dist_capital_km": 0.820525,
+    "dist_frontera_mx_km": 0.803791,
+    "emig_previa_1992_2002_pct": 0.109583
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 1.859138,
+    "Education": 3.194409,
+    "Farm": 0.993423,
+    "Housing": 2.397787,
+    "Identity__idioma_maya": 0.186703,
+    "Identity__maya": 1000.0,
+    "Labour": 0.686857,
+    "Services": 0.477575,
+    "Urban__urbana": 788.798542,
+    "dist_capital_km": 0.56271,
+    "dist_frontera_mx_km": 0.46711
+   }
+  }
+ },
+ "4": {
+  "d": {
+   "depth": 2,
+   "trees": 50
+  },
+  "e": {
+   "length_scales": {
+    "Age": 364.491075,
+    "Education": 3.788713,
+    "Farm": 3.230372,
+    "Housing": 2.754121,
+    "Identity__idioma_maya": 3.184104,
+    "Identity__maya": 4.988301,
+    "Labour": 1000.0,
+    "Services": 3.639703,
+    "Urban__urbana": 3.109348,
+    "dist_capital_km": 0.859305,
+    "dist_frontera_mx_km": 0.848278,
+    "emig_previa_1992_2002_pct": 0.10114
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 1.91295,
+    "Education": 3.199668,
+    "Farm": 1.322715,
+    "Housing": 2.506124,
+    "Identity__idioma_maya": 0.15948,
+    "Identity__maya": 3.868518,
+    "Labour": 0.670596,
+    "Services": 0.441895,
+    "Urban__urbana": 352.277981,
+    "dist_capital_km": 0.522626,
+    "dist_frontera_mx_km": 0.510888
+   }
+  }
+ },
+ "5": {
+  "d": {
+   "depth": 2,
+   "trees": 100
+  },
+  "e": {
+   "length_scales": {
+    "Age": 1000.0,
+    "Education": 4.655998,
+    "Farm": 3.226037,
+    "Housing": 3.245987,
+    "Identity__idioma_maya": 3.747711,
+    "Identity__maya": 5.334159,
+    "Labour": 1000.0,
+    "Services": 3.443614,
+    "Urban__urbana": 2.580152,
+    "dist_capital_km": 0.843745,
+    "dist_frontera_mx_km": 0.78787,
+    "emig_previa_1992_2002_pct": 0.141749
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 2.403951,
+    "Education": 273.604739,
+    "Farm": 1.123938,
+    "Housing": 2.145419,
+    "Identity__idioma_maya": 0.191546,
+    "Identity__maya": 1.861453,
+    "Labour": 0.665113,
+    "Services": 0.425876,
+    "Urban__urbana": 101.019513,
+    "dist_capital_km": 0.417721,
+    "dist_frontera_mx_km": 0.529941
+   }
+  }
+ },
+ "6": {
+  "d": {
+   "depth": 3,
+   "trees": 50
+  },
+  "e": {
+   "length_scales": {
+    "Age": 1000.0,
+    "Education": 3.309899,
+    "Farm": 3.387763,
+    "Housing": 3.885479,
+    "Identity__idioma_maya": 3.374025,
+    "Identity__maya": 5.347611,
+    "Labour": 1000.0,
+    "Services": 4.152309,
+    "Urban__urbana": 2.555022,
+    "dist_capital_km": 0.843025,
+    "dist_frontera_mx_km": 0.847018,
+    "emig_previa_1992_2002_pct": 0.099926
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 1000.0,
+    "Education": 2.907214,
+    "Farm": 1.206215,
+    "Housing": 4.593759,
+    "Identity__idioma_maya": 0.179182,
+    "Identity__maya": 3.043502,
+    "Labour": 0.701389,
+    "Services": 0.466517,
+    "Urban__urbana": 635.668276,
+    "dist_capital_km": 0.64409,
+    "dist_frontera_mx_km": 0.37872
+   }
+  }
+ },
+ "7": {
+  "d": {
+   "depth": 2,
+   "trees": 200
+  },
+  "e": {
+   "length_scales": {
+    "Age": 1000.0,
+    "Education": 1000.0,
+    "Farm": 3.421157,
+    "Housing": 1.989548,
+    "Identity__idioma_maya": 4.06275,
+    "Identity__maya": 6.429455,
+    "Labour": 1000.0,
+    "Services": 3.450595,
+    "Urban__urbana": 4.806241,
+    "dist_capital_km": 0.882032,
+    "dist_frontera_mx_km": 0.69092,
+    "emig_previa_1992_2002_pct": 0.783559
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 3.640982,
+    "Education": 2.024603,
+    "Farm": 1.283212,
+    "Housing": 1.528436,
+    "Identity__idioma_maya": 0.220546,
+    "Identity__maya": 302.169851,
+    "Labour": 1000.0,
+    "Services": 3.226647,
+    "Urban__urbana": 1.527604,
+    "dist_capital_km": 0.911381,
+    "dist_frontera_mx_km": 0.500194
+   }
+  }
+ },
+ "8": {
+  "d": {
+   "depth": 3,
+   "trees": 50
+  },
+  "e": {
+   "length_scales": {
+    "Age": 930.236883,
+    "Education": 4.382527,
+    "Farm": 4.155172,
+    "Housing": 3.06034,
+    "Identity__idioma_maya": 3.548052,
+    "Identity__maya": 6.597969,
+    "Labour": 1000.0,
+    "Services": 3.604741,
+    "Urban__urbana": 2.766984,
+    "dist_capital_km": 0.872615,
+    "dist_frontera_mx_km": 0.901886,
+    "emig_previa_1992_2002_pct": 0.103644
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 0.999412,
+    "Education": 4.747502,
+    "Farm": 1.248577,
+    "Housing": 0.50264,
+    "Identity__idioma_maya": 0.201283,
+    "Identity__maya": 1.561656,
+    "Labour": 1.190648,
+    "Services": 0.600906,
+    "Urban__urbana": 1000.0,
+    "dist_capital_km": 4.864238,
+    "dist_frontera_mx_km": 0.597517
+   }
+  }
+ },
+ "9": {
+  "d": {
+   "depth": 2,
+   "trees": 50
+  },
+  "e": {
+   "length_scales": {
+    "Age": 466.068571,
+    "Education": 2.655074,
+    "Farm": 14.807522,
+    "Housing": 3.623511,
+    "Identity__idioma_maya": 522.071015,
+    "Identity__maya": 5.290517,
+    "Labour": 1000.0,
+    "Services": 3.23318,
+    "Urban__urbana": 2.779057,
+    "dist_capital_km": 0.755047,
+    "dist_frontera_mx_km": 0.94492,
+    "emig_previa_1992_2002_pct": 0.01
+   }
+  },
+  "e_lineal": {
+   "length_scales": {
+    "Age": 2.014478,
+    "Education": 757.138781,
+    "Farm": 1.297162,
+    "Housing": 1.951309,
+    "Identity__idioma_maya": 0.174328,
+    "Identity__maya": 1.635513,
+    "Labour": 0.693015,
+    "Services": 0.443557,
+    "Urban__urbana": 1000.0,
+    "dist_capital_km": 0.56142,
+    "dist_frontera_mx_km": 0.533937
+   }
+  }
+ }
+}

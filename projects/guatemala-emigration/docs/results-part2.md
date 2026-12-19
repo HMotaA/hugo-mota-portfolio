@@ -27,6 +27,17 @@ More educated municipalities had higher odds, but with income unmeasured this is
 under every check. The border distance and education do not survive a Holm adjustment across the 12 coefficients,
 and the border distance and earlier emigration lose their signal once a spatial term is added.
 
+**Reading error** (M4, `docs/results-error-budget.md`, rule 5d6375d), for each of the four findings above: Reading
+error: 0 of 200 draws changed a model input, and the claim held in 200 of 200. Not covered: table 16, the department
+totals, single misreads (the column totals rule them out) and readings not on record. Table 16 is the only input of
+the earlier-emigration finding, so for that row the line tests nothing.
+
+**Fit warning found later** (2026-12-19, M4; `docs/results-error-budget.md`, Fit warnings): 4 of the 200
+department-subset refits behind "Sign kept" (subsets 23, 191, 193 and 197, counted from 0) log "NaNs produced" in
+mgcv's deviance residuals. Refitted one per process, every estimate, standard error and variance term of all 200 fits
+is finite (`reports/budget/subset_check.json`), and the M4 draw-0 refit reproduces every "Sign kept" share to 6
+decimals. No number in this table changes. The 2026-12-09 audit had rerun only 20 of the 200 with stderr kept.
+
 ## Not stable
 
 | Theme | Label | Estimate (95% interval) | Sign kept | Why not stable |
