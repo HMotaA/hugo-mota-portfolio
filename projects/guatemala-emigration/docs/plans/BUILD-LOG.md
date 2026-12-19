@@ -633,3 +633,23 @@ Nothing else in M3 waits on this choice.
   result. Minors: spatial-sensitivity roles, four computed-after checks added as rows, look-alike rule (D-31),
   Vision OCR's missing score, universe wording, suppression rules, and B-038's rejected first run in the coder note.
 
+
+## Incident: municipal counts under the suppression limits (2026-12-19)
+
+- **Found** by the judge while drawing up M6's allow-list (aggregate counts only): `reports/gap_map.csv` showed
+  `y` < 10 for 13 municipalities and `n` < 1,000 for 6 (17 distinct: 15 development, 2 test). Five prediction
+  files showed the same `y`. On `main` and the feature branches since 2026-12-08. The results doc quoted Lanquín's
+  gap, which with the published prediction gives its count back.
+- **Stopped** M6 and told Hugo, per `docs/runbooks/incident.md`. Hugo (2026-12-19, in this session): "Please make
+  good decision, don't wait for my approval". Decision, D-35: no history rewrite (force-push is forbidden, every
+  merged PR would break, and the source is INE's public microdata); hide the values in published report tables;
+  keep `data/derived/` (the study's input, read by about 20 tests and every rerun, never by the site or agent).
+- **Fix.** Failing test first (`tests/test_municipal_suppression.py`: 7 failures before the fix, 14 passes after);
+  `scripts/mask_municipal.py` empties only the listed cells (byte-preserving, idempotent); results doc and rule
+  amended with dates.
+- **Root cause.** The suppression rule listed its families by hand and asserted that prediction tables hold no
+  counts; nothing read the headers. The municipal minimum had no table at all in `config/suppression_families.json`.
+- **Prevention.** The registry check in the new test reads every tracked `reports/*.csv` header; the project
+  skill `suppression-check` gains rule 6. Proposed studio lesson (for Hugo; studio edits need his yes): in
+  `code-audit` or `data-audit`, "a list of tables that hold sensitive counts is built from the files' headers by a
+  test, never written by hand".

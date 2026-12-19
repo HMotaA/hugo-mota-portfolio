@@ -55,8 +55,13 @@ def test_per_department() -> None:
 
 def test_real_outputs(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """On the committed comparison: border, capital and earlier emigration are read; 18 departments, 266 rows."""
-    for f in ["ajustes.json", "predicciones.csv"]:
-        (tmp_path / f).write_bytes((ROOT / "reports/prediccion" / f).read_bytes())
+    (tmp_path / "ajustes.json").write_bytes((ROOT / "reports/prediccion/ajustes.json").read_bytes())
+    # The published file hides y for 15 small municipalities (D-35); restore it from the study input.
+    pred = pd.read_csv(ROOT / "reports/prediccion/predicciones.csv")
+    target = pd.read_csv(ROOT / "data/derived/target_2018_dev.csv")[["muni_2002", "hogares_emig_2008_2018"]]
+    pred = pred.merge(target, on="muni_2002", how="left", validate="many_to_one")
+    pred["y"] = pred["hogares_emig_2008_2018"]
+    pred.drop(columns="hogares_emig_2008_2018").to_csv(tmp_path / "predicciones.csv", index=False)
     assert su.main([str(tmp_path)]) == 0
     assert json.loads(capsys.readouterr().out) == {"se_leen": ["dist_frontera_mx_km", "dist_capital_km",
                                                                 "emig_previa_1992_2002_pct"]}

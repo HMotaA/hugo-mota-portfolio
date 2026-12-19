@@ -17,3 +17,9 @@ description: Use before writing any table to reports/ that may be published, any
 4. Every exporter and the agent's `query_aggregates` call `suppress.py`; a test fails if a site JSON or a recorded
    answer contains a value flagged suppressed.
 5. A leak is an incident (`docs/runbooks/incident.md`).
+6. **Which tables hold counts is read from the headers, never asserted** (incident 2026-12-19, D-35). The gap map
+   and five prediction files carried municipal emigrant counts (`y`, `n`) for two weeks because the audit's rule
+   said "predictions hold no counts". `tests/test_municipal_suppression.py` lists every tracked CSV under
+   `reports/` with `muni_2002` and `y`; a new one fails until it is masked and listed. A value that, with a
+   published prediction and base, gives a count back (an observed share, a gap) is hidden with the count.
+   After a rerun rewrites a masked file, run `scripts/mask_municipal.py`.
