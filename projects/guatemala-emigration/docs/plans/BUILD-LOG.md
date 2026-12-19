@@ -647,3 +647,12 @@ Nothing else in M3 waits on this choice.
   Independent check: crude departures per 1,000 person-years by size band from the cells (DuckDB, a different path
   from the model) fall 2.32, 2.10, 1.61, 0.78. R warning: openMP only, already disclosed (`fit_warnings.py` PASS; a
   planted warning fails it). Card row B3 updated.
+- **Cold audit** (fresh subagent, 2026-12-19): 0 blockers, 3 majors, all fixed. (1) The crude rates had no file and
+  my first figures included the 4 test departments: now `reports/robustez/sin_reagregar_tasas_crudas.csv`,
+  development only; its totals equal the main run's (78,047,224 and 126,202). (2) "The two counts bound it from both
+  sides" overclaimed: now "biased in opposite directions by construction; neither is shown to be a bound", with the
+  self-exclusion named. (3) The README's household headline now says it depends on counting emigrants back.
+  Minors: "CI 0.15 to 0.15" given to three decimals; the risk-set check compares totals only (accepted: the rule's
+  wording); `dev_frame(..., False)` keeps unlisted households, the same call as `src/part4_outputs.py`.
+- **Gate fix:** the coder note's counts follow B-075 (69 log entries for 68 briefs, 63 accepted).
+

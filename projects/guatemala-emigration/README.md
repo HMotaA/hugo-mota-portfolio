@@ -28,7 +28,8 @@ These are municipal patterns, not facts about any person or household.
    No number of types passes the rule; the 2-type fallback is reported as unstable. The gap map flags 33 of 331
    municipalities as having more or less emigration than their 2002 conditions predicted: less in 11 of Alta
    Verapaz's 16 municipalities, more in the western highlands (12 of the 15 flagged "more").
-4. **Large households with young children had an emigrant about twice as often**
+4. **Large households with young children had an emigrant about twice as often, when emigrants are counted back
+   into their household**
    ([Part 3, households](docs/results-part3-households.md)). Of 3 household types, the one with 5 or more people
    and 3 or more children under 10 had an emigrant who left in 2008–2018 in 7.2% of households, against 3.83%
    overall (4.1% to 10.7% when whole departments are resampled). Part of that gap is size alone: a bigger household

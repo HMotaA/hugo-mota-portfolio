@@ -146,10 +146,14 @@ disappeared.
 written before the run; descriptive, computed after). The same model on the same risk set (78,047,224 person-years
 and 126,202 departures in 2008–2017, equal to the main run), with each household counted only by the people listed
 in it in 2018, gives odds ratios against 1–2 members of 0.64 (CI 0.63 to 0.65) for 3–4, 0.43 (CI 0.42 to 0.44) for
-5–6 and 0.15 (CI 0.15 to 0.15) for 7 or more, against 4.57, 7.34 and 7.24 with the add-back. Crude rates without the
-add-back fall from 2.3 to 0.8 departures per 1,000 person-years from the smallest to the largest band. Under the rule
-fixed before the run, size does not hold: its direction depends on how members are counted, the two counts bound it
-from both sides, and size stays reported but not read. Children reverse too (1.44 and 1.65 against 0.73 and 0.42).
+5–6 and 0.151 (CI 0.147 to 0.154) for 7 or more, against 4.57, 7.34 and 7.24 with the add-back. Crude rates in
+the development departments without the add-back fall from 2.23 to 0.74 departures per 1,000 person-years from the
+smallest band to the largest (`reports/robustez/sin_reagregar_tasas_crudas.csv`). Under the rule fixed before the
+run, size does not hold. The two counts are biased in opposite directions by construction: with the add-back, every
+person who left counts in a household that includes them; without it, each one counts in a household that leaves
+out themselves and every other emigrant, and a household whose 2018 members were all born later falls in the 1–2
+band. Neither count is shown to be a bound, so the true association with size is not identified, and size stays
+reported but not read. Children reverse too (1.44 and 1.65 against 0.73 and 0.42).
 The other traits were not refitted. Outputs: `reports/robustez/sin_reagregar_*.csv`.
 
 **Municipal inputs** (12 per-SD coefficients, descriptive, computed after; Holm adjustment across the 12): earlier
