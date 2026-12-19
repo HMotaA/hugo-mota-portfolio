@@ -803,4 +803,15 @@ Nothing else in M3 waits on this choice.
   "contains or borders" claim is checked by this script.
 - **T-802b next:** dissolve to 331 municipalities and 22 departments and write the TopoJSON with mapshaper, after
   the site scaffold's package lock is shown to Hugo (INSTALL.md item 4).
+- **T-803 started (2026-12-19): site package lock, not installed.** `site/package.json` takes Customer Behavior
+  Lab's stack (React 19, react-router, Vite, Vitest, Playwright and axe, ESLint, Lighthouse, TypeScript) without
+  three.js and its fonts (fonts wait for DESIGN.md), and adds d3-geo, d3-scale, d3-shape, topojson-client and their
+  types. `site/.npmrc` is CBL's (`ignore-scripts=true`, `engine-strict`, `save-exact`). The lock was resolved with
+  `npm install --package-lock-only --ignore-scripts`: no `node_modules`, nothing installed.
+  **Build tool for the maps, waiting for Hugo:** INSTALL.md item 4 names mapshaper. Its lock adds 211 packages over
+  CBL's, 3 with install scripts (two native `better-sqlite3` builds and `msgpackr-extract`, for GeoPackage and
+  binary formats the site never reads). The proposed lock replaces it with `topojson-server` 3.0.1 and
+  `topojson-simplify` 3.0.3 (ISC, same author as topojson-client): 406 packages, 23 new over CBL's, all d3 and
+  topojson, no new install script; dissolving uses topojson-client's `merge`. `npm audit` finds 0 vulnerabilities
+  in both. Lock SHA-256 `3fd9baef…d6ee`.
 
