@@ -703,3 +703,11 @@ Nothing else in M3 waits on this choice.
   reasonable document other than the one the question names; "will leave" and "because of" once each.
 - **Iteration 3:** the label rule moved to the top with a fixed list of words; definitions quoted and cited from
   the defining document (results-* for a result); the banned words listed, denials included.
+- **dev-3** (iteration 3, `results/agent/dev-3.json`): numeric exactness 37 of 40, citation 42 of 50, trap recall
+  23 of 30, refusal precision 23 of 23, suppressed 0, wording 2 scorer hits and 0 `claim_check` FAILs, schema-valid
+  73 of 80. The 7 invalid answers are all refusals: replaying three dev traps with the final text recorded showed
+  each refusal JSON without `answer_short` (the new rule block at the top crowded out the format). Numeric misses:
+  "Part 2", "at the 90% level"; six definitions cite another document than the one the question names.
+- **Iteration 4, the last allowed:** a refusal example with all six fields and the warning that a missing field
+  throws the answer away; "at the 90% level" added to the label list. Whatever dev-4 shows, this prompt goes to
+  the sealed half (prereg selection step 2).
