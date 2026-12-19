@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direction mockup: The ledger</title>
+<style>:root{--surface:#f9fafc;--surface-2:#f0f3f6;--surface-3:#e3e6eb;--grid:#dce0e5;--rule:#c3c8ce;--outline:#757b83;--ink-faint:#5d646c;--ink-muted:#4a5059;--ink:#181d24;--panel:#f9fafc;--accent:#4042bf;--less:#157079;--nogap:#dadee5;--more:#9a5328;--seq-1:#cbe2ee;--seq-2:#90bfd7;--seq-3:#5b9cba;--seq-4:#2a7899;--seq-5:#0a5470;}
+:root[data-theme="dark"]{--surface:#0c1015;--surface-2:#13181e;--surface-3:#1d2229;--grid:#21272e;--rule:#394049;--outline:#6b727b;--ink-faint:#959ca5;--ink-muted:#b5bbc4;--ink:#ebeff4;--panel:#0c1015;--accent:#929bf5;--less:#50afb9;--nogap:#32363b;--more:#e09865;--seq-1:#1e4252;--seq-2:#2e657e;--seq-3:#4989a7;--seq-4:#6eaecd;--seq-5:#a3d3eb;}*{box-sizing:border-box}body{margin:0;background:var(--surface);color:var(--ink);font:400 16px/1.55 Inter,-apple-system,'Helvetica Neue',Arial,sans-serif}
+.mono,.num{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.note{background:var(--surface-3);color:var(--ink-muted);font-size:13px;padding:8px 24px;border-bottom:1px solid var(--rule)}
+.note b{color:var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--ink-muted)}
+.bar a{color:var(--ink)}
+button.theme{font:inherit;font-size:13px;background:var(--surface-2);color:var(--ink);border:1px solid var(--outline);border-radius:6px;padding:6px 12px;min-height:44px;cursor:pointer}
+button.theme:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eco{font-size:14px;color:var(--ink-muted);border-left:2px solid var(--rule);padding-left:12px}
+.grade{display:inline-block;font-size:12px;border:1px solid var(--outline);border-radius:4px;padding:1px 8px;color:var(--ink)}
+.legend{list-style:none;padding:0;margin:12px 0 4px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+.legend li{display:flex;align-items:center;gap:8px}
+.key{width:14px;height:14px;border:0.5px solid var(--outline);display:inline-block}
+.key.hatch{background:repeating-linear-gradient(45deg,var(--surface) 0 2px,var(--outline) 2px 3px)}
+.unit{font-size:13px;color:var(--ink-faint);margin:4px 0 0}
+.swatches{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--ink-faint);margin-top:8px;flex-wrap:wrap}
+.swatches span.s{width:28px;height:16px;display:inline-block;border:0.5px solid var(--rule)}
+.primary{display:inline-block;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:6px;min-height:44px}
+svg{width:100%;height:auto;display:block}
+.find{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--outline);border-radius:6px;background:var(--surface-2);color:var(--ink);min-height:44px;width:100%;max-width:320px}
+h1,h2,h3{text-wrap:balance}
+h1,h2,h3,.display{font-family:'Source Serif 4', 'Iowan Old Style', Georgia, serif}.wrap{max-width:1120px;margin:0 auto;padding:32px 24px 64px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--ink-faint);margin:0 0 8px}
+.title{border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:20px 0 16px;margin-bottom:24px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.12;font-weight:600;letter-spacing:-.01em;margin:0 0 16px;max-width:24ch}
+table.ledger{width:100%;border-collapse:collapse;font-size:15px}
+table.ledger caption{text-align:left;font-size:12px;color:var(--ink-faint);padding-bottom:6px}
+table.ledger th,table.ledger td{border-bottom:1px solid var(--rule);padding:12px 10px;text-align:left;vertical-align:top}
+table.ledger thead th{font-size:12px;font-weight:500;color:var(--ink-faint);border-bottom:1px solid var(--ink)}
+table.ledger tbody th{font-family:'Source Serif 4',Georgia,serif;font-size:19px;font-weight:600;max-width:30ch}
+.big{font-size:26px;color:var(--ink)}.sub{color:var(--ink-faint);font-size:13px}
+.gap{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;margin-top:48px;border-top:3px double var(--ink);padding-top:24px}
+h2{font-size:28px;line-height:1.15;margin:0 0 12px}
+figure{margin:0}figcaption{font-size:12px;color:var(--ink-faint);margin-top:6px}
+@media (max-width:767px){.gap{grid-template-columns:1fr}table.ledger thead{display:none}table.ledger tr{display:grid;grid-template-columns:2em 1fr;}table.ledger td,table.ledger th{border:0;padding:4px 6px}table.ledger tr{border-bottom:1px solid var(--rule);padding:8px 0}}
+</style></head>
+<body>
+<div class="note"><b>The ledger</b> · Mockup for choosing a direction (stop S5b). Numbers are copied from docs/results-*.md for this mockup; the site generates every number from site/public/data. Municipalities are dots at their 2002 centres until the open-licence boundaries arrive (T-801).</div>
+<div class="bar"><span>Guatemala emigration, 2008–2018 · by <a href="https://github.com/HMotaA">Hugo Mota</a>, Senior Product Manager</span>
+<button class="theme" type="button" onclick="var r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'">Light / dark</button></div>
+<main class="wrap">
+<header class="title"><p class="eyebrow mono">CENSO 2002 → CENSO 2018 · REBUILT FROM THE PRINTED REPORT</p>
+<h1>Nothing in the 2002 census predicted 2008–2018 emigration detectably better than earlier emigration did.</h1><p class="eco">These are municipal patterns, not facts about any person or household.</p></header>
+<table class="ledger"><caption class="mono">Table 1. What the study found</caption>
+<thead><tr><th>No.</th><th>Finding</th><th>Number</th><th>Read it as</th><th>Grade</th></tr></thead>
+<tbody><tr><td class="mono">1</td><th scope="row">No richer model beat earlier emigration</th><td class="num big">0.32</td><td>points of error, best gain<br><span class="sub">the design could only detect 0.70 to 1.31</span></td><td><span class="grade">Not detectable here</span></td></tr><tr><td class="mono">2</td><th scope="row">A more urban municipality, fewer households with an emigrant</th><td class="num big">×0.75</td><td>odds per 27 urban points<br><span class="sub">interval 0.65 to 0.86, within departments</span></td><td><span class="grade">Holds under every check</span></td></tr><tr><td class="mono">3</td><th scope="row">33 of 331 municipalities differ from their prediction</th><td class="num big">33</td><td>15 more, 18 less<br><span class="sub">less in 11 of Alta Verapaz's 16</span></td><td><span class="grade">Descriptive map</span></td></tr></tbody></table>
+<section class="gap"><div><p class="eyebrow mono">CHAPTER 5 · THE GAP MAP</p>
+<h2>Where emigration differed from what 2002 conditions predicted</h2>
+<p class="eco">These are municipal patterns, not facts about any person or household.</p><ul class="legend" aria-label="Legend"><li><span class="key" style="background:var(--more)"></span>More emigration than predicted</li><li><span class="key" style="background:var(--less)"></span>Less than predicted</li><li><span class="key" style="background:var(--nogap)"></span>No clear gap</li><li><span class="key hatch"></span>Too few households to publish</li></ul><p class="unit">Gap = observed minus predicted, in points of % of households with an emigrant who left 2008–2018. Coloured only where the interval excludes 0.</p><p><input class="find" placeholder="Find a municipality" aria-label="Find a municipality" disabled></p>
+<p><a class="primary" href="#">Open the gap map</a></p><div class="swatches">Palette: accent <span class="s" style="background:var(--accent)"></span> gap <span class="s" style="background:var(--less)"></span><span class="s" style="background:var(--nogap)"></span><span class="s" style="background:var(--more)"></span> share ramp <span class="s" style="background:var(--seq-1)"></span><span class="s" style="background:var(--seq-2)"></span><span class="s" style="background:var(--seq-3)"></span><span class="s" style="background:var(--seq-4)"></span><span class="s" style="background:var(--seq-5)"></span></div></div>
+<figure><svg class="ledger-map" viewBox="0 0 560 536" role="img" aria-label="Gap map mockup: 331 municipalities as dots; 15 more emigration than predicted, 18 less, 17 too few households to publish">
+<defs><pattern id="hatch-ledger-map" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="var(--surface)"/><line x1="0" y1="0" x2="0" y2="3" stroke="var(--outline)" stroke-width="1.4"/></pattern></defs>
+<rect x="255.1" y="409.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 101: no clear gap</title></rect>
+<rect x="259.2" y="420.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 102: no clear gap</title></rect>
+<rect x="270.9" y="423.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 103: no clear gap</title></rect>
+<rect x="275.5" y="386.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 104: no clear gap</title></rect>
+<rect x="279.0" y="404.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 105: no clear gap</title></rect>
+<rect x="256.5" y="400.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 106: no clear gap</title></rect>
+<rect x="263.7" y="391.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 107: no clear gap</title></rect>
+<rect x="244.0" y="407.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 108: no clear gap</title></rect>
+<rect x="237.6" y="401.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 109: no clear gap</title></rect>
+<rect x="239.4" y="394.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 110: no clear gap</title></rect>
+<rect x="245.1" y="387.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 111: no clear gap</title></rect>
+<rect x="256.6" y="378.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 112: no clear gap</title></rect>
+<rect x="263.6" y="432.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 113: no clear gap</title></rect>
+<rect x="238.4" y="434.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 114: no clear gap</title></rect>
+<rect x="242.8" y="424.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 115: no clear gap</title></rect>
+<rect x="252.1" y="434.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 116: no clear gap</title></rect>
+<rect x="248.4" y="427.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 117: no clear gap</title></rect>
+<rect x="321.4" y="375.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 201: no clear gap</title></rect>
+<rect x="308.4" y="361.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 202: no clear gap</title></rect>
+<rect x="331.1" y="359.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 203: no clear gap</title></rect>
+<rect x="348.8" y="361.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 204: no clear gap</title></rect>
+<rect x="313.9" y="392.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 206: no clear gap</title></rect>
+<rect x="300.0" y="384.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 207: no clear gap</title></rect>
+<rect x="287.0" y="391.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 208: no clear gap</title></rect>
+<rect x="221.8" y="422.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 301: no clear gap</title></rect>
+<rect x="220.0" y="417.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 302: no clear gap</title></rect>
+<rect x="216.5" y="414.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 303: no clear gap</title></rect>
+<rect x="220.6" y="406.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 304: no clear gap</title></rect>
+<rect x="226.4" y="402.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 305: no clear gap</title></rect>
+<rect x="229.7" y="408.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 306: no clear gap</title></rect>
+<rect x="229.1" y="413.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 307: no clear gap</title></rect>
+<rect x="233.1" y="414.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 308: no clear gap</title></rect>
+<rect x="230.7" y="418.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 309: no clear gap</title></rect>
+<rect x="224.6" y="431.0" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 311: too few households to publish</title></rect>
+<rect x="216.2" y="426.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 312: no clear gap</title></rect>
+<rect x="210.7" y="426.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 313: no clear gap</title></rect>
+<rect x="210.5" y="433.0" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 314: too few households to publish</title></rect>
+<rect x="213.7" y="422.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 315: no clear gap</title></rect>
+<rect x="212.7" y="421.9" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 316: too few households to publish</title></rect>
+<rect x="208.5" y="404.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 401: no clear gap</title></rect>
+<rect x="194.9" y="376.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 402: no clear gap</title></rect>
+<rect x="198.2" y="391.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 404: no clear gap</title></rect>
+<rect x="188.0" y="382.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 405: no clear gap</title></rect>
+<rect x="182.7" y="386.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 406: no clear gap</title></rect>
+<rect x="179.3" y="404.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 407: no clear gap</title></rect>
+<rect x="167.8" y="424.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 408: no clear gap</title></rect>
+<rect x="190.9" y="407.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 409: no clear gap</title></rect>
+<rect x="192.3" y="400.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 410: no clear gap</title></rect>
+<rect x="191.3" y="422.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 411: no clear gap</title></rect>
+<rect x="186.1" y="433.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 412: no clear gap</title></rect>
+<rect x="204.5" y="412.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 413: no clear gap</title></rect>
+<rect x="210.4" y="413.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 414: no clear gap</title></rect>
+<rect x="198.8" y="405.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 415: no clear gap</title></rect>
+<rect x="213.2" y="407.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 416: no clear gap</title></rect>
+<rect x="213.1" y="460.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 501: no clear gap</title></rect>
+<rect x="174.4" y="459.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 502: no clear gap</title></rect>
+<rect x="189.3" y="479.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 503: no clear gap</title></rect>
+<rect x="188.3" y="459.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 504: no clear gap</title></rect>
+<rect x="204.6" y="486.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 505: no clear gap</title></rect>
+<rect x="123.3" y="470.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 506: no clear gap</title></rect>
+<rect x="167.7" y="499.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 507: no clear gap</title></rect>
+<rect x="235.0" y="477.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 508: no clear gap</title></rect>
+<rect x="205.3" y="517.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 509: no clear gap</title></rect>
+<rect x="224.6" y="516.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 510: no clear gap</title></rect>
+<rect x="226.5" y="445.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 511: no clear gap</title></rect>
+<rect x="235.4" y="447.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 512: no clear gap</title></rect>
+<rect x="136.1" y="488.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 513: no clear gap</title></rect>
+<rect x="286.9" y="466.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 601: no clear gap</title></rect>
+<rect x="273.9" y="458.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 602: no clear gap</title></rect>
+<rect x="306.1" y="436.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 605: no clear gap</title></rect>
+<rect x="308.7" y="480.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 606: no clear gap</title></rect>
+<rect x="291.0" y="495.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 607: no clear gap</title></rect>
+<rect x="278.9" y="505.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 608: no clear gap</title></rect>
+<rect x="255.9" y="503.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 609: no clear gap</title></rect>
+<rect x="291.2" y="480.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 610: no clear gap</title></rect>
+<rect x="268.8" y="498.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 611: no clear gap</title></rect>
+<rect x="275.4" y="448.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 612: no clear gap</title></rect>
+<rect x="258.6" y="470.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 613: no clear gap</title></rect>
+<rect x="289.7" y="450.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 614: no clear gap</title></rect>
+<rect x="155.2" y="382.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 701: no clear gap</title></rect>
+<rect x="148.1" y="387.4" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 702: too few households to publish</title></rect>
+<rect x="134.6" y="396.8" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 703: too few households to publish</title></rect>
+<rect x="135.6" y="397.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 707: no clear gap</title></rect>
+<rect x="160.7" y="385.3" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 708: too few households to publish</title></rect>
+<rect x="158.4" y="392.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 710: no clear gap</title></rect>
+<rect x="161.7" y="396.0" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 711: too few households to publish</title></rect>
+<rect x="160.4" y="412.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 713: no clear gap</title></rect>
+<rect x="147.2" y="393.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 714: no clear gap</title></rect>
+<rect x="140.4" y="396.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 715: no clear gap</title></rect>
+<rect x="143.1" y="395.3" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 716: too few households to publish</title></rect>
+<rect x="135.8" y="401.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 717: no clear gap</title></rect>
+<rect x="141.3" y="401.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 718: no clear gap</title></rect>
+<rect x="148.6" y="407.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 719: no clear gap</title></rect>
+<rect x="128.0" y="368.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 801: no clear gap</title></rect>
+<rect x="112.3" y="365.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 802: no clear gap</title></rect>
+<rect x="110.2" y="357.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 803: no clear gap</title></rect>
+<rect x="108.0" y="366.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 804: no clear gap</title></rect>
+<rect x="114.3" y="345.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 805: no clear gap</title></rect>
+<rect x="112.2" y="336.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 808: no clear gap</title></rect>
+<rect x="103.2" y="377.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 901: no clear gap</title></rect>
+<rect x="113.0" y="371.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 902: no clear gap</title></rect>
+<rect x="102.9" y="370.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 903: no clear gap</title></rect>
+<rect x="96.0" y="347.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 904: no clear gap</title></rect>
+<rect x="86.0" y="354.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 905: no clear gap</title></rect>
+<rect x="85.3" y="338.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 906: no clear gap</title></rect>
+<rect x="84.8" y="370.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 909: no clear gap</title></rect>
+<rect x="93.1" y="374.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 910: no clear gap</title></rect>
+<rect x="89.4" y="375.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 911: no clear gap</title></rect>
+<rect x="81.8" y="383.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 912: no clear gap</title></rect>
+<rect x="107.7" y="381.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 913: no clear gap</title></rect>
+<rect x="114.8" y="380.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 914: no clear gap</title></rect>
+<rect x="86.4" y="345.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 915: no clear gap</title></rect>
+<rect x="107.5" y="388.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 916: no clear gap</title></rect>
+<rect x="68.1" y="397.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 917: no clear gap</title></rect>
+<rect x="99.2" y="363.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 918: no clear gap</title></rect>
+<rect x="93.5" y="405.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 919: no clear gap</title></rect>
+<rect x="45.2" y="402.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 920: no clear gap</title></rect>
+<rect x="58.3" y="415.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 921: no clear gap</title></rect>
+<rect x="55.3" y="407.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 922: no clear gap</title></rect>
+<rect x="96.6" y="373.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 923: no clear gap</title></rect>
+<rect x="79.0" y="363.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 924: no clear gap</title></rect>
+<rect x="103.6" y="433.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1001: no clear gap</title></rect>
+<rect x="95.6" y="440.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1002: no clear gap</title></rect>
+<rect x="102.8" y="415.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1003: no clear gap</title></rect>
+<rect x="113.2" y="423.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1004: no clear gap</title></rect>
+<rect x="117.4" y="439.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1005: no clear gap</title></rect>
+<rect x="107.2" y="459.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1006: no clear gap</title></rect>
+<rect x="104.0" y="440.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1007: no clear gap</title></rect>
+<rect x="111.7" y="418.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1008: no clear gap</title></rect>
+<rect x="116.7" y="414.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1009: no clear gap</title></rect>
+<rect x="120.7" y="426.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1010: no clear gap</title></rect>
+<rect x="128.1" y="427.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1011: no clear gap</title></rect>
+<rect x="105.3" y="428.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1012: no clear gap</title></rect>
+<rect x="130.5" y="426.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1013: no clear gap</title></rect>
+<rect x="157.6" y="443.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1014: no clear gap</title></rect>
+<rect x="146.9" y="436.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1015: no clear gap</title></rect>
+<rect x="154.0" y="441.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1016: no clear gap</title></rect>
+<rect x="120.1" y="409.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1017: no clear gap</title></rect>
+<rect x="101.0" y="406.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1019: no clear gap</title></rect>
+<rect x="134.3" y="444.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1020: no clear gap</title></rect>
+<rect x="71.0" y="429.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1101: no clear gap</title></rect>
+<rect x="84.2" y="418.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1102: no clear gap</title></rect>
+<rect x="86.6" y="423.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1103: no clear gap</title></rect>
+<rect x="90.7" y="415.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1104: no clear gap</title></rect>
+<rect x="93.9" y="411.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1105: no clear gap</title></rect>
+<rect x="85.7" y="447.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1106: no clear gap</title></rect>
+<rect x="50.0" y="457.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1107: no clear gap</title></rect>
+<rect x="77.1" y="413.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1108: no clear gap</title></rect>
+<rect x="68.8" y="418.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1109: no clear gap</title></rect>
+<rect x="59.9" y="356.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1201: no clear gap</title></rect>
+<rect x="65.5" y="358.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1202: no clear gap</title></rect>
+<rect x="74.1" y="359.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1203: no clear gap</title></rect>
+<rect x="68.8" y="337.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1204: no clear gap</title></rect>
+<rect x="69.7" y="312.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1205: no clear gap</title></rect>
+<rect x="53.2" y="306.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1206: no clear gap</title></rect>
+<rect x="20.0" y="314.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1207: no clear gap</title></rect>
+<rect x="24.8" y="331.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1208: no clear gap</title></rect>
+<rect x="34.9" y="343.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1209: no clear gap</title></rect>
+<rect x="57.8" y="329.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1210: no clear gap</title></rect>
+<rect x="43.8" y="364.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1211: no clear gap</title></rect>
+<rect x="44.0" y="387.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1212: no clear gap</title></rect>
+<rect x="37.5" y="378.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1213: no clear gap</title></rect>
+<rect x="32.2" y="369.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1214: no clear gap</title></rect>
+<rect x="18.6" y="365.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1215: no clear gap</title></rect>
+<rect x="20.8" y="376.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1216: no clear gap</title></rect>
+<rect x="12.0" y="398.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1217: no clear gap</title></rect>
+<rect x="10.6" y="421.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1218: no clear gap</title></rect>
+<rect x="35.4" y="359.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1219: no clear gap</title></rect>
+<rect x="56.6" y="389.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1220: no clear gap</title></rect>
+<rect x="55.3" y="386.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1221: no clear gap</title></rect>
+<rect x="27.9" y="393.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1222: no clear gap</title></rect>
+<rect x="45.9" y="332.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1223: no clear gap</title></rect>
+<rect x="37.8" y="317.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1224: no clear gap</title></rect>
+<rect x="65.5" y="369.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1225: no clear gap</title></rect>
+<rect x="80.4" y="322.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1226: no clear gap</title></rect>
+<rect x="57.8" y="362.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1227: no clear gap</title></rect>
+<rect x="78.3" y="345.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1228: no clear gap</title></rect>
+<rect x="69.0" y="347.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1229: no clear gap</title></rect>
+<rect x="110.1" y="303.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1301: no clear gap</title></rect>
+<rect x="107.5" y="283.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1302: no clear gap</title></rect>
+<rect x="109.1" y="317.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1303: no clear gap</title></rect>
+<rect x="34.3" y="286.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1304: no clear gap</title></rect>
+<rect x="76.4" y="210.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1305: no clear gap</title></rect>
+<rect x="64.3" y="272.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1306: no clear gap</title></rect>
+<rect x="69.9" y="245.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1307: no clear gap</title></rect>
+<rect x="118.2" y="250.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1308: no clear gap</title></rect>
+<rect x="61.2" y="287.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1309: no clear gap</title></rect>
+<rect x="86.9" y="300.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1310: no clear gap</title></rect>
+<rect x="45.6" y="267.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1311: no clear gap</title></rect>
+<rect x="46.6" y="255.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1312: no clear gap</title></rect>
+<rect x="91.2" y="245.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1313: no clear gap</title></rect>
+<rect x="102.4" y="244.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1314: no clear gap</title></rect>
+<rect x="88.8" y="270.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1315: no clear gap</title></rect>
+<rect x="85.2" y="282.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1316: no clear gap</title></rect>
+<rect x="120.7" y="238.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1317: no clear gap</title></rect>
+<rect x="103.2" y="214.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1318: no clear gap</title></rect>
+<rect x="73.2" y="286.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1319: no clear gap</title></rect>
+<rect x="94.0" y="290.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1320: no clear gap</title></rect>
+<rect x="23.9" y="303.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1321: no clear gap</title></rect>
+<rect x="81.4" y="256.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1322: no clear gap</title></rect>
+<rect x="114.4" y="260.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1323: no clear gap</title></rect>
+<rect x="63.1" y="252.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1324: no clear gap</title></rect>
+<rect x="91.5" y="233.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1325: no clear gap</title></rect>
+<rect x="142.2" y="219.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1326: no clear gap</title></rect>
+<rect x="135.4" y="297.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1327: no clear gap</title></rect>
+<rect x="82.6" y="290.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1328: no clear gap</title></rect>
+<rect x="72.7" y="294.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1329: no clear gap</title></rect>
+<rect x="76.7" y="277.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1330: no clear gap</title></rect>
+<rect x="54.0" y="244.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1331: no clear gap</title></rect>
+<rect x="161.8" y="346.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1401: no clear gap</title></rect>
+<rect x="178.8" y="354.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1402: no clear gap</title></rect>
+<rect x="178.7" y="346.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1403: no clear gap</title></rect>
+<rect x="172.3" y="263.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1405: no clear gap</title></rect>
+<rect x="165.6" y="368.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1406: no clear gap</title></rect>
+<rect x="149.4" y="356.9" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1407: too few households to publish</title></rect>
+<rect x="145.7" y="345.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1408: no clear gap</title></rect>
+<rect x="153.2" y="327.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1409: no clear gap</title></rect>
+<rect x="180.1" y="299.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1410: no clear gap</title></rect>
+<rect x="183.1" y="284.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1411: no clear gap</title></rect>
+<rect x="155.3" y="282.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1413: no clear gap</title></rect>
+<rect x="209.8" y="280.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1415: no clear gap</title></rect>
+<rect x="161.2" y="306.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1416: no clear gap</title></rect>
+<rect x="225.4" y="292.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1419: no clear gap</title></rect>
+<rect x="206.4" y="209.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1420: no clear gap</title></rect>
+<rect x="285.9" y="342.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1501: no clear gap</title></rect>
+<rect x="271.0" y="334.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1502: no clear gap</title></rect>
+<rect x="255.4" y="339.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1503: no clear gap</title></rect>
+<rect x="233.5" y="336.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1504: no clear gap</title></rect>
+<rect x="247.3" y="363.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1505: no clear gap</title></rect>
+<rect x="258.3" y="360.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1506: no clear gap</title></rect>
+<rect x="297.5" y="343.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1507: no clear gap</title></rect>
+<rect x="315.0" y="315.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1508: no clear gap</title></rect>
+<rect x="263.9" y="264.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1601: no clear gap</title></rect>
+<rect x="267.9" y="296.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1602: no clear gap</title></rect>
+<rect x="278.8" y="304.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1604: no clear gap</title></rect>
+<rect x="295.9" y="215.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1613: no clear gap</title></rect>
+<rect x="360.4" y="219.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1615: no clear gap</title></rect>
+<rect x="359.3" y="51.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1701: no clear gap</title></rect>
+<rect x="351.8" y="40.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1702: no clear gap</title></rect>
+<rect x="341.3" y="55.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1703: no clear gap</title></rect>
+<rect x="296.5" y="10.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1704: no clear gap</title></rect>
+<rect x="257.8" y="60.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1705: no clear gap</title></rect>
+<rect x="341.4" y="79.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1706: no clear gap</title></rect>
+<rect x="372.9" y="77.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1707: no clear gap</title></rect>
+<rect x="407.6" y="109.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1708: no clear gap</title></rect>
+<rect x="403.6" y="182.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1709: no clear gap</title></rect>
+<rect x="303.3" y="147.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1710: no clear gap</title></rect>
+<rect x="446.1" y="41.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1711: no clear gap</title></rect>
+<rect x="408.1" y="146.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1712: no clear gap</title></rect>
+<rect x="542.6" y="244.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1801: no clear gap</title></rect>
+<rect x="477.7" y="238.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1802: no clear gap</title></rect>
+<rect x="508.2" y="281.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1804: no clear gap</title></rect>
+<rect x="472.7" y="309.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1805: no clear gap</title></rect>
+<rect x="401.1" y="358.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1901: no clear gap</title></rect>
+<rect x="393.9" y="353.5" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1902: no clear gap</title></rect>
+<rect x="391.8" y="345.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1903: no clear gap</title></rect>
+<rect x="429.6" y="335.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1904: no clear gap</title></rect>
+<rect x="372.8" y="354.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1905: no clear gap</title></rect>
+<rect x="362.4" y="357.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1906: no clear gap</title></rect>
+<rect x="364.3" y="367.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1907: no clear gap</title></rect>
+<rect x="366.1" y="384.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1908: no clear gap</title></rect>
+<rect x="435.1" y="360.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1909: no clear gap</title></rect>
+<rect x="374.5" y="365.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1910: no clear gap</title></rect>
+<rect x="396.9" y="383.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2001: no clear gap</title></rect>
+<rect x="391.9" y="397.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2002: no clear gap</title></rect>
+<rect x="417.0" y="392.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2003: no clear gap</title></rect>
+<rect x="422.5" y="382.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2004: no clear gap</title></rect>
+<rect x="436.2" y="376.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2005: no clear gap</title></rect>
+<rect x="432.3" y="398.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2006: no clear gap</title></rect>
+<rect x="435.1" y="415.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2007: no clear gap</title></rect>
+<rect x="411.5" y="430.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2008: no clear gap</title></rect>
+<rect x="412.8" y="410.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2009: no clear gap</title></rect>
+<rect x="404.4" y="401.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2010: no clear gap</title></rect>
+<rect x="388.7" y="415.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2011: no clear gap</title></rect>
+<rect x="323.7" y="409.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2101: no clear gap</title></rect>
+<rect x="353.1" y="398.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2102: no clear gap</title></rect>
+<rect x="373.5" y="407.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2103: no clear gap</title></rect>
+<rect x="367.4" y="426.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2104: no clear gap</title></rect>
+<rect x="321.8" y="433.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2105: no clear gap</title></rect>
+<rect x="348.2" y="428.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2106: no clear gap</title></rect>
+<rect x="301.3" y="422.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2107: no clear gap</title></rect>
+<rect x="344.7" y="460.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2201: no clear gap</title></rect>
+<rect x="353.0" y="450.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2202: no clear gap</title></rect>
+<rect x="365.5" y="440.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2203: no clear gap</title></rect>
+<rect x="388.1" y="434.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2204: no clear gap</title></rect>
+<rect x="375.0" y="460.3" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2205: no clear gap</title></rect>
+<rect x="362.8" y="479.9" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2206: no clear gap</title></rect>
+<rect x="372.2" y="480.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2207: no clear gap</title></rect>
+<rect x="366.5" y="494.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2208: no clear gap</title></rect>
+<rect x="356.2" y="480.7" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2209: no clear gap</title></rect>
+<rect x="358.4" y="488.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2210: no clear gap</title></rect>
+<rect x="343.9" y="489.2" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2211: no clear gap</title></rect>
+<rect x="329.6" y="489.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2212: no clear gap</title></rect>
+<rect x="327.6" y="504.0" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2213: no clear gap</title></rect>
+<rect x="314.3" y="519.1" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2214: no clear gap</title></rect>
+<rect x="299.4" y="515.8" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2215: no clear gap</title></rect>
+<rect x="313.0" y="468.4" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2216: no clear gap</title></rect>
+<rect x="326.2" y="464.6" width="6.8" height="6.8" fill="var(--nogap)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 2217: no clear gap</title></rect>
+<rect x="343.9" y="367.3" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 205: too few households to publish</title></rect>
+<rect x="229.7" y="422.6" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 310: too few households to publish</title></rect>
+<rect x="213.3" y="380.6" width="6.8" height="6.8" fill="var(--more)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 403: more than predicted (+9.6 points)</title></rect>
+<rect x="282.5" y="442.8" width="6.8" height="6.8" fill="var(--more)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 603: more than predicted (+7.4 points)</title></rect>
+<rect x="306.4" y="445.2" width="6.8" height="6.8" fill="var(--more)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 604: more than predicted (+7.8 points)</title></rect>
+<rect x="140.3" y="386.1" width="6.8" height="6.8" fill="var(--more)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 704: more than predicted (+10.0 points)</title></rect>
+<rect x="124.0" y="393.5" width="6.8" height="6.8" fill="var(--more)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 705: more than predicted (+13.7 points)</title></rect>
+<rect x="120.2" y="402.0" width="6.8" height="6.8" fill="var(--more)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 706: more than predicted (+12.2 points)</title></rect>
+<rect x="164.2" y="392.6" width="6.8" height="6.8" fill="var(--more)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 709: more than predicted (+10.4 points)</title></rect>
+<rect x="164.8" y="402.4" width="6.8" height="6.8" fill="var(--more)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 712: more than predicted (+9.5 points)</title></rect>
+<rect x="132.6" y="351.1" width="6.8" height="6.8" fill="var(--less)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 806: less than predicted (-5.1 points)</title></rect>
+<rect x="141.9" y="327.9" width="6.8" height="6.8" fill="var(--less)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 807: less than predicted (-4.9 points)</title></rect>
+<rect x="90.1" y="363.8" width="6.8" height="6.8" fill="var(--more)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 907: more than predicted (+27.6 points)</title></rect>
+<rect x="90.4" y="368.3" width="6.8" height="6.8" fill="var(--more)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 908: more than predicted (+30.4 points)</title></rect>
+<rect x="105.2" y="412.7" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1018: too few households to publish</title></rect>
+<rect x="198.7" y="346.4" width="6.8" height="6.8" fill="var(--more)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1404: more than predicted (+10.4 points)</title></rect>
+<rect x="211.7" y="353.3" width="6.8" height="6.8" fill="var(--more)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1412: more than predicted (+16.8 points)</title></rect>
+<rect x="191.0" y="325.1" width="6.8" height="6.8" fill="var(--more)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1414: more than predicted (+10.3 points)</title></rect>
+<rect x="169.7" y="323.8" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1417: too few households to publish</title></rect>
+<rect x="204.6" y="327.8" width="6.8" height="6.8" fill="var(--more)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1418: more than predicted (+9.8 points)</title></rect>
+<rect x="231.4" y="364.0" width="6.8" height="6.8" fill="var(--more)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1421: more than predicted (+15.0 points)</title></rect>
+<rect x="252.3" y="292.6" width="6.8" height="6.8" fill="var(--less)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1603: less than predicted (-2.1 points)</title></rect>
+<rect x="296.1" y="304.7" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1605: too few households to publish</title></rect>
+<rect x="319.0" y="305.4" width="6.8" height="6.8" fill="var(--less)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1606: less than predicted (-3.5 points)</title></rect>
+<rect x="379.7" y="300.3" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1607: too few households to publish</title></rect>
+<rect x="352.7" y="289.8" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1608: too few households to publish</title></rect>
+<rect x="299.1" y="267.5" width="6.8" height="6.8" fill="var(--less)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1609: less than predicted (-4.2 points)</title></rect>
+<rect x="289.6" y="289.7" width="6.8" height="6.8" fill="var(--less)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1610: less than predicted (-2.3 points)</title></rect>
+<rect x="334.6" y="263.3" width="6.8" height="6.8" fill="url(#hatch-ledger-map)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1611: too few households to publish</title></rect>
+<rect x="363.8" y="261.3" width="6.8" height="6.8" fill="var(--less)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1612: less than predicted (-5.6 points)</title></rect>
+<rect x="396.3" y="233.1" width="6.8" height="6.8" fill="var(--less)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1614: less than predicted (-5.1 points)</title></rect>
+<rect x="351.7" y="305.3" width="6.8" height="6.8" fill="var(--less)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1616: less than predicted (-2.4 points)</title></rect>
+<rect x="425.8" y="274.9" width="6.8" height="6.8" fill="var(--less)" stroke="var(--panel)" stroke-width="0.5"><title>Municipality 1803: less than predicted (-3.7 points)</title></rect>
+</svg><figcaption class="mono">Fig. 5. Gap by municipality, 2002 boundaries (dots: mockup).</figcaption></figure></section>
+</main>
+</body></html>

@@ -2,6 +2,13 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-19: M8 the site, three art directions (stop S5b)
+
+- Three directions for the site, each shown on the first screen and the gap map in light and dark:
+  `site/design/directions.md` and `site/design/mockups/` (the ledger, the atlas, the brief). The map colours are the
+  published gap map; municipalities are dots until the open-licence boundaries are downloaded. The UX plan is
+  `docs/ui-plan.md`.
+
 ## 2026-12-19: M7 Part 4, published wording and the list of runs
 
 - **Household size without the add-back (T-710; rule `docs/rule-part4-addback.md`, pushed before the run):** on the

@@ -749,3 +749,25 @@ Nothing else in M3 waits on this choice.
   wording); `dev_frame(..., False)` keeps unlisted households, the same call as `src/part4_outputs.py`.
 - **Gate fix:** the coder note's counts follow B-075 (69 log entries for 68 briefs, 63 accepted).
 
+
+## M8: the site (branch feat/gtm-m8-site, cut from feat/guatemala-emigration at 0b9373a, 2026-12-19)
+
+- **Merges (Hugo, 2026-12-19: "Merge then start m8").** #26 (D-35), #27 (M6) and #28 (M7) merged with merge
+  commits, each with CI green. #28 conflicted after the first two only in additive logs (CHANGELOG, briefs/LOG.md,
+  BUILD-LOG, the coder note's counts); resolved on the M7 branch by a merge commit (780b15f, no force-push), counts
+  recomputed by `src/log_stats.py` (74 entries, 73 briefs, 68 accepted, median 56 s over 67 timed), gate 31/31, CI
+  green, then merged (0b9373a).
+- **T-801 waits for Hugo's yes to download.** No municipal boundaries are on the Mac. Candidate: geoBoundaries gbOpen
+  GTM ADM2 (source CONRED and OCHA, licence CC BY 3.0 IGO, 342 municipalities, source updated 2023-01-19; full
+  GeoJSON 5,048,077 bytes, simplified 1,162,630 bytes). Downloads need his explicit yes, so T-801 and T-802 wait.
+- **T-803a (stop S5b).** `docs/ui-plan.md` (UX first: audience, one flow, states of the first screen and the gap
+  map); `plan_check.py` fails only "Direction chosen", which is Hugo's pick. Three directions in
+  `site/design/directions.md`, mockups in `site/design/mockups/` written by `scripts/m8_directions/gen.py` from the
+  published `reports/gap_map.csv` (17 hatched, 15 more, 18 less) and the 2002 municipal centres; numbers on the
+  first screen copied from the results docs and labelled as such. Palettes built in OKLCH and checked by
+  `scripts/m8_directions/check.py` (gamut, 0.06 from semantic colours, 0.10 from CBL's gold, 3:1 focus ring, gap ends
+  3:1 on every surface and 0.08 from the accent); the tables in `directions.md` equal its output. Looked at in the
+  browser in light and dark. Two fixes from that look: the headline first read "as well as anything else", which
+  overstates finding 1 ("not detectable here"), now "detectably better"; the atlas panel hid the western highlands,
+  the map moved right. Recommendation: the ledger.
+- **Protected paths:** `site/design/**` added to CLAUDE.md and `opencode.json` (judge-owned: directions, DESIGN.md).

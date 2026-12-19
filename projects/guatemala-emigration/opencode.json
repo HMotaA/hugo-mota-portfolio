@@ -198,6 +198,16 @@
     },
     {
       "action": "edit",
+      "resource": "site/design/**",
+      "effect": "deny"
+    },
+    {
+      "action": "write",
+      "resource": "site/design/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
       "resource": "Makefile",
       "effect": "deny"
     },

@@ -95,6 +95,7 @@ and fails if a rule is missing. To protect a new path, add it here and to `openc
 - `contracts/**`
 - `extraction/**`
 - `site/schemas/**`
+- `site/design/**`
 - `opencode.json`
 - `pyproject.toml`
 - `.gitignore`
