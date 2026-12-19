@@ -822,3 +822,18 @@ brief's command, and should have been named.
 - **Prevention:** a brief that sets a model's token cap states the measured reply length it comes from (log here;
   proposed for the studio's `recorded-ai-run` skill: "measure the reply length on cells outside the rule's data
   before the run; cap at about twice the longest"; studio edits wait for Hugo).
+
+## B-067: the error budget's draw generator (2026-12-19)
+
+- **Why:** M4 T-402, `docs/prereg-error-budget.md` (rule 5d6375d). Draws the 2002 report's cells from their
+  recorded alternatives with reader-rate weights, column by column under the printed totals, and splits each empty
+  column's residual; 200 seeded draws plus a manifest of hashes.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 87 s (56.0 s in the tool log, 82% generating).
+  **First attempt: accepted.**
+- **Tests:** 16 in `tests/test_budget_draws.py` (17 with the hygiene test), passed twice, the second in a shuffled
+  order; ruff format, ruff and mypy strict clean. **Planted bugs on the reference:** 6 (cap off, seed stream d − 1,
+  values sorted descending, a reader's rate counted once per value then not split, a rejection that accepts any
+  try, no empty-cell residual); all caught. One test reads the real index and rebuilds the candidates in memory
+  from tracked files, so it runs in CI.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 5 calls, 0 findings. No command names `gtm-private`.
