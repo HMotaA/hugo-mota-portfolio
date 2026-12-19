@@ -54,6 +54,20 @@ Three readers (Sonnet, Haiku, Opus), text plus still screenshots, same prompt (s
 | 4 One minute ends on the answer | 0 of 3 (two end on weak spots, one on the next step) | 0 of 3 | **MISS** |
 | 5 Find chapter 5 from the bar | 0 of 3 from the bar alone | 0 of 3 | **MISS** |
 
+Baseline, the same test on main (1f39e72, before tonight): same three models, same prompt, same kind of material, same
+strict scorer (`audit/cold-reader-baseline-main.md`).
+
+| Question | Main 1f39e72 (strict) | Tonight (strict) | Option A made it worse? |
+|---|---|---|---|
+| 1 Central idea | PASS, 2 of 3 | PASS, 3 of 3 | No (one reader better) |
+| 2 Chapter jobs | MISS, 0 of 3 | MISS, 0 of 3 | No |
+| 3 Nothing removable | MISS, 0 of 3 (ch4 twice, ch2 once) | MISS, 0 of 3 (ch2 twice, ch4 once) | No |
+| 4 One minute ends on the answer | MISS, 0 of 3 | MISS, 0 of 3 | No |
+| 5 Find chapter 5 from the bar | MISS, 0 of 3 (every short name shown, but "Try it" doesn't say "offer"; found by elimination or the heading) | MISS, 0 of 3 (numbers only) | No, the same miss; the Chapters menu is the fix being built |
+
+So the FAIL is older than tonight: questions 2 to 5 missed on main too. Main's reader 3: "no single line on the site
+says it" (the central idea); tonight's option A headlines state each chapter's answer as a claim.
+
 What option A caused, and what was done:
 - **Chapter 4's h1 "8 of 10 types" wasn't visible on the page** (reader 1; reader 1's one-minute pitch ends on it).
   Fixed in B-100: the lede opens "Whatever offer you build below, app push or SMS gets the most yeses for at least 8
