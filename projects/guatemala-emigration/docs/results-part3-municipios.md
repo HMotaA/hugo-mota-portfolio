@@ -109,7 +109,8 @@ Gaps are in percentage points, observed minus predicted (`reports/gap_map.csv`, 
 - **33 of 331 municipalities are flagged at 90%:** 15 with more emigration than predicted and 18 with less. At 95%,
   24 are flagged (10 more, 14 less). The other 298 are within their interval and stay uncoloured.
 - **Less than predicted is mostly one department:** 11 of Alta Verapaz's 16 municipalities are flagged "less",
-  for example Cahabón, −5.55 (−19.92 to −1.28) points, and Lanquín, −4.66 (−16.84 to −1.14) points. The
+  for example Cahabón, −5.55 (−19.92 to −1.28) points, and Lanquín (flagged; its gap is not shown, see the note
+  below). The
   prediction sets every department's own effect to 0, so a whole department that emigrated less than the national
   pattern shows up as many flagged municipalities. This is a department-wide difference, not 11 separate findings.
 - **More than predicted clusters in the western highlands:** Sololá (5), Quiché (5) and Quetzaltenango (2) hold 12
@@ -118,6 +119,12 @@ Gaps are in percentage points, observed minus predicted (`reports/gap_map.csv`, 
   predicted.
 - **Test departments:** 2 of 65 municipalities are flagged, both "less" (El Jícaro in El Progreso and Zunilito in
   Suchitepéquez); at 95%, only El Jícaro.
+
+**Note added 2026-12-19 (D-35).** 17 municipalities (15 development, 2 test) have fewer than 1,000 households or
+fewer than 10 households with an emigrant. Their emigrant count, observed share and gap are now hidden in
+`reports/gap_map.csv` and in the prediction files, as the suppression rule requires; their flags and predictions stay.
+The counts above and in `reports/gap_map_resumen.json` include them and are unchanged. Lanquín's gap, quoted here
+before, was removed for the same reason.
 
 **Limits, beside the numbers.**
 - Model (c) is miscalibrated on the development folds (pooled slope 0.70, outside 0.8–1.2), and its 90% intervals

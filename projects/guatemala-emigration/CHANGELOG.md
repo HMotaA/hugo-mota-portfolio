@@ -2,6 +2,17 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-19: suppression incident, municipal counts hidden in published tables (D-35)
+
+- 17 municipalities (15 development, 2 test) with fewer than 1,000 households or fewer than 10 households with an
+  emigrant had their 2018 emigrant count, observed share and gap shown in `reports/gap_map.csv` and in five
+  prediction files since 2026-12-08. These values are now hidden; flags, predictions and household counts stay.
+- `tests/test_municipal_suppression.py` fails on a shown row under the limits, on a hidden row that still gives
+  the count back, and on any tracked municipal count table it does not list. `scripts/mask_municipal.py` hides
+  them.
+- `docs/results-part3-municipios.md` no longer quotes Lanquín's gap. `docs/rule-suppression.md` has Amendment 1.
+  The study inputs in `data/derived/` keep the full counts (D-35). Git history was not rewritten.
+
 ## 2026-12-19: M5, the cards and the coder note (T-501 to T-504)
 
 - `docs/data-card.md`: sources, units and the split, the outcome and inputs, and the known biases (households that
