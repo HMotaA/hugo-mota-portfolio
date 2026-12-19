@@ -46,11 +46,11 @@ desk:  ## router, explanations, speed-accuracy curve
 budget:  ## error budget draws
 	@echo "not built yet (M4)"; exit 2
 
-agent-dev:  ## agent dev eval
-	@echo "not built yet (M6)"; exit 2
+agent-dev:  ## agent dev eval: make agent-dev N=0 (at most 5 iterations, 0 to 4)
+	bash scripts/m6_agent.sh dev $(N)
 
 open-agent-sealed:  ## agent sealed half, once
-	@echo "not built yet (M6)"; exit 2
+	bash scripts/m6_agent.sh sealed
 
 part4-cells:  ## Part 4 aggregates
 	@echo "not built yet (M7); Part 4 itself ran through src/person_years.py and src/part4_*.py (B-028 to B-047)"; exit 2

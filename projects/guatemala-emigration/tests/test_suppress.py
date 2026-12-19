@@ -1,12 +1,17 @@
 """Tests for src/suppress.py (B-052): the suppression audit plants recoverable cells and must catch each one."""
 
 import json
+import tempfile
+from pathlib import Path
 
+import duckdb
 import numpy as np
 import pandas as pd
 import pytest
+import yaml
 
 from src import suppress as sp
+from src.publish_aggregates import build
 
 
 def write(tmp_path, name: str, df: pd.DataFrame) -> str:
@@ -18,8 +23,13 @@ def write(tmp_path, name: str, df: pd.DataFrame) -> str:
 def test_load_long_melts_filters_and_marks_hidden(tmp_path):
     """Wide period columns become rows; blanks are hidden; filters keep only matching rows; keys are text."""
     df = pd.DataFrame({"sexo": ["h", "m", "x"], "edad": [1, 2, 3], "p1": [12, None, 40], "p2": [30, 11, 50]})
-    spec = {"path": write(tmp_path, "t.csv", df), "keys": ["sexo", "edad"], "melt": ["p1", "p2"],
-            "melt_key": "periodo", "filter": {"edad": "1"}}
+    spec = {
+        "path": write(tmp_path, "t.csv", df),
+        "keys": ["sexo", "edad"],
+        "melt": ["p1", "p2"],
+        "melt_key": "periodo",
+        "filter": {"edad": "1"},
+    }
     t = sp.load_long(spec, tmp_path)
     assert list(t.columns) == ["sexo", "edad", "periodo", "valor", "mostrado"]
     assert t[["sexo", "edad", "periodo"]].values.tolist() == [["h", "1", "p1"], ["h", "1", "p2"]]
@@ -63,8 +73,10 @@ def long(keys: list[str], rows: list[tuple]) -> pd.DataFrame:
 
 def test_single_hidden_cell_with_a_published_total_is_exact():
     """Plant 1: one hidden cell in a line whose total is published is recovered exactly."""
-    full = long(["sexo", "dep"], [("h", "1", 20), ("h", "2", None), ("h", "3", 30),
-                                  ("m", "1", 15), ("m", "2", 25), ("m", "3", 35)])
+    full = long(
+        ["sexo", "dep"],
+        [("h", "1", 20), ("h", "2", None), ("h", "3", 30), ("m", "1", 15), ("m", "2", 25), ("m", "3", 35)],
+    )
     total = long(["sexo"], [("h", 57), ("m", 75)])
     r = sp.feasible_ranges([("full", full, ["sexo", "dep"]), ("tot", total, ["sexo"])], grid())
     assert r["minimo"].tolist() == pytest.approx([7.0]) and r["maximo"].tolist() == pytest.approx([7.0])
@@ -106,9 +118,13 @@ def family(tmp_path, dep_values: list, minimum: int) -> dict:
     """Write a family: a department table (with a minimum) and a table by sex."""
     write(tmp_path, "dep.csv", pd.DataFrame({"dep": [1, 2, 3], "n": dep_values}))
     write(tmp_path, "sexo.csv", pd.DataFrame({"sexo": ["h", "m"], "n": [57, 75]}))
-    return {"levels": {"sexo": ["h", "m"], "dep": ["1", "2", "3"]},
-            "tables": [{"name": "dep", "path": "dep.csv", "keys": ["dep"], "value": "n", "minimum": minimum},
-                       {"name": "sexo", "path": "sexo.csv", "keys": ["sexo"], "value": "n"}]}
+    return {
+        "levels": {"sexo": ["h", "m"], "dep": ["1", "2", "3"]},
+        "tables": [
+            {"name": "dep", "path": "dep.csv", "keys": ["dep"], "value": "n", "minimum": minimum},
+            {"name": "sexo", "path": "sexo.csv", "keys": ["sexo"], "value": "n"},
+        ],
+    }
 
 
 def test_audit_family_reports_recoverable_and_small_cells(tmp_path):
@@ -153,12 +169,53 @@ def test_load_long_reads_a_json_total_and_adds_constant_keys(tmp_path):
 
 def test_audit_family_fine_cells_from_a_table(tmp_path):
     """fine_from builds the fine cells from the real combinations only; a set total then exposes a lone hidden cell."""
-    write(tmp_path, "m.csv", pd.DataFrame({"muni": [101, 102, 103, 201, 202], "set": ["d", "d", "d", "p", "p"],
-                                           "si": [10, None, 30, None, None]}))
+    write(
+        tmp_path,
+        "m.csv",
+        pd.DataFrame(
+            {"muni": [101, 102, 103, 201, 202], "set": ["d", "d", "d", "p", "p"], "si": [10, None, 30, None, None]}
+        ),
+    )
     write(tmp_path, "tot.csv", pd.DataFrame({"tipo": ["1", "todos"], "si": [5, 60]}))
-    fam = {"fine_from": {"path": "m.csv", "columns": ["set", "muni"]},
-           "tables": [{"name": "m", "path": "m.csv", "keys": ["set", "muni"], "value": "si"},
-                      {"name": "tot", "path": "tot.csv", "value": "si", "filter": {"tipo": "todos"},
-                       "const": {"set": "d"}}]}
+    fam = {
+        "fine_from": {"path": "m.csv", "columns": ["set", "muni"]},
+        "tables": [
+            {"name": "m", "path": "m.csv", "keys": ["set", "muni"], "value": "si"},
+            {"name": "tot", "path": "tot.csv", "value": "si", "filter": {"tipo": "todos"}, "const": {"set": "d"}},
+        ],
+    }
     r = sp.audit_family(fam, tmp_path)
     assert r["ocultas"] == 3 and r["recuperables"] == ["m: set=d, muni=102 = 20"]
+
+
+def test_check_rows_flags_small_counts_and_missing_bases() -> None:
+    rows = [
+        {"muni_2002": 101, "y": 12, "n": 5000},
+        {"muni_2002": 102, "y": 9, "n": 5000},
+        {"muni_2002": 103, "y": 15, "n": 900},
+        {"muni_2002": 104, "y": 15},
+        {"muni_2002": 105, "y": None, "n": 600},
+        {"si": 11, "hogares_base": 2000, "eventos": 9, "persona_anios": 999.5},
+        {"y": float("nan"), "n": 10},
+    ]
+    assert sp.check_rows(rows) == [
+        "row 1: y under 10",
+        "row 2: y without a base of 1000",
+        "row 3: y without a base of 1000",
+        "row 5: eventos under 10",
+        "row 5: persona_anios under 1000",
+    ]
+
+
+def test_check_rows_passes_the_real_agent_tables() -> None:
+    tables = yaml.safe_load(Path("config/agent.yaml").read_text(encoding="utf-8"))["allowed_tables"]
+    with tempfile.TemporaryDirectory() as d:
+        db = f"{d}/a.duckdb"
+        build(tables, db)
+        con = duckdb.connect(db, read_only=True)
+        for t in tables:
+            cur = con.execute(f"SELECT * FROM {t['name']}")  # noqa: S608 - names from the allow-list
+            cols = [c[0] for c in cur.description]
+            rows = [dict(zip(cols, r, strict=True)) for r in cur.fetchall()]
+            assert sp.check_rows(rows) == [], t["name"]
+        con.close()

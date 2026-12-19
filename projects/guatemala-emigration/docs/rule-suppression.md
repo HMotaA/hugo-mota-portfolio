@@ -39,3 +39,20 @@ cells sharing the remainder), and each must be caught or passed as planted.
 
 It checks sums and differences of published counts. It does not cover recovery from shares with published bases (the
 remittance rule handles that by its two-sided minimum), from model outputs, or from outside sources.
+
+## Amendment 1 — 2026-12-19, after results (incident, D-35)
+
+**What happened.** The families above left out the municipal tables that carry the 2018 emigrant count: the gap map
+and five prediction files. "The model tables (coefficients, predictions) hold no counts" was wrong: the prediction
+files carry `y` (households with an emigrant) and `n` (households). 17 municipalities were shown under the municipal
+limits (at least 1,000 households and at least 10 households with an emigrant), since 2026-12-08.
+
+**Change.** Those municipalities' emigrant count, observed share and gap are emptied by `scripts/mask_municipal.py`.
+`tests/test_municipal_suppression.py` fails if a shown row is under either limit, if a hidden row still shows a
+column that gives the count back, or if a tracked table under `reports/` with `muni_2002` and `y` is not on its list.
+Household counts and predictions stay. Study inputs in `data/derived/` are not published tables and are not masked
+(D-35). The families and the pass rule above do not change.
+
+**Disclosed.** The values stay in git history; no history was rewritten. The counts come from INE's public 2018
+microdata.
+

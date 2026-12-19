@@ -78,5 +78,7 @@ published cell passes the suppression rules (below).
 ## Suppression (published tables)
 
 A municipal cell needs at least 1,000 households and 10 emigrant households; a Part 4 cell at least 1,000
-person-years and 10 events; a Part 3 cross-tab cell at least 10 emigrants; a look-alike label a count of at least
-50 in a household type of at least 1,000 households nationally. Complementary suppression is checked across tables (`src/suppress.py`, `config/suppression.yaml`, D-33).
+person-years and 10 events; a Part 3 cross-tab cell at least 10 emigrants; a look-alike label a count of at least 50
+in a household type of at least 1,000 households nationally. In the municipal report tables, the 17 municipalities
+under the municipal limits show no emigrant count, share or gap (D-35); the study inputs in `data/derived/` keep
+them. Complementary suppression is checked across tables (`src/suppress.py`, `config/suppression.yaml`, D-33).

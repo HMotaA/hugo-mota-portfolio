@@ -22,3 +22,7 @@ models/reader/*/weights.pt
 
 # M4 error budget: candidate inventory and the 200 draws (rebuilt by scripts/m4_inventory.py and T-402)
 data/budget/
+
+# M6: the agent database is rebuilt by src/publish_aggregates.py
+agent/aggregates.duckdb
+agent/aggregates.duckdb.wal

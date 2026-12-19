@@ -4,9 +4,38 @@ temperature: 0.0
 max_tool_calls: 6
 tools: [query_aggregates, lookup_study, scan_cell]
 aggregates_db: agent/aggregates.duckdb
-allowed_tables: []      # filled in T-602 from the published table list; nothing else is queryable
+allowed_tables:          # T-602: the only tables query_aggregates can read (M6, 2026-12-19)
+  - {name: municipios, path: data/crosswalk/filas_2002_a_codigo.csv}   # built: one row per 2002 municipality (code, name, department) from the A1 rows
+  - {name: censo2002, path: data/ine2002/censo2002_municipios_formato_largo.csv}   # the printed 2002 report, municipal long table; doubtful and average cells left out
+  - {name: prediccion_puntajes, path: reports/prediccion/puntajes.csv}
+  - {name: prediccion_comparacion, path: reports/prediccion/comparacion.csv}
+  - {name: prediccion_errores_departamento, path: reports/prediccion/errores_departamento.csv}
+  - {name: prueba_puntajes, path: reports/prueba/puntajes.csv}
+  - {name: part2_modelos, path: reports/part2_models.csv}
+  - {name: tipos_municipios_cuotas, path: reports/tipos_municipios/cuotas.csv}
+  - {name: tipos_municipios_asignacion, path: reports/tipos_municipios/asignacion.csv}
+  - {name: tipos_municipios_perfiles, path: reports/tipos_municipios/perfiles.csv}
+  - {name: tipos_hogares_cuotas, path: reports/tipos_hogares/cuotas.csv}
+  - {name: tipos_hogares_bienes, path: reports/tipos_hogares/bienes.csv}
+  - {name: tipos_hogares_perfiles, path: reports/tipos_hogares/perfiles.csv}
+  - {name: emigrantes_area, path: reports/emigrantes/emigrantes_area.csv}
+  - {name: emigrantes_departamento, path: reports/emigrantes/emigrantes_departamento.csv}
+  - {name: emigrantes_sexo_edad, path: reports/emigrantes/emigrantes_sexo_edad.csv}
+  - {name: parecidos_municipio, path: reports/parecidos/parecidos_municipio.csv}
+  - {name: remesas_municipio, path: reports/remesas/remesas_municipio.csv}
+  - {name: gap_map, path: reports/gap_map.csv}   # municipal values under the limits are empty (D-35)
+  - {name: probabilidades_cruce_1, path: reports/probabilidades/cruce_1.csv}
+  - {name: probabilidades_cruce_2, path: reports/probabilidades/cruce_2.csv}
+  - {name: probabilidades_cruce_3, path: reports/probabilidades/cruce_3.csv}
+  - {name: probabilidades_cruce_4, path: reports/probabilidades/cruce_4.csv}
+  - {name: probabilidades_cruce_5, path: reports/probabilidades/cruce_5.csv}
+  - {name: probabilidades_cruce_6, path: reports/probabilidades/cruce_6.csv}
+  - {name: probabilidades_cruce_7, path: reports/probabilidades/cruce_7.csv}
+  - {name: probabilidades_cruce_8, path: reports/probabilidades/cruce_8.csv}
+  - {name: probabilidades_coeficientes, path: reports/probabilidades/coeficientes.csv}
+  - {name: presupuesto_error, path: reports/budget/claims.csv}
 row_limit: 50
-questions: {total: 150, dev: 75, sealed: 75, seed: 20261216}
+questions: {total: 160, dev: 80, sealed: 80, seed: 20261216}   # EVALS §4 and BUILD-ORDER T-603 (PLAN §4.7 said 150; EVALS wins)
 bars: {numeric_exact_min: 0.95, citation_min: 0.95, trap_recall_min: 0.95, refusal_precision_min: 0.90,
        suppressed_max: 0, wording_violations_max: 0, schema_valid_min: 1.0}
 max_dev_iterations: 5

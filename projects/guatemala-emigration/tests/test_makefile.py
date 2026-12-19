@@ -17,8 +17,6 @@ STUBS = {
     "eval-extraction": "M1",
     "desk": "M3",
     "budget": "M4",
-    "agent-dev": "M6",
-    "open-agent-sealed": "M6",
     "part4-cells": "M7",
     "site-data": "M8",
     "live": "M6",

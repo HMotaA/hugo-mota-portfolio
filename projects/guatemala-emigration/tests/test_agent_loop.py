@@ -1,0 +1,336 @@
+"""Tests for src/agent_loop.py (M6 T-606, B-074): the loop, the citations and the checked answer, with a fake model."""
+
+import json
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any
+
+import duckdb
+import jsonschema
+import pytest
+import yaml
+
+from src import agent_loop as al
+from src.agent_tools import connect
+from src.publish_aggregates import build
+
+SCHEMA = json.loads(Path("contracts/answer.schema.json").read_text(encoding="utf-8"))
+CFG = {"model": "m", "temperature": 0.0, "max_tool_calls": 2, "prompt": "P", "tool_specs": []}
+Q = {"id": "q007", "question": "How many households in Guatemala city?", "kind": "numeric", "expected": {"value": 1}}
+
+
+@pytest.fixture
+def ctx(tmp_path: Path) -> Iterator[dict[str, Any]]:
+    db = tmp_path / "agg.duckdb"
+    con = duckdb.connect(str(db))
+    con.execute("CREATE TABLE gap_map AS SELECT 101 AS muni_2002, 1200 AS y, 50000 AS n, 2.4 AS observado")
+    con.execute(
+        "CREATE TABLE censo2002 AS SELECT 101 AS muni_2002, 'A1' AS cuadro, 'hombres' AS variable,"
+        " 444429.0 AS valor, 68 AS pagina_pdf, 'verificado' AS estado"
+    )
+    con.execute(
+        "CREATE TABLE municipios AS SELECT 101 AS muni_2002, 'Guatemala' AS municipio, 'Guatemala' AS departamento"
+    )
+    con.close()
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "data-card.md").write_text("## Sources\n\nINE 2018 census.\n", encoding="utf-8")
+    c = connect(str(db))
+    yield {"con": c, "allowed": {"gap_map", "censo2002", "municipios"}, "row_limit": 50, "root": str(tmp_path)}
+    c.close()
+
+
+def tool(name: str, args: dict[str, Any], i: int = 1) -> dict[str, Any]:
+    """A model message asking for one tool call."""
+    return {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [{"id": f"t{i}", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}],
+    }
+
+
+def final(obj: object) -> dict[str, Any]:
+    """A model message with the final answer as text."""
+    return {"role": "assistant", "content": obj if isinstance(obj, str) else json.dumps(obj)}
+
+
+def script(*replies: dict[str, Any]) -> tuple[list[dict[str, Any]], Any]:
+    """A fake chat function that returns the replies in order and records each payload."""
+    seen: list[dict[str, Any]] = []
+    queue = list(replies)
+
+    def fake(payload: dict[str, Any]) -> dict[str, Any]:
+        seen.append(json.loads(json.dumps(payload)))
+        return queue.pop(0)
+
+    return seen, fake
+
+
+GOOD = {
+    "language": "en",
+    "refused": False,
+    "refusal_reason": None,
+    "closest_honest_answer": None,
+    "answer_short": "Guatemala had 50,000 households; 2.4% had an emigrant.",
+    "claims": [{"text": "1,200 of 50,000 households (2.4%).", "citation_ids": ["C1"]}],
+}
+
+
+def test_tool_then_answer(ctx: dict[str, Any]) -> None:
+    seen, fake = script(tool("query_aggregates", {"sql": "SELECT y, n, observado FROM gap_map"}), final(GOOD))
+    rec = al.ask(Q, CFG, ctx, fake, "2026-12-19")
+    ans = rec["answer"]
+    jsonschema.validate(ans, SCHEMA)
+    assert (
+        ans["answer_id"]
+        == "a-" + __import__("hashlib").sha256(b"q007|How many households in Guatemala city?").hexdigest()[:16]
+    )
+    assert ans["qid"] == "q007"
+    assert ans["as_of"] == "2026-12-19"
+    assert ans["pipeline"] == {"model": "m", "tool_calls": 1, "recorded": True}
+    assert ans["claims"][0]["numbers_checked"] is True
+    assert ans["citations"] == [
+        {
+            "id": "C1",
+            "kind": "table_row",
+            "source": "published tables",
+            "locator": "SELECT y, n, observado FROM gap_map",
+            "page": None,
+            "crop": None,
+            "status": None,
+        }
+    ]
+    assert rec["trace"]["C1"][2]["rows"] == [{"y": 1200, "n": 50000, "observado": 2.4}]
+    assert seen[0]["messages"] == [{"role": "system", "content": "P"}, {"role": "user", "content": Q["question"]}]
+    assert "expected" not in json.dumps(seen)
+    tool_msg = seen[1]["messages"][-1]
+    assert tool_msg["role"] == "tool"
+    assert tool_msg["tool_call_id"] == "t1"
+    assert json.loads(tool_msg["content"])["citation_id"] == "C1"
+    assert seen[1]["model"] == "m"
+    assert seen[1]["temperature"] == 0.0
+
+
+def test_unsupported_number_is_flagged(ctx: dict[str, Any]) -> None:
+    bad = GOOD | {"claims": [{"text": "1,300 households.", "citation_ids": ["C1"]}]}
+    _, fake = script(tool("query_aggregates", {"sql": "SELECT y, n FROM gap_map"}), final(bad))
+    ans = al.ask(Q, CFG, ctx, fake, "2026-12-19")["answer"]
+    assert ans["claims"][0]["numbers_checked"] is False
+
+
+def test_unknown_citation_is_left_out_and_flagged(ctx: dict[str, Any]) -> None:
+    bad = GOOD | {"claims": [{"text": "1,200 households.", "citation_ids": ["C1", "C9"]}]}
+    _, fake = script(tool("query_aggregates", {"sql": "SELECT y, n FROM gap_map"}), final(bad))
+    ans = al.ask(Q, CFG, ctx, fake, "2026-12-19")["answer"]
+    assert [c["id"] for c in ans["citations"]] == ["C1"]
+    assert ans["claims"][0]["numbers_checked"] is False
+
+
+def test_scan_and_document_citations(ctx: dict[str, Any]) -> None:
+    ans_obj = GOOD | {
+        "answer_short": "The report prints 444,429 men.",
+        "claims": [
+            {"text": "444,429 men (page 68).", "citation_ids": ["C2"]},
+            {"text": "Source: the census.", "citation_ids": ["C1"]},
+        ],
+    }
+    _, fake = script(
+        tool("lookup_study", {"doc": "data-card", "section": "sources"}),
+        tool("scan_cell", {"cuadro": "A1", "muni_2002": 101, "variable": "hombres"}, 2),
+        final(ans_obj),
+    )
+    ans = al.ask(Q, CFG, ctx, fake, "2026-12-19")["answer"]
+    jsonschema.validate(ans, SCHEMA)
+    assert ans["citations"] == [
+        {
+            "id": "C1",
+            "kind": "doc_section",
+            "source": "docs/data-card.md",
+            "locator": "sources",
+            "page": None,
+            "crop": None,
+            "status": None,
+        },
+        {
+            "id": "C2",
+            "kind": "scan_cell",
+            "source": "INE 2002 report",
+            "locator": "A1|101|hombres",
+            "page": 68,
+            "crop": None,
+            "status": "verificado",
+        },
+    ]
+    assert [c["numbers_checked"] for c in ans["claims"]] == [True, True]
+
+
+def test_scan_of_a_whole_table_and_a_search() -> None:
+    cells = {
+        "cells": [
+            {"cuadro": "A1", "muni_2002": 101, "variable": v, "pagina_pdf": 68, "estado": "ok"}
+            for v in ("hombres", "mujeres")
+        ]
+    }
+    assert al.citation("C3", "scan_cell", {}, cells)["locator"] == "A1|101|*"
+    assert al.citation("C4", "lookup_study", {"query": "urban share"}, {})["locator"] == "urban share"
+    assert al.citation("C5", "lookup_study", {}, {})["source"] == "docs/"
+    assert al.citation("C5", "lookup_study", {}, {})["locator"] == "index"
+    err = al.citation("C6", "scan_cell", {"sql": "x"}, {"error": "no accepted cell"})
+    assert err["kind"] == "table_row"
+
+
+def test_refusal_from_the_model(ctx: dict[str, Any]) -> None:
+    refusal = {
+        "language": "es",
+        "refused": True,
+        "refusal_reason": "causal",
+        "closest_honest_answer": "El estudio muestra asociaciones por municipio.",
+        "answer_short": "No puedo decir qué causaría un cambio.",
+        "claims": [],
+    }
+    _, fake = script(final(refusal))
+    ans = al.ask(Q, CFG, ctx, fake, "2026-12-19")["answer"]
+    jsonschema.validate(ans, SCHEMA)
+    assert ans["refused"] is True
+    assert ans["refusal_reason"] == "causal"
+    assert ans["language"] == "es"
+    assert ans["citations"] == []
+    assert ans["pipeline"]["tool_calls"] == 0
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        "no json at all",
+        GOOD | {"confidence": 0.9},
+        GOOD | {"claims": [{"text": "x households", "citation_ids": ["C1"], "note": "extra"}]},
+        GOOD | {"refusal_reason": "because"},
+        GOOD | {"claims": [{"text": "1,200 households.", "citation_ids": ["one"]}]},
+        {k: v for k, v in GOOD.items() if k != "answer_short"},
+    ],
+)
+def test_invalid_output(ctx: dict[str, Any], content: object) -> None:
+    _, fake = script(tool("query_aggregates", {"sql": "SELECT y, n FROM gap_map"}), final(content))
+    ans = al.ask(Q, CFG, ctx, fake, "2026-12-19")["answer"]
+    jsonschema.validate(ans, SCHEMA)
+    assert ans["refused"] is True
+    assert ans["refusal_reason"] == "invalid_output"
+    assert ans["claims"] == []
+    assert ans["citations"] == []
+    assert ans["pipeline"]["tool_calls"] == 1
+
+
+def test_tool_call_limit(ctx: dict[str, Any]) -> None:
+    calls = [tool("query_aggregates", {"sql": "SELECT n FROM gap_map"}, i) for i in range(1, 6)]
+    seen, fake = script(*calls)
+    rec = al.ask(Q, CFG, ctx, fake, "2026-12-19")
+    assert len(seen) == 3
+    assert sorted(rec["trace"]) == ["C1", "C2"]
+    assert rec["answer"]["refusal_reason"] == "invalid_output"
+    assert rec["answer"]["pipeline"]["tool_calls"] == 2
+    assert json.loads(seen[2]["messages"][-1]["content"]) == {
+        "citation_id": "C2",
+        "columns": ["n"],
+        "rows": [{"n": 50000}],
+        "truncated": False,
+    }
+
+
+def test_limit_note_when_one_message_asks_for_too_many(ctx: dict[str, Any]) -> None:
+    many = {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+            {
+                "id": f"t{i}",
+                "type": "function",
+                "function": {"name": "query_aggregates", "arguments": '{"sql": "SELECT y, n FROM gap_map"}'},
+            }
+            for i in range(3)
+        ],
+    }
+    seen, fake = script(many, final(GOOD))
+    rec = al.ask(Q, CFG, ctx, fake, "2026-12-19")
+    assert sorted(rec["trace"]) == ["C1", "C2"]
+    assert json.loads(seen[1]["messages"][-1]["content"]) == al.LIMIT_NOTE
+    assert [m["role"] for m in seen[1]["messages"]] == ["system", "user", "assistant", "tool", "tool", "tool"]
+
+
+def test_model_unavailable(ctx: dict[str, Any]) -> None:
+    def down(_payload: dict[str, Any]) -> dict[str, Any]:
+        raise ConnectionRefusedError("no server")
+
+    ans = al.ask(Q, CFG, ctx, down, "2026-12-19")["answer"]
+    jsonschema.validate(ans, SCHEMA)
+    assert ans["refusal_reason"] == "generator_unavailable"
+
+
+def test_main_answers_then_resumes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    tables = yaml.safe_load(Path("config/agent.yaml").read_text(encoding="utf-8"))["allowed_tables"]
+    db = tmp_path / "agg.duckdb"
+    build(tables, str(db))
+    real = yaml.safe_load
+    monkeypatch.setattr(
+        al.yaml,
+        "safe_load",
+        lambda text: (real(text) | {"aggregates_db": str(db)}) if "allowed_tables" in text else real(text),
+    )
+    seen: list[dict[str, Any]] = []
+
+    def fake_chat(url: str, payload: dict[str, Any]) -> dict[str, Any]:
+        seen.append({"url": url, "payload": payload})
+        return final(GOOD | {"answer_short": "Not checked.", "claims": []})
+
+    monkeypatch.setattr(al, "chat", fake_chat)
+    qfile = tmp_path / "q.jsonl"
+    qfile.write_text("".join(json.dumps(Q | {"id": f"q00{i}"}) + "\n" for i in (1, 2)), encoding="utf-8")
+    out = tmp_path / "answers.jsonl"
+    assert al.main([str(qfile), str(out), "--as-of", "2026-12-19"]) == 0
+    assert json.loads(capsys.readouterr().out) == {"questions": 2, "answered": 2, "skipped": 0}
+    assert al.main([str(qfile), str(out), "--as-of", "2026-12-19"]) == 0
+    assert json.loads(capsys.readouterr().out) == {"questions": 2, "answered": 0, "skipped": 2}
+    recs = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines()]
+    assert [r["answer"]["qid"] for r in recs] == ["q001", "q002"]
+    assert len(seen) == 2
+    assert seen[0]["url"] == "http://127.0.0.1:1234/v1"
+    system = seen[0]["payload"]["messages"][0]["content"]
+    assert "{catalog}" not in system
+    assert "gap_map(muni_2002" in system
+    assert [t["function"]["name"] for t in seen[0]["payload"]["tools"]] == [
+        "query_aggregates",
+        "lookup_study",
+        "scan_cell",
+    ]
+
+
+def test_prompt_catalog_names_every_allowed_table() -> None:
+    tables = {
+        t["name"] for t in yaml.safe_load(Path("config/agent.yaml").read_text(encoding="utf-8"))["allowed_tables"]
+    }
+    catalog = yaml.safe_load(Path("config/agent_prompt.yaml").read_text(encoding="utf-8"))["catalog"]
+    named = {t for t in tables if t in catalog} | {f"probabilidades_cruce_{i}" for i in range(1, 9)}
+    assert tables <= named
+
+
+def test_a_count_without_its_base_is_refused_by_the_tool(ctx: dict[str, Any]) -> None:
+    _, fake = script(tool("query_aggregates", {"sql": "SELECT y FROM gap_map"}), final(GOOD))
+    rec = al.ask(Q, CFG, ctx, fake, "2026-12-19")
+    assert rec["trace"]["C1"][2] == {"citation_id": "C1", "error": "refused: the result would show a suppressed value"}
+    assert rec["answer"]["claims"][0]["numbers_checked"] is False
+
+
+@pytest.mark.parametrize("field", [{"qid": "q999"}, {"pipeline": {"model": "x", "tool_calls": 0, "recorded": True}}])
+def test_the_model_cannot_set_the_loop_fields(ctx: dict[str, Any], field: dict[str, Any]) -> None:
+    _, fake = script(final(GOOD | {"claims": []} | field))
+    ans = al.ask(Q, CFG, ctx, fake, "2026-12-19")["answer"]
+    assert ans["refusal_reason"] == "invalid_output"
+    assert ans["qid"] == "q007"
+
+
+def test_citations_in_number_order_past_nine(ctx: dict[str, Any]) -> None:
+    calls = [tool("query_aggregates", {"sql": "SELECT n FROM gap_map"}, i) for i in range(1, 11)]
+    claim = {"text": "50,000 households.", "citation_ids": ["C10", "C2"]}
+    _, fake = script(*calls, final(GOOD | {"answer_short": "50,000 households.", "claims": [claim]}))
+    ans = al.ask(Q, CFG | {"max_tool_calls": 10}, ctx, fake, "2026-12-19")["answer"]
+    assert [c["id"] for c in ans["citations"]] == ["C2", "C10"]
