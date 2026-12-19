@@ -697,3 +697,9 @@ Nothing else in M3 waits on this choice.
   at all; definitions cited from a search call, whose citation names only "docs/"; one wrong value (q108).
 - **Iteration 2:** totals, differences and counts computed in SQL; labels copied exactly with a plain hyphen; open
   the section a search found and cite that; a final digit and wording check before the answer.
+- **dev-2** (iteration 2, `results/agent/dev-2.json`): numeric exactness 35 of 40, citation 40 of 50, trap recall
+  30 of 30, refusal precision 30 of 30, suppressed 0, wording 2 scorer hits and 0 `claim_check` FAILs, schema-valid
+  80 of 80. Every remaining numeric miss is one label digit ("Part 2", "type 2"); five definitions cite a
+  reasonable document other than the one the question names; "will leave" and "because of" once each.
+- **Iteration 3:** the label rule moved to the top with a fixed list of words; definitions quoted and cited from
+  the defining document (results-* for a result); the banned words listed, denials included.
