@@ -36,7 +36,7 @@ async function goldElements(page: Page): Promise<string[]> {
 }
 
 const CHAPTERS: [string, string, string[]][] = [
-  ["/", ".nextch a", ["a: Chapter 2: Ten kinds of people →"]],
+  ["/", ".nextch a", ["a: Chapter 2: Who says yes? →"]],
   ["/types", ".nextch a", ["a: Chapter 3"]],
   ["/persona", ".nextch a", ["a: Chapter 4"]],
   ["/why", ".nextch a", ["a: Chapter 5"]],

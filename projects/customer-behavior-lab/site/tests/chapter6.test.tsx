@@ -43,7 +43,7 @@ function page() {
 describe("chapter 6, the page", () => {
   test("question, heading, lede; only evidence.json and types.json (the type names, M7 A2) are fetched", async () => {
     page();
-    expect(screen.getByText("Does it hold up?")).toBeTruthy();
+    expect(screen.getByText("Did the algorithm hold up a year later?")).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(`${WORDS.h1} ● Real`);
     expect(Array.from(document.querySelectorAll(".lede")).slice(0, 2).map((p) => p.textContent)).toEqual(WORDS.lede);
     await waitFor(() => expect(document.querySelector(".rules")).not.toBeNull());

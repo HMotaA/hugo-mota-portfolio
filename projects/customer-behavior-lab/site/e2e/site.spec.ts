@@ -3,8 +3,9 @@ import { expect, test } from "@playwright/test";
 import { smallText } from "./text-floor";
 
 const CHAPTERS = [
-  ["/", "Meet them"], ["/types", "Ten kinds of people"], ["/persona", "What the numbers can't see"],
-  ["/why", "Why they say yes or no"], ["/try", "Try it"], ["/trust", "Can we trust it?"], ["/built", "How it's built"],
+  ["/", "Who are the customers?"], ["/types", "Who says yes?"], ["/persona", "Why do they say no? AI personas answer"],
+  ["/why", "Which channel reaches them?"], ["/try", "What would my offer do?"], ["/trust", "Did the algorithm hold up a year later?"],
+  ["/built", "What's real, what's synthetic?"],
 ] as const;
 
 test.describe("cold links", () => {
@@ -155,7 +156,7 @@ test.describe("chapter 2", () => {
     await expect(page.locator(".tcard")).toHaveCount(10);
     await expect(page.locator(".tcard").first().locator(".fig")).toHaveCount(100);
     await page.getByRole("button", { name: /Married graduates/ }).click();
-    await page.getByRole("navigation", { name: "Chapters" }).getByRole("link", { name: /Meet them/ }).click();
+    await page.getByRole("navigation", { name: "Chapters" }).getByRole("link", { name: /Who are the customers\?/ }).click();
     await expect(page).toHaveURL(/\/\?type=6$/);
     await expect(page.getByText(/^Married graduates: /)).toBeVisible();
   });
@@ -354,7 +355,7 @@ test.describe("chapter 7", () => {
     await page.goto("/built");
     await expect(page.locator(".layers > li")).toHaveCount(3);
     await expect(page.getByRole("table", { name: "Every number on this page, with its source file" }).locator("tbody tr")).toHaveCount(22);
-    await page.getByRole("link", { name: "Chapter 6: Can we trust it?" }).click();
+    await page.getByRole("link", { name: "Chapter 6: Did the algorithm hold up a year later?" }).click();
     await expect(page).toHaveURL(/\/trust$/);
   });
 });
@@ -517,7 +518,7 @@ test.describe("M7 A1: the chapter bar, the slider, the galaxy labels", () => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto("/");
     await page.waitForLoadState("networkidle");
-    await page.getByRole("navigation", { name: "Chapters" }).getByRole("link", { name: /How it's built/ }).click();
+    await page.getByRole("navigation", { name: "Chapters" }).getByRole("link", { name: /What's real, what's synthetic\?/ }).click();
     await expect(page).toHaveURL(/\/built/);
     await expect.poll(() => page.evaluate(() => {
       const link = document.querySelector("nav.chapters a[aria-current='page']");
