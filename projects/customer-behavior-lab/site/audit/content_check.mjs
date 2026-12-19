@@ -70,7 +70,7 @@ export async function check({ page, path, data }) {
     if (path.startsWith("/try")) {
       const changes = ["clarity", "lock_in_months", "rate_pct"].filter((k) => r[k] !== EXAMPLE[k]).length;
       const recorded = r.timing === "after_payday" && changes <= 1;
-      const saysRecorded = s.main.includes("AI persona answers to this call are on chapter 3");
+      const saysRecorded = s.main.includes("AI persona answers to this call are in chapter 3");
       const saysNone = s.main.includes("this offer has none");
       if (recorded && !saysRecorded) out.push(`offer ${JSON.stringify(r)} was recorded, but the note doesn't say so`);
       if (!recorded && !saysNone) out.push(`offer ${JSON.stringify(r)} was never recorded, but the note doesn't say "this offer has none"`);
