@@ -11,6 +11,7 @@ import { riverRows } from "../src/chapters/rivers";
 import Try from "../src/chapters/Try";
 import Why from "../src/chapters/Why";
 import { resetEngineData } from "../src/data/engineData";
+import { resetPersonaData } from "../src/data/personaData";
 import type { EngineDoc, TypesDoc } from "../src/data/schema-types";
 import { resetTypesData } from "../src/data/typesData";
 import { resetSiteData } from "../src/data/useSiteData";
@@ -35,6 +36,7 @@ beforeEach(() => {
   resetSiteData();
   resetTypesData();
   resetEngineData();
+  resetPersonaData();
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string) => {
@@ -121,10 +123,10 @@ describe("chapter 4, the rivers", () => {
     expect(await screen.findByText("The data could not load: /data/v1/engine.json: HTTP 500")).toBeTruthy();
   });
 
-  test("loads types.json and engine.json only, never the galaxy", async () => {
+  test("loads types.json, engine.json and persona.json (its refusal summary) only, never the galaxy", async () => {
     page(Why, "/why?type=3");
     await screen.findByRole("list");
-    expect(asked.sort()).toEqual(["/data/v1/engine.json", "/data/v1/types.json"]);
+    expect(asked.sort()).toEqual(["/data/v1/engine.json", "/data/v1/persona.json", "/data/v1/types.json"]);
   });
 
   test("a loading note until the engine arrives, and no hand-off yet (it would shift the page)", async () => {
