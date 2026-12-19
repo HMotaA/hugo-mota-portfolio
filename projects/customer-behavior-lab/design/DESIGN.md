@@ -198,6 +198,10 @@ small solid dot; deal-breaker = ring; didn't understand = dash.
 - **Type identity:** hue + numeral 1–10 + the type's name as a direct label (B2: colour is never the only cue). The
   numeral sits in a round chip of the type's pastel, IBM Plex Mono 600 in `night`, tabular: 26–30 px in legends and
   labels, 18 px on gallery rows; the name always beside it.
+- **Galaxy labels (M7 A2, F7):** each type's name sits next to its cluster: centred above it when that spot is free,
+  else centred below, else slid along the row above or below (never more than 24 px past its point), else beside it. A
+  name with no spot clear of the other labels and of the page text hides for that frame. Labels sit above the text veil
+  on a `veil-mid` pill, so a name over a bright cluster keeps at least 4.5:1.
 - **Pill buttons** for choices (`aria-pressed`; pressed is `panel` with `star` text and border, never the accent),
   the **run button** (star fill) for the signature action.
 - **Persona card:** every section of the recorded card, word for word, each with its source badge; the instructions
@@ -219,6 +223,8 @@ small solid dot; deal-breaker = ring; didn't understand = dash.
 375 / 768 / 1,024 / 1,440 px are checked for every change (ui-audit). Under 820 px the scrolly figure moves under
 each step; under 640 px the galaxy stacks above its controls, row layouts wrap, and the fan chart's axis steps
 widen. No horizontal page scroll at any width.
+On a phone not every type name fits on the galaxy (at 375 px one hides at the opening view); there the type list
+under the galaxy is the key: it names all ten types, and is also the galaxy's keyboard and no-3D twin.
 
 ## Iteration Guide
 

@@ -170,6 +170,16 @@ without a dated amendment.
      text column, or adding a `veil-mid` band behind the text (DESIGN.md: "overlays on the galaxy"). Each is measured
      with the poster check extended to motion: at most 10% of the text box under 3:1, in each of 8 frames across one
      rotation, at 1,024 and 1,440 px. The numbers decide, and the phone layout must keep passing (it passes today at 375 px).
+
+     **Amendment 4 (2026-12-18, found while measuring F2; approved by the owner the same day):** the 10% bar is
+     applied to **each word's box**, not each text box. Reason: the rule as written passed text that can't be read. On
+     `main` at `c9ccbb8` the worst lede line was 4.5% under 3:1 (8.5% even under 4.5:1), so the rule passed, while
+     "The bright ones" sat on the brightest cluster and was hard to read (all three A2 reviewers flagged it); measured
+     per word, 7 words exceed 10%, "ones" worst at 29.2%. One unreadable word barely moves a whole line's share. The
+     8 frames, 1,024 and 1,440 px, 3:1 and 10% are unchanged. Disclosed before any option was built: a quick
+     measurement of a wider veil (60% passes) and of the galaxy moved right (14% and 20% both fail) was taken while
+     finding the gap. The owner chose the order: a shorter lede line first, the wider veil at its smallest passing
+     width as the fallback.
    - **F3, the accent:**
      - DESIGN.md's accent rule is amended first, and its existing contradiction resolved ("don't use the accent for
        data" against the accent "Interested" bar).
