@@ -909,3 +909,19 @@ brief's command, and should have been named.
   baseline type-arg errors); the brief's mypy now uses `--follow-imports=silent`, as B-068 did.
 - **Comparison:** the file is byte-identical to the reference.
 - **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`.
+
+## B-072: the agent's document and scan tools (2026-12-19)
+
+- **Why:** M6 T-605. `lookup_study` (study documents only: list, sections, one section, or a word search) and
+  `scan_cell` (accepted cells of the printed 2002 report, by query parameters through the locked connection).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 50 s (43.4 s in the tool log, 94% generating).
+  **First attempt: accepted.**
+- **Tests:** 15 in `tests/test_agent_docs.py` (16 with the hygiene test), passed twice, the second in a shuffled
+  order; ruff format, ruff and mypy strict clean; no function at radon grade C (the first draft's `lookup_study` was
+  C 17, so the search moved into its own function before the brief). **Planted bugs on the reference:** 6 (no
+  document check, level-1 headings, any word instead of every word, no hit cap, no municipality filter, a document
+  dropped from the list); the "any word" and "dropped document" plants first got through, a one-word-only query and
+  the decisions log were added to the tests, then all caught. Path traversal (`../CLAUDE`, `/etc/hosts`) and a
+  quote injection in `scan_cell` are refused.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 2 calls, 0 findings. No command names `gtm-private`.
