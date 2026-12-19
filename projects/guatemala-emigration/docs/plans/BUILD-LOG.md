@@ -589,3 +589,21 @@ Nothing else in M3 waits on this choice.
   amendment at T-704; `docs/results-part4.md` (lines 13 and 216, PR #10) when Part 4 is redone in M7.
   (2) Part 4 locked test: **keep** as approved, no amendment and no further comment ("we didn't use the data to make
   it work, and it was a computer, not a human"). The T-008 disclosure already committed stays as written.
+- **Decided by Hugo (2026-12-19, relayed with his own words "Keep the note"):** the "not a clean holdout" note on the
+  4 test departments stays in CLAUDE.md, and the one-line disclosure stays in Part 4's design and results docs.
+- T-401 rule `docs/prereg-error-budget.md` and its scorer `scripts/m4_score.py` (judge), with cold reviews by fresh
+  subagents before the commit:
+  - Round 1 (2026-12-19, FAIL, 0 blockers, 5 majors). It confirmed the pre-run finding independently: it rebuilt
+    `data/derived/dataset_dev.csv` from the index (0 differences on the 266 development rows), found no model input
+    outside `config/themes.json`, and, adding the record sets the rule leaves out (doubtful-cell rounds, tilt Vision,
+    manual reads, row reader), found 38 movable columns, still none a model input. Majors fixed: sources in and out
+    of scope named; weights split per reader and the four reader rates on one base (parsable reads; Vision's rate had
+    counted 165 non-reads as errors), departures from EVALS listed; B1 checked by the judge's scorer with manifest
+    hashes; no reduced timing path (stop and amend); the line under each finding says what is not covered (table 16,
+    department totals, single misreads, readings not on record). The row reader was added as a fourth reader.
+  - Round 2 (2026-12-19, FAIL, 0 blockers, 1 major): nothing could catch a sampler that does nothing. Fixed with B0,
+    the number of draws that move a filled cell must lie in 22 to 58 (99.9% binomial range; exact probability per
+    draw 0.195446, `moving_chance` in `scripts/m4_inventory.py`, matching the reviewer's own estimate of about 39 of
+    200), and `check_draws` refuses values that are not candidates or equal the published value. Minors fixed:
+    draw-0 reproduction check in the scorer, field names, determinism pinned, PLAN 4.5 departure listed, dates UTC.
+  - The inventory now counts 961 cells with another value (row reader included), 421 columns with one, 28 movable.
