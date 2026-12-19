@@ -289,14 +289,27 @@ nav.chapters a:not([aria-current="page"]) b { margin-right: 0 }
 /* each link's name is one hidden line, "Chapter n: name"; the number and name it shows are hidden from screen readers,
    so the name is never split and no aria-label can disagree with what the link shows (WCAG 2.5.3) */
 nav.chapters .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+/* "Chapters" opens the list of all seven names, so the bar never needs every name to fit (the numbers alone failed
+   three cold readers, 2026-12-19) */
+nav.chapters button.menu { margin-left: auto; flex: none; font: 500 12px var(--font-data); color: var(--star); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 10px; min-height: 24px; cursor: pointer }
+nav.chapters button.menu[aria-expanded="true"] { background: var(--panel) }
+/* under 1,024 px the button reads "All" and keeps "All chapters" as its name (the hidden word is still read) */
+@media (max-width: 1023px) {
+  nav.chapters button.menu .wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+}
+nav.chapters .chapter-menu { position: absolute; top: 100%; right: max(16px, calc((100vw - 1320px) / 2)); margin: 4px 0 0; padding: 6px; list-style: none; background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; width: max-content; max-width: calc(100vw - 32px); z-index: 7 }
+nav.chapters .chapter-menu a { display: block; padding: 8px 12px; white-space: normal; text-align: left; border-radius: 8px; color: var(--star) }
+nav.chapters .chapter-menu a:hover { background: var(--veil-mid) }
+nav.chapters .chapter-menu a[aria-current="page"] { font-weight: 700; background: var(--veil-mid) }
 /* a number shows its chapter's name on hover and on keyboard focus: a label under the bar, centred, so it is never cut */
 nav.chapters a:not([aria-current="page"]) { position: static }
 nav.chapters a:not([aria-current="page"]):is(:hover, :focus-visible) .t { top: 100%; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); height: auto; overflow: visible; clip-path: none; white-space: normal; margin-top: 4px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); color: var(--star); z-index: 6 }
 @media (max-width: 640px) {
   nav.chapters .brand { display: none }
+  nav.chapters button.menu { padding: 6px 8px }
   nav.chapters .wrap { height: auto; min-height: 48px; padding-block: 4px; gap: 0 }
   nav.chapters a { min-width: 24px; padding: 6px 4px; text-align: center }
-  nav.chapters a[aria-current="page"] { white-space: normal; min-width: 0; flex: 0 1 auto; line-height: 1.25; padding: 4px 6px; border-radius: 12px; text-align: left; display: flex; align-items: baseline }
+  nav.chapters a[aria-current="page"] { white-space: normal; min-width: 0; min-height: 24px; flex: 0 1 auto; line-height: 1.25; padding: 4px 6px; border-radius: 12px; text-align: left; display: flex; align-items: baseline }
 }
 
 /* who made it: under every chapter, kept below the first screen so a chapter loading its data doesn't push it */
