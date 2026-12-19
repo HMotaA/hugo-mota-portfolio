@@ -537,7 +537,7 @@ test.describe("M7 A1: the chapter bar, the slider, the galaxy labels", () => {
       return { background: s.backgroundColor, accent: s.accentColor };
     });
     expect(style.background).toBe("rgba(0, 0, 0, 0)");
-    expect(style.accent).toBe("rgb(248, 202, 101)");
+    expect(style.accent).toBe("rgb(234, 239, 245)"); // star: F3 (M7 A2) keeps the accent for chapter 5's decision only
   });
 
   test("galaxy labels wait for their clusters: hidden on the first frames, shown once gathered (F6)", async ({ page }) => {

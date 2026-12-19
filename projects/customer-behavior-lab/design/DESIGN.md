@@ -110,8 +110,8 @@ components:
     rounded: "{rounded.pill}"
     height: 40px
   pill-button-pressed:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.night}"
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.star}"
     rounded: "{rounded.pill}"
   run-button:
     backgroundColor: "{colors.star}"
@@ -144,9 +144,14 @@ data identity everywhere: a type has the same colour, and the same numeral, on e
 
 - **Neutrals** are cool (hue 250–268) and tinted, never pure black or white. Surfaces climb in two steps:
   `night` → `panel`. Text climbs in three: `faint` (5.3:1 on night, 4.9:1 on panel) → `dust` → `star`.
-- **One accent**, `accent` gold, used scarcely: the decision (the chosen channel's label and ellipse, "Call"
-  verdicts, the break-even line), focus rings, the current chapter, the "Interested" bar. Never a section
-  background, never a data category.
+- **One accent**, `accent` gold, used scarcely (F3, M7 A2, 2026-12-19): on every page only the current-chapter pill
+  and the focus ring, plus **one element per chapter**: the hand-off link to the next chapter on chapters 1, 2, 3, 4
+  and 6; the decision on chapter 5 (the leading channel's label and ellipse on the fan, so its hand-off link is a
+  plain underlined `star` link); the closing link back to chapter 6 on chapter 7. Everything else is neutral:
+  eyebrows are `dust` with the numeral in `star`; a selected type, card or galaxy label is marked in `star`; the run
+  button is `star` (gold only on hover); the slider is `star`; a caveat is a `panel` box with a 1 px `rule` border and
+  the word "Caveat" above it, never a gold border. Never a section background, never a data category (chapter 6's
+  "algorithm with the types" series is a `star` triangle). `e2e/accent.spec.ts` lists every gold element per page.
 - **Texture tokens** (`rule`, `grid`, the translucent `veil*`, `rule-soft`, `track` in the page CSS) are below 3:1 by
   design and may only draw dividers, gridlines, outlines and empty tracks: never a mark that carries data alone.
 - **Data colours are kept apart from brand colours.** The ten types use **Pastel A** (chosen by the user
@@ -193,7 +198,8 @@ small solid dot; deal-breaker = ring; didn't understand = dash.
 - **Type identity:** hue + numeral 1–10 + the type's name as a direct label (B2: colour is never the only cue). The
   numeral sits in a round chip of the type's pastel, IBM Plex Mono 600 in `night`, tabular: 26–30 px in legends and
   labels, 18 px on gallery rows; the name always beside it.
-- **Pill buttons** for choices (`aria-pressed`), the **run button** (star fill) for the signature action.
+- **Pill buttons** for choices (`aria-pressed`; pressed is `panel` with `star` text and border, never the accent),
+  the **run button** (star fill) for the signature action.
 - **Persona card:** every section of the recorded card, word for word, each with its source badge; the instructions
   shared by all personas fold away once.
 - **Fan chart (decision A):** 200 futures per channel as type-hue dots with 8% trails (texture), a `star` median tick
@@ -222,8 +228,17 @@ widen. No horizontal page scroll at any width.
 
 ## Known Gaps
 
-- **No portfolio base `DESIGN.md` yet** (`studio/design/DESIGN.md`): this file holds the full system until the base
-  exists; then it keeps only overrides.
+- **Three recorded exceptions to the portfolio base** (`studio/skills/design-system/DESIGN.md`; F3, M7 A2,
+  2026-12-19). This file still predates the base and holds the full system; where the two disagree, these three are
+  kept on purpose, and every other rule follows the base:
+  1. **The current-chapter pill is gold** (base: `nav-current` is `ink` on `surface-3`, never the accent). It is the
+     one global accent: it shows where the reader is in a seven-chapter story (goal gradient), and the page budget
+     still allows it (at most 2 gold kinds per page besides focus).
+  2. **Source badges carry a mark** (● Real, ◇ Synthetic, ✦ AI) beside the word (base: a badge never uses a glyph, and
+     says "AI-inferred"). The mark and the outline style give a second, non-colour cue; the word is always there.
+     `claim_check.py` flags these glyphs as emoji-capable: an open question for the overflow PR (words only, or keep).
+  3. **The chapter bar blurs what scrolls under it** (base `anti_default_check` treats blur as glass). The bar floats
+     over the moving galaxy; the blur keeps its labels legible there. It is a legibility layer, not decoration.
 - **The story preview v0.0 keeps the old palette** (saturated hues, coloured badges): it is frozen; Pastel A, neutral
   badges and numerals arrive with the production site (M3).
 - **The dim step is a proposal** until it is seen on the galaxy (M3 brief B-024a).
