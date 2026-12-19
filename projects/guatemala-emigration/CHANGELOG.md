@@ -2,6 +2,25 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-19: M6 "Ask the study", sealed result
+
+- The sealed half (80 questions) was opened once: the agent misses four of seven bars (numeric exactness 29 of 40,
+  citation 35 of 45, 1 wording violation, 75 of 80 schema-valid) and passes three (trap recall 29 of 30, refusal
+  precision 29 of 29, 0 suppressed values). `docs/results-agent.md` reports it; the site will show only recorded
+  answers checked by hand, labelled with this result.
+- Five dev runs changed only the prompt (`config/agent_prompt.yaml`, iterations 0 to 4).
+- 12 recorded showcase answers from the sealed run in `agent/recorded/`, each re-derived from the tables by a test.
+
+## 2026-12-19: M6 "Ask the study", tools, loop, scorer and pre-registration
+
+- The agent's three tools (`src/agent_tools.py`, `src/agent_docs.py`), its runtime pieces and loop
+  (`src/agent_runtime.py`, `src/agent_loop.py`), written by the local coder (B-070 to B-074, each accepted on the
+  first attempt). SQL is locked at the engine and every result passes `suppress.check_rows`.
+- 160 questions written by a fresh subagent: 80 dev in `agent/questions_dev.jsonl`, 80 sealed outside the repo.
+- The scorer `src/eval_agent.py`, the runner `scripts/m6_agent.sh` (`make agent-dev N=0`, `make
+  open-agent-sealed`) and the rule `docs/prereg-agent.md`, committed before any answer.
+- The coder note's counts now include B-070 to B-074.
+
 ## 2026-12-19: suppression incident, municipal counts hidden in published tables (D-35)
 
 - 17 municipalities (15 development, 2 test) with fewer than 1,000 households or fewer than 10 households with an

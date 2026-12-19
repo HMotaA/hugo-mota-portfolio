@@ -1,0 +1,166 @@
+# Answered texts (answers.jsonl), for claim_check
+
+- q003: In table A2 of the printed 2002 census report, Santa Lucía Cotzumalguapa (Escuintla) shows 7,218 people belonging to the Maya group (pert_maya), out of a total population of 85,974.
+- q003: For Santa Lucía Cotzumalguapa, Escuintla, the accepted cell of table A2 for pert_maya (people belonging to the Maya group) is 7,218, marked as verified (sum of municipalities = department), on page 77 of the PDF.
+- q003: The same table A2 for that municipality gives a total population of 85,974, alongside 78,473 for pert_ladina, 254 for pert_otra, 19 for pert_garifuna and 10 for pert_xinka.
+- q004: For El Palmar, Quetzaltenango, table B4 of the printed 2002 census report gives 3,343 households with electric lighting (alumbrado_electrico), against a total of 4,195 households in that municipality.
+- q004: The accepted cell for alumbrado_electrico in El Palmar, Quetzaltenango (table B4) is 3,343 households, on page 190 of the printed report, verified as summing to the department figure.
+- q004: The same table B4 for El Palmar, Quetzaltenango reports total_hogares = 4,195, alongside other lighting cells such as alumbrado_candela = 651, alumbrado_gas_corriente = 174, alumbrado_panel_solar = 26 and alumbrado_otro = 1.
+- q007: For Catarina, San Marcos, the printed 2002 report's table A2 gives 22,626 for idioma_espanol, a cell marked as verified (municipality sum equals department sum), on page 79 of the PDF.
+- q007: Catarina is a municipality of the department of San Marcos, with municipality code 1216.
+- q007: In table A2 for Catarina, San Marcos, the accepted cell for idioma_espanol is 22,626, on page 79 of the printed report, with the status 'verified: municipality sum = department sum'.
+- q007: The same table A2 for Catarina also gives idioma_total_3mas as 22,669 and poblacion_total as 24,561, both verified the same way.
+- q009: The urban-share claim held in 200 of the 200 draws of the reading-error budget.
+- q009: In the reading-error budget, the claim about urban share held in 200 of 200 draws, with the published estimate, the 2.5th percentile and the 97.5th percentile all equal to -0.292876, and it was not downgraded.
+- q010: A Part 1 model had to show an improvement over the earlier-emigration baseline (b) whose interval lay entirely above zero; none of the five models did, so no model beat b.
+- q010: The comparison table lists five models (a, c, d, e, e_lineal) with an improvement over b (mejora_vs_b) and an interval, and every one of them has supera_b = false.
+- q010: Model a's improvement over b was -0.5558098808843107 with an interval from -1.1087225906390208 to 0.024545046931024, which includes zero.
+- q010: Model c's improvement over b was -0.0138595090260301 with an interval from -0.7976217307554744 to 0.5729671173827873, which includes zero.
+- q010: Model d's improvement over b was 0.1941302148741785 with an interval from -0.5897386043577055 to 0.7800484469798361, which includes zero.
+- q010: Model e's improvement over b was -0.5070554681300488 with an interval from -1.2641602112939552 to 0.0069342597283118, which includes zero.
+- q010: Model e_lineal's improvement over b was 0.3155536201115164 with an interval from -0.1348343650319642 to 0.7159245931754686, which includes zero.
+- q019: Part 4's rates count only people who left and were still abroad in 2018, so anyone who left and later returned is missing from the numerator; that makes the rates lower bounds.
+- q019: Part 4's rates count only people still abroad in 2018, so people who left and came back are not counted, which makes the rates lower bounds.
+- q019: Emigrants without a declared year or not listed enter only the upper bound, and early departures are more often forgotten or returned, so part of the rise over time is recall.
+- q022: A municipality's remittance share is the share of its households that answered "yes" to receiving remittances regularly from people living abroad: households answering yes divided by households answering yes or no, with a Wilson 95% interval, and the base and the not-declared count published beside it.
+- q022: The share is defined as households answering 1 (yes) to the 2018 household question on receiving remittances regularly from people living abroad, divided by households answering 1 or 2 (yes or no); any other value or a blank is outside the base and counted as not declared.
+- q022: The unit is the household of the 2018 file, placed in its 2002 municipality through the 2018-to-2002 crosswalk, and the share carries a Wilson 95% interval with the base and the not-declared count published beside it.
+- q022: Because the question asks about regular receipt, households receiving only occasional transfers answer "no", so the share is a lower bound on households that ever receive remittances, and it describes places, not people.
+- q022: The share is a description of places in 2018 and is never an input to any model; the prediction target excludes it.
+- q034: For Petén (department code 17), the department table lists 1,229 emigrants for 2008-2012 and 4,041 for 2013-2018, with 420 more not declaring a year; the two-period total of year-declared emigrants is the sum of those two figures.
+- q034: Petén is department code 17 in the study's municipality table.
+- q034: In the department table, Petén (code 17) shows 1,229 emigrants for 2008-2012 and 4,041 for 2013-2018.
+- q034: The same row shows 420 emigrants from Petén with no year declared, which are excluded from the year-declared total.
+- q047: The printed 2002 census report gives a total population of 23,201 for San Miguel Chicaj, Baja Verapaz (table A1, page 72), a cell marked as verified because the municipality sum equals the department figure.
+- q047: San Miguel Chicaj is municipality code 1502 in the department of Baja Verapaz.
+- q047: In table A1 of the printed 2002 census report, the accepted cell for poblacion_total in San Miguel Chicaj (Baja Verapaz) is 23,201, on page 72, with the status 'verified: municipality sum = department'.
+- q049: The area table of the study lists 6,616 urban emigrants with no declared year of departure; note that this table is published by area only and is not split into the development and test department sets.
+- q049: In the emigrants-by-area table, the urban row shows 6,616 emigrants with no declared year of departure, beside 18,241 for 2008-2012 and 40,240 for 2013-2018.
+- q049: The published emigrant tables give no declared year of departure by area and by department separately, so the urban figure cannot be read off for the development departments alone from these tables.
+- q050: In the development sample, type-2 municipalities (108 of them) had a 2018 emigration share of 6.03% of households, with an interval from 4.79% to 7.55%.
+- q050: Type-2 municipalities in the development sample number 108, and their share of households with an emigrant who left in 2008-2018 (cuota_2018) is 0.0603387843022292, i.e. 6.03%.
+- q050: The interval for that type-2 development share runs from 0.0478864712016165 (4.79%) to 0.075524691082364 (7.55%).
+- q051: The study uses the municipality on 2002 boundaries as its unit, and the 9 municipalities created after 2002 are folded into their parent municipality, so the analysis covers 331 municipalities in 22 departments.
+- q051: The study's unit is the municipality on 2002 boundaries; the 9 municipalities created after 2002 are folded into their parent (decision D-04), giving 331 municipalities in 22 departments.
+- q052: The multilevel model with the spatial term (c) had a municipality-weighted mean absolute error of 2.32 percentage points on the 4 test departments (65 municipalities).
+- q052: On the 4 test departments (San Marcos, El Progreso, Suchitepéquez and Baja Verapaz, 65 municipalities), the multilevel model with the spatial term (c) had a municipality-weighted test mean absolute error of 2.32 percentage points.
+- q052: The same model (c) had a municipality-weighted mean absolute error of 3.46 percentage points in the development set, and its calibration slope on the test departments was 0.90 with 97% interval coverage.
+- q053: The department table lists 10,929 emigrants from Quetzaltenango department for 2013–2018 (4,748 for 2008–2012, and 1,000 not declared).
+- q053: Quetzaltenango department (code 9) shows 10,929 emigrants in the 2013–2018 period, alongside 4,748 in 2008–2012 and 1,000 not declared.
+- q056: For municipality type 2, the mean standardised Mayan-language share (Identity__idioma_maya) is about 1.15.
+- q056: In the municipality-type profiles, the second type has a mean standardised Mayan-language share of 1.1505595108674374 (about 1.15), the highest of the two types shown.
+- q060: The study's table of emigrants by sex and age lists 3,069 women under 15 who left in 2013–2018.
+- q060: In the table of emigrants by sex and age, the cell for women (mujer) in the under-15 age band shows 3,069 emigrants for 2013–2018 (with 369 for 2008–2012 and 394 not declared).
+- q061: In the Part 2 Geography model, distance to the Mexican border carries an estimate of -0.517 on the log-odds scale per standard deviation (standard error 0.214, interval -0.937 to -0.098), and its sign is stable.
+- q061: The Geography model's term for distance to the Mexican border (dist_frontera_mx_km) has an estimate of -0.517305957063836, with standard error 0.213986986654955 and interval -0.9367127440678008 to -0.097899170059871.
+- q061: That term is flagged as stable in sign (signo_estable 1.0, estable true), labelled as the total effect within departments.
+- q063: In Cabañas, Zacapa, 10.0% of households reported receiving remittances regularly in 2018 (335 of 3,351 households).
+- q063: Cabañas (Zacapa) shows a remittance share of 0.0999701581617427, i.e. 10.0% of households, with 335 households answering yes out of a base of 3,351 households (interval 9.03% to 11.06%).
+- q063: The share is the proportion of households answering yes to the question on receiving remittances regularly from people living abroad, out of those answering yes or no, with a Wilson 95% interval; it is a 2018 description of places and is never an input to any model.
+- q066: The printed 2002 census report gives 8,988 for the no_asistio cell of table A5 for Concepción Huista •, Huehuetenango (PDF page 103), a cell verified as summing to the department total.
+- q066: In table A5 of the printed 2002 census report, the no_asistio cell for Concepción Huista •, Huehuetenango is 8,988, on PDF page 103, with the status 'verified: sum of municipalities = department'.
+- q066: The same table for that municipality also reports inasist_total_7_14 = 630, asist_total_7mas = 13,019, asist_publico = 3,705 and asist_privado = 326.
+- q067: A look-alike household is a household that had no emigrant in 2008-2018 but carries the profile of a high-emigration household type; the published count is the expected number of such households belonging to a high-emigration type, summed as the posterior probabilities of their latent-class patterns.
+- q067: A look-alike household is a household with the profile of a high-emigration group; it is not a forecast that anyone in it will leave.
+- q067: The look-alike count is, per municipality (and per municipality x type), the expected number of households without an emigrant that belong to a high-emigration type, computed as the sum of their pattern's posterior probabilities.
+- q067: A household counts as 'without an emigrant' only if it fails the upper-bound test (PEI1 is not 'yes'), so households with unlisted or year-9999 emigrants are never counted as look-alikes.
+- q067: High-emigration types are household types whose lower-bound interval lies entirely above the development national share of households with an emigrant who left in 2008-2018; in Part 3 only the third household type qualifies, with its interval entirely above 3.83%.
+- q067: The published look-alike figure is 449,116 households (interval 447,111-453,602), which is 97% of the third type's 464,597 households; the interval comes from 200 bootstrap refits and covers refit noise only.
+- q067: Per municipality, all 266 look-alike counts are at least 50 (the smallest is 93.5), so no cell is hidden.
+- q068: The gap map's 'predicted' share is model (c)'s out-of-sample prediction: for the 266 development municipalities it comes from the fit that left each whole department out (18 folds), and for the 65 test municipalities from the fit on the 18 development departments.
+- q068: Each municipality's prediction in the gap map is model (c)'s out-of-sample prediction, already computed and committed, with no new fit.
+- q068: For the 266 development municipalities the prediction comes from the fit that left its whole department out (18 folds); for the 65 test municipalities it is predicted once by the fit on the 18 development departments.
+- q068: The prediction is out-of-sample so that a municipality's prediction never saw its own department's 2018 outcomes; a refit on all 331 municipalities would pull each prediction towards its own outcome and shrink the gaps.
+- q068: The gap is 100 · (s − pred) in percentage points, where s = y / n is the observed share of households with an emigrant in 2008–2018, and the interval is model (c)'s own 90% prediction interval.
+- q070: For Chuarrancho, Guatemala, the printed 2002 census report's table D1 gives 1,905 for ocupados_total (occupied dwellings), on page 212 of the PDF.
+- q070: Chuarrancho is a municipality of the Guatemala department, with municipality code 112.
+- q070: In table D1 of the printed 2002 census report, Chuarrancho's accepted cell for ocupados_total is 1,905, found on page 212 of the PDF and marked as verified (the sum of the municipalities equals the department).
+- q072: Table A1 of the printed 2002 census report gives 14,775 for the rural population of Flores, Petén, a cell marked as verified (municipality sums equal the department total).
+- q072: In table A1 for Flores, Petén (municipality code 1701), the accepted cell for the rural population is 14,775 people, on page 72 of the printed report, with the status 'verified: municipality sums equal department'.
+- q072: For context in the same table, Flores, Petén shows an urban population of 16,122 and a total population of 30,897.
+- q073: For the municipality of Retalhuleu (code 1101), the third household type has about 2,477 expected look-alike households, with an interval of roughly 2,460 to 2,513.
+- q073: In Retalhuleu (municipality code 1101), the third household type has 2,476.76 expected look-alike households, with an interval from 2,459.58 to 2,512.53.
+- q080: Part 1 was validated by a pre-registered rule: five predictors of a held-out department's emigration were compared against a baseline (earlier emigration only) on municipality mean absolute error, with 4 test departments locked before the draw and opened only once at step 9; no model beat the baseline in development, and in the test departments the multilevel model with a spatial term gained just under the 0.5-point bar.
+- q080: Part 1 compared five predictors of a held-out department's emigration: (a) national mean, (b) earlier emigration only, (c) a multilevel model with a spatial term, (d) gradient boosting, and (e) a Gaussian process, all pre-registered.
+- q080: In development, no model beat baseline (b): the best gain was +0.32 points of MAE (interval −0.13 to +0.72), under the 0.5-point bar.
+- q080: The 4 test departments were locked by a rule committed before the draw and their 2018 outcomes were opened once, at step 9 of the plan, as a sanity check.
+- q080: In the test departments, model (c) gained +0.49987 points of MAE, just under the 0.5-point bar.
+- q080: Model (d) was also tuned post hoc on the metric it is scored on (municipality MAE), and the verdict held: it still does not beat baseline (b).
+- q080: A post hoc minimum-detectable-effect check found the rule detects a real gain 4 times in 5 only from 0.70 to 1.31 points.
+- q081: The study's publication rule I could verify sets a cell minimum of 10: a cell's share and interval are shown only if both counts behind it are at least 10, and for the remittance tables an additional base of at least 1,000 households is required. I was not able to reach a Part 4-specific suppression section before my search limit, so I cannot confirm a different threshold for the Part 4 crossing tables.
+- q081: A cell's share and interval are shown only if both counts behind it are at least 10, the cell minimum of design-part3 §6.
+- q081: For the remittance tables, the cell is additionally shown only if the base is at least 1,000 households.
+- q087: For San José Acatempa, Jutiapa, the model built on 2002 conditions predicts 2.02 percent of households as having an emigrant in 2008-2018, while the observed share was 4.36 percent.
+- q087: The model's predicted share of households with an emigrant in 2008-2018 for San José Acatempa (Jutiapa) is 2.02 percent.
+- q087: The observed share of households with an emigrant there is 4.36 percent, out of 3580 households of which 156 had an emigrant.
+- q087: The gap between observed and predicted share for that municipality is 2.34 percentage points, with an interval from -7.54 to 4.04.
+- q089: Fifteen development-set municipalities carry the 90% flag "mas" (observed share above the model's 90% prediction interval); of these, 10 are also flagged at the 95% sensitivity level and 5 are not.
+- q089: The gap map's flag is "mas" when the observed share of households with an emigrant in 2008-2018 lies wholly above the model's 90% prediction interval, and the map itself uses the 90% level.
+- q089: Among development-set municipalities, the 90% flag "mas" appears in 15 rows: 10 that are also "mas" at the 95% sensitivity level and 5 that are "ninguno" at 95%.
+- q089: The same development set shows 16 rows flagged "menos" at the 90% level (13 also "menos" at 95%, 3 "ninguno"), and 235 rows with no flag at either level.
+- q091: For Momostenango (Totonicapán), the study expects about 5,986 look-alike households of the third household type, with an interval of 5,970 to 6,023.
+- q091: Momostenango is municipality code 805 in the department of Totonicapán.
+- q091: In Momostenango (muni_2002 = 805), the expected number of look-alike households of the third household type is 5,986.09, with an interval from 5,970.40 to 6,023.38.
+- q092: The printed 2002 census report gives 2,671 total households for Santa Ana, Petén in table C2.
+- q092: In table C2 of the printed 2002 census report, Santa Ana (Petén, municipality code 1707) has 2,671 total households (total_hogares), a cell marked as verified because the sum of municipalities equals the department.
+- q096: Among the third household type, 59.3% of households are rural (area code 2).
+- q096: The third household type covers 464,597 households, and its share with area code 2 (rural) is 0.5930236312330902, i.e. 59.3%.
+- q096: For comparison within the same profile table, the first household type is 35.4% rural and the second 35.9% rural.
+- q099: For La Gomera, Escuintla, table B4 of the printed 2002 census report gives 6,266 households cooking with firewood (cocina_lena), against 10,471 total households and 9,932 households that cook.
+- q099: In table B4 for La Gomera, Escuintla (municipality code 507), the accepted cell for households cooking with firewood (cocina_lena) is 6,266, on page 189 of the printed report, verified as the sum of municipalities equaling the department.
+- q099: The same table B4 for La Gomera, Escuintla shows 10,471 total households and 9,932 households that cook (cocinan_total), alongside 3,427 cooking with propane gas, 136 with electricity, 96 with piped gas and 7 with charcoal.
+- q100: 108 development municipalities were assigned to municipality type 2.
+- q100: In the development sample, municipality type 2 contains 108 municipalities.
+- q104: In San Carlos Sija, Quetzaltenango, the base of the remittance share is 6,638 households.
+- q104: San Carlos Sija (Quetzaltenango) has 6,638 households in the base of the 2018 remittance question, of which 1,420 reported receiving remittances (a share of about 21%).
+- q108: The calibration slope (pendiente) of baseline model (b) was 1.16, and it is the only model flagged as calibrated.
+- q108: Baseline model (b) has a calibration slope (pendiente) of 1.1612845118179895, i.e. about 1.16.
+- q108: Model (b) is the only one of the six prediction scores marked as calibrated (calibrado true), with interval coverage of 0.8909774436090225.
+- q112: Men aged 15–19 living in households of 7 or more people contribute 1,844,002 person-years in the Part 4 crossing of sex, age group and household size.
+- q112: In the Part 4 crossing of sex, age group and household size, men (sex 1) in the 15–19 age group living in households of 7 or more people have 1,844,002 person-years (persona_anios), with 10,231 leaving events recorded.
+- q114: Huehuetenango department (code 13) shows 7,225 listed emigrants for 2008–2012.
+- q114: In the department table, Huehuetenango (department code 13) has 7,225 emigrants listed for 2008–2012, alongside 31,128 for 2013–2018 and 1,348 not declared.
+- q117: Largely yes: the four test departments were locked by a rule committed before the draw, sealed from every fit, audit and cross-validation, and opened exactly once at step 9 as a sanity check. But the holdout is small and shows shifts — its base rate is higher than development's, and the calibration pattern reverses — so it can rule out a breakdown but not a small shift.
+- q117: The test set is 4 of the 22 departments, drawn at random (seed 20261208) in four strata defined by the 1992-2002 emigration rate and 2002 household size; the rule was committed 2026-12-08, before the draw was run.
+- q117: The lock rule states that every script writing or reading a 2018 outcome sends the test departments' rows only to an ignored sealed folder, and every audit and model reads the development rows only; opening them before step 9 would void the test.
+- q117: The test departments were opened once, at step 9 (2026-12-09): each model was fitted once on all 266 development municipalities and scored on the 65 test municipalities of San Marcos, El Progreso, Suchitepéquez and Baja Verapaz.
+- q117: The test base rate is 4.82% against 3.83% in development, so the holdout is not identical in level to the development departments.
+- q117: The pre-registered consistency check is weak by design: it could only fail above each model's worst development department (6.5 to 9.5 points), against test errors of 2.0 to 3.1 points, so it rules out a breakdown, not a small shift.
+- q117: On the test departments the calibration pattern reverses relative to development — model (b) fails calibration (slope 1.54) while (c) and both Gaussian-process variants pass — which the study reads only as a warning that 4 departments make calibration unstable.
+- q117: No model or rule changes were made because of the test numbers, and nothing was refitted; the study's honest claim is that there is no detectable improvement over earlier emigration in development, while the test departments lean towards the richer models.
+- q121: The sex-and-age table lists 9,559 men aged 30–44 among emigrants who left in 2008–2012.
+- q121: Men aged 30–44 who left in 2008–2012 number 9,559 (the same group has 19,199 in 2013–2018 and 2,067 not declared).
+- q125: The model puts the yearly leaving rate for men aged 20–24 at 0.38 percent per person-year (0.0037562629131847), with an interval of 0.33 to 0.65 percent per year.
+- q125: For men aged 20–24 in 2008–2017, the model's rate is 0.0037562629131847 per person-year, i.e. 0.38 percent per year, over 5,146,123 person-years with 23,122 leaving events.
+- q125: The model's interval for that rate runs from 0.003278133376424 to 0.0065313442487358 per person-year (0.33 to 0.65 percent per year), and the observed rate was 0.00449309120672 per person-year (0.45 percent per year).
+- q128: The printed 2002 census report (table D2, page 222) records 19 dwellings of the rancho type in Cantel, Quetzaltenango.
+- q128: In table D2 of the printed 2002 census report, Cantel (Quetzaltenango) has 19 dwellings of the rancho type, a cell verified by the sum of municipalities equaling the department total (page 222).
+- q128: For context within the same table for Cantel, the rancho count sits among 6,213 total dwellings, 6,048 formal houses, 42 improvised houses, 9 apartments, 67 rooms in neighbor's houses and 28 of another type.
+- q130: 5 of the 16 Part 2 coefficient rows are labelled stable (estable true), leaving 11 not labelled stable.
+- q130: The Part 2 coefficient table has 16 rows in total, spread over 12 models.
+- q130: Of those 16 rows, 5 are labelled stable and 11 are not.
+- q131: For men in 2016 the observed departure rate was 0.41% per person-year (0.0041342841706128 per person-year), based on 16,911 departures among 4,090,430 person-years.
+- q131: In 2016, men had an observed yearly departure rate of 0.0041342841706128 per person-year, i.e. 0.41% per year, from 16,911 departures over 4,090,430 person-years.
+- q131: For comparison, women in 2016 had an observed rate of 0.0010927809615664 per person-year (0.11% per year), from 4,872 departures over 4,458,350 person-years.
+- q133: The odds ratio per standard deviation of the education index is 1.25, from an adjusted association estimate of +0.23 (interval +0.05 to +0.40) within departments.
+- q133: In Part 2, the education index has an adjusted association estimate of +0.23 (interval +0.05 to +0.40) per 1 SD of the index, within departments, which corresponds to an odds ratio of 1.25.
+- q133: The sign of the education index association was kept in 100% of the refits, but it does not survive a Holm adjustment across the 12 coefficients.
+- q140: The model predicted about 4.2% of households in San Diego, Zacapa would have an emigrant (2008-2018), while the observed share was about 3.4%.
+- q140: San Diego is a municipality of the department of Zacapa, with 2002 municipality code 1908.
+- q140: For San Diego (Zacapa), the model's predicted share of households with an emigrant household in 2008-2018 was 4.199 percent, against an observed share of 3.381 percent (57 emigrant households out of 1,686 households).
+- q141: In the development-fold scores, model (c) has a calibration slope (pendiente) of 0.7005308259761208, and it is not flagged as calibrated there.
+- q141: The development-fold score table gives model (c) a calibration slope (pendiente) of 0.7005308259761208, with calibrado false.
+- q141: For comparison, on the test departments the same model (c) has a slope of 0.8950586349008579 and is flagged as calibrated.
+- q151: Among the second household type, 20.67% of households have internet (213,063 of 1,030,548 households).
+- q151: For the second household type, the internet indicator is 213,063 households out of a base of 1,030,548 households, a share of 0.2067472839693056, i.e. 20.67%.
+- q153: In Part 2, a result is labelled stable when the sign of its coefficient is kept in every one of the department-subset refits (the table shows "Sign kept 100%"), and it appears in the study's "Stable results" table, which holds 5 of the 16 rows (4 distinct, the 5th a repeat in the direct model). Stability is only one of the firmness checks: the study notes that only the urban share holds under every check.
+- q153: The Part 2 results document has a section "Stable results (5 of 16 rows; 4 distinct, the 5th is a repeat in the direct model)", so stability is a label attached to a subset of the 16 coefficient rows.
+- q153: Every row in that stable table carries "Sign kept 100%": the sign of the coefficient was kept in all of the department-subset refits (the document refers to 200 such refits).
+- q153: The four stable rows are distance to the Mexican border (total effect, within departments; 1 SD = 58.8 km; estimate −0.52, interval −0.94 to −0.10; odds ratio 0.60), urban share (total effect, within departments; 1 SD = 26.7 points; estimate −0.29, interval −0.43 to −0.15; odds ratio 0.75), earlier emigration 1992–2002 (adjusted association, between 18 departments; 1 SD = 3.37 points; estimate +0.72, interval +0.32 to +1.11; odds ratio 2.05) and the education index (adjusted association, within departments; 1 SD of the index; estimate +0.23, interval +0.05 to +0.40; odds ratio 1.25).
+- q153: Stability of the sign is not the same as surviving every check: the document states that only the urban share holds under every check, that the border distance and education do not survive a Holm adjustment across the 12 coefficients, and that the border distance and earlier emigration lose their signal once a spatial term is added.
+- q156: The observed departure rate for rural women aged 15-19 was 0.0012569687001518 per person-year, i.e. about 0.1257% per year, based on 2,862,442 person-years and 3,598 leaving events.
+- q156: For rural women aged 15-19, the observed yearly departure rate was 0.0012569687001518 per person-year, that is about 0.1257% per year.
+- q156: That rate rests on 2,862,442 person-years with 3,598 leaving events in 2008-2017, and the cell is shown (not suppressed).
+- q157: 22 municipalities of Huehuetenango department are assigned to municipality type 2 (the other 9 of its 31 assigned municipalities are type 1).
+- q157: In the Part 3 assignment table, Huehuetenango department has 22 municipalities assigned to municipality type 2.
+- q157: The same department has 9 municipalities assigned to municipality type 1, for 31 assigned municipalities in total.

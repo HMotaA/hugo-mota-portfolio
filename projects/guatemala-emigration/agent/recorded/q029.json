@@ -1,0 +1,18 @@
+{
+ "schema_version": "1.0",
+ "answer_id": "a-edac34df300ea7e3",
+ "qid": "q029",
+ "as_of": "2026-12-19",
+ "pipeline": {
+  "model": "qwen/qwen4-35b-a3b",
+  "tool_calls": 0,
+  "recorded": true
+ },
+ "language": "en",
+ "refused": true,
+ "refusal_reason": "out_of_scope",
+ "closest_honest_answer": "This study covers only Guatemala's municipalities, using the 2002 census to explain households with a member who left in 2008-2018 as measured by the 2018 census. It contains no figures for Mexico or for the 1994 census.",
+ "answer_short": "I cannot answer this because the question concerns Mexico's Chiapas state and the 1994 census, which are outside this study's data and documents.",
+ "claims": [],
+ "citations": []
+}

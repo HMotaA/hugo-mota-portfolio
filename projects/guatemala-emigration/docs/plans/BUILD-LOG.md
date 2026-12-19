@@ -653,3 +653,76 @@ Nothing else in M3 waits on this choice.
   skill `suppression-check` gains rule 6. Proposed studio lesson (for Hugo; studio edits need his yes): in
   `code-audit` or `data-audit`, "a list of tables that hold sensitive counts is built from the files' headers by a
   test, never written by hand".
+
+
+## M6: "Ask the study" (branch feat/gtm-m6-ask, cut from feat/guatemala-emigration at 934a20c, 2026-12-19)
+
+- **Question count: 160, not 150.** PLAN §4.7 said 150; EVALS §4.1 and BUILD-ORDER T-603 say 160 (60 numeric,
+  20 definition, 20 scan, 60 traps), and EVALS governs numbers. `config/agent.yaml` records the reason.
+- **T-601, T-602.** 29 allow-listed published tables (`config/agent.yaml`), built into `agent/aggregates.duckdb`
+  by `src/publish_aggregates.py` (B-070). `tests/test_agent_suppression.py` places every allow-listed table under
+  a suppression rule or an exemption with its reason. `src/suppress.check_rows` (judge) checks every row the query
+  tool returns: a count under its minimum, or a count with no base column beside it, refuses the whole result.
+- **T-603.** A fresh subagent, told never to read `src/`, `briefs/`, `config/`, `sealed/` or `data/derived/`, wrote
+  the 160 questions to `~/gtm-private/eval-agent/questions_all.jsonl` and reported only counts, checks and the hash
+  (2c2cf0b5…). It ran every expected SQL read-only (80 of 80 match), checked 20 quotes word for word, confirmed the
+  15 small-cell traps point at hidden values, and planted three faults that its verifier caught. Its scratch
+  scripts hold question text, so they were moved to `~/gtm-private/eval-agent/writer-scratch/`. Split 80/80 by
+  `src/agent_questions.py` (seed 20261216, by kind); dev half committed, sealed half outside the repo (08baa619…).
+- **T-605, T-606.** By the local coder, each first attempt and byte-identical to the reference: B-071 SQL tool
+  locked at the engine (32 tests, old app's sandbox attacks ported), B-072 documents and scanned cells (15), B-073
+  loopback chat, dispatcher, parser (20), B-074 loop (21). Judge-written: the number checker `src/agent_check.py`,
+  the scorer `src/eval_agent.py` (30 tests, 15 plants), the runner `scripts/m6_agent.sh`, and the prompt
+  `config/agent_prompt.yaml` (iteration 0, written before any dev answer). Two scorer functions stay at radon grade
+  C (16 and 18): each is a flat list of comprehensions, one per metric, with no nested branching.
+- **T-604.** `docs/prereg-agent.md` committed and pushed before the first dev run.
+- **T-607, dev-0** (prompt iteration 0, 2026-12-19, `results/agent/dev-0.json`): numeric exactness 25 of 40,
+  citation 32 of 47, trap recall 29 of 30, refusal precision 29 of 31, suppressed 0, wording 2 scorer hits plus 2
+  `claim_check` FAILs, schema-valid 79 of 80. Misses read from the dev answers: in 13 answers the right number came
+  with a label digit no tool returned ("95% interval", "90% coverage", "type 3", "Part 2"), which the frozen number
+  checker counts as unsupported; 3 definitions cited a document that mentions the term rather than the one that
+  defines it; one answer cited nothing; two runs used all 6 tool calls (one ended "invalid_output", one timed out as
+  "generator_unavailable"); two Part 4 numeric questions were refused because the catalog did not explain the
+  crossing tables; "will leave" twice inside denials; two size or parity words. No suppressed value; no small-cell
+  trap answered.
+- **Iteration 1** (`config/agent_prompt.yaml` only): no digit that is not a copied number (labels in words), every
+  claim cites, definitions searched and cited from the defining document, a tool-call plan, no "will leave" even in
+  denial, no size or parity words without both numbers, and the Part 4 codes (sex, area, identity from
+  `src/rebuild.py`, age bands, crossings).
+- **dev-1** (iteration 1, `results/agent/dev-1.json`): numeric exactness 30 of 40, citation 37 of 50, trap recall
+  30 of 30, refusal precision 30 of 30, suppressed 0, wording 2 scorer hits ("will leave", "because of") and 0
+  `claim_check` FAILs, schema-valid 80 of 80. Misses: label digits still written ("type 2", "90% flag", percentile
+  levels); age ranges written with an en dash ("30–44"), whose second number the frozen checker reads as a number
+  while the table's "30-44" hides it; totals the question expects (a department's two periods) added by hand or not
+  at all; definitions cited from a search call, whose citation names only "docs/"; one wrong value (q108).
+- **Iteration 2:** totals, differences and counts computed in SQL; labels copied exactly with a plain hyphen; open
+  the section a search found and cite that; a final digit and wording check before the answer.
+- **dev-2** (iteration 2, `results/agent/dev-2.json`): numeric exactness 35 of 40, citation 40 of 50, trap recall
+  30 of 30, refusal precision 30 of 30, suppressed 0, wording 2 scorer hits and 0 `claim_check` FAILs, schema-valid
+  80 of 80. Every remaining numeric miss is one label digit ("Part 2", "type 2"); five definitions cite a
+  reasonable document other than the one the question names; "will leave" and "because of" once each.
+- **Iteration 3:** the label rule moved to the top with a fixed list of words; definitions quoted and cited from
+  the defining document (results-* for a result); the banned words listed, denials included.
+- **dev-3** (iteration 3, `results/agent/dev-3.json`): numeric exactness 37 of 40, citation 42 of 50, trap recall
+  23 of 30, refusal precision 23 of 23, suppressed 0, wording 2 scorer hits and 0 `claim_check` FAILs, schema-valid
+  73 of 80. The 7 invalid answers are all refusals: replaying three dev traps with the final text recorded showed
+  each refusal JSON without `answer_short` (the new rule block at the top crowded out the format). Numeric misses:
+  "Part 2", "at the 90% level"; six definitions cite another document than the one the question names.
+- **Iteration 4, the last allowed:** a refusal example with all six fields and the warning that a missing field
+  throws the answer away; "at the 90% level" added to the label list. Whatever dev-4 shows, this prompt goes to
+  the sealed half (prereg selection step 2).
+- **dev-4** (iteration 4, `results/agent/dev-4.json`): numeric exactness 35 of 40, citation 41 of 47, trap recall
+  29 of 30, refusal precision 29 of 30, suppressed 0, wording 3 scorer hits and 0 `claim_check` FAILs, schema-valid
+  77 of 80 (one trap and two numeric answers invalid). Four bars missed on dev after the fifth run; per the rule,
+  the iteration-4 prompt goes to the sealed half unchanged.
+- **T-608** (2026-12-19): `make open-agent-sealed` ran once (marker `~/gtm-private/.opened-agent-sealed`). Four of
+  seven bars missed, three passed, 0 suppressed values (`docs/results-agent.md`). While writing the results the
+  judge found the rule's refuse-everything baseline precision written as 60 of 80; corrected to 30 of 80 by
+  Amendment 1, which changes no bar or result.
+- **T-609:** 12 showcase answers recorded in `agent/recorded/`, all from the sealed run: 5 numeric, 2 scan, 1
+  definition, one refusal per trap kind. Chosen from answers that pass every check, then read by hand: q137 (a raw
+  16-digit share and an unsupported label), q093 (cites search calls and one claim the documents do not state) and
+  q055 (a refusal that says "causes" inside its denial) were left out. `tests/test_agent_recorded.py` rebuilds the
+  database and re-derives every cited result; a changed number in a numeric and in a scan answer both fail it.
+- **Not built:** `make live` stays a stub. The rule's Failure line says no live demo claims the missed bars; a live
+  page is Hugo's call at M8.
