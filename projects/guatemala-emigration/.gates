@@ -1,6 +1,6 @@
 # Gates for projects/guatemala-emigration (studio judge-review/scripts/gate.sh; run from this folder).
 python3 ../../scripts/check_links.py README.md data/ine2002/README.md docs/crosswalk-check.md
-python3 ../../../studio/skills/story-audit/scripts/claim_check.py README.md CHANGELOG.md docs/crosswalk-check.md docs/results-part2.md docs/results-prediction.md docs/results-part3-municipios.md docs/results-part3-households.md docs/results-part4.md docs/results-extraction.md docs/results-reader.md docs/results-desk.md docs/data-card.md docs/model-card.md docs/how-the-coder-was-judged.md
+python3 ../../../studio/skills/story-audit/scripts/claim_check.py README.md CHANGELOG.md docs/crosswalk-check.md docs/results-part2.md docs/results-prediction.md docs/results-part3-municipios.md docs/results-part3-households.md docs/results-part4.md docs/results-extraction.md docs/results-reader.md docs/results-desk.md docs/results-error-budget.md docs/data-card.md docs/model-card.md docs/how-the-coder-was-judged.md
 cd data/ine2002 && shasum -a 256 -c --quiet SHA256SUMS
 cd data/crosswalk && shasum -a 256 -c --quiet SHA256SUMS
 .venv/bin/python -m ruff check src tests scripts --select E,F,W,I,B,UP,D --ignore D203,D213,D100,D104
@@ -20,8 +20,12 @@ python3 ../../../studio/skills/ds-audit/scripts/fit_warnings.py sealed/part4/r_s
 .venv/bin/python -m src.validate_contracts .
 python3 ../../../studio/skills/pre-registration/scripts/rule_check.py docs/prereg-reader.md
 python3 ../../../studio/skills/pre-registration/scripts/rule_check.py docs/prereg-desk.md
+python3 ../../../studio/skills/pre-registration/scripts/rule_check.py docs/prereg-error-budget.md
 # CI has no Mac-only packages (torch): every test file must at least collect under the base Python (M2, 2026-12-18)
 /opt/anaconda3/bin/python3 -m pytest -q --co -p no:cacheprovider
 python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-reader.md --source reports/reader/intervals.csv --percent
 python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-desk.md --source reports/desk/intervals.csv --percent
 python3 ../../../studio/skills/ds-audit/scripts/card_check.py docs/ds-audit-reader.md --results docs/results-reader.md
+python3 ../../../studio/skills/ds-audit/scripts/fit_warnings.py reports/budget/refits/r_stderr.log reports/budget/refits/python_stderr.log --disclosed reports/budget/disclosed_warnings.json
+python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-error-budget.md --source reports/budget/claims.csv --cols estimate_published:estimate_p2_5:estimate_p97_5
+python3 ../../../studio/skills/ds-audit/scripts/card_check.py docs/ds-audit-error-budget.md --results docs/results-error-budget.md

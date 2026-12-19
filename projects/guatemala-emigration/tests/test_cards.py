@@ -6,8 +6,6 @@ from pathlib import Path
 import pytest
 
 CARDS = [Path("docs/data-card.md"), Path("docs/model-card.md")]
-# Files of the M4 pull request, cited before it merges into feat/guatemala-emigration.
-PENDING_M4 = {"docs/prereg-error-budget.md", "docs/results-error-budget.md", "docs/ds-audit-error-budget.md"}
 PATH = re.compile(r"`((?:docs|data|reports|config|src|results)/[^`\s]+)`")
 ROLES = ("pre-registered", "sensitivity", "post hoc")
 
@@ -16,7 +14,7 @@ ROLES = ("pre-registered", "sensitivity", "post hoc")
 def test_cited_files_exist(card: Path) -> None:
     cited = set(PATH.findall(card.read_text(encoding="utf-8")))
     assert cited
-    missing = sorted(p for p in cited if not Path(p).exists() and p not in PENDING_M4)
+    missing = sorted(p for p in cited if not Path(p).exists())
     assert missing == []
 
 

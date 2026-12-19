@@ -823,6 +823,38 @@ brief's command, and should have been named.
   proposed for the studio's `recorded-ai-run` skill: "measure the reply length on cells outside the rule's data
   before the run; cap at about twice the longest"; studio edits wait for Hugo).
 
+## B-067: the error budget's draw generator (2026-12-19)
+
+- **Why:** M4 T-402, `docs/prereg-error-budget.md` (rule 5d6375d). Draws the 2002 report's cells from their
+  recorded alternatives with reader-rate weights, column by column under the printed totals, and splits each empty
+  column's residual; 200 seeded draws plus a manifest of hashes.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 87 s (56.0 s in the tool log, 82% generating).
+  **First attempt: accepted.**
+- **Tests:** 16 in `tests/test_budget_draws.py` (17 with the hygiene test), passed twice, the second in a shuffled
+  order; ruff format, ruff and mypy strict clean. **Planted bugs on the reference:** 6 (cap off, seed stream d − 1,
+  values sorted descending, a reader's rate counted once per value then not split, a rejection that accepts any
+  try, no empty-cell residual); all caught. One test reads the real index and rebuilds the candidates in memory
+  from tracked files, so it runs in CI.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 5 calls, 0 findings. No command names `gtm-private`.
+
+## B-068: the error budget's refit runner (2026-12-19)
+
+- **Why:** M4 T-403, `docs/prereg-error-budget.md` (rule 5d6375d). Refits draw 0 (the reproduction check), applies
+  the 10-hour timing rule, and for each draw that changes a model input patches the long table, rebuilds the dataset
+  (`src.dataset`) and refits Part 2 and the Part 1 comparison; empties `reports/budget/refits/` first.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 56 s (51.7 s in the tool log, 85% generating).
+  **First attempt: accepted.** An R fit of the judge's draw-0 probe ran on the CPU during the run (no GPU use).
+- **Tests:** 10 in `tests/test_budget_run.py` (11 with the hygiene test), spies in place of the three entry points,
+  so no R runs in a test; passed twice, the second in a shuffled order; ruff format, ruff and mypy strict clean
+  (`--follow-imports=silent`: the imported study modules predate the strict gate and are not checked here).
+  **Planted bugs on the reference:** 6 (test departments counted, a missing cell accepted, stale refits kept, the
+  timing rule off, the k=5 neighbour graph, the published dataset refitted in place of the draw's); all caught. The
+  first reference wrote LF line endings and failed its own round-trip test on the real table (CRLF); fixed before
+  the brief.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 4 calls, 0 findings. No command names `gtm-private`.
+
 ## B-069: counts from the coder log (2026-12-19)
 
 - **Why:** M5 T-503. The coder note needs the number of briefs, how they ended and how long they took, counted from
@@ -841,3 +873,4 @@ brief's command, and should have been named.
 - **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`. The first launch was refused by
   `run_coder.sh` (untracked `data/budget/`, ignored only on the M4 branch); the folder was moved to the scratch
   folder, then the run started.
+

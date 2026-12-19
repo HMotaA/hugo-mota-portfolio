@@ -57,5 +57,4 @@ Rates read: "people with these traits in 2008–2017 left at about X% a year, an
 - The outcome misses households that left entirely, people who came back, and early departures forgotten by recall;
   Part 4 applies 2018 traits back to 2008–2017 (`docs/data-card.md`, Known biases and limits).
 - Audit cards: `docs/ds-audit-parts1-3.md`, `docs/ds-audit-part3-households.md`, `docs/ds-audit-part4.md`,
-  `docs/ds-audit-reader.md`, `docs/ds-audit-error-budget.md`. The error-budget rule, results and card arrive with the M4
-  pull request.
+  `docs/ds-audit-reader.md`, `docs/ds-audit-error-budget.md`.

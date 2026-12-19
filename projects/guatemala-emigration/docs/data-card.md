@@ -37,7 +37,7 @@ published cell passes the suppression rules (below).
 
 - The report's municipal tables were read from the scan into 75,468 cells; each value is confirmed by the printed
   department total or left empty and flagged doubtful (`data/ine2002/README.md`; `docs/prereg-error-budget.md`, pre-run
-  facts, with the M4 pull request).
+  facts).
 - 74 cells of table A3 (page 89, blurry) are empty and not imputed; A3 feeds no model input (D-08).
 - 1,655 cells of five average columns are dropped because the scan lost their decimal point (D-06).
 - How well machines read the scan: Qwen misread 2.8% and Claude 2.2% of eligible cells on the representative set, so
@@ -45,7 +45,7 @@ published cell passes the suppression rules (below).
 - Of the recorded alternative readings that keep every column at its printed total, none touches a model input, so
   the 5 graded claims held in 200 of 200 draws by construction. Single misreads, table 16 and the printed totals are
   not covered, and 82 cells with a recorded alternative in model-input columns are ruled out only by trusting those
-  totals (`docs/results-error-budget.md`, with the M4 pull request).
+  totals (`docs/results-error-budget.md`).
 
 ## Parts 3 and 4 (2018 persons and households)
 
@@ -66,7 +66,7 @@ published cell passes the suppression rules (below).
 - **2018 geography for 2002 inputs:** centres are one point per populated place and distances are 2018 measurements
   (D-16).
 - **The scan:** the printed department totals and table 16 are themselves readings of the same report, and the
-  error budget does not cover them (`docs/results-error-budget.md`, with the M4 pull request).
+  error budget does not cover them (`docs/results-error-budget.md`).
 - **Coordinates:** 28,782 households (0.88%) have no coordinates and are left out of the municipal centres (D-19).
 - **File hashes:** three 2018 files differ from INE's published hashes. The household and person files were checked
   against INE's published tables (D-02, D-23); the dwelling file, used only for the earth-floor indicator, was not
