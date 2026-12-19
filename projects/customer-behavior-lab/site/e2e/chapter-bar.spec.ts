@@ -55,5 +55,45 @@ test("every chapter link keeps its full name for screen readers, at phone width"
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Chapters" });
-  for (const [i, [, name]] of CHAPTERS.entries()) await expect(nav.getByRole("link", { name: new RegExp(`^${i + 1}\\s?${name.replace(/[?.]/g, "\\$&")}$`) })).toHaveCount(1);
+  for (const [i, [, name]] of CHAPTERS.entries()) await expect(nav.getByRole("link", { name: `Chapter ${i + 1}: ${name}`, exact: true })).toHaveCount(1);
 });
+
+// Every number names its chapter on hover and on keyboard focus (accepted on the owner's delegation, 2026-12-19, when the
+// bar dropped the other names at every width): a label under the bar, whole, inside the viewport.
+for (const width of [375, 1280]) {
+  for (const how of ["hover", "focus"] as const) {
+    test(`${width} px: on ${how}, each other chapter's number shows its whole name under the bar`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/try");
+      await page.waitForLoadState("networkidle");
+      const nav = page.getByRole("navigation", { name: "Chapters" });
+      for (const [i, [, name]] of CHAPTERS.entries()) {
+        if (i === 4) continue;
+        const link = nav.getByRole("link", { name: `Chapter ${i + 1}: ${name}`, exact: true });
+        if (how === "hover") await link.hover();
+        else {
+          await page.keyboard.press("Escape");
+          await link.focus();
+          await page.keyboard.press("Shift+Tab");
+          await page.keyboard.press("Tab");
+        }
+        const m = await link.evaluate((a) => {
+          const t = a.querySelector(".t");
+          const bar = document.querySelector("nav.chapters")?.getBoundingClientRect();
+          if (!t || !bar) return null;
+          const r = t.getBoundingClientRect();
+          return { text: t.textContent, w: r.width, left: r.left, right: r.right, top: r.top, barBottom: bar.bottom, clip: getComputedStyle(t).clipPath, cut: t.scrollWidth - t.clientWidth };
+        });
+        expect(m, name).not.toBeNull();
+        if (!m) continue;
+        expect(m.text).toBe(name);
+        expect(m.clip, name).toBe("none");
+        expect(m.w, name).toBeGreaterThan(40);
+        expect(m.left, name).toBeGreaterThanOrEqual(0);
+        expect(m.right, name).toBeLessThanOrEqual(width);
+        expect(m.top, name).toBeGreaterThanOrEqual(m.barBottom - 1);
+        expect(m.cut, name).toBeLessThanOrEqual(1);
+      }
+    });
+  }
+}

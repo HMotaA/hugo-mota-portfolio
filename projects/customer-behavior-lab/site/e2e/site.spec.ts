@@ -355,7 +355,7 @@ test.describe("chapter 7", () => {
     await page.goto("/built");
     await expect(page.locator(".layers > li")).toHaveCount(3);
     await expect(page.getByRole("table", { name: "Every number on this page, with its source file" }).locator("tbody tr")).toHaveCount(22);
-    await page.getByRole("link", { name: "Chapter 6: Did the algorithm hold up a year later?" }).click();
+    await page.getByRole("main").getByRole("link", { name: "Chapter 6: Did the algorithm hold up a year later?" }).click();
     await expect(page).toHaveURL(/\/trust$/);
   });
 });

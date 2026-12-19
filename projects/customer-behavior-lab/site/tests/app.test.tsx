@@ -33,6 +33,15 @@ describe("the shell", () => {
     expect(current.map((a) => a.textContent)).toEqual(["4Which channel reaches them?"]);
   });
 
+  test("each bar link's accessible name is the whole chapter name, \"Chapter n: name\" (numbers alone mean nothing)", () => {
+    at("/");
+    const nav = screen.getByRole("navigation", { name: "Chapters" });
+    expect(within(nav).getAllByRole("link").map((a) => a.getAttribute("aria-label"))).toEqual(
+      CHAPTERS.map((c) => `Chapter ${c.n}: ${c.title}`),
+    );
+    expect(within(nav).getByRole("link", { name: "Chapter 5: What would my offer do?" })).toBeTruthy();
+  });
+
   test("a cold link with a trailing slash, as the host serves it, still marks its chapter", () => {
     at("/types/");
     const nav = screen.getByRole("navigation", { name: "Chapters" });
@@ -97,7 +106,7 @@ describe("chapters and cold links", () => {
 
   test("following a chapter link moves to that chapter", async () => {
     at("/persona");
-    fireEvent.click(screen.getByRole("link", { name: "7What's real, what's synthetic?" }));
+    fireEvent.click(screen.getByRole("link", { name: "Chapter 7: What's real, what's synthetic?" }));
     expect(await screen.findByRole("heading", { level: 1, name: "Real data says who; a simulation, how; AI, why" })).toBeTruthy();
   });
 
