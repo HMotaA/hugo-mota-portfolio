@@ -151,14 +151,14 @@ export function CalibrationChart({ heldOut, testBlock }: {
         </path>
       ))}
       {testBlock.map((c, i) => (
-        <path key={`t${i}`} d={markPath("triangle", at(c.predicted), y(c.observed), 5)} style={{ fill: "var(--accent)" }}>
+        <path key={`t${i}`} d={markPath("triangle", at(c.predicted), y(c.observed), 5)} style={{ fill: MARK.forest_types.color }}>
           <title>{`${WORDS.test_block}: predicted ${pct(c.predicted)}, real ${pct(c.observed)}`}</title>
         </path>
       ))}
       <g className="legend">
         <path d={markPath("circle", size + 8, 40, 4.5)} style={{ fill: "var(--star)" }} />
         <text x={size + 18} y={44}>Held out</text>
-        <path d={markPath("triangle", size + 8, 64, 5)} style={{ fill: "var(--accent)" }} />
+        <path d={markPath("triangle", size + 8, 64, 5)} style={{ fill: MARK.forest_types.color }} />
         <text x={size + 18} y={68}>Test block</text>
         <text x={size + 2} y={96} className="note">Dashed: exact</text>
       </g>

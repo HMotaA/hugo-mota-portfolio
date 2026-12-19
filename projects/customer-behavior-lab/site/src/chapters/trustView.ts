@@ -13,7 +13,7 @@ export const SYSTEM_ORDER: readonly SystemId[] = ["forest", "types", "forest_typ
 export const MARK: Record<SystemId, { shape: "circle" | "square" | "triangle"; color: string }> = {
   forest: { shape: "circle", color: "var(--star)" },
   types: { shape: "square", color: "var(--dust)" },
-  forest_types: { shape: "triangle", color: "var(--accent)" },
+  forest_types: { shape: "triangle", color: "var(--star)" },
 };
 
 /** A share as a whole percentage: 0.4528 -> "45%". */
