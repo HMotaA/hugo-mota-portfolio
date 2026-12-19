@@ -822,3 +822,22 @@ brief's command, and should have been named.
 - **Prevention:** a brief that sets a model's token cap states the measured reply length it comes from (log here;
   proposed for the studio's `recorded-ai-run` skill: "measure the reply length on cells outside the rule's data
   before the run; cap at about twice the longest"; studio edits wait for Hugo).
+
+## B-069: counts from the coder log (2026-12-19)
+
+- **Why:** M5 T-503. The coder note needs the number of briefs, how they ended and how long they took, counted from
+  this log, never typed by hand.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 59 s (31.3 s in the tool log, 85% generating).
+  **First attempt: accepted.**
+- **Tests:** 16 in `tests/test_log_stats.py` (17 with the hygiene test), passed twice, the second in a shuffled
+  order; ruff format, ruff and mypy strict clean. The acceptance hand count: five real entries (B-001, B-003, B-038,
+  B-062 attempt 1, B-066) read by the judge, their outcome, run time and time-limit flag pinned. **Planted bugs on
+  the reference:** 5 (no line join, no heading fallback, any bullet's seconds, entries counted as briefs, no
+  time-limit count); the first got through (the regex already crossed a break after the colon), a wrap inside
+  "First attempt" was added to the test, then all caught.
+- **Design choice:** older entries record outcomes in irregular prose; the module counts them as "not recorded"
+  instead of guessing (5 of 65 on this branch's log: B-003, B-007, B-038, B-051, B-049a, all read by the judge).
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`. The first launch was refused by
+  `run_coder.sh` (untracked `data/budget/`, ignored only on the M4 branch); the folder was moved to the scratch
+  folder, then the run started.
