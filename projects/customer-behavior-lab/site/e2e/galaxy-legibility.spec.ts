@@ -1,9 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
-import { settle, stillShot, turnEighth } from "./galaxy-turn";
+import { freeze, installClock, stillShot, turnEighth } from "./galaxy-turn";
 
 // M7 A2, F2 (plan section 5, amendment 4): chapter 1's words stay readable while the galaxy turns. With reduced motion the
 // galaxy rests at the opening view; the test turns it by dragging (0.008 rad a pixel, src/galaxy/view.ts), an eighth of
-// a turn (about 98 px) at a time, so 8 frames cover one full turn without drawing every frame of the spin. In each frame the text is made transparent (its halo kept) and every word's box is compared with the word's own
+// a turn (about 98 px) at a time, then holds it still with the fake clock (e2e/galaxy-turn.ts), so 8 frames cover one full turn without drawing every frame of the spin. In each frame the text is made transparent (its halo kept) and every word's box is compared with the word's own
 // colour: more than 10% of a word under 3:1 in any frame fails. Each word's colour is read from the page (before the text is
 // made transparent), so the test follows the stylesheet instead of a copy of it.
 
@@ -66,9 +66,11 @@ test.describe("M7 A2 F2: chapter 1's words stay readable over the turning galaxy
       test.setTimeout(120_000);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.setViewportSize({ width, height: 900 });
+      await installClock(page);
       await page.goto("/");
       await page.waitForSelector(".sky canvas");
-      await settle(page);
+      await expect.poll(() => page.locator(".labels button[style*='translate']").count(), { timeout: 15_000 }).toBe(10);
+      await freeze(page);
       const list = await words(page);
       expect(list.every((w) => w.rgb.some((v) => v > 0))).toBe(true);
       await page.addStyleTag({ content: ".copy, .copy * { color: transparent !important } .copy .chip { border-color: transparent !important }" });
