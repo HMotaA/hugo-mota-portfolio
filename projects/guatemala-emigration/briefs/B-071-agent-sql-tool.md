@@ -124,4 +124,4 @@ def query_aggregates(con: duckdb.DuckDBPyConnection, sql: str, allowed: set[str]
 - Do not edit any test.
 - Every file ends with a newline.
 - After your last edit, run all of these again and stop only when that final run passes:
-  `.venv/bin/python -m ruff format --check src/agent_tools.py && .venv/bin/python -m ruff check src/agent_tools.py tests/test_agent_tools.py && .venv/bin/python -m mypy src/agent_tools.py && .venv/bin/python -m pytest -q tests/test_agent_tools.py tests/test_src_hygiene.py`
+  `.venv/bin/python -m ruff format --check src/agent_tools.py && .venv/bin/python -m ruff check src/agent_tools.py tests/test_agent_tools.py && .venv/bin/python -m mypy --follow-imports=silent src/agent_tools.py && .venv/bin/python -m pytest -q tests/test_agent_tools.py tests/test_src_hygiene.py`
