@@ -1,7 +1,7 @@
 {
   "contract": "site-data/v1",
   "written_by": "judge",
-  "lede": "Three layers, kept apart on purpose. Real data says who; a simulated history shows how a bank could choose a channel; AI personas offer reasons. Each number below names the file it comes from.",
+  "lede": "Three layers, kept apart on purpose. Each number below names the file it comes from.",
   "layers": [
     {
       "source": "real",

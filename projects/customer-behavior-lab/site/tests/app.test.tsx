@@ -98,7 +98,7 @@ describe("chapters and cold links", () => {
   test("following a chapter link moves to that chapter", async () => {
     at("/persona");
     fireEvent.click(screen.getByRole("link", { name: "7What's real, what's synthetic?" }));
-    expect(await screen.findByRole("heading", { level: 1, name: "How it's built" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { level: 1, name: "Real data says who; a simulation, how; AI, why" })).toBeTruthy();
   });
 
   test("the loading status shown while a lazy chapter loads", () => {

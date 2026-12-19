@@ -16,7 +16,7 @@ const page = () =>
 describe("chapter 7, the model card", () => {
   test("eyebrow question, heading and the card's lede", () => {
     page();
-    expect(screen.getByRole("heading", { level: 1, name: "How it's built" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Real data says who; a simulation, how; AI, why" })).toBeTruthy();
     expect(screen.getByText("What's real, what's synthetic?")).toBeTruthy();
     expect(screen.getByText(card.lede)).toBeTruthy();
   });

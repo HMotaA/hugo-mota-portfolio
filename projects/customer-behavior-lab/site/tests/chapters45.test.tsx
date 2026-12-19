@@ -75,7 +75,7 @@ describe("chapter 4, the rivers", () => {
   test("heading with the Synthetic badge, the method caveat, and the chosen type's rivers", async () => {
     page(Why, "/why?type=3");
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1.textContent).toBe("Who opens the message, and who says yes ◇ Synthetic");
+    expect(h1.textContent).toBe("App push or SMS reaches at least 8 of 10 types ◇ Synthetic");
     expect(h1.querySelector(".chip.syn")).not.toBeNull();
     await screen.findByRole("list");
     const lede = document.querySelector(".lede")?.textContent ?? "";
@@ -163,7 +163,7 @@ describe("chapter 5, the 200 futures", () => {
   test("heading with the Synthetic badge; the offer in words; the builder and whom to call, named", async () => {
     page(Try, "/try?type=3&seed=42");
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(h1.textContent).toBe("How to reach this type: 200 possible futures ◇ Synthetic");
+    expect(h1.textContent).toBe("200 futures show whether one channel leads ◇ Synthetic");
     expect(screen.getByText(/One offer \(a plain 3-month offer at 2%, sent after payday\), four channels/)).toBeTruthy();
     expect(screen.getByText(/Change\s+the offer below the chart\./)).toBeTruthy();
     await screen.findByRole("img");
