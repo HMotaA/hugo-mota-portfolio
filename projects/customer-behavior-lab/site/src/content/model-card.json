@@ -56,7 +56,7 @@
     "The forest's settings were chosen by 5-fold cross-validation over 100 candidates, by the lowest log-loss.",
     "The ten customer types come from latent class analysis on age, job, family, education, loans and past campaigns.",
     "The simulator had to pass three checks, written before it ran, before any chapter used it.",
-    "A local model (Qwen) wrote the site's code; Claude wrote the plans, the tests, the hidden references and the checks, and judged every run."
+    "Hugo Mota framed the problem, signed off the rules for the 2010 test before that year's data was opened, and made each product decision. Claude wrote the plans, tests and checks and judged every run; a local model (Qwen) wrote the code."
   ],
   "limits": [
     "One bank, one product (a term deposit sold by phone), 2008 to 2010. There is no client id, so returning clients can't be followed.",
