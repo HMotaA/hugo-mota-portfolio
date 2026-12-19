@@ -63,7 +63,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.02; max-width: 20ch }
 .copy { position: absolute; top: 0; left: 0; right: 0; z-index: 2; pointer-events: none; padding-block: 40px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
 .copy .inner { max-width: 1080px; margin: 0 auto }
 .copy .inner > * { width: fit-content }
-.copy .lede { max-width: 30ch; margin: 0; text-shadow: 0 0 6px var(--night), 0 0 14px var(--night), 0 0 24px var(--night) }
+.copy .lede { max-width: 30ch; margin: 0; color: var(--star); text-shadow: 0 0 6px var(--night), 0 0 14px var(--night), 0 0 24px var(--night) }
 .copy h1 { text-shadow: 0 0 18px var(--night) }
 .eyebrow:has(.q) { color: var(--star) }
 .q { color: var(--dust) }
