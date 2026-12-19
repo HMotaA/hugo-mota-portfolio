@@ -64,6 +64,7 @@ strict scorer (`audit/cold-reader-baseline-main.md`).
 | 3 Nothing removable | MISS, 0 of 3 (ch4 twice, ch2 once) | MISS, 0 of 3 (ch2 twice, ch4 once) | No |
 | 4 One minute ends on the answer | MISS, 0 of 3 | MISS, 0 of 3 | No |
 | 5 Find chapter 5 from the bar | MISS, 0 of 3 (every short name shown, but "Try it" doesn't say "offer"; found by elimination or the heading) | MISS, 0 of 3 (numbers only) | No, the same miss; the Chapters menu is the fix being built |
+| 5 rerun with the Chapters menu (B-101): bar plus one click | — | 2 of 3 Claude readers pass; the different-family reader (Qwen, text only) missed (`audit/cold-reader-q5-menu.md`) | — |
 
 So the FAIL is older than tonight: questions 2 to 5 missed on main too. Main's reader 3: "no single line on the site
 says it" (the central idea); tonight's option A headlines state each chapter's answer as a claim.
