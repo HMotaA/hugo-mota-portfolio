@@ -19,11 +19,11 @@ It uses only the standard library, numpy and pandas: no geometry library.
 
 ## The new file `src/geo_match.py` (copy exactly; the lines after each `+`)
 ```diff
-diff --git a/projects/guatemala-emigration/src/geo_match.py b/projects/guatemala-emigration/src/geo_match.py
+diff --git a/src/geo_match.py b/src/geo_match.py
 new file mode 100644
 index 0000000..1062004
 --- /dev/null
-+++ b/projects/guatemala-emigration/src/geo_match.py
++++ b/src/geo_match.py
 @@ -0,0 +1,140 @@
 +"""Match geoBoundaries municipal polygons to the 331 municipalities on 2002 boundaries (T-802); no geometry library."""
 +
