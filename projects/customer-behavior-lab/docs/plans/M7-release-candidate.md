@@ -27,6 +27,14 @@ M7 is done, and `main` is tagged `v1.0-rc`, when all of these hold:
 phone. If it's done, it's recorded in `reports/m4/perf.md`. A miss is written there and becomes post-release work, not
 a blocker.
 
+**Amendment 5 (2026-12-19, the owner's decisions on the A2 review, recorded before F3 is measured):** for the
+`v1.0-rc` tag only, criterion 3's token-drift line counts accent and off-scale-size findings as warnings, not failures;
+0 FAIL is still required. F3 ships at its minimum: one accent element per chapter (the A2 review's table), gold off
+chapter 6's data series and its caveat borders, and the base and project DESIGN.md contradictions resolved (the nav
+pill, the badge glyphs, the nav blur). F4's full type scale and its lint rule move to the overflow PR (section 5,
+item 3). Chapter 3 keeps Retirees as its default type, and a line on the owner's role goes on the site once he approves
+its wording. The owner chose the review's recommended option on each of the four decisions (2026-12-19).
+
 ## 1. Order, and why
 
 **A1 (fixes no later part changes) → B (E6 adds a section) → A2 (the design review, of the finished site) → E (case
