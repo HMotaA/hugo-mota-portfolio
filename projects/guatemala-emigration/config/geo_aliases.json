@@ -1,0 +1,28 @@
+{
+ "_nota": "T-802. Polygon names in geoBoundaries GTM ADM2 (normalised: lower case, no accents, single spaces) mapped to the 2002 municipality name as INE writes it (data/crosswalk/growth_check.csv, normalised the same way). Checked by hand on 2026-12-19: each polygon named here contains, or borders, the 2002 centre of the municipality it maps to.",
+ "alias": {
+  "alotenango": "san juan alotenango",
+  "barillas": "santa cruz barillas",
+  "cahabon": "santa maria cahabon",
+  "chichicastenango": "santo tomas chichicastenango",
+  "colomba": "colomba costa cuca",
+  "comalapa": "san juan comalapa",
+  "el chol": "santa cruz el chol",
+  "el rodeo": "san jose el rodeo",
+  "ixcan": "playa grande ixcan",
+  "ixtahuacan": "san ildefonso ixtahuacan",
+  "lanquin": "san agustin lanquin",
+  "nebaj": "santa maria nebaj",
+  "olintepeque": "san juan olintepeque",
+  "ostuncalco": "san juan ostuncalco",
+  "petapa": "san miguel petapa",
+  "pochuta": "san miguel pochuta",
+  "san bartolo": "san bartolo aguas calientes",
+  "san raimundo": "san raymundo",
+  "soloma": "san pedro soloma",
+  "tucuru": "san miguel tucuru",
+  "uspantan": "san miguel uspantan",
+  "yepocapa": "san pedro yepocapa"
+ },
+ "lagos": ["lago de amatitlan", "lago de atitlan"]
+}
