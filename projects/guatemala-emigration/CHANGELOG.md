@@ -9,6 +9,7 @@ Newest first. Every change gets an entry.
   precision 29 of 29, 0 suppressed values). `docs/results-agent.md` reports it; the site will show only recorded
   answers checked by hand, labelled with this result.
 - Five dev runs changed only the prompt (`config/agent_prompt.yaml`, iterations 0 to 4).
+- 12 recorded showcase answers from the sealed run in `agent/recorded/`, each re-derived from the tables by a test.
 
 ## 2026-12-19: M6 "Ask the study", tools, loop, scorer and pre-registration
 

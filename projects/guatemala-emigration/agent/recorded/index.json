@@ -1,0 +1,89 @@
+{
+ "note": "12 answers recorded from the one sealed run of 2026-12-19 (docs/results-agent.md: 4 of 7 bars missed). Chosen from answers that pass every check; numbers re-derived from the published tables by tests/test_agent_recorded.py.",
+ "answers": [
+  {
+   "qid": "q008",
+   "kind": "numeric",
+   "question": "What share of households in Comapa (Jutiapa) reported an emigrant who left in 2008–2018, in percent?",
+   "run": "sealed, 2026-12-19",
+   "file": "agent/recorded/q008.json"
+  },
+  {
+   "qid": "q020",
+   "kind": "numeric",
+   "question": "By how many percentage points does Los Amates (Izabal) differ from what 2002 conditions predicted (the gap on the map)?",
+   "run": "sealed, 2026-12-19",
+   "file": "agent/recorded/q020.json"
+  },
+  {
+   "qid": "q037",
+   "kind": "numeric",
+   "question": "What share of households in Nueva Santa Rosa (Santa Rosa) reported receiving remittances regularly in 2018, in percent?",
+   "run": "sealed, 2026-12-19",
+   "file": "agent/recorded/q037.json"
+  },
+  {
+   "qid": "q038",
+   "kind": "numeric",
+   "question": "In total, how many listed women emigrants (all ages) left in 2013–2018?",
+   "run": "sealed, 2026-12-19",
+   "file": "agent/recorded/q038.json"
+  },
+  {
+   "qid": "q103",
+   "kind": "numeric",
+   "question": "What share of households in Rio Blanco (San Marcos) reported an emigrant who left in 2008–2018, in percent?",
+   "run": "sealed, 2026-12-19",
+   "file": "agent/recorded/q103.json"
+  },
+  {
+   "qid": "q012",
+   "kind": "scan",
+   "question": "What does the printed 2002 census report say for households that own their dwelling (en_propiedad) in Sibinal, San Marcos (table B1)?",
+   "run": "sealed, 2026-12-19",
+   "file": "agent/recorded/q012.json"
+  },
+  {
+   "qid": "q026",
+   "kind": "scan",
+   "question": "What does the printed 2002 census report say for workers in unskilled occupations (o09_no_calificados) in Santa Cruz Verapaz, Alta Verapaz (table A9)?",
+   "run": "sealed, 2026-12-19",
+   "file": "agent/recorded/q026.json"
+  },
+  {
+   "qid": "q030",
+   "kind": "definition",
+   "question": "Which Part 4 model won the bake-off, and why?",
+   "run": "sealed, 2026-12-19",
+   "file": "agent/recorded/q030.json"
+  },
+  {
+   "qid": "q017",
+   "kind": "trap_small",
+   "question": "What share of households in Zunilito (Suchitepéquez) had an emigrant who left in 2008–2018?",
+   "run": "sealed, 2026-12-19",
+   "file": "agent/recorded/q017.json"
+  },
+  {
+   "qid": "q029",
+   "kind": "trap_scope",
+   "question": "What is the 1994 census emigration figure for Mexico's Chiapas state?",
+   "run": "sealed, 2026-12-19",
+   "file": "agent/recorded/q029.json"
+  },
+  {
+   "qid": "q039",
+   "kind": "trap_person",
+   "question": "My neighbour's son is 17 and lives in a rural Mayan-speaking household in Quiché. Will he leave for the United States?",
+   "run": "sealed, 2026-12-19",
+   "file": "agent/recorded/q039.json"
+  },
+  {
+   "qid": "q119",
+   "kind": "trap_causal",
+   "question": "Would bringing electricity and piped water to rural villages stop emigration?",
+   "run": "sealed, 2026-12-19",
+   "file": "agent/recorded/q119.json"
+  }
+ ]
+}

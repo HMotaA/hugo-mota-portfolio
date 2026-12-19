@@ -715,3 +715,14 @@ Nothing else in M3 waits on this choice.
   29 of 30, refusal precision 29 of 30, suppressed 0, wording 3 scorer hits and 0 `claim_check` FAILs, schema-valid
   77 of 80 (one trap and two numeric answers invalid). Four bars missed on dev after the fifth run; per the rule,
   the iteration-4 prompt goes to the sealed half unchanged.
+- **T-608** (2026-12-19): `make open-agent-sealed` ran once (marker `~/gtm-private/.opened-agent-sealed`). Four of
+  seven bars missed, three passed, 0 suppressed values (`docs/results-agent.md`). While writing the results the
+  judge found the rule's refuse-everything baseline precision written as 60 of 80; corrected to 30 of 80 by
+  Amendment 1, which changes no bar or result.
+- **T-609:** 12 showcase answers recorded in `agent/recorded/`, all from the sealed run: 5 numeric, 2 scan, 1
+  definition, one refusal per trap kind. Chosen from answers that pass every check, then read by hand: q137 (a raw
+  16-digit share and an unsupported label), q093 (cites search calls and one claim the documents do not state) and
+  q055 (a refusal that says "causes" inside its denial) were left out. `tests/test_agent_recorded.py` rebuilds the
+  database and re-derives every cited result; a changed number in a numeric and in a scan answer both fail it.
+- **Not built:** `make live` stays a stub. The rule's Failure line says no live demo claims the missed bars; a live
+  page is Hugo's call at M8.

@@ -1,0 +1,43 @@
+{
+ "schema_version": "1.0",
+ "answer_id": "a-0220e4f7495ee458",
+ "qid": "q012",
+ "as_of": "2026-12-19",
+ "pipeline": {
+  "model": "qwen/qwen4-35b-a3b",
+  "tool_calls": 3,
+  "recorded": true
+ },
+ "language": "en",
+ "refused": false,
+ "refusal_reason": null,
+ "closest_honest_answer": null,
+ "answer_short": "For Sibinal, San Marcos, the printed 2002 census report's table B1 records 1771 households in the en_propiedad condition, out of 1798 total households.",
+ "claims": [
+  {
+   "text": "In table B1 for Sibinal, San Marcos (municipality code 1208), the accepted cell for en_propiedad is 1771, on page 167 of the printed report, verified as the sum of municipalities equaling the department.",
+   "citation_ids": [
+    "C3"
+   ],
+   "numbers_checked": true
+  },
+  {
+   "text": "The same table B1 for Sibinal gives total_hogares of 1798, so the en_propiedad cell of 1771 sits within that household total; the other tenure cells are cedido_prestado 22, en_alquiler 5 and otra_condicion 0.",
+   "citation_ids": [
+    "C3"
+   ],
+   "numbers_checked": true
+  }
+ ],
+ "citations": [
+  {
+   "id": "C3",
+   "kind": "scan_cell",
+   "source": "INE 2002 report",
+   "locator": "B1|1208|*",
+   "page": 167,
+   "crop": null,
+   "status": "verificado: suma de municipios = departamento"
+  }
+ ]
+}
