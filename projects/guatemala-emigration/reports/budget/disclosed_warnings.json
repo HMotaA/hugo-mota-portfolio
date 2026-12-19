@@ -1,0 +1,28 @@
+{
+ "disclosed": [
+  {
+   "category": "ConvergenceWarning",
+   "contains": "length_scale is close to the specified upper bound",
+   "reason": "Model (e), the Gaussian process, put some input length scales at their 1,000 upper bound: its automatic input weighting switched those inputs off, as already disclosed in docs/results-prediction.md.",
+   "where": "docs/results-error-budget.md"
+  },
+  {
+   "category": "ConvergenceWarning",
+   "contains": "length_scale is close to the specified lower bound",
+   "reason": "Model (e) put one input length scale at its 0.01 lower bound in one fit: a very short scale on a department-level input acts as a group label, as already disclosed in docs/results-prediction.md.",
+   "where": "docs/results-error-budget.md"
+  },
+  {
+   "category": "ConvergenceWarning",
+   "contains": "noise_level is close to the specified lower bound",
+   "reason": "Model (e) put its noise level at the 1e-6 lower bound: near-interpolation, which makes its intervals too narrow, as already disclosed in docs/results-prediction.md.",
+   "where": "docs/results-error-budget.md"
+  },
+  {
+   "category": "RWarning",
+   "contains": "sqrt(family$dev.resids",
+   "reason": "4 of Part 2's 200 department-subset refits (subsets 23, 191, 193 and 197, counted from 0) log NaNs in mgcv's deviance residuals; refitted one per process, every estimate, standard error and variance term of all 200 fits is finite, and draw 0 reproduces the published sign-agreement shares to 6 decimals.",
+   "where": "docs/results-error-budget.md"
+  }
+ ]
+}

@@ -607,3 +607,16 @@ Nothing else in M3 waits on this choice.
     200), and `check_draws` refuses values that are not candidates or equal the published value. Minors fixed:
     draw-0 reproduction check in the scorer, field names, determinism pinned, PLAN 4.5 departure listed, dates UTC.
   - The inventory now counts 961 cells with another value (row reader included), 421 columns with one, 28 movable.
+- T-402 to T-404 (2026-12-19): draws by B-067, refits by B-068 (both first attempt, byte-identical). Draw 0 refit
+  1,535 s; 0 draws changed a model input; scorer exit 0, every claim 200 of 200 (`docs/results-error-budget.md`).
+  A probe of the draw-0 refit started by the judge before B-068 was stopped by its PIDs once the runner existed,
+  to avoid running the same fit twice.
+- New warning found (improvement loop, CLAUDE.md section 2). **What:** the draw-0 refit kept every R stderr and
+  logged "NaNs produced" in mgcv's deviance residuals in 4 of Part 2's 200 department-subset refits. **Who caught
+  it:** the M4 run's own capture and `fit_warnings.py`, not a review. **Root cause:** the 2026-12-09 ds-audit C1
+  rerun 20 of the 200 subset refits with stderr kept and assumed the other 180 clean because they use the same
+  engine; a sample of a family of fits was read as proof for the whole family. **Fix here:** all 200 refitted one
+  per process with their own logs: 4 warn, the same count as the draw-0 log, every estimate, standard error and variance term finite;
+  disclosed in `reports/budget/disclosed_warnings.json` and the results doc; `fit_warnings.py` on both logs added
+  to `.gates`. **Proposed studio lesson (Hugo's approval, studio edit):** ds-audit C1 "zero warnings for a family
+  of fits needs every fit's stderr, or the rerun sample is named and the claim limited to it".

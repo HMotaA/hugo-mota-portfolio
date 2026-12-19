@@ -2,6 +2,21 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-19: M4 results, the error budget (T-401 to T-404)
+
+- Results in `docs/results-error-budget.md`, under the rule committed and pushed before any draw (5d6375d), no
+  amendments. 200 draws of the 2002 report's cells from the values readers recorded, each column held to its printed
+  department total: every column met its total (B1 pass), 40 of 200 draws moved a filled cell (B0 pass, 22 to 58
+  required), and no draw changed a model input, so each of the five graded claims (four in Part 2, one in Part 1) held in 200 of 200 draws. The rule
+  predicted this before the run: none of the 28 columns where recorded misreads could cancel is a model input.
+- The result covers only recorded misreads that cancel inside a column, and it trusts the printed totals: 82
+  cells with a recorded alternative in model-input columns are ruled out only by those totals. Not covered: table 16, the department
+  totals, single misreads and misreads nobody wrote down. Each finding in `docs/results-part2.md` and
+  `docs/results-prediction.md` now carries this line.
+- New disclosure: 4 of Part 2's 200 department-subset refits log an mgcv warning (NaNs in deviance residuals) that
+  the earlier audit, which reran 20 of them, never saw. All 200 refits have finite estimates; no published number
+  changes.
+
 ## 2026-12-18: M3 results, the reading desk (T-301 to T-305)
 
 - Results in `docs/results-desk.md`, under the rule committed before any M3 result (35f8a27), with two disclosed

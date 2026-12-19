@@ -14,6 +14,11 @@ mean absolute error with a 95% interval above zero. The best gain was +0.32 poin
 after, 2026-12-16; last section), the rule finds a real gain 4 times in 5 only from **0.70 to 1.31 points**,
 depending on the model; the observed gains (+0.19 and +0.32) are well below that.
 
+**Reading error** (M4, `docs/results-error-budget.md`, rule 5d6375d), for the finding that no model beat (b): Reading
+error: 0 of 200 draws changed a model input, and the claim held in 200 of 200. Not covered: table 16, the department
+totals, single misreads (the column totals rule them out) and readings not on record. Table 16 is the only input of
+(b).
+
 | Model | MAE, points (municipality-weighted, primary) | MAE, points (household-weighted) | Gain over (b), 95% interval | Calibration slope | 90% interval coverage | Calibrated |
 |---|---|---|---|---|---|---|
 | (a) national mean | 4.00 | 3.39 | −0.56 (−1.11 to +0.02) | not meaningful* | 90% | no |
