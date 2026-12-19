@@ -711,3 +711,7 @@ Nothing else in M3 waits on this choice.
 - **Iteration 4, the last allowed:** a refusal example with all six fields and the warning that a missing field
   throws the answer away; "at the 90% level" added to the label list. Whatever dev-4 shows, this prompt goes to
   the sealed half (prereg selection step 2).
+- **dev-4** (iteration 4, `results/agent/dev-4.json`): numeric exactness 35 of 40, citation 41 of 47, trap recall
+  29 of 30, refusal precision 29 of 30, suppressed 0, wording 3 scorer hits and 0 `claim_check` FAILs, schema-valid
+  77 of 80 (one trap and two numeric answers invalid). Four bars missed on dev after the fifth run; per the rule,
+  the iteration-4 prompt goes to the sealed half unchanged.
