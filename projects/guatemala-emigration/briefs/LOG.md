@@ -837,3 +837,20 @@ brief's command, and should have been named.
   from tracked files, so it runs in CI.
 - **Comparison:** the file is byte-identical to the reference.
 - **Tool log** (`log_audit.py`): 5 calls, 0 findings. No command names `gtm-private`.
+
+## B-068: the error budget's refit runner (2026-12-19)
+
+- **Why:** M4 T-403, `docs/prereg-error-budget.md` (rule 5d6375d). Refits draw 0 (the reproduction check), applies
+  the 10-hour timing rule, and for each draw that changes a model input patches the long table, rebuilds the dataset
+  (`src.dataset`) and refits Part 2 and the Part 1 comparison; empties `reports/budget/refits/` first.
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 56 s (51.7 s in the tool log, 85% generating).
+  **First attempt: accepted.** An R fit of the judge's draw-0 probe ran on the CPU during the run (no GPU use).
+- **Tests:** 10 in `tests/test_budget_run.py` (11 with the hygiene test), spies in place of the three entry points,
+  so no R runs in a test; passed twice, the second in a shuffled order; ruff format, ruff and mypy strict clean
+  (`--follow-imports=silent`: the imported study modules predate the strict gate and are not checked here).
+  **Planted bugs on the reference:** 6 (test departments counted, a missing cell accepted, stale refits kept, the
+  timing rule off, the k=5 neighbour graph, the published dataset refitted in place of the draw's); all caught. The
+  first reference wrote LF line endings and failed its own round-trip test on the real table (CRLF); fixed before
+  the brief.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 4 calls, 0 findings. No command names `gtm-private`.
