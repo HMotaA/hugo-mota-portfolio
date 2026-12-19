@@ -98,3 +98,7 @@ grade), so it can't be mistaken for Customer Behavior Lab or a template; it keep
 (findings first, map below) with no amendment; and its ultramarine accent is the furthest of the three from both the
 semantic colours (0.119) and CBL's gold (0.512). The atlas is the most striking but inverts the first screen and
 loses the headline on a phone; the brief is the most readable but the least memorable.
+
+## Outcome (2026-12-19)
+
+Hugo rejected all three directions as too generic and picked a new direction, "Salidas" (departures board, scroll map, manifest, information desk). Its plan is `docs/ui-plan.md`. These mockups stay as the record of the rejected options.

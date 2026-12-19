@@ -2,6 +2,16 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-19: M8 the site, direction "Salidas" (plan for Hugo's approval)
+
+- Hugo rejected the three directions as too generic and picked "Salidas": a departures board of the 22 departments,
+  a scroll map whose lines leave each department, a manifest of groups and an information desk, light theme only.
+  `docs/ui-plan.md` is rewritten as its plan, with what each section reads, what exists today, and five decisions
+  (boundaries, where the lines go, board columns, manifest rows, the other findings). The census has no destination
+  for emigrants, so the plan points the lines at the year of leaving. A cold review found that the board's rates
+  counted suppressed municipalities in their base (national 3.96% instead of 4.03%) and that a single-year table could
+  undo suppression; both fixed in the plan.
+
 ## 2026-12-19: M8 the site, three art directions (stop S5b)
 
 - Three directions for the site, each shown on the first screen and the gap map in light and dark:

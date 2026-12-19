@@ -771,3 +771,11 @@ Nothing else in M3 waits on this choice.
   overstates finding 1 ("not detectable here"), now "detectably better"; the atlas panel hid the western highlands,
   the map moved right. Recommendation: the ledger.
 - **Protected paths:** `site/design/**` added to CLAUDE.md and `opencode.json` (judge-owned: directions, DESIGN.md).
+- **Direction "Salidas" (2026-12-19).** Hugo rejected the ledger, atlas and brief in the main chat and settled
+  "Salidas" there; the main chat relayed his messages and asked for a plan. `docs/ui-plan.md` rewritten (plan_check
+  PASS, claim_check PASS with 12 certainty-word warnings, all design statements). Checked: the 2018 emigration file's
+  column names hold no destination and no relationship (header only, no row read); the `reports/emigrantes/` tables
+  cover the 18 development departments. Cold review (fresh subagent): 2 blockers (suppressed municipalities in the
+  board's base; single years undoing period suppression), 6 majors, 4 minors, all fixed in the plan. ui-audit and
+  story-audit not run: no screen or site copy exists yet. Waiting for Hugo on D1 to D5.
+
