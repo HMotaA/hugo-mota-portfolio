@@ -1,0 +1,4 @@
+{"rule_commit": "51d4433", "mode": "dev-0", "started": "2026-12-19T08:46:11Z",
+ "questions_sha256": "2bc19e0cdabc93ad0b829997caa221673f5acc5bdc431a0e94f80ca972d4417a",
+ "prompt_sha256": "9e64c79923e8b604706378918d7115752c2fa2e23b34b573a8aaa3cfd9d39e3c",
+ "config_sha256": "34a0cadffcfeeabd2637d58e7de6071e223cb64863a3388ba331fe1257903171", "commit": "70ab2f4"}

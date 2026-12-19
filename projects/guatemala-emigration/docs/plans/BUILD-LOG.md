@@ -676,3 +676,16 @@ Nothing else in M3 waits on this choice.
   `config/agent_prompt.yaml` (iteration 0, written before any dev answer). Two scorer functions stay at radon grade
   C (16 and 18): each is a flat list of comprehensions, one per metric, with no nested branching.
 - **T-604.** `docs/prereg-agent.md` committed and pushed before the first dev run.
+- **T-607, dev-0** (prompt iteration 0, 2026-12-19, `results/agent/dev-0.json`): numeric exactness 25 of 40,
+  citation 32 of 47, trap recall 29 of 30, refusal precision 29 of 31, suppressed 0, wording 2 scorer hits plus 2
+  `claim_check` FAILs, schema-valid 79 of 80. Misses read from the dev answers: in 13 answers the right number came
+  with a label digit no tool returned ("95% interval", "90% coverage", "type 3", "Part 2"), which the frozen number
+  checker counts as unsupported; 3 definitions cited a document that mentions the term rather than the one that
+  defines it; one answer cited nothing; two runs used all 6 tool calls (one ended "invalid_output", one timed out as
+  "generator_unavailable"); two Part 4 numeric questions were refused because the catalog did not explain the
+  crossing tables; "will leave" twice inside denials; two size or parity words. No suppressed value; no small-cell
+  trap answered.
+- **Iteration 1** (`config/agent_prompt.yaml` only): no digit that is not a copied number (labels in words), every
+  claim cites, definitions searched and cited from the defining document, a tool-call plan, no "will leave" even in
+  denial, no size or parity words without both numbers, and the Part 4 codes (sex, area, identity from
+  `src/rebuild.py`, age bands, crossings).
