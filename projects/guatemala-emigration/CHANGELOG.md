@@ -11,6 +11,8 @@ Newest first. Every change gets an entry.
   for emigrants, so the plan points the lines at the year of leaving. A cold review found that the board's rates
   counted suppressed municipalities in their base (national 3.96% instead of 4.03%) and that a single-year table could
   undo suppression; both fixed in the plan.
+- At Hugo's request the plan states one storyline in one sentence and shows, section by section, the question
+  each part answers and the one it hands on, and which marks carry across sections.
 
 ## 2026-12-19: M8 the site, three art directions (stop S5b)
 

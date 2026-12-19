@@ -11,9 +11,26 @@ Cost to undo: costly. It changes the chapter order and the theme rule in `docs/p
 | Boundaries | None in the repo; the municipal download waits for Hugo's yes | Municipal boundaries downloaded once, departments dissolved from them (D1) | `data/geo/`, `site/public/data/` TopoJSON |
 | Board columns | Not designed | Department, share of households, households with someone abroad in 2018, status against the national rate (D3), all from published municipalities only | The site export reads `reports/gap_map.csv`; a new "board + gap map" family in `config/suppression_families.json` |
 
-You decide: D1 boundaries, D2 where the lines go, D3 the board's third column and the "near" rule, D4 manifest rows as groups, D5 where the other findings go. Each has a recommendation under "Decisions".
+You decide: the storyline sentence above, D1 boundaries, D2 where the lines go, D3 the board's third column and the "near" rule, D4 manifest rows as groups, D5 where the other findings go. Each has a recommendation under "Decisions".
 
 What does not change: every number still comes from `make site-data` through `src/suppress.py`; the ecological sentence stays on every group view; no person or household row reaches the site; the study's results, rules and pre-registered numbers are untouched; the 4 test departments are named as such wherever they appear.
+
+## Storyline (one sentence, every section serves it)
+
+**Emigration leaves Guatemala from a few places, and nothing in the 2002 census predicted where people left in 2008 to 2018 detectably better than where they had already been leaving.**
+
+The tension is the reader's question, "could a census have seen this coming?"; the turn is that nothing beat the past pattern detectably, and the gap map shows where even the predictions missed. Each section answers one question and hands the next one on:
+
+| Section | Question it answers | What it shows | Question it hands on |
+|---|---|---|---|
+| Departures board | Where do people leave from? | 22 departments ranked by the share of households with someone abroad in 2018: Huehuetenango 11.28%, Sacatepéquez 0.73%, national 4.03% | Is this new, or an old pattern? |
+| Scroll map, steps 1 to 4 | Where and when? | The same departments filled on one ramp; lines from each department to the year people left; 73% of those still abroad in 2018 (18 development departments) left in 2013 to 2018 | Could the 2002 census have predicted it? |
+| Scroll map, step 5: the gap map | Could it have been predicted? | In development, no model beat earlier emigration alone detectably (results-prediction); the map shows the municipalities with more or less emigration than predicted | Who were the people who left? |
+| Manifest | Who left? | Groups by sex, age at leaving and period; the household-size warning, the measure that reverses when emigrants are counted back | How can I check these numbers? |
+| Information desk | Can I check it myself? | 12 recorded, hand-checked answers with their sources, and the bars the run missed | What else holds, and what can't the study say? |
+| Short findings, then limits and method | How sure, and what not? | Each other finding with its number and interval; what the study cannot say; how the census was rebuilt | (the end: the reader leaves with the one sentence above) |
+
+The same marks travel through every section, so it reads as one product: a department keeps its ramp colour from the board's status tile to the map and its callout; the accent marks only what moves next (the flipping row, the line in flight, the lit manifest row, the open ticket); and the board's national rate stays pinned as the reference line on the map legend. The ecological sentence, "These are municipal patterns, not facts about any person or household.", closes the board, the map and the manifest.
 
 Workflow (`ui-design`):
 
