@@ -30,15 +30,18 @@ describe("the shell", () => {
     at("/why");
     const nav = screen.getByRole("navigation", { name: "Chapters" });
     const current = within(nav).getAllByRole("link").filter((a) => a.getAttribute("aria-current") === "page");
-    expect(current.map((a) => a.textContent)).toEqual(["4Which channel reaches them?"]);
+    expect(current.map((a) => a.querySelector(".vh")?.textContent)).toEqual(["Chapter 4: Which channel reaches them?"]);
   });
 
   test("each bar link's accessible name is the whole chapter name, \"Chapter n: name\" (numbers alone mean nothing)", () => {
     at("/");
     const nav = screen.getByRole("navigation", { name: "Chapters" });
-    expect(within(nav).getAllByRole("link").map((a) => a.getAttribute("aria-label"))).toEqual(
-      CHAPTERS.map((c) => `Chapter ${c.n}: ${c.title}`),
-    );
+    const links = within(nav).getAllByRole("link");
+    for (const c of CHAPTERS) expect(within(nav).getByRole("link", { name: `Chapter ${c.n}: ${c.title}` })).toBeTruthy();
+    expect(links).toHaveLength(7);
+    // The name comes from the link's own words, never an aria-label, so it always contains what the link shows
+    // (WCAG 2.5.3; axe's label-content-name-mismatch failed all 7 pages with an aria-label, 2026-12-19).
+    expect(links.filter((a) => a.hasAttribute("aria-label"))).toEqual([]);
     expect(within(nav).getByRole("link", { name: "Chapter 5: What would my offer do?" })).toBeTruthy();
   });
 
@@ -46,7 +49,7 @@ describe("the shell", () => {
     at("/types/");
     const nav = screen.getByRole("navigation", { name: "Chapters" });
     const current = within(nav).getAllByRole("link").filter((a) => a.getAttribute("aria-current") === "page");
-    expect(current.map((a) => a.textContent)).toEqual(["2Who says yes?"]);
+    expect(current.map((a) => a.querySelector(".vh")?.textContent)).toEqual(["Chapter 2: Who says yes?"]);
   });
 
   test("a byline names who built it and links to the portfolio", () => {

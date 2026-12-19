@@ -240,5 +240,8 @@
     "source": "Source: reports/e6/result.json. Rules: reports/e6/prereg.md.",
     "loading": "Loading the fairness test…",
     "error": "The fairness test's data couldn't load. The rest of this chapter is unaffected."
+  },
+  "headlineScope": {
+    "4": "Whatever offer you build below, app push or SMS gets the most yeses for at least 8 of the 10 types. The bars show one type at a time."
   }
 }

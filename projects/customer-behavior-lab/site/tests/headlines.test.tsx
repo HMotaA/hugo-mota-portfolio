@@ -22,6 +22,13 @@ test("the headlines word for word", () => {
   expect(story.headlines["7"]).toBe("Real data says who; a simulation, how; AI, why");
 });
 
+test("chapter 4's lede says the h1 covers all 10 types and the bars show one (a cold reader couldn't find 8 of 10 on the page, 2026-12-19)", () => {
+  expect(story.headlineScope["4"]).toBe(
+    "Whatever offer you build below, app push or SMS gets the most yeses for at least 8 of the 10 types. The bars show one type at a time.",
+  );
+  expect(why).toContain('{story.headlineScope["4"]} <b>{name}</b>');
+});
+
 test("chapters 4, 5 and 7 read their h1 from story.json, not from the component", () => {
   expect(why).toContain('{story.headlines["4"]}');
   expect(tryIt).toContain('{story.headlines["5"]}');

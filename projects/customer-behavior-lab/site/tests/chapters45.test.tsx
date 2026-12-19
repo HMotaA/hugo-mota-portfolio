@@ -6,6 +6,7 @@ import galaxyJson from "../public/data/v1/galaxy.json";
 import metaJson from "../public/data/v1/meta.json";
 import typesJson from "../public/data/v1/types.json";
 import { nextSeed } from "../src/app/seed";
+import story from "../src/content/story.json";
 import { fanData, verdictText } from "../src/chapters/fan";
 import { riverRows } from "../src/chapters/rivers";
 import Try from "../src/chapters/Try";
@@ -79,7 +80,7 @@ describe("chapter 4, the rivers", () => {
     expect(h1.querySelector(".chip.syn")).not.toBeNull();
     await screen.findByRole("list");
     const lede = document.querySelector(".lede")?.textContent ?? "";
-    expect(lede.startsWith(`${nameOf(3)}: out of 100 contacted`)).toBe(true);
+    expect(lede.startsWith(`${story.headlineScope["4"]} ${nameOf(3)}: out of 100 contacted`)).toBe(true);
     expect(lede).toContain("show the method, not real behaviour");
     const expected = riverRows(runEngine(doc, doc.constants.seed), doc, 2);
     const shown = Array.from(document.querySelectorAll(".river .rnum")).map((e) => e.textContent);
@@ -100,7 +101,7 @@ describe("chapter 4, the rivers", () => {
     page(Why, "/why");
     await screen.findByRole("list");
     const lede = document.querySelector(".lede")?.textContent ?? "";
-    expect(lede.startsWith(`${nameOf(topType)} (the type that says yes most often; pick another below)`)).toBe(true);
+    expect(lede.startsWith(`${story.headlineScope["4"]} ${nameOf(topType)} (the type that says yes most often; pick another below)`)).toBe(true);
     expect((screen.getByRole("combobox", { name: "Type" }) as HTMLSelectElement).value).toBe(String(topType));
   });
 
