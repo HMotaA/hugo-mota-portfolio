@@ -42,7 +42,7 @@ export default function Why() {
           {story.headlines["4"]} <span className="chip syn">◇ Synthetic</span>
         </h1>
         <p className="lede">
-          <b>{name}</b>
+          {story.headlineScope["4"]} <b>{name}</b>
           {selected === null && known ? " (the type that says yes most often; pick another below)" : ""}: out of 100 contacted on
           each channel with {describeOffer(offer)}, how many open the message and how many say
           yes: the bars below. The message history is simulated, so these numbers show the method, not real behaviour.

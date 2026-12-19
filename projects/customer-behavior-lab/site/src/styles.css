@@ -286,6 +286,9 @@ h1 .chip { vertical-align: middle; margin-left: 6px; letter-spacing: 0 }
    keep theirs for screen readers), so the bar fits without a hidden scroll; on a phone the current name wraps */
 nav.chapters a:not([aria-current="page"]) .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 nav.chapters a:not([aria-current="page"]) b { margin-right: 0 }
+/* each link's name is one hidden line, "Chapter n: name"; the number and name it shows are hidden from screen readers,
+   so the name is never split and no aria-label can disagree with what the link shows (WCAG 2.5.3) */
+nav.chapters .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 /* a number shows its chapter's name on hover and on keyboard focus: a label under the bar, centred, so it is never cut */
 nav.chapters a:not([aria-current="page"]) { position: static }
 nav.chapters a:not([aria-current="page"]):is(:hover, :focus-visible) .t { top: 100%; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); height: auto; overflow: visible; clip-path: none; white-space: normal; margin-top: 4px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); color: var(--star); z-index: 6 }
