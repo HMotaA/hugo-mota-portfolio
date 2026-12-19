@@ -633,3 +633,17 @@ Nothing else in M3 waits on this choice.
   result. Minors: spatial-sensitivity roles, four computed-after checks added as rows, look-alike rule (D-31),
   Vision OCR's missing score, universe wording, suppression rules, and B-038's rejected first run in the coder note.
 
+
+## M7: Part 4 (2026-12-19)
+
+- **Scope:** Part 4's models, tables and locked opening were done on 2026-12-14 (B-028 to B-047). M7 kept what was
+  still owed: T-703 run list (`docs/plans/part4-runs.md`, every promised run done), T-704 Amendment 2 to
+  `docs/prereg-part4.md` (published wording, Hugo's stop S4 decision; words only), and T-710, the run never promised
+  but missing. T-705 to T-707 were done in December under B-034 to B-047; T-708's model-card section exists (M5).
+- **T-710:** rule `docs/rule-part4-addback.md` committed and pushed (018ac59) before tests, brief and run. B-075
+  accepted. `scripts/m7_addback.sh` ran once under `run/heavy.lock`: 6,666,563 cells, 100,444,352 person-years and
+  173,925 events in all; in the development frame 2008-2017, 78,047,224 and 126,202, equal to the main run. Size odds
+  ratios without the add-back: 0.64, 0.43, 0.15 (3-4, 5-6, 7+ against 1-2), so "size holds" is false under the rule.
+  Independent check: crude departures per 1,000 person-years by size band from the cells (DuckDB, a different path
+  from the model) fall 2.32, 2.10, 1.61, 0.78. R warning: openMP only, already disclosed (`fit_warnings.py` PASS; a
+  planted warning fails it). Card row B3 updated.

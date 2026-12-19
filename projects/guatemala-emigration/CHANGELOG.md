@@ -4,6 +4,10 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-19: M7 Part 4, published wording and the list of runs
 
+- **Household size without the add-back (T-710; rule `docs/rule-part4-addback.md`, pushed before the run):** on the
+  same risk set, counting each household only by its 2018 members, the size odds ratios reverse (5-6 members: 0.43
+  against 7.34 with the add-back), so size stays reported but not read. Code by the local coder (B-075, first
+  attempt, byte-identical to the reference). The README's household finding now says its gap depends on the add-back.
 - Part 4's rule gets Amendment 2 (after results, words only): following Hugo's stop S4 decision, published copy no
   longer carries "never a probability for a named person or household" or "not for screening people". The
   thresholds, suppression, titles and the sentence that group rates are not facts about any person stay.

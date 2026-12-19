@@ -32,7 +32,8 @@ These are municipal patterns, not facts about any person or household.
    ([Part 3, households](docs/results-part3-households.md)). Of 3 household types, the one with 5 or more people
    and 3 or more children under 10 had an emigrant who left in 2008–2018 in 7.2% of households, against 3.83%
    overall (4.1% to 10.7% when whole departments are resampled). Part of that gap is size alone: a bigger household
-   has more people who could leave.
+   has more people who could leave. It also depends on counting emigrants back into their household: counted only by
+   its 2018 members, the type's share is 3.95%, and in Part 4 the size association reverses.
 5. **Men aged 15–29 in 2008–2017 left at about 0.4% a year, and were still abroad in 2018** ([Part 4](docs/results-part4.md)),
    roughly four times the rate of women of the same age. On the 4 locked departments the model was calibrated
    (slope 1.04) and predicted 7.6% fewer departures than observed. Those departments' municipal shares had already

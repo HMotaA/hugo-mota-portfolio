@@ -20,4 +20,5 @@ Built on 2026-12-19 by grepping `docs/plan-emigration-drivers.md` §6b, `docs/de
 its high-emigration household type depended on the add-back (7.2% with it, 3.95% without), and Part 4's size odds
 ratio (7.34 for 5-6 members) has the same exposure. `docs/results-part4.md` says size "is reported but not read"
 until such a run exists. It is added in M7 as T-710, a descriptive run computed after the results, with its reading
-rule written in `docs/rule-part4-addback.md` before the run.
+rule written in `docs/rule-part4-addback.md` before the run. **Done (2026-12-19):** `reports/robustez/sin_reagregar_*`;
+the size odds ratios reverse without the add-back, so size stays reported but not read.

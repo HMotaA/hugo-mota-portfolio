@@ -140,7 +140,17 @@ adding listed emigrants back to their household (Part 3 rebuild). Every person w
 household that still includes them, while people who stayed are counted in households from which others may have
 left, moved within Guatemala or died. This pushes emigrants into larger size bands, so the odds ratio of 7.3 is shaped
 by how size is measured. Part 3 found the same problem for household types: without the add-back, the gap mostly
-disappeared. No run without the add-back exists for Part 4; until one does, size is reported but not read.
+disappeared.
+
+**Without the add-back, the size association reverses** (T-710, `docs/rule-part4-addback.md`, rule commit 018ac59,
+written before the run; descriptive, computed after). The same model on the same risk set (78,047,224 person-years
+and 126,202 departures in 2008–2017, equal to the main run), with each household counted only by the people listed
+in it in 2018, gives odds ratios against 1–2 members of 0.64 (CI 0.63 to 0.65) for 3–4, 0.43 (CI 0.42 to 0.44) for
+5–6 and 0.15 (CI 0.15 to 0.15) for 7 or more, against 4.57, 7.34 and 7.24 with the add-back. Crude rates without the
+add-back fall from 2.3 to 0.8 departures per 1,000 person-years from the smallest to the largest band. Under the rule
+fixed before the run, size does not hold: its direction depends on how members are counted, the two counts bound it
+from both sides, and size stays reported but not read. Children reverse too (1.44 and 1.65 against 0.73 and 0.42).
+The other traits were not refitted. Outputs: `reports/robustez/sin_reagregar_*.csv`.
 
 **Municipal inputs** (12 per-SD coefficients, descriptive, computed after; Holm adjustment across the 12): earlier
 emigration (adjusted p < 0.0001), the education index (p = 0.002) and the farm-work index (p = 0.0006) survive; the
