@@ -2,6 +2,15 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-19: M7 Part 4, published wording and the list of runs
+
+- Part 4's rule gets Amendment 2 (after results, words only): following Hugo's stop S4 decision, published copy no
+  longer carries "never a probability for a named person or household" or "not for screening people". The
+  thresholds, suppression, titles and the sentence that group rates are not facts about any person stay.
+  `docs/results-part4.md` and the README follow.
+- `docs/plans/part4-runs.md` lists every Part 4 run the plan and rule promised, each with its output; all are done.
+  One run was never promised and is missing: household size without the emigrants added back.
+
 ## 2026-12-19: M5, the cards and the coder note (T-501 to T-504)
 
 - `docs/data-card.md`: sources, units and the split, the outcome and inputs, and the known biases (households that

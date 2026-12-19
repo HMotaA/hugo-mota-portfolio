@@ -10,7 +10,7 @@ section 6.
 share of person-years that ended in a departure that year, counting only people who were still abroad in 2018 and
 listed by their household. Household traits (area, size, children, identity and language) are 2018 values applied
 back to 2008–2017, and municipal traits are 2002 values: both are proxies for the conditions people left from. These
-are associations, not causes, and never a prediction for a named person or household. The wording rule of prereg §7
+are associations, not causes: patterns for groups and places, not facts about any person or household. The wording rule of prereg §7
 names the window 2008–2018; the published rates use 2008–2017 because §5 leaves out 2018, a partial year.
 
 ## 1. Which model (the bake-off, prereg §3–§4)
@@ -212,8 +212,8 @@ so this is not a clean holdout for the outcome's municipal level (`docs/design-p
   emigrants left; size is rebuilt with them added back (section 4).
 - **No outside check:** no published figure gives departures per person-year to compare with; the totals tie to the
   census file.
-- **No person-level reading.** A rate for a group is not a probability for any person in it, and the model is not a
-  screening tool.
+- **No person-level reading.** A rate for a group is a pattern for the group, not a fact about any person in it
+  (prereg Amendment 2, 2026-12-19: published wording).
 - **Department differences are large and mostly not explained by the listed traits** (held out, 0.26 to 6.65 times
   the prediction). The published rates set the department and municipality intercepts to 0, so a group's rate is the
   rate in a typical place, not the average over places and not the rate in any one department.

@@ -10,7 +10,7 @@ Guatemala's 2018 census lists, for each household, the members who left the coun
 distance to the border. **Which 2002 conditions went with more emigration in 2008–2018, beyond what earlier
 emigration already predicts?**
 
-These are municipal patterns, not facts about any person or household. Not for screening people.
+These are municipal patterns, not facts about any person or household.
 
 ## What we found
 
