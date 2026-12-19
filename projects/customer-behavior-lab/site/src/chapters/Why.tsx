@@ -43,20 +43,27 @@ export default function Why() {
           <b>{name}</b>
           {selected === null && known ? " (the type that says yes most often; pick another below)" : ""}: out of 100 contacted on
           each channel with {describeOffer(offer)}, how many open the message and how many say
-          yes: the rivers below. The message history is simulated, so these numbers show the method, not real behaviour.
+          yes: the bars below. The message history is simulated, so these numbers show the method, not real behaviour.
         </p>
         <TypePicker types={types} value={type} onChange={select} />
         <OfferSwitches offer={offer} onChange={chooseOffer} />
         {error ? <p className="note">The data could not load: {error}</p> : null}
         {!rows && !error ? <p className="note">Loading the engine…</p> : null}
-        {rows ? <RiversChart rows={rows} type={type} /> : null}
+        {rows ? (
+          <figure className="riversfig">
+            <figcaption className="note">
+              <span className="chip syn">◇ Synthetic</span> Simulated rates: they don't match the real yes-rates in chapter 2.
+              Compare the channels with each other.
+            </figcaption>
+            <RiversChart rows={rows} type={type} />
+          </figure>
+        ) : null}
         {rows ? (
           <p className="note">
             Averages over 200 possible futures (chapter 5 shows them one by one). Yes on a call-back counts people who
             never opened the message but said yes when the bank called. These rates come from a simulated history of a
             different offer, and how each channel does follows the simulator's stated rules (chapter 7), not real
-            campaigns, so they don't match the real yes-rates in chapter 2: compare the channels with each other. What
-            AI personas said to this offer, and why some refused, is in chapter 3.
+            campaigns. What AI personas said to this offer, and why some refused, is in chapter 3.
           </p>
         ) : null}
         {rows && persona.data ? (

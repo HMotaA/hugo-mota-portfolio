@@ -78,9 +78,9 @@ export function TenKinds() {
                 ))}
               </tbody>
             </table>
+            <p className="note">{data.types.sampling.rule}</p>
           </details>
         ) : null}
-        {data ? <p className="note">{data.types.sampling.rule}</p> : null}
         {data ? <NextChapter from={2} /> : null}
       </div>
     </section>
