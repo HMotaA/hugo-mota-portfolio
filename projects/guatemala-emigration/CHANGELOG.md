@@ -2,6 +2,18 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-19: M5, the cards and the coder note (T-501 to T-504)
+
+- `docs/data-card.md`: sources, units and the split, the outcome and inputs, and the known biases (households that
+  left entirely, people who came back, recall, 2018 traits applied back, the scan's printed totals), every number
+  linked to the file it comes from.
+- `docs/model-card.md`: every model and AI component with its role (pre-registered, sensitivity or post hoc), its
+  headline and its rule and results files.
+- `docs/how-the-coder-was-judged.md` (397 words): how the local coder's work was judged, with counts from
+  `src/log_stats.py` (B-069, written by the local coder) on `briefs/LOG.md`, checked by a test.
+- A cold read of the cards found 5 majors (one overclaim about reading error, a wrong count of changed file hashes,
+  the test departments' second opening, missing biases, and the step-9 result left out of Part 1); all fixed.
+
 ## 2026-12-18: M3 results, the reading desk (T-301 to T-305)
 
 - Results in `docs/results-desk.md`, under the rule committed before any M3 result (35f8a27), with two disclosed

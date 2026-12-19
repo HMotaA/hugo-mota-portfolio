@@ -559,3 +559,15 @@ Nothing else in M3 waits on this choice.
   short ids for both passes; the cap inference labelled; the 876629f diff kept in `runs/desk-explain/`.
 - **Decided by Hugo (2026-12-18, M3 D3):** "Your recommendation": the first-written reading stands. D3 is a miss;
   the run after Amendment 1 is descriptive; by the rule's Failure line the site shows readings without explanations.
+
+## M5: cards and coder note (2026-12-19)
+
+- Branch `feat/gtm-m5-cards`, cut from `feat/guatemala-emigration` while the M4 PR (#23) waits for Hugo (stop S5, at
+  most two waiting). The cards cite the M4 files as arriving with that PR; `tests/test_cards.py` allows exactly those.
+- T-503 by the local coder (B-069). T-501, T-502, T-504 by the judge.
+- Cold read of the cards (fresh subagent, 2026-12-19): FAIL on 5 majors and 9 minors, all fixed: the data card's
+  reading-error line said more than the M4 results (now "by construction", with the 82 cells that only the totals
+  rule out); three 2018 hashes differ, not two, and the dwelling file was never checked; the test departments were
+  opened twice; Part 4's limits (returns, recall, 2018 traits) were missing; the Part 1 row lacked the step-9
+  result. Minors: spatial-sensitivity roles, four computed-after checks added as rows, look-alike rule (D-31),
+  Vision OCR's missing score, universe wording, suppression rules, and B-038's rejected first run in the coder note.
