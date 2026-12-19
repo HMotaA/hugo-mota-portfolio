@@ -29,3 +29,10 @@ agent/aggregates.duckdb.wal
 
 # T-801: raw boundaries, fetched by scripts/fetch_geo.sh
 data/geo/geoBoundaries-GTM-ADM2.geojson
+
+# M8 site: packages stay out of iCloud (node_modules is a link to .deps.nosync/node_modules)
+site/node_modules
+site/.deps.nosync/
+site/dist/
+site/test-results/
+site/playwright-report/

@@ -2,6 +2,11 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-19: M8 site scaffold (T-803)
+
+- `site/`: React, Vite and TypeScript shell from Customer Behavior Lab's setup, light only, with map packages from
+  d3 and topojson. Type, lint, unit, build, end-to-end and accessibility checks pass and run in the gate.
+
 ## 2026-12-19: M8 Salidas approved; municipal boundaries (T-801)
 
 - Hugo approved the Salidas storyline and the five recommendations. `docs/plans/SITE.md` carries a dated amendment:

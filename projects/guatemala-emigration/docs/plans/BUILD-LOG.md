@@ -814,4 +814,11 @@ Nothing else in M3 waits on this choice.
   `topojson-simplify` 3.0.3 (ISC, same author as topojson-client): 406 packages, 23 new over CBL's, all d3 and
   topojson, no new install script; dissolving uses topojson-client's `merge`. `npm audit` finds 0 vulnerabilities
   in both. Lock SHA-256 `3fd9baef…d6ee`.
+- **T-803 scaffold (2026-12-19).** Hugo approved the topojson lock; packages installed (INSTALL.md). `site/` copies
+  CBL's TypeScript, Vite, Vitest and ESLint configuration (colour literals banned outside `src/tokens.ts`), with
+  Playwright light-only on port 4174 and no WebGL flags, a postbuild that writes `404.html` and `_headers`, and an
+  app shell: an `h1`, an empty section list, the byline with a link to the portfolio. `npm run check` (typecheck,
+  lint, 1 unit test, build) and `npm run e2e` (axe 0 violations; a missing path answers 404) pass, and are in
+  `.gates` with `npm audit`. Two things found on the way: axe failed the first shell for having no level-one heading
+  (fixed), and the `.nosync` rename made Playwright compile axe-core (fixed by the folder layout above).
 

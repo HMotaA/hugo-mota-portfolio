@@ -40,3 +40,14 @@ wheel, so plan for under 1 GB (an estimate; T-003 measures the real size after i
   `--require-hashes --no-deps`. `pip check` is clean; numpy 2.4.6 and pandas 3.0.3 still load from `/opt/anaconda3`.
 - `requirements-ci.txt` was renamed `requirements.txt`: the hashed lock CI installs, which code-audit's pip-audit
   reads.
+
+## Added (2026-12-19, after Hugo's yes to the proposed site lock)
+
+- Item 4 changed by Hugo's yes: `topojson-server` 3.0.1 and `topojson-simplify` 3.0.3 (ISC) replace mapshaper as the
+  map build tool. mapshaper's lock added 211 packages and 3 native install steps for formats the site never reads.
+- `npm ci` in `site/` from `site/package-lock.json` (SHA-256 `3fd9baef…d6ee`, reviewed by Hugo before the install):
+  358 packages in 4 s, `ignore-scripts=true`, `npm audit` 0 vulnerabilities. Installed size 374 MB, kept out of iCloud
+  in `site/.deps.nosync/node_modules` with `site/node_modules` a link to it (the folder must keep the name
+  `node_modules`: Playwright compiles any file outside a `/node_modules/` path, which broke axe-core).
+- Playwright's Chromium was already in the shared cache (`~/Library/Caches/ms-playwright`); nothing downloaded.
+
