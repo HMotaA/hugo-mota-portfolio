@@ -890,3 +890,22 @@ brief's command, and should have been named.
   counted the 6 hidden rows whose household count is still shown); both tests were wrong and fixed before the brief.
 - **Comparison:** the file is byte-identical to the reference.
 - **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`.
+
+## B-071: the agent's SQL tool, locked at the engine (2026-12-19)
+
+- **Why:** M6 T-605. The local model may write SQL; this module is its only door to the data (engine lock, single
+  SELECT or WITH over allow-listed tables, 10-second stop, `suppress.check_rows` on every result).
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 35 s (30.2 s in the tool log, 85% generating).
+  **First attempt: accepted.**
+- **Tests:** 32 in `tests/test_agent_tools.py` (33 with the hygiene test), passed twice, the second in a shuffled
+  order; ruff format, ruff and mypy strict clean. The old app's sandbox attacks are ported (a file outside the data,
+  a same-prefix sibling folder, frozen settings, COPY and SET inside a condition, reads through validated SQL), plus
+  INSTALL, ATTACH, CREATE, getenv, information_schema, a small-count result and a timeout. **Planted bugs on the
+  reference:** 6 (no configuration lock, external access open, no row check, Decimal kept, no keyword check, no
+  table check); all caught. The reference first returned `Decimal` values that JSON cannot carry, found by its own
+  test and fixed before the brief. The external-access plant let a `COPY` write `out.csv` into the project; the
+  test now aims it at the temp folder and asserts no file appears.
+- **Brief fix before the run:** the dry run failed on mypy following the import into `src/suppress.py` (two
+  baseline type-arg errors); the brief's mypy now uses `--follow-imports=silent`, as B-068 did.
+- **Comparison:** the file is byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`.
