@@ -1,12 +1,7 @@
 """Print the palette tables of site/design/directions.md: gamut, distances and contrasts of each direction."""
 
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).parent))
-
-from dirs import D  # noqa: E402
-from pal import CBL, SEM, SURF, Color, cr, d, hexof  # noqa: E402
+from dirs import D
+from pal import CBL, SEM, SURF, Color, cr, d, hexof
 
 
 def fmt(c: Color) -> str:

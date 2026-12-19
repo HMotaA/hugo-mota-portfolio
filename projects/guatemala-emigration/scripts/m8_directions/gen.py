@@ -9,11 +9,10 @@ import math
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE))
+from dirs import D
+from pal import hexof
 
-from dirs import D  # noqa: E402
-from pal import hexof  # noqa: E402
+HERE = Path(__file__).parent
 
 BASE = {
     "light": {
@@ -50,7 +49,7 @@ NOTE = (
     "open-licence boundaries arrive (T-801)."
 )
 ECO = "These are municipal patterns, not facts about any person or household."
-HEAD = "Nothing in the 2002 census predicted 2008–2018 emigration detectably better than earlier emigration did."
+HEAD = "Nothing in the 2002 census predicted 2008&ndash;2018 emigration detectably better than earlier emigration did."
 H2 = "Where emigration differed from what 2002 conditions predicted"
 FIND = [
     (
@@ -62,7 +61,7 @@ FIND = [
     ),
     (
         "A more urban municipality, fewer households with an emigrant",
-        "×0.75",
+        "&times;0.75",
         "odds per 27 urban points",
         "interval 0.65 to 0.86, within departments",
         "Holds under every check",
@@ -81,8 +80,10 @@ THEME_JS = "var r=document.documentElement;r.dataset.theme=r.dataset.theme==='da
 
 def points(width: int, root: Path) -> tuple[list[tuple[float, float, dict[str, str]]], float]:
     """Return each municipality's (x, y, gap row) on an equirectangular projection fitted to width, and the height."""
-    geo = {r["muni_2002"]: r for r in csv.DictReader(open(root / "data/derived/geo_2002.csv"))}
-    rows = list(csv.DictReader(open(root / "reports/gap_map.csv")))
+    with open(root / "data/derived/geo_2002.csv") as fh:
+        geo = {r["muni_2002"]: r for r in csv.DictReader(fh)}
+    with open(root / "reports/gap_map.csv") as fh:
+        rows = list(csv.DictReader(fh))
     k = math.cos(math.radians(15.5))
     raw = [(float(geo[r["muni_2002"]]["lon"]) * k, -float(geo[r["muni_2002"]]["lat"]), r) for r in rows]
     xs = [p[0] for p in raw]
@@ -137,7 +138,7 @@ def legend() -> str:
     lis = "".join(f'<li><span class="key" style="{s}"></span>{t}</li>' for s, t in items)
     lis += '<li><span class="key hatch"></span>Too few households to publish</li>'
     unit = (
-        "Gap = observed minus predicted, in points of % of households with an emigrant who left 2008–2018. "
+        "Gap = observed minus predicted, in points of % of households with an emigrant who left 2008&ndash;2018. "
         "Coloured only where the interval excludes 0."
     )
     return f'<ul class="legend" aria-label="Legend">{lis}</ul><p class="unit">{unit}</p>'
@@ -180,7 +181,8 @@ def page(k: str, body: str) -> str:
         + (HERE / f"{k}.css").read_text()
     )
     byline = (
-        'Guatemala emigration, 2008–2018 · by <a href="https://github.com/HMotaA">Hugo Mota</a>, Senior Product Manager'
+        'Guatemala emigration, 2008&ndash;2018 · by <a href="https://github.com/HMotaA">Hugo Mota</a>, '
+        "Senior Product Manager"
     )
     button = f'<button class="theme" type="button" onclick="{THEME_JS}">Light / dark</button>'
     return (
@@ -203,7 +205,7 @@ def ledger(root: Path) -> str:
     fig = "Fig. 5. Gap by municipality, 2002 boundaries (dots: mockup)."
     return (
         '<main class="wrap">\n<header class="title">'
-        '<p class="eyebrow mono">CENSO 2002 → CENSO 2018 · REBUILT FROM THE PRINTED REPORT</p>\n'
+        '<p class="eyebrow mono">CENSO 2002 &rarr; CENSO 2018 · REBUILT FROM THE PRINTED REPORT</p>\n'
         f'<h1>{HEAD}</h1><p class="eco">{ECO}</p></header>\n'
         '<table class="ledger"><caption class="mono">Table 1. What the study found</caption>\n'
         f"<thead>{head}</thead>\n<tbody>{rows}</tbody></table>\n"
@@ -224,7 +226,7 @@ def atlas(root: Path) -> str:
     )
     return (
         f'<main>\n<section class="hero"><figure class="map">{svg(900, "circle", 4.6, "atlas-map", root)}</figure>\n'
-        '<div class="panel"><p class="eyebrow">Guatemala · 331 municipalities · 2008–2018</p>\n'
+        '<div class="panel"><p class="eyebrow">Guatemala · 331 municipalities · 2008&ndash;2018</p>\n'
         f'<h1>{HEAD}</h1><p class="eco">{ECO}</p>{legend()}\n'
         '<p><a class="primary" href="#">Explore the gap map</a></p></div></section>\n'
         f'<ol class="finds">{finds}</ol>\n'

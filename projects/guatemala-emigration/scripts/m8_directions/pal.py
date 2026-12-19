@@ -3,6 +3,9 @@
 import math
 
 Color = tuple[float, float, float]
+LINEAR_KNEE = 0.0031308  # sRGB transfer: linear segment below this value
+GAMMA = 2.4
+GAMUT_TOL = 1e-4  # rounding slack when testing a channel against 0..1
 
 
 def oklch_to_oklab(lightness: float, chroma: float, hue: float) -> Color:
@@ -25,13 +28,13 @@ def oklab_to_lin(lightness: float, a: float, b: float) -> Color:
 def enc(x: float) -> float:
     """Return the sRGB-encoded value of a linear channel, clipped to 0..1."""
     x = min(max(x, 0), 1)
-    return 12.92 * x if x <= 0.0031308 else 1.055 * x ** (1 / 2.4) - 0.055
+    return 12.92 * x if x <= LINEAR_KNEE else 1.055 * x ** (1 / GAMMA) - 0.055
 
 
 def hexof(c: Color) -> tuple[str, bool]:
     """Return the hex of an OKLCH colour and whether it lies inside the sRGB gamut."""
     lin = oklab_to_lin(*oklch_to_oklab(*c))
-    inside = all(-1e-4 <= v <= 1 + 1e-4 for v in lin)
+    inside = all(-GAMUT_TOL <= v <= 1 + GAMUT_TOL for v in lin)
     return "#" + "".join(f"{round(enc(v) * 255):02x}" for v in lin), inside
 
 
