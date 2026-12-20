@@ -16,6 +16,9 @@ Newest first. Every change gets an entry.
   information desk (12 recorded answers of the study's assistant) reached the page, after the scroll map.
 - From the UI audit: a skip link, the sections as one row of labels, styled Retry and table buttons, and every
   link and button at least 24 px tall. Lighthouse (phone): performance 100, accessibility 100.
+- After a cold read of the page: the prediction finding no longer claims a tie or a cut in error that its interval
+  does not show, the readers finding drops "help", "lower bound" is limited to the shares it covers, the test
+  departments are defined, and the board's national base says it counts published municipalities.
 
 ## 2026-12-19: M8 gap map, the scroll map's last step
 

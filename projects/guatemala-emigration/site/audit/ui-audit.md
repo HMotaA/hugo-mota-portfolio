@@ -39,4 +39,8 @@ served by `node scripts/serve-dist.mjs` on port 4199. Light only, by Hugo's deci
 document ("a finer split fits better but does not reproduce": `docs/results-part3-municipios.md` lines 15–33;
 "predicts as well as any model": none of the 5 beat (b), `docs/results-prediction.md`). Run without
 `--dataset-year`: the page quotes two censuses (2002 report, 2018 microdata), and the year rule takes only one.
-Cold readers: not run this round.
+Cold reader (2026-12-20): one fresh subagent read only the page text. Its findings on wording that went past the
+numbers were fixed by B-109 (seven sentences, `briefs/LOG.md`); its base "contradiction" (3,213,140 against
+3,275,931 households) was two different bases, now named on the board. Left for Hugo: the "largest group" over age
+bands of unequal width, and the jargon in the findings (Holm, spatial term, "(e)", bake-off). `claim_check.py` after
+B-109: PASS, 0 failures, 6 warnings.
