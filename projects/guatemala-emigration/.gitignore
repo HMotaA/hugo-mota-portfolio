@@ -35,3 +35,5 @@ site/node_modules
 site/dist/
 site/test-results/
 site/playwright-report/
+# Lighthouse reports from npm run lighthouse (about 0.5 MB each); the audit cites their numbers
+site/audit/lh/
