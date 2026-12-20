@@ -70,7 +70,7 @@ export function FindingsList({ data }: { data: Findings }) {
         <p className="findings-verdict">{everyCheckLine(data.se_sostiene)}</p>
       </Finding>
       <Finding
-        title="Earlier emigration predicts as well as any model"
+        title="No model beat earlier emigration"
         lines={[
           ...predictionLines(data.prediccion),
           "The 4 test departments, opened once afterwards and not a clean holdout, question this finding.",

@@ -7,9 +7,9 @@ export const PROJECT = DOCS.slice(0, -"/docs".length);
 export const LIMITS: readonly string[] = [
   "It describes municipal patterns, not facts about any person or household.",
   "It shows associations, not causes: no design here isolates what made people leave.",
-  "It counts households that still had someone at home in 2018. Households that left whole are not counted, so every share is a lower bound.",
+  "It counts households that still had someone at home in 2018. Households that left whole are not counted, so every share of households with someone abroad is a lower bound.",
   "Small places are hidden: a municipal figure needs at least 1,000 households and 10 with someone abroad.",
-  "The 4 test departments were opened before this work and are not a clean holdout for anything shown here.",
+  "The models were fitted on 18 development departments; 4 test departments were kept apart, but they were opened before this work, so they are not a clean holdout for anything shown here.",
   "Reading errors in the scanned 2002 report were simulated 200 times and none changed a model input; the simulation does not cover the department totals, the earlier-emigration table or readings not on record.",
 ];
 

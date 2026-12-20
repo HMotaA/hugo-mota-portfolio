@@ -100,14 +100,14 @@ export function predictionLines(p: Findings["prediccion"]): [string, string] {
   const verdict = p.supera
     ? `At least one of the ${p.modelos} models beat the baseline that uses only earlier emigration.`
     : `None of the ${p.modelos} models beat the baseline that uses only earlier emigration.`;
-  const best = `The best, ${MODEL_WORDS[p.mejor] ?? p.mejor}, cut the mean absolute error by ${signed(p.mejora)} percentage points (95% interval ${signed(p.ic[0])} to ${signed(p.ic[1])}); the rule needed at least 0.5 with the interval above zero.`;
+  const best = `The best, ${MODEL_WORDS[p.mejor] ?? p.mejor}, had an estimated gain in mean absolute error of ${signed(p.mejora)} percentage points (95% interval ${signed(p.ic[0])} to ${signed(p.ic[1])}); the rule needed at least 0.5 with the interval above zero.`;
   return [verdict, best];
 }
 
 /** The Part 4 finding: the yearly rate of leaving in 2008–2017, with its counts. */
 export function part4Line(p: Findings["parte4"]): string {
   const rate = pct(p.eventos / p.persona_anios);
-  return `People in the 18 development departments in 2008–2017 left at about ${rate} a year, and were still abroad in 2018: ${count.format(p.eventos)} departures in ${count.format(p.persona_anios)} person-years. The rates by trait come from a ${WINNER_WORDS[p.ganador] ?? p.ganador}, the only model of the bake-off inside its calibration limits.`;
+  return `People in the 18 development departments in 2008–2017 left at about ${rate} a year, and were still abroad in 2018: ${count.format(p.eventos)} departures in ${count.format(p.persona_anios)} person-years. The yearly rates by trait, in the linked document, come from a ${WINNER_WORDS[p.ganador] ?? p.ganador}, the only model of the bake-off inside its calibration limits.`;
 }
 
 /** The remittance finding: the national share, its base, and how many municipalities are published. */
@@ -124,7 +124,7 @@ export function readerLines(readers: Findings["lectores"]): [string, string] {
   const meets = readers.filter((r) => r.errores / r.celdas <= READ_BAR.error && r.superior <= READ_BAR.upper).length;
   const bar =
     meets === 0
-      ? "Neither meets the pre-registered bar on its own (error at most 0.5%, upper bound at most 1.0%): the readers help, but a person still checks."
+      ? "Neither meets the pre-registered bar on its own (error at most 0.5%, upper bound at most 1.0%), so a person still checks the values."
       : `${meets} of ${readers.length} meet the pre-registered bar on their own (error at most 0.5%, upper bound at most 1.0%).`;
   return [`Two AI readers read the scanned 2002 report cell by cell. ${each}.`, bar];
 }

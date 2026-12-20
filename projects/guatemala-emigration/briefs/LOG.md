@@ -1524,3 +1524,23 @@ brief's command, and should have been named.
   button appears only after the map data loads, so the test now waits for it (the third time this class of race
   showed up in M8 e2e; see BUILD-LOG).
 - **Comparison:** byte-identical to the reference. **Tool log:** 8 calls, 0 findings.
+
+## B-109: copy fixes from the cold read (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, four edits inside existing strings
+  (`DepartureBoard.tsx`, `FindingsList.tsx`, `words.ts`, `Limits.tsx`), 49.8 s in the tool log; exit 0. **First
+  attempt: accepted.**
+- **Brief:** a fresh subagent read only the page's text (2026-12-20) and flagged wording that said more than its
+  numbers. Fixed: "predicts as well as any model" (a tie was never shown) becomes "No model beat earlier emigration";
+  "cut the mean absolute error by +0.316" (interval −0.135 to +0.716) becomes "had an estimated gain ... of"; "the
+  readers help" (no number) is dropped; "rates by trait" points to the linked document; "every share is a lower
+  bound" is limited to shares of households with someone abroad; "development" and "test" departments are defined;
+  the national base says it counts published municipalities (3,213,140 households in 314 municipalities, against
+  the 3,275,931 households of the remittance base, which the reader took for a contradiction). Not changed, left for
+  Hugo: "Men, 18 to 29 are the largest group" over age bands of unequal width; the jargon list (Holm, spatial term,
+  "(e)", bake-off).
+- **Tests:** five test files pin the new sentences; 7 plants of the old wording, all caught.
+- **Judge slip, caught by the dry run:** the first commit of this brief carried an empty diff, because zsh did not
+  split a `$F` list of paths; the dry run refused the dirty tree it left, and the brief was recommitted with its
+  72-line diff before any coder run. Lists of paths now go in zsh arrays.
+- **Comparison:** byte-identical to the reference. **Tool log:** 13 calls, 0 findings.

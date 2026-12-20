@@ -24,7 +24,7 @@ export function nationalLine(board: Board): string {
   const n = board.nacional;
   return (
     `National rate: ${formatRate(n.porcentaje)} of households (${N.format(n.hogares_emigrante)} of ` +
-    `${N.format(n.hogares)}). Near means within ${N.format(board.cerca_puntos)} percentage point of it. ` +
+    `${N.format(n.hogares)} in published municipalities). Near means within ${N.format(board.cerca_puntos)} percentage point of it. ` +
     "A lower bound: households that left whole are not counted."
   );
 }
