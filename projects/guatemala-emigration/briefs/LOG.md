@@ -1110,3 +1110,20 @@ brief's command, and should have been named.
   re-sorted departments, two decimals in band labels, no top band, line legend at step 1, swatches read aloud,
   swatches reversed); 9 caught; ties to the later year survives and is equivalent on this data (no two years tie).
 - **Comparison:** byte-identical to the reference. **Tool log:** 4 calls, 0 findings.
+
+## B-083: load the scroll map's data with its states (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 25.0 s in the tool log (84% generating); exit 0.
+  **First attempt: accepted.**
+- **Brief:** one new file (`site/src/map/useMapData.ts`): `loadMapData` and the `useMapData` hook. Reference ran:
+  `npm --prefix site run check`, 66 of 66 tests. Dry run exit 0.
+- **Tests:** `site/tests/map-data.test.tsx`, 10, with a fake fetch that serves the committed files (the three paths
+  under the base, null on any 404, errors on another status, bad JSON or a bad topology, empty preferred over error,
+  loading to ready, empty, error then retry, loading during a retry, the default fetch called 3 times across
+  re-renders, a stale load ignored after a retry). **Found while writing the reference:** an inline default fetcher
+  (a new function each render) would re-run the effect and fetch in a loop in production; lint's set-state-in-effect
+  rule pointed at the code, and the default-fetch test now pins the fix. **Planted bugs on the reference:** 9 (inline
+  default, 404 as an error, no live guard, retry without loading, double slash, error message lost, retry ignored,
+  500 passing, plus the guard again after the race test); the live guard survived the first set, and the race test
+  was added before the brief; all caught.
+- **Comparison:** byte-identical to the reference. **Tool log:** 3 calls, 0 findings.
