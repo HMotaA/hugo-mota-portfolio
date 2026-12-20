@@ -49,9 +49,19 @@ export function App() {
         <Limits />
       </main>
       <footer>
-        <p>
-          By Hugo Mota, Senior Product Manager. <a href="https://github.com/HMotaA/hugo-mota-portfolio">Portfolio</a>
-        </p>
+        <p>By Hugo Mota, Senior Product Manager.</p>
+        <nav aria-label="Breadcrumb">
+          <ol>
+            <li>
+              <a href="https://github.com/HMotaA/hugo-mota-portfolio">Portfolio</a>
+            </li>
+            <li>
+              <a href={import.meta.env.BASE_URL} aria-current="page">
+                Guatemala emigration
+              </a>
+            </li>
+          </ol>
+        </nav>
       </footer>
     </>
   );
