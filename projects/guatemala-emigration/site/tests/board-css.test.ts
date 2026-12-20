@@ -48,6 +48,16 @@ describe("board.css", () => {
     );
   });
 
+  it("tightens the board's cells and type on the narrowest phones, after the 600 px rule (B-112)", () => {
+    expect(css.endsWith(
+      "/* On the narrowest phones (320 px, WCAG reflow) the board tightens its cells and type so it fits without\n" +
+        "   sideways scroll. */\n" +
+        "@media (max-width: 360px) {\n  .board th,\n  .board td {\n    padding-inline: var(--space-xs);\n  }\n\n" +
+        "  .board,\n  .board-blank {\n    font-size: var(--font-small-size);\n  }\n}\n",
+    )).toBe(true);
+    expect(css.indexOf("@media (max-width: 600px)")).toBeLessThan(css.indexOf("@media (max-width: 360px)"));
+  });
+
   it("uses no raw colour", () => {
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgb\(|hsl\(|oklch\(/);
   });
