@@ -932,3 +932,9 @@ Nothing else in M3 waits on this choice.
   (9f82d9c) went through with `tests/test_coder_note.py` failing, because the chain piped pytest into `tail`; the
   note rounded the median to two decimals where its test expects whole seconds. Fixed in db23b5b; the note script
   now rounds, and later chains write pytest to a log instead of piping it.
+
+- **Method fixes from the M8 retrospective (2026-12-20, Hugo: "Yes, make both changes").** The project skill
+  `site-chapter` gains rules 6 (never round a number twice; export, don't derive, a shown number) and 7 (every e2e
+  test waits for an element that proves its data loaded; a new spec passes 3 runs before the PR). The studio
+  `claim_check.py` guard (change verbs over an interval that includes the null; model parity without an equivalence
+  result) is on studio branch `feat/claim-interval-guard`, its own PR. No site code changed.
