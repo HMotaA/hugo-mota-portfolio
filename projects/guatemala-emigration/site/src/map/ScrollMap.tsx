@@ -1,0 +1,139 @@
+// The scroll map section (M8, B-084): a pinned stage whose step follows the paragraph in view, with every state.
+import { useEffect, useRef, useState } from "react";
+import type { Board, Years } from "../data/types";
+import "./map.css";
+import { MapLegend } from "./MapLegend";
+import { MapStage } from "./MapStage";
+import { mapSteps } from "./steps";
+import { useMapData } from "./useMapData";
+
+export const ECOLOGICAL = "These are municipal patterns, not facts about any person or household.";
+export const REPO = "https://github.com/HMotaA/hugo-mota-portfolio";
+const N = new Intl.NumberFormat("en");
+const P2 = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** The step of the entry most in view among those intersecting, or null when none is. */
+export function pickStep(entries: { isIntersecting: boolean; intersectionRatio: number; step: number }[]): number | null {
+  const seen = entries.filter((e) => e.isIntersecting);
+  if (seen.length === 0) return null;
+  return seen.reduce((a, b) => (b.intersectionRatio > a.intersectionRatio ? b : a)).step;
+}
+
+function FigureTables({ board, years }: { board: Board; years: Years }) {
+  return (
+    <div className="map-tables">
+      <table>
+        <caption>Households with someone abroad in 2018, by department (published municipalities)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Department</th>
+            <th scope="col">Share of households (%)</th>
+            <th scope="col">Households with someone abroad</th>
+          </tr>
+        </thead>
+        <tbody>
+          {board.departamentos.map((d) => (
+            <tr key={d.id}>
+              <th scope="row">{d.nombre}</th>
+              <td>{P2.format(d.porcentaje)}</td>
+              <td>{N.format(d.hogares_emigrante)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <table>
+        <caption>People still abroad in 2018, by year of leaving (all departments)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Year of leaving</th>
+            <th scope="col">People</th>
+          </tr>
+        </thead>
+        <tbody>
+          {years.anios.map((a, i) => (
+            <tr key={a}>
+              <th scope="row">{a === "no_declarado" ? "Not declared" : a}</th>
+              <td>{years.nacional[i] === null ? "Hidden" : N.format(years.nacional[i] ?? 0)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function ScrollMap({ base }: { base: string }) {
+  const { state, retry } = useMapData(base);
+  const [step, setStep] = useState(1);
+  const [table, setTable] = useState(false);
+  const steps = useRef<HTMLOListElement>(null);
+  const ready = state.status === "ready";
+  useEffect(() => {
+    const list = steps.current;
+    if (!ready || !list || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const s = pickStep(
+          entries.map((e) => ({
+            isIntersecting: e.isIntersecting,
+            intersectionRatio: e.intersectionRatio,
+            step: Number((e.target as HTMLElement).dataset.step),
+          })),
+        );
+        if (s !== null) setStep(s);
+      },
+      { threshold: [0.25, 0.5, 0.75] },
+    );
+    for (const el of list.querySelectorAll("li[data-step]")) io.observe(el);
+    return () => io.disconnect();
+  }, [ready]);
+  return (
+    <section id="map" className="scroll-map" aria-labelledby="map-heading">
+      <h2 id="map-heading">Where and when</h2>
+      {state.status === "loading" ? (
+        <div className="map-placeholder" role="status">
+          Loading the map
+        </div>
+      ) : null}
+      {state.status === "empty" ? (
+        <p className="map-message">
+          The map data is missing from this build, so the map cannot be drawn. The tables behind it are in the{" "}
+          <a href={REPO}>project repository</a>.
+        </p>
+      ) : null}
+      {state.status === "error" ? (
+        <div className="map-message" role="alert">
+          <p>The map data did not load.</p>
+          <button type="button" onClick={retry}>
+            Retry
+          </button>
+        </div>
+      ) : null}
+      {state.status === "ready" ? (
+        <>
+          <div className="map-body">
+            <div className="map-pin">
+              <MapStage shapes={state.data.shapes} board={state.data.board} years={state.data.years} step={step} />
+              <MapLegend board={state.data.board} step={step} />
+            </div>
+            <ol className="map-steps" ref={steps}>
+              {mapSteps(state.data.board, state.data.years).map((s) => (
+                <li key={s.n} data-step={s.n} aria-current={s.n === step ? "step" : undefined}>
+                  <h3>{s.heading}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <button type="button" aria-expanded={table} aria-controls="map-table" onClick={() => setTable((t) => !t)}>
+            {table ? "Hide the figures" : "Show the figures as a table"}
+          </button>
+          <div id="map-table" hidden={!table}>
+            {table ? <FigureTables board={state.data.board} years={state.data.years} /> : null}
+          </div>
+        </>
+      ) : null}
+      <p className="ecological">{ECOLOGICAL}</p>
+    </section>
+  );
+}

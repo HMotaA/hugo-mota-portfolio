@@ -1127,3 +1127,25 @@ brief's command, and should have been named.
   500 passing, plus the guard again after the race test); the live guard survived the first set, and the race test
   was added before the brief; all caught.
 - **Comparison:** byte-identical to the reference. **Tool log:** 3 calls, 0 findings.
+
+## B-084: the scroll map section with its states, steps and table (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 57.9 s in the tool log (93% generating); exit 0.
+  **First attempt: accepted.**
+- **Brief:** two new files (`site/src/map/ScrollMap.tsx`, `site/src/map/map.css`), 276 diff lines: over the
+  TypeScript sizing guideline of about 150, disclosed and kept as one brief because the component imports the
+  stylesheet and the extra lines are plain CSS to copy. Reference ran: `npm --prefix site run check`, 76 of 76 tests.
+  Dry run exit 0.
+- **Tests:** `site/tests/scroll-map.test.tsx`, 10, with a fake fetch and a fake IntersectionObserver (loading, then
+  stage, legend, four steps and the ecological sentence; missing file with the repository link and no map; error
+  with Retry; step 1 first and the step following the paragraph in view; the step kept when none is in view; step 1
+  without IntersectionObserver; the table toggle with both tables and their rows; no table while closed; a hidden
+  national year written as Hidden). **Planted bugs on the reference:** 10; three survived the first set (reset when
+  none in view, a table rendered while hidden, a hidden year as 0) and three tests were added before the brief; all
+  caught.
+- **Look (built site, browser pane, 1,211 px and 375 px):** two layout faults were found and fixed in the reference
+  before the brief: on laptops the steps sat below a 760 px stage (now two columns), and on phones each step panel
+  covered the pinned map (now see-through panels with a text box at the bottom). A first phone fix did not apply
+  because the media block came before the base rules; it now comes last. Still open, for the next brief: the rail
+  labels are too small to read (about 7 px at 1,211 px wide), which needs the rail moved left.
+- **Comparison:** byte-identical to the reference. **Tool log:** 3 calls, 0 findings.
