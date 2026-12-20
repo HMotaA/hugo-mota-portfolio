@@ -23,3 +23,11 @@ export interface Years {
   departamentos: { id: number; conteos: (number | null)[] }[];
   nacional: (number | null)[];
 }
+
+export type GapClass = "more" | "less" | "none";
+
+export interface Gap {
+  nivel: number;
+  municipios: { id: number; clase: GapClass | null; prueba: boolean }[];
+  conteos: { more: number; less: number; none: number; hidden: number };
+}

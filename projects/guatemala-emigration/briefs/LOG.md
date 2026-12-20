@@ -1202,3 +1202,19 @@ brief's command, and should have been named.
   count from `reports/gap_map.csv`; planted: a suppressed municipality given a class, and the test flag dropped, both
   fail. The site-data gate now also compares `brecha.json` byte for byte.
 - **Comparison:** byte-identical to the reference. **Tool log:** 5 calls, 0 findings.
+
+## B-089: the gap map as the scroll map's fifth step (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code edit brief, 46.9 s in the tool log; exit 0. **First attempt:
+  accepted.**
+- **Brief:** a `Gap` type and, in `MapStage`, from step 5: the 331 municipalities by class (`GAP_FILL`), hatched
+  where suppressed, departments as ink outlines on top, no lines or rail; the department map when there is no gap
+  data. 132 diff lines. The brief's test count first said 83 (the check ran 82); corrected and committed before the
+  run. Dry run exit 0.
+- **Tests:** 4 new in `map-stage.test.tsx` (class counts 15, 10, 289 and 17 hidden; fills; outlines above the
+  municipalities; no lines or rail; title; no municipalities before step 5 or without data). **Planted:** 5 (colours
+  swapped, suppressed shown as neutral, gap at step 4, lines kept, departments filled over the municipalities); all
+  caught.
+- **Look:** a first render with the diverging midpoint (`--data-div-2`, mid grey) on the 289 "no clear gap"
+  municipalities buried the 25 coloured ones; the neutral is now `--surface-3`, a flat light fill, as SITE.md asks.
+- **Comparison:** byte-identical to the reference. **Tool log:** 13 calls, 0 findings.
