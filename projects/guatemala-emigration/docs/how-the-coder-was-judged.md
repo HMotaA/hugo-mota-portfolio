@@ -24,7 +24,7 @@ A failed run is the brief writer's fault: its root cause and its prevention go i
 Counted by `src/log_stats.py` from `briefs/LOG.md`:
 
 - 80 log entries for 79 brief numbers (some entries cover several briefs).
-- 73 entries end accepted (72 on the first attempt and one second attempt, B-062), 2 rejected (B-080, a missing
+- 73 entries end accepted (72 on the first attempt and one second attempt, B-062), 2 rejected (the second is B-080, a missing
   final newline, fixed by the one-line brief B-080a), and 5 whose outcome
   is written in older prose rather than the standard form; the judge read those 5: one of them, B-038, was rejected on its first run
   and accepted on the second after the judge reverted an edit outside the brief.
