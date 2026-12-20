@@ -85,7 +85,7 @@ index 0000000..98c6561
 +}
 ```
 
-Reference ran: `npm --prefix site run check` (typecheck, lint, 67 of 67 tests, build), 2026-12-19.
+Reference ran: `npm --prefix site run check` (typecheck, lint, 66 of 66 tests, build), 2026-12-19.
 
 ## Known pitfalls
 - Keep `defaultFetch` at module level, and keep the `live` flag: tests cover both.
