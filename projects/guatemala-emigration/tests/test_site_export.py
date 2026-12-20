@@ -124,7 +124,7 @@ def test_write_json_refuses_nan_and_keeps_accents(tmp_path: Path) -> None:
 
 def test_main_writes_both_files(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     (tmp_path / "reports" / "emigrantes").mkdir(parents=True)
-    g = GAP.assign(conjunto="desarrollo", observado=1.0)
+    g = GAP.assign(conjunto="desarrollo", observado=1.0, marca="ninguno")
     g.to_csv(tmp_path / se.GAP_MAP, index=False)
     year_table({(1, "2008"): 12, (2, "2008"): 40, (3, "2008"): 20}).to_csv(tmp_path / se.YEAR_TABLE, index=False)
     out = tmp_path / "out"
@@ -134,11 +134,13 @@ def test_main_writes_both_files(tmp_path: Path, capsys: pytest.CaptureFixture[st
     assert [r["id"] for r in tab["departamentos"]] == [2, 1, 3]
     assert yrs["nacional"] == [72]
     assert json.loads(capsys.readouterr().out) == {"departamentos": 3, "above": 1, "near": 1, "below": 1}
+    brecha = json.loads((out / "brecha.json").read_text(encoding="utf-8"))
+    assert brecha["conteos"] == {"more": 0, "less": 0, "none": 4, "hidden": 1}
 
 
 def test_main_names_come_from_the_official_codes(tmp_path: Path) -> None:
     (tmp_path / "reports" / "emigrantes").mkdir(parents=True)
-    GAP.to_csv(tmp_path / se.GAP_MAP, index=False)
+    GAP.assign(conjunto="prueba", marca="mas").to_csv(tmp_path / se.GAP_MAP, index=False)
     year_table({(1, "2008"): 12}).to_csv(tmp_path / se.YEAR_TABLE, index=False)
     se.main([str(tmp_path), str(tmp_path / "o")])
     tab = json.loads((tmp_path / "o" / "tablero.json").read_text(encoding="utf-8"))
@@ -155,3 +157,40 @@ def test_board_orders_by_unrounded_share() -> None:
     b = se.board(gap([(101, 1, 4001.0, 100_000), (201, 2, 4004.0, 100_000)]), NAMES)
     assert [r["porcentaje"] for r in b["departamentos"]] == [4.0, 4.0]
     assert [r["id"] for r in b["departamentos"]] == [2, 1]
+
+
+def gap_rows() -> pd.DataFrame:
+    """Five municipalities out of order: one of each class, one suppressed with a class, one in a test department."""
+    return pd.DataFrame(
+        {
+            "muni_2002": [1301, 101, 2201, 1702, 1501],
+            "conjunto": ["desarrollo", "desarrollo", "prueba", "desarrollo", "desarrollo"],
+            "y": [500.0, 40.0, 30.0, None, 12.0],
+            "marca": ["mas", "menos", "ninguno", "menos", "ninguno"],
+        }
+    )
+
+
+def test_gap_constants() -> None:
+    assert se.GAP_LEVEL == 90
+    assert se.CLASSES == {"mas": "more", "menos": "less", "ninguno": "none"}
+
+
+def test_gap_hides_the_class_of_suppressed_municipalities() -> None:
+    g = se.gap(gap_rows())
+    assert g["nivel"] == 90
+    assert g["municipios"] == [
+        {"id": 101, "clase": "less", "prueba": False},
+        {"id": 1301, "clase": "more", "prueba": False},
+        {"id": 1501, "clase": "none", "prueba": False},
+        {"id": 1702, "clase": None, "prueba": False},
+        {"id": 2201, "clase": "none", "prueba": True},
+    ]
+    assert g["conteos"] == {"more": 1, "less": 1, "none": 2, "hidden": 1}
+
+
+def test_gap_fails_loudly_on_an_unknown_class() -> None:
+    rows = gap_rows()
+    rows.loc[0, "marca"] = "otra"
+    with pytest.raises(KeyError):
+        se.gap(rows)
