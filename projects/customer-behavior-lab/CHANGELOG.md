@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed (flake F-GALAXY-STILL, PR #30)
+- The galaxy tests freeze the galaxy with Playwright's fake clock instead of waiting for it to stop in real time; the
+  old wait gave up under load, locally (load average about 16) and on CI (PR #29, run 50534898148). The label contrast
+  check now takes 16 frozen frames a turn instead of 8, with the same 10% bar. Test-only; the site is unchanged.
+
+### Added (every figure on the site checked against its source, PR #29)
+- Tests check each figure the seven chapters show against the file it comes from, and that each chapter shows it as
+  written. Before: 35 of 384 shown figures were asserted by no test; after: none.
+- Four headline claims are now recomputed from the data rather than checked as copy: "10 times as often", "at least
+  8 of 10 types" (it holds at exactly 8), "52 in 100 against 9 in 100", and "2 of 8 types off by more than 10 points".
+- The saved page text in `site/audit/story-text/` is refreshed from 3 December to the current site.
+
 ### Added (M7 part B on the site: E6 on chapter 7, PR #18)
 - Chapter 7 has a section on the fairness test: a chart of each one-detail change with its 95% range against the
   10-point bar, the table behind it, what it shows (age: no shift detected; single to married: a shift on 8 customers,

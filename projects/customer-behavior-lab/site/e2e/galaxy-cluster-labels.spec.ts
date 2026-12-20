@@ -1,19 +1,22 @@
 import { expect, test, type Page } from "@playwright/test";
-import { settle, stillShot, turnEighth } from "./galaxy-turn";
+import { EIGHTH_PX, freeze, installClock, stillShot, turnBy } from "./galaxy-turn";
 
 // M7 A2, F7 (plan section 5): every cluster on chapter 1 carries its name. At laptop and desktop widths all ten type
 // labels and the four ring labels show at the opening view, inside the canvas, apart and off the text (the existing
-// collision rule). Each shown type label stays readable: over 8 frames of one turn (dragged, as in
-// galaxy-legibility.spec.ts), no label has more than 10% of its box under 4.5:1 against its text colour (12 px text).
+// collision rule). Each shown type label stays readable: over 16 frozen frames of one turn (dragged a sixteenth of a
+// turn at a time, as in galaxy-legibility.spec.ts, then held still by the fake clock; e2e/galaxy-turn.ts), no label has more than 10% of its box under 4.5:1 against its text colour (12 px text).
 // On a phone, where not every name fits on the canvas, the list under the galaxy is the key: it names all ten types.
 const STAR: [number, number, number] = [234, 239, 245];
+/** Frames per turn: a sixteenth of a turn apart, so a label crossing a dense part of the galaxy is caught. */
+const FRAMES = 16;
 
 async function open(page: Page, width: number) {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width, height: 900 });
+  await installClock(page);
   await page.goto("/");
   await expect.poll(() => page.locator(".labels button[style*='translate']").count(), { timeout: 15_000 }).toBe(10);
-  await settle(page);
+  await freeze(page);
 }
 
 const shownLabels = (page: Page) =>
@@ -38,14 +41,14 @@ test.describe("M7 A2 F7: every cluster is named", () => {
       expect(labels.every((l) => l.inside)).toBe(true);
     });
 
-    test(`${width} px: no shown type label more than 10% under 4.5:1 in 8 frames of one turn`, async ({ page }) => {
+    test(`${width} px: no shown type label more than 10% under 4.5:1 in 16 frozen frames of one turn`, async ({ page }) => {
       test.setTimeout(120_000);
       await open(page, width);
       await page.addStyleTag({ content: ".labels button { color: transparent !important }" });
       const worst = new Map<string, number>();
       const seen = new Map<string, number>();
-      for (let k = 0; k < 8; k++) {
-        if (k > 0) await turnEighth(page, width);
+      for (let k = 0; k < FRAMES; k++) {
+        if (k > 0) await turnBy(page, width, EIGHTH_PX / 2);
         const png = (await stillShot(page)).toString("base64");
         const list = (await shownLabels(page)).filter((l) => l.shown && !l.tick);
         const shares = await page.evaluate(
@@ -79,7 +82,7 @@ test.describe("M7 A2 F7: every cluster is named", () => {
         });
       }
       const [top, share] = [...worst].sort((a, b) => b[1] - a[1])[0] ?? ["none", 0];
-      const shown = [...seen].map(([k, n]) => `${k} ${n}/8`).join(", ");
+      const shown = [...seen].map(([k, n]) => `${k} ${n}/${FRAMES}`).join(", ");
       test.info().annotations.push({ type: "worst label", description: `${top}: ${(share * 100).toFixed(1)}% under 4.5:1 (bar 10%)` });
       test.info().annotations.push({ type: "frames shown", description: shown });
       console.log(`${width} px worst label: ${top}: ${(share * 100).toFixed(1)}% under 4.5:1 (bar 10%); frames shown: ${shown}`);
