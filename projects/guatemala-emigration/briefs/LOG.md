@@ -1384,3 +1384,23 @@ brief's command, and should have been named.
   passed every check.
 - **Tests:** `site/tests/desk-tickets.test.tsx` (9 tests on `mesa.json`). Planted, all 10 caught.
 - **Comparison:** byte-identical to the reference. **Tool log:** 4 calls, 0 findings.
+
+## B-100: the information desk on the page, with its states (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, two new files (`site/src/desk/Desk.tsx`,
+  `site/src/desk/desk.css`) and an edit to `site/src/App.tsx`, 42.5 s in the tool log; exit 0. **First attempt:
+  accepted.**
+- **Brief:** "Ask the study" after the manifest: the lead line (12 answers from the one sealed run, which missed 4 of
+  its 7 bars, chosen from those that passed every check) with a link to the agent results, and the 12 tickets; 12
+  outlines while loading; a message and link when the file is missing; one sentence and Retry on a failure. CSS:
+  tickets in columns that fall to one on phones, 44 px targets, the accent rule only on the open ticket and its
+  answer, an open ticket across the full row, outlined word badges, long queries broken anywhere.
+- **Tests:** `site/tests/desk.test.tsx`, `app.test.tsx`, `desk-css.test.ts` and `site/e2e/desk.spec.ts` (a ticket
+  opened with Enter at 1440 and 375 px, its two badges, no overflow, axe with the answer open; the longest question
+  in at most four lines at 375 px). Planted, all 13 caught. **Changed before the brief, after a look in the browser:**
+  an answer opened in a third of the width was hard to read, so the open ticket spans the row; the two longest
+  questions (150 characters) take four lines at 375 px even with tighter padding, against the UI plan's three
+  (recorded in BUILD-LOG; the test pins four).
+- **Found on the way:** a scroll-map test failed once in five runs: it read the fake observer before the effect that
+  creates it had run. Both such tests now wait for the observer; 6 shuffled runs pass.
+- **Comparison:** byte-identical to the reference. **Tool log:** 7 calls, 0 findings.

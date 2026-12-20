@@ -1,0 +1,103 @@
+/* The information desk (M8, B-100): tickets as plain cards; the open ticket carries the accent rule. */
+.desk-tickets,
+.desk-blank {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-sm);
+  align-items: start;
+}
+
+.desk-ticket > button {
+  display: grid;
+  gap: var(--space-xs);
+  width: 100%;
+  min-height: var(--space-target-min);
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--rule);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+}
+
+.desk-ticket > button:hover {
+  background: var(--state-hover);
+}
+
+.desk-ticket > button[aria-expanded="true"] {
+  border-left-color: var(--accent);
+}
+
+.desk-kind {
+  font-family: var(--font-label-family);
+  font-size: var(--font-label-size);
+  letter-spacing: var(--font-label-letter-spacing);
+  color: var(--ink-muted);
+}
+
+/* An open ticket takes the full row, so its answer reads at the measure, not in a third of the width. */
+.desk-ticket:has(> button[aria-expanded="true"]) {
+  grid-column: 1 / -1;
+}
+
+.desk-answer {
+  padding: var(--space-sm) var(--space-md);
+  border-left: 2px solid var(--accent);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0 var(--space-xs);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-label-family);
+  font-size: var(--font-label-size);
+}
+
+.desk-badges {
+  font-size: var(--font-small-size);
+  color: var(--ink-muted);
+}
+
+.desk-sources code {
+  font-family: var(--font-data-family);
+  font-size: var(--font-small-size);
+  overflow-wrap: anywhere;
+}
+
+.desk-claims {
+  padding-inline-start: var(--space-md);
+}
+
+.desk-answer > p,
+.desk-claims {
+  max-width: var(--space-measure);
+}
+
+.desk-sources dd {
+  margin-inline-start: 0;
+}
+
+.desk-lead {
+  max-width: var(--space-measure);
+}
+
+.desk-blank-ticket {
+  min-height: calc(2 * var(--space-target-min));
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+}
+
+/* On phones the tickets lose their inner side padding, so the longest question fits in three lines. */
+@media (max-width: 600px) {
+  .desk-ticket > button,
+  .desk-answer {
+    padding-inline: var(--space-sm);
+  }
+}

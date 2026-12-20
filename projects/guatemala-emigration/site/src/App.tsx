@@ -1,4 +1,5 @@
 import { Departures } from "./board/Departures";
+import { Desk } from "./desk/Desk";
 import { Manifest } from "./manifest/Manifest";
 import { ScrollMap } from "./map/ScrollMap";
 
@@ -8,6 +9,7 @@ export const SECTIONS: readonly { id: string; title: string }[] = [
   { id: "board", title: "Departures" },
   { id: "map", title: "Where and when" },
   { id: "manifest", title: "Who left" },
+  { id: "desk", title: "Ask the study" },
 ];
 
 // The one sentence every section serves (docs/ui-plan.md, approved by Hugo on 2026-12-19).
@@ -35,6 +37,7 @@ export function App() {
         <Departures base={import.meta.env.BASE_URL} />
         <ScrollMap base={import.meta.env.BASE_URL} />
         <Manifest base={import.meta.env.BASE_URL} />
+        <Desk base={import.meta.env.BASE_URL} />
       </main>
       <footer>
         <p>
