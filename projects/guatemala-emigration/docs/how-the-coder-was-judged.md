@@ -30,7 +30,7 @@ Counted by `src/log_stats.py` from `briefs/LOG.md`:
   and accepted on the second after the judge reverted an edit outside the brief.
 - 2 runs hit the 15-minute limit: one had finished its file and was accepted on judgment, one was rejected, its brief
   was fixed (the formatting command named) and the second attempt was accepted.
-- Median run time 54 s over the 74 timed entries.
+- Median run time 53.5 s over the 74 timed entries.
 
 ## Studio skills used
 
