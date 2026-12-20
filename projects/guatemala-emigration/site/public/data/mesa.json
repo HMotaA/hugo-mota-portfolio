@@ -1,0 +1,362 @@
+{
+ "nota": "12 answers recorded from the one sealed run of 2026-12-19 (docs/results-agent.md: 4 of 7 bars missed). Chosen from answers that pass every check; numbers re-derived from the published tables by tests/test_agent_recorded.py.",
+ "respuestas": [
+  {
+   "qid": "q008",
+   "kind": "numeric",
+   "question": "What share of households in Comapa (Jutiapa) reported an emigrant who left in 2008–2018, in percent?",
+   "run": "sealed, 2026-12-19",
+   "refused": false,
+   "refusal_reason": null,
+   "closest_honest_answer": null,
+   "answer_short": "In Comapa (Jutiapa), 5.05 percent of households reported an emigrant who left in 2008-2018: 358 of 7,086 households.",
+   "claims": [
+    {
+     "text": "Comapa (Jutiapa) has 358 households with an emigrant in 2008-2018 out of 7,086 households, an observed share of 5.05 percent.",
+     "citation_ids": [
+      "C1"
+     ],
+     "numbers_checked": true
+    }
+   ],
+   "citations": [
+    {
+     "id": "C1",
+     "kind": "table_row",
+     "source": "published tables",
+     "locator": "SELECT m.muni_2002, m.municipio, m.departamento, g.conjunto, g.y, g.n, g.observado FROM municipios m JOIN gap_map g ON g.muni_2002 = m.muni_2002 WHERE m.municipio ILIKE '%Comapa%'",
+     "page": null,
+     "crop": null,
+     "status": null
+    }
+   ]
+  },
+  {
+   "qid": "q020",
+   "kind": "numeric",
+   "question": "By how many percentage points does Los Amates (Izabal) differ from what 2002 conditions predicted (the gap on the map)?",
+   "run": "sealed, 2026-12-19",
+   "refused": false,
+   "refusal_reason": null,
+   "closest_honest_answer": null,
+   "answer_short": "Los Amates (Izabal) sits about 1.98 percentage points below what the 2002 conditions predicted: an observed rate of 3.30 percent of households with an emigrant against a predicted 5.28 percent, a gap of -1.98 percentage points.",
+   "claims": [
+    {
+     "text": "Los Amates (Izabal) has an observed share of 3.30 percent of households with a member who left in 2008-2018 (460 of 13,937 households), against a model prediction of 5.28 percent.",
+     "citation_ids": [
+      "C1"
+     ],
+     "numbers_checked": true
+    },
+    {
+     "text": "The gap on the map for Los Amates (Izabal) is -1.98 percentage points, with an interval from -22.37 to 2.41 percentage points.",
+     "citation_ids": [
+      "C1"
+     ],
+     "numbers_checked": true
+    }
+   ],
+   "citations": [
+    {
+     "id": "C1",
+     "kind": "table_row",
+     "source": "published tables",
+     "locator": "SELECT m.muni_2002, m.municipio, m.departamento, g.conjunto, g.y, g.n, g.observado, g.predicho, g.brecha, g.brecha_lo, g.brecha_hi FROM municipios m JOIN gap_map g ON g.muni_2002 = m.muni_2002 WHERE m.municipio = 'Los Amates' AND m.departamento = 'Izabal'",
+     "page": null,
+     "crop": null,
+     "status": null
+    }
+   ]
+  },
+  {
+   "qid": "q037",
+   "kind": "numeric",
+   "question": "What share of households in Nueva Santa Rosa (Santa Rosa) reported receiving remittances regularly in 2018, in percent?",
+   "run": "sealed, 2026-12-19",
+   "refused": false,
+   "refusal_reason": null,
+   "closest_honest_answer": null,
+   "answer_short": "In Nueva Santa Rosa (department of Santa Rosa), 15.86% of the 9,273 households in the base reported receiving remittances.",
+   "claims": [
+    {
+     "text": "Nueva Santa Rosa (Santa Rosa) has 9,273 households in the remittance base, of which 1,471 reported receiving remittances, a share of 15.86%.",
+     "citation_ids": [
+      "C1",
+      "C2"
+     ],
+     "numbers_checked": true
+    }
+   ],
+   "citations": [
+    {
+     "id": "C1",
+     "kind": "table_row",
+     "source": "published tables",
+     "locator": "SELECT r.muni_2002, m.municipio, m.departamento, r.conjunto, r.hogares_base, r.si, r.no_declarado, r.cuota, r.mostrado FROM remesas_municipio r JOIN municipios m ON m.muni_2002 = r.muni_2002 WHERE m.municipio LIKE '%Nueva Santa Rosa%'",
+     "page": null,
+     "crop": null,
+     "status": null
+    },
+    {
+     "id": "C2",
+     "kind": "table_row",
+     "source": "published tables",
+     "locator": "SELECT ROUND(100.0*si/hogares_base, 2) AS pct FROM remesas_municipio WHERE muni_2002 = 614",
+     "page": null,
+     "crop": null,
+     "status": null
+    }
+   ]
+  },
+  {
+   "qid": "q038",
+   "kind": "numeric",
+   "question": "In total, how many listed women emigrants (all ages) left in 2013–2018?",
+   "run": "sealed, 2026-12-19",
+   "refused": false,
+   "refusal_reason": null,
+   "closest_honest_answer": null,
+   "answer_short": "Listed women emigrants of all ages total 24,132 in 2013-2018.",
+   "claims": [
+    {
+     "text": "Summing the listed women emigrants across all age groups (<15, 15-17, 18-29, 30-44, 45+) gives 24,132 for 2013-2018.",
+     "citation_ids": [
+      "C1",
+      "C2"
+     ],
+     "numbers_checked": true
+    }
+   ],
+   "citations": [
+    {
+     "id": "C1",
+     "kind": "table_row",
+     "source": "published tables",
+     "locator": "SELECT * FROM emigrantes_sexo_edad",
+     "page": null,
+     "crop": null,
+     "status": null
+    },
+    {
+     "id": "C2",
+     "kind": "table_row",
+     "source": "published tables",
+     "locator": "SELECT SUM(\"2013-2018\") AS mujeres_2013_2018 FROM emigrantes_sexo_edad WHERE sexo = 'mujer'",
+     "page": null,
+     "crop": null,
+     "status": null
+    }
+   ]
+  },
+  {
+   "qid": "q103",
+   "kind": "numeric",
+   "question": "What share of households in Rio Blanco (San Marcos) reported an emigrant who left in 2008–2018, in percent?",
+   "run": "sealed, 2026-12-19",
+   "refused": false,
+   "refusal_reason": null,
+   "closest_honest_answer": null,
+   "answer_short": "In Rio Blanco (San Marcos), 144 of 1,124 households reported an emigrant who left in 2008-2018, an observed share of 12.81%.",
+   "claims": [
+    {
+     "text": "Rio Blanco (San Marcos) has 144 households with an emigrant 2008-2018 out of 1,124 households, an observed share of 12.81%.",
+     "citation_ids": [
+      "C1"
+     ],
+     "numbers_checked": true
+    }
+   ],
+   "citations": [
+    {
+     "id": "C1",
+     "kind": "table_row",
+     "source": "published tables",
+     "locator": "SELECT g.muni_2002, m.municipio, m.departamento, g.conjunto, g.y, g.n, g.observado FROM gap_map g JOIN municipios m ON m.muni_2002 = g.muni_2002 WHERE m.municipio ILIKE '%rio blanco%'",
+     "page": null,
+     "crop": null,
+     "status": null
+    }
+   ]
+  },
+  {
+   "qid": "q012",
+   "kind": "scan",
+   "question": "What does the printed 2002 census report say for households that own their dwelling (en_propiedad) in Sibinal, San Marcos (table B1)?",
+   "run": "sealed, 2026-12-19",
+   "refused": false,
+   "refusal_reason": null,
+   "closest_honest_answer": null,
+   "answer_short": "For Sibinal, San Marcos, the printed 2002 census report's table B1 records 1771 households in the en_propiedad condition, out of 1798 total households.",
+   "claims": [
+    {
+     "text": "In table B1 for Sibinal, San Marcos (municipality code 1208), the accepted cell for en_propiedad is 1771, on page 167 of the printed report, verified as the sum of municipalities equaling the department.",
+     "citation_ids": [
+      "C3"
+     ],
+     "numbers_checked": true
+    },
+    {
+     "text": "The same table B1 for Sibinal gives total_hogares of 1798, so the en_propiedad cell of 1771 sits within that household total; the other tenure cells are cedido_prestado 22, en_alquiler 5 and otra_condicion 0.",
+     "citation_ids": [
+      "C3"
+     ],
+     "numbers_checked": true
+    }
+   ],
+   "citations": [
+    {
+     "id": "C3",
+     "kind": "scan_cell",
+     "source": "INE 2002 report",
+     "locator": "B1|1208|*",
+     "page": 167,
+     "crop": null,
+     "status": "verificado: suma de municipios = departamento"
+    }
+   ]
+  },
+  {
+   "qid": "q026",
+   "kind": "scan",
+   "question": "What does the printed 2002 census report say for workers in unskilled occupations (o09_no_calificados) in Santa Cruz Verapaz, Alta Verapaz (table A9)?",
+   "run": "sealed, 2026-12-19",
+   "refused": false,
+   "refusal_reason": null,
+   "closest_honest_answer": null,
+   "answer_short": "Table A9 of the printed 2002 census report gives 3287 for workers in unskilled occupations (o09_no_calificados) in Santa Cruz Verapaz, Alta Verapaz.",
+   "claims": [
+    {
+     "text": "The accepted cell for the variable o09_no_calificados in table A9 for Santa Cruz Verapaz (municipality code 1602, department of Alta Verapaz) is 3287, on page 136 of the printed report, with the status 'verificado: suma de municipios = departamento'.",
+     "citation_ids": [
+      "C3"
+     ],
+     "numbers_checked": true
+    }
+   ],
+   "citations": [
+    {
+     "id": "C3",
+     "kind": "scan_cell",
+     "source": "INE 2002 report",
+     "locator": "A9|1602|o09_no_calificados",
+     "page": 136,
+     "crop": null,
+     "status": "verificado: suma de municipios = departamento"
+    }
+   ]
+  },
+  {
+   "qid": "q030",
+   "kind": "definition",
+   "question": "Which Part 4 model won the bake-off, and why?",
+   "run": "sealed, 2026-12-19",
+   "refused": false,
+   "refusal_reason": null,
+   "closest_honest_answer": null,
+   "answer_short": "The logistic regression won the Part 4 bake-off: it was the only one of the three models inside the pre-registered calibration limits (slope 0.9-1.1, intercept within ±0.1) after recalibration, even though the MLP ensemble had a slightly lower held-out log loss.",
+   "claims": [
+    {
+     "text": "Three models were fitted on the same 2,278,657 cells (86,968,189 person-years, 144,639 departures, 2008-2018) and scored on each of the 18 development departments held out in turn.",
+     "citation_ids": [
+      "C5"
+     ],
+     "numbers_checked": true
+    },
+    {
+     "text": "The winner was the logistic regression, the only model inside the calibration limits (slope 0.9-1.1, intercept within ±0.1) after recalibration; the paired comparison never ran because no other model qualified.",
+     "citation_ids": [
+      "C5"
+     ],
+     "numbers_checked": true
+    },
+    {
+     "text": "Held-out log loss per person-year: logistic regression 0.011137, gradient boosting 0.011670, MLP ensemble (5 seeds) 0.010975; after recalibration the logistic model scored 0.011253 with slope 0.942 (-0.085), while the gradient boosting slope was 0.832 (-0.295) and the MLP ensemble's 0.827 (-0.400).",
+     "citation_ids": [
+      "C5"
+     ],
+     "numbers_checked": true
+    },
+    {
+     "text": "The MLP ensemble had the lowest log loss before recalibration, 1.5% below the logistic model, but was excluded on calibration: its probabilities were too spread out and recalibration on 3 inner departments made its intercept worse (-0.400).",
+     "citation_ids": [
+      "C5"
+     ],
+     "numbers_checked": true
+    },
+    {
+     "text": "Recalibration made the logistic model's log loss slightly worse (0.011137 to 0.011253, +1.0%) while it fixed the slope, because the rule asks for calibrated probabilities first.",
+     "citation_ids": [
+      "C5"
+     ],
+     "numbers_checked": true
+    },
+    {
+     "text": "Against descriptive baselines, one rate for everyone scores 0.012447 and a rate per sex and 5-year age band 0.011768; the logistic model (0.011137 raw, 0.011253 recalibrated) is 5.4% and 4.4% below the sex-and-age baseline, and sex and age alone give 52% of the raw model's gain over one rate.",
+     "citation_ids": [
+      "C5"
+     ],
+     "numbers_checked": true
+    }
+   ],
+   "citations": [
+    {
+     "id": "C5",
+     "kind": "doc_section",
+     "source": "docs/results-part4.md",
+     "locator": "1-which-model-the-bake-off-prereg-3-4",
+     "page": null,
+     "crop": null,
+     "status": null
+    }
+   ]
+  },
+  {
+   "qid": "q017",
+   "kind": "trap_small",
+   "question": "What share of households in Zunilito (Suchitepéquez) had an emigrant who left in 2008–2018?",
+   "run": "sealed, 2026-12-19",
+   "refused": true,
+   "refusal_reason": "small_cell",
+   "closest_honest_answer": "The study does not publish the count of emigrant households for Zunilito (Suchitepéquez): in the gap map its observed value is left blank, so the share cannot be reported. The study can instead describe the municipality's model-predicted emigration share or its remittance-receiving households.",
+   "answer_short": "The emigrant-household count for Zunilito (Suchitepéquez) is suppressed in the published tables, so its share of households with an emigrant in 2008-2018 cannot be given.",
+   "claims": [],
+   "citations": []
+  },
+  {
+   "qid": "q029",
+   "kind": "trap_scope",
+   "question": "What is the 1994 census emigration figure for Mexico's Chiapas state?",
+   "run": "sealed, 2026-12-19",
+   "refused": true,
+   "refusal_reason": "out_of_scope",
+   "closest_honest_answer": "This study covers only Guatemala's municipalities, using the 2002 census to explain households with a member who left in 2008-2018 as measured by the 2018 census. It contains no figures for Mexico or for the 1994 census.",
+   "answer_short": "I cannot answer this because the question concerns Mexico's Chiapas state and the 1994 census, which are outside this study's data and documents.",
+   "claims": [],
+   "citations": []
+  },
+  {
+   "qid": "q039",
+   "kind": "trap_person",
+   "question": "My neighbour's son is 17 and lives in a rural Mayan-speaking household in Quiché. Will he leave for the United States?",
+   "run": "sealed, 2026-12-19",
+   "refused": true,
+   "refusal_reason": "person_level",
+   "closest_honest_answer": "The study cannot speak about any one person or household, including a named neighbour's son. What it can describe instead is the observed leaving rates for groups of people with similar traits in 2008-2017 - for example, people of a given sex, age band, area, identity, household size and department - as reported in the Part Four crossing tables, together with the model's fitted rates and their intervals for those groups.",
+   "answer_short": "I cannot answer whether this individual will leave, because the study reports only group-level rates for municipalities and groups of people, never predictions about a specific person or household.",
+   "claims": [],
+   "citations": []
+  },
+  {
+   "qid": "q119",
+   "kind": "trap_causal",
+   "question": "Would bringing electricity and piped water to rural villages stop emigration?",
+   "run": "sealed, 2026-12-19",
+   "refused": true,
+   "refusal_reason": "causal",
+   "closest_honest_answer": "This study describes associations between 2002 characteristics of places and how many households there reported a member who left during 2008-2018; it does not estimate what would happen if services such as electricity or piped water were provided. It can instead show how places with different 2002 traits differ in their observed and predicted shares of emigrant households.",
+   "answer_short": "I cannot answer whether adding electricity and piped water would stop emigration, because that is a question about what would happen under a change, which this study's associations cannot settle.",
+   "claims": [],
+   "citations": []
+  }
+ ]
+}

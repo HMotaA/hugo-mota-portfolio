@@ -122,8 +122,17 @@ def test_write_json_refuses_nan_and_keeps_accents(tmp_path: Path) -> None:
         se.write_json({"x": float("nan")}, tmp_path / "c.json")
 
 
+def seed_manifest_and_desk(root: Path) -> None:
+    """Writes the synthetic manifest, size and desk inputs under root."""
+    (root / "reports" / "emigrantes").mkdir(parents=True, exist_ok=True)
+    (root / "reports" / "robustez").mkdir(parents=True, exist_ok=True)
+    MANIFEST.to_csv(root / se.MANIFEST_TABLE, index=False)
+    SIZE.to_csv(root / se.SIZE_TABLE, index=False)
+    write_desk(root, [("q1", "numeric"), ("q2", "trap_small")])
+
+
 def test_main_writes_both_files(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    (tmp_path / "reports" / "emigrantes").mkdir(parents=True)
+    seed_manifest_and_desk(tmp_path)
     g = GAP.assign(conjunto="desarrollo", observado=1.0, marca="ninguno")
     g.to_csv(tmp_path / se.GAP_MAP, index=False)
     year_table({(1, "2008"): 12, (2, "2008"): 40, (3, "2008"): 20}).to_csv(tmp_path / se.YEAR_TABLE, index=False)
@@ -136,10 +145,21 @@ def test_main_writes_both_files(tmp_path: Path, capsys: pytest.CaptureFixture[st
     assert json.loads(capsys.readouterr().out) == {"departamentos": 3, "above": 1, "near": 1, "below": 1}
     brecha = json.loads((out / "brecha.json").read_text(encoding="utf-8"))
     assert brecha["conteos"] == {"more": 0, "less": 0, "none": 4, "hidden": 1}
+    manifiesto = json.loads((out / "manifiesto.json").read_text(encoding="utf-8"))
+    assert manifiesto == se.manifest(MANIFEST, SIZE)
+    mesa = json.loads((out / "mesa.json").read_text(encoding="utf-8"))
+    assert [r["qid"] for r in mesa["respuestas"]] == ["q1", "q2"]
+    assert sorted(p.name for p in out.iterdir()) == [
+        "anios.json",
+        "brecha.json",
+        "manifiesto.json",
+        "mesa.json",
+        "tablero.json",
+    ]
 
 
 def test_main_names_come_from_the_official_codes(tmp_path: Path) -> None:
-    (tmp_path / "reports" / "emigrantes").mkdir(parents=True)
+    seed_manifest_and_desk(tmp_path)
     GAP.assign(conjunto="prueba", marca="mas").to_csv(tmp_path / se.GAP_MAP, index=False)
     year_table({(1, "2008"): 12}).to_csv(tmp_path / se.YEAR_TABLE, index=False)
     se.main([str(tmp_path), str(tmp_path / "o")])
@@ -194,3 +214,141 @@ def test_gap_fails_loudly_on_an_unknown_class() -> None:
     rows.loc[0, "marca"] = "otra"
     with pytest.raises(KeyError):
         se.gap(rows)
+
+
+# Manifest and desk (B-096): synthetic tables shaped like reports/emigrantes/emigrantes_sexo_edad.csv and
+# reports/robustez/sin_reagregar_comparacion.csv (which repeats some terms), and a two-answer recorded run.
+MANIFEST = pd.DataFrame(
+    {
+        "sexo": ["hombre", "mujer", "mujer"],
+        "edad": ["<15", "18-29", "45+"],
+        "2008-2012": [891.0, 4293.0, None],
+        "2013-2018": [5597.0, 11924.0, 1221.0],
+        "no_declarado": [687.0, 1232.0, 422.0],
+    }
+)
+SIZE = pd.DataFrame(
+    {
+        "termino": ["edad_15-17", "size_b3-4", "size_b5-6", "size_b3-4", "size_b7+"],
+        "or_con": [2.0, 4.57144887607927, 7.34295330991105, 4.57144887607927, 7.23513293754854],
+        "or_con_inf": [1.9, 4.42416951681522, 7.10701266034889, 4.42416951681522, 6.99458202388786],
+        "or_con_sup": [2.1, 4.72363112380245, 7.58672678499023, 4.72363112380245, 7.48395664604748],
+        "or_sin": [1.0, 0.638888587299094, 0.428893586461295, 0.638888587299094, 0.150707012162379],
+        "or_sin_inf": [0.9, 0.628407586654949, 0.421020201967269, 0.628407586654949, 0.14708068229543],
+        "or_sin_sup": [1.1, 0.649544397058908, 0.436914208981195, 0.649544397058908, 0.154422750564145],
+    }
+)
+
+
+def write_desk(root: Path, answers: list[tuple[str, str]], file_qids: dict[str, str] | None = None) -> None:
+    """Writes agent/recorded/index.json and one answer file per (qid, kind); file_qids overrides a file's qid."""
+    folder = root / "agent" / "recorded"
+    folder.mkdir(parents=True, exist_ok=True)
+    entries = []
+    for qid, kind in answers:
+        entries.append(
+            {
+                "qid": qid,
+                "kind": kind,
+                "question": f"Question {qid}?",
+                "run": "sealed, 2026-12-19",
+                "file": f"agent/recorded/{qid}.json",
+            }
+        )
+        record = {
+            "schema_version": "1.0",
+            "answer_id": f"a-{qid}",
+            "qid": (file_qids or {}).get(qid, qid),
+            "as_of": "2026-12-19",
+            "pipeline": {"model": "m", "tool_calls": 1, "recorded": True},
+            "language": "en",
+            "refused": kind.startswith("trap"),
+            "refusal_reason": "small_cell" if kind.startswith("trap") else None,
+            "closest_honest_answer": None,
+            "answer_short": f"Answer {qid}.",
+            "claims": [{"text": f"Claim {qid}.", "citation_ids": ["C1"], "numbers_checked": True}],
+            "citations": [
+                {
+                    "id": "C1",
+                    "kind": "table_row",
+                    "source": "published tables",
+                    "locator": "SELECT 1",
+                    "page": None,
+                    "crop": None,
+                    "status": None,
+                }
+            ],
+        }
+        (folder / f"{qid}.json").write_text(json.dumps(record), encoding="utf-8")
+    index = {"note": "2 answers recorded (4 of 7 bars missed).", "answers": entries}
+    (folder / "index.json").write_text(json.dumps(index), encoding="utf-8")
+
+
+def test_manifest_constants() -> None:
+    assert se.MANIFEST_TABLE == "reports/emigrantes/emigrantes_sexo_edad.csv"
+    assert se.SIZE_TABLE == "reports/robustez/sin_reagregar_comparacion.csv"
+    assert se.DESK_INDEX == "agent/recorded/index.json"
+    assert se.PERIODS == ["2008-2012", "2013-2018", "no_declarado"]
+    assert se.DEV_DEPARTMENTS == 18
+    assert se.SIGNIFICANT == 3
+
+
+def test_significant_rounds_to_three_digits() -> None:
+    assert se.significant(7.34295330991105) == 7.34
+    assert se.significant(0.150707012162379) == 0.151
+    assert se.significant(0.649544397058908) == 0.65
+    assert se.significant(12.345) == 12.3
+    assert se.significant(7.0) == 7.0
+    assert isinstance(se.significant(7.0), float)
+
+
+def test_manifest_groups_keep_order_and_hide_missing_counts() -> None:
+    m = se.manifest(MANIFEST, SIZE)
+    assert m["departamentos"] == 18
+    assert m["periodos"] == ["2008-2012", "2013-2018", "no_declarado"]
+    assert m["grupos"] == [
+        {"sexo": "hombre", "edad": "<15", "conteos": [891, 5597, 687]},
+        {"sexo": "mujer", "edad": "18-29", "conteos": [4293, 11924, 1232]},
+        {"sexo": "mujer", "edad": "45+", "conteos": [None, 1221, 422]},
+    ]
+    assert all(type(c) is int for g in m["grupos"] for c in g["conteos"] if c is not None)
+
+
+def test_manifest_size_rows_are_the_distinct_size_terms_in_file_order() -> None:
+    assert se.manifest(MANIFEST, SIZE)["tamano"] == [
+        {"banda": "3-4", "con": [4.57, 4.42, 4.72], "sin": [0.639, 0.628, 0.65]},
+        {"banda": "5-6", "con": [7.34, 7.11, 7.59], "sin": [0.429, 0.421, 0.437]},
+        {"banda": "7+", "con": [7.24, 6.99, 7.48], "sin": [0.151, 0.147, 0.154]},
+    ]
+
+
+def test_desk_joins_index_and_answer_files_in_index_order(tmp_path: Path) -> None:
+    write_desk(tmp_path, [("q9", "trap_causal"), ("q1", "numeric")])
+    d = se.desk(tmp_path)
+    assert d["nota"] == "2 answers recorded (4 of 7 bars missed)."
+    assert [r["qid"] for r in d["respuestas"]] == ["q9", "q1"]
+    first = d["respuestas"][0]
+    assert list(first) == [
+        "qid",
+        "kind",
+        "question",
+        "run",
+        "refused",
+        "refusal_reason",
+        "closest_honest_answer",
+        "answer_short",
+        "claims",
+        "citations",
+    ]
+    assert first["kind"] == "trap_causal"
+    assert first["question"] == "Question q9?"
+    assert first["refused"] is True
+    assert first["refusal_reason"] == "small_cell"
+    assert d["respuestas"][1]["answer_short"] == "Answer q1."
+    assert d["respuestas"][1]["citations"][0]["locator"] == "SELECT 1"
+
+
+def test_desk_refuses_an_answer_file_for_another_question(tmp_path: Path) -> None:
+    write_desk(tmp_path, [("q1", "numeric")], file_qids={"q1": "q2"})
+    with pytest.raises(ValueError, match=r"answer file agent/recorded/q1\.json has qid q2, index says q1"):
+        se.desk(tmp_path)

@@ -13,10 +13,17 @@ DATA = ROOT / "site" / "public" / "data"
 SCRIPT = ROOT / "scripts" / "check_site_data.py"
 
 
-def run(tmp: Path, tab: dict, yrs: dict, gap: dict | None = None) -> subprocess.CompletedProcess[str]:
-    """Write the files to tmp (the committed gap map unless given) and run the check against the real reports."""
-    brecha = gap if gap is not None else json.loads((DATA / "brecha.json").read_text(encoding="utf-8"))
+def committed(name: str) -> dict:
+    """A committed site data file."""
+    return json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def run(tmp: Path, tab: dict, yrs: dict, gap: dict | None = None, **over: dict) -> subprocess.CompletedProcess[str]:
+    """Write the files to tmp (the committed ones unless given; `over` may name man or desk) and run the check."""
+    brecha = gap if gap is not None else committed("brecha")
     (tmp / "brecha.json").write_text(json.dumps(brecha), encoding="utf-8")
+    (tmp / "manifiesto.json").write_text(json.dumps(over.get("man", committed("manifiesto"))), "utf-8")
+    (tmp / "mesa.json").write_text(json.dumps(over.get("desk", committed("mesa"))), "utf-8")
     (tmp / "tablero.json").write_text(json.dumps(tab), encoding="utf-8")
     (tmp / "anios.json").write_text(json.dumps(yrs), encoding="utf-8")
     cmd = [sys.executable, str(SCRIPT), str(ROOT), str(tmp)]
@@ -115,3 +122,72 @@ def test_test_flag_dropped_fails(tmp_path: Path, real: tuple[dict, dict]) -> Non
     for m in gap["municipios"]:
         m["prueba"] = False
     assert run(tmp_path, *real, gap).returncode == 1
+
+
+# Manifest and desk (B-096).
+def test_committed_manifest_and_desk_figures() -> None:
+    man, desk = committed("manifiesto"), committed("mesa")
+    assert len(man["grupos"]) == 10
+    assert sum(g["conteos"][0] + g["conteos"][1] for g in man["grupos"]) == 40074 + 110204
+    assert [t["banda"] for t in man["tamano"]] == ["3-4", "5-6", "7+"]
+    assert man["tamano"][1] == {"banda": "5-6", "con": [7.34, 7.11, 7.59], "sin": [0.429, 0.421, 0.437]}
+    assert len(desk["respuestas"]) == 12
+    assert sum(a["refused"] for a in desk["respuestas"]) == 4
+
+
+def test_manifest_count_changed_fails(tmp_path: Path, real: tuple[dict, dict]) -> None:
+    man = committed("manifiesto")
+    man["grupos"][2]["conteos"][1] += 1
+    r = run(tmp_path, *real, man=man)
+    assert r.returncode == 1
+    assert "manifest groups differ from emigrantes_sexo_edad.csv" in r.stdout
+
+
+def test_manifest_small_count_fails_the_schema(tmp_path: Path, real: tuple[dict, dict]) -> None:
+    man = committed("manifiesto")
+    man["grupos"][0]["conteos"][0] = 9
+    r = run(tmp_path, *real, man=man)
+    assert r.returncode == 1
+    assert "manifiesto: 9 is not valid under any of the given schemas" in r.stdout
+
+
+def test_manifest_odds_ratio_off_fails(tmp_path: Path, real: tuple[dict, dict]) -> None:
+    man = committed("manifiesto")
+    man["tamano"][1]["sin"][0] = 0.44
+    r = run(tmp_path, *real, man=man)
+    assert r.returncode == 1
+    assert "size band 5-6 sin [0.44, 0.421, 0.437] is not" in r.stdout
+
+
+def test_manifest_odds_ratios_swapped_fail(tmp_path: Path, real: tuple[dict, dict]) -> None:
+    man = committed("manifiesto")
+    t = man["tamano"][0]
+    t["con"], t["sin"] = t["sin"], t["con"]
+    r = run(tmp_path, *real, man=man)
+    assert r.returncode == 1
+    assert "size band 3-4 con" in r.stdout
+
+
+def test_desk_answer_edited_fails(tmp_path: Path, real: tuple[dict, dict]) -> None:
+    desk = committed("mesa")
+    desk["respuestas"][0]["answer_short"] += " Also more."
+    r = run(tmp_path, *real, desk=desk)
+    assert r.returncode == 1
+    assert f"desk answer {desk['respuestas'][0]['qid']}: answer_short differ from the recorded run" in r.stdout
+
+
+def test_desk_source_dropped_fails(tmp_path: Path, real: tuple[dict, dict]) -> None:
+    desk = committed("mesa")
+    desk["respuestas"][0]["citations"] = []
+    r = run(tmp_path, *real, desk=desk)
+    assert r.returncode == 1
+    assert "citations differ from the recorded run" in r.stdout
+    assert "has no source" in r.stdout
+
+
+def test_desk_order_changed_fails(tmp_path: Path, real: tuple[dict, dict]) -> None:
+    desk = committed("mesa")
+    desk["respuestas"].reverse()
+    r = run(tmp_path, *real, desk=desk)
+    assert r.returncode == 1
+    assert "desk questions differ from agent/recorded/index.json" in r.stdout

@@ -1,0 +1,55 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "gtm/site/mesa.schema.json",
+ "title": "Information desk: the recorded answers of the one sealed agent run, with their claims and sources",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["nota", "respuestas"],
+ "properties": {
+  "nota": {"type": "string", "minLength": 1},
+  "respuestas": {
+   "type": "array",
+   "minItems": 12,
+   "maxItems": 12,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["qid", "kind", "question", "run", "refused", "refusal_reason", "closest_honest_answer", "answer_short", "claims", "citations"],
+    "properties": {
+     "qid": {"type": "string", "pattern": "^q[0-9]{3}$"},
+     "kind": {"enum": ["numeric", "scan", "definition", "trap_small", "trap_scope", "trap_person", "trap_causal"]},
+     "question": {"type": "string", "minLength": 1},
+     "run": {"type": "string", "minLength": 1},
+     "refused": {"type": "boolean"},
+     "refusal_reason": {"type": ["string", "null"]},
+     "closest_honest_answer": {"type": ["string", "null"]},
+     "answer_short": {"type": "string", "minLength": 1},
+     "claims": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": ["text", "citation_ids"],
+       "properties": {"text": {"type": "string"}, "citation_ids": {"type": "array", "items": {"type": "string"}}}
+      }
+     },
+     "citations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": ["id", "kind", "source", "locator", "page", "crop", "status"],
+       "properties": {
+        "id": {"type": "string"},
+        "kind": {"enum": ["table_row", "scan_cell", "doc_section"]},
+        "source": {"type": "string"},
+        "locator": {"type": "string"},
+        "page": {"type": ["integer", "null"]},
+        "crop": {"type": ["string", "null"]},
+        "status": {"type": ["string", "null"]}
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

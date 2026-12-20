@@ -102,6 +102,58 @@ def check_gap(gap: dict, gap_csv: Path) -> list[str]:
     return out
 
 
+SIZE_REL_TOL = 0.005  # three significant digits are within half a percent of the full value
+
+
+def check_manifest(man: dict, groups_csv: Path, size_csv: Path) -> list[str]:
+    """Problems in the manifest: every group count as published, every odds ratio within rounding of its report."""
+    want = []
+    with groups_csv.open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            counts = [None if row[p].strip() == "" else int(float(row[p])) for p in man["periodos"]]
+            want.append({"sexo": row["sexo"], "edad": row["edad"], "conteos": counts})
+    out = [] if man["grupos"] == want else [f"manifest groups differ from {groups_csv.name}"]
+    full: dict[str, dict[str, list[float]]] = {}
+    with size_csv.open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["termino"].startswith("size_b"):
+                band = row["termino"][len("size_b") :]
+                full[band] = {k: [float(row[f"or_{k}{s}"]) for s in ("", "_inf", "_sup")] for k in ("con", "sin")}
+    if [t["banda"] for t in man["tamano"]] != list(full):
+        out.append(f"manifest size bands {[t['banda'] for t in man['tamano']]} differ from {list(full)}")
+    for t in man["tamano"]:
+        for k in ("con", "sin"):
+            ref = full.get(t["banda"], {}).get(k, [])
+            if len(ref) != len(t[k]) or any(
+                abs(a - b) > SIZE_REL_TOL * abs(b) for a, b in zip(t[k], ref, strict=False)
+            ):
+                out.append(f"size band {t['banda']} {k} {t[k]} is not {ref} rounded")
+    return out
+
+
+DESK_FROM_INDEX = ("qid", "kind", "question", "run")
+DESK_FROM_FILE = ("refused", "refusal_reason", "closest_honest_answer", "answer_short", "claims", "citations")
+
+
+def check_desk(desk: dict, root: Path) -> list[str]:
+    """Problems in the desk: every answer equal to its recorded file, sources on every answer, reasons on refusals."""
+    index = json.loads((root / "agent" / "recorded" / "index.json").read_text(encoding="utf-8"))
+    out = [] if desk["nota"] == index["note"] else ["desk note differs from agent/recorded/index.json"]
+    if [a["qid"] for a in desk["respuestas"]] != [e["qid"] for e in index["answers"]]:
+        out.append("desk questions differ from agent/recorded/index.json")
+        return out
+    for a, e in zip(desk["respuestas"], index["answers"], strict=True):
+        rec = json.loads((root / e["file"]).read_text(encoding="utf-8"))
+        bad = [k for k in DESK_FROM_INDEX if a[k] != e[k]] + [k for k in DESK_FROM_FILE if a[k] != rec[k]]
+        if bad:
+            out.append(f"desk answer {a['qid']}: {', '.join(bad)} differ from the recorded run")
+        if a["refused"] and not a["refusal_reason"]:
+            out.append(f"desk answer {a['qid']} refuses without a reason")
+        if not a["refused"] and not a["citations"]:
+            out.append(f"desk answer {a['qid']} has no source")
+    return out
+
+
 def main(argv: list[str]) -> int:
     """CLI entry point."""
     if len(argv) != N_ARGS:
@@ -110,7 +162,7 @@ def main(argv: list[str]) -> int:
     root, data = Path(argv[0]), Path(argv[1])
     problems = []
     loaded = {}
-    for name in ("tablero", "anios", "brecha"):
+    for name in ("tablero", "anios", "brecha", "manifiesto", "mesa"):
         obj = json.loads((data / f"{name}.json").read_text(encoding="utf-8"))
         schema = json.loads((root / "site" / "schemas" / f"{name}.schema.json").read_text(encoding="utf-8"))
         problems += [f"{name}: {e.message}" for e in jsonschema.Draft202012Validator(schema).iter_errors(obj)]
@@ -119,6 +171,12 @@ def main(argv: list[str]) -> int:
         problems += check_board(loaded["tablero"], published_sums(root / "reports" / "gap_map.csv"))
         problems += check_years(loaded["anios"], root / "reports" / "emigrantes" / "emigrantes_departamento_anio.csv")
         problems += check_gap(loaded["brecha"], root / "reports" / "gap_map.csv")
+        problems += check_manifest(
+            loaded["manifiesto"],
+            root / "reports" / "emigrantes" / "emigrantes_sexo_edad.csv",
+            root / "reports" / "robustez" / "sin_reagregar_comparacion.csv",
+        )
+        problems += check_desk(loaded["mesa"], root)
     for p in problems:
         sys.stdout.write(f"FAIL  {p}\n")
     sys.stdout.write(f"{'PASS' if not problems else 'FAIL'}  site data, {len(problems)} problem(s)\n")
