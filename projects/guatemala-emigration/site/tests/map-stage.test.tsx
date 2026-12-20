@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import type { Board, Years } from "../src/data/types";
+import type { Board, Gap, Years } from "../src/data/types";
 import { parseTopology, RAIL_X } from "../src/map/geometry";
-import { MapStage, railLabel, stageTitle } from "../src/map/MapStage";
+import { GAP_FILL, GAP_STEP, HATCH, MapStage, railLabel, stageTitle } from "../src/map/MapStage";
 
 const read = (p: string): unknown => JSON.parse(readFileSync(resolve(process.cwd(), p), "utf8"));
 const shapes = parseTopology(read("public/geo/muni2002.topo.json"));
@@ -148,5 +148,53 @@ describe("MapStage line order", () => {
     const c = render(<MapStage shapes={shapes} board={board} years={years} step={2} />).container;
     const w = [...c.querySelectorAll("path.map-flight")].map((l) => Number(l.getAttribute("stroke-width")));
     expect(w).toEqual([...w].sort((a, b) => a - b));
+  });
+});
+
+describe("MapStage gap step", () => {
+  const gap = read("public/data/brecha.json") as Gap;
+  const at = (step: number, g: Gap | null = gap) =>
+    render(<MapStage shapes={shapes} board={board} years={years} step={step} gap={g} />).container;
+
+  it("maps each class to its diverging token and hides nothing else", () => {
+    expect(GAP_STEP).toBe(5);
+    expect(GAP_FILL).toEqual({ more: "var(--data-div-3)", less: "var(--data-div-1)", none: "var(--surface-3)" });
+    expect(HATCH).toBe("url(#map-hatch)");
+  });
+
+  it("draws the 331 municipalities by class at step 5, hatched where suppressed", () => {
+    const c = at(5);
+    const munis = [...c.querySelectorAll("path.map-municipality")];
+    expect(munis).toHaveLength(331);
+    const byClass = (k: string) => munis.filter((m) => m.getAttribute("data-clase") === k);
+    expect(byClass("more")).toHaveLength(15);
+    expect(byClass("less")).toHaveLength(10);
+    expect(byClass("none")).toHaveLength(289);
+    expect(byClass("hidden")).toHaveLength(17);
+    for (const m of byClass("hidden")) expect(m.getAttribute("fill")).toBe(HATCH);
+    for (const k of ["more", "less", "none"] as const)
+      for (const m of byClass(k)) expect(m.getAttribute("fill")).toBe(GAP_FILL[k]);
+    expect(c.querySelector("pattern#map-hatch")).not.toBeNull();
+  });
+
+  it("keeps the departments as outlines on top and drops the lines and rail", () => {
+    const c = at(5);
+    for (const d of c.querySelectorAll("path.map-department")) {
+      expect(d.getAttribute("fill")).toBe("none");
+      expect(d.getAttribute("stroke")).toBe("var(--ink)");
+    }
+    const order = [...(c.querySelector("svg")?.children ?? [])].map((e) => e.getAttribute("class") ?? e.tagName);
+    expect(order.indexOf("map-municipalities")).toBeLessThan(order.indexOf("map-departments"));
+    expect(c.querySelector(".map-flights")).toBeNull();
+    expect(c.querySelector(".map-rail")).toBeNull();
+    expect(c.querySelector("#map-title")?.textContent).toBe(stageTitle(5));
+    expect(stageTitle(5)).toBe("Municipalities with more or less emigration than their 2002 conditions predicted");
+  });
+
+  it("shows no municipalities before step 5, or at step 5 without gap data", () => {
+    expect(at(4).querySelector(".map-municipalities")).toBeNull();
+    const c = at(5, null);
+    expect(c.querySelector(".map-municipalities")).toBeNull();
+    expect(c.querySelector('path.map-department[data-dept="13"]')?.getAttribute("fill")).toBe("var(--data-seq-5)");
   });
 });
