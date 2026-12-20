@@ -1264,3 +1264,22 @@ brief's command, and should have been named.
 - **Brief:** as above, with `site/tests/map-css.test.ts` in the final run (2 tests: the shared rule, and the phone
   block last). The new test fails on the old CSS (1 of 2). Dry run exit 0, chained with `&&` to the run.
 - **Comparison:** byte-identical to the reference. **Tool log:** 3 calls, 0 findings.
+
+## B-093: on phones the map and legend stay above the step text (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code edit brief (`site/src/map/map.css`, phone block only), 11.7 s in
+  the tool log; exit 0. **First attempt: accepted.** The first brief run through the new guard: `bash
+  scripts/dry_run.sh` exit 0 and its stamp, then `run_coder.sh`, chained with `&&`.
+- **Brief:** inside the phone block, the pinned map and legend above the steps (`z-index: 3`), the map capped at
+  `32vh`, and compact legend spacing (`--space-xs`), so the longest step fits below them on a 667 px screen.
+- **Tests:** a judge-written e2e test at 375x812 and 375x667 drives each of the five steps and checks, at the top,
+  middle and bottom of each element, that the legend title, the step heading and the step text are all on top. It
+  failed on the old CSS at step 1. A first version checked only centres and passed while step 2's heading was half
+  covered at 667 px (seen in the browser); it now checks three points. A first fix with a `40vh` cap still covered
+  that heading; the legend's default paragraph spacing was the larger cost (the legend was 246 px tall). Planted: the
+  pin not on top (2 of 2 fail), loose legend spacing (1 of 2). `site/tests/map-css.test.ts` gained a source check for
+  the three phone rules (fails on the old CSS).
+- **Found on the way:** `scripts/dry_run.sh` failed on its first real use (exit 2): it split the checker's path,
+  which contains "Claude Code", on the space. Its tests had used a fake command with no path. Fixed by quoting; the
+  tests now run fake checkers under a folder with a space (the unquoted version fails 3 of 5).
+- **Comparison:** byte-identical to the reference. **Tool log:** 3 calls, 0 findings.

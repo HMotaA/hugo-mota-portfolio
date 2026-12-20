@@ -8,8 +8,8 @@ import pytest
 
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
 NO_STAMP = 5
-PASS = "../stu dio/pass.py"
-FAIL = "../stu dio/fail.py"
+OK_CHECKER = "../stu dio/pass.py"
+BAD_CHECKER = "../stu dio/fail.py"
 
 
 def sh(cmd: str, cwd: Path, env: dict[str, str]) -> subprocess.CompletedProcess[str]:
@@ -44,10 +44,10 @@ def repo(tmp_path: Path) -> tuple[Path, dict[str, str]]:
 
 def test_dry_run_writes_a_stamp_only_on_exit_0(repo: tuple[Path, dict[str, str]]) -> None:
     r, env = repo
-    failed = sh(f"DRY_RUN_SCRIPT='{FAIL}' bash scripts/dry_run.sh brief.md", r, env)
+    failed = sh(f"DRY_RUN_SCRIPT='{BAD_CHECKER}' bash scripts/dry_run.sh brief.md", r, env)
     assert failed.returncode == 1
     assert not Path(env["DRY_RUN_STAMPS"]).exists()
-    passed = sh(f"DRY_RUN_SCRIPT='{PASS}' bash scripts/dry_run.sh brief.md", r, env)
+    passed = sh(f"DRY_RUN_SCRIPT='{OK_CHECKER}' bash scripts/dry_run.sh brief.md", r, env)
     assert passed.returncode == 0
     assert len(list(Path(env["DRY_RUN_STAMPS"]).iterdir())) == 1
 
@@ -56,7 +56,7 @@ def test_guard_passes_only_for_the_stamped_commit_and_text(repo: tuple[Path, dic
     r, env = repo
     check = "source scripts/dry_run_stamp.sh && require_dry_run brief.md"
     assert sh(check, r, env).returncode == NO_STAMP
-    sh(f"DRY_RUN_SCRIPT='{PASS}' bash scripts/dry_run.sh brief.md", r, env)
+    sh(f"DRY_RUN_SCRIPT='{OK_CHECKER}' bash scripts/dry_run.sh brief.md", r, env)
     assert sh(check, r, env).returncode == 0
     (r / "brief.md").write_text("# Brief, edited\n", encoding="utf-8")
     sh("git commit -qam edit", r, env)
@@ -82,6 +82,6 @@ def test_a_stamp_covers_one_brief_not_every_brief_at_that_commit(repo: tuple[Pat
     r, env = repo
     (r / "other.md").write_text("# Another brief\n", encoding="utf-8")
     sh("git add -A && git commit -qm other", r, env)
-    sh(f"DRY_RUN_SCRIPT='{PASS}' bash scripts/dry_run.sh brief.md", r, env)
+    sh(f"DRY_RUN_SCRIPT='{OK_CHECKER}' bash scripts/dry_run.sh brief.md", r, env)
     assert sh("source scripts/dry_run_stamp.sh && require_dry_run brief.md", r, env).returncode == 0
     assert sh("source scripts/dry_run_stamp.sh && require_dry_run other.md", r, env).returncode == NO_STAMP

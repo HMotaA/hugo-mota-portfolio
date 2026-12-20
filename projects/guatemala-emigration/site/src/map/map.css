@@ -100,7 +100,23 @@
     display: block;
   }
 
-  /* The panels are see-through; only the text box covers the map, at the bottom of the screen. */
+  /* The map and its legend stay on top; the step text scrolls beneath them and is read in the space below. */
+  .map-pin {
+    z-index: 3;
+  }
+
+  .map-stage {
+    max-height: 32vh;
+  }
+
+  /* A compact legend leaves room below the pinned block for the longest step on a 667 px screen. */
+  .map-legend p,
+  .map-legend ol,
+  .map-legend ul {
+    margin-block: var(--space-xs);
+  }
+
+  /* The panels are see-through; each text box sits at the bottom of the screen, below the pinned map. */
   .map-steps > li {
     min-height: 90vh;
     display: flex;

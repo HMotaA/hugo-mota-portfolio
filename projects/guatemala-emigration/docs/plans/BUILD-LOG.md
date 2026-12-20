@@ -887,7 +887,7 @@ Nothing else in M3 waits on this choice.
   the ink outlines and the hatch go into T-814. The gap legend and a third figures table carry the counts (15 more,
   10 less, 289 no clear gap, 17 hatched); step 5's text says the 65 municipalities of the four test departments are
   not a fresh test.
-- **Open, phone layout (2026-12-19).** At 375 px the step text box at the bottom of the pinned stage covers the map
+- **Fixed 2026-12-20 by B-093 (Hugo: "2 yes"). Was open, phone layout (2026-12-19).** At 375 px the step text box at the bottom of the pinned stage covers the map
   legend (only its first line shows), at step 5 and likely at every step. The figures table still gives every count.
   Next fix brief: the legend must stay visible on phones (above the map, or a shorter text box).
 - **Dry-run guard (2026-12-19, Hugo: "Add the guard").** `scripts/dry_run.sh <brief>` runs the studio's
