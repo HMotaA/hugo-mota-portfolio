@@ -122,4 +122,9 @@
   .map-steps > li[aria-current="step"] > h3 {
     border-inline-start: var(--space-focus-ring-width) solid var(--accent);
   }
+
+  /* The stage is about 375 px wide here, so 36 units read at about 13 px. */
+  .map-rail-label {
+    font-size: 36px;
+  }
 }

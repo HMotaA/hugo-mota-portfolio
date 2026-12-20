@@ -1161,3 +1161,14 @@ brief's command, and should have been named.
   size and font. Each old value planted back (rail, size, two labels) fails at least one test.
 - **Comparison:** byte-identical to the reference. **Tool log:** 6 calls (2 reads, 3 edits, the final run), 0
   findings.
+
+## B-086: the legend explains the rail, phone-sized rail labels (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code edit brief, 15.2 s in the tool log; exit 0. **First attempt:
+  accepted.**
+- **Brief:** the line legend says "2018* covers part of the year. No year: the year was not declared."; inside the
+  phone block, rail labels at 36 units (about 13 px on a 375 px stage). Reference ran: `npm --prefix site run check`,
+  77 of 77 tests. Dry run exit 0.
+- **Tests:** the legend test pins the new sentence; the phone rule is checked in the browser by the e2e test that
+  wires the section in (jsdom applies no media queries).
+- **Comparison:** byte-identical to the reference. **Tool log:** 5 calls, 0 findings.
