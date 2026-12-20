@@ -22,7 +22,9 @@ describe("App shell", () => {
       { id: "manifest", title: "Who left" },
       { id: "desk", title: "Ask the study" },
       { id: "findings", title: "What else" },
+      { id: "limits", title: "Limits and method" },
     ]);
+    expect(screen.getByRole("link", { name: "Limits and method" }).getAttribute("href")).toBe("#limits");
     expect(screen.getByRole("link", { name: "What else" }).getAttribute("href")).toBe("#findings");
     expect(screen.getByRole("link", { name: "Ask the study" }).getAttribute("href")).toBe("#desk");
     expect(screen.getByRole("link", { name: "Departures" }).getAttribute("href")).toBe("#board");
@@ -42,12 +44,12 @@ describe("App shell", () => {
     expect(lede?.textContent).toBe(STORYLINE);
   });
 
-  it("puts the board first, then the map, then the manifest, then the desk, then the findings, and the board loads from the site's base path", async () => {
+  it("puts the board first, then the map, then the manifest, then the desk, then the findings, then the limits, and the board loads from the site's base path", async () => {
     const f = vi.fn(() => Promise.resolve(new Response("", { status: 404 })));
     vi.stubGlobal("fetch", f);
     const { container } = render(<App />);
     const ids = [...container.querySelectorAll("main > section")].map((s) => s.id);
-    expect(ids).toEqual(["board", "map", "manifest", "desk", "findings"]);
+    expect(ids).toEqual(["board", "map", "manifest", "desk", "findings", "limits"]);
     expect(container.querySelector("main > section#board")?.previousElementSibling?.tagName).toBe("NAV");
     await waitFor(() => expect(container.querySelector(".board-empty")).not.toBeNull());
     expect(f.mock.calls.map((c) => (c as unknown[])[0])).toContain("/data/tablero.json");
