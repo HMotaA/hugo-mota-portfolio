@@ -969,3 +969,12 @@ Nothing else in M3 waits on this choice.
   showed 0 of 10 rows within 5 s). The test then passed 45 times in a row (15 alone, three full suites of 32) and the
   page snapshot was overwritten before it was read, so the cause is unknown: a data file loading late under load is
   the likely one. Logged, not fixed; the gate was rerun once on a new commit.
+- Root cause, found after a second gate failure (the scroll map at 1440 px, with the map, manifest and desk all
+  still "Loading" in the page snapshot): `site/scripts/serve-dist.mjs` Brotli-compressed every file on every request
+  on one thread, about 0.6 s of blocking work per page load (0.36 s for the script bundle, 0.17 s for the map). With
+  up to 10 browsers in parallel, requests queued past the tests' 5 s limits. Reproduced with 20 workers: 2 and 4 of
+  64 failed. Fix (judge-written test tooling): compress each file once and keep it. After: the same stress run takes
+  13 to 17 s instead of 46 s; at the default worker count, 192 of 192 passed over three repeated runs.
+- Still seen only at 20 workers (twice the default), not fixed: the map test can read step 3 where it expects step 2
+  (scroll timing), and the shell's axe scan can run while the board rows are mid-flip (contrast measured at partial
+  opacity). Both are test-timing issues at a load the gate does not use.

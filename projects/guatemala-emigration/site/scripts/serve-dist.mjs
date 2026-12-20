@@ -10,6 +10,13 @@ const ROOT = "dist";
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".woff2": "font/woff2", ".woff": "font/woff", ".svg": "image/svg+xml" };
 const port = Number(process.argv[2] ?? 4173);
+// Each file is compressed once and kept: compressing on every request (about 0.6 s of blocking work per page load)
+// made parallel end-to-end tests wait past their 5 s limits (2026-12-20). dist/ does not change while serving.
+const compressed = new Map();
+const brotliOnce = (file, body) => {
+  if (!compressed.has(file)) compressed.set(file, brotliCompressSync(body));
+  return compressed.get(file);
+};
 
 createServer((req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
@@ -20,5 +27,5 @@ createServer((req, res) => {
   const type = found ? (TYPES[extname(file)] ?? "application/octet-stream") : "text/html";
   const brotli = /\bbr\b/.test(String(req.headers["accept-encoding"] ?? "")) && !/woff2?$/.test(file);
   res.writeHead(found ? 200 : 404, { "content-type": type, ...(brotli ? { "content-encoding": "br" } : {}) });
-  res.end(brotli ? brotliCompressSync(body) : body);
+  res.end(brotli ? brotliOnce(found ? file : "404.html", body) : body);
 }).listen(port, "127.0.0.1");
