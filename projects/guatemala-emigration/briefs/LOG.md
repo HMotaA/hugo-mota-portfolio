@@ -1341,3 +1341,17 @@ brief's command, and should have been named.
   Since then the dry run and the run are written to log files, never piped, and chained with `&&`.
 - **Comparison:** byte-identical to the reference; the export on the real tables equals the committed files.
   **Tool log:** 7 calls, 0 findings.
+
+## B-097: the manifest table and the household-size warning (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, one new file (`site/src/manifest/ManifestTable.tsx`)
+  and the new types in `site/src/data/types.ts`, 47.9 s in the tool log; exit 0. **First attempt: accepted.**
+- **Brief:** the manifest as a captioned table of the 10 groups (sex by age at leaving) with the people still abroad
+  in 2018 by period, naming its 18 development departments and the 4 left-out test departments; a hidden count in
+  words; the largest-group sentence over the declared years; the household-size warning with both counts side by
+  side for each size band (95% intervals) and the sentence that the study does not read household size.
+- **Tests:** `site/tests/manifest-table.test.tsx` (8 tests on `manifiesto.json`). Planted, all 9 caught: an unknown
+  age code dropped, the undeclared column counted in the largest group, the smallest group named, a hidden count as
+  0, the two counts swapped, "7+" left as a code, a hyphen for "to" in intervals, a typed department count, raw
+  period codes in the header.
+- **Comparison:** byte-identical to the reference. **Tool log:** 7 calls, 0 findings.
