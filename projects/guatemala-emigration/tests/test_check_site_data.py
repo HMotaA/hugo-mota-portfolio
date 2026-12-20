@@ -13,8 +13,10 @@ DATA = ROOT / "site" / "public" / "data"
 SCRIPT = ROOT / "scripts" / "check_site_data.py"
 
 
-def run(tmp: Path, tab: dict, yrs: dict) -> subprocess.CompletedProcess[str]:
-    """Write both files to tmp and run the check against the real reports."""
+def run(tmp: Path, tab: dict, yrs: dict, gap: dict | None = None) -> subprocess.CompletedProcess[str]:
+    """Write the files to tmp (the committed gap map unless given) and run the check against the real reports."""
+    brecha = gap if gap is not None else json.loads((DATA / "brecha.json").read_text(encoding="utf-8"))
+    (tmp / "brecha.json").write_text(json.dumps(brecha), encoding="utf-8")
     (tmp / "tablero.json").write_text(json.dumps(tab), encoding="utf-8")
     (tmp / "anios.json").write_text(json.dumps(yrs), encoding="utf-8")
     cmd = [sys.executable, str(SCRIPT), str(ROOT), str(tmp)]
@@ -91,3 +93,25 @@ def test_wrong_argument_count() -> None:
     r = subprocess.run([sys.executable, str(SCRIPT)], capture_output=True, text=True, check=False)  # noqa: S603
     assert r.returncode == 2
     assert "usage" in r.stderr
+
+
+def test_gap_counts_and_hidden_classes(real: tuple[dict, dict]) -> None:
+    gap = json.loads((DATA / "brecha.json").read_text(encoding="utf-8"))
+    assert gap["conteos"] == {"more": 15, "less": 10, "none": 289, "hidden": 17}
+    assert sum(m["prueba"] for m in gap["municipios"]) == 65
+
+
+def test_suppressed_class_shown_fails(tmp_path: Path, real: tuple[dict, dict]) -> None:
+    gap = json.loads((DATA / "brecha.json").read_text(encoding="utf-8"))
+    hidden = next(m for m in gap["municipios"] if m["clase"] is None)
+    hidden["clase"] = "less"
+    r = run(tmp_path, *real, gap)
+    assert r.returncode == 1
+    assert f"municipality {hidden['id']}" in r.stdout
+
+
+def test_test_flag_dropped_fails(tmp_path: Path, real: tuple[dict, dict]) -> None:
+    gap = json.loads((DATA / "brecha.json").read_text(encoding="utf-8"))
+    for m in gap["municipios"]:
+        m["prueba"] = False
+    assert run(tmp_path, *real, gap).returncode == 1

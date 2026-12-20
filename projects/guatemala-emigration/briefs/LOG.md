@@ -1187,3 +1187,18 @@ brief's command, and should have been named.
   `npm run e2e` served whatever `dist/` held and never rebuilt; the gate was fresh only because `check` builds first.
   `e2e` now builds first, and the same plant fails (1 of 5).
 - **Comparison:** byte-identical to the reference. **Tool log:** 4 calls, 0 findings.
+
+## B-088: site data for the gap map (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code edit brief, 27.5 s in the tool log; exit 0. **First attempt:
+  accepted.**
+- **Brief:** a `gap` function in `src/site_export.py` and `main` writing `site/public/data/brecha.json`: each
+  municipality's class at 90% (more, less, none), no class where `y` is suppressed, the test-department flag, counts.
+  Reference ran: the whole suite, 1194 of 1194. Dry run exit 0.
+- **Tests:** 3 new and 2 updated in `tests/test_site_export.py`. **Planted bugs on the reference:** 6 (a suppressed
+  municipality's class shown, unsorted rows, no test flag, an unknown class read as none, no file, the hidden count
+  typed); all caught. On the real table: 15 more, 10 less, 289 no clear gap, 17 hidden, 65 in test departments.
+- **Judge's check:** `site/schemas/brecha.schema.json`, and `scripts/check_site_data.py` recomputes every class and
+  count from `reports/gap_map.csv`; planted: a suppressed municipality given a class, and the test flag dropped, both
+  fail. The site-data gate now also compares `brecha.json` byte for byte.
+- **Comparison:** byte-identical to the reference. **Tool log:** 5 calls, 0 findings.

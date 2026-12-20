@@ -875,4 +875,9 @@ Nothing else in M3 waits on this choice.
   `check_site_data.py`, not by `src/suppress.py`** (reason in the T-804a entry); planted: a board built with the 17
   suppressed municipalities counted fails with 8 problems (for example department 3, 76,967 households against the
   published 63,687). New gate: rebuild both files, compare byte for byte, run the check.
+- **Gap map data (2026-12-19, B-088).** `site/public/data/brecha.json`: over the 314 published municipalities, 15
+  more, 10 less and 289 no clear gap at 90%; the 17 suppressed municipalities carry no class (hatched on the map).
+  **Correction to the UI plan:** its "15 more, 18 less, 298 no clear gap" counted the suppressed municipalities' classes
+  (8 "less", 9 "none"), which the site must not show; the page uses the published counts. 65 municipalities are in
+  the 4 test departments, which were opened at step 9 and are not a clean holdout; the gap map step says so.
 

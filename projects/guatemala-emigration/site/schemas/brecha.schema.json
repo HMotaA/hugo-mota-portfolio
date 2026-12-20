@@ -1,0 +1,37 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "gtm/site/brecha.schema.json",
+ "title": "Gap map: each municipality's gap class at 90%, no class when its emigrant count is suppressed",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["nivel", "municipios", "conteos"],
+ "properties": {
+  "nivel": {"const": 90},
+  "municipios": {
+   "type": "array",
+   "minItems": 331,
+   "maxItems": 331,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "clase", "prueba"],
+    "properties": {
+     "id": {"type": "integer", "minimum": 101, "maximum": 2217},
+     "clase": {"enum": ["more", "less", "none", null]},
+     "prueba": {"type": "boolean"}
+    }
+   }
+  },
+  "conteos": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["more", "less", "none", "hidden"],
+   "properties": {
+    "more": {"type": "integer", "minimum": 0},
+    "less": {"type": "integer", "minimum": 0},
+    "none": {"type": "integer", "minimum": 0},
+    "hidden": {"type": "integer", "minimum": 0}
+   }
+  }
+ }
+}

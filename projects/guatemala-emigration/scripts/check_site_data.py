@@ -80,6 +80,28 @@ def check_years(yrs: dict, year_csv: Path) -> list[str]:
     return out
 
 
+CLASS = {"mas": "more", "menos": "less", "ninguno": "none"}
+
+
+def check_gap(gap: dict, gap_csv: Path) -> list[str]:
+    """Problems in the gap map against reports/gap_map.csv: no class where y is suppressed, the rest as published."""
+    want: dict[int, tuple[str | None, bool]] = {}
+    with gap_csv.open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            hidden = row["y"].strip() == ""
+            want[int(row["muni_2002"])] = (None if hidden else CLASS[row["marca"]], row["conjunto"] == "prueba")
+    out = []
+    got = {m["id"]: (m["clase"], m["prueba"]) for m in gap["municipios"]}
+    if sorted(got) != sorted(want):
+        out.append("gap map municipalities differ from reports/gap_map.csv")
+    out += [f"municipality {k}: {got.get(k)} differs from {v}" for k, v in sorted(want.items()) if got.get(k) != v]
+    counts = {c: sum(1 for v in want.values() if v[0] == c) for c in ("more", "less", "none")}
+    counts["hidden"] = sum(1 for v in want.values() if v[0] is None)
+    if gap["conteos"] != counts:
+        out.append(f"gap counts {gap['conteos']} differ from {counts}")
+    return out
+
+
 def main(argv: list[str]) -> int:
     """CLI entry point."""
     if len(argv) != N_ARGS:
@@ -88,7 +110,7 @@ def main(argv: list[str]) -> int:
     root, data = Path(argv[0]), Path(argv[1])
     problems = []
     loaded = {}
-    for name in ("tablero", "anios"):
+    for name in ("tablero", "anios", "brecha"):
         obj = json.loads((data / f"{name}.json").read_text(encoding="utf-8"))
         schema = json.loads((root / "site" / "schemas" / f"{name}.schema.json").read_text(encoding="utf-8"))
         problems += [f"{name}: {e.message}" for e in jsonschema.Draft202012Validator(schema).iter_errors(obj)]
@@ -96,6 +118,7 @@ def main(argv: list[str]) -> int:
     if not problems:
         problems += check_board(loaded["tablero"], published_sums(root / "reports" / "gap_map.csv"))
         problems += check_years(loaded["anios"], root / "reports" / "emigrantes" / "emigrantes_departamento_anio.csv")
+        problems += check_gap(loaded["brecha"], root / "reports" / "gap_map.csv")
     for p in problems:
         sys.stdout.write(f"FAIL  {p}\n")
     sys.stdout.write(f"{'PASS' if not problems else 'FAIL'}  site data, {len(problems)} problem(s)\n")

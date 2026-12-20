@@ -16,6 +16,8 @@ DECIMALS = 2
 N_ARGS = 2
 GAP_MAP = "reports/gap_map.csv"
 YEAR_TABLE = "reports/emigrantes/emigrantes_departamento_anio.csv"
+GAP_LEVEL = 90
+CLASSES = {"mas": "more", "menos": "less", "ninguno": "none"}
 
 
 def status(share: float, national: float) -> str:
@@ -77,6 +79,25 @@ def years(t: pd.DataFrame) -> dict[str, Any]:
     return {"anios": labels, "departamentos": deps, "nacional": nacional}
 
 
+def gap(g: pd.DataFrame) -> dict[str, Any]:
+    """Return each municipality's gap class at GAP_LEVEL (None when its y is suppressed), its test flag and counts.
+
+    Rows sorted by muni_2002; clase is CLASSES[marca] for published rows only, so a suppressed municipality shows no
+    class; prueba is True for the test-department set; conteos counts more, less, none and hidden (None) rows.
+    """
+    rows = [
+        {
+            "id": int(r.muni_2002),
+            "clase": None if pd.isna(r.y) else CLASSES[str(r.marca)],
+            "prueba": r.conjunto == "prueba",
+        }
+        for r in g.sort_values("muni_2002").itertuples()
+    ]
+    conteos = {c: sum(1 for x in rows if x["clase"] == c) for c in ("more", "less", "none")}
+    conteos["hidden"] = sum(1 for x in rows if x["clase"] is None)
+    return {"nivel": GAP_LEVEL, "municipios": rows, "conteos": conteos}
+
+
 def write_json(obj: dict[str, Any], path: Path) -> None:
     """Write obj as UTF-8 JSON, one space indent, no NaN, ending with a newline."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -84,15 +105,17 @@ def write_json(obj: dict[str, Any], path: Path) -> None:
 
 
 def main(argv: list[str]) -> int:
-    """CLI: project_root out_dir; writes tablero.json and anios.json and prints a summary line."""
+    """CLI: project_root out_dir; writes tablero.json, anios.json and brecha.json and prints a summary line."""
     if len(argv) != N_ARGS:
         raise ValueError(f"usage: site_export <project_root> <out_dir>; got {len(argv)} arguments")
     root, out = Path(argv[0]), Path(argv[1])
     names = {code: name for name, code in DEPT_CODES.items()}
-    tab = board(pd.read_csv(root / GAP_MAP), names)
+    gap_map = pd.read_csv(root / GAP_MAP)
+    tab = board(gap_map, names)
     yrs = years(pd.read_csv(root / YEAR_TABLE, dtype={"anio": str}))
     write_json(tab, out / "tablero.json")
     write_json(yrs, out / "anios.json")
+    write_json(gap(gap_map), out / "brecha.json")
     counts = {s: sum(1 for r in tab["departamentos"] if r["estado"] == s) for s in ("above", "near", "below")}
     sys.stdout.write(json.dumps({"departamentos": len(tab["departamentos"]), **counts}) + "\n")
     return 0
