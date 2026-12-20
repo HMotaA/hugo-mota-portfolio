@@ -1300,3 +1300,23 @@ brief's command, and should have been named.
 - **Found on the way:** `site/tests/map-legend.test.tsx` failed in shuffled order (two legends rendered); it now
   cleans up after each test, 8 shuffled runs pass.
 - **Comparison:** byte-identical to the reference. **Tool log:** 5 calls, 0 findings.
+
+## B-095: the departures board on the page, with its states (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, two new files (`site/src/board/Departures.tsx`,
+  `site/src/board/board.css`) and two edits (`site/src/App.tsx`, `site/src/styles.css`), 56.5 s in the tool log;
+  exit 0. **First attempt: accepted.** Dry run exit 0 and its stamp, then `run_coder.sh`.
+- **Brief:** the board section before the scroll map, with a blank 22-row board while loading, "No departures
+  loaded" with a repository link when the file is missing, one sentence and Retry on a failure, the national line and
+  the ecological sentence; off-white on near-black from the tokens, a one-time row flip (none under reduced motion),
+  the count column hidden under 600 px; the storyline as the lede under the title.
+- **Tests:** `site/tests/departures.test.tsx` (every state, retry), `site/tests/app.test.tsx` (section order,
+  storyline), `site/tests/board-css.test.ts` (source checks), `site/e2e/board.spec.ts` (22 rows at 1440 and 375 px,
+  no overflow, the longest name on one line, the count column only on wide screens, no animation under reduced motion,
+  axe on the settled board). Planted, all 14 caught: wrong path, 21 blank rows, no status role, wrong empty text, a
+  dead Retry, no ecological sentence, no national line, map before board, no lede, a reduced-motion rule that still
+  animates, no phone rule, the caption left off-white on the light page, the small data size, no lede measure.
+- **Found on the way:** axe failed on rows still mid-flip (part-faded letters). The e2e specs now wait for the page's
+  animations to finish before axe reads it; the settled board passes. The judge also raised the board type from the
+  13 px data size to the 18 px lede size, after a look in the browser, before the brief.
+- **Comparison:** byte-identical to the reference. **Tool log:** 11 calls, 0 findings.

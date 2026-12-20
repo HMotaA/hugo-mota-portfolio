@@ -1,14 +1,24 @@
+import { Departures } from "./board/Departures";
 import { ScrollMap } from "./map/ScrollMap";
 
 // The page shell. Sections (board, scroll map, manifest, information desk, findings, limits and method) are added one
-// brief at a time, in the order of docs/ui-plan.md; the board will come before the map.
-export const SECTIONS: readonly { id: string; title: string }[] = [{ id: "map", title: "Where and when" }];
+// brief at a time, in the order of docs/ui-plan.md.
+export const SECTIONS: readonly { id: string; title: string }[] = [
+  { id: "board", title: "Departures" },
+  { id: "map", title: "Where and when" },
+];
+
+// The one sentence every section serves (docs/ui-plan.md, approved by Hugo on 2026-12-19).
+export const STORYLINE =
+  "Emigration leaves Guatemala from a few places, and nothing in the 2002 census predicted where people left in " +
+  "2008 to 2018 detectably better than where they had already been leaving.";
 
 export function App() {
   return (
     <>
       <header>
         <h1>Guatemala emigration, 2008 to 2018</h1>
+        <p className="lede">{STORYLINE}</p>
       </header>
       <main>
         <nav aria-label="Sections">
@@ -20,6 +30,7 @@ export function App() {
             ))}
           </ol>
         </nav>
+        <Departures base={import.meta.env.BASE_URL} />
         <ScrollMap base={import.meta.env.BASE_URL} />
       </main>
       <footer>

@@ -37,3 +37,11 @@ a {
   outline: var(--space-focus-ring-width) solid var(--focus);
   outline-offset: var(--space-focus-ring-offset);
 }
+
+.lede {
+  font-family: var(--font-lede-family);
+  font-size: var(--font-lede-size);
+  line-height: var(--font-lede-line-height);
+  font-weight: var(--font-lede-weight);
+  max-width: var(--space-measure);
+}
