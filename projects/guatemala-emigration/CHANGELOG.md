@@ -9,6 +9,8 @@ Newest first. Every change gets an entry.
   subsets from Google Fonts, unchanged, under the SIL Open Font License 1.1; the licences ship with the site in
   `licences/`. The heading face is preloaded. Lighthouse (phone, median of 3): performance 100, accessibility 100,
   best practices 96, LCP 1,111 ms, CLS 0.000.
+- The departures board fits a 320 px phone screen (the WCAG reflow width): it was 6 px too wide and the page
+  scrolled sideways. On screens up to 360 px its cells and type tighten; an end-to-end test checks 320 px.
 
 ## 2026-12-20: M8 finishing (branch feat/gtm-m8-finish)
 

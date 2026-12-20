@@ -962,3 +962,6 @@ Nothing else in M3 waits on this choice.
   three (variable Epilogue and Inter, Plex Mono 500), under the four-file limit.
 - No metric-matched fallback: Lighthouse measured CLS 0.000 with `font-display: swap`.
 - Found, not fixed: the board overflows a 320 px screen by 6 px, before and after the fonts (WCAG 1.4.10).
+- Hugo's yes ("Yes, both", 2026-12-20): fix the 320 px board on this branch (B-112) and delete the merged
+  feat/gtm-m8-finish (deleted on GitHub and the Mac after checking 1e9277c is in the base). The fix tightens padding
+  and type up to 360 px; type alone left the board 4 px past the page margin, padding alone fit with 0 px to spare.

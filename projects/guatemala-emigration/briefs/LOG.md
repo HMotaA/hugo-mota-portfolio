@@ -1575,3 +1575,17 @@ brief's command, and should have been named.
   passed (1 skipped by design).
 - **Comparison:** byte-identical to the reference. **Tool log:** 6 calls, 0 findings. Judge: 201 of 201 in random
   order; Lighthouse median LCP 1,111 ms, CLS 0.000; sweep, poster frame, layout at 375 and token drift pass.
+
+## B-112: the departures board fits a 320 px screen (M8 finishing)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, one edit (`site/src/board/board.css`), 14.1 s wall in the
+  tool log; exit 0. **First attempt: accepted.**
+- **Brief:** from the UI audit: at 320 px the board needed 310 px of the page's 288, so the page scrolled 6 px
+  sideways (WCAG 1.4.10), before and after the fonts. Up to 360 px the cells take the smallest inline padding and the
+  text the small type token.
+- **Tests:** `site/tests/board-css.test.ts` (the rule exactly, after the 600 px block); `site/e2e/reflow.spec.ts` (at
+  320 px: no sideways scroll, the board inside the page margins, all 22 rows). Red on the old code (2 tests).
+  Planted, 4 of 4 caught (breakpoint 300 px, type only, padding only, a raw size). Reference: 202 of 202 tests,
+  build, e2e 32 passed (1 skipped by design).
+- **Comparison:** byte-identical to the reference. **Tool log:** 4 calls, 0 findings. Judge: 202 of 202 in random
+  order; layout at 320, 375 and 1280, sweep, poster frame and token drift pass.
