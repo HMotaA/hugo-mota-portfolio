@@ -77,3 +77,37 @@ test("the gap legend lays out like the band legend, with no list markers", async
     .evaluate((el) => [getComputedStyle(el).listStyleType, getComputedStyle(el).display]);
   expect(style).toEqual(["none", "flex"]);
 });
+
+// Phones: the map and its legend stay on top; each step's text is read in the space below them (B-093).
+for (const [w, h] of [
+  [375, 812],
+  [375, 667],
+] as const) {
+  test(`at ${w}x${h} no step text covers the legend, and each step's text is readable`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto("/");
+    for (const n of [1, 2, 3, 4, 5]) {
+      const p = page.locator(`.map-steps > li[data-step="${n}"] p`);
+      await p.evaluate((el) => el.scrollIntoView({ block: "end" }));
+      await page.waitForTimeout(150);
+      const hits = await page.evaluate((step) => {
+        const at = (el: Element | null) => {
+          const r = el?.getBoundingClientRect();
+          if (!r) return "missing";
+          const x = r.left + Math.min(r.width / 2, 40);
+          const ok = [r.top + 2, r.top + r.height / 2, r.bottom - 2].every((y) => {
+            const hit = document.elementFromPoint(x, y);
+            return hit !== null && el?.contains(hit) === true;
+          });
+          return ok ? "visible" : "covered";
+        };
+        return {
+          legend: at(document.querySelector(".map-legend-title")),
+          heading: at(document.querySelector(`.map-steps > li[data-step="${step}"] h3`)),
+          text: at(document.querySelector(`.map-steps > li[data-step="${step}"] p`)),
+        };
+      }, n);
+      expect(hits, `step ${n}`).toEqual({ legend: "visible", heading: "visible", text: "visible" });
+    }
+  });
+}

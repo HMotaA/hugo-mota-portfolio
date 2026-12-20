@@ -19,4 +19,13 @@ describe("map.css", () => {
     expect(css.slice(media).match(/^\}$/gm)).toHaveLength(1);
     expect(css.trimEnd().endsWith("}")).toBe(true);
   });
+
+  it("keeps the map and legend above the step text on phones, compact enough for a 667 px screen", () => {
+    const phone = css.slice(css.lastIndexOf("@media (max-width: 820px)"));
+    expect(phone).toContain(".map-pin {\n    z-index: 3;\n  }");
+    expect(phone).toContain(".map-stage {\n    max-height: 32vh;\n  }");
+    expect(phone).toContain(
+      ".map-legend p,\n  .map-legend ol,\n  .map-legend ul {\n    margin-block: var(--space-xs);\n  }",
+    );
+  });
 });
