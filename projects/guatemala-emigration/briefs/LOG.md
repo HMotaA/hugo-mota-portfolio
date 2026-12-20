@@ -1252,8 +1252,9 @@ brief's command, and should have been named.
   run (lint and build) checked nothing that fails on the starting code, because the CSS was only tested in the
   browser suite, which the coder may not run. **Root cause:** a command that did not stop on failure, plus a CSS
   brief with no fast acceptance test. **Prevention:** the dry run and the coder run are always one `&&` chain (applied
-  for the second run); a CSS brief gets a source test (`site/tests/map-css.test.ts`) that fails first. A guard in
-  `scripts/run_coder.sh` that refuses a brief without a passing dry run for its commit is proposed to Hugo.
+  for the second run); a CSS brief gets a source test (`site/tests/map-css.test.ts`) that fails first. Guard, added on
+  Hugo's word the same day: `scripts/run_coder.sh` refuses (exit 5) a brief with no stamp from `scripts/dry_run.sh`
+  for the current commit and the brief's bytes; `tests/test_dry_run_guard.py`, 5 tests, 4 plants caught.
 - **Found by the judge's look:** the gap legend showed default list bullets at step 5 (1,211 px, built site); an e2e
   test of the computed style fails on the old CSS (1 of 8) and passes on the reference.
 

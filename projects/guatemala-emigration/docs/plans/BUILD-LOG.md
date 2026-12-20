@@ -890,4 +890,11 @@ Nothing else in M3 waits on this choice.
 - **Open, phone layout (2026-12-19).** At 375 px the step text box at the bottom of the pinned stage covers the map
   legend (only its first line shows), at step 5 and likely at every step. The figures table still gives every count.
   Next fix brief: the legend must stay visible on phones (above the map, or a shorter text box).
+- **Dry-run guard (2026-12-19, Hugo: "Add the guard").** `scripts/dry_run.sh <brief>` runs the studio's
+  `dry_run_brief.py` and, only on exit 0, writes a stamp named by the HEAD commit and the brief's SHA-256 under
+  `~/gtm-work/dry-run-stamps/` (outside the repo). `scripts/run_coder.sh` refuses with exit 5 when that stamp is
+  missing, before the coder starts. `tests/test_dry_run_guard.py` (5 tests, in a throwaway repo; the coder is never
+  started) caught 4 plants: no stamp check before the coder call, a stamp written after a failed dry run, a stamp
+  that ignores which brief it was for (it first survived; a second-brief test was added), and a brief edited after
+  its stamp. The studio's `coder-brief` skill is unchanged; the same guard there is a studio proposal.
 

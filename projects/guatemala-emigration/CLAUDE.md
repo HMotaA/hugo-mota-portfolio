@@ -74,7 +74,8 @@ says to. Everything else you decide, record in BUILD-LOG, and keep going.
 ### Code by the local coder
 
 Use the studio skills exactly: `coder-brief` (acceptance tests and a hidden reference first, run on the full data;
-plants including boundary cases and spies; `dry_run_brief.py` must exit 0; commit tests and brief; run
+plants including boundary cases and spies; commit tests and brief; `bash scripts/dry_run.sh briefs/B-0NN-<name>.md` must exit 0 (it runs `dry_run_brief.py`
+and writes the stamp that `run_coder.sh` requires for that commit and brief, so a failed dry run cannot start the coder); run
 `scripts/run_coder.sh briefs/B-0NN-<name>.md <log-dir>`) and then `judge-review` (tests and lint, tool-log audit,
 exact comparison with the reference, code reading, decide and log). Brief numbers continue from the last in
 `briefs/` (B-021 at 884ef51). Numeric briefs: 4 functions plus `main` at most (F-019). The coder fixes its own code
