@@ -39,3 +39,5 @@ npm --prefix site audit --audit-level=high
 python3 ../../../studio/skills/design-system/scripts/design_check.py ../../../studio/skills/design-system/DESIGN.md site/design/DESIGN.md --sibling site/audit/siblings/customer-behavior-lab-accent.md
 T=$(mktemp -d) && python3 ../../../studio/skills/design-system/scripts/export_tokens.py ../../../studio/skills/design-system/DESIGN.md site/design/DESIGN.md --css $T/tokens.css --ts $T/tokens.ts >/dev/null && cmp $T/tokens.css site/src/tokens.css && cmp $T/tokens.ts site/src/tokens.ts
 python3 ../../../studio/skills/ui-audit/scripts/palette_check.py site/src/tokens.css site/audit/pairs.json --design ../../../studio/skills/design-system/DESIGN.md --design site/design/DESIGN.md
+# M8 map geometry (T-802b): the committed TopoJSON is what the build makes from the boundary file (Mac only)
+T=$(mktemp -d) && node site/geo/build-geo.ts data/geo/geoBoundaries-GTM-ADM2.geojson data/geo/poligonos_a_muni2002.csv $T/m.json >/dev/null && cmp $T/m.json site/public/geo/muni2002.topo.json

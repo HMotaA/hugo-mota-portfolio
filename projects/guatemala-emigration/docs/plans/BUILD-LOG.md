@@ -838,4 +838,16 @@ Nothing else in M3 waits on this choice.
   found as a real folder of iCloud placeholders from the first install, and the tool links were gone. Both copies went
   to the Trash; `site/scripts/install.sh` now installs into `~/gtm-work/site-deps/` (outside iCloud, like the Python
   environment) and links `site/node_modules` to it. Same lock, 358 packages, 0 vulnerabilities.
+- **T-802b map geometry (2026-12-19, Hugo: "Keep, build the map").** B-077 (coder, accepted first attempt) adds
+  `site/geo/build-geo.ts`; `npm --prefix site run geo` writes `site/public/geo/muni2002.topo.json`: 331
+  municipalities on 2002 boundaries (the 9 created after 2002 merged into their parents), 22 departments, 2 lakes,
+  155,238 bytes (about 52 KB compressed), under the 400 KB budget. Settings: quantization 1e5 after simplifying, and
+  simplification keeping the top 85% of points by weight (`KEEP_QUANTILE` 0.15), chosen over 0.08 (114 KB, one
+  municipality 11.4% short of its area) and 0.25 (210 KB): at 0.15 no municipality's area is off by more than 3.3%
+  and 312 of 331 municipal centres from `data/derived/geo_2002.csv` stay inside their shape, the same count as the
+  full boundaries. The BUILD-ORDER acceptance "centroids within 5 km for 95%" was replaced at T-802a by this
+  containment count. `site/tests/geo-output.test.ts` checks the committed file (size, codes and departments against
+  the match table, 22 departments, 2 lakes, winding, containment of at least 312); planted faults (a
+  Huehuetenango/Cobán swap, a missing municipality, one shape inside-out) each fail it. A new gate rebuilds the file
+  from the boundary file and compares it byte for byte; it needs `scripts/fetch_geo.sh` on a new Mac.
 

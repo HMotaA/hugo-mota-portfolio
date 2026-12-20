@@ -28,3 +28,11 @@ municipalities on 2002 boundaries is T-802's job (names checked against centroid
 - **License:** CC BY 3.0 IGO; attribution and citation in `LICENSES.md`.
 - **Not committed:** `.gitignore` leaves it out; `scripts/fetch_geo.sh` fetches the same snapshot and fails on any
   hash difference.
+
+## Site geometry (T-802b)
+
+`site/public/geo/muni2002.topo.json` is built from the boundary file and `poligonos_a_muni2002.csv` by
+`npm --prefix site run geo` (`site/geo/build-geo.ts`): rings rewound for d3, simplified (`KEEP_QUANTILE` 0.15),
+merged to 331 municipalities and 22 departments, lakes kept apart, quantized to 1e5. A gate rebuilds it and compares
+it byte for byte.
+

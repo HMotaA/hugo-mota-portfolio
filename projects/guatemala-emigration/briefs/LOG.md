@@ -994,3 +994,23 @@ brief's command, and should have been named.
 - **Comparison:** byte-identical to the reference; its output on the real file is byte-identical to the reference's.
 - **Tool log** (`log_audit.py`): 3 calls, 0 findings. No command names `gtm-private`.
 
+
+## B-077: build the site's map geometry (M8 T-802b)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 46 s (40.0 s in the tool log, 92% generating); exit 0.
+  **First attempt: accepted.**
+- **Brief:** one new file (`site/geo/build-geo.ts`), 5 functions plus `main`, run by Node's own type stripping;
+  topojson-server, topojson-simplify (types in the judge's `site/geo/topojson-modules.d.ts`) and topojson-client.
+  Reference ran: the whole site suite, 16 of 16. Dry run exit 0.
+- **Tests:** `site/tests/geo-build.test.ts`, 13 on made-up squares wound as RFC 7946 files are (columns found by
+  name, blank codes, repeated id, rewind of both area types and of nothing else, input left unchanged, code order
+  with a four-digit code, departments, the lake, unmatched shape, unmatched row, pinned settings), passed twice in
+  shuffled order. **Planted bugs on the reference:** 9 (no rewind, no sort, string sort, ring reversed in place, no
+  quantize, department dropped, missing shape ignored, lake kept as land, fixture order); all caught except "lake
+  kept as land", which changes nothing (a lake has no code, so it is never merged).
+- **Comparison:** byte-identical to the reference; its output on the real boundaries is byte-identical to the
+  reference's (155,238 bytes; 331 municipalities, 22 departments, 2 lakes).
+- **Tool log** (`log_audit.py`): 2 calls, 0 findings. No command names `gtm-private`.
+- **Judge findings on the way (before the brief):** geoBoundaries winds rings anticlockwise, so every merged shape
+  first came out inside-out for d3 (area of the globe minus the shape); and `simplify` drops the quantization, which
+  is why the quantization setting first changed the size by under 1%. Both fixed in the reference.

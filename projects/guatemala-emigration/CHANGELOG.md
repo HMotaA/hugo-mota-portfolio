@@ -2,6 +2,12 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-19: M8 map geometry (T-802b)
+
+- `site/public/geo/muni2002.topo.json`: Guatemala's 331 municipalities on 2002 boundaries, its 22 departments and
+  2 lakes, in one 155 KB file built from geoBoundaries (CC BY 3.0 IGO). No coordinate finer than the municipal
+  boundary.
+
 ## 2026-12-19: M8 design tokens (T-803)
 
 - `site/design/DESIGN.md`: the Salidas colours on the studio base, light only. A boarding-orange accent, five ink-blue
