@@ -20,7 +20,7 @@ describe("finding lines", () => {
   it("states the prediction verdict from the flag and names the best model", () => {
     expect(predictionLines(data.prediccion)).toEqual([
       "None of the 5 models beat the baseline that uses only earlier emigration.",
-      "The best, the Gaussian process with earlier emigration as its linear mean (e), cut the mean absolute error by +0.316 percentage points (95% interval −0.135 to +0.716); the rule needed at least 0.5 with the interval above zero.",
+      "The best, the Gaussian process with earlier emigration as its linear mean (e), had an estimated gain in mean absolute error of +0.316 percentage points (95% interval −0.135 to +0.716); the rule needed at least 0.5 with the interval above zero.",
     ]);
     expect(predictionLines({ ...data.prediccion, supera: true })[0]).toBe(
       "At least one of the 5 models beat the baseline that uses only earlier emigration.",
@@ -29,7 +29,7 @@ describe("finding lines", () => {
 
   it("states the Part 4 rate with the wording rule", () => {
     expect(part4Line(data.parte4)).toBe(
-      "People in the 18 development departments in 2008–2017 left at about 0.16% a year, and were still abroad in 2018: 126,202 departures in 78,047,224 person-years. The rates by trait come from a logistic regression, the only model of the bake-off inside its calibration limits.",
+      "People in the 18 development departments in 2008–2017 left at about 0.16% a year, and were still abroad in 2018: 126,202 departures in 78,047,224 person-years. The yearly rates by trait, in the linked document, come from a logistic regression, the only model of the bake-off inside its calibration limits.",
     );
   });
 
@@ -42,7 +42,7 @@ describe("finding lines", () => {
   it("states each reader's error and whether any meets the bar", () => {
     expect(readerLines(data.lectores)).toEqual([
       "Two AI readers read the scanned 2002 report cell by cell. Qwen misread 64 of 2,315 cells (2.76%, upper bound 4.05%); Claude (reading blind) misread 51 of 2,351 cells (2.17%, upper bound 3.01%).",
-      "Neither meets the pre-registered bar on its own (error at most 0.5%, upper bound at most 1.0%): the readers help, but a person still checks.",
+      "Neither meets the pre-registered bar on its own (error at most 0.5%, upper bound at most 1.0%), so a person still checks the values.",
     ]);
     const wide = data.lectores.map((r, i) => (i === 0 ? { ...r, errores: 10, superior: 0.011 } : r));
     expect(readerLines(wide)[1]).toMatch(/^Neither meets/); // a low error with an upper bound past the bar

@@ -19,7 +19,7 @@ describe("FindingsList", () => {
     expect(articles.map((a) => a.querySelector("h3")?.textContent)).toEqual([
       "Two kinds of municipality",
       "What holds",
-      "Earlier emigration predicts as well as any model",
+      "No model beat earlier emigration",
       "Who left, year by year",
       "The money home",
       "Rebuilding the 2002 census",

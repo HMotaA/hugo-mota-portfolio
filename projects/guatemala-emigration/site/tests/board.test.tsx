@@ -50,7 +50,7 @@ describe("boardRows", () => {
 describe("nationalLine", () => {
   it("states the national rate, its base, the near rule and the lower bound", () => {
     expect(nationalLine(board)).toBe(
-      "National rate: 4.03% of households (129,614 of 3,213,140). Near means within 1 percentage point of it. " +
+      "National rate: 4.03% of households (129,614 of 3,213,140 in published municipalities). Near means within 1 percentage point of it. " +
         "A lower bound: households that left whole are not counted.",
     );
   });
