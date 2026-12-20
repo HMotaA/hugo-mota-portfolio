@@ -850,4 +850,18 @@ Nothing else in M3 waits on this choice.
   the match table, 22 departments, 2 lakes, winding, containment of at least 312); planted faults (a
   Huehuetenango/Cobán swap, a missing municipality, one shape inside-out) each fail it. A new gate rebuilds the file
   from the boundary file and compares it byte for byte; it needs `scripts/fetch_geo.sh` on a new Mac.
+- **T-804a year table and suppression (2026-12-19).** B-078 (coder, accepted first attempt) adds
+  `src/emigrant_years.py`; `.venv/bin/python -m src.emigrant_years <MIGRACION_BDP.csv>
+  reports/emigrantes/emigrantes_departamento_anio.csv` writes emigrants still abroad in 2018 by department (all 22)
+  and year of leaving 2008 to 2018, plus a not-declared bin: 192,724 emigrants, 264 cells, none hidden (smallest 29).
+  Recomputed by a second path: its period sums equal `emigrantes_departamento.csv` in all 18 development
+  departments, exactly. New family `emigrantes_anios_periodos` in `config/suppression_families.json` (the year table
+  and the period table over department x year x period cells): 0 hidden cells, 0 problems; a planted hidden year cell
+  (department 3, 2009) is recovered from its period total (29) and fails the audit. **Board family, changed from the
+  plan:** the board sums only the 314 published municipalities, which the audit's linear model cannot express (it
+  would treat a department total as covering the 17 hidden municipalities too and flag them falsely). Instead the
+  site export's tests will check that every board total equals the sum of its published municipal rows in
+  `reports/gap_map.csv`, which proves the board carries nothing beyond cells already shown. Also found for T-804: 8
+  of the 17 suppressed municipalities carry a gap class (`marca` "menos") in `gap_map.csv`; the site must hatch
+  them and show no class.
 

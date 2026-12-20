@@ -79,6 +79,11 @@
   "ocultas": 0,
   "recuperables": []
  },
+ "emigrantes_anios_periodos": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
  "emigrantes_area": {
   "bajo_minimo": [],
   "ocultas": 0,

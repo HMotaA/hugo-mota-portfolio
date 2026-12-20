@@ -2,6 +2,12 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-19: M8 emigrants by year of leaving (T-804a)
+
+- `reports/emigrantes/emigrantes_departamento_anio.csv`: emigrants still abroad in 2018, by department (all 22) and
+  year of leaving, 2008 to 2018, with a not-declared bin; 192,724 emigrants, no cell under 10. A year counts only
+  those who left that year and were still abroad in 2018, so early years are undercounted by design.
+
 ## 2026-12-19: M8 map geometry (T-802b)
 
 - `site/public/geo/muni2002.topo.json`: Guatemala's 331 municipalities on 2002 boundaries, its 22 departments and

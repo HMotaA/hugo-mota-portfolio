@@ -1014,3 +1014,20 @@ brief's command, and should have been named.
 - **Judge findings on the way (before the brief):** geoBoundaries winds rings anticlockwise, so every merged shape
   first came out inside-out for d3 (area of the globe minus the shape); and `simplify` drops the quantization, which
   is why the quantization setting first changed the size by under 1%. Both fixed in the reference.
+
+## B-078: count emigrants by department and year of leaving (M8 T-804a)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 43 s (37.9 s in the tool log, 81% generating); exit 0.
+  **First attempt: accepted.**
+- **Brief:** one new file (`src/emigrant_years.py`), 4 functions plus `main`, pandas and numpy. Reference ran: the
+  whole suite, 1171 of 1171. Dry run exit 0.
+- **Tests:** `tests/test_emigrant_years.py`, 13 on synthetic files in the 2018 layout with a byte-order mark (years
+  kept and dropped, period boundaries, full grid with zeros and order, a cell of exactly 10 kept, partners hidden
+  within a department's period and within a year column, ties to the first cell, a cascade that needs a second pass,
+  the not-declared bin, input unchanged, all 22 departments from `main`, wrong argument count), passed twice.
+  **Planted bugs on the reference:** 12 (threshold "more than 10", no year lines, whole-row lines, no shown check,
+  largest partner, one pass only, period split off by one, 2008 dropped, input mutated, only seen departments; the
+  first and sixth survived the first test set, and two tests were added before the brief); all caught.
+- **Comparison:** byte-identical to the reference; its table on the real file is byte-identical to the reference's
+  (192,724 emigrants, 264 cells, none hidden: the smallest cell is 29).
+- **Tool log** (`log_audit.py`): 4 calls, 0 findings. No command names `gtm-private`.
