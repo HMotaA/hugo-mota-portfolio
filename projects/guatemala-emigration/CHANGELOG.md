@@ -2,6 +2,13 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-19: M8 scroll map, first four steps
+
+- The page now has its first section, "Where and when": the 22 departments shaded by the share of households with
+  someone abroad in 2018, then lines from each department to the year its emigrants left, with four step paragraphs
+  built from the data, a legend, a table of the same figures, and the loading, missing-data and error states. Light
+  only; laptop and phone layouts checked in the browser. The gap map (step 5) comes next.
+
 ## 2026-12-19: M8 site data (T-804)
 
 - `make site-data` writes the departures board (`site/public/data/tablero.json`: 22 departments, share of households

@@ -1,6 +1,8 @@
-// T-803 scaffold: the page shell with an empty section list. Sections (board, scroll map, manifest, information
-// desk, findings, limits and method) are added one brief at a time, in the order of docs/ui-plan.md.
-export const SECTIONS: readonly { id: string; title: string }[] = [];
+import { ScrollMap } from "./map/ScrollMap";
+
+// The page shell. Sections (board, scroll map, manifest, information desk, findings, limits and method) are added one
+// brief at a time, in the order of docs/ui-plan.md; the board will come before the map.
+export const SECTIONS: readonly { id: string; title: string }[] = [{ id: "map", title: "Where and when" }];
 
 export function App() {
   return (
@@ -18,6 +20,7 @@ export function App() {
             ))}
           </ol>
         </nav>
+        <ScrollMap base={import.meta.env.BASE_URL} />
       </main>
       <footer>
         <p>

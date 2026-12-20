@@ -1172,3 +1172,18 @@ brief's command, and should have been named.
 - **Tests:** the legend test pins the new sentence; the phone rule is checked in the browser by the e2e test that
   wires the section in (jsdom applies no media queries).
 - **Comparison:** byte-identical to the reference. **Tool log:** 5 calls, 0 findings.
+
+## B-087: put the scroll map on the page (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code edit brief, 13.1 s in the tool log; exit 0. **First attempt:
+  accepted.**
+- **Brief:** `site/src/App.tsx` lists "Where and when" in the nav and renders `ScrollMap` after it, loading from the
+  base path. Reference ran: `npm --prefix site run check`, 78 of 78 tests, and `npm --prefix site run e2e`, 8 of 8.
+- **Tests:** `site/tests/app.test.tsx` (nav link to `#map`, the section after the nav, the topology requested from
+  the base path; planted: the section not wired in fails) and a new judge-written `site/e2e/map.spec.ts` at 1,440
+  and 375 px (22 departments, no lines at step 1, lines and `aria-current` at step 2 after scrolling, the stage still
+  in view, no sideways overflow, axe 0 violations, the "No year" label at least 11 px tall and inside the stage, the
+  figures table). **Found while planting:** removing the phone label rule did not fail the e2e run, because
+  `npm run e2e` served whatever `dist/` held and never rebuilt; the gate was fresh only because `check` builds first.
+  `e2e` now builds first, and the same plant fails (1 of 5).
+- **Comparison:** byte-identical to the reference. **Tool log:** 4 calls, 0 findings.
