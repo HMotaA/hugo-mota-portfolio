@@ -19,8 +19,8 @@ const fillOf = (c: HTMLElement, dept: number) =>
 describe("railLabel and stageTitle", () => {
   it("marks the last year as partial and names the undeclared bin", () => {
     expect(railLabel("2008", "2018")).toBe("2008");
-    expect(railLabel("2018", "2018")).toBe("2018 (part)");
-    expect(railLabel("no_declarado", "2018")).toBe("Not declared");
+    expect(railLabel("2018", "2018")).toBe("2018*");
+    expect(railLabel("no_declarado", "2018")).toBe("No year");
   });
 
   it("adds the lines to the title from step 2", () => {
@@ -86,6 +86,12 @@ describe("MapStage", () => {
     expect(top).toEqual({ dept: "13", anio: "2016", w: 14 });
   });
 
+  it("sets the rail labels at 20 units, in the data font", () => {
+    const rail = stage(2).querySelector(".map-rail");
+    expect(rail?.getAttribute("font-size")).toBe("20");
+    expect(rail?.getAttribute("font-family")).toBe("var(--font-data-family)");
+  });
+
   it("labels the 12 rail slots in order from step 2", () => {
     const labels = [...stage(2).querySelectorAll("text.map-rail-label")].map((t) => t.textContent);
     expect(labels).toEqual([
@@ -99,8 +105,8 @@ describe("MapStage", () => {
       "2015",
       "2016",
       "2017",
-      "2018 (part)",
-      "Not declared",
+      "2018*",
+      "No year",
     ]);
   });
 
@@ -108,8 +114,8 @@ describe("MapStage", () => {
     const c = stage(2);
     const end = (anio: string) =>
       c.querySelector(`path.map-flight[data-dept="13"][data-anio="${anio}"]`)?.getAttribute("d")?.split(" ").at(-1);
-    expect(end("2008")).toBe("880,16.0");
-    expect(end("no_declarado")).toBe("880,624.0");
+    expect(end("2008")).toBe("820,16.0");
+    expect(end("no_declarado")).toBe("820,624.0");
   });
 
   it("draws no line for a hidden or zero cell", () => {

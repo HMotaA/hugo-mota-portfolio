@@ -25,7 +25,7 @@ const TOPO = JSON.parse(readFileSync(new URL("../public/geo/muni2002.topo.json",
 describe("constants", () => {
   it("are the layout the plan draws", () => {
     expect([VIEW_WIDTH, VIEW_HEIGHT, MAP_WIDTH, RAIL_X, PAD, MIN_LINE, MAX_LINE]).toEqual([
-      1000, 640, 620, 880, 16, 0.5, 14,
+      1000, 640, 620, 820, 16, 0.5, 14,
     ]);
   });
 });
@@ -93,11 +93,11 @@ describe("railY", () => {
 
 describe("flightPath", () => {
   it("is a sideways cubic whose control points share the midpoint x", () => {
-    expect(flightPath([100, 200], 50)).toBe("M100.0,200.0C490.0,200.0 490.0,50.0 880,50.0");
+    expect(flightPath([100, 200], 50)).toBe("M100.0,200.0C460.0,200.0 460.0,50.0 820,50.0");
   });
 
   it("rounds to one decimal", () => {
-    expect(flightPath([100.04, 199.96], 50.06)).toBe("M100.0,200.0C490.0,200.0 490.0,50.1 880,50.1");
+    expect(flightPath([100.04, 199.96], 50.06)).toBe("M100.0,200.0C460.0,200.0 460.0,50.1 820,50.1");
   });
 });
 
