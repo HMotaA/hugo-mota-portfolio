@@ -16,7 +16,7 @@
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
     "gen:types": "node scripts/gen-types.mjs",
     "budgets": "node scripts/check-budgets.mjs",
-    "e2e": "playwright test",
+    "e2e": "npm run build && playwright test",
     "lighthouse": "node scripts/lighthouse.mjs",
     "geo": "node geo/build-geo.ts ../data/geo/geoBoundaries-GTM-ADM2.geojson ../data/geo/poligonos_a_muni2002.csv public/geo/muni2002.topo.json"
   },
