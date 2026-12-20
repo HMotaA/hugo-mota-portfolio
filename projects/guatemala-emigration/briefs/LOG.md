@@ -1443,3 +1443,15 @@ brief's command, and should have been named.
   section 6. The brief and its test file are removed; the work is split into B-103 (types, labels, number words and
   "What holds"), B-104 (the sentence of each finding) and B-105 (the component), each with its own test file, so no
   brief's typecheck sees a later brief's tests (F-016). The guard worked as designed; the brief writer sized it wrong.
+
+## B-103: the findings' number words and what holds (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, one new file (`site/src/findings/words.ts`) and the
+  findings types in `site/src/data/types.ts`, 49.1 s in the tool log; exit 0. **First attempt: accepted.**
+- **Brief:** the types for `hallazgos.json`, the labels, a rate from counts rounded once (`pct`), a stored number shown
+  with its own digits (`storedPct`, `signed`), the odds ratio with its stored interval, and the "What holds" verdicts
+  (Holm below 0.05 and a spatial z at or past 1.96) with the line naming what holds under every check.
+- **Tests:** `site/tests/findings-words.test.tsx`. Planted, all caught: 15 on the unsplit reference (one after a
+  boundary test was added: a reader with a low error but an upper bound past the bar), 7 again on the accepted code
+  with the split test file.
+- **Comparison:** byte-identical to the reference. **Tool log:** 6 calls, 0 findings.

@@ -83,3 +83,43 @@ export interface Desk {
   nota: string;
   respuestas: DeskAnswer[];
 }
+
+export interface FindingType {
+  tipo: number;
+  municipios: number;
+  cuota: number;
+  ic: [number, number];
+}
+
+export interface FindingHolds {
+  termino: string;
+  estimado: number;
+  ic: [number, number];
+  razon_odds: number;
+  razon_odds_ic: [number, number];
+  holm: number;
+  z_espacial: number;
+  lecturas: [number, number];
+}
+
+export interface FindingReader {
+  lector: string;
+  celdas: number;
+  errores: number;
+  superior: number;
+}
+
+export interface Findings {
+  tipos: {
+    k: number;
+    estable: boolean;
+    municipios: number;
+    grupos: FindingType[];
+    diferencias: { entrada: string; tipo_1: number; tipo_2: number }[];
+  };
+  se_sostiene: FindingHolds[];
+  prediccion: { modelos: number; mejor: string; mejora: number; ic: [number, number]; supera: boolean };
+  parte4: { eventos: number; persona_anios: number; ganador: string };
+  remesas: { hogares_si: number; hogares_no: number; municipios: number; municipios_mostrados: number };
+  lectores: FindingReader[];
+}
