@@ -1094,3 +1094,19 @@ brief's command, and should have been named.
   Accepted for now and noted for the design review: lines from the western departments cross other departments on
   their way east.
 - **Comparison:** byte-identical to the reference. **Tool log:** 4 calls, 0 findings.
+
+## B-082: the scroll map's step text and legend (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 37.5 s in the tool log (91% generating); exit 0.
+  **First attempt: accepted.**
+- **Brief:** two new files (`site/src/map/steps.ts`, `site/src/map/MapLegend.tsx`), 113 diff lines. Reference ran:
+  `npm --prefix site run check`, 56 of 56 tests. Dry run exit 0.
+- **Tests:** `site/tests/map-legend.test.tsx`, 8, on the committed data. They pin the four step paragraphs word for
+  word (Huehuetenango 11.28% against 4.03%; 180,356 with a declared year, 73.0% left in 2013 to 2018; the top three;
+  the largest year 2016 with 27,182; 12,368 undeclared), cover hidden national years, follow the board's order, and
+  check the band labels, swatches, national line and the step-2 line legend. One expected value in the first draft
+  was wrong by hand (68.4% for 68.26%) and was fixed before the brief. **Planted bugs on the reference:** 10 (late
+  period from 2012, undeclared counted as a year, ties to the later year, a hidden undeclared bin shown as zero,
+  re-sorted departments, two decimals in band labels, no top band, line legend at step 1, swatches read aloud,
+  swatches reversed); 9 caught; ties to the later year survives and is equivalent on this data (no two years tie).
+- **Comparison:** byte-identical to the reference. **Tool log:** 4 calls, 0 findings.
