@@ -1241,3 +1241,25 @@ brief's command, and should have been named.
   **Planted:** 5; 4 caught; the survivor (gap counts written without number formatting) is equivalent on this data,
   where every count is under 1,000.
 - **Comparison:** byte-identical to the reference. **Tool log:** 14 calls, 0 findings.
+
+## B-092: the gap legend's layout, attempt 1 (2026-12-19): rejected
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code edit brief (one selector in `site/src/map/map.css`), 7.1 s;
+  exit 0; output byte-identical to the reference. **First attempt: rejected** (discarded by the judge, not for the
+  coder's output).
+- **Why it was discarded:** the dry run had exited 1 and the run went ahead anyway. The judge chained the dry run and
+  the coder run with `;` instead of `&&`, so the failure did not stop it. The dry run was right: the brief's final
+  run (lint and build) checked nothing that fails on the starting code, because the CSS was only tested in the
+  browser suite, which the coder may not run. **Root cause:** a command that did not stop on failure, plus a CSS
+  brief with no fast acceptance test. **Prevention:** the dry run and the coder run are always one `&&` chain (applied
+  for the second run); a CSS brief gets a source test (`site/tests/map-css.test.ts`) that fails first. A guard in
+  `scripts/run_coder.sh` that refuses a brief without a passing dry run for its commit is proposed to Hugo.
+- **Found by the judge's look:** the gap legend showed default list bullets at step 5 (1,211 px, built site); an e2e
+  test of the computed style fails on the old CSS (1 of 8) and passes on the reference.
+
+## B-092: the gap legend's layout, attempt 2 (2026-12-19): accepted
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; 7.5 s in the tool log; exit 0. Accepted.
+- **Brief:** as above, with `site/tests/map-css.test.ts` in the final run (2 tests: the shared rule, and the phone
+  block last). The new test fails on the old CSS (1 of 2). Dry run exit 0, chained with `&&` to the run.
+- **Comparison:** byte-identical to the reference. **Tool log:** 3 calls, 0 findings.
