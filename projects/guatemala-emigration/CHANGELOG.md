@@ -2,6 +2,15 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-20: M8 finishing (branch feat/gtm-m8-finish)
+
+- Section and sub-section headings take their size from the type tokens; sub-headings were the browser's default.
+- The footer is a trail, Portfolio / Guatemala emigration, with this study marked as the current page.
+- `npm run lighthouse` works (it pointed to a missing script): three mobile runs on the built site; median
+  performance 100, accessibility 100, best practices 96, LCP 1,123 ms.
+- UI audit: the interaction sweep (every desk ticket and the figures table, at laptop and phone widths, checked
+  against the published data) and the poster frame now run and pass; "where am I" passes.
+
 ## 2026-12-20: M8 site, findings, limits and audit fixes
 
 - Six short findings after the desk ("What else the study found"): the two kinds of municipality, what holds (the

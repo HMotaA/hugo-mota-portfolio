@@ -37,3 +37,7 @@ site/test-results/
 site/playwright-report/
 # Lighthouse reports from npm run lighthouse (about 0.5 MB each); the audit cites their numbers
 site/audit/lh/
+# ui-audit screenshots (poster frames, sweep failures, cold states): local evidence, numbers in ui-audit.md
+site/audit/poster/
+site/audit/sweep/
+site/audit/states/

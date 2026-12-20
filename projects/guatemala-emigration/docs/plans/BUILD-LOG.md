@@ -938,3 +938,16 @@ Nothing else in M3 waits on this choice.
   test waits for an element that proves its data loaded; a new spec passes 3 runs before the PR). The studio
   `claim_check.py` guard (change verbs over an interval that includes the null; model parity without an equivalence
   result) is on studio branch `feat/claim-interval-guard`, its own PR. No site code changed.
+
+- **M8 finishing (2026-12-20, branch `feat/gtm-m8-finish`, B-110; Hugo: "Yes, start the branch").** Four items left
+  by the T-814 audit. (1) **h3 token:** B-110. (2) **aria-current:** B-110 marks the study in a footer trail. Not done,
+  decided here: a scroll-tied current-section mark, because the section row is not sticky and the mark would not be
+  seen while reading; making the row sticky is a design change with a focus-not-obscured risk (WCAG 2.4.11).
+  (3) **`site/scripts/lighthouse.mjs`** (judge-written, under `scripts/`): serves `dist/` with `serve-dist.mjs`, runs
+  Lighthouse's default mobile profile three times into `site/audit/lh/` (gitignored); exit 2 without a build
+  (checked). Not a `.gates` line: Lighthouse timings on a shared, busy Mac would fail pushes at random; the audit runs
+  it with `lighthouse_check.py --min-runs 3`. (4) **Sweep and poster:** `site/audit/content_check.mjs` (judge-written
+  content rules from the data files alone) and the two ui-audit scripts; results in `site/audit/ui-audit.md`; the
+  screenshots stay local (gitignored). **Found, not fixed:** no web font is loaded (the tokens name Epilogue, Inter
+  and IBM Plex Mono; the board shows Courier). Self-hosting them means downloading OFL font files, which needs Hugo's
+  yes.
