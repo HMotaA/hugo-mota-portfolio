@@ -1436,3 +1436,10 @@ brief's command, and should have been named.
   a plant that exponentiates the rounded bound is caught. The first dry run refused twice, correctly: once on a dirty
   tree (the judge's unfinished site files), once on a reference line that named two test files instead of the suite.
 - **Comparison:** byte-identical to the reference. **Tool log:** 5 calls, 0 findings.
+
+## B-102: the short findings as sentences and a table (M8): refused by the dry run, split
+
+- **Not run.** The dry run refused the brief: 240 changed TypeScript lines, over the 150 per brief of `coder-brief`
+  section 6. The brief and its test file are removed; the work is split into B-103 (types, labels, number words and
+  "What holds"), B-104 (the sentence of each finding) and B-105 (the component), each with its own test file, so no
+  brief's typecheck sees a later brief's tests (F-016). The guard worked as designed; the brief writer sized it wrong.
