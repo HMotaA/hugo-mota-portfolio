@@ -1422,3 +1422,17 @@ brief's command, and should have been named.
   file and compares it byte for byte.
 - **Tool log:** 6 calls, 0 findings; 1 error, an edit whose old and new text were identical (no change).
 - **Comparison:** byte-identical to the reference.
+
+## B-101a: the odds-ratio interval in the findings data (M8, fix brief)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code fix brief, one edit to `src/site_findings.py`, 23.0 s in the tool
+  log; exit 0. **First attempt: accepted.**
+- **Why:** found by the judge while writing the page's tests, after B-101 was accepted. The page turned the rounded
+  log-odds bounds into an odds-ratio interval: earlier emigration's upper bound read 3.03, where the unrounded bound
+  gives 3.05. The same cause made the prediction interval read −0.14 where the results doc says −0.13. Root cause: a
+  number rounded once in the export was rounded or transformed again on the page. Fix: the exporter writes
+  `razon_odds_ic` from the unrounded bounds, and the page shows every exported number at its stored precision.
+- **Tests:** the committed-file test pins [1.38, 3.05]; the checker compares each bound with exp of the full bound;
+  a plant that exponentiates the rounded bound is caught. The first dry run refused twice, correctly: once on a dirty
+  tree (the judge's unfinished site files), once on a reference line that named two test files instead of the suite.
+- **Comparison:** byte-identical to the reference. **Tool log:** 5 calls, 0 findings.

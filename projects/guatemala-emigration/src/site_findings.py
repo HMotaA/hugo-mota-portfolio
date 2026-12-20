@@ -46,6 +46,7 @@ def holding(models: pd.DataFrame, spatial: pd.DataFrame, budget: pd.DataFrame) -
     """Return the stable rows of the theme models (not "_directo"), ordered by Holm-adjusted p, smallest first.
 
     p is the two-sided normal p of estimado / ee, over every theme-model row; holm() adjusts them together.
+    razon_odds_ic is the interval on the odds-ratio scale, from the unrounded log-odds bounds.
     z_espacial is estimado / ee of the same term in the same model with the spatial term. lecturas is [holds, of]
     of the budget claim CLAIMS names. Every float is rounded by significant().
     """
@@ -65,6 +66,7 @@ def holding(models: pd.DataFrame, spatial: pd.DataFrame, budget: pd.DataFrame) -
                     "estimado": significant(r["estimado"]),
                     "ic": [significant(r["ic_inf"]), significant(r["ic_sup"])],
                     "razon_odds": significant(math.exp(r["estimado"])),
+                    "razon_odds_ic": [significant(math.exp(r["ic_inf"])), significant(math.exp(r["ic_sup"]))],
                     "holm": significant(h),
                     "z_espacial": significant(sp["estimado"] / sp["ee"]),
                     "lecturas": [int(claim["holds"]), int(claim["of"])],
