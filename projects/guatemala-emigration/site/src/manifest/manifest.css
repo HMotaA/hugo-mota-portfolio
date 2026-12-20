@@ -1,0 +1,119 @@
+/* The manifest (M8, B-098): a ruled list of groups; the row the reader is on is lit with the accent rule. */
+.manifest,
+.size-warning table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.manifest caption,
+.size-warning caption {
+  text-align: left;
+  padding-block-end: var(--space-sm);
+}
+
+.manifest th,
+.manifest td,
+.size-warning th,
+.size-warning td {
+  padding: var(--space-xs) var(--space-sm);
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+
+.manifest td {
+  text-align: right;
+  font-family: var(--font-data-family);
+}
+
+.manifest thead th:not(:first-child) {
+  text-align: right;
+}
+
+/* The lit row: a 2 px accent rule on its left edge, never an accent fill or accent text. */
+.manifest-row > th {
+  border-left: 2px solid transparent;
+}
+
+.manifest-row:hover > th,
+.manifest-row:focus-within > th {
+  border-left-color: var(--accent);
+}
+
+/* On load the rows light one after another, once. */
+.manifest-row > th {
+  animation: manifest-board var(--motion-enter-duration) var(--motion-enter-easing) both;
+}
+
+.manifest-row:nth-child(2) > th {
+  animation-delay: 80ms;
+}
+
+.manifest-row:nth-child(3) > th {
+  animation-delay: 160ms;
+}
+
+.manifest-row:nth-child(4) > th {
+  animation-delay: 240ms;
+}
+
+.manifest-row:nth-child(n + 5) > th {
+  animation-delay: 320ms;
+}
+
+@keyframes manifest-board {
+  from {
+    border-left-color: var(--accent);
+  }
+
+  to {
+    border-left-color: transparent;
+  }
+}
+
+.manifest-lead,
+.size-warning p {
+  max-width: var(--space-measure);
+}
+
+.size-warning {
+  margin-block-start: var(--space-xl);
+  padding-inline-start: var(--space-md);
+  border-left: 2px solid var(--warning);
+}
+
+.manifest-blank {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.manifest-blank-row {
+  min-height: var(--space-lg);
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manifest-row > th {
+    animation: none;
+  }
+}
+
+/* On phones the label wraps and the cells tighten, so four columns fit in 375 px. */
+@media (max-width: 600px) {
+  .manifest th,
+  .manifest td,
+  .size-warning th,
+  .size-warning td {
+    padding: var(--space-xs);
+  }
+
+  .manifest,
+  .size-warning table {
+    font-size: var(--font-small-size);
+  }
+
+  /* The label column takes half the width, so the longest label wraps to two lines, not three. */
+  .manifest tbody th {
+    width: 50%;
+  }
+}

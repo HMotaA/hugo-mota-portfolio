@@ -1355,3 +1355,20 @@ brief's command, and should have been named.
   0, the two counts swapped, "7+" left as a code, a hyphen for "to" in intervals, a typed department count, raw
   period codes in the header.
 - **Comparison:** byte-identical to the reference. **Tool log:** 7 calls, 0 findings.
+
+## B-098: the manifest on the page, with its states (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, two new files (`site/src/manifest/Manifest.tsx`,
+  `site/src/manifest/manifest.css`) and an edit to `site/src/App.tsx`, 52.4 s in the tool log; exit 0. **First
+  attempt: accepted.**
+- **Brief:** the manifest section after the scroll map: the largest-group sentence, the manifest and the size
+  warning; ten blank rows while loading; a message linking the suppression code when the file is missing; one
+  sentence and Retry on a failure; the ecological sentence in every state. CSS: ruled rows, a 2 px accent rule on the
+  row the reader is on (hover and focus) and a one-time sweep on load (none under reduced motion), the size warning
+  marked with the warning colour, the label column at half the width on phones.
+- **Tests:** `site/tests/manifest.test.tsx`, `app.test.tsx`, `manifest-css.test.ts` and `site/e2e/manifest.spec.ts`
+  (10 groups and 3 bands at 1440 and 375 px, no overflow, every label on at most two lines, axe on the settled
+  section). Planted, all 13 caught. **Changed before the brief, after a look in the browser:** a grid layout for phone
+  rows misaligned the counts with their headers and was dropped; labels wrapped to three lines at 375 px until the
+  label column took half the width (the UI plan asks for two).
+- **Comparison:** byte-identical to the reference. **Tool log:** 9 calls, 0 findings.

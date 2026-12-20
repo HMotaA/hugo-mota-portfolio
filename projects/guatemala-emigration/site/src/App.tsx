@@ -1,4 +1,5 @@
 import { Departures } from "./board/Departures";
+import { Manifest } from "./manifest/Manifest";
 import { ScrollMap } from "./map/ScrollMap";
 
 // The page shell. Sections (board, scroll map, manifest, information desk, findings, limits and method) are added one
@@ -6,6 +7,7 @@ import { ScrollMap } from "./map/ScrollMap";
 export const SECTIONS: readonly { id: string; title: string }[] = [
   { id: "board", title: "Departures" },
   { id: "map", title: "Where and when" },
+  { id: "manifest", title: "Who left" },
 ];
 
 // The one sentence every section serves (docs/ui-plan.md, approved by Hugo on 2026-12-19).
@@ -32,6 +34,7 @@ export function App() {
         </nav>
         <Departures base={import.meta.env.BASE_URL} />
         <ScrollMap base={import.meta.env.BASE_URL} />
+        <Manifest base={import.meta.env.BASE_URL} />
       </main>
       <footer>
         <p>
