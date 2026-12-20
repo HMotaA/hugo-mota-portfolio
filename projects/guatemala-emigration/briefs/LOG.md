@@ -1466,3 +1466,13 @@ brief's command, and should have been named.
   two readers' error and whether either meets the bar on its own.
 - **Tests:** `site/tests/findings-lines.test.tsx`. Planted on the accepted code, all 6 caught (see the judge's log).
 - **Comparison:** byte-identical to the reference. **Tool log:** 4 calls, 0 findings.
+
+## B-105: the six findings and the What holds table (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, one new file (`site/src/findings/FindingsList.tsx`),
+  36.9 s in the tool log; exit 0. **First attempt: accepted.**
+- **Brief:** six findings in story order, each an article with its title, sentences and a link to its results
+  document; the "What holds" table with row headers, a verdict per later check and the reading-error count, then the
+  line naming what holds under every check; the test-departments sentence under the prediction finding.
+- **Tests:** `site/tests/findings-list.test.tsx`. Planted, all 8 caught.
+- **Comparison:** byte-identical to the reference. **Tool log:** 6 calls (2 file globs), 0 findings.

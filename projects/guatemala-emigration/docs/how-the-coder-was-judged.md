@@ -23,13 +23,13 @@ A failed run is the brief writer's fault: its root cause and its prevention go i
 
 Counted by `src/log_stats.py` from `briefs/LOG.md`:
 
-- 106 log entries for 104 brief numbers (some entries cover several briefs).
-- 97 entries end accepted (95 on the first attempt and two second attempts, B-062 and B-092), 3 rejected, and 6 whose outcome
+- 107 log entries for 105 brief numbers (some entries cover several briefs).
+- 98 entries end accepted (96 on the first attempt and two second attempts, B-062 and B-092), 3 rejected, and 6 whose outcome
   is written in older prose rather than the standard form; the judge read those 5: one of them, B-038, was rejected on its first run
   and accepted on the second after the judge reverted an edit outside the brief.
 - 2 runs hit the 15-minute limit: one had finished its file and was accepted on judgment, one was rejected, its brief
   was fixed (the formatting command named) and the second attempt was accepted.
-- Median run time 48 s over the 98 timed entries.
+- Median run time 48 s over the 99 timed entries.
 
 ## Studio skills used
 
