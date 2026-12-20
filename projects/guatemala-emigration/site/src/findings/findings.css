@@ -1,0 +1,88 @@
+/* The short findings (M8, B-106): ruled articles at reading width; the table reads like the manifest. */
+.findings-lead {
+  max-width: var(--space-measure);
+}
+
+.findings-list {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.finding {
+  max-width: var(--space-measure);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--rule);
+}
+
+/* The finding with the table takes more width; its sentences stay at reading width. */
+.finding:has(.findings-table) {
+  max-width: 60rem;
+}
+
+.finding > p {
+  max-width: var(--space-measure);
+}
+
+.finding h3 {
+  margin-block: 0 var(--space-xs);
+}
+
+.finding-source {
+  font-size: var(--font-small-size);
+  color: var(--ink-muted);
+}
+
+.findings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-small-size);
+}
+
+.findings-table caption {
+  text-align: left;
+  color: var(--ink-muted);
+  padding-bottom: var(--space-xs);
+}
+
+.findings-table th,
+.findings-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-xs) var(--space-sm) var(--space-xs) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.findings-table td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.findings-verdict {
+  font-weight: 600;
+}
+
+.findings-blank {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.findings-blank-item {
+  max-width: var(--space-measure);
+  min-height: calc(3 * var(--space-target-min));
+  border-top: 1px solid var(--rule);
+}
+
+/* On phones the table wraps to the screen: smaller type, the odds ratio may break, nothing scrolls sideways. */
+@media (max-width: 600px) {
+  .findings-table {
+    font-size: var(--font-label-size);
+  }
+
+  .findings-table td:nth-child(2) {
+    white-space: normal;
+  }
+
+  .findings-table th,
+  .findings-table td {
+    padding-right: var(--space-xs);
+  }
+}

@@ -1476,3 +1476,19 @@ brief's command, and should have been named.
   line naming what holds under every check; the test-departments sentence under the prediction finding.
 - **Tests:** `site/tests/findings-list.test.tsx`. Planted, all 8 caught.
 - **Comparison:** byte-identical to the reference. **Tool log:** 6 calls (2 file globs), 0 findings.
+
+## B-106: the short findings on the page, with their states (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, two new files (`site/src/findings/Findings.tsx`,
+  `site/src/findings/findings.css`) and an edit to `site/src/App.tsx`, 53.8 s in the tool log; exit 0. **First
+  attempt: accepted.**
+- **Brief:** "What else the study found" after the desk: a lead and the six findings; six outlines while loading; a
+  message linking the study's documents when the file is missing; one sentence and Retry on a failure; the
+  ecological sentence in every state. CSS: ruled findings at reading width, the table finding at 60rem with its
+  sentences still at the measure, the odds ratio on one line on wide screens.
+- **Tests:** `site/tests/findings.test.tsx`, `app.test.tsx`, `findings-css.test.ts` and `site/e2e/findings.spec.ts`
+  (six findings and four table rows at 1440 and 375 px, no overflow, the table inside the width, axe). Planted, all
+  13 caught. **Changed before the brief, after a look in the browser:** at 375 px the first version scrolled the
+  whole finding sideways, hiding two columns; the phone block now uses the label size and lets the odds ratio wrap,
+  so the table fits the screen.
+- **Comparison:** byte-identical to the reference. **Tool log:** 11 calls, 0 findings.
