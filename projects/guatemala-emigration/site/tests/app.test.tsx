@@ -20,7 +20,9 @@ describe("App shell", () => {
       { id: "board", title: "Departures" },
       { id: "map", title: "Where and when" },
       { id: "manifest", title: "Who left" },
+      { id: "desk", title: "Ask the study" },
     ]);
+    expect(screen.getByRole("link", { name: "Ask the study" }).getAttribute("href")).toBe("#desk");
     expect(screen.getByRole("link", { name: "Departures" }).getAttribute("href")).toBe("#board");
     expect(screen.getByRole("link", { name: "Who left" }).getAttribute("href")).toBe("#manifest");
     expect(screen.getByRole("link", { name: "Where and when" }).getAttribute("href")).toBe("#map");
@@ -38,12 +40,12 @@ describe("App shell", () => {
     expect(lede?.textContent).toBe(STORYLINE);
   });
 
-  it("puts the board first, then the map, then the manifest, and the board loads from the site's base path", async () => {
+  it("puts the board first, then the map, then the manifest, then the desk, and the board loads from the site's base path", async () => {
     const f = vi.fn(() => Promise.resolve(new Response("", { status: 404 })));
     vi.stubGlobal("fetch", f);
     const { container } = render(<App />);
     const ids = [...container.querySelectorAll("main > section")].map((s) => s.id);
-    expect(ids).toEqual(["board", "map", "manifest"]);
+    expect(ids).toEqual(["board", "map", "manifest", "desk"]);
     expect(container.querySelector("main > section#board")?.previousElementSibling?.tagName).toBe("NAV");
     await waitFor(() => expect(container.querySelector(".board-empty")).not.toBeNull());
     expect(f.mock.calls.map((c) => (c as unknown[])[0])).toContain("/data/tablero.json");

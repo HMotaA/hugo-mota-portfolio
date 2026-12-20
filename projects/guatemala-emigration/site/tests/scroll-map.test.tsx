@@ -109,7 +109,7 @@ describe("ScrollMap steps", () => {
     const current = () => container.querySelector('.map-steps > li[aria-current="step"]')?.getAttribute("data-step");
     expect(current()).toBe("1");
     expect(container.querySelector(".map-flights")).toBeNull();
-    expect(FakeIO.last?.els).toHaveLength(5);
+    await waitFor(() => expect(FakeIO.last?.els).toHaveLength(5));
     act(() => FakeIO.last?.show(2));
     expect(current()).toBe("2");
     expect(container.querySelector(".map-flights")).not.toBeNull();
@@ -195,6 +195,8 @@ describe("ScrollMap gap step", () => {
     serve();
     const { container } = render(<ScrollMap base="/b/" />);
     await waitFor(() => expect(container.querySelector("svg.map-stage")).not.toBeNull());
+    // The observer is created in an effect after the stage renders; under load the first check can come before it.
+    await waitFor(() => expect(FakeIO.last?.els).toHaveLength(5));
     const items = [...container.querySelectorAll(".map-steps > li")];
     expect(items.map((li) => li.getAttribute("data-step"))).toEqual(["1", "2", "3", "4", "5"]);
     expect(items[4]?.querySelector("h3")?.textContent).toBe("More or less than predicted");
