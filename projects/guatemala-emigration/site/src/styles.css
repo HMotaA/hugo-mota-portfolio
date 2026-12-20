@@ -33,6 +33,22 @@ a {
   color: var(--ink);
 }
 
+/* Section and sub-section headings from the type tokens; h3 takes the lede size, one step under h2. */
+h2 {
+  font-family: var(--font-heading-family);
+  font-size: var(--font-heading-size);
+  font-weight: var(--font-heading-weight);
+  line-height: var(--font-heading-line-height);
+  letter-spacing: var(--font-heading-letter-spacing);
+}
+
+h3 {
+  font-family: var(--font-heading-family);
+  font-size: var(--font-lede-size);
+  font-weight: var(--font-heading-weight);
+  line-height: var(--font-heading-line-height);
+}
+
 :focus-visible {
   outline: var(--space-focus-ring-width) solid var(--focus);
   outline-offset: var(--space-focus-ring-offset);
@@ -92,4 +108,15 @@ nav a {
 
 :where(button):hover {
   background: var(--state-hover);
+}
+
+/* The footer trail: portfolio, then this study, marked as the page the reader is on. */
+footer nav li + li::before {
+  content: "/" / "";
+  margin-inline-end: var(--space-md);
+  color: var(--ink-muted);
+}
+
+nav a[aria-current="page"] {
+  text-decoration-thickness: var(--space-focus-ring-width);
 }

@@ -30,6 +30,28 @@ describe("styles.css", () => {
     expect(findings).toContain(".finding-source a {\n  display: inline-block;\n  padding-block: var(--space-xs);\n}");
   });
 
+  it("sets h2 and h3 from the type tokens, h3 at the lede size", () => {
+    expect(css).toContain(
+      "h2 {\n  font-family: var(--font-heading-family);\n  font-size: var(--font-heading-size);\n" +
+        "  font-weight: var(--font-heading-weight);\n  line-height: var(--font-heading-line-height);\n" +
+        "  letter-spacing: var(--font-heading-letter-spacing);\n}",
+    );
+    expect(css).toContain(
+      "h3 {\n  font-family: var(--font-heading-family);\n  font-size: var(--font-lede-size);\n" +
+        "  font-weight: var(--font-heading-weight);\n  line-height: var(--font-heading-line-height);\n}",
+    );
+  });
+
+  it("separates the footer trail with a slash screen readers skip, and underlines the current page more", () => {
+    expect(css).toContain(
+      'footer nav li + li::before {\n  content: "/" / "";\n  margin-inline-end: var(--space-md);\n' +
+        "  color: var(--ink-muted);\n}",
+    );
+    expect(css).toContain(
+      'nav a[aria-current="page"] {\n  text-decoration-thickness: var(--space-focus-ring-width);\n}',
+    );
+  });
+
   it("uses no raw colour", () => {
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgb\(|hsl\(|oklch\(/);
   });

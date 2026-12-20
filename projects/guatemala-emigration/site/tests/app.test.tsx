@@ -32,6 +32,24 @@ describe("App shell", () => {
     expect(screen.getByRole("link", { name: "Where and when" }).getAttribute("href")).toBe("#map");
   });
 
+  it("ends with the byline and a trail back to the portfolio, where only this study is the current page", () => {
+    vi.stubGlobal("fetch", vi.fn(() => Promise.resolve(new Response("", { status: 404 }))));
+    const { container } = render(<App />);
+    expect(container.querySelector("footer > p")?.textContent).toBe("By Hugo Mota, Senior Product Manager.");
+    const trail = screen.getByRole("navigation", { name: "Breadcrumb" });
+    expect(trail.parentElement?.tagName).toBe("FOOTER");
+    expect([...trail.querySelectorAll("ol > li > a")].map((a) => a.textContent)).toEqual([
+      "Portfolio",
+      "Guatemala emigration",
+    ]);
+    const current = container.querySelectorAll('[aria-current="page"]');
+    expect(current.length).toBe(1);
+    expect(current[0]?.textContent).toBe("Guatemala emigration");
+    expect(current[0]?.getAttribute("href")).toBe("/");
+    expect(trail.contains(current[0] ?? null)).toBe(true);
+    expect(screen.getByRole("navigation", { name: "Sections" }).querySelector("[aria-current]")).toBeNull();
+  });
+
   it("states the storyline under the title", () => {
     vi.stubGlobal("fetch", vi.fn(() => Promise.resolve(new Response("", { status: 404 }))));
     const { container } = render(<App />);

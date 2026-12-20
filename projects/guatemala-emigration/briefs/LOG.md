@@ -1544,3 +1544,19 @@ brief's command, and should have been named.
   split a `$F` list of paths; the dry run refused the dirty tree it left, and the brief was recommitted with its
   72-line diff before any coder run. Lists of paths now go in zsh arrays.
 - **Comparison:** byte-identical to the reference. **Tool log:** 13 calls, 0 findings.
+
+## B-110: heading sizes and the footer trail (M8 finishing)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, two edits (`site/src/App.tsx`, `site/src/styles.css`),
+  25.3 s wall in the tool log; exit 0. **First attempt: accepted.**
+- **Brief:** from the UI audit: `h3` rendered at the browser's 18.7 px (not a token) and no link carried
+  `aria-current="page"`. h2 and h3 now take the heading tokens (h3 at the lede size); the footer becomes a trail,
+  Portfolio then this study, the study marked as the current page.
+- **Tests:** `site/tests/app.test.tsx` (the trail, exactly one current mark, its href the base path),
+  `site/tests/styles-css.test.ts` (the two heading rules, the separator screen readers skip, the current underline);
+  `site/e2e/targets.spec.ts` counts 15 targets (2 trail links added). Red on the old code (3 tests). Planted, 5 of 5
+  caught. Reference: 195 of 195 tests, build, e2e 29 of 29 (1 skipped by design) three runs.
+- **Dry run caught:** the first version of the brief lacked the newline, final-run and "Reference ran" lines, and
+  running the full e2e on the reference found the target count (13 became 15) before the coder saw the brief.
+- **Comparison:** byte-identical to the reference. **Tool log:** 6 calls, 0 findings. Judge: 195 of 195 in random
+  and fixed order, typecheck, lint, build, e2e 29 of 29.
