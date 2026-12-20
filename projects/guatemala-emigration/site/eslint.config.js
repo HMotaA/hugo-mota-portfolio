@@ -10,7 +10,8 @@ export default tseslint.config(
     extends: [js.configs.recommended, ...tseslint.configs.strict],
     languageOptions: { ecmaVersion: 2023, globals: globals.browser },
     plugins: { "react-hooks": reactHooks },
-    rules: { ...reactHooks.configs.recommended.rules },
+    // B-080: the coder left a file without a final newline and no check saw it (Python has ruff W292).
+    rules: { ...reactHooks.configs.recommended.rules, "eol-last": ["error", "always"], "no-multiple-empty-lines": ["error", { max: 1, maxEOF: 0 }] },
   },
   {
     // Colours come only from src/tokens.ts, generated from site/design/DESIGN.md (SITE.md, ui-design §4).

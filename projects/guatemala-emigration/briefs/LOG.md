@@ -1046,3 +1046,30 @@ brief's command, and should have been named.
   survived the first set, and one test was added before the brief; all caught.
 - **Comparison:** byte-identical to the reference.
 - **Tool log** (`log_audit.py`): 5 calls, 0 findings. No command names `gtm-private`.
+
+## B-080: map geometry for the scroll map (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 29.1 s in the tool log (92% generating); exit 0.
+  **First attempt: rejected** (one rule broken), fixed by B-080a.
+- **Brief:** one new file (`site/src/map/geometry.ts`), 8 functions, all one to five lines, plus constants. Reference
+  ran: `npm --prefix site run check`, 35 of 35 tests. Dry run exit 0.
+- **Tests:** `site/tests/map-geometry.test.ts`, 14, on the committed topology (22 departments, 331 municipalities, 2
+  lakes; every centre inside the map area; Huehuetenango north-west of Jutiapa, Petén north of both) and hand-made
+  values. **Planted bugs on the reference:** 10 (control point at the start, a curve bending north, a fit over the
+  rail, a single slot at the top, rail spacing off by one, no maximum guard, no minimum width, band 6 allowed, a
+  fractional band, lakes from the wrong collection); all caught. One test was wrong on the reference (50.05 is
+  stored as 50.0499..., so it rounds down) and was fixed to 50.06 before the brief.
+- **Comparison:** identical to the reference except the final newline, which the brief's rules require.
+- **Tool log** (`log_audit.py`): 2 calls (write, then the final run), 0 findings; it did not read the test file.
+- **Root cause:** the rule "every file ends with a newline" was in the brief, but nothing in the final run could see
+  it: the site lint had no end-of-file rule (Python has ruff W292). **Prevention:** `eol-last` and
+  `no-multiple-empty-lines` (max 1, none at the end) in `site/eslint.config.js`; planted both ways (no final
+  newline, two final newlines), each fails lint, the clean file passes.
+
+## B-080a: final newline for map geometry (fix brief)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 6.9 s; exit 0. **First attempt: accepted.**
+- **Brief:** one command (`printf '\n' >>`); the final run asserts the file ends with exactly one newline. Dry run
+  exit 0 (red on the starting code, green on the reference); the first draft failed the dry-run lint (no
+  "Do not read" line, no diff block) and was fixed before the run.
+- **Comparison:** byte-identical to the reference. **Tool log:** 2 calls, 0 findings.
