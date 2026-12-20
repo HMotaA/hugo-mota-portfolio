@@ -119,7 +119,7 @@ index 3a575fb..59b1d65 100644
      return 0
 ```
 
-Reference ran: `.venv/bin/python -m pytest -q` (1,216 passed) and the export on the real tables, checked by
+Reference ran: `.venv/bin/python -m pytest -q` (1216 of 1216) and the export on the real tables, checked by
 `scripts/check_site_data.py` (PASS), 2026-12-20.
 
 ## Known pitfalls
