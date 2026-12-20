@@ -150,7 +150,7 @@ index 5cecfcb..e329e27 100644
              <text key={a} className="map-rail-label" x={RAIL_X + 8} y={railY(i, n)} dominantBaseline="middle">
 ```
 
-Reference ran: `npm --prefix site run check` (typecheck, lint, 83 of 83 tests, build), 2026-12-19.
+Reference ran: `npm --prefix site run check` (typecheck, lint, 82 of 82 tests, build), 2026-12-19.
 
 ## Known pitfalls
 - `gap = null` is a default in the parameter list, exactly as shown.
