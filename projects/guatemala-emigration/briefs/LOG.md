@@ -1404,3 +1404,21 @@ brief's command, and should have been named.
 - **Found on the way:** a scroll-map test failed once in five runs: it read the fake observer before the effect that
   creates it had run. Both such tests now wait for the observer; 6 shuffled runs pass.
 - **Comparison:** byte-identical to the reference. **Tool log:** 7 calls, 0 findings.
+
+## B-101: the short findings' site data (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, one new file (`src/site_findings.py`), 60.0 s in the tool
+  log; exit 0. **First attempt: accepted.**
+- **Brief:** `hallazgos.json` from the results' report files: the two municipal types (unstable by the rule) with
+  their development shares and the three inputs that differ most; the four stable Part 2 rows with odds ratio,
+  interval, Holm-adjusted p across the 12 theme-model coefficients, z with the spatial term and the reading-error
+  count; the best prediction gain over baseline (b); the Part 4 counts; the remittance counts; the two 2002 readers'
+  error counts. Holm and the spatial z reproduce the Part 2 results doc's table (0.0005, 0.005, 0.11, 0.14).
+- **Tests:** `tests/test_site_findings.py` (8, synthetic tables for the rules, the committed reports for the file).
+  Planted, all 13 caught, one after a test was added: "any model beat (b)" read from the best row survived on the real
+  data, where both say no; a synthetic comparison file now tells them apart. The judge's
+  `scripts/check_site_data.py` rechecks every number by another path (csv module, `statistics.NormalDist`, a
+  different Holm loop); 8 planted data errors caught, plus 3 new checker tests (31 in all). The gate rebuilds the
+  file and compares it byte for byte.
+- **Tool log:** 6 calls, 0 findings; 1 error, an edit whose old and new text were identical (no change).
+- **Comparison:** byte-identical to the reference.
