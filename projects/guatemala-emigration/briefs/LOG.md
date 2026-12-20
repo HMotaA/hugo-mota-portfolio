@@ -1560,3 +1560,18 @@ brief's command, and should have been named.
   running the full e2e on the reference found the target count (13 became 15) before the coder saw the brief.
 - **Comparison:** byte-identical to the reference. **Tool log:** 6 calls, 0 findings. Judge: 195 of 195 in random
   and fixed order, typecheck, lint, build, e2e 29 of 29.
+
+## B-111: self-hosted fonts (M8 finishing)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, one new file (`site/src/fonts.css`) and two edits
+  (`site/src/main.tsx`, `site/index.html`), 31.9 s wall in the tool log; exit 0. **First attempt: accepted.**
+- **Brief:** from the UI audit: the tokens named Epilogue, Inter and IBM Plex Mono but nothing loaded them. The judge
+  committed the three WOFF2 files (latin subsets from Google Fonts, unchanged, with `SHA256SUMS`) and their OFL
+  licences; the brief declares the faces, imports them before the tokens and preloads the heading face.
+- **Tests:** `site/tests/fonts.test.ts` (the three faces exactly, no remote URL, file hashes, every token family
+  covered, import order, the preload, the licences); `site/e2e/fonts.spec.ts` (the three families load, no request
+  leaves the site, the preloaded file is served as WOFF2). Red on the old code (5 tests). Planted, 5 of 5 caught
+  (remote URL, wrong weight, changed bytes, no preload, a face dropped). Reference: 201 of 201 tests, build, e2e 31
+  passed (1 skipped by design).
+- **Comparison:** byte-identical to the reference. **Tool log:** 6 calls, 0 findings. Judge: 201 of 201 in random
+  order; Lighthouse median LCP 1,111 ms, CLS 0.000; sweep, poster frame, layout at 375 and token drift pass.

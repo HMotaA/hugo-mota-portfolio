@@ -951,3 +951,14 @@ Nothing else in M3 waits on this choice.
   screenshots stay local (gitignored). **Found, not fixed:** no web font is loaded (the tokens name Epilogue, Inter
   and IBM Plex Mono; the board shows Courier). Self-hosting them means downloading OFL font files, which needs Hugo's
   yes.
+
+### Self-hosted fonts (branch feat/gtm-m8-fonts, 2026-12-20)
+
+- Hugo's yes ("Yes, both", 2026-12-20): merge PR #32 and self-host the three fonts. PR #32 merged as 19b0f69.
+- Source: the Google Fonts latin subsets, unchanged (no WOFF2 encoder here without a new package, so no own
+  subsetting); licences from the google/fonts repository. All three are SIL OFL 1.1, which allows bundling with a
+  site; the files are not modified, so the Reserved Font Name "Plex" does not apply.
+- Three families against ui-design's "two families" guidance: the tokens chose them at T-803; the files stay at
+  three (variable Epilogue and Inter, Plex Mono 500), under the four-file limit.
+- No metric-matched fallback: Lighthouse measured CLS 0.000 with `font-display: swap`.
+- Found, not fixed: the board overflows a 320 px screen by 6 px, before and after the fonts (WCAG 1.4.10).
