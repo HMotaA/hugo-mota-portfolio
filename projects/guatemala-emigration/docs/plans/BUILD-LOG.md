@@ -965,3 +965,7 @@ Nothing else in M3 waits on this choice.
 - Hugo's yes ("Yes, both", 2026-12-20): fix the 320 px board on this branch (B-112) and delete the merged
   feat/gtm-m8-finish (deleted on GitHub and the Mac after checking 1e9277c is in the base). The fix tightens padding
   and type up to 360 px; type alone left the board 4 px past the page margin, padding alone fit with 0 px to spare.
+- Gate flake, 2026-12-20: the first gate run on the B-112 commit failed one end-to-end test ("Who left" at 1440 px
+  showed 0 of 10 rows within 5 s). The test then passed 45 times in a row (15 alone, three full suites of 32) and the
+  page snapshot was overwritten before it was read, so the cause is unknown: a data file loading late under load is
+  the likely one. Logged, not fixed; the gate was rerun once on a new commit.
