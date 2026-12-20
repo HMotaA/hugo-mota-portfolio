@@ -31,6 +31,7 @@ for (const [w, h] of [
     test("fits the longest question in at most four lines at 375 px (the UI plan said three; see BUILD-LOG)", async ({ page }) => {
       test.skip(w !== 375, "the phone rule");
       await page.goto("/");
+      await expect(page.locator(".desk-question")).toHaveCount(12);
       const lines = await page.locator(".desk-question").evaluateAll((els) =>
         els.map((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight))),
       );

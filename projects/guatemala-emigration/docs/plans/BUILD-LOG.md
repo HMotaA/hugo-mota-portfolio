@@ -898,3 +898,16 @@ Nothing else in M3 waits on this choice.
   that ignores which brief it was for (it first survived; a second-brief test was added), and a brief edited after
   its stamp. The studio's `coder-brief` skill is unchanged; the same guard there is a studio proposal.
 
+- **Board, manifest and desk on the page (2026-12-20, B-094 to B-100; Hugo: "continue ... make the best decision").**
+  The page now runs board, scroll map, manifest, desk, each with its loading, empty and error states and the
+  ecological sentence where the UI plan puts it; the storyline is the lede under the title. New site data:
+  `manifiesto.json` (the 10 groups by sex and age at leaving, 18 development departments, and the household-size odds
+  ratios with and without the add-back, to three significant digits) and `mesa.json` (the 12 recorded answers),
+  each with a judge-written schema and a recheck in `scripts/check_site_data.py`, rebuilt byte for byte by the gate.
+  **Changes to the UI plan, decided here:** (1) on phones the board hides the count column rather than moving counts
+  into a tapped row detail; the counts stay in the map's figures table; (2) the two longest desk questions (150
+  characters) take four lines at 375 px, not three, even with tighter ticket padding; the test pins four; (3) the
+  manifest has no "lit row" sweep tied to scroll; the accent rule marks the row under the pointer or focus and sweeps
+  once on load; (4) the board type is the 18 px lede size, not the 13 px data size, after a look in the browser.
+  **Test-method change:** every e2e axe run now waits for the page's CSS animations to finish, because axe read the
+  board's rows mid-flip as low contrast.
