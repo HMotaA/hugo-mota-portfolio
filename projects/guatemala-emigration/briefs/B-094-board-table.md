@@ -142,6 +142,9 @@ index 0000000..17c7938
 +}
 ```
 
+Reference ran: `npm --prefix site run check` (105 of 105 tests, build) and `npm --prefix site run e2e` (13 of 13),
+2026-12-20.
+
 ## Known pitfalls
 - Create the folder `site/src/board/` for the new board file.
 - Copy every line exactly, comments included; keep each file's final newline.
