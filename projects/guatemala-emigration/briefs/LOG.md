@@ -1372,3 +1372,15 @@ brief's command, and should have been named.
   rows misaligned the counts with their headers and was dropped; labels wrapped to three lines at 375 px until the
   label column took half the width (the UI plan asks for two).
 - **Comparison:** byte-identical to the reference. **Tool log:** 9 calls, 0 findings.
+
+## B-099: the information desk's tickets and recorded answers (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, one new file (`site/src/desk/DeskTickets.tsx`) and the
+  desk types in `site/src/data/types.ts`, 42.6 s in the tool log; exit 0. **First attempt: accepted.**
+- **Brief:** the 12 recorded questions as tickets (one open at a time, under its own ticket); each answer with the
+  AI-inferred and Recorded badges and its run, its claims with source ids or the refusal reason in words and the
+  closest honest answer, and its sources (page and check for a printed cell, the query or section otherwise); the
+  line over the tickets reads the missed bars from the run's note and says the answers were chosen from those that
+  passed every check.
+- **Tests:** `site/tests/desk-tickets.test.tsx` (9 tests on `mesa.json`). Planted, all 10 caught.
+- **Comparison:** byte-identical to the reference. **Tool log:** 4 calls, 0 findings.

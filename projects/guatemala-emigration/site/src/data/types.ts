@@ -50,3 +50,36 @@ export interface Manifest {
   grupos: ManifestGroup[];
   tamano: SizeRow[];
 }
+
+export interface DeskClaim {
+  text: string;
+  citation_ids: string[];
+}
+
+export interface DeskCitation {
+  id: string;
+  kind: "table_row" | "scan_cell" | "doc_section";
+  source: string;
+  locator: string;
+  page: number | null;
+  crop: string | null;
+  status: string | null;
+}
+
+export interface DeskAnswer {
+  qid: string;
+  kind: string;
+  question: string;
+  run: string;
+  refused: boolean;
+  refusal_reason: string | null;
+  closest_honest_answer: string | null;
+  answer_short: string;
+  claims: DeskClaim[];
+  citations: DeskCitation[];
+}
+
+export interface Desk {
+  nota: string;
+  respuestas: DeskAnswer[];
+}
