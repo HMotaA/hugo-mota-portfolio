@@ -59,7 +59,9 @@ open-part4-test:  ## the 4 test departments, once
 	@echo "refused: the 4 test departments were opened once for Part 4 on 2026-12-14 (docs/results-part4.md section 6)"; exit 2
 
 site-data:  ## site JSON through suppression and schemas
-	@echo "not built yet (M8)"; exit 2
+	$(PY) -m src.suppress config/suppression_families.json . reports/suppression_audit.json
+	$(PY) -m src.site_export . site/public/data
+	$(PY) scripts/check_site_data.py . site/public/data
 
 live:  ## local "Ask the study" against LM Studio, Mac only
 	@echo "not built yet (M6)"; exit 2

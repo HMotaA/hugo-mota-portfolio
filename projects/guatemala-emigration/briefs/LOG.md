@@ -1031,3 +1031,18 @@ brief's command, and should have been named.
 - **Comparison:** byte-identical to the reference; its table on the real file is byte-identical to the reference's
   (192,724 emigrants, 264 cells, none hidden: the smallest cell is 29).
 - **Tool log** (`log_audit.py`): 4 calls, 0 findings. No command names `gtm-private`.
+
+## B-079: site data for the departures board and the year rail (M8 T-804)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 47 s (42.1 s in the tool log, 87% generating); exit 0.
+  **First attempt: accepted.**
+- **Brief:** one new file (`src/site_export.py`), 4 functions plus `main`. Reference ran: the whole suite, 1183 of
+  1183. Dry run exit 0.
+- **Tests:** `tests/test_site_export.py`, 12 on synthetic tables (published rows only, near bounds inclusive, status
+  and order on unrounded shares, band edges and ties, hidden years leave the national year empty, JSON with accents
+  and no NaN, names from the official codes, wrong argument count). **Planted bugs on the reference:** 10
+  (suppressed rows counted, near edge exclusive, `bisect_left`, sort by rounded share, ascending, status on rounded
+  shares, hidden years summed as 0, ASCII escapes, NaN allowed, plus a mypy fix); sorting by the rounded share
+  survived the first set, and one test was added before the brief; all caught.
+- **Comparison:** byte-identical to the reference.
+- **Tool log** (`log_audit.py`): 5 calls, 0 findings. No command names `gtm-private`.

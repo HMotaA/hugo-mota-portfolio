@@ -2,6 +2,12 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-19: M8 site data (T-804)
+
+- `make site-data` writes the departures board (`site/public/data/tablero.json`: 22 departments, share of households
+  with someone abroad in 2018 over the 314 published municipalities, status against the national 4.03%) and the year
+  rail (`anios.json`), validated against schemas and recomputed from the published tables.
+
 ## 2026-12-19: M8 emigrants by year of leaving (T-804a)
 
 - `reports/emigrantes/emigrantes_departamento_anio.csv`: emigrants still abroad in 2018, by department (all 22) and

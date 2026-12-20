@@ -1,0 +1,26 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "gtm/site/anios.schema.json",
+ "title": "Emigrants still abroad in 2018 by department and year of leaving; null means hidden",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["anios", "departamentos", "nacional"],
+ "properties": {
+  "anios": {"type": "array", "items": {"type": "string", "pattern": "^(20(0[89]|1[0-8])|no_declarado)$"}, "minItems": 12, "maxItems": 12},
+  "departamentos": {
+   "type": "array",
+   "minItems": 22,
+   "maxItems": 22,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "conteos"],
+    "properties": {
+     "id": {"type": "integer", "minimum": 1, "maximum": 22},
+     "conteos": {"type": "array", "minItems": 12, "maxItems": 12, "items": {"anyOf": [{"type": "integer", "minimum": 10}, {"type": "null"}]}}
+    }
+   }
+  },
+  "nacional": {"type": "array", "minItems": 12, "maxItems": 12, "items": {"anyOf": [{"type": "integer", "minimum": 10}, {"type": "null"}]}}
+ }
+}

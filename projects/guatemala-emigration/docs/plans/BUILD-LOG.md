@@ -864,4 +864,15 @@ Nothing else in M3 waits on this choice.
   `reports/gap_map.csv`, which proves the board carries nothing beyond cells already shown. Also found for T-804: 8
   of the 17 suppressed municipalities carry a gap class (`marca` "menos") in `gap_map.csv`; the site must hatch
   them and show no class.
+- **T-804 site data (2026-12-19).** B-079 (coder, accepted first attempt) adds `src/site_export.py`. `make site-data`
+  now runs the suppression audit, writes `site/public/data/tablero.json` and `anios.json`, and runs the judge's
+  `scripts/check_site_data.py`, which validates both files against new schemas in `site/schemas/` and recomputes every
+  board total from the published rows of `reports/gap_map.csv` (csv module, integer sums: a different path from the
+  export). Result: 22 departments, 129,614 of 3,213,140 households (4.03%), 8 above, 6 near, 8 below, as the UI plan
+  recomputed; the year rail sums to 192,724 emigrants with no hidden cell. **Decision:** the board and rail use their
+  own schemas rather than the M0 `contracts/site_table` (a generic row table whose shape fits neither); the skill's
+  intent (every site number validated and checked against its source) holds. **The board family is checked by
+  `check_site_data.py`, not by `src/suppress.py`** (reason in the T-804a entry); planted: a board built with the 17
+  suppressed municipalities counted fails with 8 problems (for example department 3, 76,967 households against the
+  published 63,687). New gate: rebuild both files, compare byte for byte, run the check.
 
