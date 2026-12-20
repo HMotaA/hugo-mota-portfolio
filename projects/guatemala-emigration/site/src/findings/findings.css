@@ -32,6 +32,11 @@
   color: var(--ink-muted);
 }
 
+.finding-source a {
+  display: inline-block;
+  padding-block: var(--space-xs);
+}
+
 .findings-table {
   width: 100%;
   border-collapse: collapse;

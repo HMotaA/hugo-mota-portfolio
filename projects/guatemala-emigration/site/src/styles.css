@@ -45,3 +45,51 @@ a {
   font-weight: var(--font-lede-weight);
   max-width: var(--space-measure);
 }
+
+/* The first Tab stop: hidden above the page until it takes focus. */
+.skip-link {
+  position: absolute;
+  left: var(--space-gutter);
+  top: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* The sections as one row of labels, like the stops on a ticket; each link is a 28 px target. */
+nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-label-family);
+  font-size: var(--font-label-size);
+  letter-spacing: var(--font-label-letter-spacing);
+}
+
+nav a {
+  display: inline-block;
+  padding-block: var(--space-xs);
+}
+
+/* Plain buttons (Retry, the figures table). :where keeps this rule below every component's own button rule. */
+:where(button) {
+  min-height: var(--space-target-min);
+  padding: var(--space-xs) var(--space-md);
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+:where(button):hover {
+  background: var(--state-hover);
+}

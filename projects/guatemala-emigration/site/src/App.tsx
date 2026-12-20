@@ -24,11 +24,14 @@ export const STORYLINE =
 export function App() {
   return (
     <>
+      <a className="skip-link" href="#content">
+        Skip to the content
+      </a>
       <header>
         <h1>Guatemala emigration, 2008 to 2018</h1>
         <p className="lede">{STORYLINE}</p>
       </header>
-      <main>
+      <main id="content">
         <nav aria-label="Sections">
           <ol>
             {SECTIONS.map((s) => (

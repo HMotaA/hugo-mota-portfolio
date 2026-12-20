@@ -1508,3 +1508,19 @@ brief's command, and should have been named.
   match their documents: the rules line now says later changes are dated amendments (Part 4's after-results
   amendment exists), and the simulation line names all three things it does not cover.
 - **Comparison:** byte-identical to the reference. **Tool log:** 9 calls, 0 findings.
+
+## B-108: skip link, section row, plain buttons and link targets from the UI audit (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, three edits (`site/src/App.tsx`, `site/src/styles.css`,
+  `site/src/findings/findings.css`), 27.7 s in the tool log; exit 0. **First attempt: accepted.**
+- **Brief:** from the ui-audit run of 2026-12-20 (`a11y_check.mjs`, `token_drift.mjs`): the first Tab stop was the
+  first section link, not a skip link; the section links, the figures-table button and the six source links were
+  17 to 21 px tall, under the 24 px of WCAG 2.2 (2.5.8); Retry and the figures button were in the browser's default
+  colours (black on #efefef, off-token). The fix: a skip link to `main#content`; the section list as one row of
+  labels; `:where(button)` (zero specificity, so the desk's ticket rule still wins) with a 44 px target from the
+  tokens; padding on section and source links (27 and 30 px).
+- **Tests:** `site/tests/app.test.tsx` (skip link first), `site/tests/styles-css.test.ts`, `site/e2e/targets.spec.ts`
+  (first Tab stop, 13 targets at 375 px). Planted, all 8 caught. The e2e first counted 12 targets: the figures
+  button appears only after the map data loads, so the test now waits for it (the third time this class of race
+  showed up in M8 e2e; see BUILD-LOG).
+- **Comparison:** byte-identical to the reference. **Tool log:** 8 calls, 0 findings.
