@@ -880,4 +880,11 @@ Nothing else in M3 waits on this choice.
   **Correction to the UI plan:** its "15 more, 18 less, 298 no clear gap" counted the suppressed municipalities' classes
   (8 "less", 9 "none"), which the site must not show; the page uses the published counts. 65 municipalities are in
   the 4 test departments, which were opened at step 9 and are not a clean holdout; the gap map step says so.
+- **Gap map on the page (2026-12-19, B-089 to B-092).** Step 5 of the scroll map draws the 331 municipalities. **Change
+  to the UI plan:** "no clear gap" uses `--surface-3`, a flat light neutral, not `--data-div-2`: on the built map the
+  mid grey covered 289 of 331 municipalities and buried the 25 coloured ones (seen in the browser, 1,211 px). SITE.md
+  asks only for "a flat neutral fill", so the encoding is kept; `palette_check.py` pairs for the three fills against
+  the ink outlines and the hatch go into T-814. The gap legend and a third figures table carry the counts (15 more,
+  10 less, 289 no clear gap, 17 hatched); step 5's text says the 65 municipalities of the four test departments are
+  not a fresh test.
 

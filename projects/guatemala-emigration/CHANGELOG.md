@@ -2,6 +2,13 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-19: M8 gap map, the scroll map's last step
+
+- Step 5, "More or less than predicted", switches the stage to the 331 municipalities: 15 with more emigration in 2018
+  than their 2002 conditions predicted and 10 with less (90% level), 289 with no clear gap, and 17 hatched because
+  their counts are too small to publish. Its legend and the figures table give the same counts. The year rail's
+  labels are larger and read "2018*" and "No year", explained in the legend.
+
 ## 2026-12-19: M8 scroll map, first four steps
 
 - The page now has its first section, "Where and when": the 22 departments shaded by the share of households with
