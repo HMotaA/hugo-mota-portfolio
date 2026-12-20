@@ -89,15 +89,22 @@ index 1a002e8..582a1ac 100644
 +}
 ```
 
+Reference ran: `npm --prefix site run check` (195 of 195 tests, build) and `npm --prefix site run e2e` (29 of 29, 1 skipped by
+design: the phone-only desk test at 1440 px), three runs, 2026-12-20.
+
+## Known pitfalls
+- The `h2` and `h3` rules go right after the `a {` rule in `styles.css`; the footer trail rules go at the end of the file.
+- `content: "/" / "";` is one value: the slash is shown and the empty string after `/` is what screen readers say.
+- The current-page link's `href` is `{import.meta.env.BASE_URL}`, an expression, not a string.
+- Copy every line exactly, comments included; keep each file's final newline.
+
 ## How to work
-- Small, targeted edits with the edit tool; never rewrite a whole file.
-- Run commands from the current folder; don't `cd`.
+- Edit with small targeted edits, never rewriting a file. Run commands from the current folder; don't `cd`.
+- Never run `npm install`, `npm ci` or the Playwright suite. Never create a test or probe file anywhere.
 
 ## Rules
-- Only edit `site/src/App.tsx` and `site/src/styles.css`. Do not edit any test. No new dependency.
-- Run, from the current folder:
-  - `npm --prefix site run typecheck`
-  - `npm --prefix site run lint`
-  - `npm --prefix site run test -- tests/app.test.tsx tests/styles-css.test.ts`
-- Fix any failure with small targeted edits. Do not run the e2e suite or the build; the judge will.
-- After your last edit, run all the checks again and stop only when that final run passes.
+- Only edit `site/src/App.tsx` and `site/src/styles.css`.
+- Do not edit any test.
+- Every file ends with a newline.
+- After your last edit, run all of these again and stop only when that final run passes:
+  `npm --prefix site run typecheck && npm --prefix site run lint && npm --prefix site run test -- tests/app.test.tsx tests/styles-css.test.ts`
