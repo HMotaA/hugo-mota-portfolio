@@ -5,7 +5,7 @@ Judge: Claude Code (Opus). Option A was decided by Claude on Hugo's delegation, 
 
 - [x] 1 Spine written; Big Idea approved by Hugo (approved earlier; the spine's chapter titles and answers updated tonight)
 - [x] 2 Page text extracted; story_check.py passes
-- [ ] 3 claim_check.py and copy_numbers_check.py pass on the copy (see section 2: older glyph fails; the numbers check can't read TS tests)
+- [ ] 3 claim_check.py and copy_numbers_check.py pass on the copy (see section 2: older glyph fails; the numbers check passes apart from one non-figure, 2026-12-19)
 - [x] 3b Model grade of the spine (calibrated): 5 of 6 pass, C6 fails. Copy grade not run
 - [ ] 4 Three cold readers (three models): **fail** on both scorers
 - [ ] 5 Five-second test: pending, Hugo's first look
@@ -30,7 +30,7 @@ Judge: Claude Code (Opus). Option A was decided by Claude on Hugo's delegation, 
 | `story_check.py` | PASS (warnings: long "sentences" are tables and lists without full stops) | `audit/story-check.md` |
 | `claim_check.py` on the 7 pages and the README | FAIL: 23 glyph fails (the ◇ ✦ ● badges, the README's ©), all older than tonight; 0 fails in tonight's new copy | run 2026-12-19 |
 | `claim_check.py` on `story.json` | 2 glyph fails, the same at HEAD before tonight | run 2026-12-19 |
-| `copy_numbers_check.py` | Can't run: it reads only Python tests (0 test files read). The new figures (8, 10, 200) are pinned by hand in `tests/headlines.test.tsx` | studio gap logged |
+| `copy_numbers_check.py` (studio fix reads TS tests) | 1 of 384 unpinned, a non-figure: "87.5th percentile" read as 87. Was 35 of 384 before `tests/figures-data.test.ts` and `e2e/figures.spec.ts` | run 2026-12-19 on fresh page text, tests in site/tests, site/e2e, spike/tests, scripts |
 
 ## 3. Model grade of the spine (Qwen grading Claude's spine, calibrated, 3 samples)
 

@@ -1,8 +1,10 @@
-1 · WHO ARE THE BANK'S CUSTOMERS?
+1 · WHO ARE THE CUSTOMERS?
 
 31,294 customers. Ten kinds of people.
 
 Each point in this galaxy is one customer of a Portuguese bank, 2008–09. The higher a type floats, the more likely its people were to say yes to a savings offer. The bright ones did. ● Real
+
+Tested once in 2010, a year no model saw, by rules written first: 1 pass (the overall yes-rate) and 2 misses (ranking customers, ordering the types). The test, chapter 6 · Whom to contact, chapter 5
 
 Married graduates: 4,977 customers; 8 in 100 said yes.
 
@@ -29,4 +31,4 @@ Previous responders
 
 Every point is a person, but a yes-rate hides them. What does it look like as a hundred people, and how far apart are the types?
 
-Chapter 2: Ten kinds of people →
+Chapter 2: Who says yes? →

@@ -26,8 +26,6 @@ Previous responders
 55 in 100 said yes · 617 people
 Show as a table
 
-For each type, 100 real customers whose highest membership is that type, drawn at random (seed 20261202): exactly round(100 x the type's yes-rate) who said yes and the rest who did not, so the filled figures match the printed rate. Shown in customer order.
-
 But the data only shows who said yes in the past. It can't see the person behind each figure, or why a likely customer still says no.
 
-Chapter 3: What the numbers can't see →
+Chapter 3: Why do they say no? AI personas answer →
