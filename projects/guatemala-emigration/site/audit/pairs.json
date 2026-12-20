@@ -321,6 +321,21 @@
    "fg": "accent",
    "bg": "ink",
    "kind": "graphic"
+  },
+  {
+   "fg": "warning",
+   "bg": "surface",
+   "kind": "graphic"
+  },
+  {
+   "fg": "ink-muted",
+   "bg": "surface-3",
+   "kind": "graphic"
+  },
+  {
+   "fg": "ink",
+   "bg": "surface-2",
+   "kind": "graphic"
   }
  ],
  "distinct": []

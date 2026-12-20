@@ -64,4 +64,16 @@ describe("App shell", () => {
     await waitFor(() => expect(container.querySelector(".map-message")).not.toBeNull());
     expect(f.mock.calls.map((c) => (c as unknown[])[0])).toContain("/geo/muni2002.topo.json");
   });
+
+  it("opens with a skip link to the main content, before the title", () => {
+    vi.stubGlobal("fetch", vi.fn(() => Promise.resolve(new Response("", { status: 404 }))));
+    const { container } = render(<App />);
+    const first = container.firstElementChild;
+    expect(first?.tagName).toBe("A");
+    expect(first?.className).toBe("skip-link");
+    expect(first?.textContent).toBe("Skip to the content");
+    expect(first?.getAttribute("href")).toBe("#content");
+    expect(first?.nextElementSibling?.tagName).toBe("HEADER");
+    expect(container.querySelector("main")?.id).toBe("content");
+  });
 });
