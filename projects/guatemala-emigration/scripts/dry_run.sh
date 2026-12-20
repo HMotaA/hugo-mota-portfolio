@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Dry-runs one brief with the studio's dry_run_brief.py and, only when it exits 0, writes the stamp that
 # run_coder.sh requires. Usage: bash scripts/dry_run.sh <brief-file>
-# DRY_RUN_CMD overrides the checker (tests only).
+# DRY_RUN_SCRIPT overrides the checker's path (tests only); paths may contain spaces.
 set -euo pipefail
 
 BRIEF="$1"
@@ -16,9 +16,9 @@ if [[ -n "$(git status --porcelain)" ]]; then
 fi
 
 KEY="$(stamp_key "$BRIEF")"
-CHECKER="${DRY_RUN_CMD:-python3 $REPO/../../../studio/skills/coder-brief/scripts/dry_run_brief.py}"
+CHECKER="${DRY_RUN_SCRIPT:-$REPO/../../../studio/skills/coder-brief/scripts/dry_run_brief.py}"
 set +e
-$CHECKER "$BRIEF"
+python3 "$CHECKER" "$BRIEF"
 STATUS=$?
 set -e
 if [[ "$STATUS" -ne 0 ]]; then

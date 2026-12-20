@@ -8,6 +8,8 @@ import pytest
 
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
 NO_STAMP = 5
+PASS = "../stu dio/pass.py"
+FAIL = "../stu dio/fail.py"
 
 
 def sh(cmd: str, cwd: Path, env: dict[str, str]) -> subprocess.CompletedProcess[str]:
@@ -18,7 +20,7 @@ def sh(cmd: str, cwd: Path, env: dict[str, str]) -> subprocess.CompletedProcess[
 @pytest.fixture
 def repo(tmp_path: Path) -> tuple[Path, dict[str, str]]:
     """A throwaway git repo with the four scripts, one committed brief and a stamp folder outside it."""
-    r = tmp_path / "repo"
+    r = tmp_path / "re po"
     (r / "scripts").mkdir(parents=True)
     for name in ("run_coder.sh", "dry_run.sh", "dry_run_stamp.sh", "lms_guard.sh"):
         shutil.copy(SCRIPTS / name, r / "scripts" / name)
@@ -33,15 +35,19 @@ def repo(tmp_path: Path) -> tuple[Path, dict[str, str]]:
         "GIT_COMMITTER_EMAIL": "t@example.invalid",
     }
     sh("git init -q && git add -A && git commit -qm init", r, env)
+    checkers = tmp_path / "stu dio"
+    checkers.mkdir()
+    for name, code in (("pass.py", 0), ("fail.py", 1)):
+        (checkers / name).write_text(f"import sys\nsys.exit({code})\n", encoding="utf-8")
     return r, env
 
 
 def test_dry_run_writes_a_stamp_only_on_exit_0(repo: tuple[Path, dict[str, str]]) -> None:
     r, env = repo
-    failed = sh("DRY_RUN_CMD=false bash scripts/dry_run.sh brief.md", r, env)
+    failed = sh(f"DRY_RUN_SCRIPT='{FAIL}' bash scripts/dry_run.sh brief.md", r, env)
     assert failed.returncode == 1
     assert not Path(env["DRY_RUN_STAMPS"]).exists()
-    passed = sh("DRY_RUN_CMD=true bash scripts/dry_run.sh brief.md", r, env)
+    passed = sh(f"DRY_RUN_SCRIPT='{PASS}' bash scripts/dry_run.sh brief.md", r, env)
     assert passed.returncode == 0
     assert len(list(Path(env["DRY_RUN_STAMPS"]).iterdir())) == 1
 
@@ -50,7 +56,7 @@ def test_guard_passes_only_for_the_stamped_commit_and_text(repo: tuple[Path, dic
     r, env = repo
     check = "source scripts/dry_run_stamp.sh && require_dry_run brief.md"
     assert sh(check, r, env).returncode == NO_STAMP
-    sh("DRY_RUN_CMD=true bash scripts/dry_run.sh brief.md", r, env)
+    sh(f"DRY_RUN_SCRIPT='{PASS}' bash scripts/dry_run.sh brief.md", r, env)
     assert sh(check, r, env).returncode == 0
     (r / "brief.md").write_text("# Brief, edited\n", encoding="utf-8")
     sh("git commit -qam edit", r, env)
@@ -76,6 +82,6 @@ def test_a_stamp_covers_one_brief_not_every_brief_at_that_commit(repo: tuple[Pat
     r, env = repo
     (r / "other.md").write_text("# Another brief\n", encoding="utf-8")
     sh("git add -A && git commit -qm other", r, env)
-    sh("DRY_RUN_CMD=true bash scripts/dry_run.sh brief.md", r, env)
+    sh(f"DRY_RUN_SCRIPT='{PASS}' bash scripts/dry_run.sh brief.md", r, env)
     assert sh("source scripts/dry_run_stamp.sh && require_dry_run brief.md", r, env).returncode == 0
     assert sh("source scripts/dry_run_stamp.sh && require_dry_run other.md", r, env).returncode == NO_STAMP
