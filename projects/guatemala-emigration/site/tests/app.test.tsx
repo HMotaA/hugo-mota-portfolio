@@ -1,0 +1,79 @@
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { App, SECTIONS, STORYLINE } from "../src/App";
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+describe("App shell", () => {
+  it("renders the byline, a link back to the portfolio and the section list", () => {
+    vi.stubGlobal("fetch", vi.fn(() => Promise.resolve(new Response("", { status: 404 }))));
+    render(<App />);
+    expect(screen.getByRole("heading", { level: 1, name: "Guatemala emigration, 2008 to 2018" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Portfolio" }).getAttribute("href")).toBe(
+      "https://github.com/HMotaA/hugo-mota-portfolio",
+    );
+    expect(screen.getByRole("navigation", { name: "Sections" })).toBeTruthy();
+    expect(SECTIONS).toEqual([
+      { id: "board", title: "Departures" },
+      { id: "map", title: "Where and when" },
+      { id: "manifest", title: "Who left" },
+      { id: "desk", title: "Ask the study" },
+      { id: "findings", title: "What else" },
+      { id: "limits", title: "Limits and method" },
+    ]);
+    expect(screen.getByRole("link", { name: "Limits and method" }).getAttribute("href")).toBe("#limits");
+    expect(screen.getByRole("link", { name: "What else" }).getAttribute("href")).toBe("#findings");
+    expect(screen.getByRole("link", { name: "Ask the study" }).getAttribute("href")).toBe("#desk");
+    expect(screen.getByRole("link", { name: "Departures" }).getAttribute("href")).toBe("#board");
+    expect(screen.getByRole("link", { name: "Who left" }).getAttribute("href")).toBe("#manifest");
+    expect(screen.getByRole("link", { name: "Where and when" }).getAttribute("href")).toBe("#map");
+  });
+
+  it("states the storyline under the title", () => {
+    vi.stubGlobal("fetch", vi.fn(() => Promise.resolve(new Response("", { status: 404 }))));
+    const { container } = render(<App />);
+    expect(STORYLINE).toBe(
+      "Emigration leaves Guatemala from a few places, and nothing in the 2002 census predicted where people left in " +
+        "2008 to 2018 detectably better than where they had already been leaving.",
+    );
+    const lede = container.querySelector("header > h1 + p");
+    expect(lede?.className).toBe("lede");
+    expect(lede?.textContent).toBe(STORYLINE);
+  });
+
+  it("puts the board first, then the map, then the manifest, then the desk, then the findings, then the limits, and the board loads from the site's base path", async () => {
+    const f = vi.fn(() => Promise.resolve(new Response("", { status: 404 })));
+    vi.stubGlobal("fetch", f);
+    const { container } = render(<App />);
+    const ids = [...container.querySelectorAll("main > section")].map((s) => s.id);
+    expect(ids).toEqual(["board", "map", "manifest", "desk", "findings", "limits"]);
+    expect(container.querySelector("main > section#board")?.previousElementSibling?.tagName).toBe("NAV");
+    await waitFor(() => expect(container.querySelector(".board-empty")).not.toBeNull());
+    expect(f.mock.calls.map((c) => (c as unknown[])[0])).toContain("/data/tablero.json");
+  });
+
+  it("places the scroll map section after the board and loads from the site's base path", async () => {
+    const f = vi.fn(() => Promise.resolve(new Response("", { status: 404 })));
+    vi.stubGlobal("fetch", f);
+    const { container } = render(<App />);
+    const section = container.querySelector("main > section#map");
+    expect(section?.previousElementSibling?.id).toBe("board");
+    await waitFor(() => expect(container.querySelector(".map-message")).not.toBeNull());
+    expect(f.mock.calls.map((c) => (c as unknown[])[0])).toContain("/geo/muni2002.topo.json");
+  });
+
+  it("opens with a skip link to the main content, before the title", () => {
+    vi.stubGlobal("fetch", vi.fn(() => Promise.resolve(new Response("", { status: 404 }))));
+    const { container } = render(<App />);
+    const first = container.firstElementChild;
+    expect(first?.tagName).toBe("A");
+    expect(first?.className).toBe("skip-link");
+    expect(first?.textContent).toBe("Skip to the content");
+    expect(first?.getAttribute("href")).toBe("#content");
+    expect(first?.nextElementSibling?.tagName).toBe("HEADER");
+    expect(container.querySelector("main")?.id).toBe("content");
+  });
+});

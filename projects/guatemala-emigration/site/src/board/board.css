@@ -1,0 +1,107 @@
+/* The departures board (M8, B-095): off-white letters on near-black, like a flap board, from the tokens only. */
+.board,
+.board-blank {
+  width: 100%;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: var(--radius-card);
+  font-family: var(--font-data-family);
+  font-size: var(--font-lede-size);
+}
+
+.board {
+  border-collapse: collapse;
+}
+
+/* The caption sits outside the dark panel, on the page. */
+.board caption {
+  color: var(--ink);
+  font-family: var(--font-heading-family);
+  text-align: left;
+  padding-block-end: var(--space-sm);
+}
+
+.board th,
+.board td {
+  padding: var(--space-xs) var(--space-sm);
+  text-align: left;
+  font-weight: var(--font-data-weight);
+}
+
+.board td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The share and the count line up on their last digit. */
+.board td:nth-child(2),
+.board td:nth-child(3),
+.board thead th:nth-child(2),
+.board thead th:nth-child(3) {
+  text-align: right;
+}
+
+.board thead th {
+  font-family: var(--font-label-family);
+  font-size: var(--font-label-size);
+  letter-spacing: var(--font-label-letter-spacing);
+  border-bottom: 1px solid var(--ink-muted);
+}
+
+.board tbody tr + tr > * {
+  border-top: 1px solid var(--ink-muted);
+}
+
+/* Each row flips down once into place, the row above first (the delay is set per row). */
+.board-row {
+  animation: board-flip var(--motion-enter-duration) var(--motion-enter-easing) both;
+}
+
+@keyframes board-flip {
+  from {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.board-blank {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  box-sizing: border-box;
+}
+
+.board-blank-row {
+  min-height: var(--space-lg);
+  border-bottom: 1px solid var(--ink-muted);
+}
+
+.board-empty a {
+  color: var(--surface);
+}
+
+.board-national {
+  max-width: var(--space-measure);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-row {
+    animation: none;
+  }
+}
+
+/* On phones the board keeps department, share and status; the counts stay in the map's figures table. */
+@media (max-width: 600px) {
+  .board-count {
+    display: none;
+  }
+
+  .board,
+  .board-blank {
+    font-size: var(--font-body-size);
+  }
+}

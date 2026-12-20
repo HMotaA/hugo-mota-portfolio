@@ -1,0 +1,54 @@
+// The short findings section (M8, B-106): six findings after the desk, with the UI plan's loading, empty and error states.
+import type { Findings as FindingsData } from "../data/types";
+import { useJsonFile } from "../data/useJsonFile";
+import { ECOLOGICAL } from "../map/ScrollMap";
+import "./findings.css";
+import { FindingsList } from "./FindingsList";
+import { DOCS } from "./words";
+
+export const FINDINGS_PATH = "data/hallazgos.json";
+// The loading section keeps the final size: one outline per finding.
+export const BLANK_FINDINGS = 6;
+export const LEAD =
+  "Six more findings, each with its number, its interval where it has one, and how firm it is by the rules written " +
+  "before the results. Each links to the document it comes from.";
+
+/** The findings section: the six findings once loaded, outlines while loading, a message otherwise. */
+export function Findings({ base }: { base: string }) {
+  const { state, retry } = useJsonFile<FindingsData>(base, FINDINGS_PATH);
+  return (
+    <section id="findings" className="findings" aria-labelledby="findings-heading">
+      <h2 id="findings-heading">What else the study found</h2>
+      {state.status === "loading" ? (
+        <>
+          <div className="findings-blank" aria-hidden="true">
+            {Array.from({ length: BLANK_FINDINGS }, (_, i) => (
+              <div key={i} className="findings-blank-item" />
+            ))}
+          </div>
+          <p role="status">Loading the findings</p>
+        </>
+      ) : null}
+      {state.status === "empty" ? (
+        <p className="findings-message">
+          No finding is published in this build. The results are in <a href={DOCS}>the study's documents</a>.
+        </p>
+      ) : null}
+      {state.status === "error" ? (
+        <div className="findings-message" role="alert">
+          <p>The findings did not load.</p>
+          <button type="button" onClick={retry}>
+            Retry
+          </button>
+        </div>
+      ) : null}
+      {state.status === "ready" ? (
+        <>
+          <p className="findings-lead">{LEAD}</p>
+          <FindingsList data={state.data} />
+        </>
+      ) : null}
+      <p className="ecological">{ECOLOGICAL}</p>
+    </section>
+  );
+}

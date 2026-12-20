@@ -1,5 +1,14 @@
 # SITE: UI/UX, chapters and charts
 
+**Amendment 2026-12-19 (Hugo, stop S5b): direction "Salidas".** Where this file and `docs/ui-plan.md` differ, the UI
+plan wins. In short: the site is **light only** (no dark theme; palette_check and ui-audit run the light scheme); the
+first screen is a departures board of the 22 departments (§0's three-findings screen becomes the board); chapters run
+board, scroll map (departments, lines to the year people left, the gap map as its last step), manifest of groups,
+information desk ("Ask the study"), then the other findings (chapters 1, 3, 4, 6, 7 below) as short sections and
+"Limits and method". One storyline, stated in the UI plan, runs through every section. Department shapes are
+dissolved from the municipal boundaries (T-801, T-802). The rest of this file (units, global rules, states and
+keyboard, suppression, copy rules, performance, gates) still holds.
+
 **Stack:** copy `projects/customer-behavior-lab/site/` structure: React 19 + Vite + TypeScript, react-router,
 Vitest, Playwright + axe, Lighthouse, ESLint; static build on Cloudflare Pages. Add d3-geo, d3-scale, d3-shape and
 topojson-client (charts and map, SVG). No three.js here.

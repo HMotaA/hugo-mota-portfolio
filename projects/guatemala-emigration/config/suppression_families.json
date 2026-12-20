@@ -699,5 +699,42 @@
     "minimum": 1000
    }
   ]
+ },
+ "emigrantes_anios_periodos": {
+  "fine_from": {
+   "path": "reports/emigrantes/emigrantes_departamento_anio.csv",
+   "columns": [
+    "departamento",
+    "anio",
+    "periodo"
+   ]
+  },
+  "tables": [
+   {
+    "name": "emigrantes_departamento_anio",
+    "path": "reports/emigrantes/emigrantes_departamento_anio.csv",
+    "keys": [
+     "departamento",
+     "anio",
+     "periodo"
+    ],
+    "value": "emigrantes",
+    "minimum": 10
+   },
+   {
+    "name": "emigrantes_departamento",
+    "path": "reports/emigrantes/emigrantes_departamento.csv",
+    "keys": [
+     "departamento"
+    ],
+    "melt": [
+     "2008-2012",
+     "2013-2018",
+     "no_declarado"
+    ],
+    "melt_key": "periodo",
+    "minimum": 10
+   }
+  ]
  }
 }

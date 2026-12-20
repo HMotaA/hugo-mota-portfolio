@@ -31,3 +31,14 @@ python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-e
 python3 ../../../studio/skills/ds-audit/scripts/card_check.py docs/ds-audit-error-budget.md --results docs/results-error-budget.md
 python3 ../../../studio/skills/pre-registration/scripts/rule_check.py docs/prereg-agent.md
 python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-agent.md --source results/agent/metrics.csv --cols value:ic_inf:ic_sup
+# M8 site (T-803): typecheck, lint, unit tests, build; then end-to-end with axe on the built site
+npm --prefix site run check
+npm --prefix site run e2e
+npm --prefix site audit --audit-level=high
+# M8 design tokens (T-803): DESIGN.md on the studio base, tokens regenerated and unchanged, every contrast pair
+python3 ../../../studio/skills/design-system/scripts/design_check.py ../../../studio/skills/design-system/DESIGN.md site/design/DESIGN.md --sibling site/audit/siblings/customer-behavior-lab-accent.md
+T=$(mktemp -d) && python3 ../../../studio/skills/design-system/scripts/export_tokens.py ../../../studio/skills/design-system/DESIGN.md site/design/DESIGN.md --css $T/tokens.css --ts $T/tokens.ts >/dev/null && cmp $T/tokens.css site/src/tokens.css && cmp $T/tokens.ts site/src/tokens.ts
+python3 ../../../studio/skills/ui-audit/scripts/palette_check.py site/src/tokens.css site/audit/pairs.json --design ../../../studio/skills/design-system/DESIGN.md --design site/design/DESIGN.md
+# M8 map geometry (T-802b): the committed TopoJSON is what the build makes from the boundary file (Mac only)
+T=$(mktemp -d) && node site/geo/build-geo.ts data/geo/geoBoundaries-GTM-ADM2.geojson data/geo/poligonos_a_muni2002.csv $T/m.json >/dev/null && cmp $T/m.json site/public/geo/muni2002.topo.json
+T=$(mktemp -d) && .venv/bin/python -m src.site_export . $T >/dev/null && cmp $T/tablero.json site/public/data/tablero.json && cmp $T/anios.json site/public/data/anios.json && cmp $T/brecha.json site/public/data/brecha.json && cmp $T/manifiesto.json site/public/data/manifiesto.json && cmp $T/mesa.json site/public/data/mesa.json && .venv/bin/python -m src.site_findings . $T >/dev/null && cmp $T/hallazgos.json site/public/data/hallazgos.json && .venv/bin/python scripts/check_site_data.py . site/public/data

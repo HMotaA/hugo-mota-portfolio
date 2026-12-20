@@ -1,0 +1,59 @@
+// The departures board (M8, B-094): the 22 departments as rows of a flap board, highest share first, from
+// data/tablero.json. Every number is read from the file; the rows only sort and format it.
+import type { Board, BoardRow, Estado } from "../data/types";
+
+export const STATUS_WORDS: Record<Estado, string> = { above: "Above", near: "Near", below: "Below" };
+// Each row settles this long after the one above it (the flip itself is in board.css).
+export const ROW_DELAY_MS = 40;
+
+const N = new Intl.NumberFormat("en-US");
+const P = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** The rate as the board prints it, with two decimals: 11.28 gives "11.28%". */
+export function formatRate(porcentaje: number): string {
+  return `${P.format(porcentaje)}%`;
+}
+
+/** The departments by share, highest first, ties by name; a new array, the board is not changed. */
+export function boardRows(board: Board): BoardRow[] {
+  return [...board.departamentos].sort((a, b) => b.porcentaje - a.porcentaje || a.nombre.localeCompare(b.nombre, "es"));
+}
+
+/** The line under the board: the national rate with its base, what "near" means and why it is a lower bound. */
+export function nationalLine(board: Board): string {
+  const n = board.nacional;
+  return (
+    `National rate: ${formatRate(n.porcentaje)} of households (${N.format(n.hogares_emigrante)} of ` +
+    `${N.format(n.hogares)} in published municipalities). Near means within ${N.format(board.cerca_puntos)} percentage point of it. ` +
+    "A lower bound: households that left whole are not counted."
+  );
+}
+
+/** The board as a table: department, share, households with someone abroad and status, one row per department. */
+export function DepartureBoard({ board }: { board: Board }) {
+  return (
+    <table className="board">
+      <caption>Departures: households with someone abroad in 2018, by department</caption>
+      <thead>
+        <tr>
+          <th scope="col">Department</th>
+          <th scope="col">Households (%)</th>
+          <th scope="col" className="board-count">
+            With someone abroad in 2018
+          </th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {boardRows(board).map((r, i) => (
+          <tr key={r.id} className="board-row" style={{ animationDelay: `${i * ROW_DELAY_MS}ms` }}>
+            <th scope="row">{r.nombre}</th>
+            <td>{formatRate(r.porcentaje)}</td>
+            <td className="board-count">{N.format(r.hogares_emigrante)} households</td>
+            <td>{STATUS_WORDS[r.estado]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}

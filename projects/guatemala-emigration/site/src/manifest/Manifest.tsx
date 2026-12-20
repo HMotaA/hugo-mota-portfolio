@@ -1,0 +1,53 @@
+// The manifest section (M8, B-098): who left, by group, with the UI plan's loading, empty and error states.
+import type { Manifest as ManifestData } from "../data/types";
+import { useJsonFile } from "../data/useJsonFile";
+import { ECOLOGICAL, REPO } from "../map/ScrollMap";
+import "./manifest.css";
+import { largestGroupLine, ManifestTable, SizeWarning } from "./ManifestTable";
+
+export const MANIFEST_PATH = "data/manifiesto.json";
+// The loading manifest keeps the final height: one blank row per group.
+export const BLANK_ROWS = 10;
+export const SUPPRESSION_RULE = `${REPO}/blob/feat/guatemala-emigration/projects/guatemala-emigration/src/suppress.py`;
+
+/** The manifest section: the groups and the size warning once loaded, blank rows while loading, a message otherwise. */
+export function Manifest({ base }: { base: string }) {
+  const { state, retry } = useJsonFile<ManifestData>(base, MANIFEST_PATH);
+  return (
+    <section id="manifest" className="manifest-section" aria-labelledby="manifest-heading">
+      <h2 id="manifest-heading">Who left</h2>
+      {state.status === "loading" ? (
+        <>
+          <div className="manifest-blank" aria-hidden="true">
+            {Array.from({ length: BLANK_ROWS }, (_, i) => (
+              <div key={i} className="manifest-blank-row" />
+            ))}
+          </div>
+          <p role="status">Loading the manifest</p>
+        </>
+      ) : null}
+      {state.status === "empty" ? (
+        <p className="manifest-message">
+          No group meets the publication rule, so the manifest is empty. The rule is in{" "}
+          <a href={SUPPRESSION_RULE}>the suppression code</a>.
+        </p>
+      ) : null}
+      {state.status === "error" ? (
+        <div className="manifest-message" role="alert">
+          <p>The manifest did not load.</p>
+          <button type="button" onClick={retry}>
+            Retry
+          </button>
+        </div>
+      ) : null}
+      {state.status === "ready" ? (
+        <>
+          <p className="manifest-lead">{largestGroupLine(state.data)}</p>
+          <ManifestTable manifest={state.data} />
+          <SizeWarning rows={state.data.tamano} />
+        </>
+      ) : null}
+      <p className="ecological">{ECOLOGICAL}</p>
+    </section>
+  );
+}

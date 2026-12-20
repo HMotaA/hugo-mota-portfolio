@@ -2,6 +2,95 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-20: M8 site, findings, limits and audit fixes
+
+- Six short findings after the desk ("What else the study found"): the two kinds of municipality, what holds (the
+  four 2002 conditions with odds ratio, Holm, spatial term and reading error), prediction against the baseline,
+  Part 4, remittances and the 2002 rebuild; each with its interval and a link to its document. Numbers come from
+  `site/public/data/hallazgos.json`, written by `src/site_findings.py` and checked by an independent path in
+  `scripts/check_site_data.py`.
+- Odds-ratio intervals are exported with the ratio, so the page never re-rounds a rounded number (the upper bound
+  had shown 3.03 for 3.05).
+- "Limits and method" closes the page: six limits and eleven links to the method documents, each tested to exist.
+- Earlier on 2026-12-20: the departures board, the manifest (who left, by sex and age at leaving) and the
+  information desk (12 recorded answers of the study's assistant) reached the page, after the scroll map.
+- From the UI audit: a skip link, the sections as one row of labels, styled Retry and table buttons, and every
+  link and button at least 24 px tall. Lighthouse (phone): performance 100, accessibility 100.
+- After a cold read of the page: the prediction finding no longer claims a tie or a cut in error that its interval
+  does not show, the readers finding drops "help", "lower bound" is limited to the shares it covers, the test
+  departments are defined, and the board's national base says it counts published municipalities.
+
+## 2026-12-19: M8 gap map, the scroll map's last step
+
+- Step 5, "More or less than predicted", switches the stage to the 331 municipalities: 15 with more emigration in 2018
+  than their 2002 conditions predicted and 10 with less (90% level), 289 with no clear gap, and 17 hatched because
+  their counts are too small to publish. Its legend and the figures table give the same counts. The year rail's
+  labels are larger and read "2018*" and "No year", explained in the legend.
+
+## 2026-12-19: M8 scroll map, first four steps
+
+- The page now has its first section, "Where and when": the 22 departments shaded by the share of households with
+  someone abroad in 2018, then lines from each department to the year its emigrants left, with four step paragraphs
+  built from the data, a legend, a table of the same figures, and the loading, missing-data and error states. Light
+  only; laptop and phone layouts checked in the browser. The gap map (step 5) comes next.
+
+## 2026-12-19: M8 site data (T-804)
+
+- `make site-data` writes the departures board (`site/public/data/tablero.json`: 22 departments, share of households
+  with someone abroad in 2018 over the 314 published municipalities, status against the national 4.03%) and the year
+  rail (`anios.json`), validated against schemas and recomputed from the published tables.
+
+## 2026-12-19: M8 emigrants by year of leaving (T-804a)
+
+- `reports/emigrantes/emigrantes_departamento_anio.csv`: emigrants still abroad in 2018, by department (all 22) and
+  year of leaving, 2008 to 2018, with a not-declared bin; 192,724 emigrants, no cell under 10. A year counts only
+  those who left that year and were still abroad in 2018, so early years are undercounted by design.
+
+## 2026-12-19: M8 map geometry (T-802b)
+
+- `site/public/geo/muni2002.topo.json`: Guatemala's 331 municipalities on 2002 boundaries, its 22 departments and
+  2 lakes, in one 155 KB file built from geoBoundaries (CC BY 3.0 IGO). No coordinate finer than the municipal
+  boundary.
+
+## 2026-12-19: M8 design tokens (T-803)
+
+- `site/design/DESIGN.md`: the Salidas colours on the studio base, light only. A boarding-orange accent, five ink-blue
+  bands for the share of households with an emigrant, and three gap-map classes. Every colour passes the base's
+  contrast rules; the page stays light on a dark-mode system.
+
+## 2026-12-19: M8 site scaffold (T-803)
+
+- `site/`: React, Vite and TypeScript shell from Customer Behavior Lab's setup, light only, with map packages from
+  d3 and topojson. Type, lint, unit, build, end-to-end and accessibility checks pass and run in the gate.
+
+## 2026-12-19: M8 Salidas approved; municipal boundaries (T-801)
+
+- Hugo approved the Salidas storyline and the five recommendations. `docs/plans/SITE.md` carries a dated amendment:
+  light only, and the new chapter order.
+- Municipal boundaries from geoBoundaries (CC BY 3.0 IGO), fetched and hash-checked by `scripts/fetch_geo.sh`;
+  licence and attribution in `data/geo/LICENSES.md`.
+- Each of the 342 boundary polygons is matched to its municipality on 2002 boundaries (331, each once), to the
+  parent of the 9 municipalities created since, or marked as a lake: `data/geo/poligonos_a_muni2002.csv` (T-802a).
+
+## 2026-12-19: M8 the site, direction "Salidas" (plan for Hugo's approval)
+
+- Hugo rejected the three directions as too generic and picked "Salidas": a departures board of the 22 departments,
+  a scroll map whose lines leave each department, a manifest of groups and an information desk, light theme only.
+  `docs/ui-plan.md` is rewritten as its plan, with what each section reads, what exists today, and five decisions
+  (boundaries, where the lines go, board columns, manifest rows, the other findings). The census has no destination
+  for emigrants, so the plan points the lines at the year of leaving. A cold review found that the board's rates
+  counted suppressed municipalities in their base (national 3.96% instead of 4.03%) and that a single-year table could
+  undo suppression; both fixed in the plan.
+- At Hugo's request the plan states one storyline in one sentence and shows, section by section, the question
+  each part answers and the one it hands on, and which marks carry across sections.
+
+## 2026-12-19: M8 the site, three art directions (stop S5b)
+
+- Three directions for the site, each shown on the first screen and the gap map in light and dark:
+  `site/design/directions.md` and `site/design/mockups/` (the ledger, the atlas, the brief). The map colours are the
+  published gap map; municipalities are dots until the open-licence boundaries are downloaded. The UX plan is
+  `docs/ui-plan.md`.
+
 ## 2026-12-19: M7 Part 4, published wording and the list of runs
 
 - **Household size without the add-back (T-710; rule `docs/rule-part4-addback.md`, pushed before the run):** on the

@@ -749,3 +749,192 @@ Nothing else in M3 waits on this choice.
   wording); `dev_frame(..., False)` keeps unlisted households, the same call as `src/part4_outputs.py`.
 - **Gate fix:** the coder note's counts follow B-075 (69 log entries for 68 briefs, 63 accepted).
 
+
+## M8: the site (branch feat/gtm-m8-site, cut from feat/guatemala-emigration at 0b9373a, 2026-12-19)
+
+- **Merges (Hugo, 2026-12-19: "Merge then start m8").** #26 (D-35), #27 (M6) and #28 (M7) merged with merge
+  commits, each with CI green. #28 conflicted after the first two only in additive logs (CHANGELOG, briefs/LOG.md,
+  BUILD-LOG, the coder note's counts); resolved on the M7 branch by a merge commit (780b15f, no force-push), counts
+  recomputed by `src/log_stats.py` (74 entries, 73 briefs, 68 accepted, median 56 s over 67 timed), gate 31/31, CI
+  green, then merged (0b9373a).
+- **T-801 waits for Hugo's yes to download.** No municipal boundaries are on the Mac. Candidate: geoBoundaries gbOpen
+  GTM ADM2 (source CONRED and OCHA, licence CC BY 3.0 IGO, 342 municipalities, source updated 2023-01-19; full
+  GeoJSON 5,048,077 bytes, simplified 1,162,630 bytes). Downloads need his explicit yes, so T-801 and T-802 wait.
+- **T-803a (stop S5b).** `docs/ui-plan.md` (UX first: audience, one flow, states of the first screen and the gap
+  map); `plan_check.py` fails only "Direction chosen", which is Hugo's pick. Three directions in
+  `site/design/directions.md`, mockups in `site/design/mockups/` written by `scripts/m8_directions/gen.py` from the
+  published `reports/gap_map.csv` (17 hatched, 15 more, 18 less) and the 2002 municipal centres; numbers on the
+  first screen copied from the results docs and labelled as such. Palettes built in OKLCH and checked by
+  `scripts/m8_directions/check.py` (gamut, 0.06 from semantic colours, 0.10 from CBL's gold, 3:1 focus ring, gap ends
+  3:1 on every surface and 0.08 from the accent); the tables in `directions.md` equal its output. Looked at in the
+  browser in light and dark. Two fixes from that look: the headline first read "as well as anything else", which
+  overstates finding 1 ("not detectable here"), now "detectably better"; the atlas panel hid the western highlands,
+  the map moved right. Recommendation: the ledger.
+- **Protected paths:** `site/design/**` added to CLAUDE.md and `opencode.json` (judge-owned: directions, DESIGN.md).
+- **Direction "Salidas" (2026-12-19).** Hugo rejected the ledger, atlas and brief in the main chat and settled
+  "Salidas" there; the main chat relayed his messages and asked for a plan. `docs/ui-plan.md` rewritten (plan_check
+  PASS, claim_check PASS with 12 certainty-word warnings, all design statements). Checked: the 2018 emigration file's
+  column names hold no destination and no relationship (header only, no row read); the `reports/emigrantes/` tables
+  cover the 18 development departments. Cold review (fresh subagent): 2 blockers (suppressed municipalities in the
+  board's base; single years undoing period suppression), 6 majors, 4 minors, all fixed in the plan. ui-audit and
+  story-audit not run: no screen or site copy exists yet. Waiting for Hugo on D1 to D5.
+- **Approved (2026-12-19).** Hugo approved the storyline and D1 to D5 as recommended. SITE.md gets a dated
+  amendment at its top (light only, the Salidas chapter order); `docs/ui-plan.md` records the decisions.
+- **T-801 done (2026-12-19).** geoBoundaries gbOpen GTM ADM2 downloaded with Hugo's yes: 342 polygons, 5,048,077
+  bytes as announced, SHA-256 `8350055c…c224`, CC BY 3.0 IGO (CONRED and OCHA via geoBoundaries). Not committed:
+  `.gitignore` leaves it out and `scripts/fetch_geo.sh` refetches the pinned snapshot and fails on a hash difference
+  (planted a 1-byte file: exit 1). Licence and attribution in `data/geo/LICENSES.md`. The file holds names only
+  (no INE codes, no department), so T-802 matches polygons to the 331 municipalities by name and centroid.
+- **Next, in order:** T-802 (coder: match and dissolve to 331 municipalities and 22 departments, TopoJSON under
+  400 KB); T-804a (judge: the "board + gap map" and "years + periods" suppression families; coder: the department by
+  year-of-leaving table); T-803 (judge: `site/design/DESIGN.md` and tokens, light only); T-804 (coder: `make
+  site-data`); then the components, scroll map first.
+- **T-802a done (2026-12-19): polygons matched (B-076).** `data/geo/poligonos_a_muni2002.csv`: 342 polygons = 331
+  municipalities on 2002 boundaries (each once) + 9 created after 2002 (mapped to their parent from
+  `data/crosswalk/crosswalk_2018_to_2002.csv`) + 2 lakes. Matched by name through `config/geo_aliases.json` (22
+  spelling variants, e.g. "Barillas" for Santa Cruz Barillas); 6 names used twice resolved by the nearest centre.
+  A first try by centre alone failed for 40 municipalities: household-weighted centres near a border fall over it
+  (Huehuetenango's lies 1.07 km outside its polygon), so names lead and centres only break ties.
+  **Acceptance amended:** BUILD-ORDER's "centroids within 5 km for ≥ 95%" compared an area centroid with a
+  household-weighted centre, which differ by up to 33 km in large Petén municipalities without any error (74 of 331
+  over 5 km). Replaced by containment: `scripts/m8_geo_check.py` finds 312 of 331 centres inside their polygon and
+  the other 19 at most 4.22 km from its edge (Nahualá, whose border with Santa Catarina Ixtahuacán is disputed);
+  a swapped pair (Huehuetenango and Cobán) fails it (89 km) and fails `tests/test_geo_table.py`. The alias note's
+  "contains or borders" claim is checked by this script.
+- **T-802b next:** dissolve to 331 municipalities and 22 departments and write the TopoJSON with mapshaper, after
+  the site scaffold's package lock is shown to Hugo (INSTALL.md item 4).
+- **T-803 started (2026-12-19): site package lock, not installed.** `site/package.json` takes Customer Behavior
+  Lab's stack (React 19, react-router, Vite, Vitest, Playwright and axe, ESLint, Lighthouse, TypeScript) without
+  three.js and its fonts (fonts wait for DESIGN.md), and adds d3-geo, d3-scale, d3-shape, topojson-client and their
+  types. `site/.npmrc` is CBL's (`ignore-scripts=true`, `engine-strict`, `save-exact`). The lock was resolved with
+  `npm install --package-lock-only --ignore-scripts`: no `node_modules`, nothing installed.
+  **Build tool for the maps, waiting for Hugo:** INSTALL.md item 4 names mapshaper. Its lock adds 211 packages over
+  CBL's, 3 with install scripts (two native `better-sqlite3` builds and `msgpackr-extract`, for GeoPackage and
+  binary formats the site never reads). The proposed lock replaces it with `topojson-server` 3.0.1 and
+  `topojson-simplify` 3.0.3 (ISC, same author as topojson-client): 406 packages, 23 new over CBL's, all d3 and
+  topojson, no new install script; dissolving uses topojson-client's `merge`. `npm audit` finds 0 vulnerabilities
+  in both. Lock SHA-256 `3fd9baef…d6ee`.
+- **T-803 scaffold (2026-12-19).** Hugo approved the topojson lock; packages installed (INSTALL.md). `site/` copies
+  CBL's TypeScript, Vite, Vitest and ESLint configuration (colour literals banned outside `src/tokens.ts`), with
+  Playwright light-only on port 4174 and no WebGL flags, a postbuild that writes `404.html` and `_headers`, and an
+  app shell: an `h1`, an empty section list, the byline with a link to the portfolio. `npm run check` (typecheck,
+  lint, 1 unit test, build) and `npm run e2e` (axe 0 violations; a missing path answers 404) pass, and are in
+  `.gates` with `npm audit`. Two things found on the way: axe failed the first shell for having no level-one heading
+  (fixed), and the `.nosync` rename made Playwright compile axe-core (fixed by the folder layout above).
+- **T-803 design tokens (2026-12-19, Hugo: "Start").** `site/design/DESIGN.md` overrides the studio base with the
+  Salidas accent (boarding orange, `oklch(0.56 0.15 48)`), a five-band ink-blue ramp (`data-seq-1..5`) and three
+  gap-map classes (`data-div-1..3`), plus four display components (board, lit row, department, line light). Light
+  only: `index.html` sets `data-theme="light"` and the page sets `color-scheme: light`. `design_check.py` passes with
+  0 warnings, `export_tokens.py` writes `site/src/tokens.css` and `tokens.ts`, `palette_check.py` passes all 128 rows (64 pairs in light and dark)
+  (`site/audit/pairs.json`: the base pairs, each data colour on each surface, the page-colour stroke on each band, the
+  board's letters and the accent on ink). Changes from the UI plan, recorded there as an amendment: five bands instead
+  of seven (the base's 3:1 rule) and a page-coloured department stroke. Plants: a pale first band fails design_check
+  (1.37:1), an accent near the CBL gold fails it (0.028 OKLab), a hand edit to tokens.css fails the new freshness
+  gate, and removing `data-theme="light"` fails the new dark-system e2e test. CBL's DESIGN.md predates the base and
+  the checker cannot read it, so `site/audit/siblings/customer-behavior-lab-accent.md` carries only its accent.
+  The design.md linter and the model grade (`--grade`) were not run: the linter is not on the install list, and the
+  grade is advisory until Hugo calibrates it.
+- **iCloud replaced the site's packages (2026-12-19).** `site/node_modules` (a link into `site/.deps.nosync/`) was
+  found as a real folder of iCloud placeholders from the first install, and the tool links were gone. Both copies went
+  to the Trash; `site/scripts/install.sh` now installs into `~/gtm-work/site-deps/` (outside iCloud, like the Python
+  environment) and links `site/node_modules` to it. Same lock, 358 packages, 0 vulnerabilities.
+- **T-802b map geometry (2026-12-19, Hugo: "Keep, build the map").** B-077 (coder, accepted first attempt) adds
+  `site/geo/build-geo.ts`; `npm --prefix site run geo` writes `site/public/geo/muni2002.topo.json`: 331
+  municipalities on 2002 boundaries (the 9 created after 2002 merged into their parents), 22 departments, 2 lakes,
+  155,238 bytes (about 52 KB compressed), under the 400 KB budget. Settings: quantization 1e5 after simplifying, and
+  simplification keeping the top 85% of points by weight (`KEEP_QUANTILE` 0.15), chosen over 0.08 (114 KB, one
+  municipality 11.4% short of its area) and 0.25 (210 KB): at 0.15 no municipality's area is off by more than 3.3%
+  and 312 of 331 municipal centres from `data/derived/geo_2002.csv` stay inside their shape, the same count as the
+  full boundaries. The BUILD-ORDER acceptance "centroids within 5 km for 95%" was replaced at T-802a by this
+  containment count. `site/tests/geo-output.test.ts` checks the committed file (size, codes and departments against
+  the match table, 22 departments, 2 lakes, winding, containment of at least 312); planted faults (a
+  Huehuetenango/Cobán swap, a missing municipality, one shape inside-out) each fail it. A new gate rebuilds the file
+  from the boundary file and compares it byte for byte; it needs `scripts/fetch_geo.sh` on a new Mac.
+- **T-804a year table and suppression (2026-12-19).** B-078 (coder, accepted first attempt) adds
+  `src/emigrant_years.py`; `.venv/bin/python -m src.emigrant_years <MIGRACION_BDP.csv>
+  reports/emigrantes/emigrantes_departamento_anio.csv` writes emigrants still abroad in 2018 by department (all 22)
+  and year of leaving 2008 to 2018, plus a not-declared bin: 192,724 emigrants, 264 cells, none hidden (smallest 29).
+  Recomputed by a second path: its period sums equal `emigrantes_departamento.csv` in all 18 development
+  departments, exactly. New family `emigrantes_anios_periodos` in `config/suppression_families.json` (the year table
+  and the period table over department x year x period cells): 0 hidden cells, 0 problems; a planted hidden year cell
+  (department 3, 2009) is recovered from its period total (29) and fails the audit. **Board family, changed from the
+  plan:** the board sums only the 314 published municipalities, which the audit's linear model cannot express (it
+  would treat a department total as covering the 17 hidden municipalities too and flag them falsely). Instead the
+  site export's tests will check that every board total equals the sum of its published municipal rows in
+  `reports/gap_map.csv`, which proves the board carries nothing beyond cells already shown. Also found for T-804: 8
+  of the 17 suppressed municipalities carry a gap class (`marca` "menos") in `gap_map.csv`; the site must hatch
+  them and show no class.
+- **T-804 site data (2026-12-19).** B-079 (coder, accepted first attempt) adds `src/site_export.py`. `make site-data`
+  now runs the suppression audit, writes `site/public/data/tablero.json` and `anios.json`, and runs the judge's
+  `scripts/check_site_data.py`, which validates both files against new schemas in `site/schemas/` and recomputes every
+  board total from the published rows of `reports/gap_map.csv` (csv module, integer sums: a different path from the
+  export). Result: 22 departments, 129,614 of 3,213,140 households (4.03%), 8 above, 6 near, 8 below, as the UI plan
+  recomputed; the year rail sums to 192,724 emigrants with no hidden cell. **Decision:** the board and rail use their
+  own schemas rather than the M0 `contracts/site_table` (a generic row table whose shape fits neither); the skill's
+  intent (every site number validated and checked against its source) holds. **The board family is checked by
+  `check_site_data.py`, not by `src/suppress.py`** (reason in the T-804a entry); planted: a board built with the 17
+  suppressed municipalities counted fails with 8 problems (for example department 3, 76,967 households against the
+  published 63,687). New gate: rebuild both files, compare byte for byte, run the check.
+- **Gap map data (2026-12-19, B-088).** `site/public/data/brecha.json`: over the 314 published municipalities, 15
+  more, 10 less and 289 no clear gap at 90%; the 17 suppressed municipalities carry no class (hatched on the map).
+  **Correction to the UI plan:** its "15 more, 18 less, 298 no clear gap" counted the suppressed municipalities' classes
+  (8 "less", 9 "none"), which the site must not show; the page uses the published counts. 65 municipalities are in
+  the 4 test departments, which were opened at step 9 and are not a clean holdout; the gap map step says so.
+- **Gap map on the page (2026-12-19, B-089 to B-092).** Step 5 of the scroll map draws the 331 municipalities. **Change
+  to the UI plan:** "no clear gap" uses `--surface-3`, a flat light neutral, not `--data-div-2`: on the built map the
+  mid grey covered 289 of 331 municipalities and buried the 25 coloured ones (seen in the browser, 1,211 px). SITE.md
+  asks only for "a flat neutral fill", so the encoding is kept; `palette_check.py` pairs for the three fills against
+  the ink outlines and the hatch go into T-814. The gap legend and a third figures table carry the counts (15 more,
+  10 less, 289 no clear gap, 17 hatched); step 5's text says the 65 municipalities of the four test departments are
+  not a fresh test.
+- **Fixed 2026-12-20 by B-093 (Hugo: "2 yes"). Was open, phone layout (2026-12-19).** At 375 px the step text box at the bottom of the pinned stage covers the map
+  legend (only its first line shows), at step 5 and likely at every step. The figures table still gives every count.
+  Next fix brief: the legend must stay visible on phones (above the map, or a shorter text box).
+- **Dry-run guard (2026-12-19, Hugo: "Add the guard").** `scripts/dry_run.sh <brief>` runs the studio's
+  `dry_run_brief.py` and, only on exit 0, writes a stamp named by the HEAD commit and the brief's SHA-256 under
+  `~/gtm-work/dry-run-stamps/` (outside the repo). `scripts/run_coder.sh` refuses with exit 5 when that stamp is
+  missing, before the coder starts. `tests/test_dry_run_guard.py` (5 tests, in a throwaway repo; the coder is never
+  started) caught 4 plants: no stamp check before the coder call, a stamp written after a failed dry run, a stamp
+  that ignores which brief it was for (it first survived; a second-brief test was added), and a brief edited after
+  its stamp. The studio's `coder-brief` skill is unchanged; the same guard there is a studio proposal.
+
+- **Board, manifest and desk on the page (2026-12-20, B-094 to B-100; Hugo: "continue ... make the best decision").**
+  The page now runs board, scroll map, manifest, desk, each with its loading, empty and error states and the
+  ecological sentence where the UI plan puts it; the storyline is the lede under the title. New site data:
+  `manifiesto.json` (the 10 groups by sex and age at leaving, 18 development departments, and the household-size odds
+  ratios with and without the add-back, to three significant digits) and `mesa.json` (the 12 recorded answers),
+  each with a judge-written schema and a recheck in `scripts/check_site_data.py`, rebuilt byte for byte by the gate.
+  **Changes to the UI plan, decided here:** (1) on phones the board hides the count column rather than moving counts
+  into a tapped row detail; the counts stay in the map's figures table; (2) the two longest desk questions (150
+  characters) take four lines at 375 px, not three, even with tighter ticket padding; the test pins four; (3) the
+  manifest has no "lit row" sweep tied to scroll; the accent rule marks the row under the pointer or focus and sweeps
+  once on load; (4) the board type is the 18 px lede size, not the 13 px data size, after a look in the browser.
+  **Test-method change:** every e2e axe run now waits for the page's CSS animations to finish, because axe read the
+  board's rows mid-flip as low contrast.
+
+- **Findings, limits and the T-814 audit (2026-12-20, B-101 to B-108; Hugo: "continue ... make the best decision").**
+  `src/site_findings.py` (B-101, B-101a) writes `hallazgos.json`; `scripts/check_site_data.py` rechecks it by a
+  separate path (csv module, `NormalDist`, its own Holm loop). The findings section (B-103 to B-106) and "Limits and
+  method" (B-107) close the page. **Display rule, new:** a number the exporter already rounded to three significant
+  digits is shown as stored, never rounded again; rates computed from counts are rounded once. It came from two
+  double-rounding misses found while writing the page tests (the prediction interval showed −0.14 for −0.135, and an
+  odds-ratio upper bound 3.03 for 3.05, computed from a rounded log interval); B-101a exports the interval with the
+  ratio. **B-102** was refused by the dry run at 240 TypeScript lines (limit 150) and split into B-103 to B-105.
+  **Layout decisions made in the browser before the briefs:** at 375 px the findings table wraps to the screen in
+  label-size type instead of scrolling the whole finding sideways (two columns were hidden); the table finding is
+  60rem wide on laptops with its sentences kept at the measure; the method links are 33 px with padding only,
+  not 44 px blocks with margins. **T-814 audit** (`site/audit/ui-audit.md`): palette 134 rows PASS; layout PASS;
+  anti-default PASS; Lighthouse phone 100/100/96, LCP 1,127 ms; a11y FAIL then PASS after B-108 (skip link, 13
+  targets under 24 px, default button colours). Open: the dynamic-states sweep and poster frame not run; "where am
+  I" accepted for a one-page site; first-screen tests and a screen-reader pass need people; `h3` uses the browser's
+  18.7 px, not a type token (a warning); `site/package.json`'s `lighthouse` script points to a missing
+  `site/scripts/lighthouse.mjs` (Lighthouse was run with `npx lighthouse` instead). **Method slip:** one commit
+  (9f82d9c) went through with `tests/test_coder_note.py` failing, because the chain piped pytest into `tail`; the
+  note rounded the median to two decimals where its test expects whole seconds. Fixed in db23b5b; the note script
+  now rounds, and later chains write pytest to a log instead of piping it.
+
+- **Method fixes from the M8 retrospective (2026-12-20, Hugo: "Yes, make both changes").** The project skill
+  `site-chapter` gains rules 6 (never round a number twice; export, don't derive, a shown number) and 7 (every e2e
+  test waits for an element that proves its data loaded; a new spec passes 3 runs before the PR). The studio
+  `claim_check.py` guard (change verbs over an interval that includes the null; model parity without an equivalence
+  result) is on studio branch `feat/claim-interval-guard`, its own PR. No site code changed.

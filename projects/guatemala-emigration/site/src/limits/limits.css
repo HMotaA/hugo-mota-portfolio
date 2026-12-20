@@ -1,0 +1,16 @@
+/* Limits and method (M8, B-107): two plain lists at reading width, closing the page. */
+.limits {
+  max-width: var(--space-measure);
+  padding-top: var(--space-sm);
+  border-top: 2px solid var(--ink);
+}
+
+.limits-list li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Each link is at least 28 px tall (20 px of text and 8 px of padding), past the 24 px WCAG 2.2 target. */
+.limits-method a {
+  display: inline-block;
+  padding-block: var(--space-xs);
+}

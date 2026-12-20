@@ -1,0 +1,69 @@
+// Tests for site/src/findings/FindingsList.tsx (M8, B-105): the six findings and the table, on data/hallazgos.json.
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import type { Findings } from "../src/data/types";
+import { FindingsList } from "../src/findings/FindingsList";
+import { DOCS, part4Line } from "../src/findings/words";
+
+const data = JSON.parse(readFileSync(resolve(process.cwd(), "public/data/hallazgos.json"), "utf8")) as Findings;
+
+afterEach(() => cleanup());
+
+describe("FindingsList", () => {
+  it("renders six findings in story order, each with its lines and its source", () => {
+    const { container } = render(<FindingsList data={data} />);
+    expect(container.firstElementChild?.className).toBe("findings-list");
+    const articles = [...container.querySelectorAll("article.finding")];
+    expect(articles.map((a) => a.querySelector("h3")?.textContent)).toEqual([
+      "Two kinds of municipality",
+      "What holds",
+      "No model beat earlier emigration",
+      "Who left, year by year",
+      "The money home",
+      "Rebuilding the 2002 census",
+    ]);
+    expect(articles.map((a) => a.querySelector(".finding-source a")?.getAttribute("href"))).toEqual(
+      [
+        "results-part3-municipios.md",
+        "results-part2.md",
+        "results-prediction.md",
+        "results-part4.md",
+        "data-decisions.md",
+        "results-extraction.md",
+      ].map((d) => `${DOCS}/${d}`),
+    );
+    expect(articles[0]?.querySelectorAll(":scope > p:not(.finding-source)")).toHaveLength(3);
+    expect(articles[2]?.querySelectorAll(":scope > p")[2]?.textContent).toBe(
+      "The 4 test departments, opened once afterwards and not a clean holdout, question this finding.",
+    );
+    expect(articles[3]?.querySelector("p")?.textContent).toBe(part4Line(data.parte4));
+  });
+
+  it("puts the four associations in a table with a verdict per check, then the every-check line", () => {
+    render(<FindingsList data={data} />);
+    const table = screen.getByRole("table", { name: "The four associations, per standard deviation of each condition" });
+    const rows = within(table).getAllByRole("row").slice(1);
+    expect(rows.map((r) => [...r.children].map((c) => c.textContent))).toEqual([
+      ["Urban share, within departments", "0.746 (0.649 to 0.858)", "holds", "holds", "held in 200 of 200 readings"],
+      [
+        "Earlier emigration 1992–2002, between the 18 departments",
+        "2.05 (1.38 to 3.05)",
+        "holds",
+        "loses its signal",
+        "held in 200 of 200 readings",
+      ],
+      ["Education, within departments", "1.25 (1.05 to 1.49)", "does not hold", "holds", "held in 200 of 200 readings"],
+      [
+        "Distance to the Mexican border, within departments",
+        "0.596 (0.392 to 0.907)",
+        "does not hold",
+        "loses its signal",
+        "held in 200 of 200 readings",
+      ],
+    ]);
+    expect(rows.map((r) => r.firstElementChild?.tagName)).toEqual(["TH", "TH", "TH", "TH"]);
+    expect(document.querySelector(".findings-verdict")?.textContent).toBe("Only urban share holds under every check.");
+  });
+});

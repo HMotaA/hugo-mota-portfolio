@@ -1,0 +1,157 @@
+{
+ "tipos": {
+  "k": 2,
+  "estable": false,
+  "municipios": 266,
+  "grupos": [
+   {
+    "tipo": 1,
+    "municipios": 158,
+    "cuota": 0.0287,
+    "ic": [
+     0.0237,
+     0.0355
+    ]
+   },
+   {
+    "tipo": 2,
+    "municipios": 108,
+    "cuota": 0.0603,
+    "ic": [
+     0.0479,
+     0.0755
+    ]
+   }
+  ],
+  "diferencias": [
+   {
+    "entrada": "Identity__idioma_maya",
+    "tipo_1": -0.786,
+    "tipo_2": 1.15
+   },
+   {
+    "entrada": "Identity__maya",
+    "tipo_1": -0.717,
+    "tipo_2": 1.05
+   },
+   {
+    "entrada": "Age",
+    "tipo_1": -0.496,
+    "tipo_2": 0.726
+   }
+  ]
+ },
+ "se_sostiene": [
+  {
+   "termino": "Urban__urbana",
+   "estimado": -0.293,
+   "ic": [
+    -0.433,
+    -0.153
+   ],
+   "razon_odds": 0.746,
+   "razon_odds_ic": [
+    0.649,
+    0.858
+   ],
+   "holm": 0.000508,
+   "z_espacial": -4.29,
+   "lecturas": [
+    200,
+    200
+   ]
+  },
+  {
+   "termino": "emig_previa_1992_2002_pct",
+   "estimado": 0.717,
+   "ic": [
+    0.319,
+    1.11
+   ],
+   "razon_odds": 2.05,
+   "razon_odds_ic": [
+    1.38,
+    3.05
+   ],
+   "holm": 0.0046,
+   "z_espacial": 1.51,
+   "lecturas": [
+    200,
+    200
+   ]
+  },
+  {
+   "termino": "Education",
+   "estimado": 0.226,
+   "ic": [
+    0.0509,
+    0.401
+   ],
+   "razon_odds": 1.25,
+   "razon_odds_ic": [
+    1.05,
+    1.49
+   ],
+   "holm": 0.114,
+   "z_espacial": 2.36,
+   "lecturas": [
+    200,
+    200
+   ]
+  },
+  {
+   "termino": "dist_frontera_mx_km",
+   "estimado": -0.517,
+   "ic": [
+    -0.937,
+    -0.0979
+   ],
+   "razon_odds": 0.596,
+   "razon_odds_ic": [
+    0.392,
+    0.907
+   ],
+   "holm": 0.141,
+   "z_espacial": -0.631,
+   "lecturas": [
+    200,
+    200
+   ]
+  }
+ ],
+ "prediccion": {
+  "modelos": 5,
+  "mejor": "e_lineal",
+  "mejora": 0.316,
+  "ic": [
+   -0.135,
+   0.716
+  ],
+  "supera": false
+ },
+ "parte4": {
+  "eventos": 126202,
+  "persona_anios": 78047224,
+  "ganador": "logistica"
+ },
+ "remesas": {
+  "hogares_si": 278057,
+  "hogares_no": 2997874,
+  "municipios": 331,
+  "municipios_mostrados": 325
+ },
+ "lectores": [
+  {
+   "lector": "qwen",
+   "celdas": 2315,
+   "errores": 64,
+   "superior": 0.0405
+  },
+  {
+   "lector": "claude_blind",
+   "celdas": 2351,
+   "errores": 51,
+   "superior": 0.0301
+  }
+ ]
+}

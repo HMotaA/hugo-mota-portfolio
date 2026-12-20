@@ -1,0 +1,66 @@
+// The scroll map's step text (M8, B-082; step 5 B-090), built from the site data so no number is typed.
+import type { Board, Gap, Years } from "../data/types";
+
+export interface MapStep {
+  n: number;
+  heading: string;
+  text: string;
+}
+
+const P2 = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const P1 = new Intl.NumberFormat("en", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const N = new Intl.NumberFormat("en");
+const LATE_FROM = 2013;
+
+/** Year label and count for each shown national year, the undeclared bin left out. */
+function declared(years: Years): [string, number][] {
+  return years.anios.flatMap((a, i) => {
+    const v = years.nacional[i];
+    return a !== "no_declarado" && v !== null && v !== undefined ? [[a, v] as [string, number]] : [];
+  });
+}
+
+/** The scroll map's steps, each a heading and one paragraph from the data; the fifth only with gap data. */
+export function mapSteps(board: Board, years: Years, gap: Gap | null = null): MapStep[] {
+  const [a, b, c] = board.departamentos;
+  const pct = (p: number) => `${P2.format(p)}%`;
+  const dec = declared(years);
+  const total = dec.reduce((s, [, v]) => s + v, 0);
+  const late = dec.filter(([y]) => Number(y) >= LATE_FROM).reduce((s, [, v]) => s + v, 0);
+  const peak = dec.reduce((m, x) => (x[1] > m[1] ? x : m), ["", -1] as [string, number]);
+  const nd = years.nacional[years.anios.indexOf("no_declarado")] ?? null;
+  const ndText = nd === null ? "" : ` ${N.format(nd)} people have no declared year.`;
+  const steps: MapStep[] = [
+    {
+      n: 1,
+      heading: "Where",
+      text: `${a?.nombre ?? ""} leads: ${pct(a?.porcentaje ?? 0)} of its households had someone abroad in 2018, against ${pct(board.nacional.porcentaje)} nationally. The shade is each department's share of households, from published municipalities only.`,
+    },
+    {
+      n: 2,
+      heading: "When they left",
+      text: `Each line runs from a department to the year its emigrants left, weighted by people. Of the ${N.format(total)} still abroad in 2018 with a declared year, ${P1.format((100 * late) / (total || 1))}% left in ${LATE_FROM} to 2018. The census does not record where they went.`,
+    },
+    {
+      n: 3,
+      heading: "The highest shares",
+      text: `${a?.nombre ?? ""} ${pct(a?.porcentaje ?? 0)}, ${b?.nombre ?? ""} ${pct(b?.porcentaje ?? 0)} and ${c?.nombre ?? ""} ${pct(c?.porcentaje ?? 0)} of households had someone abroad in 2018.`,
+    },
+    {
+      n: 4,
+      heading: "Year by year",
+      text: `The largest year is ${peak[0]}, with ${N.format(peak[1])} people still abroad in 2018. Earlier years count only those who had not returned by 2018, so they are undercounted by design, and 2018 covers part of the year.${ndText}`,
+    },
+  ];
+  if (gap === null) return steps;
+  const k = gap.conteos;
+  const test = gap.municipios.filter((m) => m.prueba).length;
+  return [
+    ...steps,
+    {
+      n: 5,
+      heading: "More or less than predicted",
+      text: `Against what each municipality's 2002 conditions predicted, ${N.format(k.more)} had more emigration in 2018 and ${N.format(k.less)} had less, at the ${gap.nivel}% level; ${N.format(k.none)} show no clear gap. ${N.format(k.hidden)} are hatched: too few households to publish. The ${N.format(test)} municipalities of the four test departments were opened earlier in the study, so they are not a fresh test.`,
+    },
+  ];
+}
