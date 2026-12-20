@@ -19,11 +19,12 @@ def committed(name: str) -> dict:
 
 
 def run(tmp: Path, tab: dict, yrs: dict, gap: dict | None = None, **over: dict) -> subprocess.CompletedProcess[str]:
-    """Write the files to tmp (the committed ones unless given; `over` may name man or desk) and run the check."""
+    """Write the files to tmp (the committed ones unless given; `over` may name man, desk or hz) and run the check."""
     brecha = gap if gap is not None else committed("brecha")
     (tmp / "brecha.json").write_text(json.dumps(brecha), encoding="utf-8")
     (tmp / "manifiesto.json").write_text(json.dumps(over.get("man", committed("manifiesto"))), "utf-8")
     (tmp / "mesa.json").write_text(json.dumps(over.get("desk", committed("mesa"))), "utf-8")
+    (tmp / "hallazgos.json").write_text(json.dumps(over.get("hz", committed("hallazgos"))), "utf-8")
     (tmp / "tablero.json").write_text(json.dumps(tab), encoding="utf-8")
     (tmp / "anios.json").write_text(json.dumps(yrs), encoding="utf-8")
     cmd = [sys.executable, str(SCRIPT), str(ROOT), str(tmp)]
@@ -191,3 +192,72 @@ def test_desk_order_changed_fails(tmp_path: Path, real: tuple[dict, dict]) -> No
     r = run(tmp_path, *real, desk=desk)
     assert r.returncode == 1
     assert "desk questions differ from agent/recorded/index.json" in r.stdout
+
+
+def test_committed_findings_figures() -> None:
+    hz = committed("hallazgos")
+    assert [r["termino"] for r in hz["se_sostiene"]] == [
+        "Urban__urbana",
+        "emig_previa_1992_2002_pct",
+        "Education",
+        "dist_frontera_mx_km",
+    ]
+    urban = hz["se_sostiene"][0]
+    assert (urban["razon_odds"], urban["ic"], urban["holm"], urban["z_espacial"]) == (
+        0.746,
+        [-0.433, -0.153],
+        0.000508,
+        -4.29,
+    )
+    assert [g["municipios"] for g in hz["tipos"]["grupos"]] == [158, 108]
+    assert hz["prediccion"] == {
+        "modelos": 5,
+        "mejor": "e_lineal",
+        "mejora": 0.316,
+        "ic": [-0.135, 0.716],
+        "supera": False,
+    }
+    assert [(r["lector"], r["errores"], r["celdas"]) for r in hz["lectores"]] == [
+        ("qwen", 64, 2315),
+        ("claude_blind", 51, 2351),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("path", "value"),
+    [
+        (("se_sostiene", 2, "holm"), 0.0114),  # education passing Holm
+        (("se_sostiene", 0, "z_espacial"), 4.29),  # the spatial sign flipped
+        (("se_sostiene", 3, "lecturas"), [199, 200]),
+        (("tipos", "grupos", 1, "cuota"), 0.063),
+        (("prediccion", "supera"), True),
+        (("parte4", "eventos"), 126201),
+        (("remesas", "hogares_si"), 278058),
+        (("lectores", 0, "errores"), 63),
+    ],
+)
+def test_findings_value_changed_fails(tmp_path: Path, real: tuple[dict, dict], path: tuple, value: object) -> None:
+    hz = copy.deepcopy(committed("hallazgos"))
+    node = hz
+    for key in path[:-1]:
+        node = node[key]
+    node[path[-1]] = value
+    r = run(tmp_path, *real, hz=hz)
+    assert r.returncode == 1
+    assert "FAIL  findings:" in r.stdout
+
+
+def test_findings_rows_reordered_fail(tmp_path: Path, real: tuple[dict, dict]) -> None:
+    hz = copy.deepcopy(committed("hallazgos"))
+    hz["se_sostiene"].reverse()
+    r = run(tmp_path, *real, hz=hz)
+    assert r.returncode == 1
+    assert "FAIL  findings: stable rows" in r.stdout
+
+
+def test_findings_small_remittance_count_fails_the_schema(tmp_path: Path, real: tuple[dict, dict]) -> None:
+    hz = copy.deepcopy(committed("hallazgos"))
+    hz["remesas"]["hogares_si"] = 9
+    r = run(tmp_path, *real, hz=hz)
+    assert r.returncode == 1
+    assert "FAIL  hallazgos:" in r.stdout

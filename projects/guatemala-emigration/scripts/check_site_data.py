@@ -7,8 +7,10 @@ rows in reports/gap_map.csv, recomputed here by a different path (csv module, in
 
 import csv
 import json
+import math
 import sys
 from pathlib import Path
+from statistics import NormalDist
 
 import jsonschema
 
@@ -154,6 +156,109 @@ def check_desk(desk: dict, root: Path) -> list[str]:
     return out
 
 
+FINDING_CLAIMS = {
+    "dist_frontera_mx_km": "border",
+    "Urban__urbana": "urban",
+    "emig_previa_1992_2002_pct": "earlier",
+    "Education": "education",
+}
+
+
+def _rows(path: Path) -> list[dict[str, str]]:
+    """Return the rows of a CSV file, skipping lines that start with '#'."""
+    with path.open(encoding="utf-8") as f:
+        return list(csv.DictReader(line for line in f if not line.startswith("#")))
+
+
+def _near(a: float, b: float) -> bool:
+    """Return True when a is b rounded to three significant digits (within half a percent, or exact at zero)."""
+    return abs(a - b) <= SIZE_REL_TOL * abs(b)
+
+
+def _check_holding(got: list[dict], rep: Path) -> list[str]:
+    """Return problems in the stable Part 2 rows: Holm, the spatial z and the budget recomputed with the csv module."""
+    out: list[str] = []
+    theme = [r for r in _rows(rep / "part2_models.csv") if not r["modelo"].endswith("_directo")]
+    p = [2 * NormalDist().cdf(-abs(float(r["estimado"]) / float(r["ee"]))) for r in theme]
+    ps = sorted(p)
+    holm_sorted = [min(1.0, max((len(ps) - j) * ps[j] for j in range(i + 1))) for i in range(len(ps))]
+    holm = [holm_sorted[ps.index(x)] for x in p]
+    spatial = {
+        (r["modelo"], r["termino"]): float(r["estimado"]) / float(r["ee"])
+        for r in _rows(rep / "espacial" / "sensibilidad_espacial.csv")
+    }
+    claims = {r["claim"]: [int(r["holds"]), int(r["of"])] for r in _rows(rep / "budget" / "claims.csv")}
+    want = sorted(
+        (
+            {
+                "termino": r["termino"],
+                "ic": [float(r["ic_inf"]), float(r["ic_sup"])],
+                "estimado": float(r["estimado"]),
+                "holm": h,
+                "z": spatial[(r["modelo"], r["termino"])],
+                "lecturas": claims[FINDING_CLAIMS[r["termino"]]],
+            }
+            for r, h in zip(theme, holm, strict=True)
+            if r["estable"] == "True"
+        ),
+        key=lambda x: x["holm"],
+    )
+    if [g["termino"] for g in got] != [w["termino"] for w in want]:
+        return [f"findings: stable rows {[g['termino'] for g in got]} are not {[w['termino'] for w in want]}"]
+    for g, w in zip(got, want, strict=True):
+        pairs = [
+            (g["estimado"], w["estimado"]),
+            (g["holm"], w["holm"]),
+            (g["z_espacial"], w["z"]),
+            (g["razon_odds"], math.exp(w["estimado"])),
+            *zip(g["ic"], w["ic"], strict=True),
+        ]
+        if not all(_near(a, b) for a, b in pairs) or g["lecturas"] != w["lecturas"]:
+            out.append(f"findings: {g['termino']} is not its report rounded")
+    return out
+
+
+def check_findings(hz: dict, root: Path) -> list[str]:
+    """Problems in the short findings, recomputed from the report files by another path than src/site_findings.py."""
+    rep = root / "reports"
+    out = _check_holding(hz["se_sostiene"], rep)
+    dev = sorted(
+        (r for r in _rows(rep / "tipos_municipios" / "cuotas.csv") if r["muestra"] == "desarrollo"),
+        key=lambda r: int(r["tipo"]),
+    )
+    for g, r in zip(hz["tipos"]["grupos"], dev, strict=False):
+        if g["municipios"] != int(r["municipios"]) or not all(
+            _near(a, float(r[k]))
+            for a, k in zip([g["cuota"], *g["ic"]], ["cuota_2018", "ic_inf", "ic_sup"], strict=True)
+        ):
+            out.append(f"findings: type {g['tipo']} is not its report rounded")
+    if len(hz["tipos"]["grupos"]) != len(dev) or hz["tipos"]["municipios"] != sum(int(r["municipios"]) for r in dev):
+        out.append("findings: types do not cover the development municipalities")
+    pred = _rows(rep / "prediccion" / "comparacion.csv")
+    best = max(pred, key=lambda r: float(r["mejora_vs_b"]))
+    pr = hz["prediccion"]
+    if (
+        pr["mejor"] != best["modelo"]
+        or not _near(pr["mejora"], float(best["mejora_vs_b"]))
+        or pr["supera"] != any(r["supera_b"] == "True" for r in pred)
+    ):
+        out.append("findings: prediction is not its report")
+    p4 = json.loads((rep / "probabilidades" / "resumen.json").read_text(encoding="utf-8"))
+    if [hz["parte4"]["eventos"], hz["parte4"]["persona_anios"]] != [p4["eventos_ventana"], p4["persona_anios_ventana"]]:
+        out.append("findings: Part 4 counts are not its report")
+    rem = json.loads((rep / "remesas" / "resumen.json").read_text(encoding="utf-8"))
+    if any(hz["remesas"][k] != rem[k] for k in hz["remesas"]):
+        out.append("findings: remittances are not their report")
+    scores = {r["reader"]: r for r in _rows(rep / "extraction" / "scores.csv")}
+    for g in hz["lectores"]:
+        r = scores[g["lector"]]
+        if [g["celdas"], g["errores"]] != [int(r["rep_eligible"]), int(r["rep_wrong"])] or not _near(
+            g["superior"], float(r["rep_upper"])
+        ):
+            out.append(f"findings: reader {g['lector']} is not its report")
+    return out
+
+
 def main(argv: list[str]) -> int:
     """CLI entry point."""
     if len(argv) != N_ARGS:
@@ -162,7 +267,7 @@ def main(argv: list[str]) -> int:
     root, data = Path(argv[0]), Path(argv[1])
     problems = []
     loaded = {}
-    for name in ("tablero", "anios", "brecha", "manifiesto", "mesa"):
+    for name in ("tablero", "anios", "brecha", "manifiesto", "mesa", "hallazgos"):
         obj = json.loads((data / f"{name}.json").read_text(encoding="utf-8"))
         schema = json.loads((root / "site" / "schemas" / f"{name}.schema.json").read_text(encoding="utf-8"))
         problems += [f"{name}: {e.message}" for e in jsonschema.Draft202012Validator(schema).iter_errors(obj)]
@@ -177,6 +282,7 @@ def main(argv: list[str]) -> int:
             root / "reports" / "robustez" / "sin_reagregar_comparacion.csv",
         )
         problems += check_desk(loaded["mesa"], root)
+        problems += check_findings(loaded["hallazgos"], root)
     for p in problems:
         sys.stdout.write(f"FAIL  {p}\n")
     sys.stdout.write(f"{'PASS' if not problems else 'FAIL'}  site data, {len(problems)} problem(s)\n")

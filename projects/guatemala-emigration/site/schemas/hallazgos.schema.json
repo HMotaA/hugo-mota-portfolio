@@ -1,0 +1,121 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "gtm/site/hallazgos.schema.json",
+ "title": "Short findings after the desk: municipal types, what holds, prediction, Part 4 rate, remittances and the 2002 readers",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["tipos", "se_sostiene", "prediccion", "parte4", "remesas", "lectores"],
+ "$defs": {
+  "ic": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+  "share": {"type": "number", "minimum": 0, "maximum": 1}
+ },
+ "properties": {
+  "tipos": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["k", "estable", "municipios", "grupos", "diferencias"],
+   "properties": {
+    "k": {"type": "integer", "minimum": 1},
+    "estable": {"type": "boolean"},
+    "municipios": {"const": 266},
+    "grupos": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "municipios", "cuota", "ic"],
+      "properties": {
+       "tipo": {"type": "integer", "minimum": 1},
+       "municipios": {"type": "integer", "minimum": 15},
+       "cuota": {"$ref": "#/$defs/share"},
+       "ic": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/share"}}
+      }
+     }
+    },
+    "diferencias": {
+     "type": "array",
+     "minItems": 3,
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entrada", "tipo_1", "tipo_2"],
+      "properties": {
+       "entrada": {"type": "string"},
+       "tipo_1": {"type": "number"},
+       "tipo_2": {"type": "number"}
+      }
+     }
+    }
+   }
+  },
+  "se_sostiene": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["termino", "estimado", "ic", "razon_odds", "holm", "z_espacial", "lecturas"],
+    "properties": {
+     "termino": {"enum": ["dist_frontera_mx_km", "Urban__urbana", "emig_previa_1992_2002_pct", "Education"]},
+     "estimado": {"type": "number"},
+     "ic": {"$ref": "#/$defs/ic"},
+     "razon_odds": {"type": "number", "exclusiveMinimum": 0},
+     "holm": {"type": "number", "minimum": 0, "maximum": 1},
+     "z_espacial": {"type": "number"},
+     "lecturas": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}}
+    }
+   }
+  },
+  "prediccion": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["modelos", "mejor", "mejora", "ic", "supera"],
+   "properties": {
+    "modelos": {"type": "integer", "minimum": 1},
+    "mejor": {"type": "string"},
+    "mejora": {"type": "number"},
+    "ic": {"$ref": "#/$defs/ic"},
+    "supera": {"type": "boolean"}
+   }
+  },
+  "parte4": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["eventos", "persona_anios", "ganador"],
+   "properties": {
+    "eventos": {"type": "integer", "minimum": 10},
+    "persona_anios": {"type": "integer", "minimum": 1000},
+    "ganador": {"enum": ["logistica", "boosting", "mlp"]}
+   }
+  },
+  "remesas": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["hogares_si", "hogares_no", "municipios", "municipios_mostrados"],
+   "properties": {
+    "hogares_si": {"type": "integer", "minimum": 10},
+    "hogares_no": {"type": "integer", "minimum": 0},
+    "municipios": {"const": 331},
+    "municipios_mostrados": {"type": "integer", "minimum": 0, "maximum": 331}
+   }
+  },
+  "lectores": {
+   "type": "array",
+   "minItems": 2,
+   "maxItems": 2,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["lector", "celdas", "errores", "superior"],
+    "properties": {
+     "lector": {"enum": ["qwen", "claude_blind"]},
+     "celdas": {"type": "integer", "minimum": 500},
+     "errores": {"type": "integer", "minimum": 0},
+     "superior": {"$ref": "#/$defs/share"}
+    }
+   }
+  }
+ }
+}

@@ -61,6 +61,7 @@ open-part4-test:  ## the 4 test departments, once
 site-data:  ## site JSON through suppression and schemas
 	$(PY) -m src.suppress config/suppression_families.json . reports/suppression_audit.json
 	$(PY) -m src.site_export . site/public/data
+	$(PY) -m src.site_findings . site/public/data
 	$(PY) scripts/check_site_data.py . site/public/data
 
 live:  ## local "Ask the study" against LM Studio, Mac only
