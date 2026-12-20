@@ -911,3 +911,24 @@ Nothing else in M3 waits on this choice.
   once on load; (4) the board type is the 18 px lede size, not the 13 px data size, after a look in the browser.
   **Test-method change:** every e2e axe run now waits for the page's CSS animations to finish, because axe read the
   board's rows mid-flip as low contrast.
+
+- **Findings, limits and the T-814 audit (2026-12-20, B-101 to B-108; Hugo: "continue ... make the best decision").**
+  `src/site_findings.py` (B-101, B-101a) writes `hallazgos.json`; `scripts/check_site_data.py` rechecks it by a
+  separate path (csv module, `NormalDist`, its own Holm loop). The findings section (B-103 to B-106) and "Limits and
+  method" (B-107) close the page. **Display rule, new:** a number the exporter already rounded to three significant
+  digits is shown as stored, never rounded again; rates computed from counts are rounded once. It came from two
+  double-rounding misses found while writing the page tests (the prediction interval showed −0.14 for −0.135, and an
+  odds-ratio upper bound 3.03 for 3.05, computed from a rounded log interval); B-101a exports the interval with the
+  ratio. **B-102** was refused by the dry run at 240 TypeScript lines (limit 150) and split into B-103 to B-105.
+  **Layout decisions made in the browser before the briefs:** at 375 px the findings table wraps to the screen in
+  label-size type instead of scrolling the whole finding sideways (two columns were hidden); the table finding is
+  60rem wide on laptops with its sentences kept at the measure; the method links are 33 px with padding only,
+  not 44 px blocks with margins. **T-814 audit** (`site/audit/ui-audit.md`): palette 134 rows PASS; layout PASS;
+  anti-default PASS; Lighthouse phone 100/100/96, LCP 1,127 ms; a11y FAIL then PASS after B-108 (skip link, 13
+  targets under 24 px, default button colours). Open: the dynamic-states sweep and poster frame not run; "where am
+  I" accepted for a one-page site; first-screen tests and a screen-reader pass need people; `h3` uses the browser's
+  18.7 px, not a type token (a warning); `site/package.json`'s `lighthouse` script points to a missing
+  `site/scripts/lighthouse.mjs` (Lighthouse was run with `npx lighthouse` instead). **Method slip:** one commit
+  (9f82d9c) went through with `tests/test_coder_note.py` failing, because the chain piped pytest into `tail`; the
+  note rounded the median to two decimals where its test expects whole seconds. Fixed in db23b5b; the note script
+  now rounds, and later chains write pytest to a log instead of piping it.

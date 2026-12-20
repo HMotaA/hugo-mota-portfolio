@@ -2,6 +2,21 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-20: M8 site, findings, limits and audit fixes
+
+- Six short findings after the desk ("What else the study found"): the two kinds of municipality, what holds (the
+  four 2002 conditions with odds ratio, Holm, spatial term and reading error), prediction against the baseline,
+  Part 4, remittances and the 2002 rebuild; each with its interval and a link to its document. Numbers come from
+  `site/public/data/hallazgos.json`, written by `src/site_findings.py` and checked by an independent path in
+  `scripts/check_site_data.py`.
+- Odds-ratio intervals are exported with the ratio, so the page never re-rounds a rounded number (the upper bound
+  had shown 3.03 for 3.05).
+- "Limits and method" closes the page: six limits and eleven links to the method documents, each tested to exist.
+- Earlier on 2026-12-20: the departures board, the manifest (who left, by sex and age at leaving) and the
+  information desk (12 recorded answers of the study's assistant) reached the page, after the scroll map.
+- From the UI audit: a skip link, the sections as one row of labels, styled Retry and table buttons, and every
+  link and button at least 24 px tall. Lighthouse (phone): performance 100, accessibility 100.
+
 ## 2026-12-19: M8 gap map, the scroll map's last step
 
 - Step 5, "More or less than predicted", switches the stage to the 331 municipalities: 15 with more emigration in 2018
