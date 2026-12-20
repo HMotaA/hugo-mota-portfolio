@@ -1149,3 +1149,15 @@ brief's command, and should have been named.
   because the media block came before the base rules; it now comes last. Still open, for the next brief: the rail
   labels are too small to read (about 7 px at 1,211 px wide), which needs the rail moved left.
 - **Comparison:** byte-identical to the reference. **Tool log:** 3 calls, 0 findings.
+
+## B-085: a readable year rail (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code edit brief, 19.4 s in the tool log (82% generating); exit 0.
+  **First attempt: accepted.**
+- **Brief:** five changed lines in two files (`RAIL_X` 880 to 820; rail labels "2018*" and "No year"; label size 12
+  to 20 units). The first dry run failed (exit 1): the diff carried repository-root paths from `git diff`; it was
+  regenerated with `--relative` before the run. Reference ran: `npm --prefix site run check`, 77 of 77 tests.
+- **Tests:** updated expectations in `map-geometry.test.ts` and `map-stage.test.tsx`, plus one new test for the label
+  size and font. Each old value planted back (rail, size, two labels) fails at least one test.
+- **Comparison:** byte-identical to the reference. **Tool log:** 6 calls (2 reads, 3 edits, the final run), 0
+  findings.

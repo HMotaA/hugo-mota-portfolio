@@ -17,10 +17,10 @@ import {
 
 const PERCENT = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-/** The rail label for a year key: the last year is partial, and the undeclared bin has its own words. */
+/** The rail label for a year key: the partial last year gets a star, the undeclared bin "No year" (legend explains). */
 export function railLabel(anio: string, last: string): string {
-  if (anio === "no_declarado") return "Not declared";
-  return anio === last ? `${anio} (part)` : anio;
+  if (anio === "no_declarado") return "No year";
+  return anio === last ? `${anio}*` : anio;
 }
 
 /** The stage's accessible title for a step. */
@@ -91,7 +91,7 @@ export function MapStage({ shapes, board, years, step }: Props) {
         </g>
       ) : null}
       {step >= 2 ? (
-        <g className="map-rail" fill="var(--ink)" fontSize={12} fontFamily="var(--font-data-family)">
+        <g className="map-rail" fill="var(--ink)" fontSize={20} fontFamily="var(--font-data-family)">
           {years.anios.map((a, i) => (
             <text key={a} className="map-rail-label" x={RAIL_X + 8} y={railY(i, n)} dominantBaseline="middle">
               {railLabel(a, last)}

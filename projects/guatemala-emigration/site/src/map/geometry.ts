@@ -8,7 +8,7 @@ import type { GeometryCollection, Objects, Topology } from "topojson-specificati
 export const VIEW_WIDTH = 1000;
 export const VIEW_HEIGHT = 640;
 export const MAP_WIDTH = 620;
-export const RAIL_X = 880;
+export const RAIL_X = 820;
 export const PAD = 16;
 export const MIN_LINE = 0.5;
 export const MAX_LINE = 14;
