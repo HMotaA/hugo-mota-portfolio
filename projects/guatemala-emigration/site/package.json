@@ -17,7 +17,8 @@
     "gen:types": "node scripts/gen-types.mjs",
     "budgets": "node scripts/check-budgets.mjs",
     "e2e": "playwright test",
-    "lighthouse": "node scripts/lighthouse.mjs"
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "geo": "node geo/build-geo.ts ../data/geo/geoBoundaries-GTM-ADM2.geojson ../data/geo/poligonos_a_muni2002.csv public/geo/muni2002.topo.json"
   },
   "dependencies": {
     "d3-geo": "3.1.2",
