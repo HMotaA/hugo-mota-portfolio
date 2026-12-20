@@ -1229,3 +1229,15 @@ brief's command, and should have been named.
 - **Tests:** 4 new in `map-legend.test.tsx`. **Planted:** 6 (a step 5 without data, the test count typed, the level
   typed, the gap legend before step 5, the hidden swatch drawn as neutral, no counts); all caught.
 - **Comparison:** byte-identical to the reference. **Tool log:** 9 calls, 0 findings.
+
+## B-091: load the gap map and show it in the scroll map (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code edit brief, 47.6 s in the tool log; exit 0. **First attempt:
+  accepted.**
+- **Brief:** `useMapData` loads `data/brecha.json` as a fourth file; `ScrollMap` passes it to the stage, legend and
+  steps, and adds a third figures table with the gap counts. 134 diff lines. Dry run exit 0.
+- **Tests:** updated counts in `map-data.test.tsx` (four files, fetch counts) and `scroll-map.test.tsx` (five steps,
+  three tables) and one new test (step 5 in view: 331 municipalities, the gap legend, the ecological sentence).
+  **Planted:** 5; 4 caught; the survivor (gap counts written without number formatting) is equivalent on this data,
+  where every count is under 1,000.
+- **Comparison:** byte-identical to the reference. **Tool log:** 14 calls, 0 findings.

@@ -1,8 +1,9 @@
-// The scroll map section (M8, B-084): a pinned stage whose step follows the paragraph in view, with every state.
+// The scroll map section (M8, B-084; gap map B-091): a pinned stage whose step follows the paragraph in view, with
+// every state.
 import { useEffect, useRef, useState } from "react";
-import type { Board, Years } from "../data/types";
+import type { Board, Gap, Years } from "../data/types";
 import "./map.css";
-import { MapLegend } from "./MapLegend";
+import { gapItems, MapLegend } from "./MapLegend";
 import { MapStage } from "./MapStage";
 import { mapSteps } from "./steps";
 import { useMapData } from "./useMapData";
@@ -19,7 +20,7 @@ export function pickStep(entries: { isIntersecting: boolean; intersectionRatio: 
   return seen.reduce((a, b) => (b.intersectionRatio > a.intersectionRatio ? b : a)).step;
 }
 
-function FigureTables({ board, years }: { board: Board; years: Years }) {
+function FigureTables({ board, years, gap }: { board: Board; years: Years; gap: Gap }) {
   return (
     <div className="map-tables">
       <table>
@@ -54,6 +55,23 @@ function FigureTables({ board, years }: { board: Board; years: Years }) {
             <tr key={a}>
               <th scope="row">{a === "no_declarado" ? "Not declared" : a}</th>
               <td>{years.nacional[i] === null ? "Hidden" : N.format(years.nacional[i] ?? 0)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <table>
+        <caption>Municipalities by emigration in 2018 against the 2002 prediction ({gap.nivel}% level)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Gap</th>
+            <th scope="col">Municipalities</th>
+          </tr>
+        </thead>
+        <tbody>
+          {gapItems(gap).map((it) => (
+            <tr key={it.label}>
+              <th scope="row">{it.label}</th>
+              <td>{N.format(it.count)}</td>
             </tr>
           ))}
         </tbody>
@@ -113,11 +131,17 @@ export function ScrollMap({ base }: { base: string }) {
         <>
           <div className="map-body">
             <div className="map-pin">
-              <MapStage shapes={state.data.shapes} board={state.data.board} years={state.data.years} step={step} />
-              <MapLegend board={state.data.board} step={step} />
+              <MapStage
+                shapes={state.data.shapes}
+                board={state.data.board}
+                years={state.data.years}
+                gap={state.data.gap}
+                step={step}
+              />
+              <MapLegend board={state.data.board} step={step} gap={state.data.gap} />
             </div>
             <ol className="map-steps" ref={steps}>
-              {mapSteps(state.data.board, state.data.years).map((s) => (
+              {mapSteps(state.data.board, state.data.years, state.data.gap).map((s) => (
                 <li key={s.n} data-step={s.n} aria-current={s.n === step ? "step" : undefined}>
                   <h3>{s.heading}</h3>
                   <p>{s.text}</p>
@@ -129,7 +153,7 @@ export function ScrollMap({ base }: { base: string }) {
             {table ? "Hide the figures" : "Show the figures as a table"}
           </button>
           <div id="map-table" hidden={!table}>
-            {table ? <FigureTables board={state.data.board} years={state.data.years} /> : null}
+            {table ? <FigureTables board={state.data.board} years={state.data.years} gap={state.data.gap} /> : null}
           </div>
         </>
       ) : null}
