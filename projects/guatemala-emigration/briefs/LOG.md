@@ -1218,3 +1218,14 @@ brief's command, and should have been named.
 - **Look:** a first render with the diverging midpoint (`--data-div-2`, mid grey) on the 289 "no clear gap"
   municipalities buried the 25 coloured ones; the neutral is now `--surface-3`, a flat light fill, as SITE.md asks.
 - **Comparison:** byte-identical to the reference. **Tool log:** 13 calls, 0 findings.
+
+## B-090: the gap map's step text and legend (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code edit brief, 40.2 s in the tool log; exit 0. **First attempt:
+  accepted.**
+- **Brief:** `mapSteps` takes optional gap data and adds step 5, "More or less than predicted", built from its counts,
+  level and test-department flag; `MapLegend` shows from step 5 the four gap classes with their counts (`gapItems`).
+  104 diff lines. Dry run exit 0.
+- **Tests:** 4 new in `map-legend.test.tsx`. **Planted:** 6 (a step 5 without data, the test count typed, the level
+  typed, the gap legend before step 5, the hidden swatch drawn as neutral, no counts); all caught.
+- **Comparison:** byte-identical to the reference. **Tool log:** 9 calls, 0 findings.

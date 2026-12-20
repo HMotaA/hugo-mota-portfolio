@@ -1,5 +1,5 @@
-// The scroll map's step text (M8, B-082), built from the site data so no number is typed.
-import type { Board, Years } from "../data/types";
+// The scroll map's step text (M8, B-082; step 5 B-090), built from the site data so no number is typed.
+import type { Board, Gap, Years } from "../data/types";
 
 export interface MapStep {
   n: number;
@@ -20,8 +20,8 @@ function declared(years: Years): [string, number][] {
   });
 }
 
-/** The four steps of the scroll map, each a heading and one paragraph from the data. */
-export function mapSteps(board: Board, years: Years): MapStep[] {
+/** The scroll map's steps, each a heading and one paragraph from the data; the fifth only with gap data. */
+export function mapSteps(board: Board, years: Years, gap: Gap | null = null): MapStep[] {
   const [a, b, c] = board.departamentos;
   const pct = (p: number) => `${P2.format(p)}%`;
   const dec = declared(years);
@@ -30,7 +30,7 @@ export function mapSteps(board: Board, years: Years): MapStep[] {
   const peak = dec.reduce((m, x) => (x[1] > m[1] ? x : m), ["", -1] as [string, number]);
   const nd = years.nacional[years.anios.indexOf("no_declarado")] ?? null;
   const ndText = nd === null ? "" : ` ${N.format(nd)} people have no declared year.`;
-  return [
+  const steps: MapStep[] = [
     {
       n: 1,
       heading: "Where",
@@ -50,6 +50,17 @@ export function mapSteps(board: Board, years: Years): MapStep[] {
       n: 4,
       heading: "Year by year",
       text: `The largest year is ${peak[0]}, with ${N.format(peak[1])} people still abroad in 2018. Earlier years count only those who had not returned by 2018, so they are undercounted by design, and 2018 covers part of the year.${ndText}`,
+    },
+  ];
+  if (gap === null) return steps;
+  const k = gap.conteos;
+  const test = gap.municipios.filter((m) => m.prueba).length;
+  return [
+    ...steps,
+    {
+      n: 5,
+      heading: "More or less than predicted",
+      text: `Against what each municipality's 2002 conditions predicted, ${N.format(k.more)} had more emigration in 2018 and ${N.format(k.less)} had less, at the ${gap.nivel}% level; ${N.format(k.none)} show no clear gap. ${N.format(k.hidden)} are hatched: too few households to publish. The ${N.format(test)} municipalities of the four test departments were opened earlier in the study, so they are not a fresh test.`,
     },
   ];
 }
