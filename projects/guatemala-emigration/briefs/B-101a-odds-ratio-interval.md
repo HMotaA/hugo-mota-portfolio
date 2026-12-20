@@ -38,9 +38,8 @@ index 76bbf3c..6dbe8a1 100644
                      "lecturas": [int(claim["holds"]), int(claim["of"])],
 ```
 
-Reference ran: `.venv/bin/python -m pytest -q tests/test_site_findings.py tests/test_check_site_data.py` (40 of 40), and the
-exporter gives the committed `site/public/data/hallazgos.json` byte for byte, checked by `scripts/check_site_data.py`
-(PASS), 2026-12-20.
+Reference ran: `.venv/bin/python -m pytest -q` (1236 of 1236), and the exporter gives the committed
+`site/public/data/hallazgos.json` byte for byte, checked by `scripts/check_site_data.py` (PASS), 2026-12-20.
 
 ## Known pitfalls
 - The new key sits right after `razon_odds`, so the JSON keeps its key order.
