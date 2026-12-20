@@ -1283,3 +1283,20 @@ brief's command, and should have been named.
   which contains "Claude Code", on the space. Its tests had used a fake command with no path. Fixed by quoting; the
   tests now run fake checkers under a folder with a space (the unquoted version fails 3 of 5).
 - **Comparison:** byte-identical to the reference. **Tool log:** 3 calls, 0 findings.
+
+## B-094: the departures board table and a one-file loader (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, two new files (`site/src/data/useJsonFile.ts`,
+  `site/src/board/DepartureBoard.tsx`), 43.3 s in the tool log; exit 0. **First attempt: accepted.** Dry run exit 0
+  and its stamp, then `run_coder.sh`, chained with `&&`.
+- **Brief:** the board as a captioned table of the 22 departments, highest share first (ties by name), with the rate
+  to two decimals, the households with someone abroad and the status word; the national line under it; a generic
+  loader with loading, ready, empty (404) and error states and a retry.
+- **Tests:** `site/tests/board.test.tsx` (every row against `tablero.json`, 8 above, 6 near, 8 below) and
+  `site/tests/json-file.test.tsx` (every state, retry, a late answer for an old path). Planted, all caught: ascending
+  sort, no tie-break, one decimal, swapped status words, a wrong row delay, total households in the count column, 404
+  as an error, retry without going back to loading, no stale-answer guard (it first survived a test that unmounted;
+  replaced by a path change), no retry dependency.
+- **Found on the way:** `site/tests/map-legend.test.tsx` failed in shuffled order (two legends rendered); it now
+  cleans up after each test, 8 shuffled runs pass.
+- **Comparison:** byte-identical to the reference. **Tool log:** 5 calls, 0 findings.
