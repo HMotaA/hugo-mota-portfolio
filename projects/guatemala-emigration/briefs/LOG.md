@@ -1320,3 +1320,24 @@ brief's command, and should have been named.
   animations to finish before axe reads it; the settled board passes. The judge also raised the board type from the
   13 px data size to the 18 px lede size, after a look in the browser, before the brief.
 - **Comparison:** byte-identical to the reference. **Tool log:** 11 calls, 0 findings.
+
+## B-096: site data for the manifest and the information desk (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to `src/site_export.py`, 35.2 s in the tool log;
+  exit 0. **First attempt: accepted.**
+- **Brief:** `manifest` (the 10 groups of sex by age at leaving with their counts in 2008-2012, 2013-2018 and no
+  declared year, 18 development departments, and the household-size odds ratios with and without the add-back to
+  three significant digits) and `desk` (the 12 recorded answers in index order, refusing an answer file whose qid
+  differs); `main` writes `manifiesto.json` and `mesa.json`.
+- **Tests:** `tests/test_site_export.py` (synthetic tables, 21 tests). Judge-written: `site/schemas/manifiesto` and
+  `mesa` schemas (every group count at least 10), and `check_manifest` and `check_desk` in
+  `scripts/check_site_data.py`, which recompute the groups with the csv module, hold each odds ratio within half a
+  percent of its report and compare every answer with its recorded file. Planted in the export, all 9 caught (two
+  significant digits, no de-duplication, every term kept, a hidden count as 0, no qid check, sorted answers, no
+  `mesa.json`, swapped interval ends, `round` for significant digits); in the check, 6 plants on the real files, all
+  fail it. The gate rebuilds both files and compares them byte for byte.
+- **The guard fired.** The first dry run failed on its "Reference ran" line (no "N of N"), and the coder command,
+  joined after a pipe into `tail`, started anyway; `run_coder.sh` refused it for want of a stamp, and nothing ran.
+  Since then the dry run and the run are written to log files, never piped, and chained with `&&`.
+- **Comparison:** byte-identical to the reference; the export on the real tables equals the committed files.
+  **Tool log:** 7 calls, 0 findings.
