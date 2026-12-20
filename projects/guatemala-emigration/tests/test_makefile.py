@@ -18,7 +18,6 @@ STUBS = {
     "desk": "M3",
     "budget": "M4",
     "part4-cells": "M7",
-    "site-data": "M8",
     "live": "M6",
 }
 
