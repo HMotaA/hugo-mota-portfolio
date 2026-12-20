@@ -1492,3 +1492,19 @@ brief's command, and should have been named.
   whole finding sideways, hiding two columns; the phone block now uses the label size and lets the odds ratio wrap,
   so the table fits the screen.
 - **Comparison:** byte-identical to the reference. **Tool log:** 11 calls, 0 findings.
+
+## B-107: Limits and method, closing the page (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, two new files (`site/src/limits/Limits.tsx`,
+  `site/src/limits/limits.css`) and an edit to `site/src/App.tsx`, 44.2 s in the tool log; exit 0. **First attempt:
+  accepted.**
+- **Brief:** six plain sentences on what the study cannot say (municipal patterns only, association not cause, a
+  lower bound, small places hidden, the test departments, what the reading-error simulation leaves out), a line on
+  how rules and amendments were kept, and eleven links to the method documents on the base branch.
+- **Tests:** `site/tests/limits.test.tsx` (every linked file exists in the repo), `app.test.tsx`,
+  `limits-css.test.ts` and `site/e2e/limits.spec.ts` (each link at least 24 px tall at 1440 and 375 px, axe).
+  Planted, all 9 caught. **Changed before the brief, after a look in the browser:** 44 px link blocks with a margin
+  left the list sparse; padding alone gives 33 px, past the 24 px target of WCAG 2.2. Two sentences were reworded to
+  match their documents: the rules line now says later changes are dated amendments (Part 4's after-results
+  amendment exists), and the simulation line names all three things it does not cover.
+- **Comparison:** byte-identical to the reference. **Tool log:** 9 calls, 0 findings.

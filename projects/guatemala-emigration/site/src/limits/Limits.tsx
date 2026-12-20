@@ -1,0 +1,55 @@
+// Limits and method (M8, B-107): what the study cannot say, and where each part of the method is written down.
+import { DOCS } from "../findings/words";
+import "./limits.css";
+
+export const PROJECT = DOCS.slice(0, -"/docs".length);
+
+export const LIMITS: readonly string[] = [
+  "It describes municipal patterns, not facts about any person or household.",
+  "It shows associations, not causes: no design here isolates what made people leave.",
+  "It counts households that still had someone at home in 2018. Households that left whole are not counted, so every share is a lower bound.",
+  "Small places are hidden: a municipal figure needs at least 1,000 households and 10 with someone abroad.",
+  "The 4 test departments were opened before this work and are not a clean holdout for anything shown here.",
+  "Reading errors in the scanned 2002 report were simulated 200 times and none changed a model input; the simulation does not cover the department totals, the earlier-emigration table or readings not on record.",
+];
+
+export const METHOD: readonly { path: string; text: string }[] = [
+  { path: "docs/data-decisions.md", text: "Every data decision, with the number behind it" },
+  { path: "docs/results-part2.md", text: "What holds: the 2002 conditions and their checks" },
+  { path: "docs/results-part3-municipios.md", text: "The two kinds of municipality" },
+  { path: "docs/results-part3-households.md", text: "Household types and the share with someone abroad" },
+  { path: "docs/results-prediction.md", text: "Predicting where people left, against the baseline" },
+  { path: "docs/results-part4.md", text: "Who left, year by year" },
+  { path: "docs/results-extraction.md", text: "Rebuilding the 2002 census from its scans" },
+  { path: "docs/results-error-budget.md", text: "How much reading errors could move the results" },
+  { path: "docs/results-agent.md", text: "The assistant's sealed run and its scores" },
+  { path: "docs/how-the-coder-was-judged.md", text: "How the code written by a local model was judged" },
+  { path: "src/suppress.py", text: "The publication rule, as code" },
+];
+
+/** The closing section: the study's limits as a list, then one link per method document. */
+export function Limits() {
+  return (
+    <section id="limits" className="limits" aria-labelledby="limits-heading">
+      <h2 id="limits-heading">Limits and method</h2>
+      <h3>What the study cannot say</h3>
+      <ul className="limits-list">
+        {LIMITS.map((l) => (
+          <li key={l}>{l}</li>
+        ))}
+      </ul>
+      <h3>How it was built</h3>
+      <p className="limits-lead">
+        The rules for each test were committed before its results were read; later changes are dated amendments, and
+        results computed afterwards are labelled as such.
+      </p>
+      <ul className="limits-method">
+        {METHOD.map((m) => (
+          <li key={m.path}>
+            <a href={`${PROJECT}/${m.path}`}>{m.text}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
