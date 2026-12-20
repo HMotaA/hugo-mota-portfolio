@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { cleanup, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import type { Board, Gap, Years } from "../src/data/types";
 import { bandLabels, gapItems, MapLegend } from "../src/map/MapLegend";
 import { mapSteps } from "../src/map/steps";
@@ -10,6 +10,9 @@ import { mapSteps } from "../src/map/steps";
 const read = (p: string): unknown => JSON.parse(readFileSync(resolve(process.cwd(), p), "utf8"));
 const board = read("public/data/tablero.json") as Board;
 const years = read("public/data/anios.json") as Years;
+
+// Each test renders its own legend; without this a shuffled order finds two.
+afterEach(() => cleanup());
 
 describe("mapSteps", () => {
   const steps = mapSteps(board, years);
