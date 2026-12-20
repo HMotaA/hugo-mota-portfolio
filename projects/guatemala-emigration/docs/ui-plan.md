@@ -139,6 +139,15 @@ The one accent is "boarding orange", candidate `oklch(0.60 0.17 45)` (#cf5604): 
 
 The gap map step keeps SITE.md's encoding: a diverging ramp centred at 0 for "more" and "less", a flat neutral fill with the legend item "no clear gap", and the diagonal hatch, used for nothing else, for the 17 suppressed municipalities ("too few households to publish"). Final values are checked in step 4 with `palette_check.py`.
 
+**Amendment 2026-12-19 (T-803, before any component is built).** The studio base requires every data colour to pass
+3:1 on every surface, which the pale steps above did not. The ramp is now **five** bands, OKLCH lightness 0.61 to 0.27
+at hue 268 to 283, 0.086 to 0.092 OKLab apart, all at least 3:1 on every surface; seven steps under that ceiling would
+sit only 0.055 to 0.061 apart. Departments carry a 1 px `surface` (page-coloured) stroke instead of ink, because ink
+disappears on the darkest band. The accent moves to `oklch(0.56 0.15 48)` (#b85207) so off-white text on it passes
+4.5:1 (4.73:1); it is 0.081 OKLab from danger and warning and 0.313 from the Customer Behavior Lab gold. Gap map:
+`data-div-1` teal for "less", `data-div-2` neutral for "no clear gap", `data-div-3` indigo for "more". Values and
+checks: `site/design/DESIGN.md`.
+
 ## Motion and phone
 
 The board flips once on load. The lines draw as the reader scrolls, never on a timer. Under `prefers-reduced-motion` every animation is replaced by its end state. The page works from 375 px up, with no horizontal scroll and a 44 px target on every department, ticket and control.

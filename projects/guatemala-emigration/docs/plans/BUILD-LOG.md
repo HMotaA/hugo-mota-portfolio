@@ -821,4 +821,21 @@ Nothing else in M3 waits on this choice.
   lint, 1 unit test, build) and `npm run e2e` (axe 0 violations; a missing path answers 404) pass, and are in
   `.gates` with `npm audit`. Two things found on the way: axe failed the first shell for having no level-one heading
   (fixed), and the `.nosync` rename made Playwright compile axe-core (fixed by the folder layout above).
+- **T-803 design tokens (2026-12-19, Hugo: "Start").** `site/design/DESIGN.md` overrides the studio base with the
+  Salidas accent (boarding orange, `oklch(0.56 0.15 48)`), a five-band ink-blue ramp (`data-seq-1..5`) and three
+  gap-map classes (`data-div-1..3`), plus four display components (board, lit row, department, line light). Light
+  only: `index.html` sets `data-theme="light"` and the page sets `color-scheme: light`. `design_check.py` passes with
+  0 warnings, `export_tokens.py` writes `site/src/tokens.css` and `tokens.ts`, `palette_check.py` passes all 128 rows (64 pairs in light and dark)
+  (`site/audit/pairs.json`: the base pairs, each data colour on each surface, the page-colour stroke on each band, the
+  board's letters and the accent on ink). Changes from the UI plan, recorded there as an amendment: five bands instead
+  of seven (the base's 3:1 rule) and a page-coloured department stroke. Plants: a pale first band fails design_check
+  (1.37:1), an accent near the CBL gold fails it (0.028 OKLab), a hand edit to tokens.css fails the new freshness
+  gate, and removing `data-theme="light"` fails the new dark-system e2e test. CBL's DESIGN.md predates the base and
+  the checker cannot read it, so `site/audit/siblings/customer-behavior-lab-accent.md` carries only its accent.
+  The design.md linter and the model grade (`--grade`) were not run: the linter is not on the install list, and the
+  grade is advisory until Hugo calibrates it.
+- **iCloud replaced the site's packages (2026-12-19).** `site/node_modules` (a link into `site/.deps.nosync/`) was
+  found as a real folder of iCloud placeholders from the first install, and the tool links were gone. Both copies went
+  to the Trash; `site/scripts/install.sh` now installs into `~/gtm-work/site-deps/` (outside iCloud, like the Python
+  environment) and links `site/node_modules` to it. Same lock, 358 packages, 0 vulnerabilities.
 

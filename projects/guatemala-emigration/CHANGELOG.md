@@ -2,6 +2,12 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-19: M8 design tokens (T-803)
+
+- `site/design/DESIGN.md`: the Salidas colours on the studio base, light only. A boarding-orange accent, five ink-blue
+  bands for the share of households with an emigrant, and three gap-map classes. Every colour passes the base's
+  contrast rules; the page stays light on a dark-mode system.
+
 ## 2026-12-19: M8 site scaffold (T-803)
 
 - `site/`: React, Vite and TypeScript shell from Customer Behavior Lab's setup, light only, with map packages from

@@ -1,0 +1,327 @@
+{
+ "pairs": [
+  {
+   "fg": "ink",
+   "bg": "surface",
+   "kind": "text"
+  },
+  {
+   "fg": "ink",
+   "bg": "surface-2",
+   "kind": "text"
+  },
+  {
+   "fg": "ink",
+   "bg": "surface-3",
+   "kind": "text"
+  },
+  {
+   "fg": "ink-muted",
+   "bg": "surface",
+   "kind": "text"
+  },
+  {
+   "fg": "ink-muted",
+   "bg": "surface-2",
+   "kind": "text"
+  },
+  {
+   "fg": "ink-muted",
+   "bg": "surface-3",
+   "kind": "text"
+  },
+  {
+   "fg": "ink-faint",
+   "bg": "surface",
+   "kind": "text"
+  },
+  {
+   "fg": "ink-faint",
+   "bg": "surface-2",
+   "kind": "text"
+  },
+  {
+   "fg": "ink-faint",
+   "bg": "surface-3",
+   "kind": "text"
+  },
+  {
+   "fg": "success",
+   "bg": "surface",
+   "kind": "text"
+  },
+  {
+   "fg": "success",
+   "bg": "surface-2",
+   "kind": "text"
+  },
+  {
+   "fg": "success",
+   "bg": "surface-3",
+   "kind": "text"
+  },
+  {
+   "fg": "warning",
+   "bg": "surface",
+   "kind": "text"
+  },
+  {
+   "fg": "warning",
+   "bg": "surface-2",
+   "kind": "text"
+  },
+  {
+   "fg": "warning",
+   "bg": "surface-3",
+   "kind": "text"
+  },
+  {
+   "fg": "danger",
+   "bg": "surface",
+   "kind": "text"
+  },
+  {
+   "fg": "danger",
+   "bg": "surface-2",
+   "kind": "text"
+  },
+  {
+   "fg": "danger",
+   "bg": "surface-3",
+   "kind": "text"
+  },
+  {
+   "fg": "info",
+   "bg": "surface",
+   "kind": "text"
+  },
+  {
+   "fg": "info",
+   "bg": "surface-2",
+   "kind": "text"
+  },
+  {
+   "fg": "info",
+   "bg": "surface-3",
+   "kind": "text"
+  },
+  {
+   "fg": "outline",
+   "bg": "surface",
+   "kind": "graphic"
+  },
+  {
+   "fg": "outline",
+   "bg": "surface-2",
+   "kind": "graphic"
+  },
+  {
+   "fg": "outline",
+   "bg": "surface-3",
+   "kind": "graphic"
+  },
+  {
+   "fg": "accent",
+   "bg": "surface",
+   "kind": "graphic"
+  },
+  {
+   "fg": "accent",
+   "bg": "surface-2",
+   "kind": "graphic"
+  },
+  {
+   "fg": "accent",
+   "bg": "surface-3",
+   "kind": "graphic"
+  },
+  {
+   "fg": "focus",
+   "bg": "surface",
+   "kind": "graphic"
+  },
+  {
+   "fg": "focus",
+   "bg": "surface-2",
+   "kind": "graphic"
+  },
+  {
+   "fg": "focus",
+   "bg": "surface-3",
+   "kind": "graphic"
+  },
+  {
+   "fg": "on-accent",
+   "bg": "accent",
+   "kind": "text"
+  },
+  {
+   "fg": "grid",
+   "bg": "surface-2",
+   "kind": "texture",
+   "reason": "gridlines only; values are labelled in ink-faint"
+  },
+  {
+   "fg": "rule",
+   "bg": "surface",
+   "kind": "texture",
+   "reason": "dividers and empty chart tracks only; values sit in ink-faint labels"
+  },
+  {
+   "fg": "data-seq-1",
+   "bg": "surface",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-seq-1",
+   "bg": "surface-2",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-seq-1",
+   "bg": "surface-3",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-seq-2",
+   "bg": "surface",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-seq-2",
+   "bg": "surface-2",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-seq-2",
+   "bg": "surface-3",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-seq-3",
+   "bg": "surface",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-seq-3",
+   "bg": "surface-2",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-seq-3",
+   "bg": "surface-3",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-seq-4",
+   "bg": "surface",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-seq-4",
+   "bg": "surface-2",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-seq-4",
+   "bg": "surface-3",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-seq-5",
+   "bg": "surface",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-seq-5",
+   "bg": "surface-2",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-seq-5",
+   "bg": "surface-3",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-div-1",
+   "bg": "surface",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-div-1",
+   "bg": "surface-2",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-div-1",
+   "bg": "surface-3",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-div-2",
+   "bg": "surface",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-div-2",
+   "bg": "surface-2",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-div-2",
+   "bg": "surface-3",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-div-3",
+   "bg": "surface",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-div-3",
+   "bg": "surface-2",
+   "kind": "graphic"
+  },
+  {
+   "fg": "data-div-3",
+   "bg": "surface-3",
+   "kind": "graphic"
+  },
+  {
+   "fg": "surface",
+   "bg": "data-seq-1",
+   "kind": "graphic"
+  },
+  {
+   "fg": "surface",
+   "bg": "data-seq-2",
+   "kind": "graphic"
+  },
+  {
+   "fg": "surface",
+   "bg": "data-seq-3",
+   "kind": "graphic"
+  },
+  {
+   "fg": "surface",
+   "bg": "data-seq-4",
+   "kind": "graphic"
+  },
+  {
+   "fg": "surface",
+   "bg": "data-seq-5",
+   "kind": "graphic"
+  },
+  {
+   "fg": "surface",
+   "bg": "ink",
+   "kind": "text"
+  },
+  {
+   "fg": "accent",
+   "bg": "ink",
+   "kind": "graphic"
+  }
+ ],
+ "distinct": []
+}

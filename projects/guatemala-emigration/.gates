@@ -35,3 +35,7 @@ python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-a
 npm --prefix site run check
 npm --prefix site run e2e
 npm --prefix site audit --audit-level=high
+# M8 design tokens (T-803): DESIGN.md on the studio base, tokens regenerated and unchanged, every contrast pair
+python3 ../../../studio/skills/design-system/scripts/design_check.py ../../../studio/skills/design-system/DESIGN.md site/design/DESIGN.md --sibling site/audit/siblings/customer-behavior-lab-accent.md
+T=$(mktemp -d) && python3 ../../../studio/skills/design-system/scripts/export_tokens.py ../../../studio/skills/design-system/DESIGN.md site/design/DESIGN.md --css $T/tokens.css --ts $T/tokens.ts >/dev/null && cmp $T/tokens.css site/src/tokens.css && cmp $T/tokens.ts site/src/tokens.ts
+python3 ../../../studio/skills/ui-audit/scripts/palette_check.py site/src/tokens.css site/audit/pairs.json --design ../../../studio/skills/design-system/DESIGN.md --design site/design/DESIGN.md

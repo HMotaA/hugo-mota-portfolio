@@ -1,0 +1,39 @@
+/* Page base, from the generated tokens only (site/design/DESIGN.md). Light only: index.html sets data-theme="light". */
+:root {
+  color-scheme: light;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body-family);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line-height);
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  font-family: var(--font-display-family);
+  font-weight: var(--font-display-weight);
+  font-size: clamp(1.75rem, 4vw, var(--font-display-size));
+  line-height: var(--font-display-line-height);
+  letter-spacing: var(--font-display-letter-spacing);
+  margin: 0;
+}
+
+header,
+main,
+footer {
+  max-width: var(--space-content-max);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-gutter);
+}
+
+a {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: var(--space-focus-ring-width) solid var(--focus);
+  outline-offset: var(--space-focus-ring-offset);
+}

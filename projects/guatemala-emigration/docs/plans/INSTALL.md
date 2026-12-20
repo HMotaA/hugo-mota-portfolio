@@ -54,4 +54,7 @@ wheel, so plan for under 1 GB (an estimate; T-003 measures the real size after i
   `site/scripts/install.sh`, which runs `npm ci` inside `site/.deps.nosync/` and links `site/node_modules` to it.
   Use that script, not `npm ci` in `site/`, which would put the packages back in iCloud.
 - Playwright's Chromium was already in the shared cache (`~/Library/Caches/ms-playwright`); nothing downloaded.
+- **Moved out of iCloud (2026-12-19).** `.nosync` did not keep the packages out of iCloud: the link was replaced by a
+  folder of placeholders. `site/scripts/install.sh` now installs the same lock into `~/gtm-work/site-deps/` and links
+  `site/node_modules` there. This replaces the two notes above about `site/.deps.nosync/`.
 
