@@ -77,7 +77,8 @@ describe("MapLegend", () => {
   });
 
   it("adds the line legend only from step 2", () => {
-    const line = "Lines: people still abroad in 2018, by year of leaving; width by count. 2018 covers part of the year.";
+    const line =
+      "Lines: people still abroad in 2018, by year of leaving; width by count. 2018* covers part of the year. No year: the year was not declared.";
     const { container, rerender } = render(<MapLegend board={board} step={1} />);
     expect(container.querySelector(".map-legend-lines")).toBeNull();
     rerender(<MapLegend board={board} step={2} />);
