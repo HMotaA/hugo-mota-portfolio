@@ -1073,3 +1073,24 @@ brief's command, and should have been named.
   exit 0 (red on the starting code, green on the reference); the first draft failed the dry-run lint (no
   "Do not read" line, no diff block) and was fixed before the run.
 - **Comparison:** byte-identical to the reference. **Tool log:** 2 calls, 0 findings.
+
+## B-081: the scroll map's SVG stage (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 38.8 s in the tool log (84% generating); exit 0.
+  **First attempt: accepted.**
+- **Brief:** two new files (`site/src/data/types.ts`, `site/src/map/MapStage.tsx`), 141 diff lines. Reference ran:
+  `npm --prefix site run check`, 48 of 48 tests. Dry run exit 0.
+- **Tests:** `site/tests/map-stage.test.tsx`, 13, in jsdom on the committed data and topology (one labelled image;
+  outlines before step 1; every department's band token at step 1, Huehuetenango band 5, Sacatepéquez band 1; tooltip
+  titles with two decimals; one line per shown cell from step 2, hidden from screen readers, ending on the rail; the
+  widest line is Huehuetenango 2016; slots top to bottom; no line for a hidden or zero cell; thin lines first; the 12
+  rail labels). **Planted bugs on the reference:** 10 (filled before step 1, band shifted, lines at step 1, lines read
+  aloud, zero cells drawn, rail reversed, fixed maximum, 2018 not partial, unformatted share, no lakes); three
+  survived the first set (the real data has no zero cell and no share needing a trailing zero, and no test pinned
+  the slot) and three tests were added before the brief; all caught.
+- **Look:** rendered steps 1 and 2 to static HTML and checked them in the browser pane before the brief. Two fixes
+  came from that look: the long rail labels ran past the right edge (now "2018 (part)" and "Not declared"; the legend
+  will say the last year is partial), and the lines at 30% opacity merged into one grey mass (now 15%, thin first).
+  Accepted for now and noted for the design review: lines from the western departments cross other departments on
+  their way east.
+- **Comparison:** byte-identical to the reference. **Tool log:** 4 calls, 0 findings.

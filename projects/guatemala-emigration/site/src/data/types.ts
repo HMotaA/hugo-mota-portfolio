@@ -1,0 +1,25 @@
+// Shapes of the site data written by `make site-data` (site/schemas/tablero.schema.json, anios.schema.json).
+export type Estado = "above" | "near" | "below";
+
+export interface BoardRow {
+  id: number;
+  nombre: string;
+  hogares: number;
+  hogares_emigrante: number;
+  porcentaje: number;
+  estado: Estado;
+  banda: number;
+}
+
+export interface Board {
+  nacional: { hogares: number; hogares_emigrante: number; porcentaje: number };
+  cortes: number[];
+  cerca_puntos: number;
+  departamentos: BoardRow[];
+}
+
+export interface Years {
+  anios: string[];
+  departamentos: { id: number; conteos: (number | null)[] }[];
+  nacional: (number | null)[];
+}

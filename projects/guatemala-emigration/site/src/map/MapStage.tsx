@@ -1,0 +1,104 @@
+// The scroll map's SVG stage (M8, B-081): departments filled by band from step 1, lines to the year rail from step 2.
+import { useMemo } from "react";
+import type { Board, Years } from "../data/types";
+import {
+  bandFill,
+  centres,
+  flightPath,
+  lineWidth,
+  type MapShapes,
+  pathOf,
+  projectionFor,
+  RAIL_X,
+  railY,
+  VIEW_HEIGHT,
+  VIEW_WIDTH,
+} from "./geometry";
+
+const PERCENT = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** The rail label for a year key: the last year is partial, and the undeclared bin has its own words. */
+export function railLabel(anio: string, last: string): string {
+  if (anio === "no_declarado") return "Not declared";
+  return anio === last ? `${anio} (part)` : anio;
+}
+
+/** The stage's accessible title for a step. */
+export function stageTitle(step: number): string {
+  const fill = "Share of households with someone abroad in 2018, by department";
+  return step >= 2 ? `${fill}, and emigrants by year of leaving` : fill;
+}
+
+interface Props {
+  shapes: MapShapes;
+  board: Board;
+  years: Years;
+  step: number;
+}
+
+export function MapStage({ shapes, board, years, step }: Props) {
+  const projection = useMemo(() => projectionFor(shapes), [shapes]);
+  const centre = useMemo(() => centres(shapes, projection), [shapes, projection]);
+  const rows = new Map(board.departamentos.map((d) => [d.id, d]));
+  const max = Math.max(0, ...years.departamentos.flatMap((d) => d.conteos.map((c) => c ?? 0)));
+  const n = years.anios.length;
+  const last = years.anios.filter((a) => a !== "no_declarado").at(-1) ?? "";
+  // One line per shown, non-zero cell, thin first so the thick lines draw on top.
+  const flights = years.departamentos
+    .flatMap((d) => {
+      const from = centre.get(d.id);
+      return from ? d.conteos.flatMap((c, i) => (c ? [{ dept: d.id, i, count: c, from }] : [])) : [];
+    })
+    .sort((a, b) => a.count - b.count);
+  return (
+    <svg className="map-stage" viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`} role="img" aria-labelledby="map-title">
+      <title id="map-title">{stageTitle(step)}</title>
+      <g className="map-departments">
+        {shapes.departamentos.features.map((f) => {
+          const row = rows.get(f.properties.id);
+          return (
+            <path
+              key={f.properties.id}
+              className="map-department"
+              data-dept={f.properties.id}
+              d={pathOf(f, projection)}
+              fill={step >= 1 && row ? bandFill(row.banda) : "var(--surface-3)"}
+              stroke="var(--surface)"
+              strokeWidth={1}
+            >
+              {row ? <title>{`${row.nombre}, ${PERCENT.format(row.porcentaje)}% of households`}</title> : null}
+            </path>
+          );
+        })}
+      </g>
+      <g className="map-lakes">
+        {shapes.lagos.features.map((f, i) => (
+          <path key={i} d={pathOf(f, projection)} fill="var(--surface)" />
+        ))}
+      </g>
+      {step >= 2 ? (
+        <g className="map-flights" aria-hidden="true" fill="none" stroke="var(--ink)" strokeOpacity={0.15} strokeLinecap="round">
+          {flights.map((f) => (
+            <path
+              key={`${f.dept}-${f.i}`}
+              className="map-flight"
+              data-dept={f.dept}
+              data-anio={years.anios[f.i]}
+              d={flightPath(f.from, railY(f.i, n))}
+              strokeWidth={lineWidth(f.count, max)}
+            />
+          ))}
+        </g>
+      ) : null}
+      {step >= 2 ? (
+        <g className="map-rail" fill="var(--ink)" fontSize={12} fontFamily="var(--font-data-family)">
+          {years.anios.map((a, i) => (
+            <text key={a} className="map-rail-label" x={RAIL_X + 8} y={railY(i, n)} dominantBaseline="middle">
+              {railLabel(a, last)}
+            </text>
+          ))}
+        </g>
+      ) : null}
+    </svg>
+  );
+}
