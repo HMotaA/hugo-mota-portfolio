@@ -1,5 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
+
+/** Waits until no CSS animation is running (the board's rows flip once on load; axe reads them after). */
+async function settled(page: Page): Promise<void> {
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
+}
 
 // The scroll map in the built site (M8, B-087), at a laptop and a phone width.
 for (const [w, h] of [
@@ -22,7 +27,8 @@ for (const [w, h] of [
       await expect(stage).toBeInViewport();
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow).toBeLessThanOrEqual(0);
-      const result = await new AxeBuilder({ page }).analyze();
+      await settled(page);
+    const result = await new AxeBuilder({ page }).analyze();
       expect(result.violations).toEqual([]);
     });
 
@@ -43,8 +49,8 @@ for (const [w, h] of [
 test("the figures table opens from the button", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Show the figures as a table" }).click();
-  await expect(page.getByRole("table")).toHaveCount(3);
-  await expect(page.getByRole("rowheader", { name: "Huehuetenango" })).toBeVisible();
+  await expect(page.locator("#map").getByRole("table")).toHaveCount(3);
+  await expect(page.locator("#map-table").getByRole("rowheader", { name: "Huehuetenango" })).toBeVisible();
 });
 
 for (const [w, h] of [
@@ -63,6 +69,7 @@ for (const [w, h] of [
     await expect(page.locator("svg.map-stage")).toBeInViewport();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
+    await settled(page);
     const result = await new AxeBuilder({ page }).analyze();
     expect(result.violations).toEqual([]);
   });

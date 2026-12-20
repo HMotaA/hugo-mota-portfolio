@@ -1,6 +1,6 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { App, SECTIONS } from "../src/App";
+import { App, SECTIONS, STORYLINE } from "../src/App";
 
 afterEach(() => {
   cleanup();
@@ -16,16 +16,43 @@ describe("App shell", () => {
       "https://github.com/HMotaA/hugo-mota-portfolio",
     );
     expect(screen.getByRole("navigation", { name: "Sections" })).toBeTruthy();
-    expect(SECTIONS).toEqual([{ id: "map", title: "Where and when" }]);
+    expect(SECTIONS).toEqual([
+      { id: "board", title: "Departures" },
+      { id: "map", title: "Where and when" },
+    ]);
+    expect(screen.getByRole("link", { name: "Departures" }).getAttribute("href")).toBe("#board");
     expect(screen.getByRole("link", { name: "Where and when" }).getAttribute("href")).toBe("#map");
   });
 
-  it("places the scroll map section after the nav and loads from the site's base path", async () => {
+  it("states the storyline under the title", () => {
+    vi.stubGlobal("fetch", vi.fn(() => Promise.resolve(new Response("", { status: 404 }))));
+    const { container } = render(<App />);
+    expect(STORYLINE).toBe(
+      "Emigration leaves Guatemala from a few places, and nothing in the 2002 census predicted where people left in " +
+        "2008 to 2018 detectably better than where they had already been leaving.",
+    );
+    const lede = container.querySelector("header > h1 + p");
+    expect(lede?.className).toBe("lede");
+    expect(lede?.textContent).toBe(STORYLINE);
+  });
+
+  it("puts the board first, then the map, and the board loads from the site's base path", async () => {
+    const f = vi.fn(() => Promise.resolve(new Response("", { status: 404 })));
+    vi.stubGlobal("fetch", f);
+    const { container } = render(<App />);
+    const ids = [...container.querySelectorAll("main > section")].map((s) => s.id);
+    expect(ids).toEqual(["board", "map"]);
+    expect(container.querySelector("main > section#board")?.previousElementSibling?.tagName).toBe("NAV");
+    await waitFor(() => expect(container.querySelector(".board-empty")).not.toBeNull());
+    expect(f.mock.calls.map((c) => (c as unknown[])[0])).toContain("/data/tablero.json");
+  });
+
+  it("places the scroll map section after the board and loads from the site's base path", async () => {
     const f = vi.fn(() => Promise.resolve(new Response("", { status: 404 })));
     vi.stubGlobal("fetch", f);
     const { container } = render(<App />);
     const section = container.querySelector("main > section#map");
-    expect(section?.previousElementSibling?.tagName).toBe("NAV");
+    expect(section?.previousElementSibling?.id).toBe("board");
     await waitFor(() => expect(container.querySelector(".map-message")).not.toBeNull());
     expect(f.mock.calls.map((c) => (c as unknown[])[0])).toContain("/geo/muni2002.topo.json");
   });
