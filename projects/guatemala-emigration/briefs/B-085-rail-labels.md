@@ -16,10 +16,10 @@ legend explain both.
 
 ## The edits (the lines after each `+` replace the lines after each `-`)
 ```diff
-diff --git a/projects/guatemala-emigration/site/src/map/MapStage.tsx b/projects/guatemala-emigration/site/src/map/MapStage.tsx
+diff --git a/site/src/map/MapStage.tsx b/site/src/map/MapStage.tsx
 index e687d95..5cecfcb 100644
---- a/projects/guatemala-emigration/site/src/map/MapStage.tsx
-+++ b/projects/guatemala-emigration/site/src/map/MapStage.tsx
+--- a/site/src/map/MapStage.tsx
++++ b/site/src/map/MapStage.tsx
 @@ -17,10 +17,10 @@ import {
  
  const PERCENT = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -43,10 +43,10 @@ index e687d95..5cecfcb 100644
            {years.anios.map((a, i) => (
              <text key={a} className="map-rail-label" x={RAIL_X + 8} y={railY(i, n)} dominantBaseline="middle">
                {railLabel(a, last)}
-diff --git a/projects/guatemala-emigration/site/src/map/geometry.ts b/projects/guatemala-emigration/site/src/map/geometry.ts
+diff --git a/site/src/map/geometry.ts b/site/src/map/geometry.ts
 index 178cdd8..cf5fcd8 100644
---- a/projects/guatemala-emigration/site/src/map/geometry.ts
-+++ b/projects/guatemala-emigration/site/src/map/geometry.ts
+--- a/site/src/map/geometry.ts
++++ b/site/src/map/geometry.ts
 @@ -8,7 +8,7 @@ import type { GeometryCollection, Objects, Topology } from "topojson-specificati
  export const VIEW_WIDTH = 1000;
  export const VIEW_HEIGHT = 640;
