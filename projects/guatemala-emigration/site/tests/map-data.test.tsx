@@ -20,21 +20,24 @@ function fakeFetch(over: Record<string, { status?: number; body?: string }> = {}
 }
 
 describe("loadMapData", () => {
-  it("loads the three files from the base path", async () => {
+  it("loads the four files from the base path", async () => {
     const f = fakeFetch();
     const d = await loadMapData("/base/", f);
     expect(f.mock.calls.map((c) => c[0])).toEqual([
       "/base/geo/muni2002.topo.json",
       "/base/data/tablero.json",
       "/base/data/anios.json",
+      "/base/data/brecha.json",
     ]);
     expect(d?.shapes.departamentos.features).toHaveLength(22);
     expect(d?.board.departamentos[0]?.nombre).toBe("Huehuetenango");
     expect(d?.years.anios).toHaveLength(12);
+    expect(d?.gap.conteos).toEqual({ more: 15, less: 10, none: 289, hidden: 17 });
   });
 
   it("returns null when any file is missing", async () => {
     expect(await loadMapData("/base/", fakeFetch({ "data/anios.json": { status: 404 } }))).toBeNull();
+    expect(await loadMapData("/base/", fakeFetch({ "data/brecha.json": { status: 404 } }))).toBeNull();
   });
 
   it("throws on another failed status, on bad JSON and on a bad topology", async () => {
@@ -76,7 +79,7 @@ describe("useMapData", () => {
     fail = false;
     act(() => result.current.retry());
     await waitFor(() => expect(result.current.state.status).toBe("ready"));
-    expect(f).toHaveBeenCalledTimes(6);
+    expect(f).toHaveBeenCalledTimes(8);
   });
 
   it("shows loading again while a retry is in flight", async () => {
@@ -85,7 +88,7 @@ describe("useMapData", () => {
     let calls = 0;
     const f = vi.fn((url: string) => {
       calls += 1;
-      if (calls <= 3) return Promise.reject(new Error("down"));
+      if (calls <= 4) return Promise.reject(new Error("down"));
       return new Promise<Response>((r) => {
         release = () => void ok(url).then(r);
       });
@@ -108,7 +111,7 @@ describe("useMapData with the default fetch", () => {
       rerender();
       rerender();
       await new Promise((r) => setTimeout(r, 20));
-      expect(f).toHaveBeenCalledTimes(3);
+      expect(f).toHaveBeenCalledTimes(4);
       expect(result.current.state.status).toBe("ready");
     } finally {
       vi.unstubAllGlobals();
@@ -123,7 +126,7 @@ describe("useMapData race", () => {
     let calls = 0;
     const f = vi.fn((url: string) => {
       calls += 1;
-      if (calls <= 3) {
+      if (calls <= 4) {
         return new Promise<Response>((_, reject) => {
           const prev = failOld;
           failOld = () => {

@@ -66,14 +66,14 @@ describe("pickStep", () => {
 });
 
 describe("ScrollMap states", () => {
-  it("shows a loading line first, then the stage, legend, four steps and the ecological sentence", async () => {
+  it("shows a loading line first, then the stage, legend, five steps and the ecological sentence", async () => {
     serve();
     const { container } = render(<ScrollMap base="/b/" />);
     expect(screen.getByRole("status").textContent).toBe("Loading the map");
     await waitFor(() => expect(container.querySelector("svg.map-stage")).not.toBeNull());
     expect(screen.queryByRole("status")).toBeNull();
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Where and when");
-    expect(container.querySelectorAll(".map-steps > li")).toHaveLength(4);
+    expect(container.querySelectorAll(".map-steps > li")).toHaveLength(5);
     expect(container.querySelector(".map-legend")).not.toBeNull();
     expect(container.querySelector(".ecological")?.textContent).toBe(ECOLOGICAL);
   });
@@ -109,7 +109,7 @@ describe("ScrollMap steps", () => {
     const current = () => container.querySelector('.map-steps > li[aria-current="step"]')?.getAttribute("data-step");
     expect(current()).toBe("1");
     expect(container.querySelector(".map-flights")).toBeNull();
-    expect(FakeIO.last?.els).toHaveLength(4);
+    expect(FakeIO.last?.els).toHaveLength(5);
     act(() => FakeIO.last?.show(2));
     expect(current()).toBe("2");
     expect(container.querySelector(".map-flights")).not.toBeNull();
@@ -138,7 +138,7 @@ describe("ScrollMap steps", () => {
 });
 
 describe("ScrollMap table", () => {
-  it("toggles the figures as two tables with captions", async () => {
+  it("toggles the figures as three tables with captions", async () => {
     serve();
     const { container } = render(<ScrollMap base="/b/" />);
     await waitFor(() => expect(container.querySelector("svg.map-stage")).not.toBeNull());
@@ -149,7 +149,7 @@ describe("ScrollMap table", () => {
     expect(button.getAttribute("aria-expanded")).toBe("true");
     expect(button.textContent).toBe("Hide the figures");
     const tables = screen.getAllByRole("table");
-    expect(tables).toHaveLength(2);
+    expect(tables).toHaveLength(3);
     const rows = [...(tables[0]?.querySelectorAll("tbody tr") ?? [])].map((r) => r.textContent);
     expect(rows).toHaveLength(22);
     expect(rows[0]).toBe("Huehuetenango11.2825,487");
@@ -157,6 +157,15 @@ describe("ScrollMap table", () => {
     const yrs = [...(tables[1]?.querySelectorAll("tbody tr") ?? [])].map((r) => r.textContent);
     expect(yrs[0]).toBe("200813,584");
     expect(yrs[11]).toBe("Not declared12,368");
+    expect(tables[2]?.querySelector("caption")?.textContent).toBe(
+      "Municipalities by emigration in 2018 against the 2002 prediction (90% level)",
+    );
+    expect([...(tables[2]?.querySelectorAll("tbody tr") ?? [])].map((r) => r.textContent)).toEqual([
+      "More than predicted15",
+      "Less than predicted10",
+      "No clear gap289",
+      "Too few households to publish17",
+    ]);
     fireEvent.click(button);
     expect(container.querySelectorAll("table")).toHaveLength(0);
   });
@@ -177,5 +186,24 @@ describe("ScrollMap table", () => {
     fireEvent.click(screen.getByRole("button", { name: "Show the figures as a table" }));
     const yrs = [...(screen.getAllByRole("table")[1]?.querySelectorAll("tbody tr") ?? [])].map((r) => r.textContent);
     expect(yrs[1]).toBe("2009Hidden");
+  });
+});
+
+describe("ScrollMap gap step", () => {
+  it("adds the fifth step and switches stage and legend to the gap map when it is in view", async () => {
+    vi.stubGlobal("IntersectionObserver", FakeIO);
+    serve();
+    const { container } = render(<ScrollMap base="/b/" />);
+    await waitFor(() => expect(container.querySelector("svg.map-stage")).not.toBeNull());
+    const items = [...container.querySelectorAll(".map-steps > li")];
+    expect(items.map((li) => li.getAttribute("data-step"))).toEqual(["1", "2", "3", "4", "5"]);
+    expect(items[4]?.querySelector("h3")?.textContent).toBe("More or less than predicted");
+    const io = FakeIO.last;
+    const el = io?.els[4];
+    if (!io || !el) throw new Error("no observer");
+    act(() => io.cb([{ isIntersecting: true, intersectionRatio: 0.9, target: el }]));
+    expect(container.querySelectorAll("path.map-municipality")).toHaveLength(331);
+    expect(container.querySelectorAll(".map-legend-gap > li")).toHaveLength(4);
+    expect(container.textContent).toContain(ECOLOGICAL);
   });
 });
