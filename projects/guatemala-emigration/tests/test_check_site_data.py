@@ -228,6 +228,7 @@ def test_committed_findings_figures() -> None:
     [
         (("se_sostiene", 2, "holm"), 0.0114),  # education passing Holm
         (("se_sostiene", 0, "z_espacial"), 4.29),  # the spatial sign flipped
+        (("se_sostiene", 1, "razon_odds_ic"), [1.38, 3.03]),  # exp of the rounded bound
         (("se_sostiene", 3, "lecturas"), [199, 200]),
         (("tipos", "grupos", 1, "cuota"), 0.063),
         (("prediccion", "supera"), True),

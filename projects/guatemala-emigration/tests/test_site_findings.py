@@ -72,6 +72,7 @@ def test_holding_rows_order_and_values() -> None:
         "estimado": -0.3,
         "ic": [-0.44, -0.16],
         "razon_odds": float(f"{math.exp(-0.3):.3g}"),
+        "razon_odds_ic": [float(f"{math.exp(-0.44):.3g}"), float(f"{math.exp(-0.16):.3g}")],
         "holm": float(f"{adj[0]:.3g}"),
         "z_espacial": float(f"{-0.28 / 0.065:.3g}"),
         "lecturas": [199, 200],
@@ -146,6 +147,8 @@ def test_findings_on_the_committed_reports() -> None:
     ]
     assert [r["holm"] for r in out["se_sostiene"]] == [0.000508, 0.0046, 0.114, 0.141]
     assert out["tipos"]["diferencias"][0]["entrada"] == "Identity__idioma_maya"
+    # from the unrounded bounds: exp(1.11) would give 3.03, exp(1.1144) gives 3.05
+    assert out["se_sostiene"][1]["razon_odds_ic"] == [1.38, 3.05]
 
 
 def test_main_writes_the_committed_file(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

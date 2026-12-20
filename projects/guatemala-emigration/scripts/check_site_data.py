@@ -211,6 +211,7 @@ def _check_holding(got: list[dict], rep: Path) -> list[str]:
             (g["holm"], w["holm"]),
             (g["z_espacial"], w["z"]),
             (g["razon_odds"], math.exp(w["estimado"])),
+            *zip(g["razon_odds_ic"], [math.exp(x) for x in w["ic"]], strict=True),
             *zip(g["ic"], w["ic"], strict=True),
         ]
         if not all(_near(a, b) for a, b in pairs) or g["lecturas"] != w["lecturas"]:

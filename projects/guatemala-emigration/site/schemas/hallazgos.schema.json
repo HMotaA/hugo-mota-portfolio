@@ -56,12 +56,13 @@
    "items": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["termino", "estimado", "ic", "razon_odds", "holm", "z_espacial", "lecturas"],
+    "required": ["termino", "estimado", "ic", "razon_odds", "razon_odds_ic", "holm", "z_espacial", "lecturas"],
     "properties": {
      "termino": {"enum": ["dist_frontera_mx_km", "Urban__urbana", "emig_previa_1992_2002_pct", "Education"]},
      "estimado": {"type": "number"},
      "ic": {"$ref": "#/$defs/ic"},
      "razon_odds": {"type": "number", "exclusiveMinimum": 0},
+     "razon_odds_ic": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "exclusiveMinimum": 0}},
      "holm": {"type": "number", "minimum": 0, "maximum": 1},
      "z_espacial": {"type": "number"},
      "lecturas": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}}
