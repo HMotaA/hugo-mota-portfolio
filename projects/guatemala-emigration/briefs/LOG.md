@@ -1455,3 +1455,14 @@ brief's command, and should have been named.
   boundary test was added: a reader with a low error but an upper bound past the bar), 7 again on the accepted code
   with the split test file.
 - **Comparison:** byte-identical to the reference. **Tool log:** 6 calls, 0 findings.
+
+## B-104: the sentence of each finding (M8)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, one edit to `site/src/findings/words.ts`, 35.4 s in the
+  tool log; exit 0. **First attempt: accepted.**
+- **Brief:** one function per finding: the types (shares by type, the three inputs that differ most, the grade from
+  the stable flag), the prediction verdict from the "any model beat (b)" flag with the best gain at its stored
+  digits, the Part 4 yearly rate with the wording rule, the remittance share over the households that answered, the
+  two readers' error and whether either meets the bar on its own.
+- **Tests:** `site/tests/findings-lines.test.tsx`. Planted on the accepted code, all 6 caught (see the judge's log).
+- **Comparison:** byte-identical to the reference. **Tool log:** 4 calls, 0 findings.
