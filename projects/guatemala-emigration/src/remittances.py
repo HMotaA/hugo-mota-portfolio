@@ -12,6 +12,8 @@ from src.target2018 import parent_codes
 
 MIN_CELL = 10
 MIN_BASE = 1000
+NO = 2
+N_ARGS = 4
 Z95 = 1.959963984540054
 COLUMNS = ["muni_2002", "departamento", "conjunto", "hogares_base", "si", "no_declarado", "cuota", "ic_inf", "ic_sup",
            "mostrado"]
@@ -31,7 +33,7 @@ def by_municipality(h: pd.DataFrame, parents: dict[int, int]) -> pd.DataFrame:
     df = pd.DataFrame({"muni_2002": h["muni"].map(lambda x: parents.get(x, x)).astype("int64"),
                        "pch15": h["pch15"].to_numpy()})
     df["si"] = (df["pch15"] == 1).astype("int64")
-    df["no"] = (df["pch15"] == 2).astype("int64")
+    df["no"] = (df["pch15"] == NO).astype("int64")
     df["no_declarado"] = (df["pch15"] == 0).astype("int64")
     c = df.groupby("muni_2002", sort=True)[["si", "no", "no_declarado"]].sum().reset_index()
     c["departamento"] = (c["muni_2002"] // 100).astype("int64")
@@ -80,7 +82,7 @@ def publish(c: pd.DataFrame, test_depts: set[int]) -> pd.DataFrame:
 
 def main(argv: list[str]) -> int:
     """CLI: hogar_csv crosswalk_csv test_json out_dir; writes remesas_municipio.csv and resumen.json; prints totals."""
-    if len(argv) != 4:
+    if len(argv) != N_ARGS:
         raise ValueError("usage: remittances hogar_csv crosswalk_csv test_json out_dir")
     hogar_csv, crosswalk_csv, test_json, out_dir = argv
     names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
@@ -94,7 +96,7 @@ def main(argv: list[str]) -> int:
                "hogares_no_declarado": int(c["no_declarado"].sum()), "municipios": len(t),
                "municipios_mostrados": int(t["mostrado"].sum())}
     (out / "resumen.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps(summary))
+    print(json.dumps(summary))  # noqa: T201 - one result line
     return 0
 
 

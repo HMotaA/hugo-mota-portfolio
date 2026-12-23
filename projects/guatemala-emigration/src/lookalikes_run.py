@@ -31,7 +31,7 @@ def profile(df: pd.DataFrame, types: np.ndarray, dev: set[int], edu: pd.Series) 
     g = df[(df["version"] == "2008") & (df["size_b"] != "0") & df["dep"].isin(dev)]
     t = types[ht.pattern_index(g)]
     w = g["hogares"].to_numpy(float)
-    rural = (g["area"] == 2).to_numpy()
+    rural = (g["area"] == la.RURAL).to_numpy()
     e = g["muni_2002"].map(edu).to_numpy(float)
     rows = [{"tipo": int(k), "hogares": int(w[t == k].sum()),
              "rural": float(w[(t == k) & rural].sum() / w[t == k].sum()),
@@ -120,7 +120,7 @@ def main(argv: list[str]) -> int:
                "municipios": len(munis), "celdas_mostradas": int(tab["parecidos"].notna().sum()),
                "celdas_ocultas": int(tab["parecidos"].isna().sum())}
     (out / "resumen.json").write_text(json.dumps(summary, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps(summary, sort_keys=True))
+    print(json.dumps(summary, sort_keys=True))  # noqa: T201 - one result line
     return 0
 
 

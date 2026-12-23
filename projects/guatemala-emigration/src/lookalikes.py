@@ -9,6 +9,7 @@ from src import household_types as ht
 from src import lca
 
 MIN_SHOWN = 50
+RURAL = 2
 
 
 def national(df: pd.DataFrame, dev: set[int]) -> dict[str, float]:
@@ -16,7 +17,7 @@ def national(df: pd.DataFrame, dev: set[int]) -> dict[str, float]:
     g = df[(df["version"] == "2008") & (df["size_b"] != "0") & df["dep"].isin(dev)]
     n = g["hogares"].sum()
     return {"cuota": float((g["any08"] * g["hogares"]).sum() / n),
-            "rural": float(g.loc[g["area"] == 2, "hogares"].sum() / n)}
+            "rural": float(g.loc[g["area"] == RURAL, "hogares"].sum() / n)}
 
 
 def high_types(cuotas: pd.DataFrame, share: float) -> list[int]:
@@ -60,7 +61,7 @@ def expected(rows: pd.DataFrame, post_types: np.ndarray, high: list[int], keys: 
     g = rows[(rows["version"] == "2008") & (rows["size_b"] != "0") & (rows["upper"] == 0)]
     idx = ht.pattern_index(g)
     parts = [g[keys].assign(tipo=t, parecidos=g["hogares"].to_numpy() * post_types[idx, t - 1]) for t in high]
-    return pd.concat(parts, ignore_index=True).groupby(keys + ["tipo"], as_index=False)["parecidos"].sum()
+    return pd.concat(parts, ignore_index=True).groupby([*keys, "tipo"], as_index=False)["parecidos"].sum()
 
 
 def suppress(t: pd.DataFrame, minimum: float) -> pd.DataFrame:
