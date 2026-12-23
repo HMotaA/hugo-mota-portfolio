@@ -27,7 +27,9 @@ def predict(name: str, frame: pd.DataFrame, keys: list[str], recalibrate: bool, 
     return p if ab == (0.0, 1.0) else pf.apply_map(p, ab)
 
 
-def b_prediction(i: int, cells_dir: str, data: list[str], name: str, recalibrate: bool, work: Path) -> Path:
+def b_prediction(
+    i: int, cells_dir: str, data: tuple[str, str, str, str], name: str, recalibrate: bool, work: Path
+) -> Path:
     """Imputation i's predictions as work/b/p_{i:02d}.npy; kept if present; written to a part file, then renamed."""
     path = work / "b" / f"p_{i:02d}.npy"
     if not path.exists():
@@ -40,8 +42,9 @@ def b_prediction(i: int, cells_dir: str, data: list[str], name: str, recalibrate
     return path
 
 
-def b_predictions(cells_dir: str, data: list[str], name: str, recalibrate: bool, work: Path,
-                  workers: int) -> list[Path]:
+def b_predictions(
+    cells_dir: str, data: tuple[str, str, str, str], name: str, recalibrate: bool, work: Path, workers: int
+) -> list[Path]:
     """All N_IMP prediction files, in order; workers > 1 runs the missing fits in a thread pool of that size."""
     if workers < 1:
         raise ValueError("workers must be at least 1")
@@ -86,7 +89,7 @@ def main(argv: list[str]) -> int:
     workers = int(argv[10]) if len(argv) == 11 else 1
     win = json.loads(Path(bakeoff_json).read_text(encoding="utf-8"))
     name, recal = win["ganador"], set(win["recalibrados"])
-    data = [dataset_csv, geo_csv, themes_json, test_json]
+    data = (dataset_csv, geo_csv, themes_json, test_json)
     work, out = Path(workdir), Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     cells_a = str(Path(cells_dir) / "cells_a.parquet")
