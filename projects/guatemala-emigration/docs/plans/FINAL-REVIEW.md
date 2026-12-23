@@ -60,3 +60,13 @@ public microdata. The 2 test-department counts are a new exposure that D-35 did 
 | F27 | CI does not run the suppression audit, type checks or the site build | Reported | Add the suppression audit first |
 
 Minor findings (stale lines, small wording, vocabulary) are kept with the four reports and go into the same fixes.
+
+## 5. Code audit (`run_audit.py`, same day, code of b082cfd)
+
+10 of 18 checks pass, among them types, 1,362 tests with coverage, and the site's lint, tests and build. 8 fail.
+
+| # | Finding | Status | Fix |
+|---|---|---|---|
+| F28 | Pillow 12.3.0 has a published vulnerability (CVE-2026-137940) | Reported by `pip-audit`; whether our use is affected is not checked | Update the pin after Hugo's yes (installs, stop S3) |
+| F29 | The workflow checks fail 13 times: actions not pinned to a commit, `pip install` without hashes, no secret scan, no Dependabot. 11 of them are in the Customer Behavior Lab's workflow | Reported | A separate PR for the shared repository |
+| F30 | Style and format (tests and scripts), 5 repository hazards, 1 SQL hazard, bandit, 1 complex function | Triage not done | Fix or accept each with a reason, then `--verify` |
