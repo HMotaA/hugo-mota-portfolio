@@ -12,6 +12,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import quality_ratchet as qr  # noqa: E402
 
 CLEARED: list[str] = [
+    "compare",
+    "dagchecks",
+    "gap_map",
+    "gmm_full_check",
+    "knn_graph",
+    "seed_check",
     "suppress",
 ]
 # The only rules a cleared module may exempt: a command's one result line, a long list of explicit inputs, SQL built

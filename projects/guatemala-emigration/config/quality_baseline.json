@@ -10,14 +10,6 @@
    "S603": 1,
    "S607": 1
   },
-  "src/compare.py": {
-   "PLR2004": 4,
-   "T201": 1
-  },
-  "src/dagchecks.py": {
-   "PLR2004": 1,
-   "T201": 1
-  },
   "src/dataset.py": {
    "T201": 1
   },
@@ -26,15 +18,7 @@
    "RUF005": 1,
    "T201": 1
   },
-  "src/gap_map.py": {
-   "PLR2004": 1,
-   "RUF046": 1
-  },
   "src/geo2018.py": {
-   "T201": 1
-  },
-  "src/gmm_full_check.py": {
-   "PLR2004": 2,
    "T201": 1
   },
   "src/household_assets.py": {
@@ -43,10 +27,6 @@
   },
   "src/household_types_run.py": {
    "PLR0913": 1,
-   "T201": 1
-  },
-  "src/knn_graph.py": {
-   "PLR2004": 1,
    "T201": 1
   },
   "src/lca.py": {
@@ -115,10 +95,6 @@
   "src/rlog.py": {
    "PLW1510": 1,
    "S603": 1
-  },
-  "src/seed_check.py": {
-   "PLR2004": 4,
-   "T201": 2
   },
   "src/spatial.py": {
    "PLR0913": 1,
