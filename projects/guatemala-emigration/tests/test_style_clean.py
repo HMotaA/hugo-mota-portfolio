@@ -17,7 +17,13 @@ CLEARED: list[str] = [
     "gap_map",
     "gmm_full_check",
     "knn_graph",
+    "part2",
+    "residual_checks",
+    "rlog",
     "seed_check",
+    "spatial",
+    "spatial_refits",
+    "spatial_stability",
     "suppress",
 ]
 # The only rules a cleared module may exempt: a command's one result line, a long list of explicit inputs, SQL built

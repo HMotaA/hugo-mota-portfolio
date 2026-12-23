@@ -43,10 +43,6 @@
   "src/mde.py": {
    "T201": 1
   },
-  "src/part2.py": {
-   "PLR2004": 1,
-   "T201": 1
-  },
   "src/part4_bakeoff.py": {
    "PLR2004": 1,
    "T201": 1
@@ -85,30 +81,6 @@
   },
   "src/remittances.py": {
    "PLR2004": 2,
-   "T201": 1
-  },
-  "src/residual_checks.py": {
-   "PLR2004": 2,
-   "PLW2901": 1,
-   "T201": 1
-  },
-  "src/rlog.py": {
-   "PLW1510": 1,
-   "S603": 1
-  },
-  "src/spatial.py": {
-   "PLR0913": 1,
-   "PLR2004": 1,
-   "T201": 1
-  },
-  "src/spatial_refits.py": {
-   "PLR0913": 2,
-   "PLR2004": 1,
-   "T201": 1
-  },
-  "src/spatial_stability.py": {
-   "PLR2004": 2,
-   "RUF046": 2,
    "T201": 1
   },
   "src/step9.py": {
