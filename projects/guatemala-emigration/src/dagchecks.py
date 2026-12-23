@@ -16,6 +16,7 @@ SEED = 20261208
 N_BOOT = 2000
 RHO = 0.3
 ALPHA = 0.05
+MIN_POWER = 0.8
 
 
 def residual(y: np.ndarray, z: np.ndarray) -> np.ndarray:
@@ -82,7 +83,8 @@ def run_checks(
     out = pd.DataFrame(rows)
     out["falla_holm"] = multipletests(out["p_boot"], alpha=ALPHA, method="holm")[0]
     out["falla_sin_ajuste"] = out["p_boot"] < ALPHA
-    out["estado"] = np.where(out["falla_holm"], "falla", np.where(out["potencia"] >= 0.8, "pasa", "no informativa"))
+    informative = np.where(out["potencia"] >= MIN_POWER, "pasa", "no informativa")
+    out["estado"] = np.where(out["falla_holm"], "falla", informative)
     return out
 
 
@@ -106,7 +108,7 @@ def main(argv: list[str]) -> int:
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(out_csv, index=False)
     summary = {f"ronda_{k}": out[out["ronda"] == k]["estado"].value_counts().to_dict() for k in (1, 2)}
-    print(json.dumps(summary, sort_keys=True))
+    print(json.dumps(summary, sort_keys=True))  # noqa: T201 - one result line
     return 0
 
 
