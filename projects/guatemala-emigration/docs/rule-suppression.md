@@ -56,3 +56,26 @@ Household counts and predictions stay. Study inputs in `data/derived/` are not p
 **Disclosed.** The values stay in git history; no history was rewritten. The counts come from INE's public 2018
 microdata.
 
+## Amendment 2 — 2026-12-23, after results (incident, D-40)
+
+**What happened.** "What it is not" above left out recovery from model outputs. That was a real gap: figures taken over
+all municipalities, published beside the shown rows, gave hidden counts away. The final review found it.
+
+**Change.**
+- Department errors, and the test calibration slopes and coverages, are taken over the municipalities whose count is
+  shown. Overall scores, gains and shares by type are rounded. Hidden rows' municipal effects are empty.
+  `scripts/mask_municipal.py` does this.
+- One pre-registered verdict is withheld: whether model (d) is calibrated on the test departments.
+- `tests/test_suppression_attack.py` runs the attack on every push. For each hidden test municipality, every count from
+  0 to 9 must stay possible.
+- The audit is stricter. A hidden cell whose range is narrower than its table's minimum fails (it was 0.5). An empty
+  table, a filter that matches nothing, a cell on an unknown level and a missing cell are errors. The shown cells are
+  checked against each other even when nothing is hidden. A table that covers part of a grid must say so (`covers`).
+- Every tracked table with 2018 counts must be in a family or a mask list, or hide nothing and meet the minimums. The
+  extended model's schooling cross-tab was in no family; it now is, and it passes.
+
+**Not covered.** The attack is run on the 2 hidden test municipalities. The other 15 are development ones, and the
+study's input files in `data/derived/` hold their counts (D-35), so masking the reports does not protect them. Some
+development figures elsewhere (the error-budget reports) keep full precision for the same reason.
+
+**Disclosed.** The figures stay in git history; no history was rewritten (Hugo's decision, 2026-12-23).

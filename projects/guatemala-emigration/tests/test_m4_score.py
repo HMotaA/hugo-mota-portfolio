@@ -61,7 +61,7 @@ def test_grade_published_holds_everywhere() -> None:
     res = m4.grade(PART2, COMP)
     assert all(h for h, _ in res.values())
     assert res["border"][1] == pytest.approx(-0.517306, abs=1e-6)
-    assert res[m4.P1_CLAIM][1] == pytest.approx(0.315554, abs=1e-6)
+    assert res[m4.P1_CLAIM][1] == 0.32  # published at 2 decimals (D-40)
 
 
 def _set(df: pd.DataFrame, modelo: str, termino: str, col: str, value: object) -> pd.DataFrame:

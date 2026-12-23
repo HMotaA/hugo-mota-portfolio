@@ -124,8 +124,8 @@ def test_findings_on_the_committed_reports() -> None:
     assert out["prediccion"] == {
         "modelos": 5,
         "mejor": "e_lineal",
-        "mejora": 0.316,
-        "ic": [-0.135, 0.716],
+        "mejora": 0.32,
+        "ic": [-0.13, 0.72],
         "supera": False,
     }
     assert out["parte4"] == {"eventos": 126202, "persona_anios": 78047224, "ganador": "logistica"}

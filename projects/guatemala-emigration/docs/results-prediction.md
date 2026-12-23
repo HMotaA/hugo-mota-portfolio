@@ -53,7 +53,7 @@ prediction is 1.28 points below the mean municipal share (calibration-in-the-lar
 - **GP limits (C3).** The automatic input weighting switched some inputs off, with their length scales at the
   1,000 upper bound: Labour in 16 of 18 folds and Age in 11. In the seed rerun, the noise level sat at its 10⁻⁶
   floor in 39 of 108 fits. There the GP fits training points almost exactly, so its intervals come from the kernel
-  alone. (e)'s 90% coverage is 78.6% in development (too narrow) and 92.3% on test. In the stored notes, earlier
+  alone. (e)'s 90% coverage is 78.6% in development (too narrow) and 95.2% on the 63 shown test municipalities. In the stored notes, earlier
   emigration's length scale in (e) reached its 0.01 floor in fold 9: the department-label failure above. The seed
   rerun hit the 0.01 floor in 4 of 108 fits, on input 9. That is earlier emigration in (e) or distance to the
   capital in e_lineal; the log does not say which model.
@@ -107,16 +107,20 @@ and scored on the 65 municipalities of San Marcos, El Progreso, Suchitepéquez a
 4.82%, against 3.83% in development). With 4 departments there is no interval and no ranking (plan §5 step 9).
 Source: `reports/prueba/` (`src/step9.py`, B-013).
 
-| Model | Test MAE, points (municipality-weighted) | Worst development department | Gain over (b) on test | Calibration slope | 90% coverage | Calibrated |
+| Model | Test MAE, points (municipality-weighted) | Worst development department | Gain over (b) on test | Calibration slope ‡ | 90% coverage ‡ | Calibrated, all 65 |
 |---|---|---|---|---|---|---|
-| (a) national mean | 3.12 | 9.48 | −0.31 | 0.51 | 98% | no |
-| (b) earlier emigration only | 2.82 | 7.13 | — | 1.54 | 97% | no (slope) |
-| (c) multilevel model, spatial term | 2.32 | 7.10 | +0.50* | 0.90 | 97% | yes |
-| (d) gradient boosting | **2.03** | 6.53 | **+0.79** | 1.05 | 98% | no (coverage) |
-| (e) Gaussian process, all inputs | 2.75 | 8.13 | +0.06 | 1.14 | 92% | yes |
-| (e) Gaussian process, earlier emigration linear | 2.69 | 6.47 | +0.13 | 1.07 | 91% | yes |
+| (a) national mean | 3.12 | 9.48 | −0.31 | 0.50 | 100% | no |
+| (b) earlier emigration only | 2.82 | 7.13 | — | 1.46 | 98% | no (slope) |
+| (c) multilevel model, spatial term | 2.32 | 7.10 | +0.50* | 0.82 | 100% | yes |
+| (d) gradient boosting | **2.03** | 6.53 | **+0.79** | 0.94 | 100% | withheld |
+| (e) Gaussian process, all inputs | 2.75 | 8.13 | +0.06 | 0.97 | 95% | yes |
+| (e) Gaussian process, earlier emigration linear | 2.69 | 6.47 | +0.13 | 0.88 | 92% | yes |
 
-\* +0.49987, just under the 0.5-point threshold.
+\* Just under the 0.5-point threshold before rounding.
+
+‡ Over the 63 municipalities whose count is shown (computed after, D-40). The
+suppression rule withholds them over all 65. "Calibrated" is still the pre-registered verdict over all 65, except
+(d)'s, which the same rule withholds.
 
 **What the pre-registered rule says.**
 - **Consistent:** every model's test error is well inside its range across the 18 development departments.
@@ -132,7 +136,7 @@ Source: `reports/prueba/` (`src/step9.py`, B-013).
 - Taken together, the richer models may help a little, but 18 + 4 departments cannot show it at the
   pre-registered bar. The honest claim is: "no detectable improvement over earlier emigration in development; the
   test departments lean towards the richer models (gradient boosting and the multilevel model)".
-- On the test departments (b) is the model that fails calibration (slope 1.54), while (c) and both GP variants pass.
+- On the test departments (b) is the model that fails calibration (slope 1.46 over the 63 shown), while (c) and both GP variants pass.
   This reverses the development pattern and is read only as a warning that 4 departments make calibration unstable.
 - No model or rule changes because of these numbers, and nothing is refitted.
 

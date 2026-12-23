@@ -82,7 +82,8 @@ Without R or the 2018 microdata (Linux CI, for example), the tests that need the
 ## What is real and what is synthetic
 
 - **Real:** every number in the results docs, from the INE 2002 census report and the 2018 census. The 2018
-  microdata stays on Hugo's Mac; only aggregates leave it, and published tables pass the suppression rules.
+  microdata stays on Hugo's Mac; only aggregates leave it. Published tables hide the emigrant counts of 17 small-count municipalities. **Exception:**
+  the study's input files in `data/derived/` still hold 15 of those counts (D-35, D-40).
 - **Synthetic:** the test fixtures. No test reads a 2018 record.
 - **Illustrative:** the examples in `contracts/examples/`; their values are not results.
 

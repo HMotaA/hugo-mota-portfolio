@@ -182,9 +182,10 @@
     ],
     "base_rate": 0.0383,
     "target_pct_by_municipality": {
-      "min": 0.01,
+      "min": 0.14,
       "median": 3.26,
-      "max": 32.41
+      "max": 32.41,
+      "min_note": "lowest published share"
     },
     "upper_minus_lower_pp": {
       "median": 0.96,
@@ -192,12 +193,8 @@
     },
     "municipalities_under_1000_households": 6,
     "lowest_target": {
-      "muni_2002": 1608,
-      "name": "Senahú",
-      "hogares": 16573,
-      "hogares_emig_2008_2018": 2,
-      "hogares_emig_cota_sup": 69,
-      "recomputed_by_sql": 2
+      "published": false,
+      "why": "under the publication limits (D-35, D-40)"
     },
     "municipalities_per_department": {
       "min": 5,

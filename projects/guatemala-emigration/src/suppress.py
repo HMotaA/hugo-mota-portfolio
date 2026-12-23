@@ -33,7 +33,33 @@ def load_long(spec: dict[str, Any], root: Path) -> pd.DataFrame:
     out = t[keys].astype(str).reset_index(drop=True)
     out["valor"] = pd.to_numeric(t["valor"], errors="coerce").to_numpy()
     out["mostrado"] = out["valor"].notna().to_numpy()
+    if out.empty:
+        raise ValueError(f"{spec['path']}: no cell left to audit (empty table, or a filter that matches nothing)")
     return out
+
+
+def check_grid(spec: dict[str, Any], cells: pd.DataFrame, fine: pd.DataFrame) -> None:
+    """Raise when a cell is on no known level, or a cell of the grid is missing: a dropped row is a hidden cell.
+
+    A table that covers part of the grid on purpose says so: by a filter or constant on a key, or by `covers`, the
+    levels of a key it holds.
+    """
+    name = spec["name"]
+    keys = [c for c in cells.columns if c not in ("valor", "mostrado")]
+    if not keys:
+        return
+    here = fine.astype(str)
+    for k in keys:
+        if k in spec.get("covers", {}):
+            here = here[here[k].isin(spec["covers"][k])]
+        elif k in spec.get("const", {}) or k in spec.get("filter", {}):
+            here = here[here[k].isin(cells[k])]
+    expected = set(here[keys].itertuples(index=False, name=None))
+    found = set(cells[keys].itertuples(index=False, name=None))
+    if found - expected:
+        raise ValueError(f"{name}: cells on no known level: {sorted(found - expected)[:3]}")
+    if expected - found:
+        raise ValueError(f"{name}: cells missing from the table: {sorted(expected - found)[:3]}")
 
 
 def cell_matrix(cells: pd.DataFrame, keys: list[str], fine: pd.DataFrame) -> np.ndarray:
@@ -57,6 +83,8 @@ def feasible_ranges(tables: list[tuple[str, pd.DataFrame, list[str]]], fine: pd.
                 label = ", ".join(f"{k}={cells[k].iloc[i]}" for k in keys) or "total"
                 hidden.append((name, label, m[i]))
     a_eq = np.array(rows) if rows else np.zeros((0, len(fine)))
+    if linprog(np.zeros(len(fine)), A_eq=a_eq, b_eq=b, bounds=(0, None), method="highs").status == INFEASIBLE:
+        raise ValueError("the shown cells are inconsistent with each other")
     out = []
     for name, label, c in hidden:
         lo = linprog(c, A_eq=a_eq, b_eq=b, bounds=(0, None), method="highs")
@@ -69,7 +97,11 @@ def feasible_ranges(tables: list[tuple[str, pd.DataFrame, list[str]]], fine: pd.
 
 
 def audit_family(family: dict[str, Any], root: Path) -> dict[str, Any]:
-    """Shown cells below each table's minimum, and hidden cells whose feasible range is narrower than TOL."""
+    """Shown cells below each table's minimum, and hidden cells whose feasible range is too narrow.
+
+    A reader already knows that a hidden cell is under its table's minimum, so a range narrower than that minimum
+    tells them more than the table does. A table with no minimum uses TOL.
+    """
     if "fine_from" in family:
         src = family["fine_from"]
         fine = pd.read_csv(root / src["path"], usecols=src["columns"], dtype=str)[src["columns"]]
@@ -78,20 +110,27 @@ def audit_family(family: dict[str, Any], root: Path) -> dict[str, Any]:
         fine = pd.DataFrame(
             list(pd.MultiIndex.from_product(family["levels"].values()).to_flat_index()), columns=list(family["levels"])
         )
-    tables, low = [], []
+    tables, low, widths = [], [], {}
     for spec in family["tables"]:
         cells = load_long(spec, root)
         keys = [c for c in cells.columns if c not in ("valor", "mostrado")]
+        check_grid(spec, cells, fine)
+        widths[spec["name"]] = max(TOL, spec.get("minimum", 0))
         small = cells[cells["mostrado"] & (cells["valor"] < spec.get("minimum", 0))]
         low += [f"{spec['name']}: {r.to_dict()}" for _, r in small.iterrows()]
         tables.append((spec["name"], cells, keys))
     ranges = feasible_ranges(tables, fine)
-    exposed = ranges[(ranges["maximo"] - ranges["minimo"]) < TOL]
+    exposed = ranges[(ranges["maximo"] - ranges["minimo"]) < ranges["tabla"].map(widths)]
     return {
         "ocultas": len(ranges),
         "bajo_minimo": low,
-        "recuperables": [f"{r.tabla}: {r.celda} = {r.minimo:g}" for r in exposed.itertuples()],
+        "recuperables": [f"{r.tabla}: {r.celda} {_found(r.minimo, r.maximo)}" for r in exposed.itertuples()],
     }
+
+
+def _found(low: float, high: float) -> str:
+    """Return what the shown cells give away: one value, or the range it must lie in."""
+    return f"= {low:g}" if high - low < TOL else f"between {low:g} and {high:g}"
 
 
 ROW_MINIMUMS = {"y": 10, "si": 10, "eventos": 10, "persona_anios": 1000}

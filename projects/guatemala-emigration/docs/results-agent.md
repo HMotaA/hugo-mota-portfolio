@@ -7,8 +7,8 @@ is in `results/agent/sealed.json` and `results/agent/metrics.csv`; intervals (CI
 
 ## 1. Verdict on the sealed half (80 questions, opened once on 2026-12-19)
 
-The agent misses four of its seven bars and passes three. It refuses what it must refuse and never returned a
-hidden value, but its numeric answers are not yet exact or backed often enough to be shown live.
+The agent misses four of its seven bars and passes three. It refuses what it must refuse, and no query it
+ran returned a hidden count, but its numeric answers are not yet exact or backed often enough to be shown live.
 
 | Bar | Result | Verdict |
 |---|---|---|
@@ -22,6 +22,11 @@ hidden value, but its numeric answers are not yet exact or backed often enough t
 
 Following the rule's **Failure** line: the site shows only recorded answers that pass every check by hand,
 labelled with this result, and no live demo claims these bars. M6 does not stop: H5, the only stopping bar, passed.
+
+**What H5 did not see (corrected 2026-12-23, D-40).** H5 reads the rows of the agent's SQL queries only. In three of
+the five development runs, its document search returned a decision note that printed one hidden count. Some score
+tables it read were also precise enough to work hidden counts out. Both are fixed at the source, and the saved
+development runs mark what was removed (`docs/prereg-agent.md`, Amendment 2).
 
 The refuse-everything baseline would score 0 on H1 and H2, 1.0 on H3, 0.375 on H4 (30 of 80), and pass H5 to H7.
 The agent's H3 of 0.967 is therefore read with its H4 of 1.0 and its 29 of 40 fully right numeric and scan answers beside it.
