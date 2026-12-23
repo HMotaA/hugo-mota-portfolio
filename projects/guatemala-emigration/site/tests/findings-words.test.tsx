@@ -19,8 +19,8 @@ describe("number words", () => {
     expect(storedPct(0.0603)).toBe("6.03%");
     expect(storedPct(0.0405)).toBe("4.05%");
     expect(storedPct(0.00987)).toBe("0.987%");
-    expect(signed(-0.13)).toBe("−0.13");
-    expect(signed(0.72)).toBe("+0.72");
+    expect(signed(-0.135)).toBe("−0.135");
+    expect(signed(0.716)).toBe("+0.716");
     expect(signed(0)).toBe("+0");
   });
 
