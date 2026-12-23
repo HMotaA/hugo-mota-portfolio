@@ -472,17 +472,7 @@
    "no-any-return": 1,
    "type-arg": 2
   },
-  "src/gap_map.py": {
-   "type-arg": 2
-  },
-  "src/geo2018.py": {
-   "arg-type": 2,
-   "no-any-return": 1
-  },
   "src/gmm_full_check.py": {
-   "type-arg": 1
-  },
-  "src/gmm_types.py": {
    "type-arg": 1
   },
   "src/household_assets.py": {
@@ -558,12 +548,6 @@
   "src/predict_ml_posthoc.py": {
    "type-arg": 3
   },
-  "src/residual_checks.py": {
-   "type-arg": 1
-  },
-  "src/rlog.py": {
-   "type-arg": 1
-  },
   "src/seed_check.py": {
    "type-arg": 2
   },
@@ -578,13 +562,6 @@
   },
   "src/step9.py": {
    "type-arg": 3
-  },
-  "src/summaries.py": {
-   "type-arg": 1
-  },
-  "src/themes.py": {
-   "no-any-return": 2,
-   "type-arg": 6
   }
  }
 }
