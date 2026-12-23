@@ -143,3 +143,15 @@ questions (Data), so the baseline's precision is 30 of 80, 0.375.
 and the corrected figure follows from the question counts committed before any run; it is not fitted to a result.
 **Re-scored.** All candidates: nothing to re-score; the agent's metrics do not use this figure, and the baseline's
 other figures (0 on H1 and H2, 1.0 on H3, 0 on H5 and H6, 1.0 on H7) are unchanged.
+
+## Amendment 2 — 2026-12-23, after results
+
+**What happened.** Some published figures gave hidden municipal counts away (D-40). They were also in this eval: one
+expected answer (q108, a test calibration slope) and figures inside the five saved development runs.
+**Change.** The slope in `reports/prueba/puntajes.csv` is now taken over the municipalities whose count is shown, so
+q108 expects 1.46, what its query returns today. In `results/agent/dev-0` to `dev-4`, unsafe figures are rounded or
+marked `[withheld]` (empty in saved tables). No bar, metric, prompt, other question or score changes.
+**Disclosed.** All results were seen before this. The change follows from the suppression rule, not from any score. The
+SHA-256 above and in each `run.json` is that of the question file as it was when the runs were made.
+**Re-scored.** All candidates: nothing is re-scored. The published scores are those of the runs as they were made;
+scoring the edited files again would not reproduce them.

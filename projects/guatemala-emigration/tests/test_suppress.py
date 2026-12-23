@@ -135,6 +135,64 @@ def test_audit_family_reports_recoverable_and_small_cells(tmp_path):
     assert len(r["bajo_minimo"]) == 1 and "35" in r["bajo_minimo"][0]
 
 
+def test_audit_family_reports_a_range_narrower_than_the_minimum(tmp_path):
+    """Two hidden cells sharing a remainder of 2 are not exact, but far narrower than "under 10"."""
+    fam = family(tmp_path, [130, None, None], 10)
+    assert sp.audit_family(fam, tmp_path)["recuperables"] == [
+        "dep: dep=2 between 0 and 2",
+        "dep: dep=3 between 0 and 2",
+    ]
+    assert sp.audit_family(family(tmp_path, [122, None, None], 10), tmp_path)["recuperables"] == []
+
+
+def test_audit_family_refuses_a_dropped_row(tmp_path):
+    """A row left out of a table is a hidden cell nobody marked."""
+    fam = family(tmp_path, [35, 32, 65], 10)
+    write(tmp_path, "dep.csv", pd.DataFrame({"dep": [1, 3], "n": [35, 65]}))
+    with pytest.raises(ValueError, match="missing from the table"):
+        sp.audit_family(fam, tmp_path)
+
+
+def test_audit_family_refuses_an_unknown_level(tmp_path):
+    """A cell on a level the family does not know covers nothing, so its value was never checked."""
+    fam = family(tmp_path, [35, 32, 65], 10)
+    write(tmp_path, "sexo.csv", pd.DataFrame({"sexo": ["h", "mujer"], "n": [57, 75]}))
+    with pytest.raises(ValueError, match="no known level"):
+        sp.audit_family(fam, tmp_path)
+
+
+def test_audit_family_refuses_a_filter_that_matches_nothing(tmp_path):
+    """A renamed filter value must not turn the table into a pass."""
+    fam = family(tmp_path, [35, 32, 65], 10)
+    fam["tables"][1]["filter"] = {"sexo": "x"}
+    with pytest.raises(ValueError, match="no cell left"):
+        sp.audit_family(fam, tmp_path)
+
+
+def test_audit_family_checks_shown_cells_when_nothing_is_hidden(tmp_path):
+    """Totals that disagree are an error even with no hidden cell."""
+    with pytest.raises(ValueError, match="inconsistent"):
+        sp.audit_family(family(tmp_path, [35, 32, 66], 10), tmp_path)
+
+
+def test_audit_family_accepts_a_table_filtered_on_its_key(tmp_path):
+    """Clean look-alike: a table filtered to one level is complete at that level."""
+    fam = family(tmp_path, [35, 32, 65], 10)
+    fam["tables"][1]["filter"] = {"sexo": "h"}
+    assert sp.audit_family(fam, tmp_path)["recuperables"] == []
+
+
+def test_audit_family_accepts_declared_partial_cover_only(tmp_path):
+    """`covers` names the levels a table holds; a row missing inside them still fails."""
+    fam = family(tmp_path, [35, 32, 65], 10)
+    write(tmp_path, "dep.csv", pd.DataFrame({"dep": [1, 3], "n": [35, 65]}))
+    fam["tables"][0]["covers"] = {"dep": ["1", "3"]}
+    assert sp.audit_family(fam, tmp_path)["recuperables"] == []
+    fam["tables"][0]["covers"] = {"dep": ["1", "2", "3"]}
+    with pytest.raises(ValueError, match="missing from the table"):
+        sp.audit_family(fam, tmp_path)
+
+
 def test_audit_family_clean(tmp_path):
     """No hidden cells and every shown cell at or above the minimum: nothing reported."""
     r = sp.audit_family(family(tmp_path, [35, 32, 65], 32), tmp_path)

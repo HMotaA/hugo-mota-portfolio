@@ -4,6 +4,9 @@
 the 9 municipalities created after 2002 are folded into their parent). Built by `src/target2018.py` from the 2018
 census household and emigrant files (INE, public microdata); only these municipal aggregates are kept here.
 
+**Not masked:** these files are the study's input, so they hold the counts of 15 municipalities that the published
+reports hide for being under the suppression limits (D-35, D-40).
+
 | Column | Meaning |
 |---|---|
 | `muni_2002` | the 2002 municipality, by its parent's 2018 code |

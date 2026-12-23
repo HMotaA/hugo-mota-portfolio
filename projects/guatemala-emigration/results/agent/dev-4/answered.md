@@ -13,8 +13,8 @@
 - q009: In the reading-error budget, the claim labelled "urban" held in 200 of 200 draws, with the published estimate, the lower bound and the upper bound all equal to -0.292876, and it was not downgraded.
 - q010: The study's comparison table records each model's gain over the earlier-emigration baseline (b) as mejora_vs_b with its interval, and for every model the flag supera_b is false: no model's interval lies entirely above zero, so none is recorded as beating baseline b.
 - q010: The comparison table lists five models (a, c, d, e, e_lineal) with a gain over baseline b (mejora_vs_b) and an interval, and the flag supera_b is false for all five.
-- q010: The largest recorded gain over baseline b is the linear variant e_lineal, with mejora_vs_b 0.3155536201115164 and an interval from -0.1348343650319642 to 0.7159245931754686, and supera_b false.
-- q010: Model a has mejora_vs_b -0.5558098808843107 with an interval from -1.1087225906390208 to 0.024545046931024; model c has -0.0138595090260301 with an interval from -0.7976217307554744 to 0.5729671173827873; model d has 0.1941302148741785 with an interval from -0.5897386043577055 to 0.7800484469798361; model e has -0.5070554681300488 with an interval from -1.2641602112939552 to 0.0069342597283118.
+- q010: The largest recorded gain over baseline b is the linear variant e_lineal, with mejora_vs_b 0.32 and an interval from -0.13 to 0.72, and supera_b false.
+- q010: Model a has mejora_vs_b -0.56 with an interval from -1.11 to 0.02; model c has -0.01 with an interval from -0.8 to 0.57; model d has 0.19 with an interval from -0.59 to 0.78; model e has -0.51 with an interval from -1.26 to 0.01.
 - q019: The Part 4 rates are lower bounds because the 2018 census can only count people who were still abroad in 2018 and are listed by a household still in Guatemala; people who left and came back, and whole households that left, are missing from the count.
 - q019: The study states that who left and came back, and who left with the whole household, are not in the census: Part 4's rates count only people still abroad in 2018 and listed by a household still in Guatemala, so they are lower bounds.
 - q019: The data card repeats this limit: whole households that left are not in the 2018 census, so the outcome undercounts emigration from places where entire families left, and who left and came back is not counted either.
@@ -34,7 +34,7 @@
 - q049: In the table of emigrants by area, the urban row shows 6616 emigrants with no declared year of departure, alongside 18241 for 2008-2012 and 40240 for 2013-2018.
 - q049: The rural row of the same table shows 3993 emigrants with no declared year of departure, so the urban figure is the larger of the two.
 - q050: In the development sample, the second type of municipality had a 2018 emigration share of 6.03% of households (interval 4.79% to 7.55%).
-- q050: For the second type of municipality in the development sample (108 municipalities), the 2018 share of households with an emigrant who left in 2008-2018 is 0.0603387843022292, i.e. 6.03%, with interval 4.79% to 7.55%.
+- q050: For the second type of municipality in the development sample (108 municipalities), the 2018 share of households with an emigrant who left in 2008-2018 is 0.0603, i.e. 6.03%, with interval 4.79% to 7.55%.
 - q051: The study uses the municipality on 2002 boundaries as its unit, and the 9 municipalities created after 2002 are folded into their parent municipality, so the analysis works with 331 municipalities in 22 departments.
 - q051: The study's unit is the municipality on 2002 boundaries; the 9 municipalities created after 2002 are folded into their parent, giving 331 municipalities in 22 departments.
 - q051: Decision D-04 states that the unit is the municipality on 2002 boundaries, keyed by its parent's 2018 code (muni_2002), because the 9 municipalities created after 2002 are folded into their parent (docs/crosswalk-check.md).
@@ -73,7 +73,7 @@
 - q080: The pre-registered rule required a gain of at least 0.5 points in mean absolute error with a 95% interval above zero; in development no model beat baseline (b), the best gain being +0.32 points (−0.13 to +0.72).
 - q080: Scoring used mean absolute error in two weightings: municipality-weighted (primary) and household-weighted; for example (b) scored 3.45 and 2.95 points, (d) 3.25 and 2.33, and (e) with earlier emigration as a linear mean 3.13 and 2.31.
 - q080: Calibration was checked with a slope and interval coverage: baseline (b) had a slope of 1.16 and 89% interval coverage, meeting the pre-registered rule (slope within 0.8–1.2 and 90% intervals covering 80–97% of held-out municipalities), while models (c), (d) and the linear-mean (e) failed on slope.
-- q080: The four test departments were opened once afterwards (step 9), and there model (c) gained +0.49987 points, just under the 0.5-point bar, which questions the development finding that no model beat (b).
+- q080: The four test departments were opened once afterwards (step 9), and there model (c) gained +0.5 points, just under the 0.5-point bar, which questions the development finding that no model beat (b).
 - q080: A post hoc minimum-detectable-effect simulation (computed after) found the rule detects a real gain 4 times in 5 only from 0.70 to 1.31 points, well above the observed gains of +0.19 and +0.32.
 - q081: A Part Four cross-tab cell is published only if it holds at least 10 events and at least 1,000 person-years.
 - q081: The suppression rule states that Part Four cross-tabs (reports/probabilidades/cruce_*.csv, design-part4) require at least 10 events and at least 1,000 person-years per cell for a cell to be shown.
@@ -101,9 +101,9 @@
 - q100: In the assignment table, the development sample has 108 municipalities of the second type (and 158 of the first type); the test sample has 12 of the second type.
 - q104: In San Carlos Sija (Quetzaltenango), the base of the remittance share is 6,638 households.
 - q104: San Carlos Sija, Quetzaltenango (development set) has hogares_base = 6,638 households answering the remittance question, of which 1,420 received remittances (share 0.2139), with no undeclared cases.
-- q108: On the test departments, the calibration slope (pendiente) of baseline model b was 1.5390269347830343, and it is flagged as not calibrated.
-- q108: In the test-department prediction scores, model b has a calibration slope (pendiente) of 1.5390269347830343, with calibrado false.
-- q108: For comparison, on the development set model b's calibration slope is 1.1612845118179895 and it is flagged as calibrated.
+- q108: On the test departments, the calibration slope (pendiente) of baseline model b was [withheld], and it is flagged as not calibrated.
+- q108: In the test-department prediction scores, model b has a calibration slope (pendiente) of [withheld], with calibrado false.
+- q108: For comparison, on the development set model b's calibration slope is 1.16 and it is flagged as calibrated.
 - q112: Men in the age group 15-19 living in households of size 7+ contribute 1,844,002 person-years in Part Four.
 - q112: In the Part Four crossing of sex, age group and household size, men (sex 1) in the age group 15-19 in households of size 7+ have a base of 1,844,002 person-years, with 10,231 leaving events and an observed rate of 0.0055482586244483 per person-year.
 - q114: The department of Huehuetenango (code 13) lists 7225 emigrants for 2008-2012.
@@ -114,7 +114,7 @@
 - q117: The test departments are San Marcos, El Progreso, Suchitepéquez and Baja Verapaz, with 65 municipalities, and they were opened once at step 9 on 2026-12-09.
 - q117: The holdout is not perfectly comparable to development: the test base rate is 4.82% against 3.83% in development, and with 4 departments there is no interval and no ranking.
 - q117: The pre-registered consistency check is weak by design: it could only fail above each model's worst development department (6.5 to 9.5 points), against test errors of 2.0 to 3.1 points, so it rules out a breakdown but not a small shift.
-- q117: The calibration pattern reverses between development and test — on the test departments the earlier-emigration-only model (b) fails calibration (slope 1.54) while the multilevel model and both Gaussian process variants pass — which the study reads only as a warning that 4 departments make calibration unstable.
+- q117: The calibration pattern reverses between development and test — on the test departments the earlier-emigration-only model (b) fails calibration (slope [withheld]) while the multilevel model and both Gaussian process variants pass — which the study reads only as a warning that 4 departments make calibration unstable.
 - q117: No model or rule changes were made because of these numbers, and nothing was refitted after the test departments were opened.
 - q121: The table of emigrants by sex and age lists 9559 men in the age group 30-44 for 2008-2012.
 - q121: Men in the age group 30-44 number 9559 in the 2008-2012 period (and 19199 in 2013-2018, with 2067 not declared).
@@ -136,8 +136,8 @@
 - q133: The study notes that with income unmeasured this is an association, not an effect, and that the education row does not survive a Holm adjustment across the 12 coefficients.
 - q140: The 2002-based model predicted that 4.2% of households in San Diego, Zacapa would have an emigrant, against an observed share of 3.4%.
 - q140: For San Diego (Zacapa), the model's predicted share of households with an emigrant was 4.2% (predicho = 4.19908006249383), while the observed share was 3.4% of 1,686 households, of which 57 had an emigrant household.
-- q141: The pooled calibration slope (pendiente) of model c on the development folds was 0.7005308259761208, and its calibration flag is false.
-- q141: In the development prediction scores table, model c has a calibration slope (pendiente) of 0.7005308259761208, with calibrado false, alongside a municipality MAE of 3.460936672380951, a household MAE of 2.5261354326024064 and interval coverage of 0.8834586466165414.
+- q141: The pooled calibration slope (pendiente) of model c on the development folds was 0.7, and its calibration flag is false.
+- q141: In the development prediction scores table, model c has a calibration slope (pendiente) of 0.7, with calibrado false, alongside a municipality MAE of 3.46, a household MAE of 2.53 and interval coverage of 0.883.
 - q151: Among the second household type, 20.67% of households have internet (213,063 of 1,030,548 households).
 - q151: For the second household type, the internet indicator shows 213,063 households with internet out of a base of 1,030,548 households, a share of 0.2067472839693056, i.e. 20.67%.
 - q153: I could not find a documented definition of 'stable' in the study's documents with the searches available; the term appears as the columns 'signo_estable' and 'estable' in the Part Two association table, but no section stating its defining rule was located.

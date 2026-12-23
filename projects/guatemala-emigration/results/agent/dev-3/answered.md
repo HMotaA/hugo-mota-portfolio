@@ -12,11 +12,11 @@
 - q007: Table A2 of the printed 2002 census report records 22626 for the variable idioma_espanol (people who learned to speak Spanish) in Catarina, San Marcos, on page 79, with the status 'verificado: suma de municipios = departamento'.
 - q009: The claim about urban share held in 200 of the 200 draws of the reading-error budget.
 - q009: In the reading-error budget, the claim labelled "urban" held in 200 of 200 draws, with the published estimate, the lower bound and the upper bound all equal to -0.292876, and it was not downgraded.
-- q010: The comparison table records each model's gain over the earlier-emigration baseline (mejora_vs_b) and a flag for whether it beats the baseline; every model's flag is false, so none cleared the bar. The largest positive gain was for model e_lineal, at 0.3155536201115164, but its interval spans zero.
+- q010: The comparison table records each model's gain over the earlier-emigration baseline (mejora_vs_b) and a flag for whether it beats the baseline; every model's flag is false, so none cleared the bar. The largest positive gain was for model e_lineal, at 0.32, but its interval spans zero.
 - q010: The table prediccion_comparacion reports, for each model, the gain over the earlier-emigration baseline (mejora_vs_b) with its interval and a flag (supera_b) for whether the baseline is beaten.
 - q010: All five models in the table have the flag supera_b set to false, so none is recorded as beating the earlier-emigration baseline.
-- q010: The largest positive gain over the baseline was model e_lineal's mejora_vs_b of 0.3155536201115164, with interval from -0.1348343650319642 to 0.7159245931754686.
-- q010: Model a's gain over the baseline was -0.5558098808843107, model c's was -0.0138595090260301, model d's was 0.1941302148741785, and model e's was -0.5070554681300488.
+- q010: The largest positive gain over the baseline was model e_lineal's mejora_vs_b of 0.32, with interval from -0.13 to 0.72.
+- q010: Model a's gain over the baseline was -0.56, model c's was -0.01, model d's was 0.19, and model e's was -0.51.
 - q019: The Part 4 rates are lower bounds because the census can only count people who were still abroad in 2018 and are listed by a household still in Guatemala; people who left and came back, and households that left entirely, are not counted.
 - q019: The study states that who left and came back, and who left with the whole household, are not in the census: the rates count only people still abroad in 2018 and listed by a household still in Guatemala, so they are lower bounds.
 - q019: The data card's known biases and limits section repeats that whole households that left are not in the 2018 census, so the outcome undercounts emigration from places where entire families left.
@@ -32,8 +32,8 @@
 - q049: The area table of emigrants lists 6616 urban emigrants with no declared year of departure; note that this table is not split into the development and test department sets, so it covers the urban emigrants as published.
 - q049: In the emigrants-by-area table, the urban row shows 6616 emigrants with no declared year of departure (no_declarado).
 - q049: The same urban row shows 18241 emigrants for 2008-2012 and 40240 for 2013-2018, so the no-declared-year figure sits beside those published counts.
-- q050: In the development sample, the second municipality type had a 2018 emigration share of 0.0603387843022292, i.e. about 6.03% of households, with its interval from 0.0478864712016165 to 0.075524691082364.
-- q050: For the second municipality type in the development sample (108 municipalities), the 2018 share of households with an emigrant who left in 2008-2018 is 0.0603387843022292, about 6.03%, with interval 0.0478864712016165 to 0.075524691082364.
+- q050: In the development sample, the second municipality type had a 2018 emigration share of 0.0603, i.e. about 6.03% of households, with its interval from 0.0479 to 0.0755.
+- q050: For the second municipality type in the development sample (108 municipalities), the 2018 share of households with an emigrant who left in 2008-2018 is 0.0603, about 6.03%, with interval 0.0479 to 0.0755.
 - q051: The study uses the municipality on 2002 boundaries as its unit: the 9 municipalities created after 2002 are folded into their parent municipality, giving 331 municipalities in 22 departments.
 - q051: The study's unit is the municipality on 2002 boundaries, and the 9 municipalities created after 2002 are folded into their parent (decision D-04, docs/crosswalk-check.md), yielding 331 municipalities in 22 departments.
 - q052: The multilevel model with the spatial term (c) had a municipality-weighted test mean absolute error of 2.32 percentage points on the 4 test departments (65 municipalities of San Marcos, El Progreso, Suchitepéquez and Baja Verapaz).
@@ -102,9 +102,9 @@
 - q104: In San Carlos Sija (Quetzaltenango), the base of the remittance share is 6,638 households, of which 1,420 reported receiving remittances.
 - q104: San Carlos Sija, Quetzaltenango, appears in the development set with hogares_base = 6,638 households answering the remittance question.
 - q104: Of those 6,638 households, 1,420 reported receiving remittances (cuota 0.2139, no_declarado 0).
-- q108: On the test departments, the calibration slope (pendiente) of baseline model b was 1.5390269347830343, and its interval coverage was 0.9692307692307692 with the calibration flag false.
-- q108: In the test-department prediction scores, model b has a calibration slope (pendiente) of 1.5390269347830343.
-- q108: For model b on the test departments, the interval coverage is 0.9692307692307692 and the calibration flag is false.
+- q108: On the test departments, the calibration slope (pendiente) of baseline model b was [withheld], and its interval coverage was [withheld] with the calibration flag false.
+- q108: In the test-department prediction scores, model b has a calibration slope (pendiente) of [withheld].
+- q108: For model b on the test departments, the interval coverage is [withheld] and the calibration flag is false.
 - q112: Men aged 15-19 living in households of 7+ people contribute 1,844,002 person-years in the Part Four crossing of sex, age group and household size.
 - q112: In the Part Four crossing of sex, age group and household size, men (sex 1) in the age group 15-19 living in households of size 7+ contribute 1,844,002 person-years (persona_anios), with 10,231 leaving events recorded.
 - q114: The department table lists 7225 emigrants from Huehuetenango for 2008-2012.
@@ -134,8 +134,8 @@
 - q133: The study notes that more educated municipalities had higher odds, but with income unmeasured this is an association, not an effect, and that the education row does not survive a Holm adjustment across the 12 coefficients.
 - q140: The 2002-based model predicted that 4.2 percent of households in San Diego, Zacapa would have an emigrant (the observed share was 3.4 percent).
 - q140: For San Diego (Zacapa), the model's predicted share of households with an emigrant 2008-2018 was 4.19908006249383 percent, against an observed share of 3.380782918149466 percent, based on 1686 households of which 57 had an emigrant.
-- q141: The pooled calibration slope (pendiente) of the multilevel model (c) on the development folds was 0.70 (0.7005308259761208), and the model is flagged as not calibrated on those folds.
-- q141: In the development-fold prediction scores, model (c) has a calibration slope (pendiente) of 0.7005308259761208, with calibrado false.
+- q141: The pooled calibration slope (pendiente) of the multilevel model (c) on the development folds was 0.70 (0.7), and the model is flagged as not calibrated on those folds.
+- q141: In the development-fold prediction scores, model (c) has a calibration slope (pendiente) of 0.7, with calibrado false.
 - q141: Model (c) is the binomial multilevel model: an mgcv binomial GAM with a department random intercept and a municipality random effect, per the pre-registration amendment describing how each model is implemented.
 - q151: Among the second household type, 20.67% of households have internet (213,063 of 1,030,548 households).
 - q151: For the second household type, the internet indicator shows 213,063 households with internet out of a base of 1,030,548 households, a share of 0.2067472839693056, i.e. 20.67%.

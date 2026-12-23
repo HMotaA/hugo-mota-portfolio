@@ -7,6 +7,8 @@ that the rules cover. A new allow-listed table fails here until it is placed.
 """
 
 import json
+import shutil
+import subprocess
 from pathlib import Path
 
 import pandas as pd
@@ -18,16 +20,17 @@ from tests.test_municipal_suppression import MASKED
 AGENT = yaml.safe_load(Path("config/agent.yaml").read_text(encoding="utf-8"))
 FAMILIES = json.loads(Path("config/suppression_families.json").read_text(encoding="utf-8"))
 MIN_TYPE_HOUSEHOLDS = 1000
+GIT = shutil.which("git") or "git"
 
 EXEMPT = {
     "data/crosswalk/filas_2002_a_codigo.csv": "names and codes of municipalities; no counts",
     "data/ine2002/censo2002_municipios_formato_largo.csv": "the 2002 report as INE printed it; no 2018 microdata",
-    "reports/prediccion/puntajes.csv": "model scores over 266 municipalities",
-    "reports/prediccion/comparacion.csv": "model comparison over 18 departments",
-    "reports/prediccion/errores_departamento.csv": "mean absolute error per department; no counts",
-    "reports/prueba/puntajes.csv": "model scores over 65 municipalities",
+    "reports/prediccion/puntajes.csv": "model scores, rounded so no count comes back (test_suppression_attack)",
+    "reports/prediccion/comparacion.csv": "gains between models, rounded to 2 decimals (test_suppression_attack)",
+    "reports/prediccion/errores_departamento.csv": "errors over shown municipalities only (test_suppression_attack)",
+    "reports/prueba/puntajes.csv": "test scores, attacked on every run (test_suppression_attack)",
     "reports/part2_models.csv": "model coefficients",
-    "reports/tipos_municipios/cuotas.csv": "shares per municipality type, each over 12 or more municipalities",
+    "reports/tipos_municipios/cuotas.csv": "shares at 4 decimals (test_suppression_attack)",
     "reports/tipos_municipios/asignacion.csv": "a type per municipality, from 2002 inputs; no 2018 outcome",
     "reports/tipos_municipios/perfiles.csv": "standardised 2002 inputs per type",
     "reports/tipos_hogares/cuotas.csv": "household types: every count is a national total over 450,000",
@@ -66,6 +69,22 @@ def test_a_new_uncovered_table_is_caught() -> None:
 def test_exempt_entries_are_allow_listed() -> None:
     allowed = {t["path"] for t in AGENT["allowed_tables"]}
     assert set(EXEMPT) <= allowed
+
+
+def test_every_published_count_table_is_checked() -> None:
+    """A tracked table with 2018 counts is in a family or a mask list, or hides nothing and meets the minimums."""
+    minimums = {"si": 10, "eventos": 10, "emigrantes": 10, "2008-2012": 10, "2013-2018": 10, "persona_anios": 1000}
+    listed = subprocess.run([GIT, "ls-files", "reports/*.csv"], capture_output=True, text=True, check=True)  # noqa: S603 - fixed arguments
+    seen, bad = 0, []
+    for path in listed.stdout.split():
+        table = pd.read_csv(path)
+        counts = [c for c in minimums if c in table]
+        seen += bool(counts)
+        if path in family_paths() or path in MASKED:
+            continue
+        bad += [(path, c) for c in counts if table[c].isna().any() or (table[c] < minimums[c]).any()]
+    assert seen > 0
+    assert bad == []
 
 
 def test_table_names_are_unique_and_files_exist() -> None:

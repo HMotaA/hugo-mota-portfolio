@@ -213,8 +213,8 @@ def test_committed_findings_figures() -> None:
     assert hz["prediccion"] == {
         "modelos": 5,
         "mejor": "e_lineal",
-        "mejora": 0.316,
-        "ic": [-0.135, 0.716],
+        "mejora": 0.32,
+        "ic": [-0.13, 0.72],
         "supera": False,
     }
     assert [(r["lector"], r["errores"], r["celdas"]) for r in hz["lectores"]] == [

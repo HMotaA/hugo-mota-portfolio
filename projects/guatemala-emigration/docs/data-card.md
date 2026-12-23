@@ -28,7 +28,7 @@ published cell passes the suppression rules (below).
 
 - 2,835,795 development households, 108,601 of them with an emigrant who left in 2008–2018, recomputed by SQL from the
   raw files (`data/derived/README.md`): a base rate of 3.83% (D-15).
-- Municipal shares run from 0.01% to 32.41%, median 3.26% (D-11).
+- Published municipal shares run from 0.14% to 32.41%; the median of all 266 is 3.26% (D-11).
 - An upper bound adds the emigrants whose year is not declared (12,368 nationally) and those the household reported
   but did not list (D-09, D-28: 30,076 households reported 58,866 more emigrants than they listed). They never enter
   as inputs.
@@ -80,5 +80,7 @@ published cell passes the suppression rules (below).
 A municipal cell needs at least 1,000 households and 10 emigrant households; a Part 4 cell at least 1,000
 person-years and 10 events; a Part 3 cross-tab cell at least 10 emigrants; a look-alike label a count of at least 50
 in a household type of at least 1,000 households nationally. In the municipal report tables, the 17 municipalities
-under the municipal limits show no emigrant count, share or gap (D-35); the study inputs in `data/derived/` keep
-them. Complementary suppression is checked across tables (`src/suppress.py`, `config/suppression.yaml`, D-33).
+under the municipal limits show no emigrant count, share or gap (D-35), and figures over all municipalities are
+rounded, withheld or taken over the shown ones so that no count can be worked out (D-40). **Exception:** the study
+inputs in `data/derived/` still hold the counts of the 15 hidden development municipalities; only the 2 hidden test
+ones are protected. Complementary suppression is checked across tables (`src/suppress.py`, `config/suppression.yaml`, D-33).

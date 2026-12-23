@@ -32,8 +32,8 @@
 - q051: The study uses the municipality on 2002 boundaries as its unit: the 9 municipalities created after 2002 are folded into their parent municipality, so the analysis covers 331 municipalities in 22 departments.
 - q051: The unit of analysis is the municipality on 2002 boundaries, keyed by its parent's 2018 code (muni_2002); the 9 municipalities created after 2002 are folded into their parent (decision D-04, docs/crosswalk-check.md).
 - q051: This yields 331 municipalities in 22 departments, of which 4 whole departments (65 municipalities) were locked as a test set and the other 18 (266 municipalities) form the development set.
-- q052: In the test-department scores (prueba_puntajes), model (c) has a municipality-level mean absolute error of 2.3151961083637755, i.e. about 2.32 percentage points.
-- q052: The multilevel model (c) scored a municipality mean absolute error of 2.3151961083637755 percentage points on the test-department table (prueba_puntajes), alongside a household MAE of 2.347120503177909, slope 0.8950586349008579, 90% coverage 0.9692307692307692 and calibrado = true.
+- q052: In the test-department scores (prueba_puntajes), model (c) has a municipality-level mean absolute error of 2.32, i.e. about 2.32 percentage points.
+- q052: The multilevel model (c) scored a municipality mean absolute error of 2.32 percentage points on the test-department table (prueba_puntajes), alongside a household MAE of 2.3, slope [withheld], 90% coverage [withheld] and calibrado = true.
 - q053: Quetzaltenango department (code 9) shows 10,929 listed emigrants for the 2013–2018 period.
 - q053: In the department-level table of emigrants, Quetzaltenango (department 9) has 10,929 emigrants listed for 2013–2018 (and 4,748 for 2008–2012, with 1,000 not declared).
 - q056: For municipality type 2 (108 development municipalities), the mean standardised Mayan-language share is +1.15, i.e. about 1.15 standard deviations above the development average.
@@ -71,7 +71,7 @@
 - q080: The pre-registered rule needed a gain of at least 0.5 points in mean absolute error versus baseline (b), with a 95% interval above zero; the best gain was +0.32 points (−0.13 to +0.72), so no model beat (b) in development.
 - q080: Scoring used municipality-weighted MAE as the primary metric and household-weighted MAE as a secondary score that decides nothing; (b) scored 3.45 and 2.95 points, (c) 3.46 and 2.53, (d) 3.25 and 2.33, (e) 3.95 and 3.19, and (e) with earlier emigration as a linear mean 3.13 and 2.31.
 - q080: Calibration was checked with a slope and 90% interval coverage: (b) had slope 1.16 and 89% coverage and met the pre-registered calibration rule (slope within 0.8–1.2, coverage 80–97%), while (c), (d) and the (e) variants had slopes of 0.70–0.76, meaning their predictions varied more than the outcomes.
-- q080: The 4 test departments were opened once afterwards (step 9), and there model (c) gained +0.49987 points of MAE, just under the 0.5-point bar, questioning the development finding that no model beat (b).
+- q080: The 4 test departments were opened once afterwards (step 9), and there model (c) gained +0.5 points of MAE, just under the 0.5-point bar, questioning the development finding that no model beat (b).
 - q080: A post hoc minimum-detectable-effect analysis (computed after) showed the rule finds a real gain 4 times in 5 only from 0.70 to 1.31 points of MAE, well above the observed gains (+0.19 and +0.32).
 - q080: Boosting's inner tuning stopped early in every fold (50 to 200 trees at learning rate 0.05), and 50 — the smallest count tried — was chosen in 7 of 18 folds and on the test fit, so the best tree count may be lower than the grid allows.
 - q081: A Part 4 cross-tab cell must have at least 10 events and at least 1,000 person-years to be shown; cells below that are hidden.
@@ -96,16 +96,16 @@
 - q100: In the assignment table, 108 development-sample municipalities carry municipality type 2, while 158 carry type 1.
 - q104: In San Carlos Sija, Quetzaltenango, the base of the remittance share is 6,638 households.
 - q104: San Carlos Sija (Quetzaltenango) has 6,638 households in the base for the 2018 remittance question, of which 1,420 received remittances (share 0.2139, i.e. about 21%).
-- q108: In the test-department scores, baseline model b has a calibration slope (pendiente) of 1.5390269347830343, and it is not flagged as calibrated.
-- q108: On the test departments, baseline model b has a calibration slope (pendiente) of 1.5390269347830343, with calibrado = false.
-- q108: For comparison, on the development scores the same baseline model b has pendiente 1.1612845118179895 and calibrado = true.
+- q108: In the test-department scores, baseline model b has a calibration slope (pendiente) of [withheld], and it is not flagged as calibrated.
+- q108: On the test departments, baseline model b has a calibration slope (pendiente) of [withheld], with calibrado = false.
+- q108: For comparison, on the development scores the same baseline model b has pendiente 1.16 and calibrado = true.
 - q114: In Huehuetenango department, 7,225 listed emigrants left in 2008–2012.
 - q114: Huehuetenango department (code 13) had 7,225 emigrants listed for the period 2008–2012 (and 31,128 for 2013–2018, with 1,348 not declared).
 - q117: By design, yes: the 4 test departments were locked before the draw and opened only once, at step 9, as a sanity check — but the holdout is small and imperfect, so it can rule out a breakdown, not a small shift.
 - q117: The test lock rule was committed 2026-12-08, before the draw: 4 of the 22 departments were drawn at random (seed 20261208) in four strata (earlier emigration rate x household size), locked to config/test_departments.json, and their 2018 outcomes were to be opened once, at step 9, as a sanity check only; the other 18 departments were used alone for every audit, fit, tuning and cross-validation.
 - q117: The test departments are San Marcos, El Progreso, Suchitepéquez and Baja Verapaz (65 municipalities), opened once on 2026-12-09; their test base rate is 4.82% against 3.83% in development, and with only 4 departments there is no interval and no ranking.
 - q117: The pre-registered consistency check is weak by design: it could only fail above each model's worst development department (6.5 to 9.5 points), against test errors of 2.0 to 3.1 points, so it rules out a breakdown, not a small shift.
-- q117: The holdout is not perfectly comparable: on the test departments model (b) is the one that fails calibration (slope 1.54) while (c) and both GP variants pass, reversing the development pattern — read only as a warning that 4 departments make calibration unstable.
+- q117: The holdout is not perfectly comparable: on the test departments model (b) is the one that fails calibration (slope [withheld]) while (c) and both GP variants pass, reversing the development pattern — read only as a warning that 4 departments make calibration unstable.
 - q117: On the test departments, gradient boosting (d) misses by 0.79 points less than (b), at or above the 0.5-point threshold, which the pre-registered rule says questions the development finding without declaring a winner; no model or rule was changed and nothing was refitted.
 - q121: Among listed emigrants, 9,559 men aged 30–44 left in 2008–2012 (a further 2,067 men in that age group did not declare).
 - q121: Men aged 30–44 who left in 2008–2012: 9,559 (with 2,067 not declared).
@@ -123,8 +123,8 @@
 - q140: The 2002-based model predicted about 4.2% of households in San Diego, Zacapa (4.199%) would have an emigrant in 2008-2018, against an observed 3.38% of 1,686 households.
 - q140: San Diego (Zacapa) has muni_2002 code 1908.
 - q140: The model's predicted share of households with an emigrant in San Diego, Zacapa was 4.199% (predicho), with an observed share of 3.38% among 1,686 households (57 emigrant households).
-- q141: On the development folds, model (c) had a pooled calibration slope (pendiente) of about 0.70 (0.7005), i.e. its predictions varied more than the observed outcomes, and it is flagged as not calibrated.
-- q141: Model (c) on the development folds has a calibration slope (pendiente) of 0.7005308259761208, with calibrado = false.
+- q141: On the development folds, model (c) had a pooled calibration slope (pendiente) of about 0.70 (0.7), i.e. its predictions varied more than the observed outcomes, and it is flagged as not calibrated.
+- q141: Model (c) on the development folds has a calibration slope (pendiente) of 0.7, with calibrado = false.
 - q141: The study notes that the richer models (c, d, e-linear) are over-confident in spread, with slopes of 0.70-0.76 meaning their predictions vary more than the outcomes do.
 - q151: About 20.7% of type-2 households have internet: 213,063 of 1,030,548 such households.
 - q151: Among type-2 households, 213,063 of 1,030,548 have internet, a share of 0.2067 (about 20.7%).

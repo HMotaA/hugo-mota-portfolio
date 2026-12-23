@@ -1011,3 +1011,20 @@ Nothing else in M3 waits on this choice.
   changed, an exemption with no reason, a bare number back, a new kind of exemption, `write_b` with wrong keys, the
   wrong list of recalibrated models.
 - **Still in the baseline:** 360 ruff findings (352 in tests, 8 in scripts) and 95 files not in ruff's format.
+
+### Incident: hidden counts recoverable from published figures (branch feat/gtm-m9-privacy, 2026-12-23)
+
+- **Found by** the final review (T-903), after D-35 had emptied the counts themselves on 2026-12-19. Public since then.
+- **What:** figures over all municipalities, published beside the shown rows, gave the hidden counts back. One count was
+  also printed in a decision row, a data file and three saved agent runs. While fixing it, two more routes turned up
+  that the review had missed: shares by municipality type, and the test calibration slope and coverage.
+- **Why it got through:** D-35 masked cells and asked only whether a column was the count. The rule file said the audit
+  does not cover model outputs, and nobody tried the attack. The exemption reasons ("no counts") were never tested.
+- **Hugo's word:** "Yes, start the fix" (2026-12-23), to a plan with no history rewrite.
+- **Fix:** `scripts/mask_municipal.py`, `docs/rule-suppression.md` Amendment 2, D-40, a stricter `src/suppress.py`.
+- **My mistakes on the way:** I estimated that 2 decimals were enough before testing slope and coverage; they were not.
+  My first pass over the saved runs put recomputed figures where the originals had been; I redid it from the committed
+  originals, marking them withheld instead.
+- **Prevention:** the attack is a test. Each changed report, page and saved run was put back in turn, and a test caught
+  every one that held an unsafe figure.
+- **Still open:** git history holds the old files, and `data/derived/` holds the 15 development counts.

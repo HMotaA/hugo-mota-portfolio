@@ -2,6 +2,16 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-23: hidden counts can no longer be worked out from published figures (branch feat/gtm-m9-privacy)
+
+- Some model scores and shares were precise enough to give back municipal counts that the project hides. They are now
+  rounded, taken over the municipalities whose count is shown, or withheld (D-40).
+- **Published numbers that changed:** the test departments' calibration slopes and coverages, now over 63 of 65
+  municipalities; both department error tables; and precision elsewhere. Model (d)'s test calibration verdict is
+  withheld. No model was refitted and no conclusion changed.
+- The attack is now a test, and the suppression check fails on cases it used to let through.
+- **Not hidden:** the study's input files in `data/derived/` still hold the counts of 15 development municipalities.
+
 ## 2026-12-23: style debt cleared in `src` (branch feat/gtm-m9-style)
 
 - The 100 style findings left in `src` from the 2026-12-16 baseline are cleared: 45 fixed (mostly limits written as
