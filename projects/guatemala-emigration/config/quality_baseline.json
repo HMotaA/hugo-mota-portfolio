@@ -10,22 +10,6 @@
    "S603": 1,
    "S607": 1
   },
-  "src/part4_final.py": {
-   "PLR0913": 3
-  },
-  "src/part4_locked.py": {
-   "PLR0913": 1,
-   "T201": 1
-  },
-  "src/part4_tables.py": {
-   "PLR0913": 1
-  },
-  "src/target2018.py": {
-   "T201": 1
-  },
-  "src/types_muni.py": {
-   "T201": 1
-  },
   "tests/test_compare.py": {
    "PT018": 7
   },

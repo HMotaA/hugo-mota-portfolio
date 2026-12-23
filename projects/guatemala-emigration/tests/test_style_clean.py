@@ -28,8 +28,11 @@ CLEARED: list[str] = [
     "mde",
     "part2",
     "part4_bakeoff",
+    "part4_final",
+    "part4_locked",
     "part4_outputs",
     "part4_robust",
+    "part4_tables",
     "person_years",
     "predict_ml_posthoc",
     "rebuild",
@@ -43,6 +46,8 @@ CLEARED: list[str] = [
     "step9",
     "summaries",
     "suppress",
+    "target2018",
+    "types_muni",
 ]
 # The only rules a cleared module may exempt: a command's one result line, a long list of explicit inputs, SQL built
 # from our own constants, and the call to our own R scripts.
