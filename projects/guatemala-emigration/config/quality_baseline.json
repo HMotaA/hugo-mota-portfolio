@@ -465,29 +465,6 @@
   "tests/test_vision_reader.py"
  ],
  "mypy": {
-  "src/household_assets.py": {
-   "misc": 1
-  },
-  "src/household_types.py": {
-   "arg-type": 2,
-   "no-any-return": 1,
-   "type-arg": 1,
-   "var-annotated": 1
-  },
-  "src/household_types_run.py": {
-   "arg-type": 1,
-   "index": 1,
-   "type-arg": 1,
-   "var-annotated": 1
-  },
-  "src/lca.py": {
-   "no-any-return": 2,
-   "return-value": 1,
-   "type-arg": 2
-  },
-  "src/lookalikes_run.py": {
-   "type-arg": 1
-  },
   "src/part4_bakeoff.py": {
    "arg-type": 1,
    "no-any-return": 1
@@ -517,10 +494,6 @@
   },
   "src/part4_tables.py": {
    "no-any-return": 2
-  },
-  "src/person_years.py": {
-   "misc": 1,
-   "type-arg": 2
   }
  }
 }

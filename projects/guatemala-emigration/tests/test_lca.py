@@ -126,3 +126,9 @@ def test_weighted_ari() -> None:
     assert lca.weighted_ari(np.zeros(5, int), np.zeros(5, int), np.arange(1, 6)) == 1.0
     assert lca.weighted_ari(np.array([0, 1]), np.array([0, 0]), np.array([3, 3])) == pytest.approx(
         adjusted_rand_score([0, 0, 0, 1, 1, 1], [0] * 6))
+
+
+def test_fit_refuses_no_starts() -> None:
+    """Zero starts is an error that names the argument, never a None passed on to the caller (B-116)."""
+    with pytest.raises(ValueError, match="starts must be at least 1"):
+        lca.fit(X, np.ones(len(X)), LEVELS, 2, np.random.default_rng(0), 0)
