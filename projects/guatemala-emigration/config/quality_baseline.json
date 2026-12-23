@@ -464,17 +464,5 @@
   "tests/test_types_muni.py",
   "tests/test_vision_reader.py"
  ],
- "mypy": {
-  "src/part4_bakeoff.py": {
-   "arg-type": 1,
-   "no-any-return": 1
-  },
-  "src/part4_outputs.py": {
-   "type-arg": 1
-  },
-  "src/part4_robust.py": {
-   "arg-type": 8,
-   "call-arg": 4
-  }
- }
+ "mypy": {}
 }
