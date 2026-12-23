@@ -17,6 +17,7 @@ from src.themes import build_indices, load_config
 SEED = 20261208
 N_SUB = 200
 DROP = 3
+MIN_SIGN = 0.8
 WORKERS = 8
 EARLIER = "emig_previa_1992_2002_pct"
 NODES = {
@@ -101,7 +102,7 @@ def summarise(main: pd.DataFrame, subs: list[pd.DataFrame], specs: list[tuple[st
                  for s in subs]
         agree.append(float(np.mean(np.array(signs) == np.sign(r["estimado"]))))
     m["signo_estable"] = agree
-    m["estable"] = ((m["ic_inf"] > 0) | (m["ic_sup"] < 0)) & (m["signo_estable"] >= 0.8)
+    m["estable"] = ((m["ic_inf"] > 0) | (m["ic_sup"] < 0)) & (m["signo_estable"] >= MIN_SIGN)
     return m.reset_index(drop=True)
 
 
@@ -117,7 +118,7 @@ def main(argv: list[str]) -> int:
         subs = list(pool.map(lambda dr: fit(frame[~frame["departamento"].isin(dr)], specs, r_script, "bam"), drops))
     out = summarise(main_fit, subs, specs)
     out.to_csv(out_csv, index=False)
-    print(json.dumps({"filas": len(out), "estables": int(out["estable"].sum())}))
+    print(json.dumps({"filas": len(out), "estables": int(out["estable"].sum())}))  # noqa: T201 - one result line
     return 0
 
 

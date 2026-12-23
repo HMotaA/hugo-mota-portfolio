@@ -16,6 +16,7 @@ from src.themes import load_config
 
 WORKERS = 6
 N_BINS = 10
+ALPHA = 0.05
 
 
 def re_table(frame: pd.DataFrame, specs: list[tuple[str, list[str]]], r_script: Path, neighbours: Path) -> pd.DataFrame:
@@ -45,8 +46,7 @@ def checks(table: pd.DataFrame, frame: pd.DataFrame, w: np.ndarray) -> tuple[pd.
     """Curvature rows (Holm across all), decile rows and one Moran row per model; frame and w in muni order."""
     curv, dec, mor = [], [], []
     for model, g in table.groupby("modelo", sort=False):
-        g = g.set_index("muni_2002").loc[frame["muni_2002"]]
-        re = g["re"].to_numpy()
+        re = g.set_index("muni_2002").loc[frame["muni_2002"], "re"].to_numpy()
         i, p = spatial.moran_test(re, w, spatial.N_PERM, spatial.SEED)
         mor.append({"modelo": model, "moran_i": i, "p_permutacion": p})
         for c in part2.NODES[model.removesuffix("_directo")]:
@@ -55,7 +55,7 @@ def checks(table: pd.DataFrame, frame: pd.DataFrame, w: np.ndarray) -> tuple[pd.
             dec.append(deciles(re, z).assign(modelo=model, termino=c))
     cv = pd.DataFrame(curv)
     cv["p_holm"] = multipletests(cv["p_cuadrado"], method="holm")[1]
-    cv["curvatura"] = cv["p_holm"] < 0.05
+    cv["curvatura"] = cv["p_holm"] < ALPHA
     return cv, pd.concat(dec, ignore_index=True), pd.DataFrame(mor)
 
 
@@ -72,8 +72,8 @@ def main(argv: list[str]) -> int:
     cv.to_csv(out / "curvatura.csv", index=False)
     dec.to_csv(out / "deciles.csv", index=False)
     mor.to_csv(out / "moran.csv", index=False)
-    print(json.dumps({"modelos": len(mor), "curvatura": int(cv["curvatura"].sum()),
-                      "moran_p05": int((mor["p_permutacion"] < 0.05).sum())}))
+    print(json.dumps({"modelos": len(mor), "curvatura": int(cv["curvatura"].sum()),  # noqa: T201 - one result line
+                      "moran_p05": int((mor["p_permutacion"] < ALPHA).sum())}))
     return 0
 
 
