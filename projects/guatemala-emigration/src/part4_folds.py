@@ -66,7 +66,8 @@ def inner_map(name: str, tr: pd.DataFrame, keys: list[str], child: int, workdir:
 
 def apply_map(p: np.ndarray, ab: tuple[float, float]) -> np.ndarray:
     """Recalibrated probability expit(a + b logit p)."""
-    return expit(ab[0] + ab[1] * logit(np.clip(p, 1e-12, 1 - 1e-12)))
+    mapped: np.ndarray = expit(ab[0] + ab[1] * logit(np.clip(p, 1e-12, 1 - 1e-12)))
+    return mapped
 
 
 def deciles(p: np.ndarray, py: np.ndarray, ev: np.ndarray) -> pd.DataFrame:

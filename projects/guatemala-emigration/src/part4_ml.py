@@ -1,5 +1,7 @@
 """Part 4 gradient boosting and MLP ensemble on weighted cell rows (prereg-part4 §2)."""
 
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
@@ -8,18 +10,18 @@ from sklearn.neural_network import MLPClassifier
 from src.predict_base import INPUTS
 
 
-def levels(frame: pd.DataFrame, keys: list[str]) -> dict[str, list]:
+def levels(frame: pd.DataFrame, keys: list[str]) -> dict[str, list[Any]]:
     """Sorted distinct values of each key in the training frame."""
     return {k: sorted(frame[k].unique().tolist()) for k in keys}
 
 
-def codes(frame: pd.DataFrame, keys: list[str], lv: dict[str, list]) -> np.ndarray:
+def codes(frame: pd.DataFrame, keys: list[str], lv: dict[str, list[Any]]) -> np.ndarray:
     """Columns: each key as its position in `lv` (unseen value -> NaN), then INPUTS; float."""
     cols = [frame[k].map({v: i for i, v in enumerate(lv[k])}).to_numpy(float) for k in keys]
     return np.column_stack([*cols, frame[INPUTS].to_numpy(float)])
 
 
-def onehot(frame: pd.DataFrame, keys: list[str], lv: dict[str, list]) -> np.ndarray:
+def onehot(frame: pd.DataFrame, keys: list[str], lv: dict[str, list[Any]]) -> np.ndarray:
     """Columns: one indicator per level of each key in `lv` order (unseen value -> all 0), then INPUTS; float."""
     cols = [(frame[k].to_numpy()[:, None] == np.array(lv[k], dtype=object)[None, :]).astype(float) for k in keys]
     return np.column_stack([*cols, frame[INPUTS].to_numpy(float)])

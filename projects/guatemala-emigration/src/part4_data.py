@@ -1,5 +1,7 @@
 """Part 4 model frame (design-part4 §2): person-year cells joined to the 12 municipal 2002 inputs."""
 
+from typing import Any
+
 import pandas as pd
 
 from src.predict_base import EARLIER, INPUTS
@@ -10,7 +12,7 @@ EXTENDED = [*CORE, "school"]
 GEO = ["dist_capital_km", "dist_frontera_mx_km"]
 
 
-def municipal_inputs(data: pd.DataFrame, geo: pd.DataFrame, config: dict, dev: pd.Series) -> pd.DataFrame:
+def municipal_inputs(data: pd.DataFrame, geo: pd.DataFrame, config: dict[str, Any], dev: pd.Series) -> pd.DataFrame:
     """Return muni_2002 and the 12 INPUTS for every row of `data`, z-scored with the development rows' mean and SD.
 
     The PC1 themes are fitted once on the development rows (`dev`, a boolean Series on `data`'s index); the shares,

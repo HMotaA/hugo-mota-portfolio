@@ -16,7 +16,8 @@ CROSSINGS = {1: (["sex", "age_b"], []), 2: (["sex", "age_g"], ["area"]), 3: (["s
 
 def window(cells: pd.DataFrame) -> np.ndarray:
     """Boolean mask of cells in YEARS (inclusive); 2018 is a partial year."""
-    return cells["t"].between(*YEARS).to_numpy()
+    mask: np.ndarray = cells["t"].between(*YEARS).to_numpy()
+    return mask
 
 
 def group_means(cells: pd.DataFrame, preds: np.ndarray, keys: list[str]) -> tuple[pd.DataFrame, np.ndarray]:
@@ -59,7 +60,8 @@ def shown(agg: pd.DataFrame, rows: list[str], cols: list[str]) -> np.ndarray:
                         out.loc[col, label] = np.nan
                     changed = True
     flat = out.stack(cc, future_stack=True).notna()
-    return flat.reindex(pd.MultiIndex.from_frame(a[rows + cc])).to_numpy()
+    shown: np.ndarray = flat.reindex(pd.MultiIndex.from_frame(a[rows + cc])).to_numpy()
+    return shown
 
 
 def table(cells: pd.DataFrame, p: np.ndarray, refits: np.ndarray | None, rows: list[str], cols: list[str],
