@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -43,7 +44,7 @@ def match(diag: np.ndarray, full: np.ndarray) -> dict[int, int]:
     return out
 
 
-def verdict(diag_types: np.ndarray, full_labels: np.ndarray, frame: pd.DataFrame) -> dict:
+def verdict(diag_types: np.ndarray, full_labels: np.ndarray, frame: pd.DataFrame) -> dict[str, Any]:
     """ARI, shares per full type (types_muni.shares), the type matching diagonal type 2 and the held/changed reading."""
     ari = float(adjusted_rand_score(diag_types, full_labels))
     m = match(diag_types, full_labels)

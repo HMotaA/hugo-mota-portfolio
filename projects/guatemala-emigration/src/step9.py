@@ -4,6 +4,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -38,7 +39,7 @@ def combine(dev: pd.DataFrame, test: pd.DataFrame, test_codes: set[int]) -> pd.D
     return out.sort_values("muni_2002").reset_index(drop=True)
 
 
-def test_frames(data: pd.DataFrame, geo: pd.DataFrame, config: dict,
+def test_frames(data: pd.DataFrame, geo: pd.DataFrame, config: dict[str, Any],
                 test_codes: set[int]) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Development (training) and test (held-out) frames: one fold with all test departments relabelled HELD."""
     pooled = data.assign(departamento=data["departamento"].where(~data["departamento"].isin(test_codes), HELD))
@@ -48,7 +49,7 @@ def test_frames(data: pd.DataFrame, geo: pd.DataFrame, config: dict,
 
 
 def run_test(tr: pd.DataFrame, te: pd.DataFrame, r_script: Path, neighbours: Path,
-             seed: int) -> tuple[pd.DataFrame, dict]:
+             seed: int) -> tuple[pd.DataFrame, dict[str, Any]]:
     """All six models fitted once on the training rows; long predictions for the held-out rows, and tuning notes."""
     out, notes = {}, {}
     out["a"] = pb.model_a(tr, te)
@@ -70,7 +71,7 @@ def vs_b(pred: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame({"modelo": others, "mejora_vs_b": [float((wide["b"] - wide[m]).mean()) for m in others]})
 
 
-def sanity(sc: pd.DataFrame, gains: pd.DataFrame, dev_err: pd.DataFrame, threshold: float) -> dict:
+def sanity(sc: pd.DataFrame, gains: pd.DataFrame, dev_err: pd.DataFrame, threshold: float) -> dict[str, Any]:
     """Per model, test MAE against its worst development department; 'questioned' if any gain reaches threshold."""
     mae = sc.set_index("modelo")["mae_municipio"]
     worst = dev_err[MODELS].max()

@@ -5,6 +5,7 @@ import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -22,7 +23,7 @@ WORKERS = 9
 THREAD_VARS = ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"]
 
 
-def run_fold(args: tuple) -> tuple[pd.DataFrame, dict]:
+def run_fold(args: tuple[Any, ...]) -> tuple[pd.DataFrame, dict[str, Any]]:
     """All models for one held-out department; returns long predictions and tuning notes."""
     data_csv, geo_csv, themes_json, r_script, neighbours, dept, seed = args
     data = pd.read_csv(data_csv)

@@ -5,6 +5,7 @@ import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -40,7 +41,7 @@ def inner_paths(tr: pd.DataFrame) -> tuple[dict[int, np.ndarray], dict[int, np.n
     return {d: err[d] / len(tr) for d in DEPTHS}, eta
 
 
-def model_d_mae(tr: pd.DataFrame, te: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+def model_d_mae(tr: pd.DataFrame, te: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Predict (d) with depth and tree count at the lowest inner MAE over the grid; ties to fewer trees, depth 2."""
     mae, eta = inner_paths(tr)
     counts = np.arange(STEP, MAX_TREES + 1, STEP)
@@ -54,7 +55,7 @@ def model_d_mae(tr: pd.DataFrame, te: pd.DataFrame) -> tuple[pd.DataFrame, dict]
     return pb.interval(logit(q), sd), notes
 
 
-def run_fold(args: tuple) -> tuple[pd.DataFrame, dict]:
+def run_fold(args: tuple[Any, ...]) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Run the post-hoc (d) for one held-out department; long rows labelled d_mae and the tuning notes."""
     data_csv, geo_csv, themes_json, dept = args
     tr, te = pb.fold_frames(pd.read_csv(data_csv), pd.read_csv(geo_csv), load_config(Path(themes_json)), dept)
