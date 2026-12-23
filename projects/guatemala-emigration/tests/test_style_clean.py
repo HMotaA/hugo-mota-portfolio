@@ -14,8 +14,10 @@ import quality_ratchet as qr  # noqa: E402
 CLEARED: list[str] = [
     "compare",
     "dagchecks",
+    "dataset",
     "emigrant_tables",
     "gap_map",
+    "geo2018",
     "gmm_full_check",
     "household_assets",
     "household_types_run",
@@ -23,11 +25,13 @@ CLEARED: list[str] = [
     "lca",
     "lookalikes",
     "lookalikes_run",
+    "mde",
     "part2",
     "part4_bakeoff",
     "part4_outputs",
     "part4_robust",
     "person_years",
+    "predict_ml_posthoc",
     "rebuild",
     "remittances",
     "residual_checks",
@@ -36,6 +40,8 @@ CLEARED: list[str] = [
     "spatial",
     "spatial_refits",
     "spatial_stability",
+    "step9",
+    "summaries",
     "suppress",
 ]
 # The only rules a cleared module may exempt: a command's one result line, a long list of explicit inputs, SQL built

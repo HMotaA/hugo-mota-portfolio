@@ -10,15 +10,6 @@
    "S603": 1,
    "S607": 1
   },
-  "src/dataset.py": {
-   "T201": 1
-  },
-  "src/geo2018.py": {
-   "T201": 1
-  },
-  "src/mde.py": {
-   "T201": 1
-  },
   "src/part4_final.py": {
    "PLR0913": 3
   },
@@ -28,15 +19,6 @@
   },
   "src/part4_tables.py": {
    "PLR0913": 1
-  },
-  "src/predict_ml_posthoc.py": {
-   "T201": 1
-  },
-  "src/step9.py": {
-   "T201": 1
-  },
-  "src/summaries.py": {
-   "T201": 1
   },
   "src/target2018.py": {
    "T201": 1
