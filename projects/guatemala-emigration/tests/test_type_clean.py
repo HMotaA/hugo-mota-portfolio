@@ -1,0 +1,30 @@
+"""Type debt (M9, briefs B-113 to B-118): each cleared module has no mypy finding and no `type: ignore` hiding one."""
+
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import quality_ratchet as qr  # noqa: E402
+
+CLEARED: list[str] = [
+    "suppress",
+]
+
+
+@pytest.fixture(scope="module")
+def findings() -> dict[str, dict[str, int]]:
+    """Mypy findings per file and rule, as the ratchet counts them."""
+    pytest.importorskip("mypy")
+    found = qr.collect("mypy", ROOT)
+    assert isinstance(found, dict)
+    return found
+
+
+@pytest.mark.parametrize("name", CLEARED)
+def test_module_has_no_type_finding(name: str, findings: dict[str, dict[str, int]]) -> None:
+    """The module is typed, not silenced."""
+    assert findings.get(f"src/{name}.py", {}) == {}
+    assert "type: ignore" not in (ROOT / "src" / f"{name}.py").read_text(encoding="utf-8")

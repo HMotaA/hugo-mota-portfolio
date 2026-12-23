@@ -582,9 +582,6 @@
   "src/summaries.py": {
    "type-arg": 1
   },
-  "src/suppress.py": {
-   "type-arg": 2
-  },
   "src/themes.py": {
    "no-any-return": 2,
    "type-arg": 6
