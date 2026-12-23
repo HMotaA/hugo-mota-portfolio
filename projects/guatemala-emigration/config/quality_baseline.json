@@ -21,17 +21,6 @@
   "src/geo2018.py": {
    "T201": 1
   },
-  "src/household_assets.py": {
-   "S608": 2,
-   "T201": 1
-  },
-  "src/household_types_run.py": {
-   "PLR0913": 1,
-   "T201": 1
-  },
-  "src/lca.py": {
-   "PLR0913": 1
-  },
   "src/lookalikes.py": {
    "PLR2004": 1,
    "RUF005": 1
@@ -68,15 +57,7 @@
   "src/part4_tables.py": {
    "PLR0913": 1
   },
-  "src/person_years.py": {
-   "S608": 1,
-   "T201": 1
-  },
   "src/predict_ml_posthoc.py": {
-   "T201": 1
-  },
-  "src/rebuild.py": {
-   "S608": 8,
    "T201": 1
   },
   "src/remittances.py": {
