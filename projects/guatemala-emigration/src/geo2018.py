@@ -137,7 +137,7 @@ def main(argv: list[str]) -> int:
     cent[GEO_COLUMNS].to_csv(geo_out, index=False)
     nb.to_csv(neighbours_out, index=False)
     summary = {"municipios": len(cent), "aristas": len(nb), "hogares_sin_coord": int(cent["hogares_sin_coord"].sum())}
-    print(json.dumps(summary))
+    print(json.dumps(summary))  # noqa: T201 - one result line
     return 0
 
 

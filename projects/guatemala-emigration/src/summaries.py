@@ -43,7 +43,7 @@ def main(argv: list[str]) -> int:
     rule = length_scale_rule(notes, "e", TOP, SHARE)
     rule.to_csv(d / "escalas_gp.csv", index=False)
     per_department(pd.read_csv(d / "predicciones.csv")).to_csv(d / "errores_departamento.csv", index=False)
-    print(json.dumps({"se_leen": rule.loc[rule["se_lee"], "entrada"].tolist()}))
+    print(json.dumps({"se_leen": rule.loc[rule["se_lee"], "entrada"].tolist()}))  # noqa: T201 - one result line
     return 0
 
 

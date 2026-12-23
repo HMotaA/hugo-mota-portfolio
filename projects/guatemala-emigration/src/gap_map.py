@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 from scipy.special import expit, logit
 
+N_ARGS = 4
 Z90 = 1.6448536269514722
 Z95 = 1.959963984540054
 COLUMNS = ["muni_2002", "departamento", "conjunto", "y", "n", "observado", "predicho", "brecha", "brecha_lo",
@@ -62,13 +63,13 @@ def summary(t: pd.DataFrame) -> dict[str, Any]:
     def counts(x: pd.DataFrame) -> dict[str, Any]:
         return {col: {k: int((x[col] == k).sum()) for k in keys} for col in ("marca", "marca_95")}
 
-    return {"municipios": int(len(t)), "total": counts(t),
+    return {"municipios": len(t), "total": counts(t),
             "por_conjunto": {c: counts(t[t["conjunto"] == c]) for c in ("desarrollo", "prueba")}}
 
 
 def main(argv: list[str]) -> int:
     """CLI: dev_predictions_csv test_predictions_csv out_csv out_json."""
-    if len(argv) != 4:
+    if len(argv) != N_ARGS:
         raise ValueError("usage: dev_predictions_csv test_predictions_csv out_csv out_json")
     dev_csv, test_csv, out_csv, out_json = argv
     t = gap_table(load_predictions(dev_csv, test_csv))

@@ -12,6 +12,7 @@ from src import part2 as p2
 
 Z95 = 1.959963984540054
 MAX_FAIL = 0.1
+MIN_ARGS = 4
 COLUMNS = ["modelo", "termino", "estimado", "ee", "ic_inf", "ic_sup", "signo_estable", "ajustes_ok",
            "ajustes_fallidos", "estable_espacial", "estable_parte2", "lectura"]
 
@@ -52,10 +53,10 @@ def stability(full: pd.DataFrame, refits: pd.DataFrame, fails: dict[str, int], p
             spatial: object = pd.NA
             reading = "no evaluable"
         else:
-            spatial = bool((lo > 0 or hi < 0) and share >= 0.8)
+            spatial = bool((lo > 0 or hi < 0) and share >= p2.MIN_SIGN)
             reading = ("se mantiene" if spatial else "cambia") if part2_stable else ""
         rows.append({"modelo": r.modelo, "termino": r.termino, "estimado": r.estimado, "ee": r.ee,
-                     "ic_inf": lo, "ic_sup": hi, "signo_estable": share, "ajustes_ok": int(len(s)),
+                     "ic_inf": lo, "ic_sup": hi, "signo_estable": share, "ajustes_ok": len(s),
                      "ajustes_fallidos": fails[r.modelo], "estable_espacial": spatial,
                      "estable_parte2": part2_stable, "lectura": reading})
     out = pd.DataFrame(rows, columns=COLUMNS)
@@ -66,7 +67,7 @@ def stability(full: pd.DataFrame, refits: pd.DataFrame, fails: dict[str, int], p
 def summary(t: pd.DataFrame) -> dict[str, Any]:
     """Count for one graph: terms, Part 2 stable, spatially stable, held, changed, not assessable, failed refits."""
     per_model = t.drop_duplicates("modelo")["ajustes_fallidos"]
-    return {"terminos": int(len(t)), "estables_parte2": int(t["estable_parte2"].sum()),
+    return {"terminos": len(t), "estables_parte2": int(t["estable_parte2"].sum()),
             "estables_espaciales": int(t["estable_espacial"].fillna(False).sum()),
             "se_mantiene": int((t["lectura"] == "se mantiene").sum()), "cambia": int((t["lectura"] == "cambia").sum()),
             "no_evaluable": int((t["lectura"] == "no evaluable").sum()), "ajustes_fallidos": int(per_model.sum())}
@@ -74,7 +75,7 @@ def summary(t: pd.DataFrame) -> dict[str, Any]:
 
 def main(argv: list[str]) -> int:
     """CLI: work_dir part2_csv out_dir grafo=full_csv ...; writes estabilidad_{grafo}.csv and resumen.json."""
-    if len(argv) < 4:
+    if len(argv) < MIN_ARGS:
         raise ValueError("expected at least 4 arguments")
     work, part2_csv, out_dir = Path(argv[0]), Path(argv[1]), Path(argv[2])
     modelos = [name for name, _ in p2.model_specs()[:10]]
@@ -88,7 +89,7 @@ def main(argv: list[str]) -> int:
         t.to_csv(out_dir / f"estabilidad_{grafo}.csv", index=False)
         res[grafo] = summary(t)
     (out_dir / "resumen.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps(res))
+    print(json.dumps(res))  # noqa: T201 - one result line
     return 0
 
 

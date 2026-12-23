@@ -17,6 +17,7 @@ from src.themes import load_config
 
 SEED = 20261208
 N_PERM = 999
+ALPHA = 0.05
 CAP_KM = 100.0
 WORKERS = 6
 
@@ -48,7 +49,7 @@ def moran_test(z: np.ndarray, w: np.ndarray, n_perm: int, seed: int) -> tuple[fl
     return i, float((1 + (perm >= i).sum()) / (n_perm + 1))
 
 
-def run_r(r_script: Path, mode: str, frame: pd.DataFrame, neighbours: Path, terms: list[str],
+def run_r(r_script: Path, mode: str, frame: pd.DataFrame, neighbours: Path, terms: list[str],  # noqa: PLR0913 - one run's inputs, passed explicitly
           name: str = "") -> pd.DataFrame:
     """Run the R script in one mode on a temporary copy of the frame; return its table."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -74,10 +75,10 @@ def main(argv: list[str]) -> int:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     summary = {"moran_i": round(i, 6), "p_permutacion": p, "enlaces": int((w > 0).sum() // 2), "municipios": len(w),
-               "dispara": bool(p < 0.05)}
+               "dispara": bool(p < ALPHA)}
     (out / "moran.json").write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     pd.concat(sens, ignore_index=True).to_csv(out / "sensibilidad_espacial.csv", index=False)
-    print(json.dumps(summary, sort_keys=True))
+    print(json.dumps(summary, sort_keys=True))  # noqa: T201 - one result line
     return 0
 
 

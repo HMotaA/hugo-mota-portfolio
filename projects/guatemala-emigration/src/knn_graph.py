@@ -10,6 +10,7 @@ import pandas as pd
 from src.geo2018 import haversine_km
 
 K = 5
+FAR_KM = 100
 
 
 def knn_edges(geo: pd.DataFrame, ids: list[int], k: int) -> pd.DataFrame:
@@ -37,7 +38,8 @@ def main(argv: list[str]) -> int:
     ids = pd.read_csv(data_csv)["muni_2002"].tolist()
     e = knn_edges(pd.read_csv(geo_csv), ids, K)
     e.to_csv(out_csv, index=False, lineterminator="\n")
-    print(json.dumps({"k": K, "municipios": len(ids), "aristas": len(e), "sobre_100_km": int((e["km"] > 100).sum())}))
+    far = int((e["km"] > FAR_KM).sum())
+    print(json.dumps({"k": K, "municipios": len(ids), "aristas": len(e), "sobre_100_km": far}))  # noqa: T201 - one result line
     return 0
 
 

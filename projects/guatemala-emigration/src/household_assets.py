@@ -37,7 +37,7 @@ def assets(con: duckdb.DuckDBPyConnection, raw: Path) -> None:
         (SELECT trim(MUNICIPIO)::INT mun, trim(NUM_VIVIENDA)::BIGINT viv, trim(NUM_HOGAR)::INT hog, {items}, {coded}
          FROM read_csv('{raw / "HOGAR_BDP.csv"}', {rb.OPTS})) h LEFT JOIN
         (SELECT trim(MUNICIPIO)::INT mun, trim(NUM_VIVIENDA)::BIGINT viv, {_coded(col, yes, hi, name)}
-         FROM read_csv('{raw / "VIVIENDA_BDP.csv"}', {rb.OPTS})) v USING (mun, viv)""")
+         FROM read_csv('{raw / "VIVIENDA_BDP.csv"}', {rb.OPTS})) v USING (mun, viv)""")  # noqa: S608 - module constants and the raw folder's path
 
 
 def asset_counts(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
@@ -46,7 +46,7 @@ def asset_counts(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     return con.execute(f"""SELECT dep, area, ident, size_b, kids_b, old_b, count(*) hogares, {sums}
         FROM (SELECT ht.dep, ht.area, ht.ident, {rb.BANDS}, a.* EXCLUDE (mun, viv, hog) FROM ht
               LEFT JOIN (SELECT {rb.KEY}, size, kids, old FROM hy WHERE t = {rb.FIRST}) s USING (mun, viv, hog)
-              JOIN a USING (mun, viv, hog)) GROUP BY ALL ORDER BY ALL""").df()
+              JOIN a USING (mun, viv, hog)) GROUP BY ALL ORDER BY ALL""").df()  # noqa: S608 - module constants only
 
 
 def by_type(counts: pd.DataFrame, patterns: pd.DataFrame, dev: set[int]) -> pd.DataFrame:
@@ -84,7 +84,7 @@ def main(argv: list[str]) -> int:
     out = by_type(asset_counts(con), pd.read_csv(patterns_csv), dev)
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(out_csv, index=False)
-    print(json.dumps({"hogares": n_h, "desarrollo": int(out.loc[out["tipo"] == "todos", "hogares"].iloc[0])}))
+    print(json.dumps({"hogares": n_h, "desarrollo": int(out.loc[out["tipo"] == "todos", "hogares"].iloc[0])}))  # noqa: T201 - one result line
     return 0
 
 

@@ -106,7 +106,7 @@ def main(argv: list[str]) -> int:
     codes = {DEPT_CODES[n] for n in names}
     table = aggregate(household_flags(load_households(hogar_csv), load_emigrants(migracion_csv),
                                        parent_codes(crosswalk_csv)))
-    print(json.dumps(split_and_write(table, codes, dev_out, sealed_out)))
+    print(json.dumps(split_and_write(table, codes, dev_out, sealed_out)))  # noqa: T201 - one result line
     return 0
 
 

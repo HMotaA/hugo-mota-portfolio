@@ -14,7 +14,7 @@ from sklearn.metrics import adjusted_rand_score
 
 from src import gmm_types as gt
 from src import predict_base as pb
-from src.compare import THREAD_VARS
+from src.compare import COVER_MAX, COVER_MIN, SLOPE_MAX, SLOPE_MIN, THREAD_VARS
 from src.dataset import DEPT_CODES
 from src.predict_ml import model_e
 from src.step9 import test_frames
@@ -59,7 +59,8 @@ def score(p: pd.DataFrame) -> dict[str, Any]:
     slope = float(np.polyfit(logit(p["pred"]), pb.emp_logit(p["y"], p["n"]), 1)[0])
     cover = float(((obs >= p["lo"]) & (obs <= p["hi"])).mean())
     return {"mae_municipio": float(err.mean()), "mae_hogar": float(np.average(err, weights=p["n"])),
-            "pendiente": slope, "cobertura_90": cover, "calibrado": bool(0.8 <= slope <= 1.2 and 0.80 <= cover <= 0.97)}
+            "pendiente": slope, "cobertura_90": cover,
+            "calibrado": bool(SLOPE_MIN <= slope <= SLOPE_MAX and COVER_MIN <= cover <= COVER_MAX)}
 
 
 def stability_stream(x: np.ndarray, k: int, labels: np.ndarray, stream: int) -> float:
@@ -93,7 +94,7 @@ def main(argv: list[str]) -> int:
         pred.to_csv(out / "gp_predicciones.csv", index=False)
         rows = [{"replica": r, "modelo": m} | score(g) for (r, m), g in pred.groupby(["replica", "modelo"])]
         pd.DataFrame(rows).to_csv(out / "gp_puntajes.csv", index=False)
-        print(json.dumps({"filas": len(rows)}))
+        print(json.dumps({"filas": len(rows)}))  # noqa: T201 - one result line
         return 0
     data_csv, geo_csv, themes_json, test_json, _ = rest
     names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
@@ -106,7 +107,7 @@ def main(argv: list[str]) -> int:
         for s in ARI_STREAMS:
             rows.append({"k": k, "stream": s, "ari_mediana": stability_stream(xtr, k, labels, s)})
     pd.DataFrame(rows).to_csv(out / "ari.csv", index=False)
-    print(json.dumps({"filas": len(rows)}))
+    print(json.dumps({"filas": len(rows)}))  # noqa: T201 - one result line
     return 0
 
 

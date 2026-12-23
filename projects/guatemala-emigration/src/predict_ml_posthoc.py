@@ -95,7 +95,7 @@ def main(argv: list[str]) -> int:
     table.to_csv(out / "posthoc_d_mae.csv", index=False)
     (out / "posthoc_d_mae_ajustes.json").write_text(json.dumps(notes, indent=1, sort_keys=True) + "\n",
                                                      encoding="utf-8")
-    print(json.dumps({"supera_b": bool(table.loc[1, "supera_b"])}))
+    print(json.dumps({"supera_b": bool(table.loc[1, "supera_b"])}))  # noqa: T201 - one result line
     return 0
 
 

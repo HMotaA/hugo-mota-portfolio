@@ -17,6 +17,7 @@ from src import part4_outputs as po
 from src import part4_tables as tb
 
 N_IMP = 20
+N_ARGS = 10
 
 
 def predict(name: str, frame: pd.DataFrame, keys: list[str], recalibrate: bool, workdir: Path) -> np.ndarray:
@@ -27,7 +28,7 @@ def predict(name: str, frame: pd.DataFrame, keys: list[str], recalibrate: bool, 
     return p if ab == (0.0, 1.0) else pf.apply_map(p, ab)
 
 
-def b_prediction(
+def b_prediction(  # noqa: PLR0913 - one run's inputs, passed explicitly
     i: int, cells_dir: str, data: tuple[str, str, str, str], name: str, recalibrate: bool, work: Path
 ) -> Path:
     """Imputation i's predictions as work/b/p_{i:02d}.npy; kept if present; written to a part file, then renamed."""
@@ -42,7 +43,7 @@ def b_prediction(
     return path
 
 
-def b_predictions(
+def b_predictions(  # noqa: PLR0913 - one run's inputs, passed explicitly
     cells_dir: str, data: tuple[str, str, str, str], name: str, recalibrate: bool, work: Path, workers: int
 ) -> list[Path]:
     """All N_IMP prediction files, in order; workers > 1 runs the missing fits in a thread pool of that size."""
@@ -72,6 +73,19 @@ def combine(tables: list[pd.DataFrame], keys: list[str]) -> pd.DataFrame:
                          "p_modelo_min": g["p_modelo"].min(), "p_modelo_max": g["p_modelo"].max()}).reset_index()
 
 
+def write_b(paths: list[Path], cells_dir: str, data: tuple[str, str, str, str], a_dir: Path, out: Path) -> None:
+    """Crossings 1-8 of run (b), combined over the imputations in paths, with run (a)'s mask -> b_cruce_{n}.csv."""
+    per: dict[int, list[pd.DataFrame]] = {n: [] for n in range(1, 9)}
+    for i, path in enumerate(paths):
+        frame = po.dev_frame(str(Path(cells_dir) / f"cells_b_{i:02d}.parquet"), *data, p4.CORE, False)
+        for n, t in po.crossings(frame, np.load(path), None, list(range(1, 9))).items():
+            per[n].append(t)
+    for n, ts in per.items():
+        keys = [k for part in tb.CROSSINGS[n] for k in part]
+        base = pd.read_csv(a_dir / f"cruce_{n}.csv")
+        masked(combine(ts, keys).assign(mostrado=True), base, keys).to_csv(out / f"b_cruce_{n}.csv", index=False)
+
+
 def main(argv: list[str]) -> int:
     """CLI: mode cells_dir dataset_dev geo themes test_json bakeoff_json a_dir workdir out_dir [workers].
 
@@ -83,10 +97,10 @@ def main(argv: list[str]) -> int:
     crossings 1-8, combined over imputations, run (a)'s mask from a_dir/cruce_{n}.csv -> b_cruce_{n}.csv.
     sensibilidad: the winner without unlisted households, crossings 1, 2 -> sensibilidad_cruce_{n}.csv.
     """
-    if len(argv) not in (10, 11):
+    if len(argv) not in (N_ARGS, N_ARGS + 1):
         raise ValueError("expected 10 or 11 arguments")
-    mode, cells_dir, dataset_csv, geo_csv, themes_json, test_json, bakeoff_json, a_dir, workdir, out_dir = argv[:10]
-    workers = int(argv[10]) if len(argv) == 11 else 1
+    mode, cells_dir, dataset_csv, geo_csv, themes_json, test_json, bakeoff_json, a_dir, workdir, out_dir = argv[:N_ARGS]
+    workers = int(argv[N_ARGS]) if len(argv) > N_ARGS else 1
     win = json.loads(Path(bakeoff_json).read_text(encoding="utf-8"))
     name, recal = win["ganador"], set(win["recalibrados"])
     data = (dataset_csv, geo_csv, themes_json, test_json)
@@ -101,15 +115,7 @@ def main(argv: list[str]) -> int:
                 t.to_csv(out / f"extendido_{m}_cruce_{n}.csv", index=False)
     elif mode == "b":
         paths = b_predictions(cells_dir, data, name, name in recal, work, workers)
-        per: dict[int, list[pd.DataFrame]] = {n: [] for n in range(1, 9)}
-        for i, path in enumerate(paths):
-            frame = po.dev_frame(str(Path(cells_dir) / f"cells_b_{i:02d}.parquet"), *data, p4.CORE, False)
-            for n, t in po.crossings(frame, np.load(path), None, list(range(1, 9))).items():
-                per[n].append(t)
-        for n, ts in per.items():
-            keys = sum(tb.CROSSINGS[n], [])
-            base = pd.read_csv(Path(a_dir) / f"cruce_{n}.csv")
-            masked(combine(ts, keys).assign(mostrado=True), base, keys).to_csv(out / f"b_cruce_{n}.csv", index=False)
+        write_b(paths, cells_dir, data, Path(a_dir), out)
     elif mode == "sensibilidad":
         frame = po.dev_frame(cells_a, *data, p4.CORE, True)
         p = predict(name, frame, p4.CORE, name in recal, work / "sensibilidad")

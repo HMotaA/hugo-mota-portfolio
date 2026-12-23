@@ -32,7 +32,7 @@ def resample(frame: pd.DataFrame, idx: np.ndarray) -> pd.DataFrame:
     return pd.concat(parts, ignore_index=True)
 
 
-def fit_full(name: str, tr: pd.DataFrame, te: pd.DataFrame, keys: list[str], workdir: Path,
+def fit_full(name: str, tr: pd.DataFrame, te: pd.DataFrame, keys: list[str], workdir: Path,  # noqa: PLR0913 - one run's inputs, passed explicitly
              mlp_seed: int | None = None) -> np.ndarray:
     """Fit on tr and predict te; with mlp_seed the MLP is one network with that seed, else pf.fit_predict."""
     if name == "mlp" and mlp_seed is not None:
@@ -61,7 +61,7 @@ def final_map(name: str, frame: pd.DataFrame, keys: list[str], recalibrate: bool
     return pooled_map(name, FOLDS_DIR) if recalibrate else (0.0, 1.0)
 
 
-def refit(b: int, name: str, frame: pd.DataFrame, target: pd.DataFrame, keys: list[str],
+def refit(b: int, name: str, frame: pd.DataFrame, target: pd.DataFrame, keys: list[str],  # noqa: PLR0913 - one run's inputs, passed explicitly
           ab: tuple[float, float], workdir: Path) -> Path:
     """Refit b as float32 workdir/refit_{b:03d}.npy (kept if present); temp dir workdir/tmp/{b:03d}, removed once saved.
 
@@ -82,7 +82,7 @@ def refit(b: int, name: str, frame: pd.DataFrame, target: pd.DataFrame, keys: li
     return path
 
 
-def refits(name: str, frame: pd.DataFrame, target: pd.DataFrame, keys: list[str], ab: tuple[float, float],
+def refits(name: str, frame: pd.DataFrame, target: pd.DataFrame, keys: list[str], ab: tuple[float, float],  # noqa: PLR0913 - one run's inputs, passed explicitly
            workdir: Path, count: int = N_REFITS, workers: int = 1) -> np.ndarray:
     """Columns b < count from refit(b, ...), in order; workers > 1 runs the missing refits in a thread pool."""
     if workers < 1:

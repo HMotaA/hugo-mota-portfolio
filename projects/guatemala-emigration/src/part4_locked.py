@@ -15,7 +15,7 @@ from src.dataset import DEPT_CODES
 from src.themes import load_config
 
 
-def locked_frame(cells_path: str, todos_csv: str, geo_csv: str, themes_json: str, test_json: str,
+def locked_frame(cells_path: str, todos_csv: str, geo_csv: str, themes_json: str, test_json: str,  # noqa: PLR0913 - one run's inputs, passed explicitly
                  keys: list[str]) -> pd.DataFrame:
     """Test-department cells with inputs from the development PCA and z-scores (fitted on non-test rows of todos)."""
     names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
@@ -53,7 +53,7 @@ def main(argv: list[str]) -> int:
     out.mkdir(parents=True, exist_ok=True)
     po.crossings(locked, p, None, [1])[1].to_csv(out / "bloqueados_cruce_1.csv", index=False)
     (out / "bloqueados.json").write_text(json.dumps(summary, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps(summary, sort_keys=True))
+    print(json.dumps(summary, sort_keys=True))  # noqa: T201 - one result line
     return 0
 
 

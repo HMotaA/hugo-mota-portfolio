@@ -16,10 +16,11 @@ from src.dataset import DEPT_CODES
 from src.rlog import run_rscript
 from src.themes import load_config
 
+N_ARGS = 8
 COEF_SCRIPT = Path(__file__).with_name("part4_coef.R")
 
 
-def dev_frame(cells_path: str, dataset_csv: str, geo_csv: str, themes_json: str, test_json: str, keys: list[str],
+def dev_frame(cells_path: str, dataset_csv: str, geo_csv: str, themes_json: str, test_json: str, keys: list[str],  # noqa: PLR0913 - one run's inputs, passed explicitly
               drop_unlisted: bool) -> pd.DataFrame:
     """Development cells collapsed on keys with the municipal inputs (test departments removed first)."""
     names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
@@ -63,10 +64,10 @@ def main(argv: list[str]) -> int:
     workdir/final_p.npy and read back if present (resume), like the refits. workers (default 1) is the number of
     refits run at once; the output does not depend on it.
     """
-    if len(argv) not in (8, 9):
+    if len(argv) not in (N_ARGS, N_ARGS + 1):
         raise ValueError("expected 8 or 9 arguments")
-    cells_path, dataset_csv, geo_csv, themes_json, test_json, bakeoff_json, workdir, out_dir = argv[:8]
-    workers = int(argv[8]) if len(argv) == 9 else 1
+    cells_path, dataset_csv, geo_csv, themes_json, test_json, bakeoff_json, workdir, out_dir = argv[:N_ARGS]
+    workers = int(argv[N_ARGS]) if len(argv) > N_ARGS else 1
     win = json.loads(Path(bakeoff_json).read_text(encoding="utf-8"))
     name = win["ganador"]
     frame = dev_frame(cells_path, dataset_csv, geo_csv, themes_json, test_json, p4.CORE, False)
@@ -91,7 +92,7 @@ def main(argv: list[str]) -> int:
                "refits": int(refits.shape[1]), "celdas": len(frame), "persona_anios_ventana": int(frame["py"][w].sum()),
                "eventos_ventana": int(frame["ev"][w].sum()), "coef_convergio": info["convergio"]}
     (out / "resumen.json").write_text(json.dumps(summary, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps(summary, sort_keys=True))
+    print(json.dumps(summary, sort_keys=True))  # noqa: T201 - one result line
     return 0
 
 

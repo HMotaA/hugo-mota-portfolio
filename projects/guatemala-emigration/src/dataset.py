@@ -66,7 +66,7 @@ def main(argv: list[str]) -> int:
     out_path = Path(out_csv)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     data.to_csv(out_path, index=False)
-    print(json.dumps({"rows": len(data), "columns": len(data.columns)}))
+    print(json.dumps({"rows": len(data), "columns": len(data.columns)}))  # noqa: T201 - one result line
     return 0
 
 

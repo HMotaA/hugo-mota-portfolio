@@ -83,11 +83,11 @@ def main(argv: list[str]) -> int:
     pd.DataFrame(steps).to_csv(out / "pasos.csv", index=False)
     pd.concat(rel, ignore_index=True).to_csv(out / "fiabilidad.csv", index=False)
     pd.DataFrame(members).to_csv(out / "mlp_miembros.csv", index=False)
-    summary = {"ganador": win, "calificados": qualified, "recalibrados": [m for m in sc.ORDER if len(
-        [r for r in rows if r["modelo"] == m]) == 2], "departamentos": len(dept["logistica"]),
+    summary = {"ganador": win, "calificados": qualified, "recalibrados": [
+        r["modelo"] for r in rows if r["version"] == "recalibrado"], "departamentos": len(dept["logistica"]),
         "celdas": len(pred), "persona_anios": int(py.sum()), "eventos": int(ev.sum())}
     (out / "ganador.json").write_text(json.dumps(summary, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps(summary, sort_keys=True))
+    print(json.dumps(summary, sort_keys=True))  # noqa: T201 - one result line
     return 0
 
 

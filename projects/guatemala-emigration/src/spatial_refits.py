@@ -14,6 +14,7 @@ from src.rlog import RError
 from src.themes import load_config
 
 N_MODELS = 10
+MIN_ARGS = 7
 
 
 def job_path(work: Path, grafo: str, modelo: str, k: int) -> Path:
@@ -21,7 +22,7 @@ def job_path(work: Path, grafo: str, modelo: str, k: int) -> Path:
     return work / grafo / modelo / f"{k:03d}.csv"
 
 
-def run_job(frame: pd.DataFrame, drop: tuple[int, ...], grafo: str, nb_csv: Path, modelo: str, terms: list[str],
+def run_job(frame: pd.DataFrame, drop: tuple[int, ...], grafo: str, nb_csv: Path, modelo: str, terms: list[str],  # noqa: PLR0913 - one run's inputs, passed explicitly
             k: int, r_script: Path, work: Path) -> Path:
     """Fit one refit without the drop departments unless its .csv or .fail exists; write a part file, then rename."""
     out = job_path(work, grafo, modelo, k)
@@ -44,7 +45,7 @@ def run_job(frame: pd.DataFrame, drop: tuple[int, ...], grafo: str, nb_csv: Path
     return out
 
 
-def run_all(frame: pd.DataFrame, drops: list[tuple[int, ...]], graphs: dict[str, Path],
+def run_all(frame: pd.DataFrame, drops: list[tuple[int, ...]], graphs: dict[str, Path],  # noqa: PLR0913 - one run's inputs, passed explicitly
             specs: list[tuple[str, list[str]]], r_script: Path, work: Path, workers: int) -> list[Path]:
     """Every (graph, model, subset) refit, in that order; workers > 1 runs them in a thread pool of that size."""
     if workers < 1:
@@ -59,7 +60,7 @@ def run_all(frame: pd.DataFrame, drops: list[tuple[int, ...]], graphs: dict[str,
 
 def main(argv: list[str]) -> int:
     """CLI: dataset_csv geo_csv themes_json r_script work_dir workers grafo=neighbours_csv [more grafo=...]."""
-    if len(argv) < 7:
+    if len(argv) < MIN_ARGS:
         raise ValueError("need at least 7 arguments")
     data_csv, geo_csv, themes_json, r_script, work_dir, workers = argv[:6]
     graphs: dict[str, Path] = {}
@@ -75,7 +76,7 @@ def main(argv: list[str]) -> int:
     os.environ.update(dict.fromkeys(["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"], "1"))
     paths = run_all(frame, drops, graphs, p2.model_specs()[:N_MODELS], Path(r_script), Path(work_dir),
                     int(workers))
-    print(json.dumps({"ajustes": len(paths), "fallidos": sum(p.suffix == ".fail" for p in paths)}))
+    print(json.dumps({"ajustes": len(paths), "fallidos": sum(p.suffix == ".fail" for p in paths)}))  # noqa: T201 - one result line
     return 0
 
 

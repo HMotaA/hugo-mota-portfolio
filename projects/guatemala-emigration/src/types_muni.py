@@ -82,7 +82,7 @@ def main(argv: list[str]) -> int:
     df[["muni_2002", "departamento", "muestra", "tipo"]].to_csv(out / "asignacion.csv", index=False)
     summary = {"k": choice["k"], "estable": choice["estable"]}
     (out / "resumen.json").write_text(json.dumps(summary, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps(summary))
+    print(json.dumps(summary))  # noqa: T201 - one result line
     return 0
 
 

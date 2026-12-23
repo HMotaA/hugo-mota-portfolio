@@ -17,6 +17,9 @@ from src.dataset import DEPT_CODES
 from src.step9 import test_frames
 from src.themes import load_config
 
+HIGH_TYPE = 2
+N_ARGS = 6
+
 
 def fit_full(x: np.ndarray, k: int, seed: int, n_init: int) -> GaussianMixture:
     """Full-covariance mixture with k components, k-means starts, fixed seed (otherwise as gmm_types.fit_gmm)."""
@@ -51,7 +54,7 @@ def verdict(diag_types: np.ndarray, full_labels: np.ndarray, frame: pd.DataFrame
     sh = tm.shares(frame.assign(muestra="desarrollo", tipo=full_labels))
     rates = {int(row["tipo"]): float(row["cuota_2018"]) for _, row in sh.iterrows()}
     higher = max(rates, key=lambda t: rates[t])
-    held = ari >= gt.ARI_MIN and m[higher] == 2
+    held = ari >= gt.ARI_MIN and m[higher] == HIGH_TYPE
     return {"ari_k2": ari, "emparejamiento": {str(f): d for f, d in m.items()},
             "cuotas": sh.drop(columns=["muestra"]).to_dict("records"),
             "tipo_mayor_cuota": int(higher), "lectura": "se mantiene" if held else "cambia"}
@@ -59,7 +62,7 @@ def verdict(diag_types: np.ndarray, full_labels: np.ndarray, frame: pd.DataFrame
 
 def main(argv: list[str]) -> int:
     """CLI: dataset_all geo themes test_json assignment_csv out_dir; writes full_cov.csv and full_cov_resumen.json."""
-    if len(argv) != 6:
+    if len(argv) != N_ARGS:
         raise ValueError("usage: dataset_all geo themes test_json assignment_csv out_dir")
     data_csv, geo_csv, themes_json, test_json, assign_csv, out_dir = argv
     names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
@@ -79,7 +82,7 @@ def main(argv: list[str]) -> int:
     pd.DataFrame(out["cuotas"]).to_csv(out_path / "full_cov_cuotas.csv", index=False)
     (out_path / "full_cov_resumen.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n",
                                                     encoding="utf-8")
-    print(json.dumps({"ari_k2": round(out["ari_k2"], 4), "k_mejor_full": out["k_mejor_full"],
+    print(json.dumps({"ari_k2": round(out["ari_k2"], 4), "k_mejor_full": out["k_mejor_full"],  # noqa: T201 - one result line
                       "lectura": out["lectura"]}))
     return 0
 
