@@ -64,7 +64,7 @@ def shown(agg: pd.DataFrame, rows: list[str], cols: list[str]) -> np.ndarray:
     return shown
 
 
-def table(cells: pd.DataFrame, p: np.ndarray, refits: np.ndarray | None, rows: list[str], cols: list[str],
+def table(cells: pd.DataFrame, p: np.ndarray, refits: np.ndarray | None, rows: list[str], cols: list[str],  # noqa: PLR0913 - one run's inputs, passed explicitly
           show: np.ndarray | None = None) -> pd.DataFrame:
     """One crossing over cells (already in the window): counts, observed rate, model mean, refit interval.
 
