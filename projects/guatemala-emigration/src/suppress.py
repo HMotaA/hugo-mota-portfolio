@@ -10,6 +10,8 @@ import pandas as pd
 from scipy.optimize import linprog
 
 TOL = 0.5
+INFEASIBLE, UNBOUNDED = 2, 3  # scipy linprog status codes
+N_ARGS = 3
 
 
 def load_long(spec: dict[str, Any], root: Path) -> pd.DataFrame:
@@ -25,7 +27,7 @@ def load_long(spec: dict[str, Any], root: Path) -> pd.DataFrame:
     keys = list(spec.get("keys", [])) + list(spec.get("const", {}))
     if "melt" in spec:
         t = t.melt(id_vars=keys, value_vars=spec["melt"], var_name=spec["melt_key"], value_name="valor")
-        keys = keys + [spec["melt_key"]]
+        keys = [*keys, spec["melt_key"]]
     else:
         t = t.rename(columns={spec["value"]: "valor"})
     out = t[keys].astype(str).reset_index(drop=True)
@@ -59,9 +61,9 @@ def feasible_ranges(tables: list[tuple[str, pd.DataFrame, list[str]]], fine: pd.
     for name, label, c in hidden:
         lo = linprog(c, A_eq=a_eq, b_eq=b, bounds=(0, None), method="highs")
         hi = linprog(-c, A_eq=a_eq, b_eq=b, bounds=(0, None), method="highs")
-        if lo.status == 2 or hi.status == 2:
+        if INFEASIBLE in (lo.status, hi.status):
             raise ValueError("the shown cells are inconsistent with each other")
-        top = np.inf if hi.status == 3 else -hi.fun
+        top = np.inf if hi.status == UNBOUNDED else -hi.fun
         out.append({"tabla": name, "celda": label, "minimo": float(lo.fun), "maximo": float(top)})
     return pd.DataFrame(out, columns=["tabla", "celda", "minimo", "maximo"])
 
@@ -86,7 +88,7 @@ def audit_family(family: dict[str, Any], root: Path) -> dict[str, Any]:
     ranges = feasible_ranges(tables, fine)
     exposed = ranges[(ranges["maximo"] - ranges["minimo"]) < TOL]
     return {
-        "ocultas": int(len(ranges)),
+        "ocultas": len(ranges),
         "bajo_minimo": low,
         "recuperables": [f"{r.tabla}: {r.celda} = {r.minimo:g}" for r in exposed.itertuples()],
     }
@@ -119,13 +121,13 @@ def check_rows(rows: list[dict[str, Any]]) -> list[str]:
 
 def main(argv: list[str]) -> int:
     """CLI: families_json root out_json; exit 1 if any shown cell is under its minimum or any hidden cell is exact."""
-    if len(argv) != 3:
+    if len(argv) != N_ARGS:
         raise ValueError("expected 3 arguments")
     families = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
     report = {name: audit_family(f, Path(argv[1])) for name, f in families.items()}
     Path(argv[2]).write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     bad = sum(len(r["bajo_minimo"]) + len(r["recuperables"]) for r in report.values())
-    print(
+    print(  # noqa: T201 - one result line
         json.dumps({"familias": len(report), "ocultas": sum(r["ocultas"] for r in report.values()), "problemas": bad})
     )
     return 1 if bad else 0

@@ -141,12 +141,6 @@
   "src/summaries.py": {
    "T201": 1
   },
-  "src/suppress.py": {
-   "PLR2004": 4,
-   "RUF005": 1,
-   "RUF046": 1,
-   "T201": 1
-  },
   "src/target2018.py": {
    "T201": 1
   },
