@@ -30,7 +30,8 @@ def weights(edges: pd.DataFrame, ids: list[int], cap_km: float) -> np.ndarray:
         w[pos[a], pos[b]] = w[pos[b], pos[a]] = 1.0
     if (w.sum(axis=1) == 0).any():
         raise ValueError("municipality without neighbours")
-    return w / w.sum(axis=1, keepdims=True)
+    weights: np.ndarray = w / w.sum(axis=1, keepdims=True)
+    return weights
 
 
 def moran(z: np.ndarray, w: np.ndarray) -> float:

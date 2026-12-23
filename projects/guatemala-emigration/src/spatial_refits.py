@@ -70,7 +70,7 @@ def main(argv: list[str]) -> int:
         if name in graphs:
             raise ValueError(f"repeated graph name: {name!r}")
         graphs[name] = Path(path)
-    frame = p2.model_frame(pd.read_csv(data_csv), pd.read_csv(geo_csv), load_config(themes_json))
+    frame = p2.model_frame(pd.read_csv(data_csv), pd.read_csv(geo_csv), load_config(Path(themes_json)))
     drops = p2.subsets(sorted(frame["departamento"].unique().tolist()), p2.N_SUB, p2.DROP, p2.SEED)
     os.environ.update(dict.fromkeys(["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"], "1"))
     paths = run_all(frame, drops, graphs, p2.model_specs()[:N_MODELS], Path(r_script), Path(work_dir),

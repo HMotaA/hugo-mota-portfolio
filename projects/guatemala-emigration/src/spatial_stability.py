@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -41,7 +42,7 @@ def stability(full: pd.DataFrame, refits: pd.DataFrame, fails: dict[str, int], p
     m = full[[t in p2.NODES[mm] for mm, t in zip(full["modelo"], full["termino"], strict=True)]]
     m = m[[mm in fails for mm in m["modelo"]]].reset_index(drop=True)
     stable2 = {(r.modelo, r.termino): bool(r.estable) for r in part2.itertuples()}
-    rows: list[dict] = []
+    rows: list[dict[str, Any]] = []
     for r in m.itertuples():
         s = refits.loc[(refits["modelo"] == r.modelo) & (refits["termino"] == r.termino), "estimado"].to_numpy()
         share = float(np.mean(np.sign(s) == np.sign(r.estimado))) if len(s) else float("nan")
@@ -62,7 +63,7 @@ def stability(full: pd.DataFrame, refits: pd.DataFrame, fails: dict[str, int], p
     return out
 
 
-def summary(t: pd.DataFrame) -> dict:
+def summary(t: pd.DataFrame) -> dict[str, Any]:
     """Count for one graph: terms, Part 2 stable, spatially stable, held, changed, not assessable, failed refits."""
     per_model = t.drop_duplicates("modelo")["ajustes_fallidos"]
     return {"terminos": int(len(t)), "estables_parte2": int(t["estable_parte2"].sum()),
@@ -79,7 +80,7 @@ def main(argv: list[str]) -> int:
     modelos = [name for name, _ in p2.model_specs()[:10]]
     part2 = pd.read_csv(part2_csv)
     out_dir.mkdir(parents=True, exist_ok=True)
-    res: dict = {}
+    res: dict[str, Any] = {}
     for arg in argv[3:]:
         grafo, _, full_csv = arg.partition("=")
         refits, fails = load_refits(work, grafo, modelos, p2.N_SUB)

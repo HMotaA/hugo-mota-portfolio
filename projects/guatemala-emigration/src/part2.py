@@ -6,6 +6,7 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -38,7 +39,7 @@ LABEL = {
 }
 
 
-def model_frame(data: pd.DataFrame, geo: pd.DataFrame, config: dict) -> pd.DataFrame:
+def model_frame(data: pd.DataFrame, geo: pd.DataFrame, config: dict[str, Any]) -> pd.DataFrame:
     """Z-scored inputs (development fit), department means of municipal inputs, outcome counts and keys."""
     idx, _ = build_indices(data, config, pd.Series(True, index=data.index))
     x = idx.merge(geo[["muni_2002", "dist_capital_km", "dist_frontera_mx_km"]], on="muni_2002", how="left",
