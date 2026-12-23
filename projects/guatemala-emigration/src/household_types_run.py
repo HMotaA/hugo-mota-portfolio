@@ -24,7 +24,7 @@ def types_of(fit: dict[str, Any], counts: np.ndarray, k: int) -> np.ndarray:
     return np.array([num[int(c)] for c in raw])
 
 
-def frame_for(df: pd.DataFrame, run: str, version: str, types: np.ndarray, test: set[int],
+def frame_for(df: pd.DataFrame, run: str, version: str, types: np.ndarray, test: set[int],  # noqa: PLR0913 - one run's inputs, passed explicitly
               drop_unlisted: bool) -> pd.DataFrame:
     """Per (corrida, tipo, muestra, muni_2002): households, households with an emigrant (lower) and upper bound."""
     g = df[(df["version"] == version) & (df["size_b"] != "0")]
@@ -105,7 +105,7 @@ def main(argv: list[str]) -> int:
                "ari_sin_reconstruccion": lca.weighted_ari(types - 1, types18 - 1, counts.astype(int)),
                "ari_aglomerativo": agglomerative_ari(counts, types - 1, k)}
     (out / "resumen.json").write_text(json.dumps(summary, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps(summary, sort_keys=True))
+    print(json.dumps(summary, sort_keys=True))  # noqa: T201 - one result line
     return 0
 
 

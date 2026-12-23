@@ -23,16 +23,16 @@ def load(con: duckdb.DuckDBPyConnection, raw: Path, crosswalk: Path) -> None:
     con.execute(f"""CREATE OR REPLACE TABLE p AS SELECT trim(MUNICIPIO)::INT mun, trim(NUM_VIVIENDA)::BIGINT viv,
         trim(NUM_HOGAR)::INT hog, trim(PCP5)::INT pcp5, trim(PCP6)::INT sex, trim(PCP7)::INT age,
         trim(PCP12)::INT pcp12, try_cast(trim(PCP15) AS INT) pcp15, try_cast(trim(PCP17_A) AS INT) pcp17a
-        FROM read_csv('{raw / "PERSONA - BDP.csv"}', {OPTS}) WHERE trim(PCP5) <> '15'""")
+        FROM read_csv('{raw / "PERSONA - BDP.csv"}', {OPTS}) WHERE trim(PCP5) <> '15'""")  # noqa: S608 - module constants and the raw folder's path
     con.execute(f"""CREATE OR REPLACE TABLE h AS SELECT t.mun, t.viv, t.hog, t.area, t.pei1,
         coalesce(t.pei2, 0) pei2, coalesce(t.pei2e, 0) pei2e, coalesce(xw.parent, t.mun) muni_2002,
         coalesce(xw.parent, t.mun) // 100 dep FROM (SELECT trim(MUNICIPIO)::INT mun, trim(NUM_VIVIENDA)::BIGINT viv,
         trim(NUM_HOGAR)::INT hog, trim(AREA)::INT area, try_cast(trim(PEI1) AS INT) pei1,
         try_cast(trim(PEI2) AS INT) pei2, try_cast(trim(PEI2_E) AS INT) pei2e
-        FROM read_csv('{raw / "HOGAR_BDP.csv"}', {OPTS})) t LEFT JOIN xw USING (mun)""")
+        FROM read_csv('{raw / "HOGAR_BDP.csv"}', {OPTS})) t LEFT JOIN xw USING (mun)""")  # noqa: S608 - module constants and the raw folder's path
     con.execute(f"""CREATE OR REPLACE TABLE m AS SELECT trim(MUNICIPIO)::INT mun, trim(NUM_VIVIENDA)::BIGINT viv,
         trim(NUM_HOGAR)::INT hog, trim(PEI3)::INT sex, trim(PEI4)::INT age, trim(PEI5)::INT yr
-        FROM read_csv('{raw / "MIGRACION_BDP.csv"}', {OPTS})""")
+        FROM read_csv('{raw / "MIGRACION_BDP.csv"}', {OPTS})""")  # noqa: S608 - module constants and the raw folder's path
 
 
 def household_traits(con: duckdb.DuckDBPyConnection) -> None:
@@ -55,7 +55,7 @@ def household_traits(con: duckdb.DuckDBPyConnection) -> None:
         (coalesce(em.n08, 0) > 0 OR (h.pei1 = 1 AND (coalesce(em.nunk, 0) > 0 OR h.pei2 > h.pei2e)))::INT upper,
         (h.pei2 > h.pei2e)::INT unlisted
     FROM h JOIN head USING (mun, viv, hog) LEFT JOIN win USING (mun, viv, hog) LEFT JOIN sch USING (mun, viv, hog)
-    LEFT JOIN em USING (mun, viv, hog)""")
+    LEFT JOIN em USING (mun, viv, hog)""")  # noqa: S608 - module constants only
 
 
 def members_at(con: duckdb.DuckDBPyConnection, added_back: bool = True) -> None:
@@ -69,7 +69,7 @@ def members_at(con: duckdb.DuckDBPyConnection, added_back: bool = True) -> None:
         ppl AS (SELECT {KEY}, t, age - ({LAST} - t) a FROM p, yrs WHERE age - ({LAST} - t) >= 0)
         SELECT {KEY}, t, count(ppl.a) size, count(ppl.a) FILTER (WHERE ppl.a < 10) kids,
             count(ppl.a) FILTER (WHERE ppl.a >= 60) old
-        FROM (SELECT {KEY}, t FROM ht, yrs) hh LEFT JOIN ppl USING (mun, viv, hog, t) GROUP BY ALL""")
+        FROM (SELECT {KEY}, t FROM ht, yrs) hh LEFT JOIN ppl USING (mun, viv, hog, t) GROUP BY ALL""")  # noqa: S608 - module constants only
         return
     con.execute(f"""CREATE OR REPLACE TABLE hy AS
     WITH yrs AS (SELECT range::INT t FROM range({FIRST}, {LAST + 1})),
@@ -78,7 +78,7 @@ def members_at(con: duckdb.DuckDBPyConnection, added_back: bool = True) -> None:
             SELECT {KEY}, t, age - (yr - t) a FROM m, yrs WHERE yr BETWEEN {FIRST} AND {LAST} AND yr >= t
             AND age - (yr - t) >= 0)
     SELECT {KEY}, t, count(*) size, count(*) FILTER (WHERE a < 10) kids, count(*) FILTER (WHERE a >= 60) old
-    FROM ppl GROUP BY ALL""")
+    FROM ppl GROUP BY ALL""")  # noqa: S608 - module constants only
 
 
 BANDS = """CASE WHEN coalesce(size, 0) = 0 THEN '0' WHEN size <= 2 THEN '1-2' WHEN size <= 4 THEN '3-4'
@@ -90,10 +90,10 @@ BANDS = """CASE WHEN coalesce(size, 0) = 0 THEN '0' WHEN size <= 2 THEN '1-2' WH
 def pattern_counts(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
     """Household counts by every COLUMNS key: version '2008' (rebuilt) and '2018' (members as recorded, no rebuild)."""
     con.execute(f"""CREATE OR REPLACE TABLE now AS SELECT {KEY}, count(*) size, count(*) FILTER (WHERE age < 10) kids,
-        count(*) FILTER (WHERE age >= 60) old FROM p GROUP BY ALL""")
+        count(*) FILTER (WHERE age >= 60) old FROM p GROUP BY ALL""")  # noqa: S608 - module constants only
     keys = "muni_2002, dep, area, ident, size_b, kids_b, old_b, school, any08, upper, unlisted"
     q = f"""SELECT '{{v}}' version, {keys}, count(*) hogares FROM (SELECT ht.*, {BANDS} FROM ht
-        LEFT JOIN (SELECT {KEY}, size, kids, old FROM {{src}}) s USING (mun, viv, hog)) GROUP BY ALL"""
+        LEFT JOIN (SELECT {KEY}, size, kids, old FROM {{src}}) s USING (mun, viv, hog)) GROUP BY ALL"""  # noqa: S608 - module constants only
     old = q.replace("{v}", "2008").replace("{src}", f"hy WHERE t = {FIRST}")
     new = q.replace("{v}", "2018").replace("{src}", "now")
     df = con.execute(f"{old} UNION ALL {new}").df()
@@ -111,7 +111,7 @@ def main(argv: list[str]) -> int:
     df = pattern_counts(con)
     out.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out, index=False)
-    print(df.groupby("version")["hogares"].sum().to_dict())
+    print(df.groupby("version")["hogares"].sum().to_dict())  # noqa: T201 - one result line
     return 0
 
 

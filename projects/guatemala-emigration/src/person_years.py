@@ -40,7 +40,7 @@ def cells(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
         ELSE '7+' END size_b, CASE WHEN hy.kids = 0 THEN '0' WHEN hy.kids <= 2 THEN '1-2' ELSE '3+' END kids_b,
         ht.school, ht.unlisted, count(*)::BIGINT py, sum(py.ev)::BIGINT ev
     FROM py JOIN ht USING (mun, viv, hog) JOIN hy USING (mun, viv, hog, t) GROUP BY ALL
-    ORDER BY ALL""")
+    ORDER BY ALL""")  # noqa: S608 - module constants only
     py, ev, n = con.execute("SELECT sum(py), sum(ev), count(*) FROM c").fetchall()[0]
     return {"persona_anios": int(py), "eventos": int(ev), "celdas": int(n)}
 
@@ -97,7 +97,7 @@ def main(argv: list[str]) -> int:
         summary[f"b_{i:02d}"] = {**cells(con), **info}
         write(con, out / f"cells_b_{i:02d}.parquet")
     (out / "resumen.json").write_text(json.dumps(summary, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps(summary["a"], sort_keys=True))
+    print(json.dumps(summary["a"], sort_keys=True))  # noqa: T201 - one result line
     return 0
 
 

@@ -48,7 +48,7 @@ def em(x: np.ndarray, counts: np.ndarray, pi: np.ndarray, theta: list[np.ndarray
     return {"ll": path[-1], "pi": pi, "theta": theta, "path": path}
 
 
-def fit(
+def fit(  # noqa: PLR0913 - one run's inputs, passed explicitly
     x: np.ndarray, counts: np.ndarray, levels: list[int], k: int, rng: np.random.Generator, starts: int
 ) -> dict[str, Any]:
     """Best of `starts` EM runs (highest final log-likelihood; the first wins a tie), starts drawn in order from rng."""
