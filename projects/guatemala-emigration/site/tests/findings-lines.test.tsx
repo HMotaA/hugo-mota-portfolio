@@ -20,7 +20,7 @@ describe("finding lines", () => {
   it("states the prediction verdict from the flag and names the best model", () => {
     expect(predictionLines(data.prediccion)).toEqual([
       "None of the 5 models beat the baseline that uses only earlier emigration.",
-      "The best, the Gaussian process with earlier emigration as its linear mean (e), had an estimated gain in mean absolute error of +0.316 percentage points (95% interval −0.135 to +0.716); the rule needed at least 0.5 with the interval above zero.",
+      "The best, the Gaussian process with earlier emigration as its linear mean (e), had an estimated gain in mean absolute error of +0.32 percentage points (95% interval −0.13 to +0.72); the rule needed at least 0.5 with the interval above zero.",
     ]);
     expect(predictionLines({ ...data.prediccion, supera: true })[0]).toBe(
       "At least one of the 5 models beat the baseline that uses only earlier emigration.",
