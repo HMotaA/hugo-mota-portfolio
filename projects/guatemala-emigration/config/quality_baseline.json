@@ -19,27 +19,12 @@
   "src/mde.py": {
    "T201": 1
   },
-  "src/part4_bakeoff.py": {
-   "PLR2004": 1,
-   "T201": 1
-  },
   "src/part4_final.py": {
    "PLR0913": 3
   },
   "src/part4_locked.py": {
    "PLR0913": 1,
    "T201": 1
-  },
-  "src/part4_outputs.py": {
-   "PLR0913": 1,
-   "PLR2004": 1,
-   "T201": 1
-  },
-  "src/part4_robust.py": {
-   "C901": 1,
-   "PLR0913": 2,
-   "PLR2004": 1,
-   "RUF017": 1
   },
   "src/part4_tables.py": {
    "PLR0913": 1
