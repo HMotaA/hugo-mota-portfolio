@@ -10,11 +10,17 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import quality_ratchet as qr  # noqa: E402
 
 CLEARED: list[str] = [
+    "dagchecks",
     "gap_map",
     "geo2018",
     "gmm_types",
+    "mde",
+    "part2",
     "residual_checks",
     "rlog",
+    "spatial",
+    "spatial_refits",
+    "spatial_stability",
     "summaries",
     "suppress",
     "themes",
