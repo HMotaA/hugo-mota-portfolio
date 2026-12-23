@@ -2,6 +2,12 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-22: type debt cleared in `src` (branch feat/gtm-m9-close)
+
+- The 88 type findings accepted as a baseline on 2026-12-16 are fixed: `mypy --strict` now reports none in the 77
+  modules, and the ratchet's baseline is 0, so a new one fails the gate. No published number or file changed.
+- `src/lca.py` refuses a fit with zero starts with a clear error instead of returning nothing.
+
 ## 2026-12-20: self-hosted fonts (branch feat/gtm-m8-fonts)
 
 - The page now loads its own fonts: Epilogue for headings, Inter for text and IBM Plex Mono for the board and
