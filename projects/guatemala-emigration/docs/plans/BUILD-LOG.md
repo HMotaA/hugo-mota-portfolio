@@ -951,3 +951,30 @@ Nothing else in M3 waits on this choice.
   screenshots stay local (gitignored). **Found, not fixed:** no web font is loaded (the tokens name Epilogue, Inter
   and IBM Plex Mono; the board shows Courier). Self-hosting them means downloading OFL font files, which needs Hugo's
   yes.
+
+### Self-hosted fonts (branch feat/gtm-m8-fonts, 2026-12-20)
+
+- Hugo's yes ("Yes, both", 2026-12-20): merge PR #32 and self-host the three fonts. PR #32 merged as 19b0f69.
+- Source: the Google Fonts latin subsets, unchanged (no WOFF2 encoder here without a new package, so no own
+  subsetting); licences from the google/fonts repository. All three are SIL OFL 1.1, which allows bundling with a
+  site; the files are not modified, so the Reserved Font Name "Plex" does not apply.
+- Three families against ui-design's "two families" guidance: the tokens chose them at T-803; the files stay at
+  three (variable Epilogue and Inter, Plex Mono 500), under the four-file limit.
+- No metric-matched fallback: Lighthouse measured CLS 0.000 with `font-display: swap`.
+- Found, not fixed: the board overflows a 320 px screen by 6 px, before and after the fonts (WCAG 1.4.10).
+- Hugo's yes ("Yes, both", 2026-12-20): fix the 320 px board on this branch (B-112) and delete the merged
+  feat/gtm-m8-finish (deleted on GitHub and the Mac after checking 1e9277c is in the base). The fix tightens padding
+  and type up to 360 px; type alone left the board 4 px past the page margin, padding alone fit with 0 px to spare.
+- Gate flake, 2026-12-20: the first gate run on the B-112 commit failed one end-to-end test ("Who left" at 1440 px
+  showed 0 of 10 rows within 5 s). The test then passed 45 times in a row (15 alone, three full suites of 32) and the
+  page snapshot was overwritten before it was read, so the cause is unknown: a data file loading late under load is
+  the likely one. Logged, not fixed; the gate was rerun once on a new commit.
+- Root cause, found after a second gate failure (the scroll map at 1440 px, with the map, manifest and desk all
+  still "Loading" in the page snapshot): `site/scripts/serve-dist.mjs` Brotli-compressed every file on every request
+  on one thread, about 0.6 s of blocking work per page load (0.36 s for the script bundle, 0.17 s for the map). With
+  up to 10 browsers in parallel, requests queued past the tests' 5 s limits. Reproduced with 20 workers: 2 and 4 of
+  64 failed. Fix (judge-written test tooling): compress each file once and keep it. After: the same stress run takes
+  13 to 17 s instead of 46 s; at the default worker count, 192 of 192 passed over three repeated runs.
+- Still seen only at 20 workers (twice the default), not fixed: the map test can read step 3 where it expects step 2
+  (scroll timing), and the shell's axe scan can run while the board rows are mid-flip (contrast measured at partial
+  opacity). Both are test-timing issues at a load the gate does not use.

@@ -2,6 +2,16 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-20: self-hosted fonts (branch feat/gtm-m8-fonts)
+
+- The page now loads its own fonts: Epilogue for headings, Inter for text and IBM Plex Mono for the board and
+  labels; before this, every reader saw system fonts (Courier on the board). Three WOFF2 files, 94 KB in all, latin
+  subsets from Google Fonts, unchanged, under the SIL Open Font License 1.1; the licences ship with the site in
+  `licences/`. The heading face is preloaded. Lighthouse (phone, median of 3): performance 100, accessibility 100,
+  best practices 96, LCP 1,111 ms, CLS 0.000.
+- The departures board fits a 320 px phone screen (the WCAG reflow width): it was 6 px too wide and the page
+  scrolled sideways. On screens up to 360 px its cells and type tighten; an end-to-end test checks 320 px.
+
 ## 2026-12-20: M8 finishing (branch feat/gtm-m8-finish)
 
 - Section and sub-section headings take their size from the type tokens; sub-headings were the browser's default.

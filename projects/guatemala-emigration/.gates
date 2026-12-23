@@ -32,6 +32,7 @@ python3 ../../../studio/skills/ds-audit/scripts/card_check.py docs/ds-audit-erro
 python3 ../../../studio/skills/pre-registration/scripts/rule_check.py docs/prereg-agent.md
 python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-agent.md --source results/agent/metrics.csv --cols value:ic_inf:ic_sup
 # M8 site (T-803): typecheck, lint, unit tests, build; then end-to-end with axe on the built site
+cd site/src/fonts && shasum -a 256 -c --quiet SHA256SUMS
 npm --prefix site run check
 npm --prefix site run e2e
 npm --prefix site audit --audit-level=high

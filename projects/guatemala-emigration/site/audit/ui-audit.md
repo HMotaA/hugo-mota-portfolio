@@ -52,9 +52,13 @@ served by `node scripts/serve-dist.mjs` on port 4199. Light only, by Hugo's deci
 
 ## Open
 
-- **Fonts:** the tokens name Epilogue, Inter and IBM Plex Mono, but the site loads none of them, so every reader sees
-  system fallbacks (Courier on the board). ui-design section 8 asks for self-hosted, subset WOFF2 files with a
-  metric-matched fallback. Adding them is a download of open-licensed font files: Hugo's yes first.
+- **Fonts: fixed 2026-12-20 (B-111).** Epilogue, Inter and IBM Plex Mono load from the site (3 WOFF2 files,
+  94 KB, latin subsets; every character in the page's code and data is in each file). After the change: sweep,
+  poster frame, layout at 375 and 1280, and token drift pass; Lighthouse CLS 0.000, so no metric-matched fallback
+  was needed.
+- **Reflow at 320 px (WCAG 1.4.10): fixed 2026-12-20 (B-112).** The board was 6 px too wide at 320 px, before and
+  after the fonts (item 3 had been run at 375 only). `layout_check.mjs --phone-width 320` now passes, and
+  `site/e2e/reflow.spec.ts` checks 320 px on every gate run.
 
 ## Story
 
