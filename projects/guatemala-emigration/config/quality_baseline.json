@@ -469,31 +469,12 @@
    "arg-type": 1,
    "no-any-return": 1
   },
-  "src/part4_data.py": {
-   "type-arg": 1
-  },
-  "src/part4_final.py": {
-   "no-any-return": 1
-  },
-  "src/part4_folds.py": {
-   "no-any-return": 1
-  },
-  "src/part4_ml.py": {
-   "type-arg": 3
-  },
   "src/part4_outputs.py": {
    "type-arg": 1
   },
   "src/part4_robust.py": {
    "arg-type": 8,
    "call-arg": 4
-  },
-  "src/part4_score.py": {
-   "no-any-return": 1,
-   "type-arg": 1
-  },
-  "src/part4_tables.py": {
-   "no-any-return": 2
   }
  }
 }
