@@ -13,20 +13,7 @@
   "src/dataset.py": {
    "T201": 1
   },
-  "src/emigrant_tables.py": {
-   "PLR2004": 3,
-   "RUF005": 1,
-   "T201": 1
-  },
   "src/geo2018.py": {
-   "T201": 1
-  },
-  "src/lookalikes.py": {
-   "PLR2004": 1,
-   "RUF005": 1
-  },
-  "src/lookalikes_run.py": {
-   "PLR2004": 1,
    "T201": 1
   },
   "src/mde.py": {
@@ -58,10 +45,6 @@
    "PLR0913": 1
   },
   "src/predict_ml_posthoc.py": {
-   "T201": 1
-  },
-  "src/remittances.py": {
-   "PLR2004": 2,
    "T201": 1
   },
   "src/step9.py": {
