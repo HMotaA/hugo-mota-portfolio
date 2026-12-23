@@ -978,3 +978,19 @@ Nothing else in M3 waits on this choice.
 - Still seen only at 20 workers (twice the default), not fixed: the map test can read step 3 where it expects step 2
   (scroll timing), and the shell's axe scan can run while the board rows are mid-flip (contrast measured at partial
   opacity). Both are test-timing issues at a load the gate does not use.
+
+## M9: close (branch feat/gtm-m9-close, cut from feat/guatemala-emigration at 358f9d3, 2026-12-22)
+
+### Type debt (B-113 to B-118)
+
+- Hugo's word: "Keep pushing stuff to do with Qwen" (2026-12-22). M0 to M8 are done and M9's own tasks are the judge's,
+  so the coder's work comes from the baseline Hugo accepted on 2026-12-16 ("A, and yes to fixes"): 88 mypy, 460 ruff
+  and 95 format findings. This step clears mypy.
+- 86 findings in 34 modules went to the coder in six briefs; 2 in `src/suppress.py` were the judge's. All six runs were
+  accepted at the first attempt, byte-identical to the reference.
+- **No computation changed:** with annotations, typing imports and named return values removed, 29 of the 35 modules
+  parse to the same code as before. The other 6 (`household_assets`, `lca`, `part4_bakeoff`, `part4_robust`,
+  `person_years`, `spatial_refits`) differ by one or two lines each, listed in `briefs/LOG.md`.
+- **Checks:** the reference passed all 1,236 tests before the first brief. Planted, 3 of 3 caught: a bare `dict` back
+  in a cleared module, the same hidden by `type: ignore`, and zero starts returning `None` again.
+- **Still in the baseline:** 460 ruff findings (352 in tests, 100 in `src`, 8 in scripts) and 95 files not in ruff's format.

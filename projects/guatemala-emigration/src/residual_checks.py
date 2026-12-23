@@ -4,6 +4,7 @@ import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -25,7 +26,7 @@ def re_table(frame: pd.DataFrame, specs: list[tuple[str, list[str]]], r_script: 
                      ignore_index=True)
 
 
-def curvature(re: np.ndarray, z: np.ndarray) -> dict:
+def curvature(re: np.ndarray, z: np.ndarray) -> dict[str, Any]:
     """OLS of re on [1, z, z^2]: the linear and square coefficients and the square's p-value."""
     fit = sm.OLS(re, np.column_stack([np.ones(len(z)), z, z**2])).fit()
     return {"b_lineal": float(fit.params[1]), "b_cuadrado": float(fit.params[2]), "p_cuadrado": float(fit.pvalues[2])}

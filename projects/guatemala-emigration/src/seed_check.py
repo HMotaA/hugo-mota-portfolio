@@ -5,6 +5,7 @@ import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -39,7 +40,7 @@ def ari_seed(stream: int, b: int) -> int:
     return int(ss.spawn(gt.N_BOOT)[b].generate_state(1)[0])
 
 
-def gp_fold(args: tuple) -> pd.DataFrame:
+def gp_fold(args: tuple[Any, ...]) -> pd.DataFrame:
     """Both GP versions for one held-out department and replicate; long predictions."""
     data_csv, geo_csv, themes_json, dept, rep, seed = args
     tr, te = pb.fold_frames(pd.read_csv(data_csv), pd.read_csv(geo_csv), load_config(Path(themes_json)), dept)
@@ -51,7 +52,7 @@ def gp_fold(args: tuple) -> pd.DataFrame:
     return pd.concat(rows, ignore_index=True)
 
 
-def score(p: pd.DataFrame) -> dict:
+def score(p: pd.DataFrame) -> dict[str, Any]:
     """MAE in points (municipality- and household-weighted), calibration slope, 90% coverage, as src/compare.py."""
     obs = p["y"] / p["n"]
     err = (100 * (p["pred"] - obs)).abs()

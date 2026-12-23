@@ -38,7 +38,8 @@ def fit_full(name: str, tr: pd.DataFrame, te: pd.DataFrame, keys: list[str], wor
     if name == "mlp" and mlp_seed is not None:
         lv = ml.levels(tr, keys)
         x, y, w = ml.rows(ml.onehot(tr, keys, lv), tr["py"].to_numpy(float), tr["ev"].to_numpy(float))
-        return ml.fit_mlp(x, y, w, [mlp_seed])[0].predict_proba(ml.onehot(te, keys, lv))[:, 1]
+        p: np.ndarray = ml.fit_mlp(x, y, w, [mlp_seed])[0].predict_proba(ml.onehot(te, keys, lv))[:, 1]
+        return p
     return pf.fit_predict(name, tr, te, keys, workdir)[0]
 
 

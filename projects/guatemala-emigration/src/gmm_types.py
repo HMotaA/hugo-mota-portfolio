@@ -1,5 +1,7 @@
 """Number of Gaussian-mixture types by the plan's rule: BIC gain, bootstrap stability, minimum size (plan §6)."""
 
+from typing import Any
+
 import numpy as np
 from sklearn.metrics import adjusted_rand_score
 from sklearn.mixture import GaussianMixture
@@ -41,7 +43,7 @@ def stability(x: np.ndarray, k: int, labels: np.ndarray) -> float:
     return float(np.median(aris))
 
 
-def choose_k(bic: dict[int, float], ari: dict[int, float], min_size: dict[int, int], floor: int) -> dict:
+def choose_k(bic: dict[int, float], ari: dict[int, float], min_size: dict[int, int], floor: int) -> dict[str, Any]:
     """Smallest candidate k passing (a) gain < 10% of the 1->2 gain, (b) median ARI >= 0.8, (c) size >= floor."""
     ref = bic[1] - bic[2]
     rows = []

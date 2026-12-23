@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
 
@@ -10,7 +11,7 @@ TOP = 3
 SHARE = 0.8
 
 
-def length_scale_rule(notes: dict, run: str, top: int, share: float) -> pd.DataFrame:
+def length_scale_rule(notes: dict[str, Any], run: str, top: int, share: float) -> pd.DataFrame:
     """Per input: folds where it ranks in the top `top` by 1 / length scale, and whether that share reaches `share`."""
     counts: dict[str, int] = {}
     for fold in sorted(notes):

@@ -1,5 +1,7 @@
 """Part 4 scores, calibration and the winner rule (prereg-part4 §3-§4)."""
 
+from typing import Any
+
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
@@ -16,7 +18,8 @@ MARGIN = 0.01
 def loss_terms(p: np.ndarray, py: np.ndarray, ev: np.ndarray) -> np.ndarray:
     """Per-cell log-loss numerator -[ev log p + (py - ev) log(1 - p)], with p clipped to [CLIP, 1 - CLIP]."""
     q = np.clip(p, CLIP, 1 - CLIP)
-    return -(ev * np.log(q) + (py - ev) * np.log1p(-q))
+    terms: np.ndarray = -(ev * np.log(q) + (py - ev) * np.log1p(-q))
+    return terms
 
 
 def scores(p: np.ndarray, py: np.ndarray, ev: np.ndarray) -> dict[str, float]:
@@ -56,7 +59,9 @@ def compare(inc: pd.DataFrame, ch: pd.DataFrame, idx: np.ndarray) -> dict[str, f
     return {"d": float(d), "ic_inf": float(lo), "ic_sup": float(hi), "gana": bool(lo > 0 and d >= MARGIN * l_inc)}
 
 
-def winner(dept: dict[str, pd.DataFrame], qualified: dict[str, bool], idx: np.ndarray) -> tuple[str, list[dict]]:
+def winner(
+    dept: dict[str, pd.DataFrame], qualified: dict[str, bool], idx: np.ndarray
+) -> tuple[str, list[dict[str, Any]]]:
     """Apply the rule in ORDER among qualified models; return the winner and one row per comparison made."""
     models = [m for m in ORDER if qualified[m]]
     if not models:

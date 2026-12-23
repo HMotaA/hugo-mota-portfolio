@@ -38,7 +38,7 @@ def fold_predictions(frame: pd.DataFrame, keys: list[str], workdir: Path) -> pd.
 
 def recalibrated(pred: pd.DataFrame, frame: pd.DataFrame, keys: list[str], name: str, workdir: Path) -> np.ndarray:
     """Model `name`'s held-out predictions, each fold mapped by its inner map (child = fold) fitted on its 17."""
-    out = pred[name].to_numpy().copy()
+    out: np.ndarray = pred[name].to_numpy().copy()
     for f, d in enumerate(sorted(frame["dep"].unique())):
         ab = pf.inner_map(name, frame[frame["dep"] != d], keys, f, workdir / "tmp")
         rows = (pred["fold"] == f).to_numpy()
@@ -65,12 +65,12 @@ def main(argv: list[str]) -> int:
     for name in sc.ORDER:
         raw = sc.scores(pred[name].to_numpy(), py, ev)
         rows.append({"modelo": name, "version": "original", **raw})
-        final[name], qualified[name] = pred[name].to_numpy(), raw["calibrado"]
+        final[name], qualified[name] = pred[name].to_numpy(), bool(raw["calibrado"])
         if not raw["calibrado"]:
             final[name] = recalibrated(pred, frame, p4.CORE, name, work)
             rec = sc.scores(final[name], py, ev)
             rows.append({"modelo": name, "version": "recalibrado", **rec})
-            qualified[name] = rec["calibrado"]
+            qualified[name] = bool(rec["calibrado"])
         rel.append(pf.deciles(final[name], py, ev).assign(modelo=name))
     dept = {m: sc.by_department(final[m], py, ev, dep) for m in sc.ORDER}
     idx = sc.draws(np.random.default_rng(pf.seed6(3, 0, 1)), len(dept["logistica"]))

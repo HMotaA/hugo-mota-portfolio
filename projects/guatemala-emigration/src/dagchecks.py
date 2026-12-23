@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -21,7 +22,8 @@ def residual(y: np.ndarray, z: np.ndarray) -> np.ndarray:
     """Residual of y after least squares on an intercept plus the columns of z (z may have 0 columns)."""
     a = np.column_stack([np.ones(len(y)), z])
     coef, *_ = np.linalg.lstsq(a, y, rcond=None)
-    return y - a @ coef
+    left: np.ndarray = y - a @ coef
+    return left
 
 
 def icc(r: np.ndarray, groups: np.ndarray) -> float:
@@ -53,7 +55,9 @@ def boot_rows(groups: np.ndarray, n_boot: int, seed: int) -> list[np.ndarray]:
             for _ in range(n_boot)]
 
 
-def run_checks(x: pd.DataFrame, nodes: dict, implications: list, boots: list[np.ndarray]) -> pd.DataFrame:
+def run_checks(
+    x: pd.DataFrame, nodes: dict[str, Any], implications: list[Any], boots: list[np.ndarray]
+) -> pd.DataFrame:
     """One row per variable pair of every implication: partial r, effective n, power, bootstrap p and 95% interval."""
     groups = x["departamento"].to_numpy()
     rows = []

@@ -4,6 +4,7 @@ import json
 import math
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -50,7 +51,7 @@ def mde(t: np.ndarray) -> float:
     return float(np.sort(t)[math.ceil(POWER * len(t)) - 1])
 
 
-def summary(pred: pd.DataFrame, seed: int, n_sim: int) -> dict:
+def summary(pred: pd.DataFrame, seed: int, n_sim: int) -> dict[str, Any]:
     """Return the MDE, power at the observed gain and the SD of simulated estimates per model, with the settings."""
     parts = {m: dept_sums(pred, m) for m in OTHERS}
     res = thresholds({m: p[:2] for m, p in parts.items()}, seed, n_sim)

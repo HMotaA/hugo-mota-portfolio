@@ -1,5 +1,7 @@
 """Prediction models (d) boosting and (e) Gaussian process (plan §5 step 5, amendments 2-3)."""
 
+from typing import Any
+
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
@@ -26,7 +28,7 @@ def _gbm(depth: int, trees: int) -> GradientBoostingClassifier:
                                       random_state=0)
 
 
-def model_d(tr: pd.DataFrame, te: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+def model_d(tr: pd.DataFrame, te: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Predict (d): boosting tuned by inner leave-one-department-out (amendment 3 item 7)."""
     x, xt = tr[INPUTS].to_numpy(), te[INPUTS].to_numpy()
     k, n, dep = tr["y"].to_numpy(), tr["n"].to_numpy(), tr["departamento"].to_numpy()
@@ -58,7 +60,7 @@ def model_d(tr: pd.DataFrame, te: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     return interval(logit(q), sd), {"depth": depth, "trees": trees}
 
 
-def model_e(tr: pd.DataFrame, te: pd.DataFrame, seed: int, linear_earlier: bool) -> tuple[pd.DataFrame, dict]:
+def model_e(tr: pd.DataFrame, te: pd.DataFrame, seed: int, linear_earlier: bool) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Predict (e): GP on the empirical logit with known binomial noise; optional linear mean on earlier rate."""
     cols = [c for c in INPUTS if not (linear_earlier and c == EARLIER)]
     xtr, xte = standardise(tr, te, cols)

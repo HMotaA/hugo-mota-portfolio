@@ -1,5 +1,7 @@
 """Prediction comparison, shared parts and baselines (a), (b) (plan §5 steps 5-6, prereg amendments 2-3)."""
 
+from typing import Any
+
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
@@ -16,10 +18,13 @@ INPUTS = ["Services", "Housing", "Education", "Farm", "Labour", "Age", "Urban__u
 
 def emp_logit(k: np.ndarray, n: np.ndarray) -> np.ndarray:
     """Empirical logit log((k + 0.5) / (n - k + 0.5))."""
-    return np.log((k + 0.5) / (n - k + 0.5))
+    logits: np.ndarray = np.log((k + 0.5) / (n - k + 0.5))
+    return logits
 
 
-def fold_frames(data: pd.DataFrame, geo: pd.DataFrame, config: dict, dept: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+def fold_frames(
+    data: pd.DataFrame, geo: pd.DataFrame, config: dict[str, Any], dept: int
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Training and held-out frames for one department: indices fitted on training rows, raw inputs, counts."""
     train = data["departamento"] != dept
     idx, _ = build_indices(data, config, train)

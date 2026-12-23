@@ -2,17 +2,19 @@
 
 import json
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
 
 
-def load_config(path: Path) -> dict:
+def load_config(path: Path) -> dict[str, Any]:
     """Return the themes mapping from a JSON config file, keeping file order."""
-    return json.loads(Path(path).read_text(encoding="utf-8"))["themes"]
+    themes: dict[str, Any] = json.loads(Path(path).read_text(encoding="utf-8"))["themes"]
+    return themes
 
 
-def theme_shares(data: pd.DataFrame, spec: dict) -> pd.DataFrame:
+def theme_shares(data: pd.DataFrame, spec: dict[str, Any]) -> pd.DataFrame:
     """Compute each share as the row sum of its numerators over its denominator, in spec order."""
     cols: dict[str, pd.Series] = {}
     for name, s in spec["shares"].items():
@@ -24,7 +26,7 @@ def theme_shares(data: pd.DataFrame, spec: dict) -> pd.DataFrame:
     return out
 
 
-def fit_pc1(shares: pd.DataFrame, anchor: str) -> dict:
+def fit_pc1(shares: pd.DataFrame, anchor: str) -> dict[str, Any]:
     """Fit the first principal component on the given rows and orient it so the anchor loads positive."""
     mean = shares.mean()
     sd = shares.std(ddof=0)
@@ -37,16 +39,19 @@ def fit_pc1(shares: pd.DataFrame, anchor: str) -> dict:
             "explained": float(s[0] ** 2 / (s ** 2).sum())}
 
 
-def apply_pc1(shares: pd.DataFrame, fit: dict) -> np.ndarray:
+def apply_pc1(shares: pd.DataFrame, fit: dict[str, Any]) -> np.ndarray:
     """Score each row with the stored mean, SD and loadings, never the new rows' own."""
     z = (shares - fit["mean"]) / fit["sd"]
-    return z[fit["loadings"].index].to_numpy() @ fit["loadings"].to_numpy()
+    scores: np.ndarray = z[fit["loadings"].index].to_numpy() @ fit["loadings"].to_numpy()
+    return scores
 
 
-def build_indices(data: pd.DataFrame, config: dict, fit_rows: pd.Series) -> tuple[pd.DataFrame, dict]:
+def build_indices(
+    data: pd.DataFrame, config: dict[str, Any], fit_rows: pd.Series
+) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Build the index frame: PC1 themes as one anchored column, shares themes as one column per share."""
     out = pd.DataFrame({"muni_2002": data["muni_2002"].to_numpy()}, index=data.index)
-    fits: dict = {}
+    fits: dict[str, Any] = {}
     for theme, spec in config.items():
         sh = theme_shares(data, spec)
         if spec["method"] == "pc1":

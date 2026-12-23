@@ -1589,3 +1589,59 @@ brief's command, and should have been named.
   build, e2e 32 passed (1 skipped by design).
 - **Comparison:** byte-identical to the reference. **Tool log:** 4 calls, 0 findings. Judge: 202 of 202 in random
   order; layout at 320, 375 and 1280, sweep, poster frame and token drift pass.
+
+## B-113: type annotations in the municipal data modules (M9, type debt)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 7 files, 201.3 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** geo2018, gap_map, gmm_types, residual_checks, rlog, summaries, themes.
+- **Tests:** `tests/test_type_clean.py` (no mypy finding and no `type: ignore` in each cleared module) and the tightened
+  ratchet baseline, both red on the old code; the modules' own tests. **Mypy findings left in `src`:** 69.
+- **Comparison:** byte-identical to the reference. **Tool log:** 28 calls (19 edits), 0 findings.
+
+## B-114: type annotations in the municipal model modules (M9, type debt)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 6 files, 109.2 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** dagchecks, mde, part2, spatial, spatial_refits, spatial_stability. One code change: `spatial_refits.py` wraps the themes path in `Path(...)`, as the other callers do.
+- **Tests:** `tests/test_type_clean.py` (no mypy finding and no `type: ignore` in each cleared module) and the tightened
+  ratchet baseline, both red on the old code; the modules' own tests. **Mypy findings left in `src`:** 59.
+- **Comparison:** byte-identical to the reference. **Tool log:** 20 calls (13 edits), 0 findings.
+
+## B-115: type annotations in the prediction modules (M9, type debt)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 7 files, 147.6 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** compare, gmm_full_check, predict_base, predict_ml, predict_ml_posthoc, seed_check, step9.
+- **Tests:** `tests/test_type_clean.py` (no mypy finding and no `type: ignore` in each cleared module) and the tightened
+  ratchet baseline, both red on the old code; the modules' own tests. **Mypy findings left in `src`:** 44.
+- **Comparison:** byte-identical to the reference. **Tool log:** 28 calls (19 edits), 0 findings.
+
+## B-116: type annotations in the household modules (M9, type debt)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 6 files, 127.4 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** household_assets, household_types, household_types_run, lca, lookalikes_run, person_years. Code changes: `lca.fit` with zero starts raises an error instead of returning `None` (new test); two one-row
+  queries use `fetchall()[0]`.
+- **Tests:** `tests/test_type_clean.py` (no mypy finding and no `type: ignore` in each cleared module) and the tightened
+  ratchet baseline, both red on the old code; the modules' own tests. **Mypy findings left in `src`:** 25.
+- **Comparison:** byte-identical to the reference. **Tool log:** 25 calls (18 edits), 0 findings.
+
+## B-117: type annotations in the Part 4 fitting modules (M9, type debt)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 6 files, 84.5 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** part4_data, part4_final, part4_folds, part4_ml, part4_score, part4_tables.
+- **Tests:** `tests/test_type_clean.py` (no mypy finding and no `type: ignore` in each cleared module) and the tightened
+  ratchet baseline, both red on the old code; the modules' own tests. **Mypy findings left in `src`:** 15.
+- **Comparison:** byte-identical to the reference. **Tool log:** 20 calls (13 edits), 0 findings.
+
+## B-118: type annotations in the Part 4 run modules (M9, type debt)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 3 files, 99.2 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** part4_bakeoff, part4_outputs, part4_robust. Code changes: `part4_bakeoff.py` wraps two flags in `bool(...)`; `part4_robust.py` passes its four input paths as
+  a tuple.
+- **Tests:** `tests/test_type_clean.py` (no mypy finding and no `type: ignore` in each cleared module) and the tightened
+  ratchet baseline, both red on the old code; the modules' own tests. **Mypy findings left in `src`:** 0.
+- **Comparison:** byte-identical to the reference. **Tool log:** 13 calls (8 edits), 0 findings.

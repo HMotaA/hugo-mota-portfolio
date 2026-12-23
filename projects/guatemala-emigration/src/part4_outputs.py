@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -30,7 +31,7 @@ def dev_frame(cells_path: str, dataset_csv: str, geo_csv: str, themes_json: str,
     return p4.frame(cells, inputs, keys, drop_unlisted)
 
 
-def coefficients(frame: pd.DataFrame, keys: list[str], workdir: Path) -> tuple[pd.DataFrame, dict]:
+def coefficients(frame: pd.DataFrame, keys: list[str], workdir: Path) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Odds ratios from COEF_SCRIPT on frame (through run_rscript); raises if the fit did not converge."""
     workdir.mkdir(parents=True, exist_ok=True)
     paths = [workdir / n for n in ("tr.csv", "coef.csv", "info.json")]

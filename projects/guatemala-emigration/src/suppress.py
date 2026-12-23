@@ -12,7 +12,7 @@ from scipy.optimize import linprog
 TOL = 0.5
 
 
-def load_long(spec: dict, root: Path) -> pd.DataFrame:
+def load_long(spec: dict[str, Any], root: Path) -> pd.DataFrame:
     """One published table in long form: its key columns, valor (float, NaN when hidden) and mostrado (bool)."""
     path = root / spec["path"]
     if path.suffix == ".json":
@@ -66,7 +66,7 @@ def feasible_ranges(tables: list[tuple[str, pd.DataFrame, list[str]]], fine: pd.
     return pd.DataFrame(out, columns=["tabla", "celda", "minimo", "maximo"])
 
 
-def audit_family(family: dict, root: Path) -> dict:
+def audit_family(family: dict[str, Any], root: Path) -> dict[str, Any]:
     """Shown cells below each table's minimum, and hidden cells whose feasible range is narrower than TOL."""
     if "fine_from" in family:
         src = family["fine_from"]
