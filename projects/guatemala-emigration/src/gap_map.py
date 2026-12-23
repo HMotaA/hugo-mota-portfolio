@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -54,11 +55,11 @@ def gap_table(d: pd.DataFrame) -> pd.DataFrame:
     return t[COLUMNS]
 
 
-def summary(t: pd.DataFrame) -> dict:
+def summary(t: pd.DataFrame) -> dict[str, Any]:
     """Count each flag at 90% and 95%, overall and by conjunto, every key present (zeros included)."""
     keys = ["mas", "menos", "ninguno"]
 
-    def counts(x: pd.DataFrame) -> dict:
+    def counts(x: pd.DataFrame) -> dict[str, Any]:
         return {col: {k: int((x[col] == k).sum()) for k in keys} for col in ("marca", "marca_95")}
 
     return {"municipios": int(len(t)), "total": counts(t),

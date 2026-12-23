@@ -9,7 +9,7 @@ LOG_VAR = "R_STDERR_LOG"
 RError = subprocess.CalledProcessError
 
 
-def run_rscript(cmd: list[str]) -> subprocess.CompletedProcess:
+def run_rscript(cmd: list[str]) -> subprocess.CompletedProcess[str]:
     """Run cmd with LANGUAGE=en; append stderr to $R_STDERR_LOG if set, else warn with it; raise on failure."""
     r = subprocess.run(cmd, capture_output=True, text=True, env=os.environ | {"LANGUAGE": "en"})
     log = os.environ.get(LOG_VAR)
