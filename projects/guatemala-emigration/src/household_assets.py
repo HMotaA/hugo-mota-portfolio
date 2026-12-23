@@ -78,7 +78,7 @@ def main(argv: list[str]) -> int:
     rb.household_traits(con)
     rb.members_at(con)
     assets(con, raw)
-    n_a, n_h = con.execute("SELECT (SELECT count(*) FROM a), (SELECT count(*) FROM h)").fetchone()
+    n_a, n_h = con.execute("SELECT (SELECT count(*) FROM a), (SELECT count(*) FROM h)").fetchall()[0]
     if n_a != n_h:
         raise ValueError(f"{n_a} asset rows for {n_h} households")
     out = by_type(asset_counts(con), pd.read_csv(patterns_csv), dev)

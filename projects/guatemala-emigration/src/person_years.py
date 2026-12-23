@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import duckdb
 import numpy as np
@@ -20,7 +21,7 @@ def seed4(stream: int, index: int, count: int) -> int:
     return int(np.random.SeedSequence(SEED).spawn(3)[stream].spawn(count)[index].generate_state(1)[0])
 
 
-def cells(con: duckdb.DuckDBPyConnection) -> dict:
+def cells(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
     """Create table c: person-years and events by CELL from p, m, ht and hy; return its totals.
 
     Stayers (every p row): one row per year t with age PCP7 - (2018 - t) in 10-59, event 0. Listed emigrants with year
@@ -40,11 +41,11 @@ def cells(con: duckdb.DuckDBPyConnection) -> dict:
         ht.school, ht.unlisted, count(*)::BIGINT py, sum(py.ev)::BIGINT ev
     FROM py JOIN ht USING (mun, viv, hog) JOIN hy USING (mun, viv, hog, t) GROUP BY ALL
     ORDER BY ALL""")
-    py, ev, n = con.execute("SELECT sum(py), sum(ev), count(*) FROM c").fetchone()
+    py, ev, n = con.execute("SELECT sum(py), sum(ev), count(*) FROM c").fetchall()[0]
     return {"persona_anios": int(py), "eventos": int(ev), "celdas": int(n)}
 
 
-def impute(con: duckdb.DuckDBPyConnection, rng: np.random.Generator) -> dict:
+def impute(con: duckdb.DuckDBPyConnection, rng: np.random.Generator) -> dict[str, Any]:
     """Replace table m by m0 with a drawn year for every year-9999 emigrant; return how many fell in 2008-2018.
 
     The year is drawn from the emigrant's 2002 municipality's declared years (2002-2018, as counts); a municipality

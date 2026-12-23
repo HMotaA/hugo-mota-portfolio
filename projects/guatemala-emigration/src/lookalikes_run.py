@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -15,7 +16,7 @@ from src.dataset import DEPT_CODES
 from src.themes import build_indices, load_config
 
 
-def type_posterior(fit: dict, counts: np.ndarray, k: int) -> np.ndarray:
+def type_posterior(fit: dict[str, Any], counts: np.ndarray, k: int) -> np.ndarray:
     """Return the 192 x k posterior with column t-1 for type t (raw classes renumbered by ht.numbering)."""
     post = lca.posterior(ht.X, fit["pi"], fit["theta"])
     num = ht.numbering(post.argmax(axis=1), counts, k)

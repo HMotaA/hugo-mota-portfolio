@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -16,7 +17,7 @@ from src.dataset import DEPT_CODES
 SAMPLES = {"desarrollo": False, "prueba": True}
 
 
-def types_of(fit: dict, counts: np.ndarray, k: int) -> np.ndarray:
+def types_of(fit: dict[str, Any], counts: np.ndarray, k: int) -> np.ndarray:
     """Type 1..k of each of the 192 patterns: modal class of the fit, numbered by ht.numbering."""
     raw = lca.posterior(ht.X, fit["pi"], fit["theta"]).argmax(axis=1)
     num = ht.numbering(raw, counts, k)
