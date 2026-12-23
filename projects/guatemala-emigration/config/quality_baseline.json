@@ -465,12 +465,6 @@
   "tests/test_vision_reader.py"
  ],
  "mypy": {
-  "src/compare.py": {
-   "type-arg": 2
-  },
-  "src/gmm_full_check.py": {
-   "type-arg": 1
-  },
   "src/household_assets.py": {
    "misc": 1
   },
@@ -527,22 +521,6 @@
   "src/person_years.py": {
    "misc": 1,
    "type-arg": 2
-  },
-  "src/predict_base.py": {
-   "no-any-return": 1,
-   "type-arg": 1
-  },
-  "src/predict_ml.py": {
-   "type-arg": 2
-  },
-  "src/predict_ml_posthoc.py": {
-   "type-arg": 3
-  },
-  "src/seed_check.py": {
-   "type-arg": 2
-  },
-  "src/step9.py": {
-   "type-arg": 3
   }
  }
 }
