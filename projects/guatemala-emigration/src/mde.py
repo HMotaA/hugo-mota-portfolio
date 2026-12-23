@@ -68,7 +68,7 @@ def main(argv: list[str]) -> int:
     pred_csv, out_json = argv
     res = summary(pd.read_csv(pred_csv), SEED, N_SIM)
     Path(out_json).write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps({m: v["mde"] for m, v in res["modelos"].items()}))
+    print(json.dumps({m: v["mde"] for m, v in res["modelos"].items()}))  # noqa: T201 - one result line
     return 0
 
 

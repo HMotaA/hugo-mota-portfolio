@@ -107,7 +107,7 @@ def main(argv: list[str]) -> int:
     sc.to_csv(out / "puntajes.csv", index=False)
     per_department(pred).to_csv(out / "errores_departamento.csv", index=False)
     (out / "sanidad.json").write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps({"conclusion": report["conclusion"]}))
+    print(json.dumps({"conclusion": report["conclusion"]}))  # noqa: T201 - one result line
     return 0
 
 
