@@ -67,6 +67,6 @@ Minor findings (stale lines, small wording, vocabulary) are kept with the four r
 
 | # | Finding | Status | Fix |
 |---|---|---|---|
-| F28 | Pillow 12.3.0 has a published vulnerability (CVE-2026-137940) | Reported by `pip-audit`; whether our use is affected is not checked | Update the pin after Hugo's yes (installs, stop S3) |
+| F28 | Pillow 12.3.0 has 4 published vulnerabilities; version 13.0.0 fixes 3 of them | Reported by `pip-audit`; whether our use is affected is not checked | Update the pin after Hugo's yes (installs, stop S3) |
 | F29 | The workflow checks fail 13 times: actions not pinned to a commit, `pip install` without hashes, no secret scan, no Dependabot. 11 of them are in the Customer Behavior Lab's workflow | Reported | A separate PR for the shared repository |
 | F30 | Style and format (tests and scripts), 5 repository hazards, 1 SQL hazard, bandit, 1 complex function | Triage not done | Fix or accept each with a reason, then `--verify` |
