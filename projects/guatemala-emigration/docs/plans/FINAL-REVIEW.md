@@ -1,9 +1,10 @@
 # Final review (T-903), 2026-12-23, at commit b082cfd
 
-**Verdict: not finished.** The headline numbers reproduce. The suppression does not hold, several public sentences are
+**Verdict: not finished.** The headline numbers reproduce. The suppression did not hold (now fixed), several public sentences are
 wrong or mislabelled, and some promised analyses were never run.
 
-**Local only until the privacy fix (F1) is merged:** this file says how the hidden counts can be recovered. It prints none.
+**Update, 2026-12-23:** section 1 is fixed and merged (PR 36, `0c9a50f`, D-40). The rest is planned in
+`docs/plans/REVIEW-FIXES.md`.
 
 **How it was done.** Four fresh Claude reviewers read the project cold: statistics of Parts 1 to 3; Part 4 and the AI
 evaluations; the public story; code and privacy. None had seen it before, but all are the same model family as the
@@ -13,11 +14,12 @@ author, so this is not an independent-lab audit. "Confirmed" means the author th
 
 | # | Finding | Status | Fix |
 |---|---|---|---|
-| F1 | All 17 hidden municipal counts can be recovered exactly. The department error tables (`reports/prediccion/`, `reports/prueba/`) carry up to 16 decimals over all municipalities, and the predictions of the hidden rows are shown | Confirmed: one solution in each of the 6 departments; the 15 development ones match the true counts | Error tables over shown municipalities only; blank the predictions of hidden rows; round overall scores; add this attack as a test. Rounding alone to 2 decimals leaves 3 candidates in departments 2 and 10 |
-| F2 | D-11 in `docs/data-decisions.md` and `reports/data_quality.json` print one hidden count. The agent's document tool returned it in 3 development runs (dev-0, dev-2, dev-4), in the tool trace, not in an answer | Confirmed | Remove it from both files and the 3 traces; scan tracked text for hidden counts; correct "never returned a hidden value" in `docs/results-agent.md` |
-| F3 | `data/derived/` holds 15 of the 17 counts in clear | Confirmed; decided and disclosed in D-35 | Keep D-35; say so in the README beside "published tables pass the suppression rules" |
-| F4 | `src/suppress.py` passes a dropped cell, an unknown level, a filter that matches nothing, and two hidden cells that share a remainder of 2 | Confirmed on synthetic tables | Fail on each; require a wider range |
-| F5 | The suppression audit covers 15 files, not every table with counts | Reported; the reviewer found no shown cell under its minimum in the others | Fail when a table with counts is in no family or exemption |
+| F1 | Hidden municipal counts could be worked out from figures published over all municipalities | Confirmed. **Fixed:** PR 36 | Rounded, withheld or taken over shown municipalities; a permanent test |
+| F2 (fixed, PR 36) | D-11 in `docs/data-decisions.md` and `reports/data_quality.json` print one hidden count. The agent's document tool returned it in 3 development runs (dev-0, dev-2, dev-4), in the tool trace, not in an answer | Confirmed | Remove it from both files and the 3 traces; scan tracked text for hidden counts; correct "never returned a hidden value" in `docs/results-agent.md` |
+| F3 (fixed, PR 36: disclosed) | `data/derived/` holds 15 of the 17 counts in clear | Confirmed; decided and disclosed in D-35 | Keep D-35; say so in the README beside "published tables pass the suppression rules" |
+| F4 (fixed, PR 36) | `src/suppress.py` passes a dropped cell, an unknown level, a filter that matches nothing, and two hidden cells that share a remainder of 2 | Confirmed on synthetic tables | Fail on each; require a wider range |
+| F5 (fixed, PR 36) | The suppression audit covers 15 files, not every table with counts | Reported; the reviewer found no shown cell under its minimum in the others | Fail when a table with counts is in no family or exemption |
+| F31 (fixed, PR 36) | Found during the fix, missed by the reviewers: shares by municipality type and the test calibration figures exposed hidden counts too | Confirmed | Rounded, withheld or taken over shown municipalities |
 
 No census row, household key or secret was found in git. The counts are municipal totals that can be computed from INE's
 public microdata. The 2 test-department counts are a new exposure that D-35 did not cover.
@@ -54,6 +56,7 @@ public microdata. The 2 test-department counts are a new exposure that D-35 did 
 | # | Finding | Status | Fix |
 |---|---|---|---|
 | F23 | Two 2002 cells (Cuadro A5, Retalhuleu, rows 2 and 4, "has to work") are 12 and 6 in our data; both scans show 9. The total holds either way, so the check could not see it. No model uses them | Confirmed on the images | Hugo approves the correction (runbook) |
+| F32 | 15 municipal rows in five 2002 tables do not add up to their printed row total, by 2 to 64: A2 Baja Verapaz 2, 7; A5 Quetzaltenango 10, 17 and Retalhuleu 2, 4 (F23); A8 San Marcos 20, 25, 26; D1 Huehuetenango 0, 1, 3, 6; D5 Chiquimula 8, 9. Every column adds up, so the published check could not see it | Confirmed by adding each row, found while planning the fixes. Whether each is our reading or INE's print is not checked. A2, A8 and D5 hold model inputs | Read each row on the scans; add row totals to the check |
 | F24 | Resumable runs reuse old results after inputs change | Confirmed on synthetic data; no sign it touched a published number | Hash of inputs beside each cache |
 | F25 | `summaries` run on the masked files silently writes different errors | Confirmed for departments 3, 7, 14 and 16 | Raise on a missing count |
 | F26 | A stranger can't rebuild the results from the README | Reported | One "Reproduce" section |
