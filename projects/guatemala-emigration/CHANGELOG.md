@@ -2,6 +2,13 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-23: style debt cleared in `src` (branch feat/gtm-m9-style)
+
+- The 100 style findings left in `src` from the 2026-12-16 baseline are cleared: 45 fixed (mostly limits written as
+  bare numbers, now named) and 55 exempted, each with its reason on the line. No published number or file changed.
+- `tests/test_style_clean.py` keeps it so: it fails on a new finding, an exemption without a reason, a kind of
+  exemption not on its list, or a named limit whose value changes.
+
 ## 2026-12-22: type debt cleared in `src` (branch feat/gtm-m9-close)
 
 - The 88 type findings accepted as a baseline on 2026-12-16 are fixed: `mypy --strict` now reports none in the 77

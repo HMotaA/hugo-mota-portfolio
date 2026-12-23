@@ -994,3 +994,20 @@ Nothing else in M3 waits on this choice.
 - **Checks:** the reference passed all 1,236 tests before the first brief. Planted, 3 of 3 caught: a bare `dict` back
   in a cleared module, the same hidden by `type: ignore`, and zero starts returning `None` again.
 - **Still in the baseline:** 460 ruff findings (352 in tests, 100 in `src`, 8 in scripts) and 95 files not in ruff's format.
+
+### Style debt in `src` (B-119 to B-125, branch feat/gtm-m9-style, cut at 60b4ebc, 2026-12-23)
+
+- Hugo's word: "Resume Guatemala" (2026-12-23), after pausing Qwen for another job the night before.
+- 100 ruff findings in 36 modules: 93 went to the coder in seven briefs, 7 in `src/suppress.py` were the judge's. All
+  seven runs were accepted at the first attempt, byte-identical to the reference.
+- **Fixed, 45:** 34 bare numbers named, 4 redundant `int(len(...))`, 4 list additions, 1 reused loop variable, 1
+  `subprocess.run` without `check`, 1 `main` too complex (`part4_robust.py`, split into `write_b`).
+- **Exempted with a reason, 55:** 30 one-line command results, 13 functions with many explicit inputs, 11 SQL strings
+  built only from module constants and the raw folder's path, 1 call to our own R scripts. These follow the reasons
+  already used in M1 to M8; they are not fixes.
+- **No computation changed:** with the new names put back as numbers, 24 of the 36 modules parse to the same code as
+  before. The other 12 differ only by the rewrites above. The suppression audit report came out byte-identical.
+- **Checks:** all 1,362 tests passed on the reference, shuffled, over ten processes. Planted, 6 of 6 caught: a limit
+  changed, an exemption with no reason, a bare number back, a new kind of exemption, `write_b` with wrong keys, the
+  wrong list of recalibrated models.
+- **Still in the baseline:** 360 ruff findings (352 in tests, 8 in scripts) and 95 files not in ruff's format.

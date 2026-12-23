@@ -1645,3 +1645,68 @@ brief's command, and should have been named.
 - **Tests:** `tests/test_type_clean.py` (no mypy finding and no `type: ignore` in each cleared module) and the tightened
   ratchet baseline, both red on the old code; the modules' own tests. **Mypy findings left in `src`:** 0.
 - **Comparison:** byte-identical to the reference. **Tool log:** 13 calls (8 edits), 0 findings.
+
+## B-119: style findings in the prediction, diagram and municipal check modules (M9, style debt)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 6 files, 198.3 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** compare, seed_check, dagchecks, gap_map, gmm_full_check, knn_graph. The calibration limits (slope 0.8 to 1.2, coverage 0.80 to 0.97) are now defined once, in `compare.py`.
+- **Tests:** `tests/test_style_clean.py` and the tightened ratchet baseline, both red on the old code; the modules' own
+  tests. **Ruff findings left in the project:** 433.
+- **Comparison:** byte-identical to the reference. **Tool log:** 27 calls (19 edits), 0 findings.
+
+## B-120: style findings in the Part 2 and spatial modules (M9, style debt)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 6 files, 137.6 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** part2, spatial, spatial_refits, spatial_stability, residual_checks, rlog. The 0.8 sign-agreement limit is now defined once, in `part2.py`; `rlog.py` says `check=False` (it checks the exit
+  code itself).
+- **Tests:** `tests/test_style_clean.py` and the tightened ratchet baseline, both red on the old code; the modules' own
+  tests. **Ruff findings left in the project:** 413.
+- **Comparison:** byte-identical to the reference. **Tool log:** 30 calls (23 edits), 0 findings.
+
+## B-121: style findings in the household modules (M9, style debt)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 5 files, 152.7 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** rebuild, person_years, household_assets, household_types_run, lca. Exemptions only: no code line changes.
+- **Tests:** `tests/test_style_clean.py` and the tightened ratchet baseline, both red on the old code; the modules' own
+  tests. **Ruff findings left in the project:** 396.
+- **Comparison:** byte-identical to the reference. **Tool log:** 24 calls (17 edits), 0 findings.
+
+## B-122: style findings in the look-alike, emigrant and remittance modules (M9, style debt)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 4 files, 115.0 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** lookalikes, lookalikes_run, emigrant_tables, remittances. Years and answer codes get names; two list additions are unpacked instead.
+- **Tests:** `tests/test_style_clean.py` and the tightened ratchet baseline, both red on the old code; the modules' own
+  tests. **Ruff findings left in the project:** 384.
+- **Comparison:** byte-identical to the reference. **Tool log:** 20 calls (14 edits), 0 findings.
+
+## B-123: style findings in the Part 4 run modules (M9, style debt)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 3 files, 248.4 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** part4_bakeoff, part4_outputs, part4_robust. In `part4_robust.py`, the run (b) loops leave `main` and become `write_b`; in `part4_bakeoff.py`, the recalibrated
+  models are read from the rows' version instead of by counting rows.
+- **Tests:** `tests/test_style_clean.py` and the tightened ratchet baseline, both red on the old code; the modules' own
+  tests. **Ruff findings left in the project:** 374.
+- **Comparison:** byte-identical to the reference. **Tool log:** 19 calls (12 edits), 0 findings.
+
+## B-124: style findings in six command modules (M9, style debt)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 6 files, 43.9 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** dataset, geo2018, mde, predict_ml_posthoc, step9, summaries. One exemption per file: no code line changes.
+- **Tests:** `tests/test_style_clean.py` and the tightened ratchet baseline, both red on the old code; the modules' own
+  tests. **Ruff findings left in the project:** 368.
+- **Comparison:** byte-identical to the reference. **Tool log:** 8 calls (6 edits), 0 findings.
+
+## B-125: style findings in five command and Part 4 modules (M9, style debt)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 5 files, 41.7 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** target2018, types_muni, part4_final, part4_locked, part4_tables. Exemptions only: no code line changes.
+- **Tests:** `tests/test_style_clean.py` and the tightened ratchet baseline, both red on the old code; the modules' own
+  tests. **Ruff findings left in the project:** 360.
+- **Comparison:** byte-identical to the reference. **Tool log:** 9 calls (8 edits), 0 findings.
