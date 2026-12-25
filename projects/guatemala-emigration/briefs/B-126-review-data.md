@@ -205,5 +205,5 @@ index 6dbe8a1..f0cfec3 100644
 - After your last edit, run all of these again and stop only when that final run passes:
   `.venv/bin/python -m pytest -q tests/test_site_findings.py tests/test_site_export.py && .venv/bin/python -m mypy src && .venv/bin/python -m ruff check src && .venv/bin/python -m ruff format --check src/site_findings.py src/site_export.py`
 
-Reference ran: the whole suite `pytest -q` 1,497 of 1,498 (the one failure was a long line in a test file, since fixed);
-`npm --prefix site run check` 202 of 202.
+Reference ran: `.venv/bin/python -m pytest -q` (1498 of 1498) and `npm --prefix site run check` (202 of 202), 2026-12-24.
+One test, `test_run_coder_refuses_before_starting_the_coder`, was run again on its own: ReelSaver's job had been running.
