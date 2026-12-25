@@ -21,6 +21,7 @@ CLASSES = {"mas": "more", "menos": "less", "ninguno": "none"}
 MANIFEST_TABLE = "reports/emigrantes/emigrantes_sexo_edad.csv"
 SIZE_TABLE = "reports/robustez/sin_reagregar_comparacion.csv"
 DESK_INDEX = "agent/recorded/index.json"
+DESK_SCORES = "results/agent/sealed.json"
 PERIODS = ["2008-2012", "2013-2018", "no_declarado"]
 DEV_DEPARTMENTS = 18
 SIGNIFICANT = 3
@@ -138,9 +139,10 @@ def manifest(t: pd.DataFrame, size: pd.DataFrame) -> dict[str, Any]:
 
 
 def desk(root: Path) -> dict[str, Any]:
-    """Return the recorded run's note and its answers in index order.
+    """Return the recorded run's note, the bars it missed and its answers in index order.
 
-    Each answer is the index's qid, kind, question and run, then the answer file's DESK_KEYS. Raises ValueError when
+    barras_fallidas names the metrics of DESK_SCORES whose "pass" is false, in file order. Each answer is the index's
+    qid, kind, question and run, its editor's note or None, then the answer file's DESK_KEYS. Raises ValueError when
     an answer file's qid differs from its index entry.
     """
     index = json.loads((root / DESK_INDEX).read_text(encoding="utf-8"))
@@ -149,8 +151,11 @@ def desk(root: Path) -> dict[str, Any]:
         record = json.loads((root / entry["file"]).read_text(encoding="utf-8"))
         if record["qid"] != entry["qid"]:
             raise ValueError(f"answer file {entry['file']} has qid {record['qid']}, index says {entry['qid']}")
-        answers.append({k: entry[k] for k in ("qid", "kind", "question", "run")} | {k: record[k] for k in DESK_KEYS})
-    return {"nota": index["note"], "respuestas": answers}
+        head = {k: entry[k] for k in ("qid", "kind", "question", "run")} | {"nota_editor": entry.get("editor_note")}
+        answers.append(head | {k: record[k] for k in DESK_KEYS})
+    metrics = json.loads((root / DESK_SCORES).read_text(encoding="utf-8"))["metrics"]
+    missed = [name for name, m in metrics.items() if not m["pass"]]
+    return {"nota": index["note"], "barras_fallidas": missed, "respuestas": answers}
 
 
 def write_json(obj: dict[str, Any], path: Path) -> None:
