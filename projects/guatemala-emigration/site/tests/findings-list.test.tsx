@@ -5,7 +5,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import type { Findings } from "../src/data/types";
 import { FindingsList } from "../src/findings/FindingsList";
-import { DOCS, part4Line } from "../src/findings/words";
+import { DOCS, part4Line, urbanPeopleLine } from "../src/findings/words";
 
 const data = JSON.parse(readFileSync(resolve(process.cwd(), "public/data/hallazgos.json"), "utf8")) as Findings;
 
@@ -17,7 +17,7 @@ describe("FindingsList", () => {
     expect(container.firstElementChild?.className).toBe("findings-list");
     const articles = [...container.querySelectorAll("article.finding")];
     expect(articles.map((a) => a.querySelector("h3")?.textContent)).toEqual([
-      "Two kinds of municipality",
+      "No stable types of municipality",
       "What holds",
       "No model beat earlier emigration",
       "Who left, year by year",
@@ -35,7 +35,7 @@ describe("FindingsList", () => {
       ].map((d) => `${DOCS}/${d}`),
     );
     expect(articles[0]?.querySelectorAll(":scope > p:not(.finding-source)")).toHaveLength(3);
-    expect(articles[2]?.querySelectorAll(":scope > p")[2]?.textContent).toBe(
+    expect(articles[2]?.querySelectorAll(":scope > p")[3]?.textContent).toBe(
       "The 4 test departments, opened once afterwards and not a clean holdout, question this finding.",
     );
     expect(articles[3]?.querySelector("p")?.textContent).toBe(part4Line(data.parte4));
@@ -52,9 +52,15 @@ describe("FindingsList", () => {
         "2.05 (1.38 to 3.05)",
         "holds",
         "loses its signal",
+        "not tested: its table was left out",
+      ],
+      [
+        "Education, within departments",
+        "1.25 (1.05 to 1.49)",
+        "does not hold",
+        "holds on one of two graphs",
         "held in 200 of 200 readings",
       ],
-      ["Education, within departments", "1.25 (1.05 to 1.49)", "does not hold", "holds", "held in 200 of 200 readings"],
       [
         "Distance to the Mexican border, within departments",
         "0.596 (0.392 to 0.907)",
@@ -64,6 +70,9 @@ describe("FindingsList", () => {
       ],
     ]);
     expect(rows.map((r) => r.firstElementChild?.tagName)).toEqual(["TH", "TH", "TH", "TH"]);
-    expect(document.querySelector(".findings-verdict")?.textContent).toBe("Only urban share holds under every check.");
+    expect(document.querySelector(".findings-verdict")?.textContent).toBe(
+      "Only urban share holds under every check in this table.",
+    );
+    expect(document.querySelector(".findings-verdict + p")?.textContent).toBe(urbanPeopleLine(data.parte4));
   });
 });

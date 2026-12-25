@@ -32,7 +32,7 @@ describe("Findings", () => {
   it("reads data/hallazgos.json from the base path into a section headed What else the study found", async () => {
     const urls = stubFetch({ status: 200, body: data });
     render(<Findings base="/base/" />);
-    await screen.findByText("Two kinds of municipality");
+    await screen.findByText("No stable types of municipality");
     expect(FINDINGS_PATH).toBe("data/hallazgos.json");
     expect(urls).toEqual(["/base/data/hallazgos.json"]);
     const section = screen.getByRole("region", { name: "What else the study found" });
@@ -54,7 +54,7 @@ describe("Findings", () => {
   it("shows the lead, then the six findings, then the ecological sentence once loaded", async () => {
     stubFetch({ status: 200, body: data });
     const { container } = render(<Findings base="/" />);
-    await screen.findByText("Two kinds of municipality");
+    await screen.findByText("No stable types of municipality");
     expect(LEAD).toBe(
       "Six more findings, each with its number, its interval where it has one, and how firm it is by the rules " +
         "written before the results. Each links to the document it comes from.",
@@ -89,7 +89,7 @@ describe("Findings", () => {
     expect(alert.querySelector("p")?.textContent).toBe("The findings did not load.");
     expect(container.querySelector(".ecological")?.textContent).toBe(ECOLOGICAL);
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
-    await screen.findByText("Two kinds of municipality");
+    await screen.findByText("No stable types of municipality");
     expect(screen.queryByRole("alert")).toBeNull();
     expect(urls).toHaveLength(2);
   });
