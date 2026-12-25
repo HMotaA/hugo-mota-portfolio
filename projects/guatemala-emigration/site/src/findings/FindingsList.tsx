@@ -41,12 +41,16 @@ export function FindingsList({ data }: { data: Findings }) {
       <Finding
         title="What holds"
         lines={[
-          "Four 2002 conditions met the pre-registered rule: an interval that excludes zero, and the same sign in at least 80% of 200 refits that each leave out 3 departments. Two later checks narrow them.",
+          "Four 2002 conditions met the pre-registered rule: an interval that excludes zero, and the same sign in at least 80% of 200 refits that each leave out 3 departments. Checks run after the results narrow them.",
+          "Holm corrects for testing 12 conditions at once. The spatial term lets neighbouring municipalities resemble each other, with neighbours drawn in two ways.",
         ]}
         doc="results-part2.md"
       >
         <table className="findings-table">
-          <caption>The four associations, per standard deviation of each condition</caption>
+          <caption>
+            The four associations, per standard deviation of each condition: 58.8 km for the border distance, 26.7 points
+            for urban share. Within a department both usually differ by less.
+          </caption>
           <thead>
             <tr>
               <th scope="col">Condition</th>

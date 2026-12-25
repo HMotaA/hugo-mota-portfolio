@@ -111,16 +111,16 @@ export function typesTitle(f: Findings["tipos"]): string {
 export function typesLines(f: Findings["tipos"]): [string, string, string] {
   const byShare = [...f.grupos].sort((a, b) => b.cuota - a.cuota);
   const shares = byShare
-    .map((g) => `type ${g.tipo} (${g.municipios} municipalities): ${storedPct(g.cuota)}, 95% interval ${storedPct(g.ic[0])} to ${storedPct(g.ic[1])}`)
+    .map((g) => `type ${g.tipo} (${g.municipios} municipalities): ${storedPct(g.cuota)}`)
     .join("; ");
   const grade = f.estable
     ? `The ${f.municipios} development municipalities fall into ${f.k} types by their 2002 conditions, stable by the pre-registered rule.`
-    : `No way of sorting the ${f.municipios} development municipalities into types by their 2002 conditions passes the pre-registered rule. The rule's fallback, ${f.k} types, is shown only as a rough split.`;
+    : `No number of types of the ${f.municipios} development municipalities, by their 2002 conditions, passes the pre-registered rule. A split into ${f.k} types comes back when the data are resampled, but finer splits fit better and do not come back, so it is shown only as a rough split.`;
   const lead = `${grade} Households with someone who left in 2008–2018: ${shares}.`;
   const [low, high] = f.razon.ic;
-  const reading = low <= 1 && high >= 1 ? "so the gap could be chance" : "so the gap is more than chance";
+  const reading = low <= 1 && high >= 1 ? "so the data cannot rule out no gap" : "so chance alone is an unlikely explanation";
   const [higher, both] = f.razon.departamentos;
-  const ratio = `Type 2's share is ${f.razon.valor} times type 1's, but the 95% interval is ${low} to ${high} when whole departments are resampled, ${reading}. Type 2 is higher in ${higher} of the ${both} departments that have both types.`;
+  const ratio = `Type 2's share is ${f.razon.valor} times type 1's. With whole departments resampled (computed after the results), the 95% interval is ${low} to ${high}, ${reading}. Type 2 is higher in ${higher} of the ${both} departments that have both types.`;
   const diffs = f.diferencias
     .map((d) => `${INPUT_WORDS[d.entrada] ?? d.entrada} (${signed(d.tipo_2)} against ${signed(d.tipo_1)} standard deviations)`)
     .join(", ");
@@ -135,7 +135,7 @@ export function predictionLines(p: Findings["prediccion"]): [string, string, str
     : `None of the ${p.modelos} models beat the baseline that uses only earlier emigration.`;
   const best = `The best, ${MODEL_WORDS[p.mejor] ?? p.mejor}, had an estimated gain in mean absolute error of ${signed(p.mejora)} percentage points (95% interval ${signed(p.ic[0])} to ${signed(p.ic[1])}); the rule needed at least 0.5 with the interval above zero.`;
   const [least, most] = p.detecta;
-  const power = `With 18 departments, that rule could reliably find only gains of ${least.toFixed(2)} to ${most.toFixed(2)} points, depending on the model. A smaller gain could exist and go unseen.`;
+  const power = `With 18 departments, a gain had to be at least ${least.toFixed(2)} to ${most.toFixed(2)} points, depending on the model, to be found 4 times in 5 (computed after the results). A smaller gain could exist and go unseen.`;
   return [verdict, best, power];
 }
 
