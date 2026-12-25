@@ -88,6 +88,7 @@ index 7dfc8d8..7e500f2 100644
 +  const power = `With 18 departments, a gain had to be at least ${least.toFixed(2)} to ${most.toFixed(2)} points, depending on the model, to be found 4 times in 5 (computed after the results). A smaller gain could exist and go unseen.`;
    return [verdict, best, power];
  }
+ 
 ```
 
 ## How to work
