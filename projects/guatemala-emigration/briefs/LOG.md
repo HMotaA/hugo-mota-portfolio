@@ -1766,3 +1766,15 @@ brief's command, and should have been named.
 - **Files:** map/steps.ts, MapLegend.tsx, ScrollMap.tsx, ManifestTable.tsx, Limits.tsx, DeskTickets.tsx.
 - **Tests:** `site/tests/{map-legend,scroll-map,manifest-table,limits,desk,desk-tickets}.test.tsx`.
 - **Comparison:** byte-identical to the reference. **Tool log:** 8 calls (7 edits), 0 findings.
+
+## B-133: the map marks the step most in view (M9, final review PR A)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 1 file, 22 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Why:** a bug older than this branch. The observer lists only the steps that changed, and the page picked among
+  those, so with step 2 fully in view it settled on step 3 (40 of 40 loads at 1440 px). The browser test passed about
+  70% of the time because it could catch step 2 in passing; the gate failed on it by chance.
+- **Files:** map/ScrollMap.tsx.
+- **Tests:** `site/tests/scroll-map.test.tsx` (new case) and `site/e2e/map.spec.ts`, which now checks the marked step
+  after scrolling settles. Old code: 30 of 30 repeats fail at 1440 px. With the fix: 300 of 300 pass.
+- **Comparison:** byte-identical to the reference. **Tool log:** 4 calls (2 edits), 0 findings.

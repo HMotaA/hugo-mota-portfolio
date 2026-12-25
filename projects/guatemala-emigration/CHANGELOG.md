@@ -13,6 +13,7 @@ Newest first. Every change gets an entry.
 - **Now stated:** the gains the prediction rule could detect, the checks of the causal diagram, the bars the scan
   readers and the assistant missed, the recalibration changed after results, and the boundary sources.
 - **Reopened:** the audit card of Parts 1 to 3 said "pass" for sensitivity runs that nobody had run.
+- **Map fixed:** on a laptop the scroll map could stop on the next step while the current one was still in full view.
 - No model was refitted and no pre-registered verdict changed. The final review and its fix plan are published.
 
 ## 2026-12-23: hidden counts can no longer be worked out from published figures (branch feat/gtm-m9-privacy)

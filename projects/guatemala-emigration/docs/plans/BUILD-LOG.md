@@ -1050,3 +1050,5 @@ Nothing else in M3 waits on this choice.
 - **My mistakes on the way:** three briefs failed their dry run (no reference run named; my script cut a folder name
   out of a URL, then a blank last line out of a diff), so none reached the coder in that state. The first full gate then failed on
   `test_coder_note.py`: I had logged seven runs without updating the coder note's counts.
+- **A bug the gate found by chance:** the map could settle on the wrong step (B-133). The browser test hid it for days
+  because it accepted a value seen in passing. Lesson: a browser test of a settled state waits for it, then checks.
