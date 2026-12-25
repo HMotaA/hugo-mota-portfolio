@@ -158,13 +158,13 @@ describe("ScrollMap table", () => {
     expect(yrs[0]).toBe("200813,584");
     expect(yrs[11]).toBe("Not declared12,368");
     expect(tables[2]?.querySelector("caption")?.textContent).toBe(
-      "Municipalities by emigration in 2018 against the 2002 prediction (90% level)",
+      "Municipalities by 2008–2018 emigration against the 2002 prediction (90% level)",
     );
     expect([...(tables[2]?.querySelectorAll("tbody tr") ?? [])].map((r) => r.textContent)).toEqual([
       "More than predicted15",
       "Less than predicted10",
       "No clear gap289",
-      "Too few households to publish17",
+      "Too few to publish17",
     ]);
     fireEvent.click(button);
     expect(container.querySelectorAll("table")).toHaveLength(0);

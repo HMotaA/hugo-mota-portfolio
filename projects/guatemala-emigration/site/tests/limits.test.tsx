@@ -31,7 +31,7 @@ describe("Limits", () => {
     ]);
     expect(LIMITS).toHaveLength(6);
     expect(container.querySelector(".limits-lead")?.textContent?.replace(/\s+/g, " ")).toBe(
-      "The rules for each test were committed before its results were read; later changes are dated amendments, and results computed afterwards are labelled as such.",
+      "The rules for each test were committed before its results were read, with the exceptions disclosed in the documents below; later changes are dated amendments, and results computed afterwards are labelled as such.",
     );
   });
 

@@ -35,7 +35,7 @@ describe("words", () => {
   it("states the run, the bars it missed and how the answers were chosen", () => {
     expect(deskLine(desk)).toBe(
       "These 12 answers were recorded from the one sealed run of the study's assistant, which missed 4 of the 7 " +
-        "bars set before it ran: exact numbers, right sources, no wording violations and a valid answer format every " +
+        "bars set before it ran: exact numbers, right sources, following the wording rules and a valid answer format every " +
         "time. They were chosen from the answers that passed every check, and each one is shown as recorded.",
     );
     expect(deskLine({ nota: "no bars", barras_fallidas: [], respuestas: desk.respuestas.slice(0, 2) })).toBe(

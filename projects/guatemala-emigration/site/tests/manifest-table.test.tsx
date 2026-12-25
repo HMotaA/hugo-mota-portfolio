@@ -70,7 +70,7 @@ describe("ManifestTable", () => {
   it("is a captioned table that names its coverage and the left-out test departments", () => {
     render(<ManifestTable manifest={manifest} />);
     const table = screen.getByRole("table", {
-      name: "Who left in 2008 to 2018 and was still abroad in 2018, or gave no year, by sex and age at leaving (18 development departments; the 4 test departments are left out)",
+      name: "People who left in 2008 to 2018 and were still abroad, plus those with no declared year, by sex and age at leaving (18 development departments; the 4 test departments are left out)",
     });
     expect(table.className).toBe("manifest");
     expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual([
