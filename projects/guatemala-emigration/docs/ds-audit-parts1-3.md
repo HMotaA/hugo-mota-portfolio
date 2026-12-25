@@ -80,12 +80,16 @@ audit's 83 counted a different set of 5.
 
 ## Blocked claims (now)
 
-- None blocked outright. Every flagged claim now carries its disclosure beside the number it affects.
+- **Reopened 2026-12-24 (E1):** no claim may say it holds without the municipalities affected by later splits, over
+  2009–2018, or for either bound on undeclared years, until those runs exist. No public page says so.
+- Nothing else is blocked. Every flagged claim carries its disclosure beside the number it affects.
 - What stays weak, as written in the results docs: education and the border distance (they fail Holm, and the border
   fails both spatial graphs); earlier emigration (between 18 departments, and it fails both spatial graphs); any GP
   reading (intervals from the kernel alone where the noise sits at its floor).
 
 ## Still open
+
+0. **The three promised sensitivity runs of E1** (added 2026-12-24; `docs/plans/REVIEW-FIXES.md`, PR C).
 
 1. ~~The spatial stability refits (200 subsets per spatial model).~~ Done 2026-12-15 (`docs/rule-spatial-stability.md`,
    B-049, B-053): 4,000 fits, none failed, no R warnings. Urban share held on both graphs; education held on Delaunay

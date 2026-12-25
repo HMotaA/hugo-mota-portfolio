@@ -21,7 +21,8 @@ the sign holds in at least 80% of 200 refits that each leave out 3 departments.
 
 In words, within the same department, a municipality 16 km farther from the Mexican border has about 13% lower odds of
 a household with a recent emigrant (the table's row is per 58.8 km, the spread over all 18 departments; 15.9 km is the spread
-within a department), and one with a 27-point higher urban share about 25% lower odds. Departments with
+within a department), and one with a 20-point higher urban share, also the spread within a department, about 19%
+lower odds (the table's row is per 26.7 points). Departments with
 more emigration in 1992–2002 had more in 2008–2018 (a between-department association across only 18 departments).
 More educated municipalities had higher odds, but with income unmeasured this is an association, not an effect.
 **How firm each one is** (see "Multiple comparisons" and the spatial sections below): only the urban share holds

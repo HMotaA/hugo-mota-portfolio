@@ -42,7 +42,8 @@ prediction is 1.28 points below the mean municipal share (calibration-in-the-lar
   fit large municipalities better. That score is secondary by pre-registration and decides nothing.
 - They are **over-confident**: slopes of 0.70–0.76 mean that where two of their predictions differ by 1 on the log-odds
   scale, the outcomes differ by only 0.70–0.76 on average. Their predictions still vary less than the outcomes do
-  (standard deviation 0.67 to 0.94 against 1.16 on that scale, over the 251 municipalities whose count is shown).
+  (standard deviation 0.67 to 0.94 against 1.16 on that scale, over the 251 municipalities whose count is shown;
+  the slopes are over all 266).
   Corrected 2026-12-24: this said the predictions vary more.
 - The Gaussian process with earlier emigration inside the kernel fails (slope 0.06): a department-level value acts
   like a department label, which a held-out department cannot use. Putting it in the linear mean fixes that, as the

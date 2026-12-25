@@ -4,12 +4,12 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-24: public claims corrected after the final review (branch feat/gtm-m9-claims)
 
-- **Two false statements corrected.** 90% of the households assigned to the third household type had no emigrant, not
-  97%. And Part 4's run without counting emigrants back did refit the other traits: without the add-back, ages 25–29
+- **Two false statements corrected.** 90% of the households assigned to the third household type had no emigrant (by the
+  upper-bound test; 93% by the main definition), not 97%. And Part 4's run without counting emigrants back did refit the other traits: without the add-back, ages 25–29
   have an odds ratio of 5.77 instead of 9.79, and services and housing survive a Holm adjustment.
 - **The site says who it counts:** people who left in 2008 to 2018 and were still abroad, not everyone abroad in 2018.
 - **Municipality types:** the title is now "No stable types". The ratio between the two types, 2.11, has a 95%
-  interval from 0.91 to 3.61 when whole departments are resampled, so the gap could be chance (computed after).
+  interval from 0.91 to 3.61 when whole departments are resampled, so the data cannot rule out no gap (computed after).
 - **Now stated:** the gains the prediction rule could detect, the checks of the causal diagram, the bars the scan
   readers and the assistant missed, the recalibration changed after results, and the boundary sources.
 - **Reopened:** the audit card of Parts 1 to 3 said "pass" for sensitivity runs that nobody had run.

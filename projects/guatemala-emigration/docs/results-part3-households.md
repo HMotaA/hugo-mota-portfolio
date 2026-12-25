@@ -58,8 +58,8 @@ used to screen people.
   - **Why it matters:** the rebuild can put back emigrants, but not members who moved within Guatemala or died, and
     it assumes each listed emigrant lived in the household in 2008. If those assumptions fail, emigrant households
     look larger than they were, which pushes them into type 3. Leaving the emigrants out errs the other way.
-  - **Reading:** the pre-registered rebuild gives 7.2%; the two versions bound type 3's share between 3.95% and
-    7.2%. **That type 3 is the high-emigration type depends on the rebuild.**
+  - **Reading:** the pre-registered rebuild gives 7.2%; the version without the add-back gives 3.95%. Neither is
+    shown to be a bound. **That type 3 is the high-emigration type depends on the rebuild.**
 - **Check method (agglomerative clustering, Hamming, average linkage, k = 3): weak agreement, ARI 0.27.** On 192
   patterns, average linkage groups by different answers than the size gradient the latent classes find. The types
   are a reading of these data, not the only partition.
@@ -102,7 +102,7 @@ declared. Every table sums to Part 1's development totals; no cell was under 10.
     differences are the two decision-4 tests, not what sets it apart. Any page shows the size and children first.
 - **Look-alikes:** 449,116 (447,111–453,602) households without an emigrant in 2008–2018 (upper-bound test) are expected to belong to
   type 3: in practice, large families with young children in 2008 that had no emigrant. Of the 464,597 households
-  assigned to type 3, 90% (419,025, below) had none. (Corrected 2026-12-24: this said 97%, which divided the expected
+  assigned to type 3, 90% (419,025, below) had none by that same upper-bound test, and 93% by the main definition. (Corrected 2026-12-24: this said 97%, which divided the expected
   count by the assigned one, two different bases.) That 95% interval, by 200 matched refits, covers refit noise
   only, not department clustering, the rebuild, or the choice of the high type.
   - Per municipality: `parecidos_municipio.csv`. All 266 counts are at least 50 (the smallest is 93.5), so no cell

@@ -42,7 +42,7 @@ the other 17 departments, scores 0.012447; a rate per sex and 5-year age band sc
 sex and age alone give 52%.
 
 All three models were too confident: a slope below 1 means that where two predictions differ by 1 on the log-odds
-scale, the observed rates differ by less than 1 on average, in a department the model had not seen.
+scale, the observed rates differ by less than 1 on that same scale, on average, in a department the model had not seen.
 
 ## 2. The recalibration map: pre-registered and amended (Amendment 1)
 
@@ -154,7 +154,8 @@ person who left counts in a household that includes them; without it, each one c
 out themselves and every other emigrant, and a household whose 2018 members were all born later falls in the 1–2
 band. Neither count is shown to be a bound, so the true association with size is not identified, and size stays
 reported but not read. Children reverse too (1.44 and 1.65 against 0.73 and 0.42).
-Every other term was refitted in the same run, 41 in all (corrected 2026-12-24: this said they were not). Two readings
+All 41 terms were refitted in that run, 36 of them not about size or children (corrected 2026-12-24: this said they
+were not). Two readings
 move with the way size is counted (descriptive, computed after). Age: the odds ratio of ages 25–29 is 5.77 without the
 add-back, against 9.79 with it. Municipal inputs: services (p = 0.03) and housing (p = 0.01) survive the Holm adjustment
 without the add-back, and do not with it; earlier emigration, education and farm work survive in both, and the urban

@@ -13,6 +13,7 @@ from src.site_findings import holm
 ROOT = Path(__file__).resolve().parents[1]
 MUNICIPAL = 12
 LEVEL = 0.05
+THIRD = 3
 
 
 def text(name: str) -> str:
@@ -33,6 +34,7 @@ def municipal_holm(name: str) -> dict[str, float]:
 
 GONE = [
     ("README.md", "Every rule below was committed before the result"),
+    ("README.md", "Every rule was committed before"),
     ("README.md", "every result was audited afterwards"),
     ("README.md", "only association that holds under every check**"),
     ("docs/model-card.md", "only urban share holds under every check |"),
@@ -43,6 +45,10 @@ GONE = [
     ("docs/results-part4.md", "were larger than the observed ones"),
     ("docs/results-prediction.md", "vary more than the outcomes do"),
     ("docs/results-part2.md", "59 km farther"),
+    ("docs/results-part3-municipios.md", "spread less than the outcomes, so large"),
+    ("docs/results-part3-municipios.md", "lost more households to emigration"),
+    ("docs/results-part3-households.md", "bound type 3's share between"),
+    ("README.md", "could only find gains of"),
     ("docs/ds-audit-parts1-3.md", "| E1 promised sensitivity runs | pass"),
 ]
 
@@ -72,7 +78,8 @@ def test_part4_without_the_add_back() -> None:
     doc = text("docs/results-part4.md")
     terms = report("robustez/sin_reagregar_coeficientes.csv").set_index("termino")["or"]
     full = report("probabilidades/coeficientes.csv").set_index("termino")["or"]
-    assert f"in the same run, {len(terms)} in all" in doc
+    others = [t for t in terms.index if not t.startswith(("size_", "kids_"))]
+    assert f"All {len(terms)} terms were refitted in that run, {len(others)} of them not about size" in doc
     assert f"25\u201329 is {terms['age_b25']:.2f} without the add-back, against {full['age_b25']:.2f} with it" in doc
     without = municipal_holm("robustez/sin_reagregar_coeficientes.csv")
     main = municipal_holm("probabilidades/coeficientes.csv")
@@ -87,7 +94,10 @@ def test_share_of_type_3_without_an_emigrant() -> None:
     doc = text("docs/results-part3-households.md")
     shares = report("tipos_hogares/cuotas.csv")
     assert (shares.select_dtypes("number") == 464597).any().any()
-    assert f"{100 * 419025 / 464597:.0f}% (419,025, below) had none" in doc
+    main = shares[(shares["corrida"] == "principal") & (shares["tipo"] == THIRD)].iloc[0]
+    assert f"{100 * 419025 / 464597:.0f}% (419,025, below) had none by that same upper-bound test" in doc
+    assert f"{100 * (1 - main['cuota']):.0f}% by the main definition" in doc
+    assert round(1 - main["cuota_sup"], 2) == round(419025 / 464597, 2)
 
 
 def test_border_distance_per_within_department_spread() -> None:
@@ -103,6 +113,19 @@ def test_border_distance_per_within_department_spread() -> None:
     doc = text("docs/results-part2.md")
     assert f"{sd:.0f} km farther from the Mexican border has about {lower:.0f}% lower odds" in doc
     assert f"{sd:.1f} km is the spread within a department" in doc
+
+
+def test_urban_share_per_within_department_spread() -> None:
+    d = pd.read_csv(ROOT / "data/derived/dataset_dev.csv")
+    u = 100 * d["a1__urbana"] / d["a1__poblacion_total"]
+    within = u - u.groupby(d["departamento"]).transform("mean")
+    sd = math.sqrt((within**2).sum() / (len(d) - d["departamento"].nunique()))
+    m = report("part2_models.csv")
+    row = m[(m["termino"] == "Urban__urbana") & ~m["modelo"].str.endswith("_directo")].iloc[0]
+    lower = 100 * (1 - math.exp(row["estimado"] * sd / u.std()))
+    for name in ("README.md", "docs/results-part2.md"):
+        assert f"{sd:.0f}-point higher urban share" in text(name)
+        assert f"about {lower:.0f}% lower odds" in text(name)
 
 
 def test_predictions_vary_less_than_outcomes() -> None:

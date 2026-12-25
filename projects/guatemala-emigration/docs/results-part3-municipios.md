@@ -78,14 +78,14 @@ deviation). Types are numbered by urban share, which uses no outcome.
   in type 1 (a ratio of 2.1), and the intervals do not overlap. Those intervals resample municipalities, not
   departments, and 88 of the 108 type-2 municipalities sit in 5 departments (13, 14, 7, 16 and 9). Part of the gap
   may be department-level, so the intervals are narrower than a department-aware interval would be. **When whole
-  departments are resampled, the ratio is 2.11 (95% CI 0.91 to 3.61), so the gap could be chance**; type 2
+  departments are resampled, the ratio is 2.11 (95% CI 0.91 to 3.61), so the data cannot rule out no gap**; type 2
   is higher in 5 of the 9 departments that have both types (added 2026-12-24, computed after;
   `reports/tipos_municipios/razon.json`, `scripts/type_ratio.py`). The 65 test municipalities, assigned
   afterwards, show the same gap (8.3% against 3.8%).
 - Earlier emigration, a department-level figure, is about the same in both types (6.2% and 6.3%). The 2018 gap is
   therefore not simply "places that already sent people", though a department-level rate is a coarse measure.
-- This is an ecological comparison of places. It says which kinds of municipalities lost more households to
-  emigration, not that being Maya or poor makes people leave. The type 2 profile also mixes several conditions
+- This is an ecological comparison of places. It describes which group of municipalities had the higher share of
+  households with an emigrant in these data, not that being Maya or poor makes people leave. The type 2 profile also mixes several conditions
   (identity, housing, schooling, household size and border distance) that this step cannot separate; Part 2's
   per-theme models are the place for that.
 - The status stays **unstable by the rule**. The two-type split is the only one that reproduces, but the rule asks
@@ -131,8 +131,9 @@ before, was removed for the same reason.
 
 **Limits, beside the numbers.**
 - Model (c) is miscalibrated on the development folds (pooled slope 0.70, outside 0.8–1.2), and its 90% intervals
-  covered 88.3% of development and 96.9% of test municipalities. The flags inherit that: a slope below 1 means the
-  model's predictions spread less than the outcomes, so large observed shares tend to sit above their prediction.
+  covered 88.3% of development and 96.9% of test municipalities. The flags inherit that: a slope below 1 means
+  that differences between predictions are larger than the matching differences in outcomes. Separately, the predictions
+  vary less than the outcomes, so large observed shares tend to sit above their prediction (corrected 2026-12-24).
 - The intervals are wide and lopsided (they are built on the logit scale), so a flag says the gap's sign is clear,
   not that its size is known.
 - The interval leaves out the binomial noise of the observed share; every municipality has at least 545 households,
