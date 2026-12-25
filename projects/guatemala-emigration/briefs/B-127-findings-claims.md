@@ -1,7 +1,8 @@
 # Brief B-127: findings say no more than their numbers (exact-code brief, edits to 3 files)
 
 ## Goal
-Edit `site/src/data/types.ts`, `site/src/findings/words.ts`, `site/src/findings/FindingsList.tsx` exactly as below. The tests named at the end must pass. Do not edit any test.
+Edit `site/src/data/types.ts`, `site/src/findings/words.ts`, `site/src/findings/FindingsList.tsx` exactly as below. The tests must pass:
+`site/tests/findings-words.test.tsx`, `site/tests/findings-lines.test.tsx`, `site/tests/findings-list.test.tsx`, `site/tests/findings.test.tsx`. Do not edit any test.
 
 ## Files to read (only these; everything else you need is in this brief)
 - `site/src/data/types.ts`
@@ -104,7 +105,7 @@ index da3bfd6..7dfc8d8 100644
 --- a/site/src/findings/words.ts
 +++ b/site/src/findings/words.ts
 @@ -6,6 +6,8 @@ import type { Findings, FindingHolds } from "../data/types";
- export const DOCS = "https://github.com/HMotaA/hugo-mota-portfolio/blob/feat/guatemala-emigration/docs";
+ export const DOCS = "https://github.com/HMotaA/hugo-mota-portfolio/blob/feat/guatemala-emigration/projects/guatemala-emigration/docs";
  export const HOLM_LEVEL = 0.05;
  export const Z_95 = 1.96;
 +// The one row whose only input was outside the reading-error simulation (docs/results-part2.md, Reading error).
