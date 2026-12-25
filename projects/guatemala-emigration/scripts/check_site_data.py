@@ -141,6 +141,9 @@ def check_desk(desk: dict, root: Path) -> list[str]:
     """Problems in the desk: every answer equal to its recorded file, sources on every answer, reasons on refusals."""
     index = json.loads((root / "agent" / "recorded" / "index.json").read_text(encoding="utf-8"))
     out = [] if desk["nota"] == index["note"] else ["desk note differs from agent/recorded/index.json"]
+    metrics = json.loads((root / "results" / "agent" / "sealed.json").read_text(encoding="utf-8"))["metrics"]
+    if sorted(desk["barras_fallidas"]) != sorted(k for k in metrics if metrics[k]["pass"] is False):
+        out.append("desk missed bars differ from results/agent/sealed.json")
     if [a["qid"] for a in desk["respuestas"]] != [e["qid"] for e in index["answers"]]:
         out.append("desk questions differ from agent/recorded/index.json")
         return out
@@ -149,6 +152,8 @@ def check_desk(desk: dict, root: Path) -> list[str]:
         bad = [k for k in DESK_FROM_INDEX if a[k] != e[k]] + [k for k in DESK_FROM_FILE if a[k] != rec[k]]
         if bad:
             out.append(f"desk answer {a['qid']}: {', '.join(bad)} differ from the recorded run")
+        if a["nota_editor"] != e.get("editor_note"):
+            out.append(f"desk answer {a['qid']}: its editor's note differs from the index")
         if a["refused"] and not a["refusal_reason"]:
             out.append(f"desk answer {a['qid']} refuses without a reason")
         if not a["refused"] and not a["citations"]:
@@ -183,10 +188,13 @@ def _check_holding(got: list[dict], rep: Path) -> list[str]:
     ps = sorted(p)
     holm_sorted = [min(1.0, max((len(ps) - j) * ps[j] for j in range(i + 1))) for i in range(len(ps))]
     holm = [holm_sorted[ps.index(x)] for x in p]
-    spatial = {
-        (r["modelo"], r["termino"]): float(r["estimado"]) / float(r["ee"])
-        for r in _rows(rep / "espacial" / "sensibilidad_espacial.csv")
-    }
+    spatial, knn5 = (
+        {
+            (r["modelo"], r["termino"]): float(r["estimado"]) / float(r["ee"])
+            for r in _rows(rep / folder / "sensibilidad_espacial.csv")
+        }
+        for folder in ("espacial", "espacial_knn5")
+    )
     claims = {r["claim"]: [int(r["holds"]), int(r["of"])] for r in _rows(rep / "budget" / "claims.csv")}
     want = sorted(
         (
@@ -196,6 +204,7 @@ def _check_holding(got: list[dict], rep: Path) -> list[str]:
                 "estimado": float(r["estimado"]),
                 "holm": h,
                 "z": spatial[(r["modelo"], r["termino"])],
+                "z5": knn5[(r["modelo"], r["termino"])],
                 "lecturas": claims[FINDING_CLAIMS[r["termino"]]],
             }
             for r, h in zip(theme, holm, strict=True)
@@ -210,6 +219,7 @@ def _check_holding(got: list[dict], rep: Path) -> list[str]:
             (g["estimado"], w["estimado"]),
             (g["holm"], w["holm"]),
             (g["z_espacial"], w["z"]),
+            (g["z_espacial_knn5"], w["z5"]),
             (g["razon_odds"], math.exp(w["estimado"])),
             *zip(g["razon_odds_ic"], [math.exp(x) for x in w["ic"]], strict=True),
             *zip(g["ic"], w["ic"], strict=True),
@@ -219,10 +229,33 @@ def _check_holding(got: list[dict], rep: Path) -> list[str]:
     return out
 
 
+def _check_added(hz: dict, rep: Path) -> list[str]:
+    """Return problems in the figures added after the final review: type ratio, detectable gain, Part 4's urban Holm."""
+    out: list[str] = []
+    ratio = json.loads((rep / "tipos_municipios" / "razon.json").read_text(encoding="utf-8"))
+    want = {
+        "valor": ratio["razon"],
+        "ic": ratio["ic"],
+        "departamentos": [ratio["tipo_2_mayor"], ratio["departamentos_con_ambos"]],
+    }
+    if hz["tipos"]["razon"] != want:
+        out.append("findings: the type ratio is not its report")
+    mde = [m["mde"] for m in json.loads((rep / "prediccion" / "mde.json").read_text("utf-8"))["modelos"].values()]
+    if [f"{x:.2f}" for x in hz["prediccion"]["detecta"]] != [f"{min(mde):.2f}", f"{max(mde):.2f}"]:
+        out.append("findings: the detectable gain is not its report")
+    rows = _rows(rep / "probabilidades" / "coeficientes.csv")[-12:]
+    p = {r["termino"]: 2 * NormalDist().cdf(-abs(float(r["estimado"]) / float(r["ee"]))) for r in rows}
+    ps = sorted(p.values())
+    k = ps.index(p["Urban__urbana"])
+    if not _near(hz["parte4"]["urbana_holm"], min(1.0, max((len(ps) - j) * ps[j] for j in range(k + 1)))):
+        out.append("findings: Part 4's urban share is not its report")
+    return out
+
+
 def check_findings(hz: dict, root: Path) -> list[str]:
     """Problems in the short findings, recomputed from the report files by another path than src/site_findings.py."""
     rep = root / "reports"
-    out = _check_holding(hz["se_sostiene"], rep)
+    out = _check_holding(hz["se_sostiene"], rep) + _check_added(hz, rep)
     dev = sorted(
         (r for r in _rows(rep / "tipos_municipios" / "cuotas.csv") if r["muestra"] == "desarrollo"),
         key=lambda r: int(r["tipo"]),

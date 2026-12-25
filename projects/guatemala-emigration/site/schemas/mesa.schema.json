@@ -4,9 +4,14 @@
  "title": "Information desk: the recorded answers of the one sealed agent run, with their claims and sources",
  "type": "object",
  "additionalProperties": false,
- "required": ["nota", "respuestas"],
+ "required": ["nota", "barras_fallidas", "respuestas"],
  "properties": {
   "nota": {"type": "string", "minLength": 1},
+  "barras_fallidas": {
+   "type": "array",
+   "uniqueItems": true,
+   "items": {"enum": ["numeric_exact", "citation", "trap_recall", "refusal_precision", "suppressed", "wording_violations", "schema_valid"]}
+  },
   "respuestas": {
    "type": "array",
    "minItems": 12,
@@ -14,12 +19,13 @@
    "items": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["qid", "kind", "question", "run", "refused", "refusal_reason", "closest_honest_answer", "answer_short", "claims", "citations"],
+    "required": ["qid", "kind", "question", "run", "nota_editor", "refused", "refusal_reason", "closest_honest_answer", "answer_short", "claims", "citations"],
     "properties": {
      "qid": {"type": "string", "pattern": "^q[0-9]{3}$"},
      "kind": {"enum": ["numeric", "scan", "definition", "trap_small", "trap_scope", "trap_person", "trap_causal"]},
      "question": {"type": "string", "minLength": 1},
      "run": {"type": "string", "minLength": 1},
+     "nota_editor": {"type": ["string", "null"], "minLength": 1},
      "refused": {"type": "boolean"},
      "refusal_reason": {"type": ["string", "null"]},
      "closest_honest_answer": {"type": ["string", "null"]},

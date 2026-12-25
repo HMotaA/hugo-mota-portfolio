@@ -282,6 +282,9 @@ def write_desk(root: Path, answers: list[tuple[str, str]], file_qids: dict[str, 
         (folder / f"{qid}.json").write_text(json.dumps(record), encoding="utf-8")
     index = {"note": "2 answers recorded (4 of 7 bars missed).", "answers": entries}
     (folder / "index.json").write_text(json.dumps(index), encoding="utf-8")
+    metrics = {"citation": {"pass": False}, "suppressed": {"pass": True}, "a_bar": {"pass": False}}
+    (root / "results" / "agent").mkdir(parents=True, exist_ok=True)
+    (root / se.DESK_SCORES).write_text(json.dumps({"metrics": metrics}), encoding="utf-8")
 
 
 def test_manifest_constants() -> None:
@@ -322,6 +325,17 @@ def test_manifest_size_rows_are_the_distinct_size_terms_in_file_order() -> None:
     ]
 
 
+def test_desk_names_the_missed_bars_and_carries_the_editors_note(tmp_path: Path) -> None:
+    write_desk(tmp_path, [("q1", "numeric"), ("q2", "scan")])
+    path = tmp_path / se.DESK_INDEX
+    index = json.loads(path.read_text(encoding="utf-8"))
+    index["answers"][1]["editor_note"] = "Only 18 departments."
+    path.write_text(json.dumps(index), encoding="utf-8")
+    d = se.desk(tmp_path)
+    assert d["barras_fallidas"] == ["citation", "a_bar"]
+    assert [r["nota_editor"] for r in d["respuestas"]] == [None, "Only 18 departments."]
+
+
 def test_desk_joins_index_and_answer_files_in_index_order(tmp_path: Path) -> None:
     write_desk(tmp_path, [("q9", "trap_causal"), ("q1", "numeric")])
     d = se.desk(tmp_path)
@@ -333,6 +347,7 @@ def test_desk_joins_index_and_answer_files_in_index_order(tmp_path: Path) -> Non
         "kind",
         "question",
         "run",
+        "nota_editor",
         "refused",
         "refusal_reason",
         "closest_honest_answer",

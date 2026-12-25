@@ -2,7 +2,7 @@
 
 Cost to undo: costly. It changes public copy, published 2002 values and the audit cards.
 
-**Status:** draft, awaiting Hugo's approval (2026-12-23).
+**Status:** approved by Hugo, 2026-12-24, with every recommendation below ("Approve the plan"). Each merge still needs his word.
 **Why:** the final review (`docs/plans/FINAL-REVIEW.md`) found 32 problems. The 6 privacy ones are merged (PR 36). This
 plan covers the other 26, F6 to F30 and F32.
 

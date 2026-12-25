@@ -39,7 +39,18 @@
     "tipo_1": -0.496,
     "tipo_2": 0.726
    }
-  ]
+  ],
+  "razon": {
+   "valor": 2.11,
+   "ic": [
+    0.91,
+    3.61
+   ],
+   "departamentos": [
+    5,
+    9
+   ]
+  }
  },
  "se_sostiene": [
   {
@@ -56,6 +67,7 @@
    ],
    "holm": 0.000508,
    "z_espacial": -4.29,
+   "z_espacial_knn5": -4.19,
    "lecturas": [
     200,
     200
@@ -75,6 +87,7 @@
    ],
    "holm": 0.0046,
    "z_espacial": 1.51,
+   "z_espacial_knn5": 0.957,
    "lecturas": [
     200,
     200
@@ -94,6 +107,7 @@
    ],
    "holm": 0.114,
    "z_espacial": 2.36,
+   "z_espacial_knn5": 1.71,
    "lecturas": [
     200,
     200
@@ -113,6 +127,7 @@
    ],
    "holm": 0.141,
    "z_espacial": -0.631,
+   "z_espacial_knn5": -0.593,
    "lecturas": [
     200,
     200
@@ -127,12 +142,17 @@
    -0.13,
    0.72
   ],
-  "supera": false
+  "supera": false,
+  "detecta": [
+   0.7,
+   1.31
+  ]
  },
  "parte4": {
   "eventos": 126202,
   "persona_anios": 78047224,
-  "ganador": "logistica"
+  "ganador": "logistica",
+  "urbana_holm": 0.172
  },
  "remesas": {
   "hogares_si": 278057,

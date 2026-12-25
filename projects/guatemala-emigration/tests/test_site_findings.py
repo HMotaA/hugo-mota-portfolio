@@ -46,6 +46,11 @@ def spatial() -> pd.DataFrame:
     )
 
 
+def knn5() -> pd.DataFrame:
+    """The same refit on the other graph, with other estimates."""
+    return spatial().assign(estimado=[-0.27, -0.8, 0.2, -0.18, 2.0])
+
+
 def budget() -> pd.DataFrame:
     """The reading-error claims."""
     return pd.DataFrame({"claim": ["border", "urban", "earlier"], "holds": [200, 199, 200], "of": [200, 200, 200]})
@@ -59,7 +64,7 @@ def test_holm_by_hand() -> None:
 
 
 def test_holding_rows_order_and_values() -> None:
-    rows = sf.holding(models(), spatial(), budget())
+    rows = sf.holding(models(), spatial(), knn5(), budget())
     assert [r["termino"] for r in rows] == ["Urban__urbana", "emig_previa_1992_2002_pct", "dist_frontera_mx_km"]
     p = [
         math.erfc(abs(e / s) / math.sqrt(2))
@@ -75,6 +80,7 @@ def test_holding_rows_order_and_values() -> None:
         "razon_odds_ic": [float(f"{math.exp(-0.44):.3g}"), float(f"{math.exp(-0.16):.3g}")],
         "holm": float(f"{adj[0]:.3g}"),
         "z_espacial": float(f"{-0.28 / 0.065:.3g}"),
+        "z_espacial_knn5": float(f"{-0.27 / 0.065:.3g}"),
         "lecturas": [199, 200],
     }
     assert rows[2]["holm"] == float(f"{adj[3]:.3g}")
@@ -84,7 +90,7 @@ def test_holding_rows_order_and_values() -> None:
 def test_holding_leaves_out_the_direct_models_from_holm() -> None:
     m = models()
     m.loc[5, "ee"] = 0.0001  # a huge z in the direct model would change Holm's m and order if counted
-    assert sf.holding(m, spatial(), budget()) == sf.holding(models(), spatial(), budget())
+    assert sf.holding(m, spatial(), knn5(), budget()) == sf.holding(models(), spatial(), knn5(), budget())
 
 
 def test_types() -> None:
@@ -101,7 +107,8 @@ def test_types() -> None:
     profiles = pd.DataFrame(
         {"tipo": [1, 2], "A": [0.1, -0.1], "B": [-0.786, 1.15], "C": [0.5, -0.5], "D": [-1.0, 0.0], "E": [0.2, 0.3]}
     )
-    out = sf.types(shares, profiles, {"k": 2, "estable": False})
+    ratio = {"razon": 2.11, "ic": [0.91, 3.61], "departamentos_con_ambos": 9, "tipo_2_mayor": 5, "remuestras": 7}
+    out = sf.types(shares, profiles, {"k": 2, "estable": False}, ratio)
     assert out == {
         "k": 2,
         "estable": False,
@@ -115,7 +122,17 @@ def test_types() -> None:
             {"entrada": "C", "tipo_1": 0.5, "tipo_2": -0.5},
             {"entrada": "D", "tipo_1": -1.0, "tipo_2": 0.0},
         ],
+        "razon": {"valor": 2.11, "ic": [0.91, 3.61], "departamentos": [5, 9]},
     }
+
+
+def test_urban_holm_uses_only_the_municipal_inputs() -> None:
+    names = [f"m{i}" for i in range(11)]
+    terms = ["sex2", "Urban__urbana", *names[:5], "Urban__urbana", *names[5:]]
+    z = [90.0, 80.0, 4.0, 3.5, 0.1, 0.2, 0.3, 2.5, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+    out = sf.urban_holm(pd.DataFrame({"termino": terms, "estimado": z, "ee": [1.0] * 14}))
+    # third smallest of the last 12: 10 times its own p; the two rows above the block never count
+    assert out == float(f"{10 * math.erfc(2.5 / math.sqrt(2)):.3g}")
 
 
 def test_findings_on_the_committed_reports() -> None:
@@ -127,8 +144,17 @@ def test_findings_on_the_committed_reports() -> None:
         "mejora": 0.32,
         "ic": [-0.13, 0.72],
         "supera": False,
+        "detecta": [0.7, 1.31],
     }
-    assert out["parte4"] == {"eventos": 126202, "persona_anios": 78047224, "ganador": "logistica"}
+    assert out["parte4"] == {
+        "eventos": 126202,
+        "persona_anios": 78047224,
+        "ganador": "logistica",
+        "urbana_holm": 0.172,
+    }
+    assert out["tipos"]["razon"] == {"valor": 2.11, "ic": [0.91, 3.61], "departamentos": [5, 9]}
+    # education: past 1.96 on the Delaunay graph (2.36), short of it on the k = 5 graph
+    assert [abs(r["z_espacial_knn5"]) >= 1.96 for r in out["se_sostiene"]] == [True, False, False, False]
     assert out["remesas"] == {
         "hogares_si": 278057,
         "hogares_no": 2997874,
@@ -169,4 +195,11 @@ def test_prediction_flag_is_any_model_not_the_best(tmp_path: Path, monkeypatch: 
     )
     monkeypatch.setattr(sf, "PREDICTION", str(table))  # an absolute path wins over root
     out = sf.findings(ROOT)["prediccion"]
-    assert out == {"modelos": 2, "mejor": "a", "mejora": 0.9, "ic": [-0.1, 1.9], "supera": True}
+    assert out == {
+        "modelos": 2,
+        "mejor": "a",
+        "mejora": 0.9,
+        "ic": [-0.1, 1.9],
+        "supera": True,
+        "detecta": [0.7, 1.31],
+    }
