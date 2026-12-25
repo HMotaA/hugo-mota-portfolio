@@ -114,8 +114,22 @@ describe("ScrollMap steps", () => {
     expect(current()).toBe("2");
     expect(container.querySelector(".map-flights")).not.toBeNull();
     expect(container.querySelector(".map-legend-lines")).not.toBeNull();
+    act(() => FakeIO.last?.show(2, 0.1));
     act(() => FakeIO.last?.show(1));
     expect(container.querySelector(".map-flights")).toBeNull();
+  });
+
+  it("keeps the step most in view when only a less visible one reports a change", async () => {
+    vi.stubGlobal("IntersectionObserver", FakeIO);
+    serve();
+    const { container } = render(<ScrollMap base="/b/" />);
+    await waitFor(() => expect(container.querySelector("svg.map-stage")).not.toBeNull());
+    const current = () => container.querySelector('.map-steps > li[aria-current="step"]')?.getAttribute("data-step");
+    act(() => FakeIO.last?.show(2, 1));
+    act(() => FakeIO.last?.show(3, 0.35));
+    expect(current()).toBe("2");
+    act(() => FakeIO.last?.show(2, 0.3));
+    expect(current()).toBe("3");
   });
 
   it("keeps the current step when no paragraph is in view", async () => {
