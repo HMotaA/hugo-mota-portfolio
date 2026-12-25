@@ -28,17 +28,17 @@ describe("mapSteps", () => {
 
   it("writes every sentence from the committed data", () => {
     expect(steps.map((s) => s.text)).toEqual([
-      "Huehuetenango leads: 11.28% of its households had someone abroad in 2018, against 4.03% nationally. The shade is each department's share of households, from published municipalities only.",
-      "Each line runs from a department to the year its emigrants left, weighted by people. Of the 180,356 still abroad in 2018 with a declared year, 73.0% left in 2013 to 2018. The census does not record where they went.",
-      "Huehuetenango 11.28%, Quiché 7.99% and Sololá 7.54% of households had someone abroad in 2018.",
-      "The largest year is 2016, with 27,182 people still abroad in 2018. Earlier years count only those who had not returned by 2018, so they are undercounted by design, and 2018 covers part of the year. 12,368 people have no declared year.",
+      "Huehuetenango leads: 11.28% of its households had someone who left in 2008 to 2018 and was still abroad in 2018, against 4.03% nationally. The shade is each department's share of households, from published municipalities only.",
+      "Each line runs from a department to the year its emigrants left, weighted by people. Of the 180,356 who left in 2008 to 2018 and were still abroad, 73.0% left in 2013 to 2018. The census does not record where they went.",
+      "Huehuetenango 11.28%, Quiché 7.99% and Sololá 7.54% of households had someone who left in 2008 to 2018 and was still abroad in 2018.",
+      "The largest year is 2016, with 27,182 people still abroad in 2018. Earlier years count only those who had not returned by 2018, so they are undercounted by design, and 2018 covers part of the year. 12,368 more have no declared year.",
     ]);
   });
 
   it("leaves a hidden national year out of the sums and drops the undeclared sentence when it is hidden", () => {
     const y: Years = { ...years, nacional: years.nacional.map((v, i) => (i === 8 || i === 11 ? null : v)) };
     const s = mapSteps(board, y);
-    expect(s[1]?.text).toContain("Of the 153,174 still abroad in 2018 with a declared year, 68.3% left in 2013 to 2018.");
+    expect(s[1]?.text).toContain("Of the 153,174 who left in 2008 to 2018 and were still abroad, 68.3% left in 2013 to 2018.");
     expect(s[3]?.text).toBe(
       "The largest year is 2017, with 24,661 people still abroad in 2018. Earlier years count only those who had not returned by 2018, so they are undercounted by design, and 2018 covers part of the year.",
     );
@@ -70,7 +70,7 @@ describe("bandLabels", () => {
 describe("MapLegend", () => {
   it("states the unit and base, the national share and one swatch per band", () => {
     const { container } = render(<MapLegend board={board} step={1} />);
-    expect(screen.getByText("Households with someone abroad in 2018 (%), published municipalities")).toBeTruthy();
+    expect(screen.getByText("Households with someone who left, 2008 to 2018 (%), published municipalities")).toBeTruthy();
     expect(screen.getByText("National: 4.03%")).toBeTruthy();
     const items = [...container.querySelectorAll(".map-legend-bands li")];
     expect(items.map((li) => li.textContent)).toEqual(bandLabels(board.cortes));
@@ -81,7 +81,7 @@ describe("MapLegend", () => {
 
   it("adds the line legend only from step 2", () => {
     const line =
-      "Lines: people still abroad in 2018, by year of leaving; width by count. 2018* covers part of the year. No year: the year was not declared.";
+      "Lines: people who left in 2008 to 2018 and were still abroad, by year of leaving; width by count. 2018* covers part of the year. No year: the year was not declared.";
     const { container, rerender } = render(<MapLegend board={board} step={1} />);
     expect(container.querySelector(".map-legend-lines")).toBeNull();
     rerender(<MapLegend board={board} step={2} />);

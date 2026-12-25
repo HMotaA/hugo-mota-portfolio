@@ -24,9 +24,9 @@ describe("railLabel and stageTitle", () => {
   });
 
   it("adds the lines to the title from step 2", () => {
-    expect(stageTitle(1)).toBe("Share of households with someone abroad in 2018, by department");
+    expect(stageTitle(1)).toBe("Share of households with someone who left in 2008 to 2018 and was still abroad, by department");
     expect(stageTitle(2)).toBe(
-      "Share of households with someone abroad in 2018, by department, and emigrants by year of leaving",
+      "Share of households with someone who left in 2008 to 2018 and was still abroad, by department, and emigrants by year of leaving",
     );
   });
 });
