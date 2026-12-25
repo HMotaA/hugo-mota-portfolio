@@ -16,7 +16,7 @@ for (const [w, h] of [
 
     test("shows 22 rows, Huehuetenango first, inside the width, with no axe violations", async ({ page }) => {
       await page.goto("/");
-      const table = page.getByRole("table", { name: "Departures: households with someone abroad in 2018, by department" });
+      const table = page.getByRole("table", { name: "Departures: households with someone who left in 2008 to 2018 and was still abroad, by department" });
       await expect(table).toBeVisible();
       await expect(table.locator("tbody tr")).toHaveCount(22);
       await expect(table.locator("tbody tr").first().locator("th")).toHaveText("Huehuetenango");

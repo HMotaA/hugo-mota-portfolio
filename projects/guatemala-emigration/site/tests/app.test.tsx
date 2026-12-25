@@ -36,6 +36,12 @@ describe("App shell", () => {
     vi.stubGlobal("fetch", vi.fn(() => Promise.resolve(new Response("", { status: 404 }))));
     const { container } = render(<App />);
     expect(container.querySelector("footer > p")?.textContent).toBe("By Hugo Mota, Senior Product Manager.");
+    const credit = container.querySelector("footer > p + p");
+    expect(credit?.textContent).toBe(
+      "Sources: INE Guatemala, 2002 and 2018 censuses. Municipal boundaries: geoBoundaries (Runfola et al. 2020), from " +
+        "CONRED and OCHA, CC BY 3.0 IGO; dissolved to 2002 municipalities and to departments by this study.",
+    );
+    expect(credit?.querySelector("a")?.getAttribute("href")).toBe("https://creativecommons.org/licenses/by/3.0/igo/");
     const trail = screen.getByRole("navigation", { name: "Breadcrumb" });
     expect(trail.parentElement?.tagName).toBe("FOOTER");
     expect([...trail.querySelectorAll("ol > li > a")].map((a) => a.textContent)).toEqual([
