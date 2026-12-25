@@ -10,15 +10,15 @@ const data = JSON.parse(readFileSync(resolve(process.cwd(), "public/data/hallazg
 describe("finding lines", () => {
   it("states the types by share, what sets them apart, and their grade", () => {
     expect(typesLines(data.tipos)).toEqual([
-      "No way of sorting the 266 development municipalities into types by their 2002 conditions passes the pre-registered rule. The rule's fallback, 2 types, is shown only as a rough split. Households with someone who left in 2008–2018: type 2 (108 municipalities): 6.03%, 95% interval 4.79% to 7.55%; type 1 (158 municipalities): 2.87%, 95% interval 2.37% to 3.55%.",
-      "Type 2's share is 2.11 times type 1's, but the 95% interval is 0.91 to 3.61 when whole departments are resampled, so the gap could be chance. Type 2 is higher in 5 of the 9 departments that have both types.",
+      "No number of types of the 266 development municipalities, by their 2002 conditions, passes the pre-registered rule. A split into 2 types comes back when the data are resampled, but finer splits fit better and do not come back, so it is shown only as a rough split. Households with someone who left in 2008–2018: type 2 (108 municipalities): 6.03%; type 1 (158 municipalities): 2.87%.",
+      "Type 2's share is 2.11 times type 1's. With whole departments resampled (computed after the results), the 95% interval is 0.91 to 3.61, so the data cannot rule out no gap. Type 2 is higher in 5 of the 9 departments that have both types.",
       "Type 2 differs from type 1 most in Mayan-language share (+1.15 against −0.786 standard deviations), Maya share (+1.05 against −0.717 standard deviations), household size (+0.726 against −0.496 standard deviations).",
     ]);
     expect(typesLines({ ...data.tipos, estable: true })[0]).toMatch(
       /^The 266 development municipalities fall into 2 types by their 2002 conditions, stable by the pre-registered rule\. Households/,
     );
     const clear = { ...data.tipos, razon: { ...data.tipos.razon, ic: [1.2, 3.61] as [number, number] } };
-    expect(typesLines(clear)[1]).toContain("1.2 to 3.61 when whole departments are resampled, so the gap is more than chance.");
+    expect(typesLines(clear)[1]).toContain("the 95% interval is 1.2 to 3.61, so chance alone is an unlikely explanation.");
     expect(typesTitle(data.tipos)).toBe("No stable types of municipality");
     expect(typesTitle({ ...data.tipos, estable: true })).toBe("Kinds of municipality");
   });
@@ -27,7 +27,7 @@ describe("finding lines", () => {
     expect(predictionLines(data.prediccion)).toEqual([
       "None of the 5 models beat the baseline that uses only earlier emigration.",
       "The best, the Gaussian process with earlier emigration as its linear mean (e), had an estimated gain in mean absolute error of +0.32 percentage points (95% interval −0.13 to +0.72); the rule needed at least 0.5 with the interval above zero.",
-      "With 18 departments, that rule could reliably find only gains of 0.70 to 1.31 points, depending on the model. A smaller gain could exist and go unseen.",
+      "With 18 departments, a gain had to be at least 0.70 to 1.31 points, depending on the model, to be found 4 times in 5 (computed after the results). A smaller gain could exist and go unseen.",
     ]);
     expect(predictionLines({ ...data.prediccion, supera: true })[0]).toBe(
       "At least one of the 5 models beat the baseline that uses only earlier emigration.",

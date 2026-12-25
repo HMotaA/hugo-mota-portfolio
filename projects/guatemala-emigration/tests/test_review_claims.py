@@ -115,6 +115,15 @@ def test_border_distance_per_within_department_spread() -> None:
     assert f"{sd:.1f} km is the spread within a department" in doc
 
 
+def test_site_units_of_the_two_rows() -> None:
+    d = pd.read_csv(ROOT / "data/derived/dataset_dev.csv")
+    geo = pd.read_csv(ROOT / "data/derived/geo_2002.csv").set_index("muni_2002")
+    km = geo.loc[d["muni_2002"], "dist_frontera_mx_km"]
+    urban = 100 * d["a1__urbana"] / d["a1__poblacion_total"]
+    site = text("site/src/findings/FindingsList.tsx")
+    assert f"{km.std(ddof=0):.1f} km for the border distance, {urban.std(ddof=0):.1f} points" in site
+
+
 def test_urban_share_per_within_department_spread() -> None:
     d = pd.read_csv(ROOT / "data/derived/dataset_dev.csv")
     u = 100 * d["a1__urbana"] / d["a1__poblacion_total"]

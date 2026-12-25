@@ -43,7 +43,7 @@ describe("FindingsList", () => {
 
   it("puts the four associations in a table with a verdict per check, then the every-check line", () => {
     render(<FindingsList data={data} />);
-    const table = screen.getByRole("table", { name: "The four associations, per standard deviation of each condition" });
+    const table = screen.getByRole("table", { name: "The four associations, per standard deviation of each condition: 58.8 km for the border distance, 26.7 points for urban share. Within a department both usually differ by less." });
     const rows = within(table).getAllByRole("row").slice(1);
     expect(rows.map((r) => [...r.children].map((c) => c.textContent))).toEqual([
       ["Urban share, within departments", "0.746 (0.649 to 0.858)", "holds", "holds", "held in 200 of 200 readings"],

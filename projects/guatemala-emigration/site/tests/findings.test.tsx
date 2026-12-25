@@ -57,7 +57,7 @@ describe("Findings", () => {
     await screen.findByText("No stable types of municipality");
     expect(LEAD).toBe(
       "Six more findings, each with its number, its interval where it has one, and how firm it is by the rules " +
-        "written before the results. Each links to the document it comes from.",
+        "written before the results and the checks run after them. Each links to the document it comes from.",
     );
     const section = container.querySelector("section");
     expect([...(section?.children ?? [])].map((c) => c.className || c.tagName)).toEqual([
