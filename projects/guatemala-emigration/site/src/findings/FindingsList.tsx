@@ -9,9 +9,12 @@ import {
   part4Line,
   predictionLines,
   readerLines,
+  readingWords,
   remittanceLine,
+  spatialWords,
   typesLines,
-  Z_95,
+  typesTitle,
+  urbanPeopleLine,
 } from "./words";
 
 /** One finding: its title, its lines, and the results document it comes from. */
@@ -34,7 +37,7 @@ function Finding({ title, lines, doc, children }: { title: string; lines: string
 export function FindingsList({ data }: { data: Findings }) {
   return (
     <div className="findings-list">
-      <Finding title="Two kinds of municipality" lines={typesLines(data.tipos)} doc="results-part3-municipios.md" />
+      <Finding title={typesTitle(data.tipos)} lines={typesLines(data.tipos)} doc="results-part3-municipios.md" />
       <Finding
         title="What holds"
         lines={[
@@ -49,7 +52,7 @@ export function FindingsList({ data }: { data: Findings }) {
               <th scope="col">Condition</th>
               <th scope="col">Odds ratio (95% interval)</th>
               <th scope="col">Holm, 12 coefficients</th>
-              <th scope="col">With a spatial term</th>
+              <th scope="col">With a spatial term, twice</th>
               <th scope="col">Reading error</th>
             </tr>
           </thead>
@@ -59,15 +62,14 @@ export function FindingsList({ data }: { data: Findings }) {
                 <th scope="row">{HOLDS_WORDS[r.termino] ?? r.termino}</th>
                 <td>{oddsWords(r)}</td>
                 <td>{r.holm < HOLM_LEVEL ? "holds" : "does not hold"}</td>
-                <td>{Math.abs(r.z_espacial) >= Z_95 ? "holds" : "loses its signal"}</td>
-                <td>
-                  held in {r.lecturas[0]} of {r.lecturas[1]} readings
-                </td>
+                <td>{spatialWords(r)}</td>
+                <td>{readingWords(r)}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <p className="findings-verdict">{everyCheckLine(data.se_sostiene)}</p>
+        <p>{urbanPeopleLine(data.parte4)}</p>
       </Finding>
       <Finding
         title="No model beat earlier emigration"

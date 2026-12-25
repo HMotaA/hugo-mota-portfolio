@@ -99,6 +99,7 @@ export interface FindingHolds {
   razon_odds_ic: [number, number];
   holm: number;
   z_espacial: number;
+  z_espacial_knn5: number;
   lecturas: [number, number];
 }
 
@@ -116,10 +117,11 @@ export interface Findings {
     municipios: number;
     grupos: FindingType[];
     diferencias: { entrada: string; tipo_1: number; tipo_2: number }[];
+    razon: { valor: number; ic: [number, number]; departamentos: [number, number] };
   };
   se_sostiene: FindingHolds[];
-  prediccion: { modelos: number; mejor: string; mejora: number; ic: [number, number]; supera: boolean };
-  parte4: { eventos: number; persona_anios: number; ganador: string };
+  prediccion: { modelos: number; mejor: string; mejora: number; ic: [number, number]; supera: boolean; detecta: [number, number] };
+  parte4: { eventos: number; persona_anios: number; ganador: string; urbana_holm: number };
   remesas: { hogares_si: number; hogares_no: number; municipios: number; municipios_mostrados: number };
   lectores: FindingReader[];
 }
