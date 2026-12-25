@@ -24,6 +24,21 @@ export const SOURCE_KIND_WORDS: Record<DeskCitation["kind"], string> = {
   doc_section: "Study document",
 };
 
+export const BAR_WORDS: Record<string, string> = {
+  numeric_exact: "exact numbers",
+  citation: "right sources",
+  trap_recall: "refusing what it must refuse",
+  refusal_precision: "answering what it can answer",
+  suppressed: "no hidden counts",
+  wording_violations: "no wording violations",
+  schema_valid: "a valid answer format every time",
+};
+
+/** Items as a phrase: "a", "a and b", "a, b and c". */
+export function listWords(items: string[]): string {
+  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1) ?? ""}`;
+}
+
 /** The run's missed bars from its note: "4 of 7 bars missed" gives [4, 7]; null when the note does not say. */
 export function missedBars(nota: string): [number, number] | null {
   const m = /(\d+) of (\d+) bars missed/.exec(nota);
@@ -34,7 +49,8 @@ export function missedBars(nota: string): [number, number] | null {
 export function deskLine(desk: Desk): string {
   const bars = missedBars(desk.nota);
   const run = `These ${desk.respuestas.length} answers were recorded from the one sealed run of the study's assistant`;
-  const missed = bars ? `, which missed ${bars[0]} of its ${bars[1]} bars` : "";
+  const names = listWords(desk.barras_fallidas.map((b) => BAR_WORDS[b] ?? b));
+  const missed = bars ? `, which missed ${bars[0]} of the ${bars[1]} bars set before it ran: ${names}` : "";
   return `${run}${missed}. They were chosen from the answers that passed every check, and each one is shown as recorded.`;
 }
 
@@ -44,7 +60,7 @@ export function sourceDetail(c: DeskCitation): string {
   return c.locator;
 }
 
-/** One recorded answer: badges, the answer, the refusal reason or the claims, and the sources. */
+/** One recorded answer: badges, the answer, any editor's note, the refusal reason or the claims, and the sources. */
 export function AnswerPanel({ answer }: { answer: DeskAnswer }) {
   return (
     <div className="desk-answer" id={`answer-${answer.qid}`}>
@@ -52,6 +68,7 @@ export function AnswerPanel({ answer }: { answer: DeskAnswer }) {
         <span className="badge">AI-inferred</span> <span className="badge">Recorded</span> {answer.run}
       </p>
       <p>{answer.answer_short}</p>
+      {answer.nota_editor ? <p className="desk-note">Editor&apos;s note: {answer.nota_editor}</p> : null}
       {answer.refused ? (
         <p>
           Refused because {REFUSAL_WORDS[answer.refusal_reason ?? ""] ?? answer.refusal_reason ?? "no reason was given"}.

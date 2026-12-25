@@ -71,6 +71,7 @@ export interface DeskAnswer {
   kind: string;
   question: string;
   run: string;
+  nota_editor: string | null;
   refused: boolean;
   refusal_reason: string | null;
   closest_honest_answer: string | null;
@@ -81,6 +82,7 @@ export interface DeskAnswer {
 
 export interface Desk {
   nota: string;
+  barras_fallidas: string[];
   respuestas: DeskAnswer[];
 }
 
