@@ -30,7 +30,7 @@ export const BAR_WORDS: Record<string, string> = {
   trap_recall: "refusing what it must refuse",
   refusal_precision: "answering what it can answer",
   suppressed: "no hidden counts",
-  wording_violations: "no wording violations",
+  wording_violations: "following the wording rules",
   schema_valid: "a valid answer format every time",
 };
 

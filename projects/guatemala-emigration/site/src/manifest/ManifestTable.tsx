@@ -50,8 +50,8 @@ export function ManifestTable({ manifest }: { manifest: Manifest }) {
   return (
     <table className="manifest">
       <caption>
-        Who left in 2008 to 2018 and was still abroad in 2018, or gave no year, by sex and age at leaving (
-        {manifest.departamentos} development departments; the 4 test departments are left out)
+        People who left in 2008 to 2018 and were still abroad, plus those with no declared year, by sex and age at
+        leaving ({manifest.departamentos} development departments; the 4 test departments are left out)
       </caption>
       <thead>
         <tr>

@@ -65,7 +65,7 @@ function FigureTables({ board, years, gap }: { board: Board; years: Years; gap: 
         </tbody>
       </table>
       <table>
-        <caption>Municipalities by emigration in 2018 against the 2002 prediction ({gap.nivel}% level)</caption>
+        <caption>Municipalities by 2008–2018 emigration against the 2002 prediction ({gap.nivel}% level)</caption>
         <thead>
           <tr>
             <th scope="col">Gap</th>

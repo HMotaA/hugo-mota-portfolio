@@ -40,8 +40,8 @@ export function Limits() {
       </ul>
       <h3>How it was built</h3>
       <p className="limits-lead">
-        The rules for each test were committed before its results were read; later changes are dated amendments, and
-        results computed afterwards are labelled as such.
+        The rules for each test were committed before its results were read, with the exceptions disclosed in the
+        documents below; later changes are dated amendments, and results computed afterwards are labelled as such.
       </p>
       <ul className="limits-method">
         {METHOD.map((m) => (

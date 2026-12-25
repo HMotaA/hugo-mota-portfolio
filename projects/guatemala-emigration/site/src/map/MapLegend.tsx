@@ -32,7 +32,7 @@ export function gapItems(gap: Gap): { label: string; fill: string; count: number
     { label: "More than predicted", fill: GAP_FILL.more, count: gap.conteos.more },
     { label: "Less than predicted", fill: GAP_FILL.less, count: gap.conteos.less },
     { label: "No clear gap", fill: GAP_FILL.none, count: gap.conteos.none },
-    { label: "Too few households to publish", fill: HATCH, count: gap.conteos.hidden },
+    { label: "Too few to publish", fill: HATCH, count: gap.conteos.hidden },
   ];
 }
 
@@ -41,7 +41,7 @@ export function MapLegend({ board, step, gap = null }: Props) {
     return (
       <div className="map-legend">
         <p className="map-legend-title">
-          Municipalities, emigration in 2018 against the 2002 prediction ({gap.nivel}% level)
+          Municipalities, 2008–2018 emigration against the 2002 prediction ({gap.nivel}% level)
         </p>
         <ul className="map-legend-gap">
           {gapItems(gap).map((it) => (
