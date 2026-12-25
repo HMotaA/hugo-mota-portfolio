@@ -1039,5 +1039,13 @@ Nothing else in M3 waits on this choice.
 - **Caught before Qwen saw it:** the first wording passed 206 unit tests, but at 375 px a longer sentence covered a map
   heading and at 320 px a table overflowed by 9 px. The browser tests found both, on the reference. Shorter words fixed
   them.
-- **My mistakes on the way:** two briefs failed their dry run (no reference run named; my script cut a folder name out
-  of a URL in the diff), so neither reached the coder.
+- **A cold reviewer then found 22 points in my corrections** (a fresh Claude, so not another lab), among them one false
+  absolute ("one exception"), old errors left beside corrected ones (the slope in Part 3, "emigration in 2018" on the
+  map), and results computed after the fact with no label on the site. 20 were fixed (B-131, B-132 and the documents).
+  Two were left: some statistical terms in the table's headers, which are now explained above it, and an iCloud
+  conflict copy that is not in git.
+- **UI audit:** controls sweep, layout at 375 and 320 px and light tokens pass. axe reports low contrast on the board's
+  last rows only while they flip in (about half a second); after 2 seconds, or with reduced motion, it reports nothing.
+  No stylesheet changed in this branch. The dark rows stay out of scope.
+- **My mistakes on the way:** three briefs failed their dry run (no reference run named; my script cut a folder name
+  out of a URL, then a blank last line out of a diff), so none reached the coder in that state.

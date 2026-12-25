@@ -1750,3 +1750,19 @@ brief's command, and should have been named.
 - **Files:** DepartureBoard.tsx, ManifestTable.tsx, Limits.tsx, App.tsx.
 - **Tests:** `site/tests/{board,manifest,manifest-table,limits,app}.test.tsx`.
 - **Comparison:** byte-identical to the reference. **Tool log:** 14 calls (7 edits), 0 findings.
+
+## B-131: findings sentences a cold reader could misread (M9, final review PR A)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 3 files, 41 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** findings/words.ts, findings/FindingsList.tsx, findings/Findings.tsx.
+- **Tests:** `site/tests/findings-{lines,list}.test.tsx`, `site/tests/findings.test.tsx`; the units against the data in `tests/test_review_claims.py`.
+- **Comparison:** byte-identical to the reference. **Tool log:** 11 calls (7 edits), 0 findings.
+
+## B-132: wording left over from the old claims (M9, final review PR A)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 6 files, 29 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** map/steps.ts, MapLegend.tsx, ScrollMap.tsx, ManifestTable.tsx, Limits.tsx, DeskTickets.tsx.
+- **Tests:** `site/tests/{map-legend,scroll-map,manifest-table,limits,desk,desk-tickets}.test.tsx`.
+- **Comparison:** byte-identical to the reference. **Tool log:** 8 calls (7 edits), 0 findings.
