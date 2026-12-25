@@ -21,6 +21,9 @@ export const STORYLINE =
   "Emigration leaves Guatemala from a few places, and nothing in the 2002 census predicted where people left in " +
   "2008 to 2018 detectably better than where they had already been leaving.";
 
+// The boundary file's licence asks for this credit (data/geo/LICENSES.md).
+export const BOUNDARY_LICENCE = "https://creativecommons.org/licenses/by/3.0/igo/";
+
 export function App() {
   return (
     <>
@@ -50,6 +53,11 @@ export function App() {
       </main>
       <footer>
         <p>By Hugo Mota, Senior Product Manager.</p>
+        <p>
+          Sources: INE Guatemala, 2002 and 2018 censuses. Municipal boundaries: geoBoundaries (Runfola et al. 2020),
+          from CONRED and OCHA, <a href={BOUNDARY_LICENCE}>CC BY 3.0 IGO</a>; dissolved to 2002 municipalities and to
+          departments by this study.
+        </p>
         <nav aria-label="Breadcrumb">
           <ol>
             <li>
