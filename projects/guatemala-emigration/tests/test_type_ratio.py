@@ -24,6 +24,11 @@ def test_committed_report_is_what_the_script_makes() -> None:
     assert tr.summary(ROOT) == COMMITTED
 
 
+def test_csv_holds_the_same_three_numbers() -> None:
+    row = pd.read_csv(ROOT / "reports/tipos_municipios/razon.csv").iloc[0]
+    assert [row["razon"], row["ic_inf"], row["ic_sup"]] == [COMMITTED["razon"], *COMMITTED["ic"]]
+
+
 def test_ratio_recomputed_from_the_published_shares() -> None:
     shares = pd.read_csv(ROOT / "reports/tipos_municipios/cuotas.csv")
     dev = shares[shares["muestra"] == "desarrollo"].set_index("tipo")["cuota_2018"]

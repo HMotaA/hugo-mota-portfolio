@@ -53,4 +53,7 @@ def summary(root: Path) -> dict[str, object]:
 if __name__ == "__main__":
     ROOT = Path(__file__).resolve().parents[1]
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "reports/tipos_municipios/razon.json"
-    out.write_text(json.dumps(summary(ROOT), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    result = summary(ROOT)
+    out.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    row = pd.DataFrame([{"razon": result["razon"], "ic_inf": result["ic"][0], "ic_sup": result["ic"][1]}])
+    row.to_csv(out.with_suffix(".csv"), index=False)  # the same three numbers, for interval_check.py

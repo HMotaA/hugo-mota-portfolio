@@ -101,8 +101,9 @@ declared. Every table sums to Part 1's development totals; no cell was under 10.
     Type 3 is defined mainly by size and children (5+ people, 3+ children under 10); its rural and schooling
     differences are the two decision-4 tests, not what sets it apart. Any page shows the size and children first.
 - **Look-alikes:** 449,116 (447,111–453,602) households without an emigrant in 2008–2018 (upper-bound test) are expected to belong to
-  type 3. That is 97% of type 3's 464,597 households: in practice, large families with young children in 2008
-  that had no emigrant. That 95% interval, by 200 matched refits, covers refit noise
+  type 3: in practice, large families with young children in 2008 that had no emigrant. Of the 464,597 households
+  assigned to type 3, 90% (419,025, below) had none. (Corrected 2026-12-24: this said 97%, which divided the expected
+  count by the assigned one, two different bases.) That 95% interval, by 200 matched refits, covers refit noise
   only, not department clustering, the rebuild, or the choice of the high type.
   - Per municipality: `parecidos_municipio.csv`. All 266 counts are at least 50 (the smallest is 93.5), so no cell
     is hidden.

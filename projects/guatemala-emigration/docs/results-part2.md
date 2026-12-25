@@ -19,13 +19,20 @@ the sign holds in at least 80% of 200 refits that each leave out 3 departments.
 | Earlier emigration 1992–2002 | adjusted association, between 18 departments | 3.37 points | +0.72 (+0.32 to +1.11) | 2.05 | 100% |
 | Education index | adjusted association, within departments | 1 SD of the index | +0.23 (+0.05 to +0.40) | 1.25 | 100% |
 
-In words, within the same department, a municipality 59 km farther from the Mexican border has about 40% lower odds of
-a household with a recent emigrant, and one with a 27-point higher urban share about 25% lower odds. Departments with
+In words, within the same department, a municipality 16 km farther from the Mexican border has about 13% lower odds of
+a household with a recent emigrant (the table's row is per 58.8 km, the spread over all 18 departments; 15.9 km is the spread
+within a department), and one with a 27-point higher urban share about 25% lower odds. Departments with
 more emigration in 1992–2002 had more in 2008–2018 (a between-department association across only 18 departments).
 More educated municipalities had higher odds, but with income unmeasured this is an association, not an effect.
 **How firm each one is** (see "Multiple comparisons" and the spatial sections below): only the urban share holds
-under every check. The border distance and education do not survive a Holm adjustment across the 12 coefficients,
+under every check in this document. The border distance and education do not survive a Holm adjustment across the 12 coefficients,
 and the border distance and earlier emigration lose their signal once a spatial term is added.
+
+**What "total effect" rests on.** The label comes from a causal diagram, and the diagram was checked before any outcome
+model ran (`reports/dag_checks.csv`). Of 21 implied independences, 4 failed after a Holm adjustment, 16 could not be
+judged with so few departments and 1 passed; two arrows were then added from income, which the 2002 report does not
+measure (`docs/prereg-part2.md`, Amendment 1). In the second round all 13 were uninformative, so the data neither
+supports nor contradicts the final diagram, and "total effect" is only as good as that diagram.
 
 **Reading error** (M4, `docs/results-error-budget.md`, rule 5d6375d), for each of the four findings above: Reading
 error: 0 of 200 draws changed a model input, and the claim held in 200 of 200. Not covered: table 16, the department

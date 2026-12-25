@@ -6,6 +6,9 @@ wrong or mislabelled, and some promised analyses were never run.
 **Update, 2026-12-23:** section 1 is fixed and merged (PR 36, `0c9a50f`, D-40). The rest is planned in
 `docs/plans/REVIEW-FIXES.md`.
 
+**Update, 2026-12-24:** section 2 (F6 to F17) and F19 are corrected in PR A of that plan, and so is the audit card's
+"pass" in F18; F18's runs are PR C.
+
 **How it was done.** Four fresh Claude reviewers read the project cold: statistics of Parts 1 to 3; Part 4 and the AI
 evaluations; the public story; code and privacy. None had seen it before, but all are the same model family as the
 author, so this is not an independent-lab audit. "Confirmed" means the author then checked it against the files.
