@@ -6,8 +6,7 @@ Edit `src/site_findings.py`, `src/site_export.py` exactly as below. The tests na
 ## Files to read (only these; everything else you need is in this brief)
 - `src/site_findings.py`
 - `src/site_export.py`
-- **Do not read `docs/`, `data/`, `briefs/`, `reports/`, `agent/`, `results/`, `tests/`, `site/public/`,
-  `site/design/`, `site/tests/`, `site/e2e/`** or any other file. Never install anything.
+- **Do not read `docs/`, `data/`, `briefs/`, `reports/`, `agent/`, `results/`, `tests/`, `site/`** or any other file. Never install anything.
 
 ## Context
 The final review found sentences on the site that lack a number a reader needs. This brief exports those numbers from
@@ -203,5 +202,7 @@ index 6dbe8a1..f0cfec3 100644
 - Only edit `src/site_findings.py`, `src/site_export.py`.
 - Do not edit any test.
 - Every file ends with a newline.
+- Reference ran: the whole suite, 1,498 collected, 1,497 passed (the one failure was a long line in a test file, since
+  fixed); `npm --prefix site run check`, 202 of 202.
 - After your last edit, run all of these again and stop only when that final run passes:
   `.venv/bin/python -m pytest -q tests/test_site_findings.py tests/test_site_export.py && .venv/bin/python -m mypy src && .venv/bin/python -m ruff check src && .venv/bin/python -m ruff format --check src/site_findings.py src/site_export.py`

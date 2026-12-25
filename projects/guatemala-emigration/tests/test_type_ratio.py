@@ -1,4 +1,4 @@
-"""Tests for scripts/type_ratio.py (final review, F11): the ratio of the two types' shares with departments resampled."""
+"""Tests for scripts/type_ratio.py (final review, F11): the ratio of the two types by department."""
 
 import json
 from pathlib import Path
