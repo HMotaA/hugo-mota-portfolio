@@ -32,7 +32,7 @@ export function railLabel(anio: string, last: string): string {
 
 /** The stage's accessible title for a step. */
 export function stageTitle(step: number): string {
-  const fill = "Share of households with someone abroad in 2018, by department";
+  const fill = "Share of households with someone who left in 2008 to 2018 and was still abroad, by department";
   if (step >= GAP_STEP) return "Municipalities with more or less emigration than their 2002 conditions predicted";
   return step >= 2 ? `${fill}, and emigrants by year of leaving` : fill;
 }

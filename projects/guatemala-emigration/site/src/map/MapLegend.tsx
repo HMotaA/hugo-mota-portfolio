@@ -58,7 +58,7 @@ export function MapLegend({ board, step, gap = null }: Props) {
   }
   return (
     <div className="map-legend">
-      <p className="map-legend-title">Households with someone abroad in 2018 (%), published municipalities</p>
+      <p className="map-legend-title">Households with someone who left, 2008 to 2018 (%), published municipalities</p>
       <ol className="map-legend-bands">
         {bandLabels(board.cortes).map((label, i) => (
           <li key={label}>
@@ -70,8 +70,8 @@ export function MapLegend({ board, step, gap = null }: Props) {
       <p className="map-legend-national">National: {P2.format(board.nacional.porcentaje)}%</p>
       {step >= 2 ? (
         <p className="map-legend-lines">
-          Lines: people still abroad in 2018, by year of leaving; width by count. 2018* covers part of the year. No
-          year: the year was not declared.
+          Lines: people who left in 2008 to 2018 and were still abroad, by year of leaving; width by count. 2018* covers
+          part of the year. No year: the year was not declared.
         </p>
       ) : null}
     </div>

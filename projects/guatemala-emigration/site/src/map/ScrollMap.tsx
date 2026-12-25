@@ -24,12 +24,14 @@ function FigureTables({ board, years, gap }: { board: Board; years: Years; gap: 
   return (
     <div className="map-tables">
       <table>
-        <caption>Households with someone abroad in 2018, by department (published municipalities)</caption>
+        <caption>
+          Households with someone who left in 2008 to 2018 and was still abroad, by department (published municipalities)
+        </caption>
         <thead>
           <tr>
             <th scope="col">Department</th>
             <th scope="col">Share of households (%)</th>
-            <th scope="col">Households with someone abroad</th>
+            <th scope="col">Households with someone who left</th>
           </tr>
         </thead>
         <tbody>
@@ -43,7 +45,10 @@ function FigureTables({ board, years, gap }: { board: Board; years: Years; gap: 
         </tbody>
       </table>
       <table>
-        <caption>People still abroad in 2018, by year of leaving (all departments)</caption>
+        <caption>
+          People who left in 2008 to 2018 and were still abroad, by year of leaving (all departments), then those whose
+          year was not declared
+        </caption>
         <thead>
           <tr>
             <th scope="col">Year of leaving</th>
