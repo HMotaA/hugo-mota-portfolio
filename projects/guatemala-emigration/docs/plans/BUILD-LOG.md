@@ -1048,4 +1048,5 @@ Nothing else in M3 waits on this choice.
   last rows only while they flip in (about half a second); after 2 seconds, or with reduced motion, it reports nothing.
   No stylesheet changed in this branch. The dark rows stay out of scope.
 - **My mistakes on the way:** three briefs failed their dry run (no reference run named; my script cut a folder name
-  out of a URL, then a blank last line out of a diff), so none reached the coder in that state.
+  out of a URL, then a blank last line out of a diff), so none reached the coder in that state. The first full gate then failed on
+  `test_coder_note.py`: I had logged seven runs without updating the coder note's counts.
