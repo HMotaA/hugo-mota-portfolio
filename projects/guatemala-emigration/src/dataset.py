@@ -50,11 +50,14 @@ def earlier_rate(cuadro16_path: Path) -> pd.DataFrame:
 
 def build(wide: pd.DataFrame, rate: pd.DataFrame, target_dev: pd.DataFrame) -> pd.DataFrame:
     """Join the earlier rate and the 2002 columns onto the development target, refusing silent losses."""
+    absent = sorted(set(target_dev["muni_2002"].tolist()) - set(wide["muni_2002"].tolist()))
+    if absent:
+        raise ValueError(f"no 2002 row for municipality: {absent}")
     out = target_dev.merge(rate, on="departamento", how="left", validate="many_to_one")
     out = out.merge(wide, on="muni_2002", how="left", validate="one_to_one")
-    if out["emig_previa_1992_2002_pct"].isna().any() or len(out) != len(target_dev):
+    if out["emig_previa_1992_2002_pct"].isna().any():
         missing = sorted(out.loc[out["emig_previa_1992_2002_pct"].isna(), "departamento"].unique().tolist())
-        raise ValueError(f"rows lost in the join, or no earlier rate for department: {missing}")
+        raise ValueError(f"no earlier rate for department: {missing}")
     return out.sort_values("muni_2002").reset_index(drop=True)
 
 

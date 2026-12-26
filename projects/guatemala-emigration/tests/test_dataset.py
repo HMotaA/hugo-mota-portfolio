@@ -143,3 +143,21 @@ def test_build_sorts_by_municipality() -> None:
     rate = pd.DataFrame({"departamento": [6], "emig_previa_1992_2002_pct": [4.79]})
     out = d.build(pd.DataFrame({"muni_2002": [601, 610]}), rate, target)
     assert out["muni_2002"].tolist() == [601, 610]
+
+
+def test_build_refuses_a_municipality_without_a_2002_row() -> None:
+    """Catches a municipality joined to no 2002 row, whose inputs would all be blank; one blank cell is allowed."""
+    target = pd.DataFrame({"muni_2002": [601, 610], "departamento": [6, 6]})
+    rate = pd.DataFrame({"departamento": [6], "emig_previa_1992_2002_pct": [4.79]})
+    blank = pd.DataFrame({"muni_2002": [601, 610], "a1__poblacion_total": [1000.0, None]})
+    assert len(d.build(blank, rate, target)) == 2
+    with pytest.raises(ValueError, match=r"no 2002 row for municipality: \[610\]"):
+        d.build(blank.iloc[:1], rate, target)
+
+
+def test_build_refuses_a_department_without_an_earlier_rate() -> None:
+    """Catches a department missing from the 1992-2002 table, whose earlier rate would be blank."""
+    target = pd.DataFrame({"muni_2002": [601, 1218], "departamento": [6, 12]})
+    rate = pd.DataFrame({"departamento": [6], "emig_previa_1992_2002_pct": [4.79]})
+    with pytest.raises(ValueError, match=r"no earlier rate for department: \[12\]"):
+        d.build(pd.DataFrame({"muni_2002": [601, 1218]}), rate, target)
