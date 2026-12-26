@@ -1,7 +1,8 @@
 """Turn the corrected refits into intervals and compare them with the published ones (rule: RULE-refits.md).
 
-Run from the project root: .venv/bin/python docs/checks/part4-variance/refit_intervals.py TRAIN_CSV FITS_DIR
-Writes intervalos.csv (one row per crossing), intervalos_sexo_edad.csv and intervalos.json here.
+Run from the project root: .venv/bin/python docs/checks/part4-variance/refit_intervals.py TRAIN_CSV FITS_DIR [fijo]
+Writes intervalos.csv (one row per crossing), intervalos_sexo_edad.csv and intervalos.json here, from the refits whose
+department SD was searched (amendment 1). With "fijo": from the refits that held it, to intervalos_fijo*.
 Only groups the published tables show are read.
 """
 
@@ -71,13 +72,24 @@ def main(argv: list[str]) -> None:
     w = tb.window(d)
     cells = d[w]
     final = pf.apply_map(pd.read_csv(folder / "final_pred.csv")["p"].to_numpy()[w], ab)
-    main_refits = refit_columns(folder / "refits", "b", 200, w, ab)
+    held = argv[2:] == ["fijo"]
+    name = "intervalos_fijo" if held else "intervalos"
+    main_refits = refit_columns(folder / ("refits" if held else "search"), "b", 200, w, ab)
     allb = np.column_stack(list(main_refits.values()))
     tables = {n: crossing(n, cells, final, allb) for n in CROSSINGS}
-    pd.DataFrame([summary(n, t) for n, t in tables.items()]).round(3).to_csv(HERE / "intervalos.csv", index=False)
-    tables[1].round(7).to_csv(HERE / "intervalos_sexo_edad.csv", index=False)
+    pd.DataFrame([summary(n, t) for n, t in tables.items()]).round(3).to_csv(HERE / f"{name}.csv", index=False)
+    tables[1].round(7).to_csv(HERE / f"{name}_sexo_edad.csv", index=False)
     out: dict[str, object] = {"remuestreos": len(main_refits), "sensibilidad": {}}
-    for sd in SENSITIVITY:
+    if not held:
+        logs = [(folder / "search" / f"b{b:03d}.log").read_text(encoding="utf-8").split() for b in main_refits]
+        sds = np.array([float(x[x.index("sd_dep") + 1]) for x in logs])
+        out = {
+            "remuestreos": len(main_refits),
+            "sd_departamento": [round(float(q), 2) for q in np.quantile(sds, (0, 0.025, 0.5, 0.975, 1))],
+            "no_convexos": sum(x[x.index("convex") + 1] != "TRUE" for x in logs),
+            "en_el_limite": sum(x[x.index("bound") + 1] == "TRUE" for x in logs),
+        }
+    for sd in SENSITIVITY if held else ():
         other = refit_columns(folder / "refits", f"s{sd}_", 40, w, ab)
         both = sorted(set(other) & set(main_refits))
         base = crossing(1, cells, final, np.column_stack([main_refits[b] for b in both]))
@@ -88,8 +100,8 @@ def main(argv: list[str]) -> None:
             "ancho_min": round(float(ratio.min()), 3),  # type: ignore[index]
             "ancho_max": round(float(ratio.max()), 3),
         }
-    (HERE / "intervalos.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
-    print((HERE / "intervalos.csv").read_text(), json.dumps(out, indent=1))
+    (HERE / f"{name}.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    print((HERE / f"{name}.csv").read_text(), json.dumps(out, indent=1))
     print(tables[1].round(6).to_string())
 
 
