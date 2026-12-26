@@ -20,7 +20,11 @@ no part here.
 
 ## 1. The verdicts
 
-**The readers work, but not yet without a person.** Qwen and Claude read 97% to 98% of cells right, and many of the
+**What "representative" means here** (said plainly since 2026-12-26): the set is drawn from cells whose columns already added up,
+21,367 of the 22,619 count cells on test pages. Harder cells are in the hard set.
+
+**The readers work, but not yet without a person.** Qwen and Claude read 97% to 98% of cells right in the
+representative set, and 72% and 80% of the hard cells, and many of the
 cells both missed came as a crop that cut the number (section 5). None reaches the
 error bar unaided, so published values still need a human in the loop, as in the proof of concept (POC) that built
 them.

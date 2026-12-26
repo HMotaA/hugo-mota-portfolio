@@ -36,11 +36,11 @@ describe("words", () => {
     expect(deskLine(desk)).toBe(
       "These 12 answers were recorded from the one sealed run of the study's assistant, which missed 4 of the 7 " +
         "bars set before it ran: exact numbers, right sources, following the wording rules and a valid answer format every " +
-        "time. They were chosen from the answers that passed every check, and each one is shown as recorded.",
+        "time. They were chosen from the 60 of 80 answers that passed every automatic check, and each one is shown as recorded. The 20 that failed are not shown.",
     );
     expect(deskLine({ nota: "no bars", barras_fallidas: [], respuestas: desk.respuestas.slice(0, 2) })).toBe(
-      "These 2 answers were recorded from the one sealed run of the study's assistant. They were chosen from the " +
-        "answers that passed every check, and each one is shown as recorded.",
+      "These 2 answers were recorded from the one sealed run of the study's assistant. They were chosen from the 60 of 80 " +
+        "answers that passed every automatic check, and each one is shown as recorded. The 20 that failed are not shown.",
     );
   });
 

@@ -1,0 +1,69 @@
+## readers; sheets 288 283 274
+qwen: 64/2315 = 2.76% wilson (2.17, 3.51) pages [1.65, 4.14]
+claude: 51/2351 = 2.17% wilson (1.65, 2.84) pages [1.44, 3.06]
+row: 283/2315 = 12.22% wilson (10.95, 13.62) pages [4.82, 21.72]
+seed1: 28/2500 = 1.12% wilson (0.78, 1.61) pages [0.69, 1.57]
+seed2: 28/2500 = 1.12% wilson (0.78, 1.61) pages [0.69, 1.6]
+seed3: 29/2500 = 1.16% wilson (0.81, 1.66) pages [0.75, 1.59]
+seed1_repeat: 27/2500 = 1.08% wilson (0.74, 1.57) pages [0.66, 1.58]
+seed1_noa1: 28/2500 = 1.12% wilson (0.78, 1.61) pages [0.73, 1.56]
+svm: 309/2500 = 12.36% wilson (11.13, 13.71) pages [9.87, 15.06]
+net corrected key: 27/2500 = 1.08% wilson (0.74, 1.57) pages [0.64, 1.55]
+## same cells
+qwen: 59/2214 = 2.66% wilson (2.07, 3.42) pages [1.62, 3.8]
+row: 277/2214 = 12.51% wilson (11.2, 13.95) pages [4.99, 21.79]
+vision: 247/2214 = 11.16% wilson (9.91, 12.54) pages [8.86, 13.43]
+claude: 49/2214 = 2.21% wilson (1.68, 2.91) pages [1.47, 3.1]
+net: 25/2214 = 1.13% wilson (0.77, 1.66) pages [0.72, 1.55]
+svm: 293/2214 = 13.23% wilson (11.89, 14.71) pages [10.7, 15.98]
+qwen minus claude 0.45 [-0.05, 0.97]
+claude minus net 1.08 [0.46, 1.9]
+## left out
+qwen own-label cells: 1/185 = 0.54% wilson (0.1, 3.0) pages [0.0, 2.01]
+claude all eligible: 54/2452 = 2.20% wilson (1.69, 2.86) pages [1.4, 3.25]
+qwen lenient separators: 58/2315 = 2.51% wilson (1.94, 3.23) pages [1.48, 3.73]
+## hard
+qwen 151 209 (65.82, 77.88)
+row 101 209 (41.64, 55.07)
+vision 128 209 (54.49, 67.59)
+claude 150 187 (73.92, 85.29)
+net 133 209 (56.92, 69.86)
+svm 87 209 (35.15, 48.4)
+net-vision 5 -13 18 [-6.2 11. ]
+## votes
+M1 2330 wrong 3
+with net 2460 wrong 4
+coverage diff [2.2, 8.54] net-svm [-13.65, -9.02]
+H2 -17.11 [-22.6 -10.7]
+columns_test 76 1139 wrong old/corrected key 2 0
+columns_validation 80 1142 wrong old/corrected key 0 0
+## decoys
+qwen [('representative', 245, 251), ('hard', 21, 21), ('columns_test', 192, 194), ('columns_validation', 177, 181)]
+row [('representative', 227, 251), ('hard', 11, 21), ('columns_test', 176, 194), ('columns_validation', 170, 181)]
+vision [('representative', 205, 251), ('hard', 17, 21), ('columns_test', 155, 194), ('columns_validation', 153, 181)]
+Claude sheet kept if true error 10% 0.79
+## population
+test-page cells 22619 population 21367
+weighted qwen 2.14 [1.31 3.06]
+weighted claude 1.69 [1.14 2.35]
+weighted net 0.79 [0.46 1.16]
+seed1 all population: 229/21367 = 1.07% wilson (0.94, 1.22) pages [0.78, 1.39]
+seed1 all population, corrected key: 223/21367 = 1.04% wilson (0.92, 1.19) pages [0.75, 1.36]
+seed2 all population: 221/21367 = 1.03% wilson (0.91, 1.18) pages [0.73, 1.39]
+seed2 all population, corrected key: 215/21367 = 1.01% wilson (0.88, 1.15) pages [0.7, 1.36]
+seed3 all population: 209/21367 = 0.98% wilson (0.85, 1.12) pages [0.72, 1.26]
+seed3 all population, corrected key: 203/21367 = 0.95% wilson (0.83, 1.09) pages [0.69, 1.22]
+4+ digits, value also in train: 17/843 = 2.02% wilson (1.26, 3.21) pages [1.08, 3.05]
+4+ digits, not in train: 5/252 = 1.98% wilson (0.85, 4.56) pages [0.37, 4.28]
+## confidence
+21869 ECE 0.00382 always 100% sure 0.01271 at .99+: share 0.958 wrong % 0.17
+## unchecked
+2979 first differs 31 likely misread 9 (0.16, 0.57) 3/2973 (0.03, 0.3) C2 662 (0.72, 2.56)
+column blocks 198 [0.07 0.63]
+corrected 15 Counter({'plain': 16, '(derivado: total del departamento − resto)': 4, '(resuelto: lectura que cuadra la columna)': 2, '(variantes))': 2})
+## assistant
+H1 29 40 H2 35 45 H3 29 30 H4 29 29 H5 0 H6 1 H7 75
+by kind {'definition': (2, 10), 'numeric': (19, 30), 'scan': (10, 10), 'trap_causal': (6, 7), 'trap_person': (8, 8), 'trap_scope': (7, 7), 'trap_small': (8, 8)}
+all checks 60 (64.52, 83.19) numeric 19/30 (45.51, 78.13) H4 with invalid refusals 29 34
+12 random all pass 0.023
+4 test departments share of 2013-18 emigrants 0.163

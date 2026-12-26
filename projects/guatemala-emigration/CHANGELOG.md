@@ -13,6 +13,9 @@ Newest first. Every change gets an entry.
 - **Blind replication:** a fresh Claude agent rebuilt Parts 1 to 3 in R from the written rules, without seeing the code, and
   reached every verdict it checked. It found that the two municipality types come back in only about half of the resamples, and
   that the pre-registration contradicts itself on one model. Both are now said; no verdict changes.
+- **AI results said more plainly:** a fresh evaluator recomputed every published score it could and found no difference, but some
+  sentences read better than the evidence. The README and the site now say what the reading sample leaves out, that 9 cells still look wrong,
+  and that a program refusing every question would have passed four of the assistant's seven bars, against its three.
 - **Undercount:** set against US survey data, the dated census records miss 37% to 57% of the matching arrivals of
   2010–2018. The README and the data card now say so.
 

@@ -76,13 +76,16 @@ emigrants with no declared year or not listed are counted. These are ranges over
 ## The AI parts, with the bars they missed
 
 - **Reading the scanned 2002 report** ([extraction](docs/results-extraction.md), [reader](docs/results-reader.md)). On a
-  representative sample of cells, the local Qwen model misread 2.8% and Claude 2.2%, against a bar of 0.5%, so
-  neither reads alone: published values are checked against the report's own printed totals. A network trained on the
+  sample of cells whose columns already added up, the local Qwen model misread 2.8% and Claude 2.2%, against a bar of 0.5%;
+  on hard cells Qwen got 151 of 209 right and Claude 150 of 187. So neither reads alone: published values are checked against
+  the report's own printed totals. Totals can't catch misreads that cancel: 15 such cells were corrected, and 9 more look
+  wrong and are still published (no model uses them). A network trained on the
   Mac misread 28 of 2,500 cells (1.12%) and missed its 1.0% bar, so it is not used.
 - **"Ask the study"** ([results](docs/results-agent.md)), a local model that answers from the published tables. In its
   one sealed run of 80 questions it passed three bars and missed four: exact numbers (29 of 40), right sources (35 of
-  45), wording (1 violation, none allowed) and valid answer format (75 of 80). The site shows recorded answers only,
-  chosen from those that passed every check. There is no live demo.
+  45), wording (1 violation, none allowed) and valid answer format (75 of 80). A program that refused every question would have
+  passed four. Without the 10 table look-ups, exact numbers were 19 of 30. The site shows 12 recorded answers, chosen from the 60
+  of 80 that passed every automatic check. There is no live demo.
 
 ## Review it in 5 minutes
 

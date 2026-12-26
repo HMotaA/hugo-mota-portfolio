@@ -10,7 +10,7 @@ export const LIMITS: readonly string[] = [
   "It counts households that still had someone at home in 2018. Households that left whole are not counted, so every share of households with someone who left is a lower bound.",
   "Small places are hidden: a municipal figure needs at least 1,000 households and 10 with someone who left.",
   "The models were fitted on 18 development departments; 4 test departments were kept apart, but they were opened once for the prediction and once for Part 4, so they are not a clean holdout for anything shown here.",
-  "Reading errors in the scanned 2002 report were simulated 200 times and none changed a model input; the simulation does not cover the department totals, the earlier-emigration table or readings not on record.",
+  "Reading errors in the scanned 2002 report were simulated 200 times and none changed a model input, which the method made likely: it could draw only misreads that keep a column's total; the simulation does not cover the department totals, the earlier-emigration table or readings not on record.",
 ];
 
 export const METHOD: readonly { path: string; text: string }[] = [

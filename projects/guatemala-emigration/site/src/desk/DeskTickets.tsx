@@ -51,7 +51,7 @@ export function deskLine(desk: Desk): string {
   const run = `These ${desk.respuestas.length} answers were recorded from the one sealed run of the study's assistant`;
   const names = listWords(desk.barras_fallidas.map((b) => BAR_WORDS[b] ?? b));
   const missed = bars ? `, which missed ${bars[0]} of the ${bars[1]} bars set before it ran: ${names}` : "";
-  return `${run}${missed}. They were chosen from the answers that passed every check, and each one is shown as recorded.`;
+  return `${run}${missed}. They were chosen from the 60 of 80 answers that passed every automatic check, and each one is shown as recorded. The 20 that failed are not shown.`;
 }
 
 /** Where a source points: page and check status for a printed cell, the query or section for the rest. */

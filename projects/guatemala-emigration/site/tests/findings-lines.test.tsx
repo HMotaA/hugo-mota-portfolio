@@ -55,7 +55,7 @@ describe("finding lines", () => {
 
   it("states each reader's error and whether any meets the bar", () => {
     expect(readerLines(data.lectores)).toEqual([
-      "Two AI readers read the scanned 2002 report cell by cell. Qwen misread 64 of 2,315 sampled cells (2.76%, upper bound 4.05%); Claude (reading blind) misread 51 of 2,351 sampled cells (2.17%, upper bound 3.01%).",
+      "Two AI readers read the scanned 2002 report cell by cell. Qwen misread 64 of 2,315 sampled cells from columns that already added up (2.76%, upper bound 4.05%); Claude (reading blind) misread 51 of 2,351 sampled cells from columns that already added up (2.17%, upper bound 3.01%).",
       "Neither meets the pre-registered bar on its own (error at most 0.5%, upper bound at most 1.0%), so neither is used alone: the values are checked against the report's printed totals, which can't catch misreads that cancel out.",
     ]);
     const wide = data.lectores.map((r, i) => (i === 0 ? { ...r, errores: 10, superior: 0.011 } : r));

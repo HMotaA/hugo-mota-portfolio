@@ -19,6 +19,7 @@ the column still adds up to its printed total. That is why the first check could
 | Jutiapa | `actividad_economica_urbana` | 15 | 6 | 9 |
 
 **The counts.** All 2,979 cells of the nine columns were read.
+- **In all, 9 of the 2,979 cells look misread (0.30%):** the six already known and three new ones.
 - **Likely misreads by the rule:** 3 of 2,973 cells, 0.10% (95% interval 0.03% to 0.30%), leaving out the six known ones.
   They are the three new cells above.
 - **Where they sit:** all nine are in C2, which holds 662 of the cells. The other 2,317 cells, in B4 and C1, have none.

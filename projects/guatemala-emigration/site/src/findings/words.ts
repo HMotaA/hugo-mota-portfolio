@@ -154,7 +154,7 @@ export function remittanceLine(r: Findings["remesas"]): string {
 /** The 2002 readers finding: each reader's error with its upper bound, then whether any meets the bar alone. */
 export function readerLines(readers: Findings["lectores"]): [string, string] {
   const each = readers
-    .map((r) => `${READER_WORDS[r.lector] ?? r.lector} misread ${count.format(r.errores)} of ${count.format(r.celdas)} sampled cells (${pct(r.errores / r.celdas)}, upper bound ${storedPct(r.superior)})`)
+    .map((r) => `${READER_WORDS[r.lector] ?? r.lector} misread ${count.format(r.errores)} of ${count.format(r.celdas)} sampled cells from columns that already added up (${pct(r.errores / r.celdas)}, upper bound ${storedPct(r.superior)})`)
     .join("; ");
   const meets = readers.filter((r) => r.errores / r.celdas <= READ_BAR.error && r.superior <= READ_BAR.upper).length;
   const bar =
