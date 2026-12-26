@@ -5,6 +5,9 @@ before the main run (`PLAN.md`, commit b089148); the rules below are the plan's.
 
 ## Verdict
 
+**Updated by the second addendum (below):** the random slope stands for the urban share and education, not for the border
+distance. No interval here is wide enough if neighbouring departments have alike slopes, or if a condition is missing.
+
 **For the urban share, trust the random-slope interval with t on 17 degrees of freedom: −0.22 (−0.42 to −0.01),
 p = 0.039.** By the rule fixed in the plan (coverage of 93% to 97% at an SD of slopes of 0.15 and 0.3), three of the
 five intervals hold: this one, the jackknife and CR2. This one has the most power.
@@ -122,8 +125,7 @@ true effect of 0 and one of −0.293 (4,000 datasets); false positives and power
 - **Heavy tails:** slopes from a t with 3 degrees of freedom. **Other slopes:** those of earlier emigration and the two
   distances also vary by department, each with an SD of 0.24.
 - No fit failed. The average error of every estimate is below 0.01. A second path, by p-values, gives the same table.
-- **Still not tested:** slopes that are themselves alike between neighbouring departments, slopes related to a
-  department's size, and a missing condition that follows the map together with the urban share.
+- What these arms left untested is in the next section.
 
 ### The recommended interval on every condition
 
@@ -147,7 +149,135 @@ department. Holm over the 12. Computed from `../cluster-intervals/part2_departme
 | Distance to the capital | +0.04 (−0.36 to +0.43) | 0.848 | 1.00 |
 
 Three intervals exclude 0: the border distance, the urban share and earlier emigration. **None of the 12 survives the
-Holm adjustment.** The simulation tested this interval for the urban share only, not for the other conditions.
+Holm adjustment.** The next section withdraws the random slope for the border distance; with CR2 its interval includes 0.
+
+## What the first addendum left untested (2026-12-26)
+
+Second addendum to `PLAN.md` (commit a274bdc, before these arms ran; the plain and "all three" urban arms repeat and extend
+the first addendum's). Descriptive, computed after. 3,600 datasets per arm and true slope, stopped by the clock at 12:00 as
+planned, short of the 5,000 aimed for. Sixth interval: the wild cluster bootstrap of `../urban-shape`.
+
+**Verdict by condition**
+
+| Condition | Interval to trust | On the real data | Why |
+|---|---|---|---|
+| Urban share | random slope, t17: **stands** | −0.22 (−0.42 to −0.01), p = 0.039 | holds in both arms, with the most power |
+| Education | random slope, t17: **stands** | +0.32 (−0.04 to +0.67), p = 0.077 | holds in both arms, with the most power |
+| Distance to the Mexican border | CR2: **the random slope is withdrawn** | −0.52 (−1.21 to +0.18), p = 0.13 | with all three problems the random slope covers 90.1%; only CR2 (93.5%) holds in both arms, and the jackknife (93.0%) and the bootstrap (92.9%) miss the 93% line by a hair |
+
+So the border distance's interval no longer excludes 0. Its random-slope interval (−1.01 to −0.05) should not be used.
+
+**Two things no interval repairs:**
+- **Slopes alike in neighbouring departments make every interval too narrow.** With a correlation of 0.3 between adjoining
+  departments the random slope covers 85.9%. With 0.6 it covers 71.4%. The bootstrap covers 0.6 and 0.4 points more. No
+  interval repairs this, so by the plan's rule the random slope stays for the urban share. The real data cannot say how
+  alike slopes are. This concerns the average slope of a wider population of departments: the random slope still covers the
+  average of these 18 in 97.6% and 96.6% of datasets.
+- **A missing condition biases the estimate itself** (below).
+
+### Results by arm
+
+Percent, with 95% Monte Carlo intervals. Coverage pools a true effect of 0 and one of the published size (7,200 datasets).
+
+| Arm | Interval | Coverage (should be 95) | False positives (should be 5) | Power |
+|---|---|---|---|---|
+| Urban share, plain | published, z | 83.5 (82.6–84.3) | 15.9 (14.7–17.1) | 91.8 (90.9–92.7) |
+| Urban share, plain | jackknife, t17 | 93.7 (93.1–94.2) | 6.3 (5.5–7.1) | 73.8 (72.3–75.2) |
+| Urban share, plain | random slope, t17 | 94.5 (93.9–95.0) | 5.4 (4.7–6.2) | 79.7 (78.4–81.0) |
+| Urban share, plain | CR2 | 94.3 (93.7–94.8) | 5.8 (5.0–6.6) | 72.7 (71.2–74.1) |
+| Urban share, plain | wild bootstrap | 95.1 (94.5–95.5) | 4.9 (4.2–5.6) | 71.7 (70.2–73.1) |
+| Urban share, all three | published, z | 82.3 (81.4–83.2) | 18.0 (16.8–19.3) | 91.6 (90.6–92.4) |
+| Urban share, all three | jackknife, t17 | 94.3 (93.7–94.8) | 5.7 (5.0–6.5) | 73.6 (72.1–75.0) |
+| Urban share, all three | random slope, t17 | 94.8 (94.2–95.3) | 5.6 (4.9–6.4) | 80.2 (78.9–81.5) |
+| Urban share, all three | CR2 | 94.7 (94.1–95.2) | 5.5 (4.8–6.3) | 72.7 (71.2–74.2) |
+| Urban share, all three | wild bootstrap | 94.8 (94.3–95.3) | 5.4 (4.7–6.2) | 72.5 (71.0–73.9) |
+| Urban share, alike slopes 0.3 | published, z | 71.1 (70.0–72.1) | 28.7 (27.2–30.2) | 85.9 (84.7–87.0) |
+| Urban share, alike slopes 0.3 | jackknife, t17 | 84.4 (83.5–85.2) | 16.2 (15.0–17.4) | 71.9 (70.4–73.3) |
+| Urban share, alike slopes 0.3 | random slope, t17 | 85.9 (85.1–86.7) | 14.3 (13.2–15.5) | 74.9 (73.4–76.3) |
+| Urban share, alike slopes 0.3 | CR2 | 85.4 (84.6–86.2) | 15.1 (13.9–16.3) | 70.6 (69.1–72.1) |
+| Urban share, alike slopes 0.3 | wild bootstrap | 86.5 (85.7–87.3) | 13.8 (12.7–14.9) | 69.9 (68.4–71.4) |
+| Urban share, alike slopes 0.6 | published, z | 58.4 (57.3–59.5) | 42.8 (41.2–44.4) | 79.4 (78.1–80.7) |
+| Urban share, alike slopes 0.6 | jackknife, t17 | 69.0 (67.9–70.0) | 31.5 (30.0–33.1) | 70.6 (69.1–72.0) |
+| Urban share, alike slopes 0.6 | random slope, t17 | 71.4 (70.4–72.4) | 29.6 (28.1–31.1) | 71.7 (70.2–73.1) |
+| Urban share, alike slopes 0.6 | CR2 | 70.5 (69.4–71.5) | 30.0 (28.5–31.5) | 69.6 (68.1–71.1) |
+| Urban share, alike slopes 0.6 | wild bootstrap | 71.8 (70.8–72.9) | 28.9 (27.4–30.4) | 68.8 (67.3–70.3) |
+| Education, plain | published, z | 67.6 (66.5–68.7) | 31.9 (30.4–33.5) | 58.1 (56.5–59.7) |
+| Education, plain | jackknife, t17 | 93.2 (92.5–93.7) | 6.8 (6.0–7.6) | 21.2 (19.9–22.6) |
+| Education, plain | random slope, t17 | 94.6 (94.0–95.1) | 5.4 (4.7–6.1) | 23.8 (22.4–25.2) |
+| Education, plain | CR2 | 94.1 (93.5–94.6) | 5.8 (5.1–6.6) | 19.4 (18.2–20.7) |
+| Education, plain | wild bootstrap | 94.6 (94.1–95.1) | 5.4 (4.7–6.2) | 18.4 (17.2–19.7) |
+| Education, all three | published, z | 68.3 (67.2–69.4) | 31.7 (30.2–33.2) | 56.8 (55.1–58.4) |
+| Education, all three | jackknife, t17 | 94.2 (93.7–94.7) | 5.2 (4.6–6.0) | 22.5 (21.2–23.9) |
+| Education, all three | random slope, t17 | 94.6 (94.0–95.1) | 5.1 (4.5–5.9) | 26.2 (24.8–27.7) |
+| Education, all three | CR2 | 95.0 (94.4–95.5) | 4.6 (3.9–5.3) | 20.8 (19.5–22.1) |
+| Education, all three | wild bootstrap | 94.9 (94.3–95.3) | 4.8 (4.1–5.5) | 21.6 (20.3–23.0) |
+| Border distance, plain | published, z | 93.0 (92.4–93.6) | 7.1 (6.3–8.0) | 66.3 (64.7–67.8) |
+| Border distance, plain | jackknife, t17 | 94.2 (93.7–94.8) | 5.7 (5.0–6.5) | 53.1 (51.5–54.8) |
+| Border distance, plain | random slope, t17 | 96.4 (95.9–96.8) | 3.6 (3.1–4.3) | 54.8 (53.1–56.4) |
+| Border distance, plain | CR2 | 94.7 (94.2–95.2) | 5.3 (4.6–6.1) | 51.9 (50.3–53.5) |
+| Border distance, plain | wild bootstrap | 94.5 (94.0–95.0) | 5.6 (4.9–6.4) | 50.8 (49.1–52.4) |
+| Border distance, all three | published, z | 73.5 (72.5–74.5) | 26.1 (24.6–27.5) | 61.8 (60.2–63.4) |
+| Border distance, all three | jackknife, t17 | 93.0 (92.4–93.5) | 6.9 (6.1–7.8) | 29.4 (28.0–30.9) |
+| Border distance, all three | random slope, t17 | 90.1 (89.4–90.8) | 9.9 (8.9–10.9) | 36.8 (35.3–38.4) |
+| Border distance, all three | CR2 | 93.5 (92.9–94.0) | 6.4 (5.6–7.2) | 28.9 (27.4–30.4) |
+| Border distance, all three | wild bootstrap | 92.9 (92.3–93.4) | 7.0 (6.2–7.9) | 29.8 (28.3–31.3) |
+
+Power is low for education (26.2% at best) and the border distance (28.9% with CR2, all three), so an interval that includes
+0 says little about whether they matter.
+
+### A missing condition that follows the map
+
+A smooth condition the model does not hold, correlated r with the urban share within departments. True slope 0:
+
+| r, and how much it moves the estimate | Its effect per SD (log-odds) | Average published estimate | Average random-slope estimate | Published interval covers 0 | Random slope covers 0 | Bootstrap covers 0 |
+|---|---|---|---|---|---|---|
+| 0.3, a third | 0.24 | −0.09 | −0.09 | 67.7 (66.6–68.7) | 86.2 (85.3–86.9) | 87.4 (86.6–88.1) |
+| 0.3, all of it | 0.73 | −0.29 | −0.28 | 8.7 (7.8–9.6) | 25.9 (24.5–27.3) | 33.1 (31.6–34.6) |
+| 0.5, all of it | 0.44 | −0.29 | −0.27 | 7.6 (6.7–8.5) | 25.2 (23.8–26.6) | 31.0 (29.5–32.6) |
+
+- **A missing condition can produce the published −0.29 from a true slope of 0,** if its effect is 0.73 per SD at r 0.3,
+  0.44 at r 0.5 or 0.34 at r 0.65. The largest published effect per SD within departments is 0.22 (the urban share's own),
+  then education's 0.18. **No measured condition is that strong.** That does not make a
+  missing one impossible, and income is not measured.
+- **Moving the estimate by a third is within reach:** at r 0.65, the correlation services has, it takes 0.11, as much as
+  several measured conditions have. The random slope then has a false-positive rate of 13.7% in the case tested (r 0.3).
+
+### Holm over the 12 conditions
+
+Each dataset is tested as the study does (random slope with t17 for 11 conditions, jackknife for earlier emigration). "Four" are
+the urban share, earlier emigration, education and the border distance, at their published sizes. "Hard" adds
+correlated neighbours and heavy-tailed slopes (3,500 datasets).
+
+| Conditions that are real | Test | Any false finding, % (should be 5 or less) | At least one real one found, % | Real ones found, average |
+|---|---|---|---|---|
+| None | recommended | 2.6 (2.1–3.2) |  |  |
+| None | published | 22.0 (20.7–23.4) |  |  |
+| Four | recommended | 1.1 (0.8–1.4) | 62.2 (60.6–63.8) | 0.9 |
+| Four | published | 12.1 (11.1–13.2) | 96.6 (95.9–97.1) | 2.2 |
+| All 12 | recommended |  | 62.6 (61.0–64.1) | 0.9 |
+| All 12 | published |  | 97.6 (97.0–98.0) | 2.7 |
+| None, hard | recommended | 6.8 (6.0–7.7) |  |  |
+| None, hard | published | 45.9 (44.3–47.6) |  |  |
+| Four, hard | recommended | 2.8 (2.3–3.4) | 58.8 (57.2–60.4) | 0.8 |
+| Four, hard | published | 27.5 (26.1–29.0) | 94.8 (94.0–95.5) | 2.0 |
+
+- **Holm keeps its promise in the ordinary case** (2.6%) and goes slightly over in the hard one (6.8%). With the
+  published intervals it does not: 22.0% and 45.9%.
+- **"None survives Holm" is weak evidence that nothing is there.** If all four were real at their published sizes, this
+  procedure would still find none of them in 38% of datasets, and on average it finds 0.9 of the 4.
+- Under the hard case, single tests at 5% reject too often for the border distance (11.1%), the distance to the
+  capital (10.9%) and earlier emigration with the jackknife (8.6%); for the urban share, 5.5% (`holm_by_condition.csv`).
+- Holm was simulated with the random slope for the border distance, not with CR2, which replaced it afterwards.
+
+### Checks
+
+- The datasets shared with the first addendum came back the same, to 13 decimals. No fit failed.
+- On the real data, this code gives back the 12 recommended p-values within 0.0005, and with all sign patterns the
+  bootstrap p-values of `../urban-shape` within 0.0003.
+- Coverage, false positives and power were recomputed from p-values by separate code and agree. In Part 5 the average
+  estimates are within 0.04 of the truth set for each condition.
+- **Still not tested:** the intervals of the other eight conditions one by one, slopes related to a department's size,
+  the study's spatial models (one fit takes about 100 seconds), and earlier emigration alone in the hard case.
 
 ## Checks
 
