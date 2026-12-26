@@ -31,3 +31,15 @@ the study's network read outside its training pages, its three seeds all differ 
 9. **A reader's log** must show that it opened only its own sheets (`scripts/blind_log_check.py`). A sheet that fails is
    read again by a fresh context.
 10. **What happens next is Hugo's decision.** No model reads these columns, so no result depends on it.
+
+## Amendment 1 — 2026-12-26, during the run
+
+**What happened.** Both passes were read and scored. The second pass gave no reading on 4 of the 150 control cells, over
+the limit of 3, so its sheets were looked at (point 6). In 25 of the 26 control or unsettled cells the crop had cut off part
+of a digit; the other has a dirt mark on the scan. No control cell was read as a different number.
+**Change.** Those 26 cells are cut again. A crop gets wider on a side only where ink touches that side's edge: by 0.018 of
+the page's width on the left, 0.006 on the right. Two fresh readers read them blind, each in a new order (passes `third` and `fourth`), and
+their readings replace the first and second for these cells. Everything else stays, the control limit included.
+**Disclosed.** The results were seen before this was written, and the wider crops were looked at: they appear to show our
+published numbers. The change can't create a likely misread from a cut digit; it can only settle cells. The counts before
+the amendment are reported beside the final ones.

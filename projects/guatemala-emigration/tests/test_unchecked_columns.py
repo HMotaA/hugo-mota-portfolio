@@ -4,10 +4,11 @@ import json
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 pytest.importorskip("pypdfium2", reason="the sheets are cut on the Mac only")
 from scripts import unchecked_score as us
-from scripts.unchecked_sheets import cells
+from scripts.unchecked_sheets import LEFT, RIGHT, cells, widened
 
 
 def write_read(root: Path, name: str, values: dict[str, str]) -> None:
@@ -49,6 +50,15 @@ def test_group(first: int | None, second: int | None, expected: str) -> None:
     assert us.group("x", first, second, 5) == expected
 
 
+def test_a_crop_is_widened_only_where_ink_touches_the_edge() -> None:
+    page, box = Image.new("L", (1000, 1000), 255), [0.2, 0.2, 0.3, 0.25]
+    assert widened(page, box) == box
+    page.paste(0, (190, 210, 215, 240))
+    assert widened(page, box) == pytest.approx([0.2 - LEFT, 0.2, 0.3, 0.25])
+    page.paste(0, (290, 210, 320, 240))
+    assert widened(page, box) == pytest.approx([0.2 - LEFT, 0.2, 0.3 + RIGHT, 0.25])
+
+
 def test_a_missing_or_repeated_label_stops_the_scoring(tmp_path: Path) -> None:
     write_read(tmp_path, "first", {"a": "1", "b": "2"})
     path = tmp_path / "first" / "r01" / "answers.tsv"
@@ -72,6 +82,9 @@ def test_report_end_to_end(tmp_path: Path) -> None:
     ids = us.second_ids(us.answers(tmp_path, "first"), ours)
     assert len(ids) == 4 + 6 + us.CONTROLS
     write_read(tmp_path, "second", {c: first[c] for c in ids})
+    assert us.amended_ids(us.answers(tmp_path, "first"), us.answers(tmp_path, "second"), ours) == [odd]
+    write_read(tmp_path, "third", {odd: "?"})
+    write_read(tmp_path, "fourth", {odd: str(ours[odd])})
     s = us.report(tmp_path, tmp_path / "out")
     assert (s["likely_misreads_new"], s["supported_new"], s["groups"]["unsettled"]) == (3, 2, 1)
     assert (s["control_misses"], s["control_ok"], s["cells_base"], s["not_read"]) == (0, True, 2941, 32)
