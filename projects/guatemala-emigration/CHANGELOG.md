@@ -25,6 +25,8 @@ Newest first. Every change gets an entry.
 - **A second replication** of the spatial models, the Gaussian processes and the detectable gain reached every verdict it checked.
 - **The site and the cards** were read against their sources after all this: the site now names the department's earlier emigration, a municipality's own later record and
   the size of the undercount, and six contradictions between the README and the data card are gone. The opening sentence is unchanged and waits for Hugo.
+- **Sources found late:** INE estimates that the 2018 census omitted 9% of the population; its form never asked where emigrants went; and a Mexican comparison gives a first source for how
+  unevenly a census records men and women. With that unevenness the odds ratio of women against men would be 0.47, not 0.23.
 - **The last promised outputs:** no single theme of 2002 conditions adds a detectable gain to the department's earlier emigration, and the weights of the six indices are published. Two index
   names misled and are described better now.
 - **The promised target of emigrants per 1,000 people** is now run: no sign changes, and two intervals that only just excluded no

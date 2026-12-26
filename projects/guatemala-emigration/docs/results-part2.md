@@ -167,6 +167,7 @@ association shows no detectable change with earlier emigration. In a bootstrap m
 
 - **Most fragile:** the border distance, then education: the published interval includes no association in 62% and 51% of the draws.
 - **Most solid:** the gap between men and women, in none. If women are recorded 30% less often, an assumption, its odds ratio is 0.33 instead of 0.23.
+  The nearest evidence is Mexican: its 2000 census recorded 70% of the men and 34% of the women found in the US census (Ibarraran and Lubotsky 2005, PDF page 12). As uneven a loss here would give 0.47 (0.35 to 0.64), computed after.
 - **With departments left out,** a gap of 2% is enough for the urban share.
 - **The likeliest direction** is that all five are somewhat overstated. That comes from the assumptions, not from data on who is missing.
 

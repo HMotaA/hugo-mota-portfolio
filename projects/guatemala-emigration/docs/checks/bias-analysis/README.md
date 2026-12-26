@@ -46,6 +46,11 @@ the border already record departures less completely, by about 4% per 16 km. Thi
 reach 1. If women are recorded 30% less often [assumed], the odds ratio is 0.33: smaller, same direction. Differences between places hardly
 touch it, because it compares women and men in the same places.
 
+**Added on 2026-12-26, a source for men and women.** After this analysis, a comparison of the 2000 Mexican census with the US census was read (Ibarraran and Lubotsky 2005,
+IRP Discussion Paper 1308-05): leaving out people who had returned, the Mexican census held 70% of the men and 34% of the women. That is a recording ratio of 0.49, more uneven than the
+0.70 assumed here and near the edge of its range. Dividing by it gives an odds ratio of 0.47 (0.35 to 0.64), still below 1. Without married people whose spouse was present, the shares are 90% and 64%,
+a ratio of 0.71. It is another country and another census.
+
 ## Do algebra and refits agree?
 
 Limit set in advance: at most 0.05 per SD left over.

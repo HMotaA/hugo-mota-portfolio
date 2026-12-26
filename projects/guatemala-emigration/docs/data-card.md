@@ -60,6 +60,9 @@ published cell passes the suppression rules (below), except 15 counts in the stu
   miss 37% to 57% of the matching arrivals in the United States in 2010–2018, or 17% to 44% if emigrants with
   no declared year or not listed are counted. These are ranges over assumptions, not confidence intervals
   (`docs/checks/undercount/README.md`). We found no source that says where the missing households left from.
+- **People the census missed:** INE estimates that the 2018 census omitted 9% of the population, among other reasons because some private urban developments did not let it in (INE, *Estimaciones y
+  proyecciones de población*, slide 13). We found no published rate by municipality. If omission was higher in cities and tied to emigration, it touches the urban association.
+- **Destination was never asked:** chapter V of the 2018 form asks each emigrant's sex, age and year of leaving only, so departures to Mexico and to the United States cannot be separated.
 - **Who left and came back** is not counted either: Part 4's rates count only people still abroad in 2018, so they are
   lower bounds (`docs/results-part4.md` section 8).
 - **Recall and listing:** emigrants without a year or not listed enter only the upper bound (D-09); early departures

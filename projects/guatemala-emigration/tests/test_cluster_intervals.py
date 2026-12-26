@@ -218,3 +218,10 @@ def test_municipal_history_words_follow_the_tables() -> None:
     assert u["holm"] < 0.05
     assert f"{s['h']:.2f} points of error against {s['b']:.2f}" in words("site/src/findings/FindingsList.tsx")
     assert "a benchmark, not a forecast" in text
+
+
+def test_mexican_recording_ratio_applied_to_the_sex_gap() -> None:
+    """The corrected odds ratio is the one with departments left out, over 34/70."""
+    r = part4("part4_departments.csv").loc["sex2"] / (34 / 70)
+    text = words("docs/results-part2.md")
+    assert f"would give {r['or']:.2f} ({r['or_inf']:.2f} to {r['or_sup']:.2f})" in text
