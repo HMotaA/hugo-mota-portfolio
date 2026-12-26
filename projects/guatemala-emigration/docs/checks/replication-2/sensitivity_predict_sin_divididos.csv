@@ -1,0 +1,7 @@
+"run","model","mae","mae_hh","slope","coverage","calibrated","gain","lo","hi","beats"
+"sin_divididos","a",3.96,3.37,-7.77,0.903,FALSE,-0.54,-1.06,0.01,FALSE
+"sin_divididos","b",3.43,2.97,1.17,0.884,TRUE,0,0,0,FALSE
+"sin_divididos","c",3.34,2.34,0.76,0.888,FALSE,0.09,-0.46,0.53,FALSE
+"sin_divididos","d",3.09,2.1,0.87,0.903,TRUE,0.34,-0.34,0.86,FALSE
+"sin_divididos","e",3.9,3.27,0.04,0.795,FALSE,-0.48,-1.22,0,FALSE
+"sin_divididos","e_lineal",3.21,2.44,0.62,0.826,FALSE,0.22,-0.26,0.64,FALSE
