@@ -10,6 +10,7 @@ Newest first. Every change gets an entry.
   which were opened for the prediction and again for Part 4. The site now says that earlier emigration itself did not
   detectably beat one national rate.
 - **Assistant:** a wrong server address now stops the run. It was recorded as a bad answer from the model.
+- **Tests:** one test failed whenever ReelSaver was working on this Mac; it now uses a stand-in.
 
 ## 2026-12-26: open findings of the code audit (branch feat/gtm-m9-findings)
 

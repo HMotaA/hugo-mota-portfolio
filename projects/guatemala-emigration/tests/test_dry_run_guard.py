@@ -8,6 +8,7 @@ import pytest
 
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
 NO_STAMP = 5
+REELSAVER_BUSY = 3
 OK_CHECKER = "../stu dio/pass.py"
 BAD_CHECKER = "../stu dio/fail.py"
 
@@ -15,6 +16,13 @@ BAD_CHECKER = "../stu dio/fail.py"
 def sh(cmd: str, cwd: Path, env: dict[str, str]) -> subprocess.CompletedProcess[str]:
     """Run one bash command in cwd and return the finished process."""
     return subprocess.run(["bash", "-c", cmd], cwd=cwd, env=env, capture_output=True, text=True, check=False)  # noqa: S603, S607
+
+
+def reelsaver_job(tmp_path: Path, pid: str) -> None:
+    """Answer for this Mac's launchctl: ReelSaver's job with this process id, "-" when it is idle."""
+    fake = tmp_path / "bin" / "launchctl"
+    fake.write_text(f"#!/bin/sh\necho '{pid} 0 com.hugo.reelsaver'\n", encoding="utf-8")
+    fake.chmod(0o755)
 
 
 @pytest.fixture
@@ -25,8 +33,11 @@ def repo(tmp_path: Path) -> tuple[Path, dict[str, str]]:
     for name in ("run_coder.sh", "dry_run.sh", "dry_run_stamp.sh", "lms_guard.sh"):
         shutil.copy(SCRIPTS / name, r / "scripts" / name)
     (r / "brief.md").write_text("# Brief\n", encoding="utf-8")
+    fake = tmp_path / "bin"
+    fake.mkdir()
+    reelsaver_job(tmp_path, "-")
     env = {
-        "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+        "PATH": f"{fake}:/usr/bin:/bin:/usr/sbin:/sbin",
         "HOME": str(tmp_path),
         "DRY_RUN_STAMPS": str(tmp_path / "stamps"),
         "GIT_AUTHOR_NAME": "t",
@@ -70,6 +81,16 @@ def test_run_coder_refuses_before_starting_the_coder(repo: tuple[Path, dict[str,
     out = sh("bash scripts/run_coder.sh brief.md logs", r, env)
     assert out.returncode == NO_STAMP
     assert "bash scripts/dry_run.sh brief.md" in out.stderr
+    assert not (r / "logs").exists()
+
+
+def test_run_coder_waits_for_a_busy_reelsaver(repo: tuple[Path, dict[str, str]], tmp_path: Path) -> None:
+    """The first check: whatever ReelSaver is really doing on this Mac, the test decides the answer."""
+    r, env = repo
+    reelsaver_job(tmp_path, "123")
+    out = sh("bash scripts/run_coder.sh brief.md logs", r, env)
+    assert out.returncode == REELSAVER_BUSY
+    assert "ReelSaver is working" in out.stderr
     assert not (r / "logs").exists()
 
 
