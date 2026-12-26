@@ -2,6 +2,15 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-26: a gate that would have caught Part 4's lost department effect (branch feat/gtm-m9-fit-guard)
+
+- **The gate:** `scripts/fit_gate.py` reads the table of fits (`docs/checks/fit-audit/fits.csv`) and stops a push when a mixed
+  model has no row, a variance was not read, an SD near 0 has no second method that agrees, or a better answer exists. Part 4's published row fails it.
+- **The check for new fits:** `src/variance_check.R` scores a fit again on a coarse grid of SDs and stops with an error if any
+  point is better. On made-up data split into 1,152,000 sparse rows, the usual call loses a planted SD of 0.6, says "converged", and is stopped.
+- **Not published fits:** ten second programs and simulations need no row; `docs/checks/unpublished_fits.json` gives each its reason.
+- **Proposed, not applied:** the same check in the studio's audit skill (`docs/plans/fit-guard-proposal.md`).
+
 ## 2026-12-26: Part 4 with each department left out, and the census undercount (branch feat/gtm-m9-part4-departments)
 
 - **People:** the gap between men and women holds when each department is left out in turn: odds ratio 0.23, now 0.17 to 0.31.

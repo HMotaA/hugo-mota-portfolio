@@ -125,6 +125,8 @@ From this folder, on a Mac with the study's Python (`/opt/anaconda3`) and the pr
 - `make help` lists every target. `make test` runs the tests; `make lint` runs ruff and the code-audit ratchet.
 - `bash ../../../studio/skills/judge-review/scripts/gate.sh` runs every check in `.gates` before a push
   (the script is in a private repository, so this one does not work from a clone).
+- `scripts/fit_gate.py`, one of those checks, stops a push when a model's variance was not read, is near 0 with no second
+  method behind it, or has a better answer than the published one. New fits call `src/variance_check.R`.
 - `make paths` finds the raw files on this Mac. Each results doc names the code that produced its numbers.
 
 Without R or the 2018 microdata (Linux CI, for example), the tests that need them skip and say why.

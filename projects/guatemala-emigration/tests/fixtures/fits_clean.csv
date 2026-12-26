@@ -1,0 +1,8 @@
+fit_id,doc,script,tool,criterion_published,criterion_best,component,sd_published,sd_checked,second_method,verdict,note
+part4_core,docs/results-part4.md,src/part4.R,mgcv bam fREML discrete,2301124.60,2301124.58,department,0.60,0.60,direct search over fixed SDs,ok,
+part4_core,docs/results-part4.md,src/part4.R,mgcv bam fREML discrete,2301124.60,2301124.58,municipality,0.80,0.80,direct search over fixed SDs,ok,
+theme_true_zero,docs/results-part2.md,src/themes.R,mgcv gam REML,1500.10,1500.10,department,0.004,0.0001,Laplace REML in numpy,ok,both methods put it at 0
+theme_true_zero,docs/results-part2.md,src/themes.R,mgcv gam REML,1500.10,1500.10,municipality,0.75,0.74,Laplace REML in numpy,ok,
+old_fit,docs/results-part4.md,src/part4.R,mgcv bam fREML discrete,2301150.05,2301124.58,department,0.02,0.60,direct search over fixed SDs,corrected,superseded; see part4-variance
+open_fit,docs/results-part4.md,src/themes.R,mgcv gam REML,,,department,0.31,,,not_checked,its data are in a sealed file; needs Hugo's word
+types,docs/results-part3.md,src/types.py,scikit-learn GaussianMixture,-812.4,-812.0,,,,1000 random starts,ok,a mixture has no random effect
