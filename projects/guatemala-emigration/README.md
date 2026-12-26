@@ -2,8 +2,9 @@
 
 **Status: results for all four parts; the site is in progress.** Rules were committed before the results
 they judge. The exceptions are disclosed where they occur, and the one that changes a headline number is in finding 5.
-The results of the four parts were audited afterwards. One failure is open: three sensitivity runs that the plan
-promised have [not been run](docs/plans/REVIEW-FIXES.md).
+The results of the four parts were audited afterwards. Three sensitivity runs that the plan had promised were then
+run, and the [main findings held](docs/results-part2.md). Six audit checks stay failed, five of them because a log
+is missing or proves nothing; each is [listed with what may not be claimed](docs/checks/open_fails.json).
 
 ## The question
 

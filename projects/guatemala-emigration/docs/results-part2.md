@@ -210,6 +210,43 @@ was made. The other 7 terms are stable on neither graph.
   and in 4 of the 6 split Delaunay refits.
 - Cost: one refit measured 135 s on one thread (`docs/rule-spatial-stability.md`), more than the 100 s estimated above.
 
+## The three promised sensitivity runs (2026-12-26)
+
+The plan promised three runs that nobody had made (`docs/plans/FINAL-REVIEW.md` F18). Their rule was committed and pushed
+first (`docs/rule-sensitivity.md`, 937ce94): development departments only, same code, seeds and settings.
+- **Without split municipalities:** leaves out the 7 development municipalities whose land was later split (259 remain).
+- **2009–2018:** counts departures from 2009, not 2008.
+- **Upper bound:** also counts households whose emigrants have no declared year. The published target is the lower bound.
+
+The control run on the published data gave back the published tables. Then, coefficients with 95% intervals:
+
+| Finding | Published | Without split municipalities | 2009–2018 | Upper bound |
+|---|---|---|---|---|
+| Distance to the Mexican border | −0.52 (−0.94 to −0.10) | −0.49 (−0.93 to −0.05) | −0.53 (−0.95 to −0.11) | −0.36 (−0.71 to −0.02) |
+| Urban share | −0.29 (−0.43 to −0.15) | −0.31 (−0.45 to −0.17) | −0.30 (−0.44 to −0.16) | −0.27 (−0.39 to −0.15) |
+| Earlier emigration 1992–2002 | +0.72 (+0.32 to +1.11) | +0.73 (+0.32 to +1.14) | +0.71 (+0.31 to +1.12) | +0.60 (+0.29 to +0.90) |
+| Education | +0.23 (+0.05 to +0.40) | +0.24 (+0.06 to +0.42) | +0.22 (+0.05 to +0.40) | +0.17 (+0.02 to +0.31) |
+
+**All four Part 2 findings held in the three runs:** no sign flips, every interval stays clear of 0, and no estimate moves
+by more than half its size. Held means they survive these changes of data. The limits above stay: only the urban share
+also holds under a spatial term on both graphs.
+
+Of the other 12 rows, 3 changed (*), all in the upper-bound run, where the interval stops including 0:
+
+| Row | Published | Without split municipalities | 2009–2018 | Upper bound |
+|---|---|---|---|---|
+| Mayan language | +0.23 (−0.13 to +0.58) | +0.22 (−0.13 to +0.58) | +0.24 (−0.11 to +0.60) | +0.29 (+0.00 to +0.59)* |
+| Age and households | +0.18 (−0.02 to +0.38) | +0.18 (−0.02 to +0.38) | +0.18 (−0.02 to +0.38) | +0.18 (+0.02 to +0.34)* |
+
+Mayan language counts twice, because its direct model gives +0.29 (+0.00 to +0.59) too. These are reported as changed, not as new findings:
+the other runs do not show them, their lower ends sit just above 0, and nothing here is adjusted for 48 rows. All rows
+are in `reports/sensibilidad/modelos_tema.csv`.
+
+**Limits.** The three runs share most of their data with the published one, so they are not independent evidence.
+"NaNs produced" appears in 14 of the 804 R calls: 4 in the control, the same number as in the published refits; 5 without
+the split municipalities; 5 in 2009–2018. All 14 are department-subset refits, which feed only the sign shares
+(`docs/checks/sensibilidad/warnings.txt`).
+
 ## Promised and not run (2026-12-25)
 
 The study plan promised three more outputs that were never made (`docs/plans/FINAL-REVIEW.md` F18). The

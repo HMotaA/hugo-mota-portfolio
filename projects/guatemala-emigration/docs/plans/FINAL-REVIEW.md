@@ -9,6 +9,11 @@ wrong or mislabelled, and some promised analyses were never run.
 **Update, 2026-12-24:** section 2 (F6 to F17) and F19 are corrected in PR A of that plan, and so is the audit card's
 "pass" in F18; F18's runs are PR C.
 
+**Update, 2026-12-26:** section 3 is done in PR C. F18: the three runs exist and the five findings held; the other three
+promises are listed as "not run". F20: Part 4's scores and reliability are published, and no network fit gave a warning.
+F21: Part 4's card is repaired, three cards are written, and the gate checks all four; their open fails are listed in
+`docs/checks/open_fails.json`. F22: the amendment is in `docs/prereg-extraction.md`.
+
 **How it was done.** Four fresh Claude reviewers read the project cold: statistics of Parts 1 to 3; Part 4 and the AI
 evaluations; the public story; code and privacy. None had seen it before, but all are the same model family as the
 author, so this is not an independent-lab audit. "Confirmed" means the author then checked it against the files.

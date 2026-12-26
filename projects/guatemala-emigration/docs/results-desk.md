@@ -93,9 +93,8 @@ No person checked the judge's causes, so the judge's agreement with people is no
 - **4 explanations.** The rerun met the bar, but 4 cells cannot show a rate. The lower end of the interval (51%) is below
   the bar.
 - **Page replays:** the replays for 2 pages that the rule kept as site data have not been built (checked 2026-12-25).
-- **Amendment 1:** the first explainer run gave 4 empty answers. That the 300-token cap was spent on hidden reasoning
-  is inferred from 300 tokens out and an empty reply on every call; the finish reason was not recorded. It
-  is kept in `runs/desk-explain/attempt1/`. The cap became 10,000, set from 10 crops outside the rule's data (replies
+- **Amendment 1:** the first explainer run gave 4 empty answers. Why is not known: the finish reason was not
+  recorded. Each call used exactly the 300 tokens allowed, which would fit a cap spent on hidden reasoning. It is kept in `runs/desk-explain/attempt1/`. The cap became 10,000, set from 10 crops outside the rule's data (replies
   of 1,063 to 4,163 tokens, median 2,363; the measurement was run inline and kept only as these numbers in the
   amendment, not as a file). The run was repeated once. Amendment 1 said no D3 outcome existed; that was incomplete,
   since the rule scores empty answers as "unclear" (see Amendment 3 and the D3 verdict above).

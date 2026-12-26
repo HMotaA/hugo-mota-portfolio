@@ -43,9 +43,9 @@ Verdicts: **pass** (holds, evidence given), **flag** (holds with a disclosure, w
 | F4 words match the evidence (`claim_check.py`) | pass | `docs/checks/extraction/claim_check.out` ends PASS, 0 fails; its 8 warnings were read: rule wording ("best single reader"), counts beside them, or the sentence that says scan quality is "a possible factor, not a measured cause" | |
 | F4a many estimates: multiple-comparison adjustment | pass | `docs/prereg-extraction.md`, Levels: H1 is one bar per reader and H2 one comparison; Holm is needed only for a statement that names a best reader on the representative set, and `docs/results-extraction.md` makes none | |
 | F5 what it does not show | flag | `docs/results-extraction.md` section 5 lists six limits but had missed a large one. `docs/checks/extraction/crop_check.txt`: Qwen and Claude both missed 41 representative cells; the row reader, on a wider strip, read 29 of them right (and 49 of Qwen's 64 misses, 37 of Claude's 51). In `docs/checks/extraction/missed_by_both.png`, looked at once and not blind, 39 of 41 crops cut off a digit; the other 2 show a whole 9 | "So the error rates here describe the crops and the readers together." |
-| G cold audit | fail | not done yet | someone else does it |
+| G cold audit | pass | `docs/checks/extraction/cold_audit.md`, 2026-12-26: read cold by Gemma, another model family, which cannot open files, and by a Claude subagent that recomputed the numbers; one major by Gemma, not an error, clarified; Claude's findings fixed or listed as open | |
 
-**Blocked claims:** none by A to F. Row G is open, so the card is not finished.
+**Blocked claims:** none by A to F, except the one listed for C1 in `docs/checks/open_fails.json`.
 **Disclosures added to the results doc:** the sample is not weighted; errors by table family; the hard-set truth is one
 person's reading; what was not recorded; crops that cut the number; two promised items not done; the empty warning logs.
 **For Hugo, not changed here:** the results doc's opening ("The readers work, but not yet without a person") reads the

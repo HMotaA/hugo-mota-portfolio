@@ -2,6 +2,23 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-26: promised analyses run or declared missing (branch feat/gtm-m9-missing)
+
+- **Three sensitivity runs** the plan had promised now exist, with their rule committed first: without the municipalities
+  later split, departures of 2009–2018 only, and the upper bound for undeclared years. All five main findings held.
+  Three other rows and five prediction gains changed by the rule; none is a finding (`docs/results-part2.md`,
+  `docs/results-prediction.md`, `reports/sensibilidad/`).
+- **Part 4:** the promised Brier scores and reliability tables are published. All 216 fits of the model comparison were
+  repeated with warnings kept: none warned, and the predictions are the same.
+- **Not run, said plainly:** emigrants per 1,000 people, each theme's gain beyond earlier emigration, and the loadings of
+  the first component.
+- **Audit cards** for the scan reading, the reconciliation desk and the AI assistant, and a repaired one for Part 4. The
+  gate now checks them. Six checks stay failed, each listed with what may not be claimed (`docs/checks/open_fails.json`).
+- **Extraction rule, Amendments 6 and 7:** hypothesis H2 stays "not run", as Hugo decided; under Amendment 4 it would be
+  a miss.
+- **Correction to the entry about the desk below:** it says the site shows readings without explanations. The site shows
+  error rates only, no readings.
+
 ## 2026-12-25: 15 misread values of the 2002 census corrected (branch feat/gtm-m9-values-2002)
 
 - **What was wrong:** 15 cells in tables A2, A5, A8, D1 and D5, off by 2 to 64. The extraction had checked that columns

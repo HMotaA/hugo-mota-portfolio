@@ -1066,3 +1066,18 @@ Nothing else in M3 waits on this choice.
   had also flagged one. Lesson: a sum that fails is a misread until the scan says otherwise; check rows and columns.
 - **My mistakes:** the first apply script changed the files' line endings, seen in the diff and redone. My parallel test
   runner put PyTorch and scikit-learn in one process and hung; it now runs one process per test file.
+
+### Final review, PR C: missing work (branch feat/gtm-m9-missing, cut at a365ef5, 2026-12-26)
+
+- **Hugo's word:** part of the plan approved on 2026-12-24. On 2026-12-26 he approved the night's steps and merges for it.
+- **Method of the sensitivity runs:** the same as Part 2 and the prediction step, on changed data: binomial mixed models
+  (mgcv, a random intercept per municipality) and models (a) to (e) with leave-one-department-out folds. Rule first
+  (`docs/rule-sensitivity.md`, 937ce94), then B-134. The rule uses this study's own layout, so `rule_check.py` rejects its
+  headings; it is not in the gates.
+- **Judging:** Qwen's module is byte-identical to the hidden reference, and its full run gave the same three files.
+- **Cold audits:** Claude subagents first, then Gemma, because the skill asks for another model family. LM Studio held one
+  model at a time, loaded and unloaded by this session.
+- **My mistakes:** the reference's first cold-read setup had too small an answer limit for the desk document, so that read
+  was repeated.
+- **Open for Hugo:** the six checks in `docs/checks/open_fails.json`. Two can still be repaired by him: marking the 4 desk
+  crops blind, and comparing the assistant's marker file with its result.

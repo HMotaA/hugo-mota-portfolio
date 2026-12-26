@@ -45,6 +45,9 @@ PRECISE = [
     "reports/prediccion/posthoc_d_mae.csv",
     "reports/tipos_municipios/cuotas.csv",
     "reports/tipos_municipios/full_cov_cuotas.csv",
+    "reports/sensibilidad/puntajes.csv",
+    "reports/sensibilidad/comparacion.csv",
+    "reports/sensibilidad/modelos_tema.csv",
 ]
 JSON_PRECISE = {
     "reports/prueba/sanidad.json": 2,
@@ -218,6 +221,32 @@ def test_municipal_effects_of_hidden_rows_are_empty() -> None:
     """A municipal effect solves for its own count together with the coefficients, so a hidden row shows none."""
     hidden = {r["muni_2002"] for r in rows("reports/gap_map.csv") if r["y"] == ""}
     assert [r["muni_2002"] for r in rows("reports/residuos/efectos.csv") if r["muni_2002"] in hidden and r["re"]] == []
+
+
+def test_sensitivity_runs_publish_no_municipal_row() -> None:
+    """Coefficients, scores and gains only (docs/rule-sensitivity.md): no place, prediction or count."""
+    allowed = {"corrida", "modelo", "termino", "signo_estable", "estable", "supera_b", "calibrado", "cambio", "motivo"}
+    allowed |= {"se_movio", "publicado", "publicado_inf", "publicado_sup", "estimado", *MAX_DECIMALS} - set(MODELS)
+    files = sorted(Path("reports/sensibilidad").iterdir())
+    assert [f.name for f in files] == ["comparacion.csv", "modelos_tema.csv", "puntajes.csv"]
+    for f in files:
+        assert set(rows(str(f))[0]) <= allowed, f
+        assert all(decimals(r["estimado"]) <= 4 for r in rows(str(f)) if "estimado" in r), f
+
+
+def test_one_hidden_count_cannot_move_a_sensitivity_score_by_a_printed_step() -> None:
+    """The runs publish no prediction. Even a reader who rebuilt them would see less than one unit of the last digit."""
+    g = pd.read_csv("reports/gap_map.csv").set_index("muni_2002")
+    g = g[g["conjunto"] != "prueba"]
+    parents = set(pd.read_csv("data/crosswalk/crosswalk_2018_to_2002.csv")["cod_padre_2018"])
+    hidden = g[g["y"].isna() & (g["n"] >= 1000)]
+    assert len(hidden) > 0
+    assert not parents & set(hidden.index)  # so the run without them differs from the control only by shown counts
+    most = LIMIT - 1
+    for r in rows("reports/sensibilidad/puntajes.csv"):
+        kept = g[~g.index.isin(parents)] if r["corrida"] == "sin_divididos" else g
+        assert 100 * most / hidden["n"].min() / len(kept) < 2 * half_unit(r["mae_municipio"])
+        assert 100 * most / kept["n"].sum() < 2 * half_unit(r["mae_hogar"])
 
 
 def test_flags_of_the_hidden_test_municipalities_say_nothing_new() -> None:

@@ -145,7 +145,8 @@ did not change; the scorer was fixed and every reader re-scored (00d77af). What 
 
 Two-reader vote, descriptive (Qwen and Claude agreeing; the scorer's mechanical H2 output): vote minus Claude
 −17.1 (−22.6 to −10.6) points on the 187 hard cells both could be scored on (paired, page-stratified bootstrap). By
-page: page 89, vote 53 and Claude 72 of 102 (−18.6 points); elsewhere, vote 65 and Claude 78 of 85 (−15.3 points). On
+page: page 89, vote 53 and Claude 72 of 102 (−18.6 points); elsewhere, vote 65 and Claude 78 of the same 85 cells
+(−15.3 points). The other 22 of the 107 cells in the table have no Claude reading that counts, so they have no vote. On
 all 2,500 representative cells the vote was right on 2,327; 185 of those labels came partly from a Qwen reading and 48
 partly from Claude, so it is not a clean score.
 
