@@ -147,8 +147,8 @@ Each has a rule committed before its results. None gives a new finding.
 
 **Does it hold for emigrants per 1,000 people?** The plan promised this target and it was never run (`docs/checks/people-target/`). No sign
 changes, and the four associations move by 17% or less. But with departments left out, the intervals of the urban share, −0.24 (−0.50 to
-+0.01), and of earlier emigration, +0.64 (−0.07 to +1.34), now reach 0. What shifts them is dividing by the people of 2002 instead of the
-households of 2018, not counting people instead of households.
++0.01), and of earlier emigration, +0.64 (−0.07 to +1.34), now reach 0. The urban share weakens because more urban places had fewer people per household.
+Its interval sits at the edge: it includes 0 per person, and excludes 0 per household or with a negative binomial model. With a spatial term it holds on both graphs, as in the main analysis.
 
 **Is the urban pattern a straight line?** No bend is detectable, and neither is a link with the distance to large towns among rural
 municipalities (`docs/checks/urban-shape/`). Only large departures could have been seen: a bend about half as large as the whole fall. Education's
