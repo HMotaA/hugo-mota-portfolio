@@ -162,12 +162,15 @@ class Rates:
         """Compare run (b), averaged over its imputations; return their spread and how the draws differ."""
         per: dict[int, list[pd.Series]] = {n: [] for n in self.base}
         seen: dict[int, list[pd.Series]] = {n: [] for n in self.base}
+        found: dict[int, list[pd.Series]] = {n: [] for n in self.base}
         for run in runs:
             d, p, q = self.read(run)
+            as_was = rates(d, self.towns, self.fits[run], "best", self.maps["lost"])
             crude = (d["ev"] / d["py"]).to_numpy(float)
             for n, mask in self.base.items():
                 per[n].append(cross(d, p, n, mask))
                 seen[n].append(cross(d, crude, n, mask))
+                found[n].append(cross(d, as_was, n, mask))
                 if "lost" in self.fits[run]:
                     pub = published(ROB / FILES["b"].format(n), n, "p_modelo_media")
                     self.compare(f"{run} {n}", cross(d, q, n, mask), pub)
@@ -176,9 +179,11 @@ class Rates:
             path = ROB / FILES["b"].format(n)
             t = pd.concat(s, axis=1)
             self.add("b", n, t.mean(axis=1), published(path, n, "p_modelo_media"))
+            good = pd.concat(found[n], axis=1).mean(axis=1) / published(path, n, "p_modelo_media")
             obs = pd.concat(seen[n], axis=1).mean(axis=1) / published(path, n, "tasa_observada_media")
             out[n] = {"diferencia_maxima_entre_imputaciones": float((t.max(axis=1) / t.min(axis=1) - 1).max()),
-                      "tasas_observadas_contra_publicadas": [float(obs.min()), float(obs.max())]}
+                      "tasas_observadas_contra_publicadas": [float(obs.min()), float(obs.max())],
+                      "ajuste_corregido_y_mapa_publicado_contra_publicadas": [float(good.min()), float(good.max())]}
         return out
 
 
