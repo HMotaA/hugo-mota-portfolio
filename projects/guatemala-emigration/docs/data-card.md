@@ -72,7 +72,7 @@ published cell passes the suppression rules (below).
   against INE's published tables (D-02, D-23); the dwelling file, used only for the earth-floor indicator, was not
   (D-24, D-32).
 - **Table sums:** every 2002 row meets its printed totals since 15 misread cells were corrected (D-41). Nine count
-  columns have no total to check them, and six cells of C2 look wrong and are not corrected yet (D-42); no model uses them.
+  columns have no total to check them, and nine cells of C2 look wrong and are not corrected yet (D-42); no model uses them.
 - **Terms of use:** INE's terms of use for the microdata are still unchecked (D-03, open).
 - **Ecological level:** every result is about municipalities or groups, never about a person or a household.
 

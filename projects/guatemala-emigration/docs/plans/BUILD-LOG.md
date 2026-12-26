@@ -1203,3 +1203,14 @@ Nothing else in M3 waits on this choice.
 - **Checks:** all 392 saved queries still run. Each error planted in the code fails a test; two that first got through got
   a test of their own.
 - **What still gets past** is listed at the top of `src/agent_live.py`: the check compares numbers, not meanings.
+
+### Blind re-read of the nine unchecked 2002 columns (branch feat/gtm-m9-unchecked-columns, 2026-12-26)
+
+- **Not in the approved plan;** left as an open pull request. Method: blind double reading by fresh Claude contexts, a seeded
+  control sample (seed 20261226) and a 95% Wilson interval. Claude Code wrote the sheets, the scorer and the tests.
+- **15 readers,** all shown blind by their tool logs. Answers were hashed and committed before scoring. The final count was
+  recomputed from the committed files by a second path (pandas).
+- **My mistake:** the crops cut a digit off 25 cells, a problem already met in PR B. The control check caught it.
+  Amendment 1 fixed 24 of the 25, and one sentence in it was wrong (Amendment 2).
+- **A fresh Claude reviewer** cut the nine cells again and agreed with the readers. It found missing disclosures, a wrong reason for the 32
+  unread cells and a scorer that read ",324" as a number. Amendment 3 read those cells; the text was corrected.
