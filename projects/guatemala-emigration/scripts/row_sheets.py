@@ -25,6 +25,7 @@ TARGETS = {
 }
 CELL_W, CELL_H, COLS, ROWS = 560, 150, 3, 10
 PER_SHEET = COLS * ROWS
+N_ARGS = 2
 
 
 def pick_cells() -> list[dict[str, Any]]:
@@ -72,6 +73,9 @@ def write_sheets(reader: str, cells: list[dict[str, Any]], pages: dict[int, Imag
 
 def main(argv: list[str]) -> int:
     """CLI: PDF OUT_DIR."""
+    if len(argv) != N_ARGS or not Path(argv[0]).is_file():
+        print("usage: python scripts/row_sheets.py PDF OUT_DIR (PDF must exist)", file=sys.stderr)
+        return 2
     pdf, out = pdfium.PdfDocument(argv[0]), Path(argv[1])
     (out / "sheets").mkdir(parents=True, exist_ok=True)
     cells = pick_cells()

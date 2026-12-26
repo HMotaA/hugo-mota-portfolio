@@ -80,7 +80,9 @@ def read_image(image: str, items: list[tuple[str, tuple[float, ...]]]) -> list[t
     got = {}
     for ln in out.splitlines():
         k, ink, text = ([*ln.split("\t", 2), "", ""])[:3]
-        got[k] = (int(ink) if ink.isdigit() else 0, text)
+        if not ink.isdigit():  # never read as 0 ink: with no text that would become the value 0
+            raise RuntimeError(f"{image}: {k} came back without an ink count: {ln[:80]!r}")
+        got[k] = (int(ink), text)
     if len(got) != len(items):
         raise RuntimeError(f"{image}: {len(got)} answers for {len(items)} boxes")
     return [(cid, *got[f"c{i}"], per) for i, (cid, _) in enumerate(items)]

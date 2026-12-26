@@ -8,6 +8,7 @@ from PIL import Image
 
 pytest.importorskip("pypdfium2", reason="the sheets are cut on the Mac only")
 from scripts import unchecked_score as us
+from scripts import unchecked_sheets as sheets
 from scripts.unchecked_sheets import LEFT, RIGHT, STILL_CUT, cells, grid_box, last_cells, widened
 
 
@@ -106,6 +107,60 @@ def test_report_end_to_end(tmp_path: Path) -> None:
     assert s["share"] == pytest.approx(3 / 2973)
     assert (s["share_low"], s["share_high"]) == pytest.approx((0.000343, 0.002963), abs=2e-6)
     assert len((tmp_path / "out" / "cells.csv").read_text().splitlines()) == 1 + 160 + 33
+
+
+def test_score_refuses_wrong_arguments(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Every wrong or missing argument ends with exit 2 and says what is wrong; nothing is written."""
+    (tmp_path / "keys").mkdir()
+    read, out = str(tmp_path), str(tmp_path / "out")
+    for argv, says in (
+        ([], "required: READ_DIR, command"),
+        ([read], "required: command"),
+        ([read, "reprot", out], "invalid choice: 'reprot'"),
+        ([read, "report"], "report needs OUT_DIR"),
+        ([read, "second-ids", out], "second-ids takes no OUT_DIR"),
+        ([str(tmp_path / "gone"), "report", out], "READ_DIR has no keys folder"),
+        ([read, "report", out, "more"], "unrecognized arguments: more"),
+    ):
+        with pytest.raises(SystemExit) as stop:
+            us.main(argv)
+        assert stop.value.code == 2
+        assert says in capsys.readouterr().err
+    assert not (tmp_path / "out").exists()
+
+
+def test_sheets_refuses_wrong_arguments(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """The same for the sheet builder: pass names, the ids file and the PDF are checked before any page is drawn."""
+    pdf, ids, out = tmp_path / "a.pdf", tmp_path / "ids.json", str(tmp_path / "out")
+    pdf.write_bytes(b"%PDF")
+    ids.write_text("[]", encoding="utf-8")
+    for argv, says in (
+        ([], "required: pdf, out_dir, PASS"),
+        ([str(pdf), out], "required: PASS"),
+        ([str(pdf), out, "frist"], "invalid choice: 'frist'"),
+        ([str(pdf), out, "second"], "the second pass needs IDS_JSON"),
+        ([str(pdf), out, "first", str(ids)], "the first pass takes no IDS_JSON"),
+        ([str(pdf), out, "third", str(tmp_path / "no.json")], "no such file"),
+        ([str(tmp_path / "no.pdf"), out, "first"], "no such file"),
+    ):
+        with pytest.raises(SystemExit) as stop:
+            sheets.main(argv)
+        assert stop.value.code == 2
+        assert says in capsys.readouterr().err
+    assert not (tmp_path / "out").exists()
+
+
+def test_sheets_refuses_ids_that_name_no_cell(tmp_path: Path) -> None:
+    """An unknown cell id was dropped in silence, and an empty list drew nothing."""
+    every = cells()
+    boxed = [c["cell_id"] for c in every if c["box"]]
+    ids = tmp_path / "ids.json"
+    ids.write_text(json.dumps(boxed[:2]), encoding="utf-8")
+    assert [c["cell_id"] for c in sheets.choose("second", every, ids)] == boxed[:2]
+    for content, says in ((json.dumps([boxed[0], "C1|x"]), "not cells of a boxed column"), ("[]", "holds no cell")):
+        ids.write_text(content, encoding="utf-8")
+        with pytest.raises(ValueError, match=says):
+            sheets.choose("second", every, ids)
 
 
 def test_the_published_report_comes_from_the_committed_answers(tmp_path: Path) -> None:

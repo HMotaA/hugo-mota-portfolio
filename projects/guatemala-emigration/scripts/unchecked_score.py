@@ -5,6 +5,7 @@ Usage: python -m scripts.unchecked_score READ_DIR second-ids | amended-ids | rep
 read twice) and OUT_DIR/summary.json. No published value changes. A printed dash is 0.
 """
 
+import argparse
 import csv
 import json
 import math
@@ -19,6 +20,7 @@ from scripts.unchecked_sheets import INDEX, SEED, STILL_CUT, cells
 CONTROLS = 150
 MAX_CONTROL_MISSES = 3
 Z95 = 1.959964
+Reading = dict[str, int | None]  # cell id -> the number read, None when it is not a number
 KNOWN = {
     "C2|Chimaltenango|7|actividad_economica_rural",
     "C2|Chimaltenango|12|actividad_economica_rural",
@@ -89,24 +91,13 @@ def wilson(hits: int, n: int) -> tuple[float, float]:
     return (mid - half) / (1 + z2 / n), (mid + half) / (1 + z2 / n)
 
 
-def report(read_dir: Path, out: Path) -> dict[str, Any]:
-    """Group every cell of the second pass, check the columns, write both files and return the summary."""
-    ours, first, second = published(), answers(read_dir, "first"), answers(read_dir, "second")
-    if sorted(second) != second_ids(first, ours):
-        raise ValueError("the second pass does not hold the cells the rule names")
-    differs = sum(v != ours[c] for c, v in first.items())
-    again = amended_ids(first, second, ours)
-    before = dict(sorted(Counter(group(c, first[c], second[c], ours[c]) for c in second if c not in KNOWN).items()))
-    third, fourth = answers(read_dir, "third"), answers(read_dir, "fourth")
-    if not sorted(third) == sorted(fourth) == again:
-        raise ValueError("the amended passes do not hold the cells Amendment 1 names")
-    first, second = first | third, second | fourth
-    middle = dict(sorted(Counter(group(c, first[c], second[c], ours[c]) for c in second if c not in KNOWN).items()))
-    fifth, sixth = answers(read_dir, "fifth"), answers(read_dir, "sixth")
-    late = {c["cell_id"] for c in cells() if not c["box"]} | {STILL_CUT}
-    if not set(fifth) == set(sixth) == late:
-        raise ValueError("the last passes do not hold the cells Amendment 3 names")
-    first, second = first | fifth, second | sixth
+def group_counts(first: Reading, second: Reading, ours: dict[str, int]) -> dict[str, int]:
+    """Return how many cells of the second pass fall in each group, the six known cells left out."""
+    return dict(sorted(Counter(group(c, first[c], second[c], ours[c]) for c in second if c not in KNOWN).items()))
+
+
+def cell_rows(first: Reading, second: Reading, ours: dict[str, int]) -> list[list[Any]]:
+    """Return one row per cell read twice: both readings, its group, and what its column's sum says of a misread."""
     groups = {c: group(c, first[c], second[c], ours[c]) for c in second}
     change: dict[tuple[str, ...], int] = defaultdict(int)
     for c, g in groups.items():
@@ -116,9 +107,39 @@ def report(read_dir: Path, out: Path) -> dict[str, Any]:
     rows = []
     for c in sorted(second):
         cuadro, dept, fila, variable = c.split("|")
-        total = change[cuadro, dept, variable] if groups[c] == "likely_misread" else None
-        support = "" if total is None else ("supported" if total == 0 else "against")
+        support = ""
+        if groups[c] == "likely_misread":
+            support = "supported" if change[cuadro, dept, variable] == 0 else "against"
         rows.append([cuadro, dept, fila, variable, ours[c], first[c], second[c], groups[c], support, c in KNOWN])
+    return rows
+
+
+def read_passes(read_dir: Path, ours: dict[str, int]) -> tuple[list[tuple[Reading, Reading]], set[str]]:
+    """Return the two readings as they stood before the amendments, after 1 and after 3, and Amendment 3's cells."""
+    first, second = answers(read_dir, "first"), answers(read_dir, "second")
+    if sorted(second) != second_ids(first, ours):
+        raise ValueError("the second pass does not hold the cells the rule names")
+    stages = [(first, second)]
+    again = amended_ids(first, second, ours)
+    third, fourth = answers(read_dir, "third"), answers(read_dir, "fourth")
+    if not sorted(third) == sorted(fourth) == again:
+        raise ValueError("the amended passes do not hold the cells Amendment 1 names")
+    stages.append((first | third, second | fourth))
+    fifth, sixth = answers(read_dir, "fifth"), answers(read_dir, "sixth")
+    late = {c["cell_id"] for c in cells() if not c["box"]} | {STILL_CUT}
+    if not set(fifth) == set(sixth) == late:
+        raise ValueError("the last passes do not hold the cells Amendment 3 names")
+    stages.append((first | third | fifth, second | fourth | sixth))
+    return stages, late
+
+
+def report(read_dir: Path, out: Path) -> dict[str, Any]:
+    """Group every cell of the second pass, check the columns, write both files and return the summary."""
+    ours = published()
+    stages, late = read_passes(read_dir, ours)
+    first, second = stages[-1]
+    groups = {c: group(c, first[c], second[c], ours[c]) for c in second}
+    rows = cell_rows(first, second, ours)
     out.mkdir(parents=True, exist_ok=True)
     head = ["cuadro", "departamento", "fila", "variable", "published", "first", "second", "group", "column", "known"]
     with (out / "cells.csv").open("w", encoding="utf-8", newline="") as fh:
@@ -129,10 +150,10 @@ def report(read_dir: Path, out: Path) -> dict[str, Any]:
     misses = sum(g == "control_miss" for c, g in groups.items() if c not in KNOWN | late)
     summary = {
         "cells_read": len(first),
-        "first_pass_differs": differs,
-        "groups_before_amendment": before,
-        "groups_after_amendment_1": middle,
-        "groups": dict(sorted(Counter(groups[c] for c in second if c not in KNOWN).items())),
+        "first_pass_differs": sum(v != ours[c] for c, v in stages[0][0].items()),
+        "groups_before_amendment": group_counts(*stages[0], ours),
+        "groups_after_amendment_1": group_counts(*stages[1], ours),
+        "groups": group_counts(first, second, ours),
         "known": {c: groups[c] for c in sorted(KNOWN)},
         "control_misses": misses,
         "control_ok": misses <= MAX_CONTROL_MISSES,
@@ -147,19 +168,34 @@ def report(read_dir: Path, out: Path) -> dict[str, Any]:
     return summary
 
 
+def parse(argv: list[str]) -> argparse.Namespace:
+    """Return the checked arguments; a wrong or missing one ends the run with exit 2 and a message."""
+    ap = argparse.ArgumentParser(prog="unchecked_score", description="Score the re-read of the nine columns.")
+    ap.add_argument("read_dir", metavar="READ_DIR", type=Path, help="the folder with keys/ and one folder per pass")
+    ap.add_argument("command", choices=("second-ids", "amended-ids", "report"))
+    ap.add_argument("out_dir", metavar="OUT_DIR", nargs="?", type=Path, help="for report only")
+    args = ap.parse_args(argv)
+    if (args.command == "report") != (args.out_dir is not None):
+        ap.error("report needs OUT_DIR" if args.command == "report" else f"{args.command} takes no OUT_DIR")
+    if not (args.read_dir / "keys").is_dir():
+        ap.error(f"READ_DIR has no keys folder: {args.read_dir}")
+    return args
+
+
 def main(argv: list[str]) -> int:
     """CLI: READ_DIR second-ids, READ_DIR amended-ids, or READ_DIR report OUT_DIR."""
-    read_dir = Path(argv[0])
-    if argv[1] == "second-ids":
+    args = parse(argv)
+    read_dir = args.read_dir
+    if args.command == "second-ids":
         ids = second_ids(answers(read_dir, "first"), published())
         (read_dir / "second_ids.json").write_text(json.dumps(ids), encoding="utf-8")
         print(json.dumps({"second_pass": len(ids)}))
-    elif argv[1] == "amended-ids":
+    elif args.command == "amended-ids":
         ids = amended_ids(answers(read_dir, "first"), answers(read_dir, "second"), published())
         (read_dir / "amended_ids.json").write_text(json.dumps(ids), encoding="utf-8")
         print(json.dumps({"amended": len(ids)}))
     else:
-        print(json.dumps(report(read_dir, Path(argv[2])), indent=2))
+        print(json.dumps(report(read_dir, args.out_dir), indent=2))
     return 0
 
 

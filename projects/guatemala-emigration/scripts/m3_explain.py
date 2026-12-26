@@ -44,10 +44,12 @@ def loaded_model() -> dict[str, Any]:
     out = subprocess.run([str(LMS), "ps", "--json"], check=True, capture_output=True, text=True).stdout  # noqa: S603
     models = list(json.loads(out))
     if any(str(m.get("identifier", "")).startswith("reelsaver-") for m in models):
+        print("ReelSaver is working (a reelsaver- model is loaded); nothing started.", file=sys.stderr)
         sys.exit(4)
     for m in models:
         if m.get("identifier") == MODEL or m.get("modelKey") == MODEL:
             return dict(m)
+    print(f"{MODEL} is not loaded; the runner never loads models. Nothing started.", file=sys.stderr)
     sys.exit(3)
 
 

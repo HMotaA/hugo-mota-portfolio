@@ -21,6 +21,7 @@ from pathlib import Path
 import yaml
 
 BLOCK = re.compile(r"^```yaml\n# bars: (config/[\w.-]+\.ya?ml)(?: ([\w.]+))?\n(.*?)^```", re.M | re.S)
+MARK = re.compile(r"^\s*#\s*bars:", re.M)
 
 
 def declared(root: Path) -> list[tuple[str, str, str, str]]:
@@ -29,6 +30,17 @@ def declared(root: Path) -> list[tuple[str, str, str, str]]:
     for doc in sorted((root / "docs").glob("prereg-*.md")):
         for m in BLOCK.finditer(doc.read_text(encoding="utf-8")):
             out.append((doc.name, m.group(1), m.group(2) or "bars", m.group(3)))
+    return out
+
+
+def unread_blocks(root: Path) -> list[str]:
+    """Return the preregs with a `# bars:` line that no well-formed block holds: such a block would go unchecked."""
+    out = []
+    for doc in sorted((root / "docs").glob("prereg-*.md")):
+        text = doc.read_text(encoding="utf-8")
+        marks, read = len(MARK.findall(text)), len(BLOCK.findall(text))
+        if marks != read:
+            out.append(f"{doc.name}: {marks} '# bars:' line(s), {read} block(s) could be read")
     return out
 
 
@@ -62,7 +74,12 @@ def config_bars(root: Path) -> list[tuple[str, str]]:
 def main(argv: list[str]) -> int:
     """Compare every declared block with its source; print one line per block and per undeclared config."""
     root = Path(argv[0]) if argv else Path(".")
-    bad = 0
+    unread = unread_blocks(root)
+    if not list((root / "config").glob("*.yaml")):
+        unread.append(f"no config/*.yaml under {root.resolve()}: nothing was checked")
+    for line in unread:
+        print(f"FAIL  {line}")
+    bad = len(unread)
     seen = set()
     for doc, cfg, key, text in declared(root):
         seen.add((cfg, key))
