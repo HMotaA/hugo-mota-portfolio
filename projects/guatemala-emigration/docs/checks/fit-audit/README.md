@@ -143,9 +143,9 @@ Fits by verdict (one family of refits counts once):
 
 | Group (`fit_id`s) | ok | wrong | corrected | not checked |
 |---|---|---|---|---|
-| Part 2 | 13 | 0 | 0 | 21 |
+| Part 2 | 29 | 0 | 0 | 21 |
 | Prediction | 53 | 2 | 0 | 3 |
-| Sensitivity runs | 39 | 0 | 0 | 61 |
+| Sensitivity runs | 87 | 0 | 0 | 60 |
 | Municipal types | 2 | 7 | 0 | 12 |
 | Household types | 6 | 13 | 0 | 0 |
 | Part 4, published calls | 18 | 6 | 19 | 8 |
@@ -157,7 +157,7 @@ Fits by verdict (one family of refits counts once):
 | urban-shape | 15 | 0 | 0 | 5 |
 | interval-coverage | 1 | 0 | 0 | 0 |
 | bias-analysis | 1 | 0 | 0 | 0 |
-| All | 285 | 32 | 19 | 179 |
+| All | 349 | 32 | 19 | 178 |
 
 ## Not checked, and why
 
@@ -177,9 +177,9 @@ Fits by verdict (one family of refits counts once):
   municipal-history; people-target with other bases and its leave-one-department-out refits; step 9's training fit.
 - **Partly checked:** Part 2's 200 `bam` refits without 3 departments: 20 were repeated for the main run and 4 for
   each sensitivity run (worst gap 0.017);
-  the sign shares were recomputed from the best fits of all 200 only if `fits.csv` has `SUBSETS` rows. In
-  cluster-intervals and urban-shape the study's `gam` was repeated for every sixth department only, plus the full fit;
-  the best fits cover all
+  the sign shares were recomputed from the best fits of all 200: two of 64 move by one subset (labour market), none
+  crosses 80%. In cluster-intervals and urban-shape the study's `gam` was repeated for every sixth department only,
+  plus the full fit; the best fits cover all
   departments. interval-coverage: 60 sets of each arm. bias-analysis: 20 of the 1,000 draws of each prior set, and not
   its `gam` tipping points.
 - **No fit to check:** undercount is arithmetic. Residual checks are least squares.
