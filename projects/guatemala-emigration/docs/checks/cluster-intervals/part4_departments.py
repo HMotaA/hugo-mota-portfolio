@@ -57,7 +57,7 @@ def dev_cells() -> pd.DataFrame:
     cells = pd.read_parquet(CELLS, filters=[("dep", "not in", locked)])
     data = pd.read_csv("data/derived/dataset_dev.csv")
     kept = set(cells["dep"].unique())
-    if kept & set(locked) or kept != {DEPT_CODES[d] for d in data["departamento"].unique()}:
+    if kept & set(locked) or kept != set(data["departamento"].unique()):
         raise ValueError("the cells are not those of the development departments")
     geo = pd.read_csv("data/derived/geo_2002.csv")
     inputs = p4.municipal_inputs(data, geo, load_config(Path("config/themes.json")), pd.Series(True, index=data.index))
