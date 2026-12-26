@@ -19,10 +19,10 @@ ROW = {
 QUERY = ("query_aggregates", {"sql": "SELECT * FROM x"}, {"citation_id": "C1", "columns": list(ROW), "rows": [ROW]})
 
 
-def backed(text: str, call: tuple[str, dict[str, Any], dict[str, Any]] = QUERY) -> bool:
+def backed(text: str, call: tuple[str, dict[str, Any], dict[str, Any]] = QUERY, question: str = "") -> bool:
     """Check one short answer that cites one tool call."""
     answer = {"answer_short": text, "claims": [{"text": text, "citation_ids": ["C1"]}], "citations": [{"id": "C1"}]}
-    ok, claims = lv.check_live(answer, {"C1": call})
+    ok, claims = lv.check_live(answer, {"C1": call}, question)
     assert claims == [ok]
     return ok
 
@@ -152,7 +152,7 @@ def test_a_claim_needs_its_own_known_citation() -> None:
         "citations": [{"id": "C1"}, {"id": "C2"}],
     }
     calls = {"C1": QUERY, "C2": sql("SELECT a FROM x", {"a": None})}
-    assert lv.check_live(answer, calls) == (True, [False, False])
+    assert lv.check_live(answer, calls, "") == (True, [False, False])
 
 
 @pytest.mark.parametrize(
@@ -281,3 +281,30 @@ def test_drop_unbacked_empties_only_what_has_no_source() -> None:
 
 def test_true_is_not_the_number_one() -> None:
     assert not backed("1 of them", sql("SELECT ok FROM x", {"ok": True}))
+
+
+def test_the_question_s_own_numbers_may_be_repeated() -> None:
+    assert backed("Of the 1,016 rows, 1,234 left.", question="Of the 1,016 rows, how many left?")
+    assert not backed("Of the 1,017 rows, 1,234 left.", question="Of the 1,016 rows, how many left?")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "type 90 households",
+        "department 45000 households",
+        "municipality 805 people",
+        "women 70-90 emigrants",
+        "Part 4 households",
+        "type 900",
+        "department 45000",
+        "women 700-900 emigrated",
+        "the 700-900 age band",
+        "B-45000",
+        "777th percentile",
+        "aged 77%",
+        "About 2016 left",
+    ],
+)
+def test_a_label_word_does_not_hide_a_figure(text: str) -> None:
+    assert not backed(text)

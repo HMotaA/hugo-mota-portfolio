@@ -89,7 +89,7 @@ def finish(
     answer = base | final
     cited = {c for claim in answer["claims"] for c in claim["citation_ids"]} & set(calls)
     answer["citations"] = [citation(c, *calls[c]) for c in sorted(cited, key=lambda c: int(c[1:]))]
-    backed, claims = check_live(answer, calls)
+    backed, claims = check_live(answer, calls, question)
     drop_unbacked(answer, calls, question)
     json.dumps(answer, ensure_ascii=False).encode("utf-8")  # half a character (a lone surrogate) raises ValueError
     if not backed and not answer["refused"]:

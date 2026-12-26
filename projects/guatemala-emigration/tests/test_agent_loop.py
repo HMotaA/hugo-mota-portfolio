@@ -429,12 +429,15 @@ def test_a_refusal_may_repeat_the_number_of_the_question(ctx: dict[str, Any]) ->
     assert ans["answer_short"] == "No figures for 2030."
 
 
-def test_every_saved_answer_that_the_live_check_refuses_is_a_known_right_refusal() -> None:
-    """Replay the answered development questions: only totals the model worked out itself are refused."""
+def test_the_live_check_refuses_one_saved_answer_the_cost_of_allowing_copies_only() -> None:
+    """Replay the answered development questions. The one refused is right, but adds up a total no query returned."""
+    lines = Path("agent/questions_dev.jsonl").read_text(encoding="utf-8").splitlines()
+    asked = {q["id"]: q["question"] for q in map(json.loads, lines)}
     refused = []
     for i in range(5):
         for line in Path(f"results/agent/dev-{i}/answers.jsonl").read_text(encoding="utf-8").splitlines():
             rec = json.loads(line)
-            if not rec["answer"]["refused"] and not check_live(rec["answer"], rec["trace"])[0]:
-                refused.append((i, rec["answer"]["qid"]))
-    assert refused == [(0, "q049"), (0, "q130")]
+            answer = rec["answer"]
+            if not answer["refused"] and not check_live(answer, rec["trace"], asked[answer["qid"]])[0]:
+                refused.append((i, answer["qid"]))
+    assert refused == [(0, "q049")]

@@ -271,26 +271,63 @@ def test_the_cap_stops_reading_at_the_row_that_passes_it() -> None:
     assert fake.fetched == 2
 
 
-@pytest.mark.parametrize(
-    "value", ["[1, 2]", "MAP {DATE '2018-01-01': 1}", "{'a': 1}", "array_value(1, 2)", "histogram(id)"]
-)
+@pytest.mark.parametrize("value", ["t", "max(id, 2)"])
 def test_a_nested_column_is_refused(con: duckdb.DuckDBPyConnection, value: str) -> None:
     out = at.query_aggregates(con, f"SELECT {value} AS a FROM t", {"t"}, 50)  # noqa: S608 - fixed values
     assert out == {"error": "refused: select plain columns, not lists, maps or structs"}
 
 
 def test_any_other_value_is_text(con: duckdb.DuckDBPyConnection) -> None:
-    sql = "SELECT DATE '2018-01-02' AS d, '\\x41'::BLOB AS b, INTERVAL 1 DAY AS i, 1.5::DECIMAL(3, 1) AS x, true AS t"
+    sql = "SELECT DATE '2018-01-02' AS d, '\\x41'::BLOB AS b, 1.5::DECIMAL(3, 1) AS x, true AS t"
     row = at.query_aggregates(con, sql, {"t"}, 50)["rows"][0]
-    assert row == {"d": "2018-01-02", "b": "b'A'", "i": "1 day, 0:00:00", "x": 1.5, "t": True}
+    assert row == {"d": "2018-01-02", "b": "b'A'", "x": 1.5, "t": True}
     json.dumps(row)
 
 
 @pytest.mark.parametrize(
-    "sql", ["range(9)", "generate_series(1, 9)", "repeat('x', 9)", "lpad('x', 9, 'y')", '"rpad" (1)']
+    ("call", "name"),
+    [
+        ("repeat/**/('x', 9)", "repeat"),
+        ('"RANGE" (9)', "range"),
+        ("format('{:>9}', 'x')", "format"),
+        ("printf('%9s', 'x')", "printf"),
+        ("bitstring('1', 9)", "bitstring"),
+        ("list_resize([1], 9)", "list_resize"),
+        ("'x' || 'y'", "||"),
+        ("sum(length(rpad('x', 9, 'y'))) OVER ()", "rpad"),
+        ("string_agg(muni_2002, ',')", "string_agg"),
+        ("string_agg(muni_2002, ',') OVER ()", "string_agg"),
+        ("current_setting('temp_directory')", "current_setting"),
+    ],
 )
-def test_what_makes_gigabytes_from_nothing_is_refused(sql: str) -> None:
-    assert at.validate_sql(f"SELECT {sql} AS a FROM gap_map", ALLOWED) == "keyword or function not allowed"  # noqa: S608
+def test_only_listed_functions_may_be_called(call: str, name: str) -> None:
+    sql = f"SELECT {call} AS a FROM gap_map"  # noqa: S608 - fixed values
+    refused = at.validate_sql(sql, ALLOWED)
+    assert refused is not None
+    assert refused.startswith("function not allowed: ")
+    assert name in at.functions(at.parse_sql(sql))
+    assert name not in at.FUNCTIONS
+
+
+def test_every_saved_query_that_ran_is_still_allowed() -> None:
+    """The queries of the development runs and those the development questions expect."""
+    allowed = {
+        t["name"] for t in yaml.safe_load(Path("config/agent.yaml").read_text(encoding="utf-8"))["allowed_tables"]
+    }
+    runs = [
+        json.loads(line)
+        for p in Path("results/agent").glob("dev-*/answers.jsonl")
+        for line in p.read_text(encoding="utf-8").splitlines()
+    ]
+    calls = [c for r in runs for c in r["trace"].values()]
+    queries = [args["sql"] for name, args, out in calls if name == "query_aggregates" and "rows" in out]
+    asked = [
+        json.loads(line)["expected"]
+        for line in Path("agent/questions_dev.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
+    queries += [e["sql"] for e in asked if e and "sql" in e]
+    assert len(queries) > 392
+    assert [q for q in queries if at.validate_sql(q, allowed)] == []
 
 
 @pytest.mark.parametrize(
@@ -356,7 +393,9 @@ def test_validate_accepts_what_a_pattern_would_refuse(sql: str) -> None:
 
 def test_validate_refuses_what_is_not_sql_or_shows_a_path() -> None:
     assert at.validate_sql("SELECT * FROM gap_map WHERE", ALLOWED) == "not a query DuckDB can read"
-    assert at.validate_sql("SELECT current_setting('temp_directory')", ALLOWED) == "keyword or function not allowed"
+    assert (
+        at.validate_sql("SELECT current_setting('temp_directory')", ALLOWED) == "function not allowed: current_setting"
+    )
 
 
 @pytest.mark.parametrize(

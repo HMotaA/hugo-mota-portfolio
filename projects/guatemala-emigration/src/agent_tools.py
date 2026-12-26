@@ -13,14 +13,23 @@ from src.suppress import check_rows
 
 FORBIDDEN = re.compile(
     r"\b(copy|attach|detach|install|load|pragma|set|reset|create|insert|update|delete|drop|alter|export|import|"
-    r"call|checkpoint|vacuum|use|current_setting)\b|read_\w+|glob\s*\(|\w+_scan\s*\(|getenv\s*\(|"
-    r"\b(range|generate_series|repeat|lpad|rpad)\"?\s*\(",  # they make gigabytes from nothing, past memory_limit
+    r"call|checkpoint|vacuum|use)\b|read_\w+|glob\s*\(|\w+_scan\s*\(|getenv\s*\(",
     re.IGNORECASE,
 )
+# The only functions a query may call. None makes a value much longer than what it reads, as repeat, replace or || can:
+# such a value passes memory_limit before MAX_BYTES sees it.
+FUNCTION_NAMES = """
+count_star count count_if sum avg min max median mode any_value first arg_min arg_max min_by max_by bool_and
+bool_or stddev stddev_samp stddev_pop variance var_samp var_pop corr quantile_cont quantile_disc row_number rank
+dense_rank percent_rank cume_dist ntile lag lead first_value last_value + - * / // % ** ^ abs round floor ceil
+ceiling trunc sqrt exp ln log log10 power pow sign greatest least ~~ ~~* !~~ !~~* if nullif isnan date_part
+lower upper trim length substr substring strip_accents starts_with contains
+"""
+FUNCTIONS = frozenset(FUNCTION_NAMES.split())
 OTHER_SOURCES = ("TABLE_FUNCTION", "SHOW_REF")
 NESTED = {"list", "array", "map", "struct", "union"}
 # the parts of a query that choose rows; a number there is not one the query shows
-CONDITIONS = {"where_clause", "having", "qualify", "condition", "modifiers", "group_expressions", "filter", "when_expr"}
+CONDITIONS = {"where_clause", "having", "qualify", "condition", "modifiers", "group_expressions", "filter"}
 MAX_BYTES = (
     100_000  # of JSON, as the model is sent it: ten times the largest result of the saved development runs (9,838)
 )
@@ -90,6 +99,16 @@ def sources(node: object, scope: frozenset[str] = frozenset()) -> list[str]:
     return out + [s for v, names in parts for s in sources(v, names)]
 
 
+def functions(node: object) -> set[str]:
+    """Return the name of every function and operator the tree calls (the parser writes them in lower case)."""
+    if isinstance(node, list):
+        return {f for v in node for f in functions(v)}
+    if not isinstance(node, dict):
+        return set()
+    own = {node["function_name"]} if node.get("class") in {"FUNCTION", "WINDOW"} else set()
+    return own.union(*(functions(v) for v in node.values()))
+
+
 def sql_literals(sql: str) -> set[float] | None:
     """Return the numbers the SQL can show as its own: those outside its conditions (CONDITIONS).
 
@@ -137,7 +156,9 @@ def validate_sql(sql: str, allowed: set[str]) -> str | None:
     tree = parse_sql(text)
     if tree is None:
         return "not a query DuckDB can read"
-    return next((f"table not allowed: {s}" for s in sources(tree) if s.lower() not in allowed), None)
+    reasons = [f"table not allowed: {s}" for s in sources(tree) if s.lower() not in allowed]
+    reasons += [f"function not allowed: {f}" for f in sorted(functions(tree) - FUNCTIONS)]
+    return reasons[0] if reasons else None
 
 
 def query_aggregates(con: duckdb.DuckDBPyConnection, sql: str, allowed: set[str], row_limit: int) -> dict[str, Any]:

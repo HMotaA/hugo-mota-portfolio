@@ -6,11 +6,15 @@ with it (docs/prereg-agent.md). Only `src/agent_loop.py` uses this module.
 It compares numbers, not meanings, so these get past it:
 - a number that is in a cited result but means something else there (a type's number as a count of households);
 - a study year or a label word before an invented figure ("in 2012 municipalities", "type 9", "a 95% interval");
+- a number the question itself holds, repeated as if the study had found it;
 - fractions and comparisons in words ("half", "doubled"), and digits inside a name ("Q777", "group-77");
+- a number in words with no listed noun after it ("seventy-seven left");
+- echoes that are no literal in the SELECT list: count(*) over a LIMIT n, or the aliases of an UNPIVOT;
 - a literal hidden in arithmetic on a column (`count(*) * 0 + 70 + 7.7`);
 - the direction of a change when the source is positive ("fell 5.55" for a rise of 5.55).
-These are refused though they may be right: a total the model worked out itself, a decimal comma ("3,83 %"), "1 in 26",
-and a value equal to a number in the SELECT list (100.0 from `round(100 * share, 1)`).
+These are refused though they may be right: a total the model worked out itself (the cost of allowing copies only), a
+decimal comma ("3,83 %"), "1 in 26", and a value equal to a number in the SELECT list (100.0 from
+`round(100 * share, 1)`).
 """
 
 import re
@@ -52,8 +56,8 @@ NUMBER = re.compile(
     rf"(?=\s*(?P<counted>{COUNTED})?)"
 )
 WORD = rf"(?:{'|'.join(WORDS)})"
-WORD_NUMBER = re.compile(
-    rf"(?<!\d)(?<!\d )\b(?P<words>{WORD}(?:(?:[ -]|\s+(?:and|y)\s+){WORD})*)\b"
+WORD_NUMBER = re.compile(  # {0,12} keeps a long run of number words fast
+    rf"(?<!\d)(?<!\d )\b(?P<words>{WORD}(?:(?:[ -]|\s+(?:and|y)\s+){WORD}){{0,12}})\b"
     rf"(?=[ -]+(?:(?P<pct>{PERCENT})|{COUNTED}))",
     re.IGNORECASE,
 )
@@ -63,8 +67,8 @@ YEAR_BEFORE = re.compile(
     re.IGNORECASE,
 )
 LABEL_BEFORE = re.compile(  # "Part 2", "type 3", "codes (1/2)", "municipality 805", "aged 15-19", "children 7-14"
-    r"\b(?:(?:codes?|código|muni_2002|part|parte|type|tipo|municipality|municipio|department|departamento|aged|ages|edades"
-    r"|age (?:group|band))\s+[(=]?\s*(?:\d+\s*[-\u2013/]\s*)?"
+    r"\b(?:(?:(?P<code>codes?|código|muni_2002|municipality|municipio|department|departamento)|part|parte|type|tipo|aged"
+    r"|ages|edades|age (?:group|band))\s+[(=]?\s*(?:\d+\s*[-\u2013/]\s*)?"
     r"|(?:age|edad|children|men|women|niños|hombres|mujeres)\s+\d+\s*[-\u2013]\s*)$",
     re.IGNORECASE,
 )
@@ -72,9 +76,11 @@ AGES_BEFORE = re.compile(r"\b(?:age|edad|children|men|women|niños|hombres|mujer
 AGES = re.compile(r"\d+[-\u2013]\d")
 LABEL_AFTER = re.compile(  # "the 20-24 age band", "a 95% interval", "the 90% flag"
     r"(?:[-\u2013]\d+)?\s*(?:age (?:band|group))\b"
-    r"|(?<=9[05])%\s+(?:wilson |confidence )?(?:sensitivity )?(?:interval|level|flag|CI|confidence)\b",
+    r"|(?<=9[05])%\s+(?:interval|level|flag|CI|confidence)\b",
     re.IGNORECASE,
 )
+MAX_CODE = 2217  # the last municipality code
+MAX_LABEL = 120  # no age, part or type is higher
 MUNICIPALITIES = 331.0  # the one figure of the study that config/agent_prompt.yaml gives
 WINDOW = range(2008, 2019)  # any year of the study's window, when written as a date ("in 2016")
 UP = re.compile(r"\b(?:rose|rises?|above|higher|more|increased?|up|gained|subi\w*|encima|mayor|aument\w*)\b", re.I)
@@ -99,21 +105,26 @@ class Written:
 def _is_label(m: re.Match[str], before: str, text: str) -> bool:
     """Return True for a number that names something: a code, an age range, a part, an interval's level or a year.
 
-    A bare study year is one, unless a unit follows it and no word before it ("in", "the", a range) says it is a date.
+    Nothing that counts or measures is a label: no counted noun or percent sign may follow, but for an interval's level.
+    A year keeps its noun when a word before it ("in", "the", a range) says it is a date.
     """
     raw = m.group("num")
     if text.startswith("th percentile", m.end()):
-        return True
+        return float(raw.replace(",", "")) <= HUNDRED
     if m.group("sign") or m.group("exp") or m.group("scale") or not raw.isdigit():
         return False
-    unit = m.group("pct") or m.group("counted")
-    if LABEL_AFTER.match(text, m.end()) or (not unit and re.search(r"[A-Za-z_]-$", before)):
+    value, unit = int(raw), m.group("pct") or m.group("counted")
+    dated = YEAR_BEFORE.search(before)
+    if (value in STUDY_YEARS and (dated or not unit)) or (value in WINDOW and dated and not unit):
         return True
-    if LABEL_BEFORE.search(before) or (AGES_BEFORE.search(before) and AGES.match(text, m.start())):
-        return not m.group("pct")
-    if YEAR_BEFORE.search(before):
-        return int(raw) in STUDY_YEARS or (int(raw) in WINDOW and not unit)
-    return int(raw) in STUDY_YEARS and not unit
+    after = LABEL_AFTER.match(text, m.end())
+    if unit and not after:
+        return False
+    named = LABEL_BEFORE.search(before)
+    if (named and named.group("code")) or re.search(r"[A-Za-z_]-$", before):
+        return value <= MAX_CODE
+    ages = AGES_BEFORE.search(before) and AGES.match(text, m.start())
+    return value <= MAX_LABEL and bool(after or named or ages)
 
 
 def numbers(text: str) -> list[Written]:
@@ -205,14 +216,21 @@ def backed(text: str, sources: list[tuple[float, str]]) -> bool:
     return all(any(matches(w, s) for s in sources) for w in numbers(text))
 
 
-def check_live(answer: dict[str, Any], calls: dict[str, Call]) -> tuple[bool, list[bool]]:
-    """Return whether every number in answer_short is backed by a cited result, and the same for each claim."""
+def asked(question: str) -> list[tuple[float, str]]:
+    """Return the numbers the question itself holds: an answer may repeat them ("of the 16 rows", "not for 2030")."""
+    return [(float(n), "") for n in re.findall(r"\d+(?:\.\d+)?", question.replace(",", ""))]
+
+
+def check_live(answer: dict[str, Any], calls: dict[str, Call], question: str) -> tuple[bool, list[bool]]:
+    """Return whether every number in answer_short is in a cited result or the question, and the same for each claim."""
     sources = {c["id"]: evidence(calls[c["id"]]) for c in answer["citations"]}
+    given = asked(question)
     claims = [
-        set(c["citation_ids"]) <= set(sources) and backed(c["text"], [s for i in c["citation_ids"] for s in sources[i]])
+        set(c["citation_ids"]) <= set(sources)
+        and backed(c["text"], [*given, *(s for i in c["citation_ids"] for s in sources[i])])
         for c in answer["claims"]
     ]
-    return backed(answer["answer_short"], [s for found in sources.values() for s in found]), claims
+    return backed(answer["answer_short"], [*given, *(s for found in sources.values() for s in found)]), claims
 
 
 def drop_unbacked(answer: dict[str, Any], calls: dict[str, Call], question: str) -> None:
@@ -221,8 +239,7 @@ def drop_unbacked(answer: dict[str, Any], calls: dict[str, Call], question: str)
     They are closest_honest_answer and, in a refusal, answer_short; the refusal itself stands. Their numbers may come
     from any tool result, from the question ("no figures for 2030") or from the prompt (MUNICIPALITIES).
     """
-    asked = [(float(n), "") for n in re.findall(r"\d+(?:\.\d+)?", question.replace(",", ""))]
-    sources = [*asked, (MUNICIPALITIES, ""), *(s for call in calls.values() for s in evidence(call))]
+    sources = [*asked(question), (MUNICIPALITIES, ""), *(s for call in calls.values() for s in evidence(call))]
     if not backed(answer["closest_honest_answer"] or "", sources):
         answer["closest_honest_answer"] = None
     if answer["refused"] and not backed(answer["answer_short"], sources):
