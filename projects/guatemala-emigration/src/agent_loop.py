@@ -13,7 +13,7 @@ import jsonschema
 import yaml
 
 from src.agent_live import check_live, drop_unbacked
-from src.agent_runtime import chat, parse_final, run_tool
+from src.agent_runtime import chat, check_endpoint, parse_final, run_tool
 from src.agent_tools import connect
 from src.run_inputs import digest, guard
 
@@ -163,6 +163,7 @@ def main(argv: list[str] | None = None) -> int:
     a = p.parse_args(argv)
     cfg = yaml.safe_load(Path("config/agent.yaml").read_text(encoding="utf-8"))
     cfg |= yaml.safe_load(Path("config/agent_prompt.yaml").read_text(encoding="utf-8"))
+    check_endpoint(cfg["endpoint"])  # a wrong setting stops the run; inside ask() it would count as a bad answer
     cfg["prompt"] = cfg["prompt"].replace("{catalog}", cfg["catalog"])
     out = Path(a.out)
     tables = [digest(Path(t["path"])) for t in cfg["allowed_tables"]]

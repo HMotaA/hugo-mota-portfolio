@@ -87,3 +87,4 @@ def test_baseline_against_the_national_rate() -> None:
     a = pd.read_csv("reports/prediccion/comparacion.csv").set_index("modelo").loc["a"]
     text = f"{-a['mejora_vs_b']:.2f} points better, 95% interval \u2212{a['ic_sup']:.2f} to {-a['ic_inf']:.2f}"
     assert text in words("README.md")
+    assert text in words("site/src/findings/FindingsList.tsx")

@@ -311,6 +311,25 @@ def test_main_answers_then_resumes(
     ]
 
 
+def test_main_refuses_an_endpoint_off_this_machine_and_writes_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A wrong setting stops the run; it is never recorded as the model's bad answers."""
+    real = yaml.safe_load
+    monkeypatch.setattr(
+        al.yaml,
+        "safe_load",
+        lambda text: (
+            (real(text) | {"endpoint": "https://127.0.0.1:1234/v1"}) if "allowed_tables" in text else real(text)
+        ),
+    )
+    qfile, out = tmp_path / "q.jsonl", tmp_path / "answers.jsonl"
+    qfile.write_text(json.dumps(Q) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="loopback"):
+        al.main([str(qfile), str(out), "--as-of", "2026-12-19"])
+    assert not out.exists()
+
+
 def test_prompt_catalog_names_every_allowed_table() -> None:
     tables = {
         t["name"] for t in yaml.safe_load(Path("config/agent.yaml").read_text(encoding="utf-8"))["allowed_tables"]

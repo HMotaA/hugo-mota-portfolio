@@ -36,6 +36,9 @@ describe("FindingsList", () => {
     );
     expect(articles[0]?.querySelectorAll(":scope > p:not(.finding-source)")).toHaveLength(3);
     expect(articles[2]?.querySelectorAll(":scope > p")[3]?.textContent).toBe(
+      "Earlier emigration itself did not detectably beat one national rate: 0.56 points better, 95% interval −0.02 to 1.11.",
+    );
+    expect(articles[2]?.querySelectorAll(":scope > p")[4]?.textContent).toBe(
       "The 4 test departments, opened once afterwards and not a clean holdout, question this finding.",
     );
     expect(articles[3]?.querySelector("p")?.textContent).toBe(part4Line(data.parte4));
@@ -74,7 +77,7 @@ describe("FindingsList", () => {
       "Only urban share holds under every check in this table.",
     );
     expect(document.querySelector(".findings-verdict + p")?.textContent).toBe(
-      "A later check is stricter: when each department is left out in turn, all four intervals widen and none survives Holm. So urban share is the firmest of the four, and still only suggestive.",
+      "A later check, not in this table, is stricter: when each department is left out in turn, all four intervals widen and none survives Holm. So urban share is the firmest of the four, and still only suggestive.",
     );
     expect(document.querySelector(".findings-verdict + p + p")?.textContent).toBe(urbanPeopleLine(data.parte4));
   });

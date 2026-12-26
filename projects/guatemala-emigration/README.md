@@ -25,14 +25,15 @@ neighbouring municipalities resemble each other.
 
 1. **Nothing predicted detectably better than earlier emigration** ([prediction](docs/results-prediction.md)). Predicting
    a held-out department, no richer model beat the baseline that uses only the department's 1992–2002 emigration.
-   The best gain was 0.32 points of mean absolute error. Earlier emigration itself did not detectably beat one national
+   The best gain was 0.32 points of mean absolute error, where the baseline's was 3.45. Earlier emigration itself did not detectably beat one national
    rate (0.56 points better, 95% interval −0.02 to 1.11). But with 18 departments a gain had to be at
    least 0.70 to 1.31 points, depending on the model, to be found 4 times in 5 (computed after), so this reads "not detectable here", not "the richer models do not help".
    On the 4 test departments, opened once, gradient boosting did better by 0.79 points, over the 0.5-point bar, so by the
    rule set in advance they question this finding without naming a winner.
 2. **The urban share is the firmest association, and still only suggestive** ([Part 2](docs/results-part2.md)).
    Within the same department, municipalities with a 20-point higher urban share, the usual spread inside a
-   department, had about 20% lower odds of a household with a recent emigrant. Education and the distance to the Mexican border do not survive a Holm
+   department, had about 20% lower odds of a household with a recent emigrant. Three other conditions passed the first
+   rule: education, the distance to the Mexican border and earlier emigration. Education and the border distance do not survive a Holm
    adjustment across the 12 coefficients; education's interval reaches 0 when a spatial term links each
    municipality to its 5 nearest neighbours; the border
    distance and earlier emigration lose their signal once a spatial term is added. When each department is left out
@@ -48,8 +49,8 @@ neighbouring municipalities resemble each other.
    Verapaz's 16 municipalities, more in the western highlands (12 of the 15 flagged "more"). The site's map hides 8
    of the 33, whose counts are too small to publish. Alta Verapaz's 11 are one department-wide difference, not 11 findings,
    and the model behind the map missed its calibration limits (slope 0.70, limits 0.8 to 1.2).
-4. **Large households with young children had an emigrant about twice as often, when emigrants are counted back
-   into their household**
+4. **Large households with young children had an emigrant about twice as often, but only when emigrants are counted back
+   into their household: 7.2% with them, 3.95% without, 3.83% overall**
    ([Part 3, households](docs/results-part3-households.md)). Of 3 household types, the one with the most people per household (99% have 5 or
    more people, 75% have 3 or more children under 10) had an emigrant who left in 2008–2018 in 7.2% of households (4.1%
    to 10.7% when whole departments are resampled), against 3.83% in all 18 development departments. The site's 4.03% is
@@ -61,7 +62,7 @@ neighbouring municipalities resemble each other.
    as a whole
    (slope 1.04) and predicted 7.6% fewer departures than observed; by 5-year age band it predicted 12% to 19% fewer for men aged 15–29
    and 25% to 32% fewer for women aged 15–24. Those departments' municipal shares had already
-   been opened in Part 2, so they are not a clean holdout for the municipal level (disclosed after the results).
+   been opened for the prediction, so they are not a clean holdout for the municipal level (disclosed after the results).
    **Not a rule set in advance:** the map that turns the model's scores into these rates was changed after the
    results were seen (Amendment 1). Both versions are published side by side.
 

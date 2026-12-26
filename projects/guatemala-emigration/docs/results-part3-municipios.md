@@ -110,7 +110,7 @@ Gaps are in percentage points, observed minus predicted (`reports/gap_map.csv`, 
 
 **What the map shows.**
 - **33 of 331 municipalities are flagged at 90%:** 15 with more emigration than predicted and 18 with less. At 95%,
-  23 of the 266 development municipalities are flagged (10 more, 13 less). The other 298 are within their interval and stay uncoloured.
+  23 of the 266 development municipalities are flagged (10 more, 13 less). The 298 not flagged at 90% stay uncoloured.
 - **Less than predicted is mostly one department:** 11 of Alta Verapaz's 16 municipalities are flagged "less",
   for example Cahabón, −5.55 (−19.92 to −1.28) points, and Lanquín (flagged; its gap is not shown, see the note
   below). The
@@ -121,7 +121,8 @@ Gaps are in percentage points, observed minus predicted (`reports/gap_map.csv`, 
   and Cajolá, +27.61 (+8.89 to +31.42) points, where 32% of households reported an emigrant against about 2–5%
   predicted.
 - **Test departments:** 2 of 65 municipalities are flagged, both "less" (El Jícaro in El Progreso and Zunilito in
-  Suchitepéquez). The flags at 95% are withheld for the test departments (D-43).
+  Suchitepéquez). The 95% counts above cover the development departments only, and the 95% flag is empty for every
+  municipality whose count is hidden (D-43).
 
 **Note added 2026-12-19 (D-35).** 17 municipalities (15 development, 2 test) have fewer than 1,000 households or
 fewer than 10 households with an emigrant. Their emigrant count, observed share and gap are now hidden in

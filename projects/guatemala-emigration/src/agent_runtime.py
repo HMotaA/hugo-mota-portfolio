@@ -26,14 +26,19 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect)
 
 
+def check_endpoint(url: str) -> None:
+    """Raise ValueError unless the endpoint is plain http on this machine."""
+    parsed = urlparse(url)
+    if parsed.scheme != "http" or parsed.hostname not in LOOPBACK:
+        raise ValueError(f"endpoint must be http on loopback: {url}")
+
+
 def chat(url: str, payload: dict[str, Any]) -> dict[str, Any]:
     """POST one chat-completions request to a loopback endpoint; return the first choice's message.
 
     A reply that is no chat completion raises ConnectionError: the server failed, not the model's answer.
     """
-    parsed = urlparse(url)
-    if parsed.scheme != "http" or parsed.hostname not in LOOPBACK:
-        raise ValueError(f"endpoint must be http on loopback: {url}")
+    check_endpoint(url)
     req = urllib.request.Request(  # noqa: S310 - scheme and host checked above
         url.rstrip("/") + "/chat/completions",
         data=json.dumps(payload).encode("utf-8"),

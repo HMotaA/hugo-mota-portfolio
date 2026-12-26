@@ -6,6 +6,10 @@ Newest first. Every change gets an entry.
 
 - The finding "Who left, year by year" now says that the step that turns the model's scores into rates was changed after the
   results were seen. The README and the results doc already said so. No number changes.
+- **Clearer wording after a cold read:** README findings 1, 2 and 4, two site lines and the note on the 4 test departments,
+  which were opened for the prediction and again for Part 4. The site now says that earlier emigration itself did not
+  detectably beat one national rate.
+- **Assistant:** a wrong server address now stops the run. It was recorded as a bad answer from the model.
 
 ## 2026-12-26: open findings of the code audit (branch feat/gtm-m9-findings)
 
