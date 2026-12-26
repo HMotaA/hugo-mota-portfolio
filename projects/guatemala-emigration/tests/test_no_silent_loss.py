@@ -144,7 +144,10 @@ def test_no_imputation_leaves_the_mean_of_run_b(tmp_path: Path, monkeypatch: pyt
     assert (got["p_modelo_min"], got["p_modelo_max"]) == pytest.approx((0.001, 0.003))
 
 
-def test_refits_folder_that_holds_something_else_is_not_emptied(tmp_path: Path) -> None:
+def test_refits_folder_that_holds_something_else_is_not_emptied(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(br, "refit", lambda *a: pytest.fail("the folder was emptied and the refits began"))
     keep = tmp_path / "thesis.docx"
     keep.write_text("x", encoding="utf-8")
     with pytest.raises(ValueError, match="not emptied"):
