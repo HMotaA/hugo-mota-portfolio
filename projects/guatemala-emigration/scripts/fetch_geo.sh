@@ -8,7 +8,13 @@ url="https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d21
 want="8350055c1f78aad5371e67335bcf896af0bec78d70bfcd45520467e19222c224"
 if [ ! -f "$out" ]; then
   tmp="$(mktemp)"
-  curl -sfL -o "$tmp" "$url"
+  trap 'rm -f "$tmp"' EXIT
+  curl -sSfL -o "$tmp" "$url"
+  got="$(shasum -a 256 "$tmp" | cut -d' ' -f1)"
+  if [ "$got" != "$want" ]; then # a wrong download never reaches $out, so the next run fetches it again
+    echo "fetch_geo: hash mismatch for the download of $url (got $got); nothing was kept" >&2
+    exit 1
+  fi
   mv "$tmp" "$out"
 fi
 got="$(shasum -a 256 "$out" | cut -d' ' -f1)"
