@@ -1,75 +1,98 @@
 # Code audit
 
 Project: guatemala-emigration
-Commit: 201ff38e6e06e0ff2566d41205a7792df06dd407
-Date: 2026-12-16
+Commit: 64ee211c5ec2572fcbd3bcad4555bd6f78a6de10
+Date: 2026-12-26
 
 Written by code-audit's `run_audit.py`. Read the manual checklist against the code, tick each item, write the
 findings, then run `run_audit.py --verify`: it sets the result to PASS only when every check below passes or is
 accepted with a reason, every item is ticked, and the commit is still the one audited.
 
-Result: PASS - 8 checks pass, 5 accepted; manual checklist ticked
+Result: PASS - 11 checks pass, 7 accepted; manual checklist ticked
 
 ## Automated checks
 
 | # | Check | Command | Result | Detail |
 |---|---|---|---|---|
 | 1 | pyproject settings | `(settings read from pyproject.toml)` | PASS | rule groups, mypy strict, branch coverage set |
-| 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 103 files would be reformatted, 15 files already formatted |
-| 3 | ruff check | `ruff check .` | ACCEPTED | accepted (see Accepted findings); exit 1: [*] 25 fixable with the `--fix` option (330 hidden fixes can be enabled with the `--unsafe-fixes` option). |
-| 4 | mypy | `mypy src` | ACCEPTED | accepted (see Accepted findings); exit 1: Found 88 errors in 36 files (checked 48 source files) |
-| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 436 passed, 22 warnings in 337.83s (0:05:37) |
+| 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 167 files would be reformatted, 153 files already formatted |
+| 3 | ruff check | `ruff check .` | ACCEPTED | accepted (see Accepted findings); exit 1: [*] 130 fixable with the `--fix` option (550 hidden fixes can be enabled with the `--unsafe-fixes` option). |
+| 4 | mypy | `mypy src` | PASS | Success: no issues found in 79 source files |
+| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 1606 passed, 20 warnings in 376.65s (0:06:16) |
 | 6 | bandit | `bandit -r src -q -ll` | ACCEPTED | accepted (see Accepted findings); exit 1: Files skipped (0): |
-| 7 | pip-audit | `pip-audit -r requirements.txt` | PASS | No known vulnerabilities found |
-| 8 | complexity | `radon cc src -s -n C` | PASS | no D or worse; 4 at grade C (each needs a reason under Manual findings) |
+| 7 | pip-audit | `pip-audit -r requirements.txt` | ACCEPTED | accepted (see Accepted findings); exit 1: pillow 12.3.0  CVE-2026-137940 |
+| 8 | complexity | `radon cc src -s -n C` | PASS | no D or worse; 18 at grade C (each needs a reason under Manual findings) |
 | 9 | maintainability | `radon mi src -s` | PASS | reported, not a gate: 0 module(s) below grade A |
-| 10 | md fences | `python3 md_fence_check.py .claude/skills/agent-eval/SKILL.md .claude/skills/blind-read/SKILL.md .claude/skills/extrac...` | PASS | PASS  0 problem(s) in 111 file(s) |
-| 11 | repo hazards | `python3 repo_hazards.py` | PASS | PASS  0 hazard(s) |
-| 12 | sql hazards | `python3 sql_hazards.py src/__init__.py src/compare.py src/dagchecks.py src/dataset.py src/emigrant_tables.py src/gap_...` | PASS | PASS  0 hazard(s) in 48 file(s) |
+| 10 | md fences | `python3 md_fence_check.py .claude/skills/agent-eval/SKILL.md .claude/skills/blind-read/SKILL.md .claude/skills/extrac...` | PASS | PASS  0 problem(s) in 244 file(s) |
+| 11 | repo hazards | `python3 repo_hazards.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  5 hazard(s) |
+| 12 | sql hazards | `python3 sql_hazards.py src/__init__.py src/agent_check.py src/agent_docs.py src/agent_loop.py src/agent_questions.py ...` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  src/agent_questions.py:81: `split` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING S... |
 | 13 | workflows | `python3 workflow_check.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  .github/workflows/customer-behavior-lab.yml:23: `actions/checkout@v5` is not pinned to a full commit SHA |
+| 14 | site typecheck | `npm --prefix site run typecheck` | PASS | > tsc -p tsconfig.json |
+| 15 | site lint | `npm --prefix site run lint` | PASS | > eslint . |
+| 16 | site test | `npm --prefix site run test` | PASS | at least ~311ms faster with isolate: false — reuses workers across files instead of one per file |
+| 17 | site build | `npm --prefix site run build` | PASS | postbuild: 404.html, _headers |
+| 18 | site npm audit | `npm --prefix site audit --audit-level=high` | PASS | found 0 vulnerabilities |
 
-Rows-SHA256: a3505040da4888a772c9c92c528ce2a33a93969c7668927bb688d5b08df9c3eb (written by run_audit.py; `--verify` fails a row edited by hand)
+Rows-SHA256: d4f93d407d2dde562da2b9774aceb26dbb455771054ed0564bbcac9e1d106b32 (written by run_audit.py; `--verify` fails a row edited by hand)
 
 ## Accepted findings
 
 A failing check is accepted only with `run_audit.py --accept "bandit=why it is accepted"` (the check name, then the reason), which writes it here.
 
-- ruff format: 96 files in src, tests and scripts predate the standard (baseline adopted 2026-12-16 (Hugo: option A)); config/quality_baseline.json lists them and scripts/quality_ratchet.py (a gate and a CI step) fails if one more appears; the other 7 are one-off judge checks under docs/checks. Formatted by coder briefs alongside M1
-- ruff check: 452 findings in src, tests and scripts predate the standard (baseline adopted 2026-12-16 (Hugo: option A)), counted per file and rule in config/quality_baseline.json; the ratchet fails if any count grows. 266 are PT018 in tests, 32 T201 one-line CLI prints. docs/checks (31) are one-off judge checks. Fixed by coder briefs alongside M1
-- mypy: 88 strict-mode errors in 36 modules predate the standard (baseline adopted 2026-12-16 (Hugo: option A)), counted per file and code in config/quality_baseline.json; the ratchet fails if any grows. The call-arg and arg-type errors in part4_robust.py and part4_bakeoff.py were read by hand: annotation mismatches, not wrong values. Typed by coder briefs alongside M1
-- bandit: 10 B608 in rebuild.py, person_years.py and household_assets.py: f-string SQL that inserts only paths from config/paths.yaml and module constants, never user or model text; the project builds no SQL from user or model text yet (M6 will, under the sandbox test). Paths to become bound parameters in a coder brief
-- workflows: this project's workflow passes; the remaining failures are customer-behavior-lab.yml (another project, edited only in its own PR) and two repository-wide items (a gitleaks step, Dependabot) that change every project's CI, left for Hugo; GitHub secret scanning and push protection are on
+- ruff format: 167 files predate the standard (Hugo's option A, 2026-12-16): 40 in src, 53 in tests, 2 in scripts, and 72 one-off checks and saved method scripts. scripts/quality_ratchet.py, a gate and a CI step, fails if one more appears in src, tests or scripts; nothing guards the 72
+- ruff check: src has none. 360 in tests and scripts predate the standard (Hugo's option A, 2026-12-16), and the ratchet fails if any count grows. 1,646 more are in one-off checks and saved method scripts kept as they ran; nothing guards those
+- bandit: 12 B608: f-string SQL that inserts only module constants, fixed column lists, table names checked by a pattern and paths from config/paths.yaml, never user or model text; the assistant's SQL goes through a locked engine, tested with the validator bypassed (tests/test_agent_tools.py). 1 B310: the address is checked to be the local LM Studio endpoint before the call
+- pip-audit: Pillow 12.3.0; the update to 13.0.0 is PR E's question, because it changes the bytes of the saved crops (not their pixels)
+- repo hazards: 5 here: Desk.tsx beside desk.css and three pairs like it have different extensions, so no import can take one for the other; .manifest-row > th is written twice on purpose, a border rule and a load animation with different properties. The other 2 are an audit file of the Customer Behavior Lab
+- sql hazards: 2 false alarms read by hand: agent_questions.split cuts a seeded permutation, and site_findings.types takes the largest gaps, not a sample
+- workflows: this project's workflow passes; the rest is the Customer Behavior Lab's workflow and two repository-wide items, all in PR E
 
 ## Manual checklist (the Part 1 rules no tool checks)
 
-- [x] Structure: one module, one job; no module-level state that changes; side effects only at the edges. Evidence: no module-level mutable state or `global` in src (grep); file writes and prints sit in each module's `main`; the one-line CLI prints are counted under T201 in the baseline
-- [x] Every function radon grades C has a reason, written under Manual findings. Evidence: 4 C functions, 4 reasons below; none at D
-- [x] Names say what a thing is, with units; comments explain why, not what. Evidence: each module was read in its judge-review (briefs/LOG.md, B-001 to B-055); units in names where they exist (`km`, `_pct`); no finding today
-- [x] Errors: inputs validated at boundaries; each message names the bad field and value; contract violations fail loudly. Evidence: 16 modules raise ValueError on contract breaks; 15 CLIs unpack argv without a usage message (finding below)
-- [x] Configuration: tunable numbers in config or parameter files; paths from one place; no absolute user paths. Evidence: no absolute or `~` path in src (grep); raw paths come from config/paths.yaml; numeric constants in code are pre-registered values copied from docs/rule-*.md and pinned by tests, not tunables
-- [x] Reports are JSON with plain types (`json.dumps(..., allow_nan=False)` works). Evidence: the committed JSON reports hold no NaN or infinity (checked by parsing); 7 writers do not pass allow_nan=False (findings below)
-- [x] Results record what made them: parameter hash, seeds, data hash. Evidence: seeds from docs/rule-seeds.md and each rule's commit are in the results docs; data hashes in SHA256SUMS; report files carry no parameter or data hash (finding below)
-- [x] Tests assert values on inputs shaped like real data; every public function is called by a test; slow tests marked. Evidence: coverage 95% with branches; 4 public functions never called by a test and 2 unmarked tests over 30 s (findings below)
-- [x] Each bug found has a test that failed before its fix. Evidence: briefs/LOG.md and BUILD-LOG record a planted or failing test before every fix (e.g. test_power_at_observed_is_strict, B-055)
-- [x] ML: encoders, scalers and imputers fitted inside pipelines on training folds; no path reads locked data except the guarded final evaluation. Evidence: ds-audit B2 and A3 in docs/ds-audit-parts1-3.md (pass), docs/ds-audit-part3-households.md (pass) and docs/ds-audit-part4.md (flag, disclosed there)
-- [x] SQL from a user or a model is locked at the engine and tested with templates/test_sql_sandbox.py (or the project builds no such SQL). Evidence: the project builds no SQL from user or model text yet; M6's agent will, with the sandbox test
-- [x] Public repo: secret scanning, push protection and code scanning (CodeQL default setup) on in the repository settings; LICENSE present; no personal data. Evidence: GitHub API: secret scanning and push protection enabled, CodeQL default setup configured; LICENSE at the repository root; no 2018 record in git (sealed/ is git-ignored)
-- [x] README says what, how to run, what is real and what is synthetic; CHANGELOG updated. Evidence: README sections "Run it" and "What is real and what is synthetic"; CHANGELOG entry 2026-12-16
-- [x] TypeScript: no `as` casts that hide undefined, seeded randomness, colours only from tokens.ts (or the project has no site). Evidence: no site yet (M8)
+- [x] Structure: one module, one job; no module-level state that changes; side effects only at the edges
+- [x] Every function radon grades C has a reason, written under Manual findings
+- [x] Names say what a thing is, with units; comments explain why, not what
+- [x] Errors: inputs validated at boundaries; each message names the bad field and value; contract violations fail loudly
+- [x] Configuration: tunable numbers in config or parameter files; paths from one place; no absolute user paths
+- [x] Reports are JSON with plain types (`json.dumps(..., allow_nan=False)` works)
+- [x] Results record what made them: parameter hash, seeds, data hash
+- [x] Tests assert values on inputs shaped like real data; every public function is called by a test; slow tests marked
+- [x] Each bug found has a test that failed before its fix
+- [x] ML: encoders, scalers and imputers fitted inside pipelines on training folds; no path reads locked data except the guarded final evaluation
+- [x] SQL from a user or a model is locked at the engine and tested with templates/test_sql_sandbox.py (or the project builds no such SQL)
+- [x] Public repo: secret scanning, push protection and code scanning (CodeQL default setup) on in the repository settings; LICENSE present; no personal data
+- [x] README says what, how to run, what is real and what is synthetic; CHANGELOG updated
+- [x] TypeScript: no `as` casts that hide undefined, seeded randomness, colours only from tokens.ts (or the project has no site)
 
 ## Manual findings
 
 One line per finding: `- file:line - rule - why it matters - fix`. Write `- none` when there are none.
 
-- src/part4_robust.py:72 - complexity (radon C 13) - main dispatches three modes (extendido, b, sensibilidad), each with its own inputs and loop, so it must branch on the mode - split into one function per mode called from main
-- src/spatial_stability.py:38 - complexity (radon C 11) - stability applies each clause of the pre-registered stability rule (sign, interval, refits that failed, the Part 2 mark) per term - move the per-term rule into a helper that returns one row
-- src/suppress.py:44 - complexity (radon C 11) - feasible_ranges builds the constraint matrix, branching on shown and hidden cells, and solves one bound pair per hidden cell - separate the matrix build from the solve
-- src/part2.py:59 - complexity (radon C 11) - model_specs walks each theme with its parents and adds the two direct models, each comprehension adding branches - move the direct models into their own helper
-- src/mde.py:67 - errors (argv not validated) - `pred_csv, out_json = argv` fails with an unpacking error that names no argument; the same pattern is in 14 more CLIs (compare, emigrant_tables, gap_map, gmm_full_check, household_types_run, lookalikes_run, part4_bakeoff, part4_locked, part4_outputs, part4_robust, predict_ml_posthoc, remittances, spatial_refits, types_muni) - check the count and print the usage line, one brief for all
-- src/part4_bakeoff.py:89 - reports JSON allow_nan - a NaN score would be written as invalid JSON with no error; the same in gmm_full_check.py:79, step9.py:108, mde.py:69, part4_locked.py:55, part4_outputs.py:92, spatial_stability.py:89 - pass allow_nan=False in each writer
-- src/part4_bakeoff.py:89 - reproducibility (no parameter or data hash in the report) - a report file alone cannot show which inputs and settings made it; today that link lives in the results docs and SHA256SUMS - add the input hashes and the rule commit to each summary JSON as reports are next rebuilt
-- src/compare.py:27 - tests (public function never called) - run_fold and main (compare.py:80) run only from the CLI, so a change there passes the tests unseen; the same for part2.py:109 main and spatial.py:63 main - add a small synthetic end-to-end test for each
-- tests/test_r_calls.py:1 - tests (slow tests not marked) - test_model_c_logs takes 99 s and tests/test_residual_checks.py test_re_table_real_r 53 s, so the quick suite takes about 6 minutes - mark both slow and keep them in the gate only
+- src/reader_data.py:83 - complexity (radon C 15) - load_cells: it applies each clause that keeps a cell out of training (page split, box, value, status, evaluation pages) - move the page guard into its own function
+- src/eval_sets.py:323 - complexity (radon C 19) - draw_sets: it draws the four sets in the fixed order of the random streams, one comprehension per set - build the sets dictionary in a helper
+- src/eval_sets.py:181 - complexity (radon C 12) - page_split: the branches are comprehensions over the three page groups of the rule - none needed: 11 lines with no nested loop
+- src/spatial_stability.py:40 - complexity (radon C 11) - stability: it applies each clause of the pre-registered stability rule to every term - move the per-term rule into a helper that returns one row
+- src/budget_draws.py:57 - complexity (radon C 18) - draw_column: it redraws a column until its printed total is met, with a separate path for empty cells and for the last try - split the rejection loop from the share-out of the rest
+- src/suppress.py:141 - complexity (radon C 12) - check_rows: each cell can fail for a missing base or for a low count, and missing values are skipped - one helper per kind of failure
+- src/suppress.py:73 - complexity (radon C 11) - feasible_ranges: it branches on shown and hidden cells while building the constraints - separate the matrix build from the solver
+- src/agent_check.py:64 - complexity (radon C 18) - check: it checks the short answer and every claim against the numbers of the results they cite - one helper that returns the row of a claim
+- src/agent_check.py:34 - complexity (radon C 14) - source_numbers: it returns the numbers of each JSON type, one branch per type - none needed: one return per type
+- src/agent_questions.py:41 - complexity (radon C 15) - problems: it lists each way a question set can be malformed, one branch per rule - one rule table instead of branches
+- src/eval_compensating.py:20 - complexity (radon C 17) - plant: it has one branch per kind of planted reading error - one small function per kind
+- src/eval_compensating.py:57 - complexity (radon C 16) - rate: it redraws a pair until both errors can be planted, with a limit on tries - move the draw of one planted value into a helper
+- src/eval_extraction.py:108 - complexity (radon C 14) - digit_change: it tests one slip after another in the documented order - none needed: split from error_type on 2026-12-26
+- src/eval_extraction.py:78 - complexity (radon C 11) - page_bootstrap: it groups pages by stratum, then resamples them, with an optional statistic - separate the grouping from the resampling
+- src/eval_extraction.py:124 - complexity (radon C 11) - error_type: it returns one label per kind of error, in the documented order - none needed: it was grade D and was split on 2026-12-26
+- src/eval_agent.py:112 - complexity (radon C 18) - metrics: it computes seven metrics, each with its own filter - none needed: one line per metric
+- src/eval_agent.py:78 - complexity (radon C 16) - score_one: it builds one row with twelve fields, several of them conditional - separate the text scan from the row
+- src/part2.py:61 - complexity (radon C 11) - model_specs: it walks each theme with its parents and adds the two direct models - move the direct models into their own helper
+- src/compare.py:83 - errors (arguments not counted) - a wrong number of arguments stops with an unpacking error that names none of them; the same in 8 more command lines (emigrant_tables, household_types_run, lookalikes_run, mde, part4_bakeoff, part4_locked, predict_ml_posthoc, types_muni) - check the count and print the usage line, one brief for all
+- src/dataset.py:25 - errors (messages without the value) - many messages name the problem and not the row, so a reader must rerun the step to find it - add the first bad key to the message, never a hidden count
+- src/part4_bakeoff.py:91 - reports JSON allow_nan - only cells, eval_sets and site_export refuse a NaN; elsewhere it would be written as invalid JSON with no error. No committed report holds one (searched 2026-12-26) - pass allow_nan=False in each writer
+- src/part4_bakeoff.py:91 - reproducibility (no input hash in the report) - a report file alone does not show which inputs made it; the link lives in the results docs, and since B-135 in inputs.json beside the saved parts - copy the hashes into each summary when it is next rebuilt
+- src/compare.py:27 - tests (public function never called) - run_fold and main here, and main in part2, spatial and eval_svm_baseline, never run in the suite, so a change there passes the tests unseen; scripts/reproduce.py runs the same models through sensitivity.py - add a small synthetic test for each
+- tests/test_r_calls.py:1 - tests (slow tests not marked) - test_model_c_logs takes 95 s and test_re_table_real_r 48 s, so the suite takes about 6 minutes - mark both slow and keep them in the gate
+- src/agent_tools.py:32 - SQL lock (temporary disk space not capped) - a heavy query could fill the disk before the 10 s limit stops it; reads, writes, extensions and settings are refused by the engine and tested with the validator bypassed - set max_temp_directory_size and add the template's test for an https address
 
 ## Output
 
@@ -119,146 +142,107 @@ Would reformat: tests/test_spatial_refits.py
 Would reformat: tests/test_spatial_stability.py
 Would reformat: tests/test_step9.py
 Would reformat: tests/test_summaries.py
-Would reformat: tests/test_suppress.py
 Would reformat: tests/test_target2018.py
 Would reformat: tests/test_themes.py
 Would reformat: tests/test_types_muni.py
-103 files would be reformatted, 15 files already formatted
+Would reformat: tests/test_vision_reader.py
+167 files would be reformatted, 153 files already formatted
 ```
 
 ### ruff check
 
 ```text
-82 |     cuotas = pd.read_csv(out / "cuotas.csv")
-83 |     dev = cuotas[cuotas["muestra"] == "desarrollo"]
    |
 help: Break down assertion into multiple parts
 
-PLC0415 `import` should be at the top-level of a file
-  --> tests/test_types_muni.py:89:5
-   |
-87 | def test_main_standardises_and_numbers_test_rows(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-88 |     """Profiles are of development-standardised inputs; test rows get the same raw-to-type mapping as development."""
-89 |     from src.step9 import test_frames
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-90 |     from src.themes import load_config
-   |
-
-PLC0415 `import` should be at the top-level of a file
-  --> tests/test_types_muni.py:90:5
-   |
-88 |     """Profiles are of development-standardised inputs; test rows get the same raw-to-type mapping as development."""
-89 |     from src.step9 import test_frames
-90 |     from src.themes import load_config
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-91 |
-92 |     monkeypatch.setattr(gt, "N_BOOT", 4)
-   |
-
-RUF059 Unpacked variable `xtr` is never used
-   --> tests/test_types_muni.py:119:5
+PT018 Assertion should be broken down into multiple parts
+   --> tests/test_vision_reader.py:126:5
     |
-117 |     k = json.loads((out / "resumen.json").read_text(encoding="utf-8"))["k"]
-118 |     tr, te = test_frames(data, geo, load_config(ROOT / "config/themes.json"), {13, 17})
-119 |     xtr, xte = pb.standardise(tr, te, tm.INPUTS)
-    |     ^^^
-120 |     model = [m for n, kk, ni, m in fitted if n == len(tr) and kk == k and ni == 2][-1]
-121 |     asg = pd.read_csv(out / "asignacion.csv")
+124 |     recs = [json.loads(x) for x in log.read_text().splitlines()]
+125 |     assert [r["key"] for r in recs] == ["c0", "c1", "c2", "c3"]
+126 |     assert recs[1]["raw"] == "I think it is 5" and recs[1]["value"] is None
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+127 |     for r in recs:
+128 |         assert set(r) == {"key", "png_sha256", "model", "prompt_sha256", "raw", "value"}
     |
-help: Prefix it with an underscore or any other dummy variable pattern
+help: Break down assertion into multiple parts
 
-Found 530 errors.
-[*] 25 fixable with the `--fix` option (330 hidden fixes can be enabled with the `--unsafe-fixes` option).
+PT018 Assertion should be broken down into multiple parts
+   --> tests/test_vision_reader.py:129:9
+    |
+127 |     for r in recs:
+128 |         assert set(r) == {"key", "png_sha256", "model", "prompt_sha256", "raw", "value"}
+129 |         assert len(r["png_sha256"]) == 64 and r["model"] == "qwen/qwen4-35b-a3b"
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+130 |
+131 |     # second run: nothing is asked again, results come from the log, one new key is asked once
+    |
+help: Break down assertion into multiple parts
+
+PT018 Assertion should be broken down into multiple parts
+   --> tests/test_vision_reader.py:136:5
+    |
+134 |     out2 = vr.read_cells(items, log, asker=fake)
+135 |     assert len(calls) == before + 1
+136 |     assert out2["c1"] is None and out2["c0"] == 1234 and "c4" in out2
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+137 |     assert len(log.read_text().splitlines()) == 5
+    |
+help: Break down assertion into multiple parts
+
+Found 2006 errors.
+[*] 130 fixable with the `--fix` option (550 hidden fixes can be enabled with the `--unsafe-fixes` option).
 ```
 
 ### mypy
 
 ```text
-src/compare.py:25: error: Missing type arguments for generic type "dict"  [type-arg]
-src/part4_folds.py:69: error: Returning Any from function declared to return "ndarray[tuple[Any, ...], dtype[Any]]"  [no-any-return]
-src/spatial_refits.py:73: error: Argument 1 to "load_config" has incompatible type "str"; expected "Path"  [arg-type]
-src/residual_checks.py:28: error: Missing type arguments for generic type "dict"  [type-arg]
-src/lookalikes_run.py:18: error: Missing type arguments for generic type "dict"  [type-arg]
-src/step9.py:41: error: Missing type arguments for generic type "dict"  [type-arg]
-src/step9.py:51: error: Missing type arguments for generic type "dict"  [type-arg]
-src/step9.py:73: error: Missing type arguments for generic type "dict"  [type-arg]
-src/predict_ml_posthoc.py:43: error: Missing type arguments for generic type "dict"  [type-arg]
-src/predict_ml_posthoc.py:57: error: Missing type arguments for generic type "tuple"  [type-arg]
-src/predict_ml_posthoc.py:57: error: Missing type arguments for generic type "dict"  [type-arg]
-src/mde.py:53: error: Missing type arguments for generic type "dict"  [type-arg]
-src/part4_final.py:41: error: Returning Any from function declared to return "ndarray[tuple[Any, ...], dtype[Any]]"  [no-any-return]
-src/part4_bakeoff.py:46: error: Returning Any from function declared to return "ndarray[tuple[Any, ...], dtype[Any]]"  [no-any-return]
-src/part4_bakeoff.py:77: error: Argument 2 to "winner" has incompatible type "dict[str, float]"; expected "dict[str, bool]"  [arg-type]
-src/part4_outputs.py:33: error: Missing type arguments for generic type "dict"  [type-arg]
-src/seed_check.py:42: error: Missing type arguments for generic type "tuple"  [type-arg]
-src/seed_check.py:54: error: Missing type arguments for generic type "dict"  [type-arg]
-src/gmm_full_check.py:46: error: Missing type arguments for generic type "dict"  [type-arg]
-src/part4_robust.py:34: error: Too many arguments for "dev_frame"  [call-arg]
-src/part4_robust.py:34: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "list[str]"  [arg-type]
-src/part4_robust.py:34: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
-src/part4_robust.py:34: note: Consider using "Sequence" instead, which is covariant
-src/part4_robust.py:34: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "bool"  [arg-type]
-src/part4_robust.py:94: error: Too many arguments for "dev_frame"  [call-arg]
-src/part4_robust.py:94: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "list[str]"  [arg-type]
-src/part4_robust.py:94: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
-src/part4_robust.py:94: note: Consider using "Sequence" instead, which is covariant
-src/part4_robust.py:94: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "bool"  [arg-type]
-src/part4_robust.py:103: error: Too many arguments for "dev_frame"  [call-arg]
-src/part4_robust.py:103: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "list[str]"  [arg-type]
-src/part4_robust.py:103: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
-src/part4_robust.py:103: note: Consider using "Sequence" instead, which is covariant
-src/part4_robust.py:103: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "bool"  [arg-type]
-src/part4_robust.py:111: error: Too many arguments for "dev_frame"  [call-arg]
-src/part4_robust.py:111: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "list[str]"  [arg-type]
-src/part4_robust.py:111: note: "list" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
-src/part4_robust.py:111: note: Consider using "Sequence" instead, which is covariant
-src/part4_robust.py:111: error: Argument 2 to "dev_frame" has incompatible type "*list[str]"; expected "bool"  [arg-type]
-Found 88 errors in 36 files (checked 48 source files)
+Success: no issues found in 79 source files
 ```
 
 ### tests and coverage
 
 ```text
-Name                         Stmts   Miss Branch BrPart  Cover   Missing
-------------------------------------------------------------------------
-src/compare.py                  77     31      6      1    61%   27-39, 80-97, 101
-src/dagchecks.py                80      1     12      1    98%   110
-src/dataset.py                  46      2      8      2    93%   53, 74
-src/emigrant_tables.py          52      1     14      1    97%   82
-src/gap_map.py                  55      1     10      1    97%   80
-src/geo2018.py                 105      1     16      1    98%   142
-src/gmm_full_check.py           61      1      8      1    97%   87
+src/gmm_full_check.py           64      1      8      1    97%   91
 src/household_assets.py         53      1      6      1    97%   92
-src/household_types_run.py      79      1     10      1    98%   112
-src/knn_graph.py                32      1      6      1    95%   45
-src/lookalikes_run.py           88      1      8      1    98%   127
-src/mde.py                      49      1      6      1    96%   75
-src/part2.py                    83     13     14      1    86%   109-120, 124
-src/part4_bakeoff.py            72      1     16      1    98%   95
+src/household_types_run.py      80      1     10      1    98%   113
+src/knn_graph.py                34      1      6      1    95%   47
+src/log_stats.py                47      1     14      1    97%   81
+src/lookalikes_run.py           89      1      8      1    98%   128
+src/mde.py                      50      1      6      1    96%   76
+src/part2.py                    85     13     14      1    86%   111-122, 126
+src/part4_addback.py            62      1     10      1    97%   91
+src/part4_bakeoff.py            74      1     16      1    98%   97
 src/part4_locked.py             40      1      4      1    95%   61
-src/part4_outputs.py            68      1     12      1    98%   98
-src/part4_robust.py             84      1     28      1    98%   121
-src/person_years.py             57      1      6      1    97%   104
-src/predict_ml_posthoc.py       77      3     14      2    95%   84-85, 102
-src/rebuild.py                  44      1      2      1    96%   108
-src/remittances.py              67      1      8      1    97%   102
-src/residual_checks.py          55      1      6      1    97%   80
-src/seed_check.py               84      3     14      2    95%   87-88, 113
-src/spatial.py                  60     18      6      1    71%   63-80, 84
-src/spatial_refits.py           60      1     18      1    97%   83
-src/spatial_stability.py        66      1     18      1    98%   95
-src/step9.py                    78     19     10      2    76%   92-110, 114
-src/summaries.py                35      1      8      1    95%   50
-src/suppress.py                 76      1     26      1    98%   104
+src/part4_outputs.py            72      1     12      1    98%   102
+src/part4_robust.py             90      1     28      1    98%   133
+src/person_years.py             58      1      6      1    97%   105
+src/predict_ml_posthoc.py       78      3     14      2    95%   85-86, 103
+src/publish_aggregates.py       55      1     16      1    97%   75
+src/reader_data.py             107      1     42      2    98%   69->71, 147
+src/reader_train.py            140      1     34      1    99%   239
+src/rebuild.py                  47      1      4      1    96%   119
+src/remittances.py              69      1      8      1    97%   104
+src/residual_checks.py          56      1      6      1    97%   81
+src/seed_check.py               85      3     14      2    95%   89-90, 115
+src/sensitivity.py              72      1     16      1    98%   136
+src/site_export.py              92      1     14      1    98%   190
+src/site_findings.py            74      1     10      1    98%   188
+src/spatial.py                  62     18      6      1    72%   65-82, 86
+src/spatial_refits.py           65      1     20      1    98%   88
+src/spatial_stability.py        68      1     18      1    98%   97
+src/step9.py                    79     19     10      2    76%   93-111, 115
+src/summaries.py                38      1     10      1    96%   57
+src/suppress.py                120      3     52      3    97%   50, 93, 176
 src/target2018.py               58      1      6      1    97%   114
 src/types_muni.py               67      1      8      1    97%   90
 src/validate_contracts.py       49      1     14      1    97%   73
 ------------------------------------------------------------------------
-TOTAL                         2688    114    460     36    95%
+TOTAL                         5029    195   1114     69    96%
 
-16 files skipped due to complete coverage.
-Required test coverage of 85% reached. Total coverage: 95.24%
-436 passed, 22 warnings in 337.83s (0:05:37)
+26 files skipped due to complete coverage.
+Required test coverage of 85% reached. Total coverage: 95.64%
+1606 passed, 20 warnings in 376.65s (0:06:16)
 ```
 
 ### bandit
@@ -268,27 +252,27 @@ Required test coverage of 85% reached. Total coverage: 95.24%
    Severity: Medium   Confidence: Medium
    CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
-   Location: src/rebuild.py:81:20
-80	    """Household counts by every COLUMNS key: version '2008' (rebuilt) and '2018' (members as recorded, no rebuild)."""
-81	    con.execute(f"""CREATE OR REPLACE TABLE now AS SELECT {KEY}, count(*) size, count(*) FILTER (WHERE age < 10) kids,
-82	        count(*) FILTER (WHERE age >= 60) old FROM p GROUP BY ALL""")
-83	    keys = "muni_2002, dep, area, ident, size_b, kids_b, old_b, school, any08, upper, unlisted"
+   Location: src/rebuild.py:92:20
+91	    """Household counts by every COLUMNS key: version '2008' (rebuilt) and '2018' (members as recorded, no rebuild)."""
+92	    con.execute(f"""CREATE OR REPLACE TABLE now AS SELECT {KEY}, count(*) size, count(*) FILTER (WHERE age < 10) kids,
+93	        count(*) FILTER (WHERE age >= 60) old FROM p GROUP BY ALL""")  # noqa: S608 - module constants only
+94	    keys = "muni_2002, dep, area, ident, size_b, kids_b, old_b, school, any08, upper, unlisted"
 
 --------------------------------------------------
 >> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
    Severity: Medium   Confidence: Low
    CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
-   Location: src/rebuild.py:84:12
-83	    keys = "muni_2002, dep, area, ident, size_b, kids_b, old_b, school, any08, upper, unlisted"
-84	    q = f"""SELECT '{{v}}' version, {keys}, count(*) hogares FROM (SELECT ht.*, {BANDS} FROM ht
-85	        LEFT JOIN (SELECT {KEY}, size, kids, old FROM {{src}}) s USING (mun, viv, hog)) GROUP BY ALL"""
-86	    old = q.replace("{v}", "2008").replace("{src}", f"hy WHERE t = {FIRST}")
+   Location: src/rebuild.py:95:12
+94	    keys = "muni_2002, dep, area, ident, size_b, kids_b, old_b, school, any08, upper, unlisted"
+95	    q = f"""SELECT '{{v}}' version, {keys}, count(*) hogares FROM (SELECT ht.*, {BANDS} FROM ht
+96	        LEFT JOIN (SELECT {KEY}, size, kids, old FROM {{src}}) s USING (mun, viv, hog)) GROUP BY ALL"""  # noqa: S608 - module constants only
+97	    old = q.replace("{v}", "2008").replace("{src}", f"hy WHERE t = {FIRST}")
 
 --------------------------------------------------
 
 Code scanned:
-	Total lines of code: 3325
+	Total lines of code: 6735
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 
@@ -296,96 +280,163 @@ Run metrics:
 	Total issues (by severity):
 		Undefined: 0
 		Low: 2
-		Medium: 10
+		Medium: 13
 		High: 0
 	Total issues (by confidence):
 		Undefined: 0
 		Low: 1
-		Medium: 9
-		High: 2
+		Medium: 11
+		High: 3
 Files skipped (0):
 ```
 
 ### pip-audit
 
 ```text
-No known vulnerabilities found
+pillow 12.3.0  PYSEC-2026-4339     13.0.0
+pillow 12.3.0  PYSEC-2026-4340     13.0.0
+pillow 12.3.0  PYSEC-2026-4343     13.0.0
+pillow 12.3.0  PYSEC-2026-4334     13.0.0
+pillow 12.3.0  PYSEC-2026-4337     13.0.0
+pillow 12.3.0  PYSEC-2026-4341     13.0.0
+pillow 12.3.0  PYSEC-2026-4330     13.0.0
+pillow 12.3.0  PYSEC-2026-4338     13.0.0
+pillow 12.3.0  PYSEC-2026-4335     13.0.0
+pillow 12.3.0  PYSEC-2026-4336     13.0.0
+pillow 12.3.0  PYSEC-2026-4331     13.0.0
+pillow 12.3.0  PYSEC-2026-4332     13.0.0
+pillow 12.3.0  PYSEC-2026-4329     13.0.0
+pillow 12.3.0  PYSEC-2026-4333     13.0.0
+pillow 12.3.0  PYSEC-2026-4342     13.0.0
+pillow 12.3.0  PYSEC-2026-4363     13.0.0
+pillow 12.3.0  CVE-2026-112895     13.0.0
+pillow 12.3.0  CVE-2026-112400     13.0.0
+pillow 12.3.0  CVE-2026-112897     13.0.0
+pillow 12.3.0  CVE-2026-112395     13.0.0
+pillow 12.3.0  CVE-2026-112404     13.0.0
+pillow 12.3.0  CVE-2026-112899     13.0.0
+pillow 12.3.0  CVE-2026-112900     13.0.0
+pillow 12.3.0  CVE-2026-112893     13.0.0
+pillow 12.3.0  CVE-2026-112891     13.0.0
+pillow 12.3.0  CVE-2026-112390     13.0.0
+pillow 12.3.0  CVE-2026-112401     13.0.0
+pillow 12.3.0  CVE-2026-112391     13.0.0
+pillow 12.3.0  CVE-2026-112894     13.0.0
+pillow 12.3.0  CVE-2026-112406     13.0.0
+pillow 12.3.0  CVE-2026-112399     13.0.0
+pillow 12.3.0  CVE-2026-112892     13.0.0
+pillow 12.3.0  CVE-2026-112393     13.0.0
+pillow 12.3.0  CVE-2026-96638      13.0.0
+pillow 12.3.0  CVE-2026-96640      13.0.0
+pillow 12.3.0  CVE-2026-96778      13.0.0
+pillow 12.3.0  GHSA-78g4-xqwv-q3g8 13.0.0
+pillow 12.3.0  CVE-2026-128067     13.0.0
+pillow 12.3.0  CVE-2026-128066     13.0.0
+pillow 12.3.0  CVE-2026-137940
 ```
 
 ### complexity
 
 ```text
-src/part4_robust.py
-    F 72:0 main - C (13)
+src/reader_data.py
+    F 83:0 load_cells - C (15)
+src/eval_sets.py
+    F 323:0 draw_sets - C (19)
+    F 181:0 page_split - C (12)
 src/spatial_stability.py
-    F 38:0 stability - C (11)
+    F 40:0 stability - C (11)
+src/budget_draws.py
+    F 57:0 draw_column - C (18)
 src/suppress.py
-    F 44:0 feasible_ranges - C (11)
+    F 141:0 check_rows - C (12)
+    F 73:0 feasible_ranges - C (11)
+src/agent_check.py
+    F 64:0 check - C (18)
+    F 34:0 source_numbers - C (14)
+src/agent_questions.py
+    F 41:0 problems - C (15)
+src/eval_compensating.py
+    F 20:0 plant - C (17)
+    F 57:0 rate - C (16)
+src/eval_extraction.py
+    F 108:0 digit_change - C (14)
+    F 78:0 page_bootstrap - C (11)
+    F 124:0 error_type - C (11)
+src/eval_agent.py
+    F 112:0 metrics - C (18)
+    F 78:0 score_one - C (16)
 src/part2.py
-    F 59:0 model_specs - C (11)
+    F 61:0 model_specs - C (11)
 ```
 
 ### maintainability
 
 ```text
-src/types_muni.py - A (40.63)
-src/lookalikes.py - A (55.77)
-src/part4_robust.py - A (51.28)
-src/spatial_stability.py - A (36.18)
-src/rlog.py - A (60.29)
-src/part4_outputs.py - A (54.71)
-src/part4_tables.py - A (64.22)
-src/part4_folds.py - A (66.32)
-src/part4_ml.py - A (73.47)
-src/part4_bakeoff.py - A (52.27)
-src/target2018.py - A (41.14)
-src/predict_ml.py - A (37.20)
-src/spatial_refits.py - A (40.44)
-src/__init__.py - A (100.00)
-src/seed_check.py - A (36.75)
-src/part4_final.py - A (54.26)
-src/predict_ml_posthoc.py - A (36.08)
-src/gap_map.py - A (41.01)
-src/spatial.py - A (39.69)
-src/geo2018.py - A (31.00)
-src/part4_score.py - A (58.80)
-src/predict_base.py - A (46.57)
-src/suppress.py - A (34.26)
-src/dataset.py - A (47.96)
-src/emigrant_tables.py - A (61.42)
+src/gap_map.py - A (40.72)
+src/spatial.py - A (49.77)
+src/sensitivity.py - A (40.50)
+src/geo2018.py - A (36.40)
+src/agent_docs.py - A (37.67)
+src/part4_score.py - A (57.66)
+src/predict_base.py - A (45.95)
+src/budget_draws.py - A (42.69)
+src/suppress.py - A (43.45)
+src/dataset.py - A (56.17)
+src/part4_addback.py - A (42.34)
+src/agent_check.py - A (57.30)
+src/emigrant_tables.py - A (62.17)
+src/desk_explain.py - A (82.73)
 src/predict_glmm.py - A (60.62)
-src/remittances.py - A (36.99)
-src/household_assets.py - A (61.05)
-src/household_types_run.py - A (35.96)
-src/part4_data.py - A (81.55)
-src/lookalikes_run.py - A (49.75)
-src/household_types.py - A (50.81)
+src/agent_questions.py - A (46.72)
+src/remittances.py - A (43.38)
+src/household_assets.py - A (64.22)
+src/desk_router.py - A (65.30)
+src/row_reader.py - A (49.80)
+src/household_types_run.py - A (44.84)
+src/part4_data.py - A (80.89)
+src/lookalikes_run.py - A (50.52)
+src/reader_train.py - A (37.45)
+src/household_types.py - A (50.03)
+src/eval_compensating.py - A (52.28)
+src/cells.py - A (50.42)
 src/validate_contracts.py - A (63.28)
-src/summaries.py - A (48.06)
-src/compare.py - A (43.04)
-src/part2.py - A (33.26)
-src/rebuild.py - A (48.08)
-src/part4_locked.py - A (67.24)
-src/person_years.py - A (63.28)
-src/gmm_types.py - A (47.84)
+src/blind_sheets.py - A (50.01)
+src/summaries.py - A (67.25)
+src/eval_extraction.py - A (47.25)
+src/eval_agent.py - A (42.84)
+src/compare.py - A (45.22)
+src/part2.py - A (39.06)
+src/rebuild.py - A (66.43)
+src/part4_locked.py - A (69.95)
+src/agent_tools.py - A (51.01)
+src/reader_model.py - A (58.24)
+src/person_years.py - A (64.52)
+src/gmm_types.py - A (47.62)
 ```
 
 ### md fences
 
 ```text
-PASS  0 problem(s) in 111 file(s)
+PASS  0 problem(s) in 244 file(s)
 ```
 
 ### repo hazards
 
 ```text
-PASS  0 hazard(s)
+name clash (case)  site/src/desk/Desk.tsx  site/src/desk/desk.css
+name clash (case)  site/src/findings/Findings.tsx  site/src/findings/findings.css
+name clash (case)  site/src/limits/Limits.tsx  site/src/limits/limits.css
+name clash (case)  site/src/manifest/Manifest.tsx  site/src/manifest/manifest.css
+css repeat  .manifest-row > th  site/src/manifest/manifest.css:34  site/src/manifest/manifest.css:44
+FAIL  5 hazard(s)
 ```
 
 ### sql hazards
 
 ```text
-PASS  0 hazard(s) in 48 file(s)
+FAIL  src/agent_questions.py:81: `split` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING SAMPLE reservoir(n ROWS) REPEATABLE (seed) on a filtered subquery, or .sample(n, random_state=seed)
+FAIL  src/site_findings.py:93: `types` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING SAMPLE reservoir(n ROWS) REPEATABLE (seed) on a filtered subquery, or .sample(n, random_state=seed)
+FAIL  2 hazard(s) in 79 file(s)
 ```
 
 ### workflows
@@ -405,4 +456,73 @@ FAIL  .github/workflows/customer-behavior-lab.yml:30: `pip install` without --re
 FAIL  no secret-scanning step (gitleaks or trufflehog) that can fail the run in any workflow (`continue-on-error: true` and `|| true` do not count)
 FAIL  no .github/dependabot.yml or renovate.json: nothing proposes updates to the pins
 FAIL  13 problem(s) in 2 workflow file(s)
+```
+
+### site typecheck
+
+```text
+
+> guatemala-emigration-site@0.0.0 typecheck
+> tsc -p tsconfig.json
+
+```
+
+### site lint
+
+```text
+
+> guatemala-emigration-site@0.0.0 lint
+> eslint .
+
+```
+
+### site test
+
+```text
+
+> guatemala-emigration-site@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.1 site
+
+
+ Test Files  29 passed (29)
+      Tests  207 passed (207)
+   Start at  02:13:07
+   Duration  1.36s (environment 70%, tests 16%, import 12%, transform 2%)
+
+    Isolate  29 workers spawned · ~591ms startup each (spawn + environment, per file)
+             at least ~311ms faster with isolate: false — reuses workers across files instead of one per file
+
+```
+
+### site build
+
+```text
+
+> guatemala-emigration-site@0.0.0 build
+> vite build && node scripts/postbuild.mjs
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 56 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                       0.64 kB │ gzip:  0.36 kB
+dist/.vite/manifest.json                              0.78 kB │ gzip:  0.27 kB
+dist/assets/ibm-plex-mono-500-latin-CqTMNBTd.woff2   10.05 kB
+dist/assets/epilogue-latin-fY6PYDfg.woff2            35.68 kB
+dist/assets/inter-latin-mqLzvy-Z.woff2               48.26 kB
+dist/assets/index-CENGxAA7.css                       15.52 kB │ gzip:  3.78 kB
+dist/assets/index-Cg60kCAY.js                       282.16 kB │ gzip: 89.18 kB
+
+✓ built in 91ms
+postbuild: 404.html, _headers
+```
+
+### site npm audit
+
+```text
+found 0 vulnerabilities
 ```

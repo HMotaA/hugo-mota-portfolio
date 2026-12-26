@@ -14,6 +14,10 @@ promises are listed as "not run". F20: Part 4's scores and reliability are publi
 F21: Part 4's card is repaired, three cards are written, and the gate checks all four; their open fails are listed in
 `docs/checks/open_fails.json`. F22: the amendment is in `docs/prereg-extraction.md`.
 
+**Update, 2026-12-26, PR D:** F24: the six runs refuse parts made from other inputs (B-135). F25: `summaries` stops on a
+missing count. F26: the README has a "Reproduce" section, tried from a clean clone. F27: CI runs the suppression audit.
+F30: `reports/code_audit.md` is redone; its accepted failures and open findings are listed there.
+
 **How it was done.** Four fresh Claude reviewers read the project cold: statistics of Parts 1 to 3; Part 4 and the AI
 evaluations; the public story; code and privacy. None had seen it before, but all are the same model family as the
 author, so this is not an independent-lab audit. "Confirmed" means the author then checked it against the files.

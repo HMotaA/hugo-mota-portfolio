@@ -1093,3 +1093,6 @@ Nothing else in M3 waits on this choice.
 - **My mistakes:** a guard from PR A forbade the audit row that PR C made true, seen only in the full gate; I then
   committed its fix without reading that the test still failed, and corrected it before the push. Lesson: commit only
   behind the test's exit code.
+- **Code audit:** my first acceptance reasons were wrong (they said `src` was fully formatted; 40 of its files are not)
+  and were corrected before the report was signed. The checklist line "each bug found has a test that failed first" was
+  checked for this review's bugs only.

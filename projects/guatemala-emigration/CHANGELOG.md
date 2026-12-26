@@ -12,8 +12,8 @@ Newest first. Every change gets an entry.
   prediction step and compares every number. A trial from a clean clone matched, except the Gaussian process, whose error
   moved by 0.006 points with another linear algebra library.
 - **CI** also runs the suppression audit.
-- **Code audit** redone (`reports/code_audit.md`): the one function graded D was split, and each remaining failure is
-  accepted with its reason.
+- **Code audit** redone (`reports/code_audit.md`): the one function graded D was split. 11 checks pass and
+  7 fail and are accepted with a reason; 7 findings are left open there, besides the 18 complexity reasons.
 
 ## 2026-12-26: promised analyses run or declared missing (branch feat/gtm-m9-missing)
 
