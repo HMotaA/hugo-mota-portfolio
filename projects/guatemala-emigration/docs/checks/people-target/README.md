@@ -51,7 +51,10 @@ published target, log rate for the new one. Intervals leave out one department a
   and in Cuadro 3; the 22 printed departments sum to the national 11,237,196.
 - **The pipeline can fail** (`plant.csv`): in simulated counts, planted effects came back for all 12, a planted 0 stayed
   at 0, intervals covered the truth in 94.6% and 95.0% of cases, and leaving the offset out was caught.
-- **Faster engine for the refits** (`engine.json`): `bam` and `gam` differ by at most 0.00002 on 20 simulated data sets.
+- **Faster engine for the refits** (`engine.json`): `bam` and `gam` differ by at most 0.00002 on 20 simulated data sets. On
+  the 18 real refits the largest gap is larger, 0.0018, above the 0.001 set for the simulated ones. So the two intervals
+  that changed were rebuilt with `gam` alone (`gam_jackknife.txt`): −0.497 to +0.009 and −0.066 to +1.343, the same
+  reading. The other ten were not rebuilt.
 - **Second path:** a linear mixed model of the log rate in statsmodels gives the same signs, within 0.03 of every
   coefficient.
 - **Overdispersion** (`diagnostics.csv`): without the municipality effect the counts vary 201 to 276 times more than a
@@ -62,7 +65,9 @@ published target, log rate for the new one. Intervals leave out one department a
 - **Proportional to people:** the extra slope of log(people) is −0.07 to 0.00, within 1.1 standard errors of 0.
 - **Map:** the municipality effects still cluster (Moran's I 0.20 to 0.23, p = 0.001), as on the published target. No
   spatial version was fitted, so robustness to a spatial term is unknown for this target.
-- **Warnings:** one of the 31 R calls printed "NaNs produced" in mgcv's deviance residuals; being checked.
+- **Warnings:** one of the 31 R calls printed "NaNs produced" in mgcv's deviance residuals, in a department refit. The
+  study's own refits gave the same message. A second run of the 18 refits gave it once again; every estimate and error
+  is finite, and the jackknife errors come back within 0.000001 (`warning_check.txt`).
 
 ## Limits
 
@@ -72,5 +77,5 @@ published target, log rate for the new one. Intervals leave out one department a
 - The jackknife rests on 18 departments, the 4 test departments are not used, and nothing here replaces a published number.
 - These are associations between municipalities. They are not causes and say nothing about people or households.
 
-Files: `people_target.py`, `people.R`, `people_target.csv` (all intervals), `diagnostics.csv`, `warning_check.py`, and
-R's messages in `r_stderr_*.log`. No municipal count, rate, residual or fitted value was written to a file.
+Files: `people_target.py`, `people.R`, `people_target.csv` (all intervals), `diagnostics.csv`, `warning_check.py`,
+`gam_jackknife.py`, and R's messages in `r_stderr_*.log`. No municipal count, rate, residual or fitted value was written to a file.

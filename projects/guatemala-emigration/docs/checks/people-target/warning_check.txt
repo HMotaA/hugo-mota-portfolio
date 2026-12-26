@@ -1,0 +1,4 @@
+warnings in the 18 refits: 1
+all estimates and errors finite: True
+largest gap from the reported jackknife error: 4.6e-07
+largest gap between bam and gam in the 18 refits: 1.8e-03
