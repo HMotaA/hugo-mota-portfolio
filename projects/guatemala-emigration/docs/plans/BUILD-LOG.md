@@ -1082,6 +1082,16 @@ Nothing else in M3 waits on this choice.
 - **Open for Hugo:** the six checks in `docs/checks/open_fails.json`. Two can still be repaired by him: marking the 4 desk
   crops blind, and comparing the assistant's marker file with its result.
 
+### After the final review: accessibility of the site (branch feat/gtm-m9-site-access, 2026-12-26)
+
+- **Who did it:** a Claude agent drove the built site in headless Chromium and found eight problems; a second one
+  reproduced seven, wrote a failing test for each and fixed them. The judge read the code. Written by Claude, not by the
+  local coder, at Hugo's request for this night. No coder brief.
+- **Why the earlier audit missed them:** `site/e2e/reflow.spec.ts` tested 320 x 720, but 400% zoom of a 1280 x 1024 screen
+  is 320 x 256. No test checked retry, a cold link to a section, or text spacing.
+- **Left:** with the map unpinned, a step's text and its map are not on the screen together. The eighth problem, a table of
+  the municipalities the gap map marks, and page width with large browser text are follow-ups.
+
 ### Final review, PR D: code (branch feat/gtm-m9-code, cut at 34931d7, 2026-12-26)
 
 - **Stale parts (F24):** `src/run_inputs.py` keeps a SHA-256 of each input beside the saved parts. Not covered: a change

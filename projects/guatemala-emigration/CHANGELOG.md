@@ -22,6 +22,19 @@ Newest first. Every change gets an entry.
 - **Code audit** redone (`reports/code_audit.md`): the one function graded D was split. 11 checks pass and
   7 fail and are accepted with a reason; 7 findings are left open there, besides the 18 complexity reasons.
 
+## 2026-12-26: seven accessibility fixes on the site (branch feat/gtm-m9-site-access)
+
+The page looks the same at normal sizes.
+
+- **At 400% zoom or with large text,** the map no longer covers the text of its own story: on short screens it scrolls
+  away with the page.
+- **Recorded answers:** opening one no longer throws the pressed button off the screen.
+- **Retry** moves focus to the section's heading, and a screen reader hears when the section has loaded.
+- **Skip link** now passes the section links. **Links such as `/#desk`** open at that section.
+- **Tables** scroll in their own named box when text spacing is widened, instead of the whole page.
+- **Forced colours** (Windows high contrast) keep the map legend's colours.
+- **Not tested:** a real screen reader, and browsers other than Chromium.
+
 ## 2026-12-26: promised analyses run or declared missing (branch feat/gtm-m9-missing)
 
 - **Three sensitivity runs** the plan had promised now exist, with their rule committed first: without the municipalities
