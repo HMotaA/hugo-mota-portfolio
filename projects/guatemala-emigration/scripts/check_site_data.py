@@ -243,7 +243,7 @@ def _check_added(hz: dict, rep: Path) -> list[str]:
     mde = [m["mde"] for m in json.loads((rep / "prediccion" / "mde.json").read_text("utf-8"))["modelos"].values()]
     if [f"{x:.2f}" for x in hz["prediccion"]["detecta"]] != [f"{min(mde):.2f}", f"{max(mde):.2f}"]:
         out.append("findings: the detectable gain is not its report")
-    rows = _rows(rep / "probabilidades" / "coeficientes.csv")[-12:]
+    rows = _rows(rep.parent / "docs" / "checks" / "part4-variance" / "coeficientes_modelo.csv")[-12:]
     p = {r["termino"]: 2 * NormalDist().cdf(-abs(float(r["estimado"]) / float(r["ee"]))) for r in rows}
     ps = sorted(p.values())
     k = ps.index(p["Urban__urbana"])
