@@ -3,6 +3,7 @@
 Run from the project root: .venv/bin/python docs/checks/part4-robustness/fragility.py TRAIN_CSV SCRATCH
 At each fixed department SD the municipality SD is searched again. Writes fragilidad.csv here.
 """
+# ruff: noqa: E402
 
 import sys
 from pathlib import Path
@@ -11,9 +12,9 @@ import numpy as np
 import pandas as pd
 
 sys.path[:0] = [".", "docs/checks/part4-robustness"]
-from fits import build
 from report import load_fit, terms
 
+from fits import build
 from src.predict_base import INPUTS
 
 GRID = [0.4, 0.5, 0.6, 0.7, 0.95]
