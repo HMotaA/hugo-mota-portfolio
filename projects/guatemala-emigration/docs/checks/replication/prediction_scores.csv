@@ -1,0 +1,5 @@
+"model","mae","mae_hh","slope","coverage","calibrated"
+"a",4,3.39,-7.76,0.898,FALSE
+"b",3.45,2.95,1.16,0.891,TRUE
+"c",3.46,2.53,0.7,0.883,FALSE
+"d",3.25,2.33,0.75,0.891,FALSE
