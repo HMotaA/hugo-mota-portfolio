@@ -17,7 +17,7 @@ export const INPUT_WORDS: Record<string, string> = {
   Education: "education",
   Farm: "farm work",
   Labour: "labour-market activity",
-  Age: "household size",
+  Age: "large households with few adults aged 18 to 59",
   Urban__urbana: "urban share",
   Identity__maya: "Maya share",
   Identity__idioma_maya: "Mayan-language share",

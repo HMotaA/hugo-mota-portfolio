@@ -25,6 +25,8 @@ Newest first. Every change gets an entry.
 - **A second replication** of the spatial models, the Gaussian processes and the detectable gain reached every verdict it checked.
 - **The site and the cards** were read against their sources after all this: the site now names the department's earlier emigration, a municipality's own later record and
   the size of the undercount, and six contradictions between the README and the data card are gone. The opening sentence is unchanged and waits for Hugo.
+- **The last promised outputs:** no single theme of 2002 conditions adds a detectable gain to the department's earlier emigration, and the weights of the six indices are published. Two index
+  names misled and are described better now.
 - **The promised target of emigrants per 1,000 people** is now run: no sign changes, and two intervals that only just excluded no
   association now reach it.
 - **Exploratory:** no bend in the urban pattern is detectable, and the undercount would have to be very uneven to erase the gap between men

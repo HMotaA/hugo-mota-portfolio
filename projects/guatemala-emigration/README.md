@@ -3,8 +3,8 @@
 **Status: results for all four parts; the site is in progress.** Rules were committed before the results
 they judge. The exceptions are disclosed where they occur, and the one that changes a headline number is in finding 5.
 The results of the four parts were audited afterwards. Three sensitivity runs that the plan had promised were then
-run for Part 2 and the prediction, and [their main findings held under those three changes to the data](docs/results-part2.md); Parts 3 and 4 were not rerun. A fourth
-promised output, emigrants per 1,000 people, was run on 2026-12-26, and two were never made. Six audit checks stay failed, five of them because a log
+run for Part 2 and the prediction, and [their main findings held under those three changes to the data](docs/results-part2.md); Parts 3 and 4 were not rerun. The last three outputs that
+the plan promised were made on 2026-12-26. Six audit checks stay failed, five of them because a log
 is missing or proves nothing; each is [listed with what may not be claimed](docs/checks/open_fails.json).
 
 ## The question

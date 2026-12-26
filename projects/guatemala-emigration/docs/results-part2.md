@@ -60,7 +60,7 @@ decimals. No number in this table changes. The 2026-12-09 audit had rerun only 2
 | Distance to the capital | total effect | +0.04 (−0.33 to +0.40) | 70% | interval spans 0 |
 | Maya self-identification | total effect | −0.11 (−0.46 to +0.25) | 84% | interval spans 0 |
 | Maya language | total effect | +0.23 (−0.13 to +0.58) | 85% | interval spans 0 |
-| Age structure | adjusted association | +0.18 (−0.02 to +0.38) | 100% | interval includes 0 |
+| Age and households | adjusted association | +0.18 (−0.02 to +0.38) | 100% | interval includes 0 |
 | Farm work | adjusted association | +0.14 (−0.01 to +0.28) | 99% | interval includes 0 |
 | Services | adjusted association | +0.18 (−0.03 to +0.38) | 96% | interval spans 0 |
 | Labour | total effect | −0.01 (−0.14 to +0.12) | 62% | no signal |
@@ -115,7 +115,8 @@ an earlier run had already shown three of them):
 | Education | +0.23 (+0.05 to +0.40) | +0.23 (−0.07 to +0.52) | 0.13 | 1.00 | +0.32 (−0.01 to +0.65) |
 | Distance to the Mexican border | −0.52 (−0.94 to −0.10) | −0.52 (−1.19 to +0.16) | 0.13 | 1.00 | −0.53 (−0.98 to −0.08) |
 
-- **No sign changes** for these four when any one department is left out.
+- **No sign changes** for these four when any one department is left out. Among the other eight, letting the slope vary by department turns the sign of the
+  Mayan-language share, from +0.23 to −0.51 (−1.23 to +0.20), so even its direction is not settled.
 - **The urban share and earlier emigration keep intervals that exclude 0; education does in neither check, and the border
   distance only with a random slope.** None of the 12 survives a Holm adjustment.
 - **Earlier emigration is at the edge:** its interval excludes 0 with 17 degrees of freedom. With 12, counting the
@@ -329,13 +330,12 @@ the split municipalities; 5 in 2009–2018. All 14 are department-subset refits,
 ## Promised and not run (2026-12-25)
 
 The study plan promised three more outputs that were not made (`docs/plans/FINAL-REVIEW.md` F18). The review plan left them not run and
-said so; one was run a day later:
+said so; all three were made a day later:
 - **The secondary target,** emigrants who left in 2008–2018 per 1,000 people counted in 2002, was run on 2026-12-26 ("Three more questions", above).
-- **Each theme's own prediction gain beyond earlier emigration.** The theme models hold earlier
-  emigration fixed (for distance and identity, only in their direct models), but no run measures how much one theme
-  improves a prediction.
-- **The loadings of the theme indices** (how much each variable counts in its index). `config/themes.json` lists the
-  variables and `src/themes.py` rebuilds the indices; the loadings themselves were not published.
+- **Each theme's own prediction gain beyond earlier emigration** (`docs/checks/theme-gains/`): no theme adds a detectable gain to the department's rate. The largest is age and
+  households, +0.45 points (−0.45 to +1.17). Gains under about 0.7 to 1.2 points could be missed.
+- **The loadings of the theme indices** (same folder). No sign changes between folds. Two names mislead: 96% of the labour index is how many people work or look for work, not
+  unemployment, and the age index weighs the share of adults aged 18 to 59 (42%) more than household size (38%).
 
 The plan also promised a short comparison of how each census defines emigration. In short: 2002 asked each household
 about members who left in the last 10 years, and is known here by department; 2018 lists each emigrant with the year they
