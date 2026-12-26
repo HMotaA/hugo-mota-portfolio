@@ -229,13 +229,14 @@ outcome was computed; amended at 90cc498 after a restart). Development departmen
   Gaussian processes pass the rule too; boosting, +0.48 (0.20 to 0.76), just does not. A simple model with
   history and all 12 conditions reaches 1.46, so the gain is not only the form of the models.
 - **Nobody could have used it in 2002 or in 2008.** The history comes from the same 2018 census as the outcome. It is a benchmark, not a forecast.
-- **Shared errors could explain much of it.** Households that report badly do so for both periods. In simulations with no true link, the harsh setting fixed in advance gives
-  a gain of up to 0.62 points and about half of the slope. A hostile reviewer went further: if places listed anywhere from 9% to 91% of their emigrants, the false gain would be about 1.26,
-  close to the whole. No source measures how unevenly places report, so the size of the real link is not known.
+- **Uneven reporting could make part of this gain: roughly a fifth,** at the unevenness the 2018 census suggests, where 90% of municipalities list between 22% and 78% of their emigrants. It
+  could make all of it only if places listed anywhere from about 9% to 91%. The census cannot rule that out, because it does not show households that never declare an emigrant.
+- **The same households are not counted twice:** with history from one half of a municipality's households and the outcome from the other, the gain is 1.35 points, and it passes the rule in all 200
+  random splits.
 - **Part of the gain is newer and more local data.** Of the 1.41 points, 0.40 comes with the department's own 2002–2007 rate and 1.01 with the municipal detail. The 2002 report gives
   no emigration by municipality. The gain is smaller without the three departments that carry most of it (0.79).
 - **What it means for "Answer" above:** no 2002 condition added detectably to the *department's* earlier emigration. The municipality's own past predicts better than either. That fits places that persist, but does not show why: distance, land or networks would leave the same trace.
-- **With that history held fixed,** the urban share keeps its association, −0.18 (−0.25 to −0.10), and it survives a Holm adjustment over six tests. The border distance
+- **With that history held fixed,** the urban share keeps its association, −0.18 (−0.25 to −0.10), and it survives a Holm adjustment over six tests. Corrected for noise in the history it is −0.16 (−0.22 to −0.10). The border distance
   falls to half. Education changes sign, and the department's earlier emigration is no longer distinguishable from zero. This is another question: where emigration was higher than a place's past
   suggests. History comes after 2002, so this is not an effect of the urban share.
 

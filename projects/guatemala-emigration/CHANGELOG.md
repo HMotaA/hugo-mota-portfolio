@@ -21,7 +21,7 @@ Newest first. Every change gets an entry.
   (`docs/checks/rules-audit/`).
 - **A municipality's own past** (exploratory): its departures in 2002–2007 predict those of 2008–2018 with an error of 2.04 points, against 3.45 for the
   department's earlier rate. No model that uses only 2002 conditions came near it. It uses the same census as the outcome, so it is a benchmark and not a forecast,
-  and shared reporting errors may explain much of the gain.
+  and uneven reporting could explain part of the gain, roughly a fifth at the unevenness the census suggests.
 - **A second replication** of the spatial models, the Gaussian processes and the detectable gain reached every verdict it checked.
 - **The site and the cards** were read against their sources after all this: the site now names the department's earlier emigration, a municipality's own later record and
   the size of the undercount, and six contradictions between the README and the data card are gone. The opening sentence is unchanged and waits for Hugo.

@@ -88,7 +88,7 @@ export function FindingsList({ data }: { data: Findings }) {
         lines={[
           ...predictionLines(data.prediccion),
           "Earlier emigration itself did not detectably beat one national rate: 0.56 points better, 95% interval −0.02 to 1.11.",
-          "A municipality's own record of 2002–2007 does better: 2.04 points of error against 3.45 (exploratory, computed after). It comes from the same 2018 census, so it is not a forecast, and shared reporting errors could explain much of the gain.",
+          "A municipality's own record of 2002–2007 does better: 2.04 points of error against 3.45 (exploratory, computed after). It comes from the same 2018 census, so it is not a forecast, and uneven reporting could explain part of the gain, roughly a fifth at the unevenness the census suggests.",
           "The 4 test departments, opened once afterwards and not a clean holdout, question this finding.",
         ]}
         doc="results-prediction.md"
