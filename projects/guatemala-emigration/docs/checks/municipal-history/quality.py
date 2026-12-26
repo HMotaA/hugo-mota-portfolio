@@ -71,8 +71,9 @@ def main() -> None:
     y = pd.read_csv(c.HERE / "years_total.csv").set_index("anio")["emigrantes"]
     jump = float(y[2008] - (y[2007] + y[2009]) / 2)
     both = s.loc["listing", "log_variance"] + s.loc["declaring", "log_variance"]
-    out = {"reporting_log_variance": {"listing": s.loc["listing", "log_variance"], "supported": both, "double": 4 * both},
-           "misdated_bound": jump / (float(y.loc[2002:2007].sum()) + jump),
+    logs = {"listing": s.loc["listing", "log_variance"], "supported": both, "double": 4 * both}
+    out = {"reporting_log_variance": {k: round(float(v), 3) for k, v in logs.items()},
+           "misdated_bound": round(jump / (float(y.loc[2002:2007].sum()) + jump), 3),
            "totals": {k: int(t[k].sum()) for k in ["declaring", "visible", "told", "unlisted", "undated", "remit",
                                                    "remit_declaring"]}}
     (c.HERE / "quality.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")

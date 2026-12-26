@@ -1242,3 +1242,21 @@ check by the judge before it was merged here. Nothing was pushed.
   Amendment 1 fixed 24 of the 25, and one sentence in it was wrong (Amendment 2).
 - **A fresh Claude reviewer** cut the nine cells again and agreed with the readers. It found missing disclosures, a wrong reason for the 32
   unread cells and a scorer that read ",324" as a number. Amendment 3 read those cells; the text was corrected.
+
+## 2026-12-26, second stretch: checks computed after the results (Claude wrote everything)
+
+Each study committed its rule before its numbers. Methods are named in full in each folder's README.
+
+| Study | Method | What it changed |
+|---|---|---|
+| `docs/checks/part4-variance/` | direct search of the two random-effect SDs by fREML at fixed smoothing parameters; delete-one-department jackknife (t, 17 degrees of freedom); Holm | the published fit had lost its department effect; the municipal rows of Part 4 are superseded, the rows about people are not |
+| `docs/checks/interval-coverage/`, addendum 2 | coverage by simulation; random slope with t on 17 degrees of freedom; CR2; wild cluster bootstrap; Holm by simulation | the border distance is read with CR2, and includes 0 |
+| `docs/checks/people-target/`, addendum 2 | spatial models, random slope, negative binomial, jackknife with `gam` | household size explains why the urban share weakens per person |
+| `docs/checks/municipal-history/`, addendum 1 | split halves, SIMEX, simulated uneven reporting | uneven reporting could make about a fifth of the gain |
+| `docs/checks/theme-gains/` | leave-one-department-out gain of each theme over earlier emigration | no theme adds a detectable gain |
+| `docs/checks/replication-2/` | second blind replication, with an `mgcv` cross-check | every published finding reached again; three sentences softened |
+
+- **My mistakes:** the Part 4 audit card flagged that the variances had not been read (C3), and I left it as a flag instead of reading them. The replication's first seed file reused the same
+  random draws, and its published sensitivity numbers were opened before its last run ended; both are disclosed in its README.
+- **Rounded after the run:** `municipal-history/quality.json` now holds 3 decimals; `stress.py` had run on the unrounded values.
+- **Not redone:** the 200 refits behind Part 4's published intervals, the model comparison, the robustness runs, and the score on the 4 departments set aside, which are not a clean holdout.

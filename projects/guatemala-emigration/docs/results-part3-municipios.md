@@ -39,8 +39,8 @@ The threshold is 10% of the gain from 1 to 2 types (1,184.7), which is 118.5.
   are strongly correlated (Maya identity and Mayan language r = 0.93; services and urban share 0.79). Extra types can
   then just model those correlations. A full-covariance check, run later, is the last section.
 - **Seeds (descriptive, computed after; `docs/rule-seeds.md`):** with 3 more seed streams, the k = 2 stability is
-  0.88 to 0.90 (0.84 originally) and k = 3 is 0.62 to 0.63 (0.71 originally). The verdicts do not change
-  (`reports/semillas/ari.csv`).
+  0.88 to 0.90 (0.84 originally) and k = 3 is 0.62 to 0.63 (0.71 originally). The verdicts do not change (`reports/semillas/ari.csv`). A blind replication's three streams gave 0.66, 0.86 and 0.90 for k = 2, so the seeds alone can turn
+  this test into a fail (`docs/checks/replication-2/`).
 
 ## The two types
 

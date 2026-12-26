@@ -14,6 +14,8 @@ re <- "s(dep, bs = \"re\")"
 if (args[5] == "TRUE") re <- c(re, "s(muni_2002, bs = \"re\")")
 f <- as.formula(paste("cbind(ev, py - ev) ~", paste(c(keys, inputs, re), collapse = " + ")))
 t0 <- proc.time()[["elapsed"]]
+# Known fault (2026-12-26): this call loses the department variance on many sparse rows and still reports convergence.
+# Use docs/checks/part4-variance/fit.R for any new fit; this one is kept because it made the published numbers.
 fit <- bam(f, family = binomial, data = tr, method = "fREML", discrete = TRUE, nthreads = 8)
 secs <- proc.time()[["elapsed"]] - t0
 te <- read.csv(args[2])

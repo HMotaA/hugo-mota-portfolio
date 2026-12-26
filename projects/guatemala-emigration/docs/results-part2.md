@@ -133,7 +133,7 @@ an earlier run had already shown three of them):
   −0.52 (−1.21 to +0.18), which includes 0. So only the urban share and earlier emigration keep intervals that exclude 0.
 - **What no interval repairs:** if neighbouring departments have alike associations, coverage for the urban share falls to 86% or 71%. And a condition we do not measure could make the whole urban association if it were
   about twice as strong as the strongest one we do measure (0.44 against 0.22 log-odds per standard deviation, at a correlation of 0.5).
-- **What "none survives Holm" is worth:** little evidence of no association. With four real associations of the published size, the procedure misses all four in 38% of simulated datasets.
+- **What "none survives Holm" is worth:** little evidence of no association. In 38% of simulated datasets the procedure misses every one of the published associations when they are real.
 - **How to read it:** the four associations are suggestive, and the urban share is the firmest of them. The pre-registered
   labels stand, because rules come before results.
 
@@ -269,6 +269,8 @@ fits, and agrees).
 | Education | +0.20 (+0.03 to +0.36), 100% | held | +0.14 (−0.02 to +0.31), 99.5% | changed |
 | Distance to the Mexican border | −0.19 (−0.77 to +0.40), 91.5% | changed | −0.18 (−0.78 to +0.41), 93.5% | changed |
 | Earlier emigration 1992–2002 | +0.33 (−0.10 to +0.76), 96% | changed | +0.20 (−0.21 to +0.61), 90.5% | changed |
+
+**Corrected by a second replication (2026-12-26):** for earlier emigration on Delaunay the share is 97.5%, not 96%; the published count came from fits that stopped early. The reading does not change.
 
 **What it means.** No Part 2 finding falls below the 80% sign rule in the refits: each keeps its sign in at least
 90.5% of the department subsets on both graphs (so up to 9.5% of refits do flip, e.g. 19 of 200 refits for earlier

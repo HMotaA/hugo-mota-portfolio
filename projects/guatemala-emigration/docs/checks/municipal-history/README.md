@@ -99,7 +99,7 @@ The 2009-2018 version gives the same verdicts (`associations.csv`).
 
 ## A hostile review (2026-12-26, after the results)
 
-A fresh agent tried to break the finding; it stands, with weaker words. Its script is `hostile_review.py`.
+A fresh agent tried to break the finding; it stands, with weaker words. Its script is `hostile_review.py`; the split halves and the runs without the top departments are in `halves.csv` and `concentration.csv`, from `stress.py`.
 - **Leakage:** with history from a random half of the households and the outcome from the other half, the errors are 2.11 and 3.46.
 - **Concentration:** the gain is 1.22 to 1.53 without any one department, 0.79 without the three that carry most of it and 0.57 without five.
 - **"Harsh" is not a ceiling:** if places listed 9% to 91% of their emigrants, with a quarter of the dates wrong, the median false gain would be 1.26.

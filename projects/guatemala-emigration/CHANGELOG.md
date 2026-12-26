@@ -24,7 +24,7 @@ Newest first. Every change gets an entry.
   and uneven reporting could explain part of the gain, roughly a fifth at the unevenness the census suggests.
 - **A second replication** of the spatial models, the Gaussian processes and the detectable gain reached every verdict it checked.
 - **The site and the cards** were read against their sources after all this: the site now names the department's earlier emigration, a municipality's own later record and
-  the size of the undercount, and six contradictions between the README and the data card are gone. The opening sentence is unchanged and waits for Hugo.
+  the size of the undercount, and six contradictions between the README and the data card are gone. The site's opening sentence is unchanged and still to be corrected.
 - **A fault in Part 4, corrected:** the published fit had lost its department effect while reporting convergence. The findings about people do not change, and the rates by sex and age move by at most 1.3%. The
   municipal rows do change: the urban share survives a Holm adjustment with the model's own interval (p = 0.005; we had published 0.17). With departments left out, still none does.
 - **Sources found late:** INE estimates that the 2018 census omitted 9% of the population; its form never asked where emigrants went; and a Mexican comparison gives a first source for how
