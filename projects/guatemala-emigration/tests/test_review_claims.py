@@ -60,7 +60,7 @@ def test_old_claim_is_gone(name: str, old: str) -> None:
 def test_sensitivity_runs_pass_only_with_their_results() -> None:
     """Row E1 said "pass" for nine days with no run behind it. Its counts must be those of the three published runs."""
     row = "| E1 " + text("docs/ds-audit-parts1-3.md").split("| E1 ", 1)[1].split("| E2 ", 1)[0]
-    models, gains = (report(f"reports/sensibilidad/{n}.csv") for n in ("modelos_tema", "comparacion"))
+    models, gains = (report(f"sensibilidad/{n}.csv") for n in ("modelos_tema", "comparacion"))
     runs = {"sin_divididos", "ventana_2009", "cota_superior"}
     assert set(models["corrida"]) == set(gains["corrida"]) == runs
     counts = f"{models['cambio'].sum()} of {len(models)} model rows and {gains['cambio'].sum()} of {len(gains)} gains"
