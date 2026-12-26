@@ -4,9 +4,9 @@ Rerun after any pipeline step rewrites one of these files: `python scripts/mask_
 idempotent:
 1. the listed cells of rows under the limits are emptied; every other byte, line endings included, is kept;
 2. each department's model errors are taken over the municipalities whose count is shown (`municipios` counts them);
-3. the test calibration slopes and coverages are taken over the 63 municipalities whose count is shown, because
-   either one over all 65 gives the 2 hidden counts away; the pre-registered verdicts over all 65 are kept, except
-   those in `WITHHELD_VERDICTS`;
+3. the test calibration slopes and coverages are taken over the 63 municipalities whose count is shown,
+   for privacy; the pre-registered verdicts over all 65 are kept, except those in
+   `WITHHELD_VERDICTS`;
 4. figures taken over all municipalities, hidden ones included, are rounded, so that subtracting the shown rows does
    not give a hidden count back (`tests/test_suppression_attack.py` runs that attack); the test intervals of the shares
    by type more so, because their resampling can be replayed from its public seed;
@@ -27,10 +27,10 @@ from tests.test_municipal_suppression import MASKED, MIN_EMIGRANT_HOUSEHOLDS, MI
 
 MODELS = ["a", "b", "c", "d", "e", "e_lineal"]
 ERROR_FOLDERS = ["reports/prediccion", "reports/prueba"]
-WITHHELD_VERDICTS = ["d"]  # its pass or fail narrows a hidden count
+WITHHELD_VERDICTS = ["d"]  # withheld for privacy
 EFFECTS = "reports/residuos/efectos.csv"
 SCORES = {"mae_municipio": 2, "mae_hogar": 2, "pendiente": 2, "cobertura_90": 3}
-TEST_SCORES = SCORES | {"mae_hogar": 1}  # at 2 decimals it narrows a hidden count
+TEST_SCORES = SCORES | {"mae_hogar": 1}  # coarser for privacy
 GAINS = {"mejora_vs_b": 2, "ic_inf": 2, "ic_sup": 2}
 TEST_SHARE_PLACES = 3
 SHARES = {"cuota_2018": 4, "ic_inf": 4, "ic_sup": 4}
