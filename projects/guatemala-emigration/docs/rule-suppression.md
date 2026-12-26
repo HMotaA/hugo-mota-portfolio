@@ -79,3 +79,20 @@ study's input files in `data/derived/` hold their counts (D-35), so masking the 
 development figures elsewhere (the error-budget reports) keep full precision for the same reason.
 
 **Disclosed.** The figures stay in git history; no history was rewritten (Hugo's decision, 2026-12-23).
+
+## Amendment 3 — 2026-12-26, after results (incident, D-43)
+
+**What happened.** The attack of Amendment 2 left out two published things: the gap map's flags, which say on which side of an
+interval a municipality lies, and the intervals of the shares by type, whose resampling can be replayed from its public
+seed. With other public files, they could narrow at least one hidden test count.
+
+**Change.**
+- The 95% flag is empty for every hidden municipality, and its counts cover the development municipalities only. The 90%
+  flag, the study's main one, stays.
+- The intervals of the test departments' shares by type have 3 decimals.
+- The attack test reads both flags, replays the resampling, and checks the summary and the assistant's saved query results.
+- When the attack test fails, it says only that it failed. Before, it printed which counts were still possible, and this
+  repository's CI logs are public.
+- What is written about an incident is read as part of the attack: it does not say which counts, how many, or how far.
+
+**Disclosed.** The figures stay in git history. Whether to rewrite it is Hugo's decision.
