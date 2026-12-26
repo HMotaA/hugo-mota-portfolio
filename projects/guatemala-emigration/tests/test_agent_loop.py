@@ -11,6 +11,7 @@ import pytest
 import yaml
 
 from src import agent_loop as al
+from src.agent_live import check_live
 from src.agent_tools import connect
 from src.publish_aggregates import build
 
@@ -366,9 +367,20 @@ def _call(**fields: object) -> dict[str, Any]:
         _call(id="t1", function={"name": "query_aggregates"}),
         _call(function={"name": "lookup_study", "arguments": "{}"}),
         _call(id="t1"),
+        tool("query_aggregates", {"sql": "SELECT " + "+".join(["1"] * 900)}),
         "not a message",
     ],
-    ids=["content list", "huge integer", "deep nesting", "surrogate", "no arguments", "no id", "no function", "text"],
+    ids=[
+        "content list",
+        "huge integer",
+        "deep nesting",
+        "surrogate",
+        "no arguments",
+        "no id",
+        "no function",
+        "deep SQL",
+        "text",
+    ],
 )
 def test_a_malformed_reply_costs_one_question(
     ctx: dict[str, Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch, reply: Any
@@ -400,3 +412,29 @@ def test_a_surrogate_in_a_query_can_still_be_saved(
     qfile.write_text(json.dumps({"id": "q1", "question": "a"}), encoding="utf-8")
     assert al.main([str(qfile), str(out), "--as-of", "2026-12-26"]) == 0
     assert json.loads(out.read_text(encoding="utf-8"))["trace"]["C1"][1] == {"query": "\ud800"}
+
+
+def test_a_refusal_with_an_invented_figure_keeps_its_reason_and_loses_its_text(ctx: dict[str, Any]) -> None:
+    bad = {"refused": True, "refusal_reason": "causal", "claims": []}
+    bad |= {"answer_short": "In fact 77.7% left.", "closest_honest_answer": "The count is 777."}
+    ans = al.ask(Q, CFG, ctx, script(final(GOOD | bad))[1], "2026-12-26")["answer"]
+    jsonschema.validate(ans, SCHEMA)
+    assert (ans["refused"], ans["refusal_reason"]) == (True, "causal")
+    assert (ans["answer_short"], ans["closest_honest_answer"]) == ("", None)
+
+
+def test_a_refusal_may_repeat_the_number_of_the_question(ctx: dict[str, Any]) -> None:
+    bad = {"refused": True, "refusal_reason": "out_of_scope", "claims": [], "answer_short": "No figures for 2030."}
+    ans = al.ask(Q | {"question": "And in 2030?"}, CFG, ctx, script(final(GOOD | bad))[1], "2026-12-26")["answer"]
+    assert ans["answer_short"] == "No figures for 2030."
+
+
+def test_every_saved_answer_that_the_live_check_refuses_is_a_known_right_refusal() -> None:
+    """Replay the answered development questions: only totals the model worked out itself are refused."""
+    refused = []
+    for i in range(5):
+        for line in Path(f"results/agent/dev-{i}/answers.jsonl").read_text(encoding="utf-8").splitlines():
+            rec = json.loads(line)
+            if not rec["answer"]["refused"] and not check_live(rec["answer"], rec["trace"])[0]:
+                refused.append((i, rec["answer"]["qid"]))
+    assert refused == [(0, "q049"), (0, "q130")]

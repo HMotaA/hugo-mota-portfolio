@@ -1,5 +1,6 @@
 """Tests for src/agent_live.py: what counts as evidence for a live answer, and how a written number must match it."""
 
+import time
 from typing import Any
 
 import pytest
@@ -106,6 +107,17 @@ def test_a_figure_that_looks_like_a_year_is_checked(text: str) -> None:
         "the 2002 report",
         "in 2016",
         "department code 13",
+        "its 2018 households",
+        "the 2016 rate",
+        "Part 2 and Part 4",
+        "type 3, a type-3 place",
+        "codes (1/2)",
+        "muni_2002 = 805",
+        "municipality 805",
+        "children 7-14",
+        "a 95% interval, the 90% flag",
+        "the 2.5th percentile",
+        "one household in the 2018 households",
         "women aged 15-19",
         "the 20-24 age band",
         "cell A9, B-070",
@@ -141,3 +153,131 @@ def test_a_claim_needs_its_own_known_citation() -> None:
     }
     calls = {"C1": QUERY, "C2": sql("SELECT a FROM x", {"a": None})}
     assert lv.check_live(answer, calls) == (True, [False, False])
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "One million people",
+        "Two hundred households",
+        "seventy-seven percent",
+        "cuarenta y cinco por ciento",
+        "Sixteen municipalities",
+        "a hundred thousand people",
+        "Q77.7",
+        "mujeres-77.7%",
+        "roughly-90% left",
+        "the average age 37",
+        "77 años",
+        "by 2010 people",
+        "in 2016 households",
+        "two municipalities",
+        "a 77% interval",
+        "Part 77%",
+        "type-3 households",
+    ],
+)
+def test_an_invented_figure_is_not_read_as_a_name(text: str) -> None:
+    assert not backed(text, sql("SELECT a, b FROM x", {"a": 7, "b": 5, "c": 6}))
+
+
+def test_a_right_figure_in_words_passes() -> None:
+    row = {"a": 77, "b": 200, "c": 70_000, "d": 16, "e": 2}
+    text = "Seventy-seven percent, two hundred households, seventy thousand people, sixteen municipalities, two places"
+    assert backed(text, sql("SELECT * FROM x", row))
+
+
+def test_a_hyphen_after_a_digit_or_a_percent_sign_is_a_range() -> None:
+    row = {"ic_inf": 0.0903, "ic_sup": 0.1106}
+    assert backed("9.0%-11.1%, or 9.0-11.1%", sql("SELECT * FROM x", row))
+    assert not backed("9.0%-12.1%", sql("SELECT * FROM x", row))
+
+
+def test_a_number_in_a_condition_is_still_evidence() -> None:
+    assert backed("10 municipalities", sql("SELECT count(*) AS c FROM x WHERE n >= 10", {"c": 10}))
+    assert backed("1,234", sql("SELECT n FROM x WHERE lower(m) = lower('Pet\u00e9n')", {"n": 1234}))
+
+
+@pytest.mark.parametrize(
+    "column",
+    [
+        "y",
+        "n",
+        "si",
+        "base",
+        "hogares",
+        "hogares_base",
+        "persona_anios",
+        "eventos",
+        "municipios",
+        "2008-2012",
+        "2013-2018",
+        "no_declarado",
+        "pagina_pdf",
+    ],
+)
+def test_a_count_is_no_percent(column: str) -> None:
+    call = sql("SELECT * FROM x", {column: 50})
+    assert backed("50 of them", call)
+    assert not backed("50%", call)
+    assert not backed("100 of them", sql("SELECT * FROM x", {column: 1}))
+
+
+@pytest.mark.parametrize("column", ["cuota", "cuota_2018", "cuota_sup", "tasa_observada", "p_modelo"])
+def test_a_share_is_no_percent_until_multiplied(column: str) -> None:
+    call = sql("SELECT * FROM x", {column: 0.25})
+    assert backed("25%, a share of 0.25", call)
+    assert not backed("0.25%", call)
+
+
+@pytest.mark.parametrize("column", ["observado", "predicho", "brecha", "brecha_lo", "brecha_hi"])
+def test_a_percent_is_not_multiplied_again(column: str) -> None:
+    call = sql("SELECT * FROM x", {column: 0.25})
+    assert backed("0.25%", call)
+    assert not backed("25%", call)
+
+
+@pytest.mark.parametrize("column", ["muni_2002", "departamento", "dep", "t"])
+def test_a_code_column_is_no_evidence(column: str) -> None:
+    assert not backed("77 of them", sql("SELECT * FROM x", {column: 77}))
+
+
+def test_a_percent_over_100_is_no_count() -> None:
+    assert not backed("1234%", sql("SELECT * FROM x", {"total": 1234}))
+
+
+def test_up_and_down_words() -> None:
+    row = {"brecha": -5.55}
+    assert backed("5.55 points lower than in the more rural places", sql("SELECT * FROM x", row))
+    assert not backed("5.55 points higher", sql("SELECT * FROM x", row))
+    assert backed("5.55 points higher", sql("SELECT * FROM x", {"brecha": 5.55}))
+
+
+def test_a_half_rounds_either_way() -> None:
+    for text in ("12%", "13%"):
+        assert backed(text, sql("SELECT * FROM x", {"cuota": 0.125}))
+
+
+def test_evidence_takes_time_in_line_with_its_length() -> None:
+    """A result at the size cap is read in well under a second; it took 22 s when each number re-read the text."""
+    text = "123456 " * 14_000
+    start = time.process_time()
+    assert len(lv.evidence(sql("SELECT a FROM x", {"a": text}))) == 14_000
+    assert time.process_time() - start < 5
+
+
+def test_drop_unbacked_empties_only_what_has_no_source() -> None:
+    def left(refused: bool, short: str, closest: str | None, question: str = "") -> tuple[str, str | None]:
+        answer = {"refused": refused, "answer_short": short, "closest_honest_answer": closest}
+        lv.drop_unbacked(answer, {"C1": QUERY}, question)
+        return answer["answer_short"], answer["closest_honest_answer"]
+
+    assert left(True, "In fact 77.7% left.", "77.7% left.") == ("", None)
+    assert left(False, "77.7% left.", "77.7% left.") == ("77.7% left.", None)
+    good = ("No figures for 2030.", "It covers 331 municipalities; 1,234 households.")
+    assert left(True, *good, "Who leaves in 2030?") == good
+    assert left(True, "No.", None) == ("No.", None)
+
+
+def test_true_is_not_the_number_one() -> None:
+    assert not backed("1 of them", sql("SELECT ok FROM x", {"ok": True}))

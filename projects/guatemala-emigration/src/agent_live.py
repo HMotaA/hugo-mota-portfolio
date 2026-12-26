@@ -1,11 +1,18 @@
 """The live number check of "Ask the study": what may count as evidence, and how a written number must match it.
 
 Stricter than `src/agent_check.py`, which stays as it was because `src/eval_agent.py` scored the published results
-with it (docs/prereg-agent.md). Only `src/agent_loop.py` uses this module. Limits: words such as "half" or "a third"
-are not read, and a query that hides a literal inside arithmetic on a column is not seen through.
+with it (docs/prereg-agent.md). Only `src/agent_loop.py` uses this module.
+
+It compares numbers, not meanings, so these get past it:
+- a number that is in a cited result but means something else there (a type's number as a count of households);
+- a study year or a label word before an invented figure ("in 2012 municipalities", "type 9", "a 95% interval");
+- fractions and comparisons in words ("half", "doubled"), and digits inside a name ("Q777", "group-77");
+- a literal hidden in arithmetic on a column (`count(*) * 0 + 70 + 7.7`);
+- the direction of a change when the source is positive ("fell 5.55" for a rise of 5.55).
+These are refused though they may be right: a total the model worked out itself, a decimal comma ("3,83 %"), "1 in 26",
+and a value equal to a number in the SELECT list (100.0 from `round(100 * share, 1)`).
 """
 
-import math
 import re
 from dataclasses import dataclass
 from typing import Any
@@ -16,39 +23,65 @@ from src.agent_tools import sql_literals
 CODE_COLUMNS = {"muni_2002", "departamento", "dep", "t"}  # codes and years, never figures
 COUNT_COLUMNS = {
     *("y", "n", "si", "base", "hogares", "hogares_base", "persona_anios", "eventos", "municipios"),
-    *("no_declarado", "2008-2012", "2013-2018"),
+    *("no_declarado", "2008-2012", "2013-2018", "pagina_pdf"),
 }
 SHARE_COLUMNS = {"cuota", "cuota_2018", "cuota_sup", "tasa_observada", "p_modelo"}  # fractions of 1
 PERCENT_COLUMNS = {"observado", "predicho", "brecha", "brecha_lo", "brecha_hi"}  # already in percent
+THOUSAND, HUNDRED = 1000, 100
 SCALES = {"k": 1e3, "K": 1e3, "M": 1e6, "thousand": 1e3, "mil": 1e3, "million": 1e6, "millones": 1e6, "billion": 1e9}
-WORDS = (
-    "zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|"
-    "seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|"
-    "dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|"
-    "cincuenta|sesenta|setenta|ochenta|noventa|cien"
+NAMES = (
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+    "eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million "
+    "dos tres cuatro cinco seis siete ocho nueve diez doce trece catorce quince "
+    "veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa cien mil millones"
 )
-VALUES = [*range(21), *range(30, 101, 10), *range(2, 16), *range(20, 101, 10)]
-WORD_VALUES = dict(zip(WORDS.split("|"), VALUES, strict=True))
+VALUES = [
+    *(*range(21), *range(30, 101, 10), THOUSAND, 10**6),
+    *(*range(2, 11), *range(12, 16), *range(20, 101, 10), THOUSAND, 10**6),
+]
+WORDS = dict(zip(NAMES.split(), VALUES, strict=True))
 PERCENT = r"%|(?:percent|per cent|percentage points?|points?|por ciento|puntos)\b"
 COUNTED = (
     r"(?:\w+ )?(?:households|people|persons|emigrants|municipalities|places|women|men|"
     r"hogares|personas|emigrantes|municipios|lugares|mujeres|hombres)\b"
 )
 NUMBER = re.compile(
-    r"(?<![\w.])(?<![A-Za-z_]-)(?P<sign>(?<!\d)[-\u2212+])?"
+    r"(?:(?<![\w.])|(?<=[A-Za-z_])(?=\d+\.\d))(?P<sign>(?<![\w%])[-\u2212+])?"
     r"(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)(?P<exp>[eE][-+]?\d+)?"
     rf"(?P<scale>[kKM]\b| ?(?:thousand|mil|million|millones|billion)\b)?(?=\s*(?P<pct>{PERCENT})?)"
     rf"(?=\s*(?P<counted>{COUNTED})?)"
 )
-WORD_NUMBER = re.compile(rf"\b(?P<word>{WORDS})\b(?=[ -]+(?:(?P<pct>{PERCENT})|{COUNTED}))", re.IGNORECASE)
-YEAR_BEFORE = re.compile(
-    r"\b(?:in|since|during|by|until|en|desde|durante|hasta)\s+$|\b(?:19|20)\d\d\s*(?:[-\u2013]|to|and|through|a|y|al)\s*$",
+WORD = rf"(?:{'|'.join(WORDS)})"
+WORD_NUMBER = re.compile(
+    rf"(?<!\d)(?<!\d )\b(?P<words>{WORD}(?:(?:[ -]|\s+(?:and|y)\s+){WORD})*)\b"
+    rf"(?=[ -]+(?:(?P<pct>{PERCENT})|{COUNTED}))",
     re.IGNORECASE,
 )
-LABEL_BEFORE = re.compile(r"\b(?:code|código|aged?|ages|edad|edades)\s+(?:\d+\s*[-\u2013]\s*)?$", re.IGNORECASE)
-LABEL_AFTER = re.compile(r"(?:\s*[-\u2013]\s*\d+)?\s*(?:age (?:band|group)|years old|años)\b", re.IGNORECASE)
+YEARS = r"(?:19|20)\d\d\s*(?:[-\u2013]|to|and|through|a|y|al)"
+YEAR_BEFORE = re.compile(
+    rf"(?:\b(?:in|since|during|until|en|desde|durante|hasta|the|this|that|its|their|los|las|sus)|\b{YEARS})\s*$",
+    re.IGNORECASE,
+)
+LABEL_BEFORE = re.compile(  # "Part 2", "type 3", "codes (1/2)", "municipality 805", "aged 15-19", "children 7-14"
+    r"\b(?:(?:codes?|código|muni_2002|part|parte|type|tipo|municipality|municipio|department|departamento|aged|ages|edades"
+    r"|age (?:group|band))\s+[(=]?\s*(?:\d+\s*[-\u2013/]\s*)?"
+    r"|(?:age|edad|children|men|women|niños|hombres|mujeres)\s+\d+\s*[-\u2013]\s*)$",
+    re.IGNORECASE,
+)
+AGES_BEFORE = re.compile(r"\b(?:age|edad|children|men|women|niños|hombres|mujeres)\s+$", re.IGNORECASE)
+AGES = re.compile(r"\d+[-\u2013]\d")
+LABEL_AFTER = re.compile(  # "the 20-24 age band", "a 95% interval", "the 90% flag"
+    r"(?:[-\u2013]\d+)?\s*(?:age (?:band|group))\b"
+    r"|(?<=9[05])%\s+(?:wilson |confidence )?(?:sensitivity )?(?:interval|level|flag|CI|confidence)\b",
+    re.IGNORECASE,
+)
+MUNICIPALITIES = 331.0  # the one figure of the study that config/agent_prompt.yaml gives
 WINDOW = range(2008, 2019)  # any year of the study's window, when written as a date ("in 2016")
-UP = re.compile(r"\b(?:rose|rise|rises|above|higher|more|increased?|up|gained|subi\w*|encima|mayor|aument\w*)\b", re.I)
+UP = re.compile(r"\b(?:rose|rises?|above|higher|more|increased?|up|gained|subi\w*|encima|mayor|aument\w*)\b", re.I)
+DOWN = re.compile(r"\b(?:fell|falls?|below|lower|less|fewer|decreased?|down|baj\w*|debajo|menor|menos)\b", re.I)
+NEAR = 60  # characters around a number that are read for what it is
+
+Call = tuple[str, dict[str, Any], dict[str, Any]]  # a tool's name, arguments and result
 
 
 @dataclass(frozen=True)
@@ -63,53 +96,69 @@ class Written:
     positive: bool = False
 
 
-def _is_label(m: re.Match[str], text: str) -> bool:
-    """Return True for a number that names something: a code, an age, or a year.
+def _is_label(m: re.Match[str], before: str, text: str) -> bool:
+    """Return True for a number that names something: a code, an age range, a part, an interval's level or a year.
 
-    A bare study year is one, unless a unit follows it and nothing before it ("in", "since", a range) says it is a date.
+    A bare study year is one, unless a unit follows it and no word before it ("in", "the", a range) says it is a date.
     """
-    raw, before = m.group("num"), text[: m.start()]
+    raw = m.group("num")
+    if text.startswith("th percentile", m.end()):
+        return True
     if m.group("sign") or m.group("exp") or m.group("scale") or not raw.isdigit():
         return False
-    if LABEL_BEFORE.search(before) or LABEL_AFTER.match(text, m.end()):
+    unit = m.group("pct") or m.group("counted")
+    if LABEL_AFTER.match(text, m.end()) or (not unit and re.search(r"[A-Za-z_]-$", before)):
         return True
+    if LABEL_BEFORE.search(before) or (AGES_BEFORE.search(before) and AGES.match(text, m.start())):
+        return not m.group("pct")
     if YEAR_BEFORE.search(before):
-        return int(raw) in STUDY_YEARS or int(raw) in WINDOW
-    return int(raw) in STUDY_YEARS and not (m.group("pct") or m.group("counted"))
+        return int(raw) in STUDY_YEARS or (int(raw) in WINDOW and not unit)
+    return int(raw) in STUDY_YEARS and not unit
 
 
 def numbers(text: str) -> list[Written]:
     """Return every number the text states, labels left out (`_is_label`, and digits inside names)."""
     out = []
     for m in NUMBER.finditer(text):
-        if _is_label(m, text):
+        before = text[max(0, m.start() - NEAR) : m.start()]
+        if _is_label(m, before, text):
             continue
         sign, num = (m.group("sign") or "").replace(MINUS, "-"), m.group("num").replace(",", "")
-        value = float(f"{sign}{num}{m.group('exp') or ''}")
-        decimals = len(num.partition(".")[2])
-        clause = re.split(r"[.;,]\s", text[: m.start()])[-1] + re.split(r"[.;,]\s|\d", text[m.end() :])[0]
+        after = re.split(r"[.;,]\s|\d", text[m.end() : m.end() + NEAR])[0]
+        clause = re.split(r"[.;,]\s", before)[-1] + after
         out.append(
             Written(
-                value,
-                decimals,
-                SCALES[(m.group("scale") or "").strip()] if m.group("scale") else 1.0,
+                float(f"{sign}{num}{m.group('exp') or ''}"),
+                len(num.partition(".")[2]),
+                SCALES[m.group("scale").strip()] if m.group("scale") else 1.0,
                 percent=bool(m.group("pct")),
                 counted=bool(m.group("counted")),
-                positive=sign == "+" or bool(UP.search(clause)),
+                positive=sign == "+" or bool(UP.search(clause) and not DOWN.search(clause)),
             )
         )
     for m in WORD_NUMBER.finditer(text):
-        value = float(WORD_VALUES[m.group("word").lower()])
+        value = _word_value(m.group("words"))
         if value > 1:  # "one household" is an article, not a count
             out.append(Written(value, 0, percent=bool(m.group("pct")), counted=not m.group("pct")))
     return out
+
+
+def _word_value(words: str) -> float:
+    """Return the value of a number in words: "two hundred thousand", "seventy-seven", "cuarenta y cinco"."""
+    total = current = 0
+    for n in [WORDS[w] for w in re.findall(r"\w+", words.lower()) if w in WORDS]:
+        if n >= THOUSAND:
+            total, current = total + max(current, 1) * n, 0
+        else:
+            current = max(current, 1) * n if n == HUNDRED else current + n
+    return float(total + current)
 
 
 def _text_sources(text: str) -> list[tuple[float, str]]:
     return [(w.value * w.scale, "") for w in numbers(text)]
 
 
-def evidence(call: tuple[str, dict[str, Any], dict[str, Any]]) -> list[tuple[float, str]]:
+def evidence(call: Call) -> list[tuple[float, str]]:
     """Return the (number, column) pairs one tool call gives as evidence.
 
     Only values the study holds count: cells of a query's rows or of the scan, and the text of a document. Echoed
@@ -139,30 +188,42 @@ def evidence(call: tuple[str, dict[str, Any], dict[str, Any]]) -> list[tuple[flo
 def matches(w: Written, source: tuple[float, str]) -> bool:
     """Return True when the source, in the unit the text gives, rounds to the written number with the same sign."""
     value, column = source
-    if not math.isfinite(value):
-        return False
     small = abs(value) <= 1
     factors = []
-    if not (w.percent and (column in COUNT_COLUMNS or (column in SHARE_COLUMNS and small))):
+    no_percent = column in COUNT_COLUMNS or (column in SHARE_COLUMNS and small) or (column and abs(value) > HUNDRED)
+    if not (w.percent and no_percent):
         factors.append(1)
     if small and not w.counted and column not in COUNT_COLUMNS | PERCENT_COLUMNS:
         factors.append(100)
-    for k in factors:
-        got = round(value * k / w.scale, w.decimals)
-        if got == w.value or (w.value > 0 and -got == w.value and not w.positive):
-            return True
-    return False
+    half = 0.5 * 10.0**-w.decimals * (1 + 1e-9)
+    found = [value * k / w.scale for k in factors]
+    return any(abs(x - w.value) <= half or (w.value > 0 and not w.positive and abs(x + w.value) <= half) for x in found)
 
 
-def check_live(
-    answer: dict[str, Any], calls: dict[str, tuple[str, dict[str, Any], dict[str, Any]]]
-) -> tuple[bool, list[bool]]:
+def backed(text: str, sources: list[tuple[float, str]]) -> bool:
+    """Return whether every number in the text matches one of the sources."""
+    return all(any(matches(w, s) for s in sources) for w in numbers(text))
+
+
+def check_live(answer: dict[str, Any], calls: dict[str, Call]) -> tuple[bool, list[bool]]:
     """Return whether every number in answer_short is backed by a cited result, and the same for each claim."""
     sources = {c["id"]: evidence(calls[c["id"]]) for c in answer["citations"]}
+    claims = [
+        set(c["citation_ids"]) <= set(sources) and backed(c["text"], [s for i in c["citation_ids"] for s in sources[i]])
+        for c in answer["claims"]
+    ]
+    return backed(answer["answer_short"], [s for found in sources.values() for s in found]), claims
 
-    def backed(text: str, ids: list[str]) -> bool:
-        pool = [s for cid in ids for s in sources.get(cid, [])]
-        return all(any(matches(w, s) for s in pool) for w in numbers(text))
 
-    claims = [set(c["citation_ids"]) <= set(sources) and backed(c["text"], c["citation_ids"]) for c in answer["claims"]]
-    return backed(answer["answer_short"], list(sources)), claims
+def drop_unbacked(answer: dict[str, Any], calls: dict[str, Call], question: str) -> None:
+    """Empty the texts that carry no citation when they hold a number from nowhere.
+
+    They are closest_honest_answer and, in a refusal, answer_short; the refusal itself stands. Their numbers may come
+    from any tool result, from the question ("no figures for 2030") or from the prompt (MUNICIPALITIES).
+    """
+    asked = [(float(n), "") for n in re.findall(r"\d+(?:\.\d+)?", question.replace(",", ""))]
+    sources = [*asked, (MUNICIPALITIES, ""), *(s for call in calls.values() for s in evidence(call))]
+    if not backed(answer["closest_honest_answer"] or "", sources):
+        answer["closest_honest_answer"] = None
+    if answer["refused"] and not backed(answer["answer_short"], sources):
+        answer["answer_short"] = ""

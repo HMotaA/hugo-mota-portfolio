@@ -154,7 +154,9 @@ def test_arguments_that_are_not_text_are_an_error(ctx: dict[str, Any]) -> None:
     assert ar.run_tool("query_aggregates", arguments, ctx) == {"error": "arguments are not valid JSON"}
 
 
-def _serve(status: int, headers: dict[str, str], body: bytes) -> tuple[HTTPServer, list[str]]:
+def _serve(
+    status: int, headers: dict[str, str], body: bytes, length: int | None = None
+) -> tuple[HTTPServer, list[str]]:
     """Start a loopback server that gives one fixed answer; return it with the list of requests it saw."""
     seen: list[str] = []
 
@@ -163,7 +165,7 @@ def _serve(status: int, headers: dict[str, str], body: bytes) -> tuple[HTTPServe
             self.rfile.read(int(self.headers.get("Content-Length") or 0))
             seen.append(f"{self.command} {self.path}")
             self.send_response(status)
-            for k, v in {**headers, "Content-Length": str(len(body))}.items():
+            for k, v in {**headers, "Content-Length": str(length or len(body))}.items():
                 self.send_header(k, v)
             self.end_headers()
             self.wfile.write(body)
@@ -205,3 +207,16 @@ def test_a_reply_that_is_no_completion_is_a_server_failure(body: bytes) -> None:
     with pytest.raises(ConnectionError, match="no chat completion"):
         ar.chat(f"http://127.0.0.1:{server.server_address[1]}/v1", {})
     server.shutdown()
+
+
+def test_a_connection_cut_short_is_a_server_failure() -> None:
+    """The server promises 99 bytes and sends 2: http.client raises IncompleteRead, which is no OSError."""
+    server, _ = _serve(200, {}, b"{}", length=99)
+    with pytest.raises(ConnectionError, match="IncompleteRead"):
+        ar.chat(f"http://127.0.0.1:{server.server_address[1]}/v1", {})
+    server.shutdown()
+
+
+def test_an_answer_that_is_not_text_is_no_answer() -> None:
+    parts: Any = [{"type": "text", "text": "{}"}]
+    assert ar.parse_final(parts) is None

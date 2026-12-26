@@ -12,7 +12,7 @@ import duckdb
 import jsonschema
 import yaml
 
-from src.agent_live import check_live
+from src.agent_live import check_live, drop_unbacked
 from src.agent_runtime import chat, parse_final, run_tool
 from src.agent_tools import connect
 from src.run_inputs import digest, guard
@@ -76,10 +76,13 @@ def refusal(base: dict[str, Any], reason: str) -> dict[str, Any]:
     }
 
 
-def finish(final: dict[str, Any] | None, base: dict[str, Any], calls: dict[str, Any]) -> dict[str, Any]:
+def finish(
+    final: dict[str, Any] | None, base: dict[str, Any], calls: dict[str, Any], question: str = ""
+) -> dict[str, Any]:
     """Return the checked answer: the model's fields on the base, citations built from the cited tool results.
 
-    An answer whose short text holds a number no cited result backs is refused; a claim that does is only flagged.
+    An answer whose short text holds a number no cited result backs is refused; a claim that does is only flagged,
+    and a refusal or a closest honest answer that does loses its text (src/agent_live.py).
     """
     if final is None or set(final) - set(MODEL_FIELDS) or not VALIDATOR.is_valid(base | {"citations": []} | final):
         return refusal(base, "invalid_output")
@@ -87,6 +90,7 @@ def finish(final: dict[str, Any] | None, base: dict[str, Any], calls: dict[str, 
     cited = {c for claim in answer["claims"] for c in claim["citation_ids"]} & set(calls)
     answer["citations"] = [citation(c, *calls[c]) for c in sorted(cited, key=lambda c: int(c[1:]))]
     backed, claims = check_live(answer, calls)
+    drop_unbacked(answer, calls, question)
     json.dumps(answer, ensure_ascii=False).encode("utf-8")  # half a character (a lone surrogate) raises ValueError
     if not backed and not answer["refused"]:
         return refusal(base, "invalid_output")
@@ -141,7 +145,7 @@ def ask(
                     calls[cid] = (fn["name"], args, out)
                 messages.append({"role": "tool", "tool_call_id": tc["id"], "content": json.dumps(out, default=str)})
         base["pipeline"]["tool_calls"] = len(calls)
-        return {"answer": finish(final, base, calls), "trace": calls}
+        return {"answer": finish(final, base, calls, question["question"]), "trace": calls}
     except OSError:
         reason = "generator_unavailable"
     except BAD_REPLY:
