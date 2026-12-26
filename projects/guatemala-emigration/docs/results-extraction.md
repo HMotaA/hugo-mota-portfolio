@@ -174,4 +174,6 @@ files byte for byte, with no warning in a log that caught a planted one.
 Three cells scored here were wrong in the published data (`docs/data-decisions.md` D-41): A8, San Marcos, row 26 in the
 representative set, and A5, Retalhuleu, rows 2 and 4 in a test column. Qwen, Claude and the whole-row reader had read all
 three correctly. The first was among the four corrections suggested in section 4. Another of those four, C2, Jutiapa, row
-15, also looks right and is still open (D-42). The scores above stay as they were (Amendment 5); no verdict would change.
+15, also looks right and is still open (D-42). The scores above stay as they were (Amendment 5); no verdict would change. On the corrected
+key each of the three readers has one wrong cell fewer (63, 50 and 282), so Qwen's 2.8% would print as 2.7% and Claude's
+2.2% as 2.1%; the bounds print the same (`docs/checks/m1-rescore/README.md`).
