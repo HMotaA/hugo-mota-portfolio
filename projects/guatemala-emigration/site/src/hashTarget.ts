@@ -34,7 +34,11 @@ export function scrollToHashTarget(root: HTMLElement): () => void {
     // Measuring lays the page out, which starts the web fonts it needs; they too move the target when they arrive.
     target.getBoundingClientRect();
     void document.fonts.ready.then(() => {
-      if (!stopped && !scrolledElsewhere(target)) target.scrollIntoView({ behavior: "instant", block: "start" });
+      if (!stopped && !scrolledElsewhere(target)) {
+        target.scrollIntoView({ behavior: "instant", block: "start" });
+        // Going to the address again makes the next Tab start at the section; it focuses nothing, so no ring shows.
+        window.location.replace(window.location.hash);
+      }
       stop();
     });
   }

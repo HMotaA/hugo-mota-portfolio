@@ -79,6 +79,15 @@ for (const [w, h] of [
         });
       await expect.poll(gap).toBeLessThanOrEqual(1);
       await expect(section).toBeInViewport();
+      // The keyboard goes on from there: the first Tab stop is in the section or after it, never back at the top.
+      expect(await page.evaluate(() => document.activeElement?.matches(":focus-visible") ?? false)).toBe(false);
+      await page.keyboard.press("Tab");
+      const onward = await section.evaluate((el) => {
+        const at = document.activeElement;
+        if (at === null || at === document.body) return false;
+        return el.contains(at) || (el.compareDocumentPosition(at) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+      });
+      expect(onward).toBe(true);
     });
   }
 }
@@ -136,4 +145,58 @@ test("in forced colours the band swatches keep their colours", async ({ page }) 
   expect(new Set(normal).size).toBe(5);
   await page.emulateMedia({ forcedColors: "active" });
   expect(await colours()).toEqual(normal);
+});
+
+for (const colorScheme of ["light", "dark"] as const) {
+  test(`in forced colours (${colorScheme}) the year labels and lines take the text colour`, async ({ page }) => {
+    await page.emulateMedia({ forcedColors: "active", colorScheme });
+    await page.goto("/");
+    await loaded(page);
+    await page.locator('.map-steps > li[data-step="2"]').evaluate((li) => li.scrollIntoView({ block: "center" }));
+    await expect(page.locator(".map-rail-label")).toHaveCount(12);
+    const c = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement("span"));
+      probe.style.color = "CanvasText";
+      const text = getComputedStyle(probe).color;
+      probe.remove();
+      const of = (selector: string, key: "fill" | "stroke") => [
+        ...new Set([...document.querySelectorAll(selector)].map((el) => getComputedStyle(el)[key])),
+      ];
+      // Lines share one colour, so each must end at its own year's height.
+      const ends = new Set([...document.querySelectorAll(".map-flight")].map((el) => el.getAttribute("d")?.split(/[ ,]/).at(-1)));
+      return { text, labels: of(".map-rail-label", "fill"), lines: of(".map-flight", "stroke"), ends: ends.size };
+    });
+    expect(c).toEqual({ text: c.text, labels: [c.text], lines: [c.text], ends: 12 });
+  });
+}
+
+test("a table is a Tab stop only while it scrolls, also after a resize", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  await loaded(page);
+  await page.getByRole("button", { name: "Show the figures as a table" }).click();
+  const boxes = () =>
+    page.locator(".table-scroll").evaluateAll((els) => ({
+      wrong: els.filter((el) => el.scrollWidth > el.clientWidth !== (el.getAttribute("tabindex") === "0")).length,
+      stops: els.filter((el) => el.getAttribute("tabindex") === "0").length,
+    }));
+  await expect.poll(boxes).toEqual({ wrong: 0, stops: 0 });
+  await page.setViewportSize({ width: 375, height: 800 });
+  await expect.poll(boxes).toEqual({ wrong: 0, stops: 1 });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect.poll(boxes).toEqual({ wrong: 0, stops: 0 });
+});
+
+test("the year table's Department heading stays over the department names while the years scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/");
+  await loaded(page);
+  await page.getByRole("button", { name: "Show the figures as a table" }).click();
+  const box = page.getByRole("region", { name: /^The lines on the map/ });
+  const at = await box.evaluate((el) => {
+    el.scrollLeft = 320;
+    const left = (s: string) => Math.round((el.querySelector(s) as HTMLElement).getBoundingClientRect().left);
+    return { scrolled: el.scrollLeft, head: left("thead th"), name: left("tbody th"), box: Math.round(el.getBoundingClientRect().left) };
+  });
+  expect(at).toEqual({ scrolled: 320, head: at.box, name: at.box, box: at.box });
 });

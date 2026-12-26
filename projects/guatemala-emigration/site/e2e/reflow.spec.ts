@@ -53,7 +53,7 @@ const TEXT_SPACING =
   "p { margin-bottom: 2em !important; }";
 
 for (const w of [320, 375]) {
-  test(`with text spacing at ${w} px the tables scroll in named, focusable regions and the page does not`, async ({
+  test(`with text spacing at ${w} px the tables scroll in named regions and the page does not`, async ({
     page,
   }) => {
     await page.setViewportSize({ width: w, height: 720 });
@@ -67,10 +67,14 @@ for (const w of [320, 375]) {
     for (const name of [/^The four associations/, /by department \(/, /by year of leaving/, /^The lines/, /against the 2002 prediction/, /^Municipalities with/]) {
       const region = page.getByRole("region", { name });
       await expect(region.getByRole("table")).toHaveCount(1);
-      await region.focus();
-      await expect(region).toBeFocused();
+      // Only a table that scrolls takes the focus, which a keyboard needs to scroll it.
+      await expect
+        .poll(() => region.evaluate((el) => el.scrollWidth > el.clientWidth === (el.getAttribute("tabindex") === "0")))
+        .toBe(true);
     }
     const findings = page.getByRole("region", { name: /^The four associations/ });
     expect(await findings.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+    await findings.focus();
+    await expect(findings).toBeFocused();
   });
 }

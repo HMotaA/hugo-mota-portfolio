@@ -58,6 +58,17 @@
   forced-color-adjust: none;
 }
 
+/* Forced colours leave SVG paint alone, so the ink would vanish on a dark page. */
+@media (forced-colors: active) {
+  .map-rail {
+    fill: CanvasText;
+  }
+
+  .map-flights {
+    stroke: CanvasText;
+  }
+}
+
 .map-steps {
   list-style: none;
   padding: 0;
@@ -102,8 +113,12 @@
   text-align: start;
 }
 
-/* The department stays beside its row while the years scroll. */
-.map-table-wide tbody th {
+.map-table-note {
+  max-width: var(--space-measure);
+}
+
+/* The department and its heading stay in place while the years scroll. */
+.map-table-wide tr > :first-child {
   position: sticky;
   inset-inline-start: 0;
   background: var(--surface);
