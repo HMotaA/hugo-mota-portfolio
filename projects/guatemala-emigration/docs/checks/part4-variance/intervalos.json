@@ -1,0 +1,15 @@
+{
+ "remuestreos": 200,
+ "sensibilidad": {
+  "0.36": {
+   "remuestreos": 40,
+   "ancho_min": 0.534,
+   "ancho_max": 0.715
+  },
+  "0.66": {
+   "remuestreos": 40,
+   "ancho_min": 1.094,
+   "ancho_max": 1.158
+  }
+ }
+}
