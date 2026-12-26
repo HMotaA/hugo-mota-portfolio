@@ -323,7 +323,7 @@ so this is not a clean holdout for the outcome's municipal level (`docs/design-p
   time is partly recall.
 - **Traits are 2018 values** applied back to 2008–2017. Household size, children and schooling are measured after the
   emigrants left; size is rebuilt with them added back (section 4).
-- **No outside check of the rates** (for how much the census misses, see `docs/checks/undercount/README.md`): no published figure gives departures per person-year to compare with; the totals tie to the
+- **No outside check of the rates** (for how much the census misses, see `docs/checks/undercount/README.md`): no published figure gives departures per person-year to compare with. Blanton (2026, *Population Research and Policy Review* 45, 29) finds that this census and apprehensions at the US border move together over time (r = 0.90) and rank departments in a similar order, which supports the timing and the broad geography, not the level; the totals tie to the
   census file.
 - **No person-level reading.** A rate for a group is a pattern for the group, not a fact about any person in it
   (prereg Amendment 2, 2026-12-19: published wording).

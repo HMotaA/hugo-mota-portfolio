@@ -161,3 +161,17 @@ def test_undercount_range_is_the_script_s() -> None:
     assert "low 37%, middle 49%, high 57%" in line
     assert "37% to 57%" in words("README.md")
     assert "37% to 57%" in words("docs/data-card.md")
+
+
+def test_coverage_words_follow_the_simulation() -> None:
+    """The published urban interval's coverage and the jackknife's are the simulated ones."""
+    c = pd.read_csv(TABLE.parent.parent / "interval-coverage" / "coverage.csv")
+    c = c[(c["model"] == "Urban") & (c["slope_on"] == "input") & (c["true_slope"] < 0)].set_index(
+        ["interval", "slope_sd"]
+    )
+    model, jack = (c.loc[name, "coverage"] for name in ("model-based, z (published)", "jackknife, t17 (later check)"))
+    assert (round(model[0.15]), round(model[0.3])) == (90, 78)
+    assert (round(jack.min()), round(jack.max())) == (93, 94)
+    text = words("docs/results-part2.md")
+    assert "contained the truth 90% of the time, and with 0.3, 78%, not 95%" in text
+    assert "Leaving out departments gave 93% to 94%" in text

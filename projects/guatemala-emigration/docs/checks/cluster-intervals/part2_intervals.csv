@@ -22,3 +22,14 @@ Farm,Farm,pendiente aleatoria,0.093386,0.094668,-0.09216,0.278933
 Labour,Labour,pendiente aleatoria,0.058219,0.109839,-0.157061,0.2735
 Housing,Housing,pendiente aleatoria,-0.168691,0.155276,-0.473027,0.135644
 Services,Services,pendiente aleatoria,0.233672,0.129553,-0.020247,0.487592
+Geography,dist_capital_km,"pendiente aleatoria, t con 17 gl",0.036332,0.186893,-0.357978,0.430642
+Geography,dist_frontera_mx_km,"pendiente aleatoria, t con 17 gl",-0.531323,0.227807,-1.011954,-0.050692
+Identity,Identity__maya,"pendiente aleatoria, t con 17 gl",-0.398386,0.297518,-1.026094,0.229322
+Identity,Identity__idioma_maya,"pendiente aleatoria, t con 17 gl",-0.51359,0.338631,-1.228039,0.200859
+Urban,Urban__urbana,"pendiente aleatoria, t con 17 gl",-0.216432,0.096713,-0.420479,-0.012385
+Age,Age,"pendiente aleatoria, t con 17 gl",0.138615,0.116293,-0.106742,0.383972
+Education,Education,"pendiente aleatoria, t con 17 gl",0.316649,0.168248,-0.038323,0.671621
+Farm,Farm,"pendiente aleatoria, t con 17 gl",0.093386,0.094668,-0.106346,0.293118
+Labour,Labour,"pendiente aleatoria, t con 17 gl",0.058219,0.109839,-0.173521,0.289959
+Housing,Housing,"pendiente aleatoria, t con 17 gl",-0.168691,0.155276,-0.496295,0.158913
+Services,Services,"pendiente aleatoria, t con 17 gl",0.233672,0.129553,-0.039661,0.507005

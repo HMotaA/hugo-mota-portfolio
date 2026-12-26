@@ -59,7 +59,10 @@ def long_table(out: pd.DataFrame) -> pd.DataFrame:
         part = out[cols].set_axis(names, axis=1).dropna()
         part.insert(0, "vista", view)
         parts.append(part.reset_index())
-    return pd.concat(parts, ignore_index=True)
+    t17 = parts[1].assign(vista="pendiente aleatoria, t con 17 gl")  # docs/checks/interval-coverage: the one to quote
+    half = stats.t.ppf(0.975, 17) * t17["ee"]
+    t17["ic_inf"], t17["ic_sup"] = (t17["estimado"] - half).round(6), (t17["estimado"] + half).round(6)
+    return pd.concat([*parts, t17], ignore_index=True)
 
 
 def main() -> None:

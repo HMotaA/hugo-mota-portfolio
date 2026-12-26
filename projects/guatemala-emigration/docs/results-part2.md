@@ -114,6 +114,12 @@ an earlier run had already shown three of them):
   distance only with a random slope.** None of the 12 survives a Holm adjustment.
 - **Earlier emigration is at the edge:** its interval excludes 0 with 17 degrees of freedom. With 12, counting the
   model's other department-level terms, its lower end reaches 0.00 and p = 0.0504.
+- **Which interval to believe for the urban share** (5,000 simulated datasets per case on the real municipalities,
+  `docs/checks/interval-coverage/`; plan committed before the run). The published interval holds only if the slope is the same in
+  every department, and the data suggest it is not (estimated standard deviation 0.24). With a standard deviation of 0.15 it
+  contained the truth 90% of the time, and with 0.3, 78%, not 95%. Leaving out departments gave 93% to 94%. The best by the plan's
+  rule is the random slope with a t distribution on 17 degrees of freedom: −0.22 (−0.42 to −0.01), p = 0.039, which does not survive
+  a Holm adjustment. For earlier emigration, the interval that leaves out departments is somewhat too wide.
 - **How to read it:** the four associations are suggestive, and the urban share is the firmest of them. The pre-registered
   labels stand, because rules come before results.
 

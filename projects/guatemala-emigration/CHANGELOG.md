@@ -8,6 +8,8 @@ Newest first. Every change gets an entry.
   The patterns by age and by rural home hold too.
 - **Places:** none of the 12 municipal conditions in Part 4 survives a Holm adjustment that way. Three did with the
   published intervals. The published table stays, with the check beside it.
+- **Which interval to believe:** in simulations, the published interval for the urban share contained the truth 78% to 90% of the
+  time, not 95%, when its slope differs by department as the data suggest. The interval to quote is −0.22 (−0.42 to −0.01).
 - **Undercount:** set against US survey data, the dated census records miss 37% to 57% of the matching arrivals of
   2010–2018. The README and the data card now say so.
 
