@@ -181,4 +181,4 @@ new file mode 100644
 - After your last edit, run all of these again and stop only when that final run passes:
   `.venv/bin/python -m pytest -q tests/test_sensitivity.py && .venv/bin/ruff check src/sensitivity.py && .venv/bin/ruff format --check src/sensitivity.py`
 
-Reference ran: whole suite, 1,472 of 1,472 passed, with ruff and the quality ratchet clean, 2026-12-25.
+Reference ran: whole suite, 1472 of 1472 passed, with ruff and the quality ratchet clean, 2026-12-25.
