@@ -1,7 +1,7 @@
 # Code audit
 
 Project: guatemala-emigration
-Commit: 64ee211c5ec2572fcbd3bcad4555bd6f78a6de10
+Commit: 4ebdd7e946d688f874f811e513f4a28956edd332
 Date: 2026-12-26
 
 Written by code-audit's `run_audit.py`. Read the manual checklist against the code, tick each item, write the
@@ -15,13 +15,13 @@ Result: PASS - 11 checks pass, 7 accepted; manual checklist ticked
 | # | Check | Command | Result | Detail |
 |---|---|---|---|---|
 | 1 | pyproject settings | `(settings read from pyproject.toml)` | PASS | rule groups, mypy strict, branch coverage set |
-| 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 167 files would be reformatted, 153 files already formatted |
+| 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 167 files would be reformatted, 156 files already formatted |
 | 3 | ruff check | `ruff check .` | ACCEPTED | accepted (see Accepted findings); exit 1: [*] 130 fixable with the `--fix` option (550 hidden fixes can be enabled with the `--unsafe-fixes` option). |
-| 4 | mypy | `mypy src` | PASS | Success: no issues found in 79 source files |
-| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 1606 passed, 20 warnings in 376.65s (0:06:16) |
+| 4 | mypy | `mypy src` | PASS | Success: no issues found in 80 source files |
+| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 1671 passed, 20 warnings in 377.10s (0:06:17) |
 | 6 | bandit | `bandit -r src -q -ll` | ACCEPTED | accepted (see Accepted findings); exit 1: Files skipped (0): |
 | 7 | pip-audit | `pip-audit -r requirements.txt` | ACCEPTED | accepted (see Accepted findings); exit 1: pillow 12.3.0  CVE-2026-137940 |
-| 8 | complexity | `radon cc src -s -n C` | PASS | no D or worse; 18 at grade C (each needs a reason under Manual findings) |
+| 8 | complexity | `radon cc src -s -n C` | PASS | no D or worse; 19 at grade C (each needs a reason under Manual findings) |
 | 9 | maintainability | `radon mi src -s` | PASS | reported, not a gate: 0 module(s) below grade A |
 | 10 | md fences | `python3 md_fence_check.py .claude/skills/agent-eval/SKILL.md .claude/skills/blind-read/SKILL.md .claude/skills/extrac...` | PASS | PASS  0 problem(s) in 244 file(s) |
 | 11 | repo hazards | `python3 repo_hazards.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  5 hazard(s) |
@@ -29,23 +29,23 @@ Result: PASS - 11 checks pass, 7 accepted; manual checklist ticked
 | 13 | workflows | `python3 workflow_check.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  .github/workflows/customer-behavior-lab.yml:23: `actions/checkout@v5` is not pinned to a full commit SHA |
 | 14 | site typecheck | `npm --prefix site run typecheck` | PASS | > tsc -p tsconfig.json |
 | 15 | site lint | `npm --prefix site run lint` | PASS | > eslint . |
-| 16 | site test | `npm --prefix site run test` | PASS | at least ~311ms faster with isolate: false — reuses workers across files instead of one per file |
+| 16 | site test | `npm --prefix site run test` | PASS | at least ~324ms faster with isolate: false — reuses workers across files instead of one per file |
 | 17 | site build | `npm --prefix site run build` | PASS | postbuild: 404.html, _headers |
 | 18 | site npm audit | `npm --prefix site audit --audit-level=high` | PASS | found 0 vulnerabilities |
 
-Rows-SHA256: d4f93d407d2dde562da2b9774aceb26dbb455771054ed0564bbcac9e1d106b32 (written by run_audit.py; `--verify` fails a row edited by hand)
+Rows-SHA256: a9a2f0bde28ce1a528ffcebcb24cbd3aea40621baa8132947a739894c89b34ae (written by run_audit.py; `--verify` fails a row edited by hand)
 
 ## Accepted findings
 
 A failing check is accepted only with `run_audit.py --accept "bandit=why it is accepted"` (the check name, then the reason), which writes it here.
 
-- ruff format: 167 files predate the standard (Hugo's option A, 2026-12-16): 40 in src, 53 in tests, 2 in scripts, and 72 one-off checks and saved method scripts. scripts/quality_ratchet.py, a gate and a CI step, fails if one more appears in src, tests or scripts; nothing guards the 72
-- ruff check: src has none. 360 in tests and scripts predate the standard (Hugo's option A, 2026-12-16), and the ratchet fails if any count grows. 1,646 more are in one-off checks and saved method scripts kept as they ran; nothing guards those
+- ruff format: 167 files predate the standard (Hugo's option A, 2026-12-16). scripts/quality_ratchet.py, a gate and a CI step, fails if one more appears in src, tests or scripts; nothing guards the one-off checks and saved method scripts
+- ruff check: src has none. 360 findings in tests and scripts predate the standard (Hugo's option A, 2026-12-16), and the ratchet fails if any count grows. The rest are in one-off checks and saved method scripts kept as they ran; nothing guards those
 - bandit: 12 B608: f-string SQL that inserts only module constants, fixed column lists, table names checked by a pattern and paths from config/paths.yaml, never user or model text; the assistant's SQL goes through a locked engine, tested with the validator bypassed (tests/test_agent_tools.py). 1 B310: the address is checked to be the local LM Studio endpoint before the call
-- pip-audit: Pillow 12.3.0; the update to 13.0.0 is PR E's question, because it changes the bytes of the saved crops (not their pixels)
+- pip-audit: Pillow 12.3.0; version 13.0.0 keeps every crop's pixels but changes its file hash, so the update waits for Hugo (BUILD-LOG, PR E)
 - repo hazards: 5 here: Desk.tsx beside desk.css and three pairs like it have different extensions, so no import can take one for the other; .manifest-row > th is written twice on purpose, a border rule and a load animation with different properties. The other 2 are an audit file of the Customer Behavior Lab
 - sql hazards: 2 false alarms read by hand: agent_questions.split cuts a seeded permutation, and site_findings.types takes the largest gaps, not a sample
-- workflows: this project's workflow passes; the rest is the Customer Behavior Lab's workflow and two repository-wide items, all in PR E
+- workflows: this project's workflow and the secret scan pass; the 11 problems are in the Customer Behavior Lab's workflow, held because pushing it uploads a preview site (docs/checks/shared-ci)
 
 ## Manual checklist (the Part 1 rules no tool checks)
 
@@ -68,16 +68,17 @@ A failing check is accepted only with `run_audit.py --accept "bandit=why it is a
 
 One line per finding: `- file:line - rule - why it matters - fix`. Write `- none` when there are none.
 
-- src/reader_data.py:83 - complexity (radon C 15) - load_cells: it applies each clause that keeps a cell out of training (page split, box, value, status, evaluation pages) - move the page guard into its own function
-- src/eval_sets.py:323 - complexity (radon C 19) - draw_sets: it draws the four sets in the fixed order of the random streams, one comprehension per set - build the sets dictionary in a helper
-- src/eval_sets.py:181 - complexity (radon C 12) - page_split: the branches are comprehensions over the three page groups of the rule - none needed: 11 lines with no nested loop
+- src/reader_data.py:85 - complexity (radon C 15) - load_cells: it applies each clause that keeps a cell out of training (page split, box, value, status, evaluation pages) - move the page guard into its own function
+- src/eval_sets.py:325 - complexity (radon C 19) - draw_sets: it draws the four sets in the fixed order of the random streams, one comprehension per set - build the sets dictionary in a helper
+- src/eval_sets.py:183 - complexity (radon C 12) - page_split: the branches are comprehensions over the three page groups of the rule - none needed: 11 lines with no nested loop
 - src/spatial_stability.py:40 - complexity (radon C 11) - stability: it applies each clause of the pre-registered stability rule to every term - move the per-term rule into a helper that returns one row
-- src/budget_draws.py:57 - complexity (radon C 18) - draw_column: it redraws a column until its printed total is met, with a separate path for empty cells and for the last try - split the rejection loop from the share-out of the rest
+- src/budget_draws.py:58 - complexity (radon C 18) - draw_column: it redraws a column until its printed total is met, with a separate path for empty cells and for the last try - split the rejection loop from the share-out of the rest
 - src/suppress.py:141 - complexity (radon C 12) - check_rows: each cell can fail for a missing base or for a low count, and missing values are skipped - one helper per kind of failure
 - src/suppress.py:73 - complexity (radon C 11) - feasible_ranges: it branches on shown and hidden cells while building the constraints - separate the matrix build from the solver
 - src/agent_check.py:64 - complexity (radon C 18) - check: it checks the short answer and every claim against the numbers of the results they cite - one helper that returns the row of a claim
 - src/agent_check.py:34 - complexity (radon C 14) - source_numbers: it returns the numbers of each JSON type, one branch per type - none needed: one return per type
 - src/agent_questions.py:41 - complexity (radon C 15) - problems: it lists each way a question set can be malformed, one branch per rule - one rule table instead of branches
+- src/reader_train.py:198 - complexity (radon C 11) - main: it reads the sets, the optional last argument and the split before one training run - move the reading of the sets into a helper
 - src/eval_compensating.py:20 - complexity (radon C 17) - plant: it has one branch per kind of planted reading error - one small function per kind
 - src/eval_compensating.py:57 - complexity (radon C 16) - rate: it redraws a pair until both errors can be planted, with a limit on tries - move the draw of one planted value into a helper
 - src/eval_extraction.py:108 - complexity (radon C 14) - digit_change: it tests one slip after another in the documented order - none needed: split from error_type on 2026-12-26
@@ -85,14 +86,11 @@ One line per finding: `- file:line - rule - why it matters - fix`. Write `- none
 - src/eval_extraction.py:124 - complexity (radon C 11) - error_type: it returns one label per kind of error, in the documented order - none needed: it was grade D and was split on 2026-12-26
 - src/eval_agent.py:112 - complexity (radon C 18) - metrics: it computes seven metrics, each with its own filter - none needed: one line per metric
 - src/eval_agent.py:78 - complexity (radon C 16) - score_one: it builds one row with twelve fields, several of them conditional - separate the text scan from the row
-- src/part2.py:61 - complexity (radon C 11) - model_specs: it walks each theme with its parents and adds the two direct models - move the direct models into their own helper
-- src/compare.py:83 - errors (arguments not counted) - a wrong number of arguments stops with an unpacking error that names none of them; the same in 8 more command lines (emigrant_tables, household_types_run, lookalikes_run, mde, part4_bakeoff, part4_locked, predict_ml_posthoc, types_muni) - check the count and print the usage line, one brief for all
-- src/dataset.py:25 - errors (messages without the value) - many messages name the problem and not the row, so a reader must rerun the step to find it - add the first bad key to the message, never a hidden count
-- src/part4_bakeoff.py:91 - reports JSON allow_nan - only cells, eval_sets and site_export refuse a NaN; elsewhere it would be written as invalid JSON with no error. No committed report holds one (searched 2026-12-26) - pass allow_nan=False in each writer
+- src/part2.py:62 - complexity (radon C 11) - model_specs: it walks each theme with its parents and adds the two direct models - move the direct models into their own helper
+- src/seed_check.py:79 - errors (arguments not counted) - this command line and sensitivity.py take a variable number of arguments and still stop with an error that names none of them - check the count per mode and print the usage line
+- src/geo_match.py:120 - errors (messages without the value) - several older messages name the problem and not the row; the five that a new input is most likely to reach now name it - add the first bad key to the others when they are next changed, never a hidden count
 - src/part4_bakeoff.py:91 - reproducibility (no input hash in the report) - a report file alone does not show which inputs made it; the link lives in the results docs, and since B-135 in inputs.json beside the saved parts - copy the hashes into each summary when it is next rebuilt
-- src/compare.py:27 - tests (public function never called) - run_fold and main here, and main in part2, spatial and eval_svm_baseline, never run in the suite, so a change there passes the tests unseen; scripts/reproduce.py runs the same models through sensitivity.py - add a small synthetic test for each
-- tests/test_r_calls.py:1 - tests (slow tests not marked) - test_model_c_logs takes 95 s and test_re_table_real_r 48 s, so the suite takes about 6 minutes - mark both slow and keep them in the gate
-- src/agent_tools.py:32 - SQL lock (temporary disk space not capped) - a heavy query could fill the disk before the 10 s limit stops it; reads, writes, extensions and settings are refused by the engine and tested with the validator bypassed - set max_temp_directory_size and add the template's test for an https address
+- src/eval_svm_baseline.py:69 - tests (public function never called) - main runs only from the command line on the cropped cells, which are not in the repository, so a change there passes the tests unseen - add a test with a few drawn crops
 
 ## Output
 
@@ -146,7 +144,7 @@ Would reformat: tests/test_target2018.py
 Would reformat: tests/test_themes.py
 Would reformat: tests/test_types_muni.py
 Would reformat: tests/test_vision_reader.py
-167 files would be reformatted, 153 files already formatted
+167 files would be reformatted, 156 files already formatted
 ```
 
 ### ruff check
@@ -197,52 +195,52 @@ Found 2006 errors.
 ### mypy
 
 ```text
-Success: no issues found in 79 source files
+Success: no issues found in 80 source files
 ```
 
 ### tests and coverage
 
 ```text
 src/gmm_full_check.py           64      1      8      1    97%   91
-src/household_assets.py         53      1      6      1    97%   92
-src/household_types_run.py      80      1     10      1    98%   113
-src/knn_graph.py                34      1      6      1    95%   47
+src/household_assets.py         55      1      6      1    97%   94
+src/household_types_run.py      81      1     10      1    98%   114
+src/knn_graph.py                36      1      6      1    95%   49
 src/log_stats.py                47      1     14      1    97%   81
-src/lookalikes_run.py           89      1      8      1    98%   128
-src/mde.py                      50      1      6      1    96%   76
-src/part2.py                    85     13     14      1    86%   111-122, 126
-src/part4_addback.py            62      1     10      1    97%   91
-src/part4_bakeoff.py            74      1     16      1    98%   97
+src/lookalikes_run.py           90      1      8      1    98%   131
+src/mde.py                      51      1      6      1    96%   77
+src/part2.py                    87      1     14      1    98%   128
+src/part4_addback.py            63      1     10      1    97%   92
+src/part4_bakeoff.py            75      1     16      1    98%   100
 src/part4_locked.py             40      1      4      1    95%   61
 src/part4_outputs.py            72      1     12      1    98%   102
 src/part4_robust.py             90      1     28      1    98%   133
-src/person_years.py             58      1      6      1    97%   105
-src/predict_ml_posthoc.py       78      3     14      2    95%   85-86, 103
+src/person_years.py             60      1      6      1    97%   107
+src/predict_ml_posthoc.py       79      3     14      2    95%   86-87, 104
 src/publish_aggregates.py       55      1     16      1    97%   75
-src/reader_data.py             107      1     42      2    98%   69->71, 147
-src/reader_train.py            140      1     34      1    99%   239
-src/rebuild.py                  47      1      4      1    96%   119
+src/reader_data.py             109      1     42      2    98%   71->73, 150
+src/reader_train.py            148      1     38      1    99%   250
+src/rebuild.py                  49      1      4      1    96%   122
 src/remittances.py              69      1      8      1    97%   104
-src/residual_checks.py          56      1      6      1    97%   81
+src/residual_checks.py          58      1      6      1    97%   83
 src/seed_check.py               85      3     14      2    95%   89-90, 115
 src/sensitivity.py              72      1     16      1    98%   136
 src/site_export.py              92      1     14      1    98%   190
 src/site_findings.py            74      1     10      1    98%   188
-src/spatial.py                  62     18      6      1    72%   65-82, 86
+src/spatial.py                  66      1      6      1    97%   90
 src/spatial_refits.py           65      1     20      1    98%   88
-src/spatial_stability.py        68      1     18      1    98%   97
+src/spatial_stability.py        69      1     18      1    98%   98
 src/step9.py                    79     19     10      2    76%   93-111, 115
 src/summaries.py                38      1     10      1    96%   57
 src/suppress.py                120      3     52      3    97%   50, 93, 176
-src/target2018.py               58      1      6      1    97%   114
-src/types_muni.py               67      1      8      1    97%   90
+src/target2018.py               60      1      6      1    97%   117
+src/types_muni.py               68      1      8      1    97%   93
 src/validate_contracts.py       49      1     14      1    97%   73
 ------------------------------------------------------------------------
-TOTAL                         5029    195   1114     69    96%
+TOTAL                         5100    131   1120     65    97%
 
-26 files skipped due to complete coverage.
-Required test coverage of 85% reached. Total coverage: 95.64%
-1606 passed, 20 warnings in 376.65s (0:06:16)
+27 files skipped due to complete coverage.
+Required test coverage of 85% reached. Total coverage: 96.78%
+1671 passed, 20 warnings in 377.10s (0:06:17)
 ```
 
 ### bandit
@@ -252,27 +250,27 @@ Required test coverage of 85% reached. Total coverage: 95.64%
    Severity: Medium   Confidence: Medium
    CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
-   Location: src/rebuild.py:92:20
-91	    """Household counts by every COLUMNS key: version '2008' (rebuilt) and '2018' (members as recorded, no rebuild)."""
-92	    con.execute(f"""CREATE OR REPLACE TABLE now AS SELECT {KEY}, count(*) size, count(*) FILTER (WHERE age < 10) kids,
-93	        count(*) FILTER (WHERE age >= 60) old FROM p GROUP BY ALL""")  # noqa: S608 - module constants only
-94	    keys = "muni_2002, dep, area, ident, size_b, kids_b, old_b, school, any08, upper, unlisted"
+   Location: src/rebuild.py:94:20
+93	    """Household counts by every COLUMNS key: version '2008' (rebuilt) and '2018' (members as recorded, no rebuild)."""
+94	    con.execute(f"""CREATE OR REPLACE TABLE now AS SELECT {KEY}, count(*) size, count(*) FILTER (WHERE age < 10) kids,
+95	        count(*) FILTER (WHERE age >= 60) old FROM p GROUP BY ALL""")  # noqa: S608 - module constants only
+96	    keys = "muni_2002, dep, area, ident, size_b, kids_b, old_b, school, any08, upper, unlisted"
 
 --------------------------------------------------
 >> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
    Severity: Medium   Confidence: Low
    CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
-   Location: src/rebuild.py:95:12
-94	    keys = "muni_2002, dep, area, ident, size_b, kids_b, old_b, school, any08, upper, unlisted"
-95	    q = f"""SELECT '{{v}}' version, {keys}, count(*) hogares FROM (SELECT ht.*, {BANDS} FROM ht
-96	        LEFT JOIN (SELECT {KEY}, size, kids, old FROM {{src}}) s USING (mun, viv, hog)) GROUP BY ALL"""  # noqa: S608 - module constants only
-97	    old = q.replace("{v}", "2008").replace("{src}", f"hy WHERE t = {FIRST}")
+   Location: src/rebuild.py:97:12
+96	    keys = "muni_2002, dep, area, ident, size_b, kids_b, old_b, school, any08, upper, unlisted"
+97	    q = f"""SELECT '{{v}}' version, {keys}, count(*) hogares FROM (SELECT ht.*, {BANDS} FROM ht
+98	        LEFT JOIN (SELECT {KEY}, size, kids, old FROM {{src}}) s USING (mun, viv, hog)) GROUP BY ALL"""  # noqa: S608 - module constants only
+99	    old = q.replace("{v}", "2008").replace("{src}", f"hy WHERE t = {FIRST}")
 
 --------------------------------------------------
 
 Code scanned:
-	Total lines of code: 6735
+	Total lines of code: 6822
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 
@@ -339,14 +337,14 @@ pillow 12.3.0  CVE-2026-137940
 
 ```text
 src/reader_data.py
-    F 83:0 load_cells - C (15)
+    F 85:0 load_cells - C (15)
 src/eval_sets.py
-    F 323:0 draw_sets - C (19)
-    F 181:0 page_split - C (12)
+    F 325:0 draw_sets - C (19)
+    F 183:0 page_split - C (12)
 src/spatial_stability.py
     F 40:0 stability - C (11)
 src/budget_draws.py
-    F 57:0 draw_column - C (18)
+    F 58:0 draw_column - C (18)
 src/suppress.py
     F 141:0 check_rows - C (12)
     F 73:0 feasible_ranges - C (11)
@@ -355,6 +353,8 @@ src/agent_check.py
     F 34:0 source_numbers - C (14)
 src/agent_questions.py
     F 41:0 problems - C (15)
+src/reader_train.py
+    F 198:0 main - C (11)
 src/eval_compensating.py
     F 20:0 plant - C (17)
     F 57:0 rate - C (16)
@@ -366,51 +366,51 @@ src/eval_agent.py
     F 112:0 metrics - C (18)
     F 78:0 score_one - C (16)
 src/part2.py
-    F 61:0 model_specs - C (11)
+    F 62:0 model_specs - C (11)
 ```
 
 ### maintainability
 
 ```text
-src/gap_map.py - A (40.72)
-src/spatial.py - A (49.77)
+src/spatial.py - A (48.59)
 src/sensitivity.py - A (40.50)
-src/geo2018.py - A (36.40)
+src/geo2018.py - A (36.21)
 src/agent_docs.py - A (37.67)
 src/part4_score.py - A (57.66)
 src/predict_base.py - A (45.95)
-src/budget_draws.py - A (42.69)
+src/budget_draws.py - A (42.41)
 src/suppress.py - A (43.45)
-src/dataset.py - A (56.17)
-src/part4_addback.py - A (42.34)
+src/dataset.py - A (55.23)
+src/part4_addback.py - A (42.21)
 src/agent_check.py - A (57.30)
-src/emigrant_tables.py - A (62.17)
+src/emigrant_tables.py - A (61.88)
 src/desk_explain.py - A (82.73)
 src/predict_glmm.py - A (60.62)
+src/cli.py - A (75.29)
 src/agent_questions.py - A (46.72)
 src/remittances.py - A (43.38)
-src/household_assets.py - A (64.22)
+src/household_assets.py - A (63.69)
 src/desk_router.py - A (65.30)
 src/row_reader.py - A (49.80)
-src/household_types_run.py - A (44.84)
-src/part4_data.py - A (80.89)
-src/lookalikes_run.py - A (50.52)
-src/reader_train.py - A (37.45)
+src/household_types_run.py - A (44.69)
+src/part4_data.py - A (80.25)
+src/lookalikes_run.py - A (50.21)
+src/reader_train.py - A (36.06)
 src/household_types.py - A (50.03)
 src/eval_compensating.py - A (52.28)
-src/cells.py - A (50.42)
+src/cells.py - A (49.99)
 src/validate_contracts.py - A (63.28)
-src/blind_sheets.py - A (50.01)
+src/blind_sheets.py - A (49.35)
 src/summaries.py - A (67.25)
 src/eval_extraction.py - A (47.25)
-src/eval_agent.py - A (42.84)
-src/compare.py - A (45.22)
-src/part2.py - A (39.06)
-src/rebuild.py - A (66.43)
+src/eval_agent.py - A (42.69)
+src/compare.py - A (44.81)
+src/part2.py - A (38.81)
+src/rebuild.py - A (65.94)
 src/part4_locked.py - A (69.95)
-src/agent_tools.py - A (51.01)
+src/agent_tools.py - A (50.96)
 src/reader_model.py - A (58.24)
-src/person_years.py - A (64.52)
+src/person_years.py - A (64.03)
 src/gmm_types.py - A (47.62)
 ```
 
@@ -436,7 +436,7 @@ FAIL  5 hazard(s)
 ```text
 FAIL  src/agent_questions.py:81: `split` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING SAMPLE reservoir(n ROWS) REPEATABLE (seed) on a filtered subquery, or .sample(n, random_state=seed)
 FAIL  src/site_findings.py:93: `types` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING SAMPLE reservoir(n ROWS) REPEATABLE (seed) on a filtered subquery, or .sample(n, random_state=seed)
-FAIL  2 hazard(s) in 79 file(s)
+FAIL  2 hazard(s) in 80 file(s)
 ```
 
 ### workflows
@@ -453,9 +453,7 @@ FAIL  .github/workflows/customer-behavior-lab.yml:107: actions/checkout without 
 FAIL  .github/workflows/customer-behavior-lab.yml:108: `actions/setup-node@v5` is not pinned to a full commit SHA
 FAIL  .github/workflows/customer-behavior-lab.yml:118: `cloudflare/wrangler-action@v4.1.3` is not pinned to a full commit SHA
 FAIL  .github/workflows/customer-behavior-lab.yml:30: `pip install` without --require-hashes (install from a hashed lock)
-FAIL  no secret-scanning step (gitleaks or trufflehog) that can fail the run in any workflow (`continue-on-error: true` and `|| true` do not count)
-FAIL  no .github/dependabot.yml or renovate.json: nothing proposes updates to the pins
-FAIL  13 problem(s) in 2 workflow file(s)
+FAIL  11 problem(s) in 3 workflow file(s)
 ```
 
 ### site typecheck
@@ -489,11 +487,11 @@ FAIL  13 problem(s) in 2 workflow file(s)
 
  Test Files  29 passed (29)
       Tests  207 passed (207)
-   Start at  02:13:07
-   Duration  1.36s (environment 70%, tests 16%, import 12%, transform 2%)
+   Start at  03:50:38
+   Duration  1.41s (environment 69%, import 14%, tests 14%, transform 2%)
 
-    Isolate  29 workers spawned · ~591ms startup each (spawn + environment, per file)
-             at least ~311ms faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  29 workers spawned · ~616ms startup each (spawn + environment, per file)
+             at least ~324ms faster with isolate: false — reuses workers across files instead of one per file
 
 ```
 
@@ -517,7 +515,7 @@ dist/assets/inter-latin-mqLzvy-Z.woff2               48.26 kB
 dist/assets/index-CENGxAA7.css                       15.52 kB │ gzip:  3.78 kB
 dist/assets/index-Cg60kCAY.js                       282.16 kB │ gzip: 89.18 kB
 
-✓ built in 91ms
+✓ built in 89ms
 postbuild: 404.html, _headers
 ```
 

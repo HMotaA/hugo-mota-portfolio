@@ -88,7 +88,8 @@ def main(argv: list[str]) -> int:
         t = stability(pd.read_csv(full_csv), refits, fails, part2, p2.N_SUB)
         t.to_csv(out_dir / f"estabilidad_{grafo}.csv", index=False)
         res[grafo] = summary(t)
-    (out_dir / "resumen.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    report_text = json.dumps(res, indent=1, sort_keys=True, allow_nan=False)
+    (out_dir / "resumen.json").write_text(report_text + "\n", encoding="utf-8")
     print(json.dumps(res))  # noqa: T201 - one result line
     return 0
 

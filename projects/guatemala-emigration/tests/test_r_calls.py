@@ -48,6 +48,7 @@ def test_spatial_run_r_logs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> 
     assert log.read_text(encoding="utf-8").startswith(f"=== Rscript {ROOT / 'src/spatial.R'} re\n")
 
 
+@pytest.mark.slow
 @pytest.mark.needs_r
 def test_model_c_logs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """predict_glmm.model_c runs R through run_rscript."""

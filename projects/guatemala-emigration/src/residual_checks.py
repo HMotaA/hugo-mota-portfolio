@@ -12,6 +12,7 @@ import statsmodels.api as sm
 from statsmodels.stats.multitest import multipletests
 
 from src import part2, spatial
+from src.cli import arguments
 from src.themes import load_config
 
 WORKERS = 6
@@ -61,7 +62,8 @@ def checks(table: pd.DataFrame, frame: pd.DataFrame, w: np.ndarray) -> tuple[pd.
 
 def main(argv: list[str]) -> int:
     """CLI: dataset geo themes neighbours r_script out_dir; writes curvatura, deciles and moran tables."""
-    data_csv, geo_csv, themes_json, nb_csv, r_script, out_dir = (Path(a) for a in argv)
+    given = arguments(argv, "data_csv geo_csv themes_json nb_csv r_script out_dir")
+    data_csv, geo_csv, themes_json, nb_csv, r_script, out_dir = (Path(a) for a in given)
     frame = part2.model_frame(pd.read_csv(data_csv), pd.read_csv(geo_csv), load_config(themes_json))
     table = re_table(frame, part2.model_specs(), r_script, nb_csv)
     w = spatial.weights(pd.read_csv(nb_csv), frame["muni_2002"].tolist(), spatial.CAP_KM)

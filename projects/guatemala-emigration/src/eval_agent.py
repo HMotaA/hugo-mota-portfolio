@@ -155,7 +155,8 @@ def main(argv: list[str] | None = None) -> int:
         raise ValueError(f"answers and questions differ: {sorted(set(qs) ^ set(recs))[:5]}")
     rows = [score_one(qs[k], recs[k]) for k in sorted(qs)]
     report = summarize(rows, bars) | {"rows": rows}
-    Path(a.out_json).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    report_text = json.dumps(report, indent=1, ensure_ascii=False, allow_nan=False)
+    Path(a.out_json).write_text(report_text + "\n", encoding="utf-8")
     lines = [f"# Answered texts ({Path(a.answers).name}), for claim_check", ""]
     lines += [f"- {r['qid']}: {t}" for r in rows if r["answered"] for t in texts(recs[r["qid"]]["answer"])]
     Path(a.out_md).write_text("\n".join(lines) + "\n", encoding="utf-8")

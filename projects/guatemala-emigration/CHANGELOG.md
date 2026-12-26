@@ -2,6 +2,33 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-26: open findings of the code audit (branch feat/gtm-m9-findings)
+
+- **Command lines:** 28 of them now count their arguments and name the ones expected, before reading any file.
+- **Reports** refuse a NaN, which is not valid JSON. A training run that diverges still writes its card, with a null.
+- **Error messages** in five places name the municipality or key at fault, never a count.
+- **Tests:** `compare`, `part2` and `spatial` are now run from end to end, with their slow fits replaced.
+  `make test-quick` leaves out the two tests that take over 30 seconds; the gate and CI still run them.
+- **The assistant's database** can use at most 1 GB of temporary disk.
+- No published number changes.
+
+## 2026-12-26: a stricter local assistant (branch feat/gtm-m9-assistant-hardening)
+
+- **Numbers:** the local assistant now gives an answer only if every number in it is in a result it cites or in the
+  question. A sum it worked out itself is refused, even when it is right.
+- **Queries** can call only a short list of functions, and cannot return very large results or read other files.
+- **Failures:** a broken reply from the model ends in a refusal, not a crash. The assistant talks only to this Mac.
+- **Published scores do not move:** they use the old check, which is unchanged. On the 244 answers it gave in the five
+  development runs, the new check would refuse 1, a correct sum.
+- **What still gets past:** a real number with the wrong meaning, an invented figure written as a year or a label, and
+  numbers in words with no counted noun after them. The list is at the top of `src/agent_live.py`.
+
+## 2026-12-26: tests for errors that nothing would have caught (branch feat/gtm-m9-test-gaps)
+
+- A hunt planted 147 errors in the code; 37 showed real gaps in the tests. The gaps in seven modules now have tests.
+- `src/dataset.py` refuses a municipality with no 2002 row; it used to give it blank inputs without a word. The published
+  data has none, and builds to the same bytes.
+
 ## 2026-12-26: secret scan for the shared repository (branch feat/gtm-m9-shared)
 
 - **Secret scan:** gitleaks runs on every push and pull request, over the commits they bring.

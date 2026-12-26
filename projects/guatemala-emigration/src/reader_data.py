@@ -12,6 +12,8 @@ from typing import Any
 import numpy as np
 from PIL import Image, ImageFilter
 
+from src.cli import arguments
+
 ALPHABET = "0123456789,"
 HEIGHT, WIDTH = 32, 160
 IMAGE_NDIM = 2
@@ -123,7 +125,8 @@ def load_cells(
 
 def main(argv: list[str]) -> int:
     """CLI: [index_jsonl page_split_json eval_dir]; prints cell counts and id hashes per split."""
-    index_path, split_path, eval_dir = [Path(a) for a in (argv or DEFAULT_ARGS)]
+    given = arguments(argv or DEFAULT_ARGS, "index_path split_path eval_dir")
+    index_path, split_path, eval_dir = (Path(a) for a in given)
     index = [json.loads(line) for line in index_path.read_text(encoding="utf-8").splitlines()]
     pages = json.loads(split_path.read_text(encoding="utf-8"))["pages"]
     set_cells: dict[str, set[str]] = {}

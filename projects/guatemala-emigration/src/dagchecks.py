@@ -10,6 +10,7 @@ import pandas as pd
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
 
+from src.cli import arguments
 from src.themes import build_indices, load_config
 
 SEED = 20261208
@@ -90,7 +91,8 @@ def run_checks(
 
 def main(argv: list[str]) -> int:
     """CLI: dataset_csv geo_csv themes_json implications_json out_csv; runs rounds 1 and 2, prints a JSON summary."""
-    data_csv, geo_csv, themes_json, imp_json, out_csv = (Path(a) for a in argv)
+    given = arguments(argv, "data_csv geo_csv themes_json imp_json out_csv")
+    data_csv, geo_csv, themes_json, imp_json, out_csv = (Path(a) for a in given)
     data = pd.read_csv(data_csv)
     idx, _ = build_indices(data, load_config(themes_json), pd.Series(True, index=data.index))
     geo = pd.read_csv(geo_csv)[["muni_2002", "dist_capital_km", "dist_frontera_mx_km"]]

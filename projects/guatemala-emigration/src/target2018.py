@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from src.cli import arguments
+
 KEY = ["muni", "viv", "hogar"]
 UNKNOWN_YEAR = 9999
 DEPT_CODES = {
@@ -101,7 +103,8 @@ def split_and_write(table: pd.DataFrame, test_depts: set[int], dev_path: Path, s
 
 def main(argv: list[str]) -> int:
     """CLI entry point: build the target table, split it, print development totals as one JSON line."""
-    hogar_csv, migracion_csv, crosswalk_csv, test_json, dev_out, sealed_out = (Path(p) for p in argv)
+    given = arguments(argv, "hogar_csv migracion_csv crosswalk_csv test_json dev_out sealed_out")
+    hogar_csv, migracion_csv, crosswalk_csv, test_json, dev_out, sealed_out = (Path(p) for p in given)
     names = json.loads(test_json.read_text(encoding="utf-8"))["test_departments"]
     codes = {DEPT_CODES[n] for n in names}
     table = aggregate(household_flags(load_households(hogar_csv), load_emigrants(migracion_csv),

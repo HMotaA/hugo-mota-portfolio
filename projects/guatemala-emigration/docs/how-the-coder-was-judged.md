@@ -1,8 +1,8 @@
 # How the coder was judged
 
-The production code of this project was written by a local model, Qwen (qwen4-35b-a3b) running in LM Studio on the
-Mac Studio, through OpenCode. Claude Code wrote the plans, the tests, a hidden reference solution for each task and
-the brief, then judged every result. The coding model ran locally; no paid API was called.
+Most production code of this project was written by a local model, Qwen (qwen4-35b-a3b) in LM Studio, through OpenCode.
+Claude Code wrote the plans, the tests, a hidden reference solution for each task and the brief, then judged every
+result; it also wrote the command-line fixes of 2026-12-26. No paid API was called.
 
 ## The loop for every brief
 

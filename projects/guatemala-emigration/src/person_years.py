@@ -9,6 +9,7 @@ import duckdb
 import numpy as np
 
 from src import rebuild as rb
+from src.cli import arguments
 
 SEED = 20261209
 AGE_MIN, AGE_MAX = 10, 59
@@ -82,7 +83,8 @@ def write(con: duckdb.DuckDBPyConnection, path: Path) -> None:
 
 def main(argv: list[str]) -> int:
     """CLI: raw_dir crosswalk out_dir; writes cells_a.parquet and cells_b_00..19.parquet and prints totals only."""
-    raw, crosswalk, out = (Path(a) for a in argv)
+    given = arguments(argv, "raw crosswalk out")
+    raw, crosswalk, out = (Path(a) for a in given)
     out.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
     rb.load(con, raw, crosswalk)
@@ -96,7 +98,7 @@ def main(argv: list[str]) -> int:
         rb.members_at(con)
         summary[f"b_{i:02d}"] = {**cells(con), **info}
         write(con, out / f"cells_b_{i:02d}.parquet")
-    (out / "resumen.json").write_text(json.dumps(summary, sort_keys=True) + "\n", encoding="utf-8")
+    (out / "resumen.json").write_text(json.dumps(summary, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps(summary["a"], sort_keys=True))  # noqa: T201 - one result line
     return 0
 

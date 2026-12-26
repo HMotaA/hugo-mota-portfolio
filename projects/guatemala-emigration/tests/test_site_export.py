@@ -383,3 +383,23 @@ def test_desk_refuses_an_answer_file_for_another_question(tmp_path: Path) -> Non
     write_desk(tmp_path, [("q1", "numeric")], file_qids={"q1": "q2"})
     with pytest.raises(ValueError, match=r"answer file agent/recorded/q1\.json has qid q2, index says q1"):
         se.desk(tmp_path)
+
+
+def test_source_tables_are_the_published_ones() -> None:
+    """Catches the map or the year chart being read from another table."""
+    assert se.GAP_MAP == "reports/gap_map.csv"
+    assert se.YEAR_TABLE == "reports/emigrantes/emigrantes_departamento_anio.csv"
+
+
+def test_board_band_uses_the_unrounded_share() -> None:
+    """Catches a band taken from the rounded share: 4.996% shows as 5.0 but is still under the break at 5."""
+    row = se.board(gap([(101, 1, 49960.0, 1_000_000)]), NAMES)["departamentos"][0]
+    assert row["porcentaje"] == 5.0
+    assert row["banda"] == 3
+
+
+def test_years_keep_each_count_under_its_label_in_an_unsorted_table() -> None:
+    """Catches counts in sorted order under labels in file order, which puts them in the wrong year."""
+    y = se.years(year_table({(1, "no_declarado"): 30, (1, "2008"): 12}))
+    assert y["anios"] == ["no_declarado", "2008"]
+    assert y["departamentos"] == [{"id": 1, "conteos": [30, 12]}]

@@ -1165,3 +1165,41 @@ Nothing else in M3 waits on this choice.
   uploads a preview of that site, and the plan says deployment stays as it is. The change is ready in
   `docs/checks/shared-ci/cbl-workflow.patch`; it also needs `requirements.lock`, made with `uv pip compile
   requirements.txt --generate-hashes --universal --python-version 3.14`.
+
+### Open findings of the code audit (branch feat/gtm-m9-findings, 2026-12-26)
+
+- **Not in the approved five-PR plan.** Hugo asked for work to go on until 9 AM; this is left as an open pull request.
+- **Who wrote it:** Claude Code wrote both the code and the tests, so no independent version confirms them. In its place, nine
+  errors were planted in the code and all were caught, and a fresh Claude reviewer read the commit.
+- **The reviewer found** a regression (a diverged training run lost its card), a test that passed on wrong code, and three
+  smaller gaps. All are fixed, with four more planted errors caught.
+- **A finding was understated:** the audit of PR D said 9 command lines do not count their arguments. The search had missed
+  one way of writing it; there were about 30.
+- **An instruction read late:** on 2026-12-25 at 23:55 Hugo asked for Claude Code, not Qwen, to write the night's code. The
+  message was read at 02:52. Qwen had written B-135 at about 02:00; its files are identical to the reference Claude had
+  written, so nothing was redone. Qwen was not used after that.
+- **Caught by the gate:** the new test file needed torch, which CI does not have. Those five tests now skip there.
+
+### Errors planted to test the tests (branch feat/gtm-m9-test-gaps, on feat/gtm-m9-findings, 2026-12-26)
+
+- **Method:** mutation testing by hand: a Claude agent planted 147 single errors, one at a time, and ran the matching tests.
+  100 were caught, 37 showed real gaps and the rest changed nothing a test could see. The tests for `suppress`,
+  `site_export`, `part4_outputs`, `part4_data`, `dataset`, `eval_extraction` and `run_inputs` are here; those for the
+  assistant are on feat/gtm-m9-assistant-hardening.
+- **Checked:** the 28 surviving errors in these modules were planted again and all are caught.
+- **Not checked:** `src/step9.py` also calls the stricter `build`, on the sealed departments, which were not opened.
+
+### A stricter local assistant (branch feat/gtm-m9-assistant-hardening, cut at 368fb20, 2026-12-26)
+
+- **Who:** a Claude agent tried to break the assistant with hand-written replies, then wrote the fixes and tests. A second
+  Claude agent reviewed them cold, in two rounds. No model was called, and the local coder wrote none of this.
+- **First review round, not ready:** the new number check wrongly refused 20 of the 244 development answers. The author had
+  reported 3, because it counted only the answers the old check passed. Lesson: replay every saved answer; a test now does.
+- **Second round, ready after two small fixes:** the question's own numbers count as a source, and a label word no longer
+  hides a count ("type 900 households"). The ban on some SQL functions became a list of those allowed.
+- **Now:** 1 of 244 is refused (dev-0 q049). Its sum is correct; refusing it is the cost of allowing copies only.
+- **The published scores use the old check** (`src/agent_check.py`), which is unchanged. Rescoring the five development runs
+  gives the same files before and after. The sealed run was not opened.
+- **Checks:** all 392 saved queries still run. Each error planted in the code fails a test; two that first got through got
+  a test of their own.
+- **What still gets past** is listed at the top of `src/agent_live.py`: the check compares numbers, not meanings.
