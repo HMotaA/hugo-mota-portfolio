@@ -72,3 +72,13 @@ recording ratio of 0.23; same rule.
 
 Development departments only. No municipality's count, rate, residual, fitted or corrected value is printed or saved: only
 coefficients, shares of draws and numbers of municipalities at a limit. Associations, never causes, never about a person.
+
+## Amendment 1 (2026-12-26, after the `tipping` and `draws` stages)
+
+- **The projection failed its limit.** Over 40 refits per finding the largest error was 0.020 (limit 0.03), but the mean error was
+  0.010, 0.014 and 0.015 for earlier emigration, education and border distance (limit 0.01). As the plan says, every reported
+  draw is now a refit, with fewer draws: 300 in the main set, 120 in each other set, new seed. The leave-one-out width
+  is held at its published value, because refitting it would take 18 times as many fits. The projected results were seen before this and
+  stay in `draws.csv`, not reported as results.
+- **Added:** for earlier emigration and border distance, one secant step left 0.09 and 0.07 per SD because recording cannot pass 100%.
+  The secant is followed for up to 5 more steps, at `w` 0.29, in both shapes, to see whether any gradient reaches zero.

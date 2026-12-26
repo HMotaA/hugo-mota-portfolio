@@ -1,6 +1,7 @@
 """Quantitative bias analysis: tipping points, probabilistic draws and a planted check. Method and rules: plan.md.
 
-Run from the project root: .venv/bin/python docs/checks/bias-analysis/bias.py STAGE (tipping, draws or plant).
+Run from the project root: .venv/bin/python docs/checks/bias-analysis/bias.py STAGE.
+STAGE: tipping, draws, plant, refits or further.
 Municipal counts, corrected or simulated, live in memory and in temporary files that src/part2.py deletes; none is
 printed or saved.
 """
@@ -458,7 +459,84 @@ def plant() -> None:
     print("passes:", bool((miss["right gradient"] <= 0.03).all() and (miss["reversed gradient"] >= 0.15).all()))
 
 
-STAGES: dict[str, Callable[[], None]] = {"tipping": tipping, "draws": draws, "plant": plant}
+SETS = {"main": 300, "neutral": 120, "wide": 120, "declared": 120}
+
+
+def refit_all(y: np.ndarray, n: np.ndarray) -> dict[str, tuple[float, float]]:
+    """Fit the four themes' models on the same counts in one R call; return each one's coefficient and error."""
+    f = FRAME.assign(y=np.rint(y), n=np.rint(n))
+    t = fit(f, list(SPECS.items()), R_FILE, "bam").set_index(["modelo", "termino"])
+    return {k: (float(t.loc[(k, v), "estimado"]), float(t.loc[(k, v), "ee"])) for k, v in OWN.items()}
+
+
+def refits() -> None:
+    """Refit the study's models on every draw, because the projection failed its limit (plan.md, amendment 1)."""
+    rng = np.random.default_rng(SEED + 2)
+    rows = []
+    for name, size in SETS.items():
+        g, avg, w = gradients(rng, name, size)
+        counts = [corrected(g[i], avg[i], w[i]) for i in range(size)]
+        with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+            done = list(pool.map(lambda c: refit_all(c[0], c[1]), counts))
+        noise = np.array([rng.standard_normal(size), rng.standard_t(17, size)])
+        for t, term in OWN.items():
+            b, se = np.array([d[t] for d in done]).T
+            pub = PUB.loc[(t, term), "estimado"]
+            sj = np.full(size, JACK.loc[(t, term), "ee_jack"])
+            rows.append(
+                {"set": name, "draws": size, "finding": t, "published": pub, **summary(b, noise, se, sj, np.sign(pub))}
+                | {"stronger": np.mean(np.sign(pub) * (b - pub) > 0)}
+            )
+        print(name, "done", flush=True)
+    out = pd.DataFrame(rows)
+    out.round(4).to_csv(HERE / "draws_refitted.csv", index=False)
+    print(out.round(3).to_string())
+
+
+def further() -> None:
+    """Follow the secant for the two findings whose estimate had not reached zero (plan.md, amendment 1)."""
+    first = pd.read_csv(HERE / "tipping.csv").query("rule == 'estimate' and w == @W_MID")
+
+    def follow(row: pd.Series) -> dict[str, object]:
+        k = list(OWN).index(row["finding"])
+        g0, b0, g1, b1 = row["algebra"], row["left"], row["secant"], row["left_after_secant"]
+        for step in range(1, 6):
+            g0, b0, g1 = g1, b1, g1 - b1 * (g1 - g0) / (b1 - b0)
+            v = np.zeros(len(OWN))
+            v[k] = g1 / (1 - R_MID if row["shape"] == "logit" else 1)
+            y, n, ones, _ = corrected(v, R_MID, W_MID, row["shape"])
+            b1 = refit(row["finding"], y, n, "gam")[0]
+            if abs(b1) <= 0.01:
+                break
+        r = recording(X @ v, Y, R_MID, row["shape"])
+        middle = np.percentile(X[:, k], [5, 95])
+        low, high = np.interp(middle, np.sort(X[:, k]), r[np.argsort(X[:, k])])
+        return {
+            "finding": row["finding"],
+            "shape": row["shape"],
+            "algebra": row["algebra"],
+            "gradient": g1,
+            "left": b1,
+            "steps": step,
+            "at_rate_1": ones,
+            "rate_at_p5": low,
+            "rate_at_p95": high,
+        }
+
+    rows = [r for _, r in first[first["finding"].isin(["Earlier", "Geography"])].iterrows()]
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        out = pd.DataFrame(list(pool.map(follow, rows)))
+    out.round(3).to_csv(HERE / "tipping_further.csv", index=False)
+    print(out.round(3).to_string())
+
+
+STAGES: dict[str, Callable[[], None]] = {
+    "tipping": tipping,
+    "draws": draws,
+    "plant": plant,
+    "refits": refits,
+    "further": further,
+}
 
 if __name__ == "__main__":
     STAGES[sys.argv[1]]()
