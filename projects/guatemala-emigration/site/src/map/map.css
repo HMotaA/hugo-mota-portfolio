@@ -54,6 +54,8 @@
   height: 0.875rem;
   margin-inline-end: var(--space-sm);
   vertical-align: -0.125rem;
+  /* The colour is the legend's data: forced colours would paint every swatch the page colour. */
+  forced-color-adjust: none;
 }
 
 .map-steps {
