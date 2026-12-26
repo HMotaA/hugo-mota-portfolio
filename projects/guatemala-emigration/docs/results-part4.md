@@ -166,6 +166,8 @@ becomes 0.29). Each one compares groups that share the other listed traits; none
 the same way in every department, and it does not: in `reports/probabilidades/cruce_8.csv` the crude odds ratio of women
 against men runs from 0.06 in department 7 to 0.50 in department 1 (computed after). Read each odds ratio as an average over
 the 18 departments. Intervals that allow for this would need new refits of the model.
+The rows for municipal inputs use the same kind of interval, so "survives" in the last column means with these intervals
+only. In Part 2, allowing for differences between departments left no condition that survives Holm.
 
 | Trait | Compared with | Odds ratio (95% interval) | Holm (municipal inputs only) |
 |---|---|---|---|
@@ -212,7 +214,7 @@ without the add-back, and do not with it; earlier emigration, education and farm
 share (p = 0.15) in neither. Outputs: `reports/robustez/sin_reagregar_*.csv`.
 
 **Municipal inputs** (12 per-SD coefficients, descriptive, computed after; Holm adjustment across the 12): earlier
-emigration (adjusted p < 0.0001), the education index (p = 0.002) and the farm-work index (p = 0.0006) survive; the
+emigration (adjusted p < 0.0001), the education index (p = 0.002) and the farm-work index (p = 0.0006) survive with the intervals above; the
 urban share (p = 0.17), services (p = 0.09) and housing (p = 0.07) do not. The urban share keeps the direction found in
 Part 2 (more urban, fewer departures). Earlier emigration varies only between the 18 departments, so it is a between-department
 association resting on 18 values, as in Part 2.

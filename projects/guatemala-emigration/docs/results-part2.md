@@ -112,12 +112,14 @@ an earlier run had already shown three of them):
 - **No sign changes** for these four when any one department is left out.
 - **The urban share and earlier emigration keep intervals that exclude 0; education does in neither check, and the border
   distance only with a random slope.** None of the 12 survives a Holm adjustment.
+- **Earlier emigration is at the edge:** its interval excludes 0 with 17 degrees of freedom. With 12, counting the
+  model's other department-level terms, its lower end reaches 0.00 and p = 0.0504.
 - **How to read it:** the four associations are suggestive, and the urban share is the firmest of them. The pre-registered
   labels stand, because rules come before results.
 
-**A bias that could explain the urban share.** Households that left entirely are in neither census count. The study plan
-says this pulls associations toward zero, which is not certain: if whole households left more often from urban places, the
-urban share would look lower than it is. At the base rate of 3.83%, missing 0.8 more households in every 100 in a place 20 points
+**A bias that could explain the urban share.** Households that left entirely are missing from both the emigrant households and the base of the share. The study plan
+says this pulls associations toward zero, which is not certain: if whole households left more often from urban places,
+emigration from urban places would look lower than it was. At the base rate of 3.83%, missing 0.8 more households in every 100 in a place 20 points
 more urban would be enough to explain the 20% lower odds. The census cannot say whether that happened.
 
 ## Residual checks (diagnostic, computed after; `docs/rule-residuals.md`, B-018)

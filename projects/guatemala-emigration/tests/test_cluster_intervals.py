@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import pandas as pd
+from scipy import stats
 
 TABLE = Path("docs/checks/cluster-intervals/part2_departments.csv")
 ROWS = {
@@ -62,6 +63,10 @@ def test_the_verdicts_follow_the_numbers() -> None:
     slope = four["ic_inf_pa"] * four["ic_sup_pa"] > 0
     assert jack.tolist() == [True, True, False, False]
     assert slope.tolist() == [True, False, False, True]
+    r = t.loc["emig_previa_1992_2002_pct"]
+    low, p = r["estimado"] - stats.t.ppf(0.975, 12) * r["ee_jack"], 2 * stats.t.sf(r["estimado"] / r["ee_jack"], 12)
+    assert -0.005 < low < 0
+    assert f"its lower end reaches 0.00 and p = {p:.4f}" in words("docs/results-part2.md")
     for name in ("README.md", "docs/model-card.md", "site/src/findings/FindingsList.tsx"):
         assert "none survives Holm" in words(name)
         assert "holds under every Part 2 check" not in words(name)

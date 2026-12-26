@@ -73,6 +73,9 @@ describe("FindingsList", () => {
     expect(document.querySelector(".findings-verdict")?.textContent).toBe(
       "Only urban share holds under every check in this table.",
     );
-    expect(document.querySelector(".findings-verdict + p")?.textContent).toBe(urbanPeopleLine(data.parte4));
+    expect(document.querySelector(".findings-verdict + p")?.textContent).toBe(
+      "A later check is stricter: when each department is left out in turn, all four intervals widen and none survives Holm. So urban share is the firmest of the four, and still only suggestive.",
+    );
+    expect(document.querySelector(".findings-verdict + p + p")?.textContent).toBe(urbanPeopleLine(data.parte4));
   });
 });

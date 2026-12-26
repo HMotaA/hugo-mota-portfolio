@@ -35,8 +35,8 @@ neighbouring municipalities resemble each other.
    department, had about 20% lower odds of a household with a recent emigrant. Education and the distance to the Mexican border do not survive a Holm
    adjustment across the 12 coefficients; education's interval reaches 0 when a spatial term links each
    municipality to its 5 nearest neighbours; the border
-   distance and earlier emigration lose their signal once a spatial term is added. If an association may differ by
-   department, all four intervals widen and none survives Holm; the urban share's still excludes no association
+   distance and earlier emigration lose their signal once a spatial term is added. When each department is left out
+   in turn, all four intervals widen and none survives Holm; the urban share's still excludes no association
    (computed after). In Part 4's model of people the
    urban share points the same way, but it does not survive a Holm adjustment there (p = 0.17).
 3. **Municipalities do not fall into stable types** ([Part 3, municipalities](docs/results-part3-municipios.md)).
