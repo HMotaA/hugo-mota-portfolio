@@ -105,6 +105,11 @@ h3 {
   container-type: inline-size;
 }
 
+/* Browsers centre the blocks inside a caption, not only its text; this keeps the caption's block at the start. */
+:where(.table-scroll) caption {
+  text-align: center;
+}
+
 /* A caption is as wide as its table; held to the box's width it can be read without scrolling. */
 .scroll-caption {
   display: block;

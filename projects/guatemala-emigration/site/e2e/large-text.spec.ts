@@ -36,10 +36,12 @@ for (const size of [16, 20, 24, 32]) {
         await page.getByRole("button", { name: "Show the figures as a table" }).click();
         const m = await page.evaluate(() => {
           const wide = document.documentElement.clientWidth;
-          const caption = document.querySelector(".board .scroll-caption")?.getBoundingClientRect();
-          return { over: document.documentElement.scrollWidth - wide, captionFits: (caption?.right ?? Infinity) <= wide };
+          const captions = [...document.querySelectorAll(".scroll-caption")].map((c) => c.getBoundingClientRect());
+          const readable = captions.filter((c) => c.left >= 0 && c.right <= wide).length;
+          return { over: document.documentElement.scrollWidth - wide, captions: captions.length, readable };
         });
-        expect(m).toEqual({ over: 0, captionFits: true });
+        // The board, the manifest and its size table, the findings, and the map's five tables.
+        expect(m).toEqual({ over: 0, captions: 9, readable: 9 });
       } finally {
         await browser.close();
       }
