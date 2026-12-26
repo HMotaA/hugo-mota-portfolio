@@ -91,3 +91,21 @@ def test_report_end_to_end(tmp_path: Path) -> None:
     assert s["share"] == pytest.approx(3 / 2941)
     assert (s["share_low"], s["share_high"]) == pytest.approx((0.000347, 0.002996), abs=2e-6)
     assert len((tmp_path / "out" / "cells.csv").read_text().splitlines()) == 1 + 160 + 32
+
+
+def test_the_published_report_comes_from_the_committed_answers(tmp_path: Path) -> None:
+    """Scoring the committed readings again gives the same files, and the results doc shows the same nine cells."""
+    root = Path(us.__file__).resolve().parents[1]
+    us.report(root / "data" / "eval" / "reads" / "unchecked", tmp_path)
+    kept = root / "reports" / "extraction" / "unchecked"
+    for name in ("cells.csv", "summary.json"):
+        assert (tmp_path / name).read_bytes() == (kept / name).read_bytes()
+    doc = (root / "docs" / "results-unchecked-columns.md").read_text(encoding="utf-8")
+    shown = 0
+    for line in (kept / "cells.csv").read_text(encoding="utf-8").splitlines():
+        _, dept, fila, variable, ours, first, _, _, column, known = line.split(",")
+        if column == "supported":
+            new = "" if known == "True" else " (new)"
+            assert f"| {dept}{new} | `{variable}` | {fila} | {ours} | {first} |" in doc
+            shown += 1
+    assert shown == 9

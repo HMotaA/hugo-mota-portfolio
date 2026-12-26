@@ -43,3 +43,13 @@ their readings replace the first and second for these cells. Everything else sta
 **Disclosed.** The results were seen before this was written, and the wider crops were looked at: they appear to show our
 published numbers. The change can't create a likely misread from a cut digit; it can only settle cells. The counts before
 the amendment are reported beside the final ones.
+
+## Amendment 2 — 2026-12-26, after results
+
+**What happened.** Amendment 1 said its change "can't create a likely misread from a cut digit". That was wrong. In C1, Alta
+Verapaz, row 0, the ink at the edge was too faint for the widening test, so the new crop still cut off the first digit.
+Both readers read ",324" as 324, and we publish 2,324.
+**Change.** None to any rule or count. The cell stays in the count as a likely misread against its column, and the report
+says it is a cut crop.
+**Disclosed.** Written after seeing the result.
+**Re-scored.** Nothing changes, so nothing is scored again.

@@ -1,0 +1,214 @@
+cuadro,departamento,fila,variable,published,first,second,group,column,known
+B4,Alta Verapaz,7,cuarto_exclusivo_cocinar,5908,5908,5908,agrees,,False
+B4,Baja Verapaz,1,cuarto_exclusivo_cocinar,3723,3723,3723,agrees,,False
+B4,Baja Verapaz,7,cuarto_exclusivo_cocinar,4139,4139,4139,agrees,,False
+B4,Chimaltenango,9,cuarto_exclusivo_cocinar,1202,1202,1202,agrees,,False
+B4,Chiquimula,0,cuarto_exclusivo_cocinar,13201,13201,13201,agrees,,False
+B4,Chiquimula,3,cuarto_exclusivo_cocinar,4620,4620,4620,agrees,,False
+B4,Chiquimula,6,cuarto_exclusivo_cocinar,6689,6689,6689,agrees,,False
+B4,Chiquimula,7,cuarto_exclusivo_cocinar,2430,2430,2430,agrees,,False
+B4,Chiquimula,9,cuarto_exclusivo_cocinar,1783,1783,1783,agrees,,False
+B4,Guatemala,2,cuarto_exclusivo_cocinar,7867,7867,7867,agrees,,False
+B4,Guatemala,9,cuarto_exclusivo_cocinar,21953,21953,21953,agrees,,False
+B4,Huehuetenango,0,cuarto_exclusivo_cocinar,14564,14564,14564,agrees,,False
+B4,Huehuetenango,11,cuarto_exclusivo_cocinar,5691,5691,5691,agrees,,False
+B4,Huehuetenango,30,cuarto_exclusivo_cocinar,1115,1115,1115,agrees,,False
+B4,Huehuetenango,6,cuarto_exclusivo_cocinar,5197,5197,5197,agrees,,False
+B4,Huehuetenango,8,cuarto_exclusivo_cocinar,4203,4203,4203,agrees,,False
+B4,Petén,10,cuarto_exclusivo_cocinar,3319,3319,3319,agrees,,False
+B4,Quetzaltenango,6,cuarto_exclusivo_cocinar,2029,2029,2029,agrees,,False
+B4,Quiché,13,cuarto_exclusivo_cocinar,3047,3047,3047,agrees,,False
+B4,Quiché,15,cuarto_exclusivo_cocinar,5108,5108,5108,agrees,,False
+B4,Quiché,19,cuarto_exclusivo_cocinar,7797,7797,7797,agrees,,False
+B4,Quiché,8,cuarto_exclusivo_cocinar,3176,3176,3176,agrees,,False
+B4,Retalhuleu,5,cuarto_exclusivo_cocinar,5164,5164,5164,agrees,,False
+B4,Sacatepéquez,1,cuarto_exclusivo_cocinar,3181,3181,3181,agrees,,False
+B4,San Marcos,8,cuarto_exclusivo_cocinar,6263,6263,6263,agrees,,False
+B4,Santa Rosa,0,cuarto_exclusivo_cocinar,5169,5169,5169,agrees,,False
+B4,Santa Rosa,10,cuarto_exclusivo_cocinar,2178,2178,2178,agrees,,False
+B4,Suchitepéquez,10,cuarto_exclusivo_cocinar,1030,1030,1030,agrees,,False
+B4,Suchitepéquez,7,cuarto_exclusivo_cocinar,2883,2883,2883,agrees,,False
+B4,Totonicapán,6,cuarto_exclusivo_cocinar,1986,1986,1986,agrees,,False
+B4,Zacapa,7,cuarto_exclusivo_cocinar,1101,1101,1101,agrees,,False
+C1,Alta Verapaz,0,deficiencia_mental,135,135,135,agrees,,False
+C1,Alta Verapaz,0,hogares_con_discapacidad,2324,324,324,likely_misread,against,False
+C1,Alta Verapaz,15,ceguera,273,273,273,agrees,,False
+C1,Alta Verapaz,15,otra_discapacidad,73,73,73,agrees,,False
+C1,Alta Verapaz,3,hogares_con_discapacidad,212,212,212,agrees,,False
+C1,Alta Verapaz,8,extremidades,282,282,282,agrees,,False
+C1,Alta Verapaz,9,deficiencia_mental,36,36,36,agrees,,False
+C1,Baja Verapaz,0,deficiencia_mental,76,76,76,agrees,,False
+C1,Baja Verapaz,2,ceguera,97,97,97,agrees,,False
+C1,Baja Verapaz,2,otra_discapacidad,132,132,132,agrees,,False
+C1,Baja Verapaz,6,extremidades,77,77,77,agrees,,False
+C1,Baja Verapaz,6,hogares_con_discapacidad,319,319,319,agrees,,False
+C1,Chimaltenango,10,extremidades,32,32,32,agrees,,False
+C1,Chimaltenango,11,ceguera,117,117,117,agrees,,False
+C1,Chimaltenango,2,sordera,280,280,280,agrees,,False
+C1,Chimaltenango,3,ceguera,136,136,136,agrees,,False
+C1,Chimaltenango,5,hogares_con_discapacidad,503,503,503,agrees,,False
+C1,Chimaltenango,8,hogares_con_discapacidad,335,335,335,agrees,,False
+C1,Chimaltenango,8,otra_discapacidad,53,53,53,agrees,,False
+C1,Chimaltenango,9,otra_discapacidad,14,14,14,agrees,,False
+C1,Chiquimula,4,sordera,95,95,95,agrees,,False
+C1,Chiquimula,5,deficiencia_mental,13,13,13,agrees,,False
+C1,El Progreso,0,deficiencia_mental,58,58,58,agrees,,False
+C1,El Progreso,1,deficiencia_mental,53,53,53,agrees,,False
+C1,El Progreso,5,sordera,31,31,31,agrees,,False
+C1,Escuintla,1,otra_discapacidad,152,152,152,agrees,,False
+C1,Escuintla,9,extremidades,30,30,30,agrees,,False
+C1,Guatemala,10,otra_discapacidad,57,57,57,agrees,,False
+C1,Guatemala,13,ceguera,155,155,155,agrees,,False
+C1,Guatemala,14,extremidades,856,856,856,agrees,,False
+C1,Guatemala,2,extremidades,75,75,75,agrees,,False
+C1,Guatemala,7,extremidades,1418,1418,1418,agrees,,False
+C1,Huehuetenango,11,deficiencia_mental,44,44,44,agrees,,False
+C1,Huehuetenango,12,otra_discapacidad,41,41,41,agrees,,False
+C1,Huehuetenango,17,sordera,67,67,67,agrees,,False
+C1,Huehuetenango,19,deficiencia_mental,46,46,46,agrees,,False
+C1,Huehuetenango,20,hogares_con_discapacidad,72,72,72,agrees,,False
+C1,Huehuetenango,23,hogares_con_discapacidad,454,454,454,agrees,,False
+C1,Huehuetenango,26,deficiencia_mental,76,76,76,agrees,,False
+C1,Huehuetenango,26,extremidades,202,202,202,agrees,,False
+C1,Huehuetenango,29,deficiencia_mental,11,11,11,agrees,,False
+C1,Huehuetenango,2,hogares_con_discapacidad,294,294,294,agrees,,False
+C1,Izabal,0,deficiencia_mental,115,115,115,agrees,,False
+C1,Jalapa,1,ceguera,305,305,305,agrees,,False
+C1,Jalapa,6,deficiencia_mental,85,85,85,agrees,,False
+C1,Jutiapa,0,extremidades,270,270,270,agrees,,False
+C1,Jutiapa,13,ceguera,63,63,63,agrees,,False
+C1,Jutiapa,1,otra_discapacidad,25,25,25,agrees,,False
+C1,Jutiapa,2,hogares_con_discapacidad,261,261,261,agrees,,False
+C1,Jutiapa,4,deficiencia_mental,93,93,93,agrees,,False
+C1,Petén,1,deficiencia_mental,3,3,3,agrees,,False
+C1,Petén,2,hogares_con_discapacidad,222,222,222,agrees,,False
+C1,Petén,4,extremidades,52,52,52,agrees,,False
+C1,Petén,8,extremidades,96,96,96,agrees,,False
+C1,Petén,8,sordera,131,131,131,agrees,,False
+C1,Quetzaltenango,12,sordera,30,30,30,agrees,,False
+C1,Quetzaltenango,21,ceguera,119,119,119,agrees,,False
+C1,Quetzaltenango,4,hogares_con_discapacidad,70,70,70,agrees,,False
+C1,Quetzaltenango,4,sordera,22,22,22,agrees,,False
+C1,Quiché,0,ceguera,257,257,257,agrees,,False
+C1,Quiché,13,hogares_con_discapacidad,122,122,122,agrees,,False
+C1,Quiché,18,otra_discapacidad,64,64,64,agrees,,False
+C1,Quiché,18,sordera,95,95,95,agrees,,False
+C1,Quiché,20,ceguera,5,5,5,agrees,,False
+C1,Quiché,4,hogares_con_discapacidad,218,218,218,agrees,,False
+C1,Retalhuleu,0,ceguera,287,287,287,agrees,,False
+C1,Retalhuleu,2,otra_discapacidad,35,35,35,agrees,,False
+C1,Retalhuleu,5,ceguera,248,248,248,agrees,,False
+C1,Retalhuleu,6,deficiencia_mental,28,28,28,agrees,,False
+C1,Sacatepéquez,3,otra_discapacidad,59,59,59,agrees,,False
+C1,Sacatepéquez,6,sordera,11,11,11,agrees,,False
+C1,San Marcos,10,extremidades,62,62,62,agrees,,False
+C1,San Marcos,11,sordera,144,144,144,agrees,,False
+C1,San Marcos,14,ceguera,287,287,287,agrees,,False
+C1,San Marcos,18,extremidades,83,83,83,agrees,,False
+C1,San Marcos,19,hogares_con_discapacidad,207,207,207,agrees,,False
+C1,San Marcos,23,extremidades,55,55,55,agrees,,False
+C1,San Marcos,24,hogares_con_discapacidad,129,129,129,agrees,,False
+C1,San Marcos,25,sordera,56,56,56,agrees,,False
+C1,San Marcos,26,hogares_con_discapacidad,97,97,97,agrees,,False
+C1,Santa Rosa,12,extremidades,71,71,71,agrees,,False
+C1,Santa Rosa,12,hogares_con_discapacidad,312,312,312,agrees,,False
+C1,Santa Rosa,1,hogares_con_discapacidad,535,535,535,agrees,,False
+C1,Santa Rosa,9,hogares_con_discapacidad,226,226,226,agrees,,False
+C1,Sololá,0,ceguera,102,102,102,agrees,,False
+C1,Sololá,12,otra_discapacidad,41,41,41,agrees,,False
+C1,Sololá,13,otra_discapacidad,2,2,2,agrees,,False
+C1,Sololá,15,deficiencia_mental,2,2,2,agrees,,False
+C1,Sololá,5,otra_discapacidad,77,77,77,agrees,,False
+C1,Sololá,8,sordera,73,73,73,agrees,,False
+C1,Suchitepéquez,0,ceguera,322,322,322,agrees,,False
+C1,Suchitepéquez,17,otra_discapacidad,5,5,5,agrees,,False
+C1,Suchitepéquez,18,deficiencia_mental,18,18,18,agrees,,False
+C1,Suchitepéquez,19,extremidades,89,89,89,agrees,,False
+C1,Suchitepéquez,4,ceguera,42,42,42,agrees,,False
+C1,Suchitepéquez,4,deficiencia_mental,16,16,16,agrees,,False
+C1,Suchitepéquez,4,sordera,44,44,44,agrees,,False
+C1,Suchitepéquez,5,ceguera,176,176,176,agrees,,False
+C1,Suchitepéquez,8,extremidades,58,58,58,agrees,,False
+C1,Suchitepéquez,8,hogares_con_discapacidad,233,233,233,agrees,,False
+C1,Suchitepéquez,9,ceguera,144,144,144,agrees,,False
+C1,Totonicapán,0,hogares_con_discapacidad,1143,1143,1143,agrees,,False
+C1,Totonicapán,2,extremidades,71,71,71,agrees,,False
+C1,Totonicapán,3,extremidades,35,35,35,agrees,,False
+C1,Totonicapán,6,deficiencia_mental,10,10,10,agrees,,False
+C1,Totonicapán,7,deficiencia_mental,8,8,8,agrees,,False
+C1,Zacapa,1,extremidades,24,24,24,agrees,,False
+C1,Zacapa,7,hogares_con_discapacidad,61,61,61,agrees,,False
+C1,Zacapa,7,otra_discapacidad,15,15,15,agrees,,False
+C1,Zacapa,8,ceguera,140,140,140,agrees,,False
+C2,Alta Verapaz,2,actividad_economica_urbana,59,59,59,agrees,,False
+C2,Baja Verapaz,0,actividad_economica_rural,52,52,52,agrees,,False
+C2,Baja Verapaz,0,actividad_economica_urbana,33,33,33,agrees,,False
+C2,Chimaltenango,12,actividad_economica_rural,1,4,4,likely_misread,supported,True
+C2,Chimaltenango,7,actividad_economica_rural,9,6,6,likely_misread,supported,True
+C2,Chimaltenango,8,actividad_economica_urbana,45,45,45,agrees,,False
+C2,Escuintla,3,actividad_economica_urbana,33,33,33,agrees,,False
+C2,Escuintla,8,actividad_economica_rural,70,70,70,agrees,,False
+C2,Guatemala,11,actividad_economica_urbana,39,39,39,agrees,,False
+C2,Huehuetenango,10,actividad_economica_rural,51,51,51,agrees,,False
+C2,Huehuetenango,14,actividad_economica_rural,32,32,32,agrees,,False
+C2,Huehuetenango,26,actividad_economica_rural,122,122,122,agrees,,False
+C2,Huehuetenango,29,actividad_economica_rural,5,5,5,agrees,,False
+C2,Huehuetenango,2,actividad_economica_rural,18,18,18,agrees,,False
+C2,Huehuetenango,6,actividad_economica_rural,30,30,30,agrees,,False
+C2,Izabal,2,actividad_economica_rural,27,27,27,agrees,,False
+C2,Jalapa,2,actividad_economica_rural,13,13,13,agrees,,False
+C2,Jutiapa,12,actividad_economica_urbana,9,6,6,likely_misread,supported,True
+C2,Jutiapa,15,actividad_economica_urbana,6,9,9,likely_misread,supported,True
+C2,Jutiapa,6,actividad_economica_urbana,21,21,21,agrees,,False
+C2,Petén,1,actividad_economica_urbana,4,4,4,agrees,,False
+C2,Quetzaltenango,1,actividad_economica_rural,7,7,7,agrees,,False
+C2,Quetzaltenango,7,actividad_economica_rural,9,9,9,agrees,,False
+C2,Quiché,11,actividad_economica_urbana,9,9,9,agrees,,False
+C2,Quiché,18,actividad_economica_rural,41,41,41,agrees,,False
+C2,San Marcos,10,actividad_economica_rural,20,20,20,agrees,,False
+C2,San Marcos,11,actividad_economica_urbana,9,,9,unsettled,,False
+C2,San Marcos,21,actividad_economica_rural,8,8,8,agrees,,False
+C2,San Marcos,23,actividad_economica_rural,14,14,14,agrees,,False
+C2,Santa Rosa,10,actividad_economica_rural,3,3,3,agrees,,False
+C2,Santa Rosa,5,actividad_economica_rural,6,9,9,likely_misread,supported,True
+C2,Santa Rosa,6,actividad_economica_rural,9,6,6,likely_misread,supported,True
+C2,Santa Rosa,9,actividad_economica_urbana,18,18,18,agrees,,False
+C2,Sololá,7,actividad_economica_urbana,2,2,2,agrees,,False
+C2,Suchitepéquez,11,actividad_economica_rural,0,1,1,likely_misread,supported,False
+C2,Suchitepéquez,12,actividad_economica_rural,45,45,45,agrees,,False
+C2,Suchitepéquez,18,actividad_economica_rural,15,6,6,likely_misread,supported,False
+C2,Suchitepéquez,19,actividad_economica_rural,0,8,8,likely_misread,supported,False
+C2,Totonicapán,2,actividad_economica_urbana,160,160,160,agrees,,False
+C2,Totonicapán,4,actividad_economica_urbana,80,80,80,agrees,,False
+C2,El Progreso,0,actividad_economica_rural,9,,,not_read,,False
+C2,El Progreso,0,actividad_economica_urbana,34,,,not_read,,False
+C2,El Progreso,1,actividad_economica_rural,9,,,not_read,,False
+C2,El Progreso,1,actividad_economica_urbana,3,,,not_read,,False
+C2,El Progreso,2,actividad_economica_rural,53,,,not_read,,False
+C2,El Progreso,2,actividad_economica_urbana,23,,,not_read,,False
+C2,El Progreso,3,actividad_economica_rural,14,,,not_read,,False
+C2,El Progreso,3,actividad_economica_urbana,2,,,not_read,,False
+C2,El Progreso,4,actividad_economica_rural,26,,,not_read,,False
+C2,El Progreso,4,actividad_economica_urbana,12,,,not_read,,False
+C2,El Progreso,5,actividad_economica_rural,11,,,not_read,,False
+C2,El Progreso,5,actividad_economica_urbana,4,,,not_read,,False
+C2,El Progreso,6,actividad_economica_rural,26,,,not_read,,False
+C2,El Progreso,6,actividad_economica_urbana,51,,,not_read,,False
+C2,El Progreso,7,actividad_economica_rural,14,,,not_read,,False
+C2,El Progreso,7,actividad_economica_urbana,6,,,not_read,,False
+C2,Sacatepéquez,0,actividad_economica_urbana,102,,,not_read,,False
+C2,Sacatepéquez,10,actividad_economica_urbana,26,,,not_read,,False
+C2,Sacatepéquez,11,actividad_economica_urbana,53,,,not_read,,False
+C2,Sacatepéquez,12,actividad_economica_urbana,15,,,not_read,,False
+C2,Sacatepéquez,13,actividad_economica_urbana,40,,,not_read,,False
+C2,Sacatepéquez,14,actividad_economica_urbana,34,,,not_read,,False
+C2,Sacatepéquez,15,actividad_economica_urbana,4,,,not_read,,False
+C2,Sacatepéquez,1,actividad_economica_urbana,47,,,not_read,,False
+C2,Sacatepéquez,2,actividad_economica_urbana,32,,,not_read,,False
+C2,Sacatepéquez,3,actividad_economica_urbana,65,,,not_read,,False
+C2,Sacatepéquez,4,actividad_economica_urbana,79,,,not_read,,False
+C2,Sacatepéquez,5,actividad_economica_urbana,43,,,not_read,,False
+C2,Sacatepéquez,6,actividad_economica_urbana,18,,,not_read,,False
+C2,Sacatepéquez,7,actividad_economica_urbana,52,,,not_read,,False
+C2,Sacatepéquez,8,actividad_economica_urbana,33,,,not_read,,False
+C2,Sacatepéquez,9,actividad_economica_urbana,5,,,not_read,,False

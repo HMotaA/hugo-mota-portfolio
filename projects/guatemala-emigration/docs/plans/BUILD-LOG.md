@@ -1108,3 +1108,12 @@ Nothing else in M3 waits on this choice.
   uploads a preview of that site, and the plan says deployment stays as it is. The change is ready in
   `docs/checks/shared-ci/cbl-workflow.patch`; it also needs `requirements.lock`, made with `uv pip compile
   requirements.txt --generate-hashes --universal --python-version 3.14`.
+
+### Blind re-read of the nine unchecked 2002 columns (branch feat/gtm-m9-unchecked-columns, 2026-12-26)
+
+- **Not in the approved plan;** left as an open pull request. Method: blind double reading by fresh Claude contexts, a seeded
+  control sample (seed 20261226) and a 95% Wilson interval. Claude Code wrote the sheets, the scorer and the tests.
+- **13 readers,** all shown blind by their tool logs. Answers were hashed and committed before scoring. The final count was
+  recomputed from the committed files by a second path (pandas).
+- **My mistake:** the crops cut a digit off 25 cells, a problem already met in PR B. The control check caught it.
+  Amendment 1 fixed 24 of the 25, and one sentence in it was wrong (Amendment 2).

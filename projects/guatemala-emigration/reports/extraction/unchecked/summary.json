@@ -1,0 +1,32 @@
+{
+  "cells_read": 2947,
+  "not_read": 32,
+  "first_pass_differs": 31,
+  "groups_before_amendment": {
+    "agrees": 146,
+    "control_miss": 4,
+    "likely_misread": 3,
+    "unsettled": 22
+  },
+  "groups": {
+    "agrees": 170,
+    "likely_misread": 4,
+    "unsettled": 1
+  },
+  "known": {
+    "C2|Chimaltenango|12|actividad_economica_rural": "likely_misread",
+    "C2|Chimaltenango|7|actividad_economica_rural": "likely_misread",
+    "C2|Jutiapa|12|actividad_economica_urbana": "likely_misread",
+    "C2|Jutiapa|15|actividad_economica_urbana": "likely_misread",
+    "C2|Santa Rosa|5|actividad_economica_rural": "likely_misread",
+    "C2|Santa Rosa|6|actividad_economica_rural": "likely_misread"
+  },
+  "control_misses": 0,
+  "control_ok": true,
+  "likely_misreads_new": 4,
+  "supported_new": 3,
+  "cells_base": 2941,
+  "share": 0.0013600816048962938,
+  "share_low": 0.0005290323239833742,
+  "share_high": 0.003492053037194068
+}

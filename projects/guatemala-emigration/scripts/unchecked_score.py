@@ -41,14 +41,15 @@ def answers(read_dir: Path, name: str) -> dict[str, int | None]:
     """Return one pass's reading per cell id; fail when a label is missing, repeated or unknown."""
     key = json.loads((read_dir / "keys" / f"{name}.json").read_text(encoding="utf-8"))
     out: dict[str, int | None] = {}
-    for path in sorted((read_dir / name).glob("r*/answers.tsv")):
+    folders = sorted((read_dir / name).glob("r*/answers.tsv"))
+    for path in folders or sorted((read_dir / name).glob("r*.tsv")):  # as read, or as committed
         for line in path.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
             label, _, text = line.partition("\t")
             cell = key[int(label) - 1] if 0 < int(label) <= len(key) else None
             if cell is None or cell in out:
-                raise ValueError(f"{path.parent.name}: label {label} is repeated or not in the key")
+                raise ValueError(f"{path}: label {label} is repeated or not in the key")
             out[cell] = number(text)
     if len(out) != len(key):
         raise ValueError(f"{name}: {len(key) - len(out)} labels have no answer")
