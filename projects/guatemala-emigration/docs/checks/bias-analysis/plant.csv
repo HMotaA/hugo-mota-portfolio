@@ -1,0 +1,15 @@
+case,truth,fit,mean_b,mean_miss,sd_miss,reps
+false finding,0.0,complete data,-0.0039,0.0,0.0,30
+false finding,0.0,"recorded, no correction",-0.3077,-0.3038,0.012,30
+false finding,0.0,right gradient,-0.0101,-0.0062,0.0108,30
+false finding,0.0,reversed gradient,-0.6326,-0.6287,0.0164,30
+false finding,0.0,"right gradient, wrong average",-0.0102,-0.0063,0.0109,30
+hidden finding,0.226,complete data,0.2168,0.0,0.0,30
+hidden finding,0.226,"recorded, no correction",-0.0266,-0.2433,0.0106,30
+hidden finding,0.226,right gradient,0.2164,-0.0004,0.0112,30
+hidden finding,0.226,reversed gradient,-0.2834,-0.5001,0.0216,30
+hidden finding,0.226,"right gradient, wrong average",0.2045,-0.0123,0.0104,30
+sex,0.0,complete data,0.0009,0.0,0.0,200
+sex,0.0,"recorded, no correction",-1.4662,-1.4671,0.0077,200
+sex,0.0,right gradient,0.001,0.0002,0.0076,200
+sex,0.0,reversed gradient,-2.9196,-2.9205,0.0077,200
