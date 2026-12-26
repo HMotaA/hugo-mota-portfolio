@@ -1121,3 +1121,4 @@ Nothing else in M3 waits on this choice.
 - **An instruction read late:** on 2026-12-25 at 23:55 Hugo asked for Claude Code, not Qwen, to write the night's code. The
   message was read at 02:52. Qwen had written B-135 at about 02:00; its files are identical to the reference Claude had
   written, so nothing was redone. Qwen was not used after that.
+- **Caught by the gate:** the new test file needed torch, which CI does not have. Those five tests now skip there.

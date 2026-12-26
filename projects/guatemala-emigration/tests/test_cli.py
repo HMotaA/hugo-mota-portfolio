@@ -5,11 +5,12 @@ import importlib
 import json
 import math
 from pathlib import Path
+from types import ModuleType
 
 import pandas as pd
 import pytest
 
-from src import dataset, part4_data, reader_train, spatial
+from src import dataset, part4_data, spatial
 from src.cli import arguments
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +32,13 @@ OPEN = {"seed_check", "sensitivity"}
 ONCE = {"step9", "part4_locked"}
 
 
+def load(name: str) -> ModuleType:
+    """Import a module of src; skip the test where a package that only the Mac has is missing."""
+    if name.startswith("reader_"):
+        pytest.importorskip("torch", reason="torch is installed on the Mac only (requirements-extra.lock, M2)")
+    return importlib.import_module(f"src.{name}")
+
+
 def test_arguments_returns_them_or_names_the_problem() -> None:
     assert arguments(["x", "y"], "data out") == ["x", "y"]
     with pytest.raises(ValueError, match=r"^expected 2 arguments: data out; got 1$"):
@@ -44,7 +52,7 @@ def test_arguments_returns_them_or_names_the_problem() -> None:
 def test_a_wrong_count_stops_before_any_file_is_read(name: str, count: int, change: int) -> None:
     given = ["/no/such/file"] * (count + change)
     with pytest.raises(ValueError, match=rf"^expected {count} arguments: .*; got {count + change}$"):
-        importlib.import_module(f"src.{name}").main(given)
+        load(name).main(given)
 
 
 def unpackings(path: Path) -> list[tuple[ast.Assign, str]]:
@@ -116,13 +124,13 @@ def test_written_reports_refuse_a_nan() -> None:
 )
 def test_optional_arguments_are_counted_too(name: str, given: list[str], message: str) -> None:
     with pytest.raises(ValueError, match=f"^{message}$"):
-        importlib.import_module(f"src.{name}").main(given)
+        load(name).main(given)
 
 
 def test_a_diverged_training_run_still_leaves_a_card() -> None:
     """The card keeps the finite values and writes null for a NaN loss, so the run is not repeated from zero."""
     card = {"best_epoch": 1, "history": [{"loss": 0.5}, {"loss": math.nan}], "pair": (math.inf, 2)}
-    safe = reader_train.finite(card)
+    safe = load("reader_train").finite(card)
     assert safe == {"best_epoch": 1, "history": [{"loss": 0.5}, {"loss": None}], "pair": [None, 2]}
     json.dumps(safe, allow_nan=False)
     source = (ROOT / "src" / "reader_train.py").read_text(encoding="utf-8")
