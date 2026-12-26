@@ -7,7 +7,8 @@ not used.
 
 ## Answer
 
-**In development, no model beat the baseline that uses only earlier emigration (b).** The 4 test departments,
+**In development, no model beat the baseline that uses only earlier emigration (b).** That baseline is the department's rate; a municipality's own history, tried later, does far
+better (section "A municipality's own history"). The 4 test departments,
 opened once afterwards, **question** that finding (step 9 below). The rule needed a gain of at least 0.5 points in
 mean absolute error with a 95% interval above zero. The best gain was +0.32 points (−0.13 to +0.72, 95% interval):
 "no detectable improvement at this sample size". How large a gain could it have detected? By simulation (computed
@@ -57,7 +58,7 @@ prediction is 1.28 points below the mean municipal share (calibration-in-the-lar
 - **GP limits (C3).** The automatic input weighting switched some inputs off, with their length scales at the
   1,000 upper bound: Labour in 16 of 18 folds and Age in 11. In the seed rerun, the noise level sat at its 10⁻⁶
   floor in 39 of 108 fits. There the GP fits training points almost exactly, so its intervals come from the kernel
-  alone. (e)'s 90% coverage is 78.6% in development (too narrow) and 95.2% on the 63 shown test municipalities. In the stored notes, earlier
+  alone. (e)'s 90% coverage is 78.6% in development (too narrow; a replication found that the optimiser missed a better fit in 2 of 18 folds, and with it coverage is 81.2%, inside the limits, while the slope still fails) and 95.2% on the 63 shown test municipalities. In the stored notes, earlier
   emigration's length scale in (e) reached its 0.01 floor in fold 9: the department-label failure above. The seed
   rerun hit the 0.01 floor in 4 of 108 fits, on input 9. That is earlier emigration in (e) or distance to the
   capital in e_lineal; the log does not say which model.
@@ -209,6 +210,28 @@ fires; the minimum detectable effect (MDE) is the gain at which it fires in 80% 
   same hash. For 100 samples each of (d) and e_lineal, the rule applied directly at municipality level, just above
   and just below each sample's threshold, agreed in 400 of 400 cases. The run printed no warnings; a warning planted
   through the same capture path was found (ds-audit C1).
+
+## A municipality's own history predicts far better (exploratory, computed after, 2026-12-26)
+
+The baseline (b) knows only the department's 1992–2002 rate. The 2018 census also dates departures from 2002, so each municipality's share of households
+with someone who left in 2002–2007 can be built. Rule and code: `docs/checks/municipal-history/` (rule committed at 4c00b33, before any relation with the
+outcome was computed; amended at 90cc498 after a restart). Development departments only.
+
+| Model | MAE, points | Gain over (b), 95% interval | Calibrated |
+|---|---|---|---|
+| (b) department's 1992–2002 rate | 3.45 | — | yes |
+| (h) the municipality's own 2002–2007 history, alone | 2.04 | +1.41 (0.75 to 1.97) | yes |
+| The department's 2002–2007 rate | 3.05 | +0.40 (−0.07 to 0.81) | yes |
+
+- **It passes the 0.5-point rule,** which no published model did. It also passes when households with departures in both periods are left out, +0.81 (0.38 to 1.18),
+  and for 2009–2018, +1.27 (0.63 to 1.81). The judge recomputed the main result by three other routes: errors of 1.99 to 2.04.
+- **Nobody could have used it in 2002 or in 2008.** The history comes from the same 2018 census as the outcome. It is a benchmark, not a forecast.
+- **Shared errors do not explain all of it.** Households that report badly do so for both periods. In simulations with no true link, a harsh version of that error gives
+  a gain of up to 0.62 points and about half of the slope. So the size of the real link is not known.
+- **What it means for "Answer" above:** no 2002 condition added detectably to the *department's* earlier emigration. The municipality's own past matters far more than
+  either. It shows that places persist, not why: distance, land or networks would leave the same trace.
+- **With that history held fixed,** the urban share keeps its association, −0.18 (−0.25 to −0.10), and it survives a Holm adjustment over six tests. The border distance
+  falls to half. Education and the department's earlier emigration change sign. This is another question: where emigration was higher than a place's past suggests.
 
 ## The three promised sensitivity runs (2026-12-26)
 

@@ -23,13 +23,15 @@ neighbouring municipalities resemble each other.
 
 ## What we found
 
-1. **Nothing predicted detectably better than earlier emigration** ([prediction](docs/results-prediction.md)). Predicting
+1. **No model based on 2002 conditions predicted detectably better than the department's earlier emigration** ([prediction](docs/results-prediction.md)). Predicting
    a held-out department, no richer model beat the baseline that uses only the department's 1992–2002 emigration.
    The best gain was 0.32 points of mean absolute error, where the baseline's was 3.45. Earlier emigration itself did not detectably beat one national
    rate (0.56 points better, 95% interval −0.02 to 1.11). But with 18 departments a gain had to be at
    least 0.70 to 1.31 points, depending on the model, to be found 4 times in 5 (computed after), so this reads "not detectable here", not "the richer models do not help".
    On the 4 test departments, opened once, gradient boosting did better by 0.79 points, over the 0.5-point bar, so by the
-   rule set in advance they question this finding without naming a winner.
+   rule set in advance they question this finding without naming a winner. **A municipality's own past does far better** (exploratory, computed after): its
+   departures in 2002–2007, dated in the same 2018 census, miss by 2.04 points instead of 3.45. Part of that may be reporting errors shared by both periods, and nobody could
+   have had it in advance.
 2. **The urban share is the firmest association, and still only suggestive** ([Part 2](docs/results-part2.md)).
    Within the same department, municipalities with a 20-point higher urban share, the usual spread inside a
    department, had about 20% lower odds of a household with a recent emigrant. Three other conditions passed the first

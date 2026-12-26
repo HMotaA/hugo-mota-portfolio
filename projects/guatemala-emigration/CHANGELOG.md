@@ -19,6 +19,9 @@ Newest first. Every change gets an entry.
 - **Rules audit:** 441 clauses of the 27 rule files checked against what was run: 361 followed, 54 departed and said so, 16 cannot be
   checked, and 7 departures had not been said. They are now, each beside the result it touches. No verdict changes
   (`docs/checks/rules-audit/`).
+- **A municipality's own past** (exploratory): its departures in 2002–2007 predict those of 2008–2018 with an error of 2.04 points, against 3.45 for the
+  department's earlier rate. No model of 2002 conditions came near it. It uses the same census as the outcome, so it is a benchmark and not a forecast.
+- **A second replication** of the spatial models, the Gaussian processes and the detectable gain reached every verdict it checked.
 - **The promised target of emigrants per 1,000 people** is now run: no sign changes, and two intervals that only just excluded no
   association now reach it.
 - **Exploratory:** no bend in the urban pattern is detectable, and the undercount would have to be very uneven to erase the gap between men
