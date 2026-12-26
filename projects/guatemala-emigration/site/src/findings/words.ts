@@ -91,7 +91,7 @@ export function everyCheckLine(rows: FindingHolds[]): string {
 /** The urban share in Part 4's model of people: whether it survives a Holm adjustment there. */
 export function urbanPeopleLine(p: Findings["parte4"]): string {
   const verdict = p.urbana_holm < HOLM_LEVEL ? "survives" : "does not survive";
-  return `In the later model of people (Part 4), urban share points the same way but ${verdict} a Holm adjustment (p = ${p.urbana_holm.toPrecision(2)}).`;
+  return `In the later model of people (Part 4), urban share points the same way. It ${verdict} a Holm adjustment with the model's own interval (p = ${p.urbana_holm.toPrecision(1)}), but not when each department is left out in turn.`;
 }
 
 /** The odds ratio and its interval as stored: "0.746 (0.649 to 0.858)". */

@@ -111,9 +111,13 @@ PLACES = {
 }
 
 
+FIXED = TABLE.parent.parent / "part4-variance"
+
+
 def part4(name: str) -> pd.DataFrame:
-    """Return one table of Part 4's check by term."""
-    return pd.read_csv(TABLE.with_name(name)).set_index("termino")
+    """Return one table of Part 4's corrected check by term (docs/checks/part4-variance)."""
+    file = {"part4_departments.csv": "coeficientes.csv", "part4_slopes.csv": "pendientes.csv"}[name]
+    return pd.read_csv(FIXED / file).set_index("termino")
 
 
 def odds(row: pd.Series) -> str:
@@ -122,12 +126,19 @@ def odds(row: pd.Series) -> str:
     return f"{row['or']:.{places}f} ({row['or_inf']:.{places}f}\u2013{row['or_sup']:.{places}f})"
 
 
-def test_part4_starts_from_the_published_fit() -> None:
-    """The full refit gives the 41 published coefficients back."""
-    p = pd.read_csv("reports/probabilidades/coeficientes.csv").set_index("termino")["estimado"]
-    t = part4("part4_departments.csv")["estimado"]
-    assert sorted(t.index) == sorted(p.index)
-    assert (t - p[t.index]).abs().max() < 1e-5
+def test_part4_correction_leaves_people_and_moves_places() -> None:
+    """The 29 coefficients of traits and years are the published ones; the lost department effect is back."""
+    t = part4("part4_departments.csv")
+    moved = (t["estimado"] - t["publicado"]).abs()
+    assert len(t) == 41
+    assert moved.iloc[:29].max() < 5e-4
+    assert moved.iloc[29:].max() > 0.1
+    s = json.loads((FIXED / "resumen.json").read_text(encoding="utf-8"))
+    assert s["sd_departamento"] > 0.3
+    assert s["freml_corregido"] < s["freml_publicado"] - 20
+    rates = pd.read_csv(FIXED / "tasas.csv")
+    assert rates["celdas"].sum() == 286
+    assert (rates["dentro_del_intervalo_publicado"] == 1).all()
 
 
 def test_part4_rows_are_as_written() -> None:

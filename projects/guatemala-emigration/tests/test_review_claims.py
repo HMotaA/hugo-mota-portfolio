@@ -82,11 +82,13 @@ def test_type_ratio_never_stands_without_its_interval(name: str) -> None:
         assert f"{r['tipo_2_mayor']} of the {r['departamentos_con_ambos']} departments" in text(name)
 
 
-def test_urban_share_does_not_survive_in_part4() -> None:
-    p = municipal_holm("probabilidades/coeficientes.csv")["Urban__urbana"]
-    assert p > LEVEL
+def test_urban_share_in_part4_is_the_corrected_one() -> None:
+    published = municipal_holm("probabilidades/coeficientes.csv")["Urban__urbana"]
+    fixed = municipal_holm("../docs/checks/part4-variance/coeficientes_modelo.csv")["Urban__urbana"]
+    assert published > LEVEL > fixed
     for name in ("README.md", "docs/model-card.md"):
-        assert f"p = {p:.2f}" in text(name)
+        assert f"p = {fixed:.3f}" in text(name)
+    assert f"this said p = {published:.2f}" in text("README.md")
 
 
 def test_part4_without_the_add_back() -> None:

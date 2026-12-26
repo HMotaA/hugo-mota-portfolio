@@ -41,8 +41,8 @@ neighbouring municipalities resemble each other.
    municipality to its 5 nearest neighbours; the border
    distance and earlier emigration lose their signal once a spatial term is added. When each department is left out
    in turn, all four intervals widen and none survives Holm. Those of the urban share and earlier emigration still exclude no association (computed after), but not when emigrants are counted per person
-   of 2002. In Part 4's model of people the
-   urban share points the same way, but it does not survive a Holm adjustment there (p = 0.17).
+   of 2002. In Part 4's model of people the urban share points the same way. There it survives Holm with the model's own interval (p = 0.005; corrected on 2026-12-26, this said p = 0.17), but
+   not when departments are left out.
 3. **Municipalities do not fall into stable types** ([Part 3, municipalities](docs/results-part3-municipios.md)).
    No number of types passes the rule; the 2-type fallback is reported as unstable. One of its two types had 2.1 times
    the other's share of households with an emigrant, but when whole departments are resampled the 95% interval of that
@@ -68,6 +68,8 @@ neighbouring municipalities resemble each other.
    been opened for the prediction, so they are not a clean holdout for the municipal level (disclosed after the results).
    The gap between men and women holds when each department is left out in turn: women's odds of leaving were 0.23 times men's
    (0.17 to 0.31), other listed traits equal. No 2002 condition of the municipality survives that check in Part 4 either (computed after).
+   **A fault corrected on 2026-12-26:** the fit behind Part 4 had lost its department effect. The rates by sex and age move by at most 1.3%; the municipal rows changed
+   ([what changed](docs/checks/part4-variance/README.md)).
    **Not a rule set in advance:** the map that turns the model's scores into these rates was changed after the
    results were seen (Amendment 1). Both versions are published side by side.
 

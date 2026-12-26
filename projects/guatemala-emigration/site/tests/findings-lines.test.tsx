@@ -42,9 +42,9 @@ describe("finding lines", () => {
 
   it("says how the urban share does in the model of people", () => {
     expect(urbanPeopleLine(data.parte4)).toBe(
-      "In the later model of people (Part 4), urban share points the same way but does not survive a Holm adjustment (p = 0.17).",
+      "In the later model of people (Part 4), urban share points the same way. It survives a Holm adjustment with the model's own interval (p = 0.005), but not when each department is left out in turn.",
     );
-    expect(urbanPeopleLine({ ...data.parte4, urbana_holm: 0.049 })).toContain("same way but survives a Holm adjustment (p = 0.049)");
+    expect(urbanPeopleLine({ ...data.parte4, urbana_holm: 0.049 })).toContain("It survives a Holm adjustment with the model's own interval (p = 0.05)");
   });
 
   it("states the remittance share over the households that answered", () => {

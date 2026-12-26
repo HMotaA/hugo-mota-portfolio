@@ -25,6 +25,8 @@ Newest first. Every change gets an entry.
 - **A second replication** of the spatial models, the Gaussian processes and the detectable gain reached every verdict it checked.
 - **The site and the cards** were read against their sources after all this: the site now names the department's earlier emigration, a municipality's own later record and
   the size of the undercount, and six contradictions between the README and the data card are gone. The opening sentence is unchanged and waits for Hugo.
+- **A fault in Part 4, corrected:** the published fit had lost its department effect while reporting convergence. The findings about people do not change, and the rates by sex and age move by at most 1.3%. The
+  municipal rows do change: the urban share survives a Holm adjustment with the model's own interval (p = 0.005; we had published 0.17). With departments left out, still none does.
 - **Sources found late:** INE estimates that the 2018 census omitted 9% of the population; its form never asked where emigrants went; and a Mexican comparison gives a first source for how
   unevenly a census records men and women. With that unevenness the odds ratio of women against men would be 0.47, not 0.23.
 - **The last promised outputs:** no single theme of 2002 conditions adds a detectable gain to the department's earlier emigration, and the weights of the six indices are published. Two index

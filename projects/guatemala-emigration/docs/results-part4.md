@@ -162,6 +162,10 @@ From the logistic model on all 18 development departments, before the recalibrat
 log odds ratio by b = 0.836, so each odds ratio after the map is its value here raised to 0.836 (for example, 0.23
 becomes 0.29). Each one compares groups that share the other listed traits; none is an effect.
 
+**Corrected on 2026-12-26: the municipal rows below were wrong.** The published fit had lost its department effect while reporting convergence (`docs/checks/part4-variance/`). The rows about people do not
+change, and no published rate moves by enough to leave its interval. The municipal rows are superseded by these, with the same kind of interval: earlier emigration 1.69 (1.20–2.39), Holm p = 0.024; education
+1.35 (1.11–1.64), 0.024; farm work 1.35 (1.15–1.60), 0.005; **urban share 0.71 (0.59–0.86), 0.005, so it does survive**. The table is kept as it was published.
+
 **These intervals are too narrow to read as uncertainty.** They assume that each association is the same in every
 department, and it is not: the crude odds ratio of women against men runs from 0.06 in department 7 to 0.50 in department 1
 (`reports/probabilidades/cruce_8.csv`, computed after). "If an association may differ by department", at the end of this section, gives wider ones: the main patterns by
@@ -215,7 +219,7 @@ share (p = 0.15) in neither. Outputs: `reports/robustez/sin_reagregar_*.csv`.
 
 **Municipal inputs** (12 per-SD coefficients, descriptive, computed after; Holm adjustment across the 12): earlier
 emigration (adjusted p < 0.0001), the education index (p = 0.002) and the farm-work index (p = 0.0006) survive with the intervals above; the
-urban share (p = 0.17), services (p = 0.09) and housing (p = 0.07) do not. The urban share keeps the direction found in
+urban share (p = 0.17), services (p = 0.09) and housing (p = 0.07) do not. These are the published values, superseded by the correction at the top of this section. The urban share keeps the direction found in
 Part 2 (more urban, fewer departures). Earlier emigration varies only between the 18 departments, so it is a between-department
 association resting on 18 values, as in Part 2.
 
@@ -232,7 +236,7 @@ warning says that it used a single core.
 
 | Trait | Published | Leaving out departments | Random slope |
 |---|---|---|---|
-| Woman, against man | 0.23 (0.23–0.23) | 0.23 (0.17–0.31) | 0.25 (0.20–0.33) |
+| Woman, against man | 0.23 (0.23–0.23) | 0.23 (0.17–0.31) | 0.25 (0.19–0.34) |
 | Age 20–24, against 10–14 | 10.0 (9.7–10.3) | 10.0 (6.6–15.2) | |
 | Age 45–49, against 10–14 | 2.6 (2.5–2.8) | 2.6 (2.0–3.5) | |
 | Rural home | 1.25 (1.23–1.27) | 1.25 (1.16–1.35) | |
@@ -241,12 +245,12 @@ warning says that it used a single core.
 | Household of 5–6 people, against 1–2 | 7.3 (7.1–7.6) | 7.3 (6.6–8.2) | |
 | 3 or more children under 10, against none | 0.42 (0.42–0.43) | 0.42 (0.37–0.49) | |
 
-| Municipal input, per SD | Published | Leaving out departments | Holm | Random slope |
+| Municipal input, per SD | Published | Corrected, leaving out departments | Holm | Corrected, random slope |
 |---|---|---|---|---|
-| Earlier emigration 1992–2002 | 1.76 (1.51–2.04) | 1.76 (0.94–3.28) | 0.81 | |
-| Education index | 1.49 (1.21–1.85) | 1.49 (1.00–2.23) | 0.61 | 1.50 (1.06–2.10) |
-| Farm-work index | 1.43 (1.20–1.70) | 1.43 (0.96–2.13) | 0.81 | 1.43 (1.20–1.70) |
-| Urban share | 0.78 (0.63–0.97) | 0.78 (0.44–1.39) | 1.00 | 0.78 (0.63–0.97) |
+| Earlier emigration 1992–2002 | 1.76 (1.51–2.04) | 1.69 (0.96–2.99) | 0.67 | |
+| Education index | 1.49 (1.21–1.85) | 1.35 (1.06–1.72) | 0.21 | 1.50 (1.03–2.17) |
+| Farm-work index | 1.43 (1.20–1.70) | 1.35 (1.07–1.71) | 0.16 | 1.32 (1.04–1.67) |
+| Urban share | 0.78 (0.63–0.97) | 0.71 (0.49–1.03) | 0.67 | 0.78 (0.60–1.02) |
 
 - **What holds for groups of people:** the differences by sex, by age up to 50–54, by rural home and for
   Spanish-speaking Maya households keep intervals that exclude 1. So do household size and children, but how size is counted still decides those (above), so they stay reported and
@@ -254,11 +258,8 @@ warning says that it used a single core.
 - **What does not hold for groups of people:** households of "other" identity (1.10; now 0.78 to 1.55), the oldest
   age band (0.85; now 0.50 to 1.45), and 2014, 2016 and 2018 against 2008. For 2015 and 2017 the published intervals already
   included 1.
-- **Municipal inputs:** none of the 12 survives Holm. Earlier emigration, education and farm work did with the published
-  intervals.
-- **The two checks disagree on farm work and the urban share.** The random slope's spread is estimated near 0, so
-  it repeats the published interval; with 18 departments that does not show that the slopes are equal. Leaving departments out
-  also moves the other, correlated inputs. The wider interval is the one read here.
+- **Municipal inputs:** none of the 12 survives Holm when departments are left out. With the model's own intervals, corrected, four do: earlier emigration, education, farm work and the urban share.
+- **A fault corrected the same day:** the first version of this table gave spreads near 0 for the slopes of farm work and the urban share. That was the lost variance again. They are 0.24 and 0.25.
 - **The published table stays as it is.** The rates in section 3 do not use these intervals: theirs already resample whole
   departments.
 
@@ -311,7 +312,7 @@ so this is not a clean holdout for the outcome's municipal level (`docs/design-p
 - **The refits are department resamples:** 4 of the 200 expect more than twice the median number of departures in
 2008–2017, which is what
   drawing a high-emigration department several times does. They are kept; they make the intervals skew upward.
-- **The random-effect variances were not checked for collapse to zero,** and the 200 refits' own convergence flags were
+- **The random-effect variances were not checked for collapse to zero, and the department's had collapsed** (found and corrected on 2026-12-26, section 4), and the 200 refits' own convergence flags were
   deleted with their temp files; only their predictions (finite, between 0 and 1) were checked.
 - **Temporary files:** the amended run first left 240 GB of fit files on disk; they were moved to the Trash and the
   code now removes each fit's files once its result is saved (briefs B-046, B-047). No result changed.

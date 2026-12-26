@@ -45,7 +45,7 @@ Municipal conditions, odds ratio per standard deviation:
 
 | Condition | Published | Holm | Corrected, same kind of interval | Holm | Corrected, departments left out | Holm |
 |---|---|---|---|---|---|---|
-| Earlier emigration | 1.76 (1.51–2.04) | <0.0001 | 1.69 (1.20–2.38) | 0.024 | 1.69 (0.96–2.99) | 0.67 |
+| Earlier emigration | 1.76 (1.51–2.04) | <0.0001 | 1.69 (1.20–2.39) | 0.024 | 1.69 (0.96–2.99) | 0.67 |
 | Education | 1.49 (1.21–1.85) | 0.002 | 1.35 (1.11–1.64) | 0.024 | 1.35 (1.06–1.72) | 0.21 |
 | Farm work | 1.43 (1.20–1.70) | 0.0006 | 1.35 (1.15–1.60) | 0.005 | 1.35 (1.07–1.71) | 0.16 |
 | **Urban share** | 0.78 (0.63–0.97) | **0.17** | 0.71 (0.59–0.86) | **0.005** | 0.71 (0.49–1.03) | 0.67 |

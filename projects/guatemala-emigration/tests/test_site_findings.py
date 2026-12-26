@@ -150,7 +150,7 @@ def test_findings_on_the_committed_reports() -> None:
         "eventos": 126202,
         "persona_anios": 78047224,
         "ganador": "logistica",
-        "urbana_holm": 0.172,
+        "urbana_holm": 0.00543,
     }
     assert out["tipos"]["razon"] == {"valor": 2.11, "ic": [0.91, 3.61], "departamentos": [5, 9]}
     # education: past 1.96 on the Delaunay graph (2.36), short of it on the k = 5 graph
