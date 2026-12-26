@@ -1,5 +1,5 @@
 # Simulated data with known variances: the usual call and the corrected search, on few rows and on many sparse rows.
-# Usage: Rscript validate.R folder (writes few.csv, many.csv there; then run fit.R on each, and compare.R-like output below)
+# Usage: Rscript validate.R folder (writes few.csv, many.csv and usual.csv there). Then run fit.R on each file; both answers are in validacion.csv.
 suppressMessages(library(mgcv))
 folder <- commandArgs(TRUE)[1]
 set.seed(20261226)
@@ -30,4 +30,6 @@ usual <- function(x) {
   c(sd_dep = sd[[1]], sd_muni = sd[[2]], Urban = coef(b)[["Urban__urbana"]], ee = sqrt(vcov(b)["Urban__urbana", "Urban__urbana"]),
     freml = b$gcv.ubre[[1]], converged = b$converged)
 }
-print(rbind(few = usual(d), many = usual(many)), digits = 4)
+out <- data.frame(filas = c("pocas", "muchas"), rbind(usual(d), usual(many)))
+write.csv(out, file.path(folder, "usual.csv"), row.names = FALSE)
+print(out, digits = 4)
