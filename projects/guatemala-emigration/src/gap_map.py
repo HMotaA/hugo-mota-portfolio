@@ -26,7 +26,8 @@ def load_predictions(dev_csv: str, test_csv: str) -> pd.DataFrame:
         parts.append(d)
     d = pd.concat(parts, ignore_index=True)
     if d["muni_2002"].duplicated().any():
-        raise ValueError("a municipality appears more than once")
+        twice = sorted(d.loc[d["muni_2002"].duplicated(), "muni_2002"].unique().tolist())
+        raise ValueError(f"a municipality appears more than once: {twice}")
     if (d["n"] <= 0).any() or d[["y", "n", "pred", "lo", "hi"]].isna().any().any():
         raise ValueError("non-positive counts or missing values")
     return d.sort_values("muni_2002").reset_index(drop=True)
@@ -74,7 +75,7 @@ def main(argv: list[str]) -> int:
     dev_csv, test_csv, out_csv, out_json = argv
     t = gap_table(load_predictions(dev_csv, test_csv))
     t.to_csv(out_csv, index=False)
-    Path(out_json).write_text(json.dumps(summary(t), indent=1) + "\n", encoding="utf-8")
+    Path(out_json).write_text(json.dumps(summary(t), indent=1, allow_nan=False) + "\n", encoding="utf-8")
     return 0
 
 

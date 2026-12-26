@@ -10,6 +10,8 @@ from typing import Any
 import numpy as np
 from PIL import Image
 
+from src.cli import arguments
+
 H_ROWS, W_COLS = 64, 150
 RIGHT_MARGIN = 0.004
 DEFAULT_ARGS = ["data/cells/index.jsonl", "data/work/mh/png", "data/work/mh/png44", "data/cells/crops"]
@@ -44,7 +46,8 @@ def crop_name(cell_id: str) -> str:
 
 def main(argv: list[str]) -> int:
     """CLI: [index_jsonl png22_dir png44_dir out_dir]; writes s22/ and s44/ PNG crops and crops.sha256."""
-    index, png22, png44, out = [Path(a) for a in (argv or DEFAULT_ARGS)]
+    given = arguments(argv or DEFAULT_ARGS, "index png22 png44 out")
+    index, png22, png44, out = (Path(a) for a in given)
     by_page: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for line in index.read_text(encoding="utf-8").splitlines():
         row = json.loads(line)

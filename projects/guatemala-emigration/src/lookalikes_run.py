@@ -12,6 +12,7 @@ from src import gmm_types as gt
 from src import household_types as ht
 from src import lca
 from src import lookalikes as la
+from src.cli import arguments
 from src.dataset import DEPT_CODES
 from src.themes import build_indices, load_config
 
@@ -80,7 +81,9 @@ def main(argv: list[str]) -> int:
 
     Writes the type labels (tipos_alta.csv), the look-alike table (parecidos_municipio.csv) and resumen.json.
     """
-    patterns_csv, dataset_csv, themes_json, test_json, types_dir, out_dir = argv
+    patterns_csv, dataset_csv, themes_json, test_json, types_dir, out_dir = arguments(
+        argv, "patterns_csv dataset_csv themes_json test_json types_dir out_dir"
+    )
     df = pd.read_csv(patterns_csv, dtype={"version": str, "size_b": str, "kids_b": str, "old_b": str})
     names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
     dev = set(DEPT_CODES.values()) - {DEPT_CODES[n] for n in names}
@@ -119,7 +122,7 @@ def main(argv: list[str]) -> int:
                if len(totals) > 1 else [0.0, 0.0],
                "municipios": len(munis), "celdas_mostradas": int(tab["parecidos"].notna().sum()),
                "celdas_ocultas": int(tab["parecidos"].isna().sum())}
-    (out / "resumen.json").write_text(json.dumps(summary, sort_keys=True) + "\n", encoding="utf-8")
+    (out / "resumen.json").write_text(json.dumps(summary, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps(summary, sort_keys=True))  # noqa: T201 - one result line
     return 0
 

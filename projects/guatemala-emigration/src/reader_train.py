@@ -229,7 +229,7 @@ def main(argv: list[str]) -> int:
             "wall_seconds": round(time.time() - started, 1),
         }
     )
-    (out / "card.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    (out / "card.json").write_text(json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     summary = {k: record[k] for k in ("seed", "best_epoch", "best_val_cer", "temperature")}
     print(json.dumps(summary))  # noqa: T201 - one result line
     return 0

@@ -84,8 +84,9 @@ def main(argv: list[str]) -> int:
     model, record = fit(reader, rd.load_cells(index, pages, set_cells, "train"), crops_dir)
     rows = read(reader, model, cells_to_read(), crops_dir)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "preds.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
-    (out / "card.json").write_text(json.dumps({**record, "read_cells": len(rows)}, indent=2) + "\n", encoding="utf-8")
+    (out / "preds.jsonl").write_text("".join(json.dumps(r, allow_nan=False) + "\n" for r in rows), encoding="utf-8")
+    report_text = json.dumps({**record, "read_cells": len(rows)}, indent=2, allow_nan=False)
+    (out / "card.json").write_text(report_text + "\n", encoding="utf-8")
     return 0
 
 

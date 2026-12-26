@@ -95,7 +95,7 @@ def main(argv: list[str]) -> int:
     summary = {"hogares_si": int(c["si"].sum()), "hogares_no": int(c["no"].sum()),
                "hogares_no_declarado": int(c["no_declarado"].sum()), "municipios": len(t),
                "municipios_mostrados": int(t["mostrado"].sum())}
-    (out / "resumen.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    (out / "resumen.json").write_text(json.dumps(summary, indent=1, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps(summary))  # noqa: T201 - one result line
     return 0
 

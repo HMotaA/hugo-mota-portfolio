@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from src.cli import arguments
+
 SCHEMA_VERSION = "1.0"
 REASON_NOT_PARSED = "block not parsed by the T-102 rebuild"
 REASON_SCREENSHOT = "page 89: box is on a screenshot, not the rendered page"
@@ -70,7 +72,8 @@ def cell_row(pub: dict[str, str], box: dict[str, Any] | None, tilted: set[int]) 
 
 def main(argv: list[str]) -> int:
     """CLI: [long_csv boxes_jsonl tilt_json out_jsonl]; writes the cell index."""
-    long_csv, boxes_jsonl, tilt_json, out_jsonl = [Path(a) for a in (argv or DEFAULT_ARGS)]
+    given = arguments(argv or DEFAULT_ARGS, "long_csv boxes_jsonl tilt_json out_jsonl")
+    long_csv, boxes_jsonl, tilt_json, out_jsonl = (Path(a) for a in given)
     boxes = load_boxes(boxes_jsonl)
     tilted = tilted_pages(tilt_json)
     rows = [

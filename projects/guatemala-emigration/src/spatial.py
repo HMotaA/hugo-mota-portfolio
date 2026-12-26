@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.cli import arguments
 from src.part2 import model_frame, model_specs
 from src.predict_base import INPUTS
 from src.rlog import run_rscript
@@ -30,7 +31,8 @@ def weights(edges: pd.DataFrame, ids: list[int], cap_km: float) -> np.ndarray:
     for a, b in zip(e["muni_a"], e["muni_b"], strict=True):
         w[pos[a], pos[b]] = w[pos[b], pos[a]] = 1.0
     if (w.sum(axis=1) == 0).any():
-        raise ValueError("municipality without neighbours")
+        alone = [m for m in ids if w[pos[m]].sum() == 0]
+        raise ValueError(f"municipality without neighbours: {alone}")
     weights: np.ndarray = w / w.sum(axis=1, keepdims=True)
     return weights
 
@@ -62,7 +64,8 @@ def run_r(r_script: Path, mode: str, frame: pd.DataFrame, neighbours: Path, term
 
 def main(argv: list[str]) -> int:
     """CLI: dataset geo themes neighbours r_script out_dir; writes moran.json and sensibilidad_espacial.csv."""
-    data_csv, geo_csv, themes_json, nb_csv, r_script, out_dir = (Path(a) for a in argv)
+    given = arguments(argv, "data_csv geo_csv themes_json nb_csv r_script out_dir")
+    data_csv, geo_csv, themes_json, nb_csv, r_script, out_dir = (Path(a) for a in given)
     frame = model_frame(pd.read_csv(data_csv), pd.read_csv(geo_csv), load_config(themes_json))
     edges = pd.read_csv(nb_csv)
     re = run_r(r_script, "re", frame, nb_csv, INPUTS)
@@ -76,7 +79,8 @@ def main(argv: list[str]) -> int:
     out.mkdir(parents=True, exist_ok=True)
     summary = {"moran_i": round(i, 6), "p_permutacion": p, "enlaces": int((w > 0).sum() // 2), "municipios": len(w),
                "dispara": bool(p < ALPHA)}
-    (out / "moran.json").write_text(json.dumps(summary, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    report_text = json.dumps(summary, indent=1, sort_keys=True, allow_nan=False)
+    (out / "moran.json").write_text(report_text + "\n", encoding="utf-8")
     pd.concat(sens, ignore_index=True).to_csv(out / "sensibilidad_espacial.csv", index=False)
     print(json.dumps(summary, sort_keys=True))  # noqa: T201 - one result line
     return 0

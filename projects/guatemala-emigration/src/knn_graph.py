@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.cli import arguments
 from src.geo2018 import haversine_km
 
 K = 5
@@ -34,7 +35,8 @@ def knn_edges(geo: pd.DataFrame, ids: list[int], k: int) -> pd.DataFrame:
 
 def main(argv: list[str]) -> int:
     """CLI: geo_csv dataset_csv out_csv; writes the k = 5 edges of the dataset's municipalities."""
-    geo_csv, data_csv, out_csv = (Path(a) for a in argv)
+    given = arguments(argv, "geo_csv data_csv out_csv")
+    geo_csv, data_csv, out_csv = (Path(a) for a in given)
     ids = pd.read_csv(data_csv)["muni_2002"].tolist()
     e = knn_edges(pd.read_csv(geo_csv), ids, K)
     e.to_csv(out_csv, index=False, lineterminator="\n")

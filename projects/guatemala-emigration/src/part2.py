@@ -11,6 +11,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from src.cli import arguments
 from src.rlog import run_rscript
 from src.themes import build_indices, load_config
 
@@ -108,7 +109,8 @@ def summarise(main: pd.DataFrame, subs: list[pd.DataFrame], specs: list[tuple[st
 
 def main(argv: list[str]) -> int:
     """CLI: dataset_csv geo_csv themes_json r_script out_csv; prints a one-line JSON summary."""
-    data_csv, geo_csv, themes_json, r_script, out_csv = (Path(a) for a in argv)
+    given = arguments(argv, "data_csv geo_csv themes_json r_script out_csv")
+    data_csv, geo_csv, themes_json, r_script, out_csv = (Path(a) for a in given)
     data = pd.read_csv(data_csv)
     frame = model_frame(data, pd.read_csv(geo_csv), load_config(themes_json))
     specs = model_specs()

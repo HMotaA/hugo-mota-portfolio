@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from src import compare, dataset, part2
+from src.cli import arguments
 
 LONG = Path("data/ine2002/censo2002_municipios_formato_largo.csv")
 KEYS = Path("data/crosswalk/filas_2002_a_codigo.csv")
@@ -69,7 +70,8 @@ def refit(dataset_csv: Path, out_dir: Path) -> float:
 
 def main(argv: list[str]) -> int:
     """CLI: rule_commit draws_dir refits_dir; refit draw 0, apply the timing rule, refit the draws that need it."""
-    rule, draws_dir, refits_dir = argv[0], Path(argv[1]), Path(argv[2])
+    rule, *folders = arguments(argv, "rule draws_dir refits_dir")
+    draws_dir, refits_dir = (Path(a) for a in folders)
     if refits_dir.exists():
         shutil.rmtree(refits_dir)  # no refit from an earlier run is ever read
     refits_dir.mkdir(parents=True)
@@ -91,7 +93,7 @@ def main(argv: list[str]) -> int:
         dataset.main([str(a) for a in args])
         refit(folder / "dataset.csv", folder)
     timing["stopped_by_timing_rule"] = stop
-    (refits_dir / "timing.json").write_text(json.dumps(timing, indent=1) + "\n", encoding="utf-8")
+    (refits_dir / "timing.json").write_text(json.dumps(timing, indent=1, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps(timing))  # noqa: T201 - one result line
     return 3 if stop else 0
 

@@ -35,4 +35,4 @@ def guard(folder: Path, parts: str, record: str = "inputs.json", **inputs: objec
         if changed:
             raise ValueError(f"{folder}: saved parts were made from other inputs ({', '.join(changed)})")
     folder.mkdir(parents=True, exist_ok=True)
-    stamp.write_text(json.dumps(now, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    stamp.write_text(json.dumps(now, indent=1, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")

@@ -41,6 +41,7 @@ def connect(db_path: str) -> duckdb.DuckDBPyConnection:
             "allow_community_extensions": False,
             "threads": 2,
             "memory_limit": "1GB",
+            "max_temp_directory_size": "1GB",
         },
     )
     con.execute("SET lock_configuration = true")

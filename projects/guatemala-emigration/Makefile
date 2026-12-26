@@ -2,7 +2,7 @@
 # exits 2, so nothing mistakes a stub for a run. `make help` lists every target.
 PY := .venv/bin/python
 
-.PHONY: help paths test lint check-prereg audit2018 rebuild cells eval-extraction train-reader desk budget \
+.PHONY: help paths test test-quick lint check-prereg audit2018 rebuild cells eval-extraction train-reader desk budget \
 	agent-dev open-agent-sealed part4-cells open-part4-test site-data live
 
 help:  ## list the targets
@@ -13,6 +13,9 @@ paths:  ## find and verify the raw files; write config/paths.yaml (git-ignored)
 
 test:  ## pytest with the gates' Python
 	$(PY) -m pytest -q
+
+test-quick:  ## the same without the two tests that take over 30 seconds
+	$(PY) -m pytest -q -m "not slow"
 
 lint:  ## ruff (the gate's rules) and the code-audit ratchet, with the gates' Python
 	$(PY) -m ruff check src tests scripts --select E,F,W,I,B,UP,D --ignore D203,D213,D100,D104

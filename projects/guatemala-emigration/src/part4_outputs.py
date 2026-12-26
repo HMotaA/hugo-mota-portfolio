@@ -93,7 +93,7 @@ def main(argv: list[str]) -> int:
     summary = {"ganador": name, "recalibrado": name in win["recalibrados"], "mapa": list(ab),
                "refits": int(refits.shape[1]), "celdas": len(frame), "persona_anios_ventana": int(frame["py"][w].sum()),
                "eventos_ventana": int(frame["ev"][w].sum()), "coef_convergio": info["convergio"]}
-    (out / "resumen.json").write_text(json.dumps(summary, sort_keys=True) + "\n", encoding="utf-8")
+    (out / "resumen.json").write_text(json.dumps(summary, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps(summary, sort_keys=True))  # noqa: T201 - one result line
     return 0
 

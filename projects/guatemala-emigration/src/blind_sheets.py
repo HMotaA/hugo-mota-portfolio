@@ -107,7 +107,9 @@ def make(eval_dir: Path, crops_dir: Path, sheets_dir: Path, keys_dir: Path) -> l
             stem = f"{name}-{k:03d}"
             digest = render([crop_of[c] for c in sheet], sheets_dir / f"{stem}.png")
             key = {str(i + 1): {"cell_id": c, "decoy": c in decoy_set} for i, c in enumerate(sheet)}
-            (keys_dir / f"{stem}.key.json").write_text(json.dumps(key, ensure_ascii=False, indent=1), encoding="utf-8")
+            (keys_dir / f"{stem}.key.json").write_text(
+                json.dumps(key, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8"
+            )
             n_decoys = sum(c in decoy_set for c in sheet)
             manifest.append({"sheet": stem, "set": name, "n": len(sheet), "decoys": n_decoys, "sha256": digest})
     return manifest
@@ -120,7 +122,9 @@ def main(argv: list[str]) -> int:
     defaults = ["data/eval", "data/cells/crops", "data/eval/sheets", str(DEFAULT_KEYS)]
     eval_dir, crops_dir, sheets_dir, keys_dir = [Path(a) for a in (argv[1:] or defaults)]
     manifest = make(eval_dir, crops_dir, sheets_dir, keys_dir)
-    (eval_dir / "sheets.jsonl").write_text("".join(json.dumps(m) + "\n" for m in manifest), encoding="utf-8")
+    (eval_dir / "sheets.jsonl").write_text(
+        "".join(json.dumps(m, allow_nan=False) + "\n" for m in manifest), encoding="utf-8"
+    )
     counts = {s: sum(m["set"] == s for m in manifest) for s in SETS}
     print(json.dumps({"sheets": len(manifest), "by_set": counts, "decoys": sum(m["decoys"] for m in manifest)}))  # noqa: T201
     return 0

@@ -168,3 +168,16 @@ def test_query_on_the_real_database(tmp_path: Path) -> None:
     con.close()
     assert out == {"columns": ["hidden"], "rows": [{"hidden": 17}], "truncated": False}
     assert small == {"columns": ["muni_2002", "y", "n"], "rows": [], "truncated": False}
+
+
+def test_engine_refuses_a_remote_file_and_caps_the_disk(db: str) -> None:
+    """With the validator bypassed: no web address is read, and a query cannot fill the disk or lift the cap."""
+    con = at.connect(db)
+    with pytest.raises(duckdb.Error, match=r"disabled|not allowed|Permission"):
+        con.execute("SELECT * FROM read_csv('https://example.invalid/x.csv')").fetchall()
+    cap = con.execute("SELECT current_setting('max_temp_directory_size')").fetchone()
+    assert cap is not None
+    assert cap[0].split()[0] in {"953.6", "1.0", "1"}
+    with pytest.raises(duckdb.Error, match="locked"):
+        con.execute("SET max_temp_directory_size = '100GB'")
+    con.close()

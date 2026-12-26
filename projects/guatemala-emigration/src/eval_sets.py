@@ -22,6 +22,8 @@ from typing import Any
 
 import numpy as np
 
+from src.cli import arguments
+
 ROUNDS = {"r1": 1, "r2": 2, "r3": 3}
 NO_CUENTA = "no cuenta"
 BOX_BUG = (("D1", "Retalhuleu", 4), ("D1", "Suchitepéquez", 4))  # (cuadro, departamento, column index), round 2
@@ -368,7 +370,8 @@ def draw_main(argv: list[str]) -> int:
     out.mkdir(parents=True, exist_ok=True)
     pages = {str(p): v for p, v in sorted(d["split"].items())}
     meta = {"prereg_commit": commit, "train_cells": d["train_cells"]}
-    (out / "page_split.json").write_text(json.dumps({**meta, "pages": pages}, indent=1) + "\n", encoding="utf-8")
+    report_text = json.dumps({**meta, "pages": pages}, indent=1, allow_nan=False)
+    (out / "page_split.json").write_text(report_text + "\n", encoding="utf-8")
     _write_jsonl(out / "representative.jsonl", d["representative"])
     _write_jsonl(out / "columns_test.jsonl", d["columns"]["test"])
     _write_jsonl(out / "columns_validation.jsonl", d["columns"]["validation"])
@@ -383,7 +386,8 @@ def main(argv: list[str]) -> int:
     """CLI: [records_dir ine_dir index_jsonl out_jsonl excluded_jsonl] writes the hard set; `draw` the T-107 sets."""
     if argv[:1] == ["draw"]:
         return draw_main(argv[1:])
-    records, ine_dir, index, out, out_excluded = [Path(a) for a in (argv or DEFAULT_ARGS)]
+    given = arguments(argv or DEFAULT_ARGS, "records ine_dir index out out_excluded")
+    records, ine_dir, index, out, out_excluded = (Path(a) for a in given)
     cells = {}
     for line in index.read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
