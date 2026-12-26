@@ -7,6 +7,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from src.cli import arguments
+
 HEAD = re.compile(r"^## (B-\d+[a-z]?)\b(.*)$", re.MULTILINE)
 FIRST = re.compile(r"first attempt:\W*(\w+)", re.IGNORECASE)
 SECONDS = re.compile(r"(\d+(?:\.\d+)?) s\b")
@@ -72,7 +74,7 @@ def summary(items: list[dict[str, str]]) -> dict[str, Any]:
 
 def main(argv: list[str]) -> int:
     """CLI: log_md; print the summary as one JSON line."""
-    text = Path(argv[0]).read_text(encoding="utf-8")
+    text = Path(arguments(argv, "log_md")[0]).read_text(encoding="utf-8")
     print(json.dumps(summary(entries(text)), sort_keys=True))  # noqa: T201 - one result line
     return 0
 

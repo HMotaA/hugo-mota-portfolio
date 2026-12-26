@@ -58,6 +58,9 @@ def household_traits(con: duckdb.DuckDBPyConnection) -> None:
         (h.pei2 > h.pei2e)::INT unlisted
     FROM h JOIN head USING (mun, viv, hog) LEFT JOIN win USING (mun, viv, hog) LEFT JOIN sch USING (mun, viv, hog)
     LEFT JOIN em USING (mun, viv, hog)""")  # noqa: S608 - module constants only
+    households, kept = con.execute("SELECT (SELECT count(*) FROM h), (SELECT count(*) FROM ht)").fetchall()[0]
+    if kept != households:
+        raise ValueError(f"{households} households became {kept}: some have no head, or more than one")
 
 
 def members_at(con: duckdb.DuckDBPyConnection, added_back: bool = True) -> None:

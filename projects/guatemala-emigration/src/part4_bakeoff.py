@@ -1,6 +1,7 @@
 """Part 4 bake-off runner (prereg-part4 §3-§4): leave one department out over the development departments."""
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -34,7 +35,9 @@ def fold_predictions(frame: pd.DataFrame, keys: list[str], workdir: Path) -> pd.
                 te[name] = p
                 for i, m in enumerate(members):
                     te[f"mlp_{i}"] = m
-            te.to_parquet(path, index=False)
+            part = workdir / f".{path.stem}.part.parquet"  # the leading dot keeps it out of every fold_* glob
+            te.to_parquet(part, index=False)
+            os.replace(part, path)
         parts.append(pd.read_parquet(path))
     return pd.concat(parts, ignore_index=True)
 

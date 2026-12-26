@@ -14,6 +14,24 @@ INFEASIBLE, UNBOUNDED = 2, 3  # scipy linprog status codes
 N_ARGS = 3
 
 
+def complementary(t: pd.DataFrame) -> pd.DataFrame:
+    """Hide cells until no hidden one can be found by subtraction in its row or column; NaN is hidden.
+
+    In any row or column with exactly one hidden cell and another cell shown, hide that line's smallest shown cell
+    (first in order on a tie); rows then columns, repeated until no line has a single hidden cell.
+    """
+    values = t.to_numpy(float, copy=True)
+    changed = True
+    while changed:
+        changed = False
+        for lines in (values, values.T):  # both are views, so hiding a cell in one hides it in the other
+            for line in lines:
+                if np.isnan(line).sum() == 1 and len(line) > 1:
+                    line[np.nanargmin(line)] = np.nan
+                    changed = True
+    return pd.DataFrame(values, index=t.index, columns=t.columns)
+
+
 def load_long(spec: dict[str, Any], root: Path) -> pd.DataFrame:
     """One published table in long form: its key columns, valor (float, NaN when hidden) and mostrado (bool)."""
     path = root / spec["path"]
@@ -70,6 +88,18 @@ def cell_matrix(cells: pd.DataFrame, keys: list[str], fine: pd.DataFrame) -> np.
     return m
 
 
+def _lowest(c: np.ndarray, a_eq: np.ndarray, b: list[float]) -> float:
+    """Return the minimum of c @ x over x >= 0 with a_eq @ x = b (-inf when unbounded); raise if it is not known."""
+    res = linprog(c, A_eq=a_eq, b_eq=b, bounds=(0, None), method="highs")
+    if res.status == INFEASIBLE:
+        raise ValueError("the shown cells are inconsistent with each other")
+    if res.status == UNBOUNDED:
+        return -np.inf
+    if res.status != 0:  # an iteration limit or numerical trouble says nothing about the range
+        raise RuntimeError(f"the solver gave no answer (status {res.status}): {res.message}")
+    return float(res.fun)
+
+
 def feasible_ranges(tables: list[tuple[str, pd.DataFrame, list[str]]], fine: pd.DataFrame) -> pd.DataFrame:
     """Min and max of every hidden cell over non-negative fine cells that reproduce every shown cell exactly."""
     rows, b, hidden = [], [], []
@@ -83,16 +113,11 @@ def feasible_ranges(tables: list[tuple[str, pd.DataFrame, list[str]]], fine: pd.
                 label = ", ".join(f"{k}={cells[k].iloc[i]}" for k in keys) or "total"
                 hidden.append((name, label, m[i]))
     a_eq = np.array(rows) if rows else np.zeros((0, len(fine)))
-    if linprog(np.zeros(len(fine)), A_eq=a_eq, b_eq=b, bounds=(0, None), method="highs").status == INFEASIBLE:
-        raise ValueError("the shown cells are inconsistent with each other")
+    _lowest(np.zeros(len(fine)), a_eq, b)  # raises when no table of counts fits what is shown
     out = []
     for name, label, c in hidden:
-        lo = linprog(c, A_eq=a_eq, b_eq=b, bounds=(0, None), method="highs")
-        hi = linprog(-c, A_eq=a_eq, b_eq=b, bounds=(0, None), method="highs")
-        if INFEASIBLE in (lo.status, hi.status):
-            raise ValueError("the shown cells are inconsistent with each other")
-        top = np.inf if hi.status == UNBOUNDED else -hi.fun
-        out.append({"tabla": name, "celda": label, "minimo": float(lo.fun), "maximo": float(top)})
+        low, high = _lowest(c, a_eq, b), -_lowest(-c, a_eq, b)
+        out.append({"tabla": name, "celda": label, "minimo": low, "maximo": high})
     return pd.DataFrame(out, columns=["tabla", "celda", "minimo", "maximo"])
 
 

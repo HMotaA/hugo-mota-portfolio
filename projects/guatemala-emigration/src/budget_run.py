@@ -25,6 +25,7 @@ PUBLISHED = Path("data/derived/dataset_dev.csv")
 N_DRAWS = 200
 LIMIT_S = 10 * 3600  # the timing rule: stop when the refits would take more than 10 hours
 RESULTS = ("part2_models.csv", "comparacion.csv")
+OWN_FILES = {"timing.json", "r_stderr.log", "python_stderr.log", ".DS_Store"}  # beside one numbered folder per draw
 
 
 def draws_to_refit(draws_dir: Path, themes: dict[str, Any], test_departments: set[str]) -> list[int]:
@@ -68,13 +69,21 @@ def refit(dataset_csv: Path, out_dir: Path) -> float:
     return time.monotonic() - start
 
 
+def start_empty(refits_dir: Path) -> None:
+    """Make an empty refits folder: no refit from an earlier run is ever read; raise if it holds anything else."""
+    if refits_dir.exists():
+        foreign = sorted(p.name for p in refits_dir.iterdir() if not (p.name.isdigit() or p.name in OWN_FILES))
+        if foreign:
+            raise ValueError(f"{refits_dir} holds files that are not refits, so it is not emptied: {foreign[:3]}")
+        shutil.rmtree(refits_dir)
+    refits_dir.mkdir(parents=True)
+
+
 def main(argv: list[str]) -> int:
     """CLI: rule_commit draws_dir refits_dir; refit draw 0, apply the timing rule, refit the draws that need it."""
     rule, *folders = arguments(argv, "rule draws_dir refits_dir")
     draws_dir, refits_dir = (Path(a) for a in folders)
-    if refits_dir.exists():
-        shutil.rmtree(refits_dir)  # no refit from an earlier run is ever read
-    refits_dir.mkdir(parents=True)
+    start_empty(refits_dir)
     os.environ["R_STDERR_LOG"] = str(refits_dir / "r_stderr.log")
     seconds = refit(PUBLISHED, refits_dir / "0")
     for name in RESULTS:

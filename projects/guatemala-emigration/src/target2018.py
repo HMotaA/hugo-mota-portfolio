@@ -56,6 +56,9 @@ def household_flags(households: pd.DataFrame, emigrants: pd.DataFrame, parents: 
     e["unk"] = e["year"] == UNKNOWN_YEAR
     counts = e.groupby(KEY, sort=False)[["w08", "w09", "unk"]].sum().rename(
         columns={"w08": "n08", "w09": "n09", "unk": "n_unk"})
+    lost = len(counts.index.difference(pd.MultiIndex.from_frame(households[KEY])))
+    if lost:
+        raise ValueError(f"{lost} households of the emigrant file are not in the household file")
     merged = households.merge(counts, on=KEY, how="left", validate="one_to_one")
     for col in ["n08", "n09", "n_unk"]:
         merged[col] = merged[col].fillna(0).astype("int64")
