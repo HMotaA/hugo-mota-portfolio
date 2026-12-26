@@ -52,11 +52,30 @@ describe("the gap map table", () => {
   it("names each municipality the map colours, with its department and class, and nothing else", () => {
     render(<FigureTables board={board} years={years} gap={gap} />);
     const rows = rowsOf(NAME);
+    // Every row, in file order, from the file: more first, then less.
+    const department = new Map(board.departamentos.map((d) => [d.id, d.nombre]));
+    const expected = (["more", "less"] as const).flatMap((clase) =>
+      gap.municipios
+        .filter((m) => m.clase === clase)
+        .map((m) => [
+          m.nombre,
+          `${department.get(Math.floor(m.id / 100)) ?? "none"}${m.prueba ? " (test department)" : ""}`,
+          clase === "more" ? "More than predicted" : "Less than predicted",
+        ]),
+    );
+    expect(rows).toEqual(expected);
     expect(rows).toHaveLength(gap.conteos.more + gap.conteos.less);
     expect(rows[0]).toEqual(["San Martín Jilotepeque", "Chimaltenango", "More than predicted"]);
     expect(rows.at(-1)).toEqual(["El Estor", "Izabal", "Less than predicted"]);
     expect(rows.filter((r) => r[2] === "More than predicted")).toHaveLength(15);
     expect(rows.filter((r) => r[2] === "Less than predicted")).toHaveLength(10);
+  });
+
+  it("says under the table what the level means and what the names are not", () => {
+    const { container } = render(<FigureTables board={board} years={years} gap={gap} />);
+    expect(container.querySelector(".map-table-note")?.textContent).toBe(
+      "At the 90% level, a gap's 90% interval leaves out zero. Those with less in Alta Verapaz are one department-wide difference, and the model missed its calibration limits: read the gaps as places to look at, not findings about one municipality. The 65 municipalities of the four test departments were opened earlier in the study, so they are not a fresh test.",
+    );
   });
 
   it("marks a test department, and leaves a hidden municipality out even if its row had a name", () => {

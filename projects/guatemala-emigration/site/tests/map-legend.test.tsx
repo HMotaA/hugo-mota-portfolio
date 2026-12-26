@@ -5,7 +5,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import type { Board, Gap, Years } from "../src/data/types";
 import { bandLabels, gapItems, MapLegend } from "../src/map/MapLegend";
-import { mapSteps } from "../src/map/steps";
+import { GAP_CAVEAT, mapSteps } from "../src/map/steps";
 
 const read = (p: string): unknown => JSON.parse(readFileSync(resolve(process.cwd(), p), "utf8"));
 const board = read("public/data/tablero.json") as Board;
@@ -99,14 +99,22 @@ describe("the gap map step (B-090)", () => {
     expect(s[4]).toEqual({
       n: 5,
       heading: "More or less than predicted",
-      text: "Against what each municipality's 2002 conditions predicted, 15 had more emigration in 2008 to 2018 and 10 had less, at the 90% level; 289 show no clear gap. 17 are hatched: too few to publish. The 65 municipalities of the four test departments were opened earlier in the study, so they are not a fresh test.",
+      text: "At the 90% level (the gap's 90% interval leaves out zero), 15 municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted and 10 had less; 289 show no clear gap. 17 are hatched: too few to publish. Those with less in Alta Verapaz are one department-wide difference, and the model missed its calibration limits: read the gaps as places to look at, not findings about one municipality.",
     });
+  });
+
+  it("says in its caveat what the README says", () => {
+    const readme = readFileSync(resolve(process.cwd(), "../README.md"), "utf8").replace(/\s+/g, " ");
+    expect(readme).toContain("Alta Verapaz's 11 are one department-wide difference, not 11 findings");
+    expect(readme).toContain("the model behind the map missed its calibration limits");
+    expect(GAP_CAVEAT).toContain("in Alta Verapaz are one department-wide difference");
+    expect(GAP_CAVEAT).toContain("the model missed its calibration limits");
   });
 
   it("follows the gap data, not fixed numbers", () => {
     const g: Gap = { ...gap, nivel: 95, conteos: { more: 1, less: 2, none: 3, hidden: 4 }, municipios: gap.municipios.slice(0, 1) };
     expect(mapSteps(board, years, g)[4]?.text).toBe(
-      "Against what each municipality's 2002 conditions predicted, 1 had more emigration in 2008 to 2018 and 2 had less, at the 95% level; 3 show no clear gap. 4 are hatched: too few to publish. The 0 municipalities of the four test departments were opened earlier in the study, so they are not a fresh test.",
+      "At the 95% level (the gap's 95% interval leaves out zero), 1 municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted and 2 had less; 3 show no clear gap. 4 are hatched: too few to publish. Those with less in Alta Verapaz are one department-wide difference, and the model missed its calibration limits: read the gaps as places to look at, not findings about one municipality.",
     );
   });
 

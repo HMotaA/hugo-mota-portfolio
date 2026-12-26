@@ -3,6 +3,7 @@
 import { ScrollCaption, TableScroll } from "../data/TableScroll";
 import type { Board, Gap, GapClass, Years } from "../data/types";
 import { gapItems } from "./MapLegend";
+import { GAP_CAVEAT } from "./steps";
 
 const N = new Intl.NumberFormat("en");
 const P2 = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -99,6 +100,7 @@ function GapMunicipalities({ board, gap }: { board: Board; gap: Gap }) {
 
 /** The map's figures as text, one table per thing it draws. */
 export function FigureTables({ board, years, gap }: { board: Board; years: Years; gap: Gap }) {
+  const tested = gap.municipios.filter((m) => m.prueba).length;
   return (
     <div className="map-tables">
       <TableScroll labelledBy="map-table-departments">
@@ -170,6 +172,9 @@ export function FigureTables({ board, years, gap }: { board: Board; years: Years
         </table>
       </TableScroll>
       <GapMunicipalities board={board} gap={gap} />
+      <p className="map-table-note">
+        {`At the ${gap.nivel}% level, a gap's ${gap.nivel}% interval leaves out zero. ${GAP_CAVEAT} The ${N.format(tested)} municipalities of the four test departments were opened earlier in the study, so they are not a fresh test.`}
+      </p>
     </div>
   );
 }
