@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.fits import finite
 from src.predict_base import INPUTS, interval, standardise
 from src.rlog import run_rscript
 
@@ -22,4 +23,5 @@ def model_c(tr: pd.DataFrame, te: pd.DataFrame, r_script: Path, neighbours: Path
         run_rscript(["Rscript", str(r_script), str(t / "tr.csv"), str(t / "te.csv"), str(neighbours),
                      str(t / "o.csv"), ",".join(INPUTS)])
         o = pd.read_csv(t / "o.csv")
+    finite(o[["eta", "var"]].to_numpy(), len(te), "model c predictions")
     return interval(o["eta"].to_numpy(), np.sqrt(o["var"].to_numpy()))

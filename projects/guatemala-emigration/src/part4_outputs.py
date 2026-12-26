@@ -1,6 +1,7 @@
 """Part 4 final outputs (prereg-part4 §5): winner refitted on all 18, 200 refits, crossings 1-8, odds ratios."""
 
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -12,7 +13,8 @@ from src import part4_data as p4
 from src import part4_final as fn
 from src import part4_folds as pf
 from src import part4_tables as tb
-from src.dataset import DEPT_CODES
+from src.dataset import locked_codes
+from src.fits import finite
 from src.rlog import run_rscript
 from src.run_inputs import guard
 from src.themes import load_config
@@ -24,9 +26,8 @@ COEF_SCRIPT = Path(__file__).with_name("part4_coef.R")
 def dev_frame(cells_path: str, dataset_csv: str, geo_csv: str, themes_json: str, test_json: str, keys: list[str],  # noqa: PLR0913 - one run's inputs, passed explicitly
               drop_unlisted: bool) -> pd.DataFrame:
     """Development cells collapsed on keys with the municipal inputs (test departments removed first)."""
-    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
     cells = pd.read_parquet(cells_path)
-    cells = cells[~cells["dep"].isin({DEPT_CODES[n] for n in names})]
+    cells = cells[~cells["dep"].isin(locked_codes(test_json))]
     data = pd.read_csv(dataset_csv)
     inputs = p4.municipal_inputs(data, pd.read_csv(geo_csv), load_config(Path(themes_json)),
                                  pd.Series(True, index=data.index))
@@ -42,7 +43,10 @@ def coefficients(frame: pd.DataFrame, keys: list[str], workdir: Path) -> tuple[p
     info = json.loads(paths[2].read_text(encoding="utf-8"))
     if not info["convergio"]:
         raise RuntimeError("coefficient fit did not converge")
-    return pd.read_csv(paths[1]), info
+    coef = pd.read_csv(paths[1])
+    numbers = coef.select_dtypes("number").to_numpy()
+    finite(numbers, len(coef), "coefficients")
+    return coef, info
 
 
 def crossings(frame: pd.DataFrame, p: np.ndarray, refits: np.ndarray | None, numbers: list[int],
@@ -79,7 +83,9 @@ def main(argv: list[str]) -> int:
     guard(work, path.name, name=name, frame=frame, ab=ab)
     if not path.exists():
         p = fn.fit_full(name, frame, frame, p4.CORE, work / "final")
-        np.save(path, p if ab == (0.0, 1.0) else pf.apply_map(p, ab))
+        part = path.with_name("final_p.part.npy")
+        np.save(part, p if ab == (0.0, 1.0) else pf.apply_map(p, ab))
+        os.replace(part, path)
     p = np.load(path)
     refits = fn.refits(name, frame, frame, p4.CORE, ab, work / "refits", workers=workers)
     tables = crossings(frame, p, refits, list(range(1, 9)))

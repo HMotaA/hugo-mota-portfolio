@@ -66,3 +66,9 @@ def test_format_is_checked(tmp_path: Path) -> None:
         pytest.skip("answer.as_of declares no format")
     _edit(root / "contracts/examples/answer.example.json", lambda d: d.update(as_of="not a date"))
     assert any(p.startswith("answer.example.json: as_of:") for p in vc.check(root))
+
+
+def test_a_folder_without_schemas_fails(tmp_path: Path) -> None:
+    """A mistyped root checked nothing and printed PASS."""
+    assert any("no schema found" in p for p in vc.check(tmp_path))
+    assert vc.main([str(tmp_path)]) == 1

@@ -299,3 +299,21 @@ def test_a_part_above_its_total_is_refused_with_nothing_hidden():
     total = long([], [(5,)])
     with pytest.raises(ValueError, match="inconsistent"):
         sp.feasible_ranges([("dep", part, ["dep"]), ("tot", total, [])], grid())
+
+
+@pytest.mark.parametrize("status", [1, 4], ids=["iteration limit", "numerical trouble"])
+@pytest.mark.parametrize("call", [0, 1, 2])
+def test_a_solver_that_gave_up_is_not_read_as_an_answer(monkeypatch, status, call):
+    """Catches a feasibility check or a range taken from a linprog run that stopped without a solution."""
+    real, calls = sp.linprog, []
+
+    def gives_up(*args, **kwargs):
+        res = real(*args, **kwargs)
+        if len(calls) == call:
+            res.status, res.fun = status, 123.0
+        calls.append(call)
+        return res
+
+    monkeypatch.setattr(sp, "linprog", gives_up)
+    with pytest.raises(RuntimeError, match=f"status {status}"):
+        sp.feasible_ranges([("dep", long(["dep"], [("1", None), ("2", 3)]), ["dep"])], grid())

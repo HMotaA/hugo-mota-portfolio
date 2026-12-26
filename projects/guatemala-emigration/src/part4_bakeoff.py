@@ -1,6 +1,7 @@
 """Part 4 bake-off runner (prereg-part4 §3-§4): leave one department out over the development departments."""
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from src import part4_data as p4
 from src import part4_folds as pf
 from src import part4_score as sc
 from src.cli import arguments
-from src.dataset import DEPT_CODES
+from src.dataset import locked_codes
 from src.run_inputs import guard
 from src.themes import load_config
 
@@ -34,7 +35,9 @@ def fold_predictions(frame: pd.DataFrame, keys: list[str], workdir: Path) -> pd.
                 te[name] = p
                 for i, m in enumerate(members):
                     te[f"mlp_{i}"] = m
-            te.to_parquet(path, index=False)
+            part = workdir / f".{path.stem}.part.parquet"  # the leading dot keeps it out of every fold_* glob
+            te.to_parquet(part, index=False)
+            os.replace(part, path)
         parts.append(pd.read_parquet(path))
     return pd.concat(parts, ignore_index=True)
 
@@ -54,8 +57,7 @@ def main(argv: list[str]) -> int:
     cells_path, dataset_csv, geo_csv, themes_json, test_json, workdir, out_dir = arguments(
         argv, "cells_path dataset_csv geo_csv themes_json test_json workdir out_dir"
     )
-    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
-    test = {DEPT_CODES[n] for n in names}
+    test = locked_codes(test_json)
     cells = pd.read_parquet(cells_path)
     cells = cells[~cells["dep"].isin(test)]
     data = pd.read_csv(dataset_csv)

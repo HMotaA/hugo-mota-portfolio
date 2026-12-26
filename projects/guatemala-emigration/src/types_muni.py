@@ -10,7 +10,7 @@ import pandas as pd
 from src import gmm_types as gt
 from src import predict_base as pb
 from src.cli import arguments
-from src.dataset import DEPT_CODES
+from src.dataset import locked_codes
 from src.step9 import test_frames
 from src.themes import load_config
 
@@ -57,8 +57,7 @@ def main(argv: list[str]) -> int:
     data_csv, geo_csv, themes_json, test_json, out_dir = arguments(
         argv, "data_csv geo_csv themes_json test_json out_dir"
     )
-    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
-    codes = {DEPT_CODES[name] for name in names}
+    codes = locked_codes(test_json)
     tr, te = test_frames(pd.read_csv(data_csv), pd.read_csv(geo_csv), load_config(Path(themes_json)), codes)
     xtr, xte = pb.standardise(tr, te, INPUTS)
     bic = gt.bic_path(xtr)

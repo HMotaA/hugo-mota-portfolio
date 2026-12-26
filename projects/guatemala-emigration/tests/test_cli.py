@@ -15,10 +15,11 @@ from src.cli import arguments
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXED = {
-    "budget_draws": 4, "budget_run": 3, "compare": 6, "dagchecks": 5, "dataset": 6, "emigrant_tables": 3, "geo2018": 5,
-    "household_assets": 5, "household_types_run": 3, "knn_graph": 3, "lookalikes_run": 6, "mde": 2, "part2": 5,
-    "part4_bakeoff": 7, "person_years": 3, "predict_ml_posthoc": 5, "rebuild": 3, "residual_checks": 6, "spatial": 6,
-    "target2018": 6, "types_muni": 5,
+    "agent_questions": 4, "budget_draws": 4, "budget_run": 3, "compare": 6, "dagchecks": 5, "dataset": 6,
+    "emigrant_tables": 3, "geo2018": 5, "household_assets": 5, "household_types_run": 3, "knn_graph": 3,
+    "log_stats": 1, "lookalikes_run": 6, "mde": 2, "part2": 5, "part4_bakeoff": 7, "person_years": 3,
+    "predict_ml_posthoc": 5, "publish_aggregates": 2, "rebuild": 3, "residual_checks": 6, "spatial": 6,
+    "summaries": 1, "target2018": 6, "types_muni": 5,
 }  # fmt: skip
 DEFAULTS = {"cells": 4, "crops": 4, "eval_sets": 5, "reader_data": 3}
 # Each checks its own count (some take optional arguments); compare and predict_ml_posthoc only unpack a job here.

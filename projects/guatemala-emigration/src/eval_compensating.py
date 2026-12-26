@@ -17,41 +17,44 @@ TRIES = 20
 SKIP = {"empty", "separator", "other", "right"}
 
 
-def plant(  # noqa: PLR0911 - one return per error kind
-    value: int, kind: str, neighbours: dict[str, list[int]], rng: np.random.Generator
-) -> int | None:
-    """Return the value with one error of this kind applied, or None when the kind cannot apply to it."""
-    t = str(value)
-    if kind.startswith("s:"):
-        a, b = kind[2], kind[4]
-        spots = [i for i, ch in enumerate(t) if ch == a]
-        if not spots:
-            return None
-        i = int(rng.choice(spots))
-        out = t[:i] + b + t[i + 1 :]
-    elif kind == "transposition":
-        spots = [i for i in range(len(t) - 1) if t[i] != t[i + 1]]
-        if not spots:
-            return None
-        i = int(rng.choice(spots))
-        out = t[:i] + t[i + 1] + t[i] + t[i + 2 :]
-    elif kind == "dropped digit":
+def slip(t: str, kind: str, rng: np.random.Generator) -> str | None:
+    """Return the digits t with one digit slip of this kind, or None when it cannot apply or is no digit slip."""
+    if kind == "extra digit":
+        i = int(rng.integers(len(t) + 1))
+        return t[:i] + str(int(rng.integers(10))) + t[i:]
+    if kind == "dropped digit":
         if len(t) < 2:  # noqa: PLR2004 - a one-digit value has nothing left to drop to
             return None
         i = int(rng.integers(len(t)))
-        out = t[:i] + t[i + 1 :]
-    elif kind == "extra digit":
-        i = int(rng.integers(len(t) + 1))
-        out = t[:i] + str(int(rng.integers(10))) + t[i:]
-    elif kind in ("wrong row", "wrong column"):
-        pool = [v for v in neighbours.get(kind.split()[1], []) if v != value]
-        if not pool:
-            return None
-        return int(rng.choice(pool))
-    else:
+        return t[:i] + t[i + 1 :]
+    swap = kind == "transposition"
+    if not swap and not kind.startswith("s:"):
         return None
-    new = int(out)
-    return None if new == value else new
+    spots = [i for i in range(len(t) - swap) if (t[i] != t[i + 1] if swap else t[i] == kind[2])]
+    if not spots:
+        return None
+    i = int(rng.choice(spots))
+    return t[:i] + (t[i + 1] + t[i] + t[i + 2 :] if swap else kind[4] + t[i + 1 :])
+
+
+def plant(value: int, kind: str, neighbours: dict[str, list[int]], rng: np.random.Generator) -> int | None:
+    """Return the value with one error of this kind applied, or None when the kind cannot apply to it."""
+    if kind in ("wrong row", "wrong column"):
+        pool = [v for v in neighbours.get(kind.split()[1], []) if v != value]
+        return int(rng.choice(pool)) if pool else None
+    out = slip(str(value), kind, rng)
+    return None if out is None or int(out) == value else int(out)
+
+
+def plant_any(
+    value: int, kinds: list[str], weights: np.ndarray, neighbours: dict[str, list[int]], rng: np.random.Generator
+) -> int | None:
+    """Return the value with an error of a drawn kind; None when none of TRIES drawn kinds applies to it."""
+    for _ in range(TRIES):
+        got = plant(value, kinds[int(rng.choice(len(kinds), p=weights))], neighbours, rng)
+        if got is not None:
+            return got
+    return None
 
 
 def rate(  # noqa: PLR0913 - pairs and seed are explicit for tests
@@ -69,6 +72,8 @@ def rate(  # noqa: PLR0913 - pairs and seed are explicit for tests
     weights = np.array([type_counts[k] for k in kinds], dtype=float)
     weights /= weights.sum()
     cols = [c for c in columns if len(c["cell_ids"]) >= 2]  # noqa: PLR2004 - a pair needs two cells
+    if not cols:
+        raise ValueError("no column has two cells to plant a pair in")
     rng = np.random.default_rng(seed)
     unchanged = done = draws = 0
     while done < pairs:
@@ -78,15 +83,7 @@ def rate(  # noqa: PLR0913 - pairs and seed are explicit for tests
         col = cols[int(rng.integers(len(cols)))]
         i, j = rng.choice(len(col["cell_ids"]), 2, replace=False)
         ids = [col["cell_ids"][int(i)], col["cell_ids"][int(j)]]
-        new = []
-        for cid in ids:
-            got = None
-            for _ in range(TRIES):
-                got = plant(values[cid], kinds[int(rng.choice(len(kinds), p=weights))], neighbours.get(cid, {}), rng)
-                if got is not None:
-                    break
-            new.append(got)
-        a, b = new
+        a, b = [plant_any(values[cid], kinds, weights, neighbours.get(cid, {}), rng) for cid in ids]
         if a is None or b is None:
             continue
         total = sum(values[c] for c in col["cell_ids"]) - values[ids[0]] - values[ids[1]] + a + b

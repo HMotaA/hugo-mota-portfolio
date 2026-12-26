@@ -9,6 +9,8 @@ import duckdb
 import pandas as pd
 import yaml
 
+from src.cli import arguments
+
 NAME = re.compile(r"^[a-z][a-z0-9_]*$")
 FILAS = "data/crosswalk/filas_2002_a_codigo.csv"
 CENSO_COLUMNS = ["muni_2002", "cuadro", "variable", "valor", "pagina_pdf", "estado"]
@@ -65,8 +67,9 @@ def build(tables: list[dict[str, str]], out_db: str) -> dict[str, int]:
 
 def main(argv: list[str]) -> int:
     """CLI: config_yaml out_db; prints the row counts as JSON."""
-    config = yaml.safe_load(Path(argv[0]).read_text(encoding="utf-8"))
-    counts = build(config["allowed_tables"], argv[1])
+    config_yaml, out_db = arguments(argv, "config_yaml out_db")
+    config = yaml.safe_load(Path(config_yaml).read_text(encoding="utf-8"))
+    counts = build(config["allowed_tables"], out_db)
     print(json.dumps(counts, sort_keys=True))  # noqa: T201 - one result line
     return 0
 

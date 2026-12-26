@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from src.cli import arguments
+from src.fits import finite
 from src.part2 import model_frame, model_specs
 from src.predict_base import INPUTS
 from src.rlog import run_rscript
@@ -59,7 +60,12 @@ def run_r(r_script: Path, mode: str, frame: pd.DataFrame, neighbours: Path, term
         frame.to_csv(t / "d.csv", index=False)
         cmd = ["Rscript", str(r_script), mode, str(t / "d.csv"), str(neighbours), str(t / "o.csv"), ",".join(terms)]
         run_rscript(cmd + ([name] if name else []))
-        return pd.read_csv(t / "o.csv")
+        out = pd.read_csv(t / "o.csv")
+    if mode == "re":
+        finite(out["re"].to_numpy(), len(frame), "municipality effects")
+    else:
+        finite(out[["estimado", "ee"]].to_numpy(), len(terms), "model estimates")
+    return out
 
 
 def main(argv: list[str]) -> int:

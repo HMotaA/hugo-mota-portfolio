@@ -77,11 +77,16 @@ def combine(tables: list[pd.DataFrame], keys: list[str]) -> pd.DataFrame:
 
 
 def write_b(paths: list[Path], cells_dir: str, data: tuple[str, str, str, str], a_dir: Path, out: Path) -> None:
-    """Crossings 1-8 of run (b), combined over the imputations in paths, with run (a)'s mask -> b_cruce_{n}.csv."""
+    """Crossings 1-8 of run (b), combined over the imputations in paths, with run (a)'s mask -> b_cruce_{n}.csv.
+
+    No imputation is masked by its own counts: its group would leave the mean and the range without a word.
+    """
     per: dict[int, list[pd.DataFrame]] = {n: [] for n in range(1, 9)}
     for i, path in enumerate(paths):
         frame = po.dev_frame(str(Path(cells_dir) / f"cells_b_{i:02d}.parquet"), *data, p4.CORE, False)
-        for n, t in po.crossings(frame, np.load(path), None, list(range(1, 9))).items():
+        cells = frame[tb.window(frame)]
+        every = {n: np.ones(tb.group_count(cells, [k for part in tb.CROSSINGS[n] for k in part]), bool) for n in per}
+        for n, t in po.crossings(frame, np.load(path), None, list(range(1, 9)), every).items():
             per[n].append(t)
     for n, ts in per.items():
         keys = [k for part in tb.CROSSINGS[n] for k in part]

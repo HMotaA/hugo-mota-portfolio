@@ -1,6 +1,7 @@
 """Acceptance tests for src/lca.py (brief B-022): latent class analysis by EM on answer-pattern counts."""
 
 import itertools
+import warnings
 
 import numpy as np
 import pytest
@@ -107,7 +108,7 @@ def test_fit_keeps_best_first_on_ties(monkeypatch: pytest.MonkeyPatch) -> None:
 
     def fake_em(x: np.ndarray, counts: np.ndarray, pi: np.ndarray, theta: list) -> dict:
         seen.append(pi[0])
-        return {"ll": next(lls), "pi": pi, "theta": theta, "path": []}
+        return {"ll": next(lls), "pi": pi, "theta": theta, "path": [], "converged": True}
 
     monkeypatch.setattr(lca, "em", fake_em)
     res = lca.fit(X, np.ones(24), LEVELS, 2, np.random.default_rng(11), 4)
@@ -132,3 +133,14 @@ def test_fit_refuses_no_starts() -> None:
     """Zero starts is an error that names the argument, never a None passed on to the caller (B-116)."""
     with pytest.raises(ValueError, match="starts must be at least 1"):
         lca.fit(X, np.ones(len(X)), LEVELS, 2, np.random.default_rng(0), 0)
+
+
+def test_a_run_that_hit_its_iteration_limit_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
+    """EM used to return whatever it had at MAX_ITER as if it had finished."""
+    counts = np.round(1e6 * _probs(PI, THETA))
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert lca.fit(X, counts, LEVELS, 2, np.random.default_rng(1), 2)["converged"] is True
+    monkeypatch.setattr(lca, "MAX_ITER", 3)
+    with pytest.warns(RuntimeWarning, match="LCA with 2 classes: the best of 2 EM runs stopped at 3 iterations"):
+        assert lca.fit(X, counts, LEVELS, 2, np.random.default_rng(1), 2)["converged"] is False

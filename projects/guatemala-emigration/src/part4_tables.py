@@ -3,6 +3,8 @@
 import numpy as np
 import pandas as pd
 
+from src.suppress import complementary
+
 MIN_PY = 1000
 MIN_EV = 10
 YEARS = (2008, 2017)
@@ -33,32 +35,23 @@ def group_means(cells: pd.DataFrame, preds: np.ndarray, keys: list[str]) -> tupl
     return g[["py", "ev"]].reset_index(), means
 
 
+def group_count(cells: pd.DataFrame, keys: list[str]) -> int:
+    """Return the number of groups that group_means gives for these keys."""
+    return int(cells.assign(age_g=cells["age_b"].map(AGE_GROUP)).groupby(keys).ngroups)
+
+
 def shown(agg: pd.DataFrame, rows: list[str], cols: list[str]) -> np.ndarray:
     """Publication mask: py >= MIN_PY and ev >= MIN_EV, then complementary suppression on the rows x cols layout.
 
-    A combination absent from agg counts as hidden. In any row or column with exactly one hidden cell and another
-    cell shown, hide that line's shown cell with the fewest person-years (first in order on a tie); repeat until no
-    line has a single hidden cell. Returns a boolean array aligned with agg.
+    A combination absent from agg counts as hidden. A line's cell with the fewest person-years is hidden first.
+    Returns a boolean array aligned with agg.
     """
     a = agg.assign(_c="_") if not cols else agg
     cc = cols or ["_c"]
     wide = a.pivot_table(index=rows, columns=cc, values="py", aggfunc="sum")
     ok = a.assign(ok=(a["py"] >= MIN_PY) & (a["ev"] >= MIN_EV)).pivot_table(index=rows, columns=cc, values="ok",
                                                                             aggfunc="max")
-    out = wide.where(ok.fillna(False).astype(bool))
-    changed = True
-    while changed:
-        changed = False
-        for axis in (1, 0):
-            lines = out if axis == 1 else out.T
-            for label, line in lines.iterrows():
-                if line.isna().sum() == 1 and line.notna().any():
-                    col = line.dropna().idxmin()
-                    if axis == 1:
-                        out.loc[label, col] = np.nan
-                    else:
-                        out.loc[col, label] = np.nan
-                    changed = True
+    out = complementary(wide.where(ok.fillna(False).astype(bool)))
     flat = out.stack(cc, future_stack=True).notna()
     shown: np.ndarray = flat.reindex(pd.MultiIndex.from_frame(a[rows + cc])).to_numpy()
     return shown

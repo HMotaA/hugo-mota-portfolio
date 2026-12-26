@@ -14,6 +14,8 @@ from typing import Any
 import duckdb
 import numpy as np
 
+from src.cli import arguments
+
 MIX = {
     "numeric": 60,
     "definition": 20,
@@ -38,6 +40,21 @@ WRITER_REASONS = {
 SEED = 20261216
 
 
+def record_problems(r: dict[str, Any]) -> list[str]:
+    """Return what one record lacks for its kind: the question, the expected fields, or a refusal reason that fits."""
+    kind, e = r.get("kind"), r.get("expected", {})
+    out = []
+    if not r.get("question"):
+        out.append(f"{r.get('id')}: no question")
+    if kind in ("numeric", "scan") and not {"value", "decimals", "scale", "sql"} <= set(e):
+        out.append(f"{r['id']}: numeric fields")
+    if kind == "definition" and not {"answer", "source", "quote"} <= set(e):
+        out.append(f"{r['id']}: definition fields")
+    if kind in REASONS and WRITER_REASONS.get(e.get("reason", "")) != REASONS[r["kind"]]:
+        out.append(f"{r['id']}: refusal reason")
+    return out
+
+
 def problems(records: list[dict[str, Any]]) -> list[str]:
     """Return every problem with the set's mix, ids and fields (empty when the set is well formed)."""
     out = []
@@ -47,17 +64,7 @@ def problems(records: list[dict[str, Any]]) -> list[str]:
     counts = {k: sum(r.get("kind") == k for r in records) for k in MIX}
     if counts != MIX or len(records) != sum(MIX.values()):
         out.append(f"mix {counts}")
-    for r in records:
-        e = r.get("expected", {})
-        if not r.get("question"):
-            out.append(f"{r.get('id')}: no question")
-        if r.get("kind") in ("numeric", "scan") and not {"value", "decimals", "scale", "sql"} <= set(e):
-            out.append(f"{r['id']}: numeric fields")
-        if r.get("kind") == "definition" and not {"answer", "source", "quote"} <= set(e):
-            out.append(f"{r['id']}: definition fields")
-        if r.get("kind") in REASONS and WRITER_REASONS.get(e.get("reason", "")) != REASONS[r["kind"]]:
-            out.append(f"{r['id']}: refusal reason")
-    return out
+    return out + [p for r in records for p in record_problems(r)]
 
 
 def failed_numbers(records: list[dict[str, Any]], db: str) -> list[str]:
@@ -108,8 +115,9 @@ def write_jsonl(records: list[dict[str, Any]], path: str) -> str:
 
 def main(argv: list[str]) -> int:
     """CLI: questions_all db dev_out sealed_out; prints counts and hashes as JSON; exit 1 on any problem."""
-    records = [json.loads(line) for line in Path(argv[0]).read_text(encoding="utf-8").splitlines() if line.strip()]
-    found = problems(records) + [f"{i}: number" for i in failed_numbers(records, argv[1])]
+    questions, db, dev_out, sealed_out = arguments(argv, "questions db dev_out sealed_out")
+    records = [json.loads(line) for line in Path(questions).read_text(encoding="utf-8").splitlines() if line.strip()]
+    found = problems(records) + [f"{i}: number" for i in failed_numbers(records, db)]
     if found:
         print(json.dumps({"problems": len(found), "ids": [p.split(":")[0] for p in found]}))  # noqa: T201 - one result line
         return 1
@@ -117,8 +125,8 @@ def main(argv: list[str]) -> int:
     summary = {
         "dev": {k: sum(r["kind"] == k for r in dev) for k in MIX},
         "sealed": {k: sum(r["kind"] == k for r in sealed) for k in MIX},
-        "dev_sha256": write_jsonl(dev, argv[2]),
-        "sealed_sha256": write_jsonl(sealed, argv[3]),
+        "dev_sha256": write_jsonl(dev, dev_out),
+        "sealed_sha256": write_jsonl(sealed, sealed_out),
     }
     print(json.dumps(summary))  # noqa: T201 - one result line
     return 0

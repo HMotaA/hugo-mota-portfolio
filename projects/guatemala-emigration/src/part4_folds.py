@@ -9,6 +9,7 @@ import statsmodels.api as sm
 from scipy.special import expit, logit
 
 from src import part4_ml as ml
+from src.fits import binomial_glm, finite
 from src.rlog import run_rscript
 
 SEED = 20261209
@@ -37,7 +38,7 @@ def fit_predict(name: str, tr: pd.DataFrame, te: pd.DataFrame, keys: list[str],
         run_rscript(["Rscript", str(R_SCRIPT), *map(str, paths), "TRUE", ",".join(keys)])
         if not json.loads(paths[3].read_text(encoding="utf-8"))["convergio"]:
             raise RuntimeError("logistic fit did not converge")
-        return pd.read_csv(paths[2])["p"].to_numpy(), []
+        return finite(pd.read_csv(paths[2])["p"].to_numpy(), len(te), "logistic predictions"), []
     lv = ml.levels(tr, keys)
     py, ev = tr["py"].to_numpy(float), tr["ev"].to_numpy(float)
     if name == "boosting":
@@ -59,9 +60,8 @@ def inner_map(name: str, tr: pd.DataFrame, keys: list[str], child: int, workdir:
     fit, hold = tr[~tr["dep"].isin(val)], tr[tr["dep"].isin(val)]
     p, _ = fit_predict(name, fit, hold, keys, workdir)
     lp = logit(np.clip(p, 1e-12, 1 - 1e-12))
-    res = sm.GLM(np.column_stack([hold["ev"], hold["py"] - hold["ev"]]), sm.add_constant(lp),
-                 family=sm.families.Binomial()).fit()
-    return float(res.params[0]), float(res.params[1])
+    a, b = binomial_glm(hold["ev"].to_numpy(), hold["py"].to_numpy(), sm.add_constant(lp))
+    return float(a), float(b)
 
 
 def apply_map(p: np.ndarray, ab: tuple[float, float]) -> np.ndarray:

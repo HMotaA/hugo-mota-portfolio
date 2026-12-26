@@ -28,8 +28,11 @@ def load_published(path: Path) -> list[dict[str, str]]:
 
 def load_boxes(path: Path) -> dict[tuple[str, str, int, str], dict[str, Any]]:
     """Return the box records of boxes.jsonl keyed by (cuadro, departamento, fila, variable)."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {(b["cuadro"], b["departamento"], b["fila"], b["variable"]): b for b in map(json.loads, lines)}
+    records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    boxes = {(b["cuadro"], b["departamento"], b["fila"], b["variable"]): b for b in records}
+    if len(boxes) != len(records):
+        raise ValueError(f"{path}: {len(records) - len(boxes)} box records repeat a cell")
+    return boxes
 
 
 def tilted_pages(path: Path) -> set[int]:

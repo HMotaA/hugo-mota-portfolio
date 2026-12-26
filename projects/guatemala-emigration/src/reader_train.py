@@ -207,13 +207,7 @@ def main(argv: list[str]) -> int:
     )
     index = [json.loads(line) for line in index_path.read_text(encoding="utf-8").splitlines()]
     pages = json.loads(split_path.read_text(encoding="utf-8"))["pages"]
-    set_cells: dict[str, set[str]] = {}
-    for name in rd.SET_FILES:
-        ids: set[str] = set()
-        for line in Path(f"data/eval/{name}.jsonl").read_text(encoding="utf-8").splitlines():
-            rec = json.loads(line)
-            ids.update(rec["cell_ids"] if "cell_ids" in rec else [rec["cell_id"]])
-        set_cells[name] = ids
+    set_cells = rd.load_set_cells(Path("data/eval"))
     train_cells = rd.load_cells(index, pages, set_cells, "train", drop_a1=drop_a1)
     val_cells = rd.load_cells(index, pages, set_cells, "validation")
     started = time.time()

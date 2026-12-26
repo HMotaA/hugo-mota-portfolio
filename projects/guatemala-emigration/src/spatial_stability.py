@@ -37,6 +37,15 @@ def load_refits(work: Path, grafo: str, modelos: list[str], n: int) -> tuple[pd.
     return est, fails
 
 
+def lectura(spatial: bool | None, part2_stable: bool) -> str:
+    """Return the rule's reading: None means too many failed refits; a term not stable in Part 2 gets no reading."""
+    if spatial is None:
+        return "no evaluable"
+    if not part2_stable:
+        return ""
+    return "se mantiene" if spatial else "cambia"
+
+
 def stability(full: pd.DataFrame, refits: pd.DataFrame, fails: dict[str, int], part2: pd.DataFrame,
               n: int) -> pd.DataFrame:
     """One row per model and own term, in full's order, with the COLUMNS of the rule."""
@@ -49,16 +58,12 @@ def stability(full: pd.DataFrame, refits: pd.DataFrame, fails: dict[str, int], p
         share = float(np.mean(np.sign(s) == np.sign(r.estimado))) if len(s) else float("nan")
         lo, hi = r.estimado - Z95 * r.ee, r.estimado + Z95 * r.ee
         part2_stable = stable2[(r.modelo, r.termino)]
-        if fails[r.modelo] > MAX_FAIL * n:
-            spatial: object = pd.NA
-            reading = "no evaluable"
-        else:
-            spatial = bool((lo > 0 or hi < 0) and share >= p2.MIN_SIGN)
-            reading = ("se mantiene" if spatial else "cambia") if part2_stable else ""
+        spatial = None if fails[r.modelo] > MAX_FAIL * n else bool((lo > 0 or hi < 0) and share >= p2.MIN_SIGN)
         rows.append({"modelo": r.modelo, "termino": r.termino, "estimado": r.estimado, "ee": r.ee,
                      "ic_inf": lo, "ic_sup": hi, "signo_estable": share, "ajustes_ok": len(s),
-                     "ajustes_fallidos": fails[r.modelo], "estable_espacial": spatial,
-                     "estable_parte2": part2_stable, "lectura": reading})
+                     "ajustes_fallidos": fails[r.modelo],
+                     "estable_espacial": pd.NA if spatial is None else spatial, "estable_parte2": part2_stable,
+                     "lectura": lectura(spatial, part2_stable)})
     out = pd.DataFrame(rows, columns=COLUMNS)
     out["estable_espacial"] = out["estable_espacial"].astype("boolean")
     return out

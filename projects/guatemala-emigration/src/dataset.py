@@ -17,6 +17,12 @@ DEPT_CODES = {
 }
 
 
+def locked_codes(test_json: str | Path) -> set[int]:
+    """Return the codes of the locked test departments, named in config/test_departments.json."""
+    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
+    return {DEPT_CODES[name] for name in names}
+
+
 def load_inputs(long_path: Path, keys_path: Path) -> pd.DataFrame:
     """Read the long census file and the key file, drop average rows, and attach each row's municipality code."""
     long = pd.read_csv(long_path, usecols=[*ROW_KEY, "variable", "valor", "estado"], encoding="utf-8")
@@ -65,10 +71,9 @@ def main(argv: list[str]) -> int:
     """Build the development dataset from the command-line paths and print its shape as JSON."""
     given = arguments(argv, "long_csv keys_csv cuadro16_csv target_dev_csv test_json out_csv")
     long_csv, keys_csv, cuadro16_csv, target_dev_csv, test_json, out_csv = (Path(a) for a in given)
-    test_departments = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
-    test_codes = {DEPT_CODES[name] for name in test_departments}
+    locked = locked_codes(test_json)
     target = pd.read_csv(target_dev_csv)
-    if target["departamento"].isin(test_codes).any():
+    if target["departamento"].isin(locked).any():
         raise ValueError("the development target holds a test department's rows")
     data = build(to_wide(load_inputs(long_csv, keys_csv)), earlier_rate(cuadro16_csv), target)
     out_path = Path(out_csv)
