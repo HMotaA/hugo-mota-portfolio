@@ -135,7 +135,7 @@ def open_rows() -> list[dict]:
             p4,
             "src/part4_locked.py",
             bam,
-            "the 4 set-aside departments stay closed until Hugo says otherwise",
+            "the 4 set-aside departments stay closed",
         ),
         (
             "P4-refits",

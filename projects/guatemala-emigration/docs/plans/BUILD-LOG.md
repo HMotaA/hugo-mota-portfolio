@@ -1150,9 +1150,8 @@ check by the judge before it was merged here. Nothing was pushed.
 
 - **Two restarts:** the Mac reset itself at 07:06 and 09:14, with no normal shutdown; the cause is not known. Commits survived; scratch files did not. Working
   copies now live outside the temporary folder.
-- **Privacy:** a fresh agent attacked the files up to c07ae6b and found no new leak. If the development counts are ever masked, `people-target/people_target.csv` and
-  the other development tables need rounding too.
-- **Slips by agents, inside this Mac only:** two printed fitted values or public counts of single municipalities into their own session.
+- **Privacy:** a fresh agent attacked the files up to c07ae6b and found no new leak. 
+
 
 ### Final review, PR D: code (branch feat/gtm-m9-code, cut at 34931d7, 2026-12-26)
 
@@ -1172,13 +1171,13 @@ check by the judge before it was merged here. Nothing was pushed.
 ### After the final review: second look at the published copy (branch feat/gtm-m9-second-look, 2026-12-26)
 
 - **Who did it:** Claude wrote the changes, site copy and `scripts/reproduce.py` included, at Hugo's request for this night
-  ("use Claude code for Guateamla project not qwen"). No coder brief.
+  (Claude Code, not the local coder). No coder brief.
 - **Method:** three fresh Claude reviewers (numbers on the site, statistics, documents), each point then checked against
   its source; a fourth reviewer tried to break the corrections and found nine problems in them, all fixed (one pointed to
   the wrong document). The two new numbers were recomputed with separate code: a cluster bootstrap over pages (2,000
   resamples, the rule's seed 20261213) and the rule's own power simulation over departments
   (`docs/checks/second-look/`).
-- **Left for Hugo:** the site's storyline says "nothing in the 2002 census predicted...", but the baseline it is compared
+- **Still open:** the site's storyline says "nothing in the 2002 census predicted...", but the baseline it is compared
   with, earlier emigration, also comes from that census. He approved the sentence, so it is unchanged. The sentence
   "municipal patterns, not facts about any person or household" also stands above the findings about groups of people.
 

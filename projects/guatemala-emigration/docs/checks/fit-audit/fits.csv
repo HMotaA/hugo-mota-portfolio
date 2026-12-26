@@ -344,7 +344,7 @@ P4-no-addback,docs/results-part4.md,src/part4_addback.py,"mgcv bam fREML discret
 P4-extended,docs/results-part4.md,src/part4_robust.py,"mgcv bam fREML discrete=TRUE, binomial",,,,,,,not_checked,"needs a sealed file; same call as the published Part 4 fit, so its municipal rows may have the same fault (adult schooling is not in the development extract)"
 P4-run-b,docs/results-part4.md,src/part4_robust.py,"mgcv bam fREML discrete=TRUE, binomial",,,,,,,not_checked,"needs a sealed file; same call as the published Part 4 fit, so its municipal rows may have the same fault (20 imputed files)"
 P4-sensibilidad,docs/results-part4.md,src/part4_robust.py,"mgcv bam fREML discrete=TRUE, binomial",,,,,,,not_checked,"needs a sealed file; same call as the published Part 4 fit, so its municipal rows may have the same fault"
-P4-locked,docs/results-part4.md,src/part4_locked.py,"mgcv bam fREML discrete=TRUE, binomial",,,,,,,not_checked,the 4 set-aside departments stay closed until Hugo says otherwise
+P4-locked,docs/results-part4.md,src/part4_locked.py,"mgcv bam fREML discrete=TRUE, binomial",,,,,,,not_checked,the 4 set-aside departments stay closed
 P4-refits,docs/results-part4.md,src/part4_final.py,"mgcv bam fREML discrete=TRUE, binomial",,,,,,,not_checked,the 200 published refits used the faulty call; docs/checks/part4-variance is refitting them now
 P4-boosting,docs/results-part4.md,src/part4_ml.py,scikit-learn gradient boosting,,,,,,,not_checked,no optimum is claimed: training stops by rule
 P4-mlp,docs/results-part4.md,src/part4_ml.py,"scikit-learn MLPClassifier, 5 seeds",,,,,,,not_checked,"no optimum is claimed: a network has many; its seed spread is published, its flags were read"

@@ -20,9 +20,8 @@ Geography (2 inputs) and Earlier emigration. The tenth is (b) itself, so nine ca
 | 2. Drop | all themes and (b) without one theme, against all of them (10: Earlier emigration can be dropped too) | 10 |
 | 3. Add to history | (h) against (h) + one theme (10, Earlier emigration included), and against (h) + all (1) | 11 |
 
-**(h), the municipality's own 2002-2007 history, from this repository only.** `data/derived/dataset_dev.csv` holds, per municipality, the households
-where someone left since 2002 (`hogares_pei1`) and the study's upper bound for 2008-2018 (`hogares_emig_cota_sup`, which also takes in undated and
-unlisted departures). The difference is the households whose every departure is dated 2002-2007. It enters as the empirical logit of
+**(h), the municipality's own 2002-2007 history, from this repository only.** `data/derived/dataset_dev.csv` gives, per municipality, the households
+whose every departure is dated 2002-2007 (computed in the script of this folder). It enters as the empirical logit of
 its share of households. It is not the history of `docs/checks/municipal-history/`, which also counts households with departures in both periods
 (34,997 households in all; 24,871 here) and whose municipal table is outside the repository. It comes from the same 2018 census as the
 outcome, so (h) is a benchmark, not something known in 2002.

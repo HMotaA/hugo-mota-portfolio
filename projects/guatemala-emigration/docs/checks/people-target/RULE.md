@@ -9,7 +9,7 @@ the share of 2018 households with an emigrant?
 
 **Already seen.** An examiner had already fitted the urban share on this target: −0.24 (−0.39 to −0.10). For that row
 this is a repeat, not a check made blind. While this rule was written, only totals were read: 266 municipalities,
-150,278 emigrants, 9,682,895 people in 2002, no municipality with a count of 0. No other coefficient on this target was
+150,278 emigrants, 9,682,895 people in 2002. No other coefficient on this target was
 seen by the author of this rule.
 
 ## Data
