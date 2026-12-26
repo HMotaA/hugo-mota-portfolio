@@ -7,6 +7,8 @@ import pandas as pd
 import statsmodels.api as sm
 from scipy.special import logit
 
+from src.fits import binomial_glm
+
 CLIP = 1e-12
 N_COMPARE = 2000
 ORDER = ["logistica", "boosting", "mlp"]
@@ -25,9 +27,8 @@ def loss_terms(p: np.ndarray, py: np.ndarray, ev: np.ndarray) -> np.ndarray:
 def scores(p: np.ndarray, py: np.ndarray, ev: np.ndarray) -> dict[str, float]:
     """Log loss and Brier per person-year, calibration slope b and intercept a' (binomial GLMs on cells)."""
     lp = logit(np.clip(p, CLIP, 1 - CLIP))
-    endog = np.column_stack([ev, py - ev])
-    slope = sm.GLM(endog, sm.add_constant(lp), family=sm.families.Binomial()).fit().params[1]
-    inter = sm.GLM(endog, np.ones((len(p), 1)), family=sm.families.Binomial(), offset=lp).fit().params[0]
+    slope = binomial_glm(ev, py, sm.add_constant(lp))[1]
+    inter = binomial_glm(ev, py, np.ones((len(p), 1)), lp)[0]
     return {"log_loss": float(loss_terms(p, py, ev).sum() / py.sum()),
             "brier": float(((ev * (1 - p) ** 2) + (py - ev) * p**2).sum() / py.sum()),
             "pendiente": float(slope), "intercepto": float(inter),

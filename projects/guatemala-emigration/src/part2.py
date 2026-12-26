@@ -12,6 +12,8 @@ import numpy as np
 import pandas as pd
 
 from src.cli import arguments
+from src.fits import finite
+from src.predict_base import complete
 from src.rlog import run_rscript
 from src.themes import build_indices, load_config
 
@@ -56,6 +58,7 @@ def model_frame(data: pd.DataFrame, geo: pd.DataFrame, config: dict[str, Any]) -
             x["m_" + c] = x.groupby("departamento")[c].transform("mean")
     x["y"] = data["hogares_emig_2008_2018"].to_numpy()
     x["n"] = data["hogares"].to_numpy()
+    complete(x[[*cols, "departamento", "y", "n"]])
     return x
 
 
@@ -78,7 +81,9 @@ def fit(frame: pd.DataFrame, specs: list[tuple[str, list[str]]], r_script: Path,
         frame.to_csv(t / "d.csv", index=False)
         (t / "s.tsv").write_text("".join(f"{n}\t{','.join(v)}\n" for n, v in specs), encoding="utf-8")
         run_rscript(["Rscript", str(r_script), str(t / "d.csv"), str(t / "s.tsv"), str(t / "o.csv"), engine])
-        return pd.read_csv(t / "o.csv")
+        out = pd.read_csv(t / "o.csv")
+    finite(out[["estimado", "ee"]].to_numpy(), sum(len(v) for _, v in specs), "model estimates")
+    return out
 
 
 def subsets(depts: list[int], n_sub: int, drop: int, seed: int) -> list[tuple[int, ...]]:

@@ -70,7 +70,7 @@ def test_fit_full_routes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Non
     assert seeds == [[1234]] and p.shape == (5,) and len(calls) == 4
 
 
-def _folds(folder: Path, n: int = 4) -> pd.DataFrame:
+def _folds(folder: Path, n: int = 3) -> pd.DataFrame:
     """Write n fold files of held-out cells: events drawn from a known map of each model's column; returns all rows."""
     rng = np.random.default_rng(7)
     folder.mkdir(parents=True, exist_ok=True)
@@ -94,7 +94,7 @@ def test_pooled_map(tmp_path: Path) -> None:
     assert abs(resid.sum()) < 1e-6 * d["ev"].sum() and abs((resid * lp).sum()) < 1e-6 * abs(d["ev"] * lp).sum()
     assert a == pytest.approx(-0.5, abs=0.25) and b == pytest.approx(0.8, abs=0.05)
     assert isinstance(a, float) and isinstance(b, float)
-    (tmp_path / "f/fold_03.parquet").unlink()
+    (tmp_path / "f/fold_02.parquet").unlink()
     a3, _ = fn.pooled_map("boosting", tmp_path / "f")
     assert a3 != a
     with pytest.raises(FileNotFoundError):

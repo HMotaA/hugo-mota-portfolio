@@ -4,6 +4,7 @@
 #   keys: comma list of the categorical cell keys (factors; reference = first level in sorted order).
 #   coef.csv: termino, estimado, ee, or, or_inf, or_sup (no intercept). info.json: seconds, convergence, smooth terms, rows.
 suppressMessages(library(mgcv))
+source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])), "fit_check.R"))
 args <- commandArgs(trailingOnly = TRUE)
 inputs <- c("Services", "Housing", "Education", "Farm", "Labour", "Age", "Urban__urbana", "Identity__maya",
             "Identity__idioma_maya", "emig_previa_1992_2002_pct", "dist_capital_km", "dist_frontera_mx_km")
@@ -17,6 +18,7 @@ t0 <- proc.time()[["elapsed"]]
 # Use docs/checks/part4-variance/fit.R for any new fit; this one is kept because it made the published numbers.
 fit <- bam(f, family = binomial, data = tr, method = "fREML", discrete = TRUE, nthreads = 8)
 secs <- proc.time()[["elapsed"]] - t0
+check_fit(fit, "part 4 logistic")
 k <- seq_len(fit$nsdf)[-1]
 b <- coef(fit)[k]
 se <- sqrt(diag(vcov(fit))[k])

@@ -4,6 +4,7 @@
 # Usage: Rscript spatial.R re   data.csv neighbours.csv out.csv term1,term2,...
 #        Rscript spatial.R sens data.csv neighbours.csv out.csv term1,term2,... model_name
 suppressMessages(library(mgcv))
+source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])), "fit_check.R"))
 a <- commandArgs(trailingOnly = TRUE)
 d <- read.csv(a[2])
 d$departamento <- factor(d$departamento)
@@ -13,6 +14,7 @@ terms <- strsplit(a[5], ",")[[1]]
 base <- paste("cbind(y, n - y) ~", paste(terms, collapse = " + "), "+ s(departamento, bs = 're') + s(muni, bs = 're')")
 if (a[1] == "re") {
   fit <- gam(as.formula(base), family = binomial, data = d, method = "REML")
+  check_fit(fit, "re")
   re <- coef(fit)[grep("^s\\(muni\\)", names(coef(fit)))]
   write.csv(data.frame(muni_2002 = as.integer(levels(d$muni)), re = unname(re)), a[4], row.names = FALSE)
 } else {
@@ -26,6 +28,7 @@ if (a[1] == "re") {
   names(nb) <- lv
   fit <- gam(as.formula(paste(base, "+ s(sp, bs = 'mrf', xt = list(nb = nb))")), family = binomial, data = d,
              method = "REML")
+  check_fit(fit, a[6])
   se <- sqrt(diag(fit$Vp))
   names(se) <- names(coef(fit))
   edf <- summary(fit)$s.table["s(sp)", "edf"]
