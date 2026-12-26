@@ -123,7 +123,7 @@ check of fit, not of prediction.
 ## 3. How often people with given traits left, and were still abroad in 2018 (amended map)
 
 **From the faulty fit corrected on 2026-12-26** (`docs/checks/part4-variance/`): the rates by sex and age move by at most 1.2%, and every published rate stays inside its
-interval. In the middle group of each table, the corrected interval is 0.90 to 1.02 times as wide as the published one; 79 of 286 have an end that moves by
+interval. In the middle group of each table, the corrected interval is at most 10% narrower or 2% wider than the published one; 79 of 286 have an end that moves by
 more than 10% of the rate, and no published rate lies outside its corrected interval. The tables below are as published.
 
 Rates are per year, 2008–2017, in the 18 development departments. "Model" is the person-year-weighted mean predicted
