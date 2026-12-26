@@ -2,6 +2,13 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-26: secret scan for the shared repository (branch feat/gtm-m9-shared)
+
+- **Secret scan:** gitleaks runs on every push and pull request, over the commits they bring.
+- **Dependabot:** weekly pull requests for newer versions. It starts only once this file is on `main`.
+- **Not done, waiting for Hugo:** Pillow stays at 12.3.0, and the Customer Behavior Lab's workflow is unchanged (see
+  `docs/plans/BUILD-LOG.md`, PR E).
+
 ## 2026-12-26: reruns that refuse stale parts, and a way to reproduce (branch feat/gtm-m9-code)
 
 - **Stale parts refused:** six long runs saved finished parts and skipped them on restart, even when an input had

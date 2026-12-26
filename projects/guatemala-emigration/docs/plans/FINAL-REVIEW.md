@@ -18,6 +18,9 @@ F21: Part 4's card is repaired, three cards are written, and the gate checks all
 missing count. F26: the README has a "Reproduce" section, tried from a clean clone. F27: CI runs the suppression audit.
 F30: `reports/code_audit.md` is redone; its accepted failures and open findings are listed there.
 
+**Update, 2026-12-26, PR E:** F29: a secret scan and Dependabot are added; the Customer Behavior Lab's workflow is not
+changed, because pushing it uploads a preview site. F28: open. Pillow 13 keeps every crop's pixels but not its file hash.
+
 **How it was done.** Four fresh Claude reviewers read the project cold: statistics of Parts 1 to 3; Part 4 and the AI
 evaluations; the public story; code and privacy. None had seen it before, but all are the same model family as the
 author, so this is not an independent-lab audit. "Confirmed" means the author then checked it against the files.
