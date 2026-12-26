@@ -12,6 +12,7 @@ from scipy.special import logit
 
 from src import part4_folds as pf
 from src import part4_ml as ml
+from src.run_inputs import guard
 
 N_REFITS = 200
 FOLDS_DIR = Path("sealed/part4/bakeoff")
@@ -87,6 +88,7 @@ def refits(name: str, frame: pd.DataFrame, target: pd.DataFrame, keys: list[str]
     """Columns b < count from refit(b, ...), in order; workers > 1 runs the missing refits in a thread pool."""
     if workers < 1:
         raise ValueError("workers must be at least 1")
+    guard(workdir, "refit_*.npy", name=name, frame=frame, target=target, keys=keys, ab=ab)
     if workers == 1:
         paths = [refit(b, name, frame, target, keys, ab, workdir) for b in range(count)]
     else:

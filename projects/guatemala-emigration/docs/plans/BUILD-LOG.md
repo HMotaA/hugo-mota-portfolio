@@ -1081,3 +1081,15 @@ Nothing else in M3 waits on this choice.
   was repeated.
 - **Open for Hugo:** the six checks in `docs/checks/open_fails.json`. Two can still be repaired by him: marking the 4 desk
   crops blind, and comparing the assistant's marker file with its result.
+
+### Final review, PR D: code (branch feat/gtm-m9-code, cut at 34931d7, 2026-12-26)
+
+- **Stale parts (F24):** `src/run_inputs.py` keeps a SHA-256 of each input beside the saved parts. Not covered: a change
+  in the code itself, and the documents the assistant looks up. The scripts that read the scan already checked theirs.
+- **Reproduce (F26), tried from a clean clone:** the site's data files came back byte for byte. The refit of Part 2 and the
+  prediction step did not pass at first: with pip's linear algebra library (Apple's, not Anaconda's OpenBLAS) the
+  Gaussian process's error moved by 0.006 points. The script now allows 0.02 for that model only, and the README says so.
+- **`error_type` (F30):** split in two; old and new agree on 3,190,000 pairs of numbers.
+- **My mistakes:** a guard from PR A forbade the audit row that PR C made true, seen only in the full gate; I then
+  committed its fix without reading that the test still failed, and corrected it before the push. Lesson: commit only
+  behind the test's exit code.

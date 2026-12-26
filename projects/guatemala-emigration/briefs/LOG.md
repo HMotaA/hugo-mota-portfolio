@@ -1786,3 +1786,12 @@ brief's command, and should have been named.
 - **Files:** src/sensitivity.py.
 - **Tests:** `tests/test_sensitivity.py` (24, run twice).
 - **Comparison:** byte-identical to the reference. **Tool log:** 3 calls (1 write), 0 findings.
+
+## B-135: refuse a stale partial run (M9, final review PR D)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 1 new file and 12 small edits in 7 files, 321 s wall in the
+  tool log; exit 0. **First attempt: accepted.**
+- **Files:** src/run_inputs.py, src/part4_bakeoff.py, src/part4_final.py, src/part4_outputs.py, src/part4_robust.py,
+  src/spatial_refits.py, src/agent_loop.py, src/summaries.py.
+- **Tests:** the eight test files of the brief (82, run twice).
+- **Comparison:** all eight byte-identical to the reference. **Tool log:** 24 calls (1 write, 12 edits), 0 findings.

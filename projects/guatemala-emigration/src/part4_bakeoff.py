@@ -11,15 +11,17 @@ from src import part4_data as p4
 from src import part4_folds as pf
 from src import part4_score as sc
 from src.dataset import DEPT_CODES
+from src.run_inputs import guard
 from src.themes import load_config
 
 
 def fold_predictions(frame: pd.DataFrame, keys: list[str], workdir: Path) -> pd.DataFrame:
     """Held-out predictions of every model for every department (folds by sorted code), one parquet per fold.
 
-    A fold whose file exists is read, not refitted. Columns: the frame's columns, fold, then one column per model in
-    sc.ORDER, then mlp_0..mlp_4 (the ensemble members).
+    A fold whose file exists is read, not refitted; saved folds made from other inputs are refused. Columns: the
+    frame's columns, fold, then one column per model in sc.ORDER, then mlp_0..mlp_4 (the ensemble members).
     """
+    guard(workdir, "fold_*.parquet", frame=frame, keys=keys, models=sc.ORDER)
     parts = []
     for f, d in enumerate(sorted(frame["dep"].unique())):
         path = workdir / f"fold_{f:02d}.parquet"

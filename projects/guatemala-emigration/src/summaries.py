@@ -28,7 +28,13 @@ def length_scale_rule(notes: dict[str, Any], run: str, top: int, share: float) -
 
 
 def per_department(pred: pd.DataFrame) -> pd.DataFrame:
-    """Mean absolute error in points per held-out department and model, with the department's municipality count."""
+    """Mean absolute error in points per held-out department and model, with the department's municipality count.
+
+    Raises ValueError on a missing count: the published predictions blank the hidden ones (D-35), and a mean that
+    skips them is another number.
+    """
+    if pred[["pred", "y", "n"]].isna().any(axis=None):
+        raise ValueError("per_department: a prediction or count is missing; run it on the complete predictions")
     err = pred.assign(error=(100 * (pred["pred"] - pred["y"] / pred["n"])).abs())
     wide = err.pivot_table(index="departamento", columns="modelo", values="error", aggfunc="mean")
     wide.columns.name = None
