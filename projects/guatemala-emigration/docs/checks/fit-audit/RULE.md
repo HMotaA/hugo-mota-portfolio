@@ -103,3 +103,10 @@ Department codes of the four set-aside departments are filtered out inside any q
 aggregates are printed or saved.
 The household patterns file is sealed, so the counts for check D are rebuilt from the raw 2018 files for the 18
 development departments only, in memory.
+
+## Clarification 1 (2026-12-26, before any mixture was refitted)
+
+The likelihood of a Gaussian mixture has no upper bound: a type that shrinks onto a few municipalities scores ever
+higher. So "better" counts only between
+answers whose smallest variance is at least 0.001 (inputs are in standard deviations). Better answers below that limit
+are counted in the note, not in the verdict.
