@@ -25,8 +25,9 @@ within a department), and one with a 20-point higher urban share, also the sprea
 lower odds (the table's row is per 26.7 points). Departments with
 more emigration in 1992–2002 had more in 2008–2018 (a between-department association across only 18 departments).
 More educated municipalities had higher odds, but with income unmeasured this is an association, not an effect.
-**How firm each one is** (see "Multiple comparisons" and the spatial sections below): only the urban share holds
-under every check in this document. The border distance and education do not survive a Holm adjustment across the 12 coefficients,
+**How firm each one is** (see "Multiple comparisons", "If a slope may differ by department" and the spatial sections
+below): the urban share is the firmest, and still only suggestive. It holds under the spatial checks, but once its slope may
+differ by department it does not survive a Holm adjustment, and neither does any other condition. The border distance and education do not survive a Holm adjustment across the 12 coefficients,
 and the border distance and earlier emigration lose their signal once a spatial term is added.
 
 **What "total effect" rests on.** The label comes from a causal diagram, and the diagram was checked before any outcome
@@ -89,6 +90,35 @@ Under Holm (family-wise error), only urban share and earlier emigration remain. 
 discovery rate, the usual choice for exploratory work), all 4 "stable" rows remain, with education and the border at
 the edge. The pre-registered labels stand, because rules come before results; this table is shown beside them so a
 reader can weigh the four findings.
+
+## If a slope may differ by department (descriptive, computed after; 2026-12-26)
+
+The published intervals assume that a condition goes with emigration in the same way in every department. An examiner's
+review pointed out that they are too narrow if it does not. Two checks
+(`docs/checks/cluster-intervals/part2_departments.py`; the method was committed before it ran on all 12 coefficients, when
+an earlier run had already shown three of them):
+- **Leaving out one department at a time** (18 refits of the published models; jackknife intervals, t with 17 degrees of
+  freedom).
+- **A random slope:** the same model, where the condition's slope may differ by department. Earlier emigration has one
+  value per department, so this does not apply to it.
+
+| Coefficient | Published | Leaving out departments | p | Holm | Random slope |
+|---|---|---|---|---|---|
+| Urban share | −0.29 (−0.43 to −0.15) | −0.29 (−0.54 to −0.04) | 0.025 | 0.30 | −0.22 (−0.41 to −0.03) |
+| Earlier emigration 1992–2002 | +0.72 (+0.32 to +1.11) | +0.72 (+0.02 to +1.41) | 0.044 | 0.49 | |
+| Education | +0.23 (+0.05 to +0.40) | +0.23 (−0.07 to +0.52) | 0.13 | 1.00 | +0.32 (−0.01 to +0.65) |
+| Distance to the Mexican border | −0.52 (−0.94 to −0.10) | −0.52 (−1.19 to +0.16) | 0.13 | 1.00 | −0.53 (−0.98 to −0.08) |
+
+- **No sign changes** for these four when any one department is left out.
+- **The urban share and earlier emigration keep intervals that exclude 0; education does in neither check, and the border
+  distance only with a random slope.** None of the 12 survives a Holm adjustment.
+- **How to read it:** the four associations are suggestive, and the urban share is the firmest of them. The pre-registered
+  labels stand, because rules come before results.
+
+**A bias that could explain the urban share.** Households that left entirely are in neither census count. The study plan
+says this pulls associations toward zero, which is not certain: if whole households left more often from urban places, the
+urban share would look lower than it is. At the base rate of 3.83%, missing 0.8 more households in every 100 in a place 20 points
+more urban would be enough to explain the 20% lower odds. The census cannot say whether that happened.
 
 ## Residual checks (diagnostic, computed after; `docs/rule-residuals.md`, B-018)
 

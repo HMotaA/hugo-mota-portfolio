@@ -162,6 +162,11 @@ From the logistic model on all 18 development departments, before the recalibrat
 log odds ratio by b = 0.836, so each odds ratio after the map is its value here raised to 0.836 (for example, 0.23
 becomes 0.29). Each one compares groups that share the other listed traits; none is an effect.
 
+**The intervals for people's traits are too narrow to read as uncertainty.** They assume that a trait goes with leaving in
+the same way in every department, and it does not: in `reports/probabilidades/cruce_8.csv` the crude odds ratio of women
+against men runs from 0.06 in department 7 to 0.50 in department 1 (computed after). Read each odds ratio as an average over
+the 18 departments. Intervals that allow for this would need new refits of the model.
+
 | Trait | Compared with | Odds ratio (95% interval) | Holm (municipal inputs only) |
 |---|---|---|---|
 | Woman | man | 0.23 (0.23–0.23) | |

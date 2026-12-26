@@ -48,8 +48,22 @@ def holm(p: pd.Series) -> pd.Series:
     return steps.cummax().clip(upper=1.0).reindex(p.index)
 
 
+def long_table(out: pd.DataFrame) -> pd.DataFrame:
+    """Return one interval per row, in the columns the interval gate reads (`.gates`)."""
+    names = ["estimado", "ee", "ic_inf", "ic_sup"]
+    parts = []
+    for view, cols in (
+        ("sin un departamento", ["estimado", "ee_jack", "ic_inf_jack", "ic_sup_jack"]),
+        ("pendiente aleatoria", ["pendiente_aleatoria", "ee_pa", "ic_inf_pa", "ic_sup_pa"]),
+    ):
+        part = out[cols].set_axis(names, axis=1).dropna()
+        part.insert(0, "vista", view)
+        parts.append(part.reset_index())
+    return pd.concat(parts, ignore_index=True)
+
+
 def main() -> None:
-    """Refit without each department and with random slopes; write part2_departments.csv."""
+    """Refit without each department and with random slopes; write part2_departments.csv and part2_intervals.csv."""
     data = pd.read_csv("data/derived/dataset_dev.csv")
     geo = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else "data/derived/geo_2002.csv")
     frame = model_frame(data, geo, load_config(Path("config/themes.json")))
@@ -82,6 +96,7 @@ def main() -> None:
     out["ic_inf_pa"] = out["pendiente_aleatoria"] - z * out["ee_pa"]
     out["ic_sup_pa"] = out["pendiente_aleatoria"] + z * out["ee_pa"]
     out.round(6).to_csv(HERE / "part2_departments.csv")
+    long_table(out.round(6)).to_csv(HERE / "part2_intervals.csv", index=False)
     print(out.round(3).to_string())
 
 

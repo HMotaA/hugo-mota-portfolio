@@ -55,6 +55,16 @@ No verdict changed, and no published table or data file did. Three fresh reviews
 - **What holds:** the rule now reads "excludes no effect (an odds ratio of 1)", the scale its table uses.
 - **Keyboard:** a table is a Tab stop only when it scrolls.
 
+## 2026-12-26: the 2002 associations are worded as suggestive (branch feat/gtm-m9-cluster-intervals)
+
+- **Wider intervals, computed after:** Part 2's intervals assumed that each condition works the same way in every department.
+  If it may differ, all four widen and none of the 12 conditions survives a Holm adjustment. Urban share is the firmest:
+  −0.29 (−0.54 to −0.04). The pre-registered labels and tables stand.
+- **README, model card and site** call the urban share the firmest association, and suggestive; they said it held under
+  every check.
+- **Also said now:** earlier emigration did not detectably beat one national rate; Part 4's intervals for people's traits are
+  too narrow; whole households that left could explain the urban share.
+
 ## 2026-12-26: seven accessibility fixes on the site (branch feat/gtm-m9-site-access)
 
 The page looks the same at normal sizes.

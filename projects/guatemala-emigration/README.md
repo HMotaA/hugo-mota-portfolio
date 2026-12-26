@@ -25,16 +25,19 @@ neighbouring municipalities resemble each other.
 
 1. **Nothing predicted detectably better than earlier emigration** ([prediction](docs/results-prediction.md)). Predicting
    a held-out department, no richer model beat the baseline that uses only the department's 1992–2002 emigration.
-   The best gain was 0.32 points of mean absolute error. But with 18 departments a gain had to be at
+   The best gain was 0.32 points of mean absolute error. Earlier emigration itself did not detectably beat one national
+   rate (0.56 points better, 95% interval −0.02 to 1.11). But with 18 departments a gain had to be at
    least 0.70 to 1.31 points, depending on the model, to be found 4 times in 5 (computed after), so this reads "not detectable here", not "the richer models do not help".
    On the 4 test departments, opened once, gradient boosting did better by 0.79 points, over the 0.5-point bar, so by the
    rule set in advance they question this finding without naming a winner.
-2. **The urban share is the only association that holds under every Part 2 check** ([Part 2](docs/results-part2.md)).
+2. **The urban share is the firmest association, and still only suggestive** ([Part 2](docs/results-part2.md)).
    Within the same department, municipalities with a 20-point higher urban share, the usual spread inside a
    department, had about 20% lower odds of a household with a recent emigrant. Education and the distance to the Mexican border do not survive a Holm
    adjustment across the 12 coefficients; education's interval reaches 0 when a spatial term links each
    municipality to its 5 nearest neighbours; the border
-   distance and earlier emigration lose their signal once a spatial term is added. In Part 4's model of people the
+   distance and earlier emigration lose their signal once a spatial term is added. If an association may differ by
+   department, all four intervals widen and none survives Holm; the urban share's still excludes no association
+   (computed after). In Part 4's model of people the
    urban share points the same way, but it does not survive a Holm adjustment there (p = 0.17).
 3. **Municipalities do not fall into stable types** ([Part 3, municipalities](docs/results-part3-municipios.md)).
    No number of types passes the rule; the 2-type fallback is reported as unstable. One of its two types had 2.1 times

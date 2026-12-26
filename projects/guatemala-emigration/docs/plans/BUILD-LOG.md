@@ -1101,6 +1101,17 @@ Nothing else in M3 waits on this choice.
   outline would read as a department border. The table carries the classes in words.
 - **Found on the way:** `npm run gen:types` and `npm run budgets` name scripts that do not exist.
 
+### Intervals by department for Part 2 (branch feat/gtm-m9-cluster-intervals, 2026-12-26)
+
+- **Found by** a fresh Claude agent told to examine the study as a PhD panel would. No earlier review had raised it: the audits
+  checked that the intervals were computed as the rule says, not whether the rule's intervals fit 18 clusters.
+- **Method:** delete-one-department jackknife (t, 17 degrees of freedom) with the study's own fitter, and a random slope by
+  department (`mgcv`, REML). Committed at d045538 before the run on all 12 coefficients; three had been seen in the
+  examiner's faster version, which gave the same intervals to two decimals.
+- **Lesson:** an audit of intervals should ask which differences between clusters they leave out.
+- **Not done:** the same for Part 4's odds ratios (needs refits on the census cells), and the promised target of emigrants
+  per 1,000 people.
+
 ### Final review, PR D: code (branch feat/gtm-m9-code, cut at 34931d7, 2026-12-26)
 
 - **Stale parts (F24):** `src/run_inputs.py` keeps a SHA-256 of each input beside the saved parts. Not covered: a change
