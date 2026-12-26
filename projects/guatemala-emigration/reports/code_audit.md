@@ -469,7 +469,7 @@ FAIL  11 problem(s) in 3 workflow file(s)
 > vitest run
 
 
- RUN  v5.1.1 /Users/hm/gtm-work/gate/wt/projects/guatemala-emigration/site
+ RUN  v5.1.1 <project>/site
 
 Not implemented: Window's scrollBy() method
 Not implemented: Window's scrollBy() method

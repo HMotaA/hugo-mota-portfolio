@@ -1274,3 +1274,11 @@ Each study committed its rule before its numbers. Methods are named in full in e
 - **Not redone:** the score on the 4 departments set aside, which are not a clean holdout.
 - **My mistake:** the audit card had flagged that the variances were not read (C3), and I left the flag instead of reading them. Lesson: "converged" is not evidence; read every variance, and confirm one near 0 by
   a second search.
+
+### Everything else of 2026-12-26 (branch feat/gtm-m9-part4-departments; replaces pull requests 42 and 43)
+
+- **Every other published fit checked** (`docs/checks/fit-audit/`): 349 sound, 32 stopped before their best answer and are corrected on their pages, 178 not checked, each with its reason. The two municipality types were not
+  the best two-type split; a program I wrote apart gives the same better answer (`two_types_own_em.py`).
+- **Code review:** two Claude agents read every file of `src`, `scripts`, `site` and `docs/checks`. No published number changed. Functions at grade C went from 23 to 14.
+- **A new gate,** `scripts/fit_gate.py`: every published fit needs a second method, or a reason.
+- **My mistakes:** I ran a full gate once on an old commit, and a wording fix of mine failed the interval check after I had skipped it. Lesson: run the text gates before every full one.
