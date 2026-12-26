@@ -50,7 +50,8 @@ describe("Manifest", () => {
   it("shows ten blank rows and a status line while loading", () => {
     vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>(() => undefined)));
     const { container } = render(<Manifest base="/" />);
-    expect(screen.getByRole("status").textContent).toBe("Loading the manifest");
+    expect(screen.getByText("Loading the manifest")).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toBe("");
     const blank = container.querySelector(".manifest-blank");
     expect(blank?.getAttribute("aria-hidden")).toBe("true");
     expect(blank?.querySelectorAll(".manifest-blank-row")).toHaveLength(BLANK_ROWS);
@@ -71,7 +72,8 @@ describe("Manifest", () => {
     expect(lead?.nextElementSibling?.nextElementSibling?.className).toBe("size-warning");
     expect(container.querySelectorAll(".manifest tbody tr")).toHaveLength(10);
     expect(container.querySelectorAll(".size-warning tbody tr")).toHaveLength(3);
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByText("Loading the manifest")).toBeNull();
+    expect(screen.getByRole("status").textContent).toBe("");
   });
 
   it("says no group meets the rule and links the suppression code when the file is missing", async () => {

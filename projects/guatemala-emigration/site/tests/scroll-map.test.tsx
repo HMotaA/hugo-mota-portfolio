@@ -69,9 +69,11 @@ describe("ScrollMap states", () => {
   it("shows a loading line first, then the stage, legend, five steps and the ecological sentence", async () => {
     serve();
     const { container } = render(<ScrollMap base="/b/" />);
-    expect(screen.getByRole("status").textContent).toBe("Loading the map");
+    expect(screen.getByText("Loading the map")).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toBe("");
     await waitFor(() => expect(container.querySelector("svg.map-stage")).not.toBeNull());
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByText("Loading the map")).toBeNull();
+    expect(screen.getByRole("status").textContent).toBe("");
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Where and when");
     expect(container.querySelectorAll(".map-steps > li")).toHaveLength(5);
     expect(container.querySelector(".map-legend")).not.toBeNull();

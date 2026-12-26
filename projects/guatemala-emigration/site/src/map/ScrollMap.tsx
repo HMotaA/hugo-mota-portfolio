@@ -2,6 +2,7 @@
 // every state.
 import { useEffect, useRef, useState } from "react";
 import type { Board, Gap, Years } from "../data/types";
+import { LoadStatus, useRetryFocus } from "../data/LoadStatus";
 import { TableScroll } from "../data/TableScroll";
 import "./map.css";
 import { gapItems, MapLegend } from "./MapLegend";
@@ -100,7 +101,8 @@ function FigureTables({ board, years, gap }: { board: Board; years: Years; gap: 
 }
 
 export function ScrollMap({ base }: { base: string }) {
-  const { state, retry } = useMapData(base);
+  const { state, retry, retried } = useMapData(base);
+  const { heading, onRetry } = useRetryFocus(retry);
   const [step, setStep] = useState(1);
   const [table, setTable] = useState(false);
   const steps = useRef<HTMLOListElement>(null);
@@ -125,12 +127,13 @@ export function ScrollMap({ base }: { base: string }) {
     return () => io.disconnect();
   }, [ready]);
   return (
-    <section id="map" className="scroll-map" aria-labelledby="map-heading">
-      <h2 id="map-heading">Where and when</h2>
+    <section id="map" className="scroll-map" aria-labelledby="map-heading" data-load={state.status}>
+      <h2 id="map-heading" ref={heading} tabIndex={-1}>
+        Where and when
+      </h2>
+      <LoadStatus status={state.status} retried={retried} what="Map" />
       {state.status === "loading" ? (
-        <div className="map-placeholder" role="status">
-          Loading the map
-        </div>
+        <div className="map-placeholder">Loading the map</div>
       ) : null}
       {state.status === "empty" ? (
         <p className="map-message">
@@ -141,7 +144,7 @@ export function ScrollMap({ base }: { base: string }) {
       {state.status === "error" ? (
         <div className="map-message" role="alert">
           <p>The map data did not load.</p>
-          <button type="button" onClick={retry}>
+          <button type="button" onClick={onRetry}>
             Retry
           </button>
         </div>

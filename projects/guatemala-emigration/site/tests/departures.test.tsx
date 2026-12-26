@@ -49,7 +49,8 @@ describe("Departures", () => {
   it("shows a blank board of 22 rows and a status line while loading", () => {
     vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>(() => undefined)));
     const { container } = render(<Departures base="/" />);
-    expect(screen.getByRole("status").textContent).toBe("Loading departures");
+    expect(screen.getByText("Loading departures")).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toBe("");
     const blank = container.querySelector(".board-blank");
     expect(blank?.getAttribute("aria-hidden")).toBe("true");
     expect(blank?.querySelectorAll(".board-blank-row")).toHaveLength(BLANK_ROWS);
@@ -66,7 +67,8 @@ describe("Departures", () => {
       "National rate: 4.03% of households (129,614 of 3,213,140 in published municipalities). Near means within 1 percentage point of it. " +
         "A lower bound: households that left whole are not counted.",
     );
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByText("Loading departures")).toBeNull();
+    expect(screen.getByRole("status").textContent).toBe("");
     expect(container.querySelector(".board-blank")).toBeNull();
   });
 

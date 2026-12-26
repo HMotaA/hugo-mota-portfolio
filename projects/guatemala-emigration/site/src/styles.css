@@ -86,6 +86,17 @@ h3 {
   transform: none;
 }
 
+/* Read by screen readers only: the line that says a section has loaded after a retry. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* A wide table scrolls in its own box, so the page never scrolls sideways (WCAG 1.4.10 and 1.4.12). */
 .table-scroll {
   overflow-x: auto;

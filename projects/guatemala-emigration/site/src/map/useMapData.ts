@@ -40,8 +40,11 @@ export async function loadMapData(base: string, fetcher: Fetcher): Promise<MapDa
   return { shapes: parseTopology(topo), board, years, gap };
 }
 
-/** The map data's load state and a retry that loads again from the start. */
-export function useMapData(base: string, fetcher: Fetcher = defaultFetch): { state: LoadState; retry: () => void } {
+/** The map data's load state, a retry that loads again from the start, and whether it has been retried. */
+export function useMapData(
+  base: string,
+  fetcher: Fetcher = defaultFetch,
+): { state: LoadState; retry: () => void; retried: boolean } {
   const [state, setState] = useState<LoadState>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -62,5 +65,5 @@ export function useMapData(base: string, fetcher: Fetcher = defaultFetch): { sta
     setState({ status: "loading" });
     setAttempt((a) => a + 1);
   }, []);
-  return { state, retry };
+  return { state, retry, retried: attempt > 0 };
 }
