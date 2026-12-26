@@ -2,7 +2,7 @@
 
 Run from the project root:
   .venv/bin/python docs/checks/municipal-history/predict.py fast     (reproduce (b), then the quick models)
-  .venv/bin/python docs/checks/municipal-history/predict.py slow     (the four richer models, 4 processes, resumable)
+  .venv/bin/python docs/checks/municipal-history/predict.py slow     (the four richer models, 3 processes, resumable)
   .venv/bin/python docs/checks/municipal-history/predict.py tables   (scores and gains)
 """
 
@@ -109,8 +109,8 @@ def slow() -> None:
     names = ["e_lineal", "e", "d", "c"]
     jobs = [(m, depts[0], seeds[0], "published") for m in names]
     jobs += [(m, d, s, "h") for m in names for d, s in zip(depts, seeds, strict=True)]
-    jobs += [("d", d, s, "shuffled") for d, s in zip(depts, seeds, strict=True)]
-    with ProcessPoolExecutor(max_workers=4) as pool:
+    jobs[4:4] = [("d", d, s, "shuffled") for d, s in zip(depts, seeds, strict=True)]
+    with ProcessPoolExecutor(max_workers=3) as pool:
         for i, name in enumerate(pool.map(slow_job, jobs)):
             print(i + 1, "of", len(jobs), name, flush=True)
 

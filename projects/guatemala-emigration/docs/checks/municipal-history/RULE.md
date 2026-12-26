@@ -113,3 +113,11 @@ to make the whole slope false (the ratio of best to worst reporting, across the 
 
 The municipal table, predictions and temporary files stay in `~/gtm-work/municipal-history/`. Here: this rule, the scripts, tables of
 scores and coefficients (rounded), development totals, and the README. No municipal or department count, share, residual or prediction.
+
+## Amendment 1 (2026-12-26, 09:20)
+
+What was already seen: the quick prediction models in the three versions and the associations of version "any". No shuffle, simulation or richer model.
+- **Fewer repeats:** 100 shuffles and 100 simulated data sets per setting, not 200 (the planted link stays at 50). The Mac restarted in the middle of the
+  run and the time left is shorter. The 97.5th percentiles are therefore rougher. No threshold or setting changes.
+- **Reading the household file:** the first read stopped on place names that hold quotes, so the reader now accepts them. The household and emigrant-household
+  counts must still equal the study's in each of the 266 municipalities.

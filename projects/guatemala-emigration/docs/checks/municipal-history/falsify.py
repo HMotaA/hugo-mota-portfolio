@@ -22,12 +22,12 @@ from src.part2 import fit
 from src.predict_base import EARLIER, emp_logit
 
 SETTINGS = {  # name: (SD of logit reporting, share misdated, true link, runs)
-    "none": (0.0, 0.0, 0.0, 200),
-    "plausible": (0.5, 0.10, 0.0, 200),
-    "harsh": (1.0, 0.25, 0.0, 200),
+    "none": (0.0, 0.0, 0.0, 100),
+    "plausible": (0.5, 0.10, 0.0, 100),
+    "harsh": (1.0, 0.25, 0.0, 100),
     "planted": (0.0, 0.0, 0.5, 50),
 }
-SHUFFLES = 200
+SHUFFLES = 100
 
 
 def slope(x: pd.DataFrame) -> float:
@@ -80,9 +80,9 @@ def job(args: tuple[str, int]) -> dict:
 
 
 def main() -> None:
-    """Run every shuffle and simulation on 4 processes; write their summary."""
+    """Run every shuffle and simulation on 3 processes; write their summary."""
     jobs = [("shuffle", i) for i in range(SHUFFLES)] + [(s, i) for s, v in SETTINGS.items() for i in range(v[3])]
-    with ProcessPoolExecutor(max_workers=4) as pool:
+    with ProcessPoolExecutor(max_workers=3) as pool:
         t = pd.DataFrame(list(pool.map(job, jobs, chunksize=5)))
     t.to_csv(c.WORK / "falsify_runs.csv", index=False)
     rows = []

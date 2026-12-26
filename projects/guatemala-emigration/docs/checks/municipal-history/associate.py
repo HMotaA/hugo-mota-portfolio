@@ -45,7 +45,7 @@ def jackknife(frame: pd.DataFrame, specs: list, keys: list) -> pd.DataFrame:
     """Return each coefficient with its leave-one-department-out interval, t with 17 degrees of freedom."""
     departments = sorted(frame["departamento"].unique())
     parts = [(frame, "gam"), *((frame[frame["departamento"] != g], "bam") for g in departments)]
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
         fits = list(pool.map(lambda p: estimates(fit(p[0], specs, Path("src/glmm.R"), p[1]))[keys], parts))
     full, rest, k = fits[0], pd.concat(fits[1:], axis=1), len(departments)
     ee = np.sqrt((k - 1) / k * rest.sub(full, axis=0).pow(2).sum(axis=1))

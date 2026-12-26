@@ -19,7 +19,7 @@ from src.target2018 import DEPT_CODES
 HERE = Path("docs/checks/municipal-history")
 WORK = Path.home() / "gtm-work" / "municipal-history"
 CROSSWALK = "data/crosswalk/crosswalk_2018_to_2002.csv"
-OPTIONS = "header = true, all_varchar = true"
+OPTIONS = "header = true, all_varchar = true, delim = ',', quote = '\"', escape = '\"', strict_mode = false"  # names hold quotes
 KEY = "CAST(trim(MUNICIPIO) AS BIGINT) AS muni, CAST(trim(NUM_VIVIENDA) AS BIGINT) AS viv, " \
       "CAST(trim(NUM_HOGAR) AS BIGINT) AS hogar"
 QUERY = """
@@ -55,7 +55,7 @@ def run(query: str, files: list[str], locked: list[int]) -> pd.DataFrame:
     failed = ""
     try:
         with duckdb.connect() as con:
-            con.execute("SET threads = 4")
+            con.execute("SET threads = 3")
             return con.execute(sql, files).df()
     except duckdb.Error as e:
         failed = type(e).__name__
