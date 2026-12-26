@@ -19,6 +19,8 @@ from typing import Any
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from src.cli import arguments
+
 SHEET_SEED = 20261218
 BATCH = 24
 GRID_COLS, GRID_ROWS = 4, 6
@@ -120,7 +122,8 @@ def main(argv: list[str]) -> int:
     if argv[:1] != ["make"]:
         raise SystemExit("usage: python -m src.blind_sheets make [eval_dir crops_dir sheets_dir keys_dir]")
     defaults = ["data/eval", "data/cells/crops", "data/eval/sheets", str(DEFAULT_KEYS)]
-    eval_dir, crops_dir, sheets_dir, keys_dir = [Path(a) for a in (argv[1:] or defaults)]
+    given = arguments(argv[1:] or defaults, "eval_dir crops_dir sheets_dir keys_dir")
+    eval_dir, crops_dir, sheets_dir, keys_dir = (Path(a) for a in given)
     manifest = make(eval_dir, crops_dir, sheets_dir, keys_dir)
     (eval_dir / "sheets.jsonl").write_text(
         "".join(json.dumps(m, allow_nan=False) + "\n" for m in manifest), encoding="utf-8"

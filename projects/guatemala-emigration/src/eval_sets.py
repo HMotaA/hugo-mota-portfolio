@@ -363,7 +363,8 @@ def draw_main(argv: list[str]) -> int:
         raise ValueError(f"draw needs the prereg commit first; got {argv[:1]}")
     defaults = ["data/cells/index.jsonl", "data/eval/hard_set.jsonl", "data/ine2002", "data/eval"]
     commit = argv[0]
-    index, hard, ine_dir, out = [Path(a) for a in (argv[1:] or defaults)]
+    given = arguments(argv[1:] or defaults, "index hard ine_dir out")
+    index, hard, ine_dir, out = (Path(a) for a in given)
     cells = [json.loads(line) for line in index.read_text(encoding="utf-8").splitlines()]
     hard_ids = {json.loads(line)["cell_id"] for line in hard.read_text(encoding="utf-8").splitlines()}
     d = draw_sets(cells, hard_ids, printed_checks(ine_dir))

@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import math
 import platform
 import sys
 import time
@@ -19,6 +20,7 @@ from torch import nn
 
 from src import reader_data as rd
 from src import reader_model as rm
+from src.cli import arguments
 
 TEMPERATURES = [round(0.5 + 0.05 * i, 2) for i in range(91)]
 MIN_PROB = 1e-300
@@ -184,11 +186,20 @@ def train(  # noqa: PLR0913 - one run's inputs, passed explicitly
     return model, record
 
 
+def finite(value: Any) -> Any:  # noqa: ANN401 - any JSON value
+    """Return the value with each NaN or infinity as None, so a run that diverged still leaves its card."""
+    if isinstance(value, dict):
+        return {k: finite(v) for k, v in value.items()}
+    if isinstance(value, list | tuple):
+        return [finite(v) for v in value]
+    return None if isinstance(value, float) and not math.isfinite(value) else value
+
+
 def main(argv: list[str]) -> int:
     """CLI: [config_yaml seed out_dir device [drop_a1]]; trains one run and writes weights.pt and card.json."""
     args = argv or DEFAULT_ARGS
-    cfg_path, seed_s, out_s, device = args[:RUN_ARGS]
-    drop_a1 = len(args) > RUN_ARGS and args[RUN_ARGS] == "drop_a1"
+    drop_a1 = len(args) == RUN_ARGS + 1 and args[RUN_ARGS] == "drop_a1"
+    cfg_path, seed_s, out_s, device = arguments(args[:-1] if drop_a1 else args, "config_yaml seed out_dir device")
     cfg = yaml.safe_load(Path(cfg_path).read_text(encoding="utf-8"))
     index_path, split_path = (
         Path("data/cells/index.jsonl"),
@@ -229,7 +240,7 @@ def main(argv: list[str]) -> int:
             "wall_seconds": round(time.time() - started, 1),
         }
     )
-    (out / "card.json").write_text(json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    (out / "card.json").write_text(json.dumps(finite(record), indent=2, allow_nan=False) + "\n", encoding="utf-8")
     summary = {k: record[k] for k in ("seed", "best_epoch", "best_val_cer", "temperature")}
     print(json.dumps(summary))  # noqa: T201 - one result line
     return 0

@@ -24,7 +24,7 @@ def load_inputs(long_path: Path, keys_path: Path) -> pd.DataFrame:
     long = long[~long["estado"].fillna("").str.startswith("promedio")]
     out = long.merge(keys, on=ROW_KEY, how="left", validate="many_to_one")
     if out["muni_2002"].isna().any():
-        first = out.loc[out["muni_2002"].isna(), ROW_KEY].iloc[0].tolist()
+        first = out.loc[out["muni_2002"].isna(), ROW_KEY].astype(str).iloc[0].tolist()
         raise ValueError(f"rows without a municipality code: the key file misses (cuadro, departamento, fila) {first}")
     out["muni_2002"] = out["muni_2002"].astype("int64")
     out["valor"] = out["valor"].astype("float64")

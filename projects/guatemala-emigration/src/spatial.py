@@ -31,7 +31,7 @@ def weights(edges: pd.DataFrame, ids: list[int], cap_km: float) -> np.ndarray:
     for a, b in zip(e["muni_a"], e["muni_b"], strict=True):
         w[pos[a], pos[b]] = w[pos[b], pos[a]] = 1.0
     if (w.sum(axis=1) == 0).any():
-        alone = [m for m in ids if w[pos[m]].sum() == 0]
+        alone = [m for m, total in zip(ids, w.sum(axis=1), strict=True) if total == 0]
         raise ValueError(f"municipality without neighbours: {alone}")
     weights: np.ndarray = w / w.sum(axis=1, keepdims=True)
     return weights

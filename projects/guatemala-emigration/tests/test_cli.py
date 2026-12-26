@@ -2,12 +2,14 @@
 
 import ast
 import importlib
+import json
+import math
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
-from src import dataset, part4_data, spatial
+from src import dataset, part4_data, reader_train, spatial
 from src.cli import arguments
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +20,13 @@ FIXED = {
     "target2018": 6, "types_muni": 5,
 }  # fmt: skip
 DEFAULTS = {"cells": 4, "crops": 4, "eval_sets": 5, "reader_data": 3}
+# Each checks its own count (some take optional arguments); compare and predict_ml_posthoc only unpack a job here.
+COUNTED = {
+    "compare", "emigrant_years", "gap_map", "geo_match", "gmm_full_check", "part4_addback", "part4_outputs",
+    "part4_robust", "predict_ml_posthoc", "remittances", "site_export", "spatial_refits", "spatial_stability",
+}  # fmt: skip
+# Two command lines of variable length still fail without naming an argument.
+OPEN = {"seed_check", "sensitivity"}
 # Run once on the held-out departments and never again: their code stays as it ran.
 ONCE = {"step9", "part4_locked"}
 
@@ -38,36 +47,86 @@ def test_a_wrong_count_stops_before_any_file_is_read(name: str, count: int, chan
         importlib.import_module(f"src.{name}").main(given)
 
 
-def test_no_main_unpacks_its_arguments_uncounted() -> None:
-    """`a, b = argv` or `(Path(a) for a in argv)` gives an error that names nothing."""
-    bad = []
+def unpackings(path: Path) -> list[tuple[ast.Assign, str]]:
+    """Return each tuple assignment fed by the command line, with the source that feeds it."""
+    out = []
+    for function in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if isinstance(function, ast.FunctionDef):
+            given = {}
+            for node in function.body:
+                if isinstance(node, ast.Assign):
+                    code = ast.unparse(node.value)
+                    code = given["given"] if code.endswith("in given)") else code
+                    given[ast.unparse(node.targets[0])] = code
+                    if isinstance(node.targets[0], ast.Tuple) and "arg" in code and "len(" not in code:
+                        out.append((node, code))
+    return out
+
+
+def test_every_command_line_counts_and_names_its_arguments_in_order() -> None:
+    """`a, b = argv` names nothing when it fails, and names in another order than the values would mislead."""
+    bare, wrong, seen = [], [], 0
     for path in sorted((ROOT / "src").glob("*.py")):
-        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
-            if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Tuple) and path.stem in FIXED:
-                code = ast.unparse(node.value)
-                if "argv" in code and "arguments(" not in code:
-                    bad.append(path.stem)
-    assert bad == []
+        for node, code in unpackings(path):
+            if "arguments(" not in code:
+                bare.append(path.stem)
+                continue
+            seen += 1
+            names = ast.unparse(node.targets[0]).strip("()").replace(",", "")
+            if not names.startswith("rule *") and f"'{names}'" not in code:
+                aliases = {"cfg_path seed_s out_s device": "config_yaml seed out_dir device"}
+                if f"'{aliases.get(names)}'" not in code:
+                    wrong.append(f"{path.stem}: {names}")
+    assert seen == len(FIXED) + len(DEFAULTS) + 3
+    assert wrong == []
+    assert set(bare) == COUNTED | OPEN | ONCE
 
 
 def test_written_reports_refuse_a_nan() -> None:
-    """Every json.dumps whose text goes to a file passes allow_nan=False: a NaN is not valid JSON."""
+    """Every json.dumps passes allow_nan=False, unless it is only printed or searched: a NaN is not valid JSON."""
     bad, seen = [], 0
     for path in sorted((ROOT / "src").glob("*.py")):
         if path.stem in ONCE or path.stem.startswith("agent_"):
             continue
-        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
-            if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)):
-                continue
-            if node.func.attr != "write_text":
-                continue
-            for call in ast.walk(node):
-                if isinstance(call, ast.Call) and ast.unparse(call.func) == "json.dumps":
-                    seen += 1
-                    if not any(k.arg == "allow_nan" and ast.unparse(k.value) == "False" for k in call.keywords):
-                        bad.append(f"{path.stem}:{call.lineno}")
-    assert seen > 20  # the scan found the writers
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
+        shown = [c for c in calls if ast.unparse(c.func) in {"print", "sys.stdout.write", "re.findall"}]
+        exempt = {id(n) for c in shown for n in ast.walk(c)}
+        for call in calls:
+            if ast.unparse(call.func) == "json.dumps" and id(call) not in exempt:
+                seen += 1
+                if not any(k.arg == "allow_nan" and ast.unparse(k.value) == "False" for k in call.keywords):
+                    bad.append(f"{path.stem}:{call.lineno}")
+    assert seen > 30
     assert bad == []
+
+
+@pytest.mark.parametrize(
+    ("name", "given", "message"),
+    [
+        ("eval_sets", ["draw", "abcdef1", "x"], "expected 4 arguments: index hard ine_dir out; got 1"),
+        ("blind_sheets", ["make", "x"], "expected 4 arguments: eval_dir crops_dir sheets_dir keys_dir; got 1"),
+        ("reader_train", ["a", "1"], "expected 4 arguments: config_yaml seed out_dir device; got 2"),
+        (
+            "reader_train",
+            ["a", "1", "o", "c", "x"],
+            "expected 4 arguments: config_yaml seed out_dir device; got 5",
+        ),
+    ],
+)
+def test_optional_arguments_are_counted_too(name: str, given: list[str], message: str) -> None:
+    with pytest.raises(ValueError, match=f"^{message}$"):
+        importlib.import_module(f"src.{name}").main(given)
+
+
+def test_a_diverged_training_run_still_leaves_a_card() -> None:
+    """The card keeps the finite values and writes null for a NaN loss, so the run is not repeated from zero."""
+    card = {"best_epoch": 1, "history": [{"loss": 0.5}, {"loss": math.nan}], "pair": (math.inf, 2)}
+    safe = reader_train.finite(card)
+    assert safe == {"best_epoch": 1, "history": [{"loss": 0.5}, {"loss": None}], "pair": [None, 2]}
+    json.dumps(safe, allow_nan=False)
+    source = (ROOT / "src" / "reader_train.py").read_text(encoding="utf-8")
+    assert "json.dumps(finite(record)" in source
 
 
 def test_messages_name_the_municipality() -> None:

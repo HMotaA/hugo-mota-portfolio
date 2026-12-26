@@ -115,7 +115,7 @@ def main(argv: list[str]) -> int:
     manifest = []
     for d in range(1, N_DRAWS + 1):
         draw = make_draw(d, cols, cand, checks)
-        text = json.dumps(draw, ensure_ascii=False, sort_keys=True) + "\n"
+        text = json.dumps(draw, ensure_ascii=False, sort_keys=True, allow_nan=False) + "\n"
         (out_dir / f"draw_{d}.json").write_text(text, encoding="utf-8")
         manifest.append(
             {
