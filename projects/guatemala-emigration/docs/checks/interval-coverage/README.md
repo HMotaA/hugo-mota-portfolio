@@ -171,8 +171,8 @@ So the border distance's interval no longer excludes 0. Its random-slope interva
 - **Slopes alike in neighbouring departments make every interval too narrow.** With a correlation of 0.3 between adjoining
   departments the random slope covers 85.9%. With 0.6 it covers 71.4%. The bootstrap covers 0.6 and 0.4 points more. No
   interval repairs this, so by the plan's rule the random slope stays for the urban share. The real data cannot say how
-  alike slopes are. This concerns the average slope of a wider population of departments: the random slope still covers the
-  average of these 18 in 97.6% and 96.6% of datasets.
+  alike slopes are. This concerns the average slope of a wider population of departments: for the
+  average of the study's own departments, the random slope still covers 97.6% and 96.6%.
 - **A missing condition biases the estimate itself** (below).
 
 ### Results by arm
