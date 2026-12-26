@@ -8,6 +8,7 @@ before the main run (`PLAN.md`, commit b089148); the rules below are the plan's.
 **For the urban share, trust the random-slope interval with t on 17 degrees of freedom: −0.22 (−0.42 to −0.01),
 p = 0.039.** By the rule fixed in the plan (coverage of 93% to 97% at an SD of slopes of 0.15 and 0.3), three of the
 five intervals hold: this one, the jackknife and CR2. This one has the most power.
+It also held on data its own model did not generate (below).
 
 - **The published interval, −0.29 (−0.43 to −0.15), is right only if every department has the same slope.** It then
   covers 94.9%. With slopes that differ by a standard deviation (SD) of 0.15 it covers 90.0%, and with 0.3, 78.2%. Its
@@ -79,6 +80,75 @@ power only because it also finds effects that are not there.
 
 All arms, with bias, widths, the jackknife with t on 12 for the urban share and the sensitivity arms: `coverage.csv`.
 
+## Data the random-slope model did not generate (2026-12-26)
+
+A statistician who refereed the work pointed out that the simulation above partly favours the random slope, because it
+draws data from that same model. The addendum to `PLAN.md` (commit 01c45bc) fixed five new arms and what would withdraw the
+recommendation, before any was run: random-slope coverage under 93% in any of arms 1 to 4. Descriptive, computed after.
+
+**The recommendation stands.** The random slope with t on 17 covers 94.3% to 95.1% in all five arms. The jackknife (93.6%
+to 94.5%) and CR2 (94.2% to 94.9%) also hold, with less power: with all three problems together, 80.8% for the random
+slope against 74.0% and 73.2%. The published interval covers 81.5% to 85.5%, and its false positives are 14.1% to 18.7%.
+
+Percent of simulated datasets, with 95% Monte Carlo intervals. The SD of slopes is 0.24, the data's estimate. Coverage pools a
+true effect of 0 and one of −0.293 (4,000 datasets); false positives and power have 2,000 each.
+
+| Arm | Interval | Coverage (should be 95) | False positives (should be 5) | Power |
+|---|---|---|---|---|
+| 0. Plain, reference | model-based, z (published) | 83.3 (82.1–84.4) | 16.2 (14.7–17.9) | 91.7 (90.4–92.8) |
+| 0. Plain, reference | jackknife, t17 | 93.8 (93.0–94.5) | 6.3 (5.3–7.5) | 73.2 (71.3–75.1) |
+| 0. Plain, reference | random slope, t17 | 94.3 (93.5–95.0) | 5.7 (4.8–6.8) | 79.4 (77.6–81.1) |
+| 0. Plain, reference | CR2, Satterthwaite t | 94.2 (93.4–94.9) | 6.0 (5.0–7.1) | 72.2 (70.1–74.1) |
+| 1. Neighbours correlated | model-based, z (published) | 81.5 (80.2–82.6) | 18.7 (17.1–20.5) | 91.5 (90.2–92.6) |
+| 1. Neighbours correlated | jackknife, t17 | 94.2 (93.4–94.9) | 5.2 (4.4–6.3) | 70.1 (68.1–72.1) |
+| 1. Neighbours correlated | random slope, t17 | 94.4 (93.6–95.1) | 5.8 (4.9–6.9) | 78.8 (77.0–80.5) |
+| 1. Neighbours correlated | CR2, Satterthwaite t | 94.6 (93.9–95.3) | 4.9 (4.0–5.9) | 68.8 (66.7–70.7) |
+| 2. Heavy-tailed slopes | model-based, z (published) | 85.5 (84.4–86.6) | 14.1 (12.6–15.6) | 92.4 (91.2–93.5) |
+| 2. Heavy-tailed slopes | jackknife, t17 | 94.0 (93.3–94.7) | 6.0 (5.0–7.1) | 78.5 (76.6–80.2) |
+| 2. Heavy-tailed slopes | random slope, t17 | 95.1 (94.4–95.7) | 4.8 (4.0–5.9) | 81.5 (79.7–83.1) |
+| 2. Heavy-tailed slopes | CR2, Satterthwaite t | 94.8 (94.0–95.4) | 5.3 (4.4–6.4) | 77.0 (75.2–78.8) |
+| 3. Other slopes vary | model-based, z (published) | 83.5 (82.3–84.6) | 15.8 (14.3–17.5) | 91.9 (90.6–93.0) |
+| 3. Other slopes vary | jackknife, t17 | 93.6 (92.8–94.3) | 6.3 (5.3–7.5) | 71.2 (69.2–73.2) |
+| 3. Other slopes vary | random slope, t17 | 94.3 (93.5–95.0) | 5.5 (4.5–6.5) | 78.2 (76.3–79.9) |
+| 3. Other slopes vary | CR2, Satterthwaite t | 94.2 (93.4–94.9) | 5.8 (4.8–6.9) | 70.0 (67.9–71.9) |
+| 4. All three | model-based, z (published) | 82.2 (81.0–83.3) | 18.6 (16.9–20.3) | 92.3 (91.0–93.4) |
+| 4. All three | jackknife, t17 | 94.5 (93.7–95.2) | 5.6 (4.7–6.7) | 74.0 (72.1–75.9) |
+| 4. All three | random slope, t17 | 94.6 (93.9–95.3) | 5.7 (4.8–6.8) | 80.8 (79.0–82.5) |
+| 4. All three | CR2, Satterthwaite t | 94.9 (94.2–95.5) | 5.3 (4.4–6.4) | 73.2 (71.2–75.1) |
+
+- **Neighbours:** all the municipality variance follows the 5-nearest-neighbour graph. The fitted municipality effects
+  then have an average Moran's I of 0.17, the same as the real urban model on that graph. An average of 0.20 could not be
+  reached with this process.
+- **Heavy tails:** slopes from a t with 3 degrees of freedom. **Other slopes:** those of earlier emigration and the two
+  distances also vary by department, each with an SD of 0.24.
+- No fit failed. The average error of every estimate is below 0.01. A second path, by p-values, gives the same table.
+- **Still not tested:** slopes that are themselves alike between neighbouring departments, slopes related to a
+  department's size, and a missing condition that follows the map together with the urban share.
+
+### The recommended interval on every condition
+
+Random slope with t on 17 for 11 conditions, and the jackknife with t on 17 for earlier emigration, which has one value per
+department. Holm over the 12. Computed from `../cluster-intervals/part2_departments.csv`; values in
+`recommended_intervals.csv`.
+
+| Condition | Estimate (95% interval) | p | Holm |
+|---|---|---|---|
+| Distance to the Mexican border | −0.53 (−1.01 to −0.05) | 0.032 | 0.39 |
+| Urban share | −0.22 (−0.42 to −0.01) | 0.039 | 0.43 |
+| Earlier emigration 1992–2002 (jackknife) | +0.72 (+0.02 to +1.41) | 0.044 | 0.44 |
+| Education | +0.32 (−0.04 to +0.67) | 0.077 | 0.69 |
+| Services | +0.23 (−0.04 to +0.51) | 0.089 | 0.71 |
+| Maya language | −0.51 (−1.23 to +0.20) | 0.148 | 1.00 |
+| Maya self-identification | −0.40 (−1.03 to +0.23) | 0.198 | 1.00 |
+| Age structure | +0.14 (−0.11 to +0.38) | 0.250 | 1.00 |
+| Housing | −0.17 (−0.50 to +0.16) | 0.292 | 1.00 |
+| Farm work | +0.09 (−0.11 to +0.29) | 0.338 | 1.00 |
+| Labour | +0.06 (−0.17 to +0.29) | 0.603 | 1.00 |
+| Distance to the capital | +0.04 (−0.36 to +0.43) | 0.848 | 1.00 |
+
+Three intervals exclude 0: the border distance, the urban share and earlier emigration. **None of the 12 survives the
+Holm adjustment.** The simulation tested this interval for the urban share only, not for the other conditions.
+
 ## Checks
 
 - **The simulator is sound.** With equal slopes the urban share's model-based interval covers 94.9% and 95.2% (true
@@ -99,9 +169,9 @@ All arms, with bias, widths, the jackknife with t on 12 for the urban share and 
 - **"The truth" is the average slope across departments like these 18,** not only the average of these 18. For the
   latter, the published interval still covers only 88.2% at an SD of 0.3, and the others cover 97% or more.
 - **The simulation assumes the study's own model:** normal department and municipality effects and slopes, and independent
-  neighbours. The real residuals cluster on the map, which this does not test; nor does it test bias from
-  households that left entirely, or from conditions the study does not measure.
-- **Only the urban share's own slope varies.** Its parents' slopes stay equal across departments.
+  neighbours. The five arms above relax the slopes' shape and the neighbours for the urban share, not for earlier
+  emigration. Nothing here tests bias from households that left entirely, or from conditions the study does not measure.
+- **Only the condition's own slope varies** in the main table. For the urban share, arms 3 and 4 above relax that.
 - **One condition at a time.** No interval here is adjusted for the 12 coefficients. With Holm, a p-value of 0.039 for
   the urban share does not survive.
 - **The two estimates differ:** the random slope weighs departments more evenly and gives −0.22 instead of −0.29. Both
