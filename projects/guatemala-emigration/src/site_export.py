@@ -15,9 +15,11 @@ NEAR_POINTS = 1.0
 DECIMALS = 2
 N_ARGS = 2
 GAP_MAP = "reports/gap_map.csv"
+NAME_TABLE = "data/crosswalk/growth_check.csv"  # the 2002 municipality names as INE writes them
 YEAR_TABLE = "reports/emigrantes/emigrantes_departamento_anio.csv"
 GAP_LEVEL = 90
 CLASSES = {"mas": "more", "menos": "less", "ninguno": "none"}
+NAMED_CLASSES = ("more", "less")
 MANIFEST_TABLE = "reports/emigrantes/emigrantes_sexo_edad.csv"
 SIZE_TABLE = "reports/robustez/sin_reagregar_comparacion.csv"
 DESK_INDEX = "agent/recorded/index.json"
@@ -87,20 +89,19 @@ def years(t: pd.DataFrame) -> dict[str, Any]:
     return {"anios": labels, "departamentos": deps, "nacional": nacional}
 
 
-def gap(g: pd.DataFrame) -> dict[str, Any]:
+def gap(g: pd.DataFrame, names: dict[int, str]) -> dict[str, Any]:
     """Return each municipality's gap class at GAP_LEVEL (None when its y is suppressed), its test flag and counts.
 
     Rows sorted by muni_2002; clase is CLASSES[marca] for published rows only, so a suppressed municipality shows no
-    class; prueba is True for the test-department set; conteos counts more, less, none and hidden (None) rows.
+    class; nombre comes from names for the NAMED_CLASSES only, None otherwise, so a suppressed municipality is never
+    named; prueba is True for the test-department set; conteos counts more, less, none and hidden (None) rows.
     """
-    rows = [
-        {
-            "id": int(r.muni_2002),
-            "clase": None if pd.isna(r.y) else CLASSES[str(r.marca)],
-            "prueba": r.conjunto == "prueba",
-        }
-        for r in g.sort_values("muni_2002").itertuples()
-    ]
+    rows: list[dict[str, Any]] = []
+    for r in g.sort_values("muni_2002").itertuples():
+        code = int(r.muni_2002)
+        clase = None if pd.isna(r.y) else CLASSES[str(r.marca)]
+        nombre = names[code] if clase in NAMED_CLASSES else None
+        rows.append({"id": code, "nombre": nombre, "clase": clase, "prueba": r.conjunto == "prueba"})
     conteos = {c: sum(1 for x in rows if x["clase"] == c) for c in ("more", "less", "none")}
     conteos["hidden"] = sum(1 for x in rows if x["clase"] is None)
     return {"nivel": GAP_LEVEL, "municipios": rows, "conteos": conteos}
@@ -178,7 +179,9 @@ def main(argv: list[str]) -> int:
     yrs = years(pd.read_csv(root / YEAR_TABLE, dtype={"anio": str}))
     write_json(tab, out / "tablero.json")
     write_json(yrs, out / "anios.json")
-    write_json(gap(gap_map), out / "brecha.json")
+    muni = pd.read_csv(root / NAME_TABLE, usecols=["code", "name"])
+    muni_names = {int(c): str(n) for c, n in zip(muni["code"], muni["name"], strict=True)}
+    write_json(gap(gap_map, muni_names), out / "brecha.json")
     write_json(manifest(pd.read_csv(root / MANIFEST_TABLE), pd.read_csv(root / SIZE_TABLE)), out / "manifiesto.json")
     write_json(desk(root), out / "mesa.json")
     counts = {s: sum(1 for r in tab["departamentos"] if r["estado"] == s) for s in ("above", "near", "below")}

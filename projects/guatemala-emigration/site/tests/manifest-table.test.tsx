@@ -117,11 +117,11 @@ describe("SizeWarning", () => {
     expect(container.firstElementChild?.className).toBe("size-warning");
     expect(container.querySelector("p")?.textContent).toBe(
       "Household size points both ways. Counted with each emigrant put back in their 2018 household, larger " +
-        "households show higher odds that someone left in 2008 to 2017; counted only by who was there in 2018, they " +
+        "households show higher odds that someone left in 2008 to 2018; counted only by who was there in 2018, they " +
         "show lower odds. Neither count is a bound, so the study does not read household size.",
     );
     const table = screen.getByRole("table", {
-      name: "Odds of leaving in 2008 to 2017, ages 10 to 59, against households of 1 to 2 members (95% intervals)",
+      name: "Odds of leaving in 2008 to 2018, ages 10 to 59, against households of 1 to 2 members (95% intervals)",
     });
     expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual([
       "Household size",

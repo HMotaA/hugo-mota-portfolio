@@ -112,10 +112,35 @@ def test_gap_counts_and_hidden_classes(real: tuple[dict, dict]) -> None:
 def test_suppressed_class_shown_fails(tmp_path: Path, real: tuple[dict, dict]) -> None:
     gap = json.loads((DATA / "brecha.json").read_text(encoding="utf-8"))
     hidden = next(m for m in gap["municipios"] if m["clase"] is None)
-    hidden["clase"] = "less"
+    hidden["clase"], hidden["nombre"] = "less", "Named"  # named too, so the schema alone does not catch it
     r = run(tmp_path, *real, gap)
     assert r.returncode == 1
     assert f"municipality {hidden['id']}" in r.stdout
+
+
+def test_gap_names_are_the_25_shown_as_more_or_less() -> None:
+    gap = committed("brecha")
+    named = [m for m in gap["municipios"] if m["nombre"] is not None]
+    assert len(named) == 25
+    assert {m["clase"] for m in named} == {"more", "less"}
+    assert next(m["nombre"] for m in named if m["id"] == 1609) == "San Pedro Carchá"
+
+
+def test_hidden_municipality_named_fails(tmp_path: Path, real: tuple[dict, dict]) -> None:
+    gap = committed("brecha")
+    next(m for m in gap["municipios"] if m["clase"] is None)["nombre"] = "Named"
+    r = run(tmp_path, *real, gap)
+    assert r.returncode == 1
+    assert "FAIL  brecha:" in r.stdout
+
+
+def test_wrong_municipality_name_fails(tmp_path: Path, real: tuple[dict, dict]) -> None:
+    gap = committed("brecha")
+    first, second = [m for m in gap["municipios"] if m["nombre"] is not None][:2]
+    first["nombre"], second["nombre"] = second["nombre"], first["nombre"]
+    r = run(tmp_path, *real, gap)
+    assert r.returncode == 1
+    assert f"municipality {first['id']}: name" in r.stdout
 
 
 def test_test_flag_dropped_fails(tmp_path: Path, real: tuple[dict, dict]) -> None:

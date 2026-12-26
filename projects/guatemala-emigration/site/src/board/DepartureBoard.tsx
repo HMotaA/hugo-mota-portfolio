@@ -1,5 +1,6 @@
 // The departures board (M8, B-094): the 22 departments as rows of a flap board, highest share first, from
 // data/tablero.json. Every number is read from the file; the rows only sort and format it.
+import { ScrollCaption, TableScroll } from "../data/TableScroll";
 import type { Board, BoardRow, Estado } from "../data/types";
 
 export const STATUS_WORDS: Record<Estado, string> = { above: "Above", near: "Near", below: "Below" };
@@ -32,28 +33,32 @@ export function nationalLine(board: Board): string {
 /** The board as a table: department, share, households with someone who left and status, one row per department. */
 export function DepartureBoard({ board }: { board: Board }) {
   return (
-    <table className="board">
-      <caption>Departures: households with someone who left in 2008 to 2018 and was still abroad, by department</caption>
-      <thead>
-        <tr>
-          <th scope="col">Department</th>
-          <th scope="col">Households (%)</th>
-          <th scope="col" className="board-count">
-            With someone who left
-          </th>
-          <th scope="col">Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        {boardRows(board).map((r, i) => (
-          <tr key={r.id} className="board-row" style={{ animationDelay: `${i * ROW_DELAY_MS}ms` }}>
-            <th scope="row">{r.nombre}</th>
-            <td>{formatRate(r.porcentaje)}</td>
-            <td className="board-count">{N.format(r.hogares_emigrante)} households</td>
-            <td>{STATUS_WORDS[r.estado]}</td>
+    <TableScroll labelledBy="board-caption">
+      <table className="board">
+        <ScrollCaption id="board-caption">
+          Departures: households with someone who left in 2008 to 2018 and was still abroad, by department
+        </ScrollCaption>
+        <thead>
+          <tr>
+            <th scope="col">Department</th>
+            <th scope="col">Households (%)</th>
+            <th scope="col" className="board-count">
+              With someone who left
+            </th>
+            <th scope="col">Status</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {boardRows(board).map((r, i) => (
+            <tr key={r.id} className="board-row" style={{ animationDelay: `${i * ROW_DELAY_MS}ms` }}>
+              <th scope="row">{r.nombre}</th>
+              <td>{formatRate(r.porcentaje)}</td>
+              <td className="board-count">{N.format(r.hogares_emigrante)} households</td>
+              <td>{STATUS_WORDS[r.estado]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
   );
 }

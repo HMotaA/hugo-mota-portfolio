@@ -1,5 +1,6 @@
 // The short findings section (M8, B-106): six findings after the desk, with the UI plan's loading, empty and error states.
 import type { Findings as FindingsData } from "../data/types";
+import { LoadStatus, useRetryFocus } from "../data/LoadStatus";
 import { useJsonFile } from "../data/useJsonFile";
 import { ECOLOGICAL } from "../map/ScrollMap";
 import "./findings.css";
@@ -15,10 +16,14 @@ export const LEAD =
 
 /** The findings section: the six findings once loaded, outlines while loading, a message otherwise. */
 export function Findings({ base }: { base: string }) {
-  const { state, retry } = useJsonFile<FindingsData>(base, FINDINGS_PATH);
+  const { state, retry, retried } = useJsonFile<FindingsData>(base, FINDINGS_PATH);
+  const { heading, onRetry } = useRetryFocus(retry);
   return (
-    <section id="findings" className="findings" aria-labelledby="findings-heading">
-      <h2 id="findings-heading">What else the study found</h2>
+    <section id="findings" className="findings" aria-labelledby="findings-heading" data-load={state.status}>
+      <h2 id="findings-heading" ref={heading} tabIndex={-1}>
+        What else the study found
+      </h2>
+      <LoadStatus status={state.status} retried={retried} what="Findings" />
       {state.status === "loading" ? (
         <>
           <div className="findings-blank" aria-hidden="true">
@@ -26,7 +31,7 @@ export function Findings({ base }: { base: string }) {
               <div key={i} className="findings-blank-item" />
             ))}
           </div>
-          <p role="status">Loading the findings</p>
+          <p>Loading the findings</p>
         </>
       ) : null}
       {state.status === "empty" ? (
@@ -37,7 +42,7 @@ export function Findings({ base }: { base: string }) {
       {state.status === "error" ? (
         <div className="findings-message" role="alert">
           <p>The findings did not load.</p>
-          <button type="button" onClick={retry}>
+          <button type="button" onClick={onRetry}>
             Retry
           </button>
         </div>

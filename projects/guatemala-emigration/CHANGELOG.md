@@ -40,6 +40,34 @@ No verdict changed, and no published table or data file did. Three fresh reviews
 - **Code audit** redone (`reports/code_audit.md`): the one function graded D was split. 11 checks pass and
   7 fail and are accepted with a reason; 7 findings are left open there, besides the 18 complexity reasons.
 
+## 2026-12-26: the map's figures as text (branch feat/gtm-m9-map-table)
+
+- "Show the figures as a table" now also names the 25 municipalities the gap map marks as more or less than predicted, and
+  gives departures by department and year. Both were readable from the map only. Municipalities hidden for small counts are
+  not named. `brecha.json` gains their names; the other four data files are byte for byte the same.
+- **Large text:** the page no longer scrolls sideways on phones at up to 200% text size.
+- **Gap map:** the table says what the 90% level means; it and the step say that those with less in Alta Verapaz are one
+  department-wide difference, and that the model missed its calibration limits. The table carries the note on the test
+  departments too.
+- **Forced colours:** the map's year labels and lines now show on a dark page.
+- **Year table:** the "Department" heading stays over the names while the years scroll.
+- **Links such as `/#desk`:** the next Tab goes on from that section, not from the top of the page.
+- **What holds:** the rule now reads "excludes no effect (an odds ratio of 1)", the scale its table uses.
+- **Keyboard:** a table is a Tab stop only when it scrolls.
+
+## 2026-12-26: seven accessibility fixes on the site (branch feat/gtm-m9-site-access)
+
+The page looks the same at normal sizes.
+
+- **At 400% zoom or with large text,** the map no longer covers the text of its own story: on short screens it scrolls
+  away with the page.
+- **Recorded answers:** opening one no longer throws the pressed button off the screen.
+- **Retry** moves focus to the section's heading, and a screen reader hears when the section has loaded.
+- **Skip link** now passes the section links. **Links such as `/#desk`** open at that section.
+- **Tables** scroll in their own named box when text spacing is widened, instead of the whole page.
+- **Forced colours** (Windows high contrast) keep the map legend's colours.
+- **Not tested:** a real screen reader, and browsers other than Chromium.
+
 ## 2026-12-26: promised analyses run or declared missing (branch feat/gtm-m9-missing)
 
 - **Three sensitivity runs** the plan had promised now exist, with their rule committed first: without the municipalities

@@ -85,8 +85,8 @@ def check_years(yrs: dict, year_csv: Path) -> list[str]:
 CLASS = {"mas": "more", "menos": "less", "ninguno": "none"}
 
 
-def check_gap(gap: dict, gap_csv: Path) -> list[str]:
-    """Problems in the gap map against reports/gap_map.csv: no class where y is suppressed, the rest as published."""
+def check_gap(gap: dict, gap_csv: Path, names_csv: Path) -> list[str]:
+    """Problems in the gap map against reports/gap_map.csv: a class where y is shown, a name for more or less."""
     want: dict[int, tuple[str | None, bool]] = {}
     with gap_csv.open(encoding="utf-8") as f:
         for row in csv.DictReader(f):
@@ -97,6 +97,12 @@ def check_gap(gap: dict, gap_csv: Path) -> list[str]:
     if sorted(got) != sorted(want):
         out.append("gap map municipalities differ from reports/gap_map.csv")
     out += [f"municipality {k}: {got.get(k)} differs from {v}" for k, v in sorted(want.items()) if got.get(k) != v]
+    with names_csv.open(encoding="utf-8") as f:
+        official = {int(row["code"]): row["name"] for row in csv.DictReader(f)}
+    for m in gap["municipios"]:
+        name = official[m["id"]] if want.get(m["id"], (None, False))[0] in ("more", "less") else None
+        if m["nombre"] != name:
+            out.append(f"municipality {m['id']}: name {m['nombre']} differs from {name}")
     counts = {c: sum(1 for v in want.values() if v[0] == c) for c in ("more", "less", "none")}
     counts["hidden"] = sum(1 for v in want.values() if v[0] is None)
     if gap["conteos"] != counts:
@@ -309,7 +315,8 @@ def main(argv: list[str]) -> int:
     if not problems:
         problems += check_board(loaded["tablero"], published_sums(root / "reports" / "gap_map.csv"))
         problems += check_years(loaded["anios"], root / "reports" / "emigrantes" / "emigrantes_departamento_anio.csv")
-        problems += check_gap(loaded["brecha"], root / "reports" / "gap_map.csv")
+        names_csv = root / "data" / "crosswalk" / "growth_check.csv"
+        problems += check_gap(loaded["brecha"], root / "reports" / "gap_map.csv", names_csv)
         problems += check_manifest(
             loaded["manifiesto"],
             root / "reports" / "emigrantes" / "emigrantes_sexo_edad.csv",

@@ -1,5 +1,6 @@
 // The departures board section (M8, B-095): the first screen, with the UI plan's loading, empty and error states.
 import type { Board } from "../data/types";
+import { LoadStatus, useRetryFocus } from "../data/LoadStatus";
 import { useJsonFile } from "../data/useJsonFile";
 import { ECOLOGICAL, REPO } from "../map/ScrollMap";
 import "./board.css";
@@ -11,10 +12,14 @@ export const BLANK_ROWS = 22;
 
 /** The board section: the table once `data/tablero.json` loads, a blank board while it loads, a message otherwise. */
 export function Departures({ base }: { base: string }) {
-  const { state, retry } = useJsonFile<Board>(base, BOARD_PATH);
+  const { state, retry, retried } = useJsonFile<Board>(base, BOARD_PATH);
+  const { heading, onRetry } = useRetryFocus(retry);
   return (
-    <section id="board" className="departures" aria-labelledby="board-heading">
-      <h2 id="board-heading">Departures</h2>
+    <section id="board" className="departures" aria-labelledby="board-heading" data-load={state.status}>
+      <h2 id="board-heading" ref={heading} tabIndex={-1}>
+        Departures
+      </h2>
+      <LoadStatus status={state.status} retried={retried} what="Departures" />
       {state.status === "loading" ? (
         <>
           <div className="board-blank" aria-hidden="true">
@@ -22,7 +27,7 @@ export function Departures({ base }: { base: string }) {
               <div key={i} className="board-blank-row" />
             ))}
           </div>
-          <p role="status">Loading departures</p>
+          <p>Loading departures</p>
         </>
       ) : null}
       {state.status === "empty" ? (
@@ -36,7 +41,7 @@ export function Departures({ base }: { base: string }) {
       {state.status === "error" ? (
         <div className="board-message" role="alert">
           <p>The board data did not load.</p>
-          <button type="button" onClick={retry}>
+          <button type="button" onClick={onRetry}>
             Retry
           </button>
         </div>

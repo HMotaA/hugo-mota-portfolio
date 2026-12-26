@@ -34,16 +34,16 @@ export function App() {
         <h1>Guatemala emigration, 2008 to 2018</h1>
         <p className="lede">{STORYLINE}</p>
       </header>
+      <nav className="section-nav" aria-label="Sections">
+        <ol>
+          {SECTIONS.map((s) => (
+            <li key={s.id}>
+              <a href={`#${s.id}`}>{s.title}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
       <main id="content">
-        <nav aria-label="Sections">
-          <ol>
-            {SECTIONS.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`}>{s.title}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
         <Departures base={import.meta.env.BASE_URL} />
         <ScrollMap base={import.meta.env.BASE_URL} />
         <Manifest base={import.meta.env.BASE_URL} />

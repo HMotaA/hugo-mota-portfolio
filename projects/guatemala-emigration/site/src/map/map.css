@@ -54,6 +54,19 @@
   height: 0.875rem;
   margin-inline-end: var(--space-sm);
   vertical-align: -0.125rem;
+  /* The colour is the legend's data: forced colours would paint every swatch the page colour. */
+  forced-color-adjust: none;
+}
+
+/* Forced colours leave SVG paint alone, so the ink would vanish on a dark page. */
+@media (forced-colors: active) {
+  .map-rail {
+    fill: CanvasText;
+  }
+
+  .map-flights {
+    stroke: CanvasText;
+  }
 }
 
 .map-steps {
@@ -75,9 +88,12 @@
   border-inline-start-color: var(--accent);
 }
 
+.map-tables .table-scroll {
+  margin-block: var(--space-md);
+}
+
 .map-tables table {
   border-collapse: collapse;
-  margin-block: var(--space-md);
   font-family: var(--font-data-family);
   font-size: var(--font-data-size);
 }
@@ -91,6 +107,34 @@
 
 .map-tables td {
   text-align: end;
+}
+
+.map-tables .map-table-words td {
+  text-align: start;
+}
+
+.map-table-note {
+  max-width: var(--space-measure);
+}
+
+/* The department and its heading stay in place while the years scroll. */
+.map-table-wide tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--surface);
+}
+
+/* Too short to hold the pinned map and a step's text under it (400% zoom, 200% text): the map scrolls away instead.
+   In em, so a larger text size counts as a shorter screen. Narrow screens need more height, their text wraps more. */
+@media (max-height: 34em) and (max-width: 37.5em), (max-height: 22.5em) and (max-width: 820px) {
+  .map-pin {
+    position: static;
+  }
+
+  /* With no text to leave room for, the map may use the screen's height. */
+  .map-pin > .map-stage {
+    max-height: 80vh;
+  }
 }
 
 /* Below breakpoint-sticky (820px; custom properties cannot be used in media queries): one column, the steps scroll

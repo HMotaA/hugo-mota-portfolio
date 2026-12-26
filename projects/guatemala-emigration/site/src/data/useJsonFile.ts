@@ -22,12 +22,12 @@ export async function loadJsonFile<T>(base: string, path: string, fetcher: Fetch
   return (await response.json()) as T;
 }
 
-/** The file's load state and a retry that loads it again from the start. */
+/** The file's load state, a retry that loads it again from the start, and whether it has been retried. */
 export function useJsonFile<T>(
   base: string,
   path: string,
   fetcher: Fetcher = defaultFetch,
-): { state: FileState<T>; retry: () => void } {
+): { state: FileState<T>; retry: () => void; retried: boolean } {
   const [state, setState] = useState<FileState<T>>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -48,5 +48,5 @@ export function useJsonFile<T>(
     setState({ status: "loading" });
     setAttempt((a) => a + 1);
   }, []);
-  return { state, retry };
+  return { state, retry, retried: attempt > 0 };
 }
