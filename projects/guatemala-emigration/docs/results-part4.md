@@ -247,15 +247,17 @@ warning says that it used a single core.
 | Farm-work index | 1.43 (1.20–1.70) | 1.43 (0.96–2.13) | 0.81 | 1.43 (1.20–1.70) |
 | Urban share | 0.78 (0.63–0.97) | 0.78 (0.44–1.39) | 1.00 | 0.78 (0.63–0.97) |
 
-- **What holds for groups of people:** the differences by sex, by age up to 50–54 and by rural home keep intervals that
-  exclude 1. So do household size and children, but how size is counted still decides those (above), so they stay reported and
+- **What holds for groups of people:** the differences by sex, by age up to 50–54, by rural home and for
+  Spanish-speaking Maya households keep intervals that exclude 1. So do household size and children, but how size is counted still decides those (above), so they stay reported and
   not read.
-- **What does not hold for groups of people:** households of "other" identity (1.10; now 0.78 to 1.55), and each year from
-  2014 to 2018 against 2008.
+- **What does not hold for groups of people:** households of "other" identity (1.10; now 0.78 to 1.55), the oldest
+  band, ages 55–59 (0.85; now 0.50 to 1.45), and 2014, 2016 and 2018 against 2008. For 2015 and 2017 the published intervals already
+  included 1.
 - **Municipal inputs:** none of the 12 survives Holm. Earlier emigration, education and farm work did with the published
   intervals.
-- **The two checks disagree on farm work and the urban share.** The random slope finds almost no difference between
-  departments, while leaving departments out gives a much wider interval. The wider one is the cautious reading.
+- **The two checks disagree on farm work and the urban share.** The random slope's spread is estimated near 0, so
+  it repeats the published interval; with 18 departments that does not show that the slopes are equal. Leaving departments out
+  also moves the other, correlated inputs. The wider interval is the one read here.
 - **The published table stays as it is.** The rates in section 3 do not use these intervals: theirs already resample whole
   departments.
 
@@ -321,7 +323,7 @@ so this is not a clean holdout for the outcome's municipal level (`docs/design-p
   time is partly recall.
 - **Traits are 2018 values** applied back to 2008–2017. Household size, children and schooling are measured after the
   emigrants left; size is rebuilt with them added back (section 4).
-- **No outside check:** no published figure gives departures per person-year to compare with; the totals tie to the
+- **No outside check of the rates** (for how much the census misses, see `docs/checks/undercount/README.md`): no published figure gives departures per person-year to compare with; the totals tie to the
   census file.
 - **No person-level reading.** A rate for a group is a pattern for the group, not a fact about any person in it
   (prereg Amendment 2, 2026-12-19: published wording).

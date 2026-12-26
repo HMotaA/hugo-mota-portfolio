@@ -4,10 +4,10 @@ Marks: **[R]** read from a source, **[C]** computed in `undercount.py`, **[A]** 
 
 ## Answer
 
-**The dated census records used by the study miss about half of comparable arrivals: 37% to 57%, middle 49% [C].** Counting everyone households declared, dated or not: 17% to 44%, middle 33% [C]. These are scenario ranges, not confidence intervals; sampling error stretches the extremes to 3% and 60% [C].
+**The dated census records used by the study miss about half of matching arrivals: 37% to 57%, middle 49% [C].** Counting everyone households declared, dated or not: 17% to 44%, middle 33% [C]. These are scenario ranges, not confidence intervals; sampling error stretches the extremes to 3% and 60% [C].
 
 - **Census:** 160,790 people left in 2010–2018 [C]; 210,625 with undated and unlisted people spread like dated ones [A, C]. About 89% to 97% went to the US [C, R].
-- **US:** 248,000 to 290,000 Guatemalan-born residents in 2018 had entered since 2010 [C], raised 0% to 15% for undercount [A, from Pew]. No 2018 table gives this directly; three routes from neighbouring tables do.
+- **US:** 248,000 to 290,000 Guatemalan-born residents in 2018 had entered since 2010 [C], raised 0% to 15% for undercount [A, from Pew]. No 2018 table gives this directly; three routes from neighbouring tables do. They share the 2019 table, so they are not independent.
 
 **Mismatches:** the window is 2010–2018, because the table's break is 2010. Entry year is not departure year. US figures cover all of 2018, the census only to July–August. Both sides omit returns and deaths. "Missing" mixes whole households, non-reporting and lost dates.
 

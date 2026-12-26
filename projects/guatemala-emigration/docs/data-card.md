@@ -57,8 +57,9 @@ published cell passes the suppression rules (below).
 
 - **Whole households that left** are not in the 2018 census, so the outcome undercounts emigration from places
   where entire families left (`docs/plan-emigration-drivers.md`). Set against the American Community Survey, the dated records
-  miss 37% to 57% of the matching arrivals in the United States in 2010–2018, a range over assumptions and not a
-  confidence interval (`docs/checks/undercount/README.md`). No source says where the missing households left from.
+  miss 37% to 57% of the matching arrivals in the United States in 2010–2018, or 17% to 44% if emigrants with
+  no declared year or not listed are counted. These are ranges over assumptions, not confidence intervals
+  (`docs/checks/undercount/README.md`). We found no source that says where the missing households left from.
 - **Who left and came back** is not counted either: Part 4's rates count only people still abroad in 2018, so they are
   lower bounds (`docs/results-part4.md` section 8).
 - **Recall and listing:** emigrants without a year or not listed enter only the upper bound (D-09); early departures

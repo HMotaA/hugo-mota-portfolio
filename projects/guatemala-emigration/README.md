@@ -70,8 +70,8 @@ neighbouring municipalities resemble each other.
 
 Every finding is an association at the municipal or group level, never a cause and never a trait of the people who
 left. Households that left entirely and people who came back are not in the census, so every share is a lower bound.
-Set against US survey data, the dated census records miss 37% to 57% of the matching arrivals of 2010–2018, a range over
-assumptions and not a confidence interval ([how](docs/checks/undercount/README.md)).
+Set against US survey data, the dated census records miss 37% to 57% of the matching arrivals of 2010–2018, or 17% to 44% if
+emigrants with no declared year or not listed are counted. These are ranges over assumptions, not confidence intervals ([how](docs/checks/undercount/README.md)).
 
 ## The AI parts, with the bars they missed
 

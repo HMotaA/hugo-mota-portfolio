@@ -121,9 +121,10 @@ an earlier run had already shown three of them):
 says this pulls associations toward zero, which is not certain: if whole households left more often from urban places,
 emigration from urban places would look lower than it was. At the base rate of 3.83%, missing 0.8 more households in every 100 in a place 20 points
 more urban would be enough to explain the 20% lower odds. Put another way, a place 20 points more urban would have to record 20% fewer of
-its emigrant households than the other. The evidence found from Mexico and from a Guatemalan survey suggests a smaller gap, 3%
-to 8%. That would not explain the association, but 3% is enough for the interval that leaves departments out to include no
-association (`docs/checks/undercount/README.md`). No source says where whole households left from.
+its emigrant households than the other. Two rough extrapolations, from Mexico and from a Guatemalan survey, give 3%
+to 8%. That would not explain the whole association, but 3% is enough for the interval that leaves departments out to include no
+association (`docs/checks/undercount/README.md`). We found no source that says where whole
+households left from.
 
 ## Residual checks (diagnostic, computed after; `docs/rule-residuals.md`, B-018)
 
