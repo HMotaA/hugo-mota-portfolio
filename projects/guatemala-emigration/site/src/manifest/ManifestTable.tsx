@@ -92,7 +92,7 @@ export function SizeWarning({ rows }: { rows: SizeRow[] }) {
       <TableScroll labelledBy="size-warning-caption">
         <table>
           <ScrollCaption id="size-warning-caption">
-            Odds of leaving in 2008 to 2017 against households of 1 to 2 members (95% intervals)
+            Odds of leaving in 2008 to 2017, ages 10 to 59, against households of 1 to 2 members (95% intervals)
           </ScrollCaption>
           <thead>
             <tr>

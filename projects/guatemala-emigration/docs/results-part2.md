@@ -21,7 +21,7 @@ the sign holds in at least 80% of 200 refits that each leave out 3 departments.
 
 In words, within the same department, a municipality 16 km farther from the Mexican border has about 13% lower odds of
 a household with a recent emigrant (the table's row is per 58.8 km, the spread over all 18 departments; 15.9 km is the spread
-within a department), and one with a 20-point higher urban share, also the spread within a department, about 19%
+within a department), and one with a 20-point higher urban share, also the spread within a department, about 20%
 lower odds (the table's row is per 26.7 points). Departments with
 more emigration in 1992–2002 had more in 2008–2018 (a between-department association across only 18 departments).
 More educated municipalities had higher odds, but with income unmeasured this is an association, not an effect.
@@ -53,8 +53,8 @@ decimals. No number in this table changes. The 2026-12-09 audit had rerun only 2
 | Distance to the capital | total effect | +0.04 (−0.33 to +0.40) | 70% | interval spans 0 |
 | Maya self-identification | total effect | −0.11 (−0.46 to +0.25) | 84% | interval spans 0 |
 | Maya language | total effect | +0.23 (−0.13 to +0.58) | 85% | interval spans 0 |
-| Age structure | adjusted association | +0.18 (−0.02 to +0.38) | 100% | interval touches 0 |
-| Farm work | adjusted association | +0.14 (−0.01 to +0.28) | 99% | interval touches 0 |
+| Age structure | adjusted association | +0.18 (−0.02 to +0.38) | 100% | interval includes 0 |
+| Farm work | adjusted association | +0.14 (−0.01 to +0.28) | 99% | interval includes 0 |
 | Services | adjusted association | +0.18 (−0.03 to +0.38) | 96% | interval spans 0 |
 | Labour | total effect | −0.01 (−0.14 to +0.12) | 62% | no signal |
 | Housing | adjusted association | −0.02 (−0.24 to +0.19) | 65% | no signal |
@@ -69,7 +69,7 @@ decimals. No number in this table changes. The 2026-12-09 audit had rerun only 2
   department random intercept already absorb it; it cannot move a within-department estimate.
 - **Engines:** the main fits use `gam` (REML); the 200 refits use `bam` (fREML), which on the real Services model differed
   from `gam` by at most 0.0004 in the 5 coefficients compared.
-- **Not done yet:** the prediction comparison (a)–(e).
+- **The prediction comparison (a)–(e)** is in `docs/results-prediction.md`.
 
 ## Multiple comparisons (descriptive, computed after; ds-audit F4a)
 
@@ -130,7 +130,7 @@ correlation; with it, geography is partly absorbed by a term that has no meaning
 
 **Decision (confirmed by the owner, 2026-12-09):** the pre-registered models stay primary (rules before results);
 the spatial models are kept and reported beside them as a reference; the claims are graded by robustness.
-- **Robust to both specifications:** urban share (effect, within departments) and education (association). With
+- **Robust to both specifications:** urban share (association, within departments) and education (association). With
   the pre-registered k = 5 graph (below), only urban share holds; education's interval reaches 0.
 - **Not robust:** distance to the Mexican border and earlier emigration are reported as "stable in the pre-registered
   model, not robust to a spatial term". Distance to the capital's positive estimate appears only with the spatial term

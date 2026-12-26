@@ -9,6 +9,20 @@ Newest first. Every change gets an entry.
 - **Not done, waiting for Hugo:** Pillow stays at 12.3.0, and the Customer Behavior Lab's workflow is unchanged (see
   `docs/plans/BUILD-LOG.md`, PR E).
 
+## 2026-12-26: corrections to published wording (branch feat/gtm-m9-second-look)
+
+No verdict changed, and no published table or data file did. Three fresh reviews recomputed the headline numbers and read the copy against its sources.
+
+- **Interval method disclosed:** the two column-check intervals in `docs/results-extraction.md` were Wilson intervals,
+  but the rule asked for resampling pages. Pages give 54% to 72% (test) and 54% to 81% (validation).
+- **Corrected:** the 20-point urban gap goes with about 20% lower odds, not 19%; which condition limits the detectable gain
+  for the best model; the calibration note on the test departments.
+- **README** now says that the 4 test departments question finding 1, that the gap map's model missed its calibration
+  limits, for which ages Part 4 predicts too few departures, and which promised checks were not run.
+- **Site:** Part 4's rates say they cover ages 10 to 59; the reading-error check is described as weak; the remittance
+  figure links to the right document; the scanned values are "checked against printed totals", with that check's limit.
+- **`scripts/reproduce.py --help`** prints the usage instead of starting a 30-minute refit.
+
 ## 2026-12-26: reruns that refuse stale parts, and a way to reproduce (branch feat/gtm-m9-code)
 
 - **Stale parts refused:** six long runs saved finished parts and skipped them on restart, even when an input had

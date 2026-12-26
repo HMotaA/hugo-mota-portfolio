@@ -1116,6 +1116,19 @@ Nothing else in M3 waits on this choice.
   and were corrected before the report was signed. The checklist line "each bug found has a test that failed first" was
   checked for this review's bugs only.
 
+### After the final review: second look at the published copy (branch feat/gtm-m9-second-look, 2026-12-26)
+
+- **Who did it:** Claude wrote the changes, site copy and `scripts/reproduce.py` included, at Hugo's request for this night
+  ("use Claude code for Guateamla project not qwen"). No coder brief.
+- **Method:** three fresh Claude reviewers (numbers on the site, statistics, documents), each point then checked against
+  its source; a fourth reviewer tried to break the corrections and found nine problems in them, all fixed (one pointed to
+  the wrong document). The two new numbers were recomputed with separate code: a cluster bootstrap over pages (2,000
+  resamples, the rule's seed 20261213) and the rule's own power simulation over departments
+  (`docs/checks/second-look/`).
+- **Left for Hugo:** the site's storyline says "nothing in the 2002 census predicted...", but the baseline it is compared
+  with, earlier emigration, also comes from that census. He approved the sentence, so it is unchanged. The sentence
+  "municipal patterns, not facts about any person or household" also stands above the findings about groups of people.
+
 ### Final review, PR E: shared repository (branch feat/gtm-m9-shared, cut at 3ca2966, 2026-12-26)
 
 - **Done (F29, part):** `.github/workflows/secrets.yml` (gitleaks) and `.github/dependabot.yml`. The workflow check goes

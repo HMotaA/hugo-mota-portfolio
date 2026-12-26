@@ -3,7 +3,8 @@
 **Status: results for all four parts; the site is in progress.** Rules were committed before the results
 they judge. The exceptions are disclosed where they occur, and the one that changes a headline number is in finding 5.
 The results of the four parts were audited afterwards. Three sensitivity runs that the plan had promised were then
-run, and the [main findings held](docs/results-part2.md). Six audit checks stay failed, five of them because a log
+run for Part 2 and the prediction, and [their main findings held](docs/results-part2.md); Parts 3 and 4 were not rerun, and
+three more outputs that the plan promised were never made. Six audit checks stay failed, five of them because a log
 is missing or proves nothing; each is [listed with what may not be claimed](docs/checks/open_fails.json).
 
 ## The question
@@ -13,19 +14,26 @@ Guatemala's 2018 census lists, for each household, the members who left the coun
 distance to the border. **Which 2002 conditions went with more emigration in 2008–2018, beyond what earlier
 emigration already predicts?**
 
-These are municipal patterns, not facts about any person or household.
+These are municipal patterns, not facts about any person or household. Findings 4 and 5 describe groups of households and of
+people.
+
+**Words used below.** The 22 departments were split in two: models were built on 18 *development* departments, then checked on
+4 *test* departments, opened once for the prediction and once for Part 4. *Holm* is a correction for testing many coefficients at once. A *spatial term* lets
+neighbouring municipalities resemble each other.
 
 ## What we found
 
 1. **Nothing predicted detectably better than earlier emigration** ([prediction](docs/results-prediction.md)). Predicting
    a held-out department, no richer model beat the baseline that uses only the department's 1992–2002 emigration.
    The best gain was 0.32 points of mean absolute error. But with 18 departments a gain had to be at
-   least 0.70 to 1.31 points, depending on the model, to be found 4 times in 5 (computed after), so this reads "not detectable here", not "the richer models do not help";
-   the 4 test departments lean towards the richer models.
+   least 0.70 to 1.31 points, depending on the model, to be found 4 times in 5 (computed after), so this reads "not detectable here", not "the richer models do not help".
+   On the 4 test departments, opened once, gradient boosting did better by 0.79 points, over the 0.5-point bar, so by the
+   rule set in advance they question this finding without naming a winner.
 2. **The urban share is the only association that holds under every Part 2 check** ([Part 2](docs/results-part2.md)).
    Within the same department, municipalities with a 20-point higher urban share, the usual spread inside a
-   department, had about 19% lower odds of a household with a recent emigrant. Education and the distance to the Mexican border do not survive a Holm
-   adjustment across the 12 coefficients; education's interval reaches 0 on the k = 5 neighbour graph; the border
+   department, had about 20% lower odds of a household with a recent emigrant. Education and the distance to the Mexican border do not survive a Holm
+   adjustment across the 12 coefficients; education's interval reaches 0 when a spatial term links each
+   municipality to its 5 nearest neighbours; the border
    distance and earlier emigration lose their signal once a spatial term is added. In Part 4's model of people the
    urban share points the same way, but it does not survive a Holm adjustment there (p = 0.17).
 3. **Municipalities do not fall into stable types** ([Part 3, municipalities](docs/results-part3-municipios.md)).
@@ -35,7 +43,8 @@ These are municipal patterns, not facts about any person or household.
    municipalities point the same way. The gap map flags 33 of 331
    municipalities as having more or less emigration than their 2002 conditions predicted: less in 11 of Alta
    Verapaz's 16 municipalities, more in the western highlands (12 of the 15 flagged "more"). The site's map hides 8
-   of the 33, whose counts are too small to publish.
+   of the 33, whose counts are too small to publish. Alta Verapaz's 11 are one department-wide difference, not 11 findings,
+   and the model behind the map missed its calibration limits (slope 0.70, limits 0.8 to 1.2).
 4. **Large households with young children had an emigrant about twice as often, when emigrants are counted back
    into their household**
    ([Part 3, households](docs/results-part3-households.md)). Of 3 household types, the largest one (99% have 5 or
@@ -46,7 +55,9 @@ These are municipal patterns, not facts about any person or household.
    adding them back, the type's share is 3.95%, and in Part 4 the size association reverses.
 5. **Men aged 15–29 in 2008–2017 left at about 0.4% a year, and were still abroad in 2018** ([Part 4](docs/results-part4.md)),
    roughly four times the rate of women of the same age. On the 4 locked departments the model was calibrated
-   (slope 1.04) and predicted 7.6% fewer departures than observed. Those departments' municipal shares had already
+   as a whole
+   (slope 1.04) and predicted 7.6% fewer departures than observed; by 5-year age band it predicted 12% to 19% fewer for men aged 15–29
+   and 25% to 32% fewer for women aged 15–24. Those departments' municipal shares had already
    been opened in Part 2, so they are not a clean holdout for the municipal level (disclosed after the results).
    **Not a rule set in advance:** the map that turns the model's scores into these rates was changed after the
    results were seen (Amendment 1). Both versions are published side by side.
@@ -96,8 +107,9 @@ left. Households that left entirely and people who came back are not in the cens
 From this folder, on a Mac with the study's Python (`/opt/anaconda3`) and the project's `.venv`:
 
 - `make help` lists every target. `make test` runs the tests; `make lint` runs ruff and the code-audit ratchet.
-- `bash ../../../studio/skills/judge-review/scripts/gate.sh` runs every check in `.gates` before a push.
-- `make paths` finds the raw files on this Mac. Each results doc names the command that produced its numbers.
+- `bash ../../../studio/skills/judge-review/scripts/gate.sh` runs every check in `.gates` before a push
+  (the script is in a private repository, so this one does not work from a clone).
+- `make paths` finds the raw files on this Mac. Each results doc names the code that produced its numbers.
 
 Without R or the 2018 microdata (Linux CI, for example), the tests that need them skip and say why.
 

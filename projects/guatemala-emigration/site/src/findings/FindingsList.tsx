@@ -44,6 +44,7 @@ export function FindingsList({ data }: { data: Findings }) {
         lines={[
           "Four 2002 conditions met the pre-registered rule: an interval that excludes zero, and the same sign in at least 80% of 200 refits that each leave out 3 departments. Checks run after the results narrow them.",
           "Holm corrects for testing 12 conditions at once. The spatial term lets neighbouring municipalities resemble each other, with neighbours drawn in two ways.",
+          "The reading-error check is weak: a simulated misread has to keep each column's printed total, and none of them changed a number the models use.",
         ]}
         doc="results-part2.md"
       >
@@ -87,7 +88,7 @@ export function FindingsList({ data }: { data: Findings }) {
         doc="results-prediction.md"
       />
       <Finding title="Who left, year by year" lines={[part4Line(data.parte4)]} doc="results-part4.md" />
-      <Finding title="The money home" lines={[remittanceLine(data.remesas)]} doc="data-decisions.md" />
+      <Finding title="The money home" lines={[remittanceLine(data.remesas)]} doc="results-part3-municipios.md" />
       <Finding title="Rebuilding the 2002 census" lines={readerLines(data.lectores)} doc="results-extraction.md" />
     </div>
   );
