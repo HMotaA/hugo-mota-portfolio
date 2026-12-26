@@ -225,6 +225,8 @@ outcome was computed; amended at 90cc498 after a restart). Development departmen
 
 - **It passes the 0.5-point rule,** which no published model did. It also passes when households with departures in both periods are left out, +0.81 (0.38 to 1.18),
   and for 2009–2018, +1.27 (0.63 to 1.81). The judge recomputed the main result by three other routes: errors of 1.99 to 2.04.
+- **With a place's past known, 2002 conditions do add:** the multilevel model with history misses by 1.40 points, +0.64 (0.35 to 0.94) better than history alone, and both
+  Gaussian processes pass the rule too; boosting, +0.48 (0.20 to 0.76), just does not. Part of that may be the form of the models.
 - **Nobody could have used it in 2002 or in 2008.** The history comes from the same 2018 census as the outcome. It is a benchmark, not a forecast.
 - **Shared errors do not explain all of it.** Households that report badly do so for both periods. In simulations with no true link, a harsh version of that error gives
   a gain of up to 0.62 points and about half of the slope. So the size of the real link is not known.

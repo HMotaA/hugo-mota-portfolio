@@ -202,3 +202,18 @@ def test_people_target_words_follow_the_table() -> None:
         r = t.loc[term]
         assert r["ic_inf"] < 0 < r["ic_sup"]
         assert f"{signed(r['estimado'])} ({signed(r['ic_inf'])} to {signed(r['ic_sup'])})" in text
+
+
+def test_municipal_history_words_follow_the_tables() -> None:
+    """The error of a municipality's own past, its gain and the urban share beside it are the ones in the tables."""
+    folder = TABLE.parent.parent / "municipal-history"
+    s = pd.read_csv(folder / "scores.csv").query("version == 'any'").set_index("modelo")["mae_municipio"]
+    g = pd.read_csv(folder / "gains.csv").query("version == 'any' and base == 'b'").set_index("modelo").loc["h"]
+    a = pd.read_csv(folder / "associations.csv").query("version == 'any' and modelo == 'Urban+h'")
+    u = a[a["termino"] == "Urban__urbana"].iloc[0]
+    text = words("docs/results-prediction.md")
+    assert f"{s['h']:.2f} | +{g['gain']:.2f} ({g['lo']:.2f} to {g['hi']:.2f})" in text
+    assert f"miss by {s['h']:.2f} points instead of {s['b']:.2f}" in words("README.md")
+    assert f"{signed(u['estimate'])} ({signed(u['lo'])} to {signed(u['hi'])})" in text
+    assert u["holm"] < 0.05
+    assert "a benchmark, not a forecast" in text

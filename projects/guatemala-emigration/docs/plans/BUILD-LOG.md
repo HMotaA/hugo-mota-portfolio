@@ -1130,6 +1130,30 @@ Nothing else in M3 waits on this choice.
 - **Undercount study:** a Claude agent compared the census with the American Community Survey. The judge checked its nine table
   figures against the Census Bureau's files and reran its script (`docs/checks/undercount/`).
 
+### Studies after the review, one morning of Claude agents (branch feat/gtm-m9-part4-departments, 2026-12-26)
+
+Hugo asked for heavy work with Claude, not Qwen. Each study had its own branch, a rule committed before its results where it had results to fear, and a
+check by the judge before it was merged here. Nothing was pushed.
+
+| Study | Folder in `docs/checks/` | What the judge checked |
+|---|---|---|
+| Part 4 with each department left out | `cluster-intervals/` | wrote and ran it; the examiner agent reviewed it |
+| Which interval covers | `interval-coverage/` | tables against text; a referee's harder cases were added |
+| Census undercount | `undercount/` | nine figures at the Census Bureau's files; the script rerun |
+| How uneven it would have to be | `bias-analysis/` | tables against text |
+| Two blind replications | `replication/`, `replication-2/` | the two main discrepancies, one by rerunning it (`types-stability/`) |
+| Emigrants per 1,000 people | `people-target/` | tables against text |
+| Shape of the urban pattern | `urban-shape/` | tables against text |
+| A municipality's own past | `municipal-history/` | the main result by three other routes |
+| Every rule against what was run | `rules-audit/` | the seven undisclosed departures, at the source |
+| Attack on the AI evaluation | `evals-attack/` | the count of 60 of 80; the refuse-everything baseline |
+
+- **Two restarts:** the Mac reset itself at 07:06 and 09:14, with no normal shutdown; the cause is not known. Commits survived; scratch files did not. Working
+  copies now live outside the temporary folder.
+- **Privacy:** a fresh agent attacked the files up to c07ae6b and found no new leak. If the development counts are ever masked, `people-target/people_target.csv` and
+  the other development tables need rounding too.
+- **Slips by agents, inside this Mac only:** two printed fitted values or public counts of single municipalities into their own session.
+
 ### Final review, PR D: code (branch feat/gtm-m9-code, cut at 34931d7, 2026-12-26)
 
 - **Stale parts (F24):** `src/run_inputs.py` keeps a SHA-256 of each input beside the saved parts. Not covered: a change
