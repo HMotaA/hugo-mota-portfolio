@@ -28,9 +28,12 @@
 The threshold is 10% of the gain from 1 to 2 types (1,184.7), which is 118.5.
 
 **What fails, in plain words:**
-- **Two types:** stable under resampling (0.84) and both large (108 and 158 municipalities). They fail only the BIC
-  test, because adding a third type still improves the fit a lot.
-- **Three or more types:** they never reproduce under resampling (0.66–0.76).
+- **Two types:** they pass the resampling test (median 0.84) and are both large (108 and 158 municipalities), but fail the
+  BIC test, because adding a third type still improves the fit a lot. **The pass is partly luck** (computed after, 2026-12-26):
+  in 1,500 fresh refits, 52% bring the two types back well (0.8 or more) and a quarter score 0.25 or less, so the median of
+  200 refits falls between 0.56 and 0.90 and passes about 3 times in 4. A blind replication got 0.63, a fail
+  (`docs/checks/types-stability/`, `docs/checks/replication/`).
+- **Three or more types:** none passes the resampling test (0.66–0.76).
 - **Together:** a finer split fits better, but 266 municipalities are not enough to pin one down that holds.
   "Fits better" is not proof of more types. The mixture treats the inputs as uncorrelated within a type, while some
   are strongly correlated (Maya identity and Mayan language r = 0.93; services and urban share 0.79). Extra types can
@@ -88,7 +91,7 @@ deviation). Types are numbered by urban share, which uses no outcome.
   households with an emigrant in these data, not that being Maya or poor makes people leave. The type 2 profile also mixes several conditions
   (identity, housing, schooling, household size and border distance) that this step cannot separate; Part 2's
   per-theme models are the place for that.
-- The status stays **unstable by the rule**. The two-type split is the only one that reproduces, but the rule asks
+- The status stays **unstable by the rule**. The two-type split is the only one that passes the resampling test, partly by luck (above), and the rule asks
   for more than that, and the result is reported as the rule says.
 
 ## Checks

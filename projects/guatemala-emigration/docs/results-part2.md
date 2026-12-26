@@ -36,6 +36,11 @@ judged with so few departments and 1 passed; two arrows were then added from inc
 measure (`docs/prereg-part2.md`, Amendment 1). In the second round all 13 were uninformative, so the data neither
 supports nor contradicts the final diagram, and "total effect" is only as good as that diagram.
 
+**The rule contradicts itself on one model** (found by a blind replication, 2026-12-26). The pre-registration asks for the department
+mean of every municipal variable a model adjusts for, and then says the earlier-emigration model "gets none". The code
+includes the means of the variables it adjusts for. Without them the estimate is +0.65 (+0.28 to +1.01) instead of +0.72
+(+0.32 to +1.11); it stays "stable" and no verdict changes (`docs/checks/replication/README.md`).
+
 **Reading error** (M4, `docs/results-error-budget.md`, rule 5d6375d), for each of the four findings above: Reading
 error: 0 of 200 draws changed a model input, and the claim held in 200 of 200. Not covered: table 16, the department
 totals, single misreads (the column totals rule them out) and readings not on record. Table 16 is the only input of

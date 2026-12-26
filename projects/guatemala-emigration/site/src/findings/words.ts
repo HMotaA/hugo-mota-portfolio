@@ -115,7 +115,7 @@ export function typesLines(f: Findings["tipos"]): [string, string, string] {
     .join("; ");
   const grade = f.estable
     ? `The ${f.municipios} development municipalities fall into ${f.k} types by their 2002 conditions, stable by the pre-registered rule.`
-    : `No number of types of the ${f.municipios} development municipalities, by their 2002 conditions, passes the pre-registered rule. A split into ${f.k} types comes back when the data are resampled, but finer splits fit better and do not come back, so it is shown only as a rough split.`;
+    : `No number of types of the ${f.municipios} development municipalities, by their 2002 conditions, passes the pre-registered rule. A split into ${f.k} types comes back well in only about half of the resamples, and finer splits fit better but do not come back, so it is shown only as a rough split.`;
   const lead = `${grade} Households with someone who left in 2008–2018: ${shares}.`;
   const [low, high] = f.razon.ic;
   const reading = low <= 1 && high >= 1 ? "so the data cannot rule out no gap" : "so chance alone is an unlikely explanation";

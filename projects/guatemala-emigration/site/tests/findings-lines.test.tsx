@@ -10,7 +10,7 @@ const data = JSON.parse(readFileSync(resolve(process.cwd(), "public/data/hallazg
 describe("finding lines", () => {
   it("states the types by share, what sets them apart, and their grade", () => {
     expect(typesLines(data.tipos)).toEqual([
-      "No number of types of the 266 development municipalities, by their 2002 conditions, passes the pre-registered rule. A split into 2 types comes back when the data are resampled, but finer splits fit better and do not come back, so it is shown only as a rough split. Households with someone who left in 2008–2018: type 2 (108 municipalities): 6.03%; type 1 (158 municipalities): 2.87%.",
+      "No number of types of the 266 development municipalities, by their 2002 conditions, passes the pre-registered rule. A split into 2 types comes back well in only about half of the resamples, and finer splits fit better but do not come back, so it is shown only as a rough split. Households with someone who left in 2008–2018: type 2 (108 municipalities): 6.03%; type 1 (158 municipalities): 2.87%.",
       "Type 2's share is 2.11 times type 1's. With whole departments resampled (computed after the results), the 95% interval is 0.91 to 3.61, so the data cannot rule out no gap. Type 2 is higher in 5 of the 9 departments that have both types.",
       "Type 2 differs from type 1 most in Mayan-language share (+1.15 against −0.786 standard deviations), Maya share (+1.05 against −0.717 standard deviations), household size (+0.726 against −0.496 standard deviations).",
     ]);

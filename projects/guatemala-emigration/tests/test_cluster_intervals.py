@@ -1,5 +1,6 @@
 """Part 2's intervals by department: the words in the docs and on the site follow the numbers."""
 
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -175,3 +176,15 @@ def test_coverage_words_follow_the_simulation() -> None:
     text = words("docs/results-part2.md")
     assert "contained the truth 90% of the time, and with 0.3, 78%, not 95%" in text
     assert "Leaving out departments gave 93% to 94%" in text
+
+
+def test_two_types_words_follow_the_check() -> None:
+    """How often the two types come back, and how often the 200-refit test would pass, as the results doc says."""
+    t = json.loads((TABLE.parent.parent / "types-stability" / "two_types.json").read_text(encoding="utf-8"))
+    text = words("docs/results-part3-municipios.md")
+    low, high = t["median_of_200_range_95"]
+    assert f"{t['share_at_least_0.8']:.0%} bring the two types back well" in text
+    assert f"falls between {low:.2f} and {high:.2f}" in text
+    assert 0.7 < t["test_pass_rate"] < 0.8
+    assert 0.45 < t["share_at_least_0.8"] < 0.55  # "about half", on the site
+    assert "in only about half of the resamples" in words("site/src/findings/words.ts")
