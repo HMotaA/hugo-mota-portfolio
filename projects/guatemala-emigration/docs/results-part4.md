@@ -251,7 +251,7 @@ warning says that it used a single core.
   Spanish-speaking Maya households keep intervals that exclude 1. So do household size and children, but how size is counted still decides those (above), so they stay reported and
   not read.
 - **What does not hold for groups of people:** households of "other" identity (1.10; now 0.78 to 1.55), the oldest
-  band, ages 55–59 (0.85; now 0.50 to 1.45), and 2014, 2016 and 2018 against 2008. For 2015 and 2017 the published intervals already
+  age band (0.85; now 0.50 to 1.45), and 2014, 2016 and 2018 against 2008. For 2015 and 2017 the published intervals already
   included 1.
 - **Municipal inputs:** none of the 12 survives Holm. Earlier emigration, education and farm work did with the published
   intervals.
