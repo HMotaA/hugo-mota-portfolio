@@ -89,29 +89,42 @@ def curve_table(name: str, coefs: list[pd.Series], f: pd.DataFrame, knots: list[
     return pd.DataFrame(rows)
 
 
-def verdict_tests(f: pd.DataFrame, tests: list[sl.Test], knots: dict[str, list[float]], cache: Path) -> None:
-    """Fit the new tests in full and without each department; write results.csv, curves.csv and slopes.csv."""
+def fit_all(f: pd.DataFrame, tests: list[sl.Test], cache: Path) -> dict[str, list[pd.Series]]:
+    """Return each test's coefficients: the full fit, then the fit without each department."""
     jobs = []
     for t in tests:
         sub, terms = sl.test_frame(f, t)
-        jobs += [(t, g, sub if g == 0 else sub[sub["departamento"] != g], terms)
+        jobs += [(t.name, g, sub if g == 0 else sub[sub["departamento"] != g], terms)
                  for g in [0, *sorted(sub["departamento"].unique())]]
     with ThreadPoolExecutor(WORKERS) as pool:
-        done = list(pool.map(lambda j: coefficients(cache, f"{j[0].name}_{j[1]}", j[2], j[3]), jobs))
+        done = list(pool.map(lambda j: coefficients(cache, f"{j[0]}_{j[1]}", j[2], j[3]), jobs))
+    return {t.name: [c for (name, *_), c in zip(jobs, done, strict=True) if name == t.name] for t in tests}
+
+
+def education_slopes(f: pd.DataFrame, coefs: list[pd.Series]) -> list[dict[str, float]]:
+    """Return the slope of education at three quantiles of the departments' earlier emigration."""
+    rates, rows = f.groupby("departamento")[EARLIER].first(), []
+    for q in (0.25, 0.5, 0.75):
+        s = np.array([c["Education"] + c["Education_x_Earlier"] * rates.quantile(q) for c in coefs])
+        rows.append({"earlier_emigration_quantile": q, **sl.jackknife(s[0], s[1:])})
+    return rows
+
+
+def verdict_tests(f: pd.DataFrame, tests: list[sl.Test], knots: dict[str, list[float]], cache: Path) -> None:
+    """Fit the new tests in full and without each department; write results.csv, curves.csv and slopes.csv."""
+    fits = fit_all(f, tests, cache)
+    with ThreadPoolExecutor(WORKERS) as pool:
         checks = list(pool.map(lambda t: model_checks(t, *sl.test_frame(f, t)), tests))
     rows, curves, slopes = [], [], []
     for t, check in zip(tests, checks, strict=True):
-        coefs = [c for (u, *_), c in zip(jobs, done, strict=True) if u.name == t.name]
+        coefs = fits[t.name]
         own = np.array([c[t.terms[0]] for c in coefs]) * t.scale
         rows.append({"test": t.name, "municipalities": int(t.rows.sum()), **sl.jackknife(own[0], own[1:]),
                      "least_without_one": own[1:].min(), "most_without_one": own[1:].max(), **check})
         if t.name in CURVES:
             curves.append(curve_table(t.name, coefs, f, knots[t.name]))
         if t.name.startswith("B1"):
-            rates = f.groupby("departamento")[EARLIER].first()
-            for q in (0.25, 0.5, 0.75):
-                s = np.array([c["Education"] + c["Education_x_Earlier"] * rates.quantile(q) for c in coefs])
-                slopes.append({"earlier_emigration_quantile": q, **sl.jackknife(s[0], s[1:])})
+            slopes += education_slopes(f, coefs)
     out = pd.DataFrame(rows)
     out.insert(out.columns.get_loc("p") + 1, "p_holm", sl.holm(out["p"].to_numpy()))
     out.round(5).to_csv(HERE / "results.csv", index=False)
@@ -176,7 +189,8 @@ def main() -> None:
     cache = Path(sys.argv[1])
     cache.mkdir(parents=True, exist_ok=True)
     f = sl.load_inputs()
-    assert not set(f["departamento"]) & sl.test_department_codes()
+    if set(f["departamento"]) & sl.test_department_codes():
+        raise ValueError("the inputs hold a locked test department")
     f, tests, knots = sl.new_tests(f)
     terms = sl.published_design(f, "Urban", "Urban__urbana")
     gap = abs(coefficients(cache, "published_urban", f, terms)["Urban__urbana"] - sl.published()["Urban"]["estimado"])

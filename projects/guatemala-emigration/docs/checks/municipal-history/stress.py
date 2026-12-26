@@ -355,20 +355,23 @@ def jack(full: np.ndarray, rest: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return full - half, full + half
 
 
-def noise_part(workers: int) -> None:
-    """Write the slope and the urban share corrected for noise in history: SIMEX and assumed reliabilities."""
-    c.use_private_temp()
-    frame = model_frame(*c.inputs()).sort_values("muni_2002").reset_index(drop=True)
-    d = base("any")
-    e = 1 / (d["k"] + 0.5) + 1 / (d["n"] - d["k"] + 0.5)
-    h = pb.emp_logit(d["k"], d["n"])
+def linear(d: dict, columns: tuple, keep: np.ndarray, rel: float) -> np.ndarray:
+    """Return history's slope alone, the urban share's and history's together, for a reliability of history."""
+    o, h, *others = columns
+    codes = np.unique(d["dep"][keep], return_inverse=True)[1]
+    x = np.column_stack([demean(v[keep], codes) for v in (h, *others)])
+    y, one = demean(o[keep], codes), demean(h[keep], codes)
+    xx = x.T @ x
+    xx[0, 0] -= (1 - rel) * (one @ one)
+    b = np.linalg.solve(xx, x.T @ y)
+    return np.array([one @ y / (rel * (one @ one)), b[1], b[0]])
+
+
+def noisy_fits(frame: pd.DataFrame, noisy: list[tuple], keys: list[tuple], workers: int) -> np.ndarray:
+    """Refit both models on every noisy history, in full and without each department: 19 x histories x 3."""
     own = [c.HIST, "m_" + c.HIST]
     specs = [("alone", own), ("urban", dict(model_specs())["Urban"] + own)]
-    keys = [("alone", c.HIST), ("urban", "Urban__urbana"), ("urban", c.HIST)]
-    draws = rng_for(8).normal(size=(DRAWS, len(h)))
-    noisy = [(0.0, h)] + [(lam, h + np.sqrt(lam * e) * z) for lam in LAMBDAS for z in draws]
-    depts = np.unique(d["dep"])
-    jobs = [(i, g) for g in [0, *depts] for i in range(len(noisy))]
+    jobs = [(i, g) for g in [0, *np.unique(frame["departamento"])] for i in range(len(noisy))]
 
     def job(a: tuple) -> np.ndarray:
         f = frame.assign(**{c.HIST: noisy[a[0]][1]})
@@ -378,34 +381,43 @@ def noise_part(workers: int) -> None:
         return t[keys].to_numpy()
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        got = np.array(list(pool.map(job, jobs))).reshape(19, len(noisy), 3)
+        return np.array(list(pool.map(job, jobs))).reshape(19, len(noisy), 3)
+
+
+def simex(got: np.ndarray, noisy: list[tuple]) -> dict[str, np.ndarray]:
+    """Return the estimates as measured and extrapolated back to no sampling noise, 19 x 3 each."""
     lam = np.array([a for a, _ in noisy])
     at = np.array([0.0, *LAMBDAS])
     means = np.stack([got[:, lam == a].mean(axis=1) for a in at], axis=1)  # 19 x 5 x 3
     back = np.array([[np.polyval(np.polyfit(at, means[g, :, q], 2), -1.0) for q in range(3)] for g in range(19)])
+    return {"as measured": means[:, 0], "SIMEX, sampling noise removed": back}
+
+
+def noise_part(workers: int) -> None:
+    """Write the slope and the urban share corrected for noise in history: SIMEX and assumed reliabilities."""
+    c.use_private_temp()
+    frame = model_frame(*c.inputs()).sort_values("muni_2002").reset_index(drop=True)
+    d = base("any")
+    e = 1 / (d["k"] + 0.5) + 1 / (d["n"] - d["k"] + 0.5)
+    h = pb.emp_logit(d["k"], d["n"])
+    keys = [("alone", c.HIST), ("urban", "Urban__urbana"), ("urban", c.HIST)]
+    draws = rng_for(8).normal(size=(DRAWS, len(h)))
+    noisy = [(0.0, h)] + [(lam, h + np.sqrt(lam * e) * z) for lam in LAMBDAS for z in draws]
+
+    def rows_of(method: str, est: np.ndarray, rest: np.ndarray) -> list[dict]:
+        lo, hi = jack(est, rest)
+        return [{"method": method, "model": m, "term": t, "estimate": est[q], "lo": lo[q], "hi": hi[q]}
+                for q, (m, t) in enumerate(keys)]
+
     rows = []
-    for name, est in (("as measured", means[:, 0]), ("SIMEX, sampling noise removed", back)):
-        lo, hi = jack(est[0], est[1:])
-        rows += [{"method": name, "model": m, "term": t, "estimate": est[0, q], "lo": lo[q], "hi": hi[q]}
-                 for q, (m, t) in enumerate(keys)]
-    u, o = frame["Urban__urbana"].to_numpy(), pb.emp_logit(d["y"], d["n"])
+    for name, est in simex(noisy_fits(frame, noisy, keys, workers), noisy).items():
+        rows += rows_of(name, est[0], est[1:])
     others = frame[[t for t in dict(model_specs())["Urban"] if not t.startswith("m_") and t != pb.EARLIER
                     and t != "Urban__urbana"]].to_numpy()
-
-    def linear(keep: np.ndarray, rel: float) -> np.ndarray:
-        codes = np.unique(d["dep"][keep], return_inverse=True)[1]
-        x = np.column_stack([demean(v[keep], codes) for v in (h, u, *others.T)])
-        y, one = demean(o[keep], codes), demean(h[keep], codes)
-        xx = x.T @ x
-        xx[0, 0] -= (1 - rel) * (one @ one)
-        b = np.linalg.solve(xx, x.T @ y)
-        return np.array([one @ y / (rel * (one @ one)), b[1], b[0]])
-
+    columns = (pb.emp_logit(d["y"], d["n"]), h, frame["Urban__urbana"].to_numpy(), *others.T)
     for rel in RELIABILITY:
-        full = linear(np.ones(len(h), bool), rel)
-        lo, hi = jack(full, np.array([linear(d["dep"] != g, rel) for g in depts]))
-        rows += [{"method": f"linear, reliability {rel}", "model": m, "term": t, "estimate": full[q], "lo": lo[q],
-                  "hi": hi[q]} for q, (m, t) in enumerate(keys)]
+        rest = np.array([linear(d, columns, d["dep"] != g, rel) for g in np.unique(d["dep"])])
+        rows += rows_of(f"linear, reliability {rel}", linear(d, columns, np.ones(len(h), bool), rel), rest)
     t = pd.DataFrame(rows)
     t.round(3).to_csv(c.HERE / "noise.csv", index=False)
     print("reliability of history within departments", round(d["vh"] / (d["vh"] + e.mean()), 3))

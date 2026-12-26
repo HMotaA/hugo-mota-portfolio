@@ -189,38 +189,52 @@ def brute_force_agrees() -> float:
 W = world()
 
 
+def share_beyond(got: np.ndarray, crit: float) -> float:
+    """Return the share of rows (estimate, standard error) whose t passes the critical value."""
+    return float(np.mean(np.abs(got[:, 0]) / got[:, 1] > crit))
+
+
+def detectable_row(name: str, spec: dict, dep: np.ndarray, reps: int, pool: ProcessPoolExecutor) -> dict[str, object]:
+    """Return one test's false alarms, detectable effects and how often a planted one is found."""
+    df = len(np.unique(dep[spec["rows"]])) - 1
+    null = np.array(list(pool.map(one_test, [(name, r, 0.0) for r in range(reps)], chunksize=20)))
+    row = {"test": name, "municipalities": int(spec["rows"].sum()), "departments": df + 1,
+           **concentration(spec["x"], dep[spec["rows"]]), "median_se": float(np.median(null[:, 1]))}
+    for label, alpha in ALPHAS.items():
+        crit = stats.t.ppf(1 - alpha / 2, df)
+        effect = detectable(null, alpha, df)
+        planted = np.array(list(pool.map(one_test, [(name, r, effect) for r in range(reps)], chunksize=20)))
+        row |= {f"false_alarms_{label}": share_beyond(null, crit), f"detectable_{label}": effect,
+                f"planted_found_{label}": share_beyond(planted, crit),
+                f"planted_mean_estimate_{label}": float(planted[:, 0].mean())}
+    return row
+
+
+def bootstrap_sizes(reps: int, pool: ProcessPoolExecutor) -> list[dict[str, object]]:
+    """Return how often each bootstrap rejects at 5%, for the four associations, at a zero and a published slope."""
+    size = []
+    for model in sl.FOUR:
+        for true in (False, True):
+            res = pd.DataFrame(pool.map(one_boot, [(model, r, true) for r in range(reps)], chunksize=20))
+            size.append({"association": model, "true_slope": "published" if true else "zero",
+                         **(res < 0.05).mean().to_dict()})
+    return size
+
+
 def main() -> None:
     """Run the plants, the detectable effects and the size and power of the bootstrap."""
     reps = int(sys.argv[1]) if len(sys.argv) > 1 else 250
     f, dep = W["f"], W["f"]["departamento"].to_numpy()
-    assert not set(dep) & sl.test_department_codes()
+    if set(dep) & sl.test_department_codes():
+        raise ValueError("the inputs hold a locked test department")
     rng = np.random.default_rng(SEED)
     base = [spatial.moran(np.sqrt(1 - SPATIAL_SHARE) * rng.normal(size=len(f)) + np.sqrt(SPATIAL_SHARE) * W["smooth"]
                           @ rng.normal(size=len(f)), W["w"]) for _ in range(300)]
     notes = {"moran_of_simulated_municipality_effects": round(float(np.mean(base)), 3),
              "bootstrap_vs_brute_force_gap": brute_force_agrees(), "replications": reps}
-    rows = []
     with ProcessPoolExecutor(WORKERS) as pool:
-        for name, spec in W["designs"].items():
-            df = len(np.unique(dep[spec["rows"]])) - 1
-            null = np.array(list(pool.map(one_test, [(name, r, 0.0) for r in range(reps)], chunksize=20)))
-            row = {"test": name, "municipalities": int(spec["rows"].sum()), "departments": df + 1,
-                   **concentration(spec["x"], dep[spec["rows"]]), "median_se": float(np.median(null[:, 1]))}
-            for label, alpha in ALPHAS.items():
-                crit = stats.t.ppf(1 - alpha / 2, df)
-                effect = detectable(null, alpha, df)
-                planted = np.array(list(pool.map(one_test, [(name, r, effect) for r in range(reps)], chunksize=20)))
-                row |= {f"false_alarms_{label}": float(np.mean(np.abs(null[:, 0]) / null[:, 1] > crit)),
-                        f"detectable_{label}": effect,
-                        f"planted_found_{label}": float(np.mean(np.abs(planted[:, 0]) / planted[:, 1] > crit)),
-                        f"planted_mean_estimate_{label}": float(planted[:, 0].mean())}
-            rows.append(row)
-        size = []
-        for model in sl.FOUR:
-            for true in (False, True):
-                res = pd.DataFrame(pool.map(one_boot, [(model, r, true) for r in range(reps)], chunksize=20))
-                size.append({"association": model, "true_slope": "published" if true else "zero",
-                             **(res < 0.05).mean().to_dict()})
+        rows = [detectable_row(name, spec, dep, reps, pool) for name, spec in W["designs"].items()]
+        size = bootstrap_sizes(reps, pool)
     pd.DataFrame(rows).round(4).to_csv(HERE / "detectable.csv", index=False)
     pd.DataFrame(size).round(4).to_csv(HERE / "bootstrap_size.csv", index=False)
     notes["r_engine"] = through_r()

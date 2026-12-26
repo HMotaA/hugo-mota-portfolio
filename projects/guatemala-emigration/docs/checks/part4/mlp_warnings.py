@@ -73,17 +73,22 @@ def refit(job: tuple[int, int]) -> dict[str, object]:
     }
 
 
-def main(argv: list[str]) -> int:
-    """Run the missing fits in parallel, appending one row each."""
-    out, workers = Path(argv[0]), int(argv[1])
+def missing(out: Path, asked: list[str]) -> tuple[list[tuple[int, int]], bool]:
+    """Return the (fold, member) fits not yet in `out`, all of them or those asked for, and whether it has any."""
     done = set()
     if out.exists():
         done = {(int(r["pliegue"]), int(r["miembro"])) for r in csv.DictReader(out.open(encoding="utf-8"))}
-    asked = [(int(a), int(b)) for a, b in (x.split(":") for x in argv[2:])]
-    jobs = [j for j in (asked or [(f, m) for m in range(pf.N_MLP) for f in range(18)]) if j not in done]
+    pairs = [(int(a), int(b)) for a, b in (x.split(":") for x in asked)]
+    return [j for j in (pairs or [(f, m) for m in range(pf.N_MLP) for f in range(18)]) if j not in done], bool(done)
+
+
+def main(argv: list[str]) -> int:
+    """Run the missing fits in parallel, appending one row each."""
+    out, workers = Path(argv[0]), int(argv[1])
+    jobs, started = missing(out, argv[2:])
     with out.open("a", newline="", encoding="utf-8") as fh, ProcessPoolExecutor(workers) as pool:
         writer = csv.DictWriter(fh, FIELDS)
-        if not done:
+        if not started:
             writer.writeheader()
         for f in as_completed([pool.submit(refit, j) for j in jobs]):
             writer.writerow(f.result())

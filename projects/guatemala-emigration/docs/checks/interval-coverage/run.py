@@ -131,6 +131,30 @@ def chunk(job: tuple) -> str:
     return "done"
 
 
+def compare_fits(d: dict, i: int, rng: np.random.Generator) -> tuple[list[list], float, float]:
+    """Fit simulated dataset i with the fast fitter and with mgcv; return the gaps and the seconds of each."""
+    name = "Urban" if i < 14 else "Earlier"
+    e, sd = d[name], SDS[i % 4]
+    y, _ = simulate(e, MODELS[name][1][i % 2], sd, rng)
+    frame = e["frame"].assign(y=y)
+    keep, begin = without(e, i % 18)
+    z = e["x"][:, 0].copy()
+    pairs = [("full", np.arange(len(y)), e["start"], BEGIN), ("one out", keep, begin, BEGIN)]
+    if name == "Urban":
+        pairs.append(("slope", np.arange(len(y)), e["start"], np.r_[BEGIN, np.log(0.2)]))
+    rows, slow, fast = [], 0.0, 0.0
+    for kind, rows_kept, starts, theta in pairs:
+        t0 = time.perf_counter()
+        b, c, t, _, ok = fit(e["x"][rows_kept], z[rows_kept], starts, y[rows_kept], e["n"][rows_kept], theta)
+        t1 = time.perf_counter()
+        script = "docs/checks/cluster-intervals/slopes.R" if kind == "slope" else "src/glmm.R"
+        r = part2.fit(frame.iloc[rows_kept], [(name, e["terms"])], Path(script), "gam").iloc[0]
+        fast, slow = fast + t1 - t0, slow + time.perf_counter() - t1
+        rows.append([i, name, kind, sd, ok, b[0] - r["estimado"], np.sqrt(c[0, 0]) - r["ee"],
+                     np.exp(t[2]) - r["sd_pendiente"] if kind == "slope" else np.nan])
+    return rows, slow, fast
+
+
 def check(folder: Path) -> None:
     """Compare the fast fitter with the study's own mgcv scripts on 20 simulated datasets; stop if one differs."""
     d = {name: design(name) for name in MODELS}
@@ -138,30 +162,15 @@ def check(folder: Path) -> None:
     rng = np.random.default_rng(np.random.SeedSequence([SEED, 99]))
     rows, slow, fast = [], 0.0, 0.0
     for i in range(20):
-        name = "Urban" if i < 14 else "Earlier"
-        e, sd = d[name], SDS[i % 4]
-        y, _ = simulate(e, MODELS[name][1][i % 2], sd, rng)
-        frame = e["frame"].assign(y=y)
-        keep, begin = without(e, i % 18)
-        z = e["x"][:, 0].copy()
-        pairs = [("full", np.arange(len(y)), e["start"], BEGIN), ("one out", keep, begin, BEGIN)]
-        if name == "Urban":
-            pairs.append(("slope", np.arange(len(y)), e["start"], np.r_[BEGIN, np.log(0.2)]))
-        for kind, rows_kept, starts, theta in pairs:
-            t0 = time.perf_counter()
-            b, c, t, _, ok = fit(e["x"][rows_kept], z[rows_kept], starts, y[rows_kept], e["n"][rows_kept], theta)
-            t1 = time.perf_counter()
-            script = "docs/checks/cluster-intervals/slopes.R" if kind == "slope" else "src/glmm.R"
-            r = part2.fit(frame.iloc[rows_kept], [(name, e["terms"])], Path(script), "gam").iloc[0]
-            fast, slow = fast + t1 - t0, slow + time.perf_counter() - t1
-            rows.append([i, name, kind, sd, ok, b[0] - r["estimado"], np.sqrt(c[0, 0]) - r["ee"],
-                         np.exp(t[2]) - r["sd_pendiente"] if kind == "slope" else np.nan])
+        own, own_slow, own_fast = compare_fits(d, i, rng)
+        rows, slow, fast = rows + own, slow + own_slow, fast + own_fast
     out = pd.DataFrame(rows, columns=["dataset", "model", "fit", "slope_sd", "converged", "d_estimate", "d_se", "d_sd"])
     out.round(6).to_csv(HERE / "fitter_check.csv", index=False)
     worst = out.groupby("fit")[["d_estimate", "d_se", "d_sd"]].agg(lambda v: v.abs().max())
     print(worst, "\nconverged", out["converged"].all())
     print(f"mean seconds: fast {fast / len(out):.4f}, mgcv {slow / len(out):.2f}")
-    if worst["d_estimate"].max() > 0.01 or worst["d_se"].max() > 0.01 or not out["converged"].all():
+    agrees = worst["d_estimate"].max() <= 0.01 and worst["d_se"].max() <= 0.01
+    if not (agrees and out["converged"].all()):
         raise SystemExit("the fast fitter does not match mgcv")
 
 

@@ -65,23 +65,24 @@ def long_table(out: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([*parts, t17], ignore_index=True)
 
 
-def main() -> None:
-    """Refit without each department and with random slopes; write part2_departments.csv and part2_intervals.csv."""
-    data = pd.read_csv("data/derived/dataset_dev.csv")
-    geo = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else "data/derived/geo_2002.csv")
-    frame = model_frame(data, geo, load_config(Path("config/themes.json")))
+def full_and_rest(frame: pd.DataFrame, keys: list[tuple[str, str]]) -> tuple[pd.Series, pd.DataFrame]:
+    """Return the estimates on every department, which must be the published ones, and without each department."""
     specs = [s for s in model_specs() if "_directo" not in s[0]]
-    keys = [(m, t) for m, t, _ in own_terms()]
     departments = sorted(frame["departamento"].unique())
     parts = [frame, *(frame[frame["departamento"] != g] for g in departments)]
     with ThreadPoolExecutor(max_workers=8) as pool:
         fits = list(pool.map(lambda f: estimates(fit(f, specs, Path("src/glmm.R"), "gam"))[keys], parts))
     full, rest = fits[0], pd.concat(fits[1:], axis=1)
     published = estimates(pd.read_csv("reports/part2_models.csv"))[keys]
-    worst = float((full - published).abs().max())
-    if worst > MATCH:
+    worst = float((full - published).abs().max(skipna=False))
+    if not worst <= MATCH:
         raise ValueError(f"the full fit is not the published one: largest difference {worst}")
-    k = len(departments)
+    return full, rest
+
+
+def jackknife(full: pd.Series, rest: pd.DataFrame) -> pd.DataFrame:
+    """Return the delete-one-department errors, intervals, p-values and range of each coefficient."""
+    k = rest.shape[1]
     ee = np.sqrt((k - 1) / k * rest.sub(full, axis=0).pow(2).sum(axis=1))
     out = pd.DataFrame({"estimado": full, "ee_jack": ee})
     half = stats.t.ppf(0.975, k - 1) * ee
@@ -89,6 +90,16 @@ def main() -> None:
     out["p_jack"] = 2 * stats.t.sf((full / ee).abs(), k - 1)
     out["holm_jack"] = holm(out["p_jack"])
     out["min_sin_un_dep"], out["max_sin_un_dep"] = rest.min(axis=1), rest.max(axis=1)
+    return out
+
+
+def main() -> None:
+    """Refit without each department and with random slopes; write part2_departments.csv and part2_intervals.csv."""
+    data = pd.read_csv("data/derived/dataset_dev.csv")
+    geo = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else "data/derived/geo_2002.csv")
+    frame = model_frame(data, geo, load_config(Path("config/themes.json")))
+    keys = [(m, t) for m, t, _ in own_terms()]
+    out = jackknife(*full_and_rest(frame, keys))
     slope_specs = [(m, terms) for m, t, terms in own_terms() if t != EARLIER]
     slopes = fit(frame, slope_specs, HERE / "slopes.R", "")
     slopes.index = pd.MultiIndex.from_tuples([k for k in keys if k[1] != EARLIER], names=["modelo", "termino"])

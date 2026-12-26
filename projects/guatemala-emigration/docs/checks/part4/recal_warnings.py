@@ -89,23 +89,29 @@ def total(rows: list[dict[str, str]], name: str) -> dict[str, object]:
     return {"modelo": name, "paso": "total", "pliegue": -1, "ajustes": 0, "avisos": 0, "dif_max": gap}
 
 
+def missing(rows: list[dict[str, str]]) -> list[tuple[str, str, int]]:
+    """Return the (model, step, fold) jobs that have no row yet."""
+    done = {(r["modelo"], r["paso"], int(r["pliegue"])) for r in rows}
+    steps = [("mlp", "mapa"), ("boosting", "mapa"), ("boosting", "directo")]
+    return [j for j in ((m, s, f) for m, s in steps for f in range(18)) if j not in done]
+
+
 def main(argv: list[str]) -> int:
     """Run the missing jobs in parallel, then check the maps against the published scores."""
     out, workers = Path(argv[0]), int(argv[1])
     rows = list(csv.DictReader(out.open(encoding="utf-8"))) if out.exists() else []
-    done = {(r["modelo"], r["paso"], int(r["pliegue"])) for r in rows}
-    jobs = [(m, s, f) for m, s in [("mlp", "mapa"), ("boosting", "mapa"), ("boosting", "directo")] for f in range(18)]
+    totals = {r["modelo"] for r in rows if r["paso"] == "total"}
     with out.open("a", newline="", encoding="utf-8") as fh, ProcessPoolExecutor(workers) as pool:
         writer = csv.DictWriter(fh, FIELDS)
         if not rows:
             writer.writeheader()
             writer.writerow(planted())
-        for f in as_completed([pool.submit(job, j) for j in jobs if j not in done]):
+        for f in as_completed([pool.submit(job, j) for j in missing(rows)]):
             writer.writerow(f.result())
             fh.flush()
         rows = list(csv.DictReader(out.open(encoding="utf-8")))
         for name in ["mlp", "boosting"]:
-            if (name, "total", -1) not in done:
+            if name not in totals:
                 writer.writerow(total(rows, name))
     return 0
 
