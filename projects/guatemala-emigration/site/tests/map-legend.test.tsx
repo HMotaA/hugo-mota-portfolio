@@ -44,9 +44,12 @@ describe("mapSteps", () => {
     );
   });
 
-  it("follows the board's order, not a fixed department", () => {
+  it("names the highest shares, whatever order the file lists them in, not a fixed department", () => {
     const b: Board = { ...board, departamentos: [...board.departamentos].reverse() };
-    expect(mapSteps(b, years)[0]?.text.startsWith("Sacatepéquez leads: 0.73% of its households")).toBe(true);
+    expect(mapSteps(b, years)).toEqual(mapSteps(board, years));
+    const top = { ...b, departamentos: b.departamentos.map((d) => (d.id === 3 ? { ...d, porcentaje: 12 } : d)) };
+    expect(mapSteps(top, years)[0]?.text.startsWith("Sacatepéquez leads: 12.00% of its households")).toBe(true);
+    expect(mapSteps(top, years)[2]?.text.startsWith("Sacatepéquez 12.00%, Huehuetenango 11.28% and Quiché 7.99%")).toBe(true);
   });
 });
 

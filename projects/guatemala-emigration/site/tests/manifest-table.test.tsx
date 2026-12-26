@@ -64,6 +64,18 @@ describe("largestGroupLine", () => {
         "were still abroad in 2018, in the 18 departments shown.",
     );
   });
+
+  it("adds the declared periods by name, wherever the file puts the undeclared column", () => {
+    const m: Manifest = {
+      ...manifest,
+      periodos: ["no_declarado", "2008-2012", "2013-2018"],
+      grupos: [
+        { sexo: "mujer", edad: "30-44", conteos: [900, 10, 50] },
+        { sexo: "hombre", edad: "45+", conteos: [10, 20, 60] },
+      ],
+    };
+    expect(largestGroupLine(m)).toContain("Men, 45 and over at leaving are the largest group: 80 of the 140 people");
+  });
 });
 
 describe("ManifestTable", () => {

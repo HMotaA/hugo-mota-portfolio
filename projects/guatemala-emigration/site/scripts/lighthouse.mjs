@@ -4,21 +4,26 @@
 // three; this script only runs Lighthouse and prints each run.
 //   npm --prefix site run build && npm --prefix site run lighthouse
 //   python3 <studio>/skills/ui-audit/scripts/lighthouse_check.py site/audit/lh/home-*.json --min-runs 3
-// Chrome: CHROME_PATH if set, else Playwright's Chromium. Exit 0 when three reports were written, 1 when a run
-// failed, 2 when dist/ is missing.
+// Chrome: CHROME_PATH if set, else Playwright's Chromium. Port: LH_PORT if set, else 4199. Exit 0 when three reports
+// were written, 1 when a run failed or another server holds the port, 2 when dist/ is missing.
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 
 const RUNS = 3;
-const PORT = 4199;
+const PORT = Number(process.env.LH_PORT ?? 4199);
 const OUT = "audit/lh";
 const URL = `http://127.0.0.1:${PORT}/`;
 
 if (!existsSync("dist/index.html")) {
   console.error("lighthouse: dist/index.html is missing; run `npm run build` first");
   process.exit(2);
+}
+
+if (await fetch(URL).then(() => true, () => false)) {
+  console.error(`lighthouse: another server already answers on ${URL}; stop it, or it would be measured instead of dist/`);
+  process.exit(1);
 }
 
 const require = createRequire(import.meta.url);
@@ -44,6 +49,7 @@ try {
   mkdirSync(OUT, { recursive: true });
   for (let run = 1; run <= RUNS; run += 1) {
     const path = join(OUT, `home-${run}.json`);
+    rmSync(path, { force: true }); // an earlier report must not stand in for this run
     const r = spawnSync(
       join("node_modules", ".bin", "lighthouse"),
       [URL, "--only-categories=performance,accessibility,best-practices", "--output=json", `--output-path=${path}`,
@@ -56,6 +62,8 @@ try {
       continue;
     }
     const lh = JSON.parse(readFileSync(path, "utf8"));
+    // Lighthouse can exit 0 with a report that says the page never loaded.
+    if (lh.runtimeError) failed = true;
     const score = (k) => Math.round((lh.categories[k]?.score ?? 0) * 100);
     const audit = (k) => lh.audits[k]?.numericValue ?? NaN;
     console.log(

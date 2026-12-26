@@ -1,4 +1,5 @@
 // The scroll map's step text (M8, B-082; step 5 B-090), built from the site data so no number is typed.
+import { boardRows } from "../board/DepartureBoard";
 import type { Board, Gap, Years } from "../data/types";
 
 export interface MapStep {
@@ -26,7 +27,7 @@ function declared(years: Years): [string, number][] {
 
 /** The scroll map's steps, each a heading and one paragraph from the data; the fifth only with gap data. */
 export function mapSteps(board: Board, years: Years, gap: Gap | null = null): MapStep[] {
-  const [a, b, c] = board.departamentos;
+  const [a, b, c] = boardRows(board);
   const pct = (p: number) => `${P2.format(p)}%`;
   const dec = declared(years);
   const total = dec.reduce((s, [, v]) => s + v, 0);
