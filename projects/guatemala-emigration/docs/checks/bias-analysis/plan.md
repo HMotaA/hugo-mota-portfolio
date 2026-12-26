@@ -83,7 +83,7 @@ coefficients, shares of draws and numbers of municipalities at a limit. Associat
 - **Added:** for earlier emigration and border distance, one secant step left 0.09 and 0.07 per SD because recording cannot pass 100%.
   The secant is followed for up to 5 more steps, at `w` 0.29, in both shapes, to see whether any gradient reaches zero.
 
-## Amendment 2 (2026-12-26, 09:25)
+## Amendment 2 (2026-12-26, 09:18)
 
 The Mac restarted at 09:14, while the refitted draws of amendment 1 were running. Nothing from that run had been printed, so none of its
 results was seen. The outputs of `plant` (passed) and `further` had been read but not committed; both are run again, same code and seeds.

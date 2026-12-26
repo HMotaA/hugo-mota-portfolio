@@ -22,12 +22,13 @@ from scipy import optimize, special, stats
 sys.path.insert(0, ".")
 sys.path.insert(0, "docs/checks/bias-analysis")
 import fitter
+
 from src.part2 import EARLIER, fit, model_frame, model_specs
 from src.themes import load_config
 
 HERE = Path("docs/checks/bias-analysis")
 R_FILE = Path("src/glmm.R")
-SEED, WORKERS, DRAWS, CHECKS, REPS = 20261226, 2, 5000, 40, 30
+SEED, WORKERS, DRAWS, CHECKS, REPS = 20261226, int(os.environ.get("BIAS_WORKERS", "2")), 5000, 40, 30
 R_MID, W_MID, TOP = 0.51, 0.29, 0.95
 Z, T17 = stats.norm.ppf(0.975), stats.t.ppf(0.975, 17)
 OWN = {"Urban": "Urban__urbana", "Earlier": EARLIER, "Education": "Education", "Geography": "dist_frontera_mx_km"}
