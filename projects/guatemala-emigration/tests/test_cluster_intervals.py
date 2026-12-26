@@ -1,5 +1,7 @@
 """Part 2's intervals by department: the words in the docs and on the site follow the numbers."""
 
+import subprocess
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -88,3 +90,74 @@ def test_baseline_against_the_national_rate() -> None:
     text = f"{-a['mejora_vs_b']:.2f} points better, 95% interval \u2212{a['ic_sup']:.2f} to {-a['ic_inf']:.2f}"
     assert text in words("README.md")
     assert text in words("site/src/findings/FindingsList.tsx")
+
+
+PEOPLE = {
+    "sex2": "Woman, against man",
+    "age_b20": "Age 20\u201324, against 10\u201314",
+    "age_b45": "Age 45\u201349, against 10\u201314",
+    "area2": "Rural home",
+    "ident2": "Maya, Spanish-speaking, against Mayan-speaking",
+    "ident3": "Ladino, against Maya, Mayan-speaking",
+    "size_b5-6": "Household of 5\u20136 people, against 1\u20132",
+    "kids_b3+": "3 or more children under 10, against none",
+}
+PLACES = {
+    "emig_previa_1992_2002_pct": "Earlier emigration 1992\u20132002",
+    "Education": "Education index",
+    "Farm": "Farm-work index",
+    "Urban__urbana": "Urban share",
+}
+
+
+def part4(name: str) -> pd.DataFrame:
+    """Return one table of Part 4's check by term."""
+    return pd.read_csv(TABLE.with_name(name)).set_index("termino")
+
+
+def odds(row: pd.Series) -> str:
+    """Return an odds ratio and its interval as the results doc writes them."""
+    places = 2 if row["or"] < 2 else 1
+    return f"{row['or']:.{places}f} ({row['or_inf']:.{places}f}\u2013{row['or_sup']:.{places}f})"
+
+
+def test_part4_starts_from_the_published_fit() -> None:
+    """The full refit gives the 41 published coefficients back."""
+    p = pd.read_csv("reports/probabilidades/coeficientes.csv").set_index("termino")["estimado"]
+    t = part4("part4_departments.csv")["estimado"]
+    assert sorted(t.index) == sorted(p.index)
+    assert (t - p[t.index]).abs().max() < 1e-5
+
+
+def test_part4_rows_are_as_written() -> None:
+    """Each row shows the published interval, the jackknife one, Holm and the random slope where there is one."""
+    doc, t, s = words("docs/results-part4.md"), part4("part4_departments.csv"), part4("part4_slopes.csv")
+    p = pd.read_csv("reports/probabilidades/coeficientes.csv").set_index("termino")
+    for term, label in (PEOPLE | PLACES).items():
+        holm = f"| {t.loc[term, 'holm']:.2f} " if term in PLACES else ""
+        slope = f"| {odds(s.loc[term])} |" if term in s.index else "| |"
+        assert f"| {label} | {odds(p.loc[term])} | {odds(t.loc[term])} {holm}{slope}" in doc
+
+
+def test_part4_verdicts_follow_the_numbers() -> None:
+    """No municipal input survives Holm; which traits keep an interval that excludes 1."""
+    t = part4("part4_departments.csv")
+    assert t["holm"].notna().sum() == 12
+    assert (t["holm"].dropna() >= 0.05).all()
+    held = set(t.index[t["ic_inf"] * t["ic_sup"] > 0])
+    ages = {f"age_b{a}" for a in range(15, 55, 5)}
+    assert {"sex2", "area2", "size_b3-4", "size_b5-6", "size_b7+", "kids_b1-2", "kids_b3+"} | ages <= held
+    assert not held & {"ident4", *(f"t{y}" for y in range(2014, 2019))}
+    r = t.loc["sex2"]
+    assert f"({r['or_inf']:.2f} to {r['or_sup']:.2f})" in words("README.md")
+    assert f"{r['or']:.2f} ({r['or_inf']:.2f} to {r['or_sup']:.2f})" in words("docs/model-card.md")
+
+
+def test_undercount_range_is_the_script_s() -> None:
+    """The range in the README and the data card is the one the undercount script prints."""
+    script = TABLE.parent.parent / "undercount" / "undercount.py"
+    out = subprocess.run([sys.executable, str(script), "."], capture_output=True, text=True, check=True).stdout  # noqa: S603
+    line = next(x for x in out.splitlines() if x.startswith("used by the study"))
+    assert "low 37%, middle 49%, high 57%" in line
+    assert "37% to 57%" in words("README.md")
+    assert "37% to 57%" in words("docs/data-card.md")

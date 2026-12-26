@@ -47,6 +47,7 @@ CELLS = "sealed/person_years/cells_a.parquet"
 PUBLISHED = "reports/probabilidades/coeficientes.csv"
 SLOPES = {"mujer": "sex2", "Education": "Education", "Farm": "Farm", "Urban__urbana": "Urban__urbana"}
 MATCH = 1e-3  # log-odds; the full fit must give the published estimates back
+ODDS = {"or": "estimado", "or_inf": "ic_inf", "or_sup": "ic_sup"}
 AT_ONCE = 6  # R here has no openMP: one core per fit, whatever nthreads says
 
 
@@ -79,6 +80,11 @@ def one(work: Path, left_out: int, slope: str) -> pd.DataFrame:
     return t
 
 
+def odds(table: pd.DataFrame) -> pd.DataFrame:
+    """Return the table with its estimate and interval as odds ratios too, the form of docs/results-part4.md."""
+    return table.assign(**{a: np.exp(table[b]) for a, b in ODDS.items()})
+
+
 def main(argv: list[str]) -> None:
     """Fit once in full, 18 times without a department and 4 times with a slope by department; write two tables."""
     work = Path(argv[0]).resolve()
@@ -107,7 +113,7 @@ def main(argv: list[str]) -> None:
     out["p"] = 2 * stats.t.sf((full / ee).abs(), k - 1)
     out["holm"] = holm(out.loc[INPUTS, "p"])
     out["min_sin_un_dep"], out["max_sin_un_dep"] = rest.min(axis=1), rest.max(axis=1)
-    out.round(6).to_csv(HERE / "part4_departments.csv", index_label="termino")
+    odds(out).round(6).to_csv(HERE / "part4_departments.csv", index_label="termino")
     z = stats.norm.ppf(0.975)
     rows = []
     for slope, term in SLOPES.items():
@@ -115,7 +121,7 @@ def main(argv: list[str]) -> None:
         b, e = r["estimado"], r["ee"]
         rows.append([term, b, e, b - z * e, b + z * e, r["sd_pendiente"]])
     head = ["termino", "estimado", "ee", "ic_inf", "ic_sup", "sd_pendiente"]
-    pd.DataFrame(rows, columns=head).round(6).to_csv(HERE / "part4_slopes.csv", index=False)
+    odds(pd.DataFrame(rows, columns=head)).round(6).to_csv(HERE / "part4_slopes.csv", index=False)
     print(out.round(3).to_string())
     print(pd.DataFrame(rows, columns=head).round(3).to_string())
 

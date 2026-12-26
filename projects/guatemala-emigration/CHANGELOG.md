@@ -2,6 +2,15 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-26: Part 4 with each department left out, and the census undercount (branch feat/gtm-m9-part4-departments)
+
+- **People:** the gap between men and women holds when each department is left out in turn: odds ratio 0.23, now 0.17 to 0.31.
+  The patterns by age and by rural home hold too.
+- **Places:** none of the 12 municipal conditions in Part 4 survives a Holm adjustment that way. Three did with the
+  published intervals. The published table stays, with the check beside it.
+- **Undercount:** set against US survey data, the dated census records miss 37% to 57% of the matching arrivals of
+  2010–2018. The README and the data card now say so.
+
 ## 2026-12-26: Part 4's changed calibration is said on the site (branch feat/gtm-m9-part4-disclosure)
 
 - The finding "Who left, year by year" now says that the step that turns the model's scores into rates was changed after the

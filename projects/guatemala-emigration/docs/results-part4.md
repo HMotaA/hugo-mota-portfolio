@@ -162,12 +162,11 @@ From the logistic model on all 18 development departments, before the recalibrat
 log odds ratio by b = 0.836, so each odds ratio after the map is its value here raised to 0.836 (for example, 0.23
 becomes 0.29). Each one compares groups that share the other listed traits; none is an effect.
 
-**The intervals for people's traits are too narrow to read as uncertainty.** They assume that a trait goes with leaving in
-the same way in every department, and it does not: in `reports/probabilidades/cruce_8.csv` the crude odds ratio of women
-against men runs from 0.06 in department 7 to 0.50 in department 1 (computed after). Read each odds ratio as an average over
-the 18 departments. Intervals that allow for this would need new refits of the model.
-The rows for municipal inputs use the same kind of interval, so "survives" in the last column means with these intervals
-only. In Part 2, allowing for differences between departments left no condition that survives Holm.
+**These intervals are too narrow to read as uncertainty.** They assume that each association is the same in every
+department, and it is not: the crude odds ratio of women against men runs from 0.06 in department 7 to 0.50 in department 1
+(`reports/probabilidades/cruce_8.csv`, computed after). "If an association may differ by department", at the end of this section, gives wider ones: the main patterns by
+sex, age and rural home hold, and no municipal input survives Holm. "Survives" in the last column means with the intervals
+of this table only.
 
 | Trait | Compared with | Odds ratio (95% interval) | Holm (municipal inputs only) |
 |---|---|---|---|
@@ -218,6 +217,47 @@ emigration (adjusted p < 0.0001), the education index (p = 0.002) and the farm-w
 urban share (p = 0.17), services (p = 0.09) and housing (p = 0.07) do not. The urban share keeps the direction found in
 Part 2 (more urban, fewer departures). Earlier emigration varies only between the 18 departments, so it is a between-department
 association resting on 18 values, as in Part 2.
+
+### If an association may differ by department (descriptive, computed after; 2026-12-26)
+
+An examiner's review said that the intervals above are too narrow, because the 18 departments differ. The same two checks as
+in Part 2 were run on the same model (`docs/checks/cluster-intervals/part4_departments.py`; its method was committed at
+24c9e43, before any of these fits):
+- **Leaving out one department at a time:** 18 refits, jackknife intervals, t with 17 degrees of freedom.
+- **A random slope:** the association may differ by department, for four terms chosen in advance.
+
+The full refit gives the published table back. Only the 18 development departments were read. All 23 fits converged; R's one
+warning says that it used a single core.
+
+| Trait | Published | Leaving out departments | Random slope |
+|---|---|---|---|
+| Woman, against man | 0.23 (0.23–0.23) | 0.23 (0.17–0.31) | 0.25 (0.20–0.33) |
+| Age 20–24, against 10–14 | 10.0 (9.7–10.3) | 10.0 (6.6–15.2) | |
+| Age 45–49, against 10–14 | 2.6 (2.5–2.8) | 2.6 (2.0–3.5) | |
+| Rural home | 1.25 (1.23–1.27) | 1.25 (1.16–1.35) | |
+| Maya, Spanish-speaking, against Mayan-speaking | 0.72 (0.70–0.74) | 0.72 (0.60–0.87) | |
+| Ladino, against Maya, Mayan-speaking | 0.99 (0.97–1.01) | 0.99 (0.74–1.33) | |
+| Household of 5–6 people, against 1–2 | 7.3 (7.1–7.6) | 7.3 (6.6–8.2) | |
+| 3 or more children under 10, against none | 0.42 (0.42–0.43) | 0.42 (0.37–0.49) | |
+
+| Municipal input, per SD | Published | Leaving out departments | Holm | Random slope |
+|---|---|---|---|---|
+| Earlier emigration 1992–2002 | 1.76 (1.51–2.04) | 1.76 (0.94–3.28) | 0.81 | |
+| Education index | 1.49 (1.21–1.85) | 1.49 (1.00–2.23) | 0.61 | 1.50 (1.06–2.10) |
+| Farm-work index | 1.43 (1.20–1.70) | 1.43 (0.96–2.13) | 0.81 | 1.43 (1.20–1.70) |
+| Urban share | 0.78 (0.63–0.97) | 0.78 (0.44–1.39) | 1.00 | 0.78 (0.63–0.97) |
+
+- **What holds for groups of people:** the differences by sex, by age up to 50–54 and by rural home keep intervals that
+  exclude 1. So do household size and children, but how size is counted still decides those (above), so they stay reported and
+  not read.
+- **What does not hold for groups of people:** households of "other" identity (1.10; now 0.78 to 1.55), and each year from
+  2014 to 2018 against 2008.
+- **Municipal inputs:** none of the 12 survives Holm. Earlier emigration, education and farm work did with the published
+  intervals.
+- **The two checks disagree on farm work and the urban share.** The random slope finds almost no difference between
+  departments, while leaving departments out gives a much wider interval. The wider one is the cautious reading.
+- **The published table stays as it is.** The rates in section 3 do not use these intervals: theirs already resample whole
+  departments.
 
 ## 5. Robustness, people who left and were still abroad in 2018 (prereg §5; all with the amended map; `reports/robustez/`)
 

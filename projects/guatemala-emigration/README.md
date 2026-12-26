@@ -63,11 +63,15 @@ neighbouring municipalities resemble each other.
    (slope 1.04) and predicted 7.6% fewer departures than observed; by 5-year age band it predicted 12% to 19% fewer for men aged 15–29
    and 25% to 32% fewer for women aged 15–24. Those departments' municipal shares had already
    been opened for the prediction, so they are not a clean holdout for the municipal level (disclosed after the results).
+   The gap between men and women holds when each department is left out in turn: women's odds of leaving were 0.23 times men's
+   (0.17 to 0.31), other listed traits equal. No 2002 condition of the municipality survives that check in Part 4 either (computed after).
    **Not a rule set in advance:** the map that turns the model's scores into these rates was changed after the
    results were seen (Amendment 1). Both versions are published side by side.
 
 Every finding is an association at the municipal or group level, never a cause and never a trait of the people who
 left. Households that left entirely and people who came back are not in the census, so every share is a lower bound.
+Set against US survey data, the dated census records miss 37% to 57% of the matching arrivals of 2010–2018, a range over
+assumptions and not a confidence interval ([how](docs/checks/undercount/README.md)).
 
 ## The AI parts, with the bars they missed
 

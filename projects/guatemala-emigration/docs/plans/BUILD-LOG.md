@@ -1123,8 +1123,12 @@ Nothing else in M3 waits on this choice.
   department (`mgcv`, REML). Committed at d045538 before the run on all 12 coefficients; three had been seen in the
   examiner's faster version, which gave the same intervals to two decimals.
 - **Lesson:** an audit of intervals should ask which differences between clusters they leave out.
-- **Not done:** the same for Part 4's odds ratios (needs refits on the census cells), and the promised target of emigrants
-  per 1,000 people.
+- **Part 4, the same day (branch feat/gtm-m9-part4-departments):** Hugo approved the read of the person-year cells ("Run the
+  Part 4 check"). Method committed at 24c9e43; the first start stopped on a wrong check of the department codes, before any
+  fit; 23 fits of about 40 seconds. The 4 test departments were filtered out as the file was read. Working files stay in
+  `~/gtm-work/part4-departments`, outside the repository.
+- **Undercount study:** a Claude agent compared the census with the American Community Survey. The judge checked its nine table
+  figures against the Census Bureau's files and reran its script (`docs/checks/undercount/`).
 
 ### Final review, PR D: code (branch feat/gtm-m9-code, cut at 34931d7, 2026-12-26)
 
