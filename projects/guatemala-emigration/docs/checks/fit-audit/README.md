@@ -11,6 +11,9 @@ published page was edited.
 - **Part 2 (theme models), its slopes by department, and this morning's mixed models: no fault found in any fit that
   was run.** The 12
   theme models give the same standard deviations (SD) and estimates to four decimals.
+- **Prediction: the multilevel model (c) and the GLM are at their best in all 18 folds.** The Gaussian process (e)
+  stops short in folds 6
+  and 14, by 1.0 and 6.8 units, as `docs/checks/replication-2` had found; its verdict stays.
 - **Part 3, municipalities: wrong.** The two published types are not the best two-type answer, and neither are the
   three-type one and the
   full-covariance ones at 2 and 3 types. This changes statements on the page (below).
@@ -89,6 +92,12 @@ published page was edited.
   degenerate: their likelihood, and so their BIC, has no
   meaning as evidence for more types. The full-covariance answer at 4 types has a smallest variance of 0.0002.
 
+### Gaussian process (e) (`docs/results-prediction.md`)
+
+With all 18 folds at their best: error 3.95 -> 3.91 points, gain over (b) −0.51 (−1.26 to 0.01) -> −0.47 (−1.22 to
+0.06), slope 0.06 -> 0.04, coverage
+78.6% -> 81.2%. It still does not beat the simple model. The version with a linear mean is at its best in all 18 folds.
+
 ### Household types (`docs/results-part3-households.md`)
 
 The study's EM stops when one step gains less than 1e-8 of the log-likelihood, about 0.1 units here, while many small
@@ -135,8 +144,8 @@ Fits by verdict (one family of refits counts once):
 | Group (`fit_id`s) | ok | wrong | corrected | not checked |
 |---|---|---|---|---|
 | Part 2 | 13 | 0 | 0 | 21 |
-| Prediction | 19 | 0 | 0 | 5 |
-| Sensitivity runs | 23 | 0 | 0 | 77 |
+| Prediction | 53 | 2 | 0 | 3 |
+| Sensitivity runs | 39 | 0 | 0 | 61 |
 | Municipal types | 2 | 7 | 0 | 12 |
 | Household types | 6 | 13 | 0 | 0 |
 | Part 4, published calls | 18 | 6 | 19 | 8 |
@@ -148,7 +157,7 @@ Fits by verdict (one family of refits counts once):
 | urban-shape | 15 | 0 | 0 | 5 |
 | interval-coverage | 1 | 0 | 0 | 0 |
 | bias-analysis | 1 | 0 | 0 | 0 |
-| All | 235 | 30 | 19 | 197 |
+| All | 285 | 32 | 19 | 179 |
 
 ## Not checked, and why
 
@@ -166,14 +175,16 @@ Fits by verdict (one family of refits counts once):
   Part 2 ones were fitted by another program in `docs/checks/replication-2`, with the same estimates); the prediction
   folds of the sensitivity runs and of
   municipal-history; people-target with other bases and its leave-one-department-out refits; step 9's training fit.
-- **Partly checked:** in cluster-intervals and urban-shape the study's `gam` was repeated for every sixth department
-  only, plus the full fit; the best fits cover all
+- **Partly checked:** Part 2's 200 `bam` refits without 3 departments: 20 were repeated for the main run and 4 for
+  each sensitivity run (worst gap 0.017);
+  the sign shares were recomputed from the best fits of all 200 only if `fits.csv` has `SUBSETS` rows. In
+  cluster-intervals and urban-shape the study's `gam` was repeated for every sixth department only, plus the full fit;
+  the best fits cover all
   departments. interval-coverage: 60 sets of each arm. bias-analysis: 20 of the 1,000 draws of each prior set, and not
   its `gam` tipping points.
 - **No fit to check:** undercount is arithmetic. Residual checks are least squares.
 - The published stability of three household types was not redone with better refits.
 
-@@GP@@
 
 ## Proposed edits (none made)
 
@@ -188,9 +199,10 @@ Fits by verdict (one family of refits counts once):
 5. `docs/results-part3-municipios.md:197-207`: "the split holds" (0.81) becomes "does not hold at the best answers"
    (0.59).
 6. `docs/model-card.md:18,23` and `README.md:47-49`: the same two numbers.
-7. `docs/results-part4.md:24`: after recalibration 0.011217, slope 0.972 (−0.036), as a dated correction. Line 36:
+7. `docs/results-prediction.md:29`: (e) 3.91, −0.47 (−1.22 to +0.06), 0.04, 81%, or a note that two folds stopped short.
+8. `docs/results-part4.md:24`: after recalibration 0.011217, slope 0.972 (−0.036), as a dated correction. Line 36:
    +0.8%, not +1.0%.
-8. `docs/results-part4.md:215-218`: the municipal inputs without the add-back come from the same faulty call; mark
+9. `docs/results-part4.md:215-218`: the municipal inputs without the add-back come from the same faulty call; mark
    them as not verified.
-9. `src/gmm_types.py`: more starts (at least 300, half from random rows) and a floor on the variance. `src/lca.py`:
-   stop on the gain of many steps, not of one.
+10. `src/gmm_types.py`: more starts (at least 300, half from random rows) and a floor on the variance. `src/lca.py`:
+    stop on the gain of many steps, not of one.
