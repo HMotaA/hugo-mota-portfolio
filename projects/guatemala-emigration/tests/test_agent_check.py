@@ -73,3 +73,25 @@ def test_check_fails_a_made_up_number() -> None:
 
 def test_refusal_without_numbers_passes() -> None:
     assert ac.check(_answer("This is not something the study can say.", [], []), {})["ok"]
+
+
+def test_study_years_are_pinned() -> None:
+    assert sorted(ac.STUDY_YEARS) == [1981, 1992, 1994, 2002, 2007, 2008, 2009, 2012, 2013, 2017, 2018]
+    assert ac.written_numbers("2010 households, 2018.0") == [(2010.0, 0), (2018.0, 1)]
+
+
+def test_a_thousandfold_error_is_not_supported() -> None:
+    assert not ac.supported((28.9, 1), [0.0289])
+
+
+def test_decimals_in_text_are_not_read_as_whole_numbers() -> None:
+    assert ac.source_numbers("share 0.0289, cell B-1234") == [0.0289]
+
+
+def test_unknown_citation_fails_without_any_number() -> None:
+    out = ac.check(_answer("No number.", [("Nor here.", ["C9"])], ["C1"]), RESULTS)
+    assert out["ok"] is False
+    assert out["claims"] == [False]
+    out = ac.check(_answer("No number.", [], ["C9"]), RESULTS)
+    assert out["ok"] is False
+    assert out["unknown_citations"] == ["C9"]

@@ -8,10 +8,11 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import duckdb
 import jsonschema
 import yaml
 
-from src.agent_check import check
+from src.agent_live import check_live
 from src.agent_runtime import chat, parse_final, run_tool
 from src.agent_tools import connect
 from src.run_inputs import digest, guard
@@ -20,6 +21,8 @@ VALIDATOR = jsonschema.Draft202012Validator(
     json.loads(Path("contracts/answer.schema.json").read_text(encoding="utf-8"))
 )
 MODEL_FIELDS = ("language", "refused", "refusal_reason", "closest_honest_answer", "answer_short", "claims")
+# What a malformed reply can raise on its way through the parser, the tools and the check
+BAD_REPLY = (AttributeError, KeyError, TypeError, ValueError, OverflowError, RecursionError, duckdb.Error)
 LIMIT_NOTE = {"error": "tool call limit reached; give your final answer now"}
 
 
@@ -74,14 +77,20 @@ def refusal(base: dict[str, Any], reason: str) -> dict[str, Any]:
 
 
 def finish(final: dict[str, Any] | None, base: dict[str, Any], calls: dict[str, Any]) -> dict[str, Any]:
-    """Return the checked answer: the model's fields on the base, citations built from the cited tool results."""
+    """Return the checked answer: the model's fields on the base, citations built from the cited tool results.
+
+    An answer whose short text holds a number no cited result backs is refused; a claim that does is only flagged.
+    """
     if final is None or set(final) - set(MODEL_FIELDS) or not VALIDATOR.is_valid(base | {"citations": []} | final):
         return refusal(base, "invalid_output")
     answer = base | final
     cited = {c for claim in answer["claims"] for c in claim["citation_ids"]} & set(calls)
     answer["citations"] = [citation(c, *calls[c]) for c in sorted(cited, key=lambda c: int(c[1:]))]
-    result = check(answer, {cid: call[2] for cid, call in calls.items()})
-    for claim, ok in zip(answer["claims"], result["claims"], strict=True):
+    backed, claims = check_live(answer, calls)
+    json.dumps(answer, ensure_ascii=False).encode("utf-8")  # half a character (a lone surrogate) raises ValueError
+    if not backed and not answer["refused"]:
+        return refusal(base, "invalid_output")
+    for claim, ok in zip(answer["claims"], claims, strict=True):
         claim["numbers_checked"] = ok
     return answer
 
@@ -131,11 +140,14 @@ def ask(
                     args = parse_final(fn["arguments"]) or {}
                     calls[cid] = (fn["name"], args, out)
                 messages.append({"role": "tool", "tool_call_id": tc["id"], "content": json.dumps(out, default=str)})
-    except OSError:
         base["pipeline"]["tool_calls"] = len(calls)
-        return {"answer": refusal(base, "generator_unavailable"), "trace": calls}
+        return {"answer": finish(final, base, calls), "trace": calls}
+    except OSError:
+        reason = "generator_unavailable"
+    except BAD_REPLY:
+        reason = "invalid_output"
     base["pipeline"]["tool_calls"] = len(calls)
-    return {"answer": finish(final, base, calls), "trace": calls}
+    return {"answer": refusal(base, reason), "trace": calls}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -166,7 +178,7 @@ def main(argv: list[str] | None = None) -> int:
     }
     questions = [json.loads(line) for line in Path(a.questions).read_text(encoding="utf-8").splitlines()]
     answered = 0
-    with out.open("a", encoding="utf-8") as f:
+    with out.open("a", encoding="utf-8", errors="backslashreplace") as f:  # a lone surrogate stays a JSON escape
         for q in questions:
             if q["id"] in done:
                 continue
