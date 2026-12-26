@@ -115,3 +115,79 @@ time. An unfinished arm is reported with the datasets it has. Coverage pools the
 The interval the plan's rule recommended (random slope, t17) is applied to the 11 conditions that have a random-slope fit,
 and the jackknife with t17 to earlier emigration, from `cluster-intervals/part2_departments.csv`, with Holm over the 12.
 It is reported whatever happens to the recommendation.
+
+# Second addendum, 2026-12-26: what the first one left untested
+
+Written after the first addendum's results and before any arm below was fitted, except that the plain and "all three"
+urban arms repeat its datasets (same seeds) and extend them. Script `stress.py`; descriptive, computed after. The strengths
+below come from `stress.py calibrate`, which looks at no interval. Six intervals: the four of the first addendum plus the
+**wild cluster bootstrap** of `docs/checks/urban-shape` (main version, transformed scores, null imposed), here with 1,999
+fixed random sign patterns instead of all 131,072. It contains the truth when its test at the truth gives p ≥ 0.05. The
+random slope with z stays in the main table only.
+
+## Part 1. Slopes alike in neighbouring departments (urban share)
+
+Slope SD 0.24, correlation falling exponentially with the distance between department centres, so that adjoining
+departments correlate 0.3 or 0.6 on average. The truth stays the average slope of the wider population, so alike slopes carry
+less information about it. The real data can hardly say how alike slopes are: Moran's I of the 18 fitted slopes is
+0.09, against averages of −0.02 and 0.01 in simulations with 0.3 and 0.6.
+
+**Reading:** the band stays 93% to 97%, both true slopes pooled. If the random slope falls below 93% and another
+interval does not, the recommendation is withdrawn in favour of that one. If all fall below, the recommendation stays as the best
+available, and the README says that alike slopes make every interval too narrow, and by how much.
+
+## Part 2. A missing condition that varies smoothly on the map (urban share)
+
+A condition the model does not hold, smooth over the 5-nearest-neighbour graph, correlated r with the urban share
+within departments. It replaces part of the municipality variance. Its effect per SD is set, by the linearised
+published model, so that the published estimate moves by a given part of −0.293:
+
+| r | moves the estimate by | effect per SD (log-odds) | true slopes simulated |
+|---|---|---|---|
+| 0.3 | a third (−0.10) | 0.24 | 0 and −0.293 |
+| 0.3 | all of it | 0.73 | 0 |
+| 0.5 | all of it | 0.44 | 0 |
+
+**Reading:** no interval can repair this, so it does not bear on which interval to choose. Reported: the average
+estimate, the bias and the coverage of the true slope. How strong the condition must be is compared with the measured ones
+within departments: the largest published effect per SD is the urban share's own 0.22, then education's 0.18; the closest to the
+urban share is services, r 0.65. If the needed effect is above every measured one at every r up to 0.65, the README says
+that no measured condition is that strong, not that a missing one is impossible.
+
+## Part 3. The bootstrap as a sixth interval
+
+On every arm here, so also on plain and "all three". **Reading:** it replaces the random slope for a condition only by the
+rule of Part 4.
+
+## Part 4. Education and the border distance
+
+Plain and "all three" arms (neighbours, heavy tails, adjusting variables' slopes with SD 0.24), true slope 0 and the
+published size (+0.226, −0.517), with each condition's own estimated slope SD (0.57 and 0.26).
+
+**Reading, for each of the three conditions separately:** an interval holds if its pooled coverage is 93% to 97% in the plain
+and "all three" arms. The random slope with t17 stands for a condition if it holds and no other interval that holds has more
+power in "all three", beyond Monte Carlo error. If it does not hold, the interval that holds with the most power there is
+named; if none holds, the one with the highest worst coverage is, and that is said.
+
+## Part 5. Holm over the 12
+
+Each dataset is tested as the study does: random slope with t17 for 11 conditions in their own theme's model, jackknife with
+t17 for earlier emigration, Holm over the 12; for comparison, the published z intervals.
+- **Truth:** a mean surface over the municipalities, the smallest one whose coefficient in each of the 12 models, with and
+  without a random slope, is exactly the published size for the real conditions and 0 for the others. This is needed
+  because the models adjust for different things, so one real condition would otherwise leak into others.
+- **Real:** none; four (urban share, earlier emigration, education, border distance); all 12. None and four are repeated
+  with neighbour-correlated municipality effects and heavy-tailed slopes ("hard").
+- **Slopes of all 11 conditions vary at once,** SD 0.17 each, with municipality SD 0.76 and department SD 0.55, so that the urban
+  model fitted to simulated data shows about the real SDs (slope 0.24, municipality 0.82, department 0.67).
+
+**Reading:** Holm keeps its promise if the share of datasets with any false finding is at most 5%, allowing for Monte Carlo error;
+above 7% it is called broken. Power is the share with at least one real condition found. If that power is under 50% with four
+real, the README says that "none survives Holm" is weak evidence that nothing is there.
+
+## Size and time
+
+Target 5,000 datasets per arm and true slope, in rounds of 100 across all arms; at least 2,000. 3 processes, 5 after 15
+minutes if the load is under 14; no new chunk after 12:00 local time. Seeds `SeedSequence([20261226, 77, arm code, true
+slope, chunk])`, and `[20261226, 79, arm, chunk]` for Part 5. At 5,000, the Monte Carlo error is ±0.6 points at 5% and
+±1.4 at 50%; at 2,000, ±1.0 and ±2.2. Every fit that does not converge is counted and kept.
