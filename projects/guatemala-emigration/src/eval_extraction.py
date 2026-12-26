@@ -105,9 +105,23 @@ def page_bootstrap(
     return out
 
 
-def error_type(  # noqa: PLR0911 - one return per error type, in the documented order
-    truth: int, value: int | None, raw: str, neighbours: dict[str, set[int]] | None = None
-) -> str:
+def digit_change(t: str, v: str) -> str | None:
+    """Return how digit string v differs from t when one slip explains it, else None (order as in error_type)."""
+    if len(v) == len(t):
+        diff = [i for i in range(len(t)) if t[i] != v[i]]
+        if len(diff) == 1:
+            return f"s:{t[diff[0]]}>{v[diff[0]]}"
+        i, j = (diff[0], diff[-1]) if diff else (0, 0)
+        swapped = j == i + 1 and (t[i], t[j]) == (v[j], v[i])
+        return "transposition" if swapped else None
+    if len(v) == len(t) - 1 and any(t[:i] + t[i + 1 :] == v for i in range(len(t))):
+        return "dropped digit"
+    if len(v) == len(t) + 1 and any(v[:i] + v[i + 1 :] == t for i in range(len(v))):
+        return "extra digit"
+    return None
+
+
+def error_type(truth: int, value: int | None, raw: str, neighbours: dict[str, set[int]] | None = None) -> str:
     """Return the error type of a wrong reading, checked in this order.
 
     empty (no parsable value), separator (same digits as the truth), substitution "s:a>b" (one digit changed, truth
@@ -121,22 +135,13 @@ def error_type(  # noqa: PLR0911 - one return per error type, in the documented 
     v = str(int(value))
     if v == t:
         return "right"
-    if len(v) == len(t):
-        diff = [i for i in range(len(t)) if t[i] != v[i]]
-        if len(diff) == 1:
-            return f"s:{t[diff[0]]}>{v[diff[0]]}"
-        if len(diff) == 2 and diff[1] == diff[0] + 1 and t[diff[0]] == v[diff[1]] and t[diff[1]] == v[diff[0]]:  # noqa: PLR2004
-            return "transposition"
-    if len(v) == len(t) - 1 and any(t[:i] + t[i + 1 :] == v for i in range(len(t))):
-        return "dropped digit"
-    if len(v) == len(t) + 1 and any(v[:i] + v[i + 1 :] == t for i in range(len(v))):
-        return "extra digit"
+    slip = digit_change(t, v)
+    if slip:
+        return slip
     nb = neighbours or {}
     if int(value) in nb.get("row", set()):
         return "wrong row"
-    if int(value) in nb.get("column", set()):
-        return "wrong column"
-    return "other"
+    return "wrong column" if int(value) in nb.get("column", set()) else "other"
 
 
 def column_accepted(cells: Sequence[str], reads: dict[str, dict[str, int | None]], printed: int) -> bool:

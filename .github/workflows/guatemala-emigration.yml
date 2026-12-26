@@ -1,6 +1,7 @@
 # Linux checks for projects/guatemala-emigration (M0 T-011). The studio gates (gate.sh over .gates) stay local on the
 # Mac: they need the studio scripts, R and the sealed files. Here: lint, the tests that need no R and no microdata
-# (they skip with a reason), the data checksums, the contract schemas and the prereg bars.
+# (they skip with a reason), the data checksums, the suppression audit, the contract
+# schemas and the prereg bars.
 name: guatemala-emigration
 
 on:
@@ -42,6 +43,8 @@ jobs:
           for d in data/ine2002 data/crosswalk data/derived data/geo; do
             (cd "$d" && sha256sum --quiet -c SHA256SUMS)
           done
+      - name: Suppression audit (no hidden count can be worked out from the published tables)
+        run: python -m src.suppress config/suppression_families.json . "$RUNNER_TEMP/suppression_audit.json"
       - name: Contract schemas and examples
         run: python -m src.validate_contracts .
       - name: Prereg bars equal config bars

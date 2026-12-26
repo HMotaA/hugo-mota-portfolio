@@ -115,7 +115,9 @@ def test_run_all_refuses_zero_workers(tmp_path):
 def test_main_on_real_inputs_with_fake_r(tmp_path, capsys):
     """The CLI builds the real frame, the 200 pre-registered subsets and the first 10 models, for each graph."""
     d = ROOT / "data" / "derived"
-    argv = [str(d / "dataset_dev.csv"), str(d / "geo_2002.csv"), str(ROOT / "config" / "themes.json"), "x.R",
+    script = tmp_path / "x.R"
+    script.write_text("# fake", encoding="utf-8")
+    argv = [str(d / "dataset_dev.csv"), str(d / "geo_2002.csv"), str(ROOT / "config" / "themes.json"), str(script),
             str(tmp_path), "8", f"delaunay={d / 'vecinos_2002.csv'}"]
     assert sr.main(argv) == 0
     out = json.loads(capsys.readouterr().out)
