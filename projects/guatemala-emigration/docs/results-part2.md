@@ -212,8 +212,8 @@ was made. The other 7 terms are stable on neither graph.
 
 ## Promised and not run (2026-12-25)
 
-The study plan promised three more outputs that were never made (`docs/plans/FINAL-REVIEW.md` F18). They are not run
-now, because the results are known and none would decide a finding:
+The study plan promised three more outputs that were never made (`docs/plans/FINAL-REVIEW.md` F18). The
+review plan leaves them not run and says so:
 - **The secondary target,** emigrants who left in 2008–2018 per 1,000 people counted in 2002. Nothing here says whether
   the findings hold for the number of emigrants instead of the share of households.
 - **Each theme's own prediction gain beyond earlier emigration.** The theme models hold earlier
@@ -221,3 +221,7 @@ now, because the results are known and none would decide a finding:
   improves a prediction.
 - **The loadings of the theme indices** (how much each variable counts in its index). `config/themes.json` lists the
   variables and `src/themes.py` rebuilds the indices; the loadings themselves were not published.
+
+The plan also promised a short comparison of how each census defines emigration. In short: 2002 asked each household
+about members who left in the last 10 years, and is known here by department; 2018 lists each emigrant with the year they
+left, and is known by municipality. The two rates are not on the same scale.

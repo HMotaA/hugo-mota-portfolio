@@ -2,8 +2,10 @@
 
 Rule: `docs/prereg-agent.md`, rule commit 51d4433, content SHA-256
 67263ac0401ca3c36d22e309b03d29eeb8279924b9d72ba374ba0d0095869f7e, with Amendment 1 (2026-12-19, after results: the
-refuse-everything baseline's refusal precision corrected to 30 of 80; no bar or result changes). Every figure below
-is in `results/agent/sealed.json` and `results/agent/metrics.csv`; intervals (CI) are Wilson 95%.
+refuse-everything baseline's refusal precision corrected to 30 of 80; no bar or result changes). The bars
+below are in `results/agent/sealed.json` and `results/agent/metrics.csv`; intervals (CI) are Wilson 95%. The figures added
+by the audit of 2026-12-25 are in `docs/checks/agent/`; two of them (the 11 of 80 questions, the split of the definition
+answers) rest on the saved answers, which are not in the repository.
 The sealed questions, their expected answers and the saved sealed answers are not in the repository, so a reader can
 recount these results only from the per-question rows of `results/agent/sealed.json`. The rule said the sealed
 answers would be committed after the run. They were not, and they stay out: some hold figures that were later rounded
@@ -41,8 +43,9 @@ No sealed answer was lost because the model was unavailable (0 of 80).
 
 - **Scanned-report questions:** all 10 right and backed by the cited cell.
 - **Numeric questions (30):** 19 right and backed. 5 gave no valid answer ("invalid_output");
-  3 gave the right number but also wrote a digit that no cited result holds (an interval level, a label); 3 ran
-  through their 6 tool calls without the expected number.
+  3 gave the right number but also wrote a digit that no cited result holds (an interval level, a label); 3 used
+  all 6 tool calls and answered without the expected number; 2 of these gave other figures, and all 3 carry citations
+  that pass the citation check.
   All 5 invalid answers had used all 6 tool calls. The model's last text was not saved, so a malformed answer cannot
   be told from no final answer.
 - **Definitions (10):** 3 cite the document the question names; 5 cite another study document instead, 1 cites only
@@ -71,6 +74,9 @@ The gap of 6 questions is also within what chance can give: Fisher's exact test,
   intervals may be too narrow.
 - Both halves come from the same writer and reuse question forms with other places, so the sealed half does not test
   new styles of question.
+- That the sealed half was opened once is supported by the script, which refuses a second scored run, and by the commit
+  order. Its log is a marker file outside the repository that nobody has compared with the result yet.
+- The runs' error logs are empty and no test warning was planted, so a warning during a run would not be known.
 - These shares have no outside benchmark: the question set was made for this study.
 - The plan asked for a tool-log audit that no session read the sealed questions before the run. No record of that
   audit was found.

@@ -1,7 +1,7 @@
 """Gate one audit card: every problem the studio checker finds must be a fail that is listed, dated and explained.
 
 Usage: python scripts/card_gate.py CARD RESULTS_DOC [CARD_CHECK_SCRIPT]. Some checks cannot be repaired after the fact
-(a log nobody kept). Such a row stays "fail" on its card and is listed in docs/checks/open_fails.json with its date,
+(a log nobody kept) or wait for a person. Such a row stays "fail" on its card and is listed in docs/checks/open_fails.json with its date,
 its reason and what may not be claimed. Exit 1 on any other problem, and on a listed row that no longer fails.
 """
 

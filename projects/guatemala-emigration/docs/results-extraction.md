@@ -4,7 +4,8 @@
 62595a947d2eeb3347ba0f61c4e70310423454e4c6e7b6729ad43d3e79c0d20c, with Amendment 1 (240bcbb, the sets), Amendment 2
 (66a11a0, error types and the compensating-error method) and Amendment 3 (200c3e2, the mismatch review), committed
 and pushed before any reading was scored, and Amendment 4 (500e034, **after results**: the scorer fixed to follow the
-rule's own text; section 6). **Scorer:** `src/eval_extraction.py` and `scripts/m1_score.py` (00d77af). **Results:**
+rule's own text; section 6). Also after results: Amendment 5 (corrected 2002 values) and Amendments 6 and 7 (how H2 is
+reported), both 2026-12-25. **Scorer:** `src/eval_extraction.py` and `scripts/m1_score.py` (00d77af). **Results:**
 `results/extraction/run_result.json`, `compensating.json`, `review.json`; `reports/extraction/scores.csv`,
 `strata.csv`, `error_types.csv`, `coverage.csv`, `vote_calibration.csv`, `decoy_rounds.csv`, `mismatch_review.csv`,
 `intervals.csv`. The first scoring is kept, unedited, in the `first_scoring/` folders beside them.
@@ -19,7 +20,8 @@ no part here.
 
 ## 1. The verdicts
 
-**The readers work, but not yet without a person.** Qwen and Claude read 97% to 98% of cells right. None reaches the
+**The readers work, but not yet without a person.** Qwen and Claude read 97% to 98% of cells right, and many of the
+cells both missed came as a crop that cut the number (section 5). None reaches the
 error bar unaided, so published values still need a human in the loop, as in the proof of concept (POC) that built
 them.
 
@@ -27,10 +29,11 @@ them.
   meets it; each is "not near perfect" on its own.** Qwen misread 64 of 2,315 eligible cells (2.8%, upper bound
   4.0%); Claude 51 of 2,351 (2.2%, upper bound 3.0%); the whole-row Qwen baseline 283 of 2,315 (12.2%, upper bound
   20.8%). Vision OCR has no score. Both main readers need human review of the cells they get wrong or mark unsure.
-- **H2, is a 2-of-3 vote more accurate than the best single reader on the hard set: not run.** Vision OCR did not
-  pass its quality check, so no three-reader vote was possible. The scorer, applying the rule mechanically, prints
-  "miss" for a two-reader vote (Qwen and Claude agreeing), which cannot beat Claude alone; Hugo chose to report H2 as
-  not run, after results (section 6). The two-reader numbers are in section 6 as descriptive results.
+- **H2, is a 2-of-3 vote more accurate than the best single reader on the hard set: a miss under the
+  rule as written, reported as "not run".** Vision OCR did not pass its quality check, so no three-reader vote was
+  possible. The scorer, applying the rule mechanically, prints
+  "miss" for a two-reader vote (Qwen and Claude agreeing), which cannot beat Claude alone;
+  Hugo chose to report H2 as not run, after results (section 6; Amendments 6 and 7). The two-reader numbers are in section 6 as descriptive results.
 - **H3, can Vision OCR stand in for the others: not testable.** It got 79.9% to 84.5% of its decoys right in every
   set, under the 90% gate, so no Vision round counts; and before any reading, only 44 representative cells were
   eligible for it (Amendment 1), under the 500 the rule needs. Its "upper bound on all cells" has no counting round to
@@ -98,7 +101,8 @@ labelled "not independent of the Claude reader".
 
 - **The vote had two voters, not three.** Because no Vision round counts, every vote would be "Qwen and Claude
   agree", which cannot be more accurate than Claude alone, so H2 was not run. Not testing it is a reading chosen after
-  results; Amendment 4 applied the rule's "do not count" text as written and did not name it.
+  results; under Amendment 4's own text the result is a miss (Amendment 7,
+  2026-12-25).
 - **M1 tested the POC's single-crop OCR, not its page OCR.** The Vision OCR reader pinned in the rule is
   `cellocr2.swift`, which reads one cell crop once with no column-sum check; the POC used it only in its repair steps.
   The POC's main reader was page and tiled OCR with rebuilt rows, several variants per cell and a value kept only when
@@ -110,7 +114,9 @@ labelled "not independent of the Claude reader".
   is a possible factor, not a measured cause.
 - **Many misses come with a crop that cuts the number (audit, 2026-12-25).** Qwen and Claude both missed 41
   representative cells; in one look that was not blind, 39 of those crops cut off a digit. The whole-row reader, which saw
-  a wider strip, read 29 of the 41 right. So the error rates here describe the crops and the readers together.
+  a wider strip, read 29 of the 41 right. The other two are the San Marcos cell whose
+  published value was wrong and a Jutiapa cell still open (D-42). So the error rates here describe the crops and the
+  readers together.
 - **The whole-row reader did not meet its run-plan bar.** Only 90.7% of its cells were valid against a 95% bar. 203 of the 205
   rows with a short reply used the full 400-token cap the plan set; the cause was recorded before scoring
   (`data/eval/reads/row_qwen/hand_check.md`). Its numbers are shown only beside that statement.
@@ -151,7 +157,8 @@ columns (both are in the table above); the scorer was dry-run once on Claude's r
 temperature or token fields a subagent does not expose, and lists them as deviations; the first message to 12 of the
 13 reviewers named the wrong file numbers, so they read nothing until sent the right names.
 
-The scorer's warning logs from 2026-12-18 are empty and prove nothing. In the audit of 2026-12-25 a rerun gave the same
+The scorer's warning logs from 2026-12-18 are empty and prove nothing. No log was kept for the draw, the review or
+Claude's readers, and none of the readers' logs was tested with a planted warning. In the audit of 2026-12-25 a rerun gave the same
 files byte for byte, with no warning in a log that caught a planted one.
 
 ## Correction to the answer key (2026-12-25, after results)

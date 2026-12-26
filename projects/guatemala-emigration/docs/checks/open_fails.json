@@ -14,20 +14,27 @@
     },
     "D7": {
       "date": "2026-12-25",
-      "reason": "The judge of the 4 explanations is a Claude model, and no person has marked the same 4 cells blind.",
+      "reason": "Not done yet: the judge of the 4 explanations is a Claude model, and no person has marked the same 4 crops blind.",
       "not_claimed": "how well the explainer names causes, or that a person would agree with the judge"
     }
   },
   "ds-audit-agent.md": {
     "A3": {
       "date": "2026-12-25",
-      "reason": "The sealed questions were opened by a script that refuses a second scored run but wrote no access log.",
+      "reason": "The only access log is a marker file outside the repository (opening time, result hash). The checker cannot read it, and Hugo has not compared it with the result yet.",
       "not_claimed": "that a log proves the sealed questions were opened only once"
     },
     "C1": {
       "date": "2026-12-25",
       "reason": "The six error logs are empty and no warning was planted, so they prove nothing; the scorer's and LM Studio's logs were not kept.",
       "not_claimed": "that the assistant's runs gave no warning"
+    }
+  },
+  "ds-audit-extraction.md": {
+    "C1": {
+      "date": "2026-12-25",
+      "reason": "The scorer's logs are empty, no log was kept for the draw, the review or Claude's readers, and no warning was planted in the readers' logs.",
+      "not_claimed": "that the readers' runs gave no warning"
     }
   }
 }

@@ -21,8 +21,9 @@ content SHA-256 is printed by `rule_check.py docs/prereg-desk.md`.
   - *Rule as first written* (Amendment 3): the explainer's one allowed run returned 4 empty answers, which the
     Scorecard counts as "unclear". The blind judge saw a cause on all 4 cells, so 0 of 4 agree (0% (95% CI 0% to
     49%), Wilson): a miss.
-  - *After Amendment 1* (token cap raised, run once more): 4 of 4 drawn explanations named a cause the blind judge
-    could see (100% (95% CI 51% to 100%), Wilson, against the 80% bar), and 0 invented a value (bar: 0).
+  - *After Amendment 1* (token cap raised, run once more): 4 of 4 drawn explanations named a cause the judge
+    could see in its second pass, which was not blind (100% (95% CI 51% to 100%),
+    Wilson, against the 80% bar), and 0 invented a value (bar: 0). The blind first pass had named the same cause on 3 of 4.
   - The rerun was chosen after the empty answers were seen and while a miss was foreseeable (Amendment 3), so the
     second reading is not a clean pre-registered pass. With 4 cells and one cause for all of them, neither reading
     shows how well the explainer tells causes apart.
@@ -49,7 +50,7 @@ voter) is in `docs/plans/BUILD-LOG.md`, with option 1 recommended.
 | columns_validation | 80 of 120 | 1,142 of 1,809 | 0 | all at the Claude step |
 
 Every column needed the Claude step, because with Vision masked a column has at most one counting reading (Qwen's)
-before Claude reads it, and acceptance needs two agreeing readings. So all three readers read every cell, and the
+before Claude reads it, and acceptance needs two agreeing readings. So every cell was sent to all three readers, and the
 cost per 1,000 cells equals M1's: 1,487.8 machine seconds and 81.9 Claude session minutes.
 
 Acceptance was uneven: no column of the department of Guatemala was accepted on either set (0 of 4 and 0 of 5;

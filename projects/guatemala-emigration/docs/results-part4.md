@@ -57,7 +57,7 @@ Source: `reports/part4_comparacion/` (`scripts/part4_scores.py`); DuckDB gives t
 
 **The Brier score hardly separates the models.** Departures are rare (0.17% a year), so predicting one rate for
 everyone, taken from the other 17 departments, already scores 0.001661 (computed after). The logistic model is 0.3%
-below that and recalibrated boosting is above it. The log loss, which decides, says more about rare events.
+below that; recalibrated boosting and the recalibrated MLP are above it. The log loss, which decides, says more about rare events.
 
 Reliability after recalibration, each cell predicted / observed departures in % a year. Group 1 holds the tenth of
 person-years with the lowest predictions and group 10 the highest, about 8.7 million person-years each:
@@ -75,8 +75,13 @@ person-years with the lowest predictions and group 10 the highest, about 8.7 mil
 | 9 | 0.316 / 0.280 | 0.378 / 0.338 | 0.393 / 0.328 |
 | 10 | 0.852 / 0.749 | 1.076 / 0.709 | 1.481 / 0.835 |
 
-The logistic model stays closest: its predictions are 0.94 to 1.14 times the observed rate in every group. In the top
+The logistic model is closest overall: its predictions are 0.94 to 1.14 times the observed rate in every group (0.32 to
+1.09 before recalibration). In the top
 group, boosting predicts 1.52 times the observed rate and the MLP ensemble 1.78 times.
+
+This table judges the comparison, not the published rates. It uses one map per left-out department, and with it the
+logistic model expects 157,396 departures against 144,639 observed, 8.8% too many. The published rates use the single
+pooled map of section 2, which expects 6.6% too few.
 
 **Did the network's convergence warning fire? No.** The rule promised to say, but the bake-off's Python messages were not
 kept. On 2026-12-25 all 90 held-out fits (5 seeds, 18 departments) were run again: their predictions equal the stored
