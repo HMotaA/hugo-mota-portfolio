@@ -2,6 +2,18 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-26: Part 4 corrected, its fit had lost the department effect (branch feat/gtm-m9-part4-fix)
+
+- **What was wrong:** the published fit of Part 4 had lost its effect for departments while the software reported success. The odds ratios of the municipality's 2002 conditions were wrong
+  ([what changed](docs/checks/part4-variance/README.md)).
+- **What changes:** the urban share is 0.71 (0.59 to 0.86) per standard deviation, not 0.78, and passes a Holm adjustment with the model's own interval (p = 0.005; we had published 0.17). Housing falls from 1.33 to 1.12.
+  When each department is left out in turn, none of the 12 conditions passes.
+- **What does not change:** everything about people. The rates by sex and age move by at most 1.2%, and the logistic model is still the one chosen.
+- **Checked** by a second program, written from scratch and run blind (`docs/checks/part4-replication/`). The 200 refits behind the intervals of the rates were repeated: in the middle group of each table, the interval is 0.90 to 1.02 times as wide.
+- **Side runs fitted again** (`docs/checks/part4-robustness/`): with the unknown departure years filled in, every published rate rises by 1% to 17%; we had said that some fell. Without the add-back, the urban share passes Holm
+  and housing no longer does.
+- **Not redone:** the score on the 4 departments set aside, which are not a clean holdout.
+
 ## 2026-12-26: a gate that would have caught Part 4's lost department effect (branch feat/gtm-m9-fit-guard)
 
 - **The gate:** `scripts/fit_gate.py` reads the table of fits (`docs/checks/fit-audit/fits.csv`) and stops a push when a mixed
@@ -34,8 +46,6 @@ Newest first. Every change gets an entry.
 - **A second replication** of the spatial models, the Gaussian processes and the detectable gain reached every verdict it checked.
 - **The site and the cards** were read against their sources after all this: the site now names the department's earlier emigration, a municipality's own later record and
   the size of the undercount, and six contradictions between the README and the data card are gone. The site's opening sentence is unchanged and still to be corrected.
-- **A fault in Part 4, corrected:** the published fit had lost its department effect while reporting convergence. The findings about people do not change, and the rates by sex and age move by at most 1.2%. The
-  municipal rows do change: the urban share survives a Holm adjustment with the model's own interval (p = 0.005; we had published 0.17). With departments left out, still none does.
 - **Every other published fit checked** (`docs/checks/fit-audit/`), for a tool that says it succeeded on a wrong answer. Part 2 is sound. The two municipality types were not the best two-type answer: a better split exists, even less
   stable, so "no stable number of types" stands. Two folds of the Gaussian process and the household fits with 4 or more types had stopped early; no conclusion changes.
 - **A new gate** (`scripts/fit_gate.py`) fails when a published fit has no second check, or a lost variance.

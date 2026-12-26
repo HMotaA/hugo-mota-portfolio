@@ -27,7 +27,7 @@ the plan and are not a clean holdout for anything after it.
 
 | Model | Role | Headline | Rule / results |
 |---|---|---|---|
-| Bake-off: logistic regression, gradient boosting, MLP ensemble on 2,278,657 person-year cells | pre-registered | Logistic regression won, the only model inside the calibration limits after recalibration | `docs/prereg-part4.md`; `docs/results-part4.md` §1 |
+| Bake-off: logistic regression, gradient boosting, MLP ensemble on 2,278,657 person-year cells | pre-registered | Logistic regression won, the only model inside the calibration limits after recalibration (repeated with the corrected fit on 2026-12-26: same winner) | `docs/prereg-part4.md`; `docs/results-part4.md` §1 |
 | Recalibration map, pooled over all held-out departments | post hoc (Amendment 1, after results, disclosed) | Replaces the pre-registered map fitted on 3 departments; both are published side by side | `docs/results-part4.md` §2 |
 | Robustness runs: bounding run (years not declared imputed), without unlisted households, extended model (adult schooling) | pre-registered sensitivity, no pass rule | The pattern by sex, age, area and year is the same in all three | `docs/results-part4.md` §5 |
 | Associations with each department left out in turn (jackknife, t with 17 degrees of freedom), and with a random slope | post hoc (computed after) | The gap between men and women holds, 0.23 (0.17 to 0.31); none of the 12 municipal inputs survives Holm, where 4 do with the model's own intervals (corrected: the published fit had lost its department effect) | `docs/results-part4.md` §4 |

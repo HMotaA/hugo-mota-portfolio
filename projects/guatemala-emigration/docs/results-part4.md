@@ -25,6 +25,9 @@ scored on each of the 18 development departments held out in turn
 | Gradient boosting | 0.011670 | 0.629 (−0.045) | 0.011510; slope 0.832 (−0.295) | no |
 | MLP ensemble (5 seeds) | 0.010975 | 0.836 (−0.052) | 0.011174; slope 0.827 (−0.400) | no |
 
+**Repeated with the corrected fit** (2026-12-26, `docs/checks/part4-variance/`): log loss 0.011132, slope 0.840 (0.105); after recalibration 0.011217, slope 0.972 (−0.036). It still qualifies, so the winner is
+the same. The logistic row above and the tables of this section are as published, from the faulty fit.
+
 **Winner: logistic regression**, the only model inside the calibration limits (slope 0.9–1.1, intercept within
 ±0.1) after recalibration. The paired comparison never ran, because no other model qualified.
 
@@ -91,6 +94,9 @@ epochs, against a limit of 20 (`docs/checks/part4/mlp_warnings.csv`, `docs/check
 
 ## 2. The recalibration map: pre-registered and amended (Amendment 1)
 
+**From the faulty fit corrected on 2026-12-26** (`docs/checks/part4-variance/`): with the corrected fit the amended map is a = −0.797, b = 0.840, and the model expects 118,692
+departures (−6.0%). The text below is as published.
+
 The pre-registration fitted the final map on 3 development departments drawn at random (1, 14 and 22). Applied to the
 final model, it predicted **199,966** departures in 2008–2017 against **126,202** observed (+58%). Held out, the
 departments differ a lot: observed departures were 0.26 times (department 16) to 6.65 times (department 7) the
@@ -115,6 +121,10 @@ The last row is descriptive, computed after: these are the development cells the
 check of fit, not of prediction.
 
 ## 3. How often people with given traits left, and were still abroad in 2018 (amended map)
+
+**From the faulty fit corrected on 2026-12-26** (`docs/checks/part4-variance/`): the rates by sex and age move by at most 1.2%, and every published rate stays inside its
+interval. In the middle group of each table, the corrected interval is at most 10% narrower or 2% wider than the published one; 79 of 286 have an end that moves by
+more than 10% of the rate, and no published rate lies outside its corrected interval. The tables below are as published.
 
 Rates are per year, 2008–2017, in the 18 development departments. "Model" is the person-year-weighted mean predicted
 probability; the interval is the 2.5th to 97.5th percentile of 200 department-cluster refits. Every refit uses the
@@ -157,14 +167,16 @@ rate is below the interval's lower end in 74 of 286 published cells, and above i
 
 ## 4. Associations with leaving and still being abroad in 2018, adjusted for the other listed traits (odds ratios)
 
+**Corrected on 2026-12-26: the municipal rows below were wrong.** The published fit had lost its department effect while reporting convergence (`docs/checks/part4-variance/`). The rows about people do not
+change. Corrected rates are 0.76 to 1.22 times the published ones, all inside the published intervals, which came from the faulty fit. The municipal rows are superseded by these, with the same kind of interval: earlier emigration 1.69 (1.20–2.39), Holm p = 0.024; education
+1.35 (1.11–1.64), 0.024; farm work 1.35 (1.15–1.60), 0.005; **urban share 0.71 (0.59–0.86), 0.005, so it does survive**. When each department is left out in turn, the intervals widen and none of the 12
+municipal inputs survives: the smallest Holm p is 0.16. Earlier emigration is the most fragile of the four: its verdict depends on how much departments differ,
+which 18 departments leave uncertain. A second program, written from scratch, gives the same answer (`docs/checks/part4-replication/`). The table is kept as it was published.
+
 From the logistic model on all 18 development departments, before the recalibration map
 (`reports/probabilidades/coeficientes.csv`; 95% intervals from mgcv's Bayesian covariance). The map multiplies every
 log odds ratio by b = 0.836, so each odds ratio after the map is its value here raised to 0.836 (for example, 0.23
 becomes 0.29). Each one compares groups that share the other listed traits; none is an effect.
-
-**Corrected on 2026-12-26: the municipal rows below were wrong.** The published fit had lost its department effect while reporting convergence (`docs/checks/part4-variance/`). The rows about people do not
-change, and no published rate moves by enough to leave its interval. The municipal rows are superseded by these, with the same kind of interval: earlier emigration 1.69 (1.20–2.39), Holm p = 0.024; education
-1.35 (1.11–1.64), 0.024; farm work 1.35 (1.15–1.60), 0.005; **urban share 0.71 (0.59–0.86), 0.005, so it does survive**. The table is kept as it was published.
 
 **These intervals are too narrow to read as uncertainty.** They assume that each association is the same in every
 department, and it is not: the crude odds ratio of women against men runs from 0.06 in department 7 to 0.50 in department 1
@@ -211,11 +223,14 @@ out themselves and every other emigrant, and a household whose 2018 members were
 band. Neither count is shown to be a bound, so the true association with size is not identified, and size stays
 reported but not read. Children reverse too (1.44 and 1.65 against 0.73 and 0.42).
 All 41 terms were refitted in that run, 36 of them not about size or children (corrected 2026-12-24: this said they
-were not). Two readings
-move with the way size is counted (descriptive, computed after). Age: the odds ratio of ages 25–29 is 5.77 without the
-add-back, against 9.79 with it. Municipal inputs: services (p = 0.03) and housing (p = 0.01) survive the Holm adjustment
-without the add-back, and do not with it; earlier emigration, education and farm work survive in both, and the urban
-share (p = 0.15) in neither. Outputs: `reports/robustez/sin_reagregar_*.csv`.
+were not). Three
+readings move with the way size is counted (descriptive, computed after). Years: the odds ratio of 2016 against 2008 is 2.05
+without the add-back, against 1.19 with it. Age: the odds ratio of ages 25–29 is 5.77 without the
+add-back, against 9.79 with it. Municipal inputs (corrected 2026-12-26, `docs/checks/part4-robustness/`): earlier
+emigration (Holm p = 0.02), education (p = 0.03), farm work (p = 0.01) and the urban share (p = 0.005) survive with and
+without the add-back. Housing survives in neither (p = 0.84 without it). Services does not survive with it (p = 0.13) and sits on
+the line without it (p = 0.051), so it is not read. The published fit had lost its department effect and gave
+services 0.03, housing 0.01 and the urban share 0.15. Published outputs: `reports/robustez/sin_reagregar_*.csv`.
 
 **Municipal inputs** (12 per-SD coefficients, descriptive, computed after; Holm adjustment across the 12): earlier
 emigration (adjusted p < 0.0001), the education index (p = 0.002) and the farm-work index (p = 0.0006) survive with the intervals above; the
@@ -265,25 +280,30 @@ warning says that it used a single core.
 
 ## 5. Robustness, people who left and were still abroad in 2018 (prereg §5; all with the amended map; `reports/robustez/`)
 
+**Corrected on 2026-12-26.** These runs were fitted again without the fault (`docs/checks/part4-robustness/`). The reading of run (b) was wrong and is replaced below;
+the files in `reports/robustez/` are as published.
+
 | Run | What changes | Model rates against the main run |
 |---|---|---|
-| (b) bounding run | emigrants with an unknown year (9999) given a year drawn from their municipality's declared years, 20 imputations | 1% to 12% higher in crossings 1, 2, 5, 6 and 7; 6% to 13% lower for "other" identity households (0.87 to 0.94 times) in crossing 3, and 3% to 17% lower (0.83 to 0.97 times) in crossing 4 and up to 13% higher for the rest; 0.80 to 1.29 times by department (8% to 20% lower in departments 6, 20, 21 and 22); the 20 imputations differ by up to 2.2% (crossing 1) |
+| (b) bounding run | emigrants with an unknown year (9999) given a year drawn from their municipality's declared years, 20 imputations | 2% to 17% higher in crossings 1, 2, 5, 6 and 7; 2% to 15% higher in crossings 3 and 4, "other" identity households included; 1.01 to 1.14 times by department; the 20 imputations differ by up to 2.3% (crossing 1) |
 | Without unlisted households | households that declared more emigrants than they listed are left out | from 2.4% lower to 0.5% higher (crossings 1 and 2) |
-| Extended model | adult schooling added | from 3.9% lower to 3.0% higher (crossings 1 and 2) |
+| Extended model | adult schooling added | from 4.2% lower to 2.9% higher (crossings 1 and 2) |
 
 **What changes and what does not** (no pass rule was pre-registered for these runs). The pattern by sex, age, area
-and year is the same in all three. Run (b) adds departures the main run leaves out, so most rates rise; but the model
-is refitted, so rates for "other" identity households and four departments fall, and run (b) is not an upper bound
-for those cells.
+and year is the same in all three. Run (b) adds departures the main run leaves out, and every published rate rises, by 1% to 17%. An earlier version
+said that rates for "other" identity households and four departments fell. That came from dividing by a main run that had
+lost its department effect. Run (b) is still not a proven upper bound.
 
 **Adult schooling (extended model, crossing 9), "possibly shaped by who left":** schooling is the highest level
 among household members aged 25 and over in 2018, after the emigrants had gone. Men 20–29 in households whose adults
-had no schooling or only pre-primary left at 1.23% a year, against 0.21% where an adult had secondary school or more (model 0.63% and
+had no schooling or only pre-primary left at 1.23% a year, against 0.21% where an adult had secondary school or more (model 0.65% and
 0.25%). The "no adult aged 25+ or not declared" group is not a schooling level and is not read: for men 30–44 it
 shows 16.4% a year on 4,351 person-years, because a household whose only adult left has, by construction, no adult
 left to report.
 
 ## 6. The locked departments, people who left and were still abroad in 2018 (opened once, 2026-12-14, after all other Part 4 outputs were committed)
+
+**From the faulty fit corrected on 2026-12-26, and not redone** (`docs/checks/part4-variance/`): scoring the corrected model here would mean opening the sealed file again.
 
 The final model (amended map, fitted on the 18 development departments) was scored on the 4 test departments drawn
 on 2026-12-08 (2, 10, 12 and 15): 536,566 cells, 13,476,163 person-years, 29,286 departures in 2008–2018

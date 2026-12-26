@@ -42,7 +42,7 @@ neighbouring municipalities resemble each other.
    distance and earlier emigration lose their signal once a spatial term is added. When each department is left out
    in turn, all four intervals widen and none survives Holm. Those of the urban share and earlier emigration still exclude no association (computed after), but not when emigrants are counted per person
    of 2002. In Part 4's model of people the urban share points the same way. There it survives Holm with the model's own interval (p = 0.005; corrected on 2026-12-26, this said p = 0.17), but
-   not when departments are left out.
+   not when each department is left out in turn ([what was wrong and what changed](docs/checks/part4-variance/README.md)).
 3. **Municipalities do not fall into stable types** ([Part 3, municipalities](docs/results-part3-municipios.md)).
    No number of types passes the rule; the 2-type fallback is reported as unstable. One of its two types had 2.1 times
    the other's share of households with an emigrant, but when whole departments are resampled the 95% interval of that

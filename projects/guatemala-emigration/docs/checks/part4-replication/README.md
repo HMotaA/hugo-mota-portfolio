@@ -71,7 +71,7 @@ one mgcv uses (PQL) gives 0.587 and 0.812 here, about a third of the municipalit
 
 `RULE.md` was committed before any real result was read. The brief had said that the published fit was wrong, that its
 department SD was near 0.02 and that a correction existed; the corrected values were not known. The correction was opened
-only after the blind numbers were committed (159c695).
+only after the blind numbers were committed (4e32223).
 
 Two interruptions. The real fit was first started by mistake before the rule was committed, and was stopped with its
 result unread. A power cut then ended the second run after the coefficients; they were committed, and a full rerun of

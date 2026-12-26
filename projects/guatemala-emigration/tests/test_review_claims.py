@@ -98,13 +98,25 @@ def test_part4_without_the_add_back() -> None:
     others = [t for t in terms.index if not t.startswith(("size_", "kids_"))]
     assert f"All {len(terms)} terms were refitted in that run, {len(others)} of them not about size" in doc
     assert f"25\u201329 is {terms['age_b25']:.2f} without the add-back, against {full['age_b25']:.2f} with it" in doc
-    without = municipal_holm("robustez/sin_reagregar_coeficientes.csv")
-    main = municipal_holm("probabilidades/coeficientes.csv")
-    assert f"services (p = {without['Services']:.2f}) and housing (p = {without['Housing']:.2f}) survive" in doc
-    assert f"urban share (p = {without['Urban__urbana']:.2f}) in neither" in doc
-    both = {k for k in main if main[k] < LEVEL and without[k] < LEVEL}
-    assert both == {"emig_previa_1992_2002_pct", "Education", "Farm"}
-    assert {k for k in main if without[k] < LEVEL <= main[k]} == {"Services", "Housing"}
+    rows = pd.read_csv(ROOT / "docs/checks/part4-robustness/coeficientes.csv")
+    fixed = rows[rows["ajuste"] == "corregido"].dropna(subset=["holm"]).set_index(["corrida", "termino"])["holm"]
+    without, main = fixed["sin"], fixed["main"]
+    assert len(without) == len(main) == 12
+    assert f"(p = {without['Housing']:.2f} without it)" in doc
+    assert f"(p = {main['Services']:.2f})" in doc
+    assert f"(p = {without['Services']:.3f})" in doc
+    both = {"emig_previa_1992_2002_pct", "Education", "Farm", "Urban__urbana"}
+    assert set(without.index[without < LEVEL]) == set(main.index[main < LEVEL]) == both
+
+
+def test_bounding_run_raises_every_rate() -> None:
+    """We had published that some groups fell; the corrected run says none does."""
+    rates = pd.read_csv(ROOT / "docs/checks/part4-robustness/razones.csv")
+    run = rates[rates["corrida"] == "b"]
+    assert run["publicado_min"].min() < 0.9
+    assert run["corregido_min"].min() > 1
+    assert round(run["corregido_max"].max(), 2) == 1.17
+    assert "every published rate rises, by 1% to 17%" in text("docs/results-part4.md")
 
 
 def test_share_of_type_3_without_an_emigrant() -> None:

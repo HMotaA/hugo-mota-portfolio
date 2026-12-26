@@ -129,6 +129,9 @@ steps are left.
   and no coefficient of the full fit moves
   by more than 0.007. That README already gives a noise of about 0.1 for its score.
 
+**After this audit (2026-12-26):** the pages named above were corrected the same day, so the rows called `wrong` in the tables below are now `corrected` in `fits.csv`, each with the page and section that carries it.
+The counts below are the audit's own, before that.
+
 ## `fits.csv`
 
 - `ok`: no better answer beyond the limit. `wrong`: a better one exists. `corrected`: `wrong`, and the page already
