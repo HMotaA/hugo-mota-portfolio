@@ -143,6 +143,9 @@ def check_rows(rows: list[dict[str, Any]]) -> list[str]:
 
     The agent's database holds only published, already suppressed tables (tests/test_publish_aggregates.py); this is
     the second line, applied to every row the agent's query tool returns.
+
+    Limit: it goes by column name, so a query that renames a column (`y AS casos`) or computes from it gets past. The
+    protection is the published tables themselves: a hidden count is empty there, under any name.
     """
     out = []
     for i, row in enumerate(rows):

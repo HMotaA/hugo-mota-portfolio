@@ -4,6 +4,7 @@ Ported from the old app's tests/test_nl_query_safety.py (Portafolio-Ideas): read
 sibling folder, frozen settings, write and DDL keywords inside a condition, and reads through validated SQL.
 """
 
+from collections.abc import Iterator
 from pathlib import Path
 
 import duckdb
@@ -181,3 +182,86 @@ def test_engine_refuses_a_remote_file_and_caps_the_disk(db: str) -> None:
     with pytest.raises(duckdb.Error, match="locked"):
         con.execute("SET max_temp_directory_size = '100GB'")
     con.close()
+
+
+@pytest.fixture
+def con(tmp_path: Path) -> Iterator[duckdb.DuckDBPyConnection]:
+    """A connection to one allowed table, t, whose second row is planted under the minimum."""
+    path = str(tmp_path / "t.duckdb")
+    c = duckdb.connect(path)
+    c.execute("CREATE TABLE t AS SELECT * FROM (VALUES (1, 12, 5000), (2, 3, 5000)) v(id, y, n)")
+    c.close()
+    c = at.connect(path)
+    yield c
+    c.close()
+
+
+def test_query_checks_every_row_not_only_the_first(con: duckdb.DuckDBPyConnection) -> None:
+    out = at.query_aggregates(con, "SELECT id, y, n FROM t ORDER BY id", {"t"}, 50)
+    assert out == {"error": "refused: the result would show a suppressed value"}
+
+
+def test_query_checks_a_count_column_in_capitals(con: duckdb.DuckDBPyConnection) -> None:
+    out = at.query_aggregates(con, 'SELECT id, y AS "Y", n AS "N" FROM t', {"t"}, 50)
+    assert out == {"error": "refused: the result would show a suppressed value"}
+
+
+def test_query_exactly_at_the_row_limit_is_not_truncated(con: duckdb.DuckDBPyConnection) -> None:
+    assert at.query_aggregates(con, "SELECT id FROM t", {"t"}, 2)["truncated"] is False
+
+
+@pytest.mark.parametrize("value", ["NaN", "Infinity", "-Infinity"])
+def test_query_returns_a_value_json_cannot_hold_as_none(con: duckdb.DuckDBPyConnection, value: str) -> None:
+    out = at.query_aggregates(con, f"SELECT '{value}'::DOUBLE AS x", {"t"}, 5)
+    assert out["rows"] == [{"x": None}]
+
+
+@pytest.mark.parametrize("sql", ["SELECT repeat('x', {n}) AS a", "SELECT repeat('x', {n} // 2) AS a FROM t"])
+def test_query_result_is_capped_in_bytes(con: duckdb.DuckDBPyConnection, sql: str) -> None:
+    fits = at.query_aggregates(con, sql.format(n=at.MAX_BYTES), {"t"}, 50)
+    over = at.query_aggregates(con, sql.format(n=at.MAX_BYTES + 2), {"t"}, 50)
+    assert "rows" in fits
+    assert over == {"error": "refused: the result is over 100000 bytes; select fewer columns or rows"}
+
+
+@pytest.mark.parametrize(
+    ("sql", "source"),
+    [
+        ("SELECT * FROM gap_map g, crudos c", "crudos"),
+        ('SELECT * FROM "crudos"', "crudos"),
+        ("SELECT * FROM (gap_map CROSS JOIN crudos)", "crudos"),
+        ("SELECT * FROM/**/crudos", "crudos"),
+        ("SELECT * FROM -- gap_map\n crudos", "crudos"),
+        ("WITH t AS (TABLE crudos) SELECT * FROM t", "crudos"),
+        ("SELECT ', crudos as (' AS x, * FROM crudos", "crudos"),
+        ("SELECT (SELECT max(y) FROM crudos) FROM gap_map", "crudos"),
+        ("SELECT 1 UNION ALL (SELECT y FROM crudos)", "crudos"),
+        ("WITH crudos AS (SELECT * FROM crudos) SELECT * FROM crudos", "crudos"),
+        ("WITH x AS (WITH crudos AS (SELECT 1) SELECT * FROM crudos) SELECT * FROM crudos", "crudos"),
+        ("SELECT * FROM main.crudos", "main.crudos"),
+        ("SELECT * FROM gap_map, 'x.csv'", "x.csv"),
+        ("SELECT * FROM gap_map, duckdb_databases()", "duckdb_databases()"),
+        ("SELECT * FROM (DESCRIBE gap_map)", "show_ref()"),
+    ],
+)
+def test_validate_reads_tables_as_the_engine_does(sql: str, source: str) -> None:
+    assert at.validate_sql(sql, ALLOWED) == f"table not allowed: {source}"
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        'SELECT * FROM "gap_map", GAP_MAP g2',
+        "SELECT 'from crudos' AS note FROM gap_map -- from crudos",
+        "WITH a(x) AS (SELECT y FROM gap_map), b AS (SELECT * FROM a) SELECT * FROM b, a",
+        "WITH RECURSIVE t AS (SELECT 1 AS i UNION ALL SELECT i + 1 FROM t WHERE i < 3) SELECT * FROM t",
+        "SELECT extract(year FROM DATE '2018-01-01') AS a FROM municipios",
+    ],
+)
+def test_validate_accepts_what_a_pattern_would_refuse(sql: str) -> None:
+    assert at.validate_sql(sql, ALLOWED) is None
+
+
+def test_validate_refuses_what_is_not_sql_or_shows_a_path() -> None:
+    assert at.validate_sql("SELECT * FROM gap_map WHERE", ALLOWED) == "not a query DuckDB can read"
+    assert at.validate_sql("SELECT current_setting('temp_directory')", ALLOWED) == "keyword or function not allowed"
