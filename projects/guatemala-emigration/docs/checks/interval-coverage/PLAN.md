@@ -64,3 +64,54 @@ table also gives how often each interval contains the plain mean of the 18 slope
   verdict changes there, it is reported as depending on that choice.
 - Also shown: how often the random-slope fit estimates a standard deviation of 0.238 or more at each true value, to
   see what the real estimate says about whether slopes differ.
+
+# Addendum, 2026-12-26: data the random-slope model did not generate
+
+Written after the results above were known and before any of these arms was fitted. A statistician who refereed the work
+pointed out that the simulation partly favours the random slope, because it draws data from that same model. This
+addendum tries to break the recommendation. Urban share only; script `extend.py`; descriptive, computed after.
+
+## Arms
+
+All use a slope standard deviation of 0.24, the data's estimate, and true average slopes of 0 and −0.293. Everything
+not named stays as in the plan.
+
+0. **Plain:** the plan's own model at 0.24, as reference.
+1. **Neighbours:** municipality effects correlated between neighbours, from an intrinsic autoregression on the study's
+   5-nearest-neighbour graph (100 km cap), scaled so that the spread within departments stays at the published 0.82. It
+   crosses department borders, so it also adds spread between departments.
+2. **Heavy tails:** department slopes from a t with 3 degrees of freedom, scaled to the same standard deviation.
+3. **Other slopes:** the slopes of the three adjusting variables (earlier emigration and the two distances) also vary by
+   department, independently, each with a standard deviation of 0.24. The fitted models still hold them equal.
+4. **All three together,** the adjusting variables' slopes heavy-tailed too.
+
+**Strength of the neighbour correlation,** set by Moran's I of the published model's fitted municipality effects before any
+interval was looked at (200 datasets per value). The real urban model gives 0.17 on this graph (0.19 to 0.22 is the range
+of the 12 models on the study's other graph). With all the municipality variance following the graph, simulated data give
+0.18 on average, so that maximum is used; 0.20 cannot be reached on average with this process.
+
+## Intervals, size, seeds
+
+Published (z), jackknife (t17), random slope (t17), CR2 (Satterthwaite). 2,000 datasets per arm and true slope, seeds
+`SeedSequence([20261226, 77, arm, true slope, chunk])`, chunks of 100, 3 processes, no new chunk after 10:12 local
+time. An unfinished arm is reported with the datasets it has. Coverage pools the two true slopes: with 4,000 datasets its
+95% Monte Carlo error is ±0.7 points; false positives and power have 2,000 each (±1.0 at 5%, ±2.1 at 70%).
+
+## How each outcome will be read
+
+- **An interval holds in an arm** if its pooled coverage is 93% to 97%, the plan's band.
+- **The recommendation of the random slope with t17 is withdrawn** if it covers less than 93% in any of arms 1 to 4. The
+  interval then recommended is the one that holds in all five arms, with the most power in arm 4 if several do. If none
+  holds in all, the one with the highest worst coverage is named, and the README says that no interval keeps its claim.
+- **It is weakened to "no better than another"** if it holds, but another interval that holds in every arm has as
+  much power in arm 4, within Monte Carlo error.
+- **It stands** if it holds in all five arms and has the most power in arm 4 among those that do.
+- If the random-slope estimate's average error is more than 0.03 (a tenth of the effect) in an arm, that is reported
+  as bias, whatever its coverage.
+- The plain arm must agree with the plan's results between 0.15 and 0.3; if not, nothing else is read.
+
+## The recommended interval on all conditions
+
+The interval the plan's rule recommended (random slope, t17) is applied to the 11 conditions that have a random-slope fit,
+and the jackknife with t17 to earlier emigration, from `cluster-intervals/part2_departments.csv`, with Holm over the 12.
+It is reported whatever happens to the recommendation.
