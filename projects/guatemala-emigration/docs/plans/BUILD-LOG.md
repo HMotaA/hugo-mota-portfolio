@@ -1052,3 +1052,17 @@ Nothing else in M3 waits on this choice.
   `test_coder_note.py`: I had logged seven runs without updating the coder note's counts.
 - **A bug the gate found by chance:** the map could settle on the wrong step (B-133). The browser test hid it for days
   because it accepted a value seen in passing. Lesson: a browser test of a settled state waits for it, then checks.
+
+### Final review, PR B: the 2002 values (branch feat/gtm-m9-values-2002, cut at 3be3f28, 2026-12-25)
+
+- **Hugo's word:** PR A merged on "Merge when green". PR B is part of the plan he approved on 2026-12-24.
+- **Rule before reading:** `docs/rule-row-totals.md` (9b519b8), then two blind readers on 396 shuffled cells, half of them
+  controls. 15 of 15 rows resolved, one cell each; all were our misreadings, none INE's.
+- **The plan's stop did not apply:** every theme share is identical before and after for the 331 municipalities. The index
+  and the dataset were first rebuilt from the old values, byte for byte, so only the corrections differ.
+- **Found on the way:** nine columns that no row sum covers, with six more likely misreads in C2 (D-42). Left as they are,
+  because the rule asks for a row total. Hugo decides.
+- **Why it was missed:** D-17 had seen 11 of these rows on 2026-12-08 and put them down to derived cells. The review of M1
+  had also flagged one. Lesson: a sum that fails is a misread until the scan says otherwise; check rows and columns.
+- **My mistakes:** the first apply script changed the files' line endings, seen in the diff and redone. My parallel test
+  runner put PyTorch and scikit-learn in one process and hung; it now runs one process per test file.

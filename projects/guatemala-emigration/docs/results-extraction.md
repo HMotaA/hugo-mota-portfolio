@@ -134,3 +134,10 @@ columns (both are in the table above); the scorer was dry-run once on Claude's r
 (Amendment 2); 5 of 288 Claude sheets were not blind and are never scored; Claude's run record cannot hold the seed,
 temperature or token fields a subagent does not expose, and lists them as deviations; the first message to 12 of the
 13 reviewers named the wrong file numbers, so they read nothing until sent the right names.
+
+## Correction to the answer key (2026-12-25, after results)
+
+Three cells scored here were wrong in the published data (`docs/data-decisions.md` D-41): A8, San Marcos, row 26 in the
+representative set, and A5, Retalhuleu, rows 2 and 4 in a test column. Qwen, Claude and the whole-row reader had read all
+three correctly. The first was among the four corrections suggested in section 4. Another of those four, C2, Jutiapa, row
+15, also looks right and is still open (D-42). The scores above stay as they were (Amendment 5); no verdict would change.

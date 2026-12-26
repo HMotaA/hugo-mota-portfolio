@@ -30,7 +30,7 @@ PER_SHEET = COLS * ROWS
 def pick_cells() -> list[dict[str, Any]]:
     """Return id, page and box of every cell of the target rows and of as many random control rows per block."""
     index = [json.loads(line) for line in INDEX.read_text(encoding="utf-8").splitlines()]
-    rng = random.Random(SEED)
+    rng = random.Random(SEED)  # noqa: S311 - a seeded draw, not a secret
     picked = set()
     for block, wanted in TARGETS.items():
         block_rows = {r["fila"] for r in index if (r["cuadro"], r["departamento"]) == block and r["box"]}
@@ -56,7 +56,7 @@ def crop(page: Image.Image, box: list[float]) -> Image.Image:
 def write_sheets(reader: str, cells: list[dict[str, Any]], pages: dict[int, Image.Image], out: Path) -> None:
     """Write one reader's shuffled sheets and the key that maps reading order to cell ids."""
     order = cells[:]
-    random.Random(f"{SEED}{reader}").shuffle(order)
+    random.Random(f"{SEED}{reader}").shuffle(order)  # noqa: S311 - a seeded draw, not a secret
     font = ImageFont.load_default(26)
     for start in range(0, len(order), PER_SHEET):
         sheet = Image.new("L", (CELL_W * COLS, CELL_H * ROWS), 255)

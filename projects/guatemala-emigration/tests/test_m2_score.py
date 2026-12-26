@@ -8,6 +8,7 @@ import importlib.util
 import json
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 pytest.importorskip("torch", reason="torch is installed on the Mac only (requirements-extra.lock, M2)")
@@ -152,7 +153,12 @@ def test_old_vote_matches_m1_scoring(scored):
     m1 = json.loads((ROOT / "results/extraction/run_result.json").read_text(encoding="utf-8"))
     r4 = res["R4"]
     right_old = r4["covered_old"] - round(r4["error_old"] * r4["covered_old"])
-    assert right_old == m1["readers"]["vote3"]["all_cells"]["right"]
+    # M1 keeps its published scores (D-41). One representative cell corrected since then was a hit counted as a miss.
+    fixes = pd.read_csv(ROOT / "data/ine2002/correcciones_filas_2002.csv", dtype=str)
+    fixed = {"|".join(r) for r in fixes[["cuadro", "departamento", "fila", "variable"]].itertuples(index=False)}
+    corrected = fixed & {r["cell_id"] for r in _jl("data/eval/representative.jsonl")}
+    assert corrected == {"A8|San Marcos|26|r13_no_especificada"}
+    assert right_old == m1["readers"]["vote3"]["all_cells"]["right"] + len(corrected)
 
 
 def test_predict_reads_the_read_list_and_every_test_page_cell():

@@ -1,6 +1,6 @@
 # DS audit card: the M2 reader network (2026-12-18, run on 5f5e296 to 44bcda6 code, rule 68cabbb)
 
-Plan: `docs/model-plan-reader.md`. Rules: `docs/prereg-reader.md`, no amendments. Logs: `models/reader/logs/`,
+Plan: `docs/model-plan-reader.md`. Rules: `docs/prereg-reader.md`, no amendments when audited (Amendment 1 came on 2026-12-25). Logs: `models/reader/logs/`,
 `~/gtm-work/m2-night/train.log` (start 2026-12-18T18:27:30Z, end 18:50:22Z).
 Rule commit and content SHA-256: 68cabbb05689, 90adb7fe1f4386385c9581f5ac6aa10c91160b8189b1c8d976db2bb351e981a6
 

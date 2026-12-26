@@ -226,7 +226,7 @@ def test_real_report_first_draws_keep_every_total() -> None:
         for r in index
         if r["value"] is not None and r["cell_id"] in recorded
     }
-    assert sum(len(v[0]) > 1 for v in cand.values()) == 961
+    assert sum(len(v[0]) > 1 for v in cand.values()) == 960  # 961 before D-41 corrected 15 cells
     cols, checks = bd.columns(index), printed_checks(ROOT / "data/ine2002")
     published = {r["cell_id"]: r["value"] for r in index}
     for d in (1, 2, 3):

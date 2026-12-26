@@ -13,7 +13,7 @@ import pytest
 HERE = Path(__file__).resolve().parent.parent
 DATA = HERE / "data/derived/dataset_dev.csv"
 SEALED = HERE / "sealed/target_2018_test.csv"
-DATASET_SHA256 = "e9d1a57a1dc36adf67bab6411bc4d755a6be94878999e4c78fe8593830e7fa77"
+DATASET_SHA256 = "77c9bf791279ceac0de89630e45e0cde0f5785074a78abcc28e27e157f43e5d3"
 SEALED_SHA256 = "e0ca362b939ff3c9ac300672188cc7d0baf3661e288a34ea338e4750ff97405f"
 TARGET_COLS = [
     "muni_2002", "departamento", "hogares", "hogares_pei1", "hogares_emig_2008_2018", "hogares_emig_2009_2018",
@@ -71,8 +71,8 @@ BLOCKS = {
 PREFIX_BLOCKS = {"a8 rama": ("a8__r", "a8__total"), "a9 ocupacion": ("a9__o", "a9__total"),
                  "d3 paredes": ("d3__", "d3__total_viviendas"), "d4 techo": ("d4__", "d4__total_viviendas"),
                  "d5 piso": ("d5__", "d5__total_viviendas")}
-# Known failures in development municipalities (docs/data-decisions.md D-17): each block holds one derived cell.
-KNOWN_SUM_FAILURES = {"d1 desocupados": {1301: -6, 1302: 64, 1304: 2, 1307: -60}, "d5 piso": {2009: -3, 2010: 3}}
+# The 6 failures D-17 listed here were misreadings, corrected on 2026-12-25 (docs/data-decisions.md D-41).
+KNOWN_SUM_FAILURES: dict[str, dict[int, int]] = {}
 
 
 @pytest.fixture(scope="module")

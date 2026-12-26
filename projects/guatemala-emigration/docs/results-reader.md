@@ -1,8 +1,8 @@
 # Results: the reader network on the scanned 2002 report (M2)
 
 Rule: `docs/prereg-reader.md`, rule commit 68cabbb (content SHA-256
-90adb7fe1f4386385c9581f5ac6aa10c91160b8189b1c8d976db2bb351e981a6), committed and pushed before any training run. No
-amendments. Scores: `results/reader/run_result.json` and `reports/reader/` (written by `scripts/m2_score.py`, first
+90adb7fe1f4386385c9581f5ac6aa10c91160b8189b1c8d976db2bb351e981a6), committed and pushed before any training run. Amendment 1
+(2026-12-25, after results) records a corrected answer key. Scores: `results/reader/run_result.json` and `reports/reader/` (written by `scripts/m2_score.py`, first
 read of test predictions 2026-12-18 18:50 UTC). Audit card: `docs/ds-audit-reader.md`.
 
 ## 1. Verdicts (median seed: seed 1)
@@ -99,3 +99,9 @@ compute, crop loading excluded). Vision OCR took 4.4 seconds and Qwen about 1,48
 - Validation error spiked for one epoch in four of the five runs (for example 1.13 at epoch 10 of the run
   without A1) and recovered the next epoch; training keeps the best epoch's weights, so no final model comes from a
   spiked epoch (card row C2).
+
+## Correction to the answer key (2026-12-25, after results)
+
+One of the 2,500 representative cells was wrong in the published data, not in the network's reading (A8, San Marcos, row
+26: printed 9, published 6). It is corrected (`docs/data-decisions.md` D-41). The scores above stay as they were. With the
+corrected value the network's 28 wrong would be 27, or 1.08%, still above the 1.0% bar (computed after).
