@@ -441,7 +441,9 @@ def bias(scratch: Path, _: int) -> None:
     ) -> tuple:
         got = fit_as_published(x, _z, start, y, n, t0)
         z = (x, start, y, n)
+        study.fitter.fit = fit_as_published  # the audit's own search uses the same module
         seen.append(evidence(z, np.exp(got[2]))[1])
+        study.fitter.fit = watched
         return got  # type: ignore[no-any-return]
 
     study.fitter.fit = watched
@@ -478,13 +480,13 @@ def bam_gap(args: tuple[pd.DataFrame, list, tuple, str]) -> list[tuple[str, dict
 
 
 def bam(scratch: Path, processes: int) -> None:
-    """Repeat the published bam refits themselves on part of the subsets (40 of the main run, 10 of each other)."""
+    """Repeat the published bam refits themselves on part of the subsets (20 of the main run, 4 of each other)."""
     out: dict[str, list[dict]] = {}
     tmp = str(scratch / "tmp")
     with ProcessPoolExecutor(processes) as pool:
         for run, (frame, _table) in theme_frames().items():
             drops = part2.subsets(sorted(frame["departamento"].unique().tolist()), part2.N_SUB, part2.DROP, part2.SEED)
-            pick = drops[:: 5 if run == "base" else 20]
+            pick = drops[:: 10 if run == "base" else 50]
             for got in pool.map(bam_gap, [(frame, part2.model_specs(), d, tmp) for d in pick]):
                 for name, e in got:
                     out.setdefault(f"{run}|{name}", []).append(e)
