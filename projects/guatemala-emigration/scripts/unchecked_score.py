@@ -1,8 +1,8 @@
 """Score the blind re-read of the nine 2002 columns that no row total checks (docs/rule-unchecked-columns.md).
 
 Usage: python -m scripts.unchecked_score READ_DIR second-ids | amended-ids | report OUT_DIR
-`second-ids` and `amended-ids` write the cells of the next pass. `report` writes OUT_DIR/cells.csv (every cell of the
-second pass and every cell without a box) and OUT_DIR/summary.json. No published value changes. A printed dash is 0.
+`second-ids` and `amended-ids` write the cells of the next pass. `report` writes OUT_DIR/cells.csv (every cell
+read twice) and OUT_DIR/summary.json. No published value changes. A printed dash is 0.
 """
 
 import csv
@@ -14,7 +14,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from scripts.unchecked_sheets import INDEX, SEED, cells
+from scripts.unchecked_sheets import INDEX, SEED, STILL_CUT, cells
 
 CONTROLS = 150
 MAX_CONTROL_MISSES = 3
@@ -101,6 +101,12 @@ def report(read_dir: Path, out: Path) -> dict[str, Any]:
     if not sorted(third) == sorted(fourth) == again:
         raise ValueError("the amended passes do not hold the cells Amendment 1 names")
     first, second = first | third, second | fourth
+    middle = dict(sorted(Counter(group(c, first[c], second[c], ours[c]) for c in second if c not in KNOWN).items()))
+    fifth, sixth = answers(read_dir, "fifth"), answers(read_dir, "sixth")
+    late = {c["cell_id"] for c in cells() if not c["box"]} | {STILL_CUT}
+    if not set(fifth) == set(sixth) == late:
+        raise ValueError("the last passes do not hold the cells Amendment 3 names")
+    first, second = first | fifth, second | sixth
     groups = {c: group(c, first[c], second[c], ours[c]) for c in second}
     change: dict[tuple[str, ...], int] = defaultdict(int)
     for c, g in groups.items():
@@ -113,8 +119,6 @@ def report(read_dir: Path, out: Path) -> dict[str, Any]:
         total = change[cuadro, dept, variable] if groups[c] == "likely_misread" else None
         support = "" if total is None else ("supported" if total == 0 else "against")
         rows.append([cuadro, dept, fila, variable, ours[c], first[c], second[c], groups[c], support, c in KNOWN])
-    unread = sorted(c["cell_id"] for c in cells() if not c["box"])
-    rows += [[*c.split("|"), ours[c], None, None, "not_read", "", c in KNOWN] for c in unread]
     out.mkdir(parents=True, exist_ok=True)
     head = ["cuadro", "departamento", "fila", "variable", "published", "first", "second", "group", "column", "known"]
     with (out / "cells.csv").open("w", encoding="utf-8", newline="") as fh:
@@ -122,12 +126,12 @@ def report(read_dir: Path, out: Path) -> dict[str, Any]:
     fresh = [r for r in rows if r[7] == "likely_misread" and not r[9]]
     n = len(set(first) - KNOWN)
     low, high = wilson(len(fresh), n)
-    misses = sum(g == "control_miss" for c, g in groups.items() if c not in KNOWN)
+    misses = sum(g == "control_miss" for c, g in groups.items() if c not in KNOWN | late)
     summary = {
         "cells_read": len(first),
-        "not_read": len(unread),
         "first_pass_differs": differs,
         "groups_before_amendment": before,
+        "groups_after_amendment_1": middle,
         "groups": dict(sorted(Counter(groups[c] for c in second if c not in KNOWN).items())),
         "known": {c: groups[c] for c in sorted(KNOWN)},
         "control_misses": misses,

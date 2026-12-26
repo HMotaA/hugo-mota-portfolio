@@ -53,3 +53,15 @@ Both readers read ",324" as 324, and we publish 2,324.
 says it is a cut crop.
 **Disclosed.** Written after seeing the result.
 **Re-scored.** Nothing changes, so nothing is scored again.
+
+## Amendment 3 — 2026-12-26, after results
+
+**What happened.** A cold review found that the 32 cells listed as not read are printed and legible. They have no box because
+an earlier step of ours failed to find their rows. All are in C2, the table with every misread found. It also found that the scorer
+turned a visibly cut ",324" into 324.
+**Change.** The 32 cells get boxes from an even grid measured on page 204, and the Alta Verapaz cell is cut 0.018 of the page's
+width wider on the left. Two fresh readers read the 33 cells blind (passes `fifth` and `sixth`), under points 4 and 5. For
+these cells their readings are the first and second. They are not controls.
+**Disclosed.** All earlier results were seen, and page 204 was looked at to measure the grid; its cells were not compared with our
+values. Every cell is read whatever it shows, so nothing is picked. The counts at each stage are reported.
+**Re-scored.** All cells of the nine columns, in `reports/extraction/unchecked/`.

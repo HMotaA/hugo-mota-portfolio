@@ -1,6 +1,7 @@
 """Blind sheets for the nine 2002 columns that no row total checks (docs/rule-unchecked-columns.md).
 
 Usage: python -m scripts.unchecked_sheets PDF OUT_DIR first | PDF OUT_DIR second|third|fourth IDS_JSON
+       python -m scripts.unchecked_sheets PDF OUT_DIR fifth|sixth
 Writes OUT_DIR/<pass>/r<NN>/sheet_<NNN>.png, ten sheets to a reader's folder, and OUT_DIR/keys/<pass>.json (cell ids
 in reading order). No value is read or printed.
 """
@@ -21,6 +22,15 @@ SEED = 20261226
 SHEETS_PER_READER = 10
 WIDER = {"third", "fourth"}  # Amendment 1: crops widened where ink touches the edge
 LEFT, RIGHT, EDGE, INK = 0.018, 0.006, 4, 140
+LAST = {"fifth", "sixth"}  # Amendment 3: the cells without a box, and one whose crop was still cut
+STILL_CUT = "C1|Alta Verapaz|0|hogares_con_discapacidad"
+# Page 204 on a render of 1347 x 1742 pixels: left, right, middle of the first row, middle of the last row, rows.
+GRID = {
+    ("El Progreso", "actividad_economica_urbana"): (1022, 1076, 776, 905, 8),
+    ("El Progreso", "actividad_economica_rural"): (1112, 1160, 776, 906, 8),
+    ("Sacatepéquez", "actividad_economica_urbana"): (1022, 1076, 960, 1236, 16),
+}
+GRID_W, GRID_H, HALF_ROW = 1347, 1742, 8
 COLUMNS = {
     "B4": {"cuarto_exclusivo_cocinar"},
     "C1": {
@@ -41,6 +51,22 @@ def cells() -> list[dict[str, Any]]:
     return [
         {k: r[k] for k in ("cell_id", "page", "box")} for r in index if r["variable"] in COLUMNS.get(r["cuadro"], set())
     ]
+
+
+def grid_box(cell: str) -> list[float]:
+    """Return the box of a cell the index has none for, from the even grid of Amendment 3."""
+    _, dept, fila, variable = cell.split("|")
+    left, right, first, last, rows = GRID[dept, variable]
+    middle = first + int(fila) * (last - first) / (rows - 1)
+    return [left / GRID_W, (middle - HALF_ROW) / GRID_H, right / GRID_W, (middle + HALF_ROW) / GRID_H]
+
+
+def last_cells(every: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Return the 33 cells of Amendment 3 with the box each one is cut with."""
+    out = [c | {"page": 204, "box": grid_box(c["cell_id"])} for c in every if not c["box"]]
+    cut = next(c for c in every if c["cell_id"] == STILL_CUT)
+    left, *rest = cut["box"]
+    return [*out, cut | {"box": [left - LEFT, *rest]}]
 
 
 def widened(page: Image.Image, box: list[float]) -> list[float]:
@@ -80,7 +106,9 @@ def main(argv: list[str]) -> int:
     pdf, out, name = pdfium.PdfDocument(argv[0]), Path(argv[1]), argv[2]
     every = cells()
     chosen = [c for c in every if c["box"]]
-    if name != "first":
+    if name in LAST:
+        chosen = last_cells(every)
+    elif name != "first":
         ids = set(json.loads(Path(argv[3]).read_text(encoding="utf-8")))
         chosen = [c for c in chosen if c["cell_id"] in ids]
     pages = {p: pdf[p - 1].render(scale=8, grayscale=True).to_pil() for p in sorted({c["page"] for c in chosen})}

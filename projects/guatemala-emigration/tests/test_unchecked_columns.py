@@ -8,7 +8,7 @@ from PIL import Image
 
 pytest.importorskip("pypdfium2", reason="the sheets are cut on the Mac only")
 from scripts import unchecked_score as us
-from scripts.unchecked_sheets import LEFT, RIGHT, cells, widened
+from scripts.unchecked_sheets import LEFT, RIGHT, STILL_CUT, cells, grid_box, last_cells, widened
 
 
 def write_read(root: Path, name: str, values: dict[str, str]) -> None:
@@ -59,6 +59,17 @@ def test_a_crop_is_widened_only_where_ink_touches_the_edge() -> None:
     assert widened(page, box) == pytest.approx([0.2 - LEFT, 0.2, 0.3 + RIGHT, 0.25])
 
 
+def test_the_last_cells_are_those_without_a_box_and_the_cut_one() -> None:
+    last = {c["cell_id"]: c["box"] for c in last_cells(cells())}
+    assert len(last) == 33
+    assert STILL_CUT in last
+    top, low = (
+        grid_box("C2|El Progreso|0|actividad_economica_rural"),
+        grid_box("C2|El Progreso|7|actividad_economica_rural"),
+    )
+    assert (round((top[1] + top[3]) / 2 * 1742), round((low[1] + low[3]) / 2 * 1742)) == (776, 906)
+
+
 def test_a_missing_or_repeated_label_stops_the_scoring(tmp_path: Path) -> None:
     write_read(tmp_path, "first", {"a": "1", "b": "2"})
     path = tmp_path / "first" / "r01" / "answers.tsv"
@@ -85,12 +96,16 @@ def test_report_end_to_end(tmp_path: Path) -> None:
     assert us.amended_ids(us.answers(tmp_path, "first"), us.answers(tmp_path, "second"), ours) == [odd]
     write_read(tmp_path, "third", {odd: "?"})
     write_read(tmp_path, "fourth", {odd: str(ours[odd])})
+    late = {c["cell_id"]: str(ours[c["cell_id"]]) for c in last_cells(cells())}
+    miss = "C2|El Progreso|0|actividad_economica_rural"
+    write_read(tmp_path, "fifth", late)
+    write_read(tmp_path, "sixth", late | {miss: "?"})
     s = us.report(tmp_path, tmp_path / "out")
     assert (s["likely_misreads_new"], s["supported_new"], s["groups"]["unsettled"]) == (3, 2, 1)
-    assert (s["control_misses"], s["control_ok"], s["cells_base"], s["not_read"]) == (0, True, 2941, 32)
-    assert s["share"] == pytest.approx(3 / 2941)
-    assert (s["share_low"], s["share_high"]) == pytest.approx((0.000347, 0.002996), abs=2e-6)
-    assert len((tmp_path / "out" / "cells.csv").read_text().splitlines()) == 1 + 160 + 32
+    assert (s["control_misses"], s["control_ok"], s["cells_base"], s["cells_read"]) == (0, True, 2973, 2979)
+    assert s["share"] == pytest.approx(3 / 2973)
+    assert (s["share_low"], s["share_high"]) == pytest.approx((0.000343, 0.002963), abs=2e-6)
+    assert len((tmp_path / "out" / "cells.csv").read_text().splitlines()) == 1 + 160 + 33
 
 
 def test_the_published_report_comes_from_the_committed_answers(tmp_path: Path) -> None:
