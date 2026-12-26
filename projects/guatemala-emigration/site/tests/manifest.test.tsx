@@ -68,7 +68,7 @@ describe("Manifest", () => {
       "Men, 18 to 29 at leaving are the largest group: 57,728 of the 150,278 people who left in 2008 to 2018 " +
         "and were still abroad in 2018, in the 18 departments shown.",
     );
-    expect(lead?.nextElementSibling?.className).toBe("manifest");
+    expect(lead?.nextElementSibling?.firstElementChild?.className).toBe("manifest");
     expect(lead?.nextElementSibling?.nextElementSibling?.className).toBe("size-warning");
     expect(container.querySelectorAll(".manifest tbody tr")).toHaveLength(10);
     expect(container.querySelectorAll(".size-warning tbody tr")).toHaveLength(3);

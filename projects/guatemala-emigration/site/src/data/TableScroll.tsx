@@ -9,3 +9,12 @@ export function TableScroll({ labelledBy, children }: { labelledBy: string; chil
     </div>
   );
 }
+
+/** The table's caption, which stays in view while a wide table scrolls under it. */
+export function ScrollCaption({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <caption id={id}>
+      <span className="scroll-caption">{children}</span>
+    </caption>
+  );
+}

@@ -1,5 +1,6 @@
 // The manifest (M8, B-097): groups of emigrants, never people, by sex and age at leaving and by period, with the
 // household-size warning under it. Every number is read from data/manifiesto.json.
+import { ScrollCaption, TableScroll } from "../data/TableScroll";
 import type { Manifest, ManifestGroup, SizeRow } from "../data/types";
 
 export const SEX_WORDS: Record<ManifestGroup["sexo"], string> = { hombre: "Men", mujer: "Women" };
@@ -48,32 +49,34 @@ export function bandWords(banda: string): string {
 /** The manifest table: one row per group, one column per period, a hidden count in words. */
 export function ManifestTable({ manifest }: { manifest: Manifest }) {
   return (
-    <table className="manifest">
-      <caption>
-        People who left in 2008 to 2018 and were still abroad, plus those with no declared year, by sex and age at
-        leaving ({manifest.departamentos} development departments; the 4 test departments are left out)
-      </caption>
-      <thead>
-        <tr>
-          <th scope="col">Group</th>
-          {manifest.periodos.map((p) => (
-            <th scope="col" key={p}>
-              {PERIOD_WORDS[p] ?? p}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {manifest.grupos.map((g) => (
-          <tr key={`${g.sexo}${g.edad}`} className="manifest-row">
-            <th scope="row">{groupLabel(g)}</th>
-            {g.conteos.map((c, i) => (
-              <td key={manifest.periodos[i] ?? i}>{c === null ? HIDDEN : N.format(c)}</td>
+    <TableScroll labelledBy="manifest-caption">
+      <table className="manifest">
+        <ScrollCaption id="manifest-caption">
+          People who left in 2008 to 2018 and were still abroad, plus those with no declared year, by sex and age at
+          leaving ({manifest.departamentos} development departments; the 4 test departments are left out)
+        </ScrollCaption>
+        <thead>
+          <tr>
+            <th scope="col">Group</th>
+            {manifest.periodos.map((p) => (
+              <th scope="col" key={p}>
+                {PERIOD_WORDS[p] ?? p}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {manifest.grupos.map((g) => (
+            <tr key={`${g.sexo}${g.edad}`} className="manifest-row">
+              <th scope="row">{groupLabel(g)}</th>
+              {g.conteos.map((c, i) => (
+                <td key={manifest.periodos[i] ?? i}>{c === null ? HIDDEN : N.format(c)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
   );
 }
 
@@ -86,25 +89,29 @@ export function SizeWarning({ rows }: { rows: SizeRow[] }) {
         larger households show higher odds that someone left in 2008 to 2017; counted only by who was there in 2018,
         they show lower odds. Neither count is a bound, so the study does not read household size.
       </p>
-      <table>
-        <caption>Odds of leaving in 2008 to 2017 against households of 1 to 2 members (95% intervals)</caption>
-        <thead>
-          <tr>
-            <th scope="col">Household size</th>
-            <th scope="col">Emigrants counted back</th>
-            <th scope="col">Only who was there in 2018</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.banda}>
-              <th scope="row">{bandWords(r.banda)}</th>
-              <td>{formatRatio(r.con)}</td>
-              <td>{formatRatio(r.sin)}</td>
+      <TableScroll labelledBy="size-warning-caption">
+        <table>
+          <ScrollCaption id="size-warning-caption">
+            Odds of leaving in 2008 to 2017 against households of 1 to 2 members (95% intervals)
+          </ScrollCaption>
+          <thead>
+            <tr>
+              <th scope="col">Household size</th>
+              <th scope="col">Emigrants counted back</th>
+              <th scope="col">Only who was there in 2018</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.banda}>
+                <th scope="row">{bandWords(r.banda)}</th>
+                <td>{formatRatio(r.con)}</td>
+                <td>{formatRatio(r.sin)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableScroll>
     </div>
   );
 }

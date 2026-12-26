@@ -18,6 +18,8 @@ h1 {
   font-size: clamp(1.75rem, 4vw, var(--font-display-size));
   line-height: var(--font-display-line-height);
   letter-spacing: var(--font-display-letter-spacing);
+  /* At 200% text the longest word is wider than a 320 px screen. */
+  overflow-wrap: break-word;
   margin: 0;
 }
 
@@ -100,6 +102,15 @@ h3 {
 /* A wide table scrolls in its own box, so the page never scrolls sideways (WCAG 1.4.10 and 1.4.12). */
 .table-scroll {
   overflow-x: auto;
+  container-type: inline-size;
+}
+
+/* A caption is as wide as its table; held to the box's width it can be read without scrolling. */
+.scroll-caption {
+  display: block;
+  position: sticky;
+  inset-inline-start: 0;
+  max-width: 100cqi;
 }
 
 /* The sections as one row of labels, like the stops on a ticket; each link is a 28 px target. */

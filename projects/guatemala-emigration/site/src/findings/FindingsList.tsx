@@ -1,5 +1,5 @@
 // The short findings after the desk (M8, B-105): six findings in story order, each with its source document.
-import { TableScroll } from "../data/TableScroll";
+import { ScrollCaption, TableScroll } from "../data/TableScroll";
 import type { Findings } from "../data/types";
 import {
   DOCS,
@@ -49,10 +49,10 @@ export function FindingsList({ data }: { data: Findings }) {
       >
         <TableScroll labelledBy="findings-table-caption">
           <table className="findings-table">
-            <caption id="findings-table-caption">
+            <ScrollCaption id="findings-table-caption">
               The four associations, per standard deviation of each condition: 58.8 km for the border distance, 26.7
               points for urban share. Within a department both usually differ by less.
-            </caption>
+            </ScrollCaption>
             <thead>
               <tr>
                 <th scope="col">Condition</th>

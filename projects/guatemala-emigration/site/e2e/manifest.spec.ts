@@ -13,7 +13,7 @@ for (const [w, h] of [
       page,
     }) => {
       await page.goto("/");
-      const section = page.getByRole("region", { name: "Who left" });
+      const section = page.getByRole("region", { name: "Who left", exact: true });
       await section.scrollIntoViewIfNeeded();
       await expect(section.locator(".manifest tbody tr")).toHaveCount(10);
       await expect(section.locator(".size-warning tbody tr")).toHaveCount(3);

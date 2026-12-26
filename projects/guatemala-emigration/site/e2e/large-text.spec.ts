@@ -17,3 +17,32 @@ test("at 375x667 with 200% text every map step's text can be scrolled into view 
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe("32px");
   expect(await readableShares(page)).toEqual([1, 1, 1, 1, 1]);
 });
+
+// The board from 125% and the manifest at 200% used to widen the page (M9).
+for (const size of [16, 20, 24, 32]) {
+  for (const width of [320, 375]) {
+    test(`at ${width} px with ${size} px text the page does not scroll sideways`, async ({ playwright, baseURL }) => {
+      const browser = await playwright.chromium.launch({
+        executablePath: process.env.PW_CHROMIUM || undefined,
+        args: [`--blink-settings=defaultFontSize=${size}`],
+      });
+      try {
+        const page = await browser.newPage({ baseURL, viewport: { width, height: 812 } });
+        await page.goto("/");
+        await expect(page.locator("table.board tbody tr")).toHaveCount(22);
+        await expect(page.locator(".manifest tbody tr")).toHaveCount(10);
+        await expect(page.locator("article.finding")).toHaveCount(6);
+        await expect(page.locator(".desk-ticket")).toHaveCount(12);
+        await page.getByRole("button", { name: "Show the figures as a table" }).click();
+        const m = await page.evaluate(() => {
+          const wide = document.documentElement.clientWidth;
+          const caption = document.querySelector(".board .scroll-caption")?.getBoundingClientRect();
+          return { over: document.documentElement.scrollWidth - wide, captionFits: (caption?.right ?? Infinity) <= wide };
+        });
+        expect(m).toEqual({ over: 0, captionFits: true });
+      } finally {
+        await browser.close();
+      }
+    });
+  }
+}

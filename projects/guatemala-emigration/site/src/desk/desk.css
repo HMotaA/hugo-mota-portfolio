@@ -41,6 +41,11 @@
   color: var(--ink-muted);
 }
 
+/* At 200% text on the narrowest phones a long word breaks instead of widening the page. */
+.desk-question {
+  overflow-wrap: anywhere;
+}
+
 /* An open ticket takes the full row, so its answer reads at the measure, not in a third of the width. */
 .desk-ticket:has(> button[aria-expanded="true"]) {
   grid-column: 1 / -1;
