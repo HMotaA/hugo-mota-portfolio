@@ -22,7 +22,7 @@ import sys
 import time
 import urllib.request
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 import numpy as np
 from PIL import Image
@@ -117,6 +117,77 @@ def append(path: Path, rows: list[dict[str, Any]]) -> None:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
 
+def done_cells(out: Path) -> set[str]:
+    """Return the cells already in the output."""
+    return {json.loads(x)["cell_id"] for x in out.read_text("utf-8").splitlines()} if out.exists() else set()
+
+
+def reader_version(m: dict[str, Any]) -> str:
+    """Return the reader version string from the loaded model's record."""
+    quant = m.get("quantization") or {}
+    qname = quant.get("name") if isinstance(quant, dict) else quant
+    return f"{mq.MODEL} path {m.get('path')} {qname} {m.get('format')} | row strip"
+
+
+def null_read(cid: str, version: str, run_id: str) -> dict[str, Any]:
+    """Return the cell_read row of a cell whose row has no strip."""
+    return {
+        "schema_version": "1.0",
+        "cell_id": cid,
+        "reader": "row_qwen",
+        "reader_version": version,
+        "value": None,
+        "raw": "",
+        "confidence": None,
+        "seconds": 0.0,
+        "run_id": run_id,
+    }
+
+
+class Run(NamedTuple):
+    """What every row of one run shares."""
+
+    groups: dict[str, list[dict[str, Any]]]
+    want: set[str]
+    version: str
+    run_id: str
+
+    def read(self, key: str) -> tuple[list, dict]:
+        """Read one row."""
+        return records(key, self.groups[key], self.want, self.version, self.run_id)
+
+
+def read_again(run: Run, count: int, rep: Path) -> None:
+    """Read count rows once more into rep, drawn from the sorted row keys; not scored."""
+    drawn = np.random.default_rng(REPEAT_SEED).choice(sorted(run.groups), count, replace=False)
+    for key in sorted(drawn.tolist()):
+        append(rep, run.read(key)[0])
+
+
+def read_rows(run: Run, todo: list[str], out: Path, stop_at: str | None) -> int:
+    """Read the rows in order until the window ends; append each one's reads and usage; return how many were read."""
+    use_out = out.with_name(out.stem + "_usage.jsonl")
+    t0, n = time.perf_counter(), 0
+    for key in todo:
+        if mq.past(stop_at):
+            break
+        reads, use = run.read(key)
+        append(out, reads)
+        append(use_out, [use])
+        n += 1
+        if n % 25 == 0:
+            rate = n / (time.perf_counter() - t0)
+            print(f"{n} / {len(todo)} rows, {rate * 60:.1f} rows/min", file=sys.stderr)
+    return n
+
+
+def load_groups() -> tuple[set[str], dict[str, list[dict[str, Any]]]]:
+    """Return the read-list cells and the printed rows that hold them."""
+    want = {json.loads(x)["cell_id"] for x in (ROOT / "data/eval/read_list.jsonl").read_text("utf-8").splitlines()}
+    index = [json.loads(x) for x in (ROOT / "data/cells/index.jsonl").read_text("utf-8").splitlines()]
+    return want, rr.row_groups(index, want)
+
+
 def main(argv: list[str]) -> int:
     """CLI: run the row reads; see --help."""
     ap = argparse.ArgumentParser()
@@ -125,56 +196,23 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--stop-at", default=None)
     ap.add_argument("--repeat", type=int, default=0)
     args = ap.parse_args(argv)
-    m = mq.check_server()
-    quant = m.get("quantization") or {}
-    qname = quant.get("name") if isinstance(quant, dict) else quant
-    version = f"{mq.MODEL} path {m.get('path')} {qname} {m.get('format')} | row strip"
+    version = reader_version(mq.check_server())
     run_id = "r-" + hashlib.sha256(f"row_qwen|{version}|{ROW_PROMPT}".encode()).hexdigest()[:12]
-    want = {json.loads(x)["cell_id"] for x in (ROOT / "data/eval/read_list.jsonl").read_text("utf-8").splitlines()}
-    index = [json.loads(x) for x in (ROOT / "data/cells/index.jsonl").read_text("utf-8").splitlines()]
-    groups = rr.row_groups(index, want)
+    want, groups = load_groups()
+    run = Run(groups, want, version, run_id)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    use_out = out.with_name(out.stem + "_usage.jsonl")
-    done = {json.loads(x)["cell_id"] for x in out.read_text("utf-8").splitlines()} if out.exists() else set()
-    grouped = {c["cell_id"] for cells in groups.values() for c in cells}
-    no_strip = sorted(want - grouped - done)
-    append(
-        out,
-        [
-            {
-                "schema_version": "1.0",
-                "cell_id": cid,
-                "reader": "row_qwen",
-                "reader_version": version,
-                "value": None,
-                "raw": "",
-                "confidence": None,
-                "seconds": 0.0,
-                "run_id": run_id,
-            }
-            for cid in no_strip
-        ],
-    )
-    todo = [k for k in sorted(groups) if any(c["cell_id"] in want and c["cell_id"] not in done for c in groups[k])]
+    done = done_cells(out)
+    in_group = {k: {c["cell_id"] for c in cells} for k, cells in groups.items()}
+    no_strip = sorted(want.difference(done, *in_group.values()))
+    append(out, [null_read(cid, version, run_id) for cid in no_strip])
+    todo = [k for k in sorted(groups) if in_group[k] & (want - done)]
     todo = todo[: args.limit] if args.limit else todo
-    t0, n = time.perf_counter(), 0
-    for key in todo:
-        if mq.past(args.stop_at):
-            break
-        reads, use = records(key, groups[key], want, version, run_id)
-        append(out, reads)
-        append(use_out, [use])
-        n += 1
-        if n % 25 == 0:
-            rate = n / (time.perf_counter() - t0)
-            print(f"{n} / {len(todo)} rows, {rate * 60:.1f} rows/min", file=sys.stderr)
+    t0 = time.perf_counter()
+    n = read_rows(run, todo, out, args.stop_at)
     rep = out.with_name(out.stem + "_repeat.jsonl")
     if args.repeat and n == len(todo) and not rep.exists():
-        keys = sorted(groups)
-        for key in sorted(np.random.default_rng(REPEAT_SEED).choice(keys, args.repeat, replace=False).tolist()):
-            reads, _ = records(key, groups[key], want, version, run_id)
-            append(rep, reads)
+        read_again(run, args.repeat, rep)
     print(
         json.dumps(
             {

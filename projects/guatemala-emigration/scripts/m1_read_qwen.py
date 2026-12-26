@@ -136,6 +136,21 @@ def past(stop_at: str | None) -> bool:
     return now.hour < 12 and (now.hour, now.minute) >= (h, m)  # noqa: PLR2004 - morning half of the day
 
 
+def reader_version(m: dict[str, Any]) -> str:
+    """Return the reader version string from the loaded model's record."""
+    quant = m.get("quantization") or {}
+    return f"{MODEL} path {m.get('path')} {quant.get('name') if isinstance(quant, dict) else quant} {m.get('format')}"
+
+
+def read_again(rows: list[dict[str, Any]], count: int, rep: Path, version: str, run_id: str) -> None:
+    """Read count cells once more into rep: drawn without replacement from the read list in crop order; not scored."""
+    ordered = sorted(rows, key=lambda r: r["crop"])
+    pick = np.random.default_rng(REPEAT_SEED).choice(len(ordered), count, replace=False)
+    with rep.open("a", encoding="utf-8") as fr:
+        for i in sorted(pick.tolist()):
+            fr.write(json.dumps(read_one(ordered[i], version, run_id)["read"], ensure_ascii=False) + "\n")
+
+
 def main(argv: list[str]) -> int:
     """CLI: run the Qwen reads; see --help."""
     ap = argparse.ArgumentParser()
@@ -145,11 +160,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--stop-at", default=None)
     ap.add_argument("--repeat", type=int, default=0, help="then read N cells again (run plan: 50)")
     args = ap.parse_args(argv)
-    m = check_server()
-    quant = m.get("quantization") or {}
-    version = (
-        f"{MODEL} path {m.get('path')} {quant.get('name') if isinstance(quant, dict) else quant} {m.get('format')}"
-    )
+    version = reader_version(check_server())
     run_id = "r-" + hashlib.sha256(f"qwen|{version}|{vr.PROMPT}".encode()).hexdigest()[:12]
     rows = [json.loads(x) for x in (ROOT / "data/eval/read_list.jsonl").read_text(encoding="utf-8").splitlines()]
     rows = rows[: args.limit] if args.limit else rows
@@ -182,12 +193,7 @@ def main(argv: list[str]) -> int:
             list(pool.map(work, range(args.workers)))
     rep = out.with_name(out.stem + "_repeat.jsonl")
     if args.repeat and n == len(todo) and not rep.exists():
-        # Run plan: drawn without replacement from the sorted read list by default_rng(20261217); never scored.
-        ordered = sorted(rows, key=lambda r: r["crop"])
-        pick = np.random.default_rng(REPEAT_SEED).choice(len(ordered), args.repeat, replace=False)
-        with rep.open("a", encoding="utf-8") as fr:
-            for i in sorted(pick.tolist()):
-                fr.write(json.dumps(read_one(ordered[i], version, run_id)["read"], ensure_ascii=False) + "\n")
+        read_again(rows, args.repeat, rep, version, run_id)
     summary = {
         "run_id": run_id,
         "version": version,

@@ -88,25 +88,32 @@ def read_image(image: str, items: list[tuple[str, tuple[float, ...]]]) -> list[t
     return [(cid, *got[f"c{i}"], per) for i, (cid, _) in enumerate(items)]
 
 
+def pending_jobs(rows: list[dict[str, Any]], done: set[str]) -> dict[str, list[tuple[str, tuple[float, ...]]]]:
+    """Return image -> its cells and boxes that are not read yet, images without any left out."""
+    index = {r["cell_id"]: r for r in read_jsonl(ROOT / "data/cells/index.jsonl")}
+    header = (ROOT / "data/ine2002/cuadro_A3_departamentos.csv").read_text(encoding="utf-8").splitlines()[0]
+    left = {
+        img: [it for it in its if it[0] not in done] for img, its in jobs(rows, index, header.split(",")[1:]).items()
+    }
+    return {img: its for img, its in left.items() if its}
+
+
+def read_jsonl(path: Path) -> list[dict[str, Any]]:
+    """Return the rows of a JSON-lines file."""
+    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()]
+
+
 def main(argv: list[str]) -> int:
     """CLI: [run_id [out_jsonl [limit]]]; reads cells not yet in the output (cell_read row + ink row each)."""
     out = Path(argv[1]) if len(argv) > 1 else OUT
     ink_out = out.with_name(out.stem + "_ink.jsonl")
-    rows = [json.loads(x) for x in (ROOT / "data/eval/read_list.jsonl").read_text(encoding="utf-8").splitlines()]
+    rows = read_jsonl(ROOT / "data/eval/read_list.jsonl")
     rows = rows[: int(argv[2])] if len(argv) > 2 else rows  # noqa: PLR2004 - optional limit for a dry run
-    index = {}
-    for line in (ROOT / "data/cells/index.jsonl").read_text(encoding="utf-8").splitlines():
-        cell = json.loads(line)
-        index[cell["cell_id"]] = cell
-    a3_vars = (
-        (ROOT / "data/ine2002/cuadro_A3_departamentos.csv").read_text(encoding="utf-8").splitlines()[0].split(",")[1:]
-    )
     version = reader_version()
     run_id = argv[0] if argv else "r-" + hashlib.sha256(f"vision_ocr|{version}".encode()).hexdigest()[:12]
     out.parent.mkdir(parents=True, exist_ok=True)
-    done = {json.loads(x)["cell_id"] for x in out.read_text(encoding="utf-8").splitlines()} if out.exists() else set()
-    todo = {img: [it for it in its if it[0] not in done] for img, its in jobs(rows, index, a3_vars).items()}
-    todo = {img: its for img, its in todo.items() if its}
+    done = {r["cell_id"] for r in read_jsonl(out)} if out.exists() else set()
+    todo = pending_jobs(rows, done)
     t0 = time.perf_counter()
     n = 0
     with (

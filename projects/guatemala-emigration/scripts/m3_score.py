@@ -211,21 +211,21 @@ def score_explanations(rows: Sequence[Mapping[str, Any]], expected: int) -> dict
     n = len(rows)
     agree = sum(1 for j in rows if j["agree"])
     invented = sum(1 for j in rows if j["invented"])
+    share = agree / n if n else 0.0
     lo, hi = ev.wilson(agree, n) if n else (0.0, 0.0)
-    ok = n == expected and n > 0 and agree / n >= AGREE_MIN and invented == 0
+    ok = n == expected and share >= AGREE_MIN and invented == 0
     return {
         "n": n,
         "agree": agree,
-        "share": agree / n if n else 0.0,
+        "share": share,
         "wilson": [lo, hi],
         "invented": invented,
         "verdict": "pass" if ok else "miss",
     }
 
 
-def explanation_rows(sample: Sequence[str], answers: Mapping[str, Mapping[str, int | None]]) -> list[list[Any]]:
-    """Return one row per drawn cell (cell, cause, judge cause, agree, invented); pass B must repeat pass A's causes."""
-    expl = {r["cell_id"]: r for r in m1.jl(EXPLAIN_FILE)}
+def blind_causes(sample: Sequence[str]) -> dict[str, str]:
+    """Return pass A's cause per cell; raise unless it saw exactly the drawn cells under the fixed protocol."""
     blind_rows = m1.jl(BLIND_FILE)
     crops = {r["cell_id"]: r["crop"] for r in m1.jl("data/eval/read_list.jsonl")}
     want = inputs_sha256(sample, crops)
@@ -235,7 +235,13 @@ def explanation_rows(sample: Sequence[str], answers: Mapping[str, Mapping[str, i
             raise ValueError(f"{r['cell_id']}: pass A was not given exactly the drawn cells under the fixed protocol")
     if sorted(r["cell_id"] for r in blind_rows) != sorted(sample):
         raise ValueError("pass A does not cover exactly the drawn cells")
-    blind = {r["cell_id"]: r["judge_cause"] for r in blind_rows}
+    return {r["cell_id"]: r["judge_cause"] for r in blind_rows}
+
+
+def explanation_rows(sample: Sequence[str], answers: Mapping[str, Mapping[str, int | None]]) -> list[list[Any]]:
+    """Return one row per drawn cell (cell, cause, judge cause, agree, invented); pass B must repeat pass A's causes."""
+    expl = {r["cell_id"]: r for r in m1.jl(EXPLAIN_FILE)}
+    blind = blind_causes(sample)
     judged = {r["cell_id"]: r for r in m1.jl(JUDGE_FILE)}
     rows = []
     for c in sample:
@@ -275,6 +281,26 @@ def by_step(res: Sequence[Mapping[str, Any]], truth: Mapping[str, int]) -> dict[
     return out
 
 
+def set_figures(
+    cols: Sequence[Mapping[str, Any]],
+    res: Sequence[Mapping[str, Any]],
+    truth: Mapping[str, int],
+    reads: Mapping[str, Mapping[str, int | None]],
+) -> dict[str, Any]:
+    """Return one column set's frozen figures."""
+    n_cells = sum(len(col["cell_ids"]) for col in cols)
+    accepted = [x for x in res if x["accepted"]]
+    return {
+        "columns": len(cols),
+        "cells": n_cells,
+        "accepted_columns": len(accepted),
+        "accepted_cells": sum(len(x["values"]) for x in accepted),
+        "by_step": by_step(res, truth),
+        "cost": cost(res, n_cells),
+        "identity_differences": identity(res, cols, reads),
+    }
+
+
 def phase1(commit: str) -> tuple[dict[str, Any], list[list[Any]], dict[str, dict[str, int | None]]]:
     """Return the frozen figures, the per-column rows and the disagreements."""
     dr = importlib.import_module("src.desk_router")  # written by T-302, after this script and its rule
@@ -283,19 +309,10 @@ def phase1(commit: str) -> tuple[dict[str, Any], list[list[Any]], dict[str, dict
     rows: list[list[Any]] = []
     runs = {name: dr.run_desk(cols, reads, list(ORDER)) for name, cols in sets.items()}
     for name, cols in sets.items():
-        res = runs[name]
-        n_cells = sum(len(col["cell_ids"]) for col in cols)
-        out[name] = {
-            "columns": len(cols),
-            "cells": n_cells,
-            "accepted_columns": sum(1 for x in res if x["accepted"]),
-            "accepted_cells": sum(len(x["values"]) for x in res if x["accepted"]),
-            "by_step": by_step(res, truth),
-            "cost": cost(res, n_cells),
-            "identity_differences": identity(res, cols, reads),
-        }
+        out[name] = set_figures(cols, runs[name], truth, reads)
         rows += [
-            [commit, name, x["key"], x["accepted"], x["step"] or ""] + [len(x["read"][r]) for r in ORDER] for x in res
+            [commit, name, x["key"], x["accepted"], x["step"] or "", *(len(x["read"][r]) for r in ORDER)]
+            for x in runs[name]
         ]
     out["D2"] = "pass" if not any(out[n]["identity_differences"] for n in SETS) else "miss"
     dis = disagreements([*runs["columns_test"], *runs["columns_validation"]], reads)

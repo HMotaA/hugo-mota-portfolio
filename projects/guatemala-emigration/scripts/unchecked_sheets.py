@@ -120,6 +120,16 @@ def parse(argv: list[str]) -> argparse.Namespace:
     return args
 
 
+def read_ids(ids_file: Path, known: set[str]) -> set[str]:
+    """Return the cells IDS_JSON lists; raise when it lists none, or one that is not in known."""
+    ids = set(json.loads(ids_file.read_text(encoding="utf-8")))
+    if not ids:
+        raise ValueError(f"{ids_file}: holds no cell")
+    if ids - known:
+        raise ValueError(f"{ids_file}: not cells of a boxed column: {sorted(ids - known)[:3]}")
+    return ids
+
+
 def choose(name: str, every: list[dict[str, Any]], ids_file: Path | None) -> list[dict[str, Any]]:
     """Return the cells of one pass; raise when IDS_JSON names a cell that has no box in the nine columns."""
     boxed = [c for c in every if c["box"]]
@@ -127,9 +137,7 @@ def choose(name: str, every: list[dict[str, Any]], ids_file: Path | None) -> lis
         return last_cells(every)
     if ids_file is None:
         return boxed
-    ids = set(json.loads(ids_file.read_text(encoding="utf-8")))
-    if not ids or (unknown := sorted(ids - {c["cell_id"] for c in boxed})):
-        raise ValueError(f"{ids_file}: " + (f"not cells of a boxed column: {unknown[:3]}" if ids else "holds no cell"))
+    ids = read_ids(ids_file, {c["cell_id"] for c in boxed})
     return [c for c in boxed if c["cell_id"] in ids]
 
 

@@ -63,6 +63,30 @@ def ask(prompt: str, png: bytes) -> tuple[str, dict[str, Any], float]:
     return str(reply["choices"][0]["message"]["content"]), dict(reply.get("usage", {})), time.perf_counter() - t0
 
 
+def explain(row: dict[str, Any], crop: dict[str, Any], template: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Ask about one disagreement; return its record and its call log, after checking the crop's hash."""
+    c = row["cell_id"]
+    png = (ROOT / "data/cells/crops" / crop["crop"]).read_bytes()
+    if sha(png) != crop["crop_sha256"]:
+        raise ValueError(f"{c}: crop differs from the read list")
+    prompt = de.fill_prompt(template, row["readings"])
+    text, usage, seconds = ask(prompt, png)
+    record = {"rule_commit": row["rule_commit"], "cell_id": c, "answer": de.parse_answer(text)}
+    call = {
+        "cell_id": c,
+        "attempts": 1,
+        "run_attempt": ATTEMPT,
+        "retries": 0,
+        "prompt_sha256": sha(prompt.encode("utf-8")),
+        "png_sha256": sha(png),
+        "reply_sha256": sha(text.encode("utf-8")),
+        "seconds": round(seconds, 3),
+        "tokens_in": usage.get("prompt_tokens"),
+        "tokens_out": usage.get("completion_tokens"),
+    }
+    return record, call
+
+
 def main() -> int:
     """Explain every disagreement once and write the records and the run record."""
     if OUT.exists():
@@ -77,27 +101,9 @@ def main() -> int:
     started = datetime.now(UTC).isoformat(timespec="seconds")
     records, calls = [], []
     for row in rows:
-        c = row["cell_id"]
-        png = (ROOT / "data/cells/crops" / crops[c]["crop"]).read_bytes()
-        if sha(png) != crops[c]["crop_sha256"]:
-            raise ValueError(f"{c}: crop differs from the read list")
-        prompt = de.fill_prompt(template, row["readings"])
-        text, usage, seconds = ask(prompt, png)
-        records.append({"rule_commit": row["rule_commit"], "cell_id": c, "answer": de.parse_answer(text)})
-        calls.append(
-            {
-                "cell_id": c,
-                "attempts": 1,
-                "run_attempt": ATTEMPT,
-                "retries": 0,
-                "prompt_sha256": sha(prompt.encode("utf-8")),
-                "png_sha256": sha(png),
-                "reply_sha256": sha(text.encode("utf-8")),
-                "seconds": round(seconds, 3),
-                "tokens_in": usage.get("prompt_tokens"),
-                "tokens_out": usage.get("completion_tokens"),
-            }
-        )
+        record, call = explain(row, crops[row["cell_id"]], template)
+        records.append(record)
+        calls.append(call)
     OUT.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), encoding="utf-8")
     RUN.parent.mkdir(parents=True, exist_ok=True)
     run = {

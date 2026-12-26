@@ -131,6 +131,40 @@ def load_boxer(work: Path) -> Boxer:
     return boxer
 
 
+def match_block(
+    rows: dict[int, list[dict[str, str]]], ocr_rows: list[dict[str, Any]] | None, lost_here: set[str]
+) -> dict[int, tuple[int, dict[str, Any]]] | None:
+    """Return printed row -> (its place among the OCR rows, the OCR row), or None when the counts don't match.
+
+    Recovered rows (lost_here) are left out unless the OCR found every row of the block, them included.
+    """
+    kept = [i for i in sorted(rows) if rows[i][0]["municipio_ocr"] not in lost_here]
+    if ocr_rows is None or len(ocr_rows) not in (len(kept), len(rows)):
+        return None
+    order = sorted(rows) if len(ocr_rows) == len(rows) else kept
+    return dict(zip(order, enumerate(ocr_rows), strict=True))
+
+
+def by_row(cells: list[dict[str, str]]) -> dict[int, list[dict[str, str]]]:
+    """Return a block's cells by printed row."""
+    rows: dict[int, list[dict[str, str]]] = defaultdict(list)
+    for c in cells:
+        rows[int(c["fila"])].append(c)
+    return rows
+
+
+def ocr_agrees(c: dict[str, str], j: int, ocr_row: dict[str, Any] | None) -> list[bool]:
+    """Return [whether the rebuilt OCR read the published value], or [] when either has no number."""
+    if ocr_row is None or c["valor"] == "" or ocr_row["cells"][j] is None:
+        return []
+    return [ocr_row["cells"][j] == int(c["valor"])]
+
+
+def recovered_labels(lost: dict[str, Any], code: str, dept: str) -> set[str]:
+    """Return the printed names of a block's recovered rows."""
+    return {k.split("|", 2)[2] for k in lost if k.startswith(f"{code}|{dept}|")}
+
+
 def build(work: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Return one box record per published count cell and a summary of sources and unmatched blocks."""
     raw = json.loads((work / "muni_raw.json").read_text(encoding="utf-8"))
@@ -141,14 +175,11 @@ def build(work: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     unmatched: list[dict[str, Any]] = []
     agree: Counter[bool] = Counter()
     for (code, dept), cells in long_cells().items():
-        rows = defaultdict(list)
-        for c in cells:
-            rows[int(c["fila"])].append(c)
+        rows = by_row(cells)
         ocr_rows = block_rows(raw, code, dept)
-        lost_here = {k.split("|", 2)[2] for k in lost if k.startswith(f"{code}|{dept}|")}
-        n_ocr = sum(1 for i in rows if rows[i][0]["municipio_ocr"] not in lost_here)
-        every_row = ocr_rows is not None and len(ocr_rows) == len(rows)  # the OCR found the recovered rows too
-        if ocr_rows is None or len(ocr_rows) not in (n_ocr, len(rows)):
+        lost_here = recovered_labels(lost, code, dept)
+        matched = match_block(rows, ocr_rows, lost_here)
+        if matched is None:
             unmatched.append(
                 {
                     "cuadro": code,
@@ -158,20 +189,13 @@ def build(work: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
                     "recuperadas": len(lost_here),
                 }
             )
-            ocr_rows = None
-        k = 0
         for i in sorted(rows):
-            label = rows[i][0]["municipio_ocr"]
-            m = None
-            if ocr_rows is not None and (every_row or label not in lost_here):
-                m, k = ocr_rows[k], k + 1
+            k, m = (matched or {}).get(i, (-1, None))
             for c in rows[i]:
                 j = cols[code].index(c["variable"])
-                box = rebuilt_box(boxer, (code, dept, k - 1, j), m) if m is not None else None
-                rec = cell_record(c, j, box, (special, lost), label in lost_here)
-                if m is not None and c["valor"] != "" and m["cells"][j] is not None:
-                    agree[m["cells"][j] == int(c["valor"])] += 1
-                records.append(rec)
+                box = rebuilt_box(boxer, (code, dept, k, j), m) if m is not None else None
+                records.append(cell_record(c, j, box, (special, lost), c["municipio_ocr"] in lost_here))
+                agree.update(ocr_agrees(c, j, m))
     summary = {
         "cells": len(records),
         "sources": dict(Counter(r["source"] for r in records)),
@@ -183,7 +207,7 @@ def build(work: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
 
 def main(argv: list[str]) -> int:
     """CLI: [work_dir]; write boxes.jsonl and boxes_summary.json there and print the summary line."""
-    work = Path(argv[0]) if argv else ROOT / "data" / "work"
+    work = (Path(argv[0]) if argv else ROOT / "data" / "work").resolve()  # load_boxer changes the working folder
     records, summary = build(work)
     with (work / "boxes.jsonl").open("w", encoding="utf-8") as f:
         for r in records:

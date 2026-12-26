@@ -9,6 +9,11 @@ def fmt(c: Color) -> str:
     return f"`oklch({c[0]:.2f} {c[1]:.3f} {c[2]})` {hexof(c)[0]}"
 
 
+def lowest(c: Color, mode: str) -> float:
+    """Return a colour's lowest contrast against the mode's surfaces."""
+    return min(cr(c, s) for s in SURF[mode])
+
+
 def rows(k: str, m: str) -> list[str]:
     """Return the three table rows of direction k in mode m, failing on a colour outside the sRGB gamut."""
     v = D[k]
@@ -16,10 +21,10 @@ def rows(k: str, m: str) -> list[str]:
     if not all(hexof(c)[1] for c in [a, *dv, *sq]):
         raise SystemExit(f"{k} {m}: a colour is outside the sRGB gamut")
     name = "accent-dark" if m == "dark" else "accent"
-    sem, cbl, ring = min(d(a, s) for s in SEM[m]), d(a, CBL[m]), min(cr(a, s) for s in SURF[m])
-    ends = [min(cr(c, s) for s in SURF[m]) for c in (dv[0], dv[4])]
+    sem, cbl, ring = min(d(a, s) for s in SEM[m]), d(a, CBL[m]), lowest(a, m)
+    ends = [lowest(dv[0], m), lowest(dv[4], m)]
     acc = min(d(c, a) for c in (dv[0], dv[2], dv[4]))
-    dark = max(min(cr(c, s) for s in SURF[m]) for c in sq)
+    dark = max(lowest(c, m) for c in sq)
     return [
         f"| {name} | {fmt(a)} | sem {sem:.3f}, CBL {cbl:.3f}, ring {ring:.2f}:1 |",
         f"| gap less / none / more ({m}) | {fmt(dv[0])} · {fmt(dv[2])} · {fmt(dv[4])} | ends {ends[0]:.2f}:1 and "

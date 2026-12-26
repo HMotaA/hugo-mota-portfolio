@@ -19,9 +19,14 @@ TOTAL = re.compile(r"^(PASS|FAIL) {2}\S+: \d+ row\(s\), (\d+) problem\(s\)$")
 FIELDS = {"date": 10, "reason": 40, "not_claimed": 20}
 
 
-def entry_problems(row: str, entry: dict[str, str]) -> list[str]:
-    """Return the fields of one listed fail that are missing or too short to explain it."""
-    return [f"{row}: '{k}' is missing or too short" for k, n in FIELDS.items() if len(entry.get(k, "")) < n]
+def thin_entries(listed: dict[str, dict[str, str]]) -> list[str]:
+    """Return the fields of the listed fails that are missing or too short to explain them."""
+    return [
+        f"{row}: '{k}' is missing or too short"
+        for row, entry in listed.items()
+        for k, n in FIELDS.items()
+        if len(entry.get(k, "")) < n
+    ]
 
 
 def read_fails(lines: list[str]) -> list[tuple[str, str]]:
@@ -41,7 +46,7 @@ def problems(output: str, listed: dict[str, dict[str, str]]) -> list[str]:
         bad.append(f"the checker counts {total.group(2)} problem(s), {len(found)} were read")
     gone = sorted(set(listed) - {row for _, row in found})
     bad += [f"{row} is listed as an open fail but the card no longer has it" for row in gone]
-    return bad + [x for row, entry in listed.items() for x in entry_problems(row, entry)]
+    return bad + thin_entries(listed)
 
 
 def main(argv: list[str]) -> int:

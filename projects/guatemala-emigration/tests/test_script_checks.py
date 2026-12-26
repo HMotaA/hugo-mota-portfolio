@@ -14,6 +14,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import card_gate  # noqa: E402
 import flag_reads  # noqa: E402
+import m1_box_test  # noqa: E402
+import m1_boxes  # noqa: E402
 import m1_read_vision as vision  # noqa: E402
 import m3_explain  # noqa: E402
 import m4_subset_check  # noqa: E402
@@ -115,3 +117,23 @@ def test_the_explainer_says_why_it_did_not_start(
         m3_explain.loaded_model()
     assert stop.value.code == code
     assert says in capsys.readouterr().err
+
+
+def test_no_box_to_test_is_named(tmp_path: Path) -> None:
+    (tmp_path / "boxes.jsonl").write_text("", encoding="utf-8")
+    with pytest.raises(ValueError, match="holds no box of a confirmed cell"):
+        m1_box_test.main([str(tmp_path)])
+
+
+def test_a_relative_work_folder_is_where_the_boxes_go(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Loading the method's boxer changes the working folder, so a relative path no longer named the same place."""
+    (tmp_path / "work").mkdir()
+    monkeypatch.chdir(tmp_path)
+
+    def build(_work: Path) -> tuple[list, dict]:
+        monkeypatch.chdir("/")
+        return [{"cell": "x"}], {"cells": 1, "unmatched_blocks": []}
+
+    monkeypatch.setattr(m1_boxes, "build", build)
+    assert m1_boxes.main(["work"]) == 0
+    assert (tmp_path / "work" / "boxes.jsonl").read_text(encoding="utf-8") == '{"cell": "x"}\n'

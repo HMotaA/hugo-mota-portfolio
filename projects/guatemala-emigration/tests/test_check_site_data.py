@@ -94,9 +94,9 @@ def test_national_year_changed_fails(tmp_path: Path, real: tuple[dict, dict]) ->
 
 
 @pytest.mark.parametrize("what", ["department", "year"])
-def test_a_missing_department_or_year_fails(tmp_path: Path, real: tuple[dict, dict], what: str) -> None:
+def test_a_missing_department_or_year_fails(real: tuple[dict, dict], what: str) -> None:
     """The national row was summed over the departments shown, so one left out went unseen."""
-    tab, yrs = real[0], copy.deepcopy(real[1])
+    yrs = copy.deepcopy(real[1])
     if what == "department":
         gone = yrs["departamentos"].pop()["conteos"]
         yrs["nacional"] = [
