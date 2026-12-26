@@ -27,7 +27,8 @@ def main() -> None:
         without = (diff.sum() - by["sum"]) / (len(diff) - by["size"])
         top = by["sum"].nlargest(2).index
         rows.append({"table": table, "base": base, "model": model, "gain": diff.mean(),
-                     "without_one_min": without.min(), "without_one_max": without.max(), "without_top_two": diff[~np.isin(dept, top)].mean(),
+                     "without_one_min": without.min(), "without_one_max": without.max(),
+                     "without_top_two": diff[~np.isin(dept, top)].mean(),
                      "departments_that_gain": int((by["mean"] > 0).sum())})
     out = pd.DataFrame(rows).round(2)
     out.to_csv(g.HERE / "robust.csv", index=False)
