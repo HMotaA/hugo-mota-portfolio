@@ -1082,21 +1082,6 @@ Nothing else in M3 waits on this choice.
 - **Open for Hugo:** the six checks in `docs/checks/open_fails.json`. Two can still be repaired by him: marking the 4 desk
   crops blind, and comparing the assistant's marker file with its result.
 
-### A stricter local assistant (branch feat/gtm-m9-assistant-hardening, cut at 368fb20, 2026-12-26)
-
-- **Who:** a Claude agent tried to break the assistant with hand-written replies, then wrote the fixes and tests. A second
-  Claude agent reviewed them cold, in two rounds. No model was called, and the local coder wrote none of this.
-- **First review round, not ready:** the new number check wrongly refused 20 of the 244 development answers. The author had
-  reported 3, because it counted only the answers the old check passed. Lesson: replay every saved answer; a test now does.
-- **Second round, ready after two small fixes:** the question's own numbers count as a source, and a label word no longer
-  hides a count ("type 900 households"). The ban on some SQL functions became a list of those allowed.
-- **Now:** 1 of 244 is refused (dev-0 q049). Its sum is correct; refusing it is the cost of allowing copies only.
-- **The published scores use the old check** (`src/agent_check.py`), which is unchanged. Rescoring the five development runs
-  gives the same files before and after. The sealed run was not opened.
-- **Checks:** all 392 saved queries still run. Each error planted in the code fails a test; two that first got through got
-  a test of their own.
-- **What still gets past** is listed at the top of `src/agent_live.py`: the check compares numbers, not meanings.
-
 ### Final review, PR D: code (branch feat/gtm-m9-code, cut at 34931d7, 2026-12-26)
 
 - **Stale parts (F24):** `src/run_inputs.py` keeps a SHA-256 of each input beside the saved parts. Not covered: a change
@@ -1111,6 +1096,21 @@ Nothing else in M3 waits on this choice.
 - **Code audit:** my first acceptance reasons were wrong (they said `src` was fully formatted; 40 of its files are not)
   and were corrected before the report was signed. The checklist line "each bug found has a test that failed first" was
   checked for this review's bugs only.
+
+### A stricter local assistant (branch feat/gtm-m9-assistant-hardening, cut at 368fb20, 2026-12-26)
+
+- **Who:** a Claude agent tried to break the assistant with hand-written replies, then wrote the fixes and tests. A second
+  Claude agent reviewed them cold, in two rounds. No model was called, and the local coder wrote none of this.
+- **First review round, not ready:** the new number check wrongly refused 20 of the 244 development answers. The author had
+  reported 3, because it counted only the answers the old check passed. Lesson: replay every saved answer; a test now does.
+- **Second round, ready after two small fixes:** the question's own numbers count as a source, and a label word no longer
+  hides a count ("type 900 households"). The ban on some SQL functions became a list of those allowed.
+- **Now:** 1 of 244 is refused (dev-0 q049). Its sum is correct; refusing it is the cost of allowing copies only.
+- **The published scores use the old check** (`src/agent_check.py`), which is unchanged. Rescoring the five development runs
+  gives the same files before and after. The sealed run was not opened.
+- **Checks:** all 392 saved queries still run. Each error planted in the code fails a test; two that first got through got
+  a test of their own.
+- **What still gets past** is listed at the top of `src/agent_live.py`: the check compares numbers, not meanings.
 
 ### Final review, PR E: shared repository (branch feat/gtm-m9-shared, cut at 3ca2966, 2026-12-26)
 
