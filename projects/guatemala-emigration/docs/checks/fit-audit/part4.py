@@ -298,8 +298,7 @@ def corrected(scratch: Path, got: dict[str, dict]) -> list[dict]:
                 "mgcv bam fREML discrete=TRUE, SDs searched by hand", METHOD, gap <= LIMIT,
                 f"SDs from a quadratic search; largest change of any coefficient at the exact optimum {far:.4f}"
                 + ("" if gap <= LIMIT else f"; {gap:.3f} short of the exact optimum recorded here"))
-            | {"verdict": "ok" if gap <= LIMIT else "corrected",
-               "component": p, "sd_published": round(a, 4), "sd_checked": round(b, 4),
+            | {"component": p, "sd_published": round(a, 4), "sd_checked": round(b, 4),
                "criterion_published": round(-crit, 3), "criterion_best": round(-max(crit, r["crit"][1]), 3)}
             for p, a, b in zip(parts, sd, r["sd_best"], strict=True)]}
         if name.startswith("P4-fold-"):
@@ -311,7 +310,7 @@ def corrected(scratch: Path, got: dict[str, dict]) -> list[dict]:
                          "tool": "mgcv bam fREML discrete=TRUE at fixed SDs"} for x in fits["rows"]]
     if folds:
         worst, over = max(folds, key=lambda f: f["gap"]), sum(f["gap"] > LIMIT for f in folds)
-        out += [x | {"fit_id": "P4V-leave-one-out", "verdict": "corrected" if over else "ok",
+        out += [x | {"fit_id": "P4V-leave-one-out", "verdict": "wrong" if over else "ok",
                      "note": f"the worst of {len(folds)} leave-one-out fits; {over} over the limit. " + x["note"]}
                 for x in worst["rows"]]
     return out
@@ -329,9 +328,10 @@ def rows(scratch: Path, _: int = 0) -> None:
         kind = name.split("-")[1]
         script = {"slope": "docs/checks/cluster-intervals/part4_fit.R", "full": "src/part4_coef.R",
                   "fold": "src/part4_glm.R;docs/checks/cluster-intervals/part4_fit.R"}.get(kind, "src/part4_glm.R")
-        where = "part4_scores.json here" if kind == "map" else "docs/checks/part4-variance"
-        verdict = {} if gap <= LIMIT else {"verdict": "corrected"}
-        note = "; ".join(moved) + ("" if gap <= LIMIT else f"; was wrong, right numbers in {where}")
+        # `corrected` only where docs/checks/part4-variance already holds the corrected fit; the maps were never redone
+        verdict = {"verdict": "corrected"} if gap > LIMIT and kind != "map" else {}
+        after = "; published number not corrected yet" if kind == "map" else "; corrected in docs/checks/part4-variance"
+        note = "; ".join(moved) + ("" if gap <= LIMIT else after)
         for part, a, b in zip(r["parts"], r["sd_published"], r["sd_best"], strict=True):
             out.append(row(f"{name}-exact" if name == "P4-full" else name, "docs/results-part4.md", script,
                            "mgcv bam fREML discrete=TRUE, binomial", METHOD, gap <= LIMIT, note)
