@@ -159,7 +159,7 @@ export function readerLines(readers: Findings["lectores"]): [string, string] {
   const meets = readers.filter((r) => r.errores / r.celdas <= READ_BAR.error && r.superior <= READ_BAR.upper).length;
   const bar =
     meets === 0
-      ? "Neither meets the pre-registered bar on its own (error at most 0.5%, upper bound at most 1.0%), so the values are checked against the report's printed totals."
+      ? "Neither meets the pre-registered bar on its own (error at most 0.5%, upper bound at most 1.0%), so neither is used alone: the values are checked against the report's printed totals, which can't catch misreads that cancel out."
       : `${meets} of ${readers.length} meet the pre-registered bar on their own (error at most 0.5%, upper bound at most 1.0%).`;
   return [`Two AI readers read the scanned 2002 report cell by cell. ${each}.`, bar];
 }

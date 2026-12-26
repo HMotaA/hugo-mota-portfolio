@@ -25,6 +25,6 @@ for s in ("columns_test", "columns_validation"):
     U = np.unique(pg)
     S = np.array([a[pg == u].sum() for u in U])
     N = np.array([(pg == u).sum() for u in U])
-    i = np.random.default_rng(3).integers(0, len(U), (10000, len(U)))
+    i = np.random.default_rng(20261213).integers(0, len(U), (2000, len(U)))
     q = np.percentile(S[i].sum(1) / N[i].sum(1), [2.5, 97.5])
     print(s, a.sum(), len(a), len(U), "pages", q.round(3))

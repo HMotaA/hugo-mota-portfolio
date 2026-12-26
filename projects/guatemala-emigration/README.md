@@ -17,8 +17,8 @@ emigration already predicts?**
 These are municipal patterns, not facts about any person or household. Findings 4 and 5 describe groups of households and of
 people.
 
-**Words used below.** The 22 departments were split in two: models were built on 18 *development* departments and checked
-once on 4 *test* departments. *Holm* is a correction for testing many coefficients at once. A *spatial term* lets
+**Words used below.** The 22 departments were split in two: models were built on 18 *development* departments, then checked on
+4 *test* departments, opened once for the prediction and once for Part 4. *Holm* is a correction for testing many coefficients at once. A *spatial term* lets
 neighbouring municipalities resemble each other.
 
 ## What we found
@@ -26,14 +26,14 @@ neighbouring municipalities resemble each other.
 1. **Nothing predicted detectably better than earlier emigration** ([prediction](docs/results-prediction.md)). Predicting
    a held-out department, no richer model beat the baseline that uses only the department's 1992–2002 emigration.
    The best gain was 0.32 points of mean absolute error. But with 18 departments a gain had to be at
-   least 0.70 to 1.31 points, depending on the model, to be found 4 times in 5 (computed after), so this reads "not detectable here", not "the richer models do not help";
+   least 0.70 to 1.31 points, depending on the model, to be found 4 times in 5 (computed after), so this reads "not detectable here", not "the richer models do not help".
    On the 4 test departments, opened once, gradient boosting did better by 0.79 points, over the 0.5-point bar, so by the
    rule set in advance they question this finding without naming a winner.
 2. **The urban share is the only association that holds under every Part 2 check** ([Part 2](docs/results-part2.md)).
    Within the same department, municipalities with a 20-point higher urban share, the usual spread inside a
    department, had about 20% lower odds of a household with a recent emigrant. Education and the distance to the Mexican border do not survive a Holm
-   adjustment across the 12 coefficients; education's interval reaches 0 when each municipality is
-   compared with its 5 nearest neighbours; the border
+   adjustment across the 12 coefficients; education's interval reaches 0 when a spatial term links each
+   municipality to its 5 nearest neighbours; the border
    distance and earlier emigration lose their signal once a spatial term is added. In Part 4's model of people the
    urban share points the same way, but it does not survive a Holm adjustment there (p = 0.17).
 3. **Municipalities do not fall into stable types** ([Part 3, municipalities](docs/results-part3-municipios.md)).
@@ -56,7 +56,8 @@ neighbouring municipalities resemble each other.
 5. **Men aged 15–29 in 2008–2017 left at about 0.4% a year, and were still abroad in 2018** ([Part 4](docs/results-part4.md)),
    roughly four times the rate of women of the same age. On the 4 locked departments the model was calibrated
    as a whole
-   (slope 1.04) and predicted 7.6% fewer departures than observed; for men aged 15–29 it predicted 12% to 19% fewer. Those departments' municipal shares had already
+   (slope 1.04) and predicted 7.6% fewer departures than observed; by 5-year age band it predicted 12% to 19% fewer for men aged 15–29
+   and 25% to 32% fewer for women aged 15–24. Those departments' municipal shares had already
    been opened in Part 2, so they are not a clean holdout for the municipal level (disclosed after the results).
    **Not a rule set in advance:** the map that turns the model's scores into these rates was changed after the
    results were seen (Amendment 1). Both versions are published side by side.
