@@ -2,6 +2,12 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-26: blind re-read of the nine unchecked 2002 columns (branch feat/gtm-m9-unchecked-columns)
+
+- All 2,979 cells were read again. **Nine cells of table C2 look misread:** the six already listed and three new ones in
+  Suchitepéquez. Their columns still add up, so the check against printed totals could not see them.
+- No published value changes: correcting them is an open decision. No model uses these columns.
+
 ## 2026-12-26: secret scan for the shared repository (branch feat/gtm-m9-shared)
 
 - **Secret scan:** gitleaks runs on every push and pull request, over the commits they bring.

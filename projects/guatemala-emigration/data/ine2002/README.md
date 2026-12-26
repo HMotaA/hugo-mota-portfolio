@@ -71,8 +71,10 @@ in the printed department tables (`tests/test_row_totals_2002.py`), leaving out 
 still pass there: `cuarto_exclusivo_cocinar` (B4), six on disability (C1) and two on household businesses (C2). In C2,
 six cells look swapped on the scan: `actividad_economica_rural` in Chimaltenango rows 7 and 12 (published 9 and 1, scan
 6 and 4) and Santa Rosa rows 5 and 6 (published 6 and 9, scan 9 and 6), and `actividad_economica_urbana` in Jutiapa rows
-12 and 15 (published 9 and 6, scan 6 and 9). They are not corrected yet, because no row total can confirm them. No
-model uses these nine columns.
+12 and 15 (published 9 and 6, scan 6 and 9). A blind re-read
+on 2026-12-26 gave the same reading for those six and found three more: `actividad_economica_rural` in Suchitepéquez rows 11, 18 and 19
+(published 0, 15 and 0, scan 1, 6 and 8). None is corrected yet: that waits for the author's decision
+(`docs/results-unchecked-columns.md`). No model uses these nine columns.
 
 **Recovered rows.** The row rebuild had lost 5 municipality rows: Taxisco (A7, Santa Rosa), Rabinal (A4, Baja
 Verapaz), and Santa María Visitación, Santa Catarina Ixtahuacán and San Lucas Tolimán (D1, Sololá, a skewed page
