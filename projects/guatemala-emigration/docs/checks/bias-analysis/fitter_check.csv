@@ -1,0 +1,13 @@
+source,finding,fits,b_gap,se_gap
+"draws, bam",Earlier,40,0.000194,0.000954
+"draws, bam",Education,40,0.0002,0.000563
+"draws, bam",Geography,40,0.000262,0.00133
+"draws, bam",Urban,40,7.4e-05,0.000464
+"published, gam",Earlier,1,0.0,0.0
+"published, gam",Education,1,0.0,0.0
+"published, gam",Geography,1,0.0,0.0
+"published, gam",Urban,1,0.0,0.0
+"tipping, gam",Earlier,8,4.7e-05,4.1e-05
+"tipping, gam",Education,8,4.9e-05,4.9e-05
+"tipping, gam",Geography,8,4.6e-05,4.5e-05
+"tipping, gam",Urban,8,4.9e-05,4.6e-05

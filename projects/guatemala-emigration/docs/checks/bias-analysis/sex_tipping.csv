@@ -1,0 +1,9 @@
+table,correction,ratio,or,or_inf,or_sup,departments,recorded_share,true_share_needed
+dep,none,1.0,0.2334,0.1724,0.316,18.0,,
+dep,estimate,0.229,1.01,0.7435,1.3721,18.0,,
+dep,interval,0.3095,0.7512,0.5542,1.0184,18.0,,
+age_b,none,1.0,0.2363,,,,,
+age_b,estimate,0.229,1.0199,,,,,
+age_b,interval,0.3095,0.7585,,,,,
+women among all who left,estimate,0.229,,,,,0.2069,0.5326
+women among all who left,interval,0.3095,,,,,0.2069,0.4574
