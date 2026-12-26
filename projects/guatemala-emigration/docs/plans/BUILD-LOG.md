@@ -1092,6 +1092,15 @@ Nothing else in M3 waits on this choice.
 - **Left:** with the map unpinned, a step's text and its map are not on the screen together. The eighth problem, a table of
   the municipalities the gap map marks, and page width with large browser text are follow-ups.
 
+### After the final review: the map's figures as text (branch feat/gtm-m9-map-table, 2026-12-26)
+
+- **Written by** a Claude agent, on top of feat/gtm-m9-site-access; read by the judge. Names come from
+  `data/crosswalk/growth_check.csv` (INE's names); the 25 agree with the census rows of `filas_2002_a_codigo.csv`, apart from
+  accents and two short forms (Tucurú, Cahabón).
+- **Left out:** a cue other than colour on the map itself. `docs/plans/SITE.md` keeps patterns for hidden places, and an
+  outline would read as a department border. The table carries the classes in words.
+- **Found on the way:** `npm run gen:types` and `npm run budgets` name scripts that do not exist.
+
 ### Final review, PR D: code (branch feat/gtm-m9-code, cut at 34931d7, 2026-12-26)
 
 - **Stale parts (F24):** `src/run_inputs.py` keeps a SHA-256 of each input beside the saved parts. Not covered: a change

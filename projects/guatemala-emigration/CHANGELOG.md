@@ -22,6 +22,13 @@ Newest first. Every change gets an entry.
 - **Code audit** redone (`reports/code_audit.md`): the one function graded D was split. 11 checks pass and
   7 fail and are accepted with a reason; 7 findings are left open there, besides the 18 complexity reasons.
 
+## 2026-12-26: the map's figures as text (branch feat/gtm-m9-map-table)
+
+- "Show the figures as a table" now also names the 25 municipalities the gap map marks as more or less than predicted, and
+  gives departures by department and year. Both were readable from the map only. Municipalities hidden for small counts are
+  not named. `brecha.json` gains their names; the other four data files are byte for byte the same.
+- **Large text:** the page no longer scrolls sideways on phones at up to 200% text size.
+
 ## 2026-12-26: seven accessibility fixes on the site (branch feat/gtm-m9-site-access)
 
 The page looks the same at normal sizes.
