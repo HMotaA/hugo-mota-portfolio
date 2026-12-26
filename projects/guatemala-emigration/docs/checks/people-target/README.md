@@ -6,12 +6,18 @@ committed first (d8cd687), with a dated amendment (51f508d) after a restart lost
 seen. The commits are local, not pushed. An examiner had already fitted the urban share on this target: −0.24 (−0.39 to
 −0.10), so that row is a repeat.
 
-**In short.** No sign flips, and 11 of the 12 move by less than half; the exception, distance to the capital, is near zero
-on both targets. But the urban share and earlier emigration lose the intervals that excluded 0 when departments are left
-out. By the rule, those two findings **changed**. Border distance and education held, with intervals that include 0 on
-both targets. None of the 12 survives a Holm adjustment, as before.
+**In short** (first part, then a follow-up the same day; `RULE.md`, addendum 2, commit 6507988).
+- **No sign flips among the four published findings on any view, and none moves by more than a fifth on this target's main
+  fits.** But on both interval methods that allow for differences between departments, the urban share and earlier emigration
+  lose the intervals that excluded 0. By the rule, those two **changed**. Border distance and education held. Nothing
+  survives a Holm adjustment.
+- **Why the urban share is weaker here: household size.** More urban places had fewer people per household in 2002, so
+  dividing by people makes their rate look higher than dividing by households. Growth after 2002 plays almost no part.
+- **Under a spatial term the urban share holds on both graphs,** as on the household target.
+- **The change of the urban share is not firm either:** per household, or with a negative binomial model, its interval
+  excludes 0 again. It sits at the edge, and the choice of base or model decides the side.
 
-## Result
+## Result: leaving out one department at a time
 
 266 municipalities in 18 departments; 150,278 emigrants; 9,682,895 people in 2002. Change per 1 SD: log odds for the
 published target, log rate for the new one. Intervals leave out one department at a time (t, 17 degrees of freedom).
@@ -45,7 +51,7 @@ published target, log rate for the new one. Intervals leave out one department a
   the households of 2018 is what shifts them. The data here do not say why (growth since 2002 and household size both
   differ between places).
 
-## Checks
+## Checks of the first part
 
 - **Base:** the 266 municipal populations sum exactly to the printed total of each of the 18 departments, in Cuadro A1
   and in Cuadro 3; the 22 printed departments sum to the national 11,237,196.
@@ -54,20 +60,99 @@ published target, log rate for the new one. Intervals leave out one department a
 - **Faster engine for the refits** (`engine.json`): `bam` and `gam` differ by at most 0.00002 on 20 simulated data sets. On
   the 18 real refits the largest gap is larger, 0.0018, above the 0.001 set for the simulated ones. So the two intervals
   that changed were rebuilt with `gam` alone (`gam_jackknife.txt`): −0.497 to +0.009 and −0.066 to +1.343, the same
-  reading. The other ten were not rebuilt.
+  reading. All 12 were then rebuilt with `gam` (`addendum_jackknife.csv`): no bound moves by more than 0.0005 and every
+  reading is the same.
 - **Second path:** a linear mixed model of the log rate in statsmodels gives the same signs, within 0.03 of every
   coefficient.
 - **Overdispersion** (`diagnostics.csv`): without the municipality effect the counts vary 201 to 276 times more than a
-  Poisson allows, so the effect is needed. With it, about 3 remains, not 1: the model does not absorb all of it.
+  Poisson allows, so the effect is needed. With it, about 3 remains, not 1. That is a ratio of two small
+  numbers, not a large misfit ("Dispersion" below).
 - **Residuals:** new data simulated from each model cover 89% to 91% of municipalities in the 90% band, but 56% to 60% in
   the 50% band. The municipality effects are not quite normal (skew −0.3 to −0.5; Shapiro p below 0.03 in all 10; at most
   3 beyond 3 SD). The predictive check has p below 0.05 in 2 of 10 models (age, housing).
 - **Proportional to people:** the extra slope of log(people) is −0.07 to 0.00, within 1.1 standard errors of 0.
-- **Map:** the municipality effects still cluster (Moran's I 0.20 to 0.23, p = 0.001), as on the published target. No
-  spatial version was fitted, so robustness to a spatial term is unknown for this target.
+- **Map:** the municipality effects still cluster (Moran's I 0.20 to 0.23, p = 0.001), as on the published target. The
+  spatial fits are below.
 - **Warnings:** one of the 31 R calls printed "NaNs produced" in mgcv's deviance residuals, in a department refit. The
   study's own refits gave the same message. A second run of the 18 refits gave it once again; every estimate and error
   is finite, and the jackknife errors come back within 0.000001 (`warning_check.txt`).
+
+## Follow-up
+
+First, a control (`addendum_control.json`): the new code gives back the household target's published urban share with a
+spatial term and with a random slope, and a planted effect comes back from negative binomial counts.
+
+### A slope that may differ by department (the main interval of this check)
+
+Random slope, t with 17 degrees of freedom, as `docs/checks/interval-coverage` recommends; earlier emigration keeps its
+leave-one-out interval. Holm over the 12 (`addendum_slope.csv`).
+
+| Coefficient | Share of households | Emigrants per 1,000 people | p | Holm | Reading |
+|---|---|---|---|---|---|
+| Urban share | −0.22 (−0.42 to −0.01) | −0.18 (−0.38 to +0.02) | 0.077 | 0.80 | **changed** (interval) |
+| Earlier emigration 1992–2002 | +0.72 (+0.02 to +1.41) | +0.64 (−0.07 to +1.34) | 0.073 | 0.80 | **changed** (interval) |
+| Education | +0.32 (−0.04 to +0.67) | +0.31 (−0.04 to +0.67) | 0.077 | 0.80 | held |
+| Distance to the Mexican border | −0.53 (−1.01 to −0.05) | −0.53 (−0.98 to −0.08) | 0.024 | 0.29 | held |
+
+The other eight include 0 on both targets. Seven held; distance to the capital changed in size, with no signal in either.
+
+### With a spatial term
+
+Model intervals, as published for the household target (`addendum_spatial.csv`).
+
+| Coefficient | Delaunay: households | Delaunay: people | 5 nearest: households | 5 nearest: people |
+|---|---|---|---|---|
+| Urban share | −0.28 (−0.40 to −0.15) | −0.24 (−0.37 to −0.12) | −0.27 (−0.40 to −0.14) | −0.24 (−0.37 to −0.11) |
+| Education | +0.20 (+0.03 to +0.36) | +0.19 (+0.03 to +0.35) | +0.14 (−0.02 to +0.31) | +0.14 (−0.02 to +0.31) |
+| Distance to the Mexican border | −0.19 (−0.77 to +0.40) | −0.22 (−0.80 to +0.36) | −0.18 (−0.78 to +0.41) | −0.21 (−0.80 to +0.37) |
+| Earlier emigration 1992–2002 | +0.33 (−0.10 to +0.76) | +0.28 (−0.13 to +0.70) | +0.20 (−0.21 to +0.61) | +0.16 (−0.23 to +0.56) |
+
+**Same verdicts as the household target:** only the urban share excludes 0 on both graphs. Distance to the capital again
+turns positive (+0.56 and +0.61) and is again not claimed. Five other rows across
+the two graphs change sign or size, with no signal in either. These intervals assume one slope for every department, and the 200 department-subset refits were not run here.
+
+### Why the base matters
+
+Urban share, emigrants divided by each base (`addendum_base.csv`):
+
+| Emigrants per | One slope | Slope by department, t with 17 |
+|---|---|---|
+| person in 2002 | −0.24 (−0.38 to −0.10) | −0.18 (−0.38 to +0.02) |
+| person in 2002, holding population growth fixed | −0.25 (−0.39 to −0.11) | −0.18 (−0.39 to +0.02) |
+| household in 2002 | −0.29 (−0.43 to −0.15) | −0.22 (−0.42 to −0.02) |
+| household in 2018 | −0.29 (−0.43 to −0.15) | −0.22 (−0.42 to −0.03) |
+
+**In plain words:** what moves the urban share is counting people or households, not the year. Within departments, a place 1
+SD more urban had about 4.5% fewer people per household in 2002 (−0.046 in logs, standard error 0.006). Its
+households grew no faster to 2018 (+0.001, standard error 0.010), nor did its population (−0.005, standard error 0.010). That 0.046 is the whole gap
+between −0.24 and −0.29 (`addendum_base_pieces.csv`). Neither base is the right one: one describes emigration per person,
+the other per household. Growth came after 2002 and emigration lowers it, so holding it fixed explains, and does not
+improve, the estimate.
+
+Earlier emigration is different: household size barely matters (+0.65 per household of 2002). It is +0.71 per household of
+2018, so growth of households after 2002 accounts for most of its shift.
+
+### Dispersion
+
+The "about 3" is about 12 of squared Pearson residuals, over all 266 municipalities, divided by the 4 degrees of freedom
+that the municipality effects leave. It says that little is left to judge, not that the counts scatter widely.
+
+Negative binomial models replace the municipality effect with their own dispersion, which comes out at 0.90 to 1.01
+(`addendum_nb.csv`). Against the Poisson models:
+- **Urban share:** −0.30 (−0.52 to −0.07) leaving out departments, and −0.25 (−0.42 to −0.08) with a slope by
+  department. Both exclude 0; the Poisson ones did not. Holm 0.16 and 0.08.
+- **Earlier emigration:** +0.56 (−0.11 to +1.23). Same reading.
+- **Border distance:** −0.48 (−1.06 to +0.10) and −0.52 (−0.96 to −0.08). Same readings.
+- **Education** is sensitive to the model: +0.08 (−0.20 to +0.36) leaving out departments, a third of the Poisson
+  estimate, and +0.20 (−0.10 to +0.50) with a slope by department.
+- **Farm work** with a slope by department excludes 0, +0.18 (+0.02 to +0.33), Holm 0.28, which the Poisson model does
+  not show. Not a finding.
+- Other rows without a signal change size, and distance to the capital and labour also sign; all include 0 in both models.
+
+The negative binomial model was the check, not the chosen model: that its urban interval excludes 0 does not undo the
+reading above. It shows how close to the edge the reading is.
+
+R printed no warnings in the follow-up's 487 calls.
 
 ## Limits
 
@@ -78,4 +163,4 @@ published target, log rate for the new one. Intervals leave out one department a
 - These are associations between municipalities. They are not causes and say nothing about people or households.
 
 Files: `people_target.py`, `people.R`, `people_target.csv` (all intervals), `diagnostics.csv`, `warning_check.py`,
-`gam_jackknife.py`, and R's messages in `r_stderr_*.log`. No municipal count, rate, residual or fitted value was written to a file.
+`gam_jackknife.py`, `addendum.py`, `addendum.R`, `addendum_*.csv`, and R's messages in `r_stderr_*.log`. No municipal count, rate, residual or fitted value was written to a file.
