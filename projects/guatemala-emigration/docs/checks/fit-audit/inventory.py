@@ -22,8 +22,11 @@ def calls() -> dict[str, list[str]]:
             if path.suffix not in {".py", ".R"} or HERE in path.parents:
                 continue
             lines = path.read_text(encoding="utf-8").splitlines()
-            hits = [f"{i}: {t.strip()[:110]}" for i, t in enumerate(lines, 1)
-                    if CALL.search(t) and not t.lstrip().startswith("#")]
+            hits = [
+                f"{i}: {t.strip()[:110]}"
+                for i, t in enumerate(lines, 1)
+                if CALL.search(t) and not t.lstrip().startswith("#")
+            ]
             if hits:
                 out[str(path)] = hits
     return out

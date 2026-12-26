@@ -89,11 +89,7 @@ def muni(scratch: Path, processes: int) -> None:
                 fit = (gt.fit_gmm if kind == "diag" else full_check.fit_full)(x, k, seed, gt.N_INIT)
                 old, label = float(fit.score(x) * len(x)), fit.predict(x)
                 cuts = np.linspace(0, total, 21).astype(int)
-                got = [
-                    g
-                    for part in pool.map(search, [(kind, k, a, b) for a, b in pairwise(cuts)])
-                    for g in part
-                ]
+                got = [g for part in pool.map(search, [(kind, k, a, b) for a, b in pairwise(cuts)]) for g in part]
                 real = max([(old, spread(fit), label.tolist()), *(g for g in got if g[1] >= SMALLEST)])
                 narrow = max((g[0] for g in got), default=old)
                 params = fit._n_parameters()

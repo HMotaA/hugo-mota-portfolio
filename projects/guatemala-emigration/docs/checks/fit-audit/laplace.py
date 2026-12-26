@@ -107,8 +107,12 @@ class Model:
         found = []
         for s in starts:
             simplex = np.vstack([s, *(s + 0.4 * np.eye(k)[i] for i in range(k))])
-            o = minimize(lambda t: -self.crit(t), s, method="Nelder-Mead",
-                         options={"xatol": 1e-4, "fatol": 1e-6, "maxiter": 2000, "initial_simplex": simplex})
+            o = minimize(
+                lambda t: -self.crit(t),
+                s,
+                method="Nelder-Mead",
+                options={"xatol": 1e-4, "fatol": 1e-6, "maxiter": 2000, "initial_simplex": simplex},
+            )
             found.append((-float(o.fun), np.clip(o.x, LOW, HIGH)))
         top = max(found, key=lambda f: f[0])
         return self.at(top[1]) | {"log_sd": top[1], "starts": [f[0] for f in found]}

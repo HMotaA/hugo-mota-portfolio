@@ -379,6 +379,39 @@ def corrected(scratch: Path, got: dict[str, dict]) -> list[dict]:
     return out
 
 
+def searched(scratch: Path, got: dict[str, dict]) -> list[dict]:
+    """Judge search.R (branch feat/gtm-m9-part4-variance) on the full data; its own refits are still running there."""
+    log = scratch / "search_control.log"
+    if not log.exists() or "score" not in log.read_text(encoding="utf-8"):
+        return []
+    words = log.read_text(encoding="utf-8").split()
+    sd = [float(words[words.index("sd_dep") + 1]), 0.8]  # search.R holds the municipality SD of fit.R
+    r = got["P4-full"]
+    crit = Part4(scratch).at(np.log(sd))["crit"]
+    gap = max(0.0, r["crit"][1] - crit)
+    note = f"control on the full data, rerun here: fREML {words[words.index('score') + 1]}; municipality held at 0.80"
+    base = row(
+        "P4V-search-control",
+        "docs/checks/part4-variance/RULE-refits.md",
+        "docs/checks/part4-variance/search.R",
+        "mgcv bam fREML discrete=TRUE, department SD searched",
+        METHOD,
+        gap <= LIMIT,
+        note,
+    )
+    return [
+        base
+        | {
+            "component": c,
+            "sd_published": round(a, 4),
+            "sd_checked": round(b, 4),
+            "criterion_published": round(-crit, 3),
+            "criterion_best": round(-r["crit"][1], 3),
+        }
+        for c, a, b in zip(r["parts"], sd, r["sd_best"], strict=True)
+    ]
+
+
 def rows(scratch: Path, _: int = 0) -> None:
     """Write the rows, and the bake-off's logistic scores before and after."""
     got = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((scratch / "p4").glob("P4-*.json"))}
@@ -420,7 +453,7 @@ def rows(scratch: Path, _: int = 0) -> None:
                 }
                 | verdict
             )
-    out += corrected(scratch, got)
+    out += corrected(scratch, got) + searched(scratch, got)
     if len(got) == len(plan(scratch)):
         s = {w: bakeoff(scratch, got, w) for w in ("bam", "best")}
         text = json.dumps(s, indent=1, default=float) + "\n"
