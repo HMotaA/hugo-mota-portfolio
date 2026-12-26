@@ -1,0 +1,55 @@
+dataset,model,fit,slope_sd,converged,d_estimate,d_se,d_sd
+0,Urban,full,0.0,True,0.0,0.0,
+0,Urban,one out,0.0,True,0.0,0.0,
+0,Urban,slope,0.0,True,-9e-06,-1.2e-05,-0.003341
+1,Urban,full,0.15,True,-0.0,0.0,
+1,Urban,one out,0.15,True,0.0,-0.0,
+1,Urban,slope,0.15,True,-7e-06,-9e-06,-0.002793
+2,Urban,full,0.3,True,-0.0,0.0,
+2,Urban,one out,0.3,True,-0.0,0.0,
+2,Urban,slope,0.3,True,3e-06,-4e-06,-4.1e-05
+3,Urban,full,0.5,True,0.0,0.0,
+3,Urban,one out,0.5,True,0.0,0.0,
+3,Urban,slope,0.5,True,-2.5e-05,-2e-05,-0.003935
+4,Urban,full,0.0,True,-0.0,0.0,
+4,Urban,one out,0.0,True,-0.0,0.0,
+4,Urban,slope,0.0,True,-8e-06,-1.8e-05,-0.000111
+5,Urban,full,0.15,True,-0.0,0.0,
+5,Urban,one out,0.15,True,-0.0,0.0,
+5,Urban,slope,0.15,True,-1e-05,-7e-06,-4.6e-05
+6,Urban,full,0.3,True,0.0,0.0,
+6,Urban,one out,0.3,True,0.0,0.0,
+6,Urban,slope,0.3,True,2e-06,-4e-06,-0.001392
+7,Urban,full,0.5,True,-0.0,0.0,
+7,Urban,one out,0.5,True,0.0,0.0,
+7,Urban,slope,0.5,True,-0.0,0.0,-0.0
+8,Urban,full,0.0,True,0.0,0.0,
+8,Urban,one out,0.0,True,0.0,0.0,
+8,Urban,slope,0.0,True,9e-06,-5e-06,-3.5e-05
+9,Urban,full,0.15,True,-0.0,0.0,
+9,Urban,one out,0.15,True,-0.0,0.0,
+9,Urban,slope,0.15,True,6e-06,-5e-06,-4.3e-05
+10,Urban,full,0.3,True,-0.0,0.0,
+10,Urban,one out,0.3,True,-0.0,0.0,
+10,Urban,slope,0.3,True,-1e-06,-2e-06,-1.2e-05
+11,Urban,full,0.5,True,-0.0,0.0,
+11,Urban,one out,0.5,True,-0.0,0.0,
+11,Urban,slope,0.5,True,-0.0,-0.0,-0.0
+12,Urban,full,0.0,True,0.0,0.0,
+12,Urban,one out,0.0,True,0.0,0.0,
+12,Urban,slope,0.0,True,2.7e-05,-3.2e-05,-0.005426
+13,Urban,full,0.15,True,-0.0,0.0,
+13,Urban,one out,0.15,True,-0.0,0.0,
+13,Urban,slope,0.15,True,-1e-06,-8e-06,-5.3e-05
+14,Earlier,full,0.3,True,0.0,0.0,
+14,Earlier,one out,0.3,True,0.0,0.0,
+15,Earlier,full,0.5,True,-0.0,1e-06,
+15,Earlier,one out,0.5,True,0.0,0.0,
+16,Earlier,full,0.0,True,0.0,0.0,
+16,Earlier,one out,0.0,True,-0.0,0.0,
+17,Earlier,full,0.15,True,-0.0,-1e-06,
+17,Earlier,one out,0.15,True,0.0,8e-06,
+18,Earlier,full,0.3,True,0.0,-0.0,
+18,Earlier,one out,0.3,True,0.0,-0.0,
+19,Earlier,full,0.5,True,-0.0,-1e-06,
+19,Earlier,one out,0.5,True,-0.0,-0.0,
