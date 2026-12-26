@@ -20,7 +20,7 @@ the plan and are not a clean holdout for anything after it.
 | Part 3.6: look-alike municipalities | pre-registered | A label shows only where the look-alike count is at least 50 (D-31); all 266 counts are, so none is hidden | `docs/results-part3-households.md` |
 | Multiple-comparison adjustments of Part 2 (Holm, Benjamini–Hochberg) | post hoc (computed after) | Only 2 of the 4 distinct findings survive Holm with the published intervals; none does when each department is left out in turn | `docs/results-part2.md` (Multiple comparisons) |
 | Part 2 spatial stability refits | sensitivity (computed after) | No finding falls below the 80% sign rule | `docs/rule-spatial-stability.md`; `docs/results-part2.md` |
-| Part 3.1 full-covariance check of the municipality types | sensitivity (computed after) | At two types the split holds (adjusted Rand index 0.81 against the 0.8 bar) | `docs/rule-full-cov.md`; `docs/results-part3-municipios.md` |
+| Part 3.1 full-covariance check of the municipality types | sensitivity (computed after) | As published, the two-type split held (adjusted Rand index 0.81 against the 0.8 bar); at the best fits of both mixtures it does not (0.59; corrected 2026-12-26, `docs/checks/fit-audit/`) | `docs/rule-full-cov.md`; `docs/results-part3-municipios.md` |
 | Minimum detectable effect of the Part 1 rule | post hoc (computed after) | The rule finds a real gain 4 times in 5 only from 0.70 to 1.31 points | `docs/rule-mde.md`; `docs/results-prediction.md` |
 
 ## Part 4: how often people with given traits left, 2008–2017

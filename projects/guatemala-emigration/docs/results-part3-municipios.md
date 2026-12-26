@@ -15,6 +15,15 @@
 **By the pre-registered rule, no number of types is stable.** The rule falls back to 2 types, reported as
 **unstable**. The two types are still informative, as long as this status is kept in view.
 
+**Corrected on 2026-12-26: the two types on this page are not the best two-type answer** (`docs/checks/fit-audit/`; found by an audit and confirmed by a second program). The published fit used too few random starts. A better split
+exists, 11 log-likelihood units higher, with 95 and 171 municipalities. It agrees little with the published one (adjusted Rand index 0.27).
+- **The conclusion stands, and is firmer:** no number of types is stable. The better split returns in resamples even less often (median 0.28, under the bar of 0.8), so two types no longer pass the resampling test either.
+- **What it looks like:** 95 municipalities where few people are Maya or speak a Mayan language, farther from the Mexican border, against all the others.
+- **Emigration afterwards:** 2.36% and 5.37% of households. With whole departments resampled, the ratio is 2.28 (95% CI 0.98 to 3.74), so the data still cannot rule out no gap.
+- **The published split is a second-best answer, not nonsense.** If no type may be very tight (every variance over 0.01), the best answer is almost the published one (index 0.90).
+
+The tables below are as published.
+
 | k | BIC gain to k+1 | Passes BIC test (gain < 118.5) | Median ARI of 200 refits | Passes ARI ≥ 0.8 | Smallest type | Passes size ≥ 15 |
 |---|---|---|---|---|---|---|
 | 2 | 594.0 | no | **0.84** | **yes** | 108 | yes |
@@ -28,7 +37,7 @@
 The threshold is 10% of the gain from 1 to 2 types (1,184.7), which is 118.5.
 
 **What fails, in plain words:**
-- **Two types:** they pass the resampling test (median 0.84) and are both large (108 and 158 municipalities), but fail the
+- **Two types, as published:** they pass the resampling test (median 0.84) and are both large (108 and 158 municipalities), but fail the
   BIC test, because adding a third type still improves the fit a lot. **The pass is partly luck** (computed after, 2026-12-26):
   in 1,500 fresh refits, 52% bring the two types back well (0.8 or more) and a quarter score 0.25 or less, so the median of
   200 refits falls between 0.56 and 0.90 and passes about 3 times in 4. A blind replication got 0.63, a fail
@@ -91,7 +100,7 @@ deviation). Types are numbered by urban share, which uses no outcome.
   households with an emigrant in these data, not that being Maya or poor makes people leave. The type 2 profile also mixes several conditions
   (identity, housing, schooling, household size and border distance) that this step cannot separate; Part 2's
   per-theme models are the place for that.
-- The status stays **unstable by the rule**. The two-type split is the only one that passes the resampling test, partly by luck (above), and the rule asks
+- The status stays **unstable by the rule**. The published two-type split passes the resampling test, partly by luck, and the better one found later does not (top of this page); the rule asks
   for more than that, and the result is reported as the rule says.
 
 ## Checks
@@ -194,7 +203,7 @@ model can split such inputs into extra types. The check refits the same 266 deve
 covariance matrices, using the same seeds (`reports/tipos_municipios/full_cov.csv`, `full_cov_resumen.json`).
 
 **What it shows.**
-- **At two types, the split holds:** the full-covariance assignment agrees with the diagonal one with an adjusted Rand
+- **At two types, the published split held, but the best ones do not agree** (corrected 2026-12-26): with better fits of both mixtures the adjusted Rand index is 0.59, under the bar of 0.8. As published: the full-covariance assignment agrees with the diagonal one with an adjusted Rand
   index of 0.81 (bar: 0.8). The full-covariance type matching type 2 again has the higher share of households with an
   emigrant: 5.78% (4.59% to 7.11%) against 2.81% (2.32% to 3.51%), close to the main run's 6.03% and 2.87%. The types
   hold 121 and 145 municipalities, against 108 and 158.

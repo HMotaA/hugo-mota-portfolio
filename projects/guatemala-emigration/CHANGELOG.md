@@ -36,6 +36,9 @@ Newest first. Every change gets an entry.
   the size of the undercount, and six contradictions between the README and the data card are gone. The site's opening sentence is unchanged and still to be corrected.
 - **A fault in Part 4, corrected:** the published fit had lost its department effect while reporting convergence. The findings about people do not change, and the rates by sex and age move by at most 1.2%. The
   municipal rows do change: the urban share survives a Holm adjustment with the model's own interval (p = 0.005; we had published 0.17). With departments left out, still none does.
+- **Every other published fit checked** (`docs/checks/fit-audit/`), for a tool that says it succeeded on a wrong answer. Part 2 is sound. The two municipality types were not the best two-type answer: a better split exists, even less
+  stable, so "no stable number of types" stands. Two folds of the Gaussian process and the household fits with 4 or more types had stopped early; no conclusion changes.
+- **A new gate** (`scripts/fit_gate.py`) fails when a published fit has no second check, or a lost variance.
 - **Sources found late:** INE estimates that the 2018 census omitted 9% of the population; its form never asked where emigrants went; and a Mexican comparison gives a first source for how
   unevenly a census records men and women. With that unevenness the odds ratio of women against men would be 0.47, not 0.23.
 - **The last promised outputs:** no single theme of 2002 conditions adds a detectable gain to the department's earlier emigration, and the weights of the six indices are published. Two index

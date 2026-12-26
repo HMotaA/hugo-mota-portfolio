@@ -259,7 +259,8 @@ Gain over (b), earlier emigration alone, in points of mean absolute error:
 Five of the 15 gains changed (*) by the rule. For (c), the sign flips in every run, from −0.01 to between 0.03 and 0.09:
 no signal in either. The Gaussian process (e) without split municipalities, and the one mean (a) in the upper-bound
 run, are now worse than (b) with an interval below 0. For the Gaussian process this is at the edge, not firm: with better optimised fits its interval ends at 0.00
-(`docs/checks/replication-2/`, computed after). Scores, slopes and coverage are in
+(`docs/checks/replication-2/`, computed after). In the main run, too, two of its 18 folds had stopped early: at their best the error is 3.91 points, not 3.95, and it still does not beat (b)
+(`docs/checks/fit-audit/`). Scores, slopes and coverage are in
 `reports/sensibilidad/puntajes.csv`.
 
 **Warnings.** The Gaussian process again printed convergence warnings: length scales and the noise level at their

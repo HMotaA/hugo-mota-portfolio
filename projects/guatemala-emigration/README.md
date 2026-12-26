@@ -46,7 +46,7 @@ neighbouring municipalities resemble each other.
 3. **Municipalities do not fall into stable types** ([Part 3, municipalities](docs/results-part3-municipios.md)).
    No number of types passes the rule; the 2-type fallback is reported as unstable. One of its two types had 2.1 times
    the other's share of households with an emigrant, but when whole departments are resampled the 95% interval of that
-   ratio runs from 0.91 to 3.61, so the data cannot rule out no gap. The 65 test
+   ratio runs from 0.91 to 3.61, so the data cannot rule out no gap. A better 2-type split was found later (corrected 2026-12-26; ratio 2.28, 0.98 to 3.74): it is even less stable, and the conclusion is the same. The 65 test
    municipalities point the same way. The gap map flags 33 of 331
    municipalities as having more or less emigration than their 2002 conditions predicted: less in 11 of Alta
    Verapaz's 16 municipalities, more in the western highlands (12 of the 15 flagged "more"). The site's map hides 8

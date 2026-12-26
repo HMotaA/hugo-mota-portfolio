@@ -6,6 +6,9 @@
 `docs/design-part3.md` (v2, approved 2026-12-09, before any Part 3 result). **Scope:** the 18 development departments
 only. The household data of the 4 test departments were locked when this was written (D-30); Part 4 opened them once, on 2026-12-14.
 
+**Checked on 2026-12-26** (`docs/checks/fit-audit/`): the published fits with 4 to 9 types stopped before their best answer, by 1 to 448 log-likelihood units. The three types used here were 0.7 units short, no household pattern
+changes type, and the rule still picks three.
+
 ## 1. Household types (3.4)
 
 **Number of types: 3, stable.** Latent class analysis on 2,835,795 rebuilt 2008 households (175 of 192 answer
