@@ -13,9 +13,9 @@ the plan and are not a clean holdout for anything after it.
 | Part 1: five predictors of a held-out department's emigration: (a) national mean, (b) earlier emigration only, (c) multilevel model with a spatial term, (d) gradient boosting, (e) Gaussian process | pre-registered | No model beat baseline (b) in development: the best gain was +0.32 points of MAE (−0.13 to +0.72), under the 0.5-point bar. The 4 test departments, opened once afterwards, question it: there (c) gained +0.50 after rounding, just under the bar (step 9) | `docs/plan-emigration-drivers.md` §5; `docs/results-prediction.md` |
 | (e) with earlier emigration as a linear mean | pre-registered (second GP form) | The best of the comparisons on MAE (3.13 points), still not a detectable gain over (b) | `docs/results-prediction.md` |
 | (d) tuned on municipality MAE | post hoc (its own rule committed first) | The verdict held: tuned on the metric it is scored on, (d) still does not beat (b) | `docs/rule-posthoc-d.md`; `docs/results-prediction.md` |
-| Part 2: one generalized additive model per theme, department and municipality random effects | pre-registered | 5 of 16 rows stable, 4 distinct associations: border distance and urban share (negative), earlier emigration and education (positive); only urban share holds under every check | `docs/prereg-part2.md`; `docs/results-part2.md` |
+| Part 2: one generalized additive model per theme, department and municipality random effects | pre-registered | 5 of 16 rows stable, 4 distinct associations: border distance and urban share (negative), earlier emigration and education (positive); only urban share holds under every Part 2 check (in Part 4 it does not survive Holm, p = 0.17) | `docs/prereg-part2.md`; `docs/results-part2.md` |
 | Part 2 with a spatial term (Delaunay and k = 5 graphs) | sensitivity (Delaunay: computed after; k = 5: pre-registered graph) | Border distance and earlier emigration lose their signal, and under k = 5 education too; urban share holds | `docs/results-part2.md` (spatial sections) |
-| Part 3.1: municipality types (Gaussian mixture on 11 standardised 2002 inputs) | pre-registered | By the rule no number of types is stable; 2 types reported as unstable | `docs/design-part3.md` §2; `docs/results-part3-municipios.md` |
+| Part 3.1: municipality types (Gaussian mixture on 11 standardised 2002 inputs) | pre-registered | By the rule no number of types is stable; 2 types reported as unstable. The ratio of their shares, 2.1, has a 95% interval from 0.91 to 3.61 when departments are resampled (computed after) | `docs/design-part3.md` §2; `docs/results-part3-municipios.md` |
 | Part 3.4: household types (latent class analysis on 2,835,795 rebuilt households) | pre-registered | 3 types, stable | `docs/design-part3.md`; `docs/results-part3-households.md` |
 | Part 3.6: look-alike municipalities | pre-registered | A label shows only where the look-alike count is at least 50 (D-31); all 266 counts are, so none is hidden | `docs/results-part3-households.md` |
 | Multiple-comparison adjustments of Part 2 (Holm, Benjamini–Hochberg) | post hoc (computed after) | Only 2 of the 4 distinct findings survive Holm | `docs/results-part2.md` (Multiple comparisons) |
@@ -42,12 +42,11 @@ Rates read: "people with these traits in 2008–2017 left at about X% a year, an
 | Reading desk: router over recorded readings, local Qwen explainer | pre-registered | The router reproduces M1's vote; the explainer's first run is a miss (D3), the rerun descriptive | `docs/prereg-desk.md`; `docs/results-desk.md` |
 | Error budget: 200 draws of the recorded alternatives under the printed totals | pre-registered | Every graded claim held in 200 of 200 draws by construction (no draw changed a model input); it trusts the printed totals | `docs/prereg-error-budget.md`; `docs/results-error-budget.md` |
 
-## Not built yet
+## Answering questions about the study
 
-| Component | Milestone | Status |
-|---|---|---|
-| "Ask the study": local Qwen agent with three read-only tools and a number checker | M6 | Rules and question set to come; its card row is added with its results |
-| Part 4 published tables by identity and language (option B) | M7 | Decided by Hugo at stop S4 (2026-12-18) |
+| Component | Role | Headline | Rule / results |
+|---|---|---|---|
+| "Ask the study": local Qwen agent with three read-only tools and a number checker | pre-registered | Missed 4 of 7 bars in its one sealed run of 80 questions: exact numbers (29 of 40), right sources (35 of 45), wording (1 violation) and valid format (75 of 80). It refused 29 of the 30 questions it had to refuse. Only recorded answers are shown | `docs/prereg-agent.md`; `docs/results-agent.md` |
 
 ## Limits that apply to every row
 

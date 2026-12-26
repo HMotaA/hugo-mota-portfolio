@@ -31,7 +31,7 @@ export function largestGroupLine(m: Manifest): string {
   const total = m.grupos.reduce((s, g) => s + declared(g), 0);
   return (
     `${groupLabel(top)} are the largest group: ${N.format(declared(top))} of the ${N.format(total)} people ` +
-    `still abroad in 2018 with a declared year of leaving, in the ${m.departamentos} departments shown.`
+    `who left in 2008 to 2018 and were still abroad in 2018, in the ${m.departamentos} departments shown.`
   );
 }
 
@@ -50,8 +50,8 @@ export function ManifestTable({ manifest }: { manifest: Manifest }) {
   return (
     <table className="manifest">
       <caption>
-        Who left: people still abroad in 2018, by sex and age at leaving ({manifest.departamentos} development
-        departments; the 4 test departments are left out)
+        People who left in 2008 to 2018 and were still abroad, plus those with no declared year, by sex and age at
+        leaving ({manifest.departamentos} development departments; the 4 test departments are left out)
       </caption>
       <thead>
         <tr>

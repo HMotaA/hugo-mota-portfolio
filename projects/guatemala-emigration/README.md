@@ -1,7 +1,9 @@
 # Guatemala emigration: what 2002 conditions went with leaving, 2008–2018
 
-**Status: results for all four parts; the site is in progress.** Every rule below was committed before the result
-it judges, and every result was audited afterwards. Where a check came after, it says so.
+**Status: results for all four parts; the site is in progress.** Rules were committed before the results
+they judge. The exceptions are disclosed where they occur, and the one that changes a headline number is in finding 5.
+The results of the four parts were audited afterwards. One failure is open: three sensitivity runs that the plan
+promised have [not been run](docs/plans/REVIEW-FIXES.md).
 
 ## The question
 
@@ -16,32 +18,51 @@ These are municipal patterns, not facts about any person or household.
 
 1. **Nothing predicted detectably better than earlier emigration** ([prediction](docs/results-prediction.md)). Predicting
    a held-out department, no richer model beat the baseline that uses only the department's 1992–2002 emigration.
-   The best gain was 0.32 points of mean absolute error. But with 18 departments the rule could only find gains of
-   0.70 to 1.31 points (computed after), so this reads "not detectable here", not "the richer models do not help";
+   The best gain was 0.32 points of mean absolute error. But with 18 departments a gain had to be at
+   least 0.70 to 1.31 points, depending on the model, to be found 4 times in 5 (computed after), so this reads "not detectable here", not "the richer models do not help";
    the 4 test departments lean towards the richer models.
-2. **The urban share is the only association that holds under every check** ([Part 2](docs/results-part2.md)).
-   Within the same department, municipalities with a 27-point higher urban share had about 25% lower odds of a
-   household with a recent emigrant. Education and the distance to the Mexican border do not survive a Holm
+2. **The urban share is the only association that holds under every Part 2 check** ([Part 2](docs/results-part2.md)).
+   Within the same department, municipalities with a 20-point higher urban share, the usual spread inside a
+   department, had about 19% lower odds of a household with a recent emigrant. Education and the distance to the Mexican border do not survive a Holm
    adjustment across the 12 coefficients; education's interval reaches 0 on the k = 5 neighbour graph; the border
-   distance and earlier emigration lose their signal once a spatial term is added.
+   distance and earlier emigration lose their signal once a spatial term is added. In Part 4's model of people the
+   urban share points the same way, but it does not survive a Holm adjustment there (p = 0.17).
 3. **Municipalities do not fall into stable types** ([Part 3, municipalities](docs/results-part3-municipios.md)).
-   No number of types passes the rule; the 2-type fallback is reported as unstable. The gap map flags 33 of 331
+   No number of types passes the rule; the 2-type fallback is reported as unstable. One of its two types had 2.1 times
+   the other's share of households with an emigrant, but when whole departments are resampled the 95% interval of that
+   ratio runs from 0.91 to 3.61, so the data cannot rule out no gap. The 65 test
+   municipalities point the same way. The gap map flags 33 of 331
    municipalities as having more or less emigration than their 2002 conditions predicted: less in 11 of Alta
-   Verapaz's 16 municipalities, more in the western highlands (12 of the 15 flagged "more").
+   Verapaz's 16 municipalities, more in the western highlands (12 of the 15 flagged "more"). The site's map hides 8
+   of the 33, whose counts are too small to publish.
 4. **Large households with young children had an emigrant about twice as often, when emigrants are counted back
    into their household**
-   ([Part 3, households](docs/results-part3-households.md)). Of 3 household types, the one with 5 or more people
-   and 3 or more children under 10 had an emigrant who left in 2008–2018 in 7.2% of households, against 3.83%
-   overall (4.1% to 10.7% when whole departments are resampled). Part of that gap is size alone: a bigger household
-   has more people who could leave. It also depends on counting emigrants back into their household: counted only by
-   its 2018 members, the type's share is 3.95%, and in Part 4 the size association reverses.
+   ([Part 3, households](docs/results-part3-households.md)). Of 3 household types, the largest one (99% have 5 or
+   more people, 75% have 3 or more children under 10) had an emigrant who left in 2008–2018 in 7.2% of households (4.1%
+   to 10.7% when whole departments are resampled), against 3.83% in all 18 development departments. The site's 4.03% is
+   for the published municipalities of all 22 departments. Part of that gap is size alone: a bigger household
+   has more people who could leave. It also depends on counting emigrants back into their household: without
+   adding them back, the type's share is 3.95%, and in Part 4 the size association reverses.
 5. **Men aged 15–29 in 2008–2017 left at about 0.4% a year, and were still abroad in 2018** ([Part 4](docs/results-part4.md)),
    roughly four times the rate of women of the same age. On the 4 locked departments the model was calibrated
    (slope 1.04) and predicted 7.6% fewer departures than observed. Those departments' municipal shares had already
    been opened in Part 2, so they are not a clean holdout for the municipal level (disclosed after the results).
+   **Not a rule set in advance:** the map that turns the model's scores into these rates was changed after the
+   results were seen (Amendment 1). Both versions are published side by side.
 
 Every finding is an association at the municipal or group level, never a cause and never a trait of the people who
 left. Households that left entirely and people who came back are not in the census, so every share is a lower bound.
+
+## The AI parts, with the bars they missed
+
+- **Reading the scanned 2002 report** ([extraction](docs/results-extraction.md), [reader](docs/results-reader.md)). On a
+  representative sample of cells, the local Qwen model misread 2.8% and Claude 2.2%, against a bar of 0.5%, so
+  neither reads alone: published values are checked against the report's own printed totals. A network trained on the
+  Mac misread 28 of 2,500 cells (1.12%) and missed its 1.0% bar, so it is not used.
+- **"Ask the study"** ([results](docs/results-agent.md)), a local model that answers from the published tables. In its
+  one sealed run of 80 questions it passed three bars and missed four: exact numbers (29 of 40), right sources (35 of
+  45), wording (1 violation, none allowed) and valid answer format (75 of 80). The site shows recorded answers only,
+  chosen from those that passed every check. There is no live demo.
 
 ## Review it in 5 minutes
 
@@ -93,7 +114,10 @@ Without R or the 2018 microdata (Linux CI, for example), the tests that need the
   los locales de habitación censados*, July 2003 (with UNFPA).
 - INE Guatemala, *XII Censo Nacional de Población y VII de Vivienda 2018*, public microdata. Only aggregates derived
   from it are kept here; no record-level data is in this repository.
+- Municipal boundaries: geoBoundaries (Runfola et al. 2020), from CONRED and OCHA, CC BY 3.0 IGO; dissolved to 2002
+  municipalities and to departments by this study. Border with Mexico: made with Natural Earth. Details in
+  [`data/geo/LICENSES.md`](data/geo/LICENSES.md).
 
-Cite INE as the source of every figure.
+Cite INE as the source of every census figure.
 
 Copyright HMotaA. All rights reserved (see the repository [LICENSE](../../LICENSE)).

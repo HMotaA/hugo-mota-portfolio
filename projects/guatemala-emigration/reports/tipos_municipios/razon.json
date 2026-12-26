@@ -1,0 +1,13 @@
+{
+ "etiqueta": "computed after",
+ "razon": 2.11,
+ "ic": [
+  0.91,
+  3.61
+ ],
+ "departamentos": 18,
+ "departamentos_con_ambos": 9,
+ "tipo_2_mayor": 5,
+ "remuestras": 20000,
+ "semilla": "SeedSequence(20261208, spawn_key=(20,))"
+}

@@ -59,11 +59,11 @@ describe("nationalLine", () => {
 describe("DepartureBoard", () => {
   it("is a captioned table with four column headers", () => {
     render(<DepartureBoard board={board} />);
-    const table = screen.getByRole("table", { name: "Departures: households with someone abroad in 2018, by department" });
+    const table = screen.getByRole("table", { name: "Departures: households with someone who left in 2008 to 2018 and was still abroad, by department" });
     expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual([
       "Department",
       "Households (%)",
-      "With someone abroad in 2018",
+      "With someone who left",
       "Status",
     ]);
   });

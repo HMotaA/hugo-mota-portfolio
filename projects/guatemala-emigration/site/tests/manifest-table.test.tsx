@@ -46,8 +46,8 @@ describe("words", () => {
 describe("largestGroupLine", () => {
   it("names the largest group over the declared years, from the committed data", () => {
     expect(largestGroupLine(manifest)).toBe(
-      "Men, 18 to 29 at leaving are the largest group: 57,728 of the 150,278 people still abroad in 2018 with a " +
-        "declared year of leaving, in the 18 departments shown.",
+      "Men, 18 to 29 at leaving are the largest group: 57,728 of the 150,278 people who left in 2008 to 2018 " +
+        "and were still abroad in 2018, in the 18 departments shown.",
     );
   });
 
@@ -60,8 +60,8 @@ describe("largestGroupLine", () => {
       ],
     };
     expect(largestGroupLine(m)).toBe(
-      "Men, 45 and over at leaving are the largest group: 60 of the 110 people still abroad in 2018 with a declared " +
-        "year of leaving, in the 18 departments shown.",
+      "Men, 45 and over at leaving are the largest group: 60 of the 110 people who left in 2008 to 2018 and " +
+        "were still abroad in 2018, in the 18 departments shown.",
     );
   });
 });
@@ -70,7 +70,7 @@ describe("ManifestTable", () => {
   it("is a captioned table that names its coverage and the left-out test departments", () => {
     render(<ManifestTable manifest={manifest} />);
     const table = screen.getByRole("table", {
-      name: "Who left: people still abroad in 2018, by sex and age at leaving (18 development departments; the 4 test departments are left out)",
+      name: "People who left in 2008 to 2018 and were still abroad, plus those with no declared year, by sex and age at leaving (18 development departments; the 4 test departments are left out)",
     });
     expect(table.className).toBe("manifest");
     expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual([

@@ -24,14 +24,14 @@ describe("Limits", () => {
     expect([...container.querySelectorAll(".limits-list li")].map((l) => l.textContent)).toEqual([
       "It describes municipal patterns, not facts about any person or household.",
       "It shows associations, not causes: no design here isolates what made people leave.",
-      "It counts households that still had someone at home in 2018. Households that left whole are not counted, so every share of households with someone abroad is a lower bound.",
-      "Small places are hidden: a municipal figure needs at least 1,000 households and 10 with someone abroad.",
+      "It counts households that still had someone at home in 2018. Households that left whole are not counted, so every share of households with someone who left is a lower bound.",
+      "Small places are hidden: a municipal figure needs at least 1,000 households and 10 with someone who left.",
       "The models were fitted on 18 development departments; 4 test departments were kept apart, but they were opened before this work, so they are not a clean holdout for anything shown here.",
       "Reading errors in the scanned 2002 report were simulated 200 times and none changed a model input; the simulation does not cover the department totals, the earlier-emigration table or readings not on record.",
     ]);
     expect(LIMITS).toHaveLength(6);
     expect(container.querySelector(".limits-lead")?.textContent?.replace(/\s+/g, " ")).toBe(
-      "The rules for each test were committed before its results were read; later changes are dated amendments, and results computed afterwards are labelled as such.",
+      "The rules for each test were committed before its results were read, with the exceptions disclosed in the documents below; later changes are dated amendments, and results computed afterwards are labelled as such.",
     );
   });
 

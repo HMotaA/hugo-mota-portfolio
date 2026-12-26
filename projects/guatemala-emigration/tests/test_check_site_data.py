@@ -216,11 +216,24 @@ def test_committed_findings_figures() -> None:
         "mejora": 0.32,
         "ic": [-0.13, 0.72],
         "supera": False,
+        "detecta": [0.7, 1.31],
     }
     assert [(r["lector"], r["errores"], r["celdas"]) for r in hz["lectores"]] == [
         ("qwen", 64, 2315),
         ("claude_blind", 51, 2351),
     ]
+
+
+@pytest.mark.parametrize("what", ["bars", "note"])
+def test_desk_missed_bars_and_editors_note_are_checked(tmp_path: Path, real: tuple[dict, dict], what: str) -> None:
+    desk = copy.deepcopy(committed("mesa"))
+    if what == "bars":
+        desk["barras_fallidas"] = desk["barras_fallidas"][:-1]
+    else:
+        next(a for a in desk["respuestas"] if a["qid"] == "q038")["nota_editor"] = None
+    r = run(tmp_path, *real, desk=desk)
+    assert r.returncode == 1
+    assert "FAIL  desk" in r.stdout
 
 
 @pytest.mark.parametrize(
@@ -235,6 +248,10 @@ def test_committed_findings_figures() -> None:
         (("parte4", "eventos"), 126201),
         (("remesas", "hogares_si"), 278058),
         (("lectores", 0, "errores"), 63),
+        (("se_sostiene", 2, "z_espacial_knn5"), 2.36),  # education holding on both graphs
+        (("tipos", "razon", "ic"), [1.1, 3.61]),  # an interval that leaves out no difference
+        (("prediccion", "detecta"), [0.5, 1.31]),
+        (("parte4", "urbana_holm"), 0.0172),
     ],
 )
 def test_findings_value_changed_fails(tmp_path: Path, real: tuple[dict, dict], path: tuple, value: object) -> None:

@@ -6,6 +6,20 @@ async function settled(page: Page): Promise<void> {
   await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
 }
 
+/** The marked step and the step with the largest share of its height in view, once scrolling has settled. */
+async function markedAndMostVisible(page: Page): Promise<[string, string]> {
+  await page.waitForTimeout(500);
+  return page.evaluate(() => {
+    const steps = [...document.querySelectorAll<HTMLElement>(".map-steps > li")].map((li) => {
+      const r = li.getBoundingClientRect();
+      const share = Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0)) / r.height;
+      return { n: li.dataset.step ?? "", share, marked: li.getAttribute("aria-current") === "step" };
+    });
+    const top = steps.reduce((a, b) => (b.share > a.share ? b : a));
+    return [steps.find((s) => s.marked)?.n ?? "none", top.n];
+  });
+}
+
 // The scroll map in the built site (M8, B-087), at a laptop and a phone width.
 for (const [w, h] of [
   [1440, 900],
@@ -22,8 +36,11 @@ for (const [w, h] of [
       await expect(page.locator(".map-flights")).toHaveCount(0);
       await page.locator('.map-steps > li[data-step="2"] p').scrollIntoViewIfNeeded();
       await page.mouse.wheel(0, h / 3);
+      const [marked, mostVisible] = await markedAndMostVisible(page);
+      expect(marked).toBe(mostVisible);
+      await page.locator('.map-steps > li[data-step="2"]').evaluate((li) => li.scrollIntoView({ block: "center" }));
+      expect(await markedAndMostVisible(page)).toEqual(["2", "2"]);
       await expect(page.locator(".map-flights")).toHaveCount(1);
-      await expect(page.locator('.map-steps > li[aria-current="step"]')).toHaveAttribute("data-step", "2");
       await expect(stage).toBeInViewport();
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow).toBeLessThanOrEqual(0);

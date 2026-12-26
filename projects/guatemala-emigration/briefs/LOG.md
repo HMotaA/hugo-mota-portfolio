@@ -1710,3 +1710,71 @@ brief's command, and should have been named.
 - **Tests:** `tests/test_style_clean.py` and the tightened ratchet baseline, both red on the old code; the modules' own
   tests. **Ruff findings left in the project:** 360.
 - **Comparison:** byte-identical to the reference. **Tool log:** 9 calls (8 edits), 0 findings.
+
+## B-126: the numbers the corrected site sentences need (M9, final review PR A)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 2 files, 179 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** src/site_findings.py, src/site_export.py. New: `spatial_z`, `urban_holm`; the type ratio, the detectable gain, the missed bars and the editor's note reach the site data.
+- **Tests:** `tests/test_site_findings.py`, `tests/test_site_export.py`, `tests/test_check_site_data.py`, `tests/test_type_ratio.py`; 38 failed on the old code.
+- **Comparison:** byte-identical to the reference. **Tool log:** 12 calls (9 edits), 0 findings.
+
+## B-127: findings say no more than their numbers (M9, final review PR A)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 3 files, 219 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** types.ts, findings/words.ts, findings/FindingsList.tsx.
+- **Tests:** `site/tests/findings*.test.tsx`.
+- **Comparison:** byte-identical to the reference. **Tool log:** 15 calls (11 edits), 0 findings.
+
+## B-128: the desk names the bars it missed and shows an editor's note (M9, final review PR A)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 2 files, 31 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** types.ts, desk/DeskTickets.tsx.
+- **Tests:** `site/tests/desk*.test.tsx`.
+- **Comparison:** byte-identical to the reference. **Tool log:** 10 calls (7 edits), 0 findings.
+
+## B-129: the map says who the figures count (M9, final review PR A)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 4 files, 61 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** map/steps.ts, MapLegend.tsx, MapStage.tsx, ScrollMap.tsx.
+- **Tests:** `site/tests/map-legend.test.tsx`, `site/tests/map-stage.test.tsx`.
+- **Comparison:** byte-identical to the reference. **Tool log:** 15 calls (10 edits), 0 findings.
+
+## B-130: board, manifest and limits say who the figures count; footer credits (M9, final review PR A)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 4 files, 50 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** DepartureBoard.tsx, ManifestTable.tsx, Limits.tsx, App.tsx.
+- **Tests:** `site/tests/{board,manifest,manifest-table,limits,app}.test.tsx`.
+- **Comparison:** byte-identical to the reference. **Tool log:** 14 calls (7 edits), 0 findings.
+
+## B-131: findings sentences a cold reader could misread (M9, final review PR A)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 3 files, 41 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** findings/words.ts, findings/FindingsList.tsx, findings/Findings.tsx.
+- **Tests:** `site/tests/findings-{lines,list}.test.tsx`, `site/tests/findings.test.tsx`; the units against the data in `tests/test_review_claims.py`.
+- **Comparison:** byte-identical to the reference. **Tool log:** 11 calls (7 edits), 0 findings.
+
+## B-132: wording left over from the old claims (M9, final review PR A)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 6 files, 29 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** map/steps.ts, MapLegend.tsx, ScrollMap.tsx, ManifestTable.tsx, Limits.tsx, DeskTickets.tsx.
+- **Tests:** `site/tests/{map-legend,scroll-map,manifest-table,limits,desk,desk-tickets}.test.tsx`.
+- **Comparison:** byte-identical to the reference. **Tool log:** 8 calls (7 edits), 0 findings.
+
+## B-133: the map marks the step most in view (M9, final review PR A)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, edits to 1 file, 22 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Why:** a bug older than this branch. The observer lists only the steps that changed, and the page picked among
+  those, so with step 2 fully in view it settled on step 3 (40 of 40 loads at 1440 px). The browser test passed about
+  70% of the time because it could catch step 2 in passing; the gate failed on it by chance.
+- **Files:** map/ScrollMap.tsx.
+- **Tests:** `site/tests/scroll-map.test.tsx` (new case) and `site/e2e/map.spec.ts`, which now checks the marked step
+  after scrolling settles. Old code: 30 of 30 repeats fail at 1440 px. With the fix: 300 of 300 pass.
+- **Comparison:** byte-identical to the reference. **Tool log:** 4 calls (2 edits), 0 findings.

@@ -29,17 +29,17 @@ export function nationalLine(board: Board): string {
   );
 }
 
-/** The board as a table: department, share, households with someone abroad and status, one row per department. */
+/** The board as a table: department, share, households with someone who left and status, one row per department. */
 export function DepartureBoard({ board }: { board: Board }) {
   return (
     <table className="board">
-      <caption>Departures: households with someone abroad in 2018, by department</caption>
+      <caption>Departures: households with someone who left in 2008 to 2018 and was still abroad, by department</caption>
       <thead>
         <tr>
           <th scope="col">Department</th>
           <th scope="col">Households (%)</th>
           <th scope="col" className="board-count">
-            With someone abroad in 2018
+            With someone who left
           </th>
           <th scope="col">Status</th>
         </tr>

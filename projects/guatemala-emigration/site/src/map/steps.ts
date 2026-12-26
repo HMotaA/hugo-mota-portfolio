@@ -29,22 +29,22 @@ export function mapSteps(board: Board, years: Years, gap: Gap | null = null): Ma
   const late = dec.filter(([y]) => Number(y) >= LATE_FROM).reduce((s, [, v]) => s + v, 0);
   const peak = dec.reduce((m, x) => (x[1] > m[1] ? x : m), ["", -1] as [string, number]);
   const nd = years.nacional[years.anios.indexOf("no_declarado")] ?? null;
-  const ndText = nd === null ? "" : ` ${N.format(nd)} people have no declared year.`;
+  const ndText = nd === null ? "" : ` ${N.format(nd)} more have no declared year.`;
   const steps: MapStep[] = [
     {
       n: 1,
       heading: "Where",
-      text: `${a?.nombre ?? ""} leads: ${pct(a?.porcentaje ?? 0)} of its households had someone abroad in 2018, against ${pct(board.nacional.porcentaje)} nationally. The shade is each department's share of households, from published municipalities only.`,
+      text: `${a?.nombre ?? ""} leads: ${pct(a?.porcentaje ?? 0)} of its households had someone who left in 2008 to 2018 and was still abroad in 2018, against ${pct(board.nacional.porcentaje)} nationally. The shade is each department's share of households, from published municipalities only.`,
     },
     {
       n: 2,
       heading: "When they left",
-      text: `Each line runs from a department to the year its emigrants left, weighted by people. Of the ${N.format(total)} still abroad in 2018 with a declared year, ${P1.format((100 * late) / (total || 1))}% left in ${LATE_FROM} to 2018. The census does not record where they went.`,
+      text: `Each line runs from a department to the year its emigrants left, weighted by people. Of the ${N.format(total)} who left in ${dec[0]?.[0] ?? ""} to 2018 and were still abroad, ${P1.format((100 * late) / (total || 1))}% left in ${LATE_FROM} to 2018. The census does not record where they went.`,
     },
     {
       n: 3,
       heading: "The highest shares",
-      text: `${a?.nombre ?? ""} ${pct(a?.porcentaje ?? 0)}, ${b?.nombre ?? ""} ${pct(b?.porcentaje ?? 0)} and ${c?.nombre ?? ""} ${pct(c?.porcentaje ?? 0)} of households had someone abroad in 2018.`,
+      text: `${a?.nombre ?? ""} ${pct(a?.porcentaje ?? 0)}, ${b?.nombre ?? ""} ${pct(b?.porcentaje ?? 0)} and ${c?.nombre ?? ""} ${pct(c?.porcentaje ?? 0)} of households had someone who left in 2008 to 2018 and was still abroad in 2018.`,
     },
     {
       n: 4,
@@ -60,7 +60,7 @@ export function mapSteps(board: Board, years: Years, gap: Gap | null = null): Ma
     {
       n: 5,
       heading: "More or less than predicted",
-      text: `Against what each municipality's 2002 conditions predicted, ${N.format(k.more)} had more emigration in 2018 and ${N.format(k.less)} had less, at the ${gap.nivel}% level; ${N.format(k.none)} show no clear gap. ${N.format(k.hidden)} are hatched: too few households to publish. The ${N.format(test)} municipalities of the four test departments were opened earlier in the study, so they are not a fresh test.`,
+      text: `Against what each municipality's 2002 conditions predicted, ${N.format(k.more)} had more emigration in 2008 to 2018 and ${N.format(k.less)} had less, at the ${gap.nivel}% level; ${N.format(k.none)} show no clear gap. ${N.format(k.hidden)} are hatched: too few to publish. The ${N.format(test)} municipalities of the four test departments were opened earlier in the study, so they are not a fresh test.`,
     },
   ];
 }

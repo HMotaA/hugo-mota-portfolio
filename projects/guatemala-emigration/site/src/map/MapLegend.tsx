@@ -32,7 +32,7 @@ export function gapItems(gap: Gap): { label: string; fill: string; count: number
     { label: "More than predicted", fill: GAP_FILL.more, count: gap.conteos.more },
     { label: "Less than predicted", fill: GAP_FILL.less, count: gap.conteos.less },
     { label: "No clear gap", fill: GAP_FILL.none, count: gap.conteos.none },
-    { label: "Too few households to publish", fill: HATCH, count: gap.conteos.hidden },
+    { label: "Too few to publish", fill: HATCH, count: gap.conteos.hidden },
   ];
 }
 
@@ -41,7 +41,7 @@ export function MapLegend({ board, step, gap = null }: Props) {
     return (
       <div className="map-legend">
         <p className="map-legend-title">
-          Municipalities, emigration in 2018 against the 2002 prediction ({gap.nivel}% level)
+          Municipalities, 2008–2018 emigration against the 2002 prediction ({gap.nivel}% level)
         </p>
         <ul className="map-legend-gap">
           {gapItems(gap).map((it) => (
@@ -58,7 +58,7 @@ export function MapLegend({ board, step, gap = null }: Props) {
   }
   return (
     <div className="map-legend">
-      <p className="map-legend-title">Households with someone abroad in 2018 (%), published municipalities</p>
+      <p className="map-legend-title">Households with someone who left, 2008 to 2018 (%), published municipalities</p>
       <ol className="map-legend-bands">
         {bandLabels(board.cortes).map((label, i) => (
           <li key={label}>
@@ -70,8 +70,8 @@ export function MapLegend({ board, step, gap = null }: Props) {
       <p className="map-legend-national">National: {P2.format(board.nacional.porcentaje)}%</p>
       {step >= 2 ? (
         <p className="map-legend-lines">
-          Lines: people still abroad in 2018, by year of leaving; width by count. 2018* covers part of the year. No
-          year: the year was not declared.
+          Lines: people who left in 2008 to 2018 and were still abroad, by year of leaving; width by count. 2018* covers
+          part of the year. No year: the year was not declared.
         </p>
       ) : null}
     </div>

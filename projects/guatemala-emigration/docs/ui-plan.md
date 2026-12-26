@@ -1,5 +1,9 @@
 # UI plan: Guatemala emigration site (M8), direction "Salidas"
 
+> **Wording changed on 2026-12-24** (final review, F6 and F11). Where this plan says "someone abroad in 2018", the site now
+> says "someone who left in 2008 to 2018 and was still abroad", which is what the data counts. "The two kinds of
+> municipality" is now "No stable types of municipality".
+
 Cost to undo: costly. It changes the chapter order and the theme rule in `docs/plans/SITE.md`, adds a boundary download and a new published aggregate; no gate would show a wrong chapter order.
 
 | Change | Now | After | Touches |

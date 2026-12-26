@@ -28,17 +28,17 @@ describe("mapSteps", () => {
 
   it("writes every sentence from the committed data", () => {
     expect(steps.map((s) => s.text)).toEqual([
-      "Huehuetenango leads: 11.28% of its households had someone abroad in 2018, against 4.03% nationally. The shade is each department's share of households, from published municipalities only.",
-      "Each line runs from a department to the year its emigrants left, weighted by people. Of the 180,356 still abroad in 2018 with a declared year, 73.0% left in 2013 to 2018. The census does not record where they went.",
-      "Huehuetenango 11.28%, Quiché 7.99% and Sololá 7.54% of households had someone abroad in 2018.",
-      "The largest year is 2016, with 27,182 people still abroad in 2018. Earlier years count only those who had not returned by 2018, so they are undercounted by design, and 2018 covers part of the year. 12,368 people have no declared year.",
+      "Huehuetenango leads: 11.28% of its households had someone who left in 2008 to 2018 and was still abroad in 2018, against 4.03% nationally. The shade is each department's share of households, from published municipalities only.",
+      "Each line runs from a department to the year its emigrants left, weighted by people. Of the 180,356 who left in 2008 to 2018 and were still abroad, 73.0% left in 2013 to 2018. The census does not record where they went.",
+      "Huehuetenango 11.28%, Quiché 7.99% and Sololá 7.54% of households had someone who left in 2008 to 2018 and was still abroad in 2018.",
+      "The largest year is 2016, with 27,182 people still abroad in 2018. Earlier years count only those who had not returned by 2018, so they are undercounted by design, and 2018 covers part of the year. 12,368 more have no declared year.",
     ]);
   });
 
   it("leaves a hidden national year out of the sums and drops the undeclared sentence when it is hidden", () => {
     const y: Years = { ...years, nacional: years.nacional.map((v, i) => (i === 8 || i === 11 ? null : v)) };
     const s = mapSteps(board, y);
-    expect(s[1]?.text).toContain("Of the 153,174 still abroad in 2018 with a declared year, 68.3% left in 2013 to 2018.");
+    expect(s[1]?.text).toContain("Of the 153,174 who left in 2008 to 2018 and were still abroad, 68.3% left in 2013 to 2018.");
     expect(s[3]?.text).toBe(
       "The largest year is 2017, with 24,661 people still abroad in 2018. Earlier years count only those who had not returned by 2018, so they are undercounted by design, and 2018 covers part of the year.",
     );
@@ -70,7 +70,7 @@ describe("bandLabels", () => {
 describe("MapLegend", () => {
   it("states the unit and base, the national share and one swatch per band", () => {
     const { container } = render(<MapLegend board={board} step={1} />);
-    expect(screen.getByText("Households with someone abroad in 2018 (%), published municipalities")).toBeTruthy();
+    expect(screen.getByText("Households with someone who left, 2008 to 2018 (%), published municipalities")).toBeTruthy();
     expect(screen.getByText("National: 4.03%")).toBeTruthy();
     const items = [...container.querySelectorAll(".map-legend-bands li")];
     expect(items.map((li) => li.textContent)).toEqual(bandLabels(board.cortes));
@@ -81,7 +81,7 @@ describe("MapLegend", () => {
 
   it("adds the line legend only from step 2", () => {
     const line =
-      "Lines: people still abroad in 2018, by year of leaving; width by count. 2018* covers part of the year. No year: the year was not declared.";
+      "Lines: people who left in 2008 to 2018 and were still abroad, by year of leaving; width by count. 2018* covers part of the year. No year: the year was not declared.";
     const { container, rerender } = render(<MapLegend board={board} step={1} />);
     expect(container.querySelector(".map-legend-lines")).toBeNull();
     rerender(<MapLegend board={board} step={2} />);
@@ -99,14 +99,14 @@ describe("the gap map step (B-090)", () => {
     expect(s[4]).toEqual({
       n: 5,
       heading: "More or less than predicted",
-      text: "Against what each municipality's 2002 conditions predicted, 15 had more emigration in 2018 and 10 had less, at the 90% level; 289 show no clear gap. 17 are hatched: too few households to publish. The 65 municipalities of the four test departments were opened earlier in the study, so they are not a fresh test.",
+      text: "Against what each municipality's 2002 conditions predicted, 15 had more emigration in 2008 to 2018 and 10 had less, at the 90% level; 289 show no clear gap. 17 are hatched: too few to publish. The 65 municipalities of the four test departments were opened earlier in the study, so they are not a fresh test.",
     });
   });
 
   it("follows the gap data, not fixed numbers", () => {
     const g: Gap = { ...gap, nivel: 95, conteos: { more: 1, less: 2, none: 3, hidden: 4 }, municipios: gap.municipios.slice(0, 1) };
     expect(mapSteps(board, years, g)[4]?.text).toBe(
-      "Against what each municipality's 2002 conditions predicted, 1 had more emigration in 2018 and 2 had less, at the 95% level; 3 show no clear gap. 4 are hatched: too few households to publish. The 0 municipalities of the four test departments were opened earlier in the study, so they are not a fresh test.",
+      "Against what each municipality's 2002 conditions predicted, 1 had more emigration in 2008 to 2018 and 2 had less, at the 95% level; 3 show no clear gap. 4 are hatched: too few to publish. The 0 municipalities of the four test departments were opened earlier in the study, so they are not a fresh test.",
     );
   });
 
@@ -115,20 +115,20 @@ describe("the gap map step (B-090)", () => {
       { label: "More than predicted", fill: "var(--data-div-3)", count: 15 },
       { label: "Less than predicted", fill: "var(--data-div-1)", count: 10 },
       { label: "No clear gap", fill: "var(--surface-3)", count: 289 },
-      { label: "Too few households to publish", fill: "url(#map-hatch)", count: 17 },
+      { label: "Too few to publish", fill: "url(#map-hatch)", count: 17 },
     ]);
   });
 
   it("swaps the band legend for the gap legend from step 5, and keeps the bands without gap data", () => {
     const { container, rerender } = render(<MapLegend board={board} step={5} gap={gap} />);
     expect(container.querySelector(".map-legend-title")?.textContent).toBe(
-      "Municipalities, emigration in 2018 against the 2002 prediction (90% level)",
+      "Municipalities, 2008–2018 emigration against the 2002 prediction (90% level)",
     );
     expect([...container.querySelectorAll(".map-legend-gap > li")].map((l) => l.textContent)).toEqual([
       "More than predicted: 15",
       "Less than predicted: 10",
       "No clear gap: 289",
-      "Too few households to publish: 17",
+      "Too few to publish: 17",
     ]);
     expect(container.querySelectorAll(".map-legend-gap rect")[3]?.getAttribute("fill")).toBe("url(#map-hatch)");
     expect(container.querySelector(".map-legend-bands")).toBeNull();

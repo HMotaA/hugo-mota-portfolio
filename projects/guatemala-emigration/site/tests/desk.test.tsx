@@ -54,8 +54,9 @@ describe("Desk", () => {
     const { container } = render(<Desk base="/" />);
     expect(await screen.findAllByRole("button")).toHaveLength(12);
     expect(container.querySelector(".desk-lead")?.textContent).toBe(
-      "These 12 answers were recorded from the one sealed run of the study's assistant, which missed 4 of its 7 " +
-        "bars. They were chosen from the answers that passed every check, and each one is shown as recorded. The full " +
+      "These 12 answers were recorded from the one sealed run of the study's assistant, which missed 4 of the 7 " +
+        "bars set before it ran: exact numbers, right sources, following the wording rules and a valid answer format every " +
+        "time. They were chosen from the answers that passed every check, and each one is shown as recorded. The full " +
         "run and its scores are in the agent results.",
     );
     expect(screen.getByRole("link", { name: "the agent results" }).getAttribute("href")).toBe(AGENT_RESULTS);

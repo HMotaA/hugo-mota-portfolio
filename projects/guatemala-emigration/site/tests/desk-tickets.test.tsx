@@ -6,9 +6,11 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { Desk, DeskAnswer } from "../src/data/types";
 import {
   AnswerPanel,
+  BAR_WORDS,
   deskLine,
   DeskTickets,
   KIND_WORDS,
+  listWords,
   missedBars,
   REFUSAL_WORDS,
   sourceDetail,
@@ -32,13 +34,26 @@ describe("words", () => {
 
   it("states the run, the bars it missed and how the answers were chosen", () => {
     expect(deskLine(desk)).toBe(
-      "These 12 answers were recorded from the one sealed run of the study's assistant, which missed 4 of its 7 " +
-        "bars. They were chosen from the answers that passed every check, and each one is shown as recorded.",
+      "These 12 answers were recorded from the one sealed run of the study's assistant, which missed 4 of the 7 " +
+        "bars set before it ran: exact numbers, right sources, following the wording rules and a valid answer format every " +
+        "time. They were chosen from the answers that passed every check, and each one is shown as recorded.",
     );
-    expect(deskLine({ nota: "no bars", respuestas: desk.respuestas.slice(0, 2) })).toBe(
+    expect(deskLine({ nota: "no bars", barras_fallidas: [], respuestas: desk.respuestas.slice(0, 2) })).toBe(
       "These 2 answers were recorded from the one sealed run of the study's assistant. They were chosen from the " +
         "answers that passed every check, and each one is shown as recorded.",
     );
+  });
+
+  it("names each missed bar, as many as the note counts", () => {
+    expect(desk.barras_fallidas).toHaveLength(missedBars(desk.nota)?.[0] ?? -1);
+    for (const b of desk.barras_fallidas) expect(BAR_WORDS[b]).toBeTruthy();
+    expect(Object.keys(BAR_WORDS)).toHaveLength(missedBars(desk.nota)?.[1] ?? -1);
+    expect([listWords([]), listWords(["a"]), listWords(["a", "b"]), listWords(["a", "b", "c"])]).toEqual([
+      "",
+      "a",
+      "a and b",
+      "a, b and c",
+    ]);
   });
 
   it("names every kind and refusal reason in the data", () => {
@@ -78,6 +93,19 @@ describe("AnswerPanel", () => {
       a.citations.map((c) => `${c.id}: Published table, published tables`),
     );
     expect(container.querySelectorAll(".desk-sources code")).toHaveLength(a.citations.length);
+  });
+
+  it("shows the editor's note right after the recorded answer, only on the answer that has one", () => {
+    const { container } = render(<AnswerPanel answer={byId("q038")} />);
+    const note = container.querySelector(".desk-note");
+    expect(note?.textContent).toBe(
+      "Editor's note: This total covers the 18 development departments only: the 4 test departments are not in the " +
+        "table it was read from, and women whose year of leaving was not declared are not counted.",
+    );
+    expect(note?.previousElementSibling?.textContent).toBe(byId("q038").answer_short);
+    expect(desk.respuestas.filter((a) => a.nota_editor !== null).map((a) => a.qid)).toEqual(["q038"]);
+    cleanup();
+    expect(render(<AnswerPanel answer={byId("q037")} />).container.querySelector(".desk-note")).toBeNull();
   });
 
   it("shows a refusal's reason and its closest honest answer, and no claims or sources", () => {

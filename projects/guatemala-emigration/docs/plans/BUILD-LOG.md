@@ -1028,3 +1028,27 @@ Nothing else in M3 waits on this choice.
 - **Prevention:** the attack is a test. Each changed report, page and saved run was put back in turn, and a test caught
   every one that held an unsafe figure.
 - **Still open:** git history holds the old files, and `data/derived/` holds the 15 development counts.
+
+### Final review, PR A: claims (branch feat/gtm-m9-claims, cut at 0c9a50f, 2026-12-24)
+
+- **Hugo's word:** "Approve the plan" (2026-12-24), for `docs/plans/REVIEW-FIXES.md`. Each merge still needs his word.
+- **Every figure was recomputed before it was written.** `tests/test_review_claims.py` now reads each one from its report
+  and fails if an old wording returns; 24 of its 24 tests failed on the old text.
+- **Choices I made:** the 73.0% on the map keeps its number and states its base. The ratio's upper bound is 3.61 with the
+  committed seed (the review had 3.62 with another). Recorded answer q038 stays as recorded, with an editor's note.
+- **Caught before Qwen saw it:** the first wording passed 206 unit tests, but at 375 px a longer sentence covered a map
+  heading and at 320 px a table overflowed by 9 px. The browser tests found both, on the reference. Shorter words fixed
+  them.
+- **A cold reviewer then found 22 points in my corrections** (a fresh Claude, so not another lab), among them one false
+  absolute ("one exception"), old errors left beside corrected ones (the slope in Part 3, "emigration in 2018" on the
+  map), and results computed after the fact with no label on the site. 20 were fixed (B-131, B-132 and the documents).
+  Two were left: some statistical terms in the table's headers, which are now explained above it, and an iCloud
+  conflict copy that is not in git.
+- **UI audit:** controls sweep, layout at 375 and 320 px and light tokens pass. axe reports low contrast on the board's
+  last rows only while they flip in (about half a second); after 2 seconds, or with reduced motion, it reports nothing.
+  No stylesheet changed in this branch. The dark rows stay out of scope.
+- **My mistakes on the way:** three briefs failed their dry run (no reference run named; my script cut a folder name
+  out of a URL, then a blank last line out of a diff), so none reached the coder in that state. The first full gate then failed on
+  `test_coder_note.py`: I had logged seven runs without updating the coder note's counts.
+- **A bug the gate found by chance:** the map could settle on the wrong step (B-133). The browser test hid it for days
+  because it accepted a value seen in passing. Lesson: a browser test of a settled state waits for it, then checks.

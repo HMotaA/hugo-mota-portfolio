@@ -41,8 +41,8 @@ the other 17 departments, scores 0.012447; a rate per sex and 5-year age band sc
 (0.011137 raw, 0.011253 recalibrated) is 5.4% and 4.4% below the sex-and-age baseline. Of the raw model's gain over one rate,
 sex and age alone give 52%.
 
-All three models were too confident: a slope below 1 means the predicted differences between groups were larger than
-the observed ones in a department the model had not seen.
+All three models were too confident: a slope below 1 means that where two predictions differ by 1 on the log-odds
+scale, the observed rates differ by less than 1 on that same scale, on average, in a department the model had not seen.
 
 ## 2. The recalibration map: pre-registered and amended (Amendment 1)
 
@@ -154,7 +154,12 @@ person who left counts in a household that includes them; without it, each one c
 out themselves and every other emigrant, and a household whose 2018 members were all born later falls in the 1–2
 band. Neither count is shown to be a bound, so the true association with size is not identified, and size stays
 reported but not read. Children reverse too (1.44 and 1.65 against 0.73 and 0.42).
-The other traits were not refitted. Outputs: `reports/robustez/sin_reagregar_*.csv`.
+All 41 terms were refitted in that run, 36 of them not about size or children (corrected 2026-12-24: this said they
+were not). Two readings
+move with the way size is counted (descriptive, computed after). Age: the odds ratio of ages 25–29 is 5.77 without the
+add-back, against 9.79 with it. Municipal inputs: services (p = 0.03) and housing (p = 0.01) survive the Holm adjustment
+without the add-back, and do not with it; earlier emigration, education and farm work survive in both, and the urban
+share (p = 0.15) in neither. Outputs: `reports/robustez/sin_reagregar_*.csv`.
 
 **Municipal inputs** (12 per-SD coefficients, descriptive, computed after; Holm adjustment across the 12): earlier
 emigration (adjusted p < 0.0001), the education index (p = 0.002) and the farm-work index (p = 0.0006) survive; the

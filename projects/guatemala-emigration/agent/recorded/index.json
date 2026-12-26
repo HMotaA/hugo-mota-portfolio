@@ -27,7 +27,8 @@
    "kind": "numeric",
    "question": "In total, how many listed women emigrants (all ages) left in 2013–2018?",
    "run": "sealed, 2026-12-19",
-   "file": "agent/recorded/q038.json"
+   "file": "agent/recorded/q038.json",
+   "editor_note": "This total covers the 18 development departments only: the 4 test departments are not in the table it was read from, and women whose year of leaving was not declared are not counted."
   },
   {
    "qid": "q103",

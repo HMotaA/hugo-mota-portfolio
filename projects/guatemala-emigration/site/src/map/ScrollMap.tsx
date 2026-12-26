@@ -13,8 +13,12 @@ export const REPO = "https://github.com/HMotaA/hugo-mota-portfolio";
 const N = new Intl.NumberFormat("en");
 const P2 = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+// The observer reports a step again each time another twentieth of it comes into view or leaves it.
+const RATIOS = Array.from({ length: 20 }, (_, i) => (i + 1) / 20);
+type InView = { isIntersecting: boolean; intersectionRatio: number; step: number };
+
 /** The step of the entry most in view among those intersecting, or null when none is. */
-export function pickStep(entries: { isIntersecting: boolean; intersectionRatio: number; step: number }[]): number | null {
+export function pickStep(entries: InView[]): number | null {
   const seen = entries.filter((e) => e.isIntersecting);
   if (seen.length === 0) return null;
   return seen.reduce((a, b) => (b.intersectionRatio > a.intersectionRatio ? b : a)).step;
@@ -24,12 +28,14 @@ function FigureTables({ board, years, gap }: { board: Board; years: Years; gap: 
   return (
     <div className="map-tables">
       <table>
-        <caption>Households with someone abroad in 2018, by department (published municipalities)</caption>
+        <caption>
+          Households with someone who left in 2008 to 2018 and was still abroad, by department (published municipalities)
+        </caption>
         <thead>
           <tr>
             <th scope="col">Department</th>
             <th scope="col">Share of households (%)</th>
-            <th scope="col">Households with someone abroad</th>
+            <th scope="col">Households with someone who left</th>
           </tr>
         </thead>
         <tbody>
@@ -43,7 +49,10 @@ function FigureTables({ board, years, gap }: { board: Board; years: Years; gap: 
         </tbody>
       </table>
       <table>
-        <caption>People still abroad in 2018, by year of leaving (all departments)</caption>
+        <caption>
+          People who left in 2008 to 2018 and were still abroad, by year of leaving (all departments), then those whose
+          year was not declared
+        </caption>
         <thead>
           <tr>
             <th scope="col">Year of leaving</th>
@@ -60,7 +69,7 @@ function FigureTables({ board, years, gap }: { board: Board; years: Years; gap: 
         </tbody>
       </table>
       <table>
-        <caption>Municipalities by emigration in 2018 against the 2002 prediction ({gap.nivel}% level)</caption>
+        <caption>Municipalities by 2008–2018 emigration against the 2002 prediction ({gap.nivel}% level)</caption>
         <thead>
           <tr>
             <th scope="col">Gap</th>
@@ -89,18 +98,18 @@ export function ScrollMap({ base }: { base: string }) {
   useEffect(() => {
     const list = steps.current;
     if (!ready || !list || typeof IntersectionObserver === "undefined") return;
+    // A callback lists only the steps that changed, so the last report of every step is kept and compared.
+    const last = new Map<number, InView>();
     const io = new IntersectionObserver(
       (entries) => {
-        const s = pickStep(
-          entries.map((e) => ({
-            isIntersecting: e.isIntersecting,
-            intersectionRatio: e.intersectionRatio,
-            step: Number((e.target as HTMLElement).dataset.step),
-          })),
-        );
+        for (const { isIntersecting, intersectionRatio, target } of entries) {
+          const n = Number((target as HTMLElement).dataset.step);
+          last.set(n, { isIntersecting, intersectionRatio, step: n });
+        }
+        const s = pickStep([...last.values()]);
         if (s !== null) setStep(s);
       },
-      { threshold: [0.25, 0.5, 0.75] },
+      { threshold: RATIOS },
     );
     for (const el of list.querySelectorAll("li[data-step]")) io.observe(el);
     return () => io.disconnect();

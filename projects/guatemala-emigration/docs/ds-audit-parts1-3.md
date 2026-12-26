@@ -40,7 +40,7 @@ Verdicts:
 | D4 errors by group; worst named | pass | `errores_departamento.csv` (development and test); the worst development department is used in the step-9 rule | — |
 | D5 paired comparison at the independent level | pass with a limit, disclosed | Department-level bootstrap of paired gains. The percentile cluster bootstrap with 18 unequal clusters (5–31 municipalities each) tends to give intervals that are too narrow; "no detectable gain" stands, but the intervals are approximate | add the limit to `results-prediction.md` |
 | D6 nonsense numbers explained | pass | (a)'s slope (−7.76) is footnoted: one value per fold, so the slope reflects 18 fold means and is not read | — |
-| E1 promised sensitivity runs | pass (was: fail; the last open item, the spatial stability refits, ran on 2026-12-15) | `prereg-part2.md` §5 (line 216) promises a k = 5 nearest-neighbour graph sensitivity; it was never run (no code, no report). The stability refits for the spatial sensitivity were also skipped, and `results-part2.md` does not list them as open (superseded 2026-12-15: both run) | run the k = 5 sensitivity and the spatial stability refits, or record a dated amendment; add an "open" list to `results-part2.md` (fix list item 1) |
+| E1 promised sensitivity runs | **fail, reopened 2026-12-24** (read "pass" from 2026-12-15). The plan also promised, and nobody has run: the results without the 2002 municipalities affected by later splits, the 2009–2018 window, and the two bounds for undeclared years (`docs/plan-emigration-drivers.md` §3, §5; `docs/plans/FINAL-REVIEW.md` F18). Not yet run; planned in `docs/plans/REVIEW-FIXES.md`, PR C | `prereg-part2.md` §5 (line 216) promises a k = 5 nearest-neighbour graph sensitivity; it was never run (no code, no report). The stability refits for the spatial sensitivity were also skipped, and `results-part2.md` does not list them as open (superseded 2026-12-15: both run) | run the k = 5 sensitivity and the spatial stability refits, or record a dated amendment; add an "open" list to `results-part2.md` (fix list item 1) |
 | E2 seeds | pass (was: fail) | The skill asks for at least 3 more seeds or a shown spread. GP (e): one seed per fold. Part 3: the k = 2 bootstrap ARI is 0.84, close to the 0.8 bar, on one seed | rerun both with 3 more seeds and report the spread (fix list item 2) |
 | E3 disagreements investigated | pass | Spatial vs. non-spatial estimates are reported side by side; development "no model beats (b)" vs. test "questioned" are both reported, with the reason (4 test departments) | — |
 | F1 plausible against outside numbers | **flag** | The development frame has 2,835,795 households. The INE counted 3,275,931 in 2018 (all departments; via a secondary source), so the development share is plausible. No outside figure for the share of households with a 2008–2018 emigrant was found | check against the INE table of households by number of emigrants (Anzueto, UN migration-statistics forum 2023) during audit 3.2 |
@@ -80,12 +80,16 @@ audit's 83 counted a different set of 5.
 
 ## Blocked claims (now)
 
-- None blocked outright. Every flagged claim now carries its disclosure beside the number it affects.
+- **Reopened 2026-12-24 (E1):** no claim may say it holds without the municipalities affected by later splits, over
+  2009–2018, or for either bound on undeclared years, until those runs exist. No public page says so.
+- Nothing else is blocked. Every flagged claim carries its disclosure beside the number it affects.
 - What stays weak, as written in the results docs: education and the border distance (they fail Holm, and the border
   fails both spatial graphs); earlier emigration (between 18 departments, and it fails both spatial graphs); any GP
   reading (intervals from the kernel alone where the noise sits at its floor).
 
 ## Still open
+
+0. **The three promised sensitivity runs of E1** (added 2026-12-24; `docs/plans/REVIEW-FIXES.md`, PR C).
 
 1. ~~The spatial stability refits (200 subsets per spatial model).~~ Done 2026-12-15 (`docs/rule-spatial-stability.md`,
    B-049, B-053): 4,000 fits, none failed, no R warnings. Urban share held on both graphs; education held on Delaunay

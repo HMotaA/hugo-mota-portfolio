@@ -114,8 +114,22 @@ describe("ScrollMap steps", () => {
     expect(current()).toBe("2");
     expect(container.querySelector(".map-flights")).not.toBeNull();
     expect(container.querySelector(".map-legend-lines")).not.toBeNull();
+    act(() => FakeIO.last?.show(2, 0.1));
     act(() => FakeIO.last?.show(1));
     expect(container.querySelector(".map-flights")).toBeNull();
+  });
+
+  it("keeps the step most in view when only a less visible one reports a change", async () => {
+    vi.stubGlobal("IntersectionObserver", FakeIO);
+    serve();
+    const { container } = render(<ScrollMap base="/b/" />);
+    await waitFor(() => expect(container.querySelector("svg.map-stage")).not.toBeNull());
+    const current = () => container.querySelector('.map-steps > li[aria-current="step"]')?.getAttribute("data-step");
+    act(() => FakeIO.last?.show(2, 1));
+    act(() => FakeIO.last?.show(3, 0.35));
+    expect(current()).toBe("2");
+    act(() => FakeIO.last?.show(2, 0.3));
+    expect(current()).toBe("3");
   });
 
   it("keeps the current step when no paragraph is in view", async () => {
@@ -158,13 +172,13 @@ describe("ScrollMap table", () => {
     expect(yrs[0]).toBe("200813,584");
     expect(yrs[11]).toBe("Not declared12,368");
     expect(tables[2]?.querySelector("caption")?.textContent).toBe(
-      "Municipalities by emigration in 2018 against the 2002 prediction (90% level)",
+      "Municipalities by 2008–2018 emigration against the 2002 prediction (90% level)",
     );
     expect([...(tables[2]?.querySelectorAll("tbody tr") ?? [])].map((r) => r.textContent)).toEqual([
       "More than predicted15",
       "Less than predicted10",
       "No clear gap289",
-      "Too few households to publish17",
+      "Too few to publish17",
     ]);
     fireEvent.click(button);
     expect(container.querySelectorAll("table")).toHaveLength(0);
