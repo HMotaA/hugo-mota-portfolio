@@ -15,7 +15,7 @@ in effect had none. `docs/results-part4.md` section 7 said that these variances 
 
 - **Same model, data, terms and engine.** Only the search changes: the SDs are fixed, the score is read, and a quadratic on the log SDs finds the lowest
   score (`fit.R`), repeated until the SDs move by less than 10%.
-- **Data:** the 18 development departments, from the file already extracted for `docs/checks/cluster-intervals/part4_departments.py`. No sealed file is read again, so the
+- **Data:** the 18 development departments, from a file of cells extracted before (not in this repository). No sealed file is read again, so the
   score on the 4 departments set aside is **not** redone here: that is Hugo's decision.
 - **Outputs:** the 41 coefficients; intervals leaving out each department (t, 17 degrees of freedom) with Holm over the 12 conditions; the four slopes that may differ by department; the
   held-out predictions of the 18 folds with their calibration; the recalibration map of Amendment 1 and the rates it gives; then the 200 refits behind the published intervals.
@@ -52,8 +52,8 @@ Municipal conditions, odds ratio per standard deviation:
 | Housing | 1.33 (1.08–1.64) | 0.07 | 1.12 (0.90–1.41) | 1.00 | 1.12 (0.80–1.58) | 1.00 |
 
 - **One published verdict changes:** with the published kind of interval, the urban share survives Holm. With departments left out, none of the 12 does, before or after the correction.
-- **Slopes that may differ by department** (t, 17 degrees of freedom): women against men 0.25 (0.19–0.34), education 1.50 (1.03–2.17), farm work 1.32 (1.04–1.67), urban share 0.78 (0.60–1.02). The near-zero spreads
-  reported this morning for farm work and the urban share were the same fault: they are 0.24 and 0.25.
+- **Slopes that may differ by department** (t, 17 degrees of freedom): women against men 0.25 (0.19–0.34), education 1.50 (1.03–2.17), farm work 1.32 (1.04–1.67), urban share 0.78 (0.60–1.02). The usual call gave
+  near-zero spreads for farm work and the urban share, the same fault: they are 0.24 and 0.25.
 - **Validation:** on made-up data, the usual call finds a department SD of 0.46 with few rows and 0.0006 when the same data are split into many sparse rows, and says "converged" both times. The corrected search gives
   0.4639 in both, and the same urban coefficient to seven decimals.
 - **Precision:** the score carries noise of about 0.1 from the fitting tolerance, so the SDs are known to a few percent, not better. The coefficients do not move at that scale.
