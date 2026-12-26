@@ -3,9 +3,9 @@
 Descriptive, computed after the results. The method and the reading rule are in RULE.md, committed before any
 coefficient. Run from the project root, in this order:
     .venv/bin/python docs/checks/people-target/people_target.py base    # the 2002 population against the printed totals
-    .venv/bin/python docs/checks/people-target/people_target.py engine  # the faster engine against gam, simulated counts
+    .venv/bin/python docs/checks/people-target/people_target.py engine  # bam against gam, simulated counts
     .venv/bin/python docs/checks/people-target/people_target.py plant   # simulated counts only
-    .venv/bin/python docs/checks/people-target/people_target.py real    # the real counts; refuses if a check did not pass
+    .venv/bin/python docs/checks/people-target/people_target.py real    # real counts; refuses if a check failed
 """
 
 import json

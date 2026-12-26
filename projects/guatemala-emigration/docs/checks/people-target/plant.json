@@ -1,0 +1,7 @@
+{
+ "recovered": true,
+ "coverage_planted": 0.946,
+ "coverage_null": 0.95,
+ "missing_offset_caught": true,
+ "pass": true
+}
