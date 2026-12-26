@@ -98,8 +98,9 @@ distance to the capital (17) and earlier emigration (17). No theme index passes 
 emigration; it agrees with the per-theme models only in pointing at geography and earlier emigration.
 
 **Errors per held-out department** (`reports/prediccion/errores_departamento.csv`, mean absolute error in points):
-- Department 13 (31 municipalities, the largest fold) has the largest misses for every model: 5.7 (e, linear) to
-  9.5 (a); department 9 (24 municipalities) is next, 5.0 to 8.1.
+- Department 13 (31 municipalities, the largest fold) has the largest misses for (a) and (b), and large ones
+  for every model: 5.7 (e, linear) to 9.5 (a). Department 9 (24 municipalities) follows, 5.0 to 8.1, the largest for
+  (e). The largest are in department 17 for (c), 7.1, and in department 8 for (d) and (e, linear), 6.5.
 - Model (c) fails on department 17 (12 municipalities): 7.1 points against 0.75 to 1.6 for the others; its fixed part
   extrapolates badly there. Model (d) fails on department 8 (8 municipalities): 6.5 against 1.7 for (a).
 - No model is best everywhere, which is what the wide intervals of the comparison already say.

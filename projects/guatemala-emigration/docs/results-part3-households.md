@@ -24,7 +24,7 @@ resamples; amendment-1 upper bound beside it):
 
 | Type | Main run | Upper bound | Without unlisted households | Without the rebuild |
 |---|---|---|---|---|
-| 1 | 2.7% (2.3–3.2) | 3.5% | 2.7% | 3.8% |
+| 1 | 2.7% (2.3–3.2) | 3.4% | 2.7% | 3.8% |
 | 2 | 3.8% (3.2–4.5) | 4.6% | 3.8% | 3.7% |
 | 3 | **7.2% (6.1–8.5)** | 9.8% | 7.3% | 4.1% |
 

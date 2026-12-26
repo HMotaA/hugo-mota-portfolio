@@ -216,7 +216,7 @@ association resting on 18 values, as in Part 2.
 
 | Run | What changes | Model rates against the main run |
 |---|---|---|
-| (b) bounding run | emigrants with an unknown year (9999) given a year drawn from their municipality's declared years, 20 imputations | 1% to 12% higher in crossings 1, 2, 5, 6 and 7; 6% to 13% lower for "other" identity households (0.87 to 0.94 times) and up to 13% higher for the rest; 0.80 to 1.29 times by department (8% to 20% lower in departments 6, 20, 21 and 22); the 20 imputations differ by up to 2.2% (crossing 1) |
+| (b) bounding run | emigrants with an unknown year (9999) given a year drawn from their municipality's declared years, 20 imputations | 1% to 12% higher in crossings 1, 2, 5, 6 and 7; 6% to 13% lower for "other" identity households in crossing 3 (0.87 to 0.94 times), 3% to 17% lower in crossing 4 (0.83 to 0.97 times) and up to 13% higher for the rest; 0.80 to 1.29 times by department (8% to 20% lower in departments 6, 20, 21 and 22); the 20 imputations differ by up to 2.2% (crossing 1) |
 | Without unlisted households | households that declared more emigrants than they listed are left out | from 2.4% lower to 0.5% higher (crossings 1 and 2) |
 | Extended model | adult schooling added | from 3.9% lower to 3.0% higher (crossings 1 and 2) |
 
@@ -227,7 +227,7 @@ for those cells.
 
 **Adult schooling (extended model, crossing 9), "possibly shaped by who left":** schooling is the highest level
 among household members aged 25 and over in 2018, after the emigrants had gone. Men 20–29 in households whose adults
-had no schooling or only pre-primary left at 1.24% a year, against 0.21% where an adult had secondary school or more (model 0.63% and
+had no schooling or only pre-primary left at 1.23% a year, against 0.21% where an adult had secondary school or more (model 0.63% and
 0.25%). The "no adult aged 25+ or not declared" group is not a schooling level and is not read: for men 30–44 it
 shows 16.4% a year on 4,351 person-years, because a household whose only adult left has, by construction, no adult
 left to report.

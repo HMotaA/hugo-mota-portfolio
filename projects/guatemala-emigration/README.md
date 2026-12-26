@@ -47,7 +47,7 @@ neighbouring municipalities resemble each other.
    and the model behind the map missed its calibration limits (slope 0.70, limits 0.8 to 1.2).
 4. **Large households with young children had an emigrant about twice as often, when emigrants are counted back
    into their household**
-   ([Part 3, households](docs/results-part3-households.md)). Of 3 household types, the largest one (99% have 5 or
+   ([Part 3, households](docs/results-part3-households.md)). Of 3 household types, the one with the most people per household (99% have 5 or
    more people, 75% have 3 or more children under 10) had an emigrant who left in 2008–2018 in 7.2% of households (4.1%
    to 10.7% when whole departments are resampled), against 3.83% in all 18 development departments. The site's 4.03% is
    for the published municipalities of all 22 departments. Part of that gap is size alone: a bigger household
