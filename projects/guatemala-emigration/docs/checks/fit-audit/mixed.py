@@ -21,8 +21,12 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).parent
-PARTS = {"plain": ["dep", "muni"], "slope": ["dep", "muni", "slope"], "slope_first": ["dep", "muni", "slope"],
-         "spatial": ["dep", "muni", "map"]}
+PARTS = {
+    "plain": ["dep", "muni"],
+    "slope": ["dep", "muni", "slope"],
+    "slope_first": ["dep", "muni", "slope"],
+    "spatial": ["dep", "muni", "map"],
+}
 
 
 def model(job: jb.Job) -> tuple[lp.Model, list[str]]:
@@ -49,8 +53,17 @@ def repeat(job: jb.Job, engine: str = "gam") -> dict[str, float]:
     with tempfile.TemporaryDirectory(dir=os.environ["AUDIT_TMP"]) as tmp:
         src, dst = Path(tmp) / "d.csv", Path(tmp) / "o.csv"
         job.data[["muni_2002", "departamento", "y", "n", *job.terms]].to_csv(src, index=False)
-        cmd = ["Rscript", str(HERE / "published.R"), str(src), str(dst), job.form, job.family, engine,
-               job.graph or "none", ",".join(job.terms)]
+        cmd = [
+            "Rscript",
+            str(HERE / "published.R"),
+            str(src),
+            str(dst),
+            job.form,
+            job.family,
+            engine,
+            job.graph or "none",
+            ",".join(job.terms),
+        ]
         p = subprocess.run(cmd, capture_output=True, text=True, check=False)
         if p.returncode:
             raise RuntimeError(f"{job.id}: {p.stderr[-500:]}")
@@ -80,15 +93,25 @@ def audit(job: jb.Job, r: dict[str, float]) -> dict:
     old = np.array([r["b:(Intercept)"], *(r["b:" + t] for t in job.terms)])
     old_se = np.array([r["se:(Intercept)"], *(r["se:" + t] for t in job.terms)])
     own = [1 + job.terms.index(t) for t in job.published if t in job.terms]
-    out = {"id": job.id, "doc": job.doc, "script": job.script, "form": job.form, "family": job.family,
-           "converged": r["converged"], "reml": r["reml"], "gap": best["crit"] - pub["crit"],
-           "starts": best["starts"], "names": names, "sd_published": [r[f"sd:{n}"] for n in names],
-           "sd_best": np.exp(best["log_sd"][: len(names)]).tolist(),
-           "theta": [r["theta"], float(np.exp(best["log_sd"][-1]))] if job.family == "nb" else None,
-           "gap_to_printed": max((abs(r["b:" + t] - v) for t, v in job.published.items() if t in job.terms), default=None),
-           "same_sds_coef": float(np.abs(pub["beta"][:k] - old).max()),
-           "own": {job.terms[i - 1]: [old[i], old_se[i], best["beta"][i], se[i]] for i in own},
-           "largest_change": float(np.abs(best["beta"][:k] - old).max())}
+    out = {
+        "id": job.id,
+        "doc": job.doc,
+        "script": job.script,
+        "form": job.form,
+        "family": job.family,
+        "converged": r["converged"],
+        "reml": r["reml"],
+        "gap": best["crit"] - pub["crit"],
+        "starts": best["starts"],
+        "names": names,
+        "sd_published": [r[f"sd:{n}"] for n in names],
+        "sd_best": np.exp(best["log_sd"][: len(names)]).tolist(),
+        "theta": [r["theta"], float(np.exp(best["log_sd"][-1]))] if job.family == "nb" else None,
+        "gap_to_printed": max((abs(r["b:" + t] - v) for t, v in job.published.items() if t in job.terms), default=None),
+        "same_sds_coef": float(np.abs(pub["beta"][:k] - old).max()),
+        "own": {job.terms[i - 1]: [old[i], old_se[i], best["beta"][i], se[i]] for i in own},
+        "largest_change": float(np.abs(best["beta"][:k] - old).max()),
+    }
     if job.test is not None:
         rate = (job.test["y"] / job.test["n"]).to_numpy(float)
         a, b = errors(job, old), errors(job, best["beta"])

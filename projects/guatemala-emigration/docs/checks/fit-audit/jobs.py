@@ -75,19 +75,40 @@ def part2_jobs(frame: pd.DataFrame) -> Iterator[Job]:
     pub = published(CHECKS / "cluster-intervals/part2_departments.csv", "pendiente_aleatoria")
     for (m, t), v in pub.items():
         if t != part2.EARLIER:
-            yield Job(f"CI-slope-{t}", "docs/results-part2.md", "docs/checks/cluster-intervals/slopes.R", frame,
-                      first(m, t), "slope_first", published={t: v})
+            yield Job(
+                f"CI-slope-{t}",
+                "docs/results-part2.md",
+                "docs/checks/cluster-intervals/slopes.R",
+                frame,
+                first(m, t),
+                "slope_first",
+                published={t: v},
+            )
     yield Job("P2-allthemes", doc, "src/spatial.R", frame, pb.INPUTS)
     for g, path in GRAPHS.items():
         folder = "reports/espacial" if g == "delaunay" else "reports/espacial_knn5"
         pub = published(f"{folder}/sensibilidad_espacial.csv")
         for name, terms in theme_specs().items():
-            yield Job(f"P2-map-{g}-{name}", doc, "src/spatial.R", frame, terms, "spatial", graph=path,
-                      published=own(pub, name))
+            yield Job(
+                f"P2-map-{g}-{name}",
+                doc,
+                "src/spatial.R",
+                frame,
+                terms,
+                "spatial",
+                graph=path,
+                published=own(pub, name),
+            )
 
 
-def fold_jobs(data: pd.DataFrame, geo: pd.DataFrame, config: dict, prefix: str,  # noqa: PLR0913
-              hist: pd.DataFrame | None = None, pred: pd.DataFrame | None = None) -> Iterator[Job]:
+def fold_jobs(
+    data: pd.DataFrame,
+    geo: pd.DataFrame,
+    config: dict,
+    prefix: str,  # noqa: PLR0913
+    hist: pd.DataFrame | None = None,
+    pred: pd.DataFrame | None = None,
+) -> Iterator[Job]:
     """Prediction model (c) on the 18 folds, with municipal history added when given."""
     doc = "docs/results-prediction.md" if hist is None else "docs/checks/municipal-history/README.md"
     for g in sorted(data["departamento"].unique()):
@@ -115,8 +136,14 @@ def sensitivity_jobs(data: pd.DataFrame, geo: pd.DataFrame, config: dict) -> Ite
         frame = part2.model_frame(d, geo, config)
         pub = published("reports/sensibilidad/modelos_tema.csv", corrida=run)
         for name, terms in part2.model_specs():
-            yield Job(f"SENS-{run}-theme-{name}", "docs/results-part2.md", "src/glmm.R (src/sensitivity.py)", frame,
-                      terms, published=own(pub, name))
+            yield Job(
+                f"SENS-{run}-theme-{name}",
+                "docs/results-part2.md",
+                "src/glmm.R (src/sensitivity.py)",
+                frame,
+                terms,
+                published=own(pub, name),
+            )
     for run, d in runs.items():
         for j in fold_jobs(d, geo, config, f"SENS-{run}-c-fold"):
             j.main = False
@@ -138,8 +165,15 @@ def people_jobs(frame: pd.DataFrame, data: pd.DataFrame) -> Iterator[Job]:
     slope = published(here / "addendum_slope.csv")
     nb, nbs = published(here / "addendum_nb.csv"), published(here / "addendum_nb.csv", "pendiente_aleatoria")
     for name, terms in theme_specs().items():
-        yield Job(f"PT-poisson-{name}", doc, "docs/checks/people-target/people.R", people, terms, family="poisson",
-                  published=own(pub, name))
+        yield Job(
+            f"PT-poisson-{name}",
+            doc,
+            "docs/checks/people-target/people.R",
+            people,
+            terms,
+            family="poisson",
+            published=own(pub, name),
+        )
         yield Job(f"PT-nb-{name}", doc, script, people, terms, family="nb", published=own(nb, name))
     for m, t in slope:
         if t != part2.EARLIER:
@@ -151,18 +185,37 @@ def people_jobs(frame: pd.DataFrame, data: pd.DataFrame) -> Iterator[Job]:
             yield Job(f"PT-map-{g}-{name}", doc, script, people, terms, "spatial", "poisson", path, own(pub, name))
     growth = pd.read_csv("data/crosswalk/growth_check.csv", usecols=["code", "g"]).set_index("code")["g"]
     base = pd.read_csv(here / "addendum_base.csv")
-    for run, col, extra in (("hogares 2002", "b1__total_hogares", []), ("hogares 2018", "hogares", []),
-                            ("personas 2002 + crecimiento", "a1__poblacion_total", ["crecimiento"])):
+    for run, col, extra in (
+        ("hogares 2002", "b1__total_hogares", []),
+        ("hogares 2018", "hogares", []),
+        ("personas 2002 + crecimiento", "a1__poblacion_total", ["crecimiento"]),
+    ):
         f = on(col).assign(crecimiento=np.log(frame["muni_2002"].map(growth)))
         t = base[base["corrida"] == run]
         same = t[t["forma"] == "misma pendiente"]
         for name, terms in theme_specs().items():
             mine = same[(same["modelo"] == name)]
-            yield Job(f"PT-base-{run.replace(' ', '_')}-{name}", doc, script, f, terms + extra, family="poisson",
-                      published=dict(zip(mine["termino"], mine["estimado"], strict=True)), main=name == "Urban")
+            yield Job(
+                f"PT-base-{run.replace(' ', '_')}-{name}",
+                doc,
+                script,
+                f,
+                terms + extra,
+                family="poisson",
+                published=dict(zip(mine["termino"], mine["estimado"], strict=True)),
+                main=name == "Urban",
+            )
         mine = t[t["forma"] != "misma pendiente"]
-        yield Job(f"PT-base-{run.replace(' ', '_')}-slope-Urban", doc, script, f, first("Urban", "Urban__urbana") + extra,
-                  "slope", "poisson", published=dict(zip(mine["termino"], mine["estimado"], strict=True)))
+        yield Job(
+            f"PT-base-{run.replace(' ', '_')}-slope-Urban",
+            doc,
+            script,
+            f,
+            first("Urban", "Urban__urbana") + extra,
+            "slope",
+            "poisson",
+            published=dict(zip(mine["termino"], mine["estimado"], strict=True)),
+        )
 
 
 def history_jobs(data: pd.DataFrame, geo: pd.DataFrame, config: dict, frame: pd.DataFrame) -> Iterator[Job]:
@@ -178,8 +231,12 @@ def history_jobs(data: pd.DataFrame, geo: pd.DataFrame, config: dict, frame: pd.
         for name, terms in a.SPECS:
             yield Job(f"MH-{v}-{name}", doc, "src/glmm.R (associate.py)", f, terms, published=own(pub, name))
     q = pd.read_csv(HISTORY / "quality.csv")
-    pairs = {"listing": ("visible", "declaring"), "declaring": ("remit_declaring", "remit"),
-             "emigrants_unlisted": ("unlisted", "told"), "emigrants_undated": ("undated", "told")}
+    pairs = {
+        "listing": ("visible", "declaring"),
+        "declaring": ("remit_declaring", "remit"),
+        "emigrants_unlisted": ("unlisted", "told"),
+        "emigrants_undated": ("undated", "told"),
+    }
     for name, (k, n) in pairs.items():
         t = q[["muni_2002", "departamento"]].assign(y=q[k], n=q[n])
         yield Job(f"MH-quality-{name}", doc, "docs/checks/municipal-history/quality.R", t[t["n"] > 0], [])
@@ -200,12 +257,26 @@ def shape_jobs(scratch: Path) -> Iterator[Job]:
     for t in tests:
         sub, terms = sl.test_frame(f, t)
         sub = sub.copy()
-        yield Job(f"US-{t.name}", doc, "docs/checks/urban-shape/extra.R", sub, terms,
-                  published={terms[0]: pub.loc[t.name, "estimate"] / t.scale})
+        yield Job(
+            f"US-{t.name}",
+            doc,
+            "docs/checks/urban-shape/extra.R",
+            sub,
+            terms,
+            published={terms[0]: pub.loc[t.name, "estimate"] / t.scale},
+        )
         path = scratch / f"edges_{t.name}.csv"
         us.edges_for(sub, bool(t.rows.all())).to_csv(path, index=False)
-        yield Job(f"US-map-{t.name}", doc, "docs/checks/urban-shape/extra.R", sub, terms, "spatial", graph=str(path),
-                  published={terms[0]: pub.loc[t.name, "spatial_estimate"] / t.scale})
+        yield Job(
+            f"US-map-{t.name}",
+            doc,
+            "docs/checks/urban-shape/extra.R",
+            sub,
+            terms,
+            "spatial",
+            graph=str(path),
+            published={terms[0]: pub.loc[t.name, "spatial_estimate"] / t.scale},
+        )
 
 
 def all_jobs(scratch: Path) -> list[Job]:
@@ -213,12 +284,26 @@ def all_jobs(scratch: Path) -> list[Job]:
     data, geo, config = tables()
     frame = part2.model_frame(data, geo, config)
     pred = pd.read_csv("reports/prediccion/predicciones.csv")
-    jobs = [*part2_jobs(frame), *fold_jobs(data, geo, config, "PRED-c-fold", pred=pred[pred["modelo"] == "c"]),
-            *people_jobs(frame, data), *history_jobs(data, geo, config, frame), *shape_jobs(scratch),
-            *sensitivity_jobs(data, geo, config)]
+    jobs = [
+        *part2_jobs(frame),
+        *fold_jobs(data, geo, config, "PRED-c-fold", pred=pred[pred["modelo"] == "c"]),
+        *people_jobs(frame, data),
+        *history_jobs(data, geo, config, frame),
+        *shape_jobs(scratch),
+        *sensitivity_jobs(data, geo, config),
+    ]
     xtr = frame[["muni_2002", "departamento", "y", "n"]].join(frame[pb.INPUTS])
-    jobs.append(Job("STEP9-c-training", "docs/results-prediction.md", "src/glmm_pred.R (src/step9.py)", xtr, pb.INPUTS,
-                    "spatial", graph=GRAPHS["delaunay"]))
+    jobs.append(
+        Job(
+            "STEP9-c-training",
+            "docs/results-prediction.md",
+            "src/glmm_pred.R (src/step9.py)",
+            xtr,
+            pb.INPUTS,
+            "spatial",
+            graph=GRAPHS["delaunay"],
+        )
+    )
     if len({j.id for j in jobs}) != len(jobs):
         raise ValueError("two jobs share an id")
     # maps are slow in mgcv; the sensitivity folds publish only a summary: last
@@ -228,4 +313,6 @@ def all_jobs(scratch: Path) -> list[Job]:
 
 if __name__ == "__main__":
     found = all_jobs(Path(sys.argv[1]))
-    sys.stdout.write(json.dumps({"jobs": len(found), "with a map term": sum(j.form == "spatial" for j in found)}) + "\n")
+    sys.stdout.write(
+        json.dumps({"jobs": len(found), "with a map term": sum(j.form == "spatial" for j in found)}) + "\n"
+    )

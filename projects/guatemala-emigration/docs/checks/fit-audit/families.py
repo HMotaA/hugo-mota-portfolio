@@ -29,8 +29,20 @@ import mixed
 
 from src import part2
 
-COLUMNS = ["fit_id", "doc", "script", "tool", "criterion_published", "criterion_best", "component", "sd_published",
-           "sd_checked", "second_method", "verdict", "note"]
+COLUMNS = [
+    "fit_id",
+    "doc",
+    "script",
+    "tool",
+    "criterion_published",
+    "criterion_best",
+    "component",
+    "sd_published",
+    "sd_checked",
+    "second_method",
+    "verdict",
+    "note",
+]
 STARTS = np.log(np.array([[0.8, 0.6], [0.8, 0.02], [0.3, 1.5], [1.5, 0.1], [0.05, 0.05]]))  # municipality, department
 LIMIT = 0.1
 SIMULATED = 60  # sets per arm; set from the running time, before any was read
@@ -53,8 +65,9 @@ def criterion(x: np.ndarray, start: np.ndarray, y: np.ndarray, n: np.ndarray, th
     return float(fitter.mode(x, x[:, 0].copy(), start, y, n, theta, eta)[0])
 
 
-def best(x: np.ndarray, start: np.ndarray, y: np.ndarray, n: np.ndarray,
-         slope: bool = False) -> tuple[np.ndarray, np.ndarray, float, int]:
+def best(
+    x: np.ndarray, start: np.ndarray, y: np.ndarray, n: np.ndarray, slope: bool = False
+) -> tuple[np.ndarray, np.ndarray, float, int]:
     """Return coefficients, log SDs and criterion of the best of the five starts, and how many starts reach it."""
     found = []
     for s in STARTS:
@@ -67,8 +80,15 @@ def best(x: np.ndarray, start: np.ndarray, y: np.ndarray, n: np.ndarray,
 
 def row(fit_id: str, doc: str, script: str, tool: str, method: str, ok: bool, note: str) -> dict:  # noqa: PLR0913
     """Return one family row of fits.csv."""
-    return dict.fromkeys(COLUMNS, "") | {"fit_id": fit_id, "doc": doc, "script": script, "tool": tool,
-                                         "second_method": method, "verdict": "ok" if ok else "wrong", "note": note}
+    return dict.fromkeys(COLUMNS, "") | {
+        "fit_id": fit_id,
+        "doc": doc,
+        "script": script,
+        "tool": tool,
+        "second_method": method,
+        "verdict": "ok" if ok else "wrong",
+        "note": note,
+    }
 
 
 def save(scratch: Path, step: str, rows: list[dict]) -> None:
@@ -108,8 +128,13 @@ def evidence(z: tuple, sds: np.ndarray, names: tuple[str, ...] = ("muni", "dep")
     """Compare one published refit with the best one; return the best coefficients and what the columns need."""
     b, theta, top, _ = best(*z)
     old = criterion(*z, np.log(np.maximum(np.asarray(sds, dtype=float), 1e-3)))
-    return b, {"names": names, "old": old, "best": max(top, old), "sds": list(map(float, sds)),
-               "sds_best": np.exp(theta).tolist()}
+    return b, {
+        "names": names,
+        "old": old,
+        "best": max(top, old),
+        "sds": list(map(float, sds)),
+        "sds_best": np.exp(theta).tolist(),
+    }
 
 
 def with_worst(base: dict, refits: list[dict], extra: str = "") -> list[dict]:
@@ -119,9 +144,19 @@ def with_worst(base: dict, refits: list[dict], extra: str = "") -> list[dict]:
     over = int(sum(g > LIMIT for g in gaps))
     many = f"columns: the worst of {len(refits)} refits; {over} over the limit. " if len(refits) > 1 else ""
     note = many + extra + base["note"]
-    return [base | {"component": c, "criterion_published": round(-w["old"], 4), "criterion_best": round(-w["best"], 4),
-                    "sd_published": round(x, 4), "sd_checked": round(v, 4), "verdict": "wrong" if over else "ok",
-                    "note": note} for c, x, v in zip(w["names"], w["sds"], w["sds_best"], strict=True)]
+    return [
+        base
+        | {
+            "component": c,
+            "criterion_published": round(-w["old"], 4),
+            "criterion_best": round(-w["best"], 4),
+            "sd_published": round(x, 4),
+            "sd_checked": round(v, 4),
+            "verdict": "wrong" if over else "ok",
+            "note": note,
+        }
+        for c, x, v in zip(w["names"], w["sds"], w["sds_best"], strict=True)
+    ]
 
 
 def study_sds(frame: pd.DataFrame, specs: list, engine: str) -> dict[str, np.ndarray]:
@@ -142,11 +177,17 @@ def subsets(scratch: Path, processes: int) -> None:
             share = float((np.sign(got[(r.modelo, r.termino)]) == np.sign(r.estimado)).mean())
             sd = got[(r.modelo, "_sd_dep")]
             side = (share >= part2.MIN_SIGN) == (r.signo_estable >= part2.MIN_SIGN)
-            base = row(f"SUBSETS-{run}-{r.modelo}-{r.termino}", "docs/results-part2.md", "src/part2.py;src/glmm.R",
-                       "mgcv bam fREML, 200 subsets of departments", FAST, True,
-                       f"sign kept in {200 * r.signo_estable:.0f} of 200 as published, {200 * share:.0f} at the best "
-                       f"fits of all 200; 80% rule {'same' if side else 'CHANGES'}; department SD at the best fits "
-                       f"{sd.min():.2f} to {sd.max():.2f}")
+            base = row(
+                f"SUBSETS-{run}-{r.modelo}-{r.termino}",
+                "docs/results-part2.md",
+                "src/part2.py;src/glmm.R",
+                "mgcv bam fREML, 200 subsets of departments",
+                FAST,
+                True,
+                f"sign kept in {200 * r.signo_estable:.0f} of 200 as published, {200 * share:.0f} at the best "
+                f"fits of all 200; 80% rule {'same' if side else 'CHANGES'}; department SD at the best fits "
+                f"{sd.min():.2f} to {sd.max():.2f}",
+            )
             rows += with_worst(base, refits[f"{run}|{r.modelo}"], "bam repeated on some of the 200 only. ")
     save(scratch, "subsets", rows)
 
@@ -174,16 +215,24 @@ def compare_jack(ids: tuple[str, str, str, str], got: tuple, shown: tuple) -> di
     """Compare a recomputed interval with the printed one; return the family row."""
     fit_id, doc, script, tool = ids
     crosses = (got[1] * got[2] > 0) != (shown[1] * shown[2] > 0)
-    return row(fit_id, doc, script, tool, FAST, True,
-               f"se {shown[0]:.4f}, interval {shown[1]:.4f} to {shown[2]:.4f} as published; at the best fits "
-               f"{got[0]:.4f}, {got[1]:.4f} to {got[2]:.4f}; side of 0 {'CHANGES' if crosses else 'same'}")
+    return row(
+        fit_id,
+        doc,
+        script,
+        tool,
+        FAST,
+        True,
+        f"se {shown[0]:.4f}, interval {shown[1]:.4f} to {shown[2]:.4f} as published; at the best fits "
+        f"{got[0]:.4f}, {got[1]:.4f} to {got[2]:.4f}; side of 0 {'CHANGES' if crosses else 'same'}",
+    )
 
 
 def every_sds(frame: pd.DataFrame, specs: list, engine: str) -> dict[int, dict]:
     """Run the study's own calls on all departments (gam) and without each one."""
     deps = sorted(int(g) for g in frame["departamento"].unique())
     return {0: study_sds(frame, specs, "gam")} | {
-        g: study_sds(frame[frame["departamento"] != g], specs, engine) for g in deps}
+        g: study_sds(frame[frame["departamento"] != g], specs, engine) for g in deps
+    }
 
 
 def jackknife(scratch: Path, _: int) -> None:
@@ -194,8 +243,12 @@ def jackknife(scratch: Path, _: int) -> None:
     sds = every_sds(frame, part2.model_specs()[:10], "gam")
     for r in pd.read_csv("docs/checks/cluster-intervals/part2_departments.csv").itertuples():
         full, rest, seen = left_out(frame, jb.first(r.modelo, r.termino), sds, r.modelo)
-        ids = (f"JACK-CI-{r.termino}", "docs/results-part2.md",
-               "docs/checks/cluster-intervals/part2_departments.py;src/glmm.R", "mgcv gam REML, 18 refits")
+        ids = (
+            f"JACK-CI-{r.termino}",
+            "docs/results-part2.md",
+            "docs/checks/cluster-intervals/part2_departments.py;src/glmm.R",
+            "mgcv gam REML, 18 refits",
+        )
         rows += with_worst(compare_jack(ids, jack(full, rest), (r.ee_jack, r.ic_inf_jack, r.ic_sup_jack)), seen)
     sys.path[:0] = ["docs/checks/municipal-history", "docs/checks/cluster-intervals", "docs/checks/urban-shape"]
     import associate as a  # noqa: PLC0415 - checks' own modules, found only after the line above
@@ -210,8 +263,12 @@ def jackknife(scratch: Path, _: int) -> None:
         for r in t[t["version"] == v].itertuples():
             terms = dict(a.SPECS)[r.modelo]
             full, rest, seen = left_out(f, [r.termino, *(x for x in terms if x != r.termino)], sds, r.modelo)
-            ids = (f"JACK-MH-{v}-{r.modelo}", "docs/checks/municipal-history/README.md",
-                   "docs/checks/municipal-history/associate.py;src/glmm.R", "mgcv gam REML, then bam fREML in 18 refits")
+            ids = (
+                f"JACK-MH-{v}-{r.modelo}",
+                "docs/checks/municipal-history/README.md",
+                "docs/checks/municipal-history/associate.py;src/glmm.R",
+                "mgcv gam REML, then bam fREML in 18 refits",
+            )
             rows += with_worst(compare_jack(ids, jack(full, rest), (r.se, r.lo, r.hi)), seen)
             if v != "any" and r.modelo.endswith("+h"):
                 full, rest, seen = left_out(f, jb.first(r.modelo[:-2], r.termino), sds, r.modelo[:-2])
@@ -226,14 +283,22 @@ def jackknife(scratch: Path, _: int) -> None:
         full, rest, seen = left_out(sub, terms, sds, u.name)
         got = jack(full * u.scale, rest * u.scale)
         r = shown.loc[u.name]
-        ids = (f"JACK-US-{u.name}", "docs/checks/urban-shape/README.md", "docs/checks/urban-shape/run.py;src/glmm.R",
-               "mgcv gam REML, 17 or 18 refits")
+        ids = (
+            f"JACK-US-{u.name}",
+            "docs/checks/urban-shape/README.md",
+            "docs/checks/urban-shape/run.py;src/glmm.R",
+            "mgcv gam REML, 17 or 18 refits",
+        )
         rows += with_worst(compare_jack(ids, got, (r["se"], r["low"], r["high"])), seen)
         x, start, y, n = blocks(sub, terms)
         q = sl.pql(y, n, np.column_stack([x[:, -1], x[:, :-1]]), np.sort(sub["departamento"].to_numpy(), kind="stable"))
         b, e = evidence((x, start, y, n), np.array([q.sd_muni, q.sd_dep]))
-        ids = (f"US-pql-{u.name}", "docs/checks/urban-shape/README.md", "docs/checks/urban-shape/shape_lib.py",
-               "own PQL with REML variances (simulations only)")
+        ids = (
+            f"US-pql-{u.name}",
+            "docs/checks/urban-shape/README.md",
+            "docs/checks/urban-shape/shape_lib.py",
+            "own PQL with REML variances (simulations only)",
+        )
         note = f"on the real data, beside the Laplace fit: {q.beta[1] * u.scale:.4f} against {b[0] * u.scale:.4f}"
         pql += with_worst(row(*ids, FAST, True, note), [e])
     save(scratch, "jackknife", rows)
@@ -249,8 +314,13 @@ def rate_fit(args: tuple[jb.Job, int]) -> tuple[np.ndarray, dict]:
     old, top = m.at(np.log(np.array(at)))["crit"], m.best(np.log(np.array(at)), thorough=False)
     found = np.exp(top["log_sd"]).tolist()
     kinds = (*names, "theta (dispersion)") if job.family == "nb" else tuple(names)
-    return top["beta"][1 : 1 + len(job.terms)], {"names": kinds, "old": old, "best": max(old, top["crit"]), "sds": at,
-                                                 "sds_best": found}
+    return top["beta"][1 : 1 + len(job.terms)], {
+        "names": kinds,
+        "old": old,
+        "best": max(old, top["crit"]),
+        "sds": at,
+        "sds_best": found,
+    }
 
 
 def rates(scratch: Path, processes: int, family: str) -> None:
@@ -262,8 +332,14 @@ def rates(scratch: Path, processes: int, family: str) -> None:
     deps = sorted(f["departamento"].unique())
     script = "docs/checks/people-target/addendum.R;docs/checks/people-target/addendum.py"
     doc = "docs/checks/people-target/README.md"
-    jobs = {(m, g): (jb.Job(f"{family}-{m}-{g}", doc, script, f if g == 0 else f[f["departamento"] != g], terms,
-                            family=family), g) for m, terms in jb.theme_specs().items() for g in [0, *deps]}
+    jobs = {
+        (m, g): (
+            jb.Job(f"{family}-{m}-{g}", doc, script, f if g == 0 else f[f["departamento"] != g], terms, family=family),
+            g,
+        )
+        for m, terms in jb.theme_specs().items()
+        for g in [0, *deps]
+    }
     with ProcessPoolExecutor(processes) as pool:
         got = dict(zip(jobs, pool.map(rate_fit, jobs.values()), strict=True))
     name = "addendum_jackknife" if family == "poisson" else "addendum_nb"
@@ -303,8 +379,15 @@ def simulated_arm(args: tuple[tuple, int]) -> list[dict]:
             t = fitter.fit(d["x"], d["x"][:, 0].copy(), d["start"], y, d["n"], begin)[2]
             _, top, crit, _ = best(*z, slope)
             old = criterion(*z, t)
-            out.append({"names": ("muni", "dep", "slope")[: len(t)], "old": old, "best": max(crit, old),
-                        "sds": np.exp(t).tolist(), "sds_best": np.exp(top).tolist()})
+            out.append(
+                {
+                    "names": ("muni", "dep", "slope")[: len(t)],
+                    "old": old,
+                    "best": max(crit, old),
+                    "sds": np.exp(t).tolist(),
+                    "sds_best": np.exp(top).tolist(),
+                }
+            )
     return out
 
 
@@ -314,10 +397,15 @@ def simulated(scratch: Path, processes: int) -> None:
     with ProcessPoolExecutor(processes) as pool:
         got = [g for x in pool.map(simulated_arm, [(a, SIMULATED) for a in ic.arms()]) for g in x]
     over = sum(g["best"] - g["old"] > LIMIT for g in got)
-    base = row("IC-simulated", "docs/checks/interval-coverage/README.md",
-               "docs/checks/interval-coverage/run.py;docs/checks/interval-coverage/fitter.py",
-               "own Newton fitter, one start", FAST, True,
-               f"the first {SIMULATED} sets of each arm, drawn again with the published seeds: {over / len(got):.2%}")
+    base = row(
+        "IC-simulated",
+        "docs/checks/interval-coverage/README.md",
+        "docs/checks/interval-coverage/run.py;docs/checks/interval-coverage/fitter.py",
+        "own Newton fitter, one start",
+        FAST,
+        True,
+        f"the first {SIMULATED} sets of each arm, drawn again with the published seeds: {over / len(got):.2%}",
+    )
     save(scratch, "simulated", with_worst(base, got))
 
 
@@ -332,7 +420,9 @@ def bias(scratch: Path, _: int) -> None:
     seen: list[dict] = []
     fit_as_published = study.fitter.fit
 
-    def watched(x: np.ndarray, _z: np.ndarray, start: np.ndarray, y: np.ndarray, n: np.ndarray, t0: np.ndarray) -> tuple:
+    def watched(
+        x: np.ndarray, _z: np.ndarray, start: np.ndarray, y: np.ndarray, n: np.ndarray, t0: np.ndarray
+    ) -> tuple:
         got = fit_as_published(x, _z, start, y, n, t0)
         z = (x, start, y, n)
         seen.append(evidence(z, np.exp(got[2]))[1])
@@ -350,9 +440,15 @@ def bias(scratch: Path, _: int) -> None:
             rng.standard_normal(size), rng.standard_t(17, size)  # the study draws its noise here: keep the sequence
     finally:
         study.fitter.fit = fit_as_published
-    base = row("BIAS-refits", f"{folder}/README.md", f"{folder}/bias.py;{folder}/fitter.py",
-               "own Newton fitter, one start", FAST, True,
-               "20 of the 1,000 draws of each of the 4 prior sets, 4 findings, with all departments and without each")
+    base = row(
+        "BIAS-refits",
+        f"{folder}/README.md",
+        f"{folder}/bias.py;{folder}/fitter.py",
+        "own Newton fitter, one start",
+        FAST,
+        True,
+        "20 of the 1,000 draws of each of the 4 prior sets, 4 findings, with all departments and without each",
+    )
     save(scratch, "bias", with_worst(base, seen))
 
 
@@ -405,10 +501,19 @@ def linear(scratch: Path, _: int) -> None:
         grid = np.exp(np.linspace(-7, 3, 2001))
         top = max((reml(r)[0], r) for r in grid)[1]
         old, new = reml(sd[1] / sd[0])[0], reml(top)
-        seen = {"names": ("muni", "dep"), "old": old, "best": max(old, new[0]), "sds": sd.tolist(),
-                "sds_best": [new[1], top * new[1]]}
-        ids = (f"PT-linear-{name}", "docs/checks/people-target/README.md", "docs/checks/people-target/people_target.py",
-               "statsmodels MixedLM REML")
+        seen = {
+            "names": ("muni", "dep"),
+            "old": old,
+            "best": max(old, new[0]),
+            "sds": sd.tolist(),
+            "sds_best": [new[1], top * new[1]],
+        }
+        ids = (
+            f"PT-linear-{name}",
+            "docs/checks/people-target/README.md",
+            "docs/checks/people-target/people_target.py",
+            "statsmodels MixedLM REML",
+        )
         rows += with_worst(row(*ids, "own REML profile, 2,001 ratios of the two SDs", True, "second path"), [seen])
     save(scratch, "linear", rows)
 
@@ -418,5 +523,11 @@ if __name__ == "__main__":
     if step in {"poisson", "nb"}:
         rates(folder, workers, step)
     else:
-        {"subsets": subsets, "jackknife": jackknife, "simulated": simulated, "bias": bias, "bam": bam, "linear": linear}[
-            step](folder, workers)
+        {
+            "subsets": subsets,
+            "jackknife": jackknife,
+            "simulated": simulated,
+            "bias": bias,
+            "bam": bam,
+            "linear": linear,
+        }[step](folder, workers)

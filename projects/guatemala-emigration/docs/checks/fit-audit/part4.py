@@ -2,7 +2,7 @@
 
 Usage, from the project root: .venv/bin/python docs/checks/fit-audit/part4.py <step> <scratch> [processes]
 Steps: load (the development cells into one compact file), run (resumable), rows.
-The published `bam(fREML, discrete = TRUE)` works on a linearised model with rounded inputs. Here the Laplace restricted
+The published `bam(fREML, discrete = TRUE)` works on a linearised model with rounded inputs. Here the restricted
 likelihood of the same model is computed from every cell: the cells enter through their totals by municipality and trait,
 so nothing is rounded. SDs by Nelder-Mead from two or three starts, one of them the published answer.
 """
@@ -48,9 +48,16 @@ def load(scratch: Path) -> None:
         names += [f"{k}{v}" for v in lv[1:]]
     m = d.groupby("muni_2002")[["dep", *INPUTS]].first()
     muni = d["muni_2002"].map({v: i for i, v in enumerate(m.index)}).to_numpy()
-    np.savez(scratch / "cells.npz", codes=np.column_stack(codes).astype(np.int16), muni=muni.astype(np.int32),
-             py=d["py"].to_numpy(float), ev=d["ev"].to_numpy(float), dep=m["dep"].to_numpy(),
-             x=m[INPUTS].to_numpy(float), names=np.array(names))
+    np.savez(
+        scratch / "cells.npz",
+        codes=np.column_stack(codes).astype(np.int16),
+        muni=muni.astype(np.int32),
+        py=d["py"].to_numpy(float),
+        ev=d["ev"].to_numpy(float),
+        dep=m["dep"].to_numpy(),
+        x=m[INPUTS].to_numpy(float),
+        names=np.array(names),
+    )
 
 
 @njit(cache=True)
@@ -134,8 +141,9 @@ class Part4:
             size += nd * log_sd[2]
         theta, change = self.theta.copy(), np.inf
         for _ in range(60):
-            ll, g_t, g_m, g_s, w_tt, w_mt, w_m = totals(self.codes, self.muni, self.dep, self.py, self.ev,
-                                                        *self.split(theta), self.keep)
+            ll, g_t, g_m, g_s, w_tt, w_mt, w_m = totals(
+                self.codes, self.muni, self.dep, self.py, self.ev, *self.split(theta), self.keep
+            )
             t, p = self.nt, self.np_
             h = np.zeros((len(theta), len(theta)))
             h[:t, :t] = w_tt.sum(axis=0)
@@ -164,9 +172,12 @@ class Part4:
         found = []
         for s in starts:
             s = np.clip(s, -7, 2)  # noqa: PLW2901 - the bounded start
-            o = minimize(lambda t: -self.at(np.clip(t, -7, 2))["crit"], s, method="Nelder-Mead",
-                         options={"xatol": 2e-3, "fatol": 1e-4,
-                                  "initial_simplex": np.vstack([s, *(s + 0.35 * np.eye(len(s)))])})
+            o = minimize(
+                lambda t: -self.at(np.clip(t, -7, 2))["crit"],
+                s,
+                method="Nelder-Mead",
+                options={"xatol": 2e-3, "fatol": 1e-4, "initial_simplex": np.vstack([s, *(s + 0.35 * np.eye(len(s)))])},
+            )
             found.append((-float(o.fun), np.clip(o.x, -7, 2)))
         top = max(found, key=lambda f: f[0])
         return top[0], top[1], [f[0] for f in found]
@@ -213,8 +224,18 @@ def one(args: tuple[str, tuple[int, ...], str, str]) -> str:
         return "kept"
     if not shown.exists():
         part = shown.with_suffix(".part")
-        subprocess.run(["Rscript", "docs/checks/fit-audit/part4_published.R", str(TRAIN), str(part),
-                        ",".join(map(str, left)) or "0", slope], check=True, capture_output=True)
+        subprocess.run(
+            [
+                "Rscript",
+                "docs/checks/fit-audit/part4_published.R",
+                str(TRAIN),
+                str(part),
+                ",".join(map(str, left)) or "0",
+                slope,
+            ],
+            check=True,
+            capture_output=True,
+        )
         part.rename(shown)
     t = pd.read_csv(shown).set_index("what")
     parts = ["dep", "muni"] + (["slope"] if slope != "none" else [])
@@ -230,11 +251,21 @@ def one(args: tuple[str, tuple[int, ...], str, str]) -> str:
     top, at, starts = m.best([np.log(np.array([0.6, 0.8, 0.3][:k])), np.log(np.maximum(sd, 1e-3))])
     new = m.at(at)
     new_b, new_se = m.table(new["chol"])
-    out = {"left_out": left, "slope": slope, "sd_published": sd.tolist(), "sd_best": np.exp(at).tolist(), "parts": parts,
-           "freml": float(t.loc["freml", "value"]), "converged": float(t.loc["converged", "value"]),
-           "crit": [old["crit"], top], "starts": starts, "names": ["(Intercept)", *m.names, *INPUTS],
-           "bam": [b["value"].tolist(), b["se"].tolist()], "exact_at_published": [old_b.tolist(), old_se.tolist()],
-           "best": [new_b.tolist(), new_se.tolist()]}
+    out = {
+        "left_out": left,
+        "slope": slope,
+        "sd_published": sd.tolist(),
+        "sd_best": np.exp(at).tolist(),
+        "parts": parts,
+        "freml": float(t.loc["freml", "value"]),
+        "converged": float(t.loc["converged", "value"]),
+        "crit": [old["crit"], top],
+        "starts": starts,
+        "names": ["(Intercept)", *m.names, *INPUTS],
+        "bam": [b["value"].tolist(), b["se"].tolist()],
+        "exact_at_published": [old_b.tolist(), old_se.tolist()],
+        "best": [new_b.tolist(), new_se.tolist()],
+    }
     path.with_suffix(".tmp").write_text(json.dumps(out) + "\n", encoding="utf-8")
     path.with_suffix(".tmp").rename(path)
     return f"{name} gap {top - old['crit']:.2f} published {sd.round(4)} best {np.exp(at).round(4)}"
@@ -264,8 +295,11 @@ def bakeoff(scratch: Path, got: dict[str, dict], which: str) -> dict[str, dict[s
         ev.append(b)
     n, e = np.concatenate(py), np.concatenate(ev)
     pooled = line(np.concatenate(raw), n, e)
-    return {"raw": sc.scores(np.concatenate(raw), n, e), "recalibrated": sc.scores(np.concatenate(cal), n, e),
-            "pooled_map": {"a": pooled[0], "b": pooled[1]}}
+    return {
+        "raw": sc.scores(np.concatenate(raw), n, e),
+        "recalibrated": sc.scores(np.concatenate(cal), n, e),
+        "pooled_map": {"a": pooled[0], "b": pooled[1]},
+    }
 
 
 def line(p: np.ndarray, py: np.ndarray, ev: np.ndarray) -> tuple[float, float]:
@@ -293,26 +327,54 @@ def corrected(scratch: Path, got: dict[str, dict]) -> list[dict]:
         gap = max(0.0, r["crit"][1] - crit)
         old = pd.read_csv(folder / f"r_{key}_coef.csv").set_index("termino")["estimado"]
         far = max(abs(old[n] - b) for n, b in zip(r["names"], r["best"][0], strict=True) if n in old.index)
-        fits = {"gap": gap, "rows": [
-            row(f"P4V-{name[3:]}", "docs/checks/part4-variance/README.md", "docs/checks/part4-variance/fit.R",
-                "mgcv bam fREML discrete=TRUE, SDs searched by hand", METHOD, gap <= LIMIT,
-                f"SDs from a quadratic search; largest change of any coefficient at the exact optimum {far:.4f}"
-                + ("" if gap <= LIMIT else f"; {gap:.3f} short of the exact optimum recorded here"))
-            | {"component": p, "sd_published": round(a, 4), "sd_checked": round(b, 4),
-               "criterion_published": round(-crit, 3), "criterion_best": round(-max(crit, r["crit"][1]), 3)}
-            for p, a, b in zip(parts, sd, r["sd_best"], strict=True)]}
+        fits = {
+            "gap": gap,
+            "rows": [
+                row(
+                    f"P4V-{name[3:]}",
+                    "docs/checks/part4-variance/README.md",
+                    "docs/checks/part4-variance/fit.R",
+                    "mgcv bam fREML discrete=TRUE, SDs searched by hand",
+                    METHOD,
+                    gap <= LIMIT,
+                    f"SDs from a quadratic search; largest change of any coefficient at the exact optimum {far:.4f}"
+                    + ("" if gap <= LIMIT else f"; {gap:.3f} short of the exact optimum recorded here"),
+                )
+                | {
+                    "component": p,
+                    "sd_published": round(a, 4),
+                    "sd_checked": round(b, 4),
+                    "criterion_published": round(-crit, 3),
+                    "criterion_best": round(-max(crit, r["crit"][1]), 3),
+                }
+                for p, a, b in zip(parts, sd, r["sd_best"], strict=True)
+            ],
+        }
         if name.startswith("P4-fold-"):
             folds.append(fits)
             continue
         out += fits["rows"]
         if name == "P4-full":
-            out += [x | {"fit_id": "P4V-final", "script": "docs/checks/part4-variance/final.R",
-                         "tool": "mgcv bam fREML discrete=TRUE at fixed SDs"} for x in fits["rows"]]
+            out += [
+                x
+                | {
+                    "fit_id": "P4V-final",
+                    "script": "docs/checks/part4-variance/final.R",
+                    "tool": "mgcv bam fREML discrete=TRUE at fixed SDs",
+                }
+                for x in fits["rows"]
+            ]
     if folds:
         worst, over = max(folds, key=lambda f: f["gap"]), sum(f["gap"] > LIMIT for f in folds)
-        out += [x | {"fit_id": "P4V-leave-one-out", "verdict": "wrong" if over else "ok",
-                     "note": f"the worst of {len(folds)} leave-one-out fits; {over} over the limit. " + x["note"]}
-                for x in worst["rows"]]
+        out += [
+            x
+            | {
+                "fit_id": "P4V-leave-one-out",
+                "verdict": "wrong" if over else "ok",
+                "note": f"the worst of {len(folds)} leave-one-out fits; {over} over the limit. " + x["note"],
+            }
+            for x in worst["rows"]
+        ]
     return out
 
 
@@ -323,21 +385,40 @@ def rows(scratch: Path, _: int = 0) -> None:
     for name, r in got.items():
         gap = r["crit"][1] - r["crit"][0]
         old, new = np.array(r["bam"][0]), np.array(r["best"][0])
-        moved = [f"{n} {old[r['names'].index(n)]:.3f} -> {new[r['names'].index(n)]:.3f}"
-                 for n in ("sex2", "Education", "Urban__urbana")]
+        moved = [
+            f"{n} {old[r['names'].index(n)]:.3f} -> {new[r['names'].index(n)]:.3f}"
+            for n in ("sex2", "Education", "Urban__urbana")
+        ]
         kind = name.split("-")[1]
-        script = {"slope": "docs/checks/cluster-intervals/part4_fit.R", "full": "src/part4_coef.R",
-                  "fold": "src/part4_glm.R;docs/checks/cluster-intervals/part4_fit.R"}.get(kind, "src/part4_glm.R")
+        script = {
+            "slope": "docs/checks/cluster-intervals/part4_fit.R",
+            "full": "src/part4_coef.R",
+            "fold": "src/part4_glm.R;docs/checks/cluster-intervals/part4_fit.R",
+        }.get(kind, "src/part4_glm.R")
         # `corrected` only where docs/checks/part4-variance already holds the corrected fit; the maps were never redone
         verdict = {"verdict": "corrected"} if gap > LIMIT and kind != "map" else {}
         after = "; published number not corrected yet" if kind == "map" else "; corrected in docs/checks/part4-variance"
         note = "; ".join(moved) + ("" if gap <= LIMIT else after)
         for part, a, b in zip(r["parts"], r["sd_published"], r["sd_best"], strict=True):
-            out.append(row(f"{name}-exact" if name == "P4-full" else name, "docs/results-part4.md", script,
-                           "mgcv bam fREML discrete=TRUE, binomial", METHOD, gap <= LIMIT, note)
-                       | {"component": part, "sd_published": round(a, 4), "sd_checked": round(b, 4),
-                          "criterion_published": round(-r["crit"][0], 3), "criterion_best": round(-r["crit"][1], 3)}
-                       | verdict)
+            out.append(
+                row(
+                    f"{name}-exact" if name == "P4-full" else name,
+                    "docs/results-part4.md",
+                    script,
+                    "mgcv bam fREML discrete=TRUE, binomial",
+                    METHOD,
+                    gap <= LIMIT,
+                    note,
+                )
+                | {
+                    "component": part,
+                    "sd_published": round(a, 4),
+                    "sd_checked": round(b, 4),
+                    "criterion_published": round(-r["crit"][0], 3),
+                    "criterion_best": round(-r["crit"][1], 3),
+                }
+                | verdict
+            )
     out += corrected(scratch, got)
     if len(got) == len(plan(scratch)):
         s = {w: bakeoff(scratch, got, w) for w in ("bam", "best")}
