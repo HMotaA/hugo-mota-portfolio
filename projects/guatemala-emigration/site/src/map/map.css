@@ -93,6 +93,19 @@
   text-align: end;
 }
 
+/* Too short to hold the pinned map and a step's text under it (400% zoom, 200% text): the map scrolls away instead.
+   In em, so a larger text size counts as a shorter screen. Narrow screens need more height, their text wraps more. */
+@media (max-height: 34em) and (max-width: 37.5em), (max-height: 22.5em) and (max-width: 820px) {
+  .map-pin {
+    position: static;
+  }
+
+  /* With no text to leave room for, the map may use the screen's height. */
+  .map-pin > .map-stage {
+    max-height: 80vh;
+  }
+}
+
 /* Below breakpoint-sticky (820px; custom properties cannot be used in media queries): one column, the steps scroll
    over the pinned stage. */
 @media (max-width: 820px) {
