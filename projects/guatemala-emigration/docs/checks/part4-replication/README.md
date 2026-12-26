@@ -47,8 +47,8 @@ one mgcv uses (PQL) gives 0.587 and 0.812 here, about a third of the municipalit
 - **For the municipal inputs.** Farm work, urban share and education pass Holm at both ends of the interval
   (`holm_by_sd.csv`). **Earlier emigration does not:** its Holm value goes from 0.0002 at 0.39 to 0.40 at 0.95.
 - **Normal p-values flatter these inputs.** Computed after the results: with a t distribution of 17 degrees of freedom,
-  a rough allowance for 18 departments, only farm work (0.033) and urban share (0.037) pass; education and earlier
-  emigration are at 0.074. The correction's stricter check, leaving out departments, passes none. That check was not
+  a rough allowance for 18 departments, only farm work (0.033) and urban share (0.037) pass; education is at
+  0.074 and earlier emigration at 0.073. The correction's stricter check, leaving out departments, passes none. That check was not
   repeated here.
 
 ## Suggested changes to the correction
