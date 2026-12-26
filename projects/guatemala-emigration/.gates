@@ -48,3 +48,6 @@ T=$(mktemp -d) && .venv/bin/python -m src.site_export . $T >/dev/null && cmp $T/
 .venv/bin/python scripts/card_gate.py docs/ds-audit-extraction.md docs/results-extraction.md
 .venv/bin/python scripts/card_gate.py docs/ds-audit-desk.md docs/results-desk.md
 .venv/bin/python scripts/card_gate.py docs/ds-audit-agent.md docs/results-agent.md
+# M9 (2026-12-26): every variance of every fit read and confirmed by a second method. "Converged" is not evidence: Part 4
+# lost its department SD that way. The pytest line above runs the same fault on made-up data (tests/test_variance_check.py)
+.venv/bin/python scripts/fit_gate.py
