@@ -1,0 +1,9 @@
+association,true_slope,jackknife,mixed_S,mixed_C,pooled_S,pooled_C,wald
+Urban,zero,0.025,0.0,0.0,0.075,0.1,0.175
+Urban,published,0.75,0.675,0.7,0.575,0.525,0.95
+Earlier,zero,0.025,0.05,0.075,0.025,0.125,0.1
+Earlier,published,0.7,0.85,0.85,0.625,0.8,0.875
+Education,zero,0.025,0.025,0.025,0.175,0.2,0.4
+Education,published,0.225,0.15,0.15,0.225,0.325,0.6
+Geography,zero,0.025,0.05,0.075,0.125,0.15,0.275
+Geography,published,0.425,0.325,0.35,0.35,0.4,0.725
