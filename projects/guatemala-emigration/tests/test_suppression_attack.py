@@ -12,15 +12,19 @@ import re
 import shutil
 import subprocess
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
 import pytest
+from scipy.special import expit, logit
 
 from src.compare import scores as score_models
+from src.gmm_types import child_seed
 
 MODELS = ["a", "b", "c", "d", "e", "e_lineal"]
 GIT = shutil.which("git") or "git"
+Z90, Z95 = 1.6448536269514722, 1.959963984540054
 LIMIT = 10  # a municipality with 1,000 households is hidden because it has fewer than 10 with an emigrant
 MAX_DECIMALS = {
     "mae_municipio": 2,
@@ -137,6 +141,24 @@ def verdicts_allow() -> np.ndarray:
     return ok
 
 
+def flags_allow(flags: pd.DataFrame) -> np.ndarray:
+    """Return which pairs of counts fit the hidden municipalities' published gap flags (docs/rule-gap-map.md)."""
+    _, hidden = test_municipalities()
+    pred = pd.read_csv("reports/prueba/predicciones.csv")
+    c = pred[pred["modelo"] == "c"].set_index("muni_2002").loc[hidden]
+    sd = (logit(c["hi"]) - logit(c["lo"])) / (2 * Z90)
+    wide = expit(logit(c["pred"]) - Z95 * sd), expit(logit(c["pred"]) + Z95 * sd)
+    fits = []
+    for h in hidden:
+        share = np.arange(LIMIT) / c.loc[h, "n"]
+        ok = np.ones(LIMIT, bool)
+        for col, low, high in (("marca", c["lo"], c["hi"]), ("marca_95", *wide)):
+            flag = np.select([share > high[h], share < low[h]], ["mas", "menos"], "ninguno")
+            ok &= pd.isna(flags.loc[h, col]) or flag == flags.loc[h, col]
+        fits.append(ok)
+    return np.logical_and.outer(*fits)
+
+
 @pytest.mark.filterwarnings("ignore:Polyfit may be poorly conditioned")  # (a) predicts one value for every place
 def test_calibration_covers_shown_municipalities_only() -> None:
     """The suppression rule withholds the slope and the coverage over all 65."""
@@ -150,9 +172,11 @@ def test_calibration_covers_shown_municipalities_only() -> None:
 def test_every_count_stays_possible() -> None:
     gains = json.loads(Path("reports/prueba/sanidad.json").read_text(encoding="utf-8"))["mejora_vs_b"]
     assert set(gains) == set(MODELS) - {"b"}
-    ok = possible_counts(*published(), gains) & verdicts_allow()
-    assert ok.any(axis=1).all()
-    assert ok.any(axis=0).all()
+    ok = possible_counts(*published(), gains) & verdicts_allow() & flags_allow(test_municipalities()[0])
+    ok &= replayed_intervals_allow(published()[1])
+    every_one = bool(ok.any(axis=1).all() and ok.any(axis=0).all())
+    del ok  # a failing test prints what it compares, and CI logs are public: never the counts still possible
+    assert every_one, "a published figure rules out a count of a hidden test municipality"
 
 
 @pytest.mark.parametrize("which", ["scores", "shares"])
@@ -357,3 +381,82 @@ def tables_in(node: object) -> list[dict[str, list]]:
         here = [node] if isinstance(node.get("columns"), list) and isinstance(node.get("rows"), list) else []
         return here + [t for v in node.values() for t in tables_in(v)]
     return [t for v in node for t in tables_in(v)] if isinstance(node, list) else []
+
+
+def replayed_intervals_allow(shares: list[dict[str, str]]) -> np.ndarray:
+    """Return which pairs of counts fit the intervals of the test shares by type, resampled again from their seed."""
+    g, hidden = test_municipalities()
+    kind = pd.read_csv("reports/tipos_municipios/asignacion.csv").set_index("muni_2002")["tipo"].reindex(g.index)
+    ok = np.ones((LIMIT, LIMIT), bool)
+    for row in shares:
+        part = g[kind == int(row["tipo"])]
+        rng = np.random.default_rng(child_seed(2, 2 * int(row["tipo"]) - 1, 4))  # src/types_muni.py, shares()
+        draws = [rng.integers(0, len(part), len(part)) for _ in range(2000)]
+        n = part["n"].to_numpy()
+        inside = [h for h in hidden if h in part.index]
+        for pair in itertools.product(range(LIMIT), repeat=len(inside)):
+            y = part["y"].fillna(pd.Series(dict(zip(inside, pair, strict=True)), dtype=float)).to_numpy()
+            ends = np.quantile([y[d].sum() / n[d].sum() for d in draws], [0.025, 0.975])
+            near = [
+                abs(e - float(row[c])) <= half_unit(row[c]) for e, c in zip(ends, ("ic_inf", "ic_sup"), strict=True)
+            ]
+            chosen = dict(zip(inside, pair, strict=True))
+            ok[tuple(chosen.get(h, slice(None)) for h in hidden)] &= all(near)
+    return ok
+
+
+def test_the_attack_can_catch_a_replayed_interval() -> None:
+    """Plant the 4-decimal interval of an invented pair of counts: the replay must rule counts out."""
+    g, hidden = test_municipalities()
+    kind = pd.read_csv("reports/tipos_municipios/asignacion.csv").set_index("muni_2002")["tipo"].reindex(g.index)
+    part = g[kind == kind[hidden[0]]]
+    y = part["y"].fillna(pd.Series(dict(zip(hidden, (3, 6), strict=True)))).to_numpy()
+    tipo = int(kind[hidden[0]])
+    rng = np.random.default_rng(child_seed(2, 2 * tipo - 1, 4))
+    draws = [rng.integers(0, len(part), len(part)) for _ in range(2000)]
+    low, high = np.quantile([y[d].sum() / part["n"].to_numpy()[d].sum() for d in draws], [0.025, 0.975])
+    planted = [{"tipo": str(tipo), "ic_inf": f"{low:.4f}", "ic_sup": f"{high:.4f}"}]
+    assert int(replayed_intervals_allow(planted).sum()) < LIMIT * LIMIT
+
+
+def test_the_attack_can_catch_a_second_flag() -> None:
+    """Plant an invented pair of flags, "less" at 90% and none at 95%: they must rule counts out."""
+    g, hidden = test_municipalities()
+    planted = g.loc[hidden].assign(marca="menos", marca_95="ninguno")
+    assert flags_allow(planted).sum() < LIMIT * LIMIT / 2
+
+
+def test_no_test_set_count_of_the_second_flag() -> None:
+    """The summary's 95% counts cover the development municipalities only: no shown test municipality is flagged."""
+    s = json.loads(Path("reports/gap_map_resumen.json").read_text(encoding="utf-8"))
+    assert set(s["total"]) == set(s["por_conjunto"]["prueba"]) == {"marca"}
+    assert set(s["por_conjunto"]["desarrollo"]) == {"marca", "marca_95"}
+
+
+def result_tables(node: object) -> list[dict[str, Any]]:
+    """Return every query result (columns and rows) inside a saved answer."""
+    if isinstance(node, dict):
+        here = [node] if isinstance(node.get("columns"), list) and isinstance(node.get("rows"), list) else []
+        return here + [t for v in node.values() for t in result_tables(v)]
+    return [t for v in node for t in result_tables(v)] if isinstance(node, list) else []
+
+
+def test_saved_answers_do_not_show_the_second_flag() -> None:
+    """A saved query result shows the 95% flag for development municipalities only, not how test ones split."""
+    development = pd.read_csv("reports/gap_map.csv")["conjunto"].eq("desarrollo").sum()
+    seen = 0
+    for path in sorted(Path("results/agent").glob("dev-*/answers.jsonl")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            for t in result_tables(json.loads(line)):
+                if "marca_95" not in t["columns"]:
+                    continue
+                seen += 1
+                where = (path.parent.name, json.loads(line)["answer"]["qid"])
+                if "conjunto" in t["columns"]:
+                    test = [r for r in t["rows"] if r["conjunto"] != "desarrollo"]
+                    assert len(test) <= 1, where
+                    assert all(r["marca_95"] == "[withheld]" for r in test), where
+                else:  # counts by flag: they must cover the development municipalities and no others
+                    counts = [next(v for v in r.values() if isinstance(v, int)) for r in t["rows"]]
+                    assert sum(counts) == development, where
+    assert seen

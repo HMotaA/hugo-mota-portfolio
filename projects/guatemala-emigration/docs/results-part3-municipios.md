@@ -69,9 +69,9 @@ deviation). Types are numbered by urban share, which uses no outcome.
 | Type | Sample | Municipalities | 2018 share (95% interval) | Earlier emigration 1992–2002 (department rate, mean) |
 |---|---|---|---|---|
 | 1 | development | 158 | 2.87% (2.37 to 3.55) | 6.21% |
-| 1 | test | 53 | 3.78% (3.12 to 4.49) | 6.44% |
+| 1 | test | 53 | 3.78% (3.1 to 4.5) | 6.44% |
 | 2 | development | 108 | **6.03% (4.79 to 7.55)** | 6.26% |
-| 2 | test | 12 | **8.28% (5.13 to 11.75)** | 6.50% |
+| 2 | test | 12 | **8.28% (5.1 to 11.7)** | 6.50% |
 
 **Reading (descriptive, computed after the types).**
 - In development, 6.0% of households in type 2 municipalities had an emigrant who left in 2008–2018, against 2.9%
@@ -110,7 +110,7 @@ Gaps are in percentage points, observed minus predicted (`reports/gap_map.csv`, 
 
 **What the map shows.**
 - **33 of 331 municipalities are flagged at 90%:** 15 with more emigration than predicted and 18 with less. At 95%,
-  24 are flagged (10 more, 14 less). The other 298 are within their interval and stay uncoloured.
+  23 of the 266 development municipalities are flagged (10 more, 13 less). The other 298 are within their interval and stay uncoloured.
 - **Less than predicted is mostly one department:** 11 of Alta Verapaz's 16 municipalities are flagged "less",
   for example Cahabón, −5.55 (−19.92 to −1.28) points, and Lanquín (flagged; its gap is not shown, see the note
   below). The
@@ -121,7 +121,7 @@ Gaps are in percentage points, observed minus predicted (`reports/gap_map.csv`, 
   and Cajolá, +27.61 (+8.89 to +31.42) points, where 32% of households reported an emigrant against about 2–5%
   predicted.
 - **Test departments:** 2 of 65 municipalities are flagged, both "less" (El Jícaro in El Progreso and Zunilito in
-  Suchitepéquez); at 95%, only El Jícaro.
+  Suchitepéquez). The flags at 95% are withheld for the test departments (D-43).
 
 **Note added 2026-12-19 (D-35).** 17 municipalities (15 development, 2 test) have fewer than 1,000 households or
 fewer than 10 households with an emigrant. Their emigrant count, observed share and gap are now hidden in

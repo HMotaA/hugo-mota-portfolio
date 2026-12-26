@@ -41,8 +41,8 @@ with P3 at the gap map and do M0 after P3.
   (c)'s committed out-of-sample predictions (no new fit) and fixes the flag, the 90% level and a 95% sensitivity.
 - **Sizing for T-P308 (measured, not guessed):** one spatial sensitivity fit (`src/spatial.R sens`, 266 municipalities,
   Delaunay graph) took 135 s and 1.5 GB on one thread.
-- **Result:** B-048 accepted on the first attempt (see `briefs/LOG.md`). 33 of 331 flagged at 90% (15 more, 18 less),
-  24 at 95%; recomputed in R by a second path (same counts; gaps equal to 1e-14). Section in
+- **Result:** B-048 accepted on the first attempt (see `briefs/LOG.md`). 33 of 331 flagged at 90% (15 more, 18 less);
+  recomputed in R by a second path (same counts; gaps equal to 1e-14). Section in
   `docs/results-part3-municipios.md`; `interval_check` reads its 4 gap intervals (a planted wrong digit fails).
 - **Caught on the way:** `interval_check` did not see intervals written "−5.55 points (−19.92 to −1.28)" or wrapped
   across a line: they were silently skipped, and the check still passed on the other 4. Rewritten as
@@ -1066,6 +1066,20 @@ Nothing else in M3 waits on this choice.
   had also flagged one. Lesson: a sum that fails is a misread until the scan says otherwise; check rows and columns.
 - **My mistakes:** the first apply script changed the files' line endings, seen in the diff and redone. My parallel test
   runner put PyTorch and scikit-learn in one process and hung; it now runs one process per test file.
+
+### Incident D-43: published figures could narrow a hidden count (branch feat/gtm-m9-counts-fix, 2026-12-26)
+
+- **Found by** a fresh Claude reviewer told to act as an attacker with only public files; confirmed by the judge with a script that
+  prints yes or no. Pushes were stopped and Hugo was told at once (`docs/runbooks/incident.md`).
+- **Root cause:** Amendment 2's attack covered point figures over all municipalities. Nobody asked what a flag per municipality
+  says, or that an interval with a public seed can be replayed.
+- **The first fix was not enough.** The same reviewer attacked it and found the interval, and that the note about the fix gave
+  part of the answer. Nothing had been pushed. Lesson: have a fix attacked before it is pushed, its words included.
+- **Second mistake, the judge's:** a failing run of the new test printed which counts were still possible, in the local session's
+  log only. The test now compares one yes or no.
+- **Not fixed, for Hugo:** `data/derived/` still holds the counts of the 15 hidden development municipalities (D-35). Subtracting
+  the sensitivity version of one Part 4 table from the main one gives event counts under 10; they were never published cells,
+  and the rule sets no limit on a difference between versions.
 
 ### Final review, PR C: missing work (branch feat/gtm-m9-missing, cut at a365ef5, 2026-12-26)
 

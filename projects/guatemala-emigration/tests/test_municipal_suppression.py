@@ -14,7 +14,7 @@ MIN_HOUSEHOLDS = 1000
 MIN_EMIGRANT_HOUSEHOLDS = 10
 # file -> the columns that reveal the emigrant count (hidden together when a row is under a limit)
 MASKED = {
-    "reports/gap_map.csv": ["y", "observado", "brecha", "brecha_lo", "brecha_hi"],
+    "reports/gap_map.csv": ["y", "observado", "brecha", "brecha_lo", "brecha_hi", "marca_95"],
     "reports/prediccion/predicciones.csv": ["y"],
     "reports/prediccion/posthoc_d_mae_predicciones.csv": ["y"],
     "reports/prueba/predicciones.csv": ["y"],

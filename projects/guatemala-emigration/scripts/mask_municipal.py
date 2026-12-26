@@ -1,14 +1,16 @@
-"""Hide the 2018 emigrant measure of municipalities under the suppression limits in published reports (D-35, D-40).
+"""Hide the 2018 emigrants of municipalities under the suppression limits in published reports (D-35, D-40, D-43).
 
-Rerun after any pipeline step rewrites one of these files: `python scripts/mask_municipal.py`. Four steps, each
+Rerun after any pipeline step rewrites one of these files: `python scripts/mask_municipal.py`. Five steps, each
 idempotent:
 1. the listed cells of rows under the limits are emptied; every other byte, line endings included, is kept;
 2. each department's model errors are taken over the municipalities whose count is shown (`municipios` counts them);
-3. the test calibration slopes and coverages are taken over the 63 municipalities whose count is shown, because
-   either one over all 65 gives the 2 hidden counts away; the pre-registered verdicts over all 65 are kept, except
-   those in `WITHHELD_VERDICTS`;
+3. the test calibration slopes and coverages are taken over the 63 municipalities whose count is shown,
+   for privacy; the pre-registered verdicts over all 65 are kept, except those in
+   `WITHHELD_VERDICTS`;
 4. figures taken over all municipalities, hidden ones included, are rounded, so that subtracting the shown rows does
-   not give a hidden count back (`tests/test_suppression_attack.py` runs that attack).
+   not give a hidden count back (`tests/test_suppression_attack.py` runs that attack); the test intervals of the shares
+   by type more so, because their resampling can be replayed from its public seed;
+5. the gap map's 95% flag is counted over the development municipalities only.
 """
 
 import csv
@@ -25,11 +27,12 @@ from tests.test_municipal_suppression import MASKED, MIN_EMIGRANT_HOUSEHOLDS, MI
 
 MODELS = ["a", "b", "c", "d", "e", "e_lineal"]
 ERROR_FOLDERS = ["reports/prediccion", "reports/prueba"]
-WITHHELD_VERDICTS = ["d"]  # its pass or fail rules out most values of one hidden count
+WITHHELD_VERDICTS = ["d"]  # withheld for privacy
 EFFECTS = "reports/residuos/efectos.csv"
 SCORES = {"mae_municipio": 2, "mae_hogar": 2, "pendiente": 2, "cobertura_90": 3}
-TEST_SCORES = SCORES | {"mae_hogar": 1}  # at 2 decimals the national-mean score still rules a hidden count out
+TEST_SCORES = SCORES | {"mae_hogar": 1}  # coarser for privacy
 GAINS = {"mejora_vs_b": 2, "ic_inf": 2, "ic_sup": 2}
+TEST_SHARE_PLACES = 3
 SHARES = {"cuota_2018": 4, "ic_inf": 4, "ic_sup": 4}
 ROUNDED = {
     "reports/prediccion/puntajes.csv": SCORES,
@@ -137,16 +140,37 @@ def hide_effects() -> int:
     return int((t["re"] == "").sum())
 
 
+def round_test_intervals() -> None:
+    """Round the intervals of the test departments' shares by type to 3 decimals."""
+    path = "reports/tipos_municipios/cuotas.csv"
+    t = pd.read_csv(path, dtype=str, keep_default_na=False)
+    for col in ("ic_inf", "ic_sup"):
+        test = t["muestra"] == "prueba"
+        t.loc[test, col] = [str(round(float(v), TEST_SHARE_PLACES)) for v in t.loc[test, col]]
+    t.to_csv(path, index=False)
+
+
+def hide_second_flag() -> None:
+    """Drop the gap map's 95% counts that cover test municipalities: beside the 90% flag they narrow a hidden count."""
+    path = Path("reports/gap_map_resumen.json")
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    for part in (doc["total"], doc["por_conjunto"]["prueba"]):
+        part.pop("marca_95", None)
+    path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     """Mask, recompute and round every listed file; print one line per step."""
     for path, cols in MASKED.items():
         print(f"{path}: {mask_file(path, cols)} rows hidden")
     print(f"{EFFECTS}: {hide_effects()} cells hidden")
+    hide_second_flag()
     for folder in ERROR_FOLDERS:
         shown_errors(folder)
     shown_calibration("reports/prueba")
     for path, columns in ROUNDED.items():
         round_table(path, columns)
+    round_test_intervals()
     for path, (places, keys) in ROUNDED_JSON.items():
         round_json(path, places, keys)
     print(f"{len(ERROR_FOLDERS)} error tables over shown rows; {len(ROUNDED) + len(ROUNDED_JSON)} files rounded")

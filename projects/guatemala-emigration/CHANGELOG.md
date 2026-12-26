@@ -39,6 +39,13 @@ Newest first. Every change gets an entry.
 - **Correction to the entry about the desk below:** it says the site shows readings without explanations. The site shows
   error rates only, no readings.
 
+## 2026-12-26: two published figures made coarser for privacy (incident D-43, branch feat/gtm-m9-counts-fix)
+
+- The gap map's flag at 95% is empty for the 17 hidden municipalities, and its totals cover the 266 development ones. The
+  intervals of the test departments' shares by type have 3 decimals. With other public files, these could narrow at least
+  one suppressed count. The 90% flags, the site and every finding are unchanged.
+- The test that attacks the published files now covers both, and prints nothing about a count when it fails.
+
 ## 2026-12-25: 15 misread values of the 2002 census corrected (branch feat/gtm-m9-values-2002)
 
 - **What was wrong:** 15 cells in tables A2, A5, A8, D1 and D5, off by 2 to 64. The extraction had checked that columns
@@ -396,7 +403,7 @@ Newest first. Every change gets an entry.
   already done are in `docs/plans/BUILD-LOG.md`.
 - `docs/rule-gap-map.md` (committed before the map), `src/gap_map.py` (B-048), `reports/gap_map.csv` and
   `reports/gap_map_resumen.json`: model (c)'s out-of-sample prediction against the observed share, 90% interval.
-  33 of 331 municipalities flagged (15 more, 18 less); 24 at 95%. Section added to
+  33 of 331 municipalities flagged (15 more, 18 less). Section added to
   `docs/results-part3-municipios.md`, with its miscalibration and department-level limits beside the numbers.
   Descriptive, computed after the comparison.
 - `.gates`: the results doc's `interval_check` line also reads `reports/gap_map.csv`.
