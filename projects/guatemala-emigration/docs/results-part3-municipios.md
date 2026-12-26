@@ -158,9 +158,9 @@ input to any model: remittances follow emigration.
   household types' table (`reports/tipos_hogares/bienes.csv`).
 - **The middle municipality's share is 8.25%;** one in ten is below 2.64% and one in ten above 20.29% (325
   municipalities shown).
-- **The highest shares are where the gap map found more emigration than predicted:** San Miguel Sigüilá, 39.66%
-  (37.19% to 42.18%), and Cajolá, 37.28% (35.54% to 39.05%), both in Quetzaltenango, then three municipalities of
-  Huehuetenango's Cuchumatanes (Todos Santos Cuchumatán 36.86% (35.65% to 38.08%)).
+- **The two highest shares are where the gap map found more emigration than predicted:** San Miguel Sigüilá, 39.66%
+  (37.19% to 42.18%), and Cajolá, 37.28% (35.54% to 39.05%), both in Quetzaltenango. Next come three municipalities of
+  Huehuetenango's Cuchumatanes, which the gap map does not mark (Todos Santos Cuchumatán 36.86% (35.65% to 38.08%)).
 - **The lowest are in Alta Verapaz,** where the gap map found less emigration than predicted: Lanquín 0.37%
   (0.22% to 0.59%), Senahú 0.42% (0.33% to 0.53%) and Tamahú 0.58% (0.38% to 0.89%).
 - Remittances and emigration describe the same places from two sides; this agreement is expected and is not a test

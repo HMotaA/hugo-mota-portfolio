@@ -17,6 +17,10 @@ No verdict changed, and no published table or data file did. Three fresh reviews
   but the rule asked for resampling pages. Pages give 54% to 72% (test) and 54% to 81% (validation).
 - **Corrected:** the 20-point urban gap goes with about 20% lower odds, not 19%; which condition limits the detectable gain
   for the best model; the calibration note on the test departments.
+- **Eight mismatches corrected** after a fresh reviewer traced about 2,700 published numbers to their files: which model
+  questions finding 1 in the model card, which departments each model misses most, which places with high remittance
+  shares the gap map marks, which household type is meant, one missing range, and two roundings (1.23%, 3.4%). The eighth,
+  on the site, is the odds of leaving by household size: they cover 2008 to 2018, not 2017.
 - **README** now says that the 4 test departments question finding 1, that the gap map's model missed its calibration
   limits, for which ages Part 4 predicts too few departures, and which promised checks were not run.
 - **Site:** Part 4's rates say they cover ages 10 to 59; the reading-error check is described as weak; the remittance
