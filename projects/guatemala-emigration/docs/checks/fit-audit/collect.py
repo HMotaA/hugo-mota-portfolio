@@ -75,6 +75,7 @@ def main() -> None:
     rows = pd.DataFrame(part4_row() + mixed_rows(scratch / "mixed"), columns=COLUMNS)
     more = [pd.read_csv(p) for p in sorted((scratch / "rows").glob("*.csv"))]
     out = pd.concat([rows, *more], ignore_index=True)
+    out["script"] = out["script"].str.replace(r" \((.*)\)$", r";\1", regex=True)
     if list(out.columns) != COLUMNS or not out["verdict"].isin(["ok", "wrong", "corrected", "not_checked"]).all():
         raise ValueError("a row has another column or verdict")
     if out.duplicated(["fit_id", "component"]).any() or out.groupby("fit_id")["verdict"].nunique().max() > 1:

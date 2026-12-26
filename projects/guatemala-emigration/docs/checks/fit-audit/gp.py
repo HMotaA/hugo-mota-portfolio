@@ -77,7 +77,9 @@ def frames() -> dict[str, dict]:
     import common as c  # noqa: PLC0415 - a check's own module, found only after the line above
 
     hist = c.with_history(c.counts("any"))[["muni_2002", c.HIST]]
-    out = {("PRED" if k == "base" else f"SENS-{k}"): {"data": v, "hist": None} for k, v in variants(data, parents).items()}
+    out = {
+        ("PRED" if k == "base" else f"SENS-{k}"): {"data": v, "hist": None} for k, v in variants(data, parents).items()
+    }
     out["MH"] = {"data": data, "hist": hist}
     return {k: v | {"geo": geo, "config": config} for k, v in out.items()}
 
@@ -117,8 +119,14 @@ def fold(name: str, spec: dict, version: str, dept: int, seed: int) -> dict:
     low, high = np.log([0.05, *[0.2] * len(inner), 0.001]), np.log([20, *[300.0] * len(inner), 2])
     best, theta, finals = old, gp.kernel_.theta, []
     for s in [gp.kernel_.theta, *rng.uniform(low, high, (STARTS, len(low)))]:
-        o = minimize(like.value, s, jac=True, method="L-BFGS-B", bounds=like.bounds,
-                     options={"maxiter": 2000, "ftol": 1e-12, "gtol": 1e-6})
+        o = minimize(
+            like.value,
+            s,
+            jac=True,
+            method="L-BFGS-B",
+            bounds=like.bounds,
+            options={"maxiter": 2000, "ftol": 1e-12, "gtol": 1e-6},
+        )
         finals.append(-float(o.fun))
         if -o.fun > best + 1e-9:
             best, theta = -float(o.fun), o.x
@@ -131,9 +139,13 @@ def fold(name: str, spec: dict, version: str, dept: int, seed: int) -> dict:
     new = pb.interval(base + mean, sd)
     keep = te[["muni_2002", "y", "n"]].reset_index(drop=True).assign(departamento=dept)
     parts = [t.reset_index(drop=True).join(keep).assign(modelo=m) for t, m in ((shown, "old"), (new, "new"))]
-    return {"lml": [old, best], "starts_within_limit": int(sum(f > best - LIMIT for f in finals)),
-            "lengths": [np.exp(gp.kernel_.theta[1:-1]).round(3).tolist(), np.exp(theta[1:-1]).round(3).tolist()],
-            "inputs": inner, "_pred": pd.concat(parts)}
+    return {
+        "lml": [old, best],
+        "starts_within_limit": int(sum(f > best - LIMIT for f in finals)),
+        "lengths": [np.exp(gp.kernel_.theta[1:-1]).round(3).tolist(), np.exp(theta[1:-1]).round(3).tolist()],
+        "inputs": inner,
+        "_pred": pd.concat(parts),
+    }
 
 
 def one(args: tuple) -> str:
@@ -157,8 +169,12 @@ def run(scratch: Path, processes: int, text: str) -> None:
     for name, spec in frames().items():
         depts = sorted(int(d) for d in spec["data"]["departamento"].unique())
         seeds = [int(s.generate_state(1)[0]) for s in np.random.SeedSequence(pb.SEED).spawn(4)[3].spawn(len(depts))]
-        jobs += [(name, spec, v, d, s, str(folder)) for v in VERSIONS for d, s in zip(depts, seeds, strict=True)
-                 if text in f"{name}-{v}"]
+        jobs += [
+            (name, spec, v, d, s, str(folder))
+            for v in VERSIONS
+            for d, s in zip(depts, seeds, strict=True)
+            if text in f"{name}-{v}"
+        ]
     with ProcessPoolExecutor(processes) as pool:
         for i, line in enumerate(pool.map(one, jobs), 1):
             sys.stdout.write(f"{i}/{len(jobs)} {line}\n")
@@ -180,8 +196,10 @@ def scores(files: list[Path], base: pd.DataFrame) -> pd.DataFrame:
 def rows(scratch: Path) -> None:
     """Write one row per fold and one per published set into <scratch>/rows/gp.csv."""
     out = []
-    sets = {"PRED": ("docs/results-prediction.md", "src/predict_ml.py"),
-            "MH": ("docs/checks/municipal-history/README.md", "docs/checks/municipal-history/predict.py")}
+    sets = {
+        "PRED": ("docs/results-prediction.md", "src/predict_ml.py"),
+        "MH": ("docs/checks/municipal-history/README.md", "docs/checks/municipal-history/predict.py"),
+    }
     for name, spec in frames().items():
         doc, script = sets.get(name, ("docs/results-prediction.md", "src/predict_ml.py (src/sensitivity.py)"))
         for v in VERSIONS:
@@ -189,25 +207,48 @@ def rows(scratch: Path) -> None:
             if len(files) != 18:  # noqa: PLR2004 - development departments
                 continue
             got = [json.loads(p.read_text(encoding="utf-8")) for p in files]
-            b = pd.concat([pb.model_b(*(x := pb.fold_frames(spec["data"], spec["geo"], spec["config"], d))).join(
-                x[1][["muni_2002", "departamento", "y", "n"]]) for d in sorted(spec["data"]["departamento"].unique())])
+            b = pd.concat(
+                [
+                    pb.model_b(*(x := pb.fold_frames(spec["data"], spec["geo"], spec["config"], d))).join(
+                        x[1][["muni_2002", "departamento", "y", "n"]]
+                    )
+                    for d in sorted(spec["data"]["departamento"].unique())
+                ]
+            )
             s = scores(files, b.assign(modelo="b"))
             text = "; ".join(
-                f"{k} {float(s.loc['old', c]):.{n}f} -> {float(s.loc['new', c]):.{n}f}" for k, c, n in
-                (("error", "mae_municipio", 2), ("slope", "pendiente", 2), ("coverage", "cobertura_90", 3),
-                 ("gain", "mejora_vs_b", 2), ("low", "ic_inf", 2), ("high", "ic_sup", 2)))
+                f"{k} {float(s.loc['old', c]):.{n}f} -> {float(s.loc['new', c]):.{n}f}"
+                for k, c, n in (
+                    ("error", "mae_municipio", 2),
+                    ("slope", "pendiente", 2),
+                    ("coverage", "cobertura_90", 3),
+                    ("gain", "mejora_vs_b", 2),
+                    ("low", "ic_inf", 2),
+                    ("high", "ic_sup", 2),
+                )
+            )
             sys.stdout.write(f"{name} {v}: {sum(g['lml'][1] - g['lml'][0] > LIMIT for g in got)} of 18 folds; {text}\n")
             for p, g in zip(files, got, strict=True):
                 gap = g["lml"][1] - g["lml"][0]
                 note = f"{g['starts_within_limit']} of {STARTS + 1} starts reach the best"
                 if gap > LIMIT:
                     note += f"; all 18 folds at their best: {text}"
-                out.append({"fit_id": f"GP-{p.stem}", "doc": doc, "script": script,
-                            "tool": "scikit-learn GaussianProcessRegressor, 10 restarts",
-                            "criterion_published": round(g["lml"][0], 4), "criterion_best": round(g["lml"][1], 4),
-                            "component": "", "sd_published": "", "sd_checked": "",
-                            "second_method": f"gp.py: own likelihood, L-BFGS-B, {STARTS + 1} starts",
-                            "verdict": "wrong" if gap > LIMIT else "ok", "note": note})
+                out.append(
+                    {
+                        "fit_id": f"GP-{p.stem}",
+                        "doc": doc,
+                        "script": script,
+                        "tool": "scikit-learn GaussianProcessRegressor, 10 restarts",
+                        "criterion_published": round(g["lml"][0], 4),
+                        "criterion_best": round(g["lml"][1], 4),
+                        "component": "",
+                        "sd_published": "",
+                        "sd_checked": "",
+                        "second_method": f"gp.py: own likelihood, L-BFGS-B, {STARTS + 1} starts",
+                        "verdict": "wrong" if gap > LIMIT else "ok",
+                        "note": note,
+                    }
+                )
     (scratch / "rows").mkdir(exist_ok=True)
     pd.DataFrame(out).to_csv(scratch / "rows" / "gp.csv", index=False)
 

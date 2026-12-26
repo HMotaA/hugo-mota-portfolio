@@ -1,0 +1,52 @@
+{
+ "diag_published": {
+  "sizes": [
+   158,
+   108
+  ],
+  "share_with_emigrant_pct": [
+   2.87,
+   6.03
+  ],
+  "ratio": 2.11
+ },
+ "full_published": {
+  "sizes": [
+   145,
+   121
+  ],
+  "share_with_emigrant_pct": [
+   2.81,
+   5.78
+  ],
+  "ratio": 2.05
+ },
+ "diag_best": {
+  "sizes": [
+   95,
+   171
+  ],
+  "share_with_emigrant_pct": [
+   2.36,
+   5.37
+  ],
+  "ratio": 2.28
+ },
+ "full_best": {
+  "sizes": [
+   126,
+   140
+  ],
+  "share_with_emigrant_pct": [
+   2.77,
+   5.42
+  ],
+  "ratio": 1.96
+ },
+ "agreement_ari": {
+  "diag_published / full_published": 0.813,
+  "diag_published / diag_best": 0.272,
+  "diag_best / full_best": 0.587,
+  "diag_published / full_best": 0.575
+ }
+}

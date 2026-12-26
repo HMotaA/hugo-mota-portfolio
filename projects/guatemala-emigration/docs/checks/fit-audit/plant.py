@@ -43,8 +43,15 @@ def simulated(seed: int) -> pd.DataFrame:
     x = rng.normal(size=252)
     eta = -5.5 + 0.3 * x + rng.normal(0, 0.6, 18)[dep - 1] + rng.normal(0, 0.8, 252)
     n = np.full(252, 60_000)
-    return pd.DataFrame({"muni_2002": np.arange(252) + 1, "departamento": dep, "x1": x, "n": n,
-                         "y": rng.binomial(n, 1 / (1 + np.exp(-eta)))})
+    return pd.DataFrame(
+        {
+            "muni_2002": np.arange(252) + 1,
+            "departamento": dep,
+            "x1": x,
+            "n": n,
+            "y": rng.binomial(n, 1 / (1 + np.exp(-eta))),
+        }
+    )
 
 
 def split(d: pd.DataFrame, parts: int, rng: np.random.Generator) -> pd.DataFrame:
@@ -69,14 +76,25 @@ def sparse_rows(scratch: Path) -> list[list]:
     d = simulated(20261226)
     code = scratch / "sparse.R"
     code.write_text(SPARSE, encoding="utf-8")
-    for name, parts, fault in (("bam discrete, 252 rows", 1, False), ("bam discrete, 1,512,000 sparse rows", 6000, True)):
+    for name, parts, fault in (
+        ("bam discrete, 252 rows", 1, False),
+        ("bam discrete, 1,512,000 sparse rows", 6000, True),
+    ):
         src, dst = scratch / "plant.csv", scratch / "plant_out.csv"
         split(d, parts, rng).to_csv(src, index=False)
         subprocess.run(["Rscript", str(code), str(src), str(dst)], check=True, capture_output=True)
         r = pd.read_csv(dst).iloc[0]
         gap, best = judge(d, ["x1"], [r["dep"], r["muni"]])
-        out.append([name, fault, gap, lp_limit(), f"reported convergence {bool(r['converged'])}; department SD "
-                    f"{r['dep']:.4f}, best {best[0]:.4f}; municipality SD {r['muni']:.4f}, best {best[1]:.4f}"])
+        out.append(
+            [
+                name,
+                fault,
+                gap,
+                lp_limit(),
+                f"reported convergence {bool(r['converged'])}; department SD "
+                f"{r['dep']:.4f}, best {best[0]:.4f}; municipality SD {r['muni']:.4f}, best {best[1]:.4f}",
+            ]
+        )
         src.unlink()
     return out
 
@@ -91,7 +109,10 @@ def lost_sd() -> list[list]:
     frame = part2.model_frame(*jb.tables())
     t = pd.read_csv("reports/part2_models.csv").set_index("modelo").loc["Urban"]
     out = []
-    for name, sd, fault in (("Urban theme model as published", t["sd_dep"], False), ("the same, department SD 0.02", 0.02, True)):
+    for name, sd, fault in (
+        ("Urban theme model as published", t["sd_dep"], False),
+        ("the same, department SD 0.02", 0.02, True),
+    ):
         gap, best = judge(frame, jb.theme_specs()["Urban"], [sd, t["sd_muni"]])
         out.append([name, fault, gap, lp_limit(), f"best department SD {best[0]:.4f}"])
     return out
@@ -101,10 +122,15 @@ def poor_starts() -> list[list]:
     """Fault 3: a mixture, a latent class model and a Gaussian process stopped at one poor start."""
     rng, out = np.random.default_rng(3), []
     x = mx.inputs()
-    one = [mx.GaussianMixture(4, covariance_type="diag", max_iter=3, tol=1e-8, init_params="random_from_data",
-                              random_state=0).fit(x), mx.gt.fit_gmm(x, 2, 1, 20)]
-    for m, name, fault in zip(one, ("mixture, 4 types, 3 steps from one start", "mixture, 2 types, 20 starts"), (True, False),
-                              strict=True):
+    one = [
+        mx.GaussianMixture(
+            4, covariance_type="diag", max_iter=3, tol=1e-8, init_params="random_from_data", random_state=0
+        ).fit(x),
+        mx.gt.fit_gmm(x, 2, 1, 20),
+    ]
+    for m, name, fault in zip(
+        one, ("mixture, 4 types, 3 steps from one start", "mixture, 2 types, 20 starts"), (True, False), strict=True
+    ):
         top = max(g[0] for g in mx.search(("diag", m.n_components, 0, 40)) if g[1] >= mx.SMALLEST)
         out.append([name, fault, max(top - m.score(x) * len(x), 0), mx.LIMIT, ""])
     counts = made_up_homes(rng)
@@ -116,9 +142,16 @@ def poor_starts() -> list[list]:
     mx.lca.MAX_ITER, keep = 5, mx.lca.MAX_ITER
     short = mx.lca.fit(ht.X, counts, ht.LEVELS, 3, np.random.default_rng(0), 1)
     mx.lca.MAX_ITER = keep
-    out += [["latent classes, 5 steps from one start", True, top - short["ll"], mx.LIMIT, ""],
-            ["latent classes, 11 long runs", False, max(top - good, 0), mx.LIMIT,
-             f"one start of the study's own rule is {top - early['ll']:.2f} short"]]
+    out += [
+        ["latent classes, 5 steps from one start", True, top - short["ll"], mx.LIMIT, ""],
+        [
+            "latent classes, 11 long runs",
+            False,
+            max(top - good, 0),
+            mx.LIMIT,
+            f"one start of the study's own rule is {top - early['ll']:.2f} short",
+        ],
+    ]
     data, geo, config = jb.tables()
     tr, te = pb.fold_frames(data, geo, config, 1)
     z = pb.standardise(tr, te, pb.INPUTS)[0]
@@ -129,8 +162,14 @@ def poor_starts() -> list[list]:
     for s in [np.log(np.r_[1, np.ones(12), 0.1]), *rng.uniform(-1, 3, (12, 14))]:
         o = minimize(like.value, s, jac=True, method="L-BFGS-B", bounds=like.bounds, options={"maxiter": 2000})
         ends.append(-o.fun)
-    bad = -minimize(like.value, np.r_[0, np.full(12, 6.0), 0], jac=True, method="L-BFGS-B", bounds=like.bounds,
-                    options={"maxiter": 2}).fun
+    bad = -minimize(
+        like.value,
+        np.r_[0, np.full(12, 6.0), 0],
+        jac=True,
+        method="L-BFGS-B",
+        bounds=like.bounds,
+        options={"maxiter": 2},
+    ).fun
     out += [["Gaussian process, 2 steps from one start", True, max(ends) - bad, 0.1, ""]]
     return out
 

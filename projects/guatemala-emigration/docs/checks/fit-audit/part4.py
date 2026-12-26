@@ -4,7 +4,7 @@ Usage, from the project root: .venv/bin/python docs/checks/fit-audit/part4.py <s
 Steps: load (the development cells into one compact file), run (resumable), rows.
 The published `bam(fREML, discrete = TRUE)` works on a linearised model with rounded inputs. Here the Laplace restricted
 likelihood of the same model is computed from every cell: the cells enter through their totals by municipality and trait,
-so nothing is rounded. SDs by Nelder-Mead from three starts, one of them the published answer.
+so nothing is rounded. SDs by Nelder-Mead from two or three starts, one of them the published answer.
 """
 
 import json
@@ -34,7 +34,7 @@ from src.predict_base import INPUTS
 TRAIN = Path.home() / "gtm-work" / "part4-departments" / "train.csv"
 LIMIT = 0.1
 SLOPES = ("mujer", "Education", "Farm", "Urban__urbana")
-METHOD = "part4.py: exact Laplace REML over all cells, Nelder-Mead from 3 starts"
+METHOD = "part4.py: exact Laplace REML over all cells, Nelder-Mead from 2 or 3 starts"
 
 
 def load(scratch: Path) -> None:
@@ -226,8 +226,8 @@ def one(args: tuple[str, tuple[int, ...], str, str]) -> str:
     old = m.at(np.log(np.maximum(sd, 1e-3)))
     old_b, old_se = m.table(old["chol"])
     k = len(sd)
-    top, at, starts = m.best([np.log(np.array([0.6, 0.8, 0.3][:k])), np.log(np.maximum(sd, 1e-3)),
-                              np.log(np.array([0.1, 1.2, 0.05][:k]))])
+    # the first 9 fits also had a start at 0.1 and 1.2; it never found a better answer, so the others do without it
+    top, at, starts = m.best([np.log(np.array([0.6, 0.8, 0.3][:k])), np.log(np.maximum(sd, 1e-3))])
     new = m.at(at)
     new_b, new_se = m.table(new["chol"])
     out = {"left_out": left, "slope": slope, "sd_published": sd.tolist(), "sd_best": np.exp(at).tolist(), "parts": parts,
@@ -277,6 +277,46 @@ def line(p: np.ndarray, py: np.ndarray, ev: np.ndarray) -> tuple[float, float]:
     return float(r.params[0]), float(r.params[1])
 
 
+def corrected(scratch: Path, got: dict[str, dict]) -> list[dict]:
+    """Judge the fits of docs/checks/part4-variance (fit.R, final.R) by the exact criterion of the same model."""
+    folder, out, folds = Path.home() / "gtm-work" / "part4-variance", [], []
+    keys = {"P4-full": "00_none"} | {f"P4-slope-{s}": f"00_{s}" for s in SLOPES}
+    keys |= {n: f"{n[-2:]}_none" for n in got if n.startswith("P4-fold-")}
+    for name, key in keys.items():
+        if name not in got:
+            continue
+        r, t = got[name], pd.read_csv(folder / f"r_{key}_coef.csv").iloc[0]
+        parts = r["parts"]
+        sd = [float(t[{"dep": "sd_dep", "muni": "sd_muni", "slope": "sd_pendiente"}[p]]) for p in parts]
+        m = Part4(scratch, tuple(r["left_out"]), r["slope"])
+        crit = m.at(np.log(sd))["crit"]
+        gap = max(0.0, r["crit"][1] - crit)
+        old = pd.read_csv(folder / f"r_{key}_coef.csv").set_index("termino")["estimado"]
+        far = max(abs(old[n] - b) for n, b in zip(r["names"], r["best"][0], strict=True) if n in old.index)
+        fits = {"gap": gap, "rows": [
+            row(f"P4V-{name[3:]}", "docs/checks/part4-variance/README.md", "docs/checks/part4-variance/fit.R",
+                "mgcv bam fREML discrete=TRUE, SDs searched by hand", METHOD, gap <= LIMIT,
+                f"SDs from a quadratic search; largest change of any coefficient at the exact optimum {far:.4f}"
+                + ("" if gap <= LIMIT else f"; {gap:.3f} short of the exact optimum recorded here"))
+            | {"verdict": "ok" if gap <= LIMIT else "corrected",
+               "component": p, "sd_published": round(a, 4), "sd_checked": round(b, 4),
+               "criterion_published": round(-crit, 3), "criterion_best": round(-max(crit, r["crit"][1]), 3)}
+            for p, a, b in zip(parts, sd, r["sd_best"], strict=True)]}
+        if name.startswith("P4-fold-"):
+            folds.append(fits)
+            continue
+        out += fits["rows"]
+        if name == "P4-full":
+            out += [x | {"fit_id": "P4V-final", "script": "docs/checks/part4-variance/final.R",
+                         "tool": "mgcv bam fREML discrete=TRUE at fixed SDs"} for x in fits["rows"]]
+    if folds:
+        worst, over = max(folds, key=lambda f: f["gap"]), sum(f["gap"] > LIMIT for f in folds)
+        out += [x | {"fit_id": "P4V-leave-one-out", "verdict": "corrected" if over else "ok",
+                     "note": f"the worst of {len(folds)} leave-one-out fits; {over} over the limit. " + x["note"]}
+                for x in worst["rows"]]
+    return out
+
+
 def rows(scratch: Path, _: int = 0) -> None:
     """Write the rows, and the bake-off's logistic scores before and after."""
     got = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((scratch / "p4").glob("P4-*.json"))}
@@ -284,19 +324,26 @@ def rows(scratch: Path, _: int = 0) -> None:
     for name, r in got.items():
         gap = r["crit"][1] - r["crit"][0]
         old, new = np.array(r["bam"][0]), np.array(r["best"][0])
-        moved = {n: (old[r["names"].index(n)], new[r["names"].index(n)]) for n in ("sex2", "Education", "Urban__urbana")}
-        note = "; ".join(f"{n} {a:.3f} -> {b:.3f}" for n, (a, b) in moved.items())
-        script = {"slope": "docs/checks/cluster-intervals/part4_fit.R", "full": "src/part4_coef.R"}.get(
-            name.split("-")[1], "src/part4_glm.R")
+        moved = [f"{n} {old[r['names'].index(n)]:.3f} -> {new[r['names'].index(n)]:.3f}"
+                 for n in ("sex2", "Education", "Urban__urbana")]
+        kind = name.split("-")[1]
+        script = {"slope": "docs/checks/cluster-intervals/part4_fit.R", "full": "src/part4_coef.R",
+                  "fold": "src/part4_glm.R;docs/checks/cluster-intervals/part4_fit.R"}.get(kind, "src/part4_glm.R")
+        where = "part4_scores.json here" if kind == "map" else "docs/checks/part4-variance"
+        verdict = {} if gap <= LIMIT else {"verdict": "corrected"}
+        note = "; ".join(moved) + ("" if gap <= LIMIT else f"; was wrong, right numbers in {where}")
         for part, a, b in zip(r["parts"], r["sd_published"], r["sd_best"], strict=True):
-            out.append(row(f"{name}-second" if name == "P4-full" else name, "docs/results-part4.md", script,
+            out.append(row(f"{name}-exact" if name == "P4-full" else name, "docs/results-part4.md", script,
                            "mgcv bam fREML discrete=TRUE, binomial", METHOD, gap <= LIMIT, note)
                        | {"component": part, "sd_published": round(a, 4), "sd_checked": round(b, 4),
-                          "criterion_published": round(-r["crit"][0], 2), "criterion_best": round(-r["crit"][1], 2)})
+                          "criterion_published": round(-r["crit"][0], 3), "criterion_best": round(-r["crit"][1], 3)}
+                       | verdict)
+    out += corrected(scratch, got)
     if len(got) == len(plan(scratch)):
         s = {w: bakeoff(scratch, got, w) for w in ("bam", "best")}
-        (scratch / "p4_scores.json").write_text(json.dumps(s, indent=1, default=float) + "\n", encoding="utf-8")
-        sys.stdout.write(json.dumps(s, indent=1, default=float) + "\n")
+        text = json.dumps(s, indent=1, default=float) + "\n"
+        Path("docs/checks/fit-audit/part4_scores.json").write_text(text, encoding="utf-8")
+        sys.stdout.write(text)
     save(scratch, "part4", out)
 
 
