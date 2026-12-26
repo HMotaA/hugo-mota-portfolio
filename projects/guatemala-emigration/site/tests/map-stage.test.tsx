@@ -1,11 +1,13 @@
 // Tests for site/src/map/MapStage.tsx and site/src/data/types.ts (M8, B-081), on the committed data and topology.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { render } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { cleanup, render } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 import type { Board, Gap, Years } from "../src/data/types";
 import { parseTopology, RAIL_X } from "../src/map/geometry";
 import { GAP_FILL, GAP_STEP, HATCH, MapStage, railLabel, stageTitle } from "../src/map/MapStage";
+
+afterEach(cleanup);
 
 const read = (p: string): unknown => JSON.parse(readFileSync(resolve(process.cwd(), p), "utf8"));
 const shapes = parseTopology(read("public/geo/muni2002.topo.json"));

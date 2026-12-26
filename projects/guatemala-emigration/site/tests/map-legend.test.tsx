@@ -99,7 +99,7 @@ describe("the gap map step (B-090)", () => {
     expect(s[4]).toEqual({
       n: 5,
       heading: "More or less than predicted",
-      text: "At the 90% level (the gap's 90% interval leaves out zero), 15 municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted and 10 had less; 289 show no clear gap. 17 are hatched: too few to publish. Those with less in Alta Verapaz are one department-wide difference, and the model missed its calibration limits: read the gaps as places to look at, not findings about one municipality.",
+      text: "At the 90% level, 15 municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted, 10 less and 289 no clear gap. 17 are hatched: too few to publish. Those with less in Alta Verapaz are one department-wide difference, and the model missed its calibration limits: places to look at, not findings. 65 are in the four test departments, opened earlier: not a fresh test.",
     });
   });
 
@@ -114,7 +114,7 @@ describe("the gap map step (B-090)", () => {
   it("follows the gap data, not fixed numbers", () => {
     const g: Gap = { ...gap, nivel: 95, conteos: { more: 1, less: 2, none: 3, hidden: 4 }, municipios: gap.municipios.slice(0, 1) };
     expect(mapSteps(board, years, g)[4]?.text).toBe(
-      "At the 95% level (the gap's 95% interval leaves out zero), 1 municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted and 2 had less; 3 show no clear gap. 4 are hatched: too few to publish. Those with less in Alta Verapaz are one department-wide difference, and the model missed its calibration limits: read the gaps as places to look at, not findings about one municipality.",
+      "At the 95% level, 1 municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted, 2 less and 3 no clear gap. 4 are hatched: too few to publish. Those with less in Alta Verapaz are one department-wide difference, and the model missed its calibration limits: places to look at, not findings. 0 are in the four test departments, opened earlier: not a fresh test.",
     );
   });
 

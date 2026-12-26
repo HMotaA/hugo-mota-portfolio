@@ -42,9 +42,9 @@ No verdict changed, and no published table or data file did. Three fresh reviews
   gives departures by department and year. Both were readable from the map only. Municipalities hidden for small counts are
   not named. `brecha.json` gains their names; the other four data files are byte for byte the same.
 - **Large text:** the page no longer scrolls sideways on phones at up to 200% text size.
-- **Gap map:** the step and the table now say what the 90% level means, that those with less in Alta Verapaz are one
-  department-wide difference, and that the model missed its calibration limits. The note on the test departments moved
-  from the step to the table.
+- **Gap map:** the table says what the 90% level means; it and the step say that those with less in Alta Verapaz are one
+  department-wide difference, and that the model missed its calibration limits. The table carries the note on the test
+  departments too.
 - **Forced colours:** the map's year labels and lines now show on a dark page.
 - **Year table:** the "Department" heading stays over the names while the years scroll.
 - **Links such as `/#desk`:** the next Tab goes on from that section, not from the top of the page.

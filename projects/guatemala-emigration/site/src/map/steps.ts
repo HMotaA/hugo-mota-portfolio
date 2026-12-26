@@ -14,7 +14,7 @@ const LATE_FROM = 2013;
 // What the README says of the gap map (finding 3); the step and the table both carry it.
 export const GAP_CAVEAT =
   "Those with less in Alta Verapaz are one department-wide difference, and the model missed its calibration limits: " +
-  "read the gaps as places to look at, not findings about one municipality.";
+  "places to look at, not findings.";
 
 /** Year label and count for each shown national year, the undeclared bin left out. */
 function declared(years: Years): [string, number][] {
@@ -58,12 +58,13 @@ export function mapSteps(board: Board, years: Years, gap: Gap | null = null): Ma
   ];
   if (gap === null) return steps;
   const k = gap.conteos;
+  const test = gap.municipios.filter((m) => m.prueba).length;
   return [
     ...steps,
     {
       n: 5,
       heading: "More or less than predicted",
-      text: `At the ${gap.nivel}% level (the gap's ${gap.nivel}% interval leaves out zero), ${N.format(k.more)} municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted and ${N.format(k.less)} had less; ${N.format(k.none)} show no clear gap. ${N.format(k.hidden)} are hatched: too few to publish. ${GAP_CAVEAT}`,
+      text: `At the ${gap.nivel}% level, ${N.format(k.more)} municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted, ${N.format(k.less)} less and ${N.format(k.none)} no clear gap. ${N.format(k.hidden)} are hatched: too few to publish. ${GAP_CAVEAT} ${N.format(test)} are in the four test departments, opened earlier: not a fresh test.`,
     },
   ];
 }
