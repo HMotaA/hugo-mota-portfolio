@@ -88,3 +88,37 @@ engines within 0.00002 of each other.
 12 coefficients must agree within 0.001, or the real step refuses to run.
 
 **Unchanged:** data, models, 20 simulations, 18 refits, bars, seeds and the reading rule. The simulation check runs again.
+
+## Addendum 2, 2026-12-26 (second part of the day), committed before any fit below was run
+
+**Why.** The first part left five things open. All its results are known, and so are the household target's results on the
+same views. One thing below is partly known: emigrants per 2018 household gave −0.29 for the urban share. So this is
+descriptive, computed after, and nothing here changes the first reading or a published number.
+
+Same data, terms, inputs and departments. Every fit uses `gam` with `REML`; at most 4 R processes at once.
+
+**Control, before anything else** (`addendum.py control`): this code, run on the household target, must give back the
+published urban share (estimate and error within 0.0001) with the spatial term on both graphs and with the random slope;
+and a planted −0.3 must come back (within 3.5 standard errors over 20 simulated data sets) from negative binomial counts,
+with one slope and with slopes that differ (SD 0.24). If not, the other steps refuse to run.
+
+1. **Spatial term.** Each theme model with the term of `src/spatial.R` on the Delaunay and 5-nearest-neighbour graphs.
+   Wald intervals, compared with the household target's spatial fits on the same graph. The 200 department-subset refits
+   are not run for this target.
+2. **Random slope by department, t with 17 degrees of freedom,** the interval `docs/checks/interval-coverage` recommends,
+   for the 11 conditions that vary inside departments. Earlier emigration keeps its jackknife. Holm over the 12.
+   Compared with `recommended_intervals.csv`. **This becomes the main interval of this check,** as it is for the
+   household target; the first reading stays on the page.
+3. **All 12 leave-one-department-out intervals with `gam`,** compared as before.
+4. **The base.** Emigrants per 2002 person, per 2002 household and per 2018 household, and per 2002 person with
+   log(population 2018 / population 2002) as a term (`data/crosswalk/growth_check.csv`, development rows). For the urban
+   share, also with the random slope. Then, with department intercepts and the same terms, the urban share's association
+   with each piece of the change of base: 2018 households per 2002 person = growth of households ÷ people per household in
+   2002. Growth happened after 2002 and emigration lowers it, so holding it fixed explains a difference; it is not a
+   better estimate.
+5. **Dispersion.** Negative binomial models without the municipality effect, with both kinds of interval. Also the two
+   numbers behind the "about 3": the sum of squared Pearson residuals and the degrees of freedom left.
+
+**Reading.** Parts 1 to 3 use the three conditions of "How it is read" (sign, size, interval), against the household
+target on the same view. For part 5, an estimate that differs from the Poisson one by more than half, a flipped sign or a
+different interval status is named. The claims that matter are the urban share and earlier emigration.
