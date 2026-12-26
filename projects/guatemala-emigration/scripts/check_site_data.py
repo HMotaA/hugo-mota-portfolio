@@ -33,6 +33,16 @@ def published_sums(gap_csv: Path) -> dict[int, tuple[int, int]]:
     return sums
 
 
+def _board_row(r: dict, y: int, n: int, national: float) -> list[str]:
+    """Return the problems of one department whose counts are as published: its status, band and share."""
+    share = 100 * y / n
+    state = "above" if share > national + NEAR else "below" if share < national - NEAR else "near"
+    band = 1 + sum(share >= b for b in BREAKS)
+    if r["estado"] != state or r["banda"] != band or abs(r["porcentaje"] - round(share, 2)) > TOL:
+        return [f"department {r['id']}: status, band or share differ ({state}, {band}, {share:.4f})"]
+    return []
+
+
 def check_board(tab: dict, sums: dict[int, tuple[int, int]]) -> list[str]:
     """Problems in the board against the recomputed sums."""
     out = []
@@ -51,96 +61,152 @@ def check_board(tab: dict, sums: dict[int, tuple[int, int]]) -> list[str]:
         if (r["hogares_emigrante"], r["hogares"]) != (y, n):
             out.append(f"department {r['id']}: {r['hogares_emigrante']}/{r['hogares']} differ from published {y}/{n}")
             continue
-        share = 100 * y / n
-        shares.append(share)
-        state = "above" if share > national + NEAR else "below" if share < national - NEAR else "near"
-        band = 1 + sum(share >= b for b in BREAKS)
-        if r["estado"] != state or r["banda"] != band or abs(r["porcentaje"] - round(share, 2)) > TOL:
-            out.append(f"department {r['id']}: status, band or share differ ({state}, {band}, {share:.4f})")
+        shares.append(100 * y / n)
+        out += _board_row(r, y, n, national)
     if shares != sorted(shares, reverse=True):
         out.append("departments are not ordered by share, highest first")
     return out
 
 
-def check_years(yrs: dict, year_csv: Path) -> list[str]:
-    """Problems in the year rail against the published year table."""
+def year_cells(year_csv: Path) -> dict[tuple[int, str], int | None]:
+    """Return (department, year) -> the published count, None where it is hidden."""
     cells: dict[tuple[int, str], int | None] = {}
     with year_csv.open(encoding="utf-8") as f:
         for row in csv.DictReader(f):
             v = row["emigrantes"].strip()
             cells[(int(row["departamento"]), row["anio"])] = int(v) if v else None
-    out = []
-    for dep in yrs["departamentos"]:
-        for anio, v in zip(yrs["anios"], dep["conteos"], strict=True):
-            if cells.get((dep["id"], anio), -1) != v:
-                out.append(f"department {dep['id']} year {anio}: {v} differs from the year table")
-    for i, anio in enumerate(yrs["anios"]):
-        col = [cells[(d["id"], anio)] for d in yrs["departamentos"]]
-        want = None if any(v is None for v in col) else sum(v for v in col if v is not None)
-        if yrs["nacional"][i] != want:
-            out.append(f"national {anio}: {yrs['nacional'][i]} differs from {want}")
+    return cells
+
+
+def _national(cells: dict[tuple[int, str], int | None], anio: str) -> int | None:
+    """Return a year's sum over the departments, or None when one of them is hidden."""
+    col = [v for (_, year), v in cells.items() if year == anio]
+    return None if None in col else sum(v for v in col if v is not None)
+
+
+def check_years(yrs: dict, year_csv: Path) -> list[str]:
+    """Problems in the year rail against the published year table."""
+    cells = year_cells(year_csv)
+    shown = [(d["id"], anio) for d in yrs["departamentos"] for anio in yrs["anios"]]
+    if sorted(shown) != sorted(cells):
+        return [f"years: the {len(shown)} department-years shown are not the {len(cells)} published"]
+    counts = [v for d in yrs["departamentos"] for v in d["conteos"]]
+    out = [
+        f"department {dep} year {anio}: {v} differs from the year table"
+        for (dep, anio), v in zip(shown, counts, strict=True)
+        if cells[dep, anio] != v
+    ]
+    for anio, v in zip(yrs["anios"], yrs["nacional"], strict=True):
+        want = _national(cells, anio)
+        if v != want:
+            out.append(f"national {anio}: {v} differs from {want}")
     return out
 
 
 CLASS = {"mas": "more", "menos": "less", "ninguno": "none"}
 
 
-def check_gap(gap: dict, gap_csv: Path, names_csv: Path) -> list[str]:
-    """Problems in the gap map against reports/gap_map.csv: a class where y is shown, a name for more or less."""
+def gap_classes(gap_csv: Path) -> dict[int, tuple[str | None, bool]]:
+    """Return municipality -> (its class, None where y is hidden; whether it is in a test department)."""
     want: dict[int, tuple[str | None, bool]] = {}
     with gap_csv.open(encoding="utf-8") as f:
         for row in csv.DictReader(f):
             hidden = row["y"].strip() == ""
             want[int(row["muni_2002"])] = (None if hidden else CLASS[row["marca"]], row["conjunto"] == "prueba")
+    return want
+
+
+def _gap_names(gap: dict, want: dict[int, tuple[str | None, bool]], names_csv: Path) -> list[str]:
+    """Return the municipalities whose name is not the official one, or is shown without a class more or less."""
+    with names_csv.open(encoding="utf-8") as f:
+        official = {int(row["code"]): row["name"] for row in csv.DictReader(f)}
+    out = []
+    for m in gap["municipios"]:
+        name = official[m["id"]] if want.get(m["id"], (None, False))[0] in ("more", "less") else None
+        if m["nombre"] != name:
+            out.append(f"municipality {m['id']}: name {m['nombre']} differs from {name}")
+    return out
+
+
+def check_gap(gap: dict, gap_csv: Path, names_csv: Path) -> list[str]:
+    """Problems in the gap map against reports/gap_map.csv: a class where y is shown, a name for more or less."""
+    want = gap_classes(gap_csv)
     out = []
     got = {m["id"]: (m["clase"], m["prueba"]) for m in gap["municipios"]}
     if sorted(got) != sorted(want):
         out.append("gap map municipalities differ from reports/gap_map.csv")
     out += [f"municipality {k}: {got.get(k)} differs from {v}" for k, v in sorted(want.items()) if got.get(k) != v]
-    with names_csv.open(encoding="utf-8") as f:
-        official = {int(row["code"]): row["name"] for row in csv.DictReader(f)}
-    for m in gap["municipios"]:
-        name = official[m["id"]] if want.get(m["id"], (None, False))[0] in ("more", "less") else None
-        if m["nombre"] != name:
-            out.append(f"municipality {m['id']}: name {m['nombre']} differs from {name}")
-    counts = {c: sum(1 for v in want.values() if v[0] == c) for c in ("more", "less", "none")}
-    counts["hidden"] = sum(1 for v in want.values() if v[0] is None)
+    out += _gap_names(gap, want, names_csv)
+    classes = [clase or "hidden" for clase, _ in want.values()]
+    counts = {c: classes.count(c) for c in ("more", "less", "none", "hidden")}
     if gap["conteos"] != counts:
         out.append(f"gap counts {gap['conteos']} differ from {counts}")
     return out
 
 
+READERS_SHOWN = ("qwen", "claude_blind")
+PART4_THEMES = 12  # the theme shares are the last rows of Part 4's coefficient table
 SIZE_REL_TOL = 0.005  # three significant digits are within half a percent of the full value
 
 
-def check_manifest(man: dict, groups_csv: Path, size_csv: Path) -> list[str]:
-    """Problems in the manifest: every group count as published, every odds ratio within rounding of its report."""
+def _manifest_groups(man: dict, groups_csv: Path) -> list[str]:
+    """Return a problem when the group counts are not the published ones."""
     want = []
     with groups_csv.open(encoding="utf-8") as f:
         for row in csv.DictReader(f):
             counts = [None if row[p].strip() == "" else int(float(row[p])) for p in man["periodos"]]
             want.append({"sexo": row["sexo"], "edad": row["edad"], "conteos": counts})
-    out = [] if man["grupos"] == want else [f"manifest groups differ from {groups_csv.name}"]
+    return [] if man["grupos"] == want else [f"manifest groups differ from {groups_csv.name}"]
+
+
+def _size_ratios(size_csv: Path) -> dict[str, dict[str, list[float]]]:
+    """Return household size band -> its odds ratio and interval, with ("con") and without ("sin") the add-back."""
     full: dict[str, dict[str, list[float]]] = {}
     with size_csv.open(encoding="utf-8") as f:
         for row in csv.DictReader(f):
             if row["termino"].startswith("size_b"):
                 band = row["termino"][len("size_b") :]
                 full[band] = {k: [float(row[f"or_{k}{s}"]) for s in ("", "_inf", "_sup")] for k in ("con", "sin")}
+    return full
+
+
+def _is_rounded(got: list[float], ref: list[float]) -> bool:
+    """Return True when every number is its reference within three significant digits."""
+    return len(ref) == len(got) and all(_near(a, b) for a, b in zip(got, ref, strict=True))
+
+
+def check_manifest(man: dict, groups_csv: Path, size_csv: Path) -> list[str]:
+    """Problems in the manifest: every group count as published, every odds ratio within rounding of its report."""
+    out = _manifest_groups(man, groups_csv)
+    full = _size_ratios(size_csv)
     if [t["banda"] for t in man["tamano"]] != list(full):
         out.append(f"manifest size bands {[t['banda'] for t in man['tamano']]} differ from {list(full)}")
     for t in man["tamano"]:
         for k in ("con", "sin"):
             ref = full.get(t["banda"], {}).get(k, [])
-            if len(ref) != len(t[k]) or any(
-                abs(a - b) > SIZE_REL_TOL * abs(b) for a, b in zip(t[k], ref, strict=False)
-            ):
+            if not _is_rounded(t[k], ref):
                 out.append(f"size band {t['banda']} {k} {t[k]} is not {ref} rounded")
     return out
 
 
 DESK_FROM_INDEX = ("qid", "kind", "question", "run")
 DESK_FROM_FILE = ("refused", "refusal_reason", "closest_honest_answer", "answer_short", "claims", "citations")
+
+
+def _desk_reasons(a: dict) -> list[str]:
+    """Return a problem when a refusal has no reason, or an answer no source."""
+    if a["refused"]:
+        return [] if a["refusal_reason"] else [f"desk answer {a['qid']} refuses without a reason"]
+    return [] if a["citations"] else [f"desk answer {a['qid']} has no source"]
+
+
+def _desk_answer(a: dict, e: dict, rec: dict) -> list[str]:
+    """Return the problems of one answer against its index entry and its recorded file."""
+    bad = [k for k in DESK_FROM_INDEX if a[k] != e[k]] + [k for k in DESK_FROM_FILE if a[k] != rec[k]]
+    out = [f"desk answer {a['qid']}: {', '.join(bad)} differ from the recorded run"] if bad else []
+    if a["nota_editor"] != e.get("editor_note"):
+        out.append(f"desk answer {a['qid']}: its editor's note differs from the index")
+    return out + _desk_reasons(a)
 
 
 def check_desk(desk: dict, root: Path) -> list[str]:
@@ -154,16 +220,7 @@ def check_desk(desk: dict, root: Path) -> list[str]:
         out.append("desk questions differ from agent/recorded/index.json")
         return out
     for a, e in zip(desk["respuestas"], index["answers"], strict=True):
-        rec = json.loads((root / e["file"]).read_text(encoding="utf-8"))
-        bad = [k for k in DESK_FROM_INDEX if a[k] != e[k]] + [k for k in DESK_FROM_FILE if a[k] != rec[k]]
-        if bad:
-            out.append(f"desk answer {a['qid']}: {', '.join(bad)} differ from the recorded run")
-        if a["nota_editor"] != e.get("editor_note"):
-            out.append(f"desk answer {a['qid']}: its editor's note differs from the index")
-        if a["refused"] and not a["refusal_reason"]:
-            out.append(f"desk answer {a['qid']} refuses without a reason")
-        if not a["refused"] and not a["citations"]:
-            out.append(f"desk answer {a['qid']} has no source")
+        out += _desk_answer(a, e, json.loads((root / e["file"]).read_text(encoding="utf-8")))
     return out
 
 
@@ -186,14 +243,22 @@ def _near(a: float, b: float) -> bool:
     return abs(a - b) <= SIZE_REL_TOL * abs(b)
 
 
-def _check_holding(got: list[dict], rep: Path) -> list[str]:
-    """Return problems in the stable Part 2 rows: Holm, the spatial z and the budget recomputed with the csv module."""
-    out: list[str] = []
-    theme = [r for r in _rows(rep / "part2_models.csv") if not r["modelo"].endswith("_directo")]
-    p = [2 * NormalDist().cdf(-abs(float(r["estimado"]) / float(r["ee"]))) for r in theme]
+def _p_value(r: dict[str, str]) -> float:
+    """Return the two-sided normal p value of a coefficient row."""
+    return 2 * NormalDist().cdf(-abs(float(r["estimado"]) / float(r["ee"])))
+
+
+def _holm(p: list[float]) -> list[float]:
+    """Return the Holm-adjusted p values, in the order given."""
     ps = sorted(p)
-    holm_sorted = [min(1.0, max((len(ps) - j) * ps[j] for j in range(i + 1))) for i in range(len(ps))]
-    holm = [holm_sorted[ps.index(x)] for x in p]
+    steps = [min(1.0, max((len(ps) - j) * ps[j] for j in range(i + 1))) for i in range(len(ps))]
+    return [steps[ps.index(x)] for x in p]
+
+
+def _stable_rows(rep: Path) -> list[dict]:
+    """Return the stable Part 2 rows as the reports give them, by Holm p: estimate, both spatial z and the budget."""
+    theme = [r for r in _rows(rep / "part2_models.csv") if not r["modelo"].endswith("_directo")]
+    holm = _holm([_p_value(r) for r in theme])
     spatial, knn5 = (
         {
             (r["modelo"], r["termino"]): float(r["estimado"]) / float(r["ee"])
@@ -202,7 +267,7 @@ def _check_holding(got: list[dict], rep: Path) -> list[str]:
         for folder in ("espacial", "espacial_knn5")
     )
     claims = {r["claim"]: [int(r["holds"]), int(r["of"])] for r in _rows(rep / "budget" / "claims.csv")}
-    want = sorted(
+    return sorted(
         (
             {
                 "termino": r["termino"],
@@ -218,21 +283,29 @@ def _check_holding(got: list[dict], rep: Path) -> list[str]:
         ),
         key=lambda x: x["holm"],
     )
+
+
+def _is_stable_row(g: dict, w: dict) -> bool:
+    """Return True when the shown row is the reports' row, every number rounded."""
+    pairs = [
+        (g["estimado"], w["estimado"]),
+        (g["holm"], w["holm"]),
+        (g["z_espacial"], w["z"]),
+        (g["z_espacial_knn5"], w["z5"]),
+        (g["razon_odds"], math.exp(w["estimado"])),
+        *zip(g["razon_odds_ic"], [math.exp(x) for x in w["ic"]], strict=True),
+        *zip(g["ic"], w["ic"], strict=True),
+    ]
+    return all(_near(a, b) for a, b in pairs) and g["lecturas"] == w["lecturas"]
+
+
+def _check_holding(got: list[dict], rep: Path) -> list[str]:
+    """Return problems in the stable Part 2 rows: Holm, the spatial z and the budget recomputed with the csv module."""
+    want = _stable_rows(rep)
     if [g["termino"] for g in got] != [w["termino"] for w in want]:
         return [f"findings: stable rows {[g['termino'] for g in got]} are not {[w['termino'] for w in want]}"]
-    for g, w in zip(got, want, strict=True):
-        pairs = [
-            (g["estimado"], w["estimado"]),
-            (g["holm"], w["holm"]),
-            (g["z_espacial"], w["z"]),
-            (g["z_espacial_knn5"], w["z5"]),
-            (g["razon_odds"], math.exp(w["estimado"])),
-            *zip(g["razon_odds_ic"], [math.exp(x) for x in w["ic"]], strict=True),
-            *zip(g["ic"], w["ic"], strict=True),
-        ]
-        if not all(_near(a, b) for a, b in pairs) or g["lecturas"] != w["lecturas"]:
-            out.append(f"findings: {g['termino']} is not its report rounded")
-    return out
+    pairs = zip(got, want, strict=True)
+    return [f"findings: {g['termino']} is not its report rounded" for g, w in pairs if not _is_stable_row(g, w)]
 
 
 def _check_added(hz: dict, rep: Path) -> list[str]:
@@ -249,19 +322,16 @@ def _check_added(hz: dict, rep: Path) -> list[str]:
     mde = [m["mde"] for m in json.loads((rep / "prediccion" / "mde.json").read_text("utf-8"))["modelos"].values()]
     if [f"{x:.2f}" for x in hz["prediccion"]["detecta"]] != [f"{min(mde):.2f}", f"{max(mde):.2f}"]:
         out.append("findings: the detectable gain is not its report")
-    rows = _rows(rep.parent / "docs" / "checks" / "part4-variance" / "coeficientes_modelo.csv")[-12:]
-    p = {r["termino"]: 2 * NormalDist().cdf(-abs(float(r["estimado"]) / float(r["ee"]))) for r in rows}
-    ps = sorted(p.values())
-    k = ps.index(p["Urban__urbana"])
-    if not _near(hz["parte4"]["urbana_holm"], min(1.0, max((len(ps) - j) * ps[j] for j in range(k + 1)))):
+    rows = _rows(rep.parent / "docs" / "checks" / "part4-variance" / "coeficientes_modelo.csv")[-PART4_THEMES:]
+    holm = dict(zip([r["termino"] for r in rows], _holm([_p_value(r) for r in rows]), strict=True))
+    if not _near(hz["parte4"]["urbana_holm"], holm["Urban__urbana"]):
         out.append("findings: Part 4's urban share is not its report")
     return out
 
 
-def check_findings(hz: dict, root: Path) -> list[str]:
-    """Problems in the short findings, recomputed from the report files by another path than src/site_findings.py."""
-    rep = root / "reports"
-    out = _check_holding(hz["se_sostiene"], rep) + _check_added(hz, rep)
+def _check_types(hz: dict, rep: Path) -> list[str]:
+    """Return problems in the municipality types: each group's share as reported, all development ones covered."""
+    out = []
     dev = sorted(
         (r for r in _rows(rep / "tipos_municipios" / "cuotas.csv") if r["muestra"] == "desarrollo"),
         key=lambda r: int(r["tipo"]),
@@ -274,21 +344,60 @@ def check_findings(hz: dict, root: Path) -> list[str]:
             out.append(f"findings: type {g['tipo']} is not its report rounded")
     if len(hz["tipos"]["grupos"]) != len(dev) or hz["tipos"]["municipios"] != sum(int(r["municipios"]) for r in dev):
         out.append("findings: types do not cover the development municipalities")
+    return out + _check_type_inputs(hz["tipos"], rep / "tipos_municipios")
+
+
+def _same_profiles(shown: list[dict], one: dict[str, str], two: dict[str, str]) -> bool:
+    """Return True when the inputs shown are the largest differences between the two profiles, both values rounded."""
+    names = sorted((k for k in one if k != "tipo"), key=lambda k: -abs(float(two[k]) - float(one[k])))
+    if [d["entrada"] for d in shown] != names[: len(shown)]:
+        return False
+    return all(_is_rounded([d["tipo_1"], d["tipo_2"]], [float(p[d["entrada"]]) for p in (one, two)]) for d in shown)
+
+
+def _check_type_inputs(tipos: dict, folder: Path) -> list[str]:
+    """Return problems in k, the stability flag and the inputs shown as the types' largest differences."""
+    out = []
+    summary = json.loads((folder / "resumen.json").read_text(encoding="utf-8"))
+    if [tipos["k"], tipos["estable"]] != [summary["k"], summary["estable"]]:
+        out.append("findings: the number of types or their stability is not its report")
+    one, two = (next(r for r in _rows(folder / "perfiles.csv") if r["tipo"] == t) for t in ("1", "2"))
+    if not _same_profiles(tipos["diferencias"], one, two):
+        out.append("findings: the inputs that differ between types are not their report")
+    return out
+
+
+def _check_prediction(pr: dict, rep: Path) -> list[str]:
+    """Return a problem when the prediction card is not the comparison table's best model."""
     pred = _rows(rep / "prediccion" / "comparacion.csv")
     best = max(pred, key=lambda r: float(r["mejora_vs_b"]))
-    pr = hz["prediccion"]
     if (
         pr["mejor"] != best["modelo"]
-        or not _near(pr["mejora"], float(best["mejora_vs_b"]))
+        or pr["modelos"] != len(pred)
+        or not _is_rounded([pr["mejora"], *pr["ic"]], [float(best[k]) for k in ("mejora_vs_b", "ic_inf", "ic_sup")])
         or pr["supera"] != any(r["supera_b"] == "True" for r in pred)
     ):
-        out.append("findings: prediction is not its report")
+        return ["findings: prediction is not its report"]
+    return []
+
+
+def _check_counts(hz: dict, rep: Path) -> list[str]:
+    """Return problems in Part 4's counts and the remittance figures."""
+    out = []
     p4 = json.loads((rep / "probabilidades" / "resumen.json").read_text(encoding="utf-8"))
-    if [hz["parte4"]["eventos"], hz["parte4"]["persona_anios"]] != [p4["eventos_ventana"], p4["persona_anios_ventana"]]:
+    shown = [hz["parte4"][k] for k in ("eventos", "persona_anios", "ganador")]
+    if shown != [p4[k] for k in ("eventos_ventana", "persona_anios_ventana", "ganador")]:
         out.append("findings: Part 4 counts are not its report")
     rem = json.loads((rep / "remesas" / "resumen.json").read_text(encoding="utf-8"))
     if any(hz["remesas"][k] != rem[k] for k in hz["remesas"]):
         out.append("findings: remittances are not their report")
+    return out
+
+
+def _check_readers(hz: dict, rep: Path) -> list[str]:
+    """Return problems in the reader scores: both readers, in order, each as reported."""
+    names = [g["lector"] for g in hz["lectores"]]
+    out = [] if names == list(READERS_SHOWN) else [f"findings: readers {names} are not {list(READERS_SHOWN)}"]
     scores = {r["reader"]: r for r in _rows(rep / "extraction" / "scores.csv")}
     for g in hz["lectores"]:
         r = scores[g["lector"]]
@@ -297,6 +406,13 @@ def check_findings(hz: dict, root: Path) -> list[str]:
         ):
             out.append(f"findings: reader {g['lector']} is not its report")
     return out
+
+
+def check_findings(hz: dict, root: Path) -> list[str]:
+    """Problems in the short findings, recomputed from the report files by another path than src/site_findings.py."""
+    rep = root / "reports"
+    out = _check_holding(hz["se_sostiene"], rep) + _check_added(hz, rep) + _check_types(hz, rep)
+    return out + _check_prediction(hz["prediccion"], rep) + _check_counts(hz, rep) + _check_readers(hz, rep)
 
 
 def main(argv: list[str]) -> int:

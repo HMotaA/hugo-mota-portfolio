@@ -37,3 +37,5 @@ for label, sex, lo, hi, area in CELLS:
 out = pd.DataFrame(rows)
 out["coincide"] = (out["py_sql"] == out["py_celdas"]) & (out["ev_sql"] == out["ev_celdas"])
 print(out.to_string(index=False))
+if out.empty or not out["coincide"].all():
+    raise SystemExit("the hand check found a difference")

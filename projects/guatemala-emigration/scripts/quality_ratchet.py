@@ -23,7 +23,8 @@ FOLDERS = ["src", "tests", "scripts"]
 def _run(args: list[str], root: Path) -> str:
     """Run a tool with this Python and return its stdout (findings make the tools exit 1, so exit codes are read)."""
     out = subprocess.run([sys.executable, "-m", *args], cwd=root, capture_output=True, text=True, check=False)  # noqa: S603
-    if out.returncode not in (0, 1):
+    unexplained = out.returncode == 1 and not out.stdout.strip()  # findings are on stdout: 1 without any is a crash
+    if out.returncode not in (0, 1) or unexplained:
         raise RuntimeError(f"{args[0]} failed with exit {out.returncode}: {out.stderr.strip()[:300]}")
     return out.stdout
 
@@ -75,6 +76,13 @@ def count(found: dict[str, dict[str, int]] | list[str]) -> int:
     return sum(n for rules in found.values() for n in rules.values())
 
 
+def differences(
+    base: dict[str, dict[str, dict[str, int]] | list[str]], now: dict[str, dict[str, dict[str, int]] | list[str]]
+) -> list[str]:
+    """Return every line `compare` finds for the tools that ran."""
+    return [x for tool in now for x in compare(tool, base.get(tool, {} if tool != "format" else []), now[tool])]
+
+
 def main(argv: list[str]) -> int:
     """CLI: compare the chosen tools with the baseline, or rewrite it with --update; exit 1 on any difference."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
@@ -93,9 +101,7 @@ def main(argv: list[str]) -> int:
         path.write_text(json.dumps(base, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"UPDATED {BASELINE}: {', '.join(tools)}")
         return 0
-    lines = [
-        line for tool in tools for line in compare(tool, base.get(tool, {} if tool != "format" else []), now[tool])
-    ]
+    lines = differences(base, now)
     for line in lines:
         print(line)
     total = {t: count(now[t]) for t in tools}

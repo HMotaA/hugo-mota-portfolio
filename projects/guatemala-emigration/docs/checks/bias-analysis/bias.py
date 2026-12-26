@@ -112,51 +112,76 @@ def corrected(g: np.ndarray, avg: float, w: float, shape: str = "log") -> tuple[
     return y, n, int((r >= 1).sum()), over
 
 
+RULES = {"estimate": 0.0, "published": Z, "leave-one-out": T17}  # half-widths of each rule's interval, in errors
+LAST = "leave-one-out"
+
+
+def rule_gradients(theme: str, term: str) -> list[tuple[str, float]]:
+    """Return, for each rule, the gradient that by algebra takes the finding to zero."""
+    pub = PUB.loc[(theme, term)]
+    b, se, sj = pub["estimado"], pub["ee"], JACK.loc[(theme, term), "ee_jack"]
+    return [("estimate", b), ("published", near(b, Z * se)), (LAST, near(b, T17 * sj))]
+
+
+def tilt(theme: str, g: float, shape: str) -> np.ndarray:
+    """Return the gradient vector with one condition's slope; logistic: same relative change at the average."""
+    v = np.zeros(len(OWN))
+    v[list(OWN).index(theme)] = g / (1 - R_MID) if shape == "logit" else g
+    return v
+
+
+def tipping_cases() -> list[tuple]:
+    """Return every (finding, rule, gradient, shape, w) of the tipping table."""
+    shapes = (("log", 0.0), ("log", W_MID), ("log", 1.0), ("logit", W_MID))
+    return [(t, *r, *s) for t, term in OWN.items() for r in rule_gradients(t, term) for s in shapes]
+
+
+def tipping_jobs() -> tuple[list[dict], list[tuple]]:
+    """Return the table's rows, each with the place of its refits, and the refits."""
+    rows, jobs = [], []
+    for theme, rule, g, shape, w in tipping_cases():
+        row = {"finding": theme, "rule": rule, "shape": shape, "w": w, "algebra": g}
+        middle = shape == "log" and w == W_MID
+        if rule == LAST and not (middle and g != 0):
+            if middle:
+                rows.append(row | {"note": "already includes zero"})
+            continue
+        y, n, ones, over = corrected(tilt(theme, g, shape), R_MID, w, shape)
+        keeps = [None] if rule != LAST else [None, *(d != DEP for d in np.unique(DEP))]
+        rows.append(row | {"at_rate_1": ones, "at_top_share": over, "first": len(jobs), "fits": len(keeps)})
+        jobs += [(theme, y, n, "gam", q) for q in keeps]
+    return rows, jobs
+
+
+def read_refit(row: dict, got: list[tuple[float, float]]) -> None:
+    """Add to a row its refitted coefficient, what is left of the criterion and the secant's next gradient."""
+    row["b_refit"], row["se_refit"] = got[0]
+    if row["rule"] == LAST:
+        rest = np.array([x[0] for x in got[1:]])
+        row["se_refit"] = float(np.sqrt(17 / 18 * ((rest - got[0][0]) ** 2).sum()))
+    sign = np.sign(row["algebra"])
+    # the criterion after correction: 0 at the tipping point
+    row["left"] = row["b_refit"] - sign * (RULES[row["rule"]] * row["se_refit"])
+    row["agrees"] = abs(row["left"]) <= 0.05
+    row["secant"] = row["algebra"] + row["left"]
+
+
 def tipping() -> None:
     """Tipping gradients by algebra and by refitting, with the logistic shape and the leave-one-out interval."""
-    rows, jobs = [], []
-    for k, (theme, term) in enumerate(OWN.items()):
-        b, se, sj = PUB.loc[(theme, term), "estimado"], PUB.loc[(theme, term), "ee"], JACK.loc[(theme, term), "ee_jack"]
-        for rule, g in (("estimate", b), ("published", near(b, Z * se)), ("leave-one-out", near(b, T17 * sj))):
-            for shape, w in (("log", 0.0), ("log", W_MID), ("log", 1.0), ("logit", W_MID)):
-                row = {"finding": theme, "rule": rule, "shape": shape, "w": w, "algebra": g}
-                if rule == "leave-one-out" and (g == 0 or w != W_MID or shape == "logit"):
-                    if shape == "log" and w == W_MID:
-                        rows.append(row | {"note": "already includes zero"})
-                    continue
-                # logistic: slope on the logit scale that gives the same relative change at the average
-                v = np.zeros(len(OWN))
-                v[k] = g / (1 - R_MID) if shape == "logit" else g
-                y, n, ones, over = corrected(v, R_MID, w, shape)
-                keeps = [None] if rule != "leave-one-out" else [None, *(d != DEP for d in np.unique(DEP))]
-                rows.append(row | {"at_rate_1": ones, "at_top_share": over, "first": len(jobs), "fits": len(keeps)})
-                jobs += [(theme, y, n, "gam", q) for q in keeps]
-    done = run(jobs)
-    second = []
+    rows, jobs = tipping_jobs()
+    done, second = run(jobs), []
     for row in rows:
         if "first" not in row:
             continue
-        got = done[row["first"] : row["first"] + row["fits"]]
-        row["b_refit"], row["se_refit"] = got[0]
-        if row["rule"] == "leave-one-out":
-            rest = np.array([x[0] for x in got[1:]])
-            row["se_refit"] = float(np.sqrt(17 / 18 * ((rest - got[0][0]) ** 2).sum()))
-        half = {"estimate": 0.0, "published": Z, "leave-one-out": T17}[row["rule"]] * row["se_refit"]
-        sign = np.sign(row["algebra"])
-        row["left"] = row["b_refit"] - sign * half  # the criterion after correction: 0 at the tipping point
-        row["agrees"] = abs(row["left"]) <= 0.05
-        row["secant"] = row["algebra"] + row["left"]
-        if row["rule"] != "leave-one-out":
+        read_refit(row, done[row["first"] : row["first"] + row["fits"]])
+        if row["rule"] != LAST:
             second.append(row)
-    k_of = {t: i for i, t in enumerate(OWN)}
     jobs = []
     for row in second:
-        v = np.zeros(len(OWN))
-        v[k_of[row["finding"]]] = row["secant"] / (1 - R_MID if row["shape"] == "logit" else 1)
-        y, n, _, _ = corrected(v, R_MID, row["w"], row["shape"])
+        y, n, _, _ = corrected(tilt(row["finding"], row["secant"], row["shape"]), R_MID, row["w"], row["shape"])
         jobs.append((row["finding"], y, n, "gam"))
     for row, (b, se) in zip(second, run(jobs), strict=True):
-        row["left_after_secant"] = b - np.sign(row["algebra"]) * (0 if row["rule"] == "estimate" else Z * se)
+        row["left_after_secant"] = b - np.sign(row["algebra"]) * (RULES[row["rule"]] * se)
     out = pd.DataFrame(rows).drop(columns=["first", "fits"])
     out.round(4).to_csv(HERE / "tipping.csv", index=False)
     print(out.round(3).to_string())
@@ -319,86 +344,99 @@ def summary(b: np.ndarray, noise: np.ndarray, se: float, sj: np.ndarray, sign: f
     }
 
 
-def draws() -> None:
-    """Draw from the priors, correct, project; check the projection against full refits; summarise."""
-    rng = np.random.default_rng(SEED)
-    deps = np.unique(DEP)
-    everyone = np.ones(len(FRAME), bool)
-    themes = list(OWN)
-    proj = {t: np.array([projector(t, k) for k in (everyone, *(d != DEP for d in deps))]) for t in themes}
-    base = run([(t, Y, N, "bam", d != DEP) for t in themes for d in deps])
-    rest = {t: np.array([b[0] for b in base[i * len(deps) : (i + 1) * len(deps)]]) for i, t in enumerate(themes)}
-    logit0 = np.log(Y / (N - Y))
-    rows, checks, moves = [], [], []
-    for name in ("main", "neutral", "wide", "declared"):
-        g, avg, w = gradients(rng, name, DRAWS)
-        shift = np.empty((DRAWS, len(FRAME)))
-        limits = np.zeros((DRAWS, 2))
-        for i in range(DRAWS):
-            y, n, *limits[i] = corrected(g[i], avg[i], w[i])
-            shift[i] = np.log(y / (n - y)) - logit0
-        noise = np.array([rng.standard_normal(DRAWS), rng.standard_t(17, DRAWS)])
-        for t in themes:
-            pub = PUB.loc[(t, OWN[t])]
-            move = shift @ proj[t].T
-            b = pub["estimado"] + move[:, 0]
-            sj = np.sqrt(17 / 18 * ((rest[t] + move[:, 1:] - b[:, None]) ** 2).sum(axis=1))
-            rows.append(
-                {
-                    "set": name,
-                    "finding": t,
-                    "published": pub["estimado"],
-                    **summary(b, noise, pub["ee"], sj, np.sign(pub["estimado"])),
-                    "max_at_rate_1": limits[:, 0].max(),
-                    "max_at_top_share": limits[:, 1].max(),
-                }
-            )
-            if name == "main":
-                checks += [(t, i, b[i]) for i in range(CHECKS)]
-        if name == "main":
-            jobs = []
-            for t, i, _ in checks:
-                y, n, _, _ = corrected(g[i], avg[i], w[i])
-                jobs.append((t, y, n, "bam"))
-            c = pd.DataFrame(
-                [(t, i, a, b, se) for (t, i, a), (b, se) in zip(checks, run(jobs), strict=True)],
-                columns=["finding", "draw", "projected", "refitted", "se_refitted"],
-            )
-            c["error"] = c["projected"] - c["refitted"]
-            c.round(5).to_csv(HERE / "approximation.csv", index=False)
-            per = c.groupby("finding").agg(
-                worst=("error", lambda e: e.abs().max()), mean=("error", "mean"), se=("se_refitted", "mean")
-            )
-            print(per.round(4).to_string())
-            print("accepted:", bool((per["worst"] <= 0.03).all() and (per["mean"].abs() <= 0.01).all()))
-            for k, driver in enumerate(themes):  # recording falls 10% per SD of each condition
-                v = np.zeros(len(OWN))
-                v[k] = np.log(0.9)
-                y, n, _, _ = corrected(v, R_MID, W_MID)
-                s = np.log(y / (n - y)) - logit0
-                moves.append({"recording_falls_10pct_per_sd_of": driver, **{t: -float(s @ proj[t][0]) for t in themes}})
+def shifts(g: np.ndarray, avg: np.ndarray, w: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Return each draw's change of the municipal log-odds, and how many municipalities reached each limit."""
+    shift, limits = np.empty((len(g), len(FRAME))), np.zeros((len(g), 2))
+    for i in range(len(g)):
+        y, n, *limits[i] = corrected(g[i], avg[i], w[i])
+        shift[i] = np.log(y / (n - y)) - np.log(Y / (N - Y))
+    return shift, limits
+
+
+def check_projection(checks: list[tuple[str, int, float]], g: np.ndarray, avg: np.ndarray, w: np.ndarray) -> None:
+    """Refit the first draws in full; write approximation.csv and print whether the projection is accepted."""
+    jobs = []
+    for t, i, _ in checks:
+        y, n, _, _ = corrected(g[i], avg[i], w[i])
+        jobs.append((t, y, n, "bam"))
+    c = pd.DataFrame(
+        [(t, i, a, b, se) for (t, i, a), (b, se) in zip(checks, run(jobs), strict=True)],
+        columns=["finding", "draw", "projected", "refitted", "se_refitted"],
+    )
+    c["error"] = c["projected"] - c["refitted"]
+    c.round(5).to_csv(HERE / "approximation.csv", index=False)
+    per = c.groupby("finding").agg(
+        worst=("error", lambda e: e.abs().max()), mean=("error", "mean"), se=("se_refitted", "mean")
+    )
+    print(per.round(4).to_string())
+    print("accepted:", bool((per["worst"] <= 0.03).all() and (per["mean"].abs() <= 0.01).all()))
+
+
+def cross_moves(proj: dict[str, np.ndarray]) -> pd.DataFrame:
+    """Return how each finding moves when recording falls 10% per SD of each condition."""
+    moves = []
+    for driver in OWN:
+        y, n, _, _ = corrected(tilt(driver, np.log(0.9), "log"), R_MID, W_MID)
+        s = np.log(y / (n - y)) - np.log(Y / (N - Y))
+        moves.append({"recording_falls_10pct_per_sd_of": driver, **{t: -float(s @ proj[t][0]) for t in OWN}})
+    return pd.DataFrame(moves)
+
+
+def sex_draws(rng: np.random.Generator) -> list[dict]:
+    """Return the summary of the sex difference for its three prior sets."""
+    rows = []
     for name, centre, sd in (("main", np.log(0.70), 0.22), ("neutral", 0.0, 0.22), ("wide", np.log(0.70), 0.44)):
         b = B_SEX - (centre + sd * rng.standard_normal(DRAWS))
         noise = np.array([rng.standard_normal(DRAWS), rng.standard_t(17, DRAWS)])
-        rows.append(
-            {
-                "set": name,
-                "finding": "Woman",
-                "published": B_SEX,
-                **summary(b, noise, 0.006503, np.full(DRAWS, SD_SEX), -1.0),
-            }
-        )
-    out = pd.DataFrame(rows)
+        found = summary(b, noise, 0.006503, np.full(DRAWS, SD_SEX), -1.0)
+        rows.append({"set": name, "finding": "Woman", "published": B_SEX, **found})
+    return rows
+
+
+def jackknife_se(rest: np.ndarray, full: np.ndarray | float) -> np.ndarray:
+    """Return the leave-one-department-out error; the last axis of `rest` holds the 18 departments."""
+    return np.asarray(np.sqrt(17 / 18 * ((rest - full) ** 2).sum(axis=-1)))
+
+
+def set_rows(name: str, shifted: tuple, noise: np.ndarray, proj: dict, rest: dict) -> tuple[list[dict], dict]:
+    """Return one prior set's summary per finding, and each finding's projected coefficients."""
+    shift, limits = shifted
+    rows, projected = [], {}
+    for t in OWN:
+        pub = PUB.loc[(t, OWN[t])]
+        move = shift @ proj[t].T
+        b = projected[t] = pub["estimado"] + move[:, 0]
+        sj = jackknife_se(rest[t] + move[:, 1:], b[:, None])
+        found = summary(b, noise, pub["ee"], sj, np.sign(pub["estimado"]))
+        rows.append({"set": name, "finding": t, "published": pub["estimado"], **found}
+                    | {"max_at_rate_1": limits[:, 0].max(), "max_at_top_share": limits[:, 1].max()})
+    return rows, projected
+
+
+def published_projections() -> tuple[dict[str, np.ndarray], dict[str, np.ndarray]]:
+    """Return each finding's projection weights, in full and without each department, and its 18 refits."""
+    keeps = [np.ones(len(FRAME), bool), *(d != DEP for d in np.unique(DEP))]
+    proj = {t: np.array([projector(t, k) for k in keeps]) for t in OWN}
+    base, size = run([(t, Y, N, "bam", k) for t in OWN for k in keeps[1:]]), len(keeps) - 1
+    return proj, {t: np.array([b[0] for b in base[i * size : (i + 1) * size]]) for i, t in enumerate(OWN)}
+
+
+def draws() -> None:
+    """Draw from the priors, correct, project; check the projection against full refits; summarise."""
+    rng, (proj, rest), rows = np.random.default_rng(SEED), published_projections(), []
+    for name in ("main", "neutral", "wide", "declared"):
+        g, avg, w = gradients(rng, name, DRAWS)
+        noise = np.array([rng.standard_normal(DRAWS), rng.standard_t(17, DRAWS)])
+        own, projected = set_rows(name, shifts(g, avg, w), noise, proj, rest)
+        rows += own
+        if name == "main":
+            check_projection([(t, i, b[i]) for t, b in projected.items() for i in range(CHECKS)], g, avg, w)
+    out, moves = pd.DataFrame(rows + sex_draws(rng)), cross_moves(proj)
     out.round(4).to_csv(HERE / "draws.csv", index=False)
-    pd.DataFrame(moves).round(4).to_csv(HERE / "cross.csv", index=False)
+    moves.round(4).to_csv(HERE / "cross.csv", index=False)
     print(out.round(3).to_string())
-    print(pd.DataFrame(moves).round(3).to_string())
-    print(
-        {
-            t: round(float(np.sqrt(17 / 18 * ((rest[t] - PUB.loc[(t, OWN[t]), "estimado"]) ** 2).sum())), 4)
-            for t in themes
-        }
-    )
+    print(moves.round(3).to_string())
+    print({t: round(float(jackknife_se(rest[t], PUB.loc[(t, OWN[t]), "estimado"])), 4) for t in OWN})
 
 
 def plant() -> None:

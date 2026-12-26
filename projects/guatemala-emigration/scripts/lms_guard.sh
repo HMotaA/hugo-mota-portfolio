@@ -14,9 +14,15 @@ loaded_identifiers() {
   "$LMS" ps --json | python3 -c 'import json, sys; [print(m["identifier"]) for m in json.load(sys.stdin)]'
 }
 
-# Succeeds (exit 0) when ReelSaver has a model loaded or its job is running.
+# Succeeds (exit 0) when ReelSaver has a model loaded or its job is running, and when LM Studio is installed but
+# can't say which models are loaded: "can't tell" must never read as "idle".
 reelsaver_busy() {
-  if loaded_identifiers | grep -q "^${REELSAVER_PREFIX}"; then
+  local loaded=""
+  if [[ -x "$LMS" ]] && ! loaded="$(set -o pipefail; loaded_identifiers)"; then
+    echo "LM Studio did not say which models are loaded ($LMS ps failed)." >&2
+    return 0
+  fi
+  if grep -q "^${REELSAVER_PREFIX}" <<< "$loaded"; then
     return 0
   fi
   # launchctl prints "PID  status  label"; the PID is "-" when the job is not running.
@@ -28,7 +34,7 @@ reelsaver_busy() {
 # Exits with an error if ReelSaver is busy.
 require_reelsaver_idle() {
   if reelsaver_busy; then
-    echo "ReelSaver is working (a ${REELSAVER_PREFIX} model is loaded or its job is running)." >&2
+    echo "ReelSaver is working (a ${REELSAVER_PREFIX} model is loaded or its job is running), or that could not be checked." >&2
     echo "Wait until it finishes, then try again. Nothing was unloaded." >&2
     exit 3
   fi

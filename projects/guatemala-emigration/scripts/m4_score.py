@@ -14,6 +14,7 @@ import hashlib
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -66,39 +67,63 @@ def _draw_values(draw: dict[str, Any], d: int, value: dict[str, int | None], all
     return any(value[cid] is not None for cid in draw["changed"])
 
 
+def draw_manifest(root: Path) -> list[dict[str, Any]]:
+    """Return the manifest's entries; raise unless it lists every draw once, in order."""
+    manifest = json.loads((root / "data/budget/draws/manifest.json").read_text(encoding="utf-8"))
+    if [m["draw"] for m in manifest["draws"]] != list(range(1, N_DRAWS + 1)):
+        raise ValueError(f"the manifest does not list draws 1 to {N_DRAWS}")
+    return list(manifest["draws"])
+
+
+def load_draw(root: Path, entry: dict[str, Any]) -> dict[str, Any]:
+    """Return one draw; raise when its file does not match the manifest's hash or holds another draw."""
+    raw = (root / f"data/budget/draws/draw_{entry['draw']}.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
+        raise ValueError(f"draw {entry['draw']} does not match its manifest hash")
+    draw: dict[str, Any] = json.loads(raw)
+    if draw["draw"] != entry["draw"]:
+        raise ValueError(f"draw file {entry['draw']} holds draw {draw['draw']}")
+    return draw
+
+
+def candidates(root: Path) -> dict[str, set[int]]:
+    """Return cell -> the other values a draw may give it."""
+    lines = (root / "data/budget/candidates.jsonl").read_text(encoding="utf-8").splitlines()
+    return {r["cell_id"]: {int(v) for _, v in r["others"]} for r in map(json.loads, lines)}
+
+
+def columns_off(
+    base: Counter[tuple[str, str, str]],
+    checks: dict[tuple[str, str, str], int],
+    moves: dict[str, int],
+    key: dict[str, tuple[str, str, str]],
+) -> int:
+    """Return how many columns miss their printed total once the moves are added to the published sums."""
+    sums = dict(base)
+    for cid, change in moves.items():
+        sums[key[cid]] += change
+    return sum(total != checks[k] for k, total in sums.items())
+
+
 def check_draws(root: Path) -> dict[str, int]:
     """Check every draw (B1 and the sampler checks); return columns off their total, moving draws and kept columns."""
     index = [json.loads(x) for x in (root / "data/cells/index.jsonl").read_text(encoding="utf-8").splitlines() if x]
     checks = printed_checks(root / "data/ine2002")
-    manifest = json.loads((root / "data/budget/draws/manifest.json").read_text(encoding="utf-8"))
-    if [m["draw"] for m in manifest["draws"]] != list(range(1, N_DRAWS + 1)):
-        raise ValueError("the manifest does not list draws 1 to 200")
-    allowed: dict[str, set[int]] = {}
-    for line in (root / "data/budget/candidates.jsonl").read_text(encoding="utf-8").splitlines():
-        r = json.loads(line)
-        allowed[r["cell_id"]] = {int(v) for _, v in r["others"]}
+    entries, allowed = draw_manifest(root), candidates(root)
     key = {r["cell_id"]: (r["cuadro"], r["departamento"], r["variable"]) for r in index}
     value = {r["cell_id"]: r["value"] for r in index}
-    base: dict[tuple[str, str, str], int] = {}
+    filled = {cid: EMPTY if v is None else v for cid, v in value.items()}
+    base: Counter[tuple[str, str, str]] = Counter()
     for cid, k in key.items():  # an empty cell left empty counts as EMPTY, which breaks its column's total
-        base[k] = base.get(k, 0) + (value[cid] if value[cid] is not None else EMPTY)
+        base[k] += filled[cid]
     stats = {"columns_off": 0, "moving_draws": 0, "columns_kept_total": 0, "columns_kept_max": 0}
-    for m in manifest["draws"]:
-        raw = (root / f"data/budget/draws/draw_{m['draw']}.json").read_bytes()
-        if hashlib.sha256(raw).hexdigest() != m["sha256"]:
-            raise ValueError(f"draw {m['draw']} does not match its manifest hash")
-        draw = json.loads(raw)
-        if draw["draw"] != m["draw"]:
-            raise ValueError(f"draw file {m['draw']} holds draw {draw['draw']}")
+    for m in entries:
+        draw = load_draw(root, m)
         stats["moving_draws"] += _draw_values(draw, m["draw"], value, allowed)
         kept = int(draw["columns_kept_published"])
         stats["columns_kept_total"] += kept
         stats["columns_kept_max"] = max(stats["columns_kept_max"], kept)
-        sums = dict(base)
-        for cid, v in draw["changed"].items():
-            old = value[cid]
-            sums[key[cid]] += v - (old if old is not None else EMPTY)
-        stats["columns_off"] += sum(total != checks[k] for k, total in sums.items())
+        stats["columns_off"] += columns_off(base, checks, {c: v - filled[c] for c, v in draw["changed"].items()}, key)
     return stats
 
 
@@ -127,6 +152,16 @@ def check_refit0(root: Path) -> None:
             raise ValueError(f"{refit_rel} does not reproduce {pub_rel} to 6 decimals")
 
 
+def _holds(part2: pd.DataFrame, modelo: str, termino: str, sign: int) -> tuple[bool, float]:
+    """Return whether one Part 2 row holds with the published sign, and its estimate."""
+    r = part2[(part2["modelo"] == modelo) & (part2["termino"] == termino)]
+    if len(r) != 1:
+        raise ValueError(f"part2 row {modelo}/{termino} found {len(r)} times")
+    e, lo, hi, agree = (float(r[c].iloc[0]) for c in ("estimado", "ic_inf", "ic_sup", "signo_estable"))
+    ok = not np.isnan([e, lo, hi, agree]).any() and (lo > 0 or hi < 0) and agree >= 0.8  # noqa: PLR2004
+    return bool(ok and np.sign(e) == sign), e
+
+
 def grade(part2: pd.DataFrame, comp: pd.DataFrame) -> dict[str, tuple[bool, float]]:
     """Return {claim: (holds, estimate)} for one draw's Part 2 rows and Part 1 comparison.
 
@@ -139,17 +174,8 @@ def grade(part2: pd.DataFrame, comp: pd.DataFrame) -> dict[str, tuple[bool, floa
     sign = {"border": -1, "urban": -1, "earlier": 1, "education": 1}
     out: dict[str, tuple[bool, float]] = {}
     for claim, rows in P2_CLAIMS.items():
-        held, est = True, float("nan")
-        for i, (modelo, termino) in enumerate(rows):
-            r = part2[(part2["modelo"] == modelo) & (part2["termino"] == termino)]
-            if len(r) != 1:
-                raise ValueError(f"part2 row {modelo}/{termino} found {len(r)} times")
-            e, lo, hi, agree = (float(r[c].iloc[0]) for c in ("estimado", "ic_inf", "ic_sup", "signo_estable"))
-            ok = not np.isnan([e, lo, hi, agree]).any() and (lo > 0 or hi < 0) and agree >= 0.8  # noqa: PLR2004
-            held = held and bool(ok and np.sign(e) == sign[claim])
-            if i == 0:
-                est = e
-        out[claim] = (held, est)
+        got = [_holds(part2, modelo, termino, sign[claim]) for modelo, termino in rows]
+        out[claim] = (all(held for held, _ in got), got[0][1])
     if len(comp) != len(P1_MODELS) or set(comp["modelo"]) != P1_MODELS:
         raise ValueError(f"comparison rows {sorted(comp['modelo'])} are not the published models")
     nums = comp[["mejora_vs_b", "ic_inf", "ic_sup"]].astype(float)
@@ -158,13 +184,56 @@ def grade(part2: pd.DataFrame, comp: pd.DataFrame) -> dict[str, tuple[bool, floa
     return out
 
 
+def grade_draws(published: dict[str, tuple[bool, float]]) -> tuple[dict[str, list[tuple[bool, float]]], list[int]]:
+    """Return every claim's grade in each draw, and the draws that were refitted because a model input moved."""
+    columns = input_columns(json.loads((ROOT / "config/themes.json").read_text(encoding="utf-8")))
+    test = set(json.loads((ROOT / "config/test_departments.json").read_text(encoding="utf-8"))["test_departments"])
+    per_claim: dict[str, list[tuple[bool, float]]] = {c: [] for c in published}
+    refit = []
+    for d in range(1, N_DRAWS + 1):
+        draw = json.loads((ROOT / f"data/budget/draws/draw_{d}.json").read_text(encoding="utf-8"))
+        res = published  # identical model inputs and fixed seeds: the published results (checked on draw 0)
+        if touches_inputs(draw["changed"], columns, test):
+            refit.append(d)
+            folder = ROOT / f"reports/budget/refits/{d}"
+            res = grade(pd.read_csv(folder / "part2_models.csv"), pd.read_csv(folder / "comparacion.csv"))
+        for c, v in res.items():
+            per_claim[c].append(v)
+    return per_claim, refit
+
+
+def claim_row(rule: str, claim: str, published: float, grades: list[tuple[bool, float]]) -> dict[str, Any]:
+    """Return one claim's row: in how many draws it holds, its estimate's spread and whether it is downgraded."""
+    holds = int(sum(bool(h) for h, _ in grades))
+    lo, hi = np.quantile(np.array([e for _, e in grades]), [0.025, 0.975])
+    return {
+        "rule_commit": rule,
+        "claim": claim,
+        "holds": holds,
+        "of": N_DRAWS,
+        "estimate_published": round(published, 6),
+        "estimate_p2_5": round(float(lo), 6),
+        "estimate_p97_5": round(float(hi), 6),
+        "downgraded": claim != P1_CLAIM and holds < DOWNGRADE_BELOW,
+        "verdict_changes_stated": claim == P1_CLAIM and holds < DOWNGRADE_BELOW,
+    }
+
+
+def write_claims(rows: list[dict[str, Any]]) -> None:
+    """Write reports/budget/claims.csv."""
+    out = ROOT / "reports/budget/claims.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+
+
 def main(argv: list[str]) -> int:
     """Grade every draw, write the claims table and the run result, and print a one-line summary."""
     if len(argv) != 1 or not re.fullmatch(r"[0-9a-f]{7,40}", argv[0]):
         raise SystemExit("usage: m4_score.py <rule_commit>")
     rule = argv[0]
-    columns = input_columns(json.loads((ROOT / "config/themes.json").read_text(encoding="utf-8")))
-    test = set(json.loads((ROOT / "config/test_departments.json").read_text(encoding="utf-8"))["test_departments"])
     published = grade(
         pd.read_csv(ROOT / "reports/part2_models.csv"), pd.read_csv(ROOT / "reports/prediccion/comparacion.csv")
     )
@@ -184,42 +253,9 @@ def main(argv: list[str]) -> int:
         print(json.dumps({"sampler_pass": False, **stats}))
         return 1
     check_refit0(ROOT)
-    per_claim: dict[str, list[tuple[bool, float]]] = {c: [] for c in published}
-    refit = []
-    for d in range(1, N_DRAWS + 1):
-        draw = json.loads((ROOT / f"data/budget/draws/draw_{d}.json").read_text(encoding="utf-8"))
-        if touches_inputs(draw["changed"], columns, test):
-            refit.append(d)
-            folder = ROOT / f"reports/budget/refits/{d}"
-            res = grade(pd.read_csv(folder / "part2_models.csv"), pd.read_csv(folder / "comparacion.csv"))
-        else:
-            res = published  # identical model inputs and fixed seeds: the published results (checked on draw 0)
-        for c, v in res.items():
-            per_claim[c].append(v)
-    rows = []
-    for c, vals in per_claim.items():
-        holds = int(sum(bool(h) for h, _ in vals))
-        est = np.array([e for _, e in vals])
-        lo, hi = np.quantile(est, [0.025, 0.975])
-        rows.append(
-            {
-                "rule_commit": rule,
-                "claim": c,
-                "holds": holds,
-                "of": N_DRAWS,
-                "estimate_published": round(published[c][1], 6),
-                "estimate_p2_5": round(float(lo), 6),
-                "estimate_p97_5": round(float(hi), 6),
-                "downgraded": c != P1_CLAIM and holds < DOWNGRADE_BELOW,
-                "verdict_changes_stated": c == P1_CLAIM and holds < DOWNGRADE_BELOW,
-            }
-        )
-    out = ROOT / "reports/budget/claims.csv"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
+    per_claim, refit = grade_draws(published)
+    rows = [claim_row(rule, c, published[c][1], grades) for c, grades in per_claim.items()]
+    write_claims(rows)
     result |= {"refit_draws": refit, "claims": rows}
     res_path.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(

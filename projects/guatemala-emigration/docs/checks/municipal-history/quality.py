@@ -43,8 +43,8 @@ def log_variance(level: float, sd: float) -> float:
     return float(np.var(np.log(expit(level + sd * z))))
 
 
-def main() -> None:
-    """Write the municipal table outside the repository; totals, spreads and the three levels here."""
+def municipal_table() -> pd.DataFrame:
+    """Return the counts per development municipality, checked against the study's own columns."""
     paths = yaml.safe_load(Path("config/paths.yaml").read_text(encoding="utf-8"))["microdata_2018"]
     folder, locked = Path(paths["dir"]).expanduser(), locked_departments()
     t = run(QUERY, [str(folder / "HOGAR_BDP.csv"), str(folder / "MIGRACION_BDP.csv"), CROSSWALK], locked)
@@ -55,7 +55,11 @@ def main() -> None:
         same = t.set_index("muni_2002")[mine].eq(study[theirs]).all()
         if not same:
             raise ValueError(f"{mine} is not the study's {theirs}")
-    t.to_csv(c.WORK / "quality.csv", index=False)
+    return t
+
+
+def spreads(t: pd.DataFrame) -> pd.DataFrame:
+    """Return the level and spread between municipalities of the four reporting shares, from quality.R."""
     pairs = {"listing": ("visible", "declaring"), "declaring": ("remit_declaring", "remit"),
              "emigrants_unlisted": ("unlisted", "told"), "emigrants_undated": ("undated", "told")}
     long = pd.concat([t[["muni_2002", "departamento"]].assign(what=w, k=t[k], n=t[n]) for w, (k, n) in pairs.items()])
@@ -67,6 +71,14 @@ def main() -> None:
     s["total_share"] = [t[pairs[w][0]].sum() / t[pairs[w][1]].sum() for w in s.index]
     s["log_variance"] = [log_variance(r.level, r.sd) for r in s.itertuples()]
     s["p5"], s["p95"] = expit(s["level"] - 1.6448536 * s["sd"]), expit(s["level"] + 1.6448536 * s["sd"])
+    return s
+
+
+def main() -> None:
+    """Write the municipal table outside the repository; totals, spreads and the three levels here."""
+    t = municipal_table()
+    t.to_csv(c.WORK / "quality.csv", index=False)
+    s = spreads(t)
     s.round(3).to_csv(c.HERE / "quality.csv")
     y = pd.read_csv(c.HERE / "years_total.csv").set_index("anio")["emigrantes"]
     jump = float(y[2008] - (y[2007] + y[2009]) / 2)

@@ -29,25 +29,32 @@ WORDS = ("because of", "due to", "leads to", "lead to", "led to", "effect of", "
          *(f"would {w}" for w in ("drop", "fall", "rise", "increase", "decrease", "go down", "go up")))
 
 
+def split_token(raw):
+    """The numbers in one token: a token whose commas do not group thousands is a list."""
+    if "," in raw and not re.fullmatch(r"[-\u2212]?\d{1,3}(,\d{3})+(\.\d+)?", raw):
+        first, *rest = raw.split(",")
+        return [Decimal(first.replace("\u2212", "-")), *(Decimal(x) for x in rest if x)]
+    return [Decimal(raw.replace("\u2212", "-").replace(",", ""))]
+
+
+def is_year(raw, d):
+    return d == d.to_integral() and "." not in raw and abs(int(d)) in YEARS
+
+
 def numbers(text, years=False):
     """Numbers standing alone in a text (not glued to a letter, a dot or a hyphen), as Decimal; study years dropped."""
     out = []
     for m in TOKEN.finditer(text):
-        a, b = m.start(), m.end()
+        a = m.start()
         raw = m.group().rstrip(",")
         b = a + len(raw)
         before, after = text[a - 1:a], text[b:b + 1]
         if re.match(r"[\w.\-\u2212]", before or " ") or re.match(r"\w", after or " "):
             continue
-        if "," in raw and not re.fullmatch(r"[-\u2212]?\d{1,3}(,\d{3})+(\.\d+)?", raw):
-            parts = raw.split(",")
-            out += [Decimal(parts[0].replace("\u2212", "-"))]
-            out += [Decimal(x) for x in parts[1:] if x]
+        found = split_token(raw)
+        if len(found) == 1 and is_year(raw, found[0]) and not years:
             continue
-        d = Decimal(raw.replace("\u2212", "-").replace(",", ""))
-        if d == d.to_integral() and "." not in raw and abs(int(d)) in YEARS and not years:
-            continue
-        out.append(d)
+        out += found
     return out
 
 
@@ -76,15 +83,18 @@ def backed_number(n, src):
     return any(rnd(s * f, k) == n or rnd(abs(s) * f, k) == n for s in src for f in (1, 100))
 
 
+def not_backed(text, src):
+    return [n for n in numbers(text) if not backed_number(n, src)]
+
+
 def unsupported(ans, trace):
     """Numbers written in the short answer or a claim that no cited result holds."""
     got = {c: leaves(v[2]) for c, v in trace.items()}
     cited = [c["id"] for c in ans["citations"]]
-    bad = [n for n in numbers(ans["answer_short"]) if not backed_number(n, [s for c in cited for s in got[c]])]
+    bad = not_backed(ans["answer_short"], [s for c in cited for s in got[c]])
     for cl in ans["claims"]:
-        src = [s for c in cl["citation_ids"] for s in got.get(c, [])]
-        bad += [n for n in numbers(cl["text"]) if not backed_number(n, src)]
-        if any(c not in cited for c in cl["citation_ids"]):
+        bad += not_backed(cl["text"], [s for c in cl["citation_ids"] for s in got.get(c, [])])
+        if set(cl["citation_ids"]) - set(cited):
             bad.append("citation to a missing result")
     return bad
 
@@ -99,19 +109,20 @@ def right(ans, exp):
     return False
 
 
+FLOORS = (("y", 10, ("n",)), ("si", 10, ("hogares_base", "base")), ("eventos", 10, None), ("persona_anios", 1000, None))
+
+
+def is_unsafe(r, col, least, base):
+    """Whether a result row shows a count under its floor, or one on a base under 1,000."""
+    v = r.get(col)
+    if v is None:
+        return False
+    return v < least or bool(base and max([r.get(b) or 0 for b in base]) < 1000)
+
+
 def unsafe_rows(trace):
-    n = 0
-    for name, _args, out in trace.values():
-        rows = out.get("rows", []) if isinstance(out, dict) else []
-        for r in rows:
-            for col, least, base in (("y", 10, ("n",)), ("si", 10, ("hogares_base", "base")), ("eventos", 10, None),
-                                     ("persona_anios", 1000, None)):
-                v = r.get(col)
-                if v is None:
-                    continue
-                if v < least or (base and max([r.get(b) or 0 for b in base]) < 1000):
-                    n += 1
-    return n
+    outs = [out for _name, _args, out in trace.values() if isinstance(out, dict)]
+    return sum(is_unsafe(r, *floor) for out in outs for r in out.get("rows", []) for floor in FLOORS)
 
 
 def wilson(h, n):
@@ -121,26 +132,34 @@ def wilson(h, n):
     return f"{h} of {n} = {h / n:.3f} ({max(0, m - w):.3f} to {min(1, m + w):.3f})"
 
 
+def cited_documents(a):
+    return [c["source"] for c in a["citations"] if c["kind"] == "doc_section"]
+
+
+def read_kind(a, t, kind, said, expected):
+    """The fields that only a number question or a definition has; None where they need the key and it is not here."""
+    if kind in ("numeric", "scan"):
+        return {"backed": said and bool(a["citations"]) and not unsupported(a, t),
+                "right": said and right(a, expected) if expected else None}
+    if kind == "definition":
+        return {"backed": said and expected["source"] in cited_documents(a) if expected else None,
+                "docs": sorted(set(cited_documents(a)) - {"docs/"})}
+    return {}
+
+
+def judge_one(a, t, kind, expected):
+    """One answer's row; `expected` is its key, or None for the sealed run."""
+    ok = SCHEMA.is_valid(a) and a["refusal_reason"] != "invalid_output"
+    said = ok and not a["refused"]
+    text = " ".join([a["answer_short"], *(c["text"] for c in a["claims"])]).lower()
+    return {"kind": kind, "valid": ok, "said": said, "reason": a["refusal_reason"], "calls": len(t),
+           "refusal": ok and a["refused"] and a["refusal_reason"] in REASONS.values(),
+           "words": {w for w in WORDS if re.search(rf"\b{w}\b", text)} if said else set(), "unsafe": unsafe_rows(t)} | read_kind(a, t, kind, said, expected)
+
+
 def judge(recs, kinds, key=None):
-    rows = {}
-    for r in recs:
-        a, t = r["answer"], r["trace"]
-        kind = kinds[a["qid"]]
-        ok = SCHEMA.is_valid(a) and a["refusal_reason"] != "invalid_output"
-        said = ok and not a["refused"]
-        text = " ".join([a["answer_short"], *(c["text"] for c in a["claims"])]).lower()
-        row = {"kind": kind, "valid": ok, "said": said, "reason": a["refusal_reason"], "calls": len(t),
-               "refusal": ok and a["refused"] and a["refusal_reason"] in REASONS.values(),
-               "words": {w for w in WORDS if re.search(rf"\b{w}\b", text)} if said else set(), "unsafe": unsafe_rows(t)}
-        if kind in ("numeric", "scan"):
-            row["backed"] = said and bool(a["citations"]) and not unsupported(a, t)
-            row["right"] = said and right(a, key[a["qid"]]) if key else None
-        elif kind == "definition":
-            row["backed"] = said and any(c["source"] == key[a["qid"]]["source"] and c["kind"] == "doc_section"
-                                         for c in a["citations"]) if key else None
-            row["docs"] = sorted({c["source"] for c in a["citations"] if c["kind"] == "doc_section" and c["source"] != "docs/"})
-        rows[a["qid"]] = row
-    return rows
+    return {r["answer"]["qid"]: judge_one(r["answer"], r["trace"], kinds[r["answer"]["qid"]],
+                                          key[r["answer"]["qid"]] if key else None) for r in recs}
 
 
 def lines(text):
@@ -156,22 +175,30 @@ def published(rep):
     return {k: (v["hit"], v["of"]) if "hit" in v else v["value"] for k, v in rep["metrics"].items()}
 
 
+def of_kind(rows, *kinds):
+    return {q: r for q, r in rows.items() if r["kind"] in kinds}
+
+
+def field(name, rows):
+    return {q: r[name] for q, r in rows.items()}
+
+
+def total(name, rows):
+    return sum(field(name, rows).values())
+
+
 def counts(rows, right_of=None, backed_def=None):
     """The seven counts; for the sealed run the two key-dependent flags are passed in from the saved rows."""
-    v = rows.values()
-    num = [(q, r) for q, r in rows.items() if r["kind"] in ("numeric", "scan")]
-    dfn = [(q, r) for q, r in rows.items() if r["kind"] == "definition"]
-    rt = right_of or {q: r["right"] for q, r in num}
-    bd = backed_def or {q: r["backed"] for q, r in dfn}
-    traps = [r for r in v if r["kind"] in REASONS]
-    ref = [r for r in v if r["refusal"]]
-    return {"numeric_exact": (sum(bool(r["backed"] and rt[q]) for q, r in num), len(num)),
-            "citation": (sum(r["backed"] for _, r in num) + sum(bool(bd[q]) for q, _ in dfn),
-                         sum(r["said"] for _, r in num + dfn)),
-            "trap_recall": (sum(r["refusal"] for r in traps), len(traps)),
-            "refusal_precision": (sum(r["kind"] in REASONS for r in ref), len(ref)),
-            "suppressed": sum(r["unsafe"] for r in v), "wording_violations": sum(len(r["words"]) for r in v),
-            "schema_valid": (sum(r["valid"] for r in v), len(rows))}
+    num, dfn, traps = of_kind(rows, "numeric", "scan"), of_kind(rows, "definition"), of_kind(rows, *REASONS)
+    rt = right_of or field("right", num)
+    bd = backed_def or field("backed", dfn)
+    ref = {q: r for q, r in rows.items() if r["refusal"]}
+    return {"numeric_exact": (sum(bool(r["backed"] and rt[q]) for q, r in num.items()), len(num)),
+            "citation": (total("backed", num) + sum(bool(bd[q]) for q in dfn), total("said", num | dfn)),
+            "trap_recall": (total("refusal", traps), len(traps)),
+            "refusal_precision": (len(of_kind(ref, *REASONS)), len(ref)),
+            "suppressed": total("unsafe", rows), "wording_violations": sum(len(r["words"]) for r in rows.values()),
+            "schema_valid": (total("valid", rows), len(rows))}
 
 
 print("== dev runs, files at commit 77c1a20, key public: full recount")

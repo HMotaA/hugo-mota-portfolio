@@ -27,7 +27,8 @@ export function groupLabel(g: ManifestGroup): string {
 
 /** The sentence over the table: the largest group by its count over the declared years, and the total there. */
 export function largestGroupLine(m: Manifest): string {
-  const declared = (g: ManifestGroup) => (g.conteos[0] ?? 0) + (g.conteos[1] ?? 0);
+  const declared = (g: ManifestGroup) =>
+    m.periodos.reduce((s, p, i) => (p === "no_declarado" ? s : s + (g.conteos[i] ?? 0)), 0);
   const top = m.grupos.reduce((a, b) => (declared(b) > declared(a) ? b : a));
   const total = m.grupos.reduce((s, g) => s + declared(g), 0);
   return (

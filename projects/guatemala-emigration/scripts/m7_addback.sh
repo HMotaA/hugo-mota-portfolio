@@ -2,6 +2,7 @@
 # M7 T-710: Part 4 household size without the add-back (docs/rule-part4-addback.md). Aggregates only.
 # Takes run/heavy.lock (docs/runbooks/mac.md). Writes reports/robustez/sin_reagregar_*; work files in sealed/part4/.
 set -euo pipefail
+cd "$(dirname "$0")/.."
 LOCK="$PWD/run/heavy.lock"
 RAW="$(python3 -c "import yaml;print(yaml.safe_load(open('config/paths.yaml'))['microdata_2018']['dir'])")"
 WORK=sealed/part4/sin_reagregar

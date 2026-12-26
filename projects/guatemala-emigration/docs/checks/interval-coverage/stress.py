@@ -176,11 +176,8 @@ def flips(draws: int = 1999) -> np.ndarray:
 # --- the 12 conditions together ---
 
 
-@cache
-def joint() -> dict:
-    """Return the 10 theme designs on one frame and, for each set of real conditions, the matching mean surface."""
-    d = setup("Urban")
-    frame, start, w = d["frame"], d["start"], d["work"]
+def theme_designs(frame: pd.DataFrame, start: np.ndarray, w: np.ndarray) -> tuple[list, list, list]:
+    """Return each theme model's design, and one GLS row and (condition, published estimate) per condition and slope."""
     pub = pd.read_csv("reports/part2_models.csv").set_index(["modelo", "termino"])
     models, rows, keys = [], [], []
     for name, terms in part2.model_specs():
@@ -194,13 +191,25 @@ def joint() -> dict:
             for slope in (0.0, 0.0 if term == run.EARLIER else SD_OTHER):
                 rows.append(gls_row(x, start, w, (r["sd_muni"], r["sd_dep"], slope), col))
                 keys.append((term, float(r["estimado"])))
+    return models, rows, keys
+
+
+def mean_surface(rows: np.ndarray, keys: list[tuple[str, float]], real: list[str]) -> np.ndarray:
+    """Return the smallest surface that gives each row's condition its estimate if real, else 0."""
+    want = np.array([v if k in real else 0.0 for k, v in keys])
+    return rows.T @ np.linalg.solve(rows @ rows.T, want)
+
+
+@cache
+def joint() -> dict:
+    """Return the 10 theme designs on one frame and, for each set of real conditions, the matching mean surface."""
+    d = setup("Urban")
+    frame = d["frame"]
+    models, rows, keys = theme_designs(frame, d["start"], d["work"])
     terms = list(dict.fromkeys(k for k, _ in keys))
     use = [i for i, (k, _) in enumerate(keys) if k != run.EARLIER or keys.index(keys[i]) == i]
     rows, keys = np.array(rows)[use], [keys[i] for i in use]
-    surface = {}
-    for count, real in ((0, []), (4, FOUR), (12, terms)):
-        want = np.array([v if k in real else 0.0 for k, v in keys])
-        surface[count] = rows.T @ np.linalg.solve(rows @ rows.T, want)
+    surface = {count: mean_surface(rows, keys, real) for count, real in ((0, []), (4, FOUR), (12, terms))}
     slopes = frame[[t for t in terms if t != run.EARLIER]].to_numpy(float)
     return d | {"models": models, "terms": terms, "surface": surface, "slopes": slopes}
 
@@ -335,33 +344,62 @@ def share(hit: np.ndarray, label: str) -> dict:
     return {label: 100 * hit.mean(), f"{label}_low": low, f"{label}_high": high}
 
 
+def interval_rows(d: pd.DataFrame, arm: str, truth: float) -> list[dict]:
+    """Return one arm and true slope's row for each interval."""
+    names = ["model-based, z (published)", "jackknife, t17 (later check)", "random slope, t17", "CR2, Satterthwaite t"]
+    made, rows = run.intervals(d, "Urban"), []
+    for name in [*names, "wild cluster bootstrap"]:
+        if name in made:
+            est, se, crit = made[name]
+            cover, hit = (est - truth).abs() <= crit * se, est.abs() > crit * se
+            c18 = 100 * ((est - d["mean18"]).abs() <= crit * se).mean()
+            width = (2 * crit * se).median()
+        else:
+            est, cover, hit = d["b"], d["p_wild_true"] >= 0.05, d["p_wild_0"] < 0.05
+            c18 = width = np.nan
+        rows.append({"arm": arm, "true_slope": truth, "interval": name, "sims": len(d)}
+                    | share(cover, "coverage") | share(hit, "excludes_0")
+                    | {"cover_mean_of_18": c18, "mean_estimate": est.mean(), "true_se": est.std(),
+                       "median_width": width, "mean_moran": d["moran"].mean(),
+                       "mean_moran_slopes": d["moran_slopes"].mean(),
+                       "sims_with_failed_fit": int((d["failed"] > 0).sum())})
+    return rows
+
+
+def holm_row(hit: np.ndarray, real: np.ndarray) -> dict:
+    """Return how often a test finds a false condition and a true one, where the arm has any."""
+    row = {}
+    if not real.all():
+        row |= share(hit[:, ~real].any(axis=1), "any_false")
+    if real.any():
+        row |= share(hit[:, real].any(axis=1), "any_true") | {"mean_true_found": hit[:, real].sum(1).mean()}
+    return row
+
+
+def joint_tables(got: np.ndarray, arm: str, real: np.ndarray, terms: list[str]) -> tuple[list[dict], list[dict]]:
+    """Return one joint arm's rows by test and rule, and the same by condition."""
+    rows, each = [], []
+    for v, view in enumerate(VIEWS):
+        p = got[:, 12 * v : 12 * (v + 1)]
+        adjusted = np.apply_along_axis(sl.holm, 1, p)
+        for rule, q in (("Holm", adjusted), ("no adjustment", p)):
+            hit = q < 0.05
+            row = {"arm": arm, "test": view, "rule": rule, "sims": len(p)} | holm_row(hit, real)
+            rows.append(row | {"sims_with_failed_fit": int((got[:, -1] > 0).sum())})
+            each += [{"arm": arm, "test": view, "rule": rule, "condition": t, "real": bool(r),
+                      "rejected": 100 * h, "mean_estimate": m}
+                     for t, r, h, m in zip(terms, real, hit.mean(0), got[:, 24:36].mean(0), strict=True)]
+    return rows, each
+
+
 def table(folder: Path) -> None:
     """Write coverage_stress.csv (six intervals per arm and true slope) and holm.csv (the 12 together)."""
-    names = ["model-based, z (published)", "jackknife, t17 (later check)", "random slope, t17", "CR2, Satterthwaite t"]
     rows = []
     for arm, (model, _, _, which) in ARMS.items():
         for b in which:
             got = load(folder, f"iv_{arm.replace(' ', '_').replace(',', '')}_{b}")
-            if not len(got):
-                continue
-            d = pd.DataFrame(got, columns=[*run.FIELDS, *EXTRA])
-            truth = run.MODELS[model][1][b]
-            made = run.intervals(d, "Urban")
-            for name in [*names, "wild cluster bootstrap"]:
-                if name in made:
-                    est, se, crit = made[name]
-                    cover, hit = (est - truth).abs() <= crit * se, est.abs() > crit * se
-                    c18 = 100 * ((est - d["mean18"]).abs() <= crit * se).mean()
-                    width = (2 * crit * se).median()
-                else:
-                    est, cover, hit = d["b"], d["p_wild_true"] >= 0.05, d["p_wild_0"] < 0.05
-                    c18 = width = np.nan
-                rows.append({"arm": arm, "true_slope": truth, "interval": name, "sims": len(d)}
-                            | share(cover, "coverage") | share(hit, "excludes_0")
-                            | {"cover_mean_of_18": c18, "mean_estimate": est.mean(), "true_se": est.std(),
-                               "median_width": width, "mean_moran": d["moran"].mean(),
-                               "mean_moran_slopes": d["moran_slopes"].mean(),
-                               "sims_with_failed_fit": int((d["failed"] > 0).sum())})
+            if len(got):
+                rows += interval_rows(pd.DataFrame(got, columns=[*run.FIELDS, *EXTRA]), arm, run.MODELS[model][1][b])
     out = pd.DataFrame(rows)
     out.round(4).to_csv(run.HERE / "coverage_stress.csv", index=False)
     terms, joint_rows, each = joint()["terms"], [], []
@@ -370,20 +408,9 @@ def table(folder: Path) -> None:
         if not len(got):
             continue
         real = np.array([count == 12 or (count == 4 and t in FOUR) for t in terms])
-        for v, view in enumerate(VIEWS):
-            p = got[:, 12 * v : 12 * (v + 1)]
-            adjusted = np.apply_along_axis(sl.holm, 1, p)
-            for rule, q in (("Holm", adjusted), ("no adjustment", p)):
-                hit = q < 0.05
-                row = {"arm": arm, "test": view, "rule": rule, "sims": len(p)}
-                if not real.all():
-                    row |= share(hit[:, ~real].any(axis=1), "any_false")
-                if real.any():
-                    row |= share(hit[:, real].any(axis=1), "any_true") | {"mean_true_found": hit[:, real].sum(1).mean()}
-                joint_rows.append(row | {"sims_with_failed_fit": int((got[:, -1] > 0).sum())})
-                each += [{"arm": arm, "test": view, "rule": rule, "condition": t, "real": bool(r),
-                          "rejected": 100 * h, "mean_estimate": m}
-                         for t, r, h, m in zip(terms, real, hit.mean(0), got[:, 24:36].mean(0), strict=True)]
+        by_test, by_condition = joint_tables(got, arm, real, terms)
+        joint_rows += by_test
+        each += by_condition
     pd.DataFrame(joint_rows).round(4).to_csv(run.HERE / "holm.csv", index=False)
     pd.DataFrame(each).round(4).to_csv(run.HERE / "holm_by_condition.csv", index=False)
     print(json.dumps({"interval_rows": len(out), "holm_rows": len(joint_rows)}))

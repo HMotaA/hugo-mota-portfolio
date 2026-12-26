@@ -33,3 +33,26 @@ def test_coverage_counts_only_confident_answers() -> None:
     """Abstentions leave coverage; a confident null is covered and wrong."""
     got = ms.coverage([5, None, 7, None], [5, 6, 8, 9], [True, False, True, True])
     assert got == {"n": 4, "covered": 3, "right": 1}
+
+
+def _pair(rep: float | None, hard: float | None) -> dict:
+    return {"rep_n": int(rep is not None), "rep_high": rep, "hard_n": int(hard is not None), "hard_high": hard}
+
+
+def test_h3_does_not_hold_on_a_pair_without_cells() -> None:
+    """A pair with no shared cells got a bound of 0.0, under every bar, so H3 could hold on no data."""
+    good = {"qwen": _pair(0.001, 0.01)}
+    assert ms.h3_verdict("pass", good) == "holds"
+    assert ms.h3_verdict("pass", good | {"vote3": _pair(None, 0.01)}) == "not testable"
+    assert ms.h3_verdict("pass", good | {"vote3": _pair(None, 0.03)}) == "does not hold"
+    assert ms.h3_verdict("miss", good) == "does not hold"
+
+
+def test_h2_breaks_a_tie_for_the_reader_without_errors() -> None:
+    """An error of exactly 0 was read as 1 (`error or 1`), so the perfect reader lost its ties."""
+    results = {
+        "qwen": {"hard": {"accuracy": 0.8}, "error": 0.02},
+        "claude_blind": {"hard": {"accuracy": 0.8}, "error": 0.0},
+        "row_qwen": {"hard": {"accuracy": 0.8}},
+    }
+    assert ms.best_single(results) == "claude_blind"

@@ -2,6 +2,7 @@
 
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -103,6 +104,14 @@ def test_unknown_tool_is_refused() -> None:
 def test_this_repo_matches_its_baseline_for_ruff_and_format() -> None:
     """The committed baseline equals the tree (mypy runs in the gate, not here, to keep the suite quick)."""
     assert qr.main(["--tools", "ruff,format", "--root", str(ROOT)]) == 0
+
+
+def test_a_tool_that_is_not_installed_is_an_error(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """`python -m mypy` without mypy exits 1 with nothing on stdout; that read as zero findings and passed."""
+    gone = subprocess.CompletedProcess(["x"], 1, stdout="", stderr="No module named mypy")
+    monkeypatch.setattr(qr.subprocess, "run", lambda *a, **k: gone)
+    with pytest.raises(RuntimeError, match="mypy failed with exit 1: No module named mypy"):
+        qr.collect("mypy", _project(tmp_path, CLEAN))
 
 
 def test_a_tool_that_crashes_is_an_error(tmp_path: Path) -> None:

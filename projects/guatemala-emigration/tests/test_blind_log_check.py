@@ -50,6 +50,10 @@ def test_clean_reader_passes():
         ("Read", {"file_path": "/private/tmp/s/br/hard-0010/a.png"}),
         ("Bash", {"command": "cat ~/gtm-private/sheet-keys/hard-001.key.json"}),
         ("Bash", {"command": "ls"}),
+        ("Read", {"file_path": f"{F}/../hard-002/a.png"}),
+        ("Write", {"file_path": f"{F}/sub/../../x.tsv"}),
+        ("Bash", {"command": f"cat {F}/../hard-002.key.json"}),
+        ("Bash", {"command": f'cat "{F}/sub/../../k.json"'}),
         ("Bash", {"command": f"cd {F} && ls .."}),
         ("Bash", {"command": f"cd {F} && ls -R /"}),
         ("Bash", {"command": f"cd {F}-x && ls"}),
@@ -91,12 +95,25 @@ def test_main_reads_log(tmp_path, capsys):
             ]
         }
     }
-    log.write_text("not json\n" + json.dumps(msg) + "\n", encoding="utf-8")
+    log.write_text("\n" + json.dumps(msg) + "\n", encoding="utf-8")
     man = tmp_path / "m.tsv"
     man.write_text(f"sheet\tlog\tfolder\tsheet_png\tanswer\nhard-001\t{log}\t{F}\t{PNG}\t{ANS}\n", encoding="utf-8")
     assert blc.main([str(man)]) == 0
     out = capsys.readouterr().out.split("\t")
     assert out[:3] == ["hard-001", "2", "no"]
+
+
+def test_a_log_without_a_tool_call_is_not_called_blind() -> None:
+    """An empty or wrong log proves nothing, so it can't pass."""
+    assert check() == ["the log holds no tool call"]
+
+
+def test_an_unreadable_log_line_is_not_skipped(tmp_path: Path) -> None:
+    """A cut line may hide a call: the reader is not called blind."""
+    log = tmp_path / "a.jsonl"
+    good = {"message": {"content": [{"type": "tool_use", "name": "Read", "input": {"file_path": PNG}}]}}
+    log.write_text(json.dumps(good) + '\n{"message": {"content": [{"type": "tool_u', encoding="utf-8")
+    assert blc.problems(blc.tool_calls(log), F, PNG, ANS) == ["tool call hidden by an unreadable log line"]
 
 
 @pytest.mark.parametrize(

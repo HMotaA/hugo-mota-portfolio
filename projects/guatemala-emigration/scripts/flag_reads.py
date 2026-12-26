@@ -113,7 +113,9 @@ def main(argv: list[str]) -> int:
     if (r / "reads_usage.jsonl").exists():
         out["row_qwen"] = write(r, row_flags(jl(r / "reads_usage.jsonl")))
     print(json.dumps(out))
-    return 0
+    if not out:
+        print(f"no reader's reads were found under {READS}", file=sys.stderr)
+    return 0 if out else 1
 
 
 if __name__ == "__main__":

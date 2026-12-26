@@ -92,7 +92,7 @@ def fast() -> None:
         x = c.with_history(c.counts(v)).merge(data, on="muni_2002", validate="one_to_one")
         if v == "any":
             b = c.fold_glms(x, {"b": [pb.EARLIER]})
-            worst = float((b.set_index("muni_2002")["pred"] - pub_b).abs().max())
+            worst = float((b.set_index("muni_2002")["pred"] - pub_b).abs().max(skipna=False))
             err = float((100 * (b["pred"] - b["y"] / b["n"])).abs().mean())
             print(f"published (b): largest difference {worst:.1e}, error {err:.6f}")
             if not worst <= 1e-9 or round(err, 6) != B_ERROR:
@@ -115,36 +115,57 @@ def slow() -> None:
             print(i + 1, "of", len(jobs), name, flush=True)
 
 
-def tables() -> None:
-    """Check fold 1 against the published predictions; write scores and gains over (b) and over (h)."""
-    pub = pd.read_csv(PUBLISHED)
-    for path in sorted((c.WORK / "folds").glob("*_published.csv")):
+def check_published(pub: pd.DataFrame) -> None:
+    """Stop unless each published model that `slow` refitted gives its fold 1 predictions back."""
+    paths = sorted((c.WORK / "folds").glob("*_published.csv"))
+    if not paths:
+        raise ValueError("no refitted published model to check: run `slow` first")
+    for path in paths:
         t = pd.read_csv(path)
         p = pub[(pub["modelo"] == t["modelo"].iloc[0]) & (pub["departamento"] == t["departamento"].iloc[0])]
-        worst = float((t.set_index("muni_2002")["pred"] - p.set_index("muni_2002")["pred"]).abs().max())
+        gaps = (t.set_index("muni_2002")["pred"] - p.set_index("muni_2002")["pred"]).abs()
+        worst = float(gaps.max(skipna=False))  # a municipality in only one of the two is a failure
         print(f"fold 1, {t['modelo'].iloc[0]}: largest difference from the published predictions {worst:.1e}")
         if not worst <= 1e-6:
             raise ValueError("a published model does not come back on fold 1")
-    quick = pd.read_csv(c.WORK / "fast.csv")
+
+
+def finished(quick: pd.DataFrame, pub: pd.DataFrame) -> pd.DataFrame:
+    """Return the published richer models and those with history that have all 18 folds, for the main version."""
     truth = quick[(quick["version"] == "any") & (quick["modelo"] == "b")].set_index("muni_2002")
     rich = pub[pub["modelo"] != "b"].copy()
     rich["y"], rich["n"] = (rich["muni_2002"].map(truth[x]) for x in ("y", "n"))
     folds = [pd.read_csv(p) for p in sorted((c.WORK / "folds").glob("*.csv")) if "published" not in p.name]
     done = pd.concat(folds, ignore_index=True) if folds else rich.iloc[:0]
     full = done.groupby("modelo")["muni_2002"].transform("size") == len(truth) if len(done) else []
+    left = sorted(set(done["modelo"]) - set(done[full]["modelo"]))
+    if left:
+        print("left out, folds missing:", left)
+    return pd.concat([quick[quick["version"] == "any"], rich, done[full]], ignore_index=True)
+
+
+def own_gains(pred: pd.DataFrame) -> list[pd.DataFrame]:
+    """Return the gain of history over each richer model without it."""
+    out = []
+    for m in ["c", "d", "e", "e_lineal"]:
+        own = pred[pred["modelo"].isin([m, m + "+h", m + "+shuffled"])]
+        if own["modelo"].nunique() > 1:
+            out.append(c.gains(own, m).assign(version="any"))
+    return out
+
+
+def tables() -> None:
+    """Check fold 1 against the published predictions; write scores and gains over (b) and over (h)."""
+    pub = pd.read_csv(PUBLISHED)
+    check_published(pub)
+    quick = pd.read_csv(c.WORK / "fast.csv")
     scores, gains = [], []
     for v in c.VERSIONS:
-        pred = quick[quick["version"] == v]
-        if v == "any":
-            pred = pd.concat([pred, rich, done[full]], ignore_index=True)
-        pred = pred[KEEP]
+        pred = (finished(quick, pub) if v == "any" else quick[quick["version"] == v])[KEEP]
         scores.append(c.score(pred).assign(version=v))
         gains += [c.gains(pred, base).assign(version=v) for base in ("b", "h")]
         if v == "any":
-            for m in ["c", "d", "e", "e_lineal"]:
-                own = pred[pred["modelo"].isin([m, m + "+h", m + "+shuffled"])]
-                if own["modelo"].nunique() > 1:
-                    gains.append(c.gains(own, m).assign(version=v))
+            gains += own_gains(pred)
     s = pd.concat(scores, ignore_index=True).round({"mae_municipio": 2, "mae_hogar": 2, "pendiente": 2, "cobertura_90": 3})
     g = pd.concat(gains, ignore_index=True).round(2)
     s.to_csv(c.HERE / "scores.csv", index=False)

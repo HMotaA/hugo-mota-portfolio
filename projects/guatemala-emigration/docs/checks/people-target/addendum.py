@@ -110,6 +110,18 @@ def slopes(inputs: pd.DataFrame, family: str, earlier: pd.DataFrame) -> pd.DataF
     return with_t17(both["estimado"], both["ee"]).assign(sd_pendiente=t["sd_pendiente"])
 
 
+def control_gaps(tables: list[pd.DataFrame], urban: tuple[str, str]) -> dict[str, float]:
+    """Return the largest difference of the household fits from the published spatial and random-slope results."""
+    gaps = {}
+    for g, t in zip(GRAPHS, tables, strict=False):
+        pub = pd.read_csv(PUBLISHED_SPATIAL[g]).set_index(INDEX).loc[urban]
+        gaps[g] = max(abs(t.loc[0, c] - pub[c]) for c in ("estimado", "ee"))
+    pub = pd.read_csv("docs/checks/cluster-intervals/part2_departments.csv").set_index(INDEX).loc[urban]
+    gaps["slope"] = max(abs(tables[2].loc[0, "estimado"] - pub["pendiente_aleatoria"]),
+                        abs(tables[2].loc[0, "ee"] - pub["ee_pa"]))
+    return gaps
+
+
 def control(inputs: pd.DataFrame) -> None:
     """Give back the published household results with this code, and planted effects from negative binomial counts."""
     urban = ("Urban", "Urban__urbana")
@@ -120,22 +132,15 @@ def control(inputs: pd.DataFrame) -> None:
     calls = [("spatial", inputs, spec, *house, g) for g in GRAPHS.values()] + [("slope", inputs, spec, *house)]
     calls += [(form, inputs, c, "nb", "planted") for form in ("plain", "slope") for c in chunks]
     tables = parallel(calls)
-    gaps = {}
-    for g, t in zip(GRAPHS, tables, strict=False):
-        pub = pd.read_csv(PUBLISHED_SPATIAL[g]).set_index(INDEX).loc[urban]
-        gaps[g] = max(abs(t.loc[0, c] - pub[c]) for c in ("estimado", "ee"))
-    pub = pd.read_csv("docs/checks/cluster-intervals/part2_departments.csv").set_index(INDEX).loc[urban]
-    gaps["slope"] = max(abs(tables[2].loc[0, "estimado"] - pub["pendiente_aleatoria"]),
-                        abs(tables[2].loc[0, "ee"] - pub["ee_pa"]))
+    gaps = control_gaps(tables, urban)
     verdict = {k: float(f"{v:.1e}") for k, v in gaps.items()}
     for name, group in (("nb", tables[3:7]), ("nb_slope", tables[7:])):
         t = pd.concat(group)
         t = t[t["termino"] == urban[1]]
         verdict[name + "_mean"] = round(float(t["estimado"].mean()), 3)
         verdict[name + "_error_in_ee"] = round(float((t["estimado"].mean() + 0.3) / t["estimado"].sem()), 2)
-    ok = all(v < SAME for v in gaps.values()) and all(
-        abs(verdict[k]) < 3.5 for k in ("nb_error_in_ee", "nb_slope_error_in_ee"))  # noqa: PLR2004 - RULE.md
-    verdict["pass"] = bool(ok)
+    planted = max(abs(verdict["nb_error_in_ee"]), abs(verdict["nb_slope_error_in_ee"]))
+    verdict["pass"] = bool(max(gaps.values()) < SAME and planted < 3.5)  # noqa: PLR2004 - RULE.md
     (HERE / "addendum_control.json").write_text(json.dumps(verdict, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(verdict))  # noqa: T201
 
@@ -171,12 +176,17 @@ def slope(inputs: pd.DataFrame) -> None:
 
 def base(inputs: pd.DataFrame) -> None:
     """Part 4: other bases and population growth as a term, then the base itself as the outcome."""
-    data = pd.read_csv(DATA)
     x = inputs.copy()
     growth = pd.read_csv("data/crosswalk/growth_check.csv", usecols=["code", "g"]).set_index("code")["g"]
     x["crecimiento"] = np.log(x["muni_2002"].map(growth))
     if x["crecimiento"].isna().any():
         raise ValueError("a municipality has no population growth")
+    save(other_bases(x), "addendum_base.csv")
+    save(base_pieces(x), "addendum_base_pieces.csv")
+
+
+def other_bases(x: pd.DataFrame) -> pd.DataFrame:
+    """Return the coefficients on four bases, with both kinds of interval."""
     runs = {"personas 2002": (PEOPLE, []), "hogares 2002": (HOUSEHOLDS_2002, []), "hogares 2018": (HOUSEHOLDS, []),
             "personas 2002 + crecimiento": (PEOPLE, ["crecimiento"])}
     calls = [("plain", x, [(m, t + extra)], "poisson", COUNT, b) for b, extra in runs.values()
@@ -195,7 +205,12 @@ def base(inputs: pd.DataFrame) -> None:
     out = pd.concat(parts)
     half = out["valor_t"] * out["ee"]
     out["ic_inf"], out["ic_sup"] = out["estimado"] - half, out["estimado"] + half
-    save(out.drop(columns="valor_t"), "addendum_base.csv")
+    return out.drop(columns="valor_t")
+
+
+def base_pieces(x: pd.DataFrame) -> pd.DataFrame:
+    """Return the conditions' coefficients on each piece of the base; earlier emigration has no within variation."""
+    data = pd.read_csv(DATA)
     people, before, after = (np.log(data[c].to_numpy(float)) for c in (PEOPLE, HOUSEHOLDS_2002, HOUSEHOLDS))
     pieces = {"hogares 2018 / personas 2002": after - people, "crecimiento de hogares": after - before,
               "personas por hogar 2002": people - before, "crecimiento de la población": x["crecimiento"].to_numpy(),
@@ -203,12 +218,13 @@ def base(inputs: pd.DataFrame) -> None:
     rows = []
     for name, z in pieces.items():
         for m, term in KEYS:
-            fit = smf.ols("z ~ " + " + ".join(t for t in SPECS[m] if not t.startswith("m_") and t != EARLIER)
-                          + " + C(departamento)", x.assign(z=z)).fit() if term != EARLIER else None
-            if fit is not None:
-                rows.append({"modelo": m, "termino": term, "pieza": name, "estimado": fit.params[term],
-                             "ee": fit.bse[term]})
-    save(pd.DataFrame(rows).set_index(INDEX), "addendum_base_pieces.csv")
+            if term == EARLIER:
+                continue
+            terms = [t for t in SPECS[m] if not t.startswith("m_") and t != EARLIER]
+            fit = smf.ols("z ~ " + " + ".join(terms) + " + C(departamento)", x.assign(z=z)).fit()
+            rows.append({"modelo": m, "termino": term, "pieza": name, "estimado": fit.params[term],
+                         "ee": fit.bse[term]})
+    return pd.DataFrame(rows).set_index(INDEX)
 
 
 def nb(inputs: pd.DataFrame) -> None:

@@ -127,6 +127,18 @@ def test_check_prereg_lists_undeclared_bars(tmp_path: Path, capsys: pytest.Captu
     assert "INFO  config/reader.yaml explainer.bars" in out
 
 
+def test_check_prereg_a_block_it_cannot_read_fails(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """A `# bars:` line outside a well-formed block (here a yml fence) was skipped, so its bars went unchecked."""
+    bad = GOOD.replace("```yaml\n# bars: config/reader.yaml bars", "```yml\n# bars: config/reader.yaml bars")
+    assert cp.main([str(_tree(tmp_path, CONFIG, bad))]) == 1
+    assert "2 '# bars:' line(s), 1 block(s) could be read" in capsys.readouterr().out
+
+
+def test_check_prereg_on_a_folder_without_configs_fails(tmp_path: Path) -> None:
+    """A wrong project root has nothing to check; that isn't a pass."""
+    assert cp.main([str(tmp_path)]) == 1
+
+
 def test_check_prereg_on_this_repo(capsys: pytest.CaptureFixture[str]) -> None:
     """The real tree passes; the agent, reader and router bars wait for their milestones' preregs."""
     assert cp.main([str(ROOT)]) == 0

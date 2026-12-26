@@ -8,7 +8,11 @@ const pct2 = (x) => `${x.toFixed(2)}%`;
 const count = (n) => n.toLocaleString("en-US");
 
 export async function setup(base) {
-  const get = async (f) => (await fetch(`${base}/data/${f}`)).json();
+  const get = async (f) => {
+    const r = await fetch(`${base}/data/${f}`);
+    if (!r.ok) throw new Error(`content_check: data/${f} answered ${r.status}`);
+    return r.json();
+  };
   const board = await get("tablero.json");
   const desk = await get("mesa.json");
   const problems = [];
@@ -24,6 +28,8 @@ export async function setup(base) {
 }
 
 export async function check({ page, data }) {
+  // The board loads after the page; a board that never shows is a problem below, not a check to skip.
+  await page.waitForSelector("table.board tbody tr", { timeout: 5000 }).catch(() => undefined);
   const problems = [...data.dataProblems];
   const seen = await page.evaluate(() => {
     const text = (e) => (e?.textContent ?? "").replace(/\s+/g, " ").trim();
@@ -45,19 +51,17 @@ export async function check({ page, data }) {
   });
 
   // The board: 22 rows, highest share first, each share, count and status as the data and its rule say.
-  if (seen.board.length > 0) {
-    if (seen.board.length !== data.rows.length) problems.push(`the board shows ${seen.board.length} rows, the data has ${data.rows.length}`);
-    seen.board.forEach((cells, i) => {
-      const d = data.rows[i];
-      if (!d) return;
-      const [name, share, households, status] = cells;
-      if (name !== d.nombre) problems.push(`board row ${i + 1} is ${name}, the data's rank ${i + 1} is ${d.nombre}`);
-      if (share !== pct2(d.porcentaje)) problems.push(`${d.nombre}: the board says ${share}, the data ${pct2(d.porcentaje)}`);
-      if (households !== `${count(d.hogares_emigrante)} households`) problems.push(`${d.nombre}: the board count is "${households}", the data ${count(d.hogares_emigrante)}`);
-      if (status !== data.status(d.porcentaje)) problems.push(`${d.nombre}: status "${status}", the rule gives "${data.status(d.porcentaje)}"`);
-    });
-    if (!seen.body.includes(`National rate: ${pct2(data.board.nacional.porcentaje)} of households`)) problems.push("the national rate under the board is missing or differs from the data");
-  }
+  if (seen.board.length !== data.rows.length) problems.push(`the board shows ${seen.board.length} rows, the data has ${data.rows.length}`);
+  seen.board.forEach((cells, i) => {
+    const d = data.rows[i];
+    if (!d) return;
+    const [name, share, households, status] = cells;
+    if (name !== d.nombre) problems.push(`board row ${i + 1} is ${name}, the data's rank ${i + 1} is ${d.nombre}`);
+    if (share !== pct2(d.porcentaje)) problems.push(`${d.nombre}: the board says ${share}, the data ${pct2(d.porcentaje)}`);
+    if (households !== `${count(d.hogares_emigrante)} households`) problems.push(`${d.nombre}: the board count is "${households}", the data ${count(d.hogares_emigrante)}`);
+    if (status !== data.status(d.porcentaje)) problems.push(`${d.nombre}: status "${status}", the rule gives "${data.status(d.porcentaje)}"`);
+  });
+  if (!seen.body.includes(`National rate: ${pct2(data.board.nacional.porcentaje)} of households`)) problems.push("the national rate under the board is missing or differs from the data");
 
   // The figures table, when open: the same departments and numbers as the data.
   if (seen.figures) {

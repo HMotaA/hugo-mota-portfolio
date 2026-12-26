@@ -6,6 +6,7 @@ Writes OUT_DIR/<pass>/r<NN>/sheet_<NNN>.png, ten sheets to a reader's folder, an
 in reading order). No value is read or printed.
 """
 
+import argparse
 import json
 import random
 import sys
@@ -21,6 +22,8 @@ INDEX = Path("data/cells/index.jsonl")
 SEED = 20261226
 SHEETS_PER_READER = 10
 WIDER = {"third", "fourth"}  # Amendment 1: crops widened where ink touches the edge
+WITH_IDS = {"second", "third", "fourth"}
+PASSES = ("first", "second", "third", "fourth", "fifth", "sixth")
 LEFT, RIGHT, EDGE, INK = 0.018, 0.006, 4, 140
 LAST = {"fifth", "sixth"}  # Amendment 3: the cells without a box, and one whose crop was still cut
 STILL_CUT = "C1|Alta Verapaz|0|hogares_con_discapacidad"
@@ -101,18 +104,51 @@ def write_pass(name: str, chosen: list[dict[str, Any]], pages: dict[int, Image.I
     return len(starts)
 
 
-def main(argv: list[str]) -> int:
-    """CLI: PDF OUT_DIR first, or PDF OUT_DIR second|third|fourth IDS_JSON."""
-    pdf, out, name = pdfium.PdfDocument(argv[0]), Path(argv[1]), argv[2]
-    every = cells()
-    chosen = [c for c in every if c["box"]]
+def parse(argv: list[str]) -> argparse.Namespace:
+    """Return the checked arguments; a wrong or missing one ends the run with exit 2 and a message."""
+    ap = argparse.ArgumentParser(prog="unchecked_sheets", description="Blind sheets of the nine unchecked columns.")
+    ap.add_argument("pdf", type=Path, help="the scanned 2002 report")
+    ap.add_argument("out_dir", type=Path)
+    ap.add_argument("name", metavar="PASS", choices=PASSES, help="one of " + ", ".join(PASSES))
+    ap.add_argument("ids", metavar="IDS_JSON", nargs="?", type=Path, help="for second, third and fourth only")
+    args = ap.parse_args(argv)
+    if (args.name in WITH_IDS) != (args.ids is not None):
+        ap.error(f"the {args.name} pass " + ("needs IDS_JSON" if args.name in WITH_IDS else "takes no IDS_JSON"))
+    for path in (args.pdf, args.ids):
+        if path is not None and not path.is_file():
+            ap.error(f"no such file: {path}")
+    return args
+
+
+def read_ids(ids_file: Path, known: set[str]) -> set[str]:
+    """Return the cells IDS_JSON lists; raise when it lists none, or one that is not in known."""
+    ids = set(json.loads(ids_file.read_text(encoding="utf-8")))
+    if not ids:
+        raise ValueError(f"{ids_file}: holds no cell")
+    if ids - known:
+        raise ValueError(f"{ids_file}: not cells of a boxed column: {sorted(ids - known)[:3]}")
+    return ids
+
+
+def choose(name: str, every: list[dict[str, Any]], ids_file: Path | None) -> list[dict[str, Any]]:
+    """Return the cells of one pass; raise when IDS_JSON names a cell that has no box in the nine columns."""
+    boxed = [c for c in every if c["box"]]
     if name in LAST:
-        chosen = last_cells(every)
-    elif name != "first":
-        ids = set(json.loads(Path(argv[3]).read_text(encoding="utf-8")))
-        chosen = [c for c in chosen if c["cell_id"] in ids]
+        return last_cells(every)
+    if ids_file is None:
+        return boxed
+    ids = read_ids(ids_file, {c["cell_id"] for c in boxed})
+    return [c for c in boxed if c["cell_id"] in ids]
+
+
+def main(argv: list[str]) -> int:
+    """CLI: PDF OUT_DIR first|fifth|sixth, or PDF OUT_DIR second|third|fourth IDS_JSON."""
+    args = parse(argv)
+    every = cells()
+    chosen = choose(args.name, every, args.ids)
+    pdf = pdfium.PdfDocument(args.pdf)
     pages = {p: pdf[p - 1].render(scale=8, grayscale=True).to_pil() for p in sorted({c["page"] for c in chosen})}
-    sheets = write_pass(name, chosen, pages, out)
+    sheets = write_pass(args.name, chosen, pages, args.out_dir)
     print(
         json.dumps({"cells": len(chosen), "no_box": len(every) - sum(1 for c in every if c["box"]), "sheets": sheets})
     )

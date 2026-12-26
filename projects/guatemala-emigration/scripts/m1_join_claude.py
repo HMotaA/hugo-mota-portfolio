@@ -41,7 +41,7 @@ SEPARATORS = re.compile(r"[,. ]")
 def to_value(raw: str) -> int | None:
     """Return the integer a reader wrote: digits after removing ',' '.' and spaces, else None ('?', blank, letters)."""
     digits = SEPARATORS.sub("", raw.strip())
-    return int(digits) if digits.isdigit() else None
+    return int(digits) if digits.isascii() and digits.isdigit() else None
 
 
 def parse_answer(text: str) -> dict[int, str]:
@@ -49,7 +49,7 @@ def parse_answer(text: str) -> dict[int, str]:
     out: dict[int, str] = {}
     for line in text.splitlines():
         num, _, raw = line.partition("\t")
-        if num.strip().isdigit() and int(num) not in out:
+        if num.strip().isascii() and num.strip().isdigit() and int(num) not in out:
             out[int(num)] = raw.strip()
     return out
 
@@ -131,41 +131,63 @@ def join_sheet(
     return rows, status
 
 
-def main(argv: list[str]) -> int:
-    """Join every sheet; write the five files; print a one-line summary as JSON."""
-    keys_dir = Path(argv[1]).expanduser() if len(argv) > 1 else Path("~/gtm-private/sheet-keys").expanduser()
-    logs_dir = Path(argv[2]) if len(argv) > LOGS_ARG else None
-    agents: dict[str, str] = {}
-    with Path(argv[0]).open(encoding="utf-8") as fh:
-        for r in csv.reader(fh, delimiter="\t"):
-            if r and r[0] != "sheet":
-                agents[r[2].removesuffix(".tsv")] = r[1]
+def read_agents(path: Path) -> dict[str, str]:
+    """Return answer name (without .tsv) -> agent id from agents.tsv."""
+    with path.open(encoding="utf-8") as fh:
+        rows = [r for r in csv.reader(fh, delimiter="\t") if r and r[0] != "sheet"]
+    return {r[2].removesuffix(".tsv"): r[1] for r in rows}
+
+
+def scored_answer(sheet: str, verdict: dict[str, str]) -> tuple[str, bool]:
+    """Return the name of a sheet's scored answer (the second reading when there is one) and whether it was blind."""
+    stem = f"{sheet}.r2" if (CLAUDE / f"{sheet}.r2.tsv").exists() else sheet
+    return stem, verdict.get(f"{sheet}.recheck", verdict.get(stem)) == "yes"
+
+
+def write_joined(out: dict[str, list[dict[str, Any]]], statuses: list[dict[str, Any]]) -> None:
+    """Write one JSON-lines file per bucket and sheets.jsonl."""
+    for name, rows in out.items():
+        (CLAUDE / f"{name}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), "utf-8")
+    (CLAUDE / "sheets.jsonl").write_text("".join(json.dumps(r) + "\n" for r in statuses), "utf-8")
+
+
+def reader_seconds(agent: str | None, logs_dir: Path | None) -> float | None:
+    """Return a reader's wall seconds from its transcript, or None when there is no log for it."""
+    log = logs_dir / f"{agent}.output" if logs_dir and agent else None
+    return wall_seconds(log) if log and log.exists() else None
+
+
+def join_all(
+    keys_dir: Path, logs_dir: Path | None, agents: dict[str, str]
+) -> tuple[dict[str, list[dict[str, Any]]], list[dict[str, Any]]]:
+    """Return every sheet's cell_read rows by bucket and one status row per sheet."""
     verdict = verdicts(CLAUDE / "blind_check.tsv")
     manifest = [json.loads(x) for x in (ROOT / "data/eval/sheets.jsonl").read_text(encoding="utf-8").splitlines()]
     out: dict[str, list[dict[str, Any]]] = {"reads": [], "reads_not_blind": [], "decoys": [], "reads_first_round": []}
     statuses = []
-
-    def secs(stem: str) -> float | None:
-        agent = agents.get(stem)
-        log = logs_dir / f"{agent}.output" if logs_dir and agent else None
-        return wall_seconds(log) if log and log.exists() else None
-
     for m in manifest:
         s = m["sheet"]
         key = json.loads((keys_dir / f"{s}.key.json").read_text(encoding="utf-8"))
-        r2 = CLAUDE / f"{s}.r2.tsv"
-        stem = f"{s}.r2" if r2.exists() else s
-        blind = verdict.get(f"{s}.recheck", verdict.get(stem)) == "yes"
-        rows, status = join_sheet(m, key, CLAUDE / f"{stem}.tsv", blind, secs(stem))
+        stem, blind = scored_answer(s, verdict)
+        rows, status = join_sheet(m, key, CLAUDE / f"{stem}.tsv", blind, reader_seconds(agents.get(stem), logs_dir))
         for bucket, row in rows:
             out[bucket].append(row)
         statuses.append(status)
-        if r2.exists():
-            first, _ = join_sheet(m, key, CLAUDE / f"{s}.tsv", False, secs(s))
+        if stem != s:
+            first, _ = join_sheet(m, key, CLAUDE / f"{s}.tsv", False, reader_seconds(agents.get(s), logs_dir))
             out["reads_first_round"] += [row for b, row in first if b != "decoys"]
-    for name, rows in out.items():
-        (CLAUDE / f"{name}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), "utf-8")
-    (CLAUDE / "sheets.jsonl").write_text("".join(json.dumps(r) + "\n" for r in statuses), "utf-8")
+    return out, statuses
+
+
+def main(argv: list[str]) -> int:
+    """Join every sheet; write the five files; print a one-line summary as JSON."""
+    if not 1 <= len(argv) <= 3:  # noqa: PLR2004 - the usage line
+        print("usage: python scripts/m1_join_claude.py <agents.tsv> [keys_dir] [logs_dir]", file=sys.stderr)
+        return 2
+    keys_dir = Path(argv[1] if len(argv) > 1 else "~/gtm-private/sheet-keys").expanduser()
+    logs_dir = Path(argv[2]) if len(argv) > LOGS_ARG else None
+    out, statuses = join_all(keys_dir, logs_dir, read_agents(Path(argv[0])))
+    write_joined(out, statuses)
     summary = {k: len(v) for k, v in out.items()} | {
         "sheets": len(statuses),
         "blind_sheets": sum(st["blind"] for st in statuses),
