@@ -1,0 +1,19 @@
+{
+ "sd_departamento": 0.6,
+ "sd_municipio": 0.8,
+ "freml_corregido": 2301124.58,
+ "freml_publicado": 2301150.05,
+ "log_loss_fuera": 0.011133,
+ "log_loss_fuera_publicado": 0.011137,
+ "calibracion_a": -0.797,
+ "calibracion_b": 0.84,
+ "mapa_publicado": [
+  -0.847,
+  0.836
+ ],
+ "salidas_esperadas_2008_2017": 118692,
+ "salidas_observadas_2008_2017": 126202,
+ "salidas_esperadas_publicadas": 117883,
+ "sd_departamento_por_ajuste": "de 0.36 a 0.66",
+ "ajustes_convexos": true
+}
