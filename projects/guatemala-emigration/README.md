@@ -68,7 +68,7 @@ neighbouring municipalities resemble each other.
    been opened for the prediction, so they are not a clean holdout for the municipal level (disclosed after the results).
    The gap between men and women holds when each department is left out in turn: women's odds of leaving were 0.23 times men's
    (0.17 to 0.31), other listed traits equal. No 2002 condition of the municipality survives that check in Part 4 either (computed after).
-   **A fault corrected on 2026-12-26:** the fit behind Part 4 had lost its department effect. The rates by sex and age move by at most 1.3%; the municipal rows changed
+   **A fault corrected on 2026-12-26:** the fit behind Part 4 had lost its department effect. The rates by sex and age move by at most 1.2%; the municipal rows changed
    ([what changed](docs/checks/part4-variance/README.md)).
    **Not a rule set in advance:** the map that turns the model's scores into these rates was changed after the
    results were seen (Amendment 1). Both versions are published side by side.

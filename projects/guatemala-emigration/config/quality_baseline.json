@@ -1,8 +1,6 @@
 {
  "ruff": {
   "scripts/draw_test_departments.py": {
-   "PLR2004": 2,
-   "S101": 2,
    "S311": 1
   },
   "scripts/find_paths.py": {
