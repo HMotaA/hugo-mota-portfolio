@@ -119,7 +119,8 @@ def test_the_explainer_says_why_it_did_not_start(
     assert says in capsys.readouterr().err
 
 
-def test_no_box_to_test_is_named(tmp_path: Path) -> None:
+def test_no_box_to_test_is_named(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(m1_box_test, "OUT", tmp_path / "box_test.csv")  # never the published file
     (tmp_path / "boxes.jsonl").write_text("", encoding="utf-8")
     with pytest.raises(ValueError, match="holds no box of a confirmed cell"):
         m1_box_test.main([str(tmp_path)])
