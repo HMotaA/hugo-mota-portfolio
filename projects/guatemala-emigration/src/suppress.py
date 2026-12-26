@@ -164,7 +164,7 @@ def main(argv: list[str]) -> int:
         raise ValueError("expected 3 arguments")
     families = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
     report = {name: audit_family(f, Path(argv[1])) for name, f in families.items()}
-    Path(argv[2]).write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    Path(argv[2]).write_text(json.dumps(report, indent=1, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
     bad = sum(len(r["bajo_minimo"]) + len(r["recuperables"]) for r in report.values())
     print(  # noqa: T201 - one result line
         json.dumps({"familias": len(report), "ocultas": sum(r["ocultas"] for r in report.values()), "problemas": bad})

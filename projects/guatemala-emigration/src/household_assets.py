@@ -8,6 +8,7 @@ import duckdb
 import pandas as pd
 
 from src import rebuild as rb
+from src.cli import arguments
 from src.dataset import DEPT_CODES
 
 ITEMS = {"radio": "PCH9_A", "estufa": "PCH9_B", "televisor": "PCH9_C", "cable": "PCH9_D", "refrigeradora": "PCH9_E",
@@ -70,7 +71,8 @@ def by_type(counts: pd.DataFrame, patterns: pd.DataFrame, dev: set[int]) -> pd.D
 
 def main(argv: list[str]) -> int:
     """CLI: raw crosswalk patterns_csv test_json out_csv; development aggregates per type only; prints totals."""
-    raw, crosswalk, patterns_csv, test_json, out_csv = (Path(a) for a in argv)
+    given = arguments(argv, "raw crosswalk patterns_csv test_json out_csv")
+    raw, crosswalk, patterns_csv, test_json, out_csv = (Path(a) for a in given)
     names = json.loads(test_json.read_text(encoding="utf-8"))["test_departments"]
     dev = set(DEPT_CODES.values()) - {DEPT_CODES[n] for n in names}
     con = duckdb.connect()

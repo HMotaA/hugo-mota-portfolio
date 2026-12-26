@@ -115,6 +115,7 @@ def test_re_table_spy(monkeypatch: pytest.MonkeyPatch) -> None:
     assert t.groupby("modelo", sort=False)["re"].first().tolist() == [float(len(s[1])) for s in specs]
 
 
+@pytest.mark.slow
 @pytest.mark.needs_r
 def test_re_table_real_r() -> None:
     """One real fit: the table's effects equal a direct spatial.R run for that model."""

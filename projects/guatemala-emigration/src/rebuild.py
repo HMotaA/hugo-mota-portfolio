@@ -7,6 +7,8 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
+from src.cli import arguments
+
 OPTS = "all_varchar=true, header=true, quote='\"', escape='\"', delim=','"
 FIRST, LAST = 2008, 2018
 KEY = "mun, viv, hog"
@@ -103,7 +105,8 @@ def pattern_counts(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
 
 def main(argv: list[str]) -> int:
     """CLI: rebuild households from the raw folder and crosswalk; write the pattern counts CSV; print its totals."""
-    raw, crosswalk, out = (Path(a) for a in argv)
+    given = arguments(argv, "raw crosswalk out")
+    raw, crosswalk, out = (Path(a) for a in given)
     con = duckdb.connect()
     load(con, raw, crosswalk)
     household_traits(con)

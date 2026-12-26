@@ -12,6 +12,7 @@ from sklearn.cluster import AgglomerativeClustering
 from src import gmm_types as gt
 from src import household_types as ht
 from src import lca
+from src.cli import arguments
 from src.dataset import DEPT_CODES
 
 SAMPLES = {"desarrollo": False, "prueba": True}
@@ -69,7 +70,7 @@ def agglomerative_ari(counts: np.ndarray, labels: np.ndarray, k: int) -> float:
 
 def main(argv: list[str]) -> int:
     """CLI: patterns_csv test_json out_dir; writes the k tables, shares, profiles, schooling, patterns, summary."""
-    patterns_csv, test_json, out_dir = argv
+    patterns_csv, test_json, out_dir = arguments(argv, "patterns_csv test_json out_dir")
     df = pd.read_csv(patterns_csv, dtype={"version": str, "size_b": str, "kids_b": str, "old_b": str})
     names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
     test = {DEPT_CODES[n] for n in names}
@@ -104,7 +105,7 @@ def main(argv: list[str]) -> int:
                "ari_sin_no_listados": lca.weighted_ari(types - 1, types_u - 1, cu.astype(int)),
                "ari_sin_reconstruccion": lca.weighted_ari(types - 1, types18 - 1, counts.astype(int)),
                "ari_aglomerativo": agglomerative_ari(counts, types - 1, k)}
-    (out / "resumen.json").write_text(json.dumps(summary, sort_keys=True) + "\n", encoding="utf-8")
+    (out / "resumen.json").write_text(json.dumps(summary, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps(summary, sort_keys=True))  # noqa: T201 - one result line
     return 0
 

@@ -9,6 +9,7 @@ from typing import Any
 
 import numpy as np
 
+from src.cli import arguments
 from src.eval_sets import printed_checks
 
 RUN_SEED = 20261219
@@ -101,7 +102,8 @@ def make_draw(
 
 def main(argv: list[str]) -> int:
     """CLI: index_jsonl candidates_jsonl ine_dir out_dir; writes draw_<d>.json for d = 1..200 and manifest.json."""
-    index_path, cand_path, ine_dir, out_dir = (Path(a) for a in argv)
+    given = arguments(argv, "index_path cand_path ine_dir out_dir")
+    index_path, cand_path, ine_dir, out_dir = (Path(a) for a in given)
     index = [json.loads(x) for x in index_path.read_text(encoding="utf-8").splitlines() if x.strip()]
     cand: Cand = {}
     for line in cand_path.read_text(encoding="utf-8").splitlines():
@@ -113,7 +115,7 @@ def main(argv: list[str]) -> int:
     manifest = []
     for d in range(1, N_DRAWS + 1):
         draw = make_draw(d, cols, cand, checks)
-        text = json.dumps(draw, ensure_ascii=False, sort_keys=True) + "\n"
+        text = json.dumps(draw, ensure_ascii=False, sort_keys=True, allow_nan=False) + "\n"
         (out_dir / f"draw_{d}.json").write_text(text, encoding="utf-8")
         manifest.append(
             {
@@ -124,7 +126,7 @@ def main(argv: list[str]) -> int:
             }
         )
     (out_dir / "manifest.json").write_text(
-        json.dumps({"run_seed": RUN_SEED, "draws": manifest}, indent=1) + "\n", encoding="utf-8"
+        json.dumps({"run_seed": RUN_SEED, "draws": manifest}, indent=1, allow_nan=False) + "\n", encoding="utf-8"
     )
     summary = {"draws": N_DRAWS, "changed_cells_max": max(m["changed_cells"] for m in manifest)}
     print(json.dumps(summary))  # noqa: T201 - one result line

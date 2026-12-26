@@ -9,6 +9,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from src.cli import arguments
 from src.compare import N_BOOT, THRESHOLD
 from src.predict_base import SEED
 
@@ -65,9 +66,9 @@ def summary(pred: pd.DataFrame, seed: int, n_sim: int) -> dict[str, Any]:
 
 def main(argv: list[str]) -> int:
     """CLI: predicciones.csv out_json; writes the MDE summary."""
-    pred_csv, out_json = argv
+    pred_csv, out_json = arguments(argv, "pred_csv out_json")
     res = summary(pd.read_csv(pred_csv), SEED, N_SIM)
-    Path(out_json).write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    Path(out_json).write_text(json.dumps(res, indent=1, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps({m: v["mde"] for m, v in res["modelos"].items()}))  # noqa: T201 - one result line
     return 0
 

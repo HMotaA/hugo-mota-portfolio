@@ -1108,3 +1108,17 @@ Nothing else in M3 waits on this choice.
   uploads a preview of that site, and the plan says deployment stays as it is. The change is ready in
   `docs/checks/shared-ci/cbl-workflow.patch`; it also needs `requirements.lock`, made with `uv pip compile
   requirements.txt --generate-hashes --universal --python-version 3.14`.
+
+### Open findings of the code audit (branch feat/gtm-m9-findings, 2026-12-26)
+
+- **Not in the approved five-PR plan.** Hugo asked for work to go on until 9 AM; this is left as an open pull request.
+- **Who wrote it:** Claude Code wrote both the code and the tests, so no independent version confirms them. In its place, nine
+  errors were planted in the code and all were caught, and a fresh Claude reviewer read the commit.
+- **The reviewer found** a regression (a diverged training run lost its card), a test that passed on wrong code, and three
+  smaller gaps. All are fixed, with four more planted errors caught.
+- **A finding was understated:** the audit of PR D said 9 command lines do not count their arguments. The search had missed
+  one way of writing it; there were about 30.
+- **An instruction read late:** on 2026-12-25 at 23:55 Hugo asked for Claude Code, not Qwen, to write the night's code. The
+  message was read at 02:52. Qwen had written B-135 at about 02:00; its files are identical to the reference Claude had
+  written, so nothing was redone. Qwen was not used after that.
+- **Caught by the gate:** the new test file needed torch, which CI does not have. Those five tests now skip there.
