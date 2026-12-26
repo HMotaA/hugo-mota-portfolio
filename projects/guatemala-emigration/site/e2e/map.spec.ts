@@ -66,8 +66,8 @@ for (const [w, h] of [
 test("the figures table opens from the button", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Show the figures as a table" }).click();
-  await expect(page.locator("#map").getByRole("table")).toHaveCount(3);
-  await expect(page.locator("#map-table").getByRole("rowheader", { name: "Huehuetenango" })).toBeVisible();
+  await expect(page.locator("#map").getByRole("table")).toHaveCount(5);
+  await expect(page.locator("#map-table").getByRole("rowheader", { name: "Huehuetenango" }).first()).toBeVisible();
 });
 
 for (const [w, h] of [

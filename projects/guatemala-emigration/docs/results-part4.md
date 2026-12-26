@@ -3,7 +3,7 @@
 **Source tables:** `reports/probabilidades/` (amended, the main result), `reports/probabilidades_prereg/`
 (pre-registered map, kept for comparison), `reports/robustez/`. **Code:** `src/person_years.py` and
 `src/part4_*.py` / `src/part4_*.R` (briefs B-028 to B-047, logged in `briefs/LOG.md`). **Rules:** `docs/prereg-part4.md`, committed 2026-12-13 before any model was scored, with Amendment 1
-(2026-12-14, after results). **Scope:** the 18 development departments; the 4 test departments are opened once, in
+(2026-12-14, after results). **Who is counted:** people aged 10 to 59 in each year. **Scope:** the 18 development departments; the 4 test departments are opened once, in
 section 6.
 
 **How to read every number here.** A rate is "people with these traits in 2008–2017 left at about X% a year": the
@@ -162,6 +162,13 @@ From the logistic model on all 18 development departments, before the recalibrat
 log odds ratio by b = 0.836, so each odds ratio after the map is its value here raised to 0.836 (for example, 0.23
 becomes 0.29). Each one compares groups that share the other listed traits; none is an effect.
 
+**The intervals for people's traits are too narrow to read as uncertainty.** They assume that a trait goes with leaving in
+the same way in every department, and it does not: in `reports/probabilidades/cruce_8.csv` the crude odds ratio of women
+against men runs from 0.06 in department 7 to 0.50 in department 1 (computed after). Read each odds ratio as an average over
+the 18 departments. Intervals that allow for this would need new refits of the model.
+The rows for municipal inputs use the same kind of interval, so "survives" in the last column means with these intervals
+only. In Part 2, allowing for differences between departments left no condition that survives Holm.
+
 | Trait | Compared with | Odds ratio (95% interval) | Holm (municipal inputs only) |
 |---|---|---|---|
 | Woman | man | 0.23 (0.23–0.23) | |
@@ -207,7 +214,7 @@ without the add-back, and do not with it; earlier emigration, education and farm
 share (p = 0.15) in neither. Outputs: `reports/robustez/sin_reagregar_*.csv`.
 
 **Municipal inputs** (12 per-SD coefficients, descriptive, computed after; Holm adjustment across the 12): earlier
-emigration (adjusted p < 0.0001), the education index (p = 0.002) and the farm-work index (p = 0.0006) survive; the
+emigration (adjusted p < 0.0001), the education index (p = 0.002) and the farm-work index (p = 0.0006) survive with the intervals above; the
 urban share (p = 0.17), services (p = 0.09) and housing (p = 0.07) do not. The urban share keeps the direction found in
 Part 2 (more urban, fewer departures). Earlier emigration varies only between the 18 departments, so it is a between-department
 association resting on 18 values, as in Part 2.
@@ -216,7 +223,7 @@ association resting on 18 values, as in Part 2.
 
 | Run | What changes | Model rates against the main run |
 |---|---|---|
-| (b) bounding run | emigrants with an unknown year (9999) given a year drawn from their municipality's declared years, 20 imputations | 1% to 12% higher in crossings 1, 2, 5, 6 and 7; 6% to 13% lower for "other" identity households (0.87 to 0.94 times) and up to 13% higher for the rest; 0.80 to 1.29 times by department (8% to 20% lower in departments 6, 20, 21 and 22); the 20 imputations differ by up to 2.2% (crossing 1) |
+| (b) bounding run | emigrants with an unknown year (9999) given a year drawn from their municipality's declared years, 20 imputations | 1% to 12% higher in crossings 1, 2, 5, 6 and 7; 6% to 13% lower for "other" identity households (0.87 to 0.94 times) in crossing 3, and 3% to 17% lower (0.83 to 0.97 times) in crossing 4 and up to 13% higher for the rest; 0.80 to 1.29 times by department (8% to 20% lower in departments 6, 20, 21 and 22); the 20 imputations differ by up to 2.2% (crossing 1) |
 | Without unlisted households | households that declared more emigrants than they listed are left out | from 2.4% lower to 0.5% higher (crossings 1 and 2) |
 | Extended model | adult schooling added | from 3.9% lower to 3.0% higher (crossings 1 and 2) |
 
@@ -227,7 +234,7 @@ for those cells.
 
 **Adult schooling (extended model, crossing 9), "possibly shaped by who left":** schooling is the highest level
 among household members aged 25 and over in 2018, after the emigrants had gone. Men 20–29 in households whose adults
-had no schooling or only pre-primary left at 1.24% a year, against 0.21% where an adult had secondary school or more (model 0.63% and
+had no schooling or only pre-primary left at 1.23% a year, against 0.21% where an adult had secondary school or more (model 0.63% and
 0.25%). The "no adult aged 25+ or not declared" group is not a schooling level and is not read: for men 30–44 it
 shows 16.4% a year on 4,351 person-years, because a household whose only adult left has, by construction, no adult
 left to report.

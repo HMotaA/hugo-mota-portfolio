@@ -77,8 +77,8 @@ prediction is 1.28 points below the mean municipal share (calibration-in-the-lar
   but the intervals are approximate.
 - **Test better than development (F2).** All six models miss by less on the test departments than in development
   (for example (d): 2.03 against 3.25 points). Two development departments, 13 and 9 (55 municipalities), carry
-  much of the development error. Without them, development MAE is 2.4 to 3.1 points, close to the test values. The
-  4 test departments are easier, not the models better.
+  much of the development error. Without them, development MAE is 2.4 to 3.1 points, close to the test values. So
+  the likely reason is that the 4 test departments are easier, not that the models are better; 4 departments can't show which.
 
 ## Checks
 
@@ -98,8 +98,9 @@ distance to the capital (17) and earlier emigration (17). No theme index passes 
 emigration; it agrees with the per-theme models only in pointing at geography and earlier emigration.
 
 **Errors per held-out department** (`reports/prediccion/errores_departamento.csv`, mean absolute error in points):
-- Department 13 (31 municipalities, the largest fold) has the largest misses for every model: 5.7 (e, linear) to
-  9.5 (a); department 9 (24 municipalities) is next, 5.0 to 8.1.
+- Department 13 (31 municipalities, the largest fold) has the largest misses for (a) and (b), and large ones
+  for every model: 5.7 (e, linear) to 9.5 (a). Department 9 (24 municipalities) follows, 5.0 to 8.1, the largest for
+  (e). The largest are in department 17 for (c), 7.1, and in department 8 for (d) and (e, linear), 6.5.
 - Model (c) fails on department 17 (12 municipalities): 7.1 points against 0.75 to 1.6 for the others; its fixed part
   extrapolates badly there. Model (d) fails on department 8 (8 municipalities): 6.5 against 1.7 for (a).
 - No model is best everywhere, which is what the wide intervals of the comparison already say.
@@ -140,7 +141,8 @@ suppression rule withholds them over all 65. "Calibrated" is still the pre-regis
 - Taken together, the richer models may help a little, but 18 + 4 departments cannot show it at the
   pre-registered bar. The honest claim is: "no detectable improvement over earlier emigration in development; the
   test departments lean towards the richer models (gradient boosting and the multilevel model)".
-- On the test departments (b) is the model that fails calibration (slope 1.46 over the 63 shown), while (c) and both GP variants pass.
+- On the test departments (b) fails calibration (slope 1.46 over the 63 shown), while (c) and both GP variants pass.
+  (a) also fails by the rule, but it predicts one value for every municipality, so its slope is not read.
   This reverses the development pattern and is read only as a warning that 4 departments make calibration unstable.
 - No model or rule changes because of these numbers, and nothing is refitted.
 
@@ -198,7 +200,9 @@ fires; the minimum detectable effect (MDE) is the gain at which it fires in 80% 
   of (b)'s 3.45-point error, to be found reliably. Even if the observed gains were the true ones, the rule would have
   fired only 15% (boosting) to 20% (GP with the linear mean) of the time. "No model beat (b)" therefore says the
   design could not detect gains of the size seen; it does not show that the richer models do not help.
-- The MDE exceeds the 0.5-point bar for every model: the interval condition, not the bar, sets what can be detected.
+- The MDE exceeds the 0.5-point bar for every model. For most, the interval condition sets what can be detected. For
+  e-linear, the best model, the bar matters as much: on the 251 shown rows the bar alone gives 0.70 points, the interval alone
+  0.67 and both together 0.72, against 0.70 on all 266 (computed after, 2026-12-26; `docs/checks/second-look/detectable_gain.py`).
 - **Limits:** the simulation treats the 18 departments as exchangeable and resamples them with their observed
   municipality counts; it uses the errors already read, so it is descriptive, not pre-registered.
 - **Checks:** the accepted code's output is byte-identical to an independent reference run, and a rerun gives the

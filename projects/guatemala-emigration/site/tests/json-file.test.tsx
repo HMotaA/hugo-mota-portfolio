@@ -1,7 +1,9 @@
 // Tests for site/src/data/useJsonFile.ts (M8, B-094): one site file through a fake fetch, every state.
-import { act, renderHook, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadJsonFile, useJsonFile } from "../src/data/useJsonFile";
+
+afterEach(cleanup);
 
 /** A fetch that answers every URL with `status` and `body`, and records the URLs it was asked for. */
 function reply(status: number, body = "") {

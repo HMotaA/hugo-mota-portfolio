@@ -21,12 +21,13 @@ the sign holds in at least 80% of 200 refits that each leave out 3 departments.
 
 In words, within the same department, a municipality 16 km farther from the Mexican border has about 13% lower odds of
 a household with a recent emigrant (the table's row is per 58.8 km, the spread over all 18 departments; 15.9 km is the spread
-within a department), and one with a 20-point higher urban share, also the spread within a department, about 19%
+within a department), and one with a 20-point higher urban share, also the spread within a department, about 20%
 lower odds (the table's row is per 26.7 points). Departments with
 more emigration in 1992–2002 had more in 2008–2018 (a between-department association across only 18 departments).
 More educated municipalities had higher odds, but with income unmeasured this is an association, not an effect.
-**How firm each one is** (see "Multiple comparisons" and the spatial sections below): only the urban share holds
-under every check in this document. The border distance and education do not survive a Holm adjustment across the 12 coefficients,
+**How firm each one is** (see "Multiple comparisons", "If a slope may differ by department" and the spatial sections
+below): the urban share is the firmest, and still only suggestive. It holds under the spatial checks, but once its slope may
+differ by department it does not survive a Holm adjustment, and neither does any other condition. The border distance and education do not survive a Holm adjustment across the 12 coefficients,
 and the border distance and earlier emigration lose their signal once a spatial term is added.
 
 **What "total effect" rests on.** The label comes from a causal diagram, and the diagram was checked before any outcome
@@ -53,8 +54,8 @@ decimals. No number in this table changes. The 2026-12-09 audit had rerun only 2
 | Distance to the capital | total effect | +0.04 (−0.33 to +0.40) | 70% | interval spans 0 |
 | Maya self-identification | total effect | −0.11 (−0.46 to +0.25) | 84% | interval spans 0 |
 | Maya language | total effect | +0.23 (−0.13 to +0.58) | 85% | interval spans 0 |
-| Age structure | adjusted association | +0.18 (−0.02 to +0.38) | 100% | interval touches 0 |
-| Farm work | adjusted association | +0.14 (−0.01 to +0.28) | 99% | interval touches 0 |
+| Age structure | adjusted association | +0.18 (−0.02 to +0.38) | 100% | interval includes 0 |
+| Farm work | adjusted association | +0.14 (−0.01 to +0.28) | 99% | interval includes 0 |
 | Services | adjusted association | +0.18 (−0.03 to +0.38) | 96% | interval spans 0 |
 | Labour | total effect | −0.01 (−0.14 to +0.12) | 62% | no signal |
 | Housing | adjusted association | −0.02 (−0.24 to +0.19) | 65% | no signal |
@@ -69,7 +70,7 @@ decimals. No number in this table changes. The 2026-12-09 audit had rerun only 2
   department random intercept already absorb it; it cannot move a within-department estimate.
 - **Engines:** the main fits use `gam` (REML); the 200 refits use `bam` (fREML), which on the real Services model differed
   from `gam` by at most 0.0004 in the 5 coefficients compared.
-- **Not done yet:** the prediction comparison (a)–(e).
+- **The prediction comparison (a)–(e)** is in `docs/results-prediction.md`.
 
 ## Multiple comparisons (descriptive, computed after; ds-audit F4a)
 
@@ -89,6 +90,37 @@ Under Holm (family-wise error), only urban share and earlier emigration remain. 
 discovery rate, the usual choice for exploratory work), all 4 "stable" rows remain, with education and the border at
 the edge. The pre-registered labels stand, because rules come before results; this table is shown beside them so a
 reader can weigh the four findings.
+
+## If a slope may differ by department (descriptive, computed after; 2026-12-26)
+
+The published intervals assume that a condition goes with emigration in the same way in every department. An examiner's
+review pointed out that they are too narrow if it does not. Two checks
+(`docs/checks/cluster-intervals/part2_departments.py`; the method was committed before it ran on all 12 coefficients, when
+an earlier run had already shown three of them):
+- **Leaving out one department at a time** (18 refits of the published models; jackknife intervals, t with 17 degrees of
+  freedom).
+- **A random slope:** the same model, where the condition's slope may differ by department. Earlier emigration has one
+  value per department, so this does not apply to it.
+
+| Coefficient | Published | Leaving out departments | p | Holm | Random slope |
+|---|---|---|---|---|---|
+| Urban share | −0.29 (−0.43 to −0.15) | −0.29 (−0.54 to −0.04) | 0.025 | 0.30 | −0.22 (−0.41 to −0.03) |
+| Earlier emigration 1992–2002 | +0.72 (+0.32 to +1.11) | +0.72 (+0.02 to +1.41) | 0.044 | 0.49 | |
+| Education | +0.23 (+0.05 to +0.40) | +0.23 (−0.07 to +0.52) | 0.13 | 1.00 | +0.32 (−0.01 to +0.65) |
+| Distance to the Mexican border | −0.52 (−0.94 to −0.10) | −0.52 (−1.19 to +0.16) | 0.13 | 1.00 | −0.53 (−0.98 to −0.08) |
+
+- **No sign changes** for these four when any one department is left out.
+- **The urban share and earlier emigration keep intervals that exclude 0; education does in neither check, and the border
+  distance only with a random slope.** None of the 12 survives a Holm adjustment.
+- **Earlier emigration is at the edge:** its interval excludes 0 with 17 degrees of freedom. With 12, counting the
+  model's other department-level terms, its lower end reaches 0.00 and p = 0.0504.
+- **How to read it:** the four associations are suggestive, and the urban share is the firmest of them. The pre-registered
+  labels stand, because rules come before results.
+
+**A bias that could explain the urban share.** Households that left entirely are missing from both the emigrant households and the base of the share. The study plan
+says this pulls associations toward zero, which is not certain: if whole households left more often from urban places,
+emigration from urban places would look lower than it was. At the base rate of 3.83%, missing 0.8 more households in every 100 in a place 20 points
+more urban would be enough to explain the 20% lower odds. The census cannot say whether that happened.
 
 ## Residual checks (diagnostic, computed after; `docs/rule-residuals.md`, B-018)
 
@@ -130,7 +162,7 @@ correlation; with it, geography is partly absorbed by a term that has no meaning
 
 **Decision (confirmed by the owner, 2026-12-09):** the pre-registered models stay primary (rules before results);
 the spatial models are kept and reported beside them as a reference; the claims are graded by robustness.
-- **Robust to both specifications:** urban share (effect, within departments) and education (association). With
+- **Robust to both specifications:** urban share (association, within departments) and education (association). With
   the pre-registered k = 5 graph (below), only urban share holds; education's interval reaches 0.
 - **Not robust:** distance to the Mexican border and earlier emigration are reported as "stable in the pre-registered
   model, not robust to a spatial term". Distance to the capital's positive estimate appears only with the spatial term

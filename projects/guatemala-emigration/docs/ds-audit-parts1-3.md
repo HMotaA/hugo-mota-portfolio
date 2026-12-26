@@ -11,7 +11,7 @@ Plans and rules:
 - `docs/rule-step9.md`;
 - `docs/design-part3.md` v2.
 
-Warning disclosures: `reports/disclosed_warnings.json` (to be written with the fix-list disclosures; it does not exist yet).
+Warning disclosures: `reports/disclosed_warnings.json` (written after this card, with the fix-list disclosures).
 
 Verdicts:
 - **pass:** the check holds, with evidence.
@@ -83,6 +83,9 @@ audit's 83 counted a different set of 5.
 - Nothing is blocked. The block of 2026-12-24 (E1) ended on 2026-12-26, when the three runs were made and reported. They
   cover the 18 development departments only, so a claim that uses them says so.
 - Every flagged claim carries its disclosure beside the number it affects.
+- **Added 2026-12-26:** the published Part 2 intervals assume one slope for all departments. When each department is left
+  out in turn, none of the 12 coefficients survives Holm, urban share included (−0.54 to −0.04, p = 0.025, Holm 0.30;
+  `docs/checks/cluster-intervals/`). D5 checked this for the prediction comparisons, not for Part 2's coefficients.
 - What stays weak, as written in the results docs: education and the border distance (they fail Holm, and the border
   fails both spatial graphs); earlier emigration (between 18 departments, and it fails both spatial graphs); any GP
   reading (intervals from the kernel alone where the noise sits at its floor).

@@ -9,6 +9,24 @@ Newest first. Every change gets an entry.
 - **Not done, waiting for Hugo:** Pillow stays at 12.3.0, and the Customer Behavior Lab's workflow is unchanged (see
   `docs/plans/BUILD-LOG.md`, PR E).
 
+## 2026-12-26: corrections to published wording (branch feat/gtm-m9-second-look)
+
+No verdict changed, and no published table or data file did. Three fresh reviews recomputed the headline numbers and read the copy against its sources.
+
+- **Interval method disclosed:** the two column-check intervals in `docs/results-extraction.md` were Wilson intervals,
+  but the rule asked for resampling pages. Pages give 54% to 72% (test) and 54% to 81% (validation).
+- **Corrected:** the 20-point urban gap goes with about 20% lower odds, not 19%; which condition limits the detectable gain
+  for the best model; the calibration note on the test departments.
+- **Eight mismatches corrected** after a fresh reviewer traced about 2,700 published numbers to their files: which model
+  questions finding 1 in the model card, which departments each model misses most, which places with high remittance
+  shares the gap map marks, which household type is meant, one missing range, and two roundings (1.23%, 3.4%). The eighth,
+  on the site, is the odds of leaving by household size: they cover 2008 to 2018, not 2017.
+- **README** now says that the 4 test departments question finding 1, that the gap map's model missed its calibration
+  limits, for which ages Part 4 predicts too few departures, and which promised checks were not run.
+- **Site:** Part 4's rates say they cover ages 10 to 59; the reading-error check is described as weak; the remittance
+  figure links to the right document; the scanned values are "checked against printed totals", with that check's limit.
+- **`scripts/reproduce.py --help`** prints the usage instead of starting a 30-minute refit.
+
 ## 2026-12-26: reruns that refuse stale parts, and a way to reproduce (branch feat/gtm-m9-code)
 
 - **Stale parts refused:** six long runs saved finished parts and skipped them on restart, even when an input had
@@ -21,6 +39,44 @@ Newest first. Every change gets an entry.
 - **CI** also runs the suppression audit.
 - **Code audit** redone (`reports/code_audit.md`): the one function graded D was split. 11 checks pass and
   7 fail and are accepted with a reason; 7 findings are left open there, besides the 18 complexity reasons.
+
+## 2026-12-26: the map's figures as text (branch feat/gtm-m9-map-table)
+
+- "Show the figures as a table" now also names the 25 municipalities the gap map marks as more or less than predicted, and
+  gives departures by department and year. Both were readable from the map only. Municipalities hidden for small counts are
+  not named. `brecha.json` gains their names; the other four data files are byte for byte the same.
+- **Large text:** the page no longer scrolls sideways on phones at up to 200% text size.
+- **Gap map:** the table says what the 90% level means; it and the step say that those with less in Alta Verapaz are one
+  department-wide difference, and that the model missed its calibration limits. The table carries the note on the test
+  departments too.
+- **Forced colours:** the map's year labels and lines now show on a dark page.
+- **Year table:** the "Department" heading stays over the names while the years scroll.
+- **Links such as `/#desk`:** the next Tab goes on from that section, not from the top of the page.
+- **What holds:** the rule now reads "excludes no effect (an odds ratio of 1)", the scale its table uses.
+- **Keyboard:** a table is a Tab stop only when it scrolls.
+
+## 2026-12-26: the 2002 associations are worded as suggestive (branch feat/gtm-m9-cluster-intervals)
+
+- **Wider intervals, computed after:** Part 2's intervals assumed that each condition works the same way in every department.
+  If it may differ, all four widen and none of the 12 conditions survives a Holm adjustment. Urban share is the firmest:
+  −0.29 (−0.54 to −0.04). The pre-registered labels and tables stand.
+- **README, model card and site** call the urban share the firmest association, and suggestive; they said it held under
+  every check.
+- **Also said now:** earlier emigration did not detectably beat one national rate; Part 4's intervals for people's traits are
+  too narrow; whole households that left could explain the urban share.
+
+## 2026-12-26: seven accessibility fixes on the site (branch feat/gtm-m9-site-access)
+
+The page looks the same at normal sizes.
+
+- **At 400% zoom or with large text,** the map no longer covers the text of its own story: on short screens it scrolls
+  away with the page.
+- **Recorded answers:** opening one no longer throws the pressed button off the screen.
+- **Retry** moves focus to the section's heading, and a screen reader hears when the section has loaded.
+- **Skip link** now passes the section links. **Links such as `/#desk`** open at that section.
+- **Tables** scroll in their own named box when text spacing is widened, instead of the whole page.
+- **Forced colours** (Windows high contrast) keep the map legend's colours.
+- **Not tested:** a real screen reader, and browsers other than Chromium.
 
 ## 2026-12-26: promised analyses run or declared missing (branch feat/gtm-m9-missing)
 

@@ -146,7 +146,7 @@ def test_urban_share_per_within_department_spread() -> None:
     sd = math.sqrt((within**2).sum() / (len(d) - d["departamento"].nunique()))
     m = report("part2_models.csv")
     row = m[(m["termino"] == "Urban__urbana") & ~m["modelo"].str.endswith("_directo")].iloc[0]
-    lower = 100 * (1 - math.exp(row["estimado"] * sd / u.std()))
+    lower = 100 * (1 - math.exp(row["estimado"] * round(sd) / u.std()))  # for the rounded gap the sentence states
     for name in ("README.md", "docs/results-part2.md"):
         assert f"{sd:.0f}-point higher urban share" in text(name)
         assert f"about {lower:.0f}% lower odds" in text(name)

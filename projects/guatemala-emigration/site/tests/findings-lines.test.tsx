@@ -36,7 +36,7 @@ describe("finding lines", () => {
 
   it("states the Part 4 rate with the wording rule", () => {
     expect(part4Line(data.parte4)).toBe(
-      "People in the 18 development departments in 2008–2017 left at about 0.16% a year, and were still abroad in 2018: 126,202 departures in 78,047,224 person-years. The yearly rates by trait, in the linked document, come from a logistic regression, the only model of the bake-off inside its calibration limits.",
+      "People aged 10 to 59 in the 18 development departments in 2008–2017 left at about 0.16% a year, and were still abroad in 2018: 126,202 departures in 78,047,224 person-years. The yearly rates by trait, in the linked document, come from a logistic regression, the only model of the bake-off inside its calibration limits.",
     );
   });
 
@@ -55,8 +55,8 @@ describe("finding lines", () => {
 
   it("states each reader's error and whether any meets the bar", () => {
     expect(readerLines(data.lectores)).toEqual([
-      "Two AI readers read the scanned 2002 report cell by cell. Qwen misread 64 of 2,315 cells (2.76%, upper bound 4.05%); Claude (reading blind) misread 51 of 2,351 cells (2.17%, upper bound 3.01%).",
-      "Neither meets the pre-registered bar on its own (error at most 0.5%, upper bound at most 1.0%), so a person still checks the values.",
+      "Two AI readers read the scanned 2002 report cell by cell. Qwen misread 64 of 2,315 sampled cells (2.76%, upper bound 4.05%); Claude (reading blind) misread 51 of 2,351 sampled cells (2.17%, upper bound 3.01%).",
+      "Neither meets the pre-registered bar on its own (error at most 0.5%, upper bound at most 1.0%), so neither is used alone: the values are checked against the report's printed totals, which can't catch misreads that cancel out.",
     ]);
     const wide = data.lectores.map((r, i) => (i === 0 ? { ...r, errores: 10, superior: 0.011 } : r));
     expect(readerLines(wide)[1]).toMatch(/^Neither meets/); // a low error with an upper bound past the bar

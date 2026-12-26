@@ -59,7 +59,7 @@ describe("what holds", () => {
       "loses its signal",
     ]);
     expect(readingWords(row("emig_previa_1992_2002_pct"))).toBe("not tested: its table was left out");
-    expect(readingWords({ ...row("Education"), lecturas: [199, 200] })).toBe("held in 199 of 200 readings");
+    expect(readingWords({ ...row("Education"), lecturas: [199, 200] })).toBe("held in 199 of 200 simulated readings");
   });
 
   it("names the rows that hold, with words for none, one and several", () => {

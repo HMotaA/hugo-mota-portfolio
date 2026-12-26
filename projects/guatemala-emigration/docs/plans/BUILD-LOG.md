@@ -1096,6 +1096,36 @@ Nothing else in M3 waits on this choice.
 - **Open for Hugo:** the six checks in `docs/checks/open_fails.json`. Two can still be repaired by him: marking the 4 desk
   crops blind, and comparing the assistant's marker file with its result.
 
+### After the final review: accessibility of the site (branch feat/gtm-m9-site-access, 2026-12-26)
+
+- **Who did it:** a Claude agent drove the built site in headless Chromium and found eight problems; a second one
+  reproduced seven, wrote a failing test for each and fixed them. The judge read the code. Written by Claude, not by the
+  local coder, at Hugo's request for this night. No coder brief.
+- **Why the earlier audit missed them:** `site/e2e/reflow.spec.ts` tested 320 x 720, but 400% zoom of a 1280 x 1024 screen
+  is 320 x 256. No test checked retry, a cold link to a section, or text spacing.
+- **Left:** with the map unpinned, a step's text and its map are not on the screen together. The eighth problem, a table of
+  the municipalities the gap map marks, and page width with large browser text are follow-ups.
+
+### After the final review: the map's figures as text (branch feat/gtm-m9-map-table, 2026-12-26)
+
+- **Written by** a Claude agent, on top of feat/gtm-m9-site-access; read by the judge. Names come from
+  `data/crosswalk/growth_check.csv` (INE's names); the 25 agree with the census rows of `filas_2002_a_codigo.csv`, apart from
+  accents and two short forms (Tucurú, Cahabón).
+- **Left out:** a cue other than colour on the map itself. `docs/plans/SITE.md` keeps patterns for hidden places, and an
+  outline would read as a department border. The table carries the classes in words.
+- **Found on the way:** `npm run gen:types` and `npm run budgets` name scripts that do not exist.
+
+### Intervals by department for Part 2 (branch feat/gtm-m9-cluster-intervals, 2026-12-26)
+
+- **Found by** a fresh Claude agent told to examine the study as a PhD panel would. No earlier review had raised it: the audits
+  checked that the intervals were computed as the rule says, not whether the rule's intervals fit 18 clusters.
+- **Method:** delete-one-department jackknife (t, 17 degrees of freedom) with the study's own fitter, and a random slope by
+  department (`mgcv`, REML). Committed at d045538 before the run on all 12 coefficients; three had been seen in the
+  examiner's faster version, which gave the same intervals to two decimals.
+- **Lesson:** an audit of intervals should ask which differences between clusters they leave out.
+- **Not done:** the same for Part 4's odds ratios (needs refits on the census cells), and the promised target of emigrants
+  per 1,000 people.
+
 ### Final review, PR D: code (branch feat/gtm-m9-code, cut at 34931d7, 2026-12-26)
 
 - **Stale parts (F24):** `src/run_inputs.py` keeps a SHA-256 of each input beside the saved parts. Not covered: a change
@@ -1110,6 +1140,19 @@ Nothing else in M3 waits on this choice.
 - **Code audit:** my first acceptance reasons were wrong (they said `src` was fully formatted; 40 of its files are not)
   and were corrected before the report was signed. The checklist line "each bug found has a test that failed first" was
   checked for this review's bugs only.
+
+### After the final review: second look at the published copy (branch feat/gtm-m9-second-look, 2026-12-26)
+
+- **Who did it:** Claude wrote the changes, site copy and `scripts/reproduce.py` included, at Hugo's request for this night
+  ("use Claude code for Guateamla project not qwen"). No coder brief.
+- **Method:** three fresh Claude reviewers (numbers on the site, statistics, documents), each point then checked against
+  its source; a fourth reviewer tried to break the corrections and found nine problems in them, all fixed (one pointed to
+  the wrong document). The two new numbers were recomputed with separate code: a cluster bootstrap over pages (2,000
+  resamples, the rule's seed 20261213) and the rule's own power simulation over departments
+  (`docs/checks/second-look/`).
+- **Left for Hugo:** the site's storyline says "nothing in the 2002 census predicted...", but the baseline it is compared
+  with, earlier emigration, also comes from that census. He approved the sentence, so it is unchanged. The sentence
+  "municipal patterns, not facts about any person or household" also stands above the findings about groups of people.
 
 ### Final review, PR E: shared repository (branch feat/gtm-m9-shared, cut at 3ca2966, 2026-12-26)
 

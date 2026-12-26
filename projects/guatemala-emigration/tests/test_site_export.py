@@ -123,7 +123,12 @@ def test_write_json_refuses_nan_and_keeps_accents(tmp_path: Path) -> None:
 
 
 def seed_manifest_and_desk(root: Path) -> None:
-    """Writes the synthetic manifest, size and desk inputs under root."""
+    """Writes the synthetic municipality names, manifest, size and desk inputs under root."""
+    (root / "data" / "crosswalk").mkdir(parents=True, exist_ok=True)
+    codes = [101, 102, 103, 201, 301]
+    pd.DataFrame({"code": codes, "name": [f"Muni {c}" for c in codes], "p18": 1}).to_csv(
+        root / se.NAME_TABLE, index=False
+    )
     (root / "reports" / "emigrantes").mkdir(parents=True, exist_ok=True)
     (root / "reports" / "robustez").mkdir(parents=True, exist_ok=True)
     MANIFEST.to_csv(root / se.MANIFEST_TABLE, index=False)
@@ -145,6 +150,7 @@ def test_main_writes_both_files(tmp_path: Path, capsys: pytest.CaptureFixture[st
     assert json.loads(capsys.readouterr().out) == {"departamentos": 3, "above": 1, "near": 1, "below": 1}
     brecha = json.loads((out / "brecha.json").read_text(encoding="utf-8"))
     assert brecha["conteos"] == {"more": 0, "less": 0, "none": 4, "hidden": 1}
+    assert {m["nombre"] for m in brecha["municipios"]} == {None}
     manifiesto = json.loads((out / "manifiesto.json").read_text(encoding="utf-8"))
     assert manifiesto == se.manifest(MANIFEST, SIZE)
     mesa = json.loads((out / "mesa.json").read_text(encoding="utf-8"))
@@ -191,20 +197,25 @@ def gap_rows() -> pd.DataFrame:
     )
 
 
+MUNI_NAMES = {101: "Guatemala", 1301: "Huehuetenango", 1501: "Salamá", 1702: "San José", 2201: "Jutiapa"}
+
+
 def test_gap_constants() -> None:
+    assert se.NAME_TABLE == "data/crosswalk/growth_check.csv"
     assert se.GAP_LEVEL == 90
     assert se.CLASSES == {"mas": "more", "menos": "less", "ninguno": "none"}
 
 
-def test_gap_hides_the_class_of_suppressed_municipalities() -> None:
-    g = se.gap(gap_rows())
+def test_gap_names_only_the_municipalities_shown_as_more_or_less() -> None:
+    # 1702 is suppressed and carries a class in the source table: it gets neither a class nor a name.
+    g = se.gap(gap_rows(), MUNI_NAMES)
     assert g["nivel"] == 90
     assert g["municipios"] == [
-        {"id": 101, "clase": "less", "prueba": False},
-        {"id": 1301, "clase": "more", "prueba": False},
-        {"id": 1501, "clase": "none", "prueba": False},
-        {"id": 1702, "clase": None, "prueba": False},
-        {"id": 2201, "clase": "none", "prueba": True},
+        {"id": 101, "nombre": "Guatemala", "clase": "less", "prueba": False},
+        {"id": 1301, "nombre": "Huehuetenango", "clase": "more", "prueba": False},
+        {"id": 1501, "nombre": None, "clase": "none", "prueba": False},
+        {"id": 1702, "nombre": None, "clase": None, "prueba": False},
+        {"id": 2201, "nombre": None, "clase": "none", "prueba": True},
     ]
     assert g["conteos"] == {"more": 1, "less": 1, "none": 2, "hidden": 1}
 
@@ -213,7 +224,12 @@ def test_gap_fails_loudly_on_an_unknown_class() -> None:
     rows = gap_rows()
     rows.loc[0, "marca"] = "otra"
     with pytest.raises(KeyError):
-        se.gap(rows)
+        se.gap(rows, MUNI_NAMES)
+
+
+def test_gap_fails_loudly_on_a_shown_municipality_without_a_name() -> None:
+    with pytest.raises(KeyError):
+        se.gap(gap_rows(), {101: "Guatemala"})
 
 
 # Manifest and desk (B-096): synthetic tables shaped like reports/emigrantes/emigrantes_sexo_edad.csv and

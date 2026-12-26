@@ -4,7 +4,7 @@
 (B-021), `src/lca.py` (B-022), `src/household_types.py` (B-023), `src/household_types_run.py` (B-024),
 `src/emigrant_tables.py` (B-025), `src/lookalikes.py` (B-026), `src/lookalikes_run.py` (B-027). Rules:
 `docs/design-part3.md` (v2, approved 2026-12-09, before any Part 3 result). **Scope:** the 18 development departments
-only. The 4 test departments stay locked for Part 4 (D-30); their rows are kept in `sealed/`.
+only. The household data of the 4 test departments were locked when this was written (D-30); Part 4 opened them once, on 2026-12-14.
 
 ## 1. Household types (3.4)
 
@@ -24,7 +24,7 @@ resamples; amendment-1 upper bound beside it):
 
 | Type | Main run | Upper bound | Without unlisted households | Without the rebuild |
 |---|---|---|---|---|
-| 1 | 2.7% (2.3–3.2) | 3.5% | 2.7% | 3.8% |
+| 1 | 2.7% (2.3–3.2) | 3.4% | 2.7% | 3.8% |
 | 2 | 3.8% (3.2–4.5) | 4.6% | 3.8% | 3.7% |
 | 3 | **7.2% (6.1–8.5)** | 9.8% | 7.3% | 4.1% |
 
@@ -117,5 +117,5 @@ that anyone in it will leave.
 
 ## 4. Open items
 
-- Part 3.1 spatial stability refits and the full-covariance check (carried from the Part 3.1 results).
-- The test departments' rows are released after Part 4's single opening.
+None. The spatial stability refits are in `docs/results-part2.md`, the full-covariance check is in
+`docs/results-part3-municipios.md`, and the test departments were opened once for Part 4 (2026-12-14).

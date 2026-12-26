@@ -41,7 +41,8 @@ describe("Desk", () => {
   it("shows twelve ticket outlines and a status line while loading", () => {
     vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>(() => undefined)));
     const { container } = render(<Desk base="/" />);
-    expect(screen.getByRole("status").textContent).toBe("Loading the recorded answers");
+    expect(screen.getByText("Loading the recorded answers")).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toBe("");
     const blank = container.querySelector(".desk-blank");
     expect(blank?.getAttribute("aria-hidden")).toBe("true");
     expect(blank?.querySelectorAll(".desk-blank-ticket")).toHaveLength(BLANK_TICKETS);
@@ -64,7 +65,8 @@ describe("Desk", () => {
       "https://github.com/HMotaA/hugo-mota-portfolio/blob/feat/guatemala-emigration/projects/guatemala-emigration/docs/results-agent.md",
     );
     expect(container.querySelector(".desk-lead")?.nextElementSibling?.className).toBe("desk-tickets");
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByText("Loading the recorded answers")).toBeNull();
+    expect(screen.getByRole("status").textContent).toBe("");
   });
 
   it("says no answer is published and links the agent results when the file is missing", async () => {
