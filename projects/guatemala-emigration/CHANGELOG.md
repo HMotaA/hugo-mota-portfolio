@@ -2,6 +2,16 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-26: open findings of the code audit (branch feat/gtm-m9-findings)
+
+- **Command lines:** 28 of them now count their arguments and name the ones expected, before reading any file.
+- **Reports** refuse a NaN, which is not valid JSON. A training run that diverges still writes its card, with a null.
+- **Error messages** in five places name the municipality or key at fault, never a count.
+- **Tests:** `compare`, `part2` and `spatial` are now run from end to end, with their slow fits replaced.
+  `make test-quick` leaves out the two tests that take over 30 seconds; the gate and CI still run them.
+- **The assistant's database** can use at most 1 GB of temporary disk.
+- No published number changes.
+
 ## 2026-12-26: secret scan for the shared repository (branch feat/gtm-m9-shared)
 
 - **Secret scan:** gitleaks runs on every push and pull request, over the commits they bring.
