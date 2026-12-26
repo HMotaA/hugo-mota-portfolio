@@ -12,6 +12,17 @@ Newest first. Every change gets an entry.
 - **The assistant's database** can use at most 1 GB of temporary disk.
 - No published number changes.
 
+## 2026-12-26: a stricter local assistant (branch feat/gtm-m9-assistant-hardening)
+
+- **Numbers:** the local assistant now gives an answer only if every number in it is in a result it cites or in the
+  question. A sum it worked out itself is refused, even when it is right.
+- **Queries** can call only a short list of functions, and cannot return very large results or read other files.
+- **Failures:** a broken reply from the model ends in a refusal, not a crash. The assistant talks only to this Mac.
+- **Published scores do not move:** they use the old check, which is unchanged. On the 244 answers it gave in the five
+  development runs, the new check would refuse 1, a correct sum.
+- **What still gets past:** a real number with the wrong meaning, an invented figure written as a year or a label, and
+  numbers in words with no counted noun after them. The list is at the top of `src/agent_live.py`.
+
 ## 2026-12-26: secret scan for the shared repository (branch feat/gtm-m9-shared)
 
 - **Secret scan:** gitleaks runs on every push and pull request, over the commits they bring.
