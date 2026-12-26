@@ -1,17 +1,17 @@
 {
- "moran_of_simulated_municipality_effects": 0.294,
+ "moran_of_simulated_municipality_effects": 0.203,
  "bootstrap_vs_brute_force_gap": 0.0,
- "replications": 40,
+ "replications": 250,
  "r_engine": {
   "A1_urban_curve": {
-   "planted": 0.7593,
-   "r_estimate": 0.6064647991245334,
-   "fast_estimate": 0.6061106429111868
+   "planted": 0.82545,
+   "r_estimate": 0.7381631320775945,
+   "fast_estimate": 0.7377269103054821
   },
   "B1_education_x_earlier": {
-   "planted": 1.01175,
-   "r_estimate": 0.983768899767263,
-   "fast_estimate": 0.9836149927995405
+   "planted": 1.0997999999999999,
+   "r_estimate": 1.07723362777583,
+   "fast_estimate": 1.076959877748228
   }
  }
 }
