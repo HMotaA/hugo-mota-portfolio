@@ -21,4 +21,7 @@ for t in tests:
     j, r = sl.jackknife(own[0], np.array(own[1:])), table.loc[t.name]
     gaps.append({"test": t.name, "estimate": abs(j["estimate"] - r["estimate"]), "se": abs(j["se"] - r["se"]),
                  "p": abs(j["p"] - r["p"])})
-print(pd.DataFrame(gaps).round(5).to_string(index=False))
+out = pd.DataFrame(gaps)
+print(out.round(5).to_string(index=False))
+if not (out[["estimate", "se", "p"]] <= 0.0003).all().all():  # the gap README.md reports; bar set after the results
+    raise SystemExit("the second path is not within 0.0003 of results.csv")
