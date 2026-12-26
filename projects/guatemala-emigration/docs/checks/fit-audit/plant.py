@@ -122,18 +122,22 @@ def lost_sd() -> list[list]:
 def poor_starts() -> list[list]:
     """Fault 3: a mixture, a latent class model and a Gaussian process stopped at one poor start."""
     rng, out = np.random.default_rng(3), []
-    x = mx.inputs()
+    # Made-up municipalities, three known types. The first version used the study's own inputs and failed twice, see
+    # README.md: with 4 types the best answer is degenerate, and the published two types were no clean look-alike.
+    draw = np.random.default_rng(4)
+    x = draw.normal(size=(266, 11)) + 1.5 * draw.normal(size=(3, 11))[np.repeat([0, 1, 2], [120, 90, 56])]
+    real, mx.inputs = mx.inputs, lambda: x
     one = [
         mx.GaussianMixture(
-            4, covariance_type="diag", max_iter=3, tol=1e-8, init_params="random_from_data", random_state=0
+            3, covariance_type="diag", max_iter=3, tol=1e-8, init_params="random_from_data", random_state=0
         ).fit(x),
-        mx.gt.fit_gmm(x, 2, 1, 20),
+        mx.gt.fit_gmm(x, 3, 1, 20),
     ]
-    for m, name, fault in zip(
-        one, ("mixture, 4 types, 3 steps from one start", "mixture, 2 types, 20 starts"), (True, False), strict=True
-    ):
-        top = max(g[0] for g in mx.search(("diag", m.n_components, 0, 40)) if g[1] >= mx.SMALLEST)
+    names = ("mixture, 3 known types, 3 steps from one start", "mixture, 3 known types, 20 starts")
+    for m, name, fault in zip(one, names, (True, False), strict=True):
+        top = max(g[0] for g in mx.search(("diag", 3, 0, 40)) if g[1] >= mx.SMALLEST)
         out.append([name, fault, max(top - m.score(x) * len(x), 0), mx.LIMIT, ""])
+    mx.inputs = real
     counts = made_up_homes(rng)
     top = max(mx.em(counts, 3, np.random.default_rng(s))[0] for s in range(30))
     early = mx.lca.fit(ht.X, counts, ht.LEVELS, 3, np.random.default_rng(0), 1)

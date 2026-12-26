@@ -229,6 +229,19 @@ def not_run(scratch: Path, have: set[str]) -> list[dict]:
     return [r | {"verdict": "not_checked"} for r in rows]
 
 
+def degenerate(out: pd.DataFrame) -> pd.DataFrame:
+    """Withdraw the verdict of a mixture whose published answer has a variance under 0.001 (clarification 1).
+
+    Its likelihood has no upper bound, so no best answer exists to compare it with. plant_first.csv showed it.
+    """
+    published = out["note"].astype(str).str.extract(r"smallest variance ([0-9.]+) ->")[0].astype(float)
+    hit = out["fit_id"].str.startswith("GMM-") & (published < 0.001)  # noqa: PLR2004 - RULE.md
+    out.loc[hit, "verdict"] = "not_checked"
+    why = "the published answer is degenerate, so no best answer exists to compare with; "
+    out.loc[hit, "note"] = why + out.loc[hit, "note"].astype(str)
+    return out
+
+
 def main() -> None:
     """Write fits.csv and print the count of fits by verdict."""
     scratch = Path(sys.argv[1])
@@ -238,6 +251,7 @@ def main() -> None:
     out = pd.concat([out, pd.DataFrame(not_run(scratch, set(out["fit_id"])), columns=COLUMNS)], ignore_index=True)
     out["script"] = out["script"].str.replace(r" \((.*)\)$", r";\1", regex=True)
     out["script"] = out["script"].str.replace(";associate.py", ";docs/checks/municipal-history/associate.py")
+    out = degenerate(out)
     if list(out.columns) != COLUMNS or not out["verdict"].isin(["ok", "wrong", "corrected", "not_checked"]).all():
         raise ValueError("a row has another column or verdict")
     if out.duplicated(["fit_id", "component"]).any() or out.groupby("fit_id")["verdict"].nunique().max() > 1:
