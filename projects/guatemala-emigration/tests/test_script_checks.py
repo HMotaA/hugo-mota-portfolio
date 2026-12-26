@@ -20,7 +20,6 @@ import m1_read_vision as vision  # noqa: E402
 import m3_explain  # noqa: E402
 import m4_subset_check  # noqa: E402
 import m8_geo_check as geo  # noqa: E402
-import row_sheets  # noqa: E402
 
 SQUARE = [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0], [0.0, 0.0]]
 HOLE = [[0.4, 0.4], [0.6, 0.4], [0.6, 0.6], [0.4, 0.6], [0.4, 0.4]]
@@ -69,13 +68,20 @@ def test_flagging_no_reader_at_all_is_not_a_success(tmp_path: Path, monkeypatch:
     ("main", "argv"),
     [
         (card_gate.main, ["card.md"]),
-        (row_sheets.main, ["report.pdf"]),
-        (row_sheets.main, ["no-such-report.pdf", "out"]),
         (m4_subset_check.main, ["scratch"]),
     ],
 )
 def test_wrong_arguments_print_the_usage(main, argv: list[str], capsys: pytest.CaptureFixture[str]) -> None:
     assert main(argv) == 2
+    assert "usage: " in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("argv", [["report.pdf"], ["no-such-report.pdf", "out"]])
+def test_row_sheets_prints_its_usage(argv: list[str], capsys: pytest.CaptureFixture[str]) -> None:
+    pytest.importorskip("pypdfium2", reason="pypdfium2 is installed on the Mac only")
+    import row_sheets  # noqa: PLC0415 - it needs pypdfium2, which CI does not have
+
+    assert row_sheets.main(argv) == 2
     assert "usage: " in capsys.readouterr().err
 
 
