@@ -14,8 +14,6 @@ import pandas as pd
 from scipy import stats
 
 sys.path.insert(0, ".")
-sys.path.insert(0, "docs/checks/cluster-intervals")
-from part2_departments import holm
 
 from src import part4_folds as pf
 from src import part4_tables as tb
@@ -24,6 +22,13 @@ from src.predict_base import INPUTS
 HERE = Path("docs/checks/part4-variance")
 SLOPES = {"mujer": "sex2", "Education": "Education", "Farm": "Farm", "Urban__urbana": "Urban__urbana"}
 RATES = [1, 2, 3, 4, 5, 6, 7, 8]
+
+
+def holm(p: pd.Series) -> pd.Series:
+    """Return Holm-adjusted p-values."""
+    order = p.sort_values()
+    steps = order * np.arange(len(order), 0, -1)
+    return steps.cummax().clip(upper=1.0).reindex(p.index)
 
 
 def coef(folder: Path, dep: int, slope: str) -> pd.DataFrame:
