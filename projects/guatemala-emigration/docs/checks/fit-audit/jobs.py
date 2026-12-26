@@ -230,7 +230,8 @@ def history_jobs(data: pd.DataFrame, geo: pd.DataFrame, config: dict, frame: pd.
         f, _ = a.add_history(frame, c.with_history(c.counts(v)))
         pub = published(here / "associations.csv", "estimate", version=v)
         for name, terms in a.SPECS:
-            yield Job(f"MH-{v}-{name}", doc, "src/glmm.R (associate.py)", f, terms, published=own(pub, name))
+            script = "src/glmm.R;docs/checks/municipal-history/associate.py"
+            yield Job(f"MH-{v}-{name}", doc, script, f, terms, published=own(pub, name))
     q = pd.read_csv(HISTORY / "quality.csv")
     pairs = {
         "listing": ("visible", "declaring"),

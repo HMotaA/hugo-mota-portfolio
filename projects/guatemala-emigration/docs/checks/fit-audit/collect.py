@@ -237,6 +237,7 @@ def main() -> None:
     out = pd.concat([rows, *more], ignore_index=True)
     out = pd.concat([out, pd.DataFrame(not_run(scratch, set(out["fit_id"])), columns=COLUMNS)], ignore_index=True)
     out["script"] = out["script"].str.replace(r" \((.*)\)$", r";\1", regex=True)
+    out["script"] = out["script"].str.replace(";associate.py", ";docs/checks/municipal-history/associate.py")
     if list(out.columns) != COLUMNS or not out["verdict"].isin(["ok", "wrong", "corrected", "not_checked"]).all():
         raise ValueError("a row has another column or verdict")
     if out.duplicated(["fit_id", "component"]).any() or out.groupby("fit_id")["verdict"].nunique().max() > 1:
