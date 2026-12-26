@@ -4,8 +4,10 @@ Ported from the old app's tests/test_nl_query_safety.py (Portafolio-Ideas): read
 sibling folder, frozen settings, write and DDL keywords inside a condition, and reads through validated SQL.
 """
 
+import json
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import duckdb
 import pytest
@@ -216,12 +218,79 @@ def test_query_returns_a_value_json_cannot_hold_as_none(con: duckdb.DuckDBPyConn
     assert out["rows"] == [{"x": None}]
 
 
-@pytest.mark.parametrize("sql", ["SELECT repeat('x', {n}) AS a", "SELECT repeat('x', {n} // 2) AS a FROM t"])
-def test_query_result_is_capped_in_bytes(con: duckdb.DuckDBPyConnection, sql: str) -> None:
-    fits = at.query_aggregates(con, sql.format(n=at.MAX_BYTES), {"t"}, 50)
-    over = at.query_aggregates(con, sql.format(n=at.MAX_BYTES + 2), {"t"}, 50)
-    assert "rows" in fits
-    assert over == {"error": "refused: the result is over 100000 bytes; select fewer columns or rows"}
+def _sized(tmp_path: Path, cell: str, rows: int = 1) -> dict[str, Any]:
+    """Return the tool's result for a table of `rows` rows that each hold the text `cell`."""
+    path = str(tmp_path / "s.duckdb")
+    c = duckdb.connect(path)
+    c.execute("CREATE TABLE s (a VARCHAR)")
+    c.executemany("INSERT INTO s VALUES (?)", [[cell]] * rows)
+    c.close()
+    c = at.connect(path)
+    out = at.query_aggregates(c, "SELECT a FROM s", {"s"}, 50)
+    c.close()
+    return out
+
+
+@pytest.mark.parametrize(
+    ("cell", "rows", "fits"),
+    [
+        ("x" * (at.MAX_BYTES - 100), 1, True),
+        ("x" * at.MAX_BYTES, 1, False),
+        ("x" * (at.MAX_BYTES // 2), 2, False),
+        ("\x01" * (at.MAX_BYTES // 5), 1, False),  # one byte, six in JSON
+    ],
+    ids=["fits", "one cell", "two rows", "control characters"],
+)
+def test_query_result_is_capped_in_bytes_of_json(tmp_path: Path, cell: str, rows: int, fits: bool) -> None:
+    out = _sized(tmp_path, cell, rows)
+    if fits:
+        assert out["rows"] == [{"a": cell}]
+    else:
+        assert out == {"error": "refused: the result is over 100000 bytes; select fewer columns or rows"}
+
+
+def test_the_cap_stops_reading_at_the_row_that_passes_it() -> None:
+    """The rows after it are never fetched, whatever the row limit."""
+
+    class Cursor:
+        description = (("a", duckdb.sqltypes.VARCHAR),)
+        fetched = 0
+
+        def execute(self, _sql: str) -> "Cursor":
+            return self
+
+        def interrupt(self) -> None:
+            """Do nothing: the timer never fires here."""
+
+        def fetchone(self) -> tuple[str]:
+            self.fetched += 1
+            return ("x" * (at.MAX_BYTES // 2),)
+
+    fake: Any = Cursor()
+    assert "error" in at.query_aggregates(fake, "SELECT a FROM t", {"t"}, 50)
+    assert fake.fetched == 2
+
+
+@pytest.mark.parametrize(
+    "value", ["[1, 2]", "MAP {DATE '2018-01-01': 1}", "{'a': 1}", "array_value(1, 2)", "histogram(id)"]
+)
+def test_a_nested_column_is_refused(con: duckdb.DuckDBPyConnection, value: str) -> None:
+    out = at.query_aggregates(con, f"SELECT {value} AS a FROM t", {"t"}, 50)  # noqa: S608 - fixed values
+    assert out == {"error": "refused: select plain columns, not lists, maps or structs"}
+
+
+def test_any_other_value_is_text(con: duckdb.DuckDBPyConnection) -> None:
+    sql = "SELECT DATE '2018-01-02' AS d, '\\x41'::BLOB AS b, INTERVAL 1 DAY AS i, 1.5::DECIMAL(3, 1) AS x, true AS t"
+    row = at.query_aggregates(con, sql, {"t"}, 50)["rows"][0]
+    assert row == {"d": "2018-01-02", "b": "b'A'", "i": "1 day, 0:00:00", "x": 1.5, "t": True}
+    json.dumps(row)
+
+
+@pytest.mark.parametrize(
+    "sql", ["range(9)", "generate_series(1, 9)", "repeat('x', 9)", "lpad('x', 9, 'y')", '"rpad" (1)']
+)
+def test_what_makes_gigabytes_from_nothing_is_refused(sql: str) -> None:
+    assert at.validate_sql(f"SELECT {sql} AS a FROM gap_map", ALLOWED) == "keyword or function not allowed"  # noqa: S608
 
 
 @pytest.mark.parametrize(
@@ -238,6 +307,26 @@ def test_query_result_is_capped_in_bytes(con: duckdb.DuckDBPyConnection, sql: st
         ("SELECT 1 UNION ALL (SELECT y FROM crudos)", "crudos"),
         ("WITH crudos AS (SELECT * FROM crudos) SELECT * FROM crudos", "crudos"),
         ("WITH x AS (WITH crudos AS (SELECT 1) SELECT * FROM crudos) SELECT * FROM crudos", "crudos"),
+        (
+            "WITH RECURSIVE crudos AS (SELECT y FROM crudos UNION ALL SELECT 1 FROM crudos) SELECT * FROM crudos",
+            "crudos",
+        ),
+        (
+            "WITH a AS (WITH RECURSIVE crudos AS (SELECT y FROM crudos UNION ALL SELECT 1 FROM crudos)"
+            " SELECT * FROM crudos) SELECT * FROM a",
+            "crudos",
+        ),
+        ("WITH RECURSIVE crudos AS (SELECT * FROM crudos) SELECT * FROM crudos", "crudos"),
+        (
+            "WITH RECURSIVE sqlite_master AS (SELECT name FROM sqlite_master UNION ALL SELECT name FROM sqlite_master)"
+            " SELECT * FROM sqlite_master",
+            "sqlite_master",
+        ),
+        ("WITH crudos AS (SELECT 1) SELECT * FROM main.crudos", "main.crudos"),
+        ("WITH main AS (SELECT 1) SELECT * FROM main.crudos", "main.crudos"),
+        ("SELECT * FROM crudos PIVOT (sum(y) FOR n IN (1))", "crudos"),
+        ("SELECT * FROM (UNPIVOT crudos ON y, n)", "crudos"),
+        ("SELECT * FROM gap_map TABLESAMPLE 1%", "a random sample"),
         ("SELECT * FROM main.crudos", "main.crudos"),
         ("SELECT * FROM gap_map, 'x.csv'", "x.csv"),
         ("SELECT * FROM gap_map, duckdb_databases()", "duckdb_databases()"),
@@ -255,6 +344,9 @@ def test_validate_reads_tables_as_the_engine_does(sql: str, source: str) -> None
         "SELECT 'from crudos' AS note FROM gap_map -- from crudos",
         "WITH a(x) AS (SELECT y FROM gap_map), b AS (SELECT * FROM a) SELECT * FROM b, a",
         "WITH RECURSIVE t AS (SELECT 1 AS i UNION ALL SELECT i + 1 FROM t WHERE i < 3) SELECT * FROM t",
+        "SELECT * FROM gap_map PIVOT (sum(y) FOR muni_2002 IN (101))",
+        "SELECT * FROM (UNPIVOT gap_map ON y, n)",
+        "SELECT sum(y) OVER (ORDER BY n RANGE BETWEEN 1 PRECEDING AND CURRENT ROW) AS s FROM gap_map",
         "SELECT extract(year FROM DATE '2018-01-01') AS a FROM municipios",
     ],
 )
@@ -265,3 +357,24 @@ def test_validate_accepts_what_a_pattern_would_refuse(sql: str) -> None:
 def test_validate_refuses_what_is_not_sql_or_shows_a_path() -> None:
     assert at.validate_sql("SELECT * FROM gap_map WHERE", ALLOWED) == "not a query DuckDB can read"
     assert at.validate_sql("SELECT current_setting('temp_directory')", ALLOWED) == "keyword or function not allowed"
+
+
+@pytest.mark.parametrize(
+    ("sql", "literals"),
+    [
+        ("SELECT n FROM t WHERE n >= 10 AND lower(m) = lower('Petén 7') ORDER BY 1 LIMIT 5", set()),
+        ("SELECT m, count(*) FROM t JOIN u ON t.a = u.a + 3 GROUP BY 1 HAVING count(*) > 4", set()),
+        ("SELECT count(*) FILTER (WHERE a = 6) FROM t QUALIFY row_number() OVER (ORDER BY a) < 8", set()),
+        ("SELECT sum(CASE WHEN ok THEN 1 ELSE 0 END) FROM t", {0.0, 1.0, -1.0}),
+        ("SELECT (SELECT max(y) FROM t WHERE y < 9) * 100 FROM t", {100.0, -100.0}),
+        ("SELECT -77.7 AS a, '4,321 people' AS b, 1e3 AS c FROM t", {77.7, -77.7, 4321.0, -4321.0, 1e3, -1e3}),
+        ("SELECT * FROM (VALUES (77.7)) v(a)", {77.7, -77.7}),
+        ("WITH a AS (SELECT 5 AS x) SELECT x FROM a", {5.0, -5.0}),
+        ("SELECT max(COLUMNS(*)), round(count(*) / 3, 1) FROM t", {1.0, -1.0, 3.0, -3.0}),
+        ("SELECT m, 70 + 7.7 AS a FROM t", None),
+        ("SELECT (SELECT 70) + 7.7 AS a FROM t", None),
+        ("not sql", None),
+    ],
+)
+def test_only_the_numbers_a_query_shows_are_its_literals(sql: str, literals: set[float] | None) -> None:
+    assert at.sql_literals(sql) == literals

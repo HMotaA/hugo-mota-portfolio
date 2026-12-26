@@ -13,21 +13,27 @@ from src.suppress import check_rows
 
 FORBIDDEN = re.compile(
     r"\b(copy|attach|detach|install|load|pragma|set|reset|create|insert|update|delete|drop|alter|export|import|"
-    r"call|checkpoint|vacuum|use|current_setting)\b|read_\w+|glob\s*\(|\w+_scan\s*\(|getenv\s*\(",
+    r"call|checkpoint|vacuum|use|current_setting)\b|read_\w+|glob\s*\(|\w+_scan\s*\(|getenv\s*\(|"
+    r"\b(range|generate_series|repeat|lpad|rpad)\"?\s*\(",  # they make gigabytes from nothing, past memory_limit
     re.IGNORECASE,
 )
-OTHER_SOURCES = {"TABLE_FUNCTION", "SHOW_REF", "PIVOT"}
-MAX_BYTES = 100_000  # ten times the largest result of the saved development runs (9,838)
+OTHER_SOURCES = ("TABLE_FUNCTION", "SHOW_REF")
+NESTED = {"list", "array", "map", "struct", "union"}
+# the parts of a query that choose rows; a number there is not one the query shows
+CONDITIONS = {"where_clause", "having", "qualify", "condition", "modifiers", "group_expressions", "filter", "when_expr"}
+MAX_BYTES = (
+    100_000  # of JSON, as the model is sent it: ten times the largest result of the saved development runs (9,838)
+)
 TIMEOUT_S = 10.0
 
 
 def plain(value: Any) -> Any:  # noqa: ANN401 - any SQL value
-    """Return a JSON-ready value: Decimal as float, NaN and infinity as None, anything else unchanged."""
+    """Return a JSON-ready value: Decimal as float, NaN and infinity as None, a date or any other type as text."""
     if isinstance(value, Decimal):
         value = float(value)
     if isinstance(value, float) and not math.isfinite(value):
         return None
-    return value
+    return value if value is None or isinstance(value, bool | int | float | str) else str(value)
 
 
 def connect(db_path: str) -> duckdb.DuckDBPyConnection:
@@ -58,48 +64,55 @@ def parse_sql(sql: str) -> dict[str, Any] | None:
 
 
 def sources(node: object, scope: frozenset[str] = frozenset()) -> list[str]:
-    """Return every table the tree reads that is not a WITH name in scope, and every other source as "name()"."""
+    """Return every table the tree reads that is not a WITH name in scope, and every other source as "name()".
+
+    A WITH name is in scope after its own definition; a recursive one also in its second half, never in its first.
+    """
     if isinstance(node, list):
         return [s for v in node for s in sources(v, scope)]
     if not isinstance(node, dict):
         return []
     out = []
     for cte in (node.get("cte_map") or {}).get("map", []):
-        name, body = cte["key"].lower(), cte["value"]
-        recursive = '"RECURSIVE_CTE_NODE"' in json.dumps(body)
-        out += sources(body, scope | {name} if recursive else scope)
-        scope |= {name}
-    if node.get("type") == "BASE_TABLE":
+        out += sources(cte["value"], scope)
+        scope |= {cte["key"].lower()}
+    kind = node.get("type")
+    if kind == "BASE_TABLE":
         path = [p for p in (node.get("catalog_name"), node.get("schema_name"), node["table_name"]) if p]
         if len(path) > 1 or path[0].lower() not in scope:
             out.append(".".join(path))
-    elif node.get("type") in OTHER_SOURCES:
-        out.append(f"{(node.get('function') or {}).get('function_name') or node['type'].lower()}()")
-    return out + [s for k, v in node.items() if k != "cte_map" for s in sources(v, scope)]
+        if node.get("sample"):
+            out.append("a random sample")
+    elif kind in OTHER_SOURCES:
+        out.append(f"{(node.get('function') or {}).get('function_name') or str(kind).lower()}()")
+    inner = scope | {node["cte_name"].lower()} if kind == "RECURSIVE_CTE_NODE" else scope
+    parts = [(v, inner if k == "right" else scope) for k, v in node.items() if k != "cte_map"]
+    return out + [s for v, names in parts for s in sources(v, names)]
 
 
 def sql_literals(sql: str) -> set[float] | None:
-    """Return the numbers the SQL spells out; None when it can't be parsed or computes one from constants alone.
+    """Return the numbers the SQL can show as its own: those outside its conditions (CONDITIONS).
 
-    A result cell equal to one of them may be an echo of the query, so it is no evidence for an answer.
+    A result cell equal to one of them may be an echo of the query, so it is no evidence for an answer. None when the
+    SQL can't be parsed, or shows a function of constants alone (`70 + 7.7`), whose value this does not work out.
     """
     tree = parse_sql(sql.strip().rstrip(";"))
     found: set[float] = set()
 
-    def visit(node: object) -> bool:
-        """Collect the literals below a node; return True when it reads a column, a star, a subquery or a count."""
+    def visit(node: object, shown: bool = True) -> bool:
+        """Collect the literals shown below a node; return True when it reads a column, a star or a count."""
         if isinstance(node, list):
-            return any([visit(v) for v in node])
+            return any([visit(v, shown) for v in node])
         if not isinstance(node, dict):
             return False
-        if node.get("type") == "VALUE_CONSTANT":
+        if shown and node.get("type") == "VALUE_CONSTANT":
             text = re.sub(r"(?<=\d),(?=\d{3})", "", str(node["literal"].get("text")))
             for n in re.findall(r"(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][-+]?\d+)?", text):
                 found.update((float(n), -float(n)))
-        below = any([visit(v) for v in node.values()])
-        if node.get("class") == "FUNCTION" and node["arguments"] and not below:
+        below = any([visit(v, shown and k not in CONDITIONS) for k, v in node.items()])
+        if shown and node.get("class") == "FUNCTION" and node["arguments"] and not below:
             raise ValueError("a function of constants alone")
-        return below or node.get("class") in {"COLUMN_REF", "STAR", "SUBQUERY"} or node.get("arguments") == []
+        return below or node.get("class") in {"COLUMN_REF", "STAR"} or node.get("arguments") == []
 
     try:
         if tree is None:
@@ -136,19 +149,20 @@ def query_aggregates(con: duckdb.DuckDBPyConnection, sql: str, allowed: set[str]
     timer.start()
     try:
         cur = con.execute(sql.strip().rstrip(";"))
+        if any(d[1].id in NESTED for d in cur.description):
+            return {"error": "refused: select plain columns, not lists, maps or structs"}
         columns = [d[0] for d in cur.description]
-        raw: list[tuple[Any, ...]] = []
-        size = 0
-        while len(raw) <= row_limit and (r := cur.fetchone()) is not None:
-            raw.append(r)
-            size += sum(len(str(v).encode("utf-8", "replace")) for v in r)
+        rows: list[dict[str, Any]] = []
+        size = len(json.dumps(columns))
+        while (r := cur.fetchone()) is not None and len(rows) < row_limit:
+            rows.append({c: plain(v) for c, v in zip(columns, r, strict=True)})
+            size += len(json.dumps(rows[-1]))
             if size > MAX_BYTES:
                 return {"error": f"refused: the result is over {MAX_BYTES} bytes; select fewer columns or rows"}
     except duckdb.Error as e:
         return {"error": f"query failed: {type(e).__name__}"}
     finally:
         timer.cancel()
-    rows = [{c: plain(v) for c, v in zip(columns, r, strict=True)} for r in raw[:row_limit]]
     if check_rows([{c.lower(): v for c, v in r.items()} for r in rows]):
         return {"error": "refused: the result would show a suppressed value"}
-    return {"columns": columns, "rows": rows, "truncated": len(raw) > row_limit}
+    return {"columns": columns, "rows": rows, "truncated": r is not None}
