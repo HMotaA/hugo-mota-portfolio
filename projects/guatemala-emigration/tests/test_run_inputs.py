@@ -156,3 +156,19 @@ def test_errors_per_department_stop_on_a_missing_count() -> None:
         broken.loc[0, col] = np.nan
         with pytest.raises(ValueError, match="missing"):
             su.per_department(broken)
+
+
+def test_digest_reads_a_file_to_its_end(tmp_path: Path) -> None:
+    """Catches a hash of the first block only: two long files that differ in their last byte."""
+    a, b = tmp_path / "a.parquet", tmp_path / "b.parquet"
+    a.write_bytes(b"0" * 1_000_000 + b"1")
+    b.write_bytes(b"0" * 1_000_000 + b"2")
+    assert digest(a) != digest(b)
+
+
+def test_digest_sees_types_of_equal_values_and_ignores_the_index() -> None:
+    """Catches a type left out where the values hash alike, a row index that blocks a resume, and 1 read as "1"."""
+    t = table()
+    assert digest(t) != digest(t.astype({"sex": "int32"}))
+    assert digest(t) == digest(t.set_index(pd.Index(range(10, 16))))
+    assert digest(1) != digest("1")

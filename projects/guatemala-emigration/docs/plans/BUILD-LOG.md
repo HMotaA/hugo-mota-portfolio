@@ -1137,3 +1137,12 @@ Nothing else in M3 waits on this choice.
   message was read at 02:52. Qwen had written B-135 at about 02:00; its files are identical to the reference Claude had
   written, so nothing was redone. Qwen was not used after that.
 - **Caught by the gate:** the new test file needed torch, which CI does not have. Those five tests now skip there.
+
+### Errors planted to test the tests (branch feat/gtm-m9-test-gaps, on feat/gtm-m9-findings, 2026-12-26)
+
+- **Method:** mutation testing by hand: a Claude agent planted 147 single errors, one at a time, and ran the matching tests.
+  100 were caught, 37 showed real gaps and the rest changed nothing a test could see. The tests for `suppress`,
+  `site_export`, `part4_outputs`, `part4_data`, `dataset`, `eval_extraction` and `run_inputs` are here; those for the
+  assistant are on feat/gtm-m9-assistant-hardening.
+- **Checked:** the 28 surviving errors in these modules were planted again and all are caught.
+- **Not checked:** `src/step9.py` also calls the stricter `build`, on the sealed departments, which were not opened.
