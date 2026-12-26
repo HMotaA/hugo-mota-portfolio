@@ -1,0 +1,7 @@
+version,level,s,data_error_history,data_extra_gain,null_error_history,null_slope,data_slope,null_extra_lo,null_extra_median,null_extra_hi,survives
+any,even,0.0,2.038,0.576,1.749,0.996,0.97,-0.61,-0.198,0.127,True
+any,supported,0.756,2.038,0.576,1.757,0.993,0.97,-0.611,-0.223,0.127,True
+any,s = 1,1.0,2.038,0.576,1.771,0.993,0.97,-0.642,-0.214,0.127,True
+one,even,0.0,2.366,0.693,1.956,0.997,0.968,-0.688,-0.232,0.149,True
+one,supported,0.756,2.366,0.693,1.971,0.996,0.968,-0.778,-0.228,0.149,True
+one,s = 1,1.0,2.366,0.693,2.039,0.994,0.968,-0.775,-0.245,0.195,True

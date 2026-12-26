@@ -152,3 +152,11 @@ Extra gain = error of (h) minus error of the model with history and conditions. 
 **Part 5, noise in history.** (i) SIMEX on the study's own model, for history alone and for urban share with history: extra noise at 0.5, 1, 1.5 and 2 times each municipality's sampling variance, 6 draws each, a quadratic taken back to -1; every step again without each department, t with 17 degrees of freedom. (ii) The linear model within departments, history's variance cut to reliability 0.9, 0.8, 0.7, 0.6 and 0.5, with the same intervals. (i) corrects sampling noise only; (ii) shows what forgetting and dating noise would do. Urban share "holds" if the interval excludes 0.
 
 **Part 6, concentration.** Gain by department as a range, quartiles and the number above 0; the gain without the 1, 3 and 5 departments that carry most of it. No department is named.
+
+### Amendment 2 to the addendum (2026-12-26, 10:47)
+
+Seen before this was written: the map, part 2, the error levels and the concentration.
+- **The map was too coarse where it matters.** In the main version no possible cell without a true link gave the data, but the steps jump from s = 1.25 to 1.5, past the ceiling
+  (the s whose reporting variance is all of history's). s = 1.3, 1.35 and 1.4 are added for no true link, for both versions.
+- Two coding errors were fixed: the wrong-date bound first read an empty range (it gave 100%, now 12%), and the split-half table could not be summarised. No rule changed.
+- "Double" turns out to be past the ceiling (impossible). It stays in the table, marked so.

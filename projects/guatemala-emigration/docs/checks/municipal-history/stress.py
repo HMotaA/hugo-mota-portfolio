@@ -27,7 +27,7 @@ from src import predict_ml
 from src.part2 import fit, model_frame, model_specs
 
 RUNS = 200
-S_GRID, M_GRID, LINKS = [0, 0.5, 0.75, 1, 1.25, 1.5, 2], [0, 0.10, 0.25, 0.40], [0, 0.25, 0.5, 0.75, 1]
+S_GRID, M_GRID, LINKS = [0, 0.5, 0.75, 1, 1.25, 1.5, 2, 1.3, 1.35, 1.4], [0, 0.10, 0.25, 0.40], [0, 0.25, 0.5, 0.75, 1]
 Z = np.random.default_rng(0).normal(size=100_000)
 RELIABILITY = [1.0, 0.9, 0.8, 0.7, 0.6, 0.5]
 LAMBDAS, DRAWS = [0.5, 1.0, 1.5, 2.0], 6
@@ -160,6 +160,7 @@ def cell(args: tuple) -> dict:
     return {"version": version, "s": s, "reports_low": expit(-1.6448536 * s), "reports_high": expit(1.6448536 * s),
             "misdated": m, "true_link": link, "gain_lo": gl, "gain_median": gm, "gain_hi": gh, "slope_lo": sl,
             "slope_median": sm, "slope_hi": sh, "possible": possible,
+            "gain_reached": bool(gain <= gh), "slope_reached": bool(slp <= sh),
             "could_produce_the_data": bool(possible and gl <= gain <= gh and sl <= slp <= sh)}
 
 
@@ -167,8 +168,10 @@ def draw_map(workers: int) -> None:
     """Write the map of false and true links."""
     jobs = [(v, i, j, q) for v in ("any", "one") for i in range(len(S_GRID)) for j in range(len(M_GRID))
             for q in range(len(LINKS))]
+    jobs = [a for a in jobs if a[1] < 7 or a[3] == 0]  # amendment 2: finer near the ceiling, no true link
     with ProcessPoolExecutor(max_workers=workers) as pool:
         t = pd.DataFrame(list(pool.map(cell, jobs)))
+    t = t.sort_values(["version", "true_link", "s", "misdated"])
     t.round(3).to_csv(c.HERE / "map.csv", index=False)
     for v in ("any", "one"):
         z = t[(t["version"] == v) & (t["true_link"] == 0)]
@@ -197,7 +200,8 @@ def error_job(args: tuple) -> dict:
     clean = np.array([one_run(d, *draw(d, 0, 0, link, rng_for(3, r), even=s))[0] for r in range(RUNS)])
     false = np.array([one_run(d, *draw(d, s, m, 0, rng_for(4, r))) for r in range(RUNS)])
     part = 1 - clean.mean() / world.mean()
-    return {"version": version, "level": level, "s": s, "misdated": m, "data_gain": gain, "true_link_needed": link,
+    return {"version": version, "level": level, "s": s, "misdated": m,
+            "possible": log_var(s) <= min(d["vh"], d["vy"]), "data_gain": gain, "true_link_needed": link,
             "gain_with_error": world.mean(), "gain_without_error": clean.mean(), "part_due_to_error": part,
             "false_gain_median": np.median(false[:, 0]), "false_gain_hi": np.quantile(false[:, 0], 0.975),
             "data_slope": slp, "false_slope_hi": np.quantile(false[:, 1], 0.975),
@@ -245,7 +249,7 @@ def halves(workers: int) -> None:
             zs = [demean(q, d["codes"]) for q in (ha, hb, pb.emp_logit(y, nb))]
             boot = boot_low(eb - eh, d["codes"])
             rows.append({"version": v, "error_b": eb.mean(), "error_h": eh.mean(), "gain": (eb - eh).mean(),
-                         "gain_low": boot, "rule": (eb - eh).mean() >= 0.5 and boot > 0,
+                         "gain_low": boot, "rule": float((eb - eh).mean() >= 0.5 and boot > 0),
                          "slope": zs[0] @ zs[2] / (zs[0] @ zs[0]), "reliability_of_a_half": np.corrcoef(zs[0], zs[1])[0, 1],
                          "y_a": 0.0})
             a_out = demean(pb.emp_logit(a[:, 1] + a[:, 2], na), d["codes"])

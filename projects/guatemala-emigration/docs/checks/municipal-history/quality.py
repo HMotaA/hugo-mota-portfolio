@@ -72,7 +72,7 @@ def main() -> None:
     jump = float(y[2008] - (y[2007] + y[2009]) / 2)
     both = s.loc["listing", "log_variance"] + s.loc["declaring", "log_variance"]
     out = {"reporting_log_variance": {"listing": s.loc["listing", "log_variance"], "supported": both, "double": 4 * both},
-           "misdated_bound": jump / (float(y[2002:2007].sum()) + jump),
+           "misdated_bound": jump / (float(y.loc[2002:2007].sum()) + jump),
            "totals": {k: int(t[k].sum()) for k in ["declaring", "visible", "told", "unlisted", "undated", "remit",
                                                    "remit_declaring"]}}
     (c.HERE / "quality.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
