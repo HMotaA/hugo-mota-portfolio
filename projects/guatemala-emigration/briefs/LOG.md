@@ -1778,3 +1778,11 @@ brief's command, and should have been named.
 - **Tests:** `site/tests/scroll-map.test.tsx` (new case) and `site/e2e/map.spec.ts`, which now checks the marked step
   after scrolling settles. Old code: 30 of 30 repeats fail at 1440 px. With the fix: 300 of 300 pass.
 - **Comparison:** byte-identical to the reference. **Tool log:** 4 calls (2 edits), 0 findings.
+
+## B-134: the three promised sensitivity runs (M9, final review PR C)
+
+- **Model:** lmstudio/qwen/qwen4-35b-a3b; exact-code brief, 1 new file, 55 s wall in the tool log; exit 0.
+  **First attempt: accepted.**
+- **Files:** src/sensitivity.py.
+- **Tests:** `tests/test_sensitivity.py` (24, run twice).
+- **Comparison:** byte-identical to the reference. **Tool log:** 3 calls (1 write), 0 findings.
