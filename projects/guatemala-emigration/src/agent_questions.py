@@ -115,7 +115,7 @@ def write_jsonl(records: list[dict[str, Any]], path: str) -> str:
 
 def main(argv: list[str]) -> int:
     """CLI: questions_all db dev_out sealed_out; prints counts and hashes as JSON; exit 1 on any problem."""
-    questions, db, dev_out, sealed_out = arguments(argv, "questions_all db dev_out sealed_out")
+    questions, db, dev_out, sealed_out = arguments(argv, "questions db dev_out sealed_out")
     records = [json.loads(line) for line in Path(questions).read_text(encoding="utf-8").splitlines() if line.strip()]
     found = problems(records) + [f"{i}: number" for i in failed_numbers(records, db)]
     if found:

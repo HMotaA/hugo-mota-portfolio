@@ -107,9 +107,7 @@ def page_bootstrap(
 
 def drops_to(longer: str, shorter: str) -> bool:
     """Return True when leaving out one character of `longer` gives `shorter`."""
-    return len(longer) == len(shorter) + 1 and any(
-        longer[:i] + longer[i + 1 :] == shorter for i in range(len(longer))
-    )
+    return len(longer) == len(shorter) + 1 and any(longer[:i] + longer[i + 1 :] == shorter for i in range(len(longer)))
 
 
 def digit_change(t: str, v: str) -> str | None:

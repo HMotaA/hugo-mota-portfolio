@@ -158,8 +158,9 @@ def test_r_says_when_a_variance_collapsed(monkeypatch: pytest.MonkeyPatch, engin
 
 
 @pytest.mark.needs_r
-def test_r_says_when_a_search_stopped_early() -> None:
+def test_r_says_when_a_search_stopped_early(monkeypatch: pytest.MonkeyPatch) -> None:
     """A model cut off at its first iteration is reported; the same model run to the end is not."""
+    monkeypatch.delenv("R_STDERR_LOG", raising=False)
     code = """suppressMessages(library(mgcv)); source("%s"); set.seed(1); x <- rnorm(90); g <- factor(rep(1:9, 10))
     y <- rpois(90, exp(1 + x + rnorm(9)[g]))
     fit <- gam(y ~ x + s(g, bs = "re"), family = poisson, method = "REML"); check_fit(fit, "clean")
@@ -174,8 +175,9 @@ def test_r_says_when_a_search_stopped_early() -> None:
 
 
 @pytest.mark.needs_r
-def test_part4_logistic_reports_its_variances(tmp_path: Path) -> None:
+def test_part4_logistic_reports_its_variances(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Both Part 4 scripts look at their variances after the fit; here no municipality differs from its department."""
+    monkeypatch.delenv("R_STDERR_LOG", raising=False)
     rng = np.random.default_rng(1)
     rows = []
     for dep, effect in enumerate(rng.normal(0, 0.6, 12)):

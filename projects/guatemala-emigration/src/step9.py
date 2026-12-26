@@ -11,7 +11,7 @@ import pandas as pd
 
 from src import predict_base as pb
 from src.compare import MODELS, THREAD_VARS, scores
-from src.dataset import build, earlier_rate, load_inputs, locked_codes, to_wide
+from src.dataset import DEPT_CODES, build, earlier_rate, load_inputs, to_wide
 from src.predict_glmm import model_c
 from src.predict_ml import model_d, model_e
 from src.summaries import per_department
@@ -27,9 +27,9 @@ def gp_seed() -> int:
     return int(np.random.SeedSequence(pb.SEED).spawn(STREAM + 1)[STREAM].generate_state(1)[0])
 
 
-def combine(dev: pd.DataFrame, test: pd.DataFrame, locked_codes: set[int]) -> pd.DataFrame:
+def combine(dev: pd.DataFrame, test: pd.DataFrame, test_codes: set[int]) -> pd.DataFrame:
     """Development and test rows in one frame sorted by municipality, refusing overlaps or misplaced rows."""
-    if dev["departamento"].isin(locked_codes).any() or not test["departamento"].isin(locked_codes).all():
+    if dev["departamento"].isin(test_codes).any() or not test["departamento"].isin(test_codes).all():
         raise ValueError("a development row is in a test department, or a test row is not")
     if list(dev.columns) != list(test.columns):
         raise ValueError("development and test columns differ")
@@ -40,9 +40,9 @@ def combine(dev: pd.DataFrame, test: pd.DataFrame, locked_codes: set[int]) -> pd
 
 
 def test_frames(data: pd.DataFrame, geo: pd.DataFrame, config: dict[str, Any],
-                locked_codes: set[int]) -> tuple[pd.DataFrame, pd.DataFrame]:
+                test_codes: set[int]) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Development (training) and test (held-out) frames: one fold with all test departments relabelled HELD."""
-    pooled = data.assign(departamento=data["departamento"].where(~data["departamento"].isin(locked_codes), HELD))
+    pooled = data.assign(departamento=data["departamento"].where(~data["departamento"].isin(test_codes), HELD))
     tr, te = pb.fold_frames(pooled, geo, config, HELD)
     te["departamento"] = te["muni_2002"].map(data.set_index("muni_2002")["departamento"]).to_numpy()
     return tr, te
@@ -90,7 +90,8 @@ def main(argv: list[str]) -> int:
     out, sealed = Path(out_dir), Path(sealed_dir)
     if (out / "sanidad.json").exists():
         raise SystemExit("step 9 has already run: the test departments are opened once")
-    codes = locked_codes(test_json)
+    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
+    codes = {DEPT_CODES[name] for name in names}
     test = build(to_wide(load_inputs(Path(long_csv), Path(keys_csv))), earlier_rate(Path(c16_csv)),
                  pd.read_csv(target_test_csv))
     data = combine(pd.read_csv(dev_csv), test, codes)

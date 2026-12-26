@@ -46,7 +46,8 @@ def per_department(pred: pd.DataFrame) -> pd.DataFrame:
 
 def main(argv: list[str]) -> int:
     """CLI: prediction_dir; writes escalas_gp.csv and errores_departamento.csv into it."""
-    d = Path(arguments(argv, "prediction_dir")[0])
+    (prediction_dir,) = arguments(argv, "prediction_dir")
+    d = Path(prediction_dir)
     notes = json.loads((d / "ajustes.json").read_text(encoding="utf-8"))
     rule = length_scale_rule(notes, "e", TOP, SHARE)
     rule.to_csv(d / "escalas_gp.csv", index=False)

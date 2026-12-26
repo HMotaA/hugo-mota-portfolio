@@ -74,7 +74,8 @@ def summary(items: list[dict[str, str]]) -> dict[str, Any]:
 
 def main(argv: list[str]) -> int:
     """CLI: log_md; print the summary as one JSON line."""
-    text = Path(arguments(argv, "log_md")[0]).read_text(encoding="utf-8")
+    (log_md,) = arguments(argv, "log_md")
+    text = Path(log_md).read_text(encoding="utf-8")
     print(json.dumps(summary(entries(text)), sort_keys=True))  # noqa: T201 - one result line
     return 0
 

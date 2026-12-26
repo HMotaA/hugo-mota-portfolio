@@ -69,8 +69,11 @@ def fit(  # noqa: PLR0913 - one run's inputs, passed explicitly
     if best is None:
         raise ValueError("starts must be at least 1")
     if not best["converged"]:
-        warnings.warn(f"LCA with {k} classes: the best of {starts} EM runs stopped at {MAX_ITER} iterations",
-                      RuntimeWarning, stacklevel=2)
+        warnings.warn(
+            f"LCA with {k} classes: the best of {starts} EM runs stopped at {MAX_ITER} iterations",
+            RuntimeWarning,
+            stacklevel=2,
+        )
     return best
 
 
