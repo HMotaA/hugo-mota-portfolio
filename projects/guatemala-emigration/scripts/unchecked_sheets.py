@@ -1,7 +1,7 @@
 """Blind sheets for the nine 2002 columns that no row total checks (docs/rule-unchecked-columns.md).
 
-Usage: python scripts/unchecked_sheets.py PDF OUT_DIR first | second IDS_JSON. Writes OUT_DIR/<pass>/r<NN>/sheet_<NNN>.png,
-ten sheets to a reader's folder, and OUT_DIR/keys/<pass>.json (cell ids in reading order). No value is read or printed.
+Usage: python -m scripts.unchecked_sheets PDF OUT_DIR first | second IDS_JSON
+Writes OUT_DIR/<pass>/r<NN>/sheet_<NNN>.png, ten sheets to a reader's folder, and OUT_DIR/keys/<pass>.json (cell ids in reading order). No value is read or printed.
 """
 
 import json
