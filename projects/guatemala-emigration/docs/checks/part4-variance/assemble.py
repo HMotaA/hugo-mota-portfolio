@@ -14,8 +14,6 @@ import pandas as pd
 from scipy import stats
 
 sys.path.insert(0, ".")
-sys.path.insert(0, "docs/checks/cluster-intervals")
-from part2_departments import holm
 
 from src import part4_folds as pf
 from src import part4_tables as tb
@@ -24,6 +22,13 @@ from src.predict_base import INPUTS
 HERE = Path("docs/checks/part4-variance")
 SLOPES = {"mujer": "sex2", "Education": "Education", "Farm": "Farm", "Urban__urbana": "Urban__urbana"}
 RATES = [1, 2, 3, 4, 5, 6, 7, 8]
+
+
+def holm(p: pd.Series) -> pd.Series:
+    """Return Holm-adjusted p-values."""
+    order = p.sort_values()
+    steps = order * np.arange(len(order), 0, -1)
+    return steps.cummax().clip(upper=1.0).reindex(p.index)
 
 
 def coef(folder: Path, dep: int, slope: str) -> pd.DataFrame:
@@ -59,7 +64,9 @@ def main(argv: list[str]) -> None:
     b = full["estimado"]
     ee = np.sqrt((k - 1) / k * rest.sub(b, axis=0).pow(2).sum(axis=1, min_count=k))
     half = stats.t.ppf(0.975, k - 1) * ee
-    out = pd.DataFrame({"publicado": old["estimado"], "ee_publicado": old["ee"], "estimado": b, "ee_modelo": full["ee"]})
+    out = pd.DataFrame(
+        {"publicado": old["estimado"], "ee_publicado": old["ee"], "estimado": b, "ee_modelo": full["ee"]}
+    )
     out["ee"], out["ic_inf"], out["ic_sup"] = ee, b - half, b + half
     z = stats.norm.ppf(0.975)
     for name, est, se in (("publicado", old["estimado"], old["ee"]), ("modelo", b, full["ee"])):
@@ -99,23 +106,33 @@ def main(argv: list[str]) -> None:
         inside = (new.loc[ok, "p_modelo"] >= pub.loc[ok, "ic_inf"]) & (new.loc[ok, "p_modelo"] <= pub.loc[ok, "ic_sup"])
         parts.append([n, int(ok.sum()), ratio.min(), np.median(ratio), ratio.max(), float(inside.mean())])
         if n == 1:
-            new.loc[ok, by].assign(publicado=pub.loc[ok, "p_modelo"], corregido=new.loc[ok, "p_modelo"]).round(7).to_csv(
-                HERE / "tasas_sexo_edad.csv", index=False)
+            new.loc[ok, by].assign(publicado=pub.loc[ok, "p_modelo"], corregido=new.loc[ok, "p_modelo"]).round(
+                7
+            ).to_csv(HERE / "tasas_sexo_edad.csv", index=False)
     cols = ["cruce", "celdas", "razon_min", "razon_mediana", "razon_max", "dentro_del_intervalo_publicado"]
     pd.DataFrame(parts, columns=cols).round(4).to_csv(HERE / "tasas.csv", index=False)
     one = full.iloc[0]
     summary = {
-        "sd_departamento": round(float(one["sd_dep"]), 3), "sd_municipio": round(float(one["sd_muni"]), 3),
-        "freml_corregido": round(float(one["freml"]), 2), "freml_publicado": 2301150.05,
-        "log_loss_fuera": round(log_loss(held, d), 6), "log_loss_fuera_publicado": 0.011137,
-        "calibracion_a": round(a, 3), "calibracion_b": round(s, 3), "mapa_publicado": [-0.847, 0.836],
+        "sd_departamento": round(float(one["sd_dep"]), 3),
+        "sd_municipio": round(float(one["sd_muni"]), 3),
+        "freml_corregido": round(float(one["freml"]), 2),
+        "freml_publicado": 2301150.05,
+        "log_loss_fuera": round(log_loss(held, d), 6),
+        "log_loss_fuera_publicado": 0.011137,
+        "calibracion_a": round(a, 3),
+        "calibracion_b": round(s, 3),
+        "mapa_publicado": [-0.847, 0.836],
         "salidas_esperadas_2008_2017": round(float((final[w] * d["py"].to_numpy()[w]).sum())),
-        "salidas_observadas_2008_2017": int(d["ev"][w].sum()), "salidas_esperadas_publicadas": 117883,
-        "sd_departamento_por_ajuste": [round(float(coef(folder, g, "none")["sd_dep"].iloc[0]), 2) for g in deps].__repr__(),
+        "salidas_observadas_2008_2017": int(d["ev"][w].sum()),
+        "salidas_esperadas_publicadas": 117883,
+        "sd_departamento_por_ajuste": [
+            round(float(coef(folder, g, "none")["sd_dep"].iloc[0]), 2) for g in deps
+        ].__repr__(),
         "ajustes_convexos": bool(all(coef(folder, g, "none")["convexo"].all() for g in [0, *deps])),
     }
     summary["sd_departamento_por_ajuste"] = "de {:.2f} a {:.2f}".format(
-        *(f(float(coef(folder, g, "none")["sd_dep"].iloc[0]) for g in deps) for f in (min, max)))
+        *(f(float(coef(folder, g, "none")["sd_dep"].iloc[0]) for g in deps) for f in (min, max))
+    )
     (HERE / "resumen.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=1, ensure_ascii=False))
     print(out.loc[["sex2", "age_b20", "area2", *INPUTS]].round(3).to_string())
