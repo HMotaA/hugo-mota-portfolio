@@ -98,6 +98,17 @@
   text-align: end;
 }
 
+.map-tables .map-table-words td {
+  text-align: start;
+}
+
+/* The department stays beside its row while the years scroll. */
+.map-table-wide tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--surface);
+}
+
 /* Too short to hold the pinned map and a step's text under it (400% zoom, 200% text): the map scrolls away instead.
    In em, so a larger text size counts as a shorter screen. Narrow screens need more height, their text wraps more. */
 @media (max-height: 34em) and (max-width: 37.5em), (max-height: 22.5em) and (max-width: 820px) {

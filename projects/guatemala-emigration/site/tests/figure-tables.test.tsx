@@ -1,0 +1,73 @@
+// Tests for site/src/map/FigureTables.tsx (M9): the year lines and the gap map in text, on the committed site data.
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import type { Board, Gap, Years } from "../src/data/types";
+import { FigureTables } from "../src/map/FigureTables";
+
+const read = (p: string): unknown => JSON.parse(readFileSync(resolve(process.cwd(), p), "utf8"));
+const board = read("public/data/tablero.json") as Board;
+const years = read("public/data/anios.json") as Years;
+const gap = read("public/data/brecha.json") as Gap;
+
+/** The cells of the named table's body rows. */
+function rowsOf(name: RegExp): string[][] {
+  const rows = within(screen.getByRole("table", { name })).getAllByRole("row").slice(1);
+  return rows.map((r) => [...r.children].map((c) => c.textContent));
+}
+
+afterEach(() => cleanup());
+
+describe("the year lines table", () => {
+  it("gives every line's count, by department and year, as the file has it", () => {
+    render(<FigureTables board={board} years={years} gap={gap} />);
+    const table = screen.getByRole("table", { name: /^The lines on the map/ });
+    expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual([
+      "Department",
+      ...years.anios.slice(0, -1),
+      "Not declared",
+    ]);
+    const rows = rowsOf(/^The lines on the map/);
+    expect(rows.map((r) => r[0])).toEqual(board.departamentos.map((d) => d.nombre));
+    for (const [i, d] of board.departamentos.entries()) {
+      const counts = years.departamentos.find((y) => y.id === d.id)?.conteos ?? [];
+      expect(rows[i]?.slice(1)).toEqual(counts.map((c) => (c === null ? "Hidden" : c.toLocaleString("en"))));
+    }
+  });
+
+  it("writes Hidden for a hidden count, never 0", () => {
+    const y: Years = {
+      ...years,
+      departamentos: years.departamentos.map((d) => (d.id === 13 ? { ...d, conteos: d.conteos.map((c, i) => (i === 1 ? null : c)) } : d)),
+    };
+    render(<FigureTables board={board} years={y} gap={gap} />);
+    expect(rowsOf(/^The lines on the map/)[0]?.[2]).toBe("Hidden");
+  });
+});
+
+describe("the gap map table", () => {
+  const NAME = /^Municipalities with more or less/;
+
+  it("names each municipality the map colours, with its department and class, and nothing else", () => {
+    render(<FigureTables board={board} years={years} gap={gap} />);
+    const rows = rowsOf(NAME);
+    expect(rows).toHaveLength(gap.conteos.more + gap.conteos.less);
+    expect(rows[0]).toEqual(["San Martín Jilotepeque", "Chimaltenango", "More than predicted"]);
+    expect(rows.at(-1)).toEqual(["El Estor", "Izabal", "Less than predicted"]);
+    expect(rows.filter((r) => r[2] === "More than predicted")).toHaveLength(15);
+    expect(rows.filter((r) => r[2] === "Less than predicted")).toHaveLength(10);
+  });
+
+  it("marks a test department, and leaves a hidden municipality out even if its row had a name", () => {
+    const g: Gap = {
+      ...gap,
+      municipios: [
+        { id: 1301, nombre: "Shown", clase: "more", prueba: true },
+        { id: 1302, nombre: "Secret", clase: null, prueba: false },
+      ],
+    };
+    render(<FigureTables board={board} years={years} gap={g} />);
+    expect(rowsOf(NAME)).toEqual([["Shown", "Huehuetenango (test department)", "More than predicted"]]);
+  });
+});

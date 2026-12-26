@@ -60,11 +60,11 @@ for (const w of [320, 375]) {
     await page.goto("/");
     await expect(page.locator(".findings-table tbody tr")).toHaveCount(4);
     await page.getByRole("button", { name: "Show the figures as a table" }).click();
-    await expect(page.locator("#map-table table")).toHaveCount(3);
+    await expect(page.locator("#map-table table")).toHaveCount(5);
     await page.addStyleTag({ content: TEXT_SPACING });
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(over).toBe(0);
-    for (const name of [/^The four associations/, /by department/, /by year of leaving/, /against the 2002 prediction/]) {
+    for (const name of [/^The four associations/, /by department \(/, /by year of leaving/, /^The lines/, /against the 2002 prediction/, /^Municipalities with/]) {
       const region = page.getByRole("region", { name });
       await expect(region.getByRole("table")).toHaveCount(1);
       await region.focus();
