@@ -216,4 +216,5 @@ def test_municipal_history_words_follow_the_tables() -> None:
     assert f"miss by {s['h']:.2f} points instead of {s['b']:.2f}" in words("README.md")
     assert f"{signed(u['estimate'])} ({signed(u['lo'])} to {signed(u['hi'])})" in text
     assert u["holm"] < 0.05
+    assert f"{s['h']:.2f} points of error against {s['b']:.2f}" in words("site/src/findings/FindingsList.tsx")
     assert "a benchmark, not a forecast" in text

@@ -12,7 +12,7 @@ none is typed from memory. Dates are 2026-12 unless stated.
 | Guatemala–Mexico border line | Natural Earth 1:10m | Distance to the Mexican border | `docs/data-decisions.md` D-18 |
 
 The 2018 microdata never leaves the Mac: only municipal or larger aggregates are in the repository (D-03), and every
-published cell passes the suppression rules (below).
+published cell passes the suppression rules (below), except 15 counts in the study inputs in `data/derived/`.
 
 ## Units and the split
 
@@ -36,11 +36,11 @@ published cell passes the suppression rules (below).
 ## The inputs (2002)
 
 - The report's municipal tables were read from the scan into 75,468 cells; each value is confirmed by the printed
-  department total or left empty and flagged doubtful (`data/ine2002/README.md`; `docs/prereg-error-budget.md`, pre-run
+  department total or left empty and flagged doubtful, except nine count columns with no total, where nine cells look wrong (`data/ine2002/README.md`; `docs/prereg-error-budget.md`, pre-run
   facts).
 - 74 cells of table A3 (page 89, blurry) are empty and not imputed; A3 feeds no model input (D-08).
 - 1,655 cells of five average columns are dropped because the scan lost their decimal point (D-06).
-- How well machines read the scan: Qwen misread 2.8% and Claude 2.2% of eligible cells on the representative set, so
+- How well machines read the scan: Qwen misread 2.8% and Claude 2.2% of eligible cells on a sample of cells whose columns already added up, so
   published values keep a human in the loop (`docs/results-extraction.md`, section 1).
 - Of the recorded alternative readings that keep every column at its printed total, none touches a model input, so
   the 5 graded claims held in 200 of 200 draws by construction. Single misreads, table 16 and the printed totals are

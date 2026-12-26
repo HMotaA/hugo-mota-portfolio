@@ -24,7 +24,7 @@ describe("Limits", () => {
     expect([...container.querySelectorAll(".limits-list li")].map((l) => l.textContent)).toEqual([
       "It describes municipal patterns, not facts about any person or household.",
       "It shows associations, not causes: no design here isolates what made people leave.",
-      "It counts households that still had someone at home in 2018. Households that left whole are not counted, so every share of households with someone who left is a lower bound.",
+      "It counts households that still had someone at home in 2018. Households that left whole are not counted, so every share of households with someone who left is a lower bound. Set against US survey data, the dated records miss 37% to 57% of the matching arrivals of 2010–2018, a range over assumptions.",
       "Small places are hidden: a municipal figure needs at least 1,000 households and 10 with someone who left.",
       "The models were fitted on 18 development departments; 4 test departments were kept apart, but they were opened once for the prediction and once for Part 4, so they are not a clean holdout for anything shown here.",
       "Reading errors in the scanned 2002 report were simulated 200 times and none changed a model input, which the method made likely: it could draw only misreads that keep a column's total; the simulation does not cover the department totals, the earlier-emigration table or readings not on record.",

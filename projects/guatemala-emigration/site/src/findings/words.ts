@@ -131,8 +131,8 @@ export function typesLines(f: Findings["tipos"]): [string, string, string] {
 /** The prediction finding: whether any model beat the baseline, the best gain, and the gain the rule could detect. */
 export function predictionLines(p: Findings["prediccion"]): [string, string, string] {
   const verdict = p.supera
-    ? `At least one of the ${p.modelos} models beat the baseline that uses only earlier emigration.`
-    : `None of the ${p.modelos} models beat the baseline that uses only earlier emigration.`;
+    ? `At least one of the ${p.modelos} models beat the baseline that uses only the department's 1992–2002 emigration.`
+    : `None of the ${p.modelos} models beat the baseline that uses only the department's 1992–2002 emigration.`;
   const best = `The best, ${MODEL_WORDS[p.mejor] ?? p.mejor}, had an estimated gain in mean absolute error of ${signed(p.mejora)} percentage points (95% interval ${signed(p.ic[0])} to ${signed(p.ic[1])}); the rule needed at least 0.5 with the interval above zero.`;
   const [least, most] = p.detecta;
   const power = `With 18 departments, a gain had to be at least ${least.toFixed(2)} to ${most.toFixed(2)} points, depending on the model, to be found 4 times in 5 (computed after the results). A smaller gain could exist and go unseen.`;
@@ -148,7 +148,7 @@ export function part4Line(p: Findings["parte4"]): string {
 /** The remittance finding: the national share, its base, and how many municipalities are published. */
 export function remittanceLine(r: Findings["remesas"]): string {
   const base = r.hogares_si + r.hogares_no;
-  return `${pct(r.hogares_si / base)} of households reported receiving remittances in 2018: ${count.format(r.hogares_si)} of the ${count.format(base)} that answered. Municipal shares pass the publication rule in ${r.municipios_mostrados} of ${r.municipios} municipalities. Measured in 2018, so this is described, never used as an input.`;
+  return `${pct(r.hogares_si / base)} of households reported receiving remittances regularly in 2018: ${count.format(r.hogares_si)} of the ${count.format(base)} that answered. Municipal shares pass the publication rule in ${r.municipios_mostrados} of ${r.municipios} municipalities. Measured in 2018, so this is described, never used as an input.`;
 }
 
 /** The 2002 readers finding: each reader's error with its upper bound, then whether any meets the bar alone. */

@@ -127,6 +127,7 @@ describe("ScrollMap steps", () => {
     const { container } = render(<ScrollMap base="/b/" />);
     await waitFor(() => expect(container.querySelector("svg.map-stage")).not.toBeNull());
     const current = () => container.querySelector('.map-steps > li[aria-current="step"]')?.getAttribute("data-step");
+    await waitFor(() => expect(FakeIO.last?.els).toHaveLength(5));
     act(() => FakeIO.last?.show(2, 1));
     act(() => FakeIO.last?.show(3, 0.35));
     expect(current()).toBe("2");
@@ -139,6 +140,7 @@ describe("ScrollMap steps", () => {
     serve();
     const { container } = render(<ScrollMap base="/b/" />);
     await waitFor(() => expect(container.querySelector("svg.map-stage")).not.toBeNull());
+    await waitFor(() => expect(FakeIO.last?.els).toHaveLength(5));
     act(() => FakeIO.last?.show(3));
     act(() => FakeIO.last?.none());
     expect(container.querySelector('.map-steps > li[aria-current="step"]')?.getAttribute("data-step")).toBe("3");

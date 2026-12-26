@@ -3,7 +3,7 @@
 **Status: results for all four parts; the site is in progress.** Rules were committed before the results
 they judge. The exceptions are disclosed where they occur, and the one that changes a headline number is in finding 5.
 The results of the four parts were audited afterwards. Three sensitivity runs that the plan had promised were then
-run for Part 2 and the prediction, and [their main findings held](docs/results-part2.md); Parts 3 and 4 were not rerun. A fourth
+run for Part 2 and the prediction, and [their main findings held under those three changes to the data](docs/results-part2.md); Parts 3 and 4 were not rerun. A fourth
 promised output, emigrants per 1,000 people, was run on 2026-12-26, and two were never made. Six audit checks stay failed, five of them because a log
 is missing or proves nothing; each is [listed with what may not be claimed](docs/checks/open_fails.json).
 
@@ -34,13 +34,13 @@ neighbouring municipalities resemble each other.
    2018 census, so it is not a forecast, and shared reporting errors may explain much of the gain.
 2. **The urban share is the firmest association, and still only suggestive** ([Part 2](docs/results-part2.md)).
    Within the same department, municipalities with a 20-point higher urban share, the usual spread inside a
-   department, had about 20% lower odds of a household with a recent emigrant. Three other conditions passed the first
+   department, had about 20% lower odds of a household with a recent emigrant in the model set in advance, and about 15% lower (1% to 27%) when the association may differ by department. Three other conditions passed the first
    rule: education, the distance to the Mexican border and earlier emigration. Education and the border distance do not survive a Holm
    adjustment across the 12 coefficients; education's interval reaches 0 when a spatial term links each
    municipality to its 5 nearest neighbours; the border
    distance and earlier emigration lose their signal once a spatial term is added. When each department is left out
-   in turn, all four intervals widen and none survives Holm; the urban share's still excludes no association
-   (computed after). It is close: when emigrants are counted per person of 2002, that interval reaches no association too. In Part 4's model of people the
+   in turn, all four intervals widen and none survives Holm. Those of the urban share and earlier emigration still exclude no association (computed after), but not when emigrants are counted per person
+   of 2002. In Part 4's model of people the
    urban share points the same way, but it does not survive a Holm adjustment there (p = 0.17).
 3. **Municipalities do not fall into stable types** ([Part 3, municipalities](docs/results-part3-municipios.md)).
    No number of types passes the rule; the 2-type fallback is reported as unstable. One of its two types had 2.1 times
@@ -62,7 +62,7 @@ neighbouring municipalities resemble each other.
 5. **Men aged 15–29 in 2008–2017 left at about 0.4% a year, and were still abroad in 2018** ([Part 4](docs/results-part4.md)),
    roughly four times the rate of women of the same age. On the 4 locked departments the model was calibrated
    as a whole
-   (slope 1.04) and predicted 7.6% fewer departures than observed; by 5-year age band it predicted 12% to 19% fewer for men aged 15–29
+   (slope 1.04, limits 0.9 to 1.1 in this part) and predicted 7.6% fewer departures than observed; by 5-year age band it predicted 12% to 19% fewer for men aged 15–29
    and 25% to 32% fewer for women aged 15–24. Those departments' municipal shares had already
    been opened for the prediction, so they are not a clean holdout for the municipal level (disclosed after the results).
    The gap between men and women holds when each department is left out in turn: women's odds of leaving were 0.23 times men's
