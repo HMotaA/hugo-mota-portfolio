@@ -1,7 +1,7 @@
 # Code audit
 
 Project: guatemala-emigration
-Commit: a084ef68fb1265f2b2daebaabf09ab390fb9059a
+Commit: 4ebdd7e946d688f874f811e513f4a28956edd332
 Date: 2026-12-26
 
 Written by code-audit's `run_audit.py`. Read the manual checklist against the code, tick each item, write the
@@ -18,7 +18,7 @@ Result: PASS - 11 checks pass, 7 accepted; manual checklist ticked
 | 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 167 files would be reformatted, 156 files already formatted |
 | 3 | ruff check | `ruff check .` | ACCEPTED | accepted (see Accepted findings); exit 1: [*] 130 fixable with the `--fix` option (550 hidden fixes can be enabled with the `--unsafe-fixes` option). |
 | 4 | mypy | `mypy src` | PASS | Success: no issues found in 80 source files |
-| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 1671 passed, 20 warnings in 377.23s (0:06:17) |
+| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 1671 passed, 20 warnings in 377.10s (0:06:17) |
 | 6 | bandit | `bandit -r src -q -ll` | ACCEPTED | accepted (see Accepted findings); exit 1: Files skipped (0): |
 | 7 | pip-audit | `pip-audit -r requirements.txt` | ACCEPTED | accepted (see Accepted findings); exit 1: pillow 12.3.0  CVE-2026-137940 |
 | 8 | complexity | `radon cc src -s -n C` | PASS | no D or worse; 19 at grade C (each needs a reason under Manual findings) |
@@ -29,11 +29,11 @@ Result: PASS - 11 checks pass, 7 accepted; manual checklist ticked
 | 13 | workflows | `python3 workflow_check.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  .github/workflows/customer-behavior-lab.yml:23: `actions/checkout@v5` is not pinned to a full commit SHA |
 | 14 | site typecheck | `npm --prefix site run typecheck` | PASS | > tsc -p tsconfig.json |
 | 15 | site lint | `npm --prefix site run lint` | PASS | > eslint . |
-| 16 | site test | `npm --prefix site run test` | PASS | at least ~307ms faster with isolate: false — reuses workers across files instead of one per file |
+| 16 | site test | `npm --prefix site run test` | PASS | at least ~324ms faster with isolate: false — reuses workers across files instead of one per file |
 | 17 | site build | `npm --prefix site run build` | PASS | postbuild: 404.html, _headers |
 | 18 | site npm audit | `npm --prefix site audit --audit-level=high` | PASS | found 0 vulnerabilities |
 
-Rows-SHA256: f678dfe391f0fd4ddaf2492a9d01be9f67d4e2882235eb977f72c1c5d77008b3 (written by run_audit.py; `--verify` fails a row edited by hand)
+Rows-SHA256: a9a2f0bde28ce1a528ffcebcb24cbd3aea40621baa8132947a739894c89b34ae (written by run_audit.py; `--verify` fails a row edited by hand)
 
 ## Accepted findings
 
@@ -240,7 +240,7 @@ TOTAL                         5100    131   1120     65    97%
 
 27 files skipped due to complete coverage.
 Required test coverage of 85% reached. Total coverage: 96.78%
-1671 passed, 20 warnings in 377.23s (0:06:17)
+1671 passed, 20 warnings in 377.10s (0:06:17)
 ```
 
 ### bandit
@@ -487,11 +487,11 @@ FAIL  11 problem(s) in 3 workflow file(s)
 
  Test Files  29 passed (29)
       Tests  207 passed (207)
-   Start at  03:35:44
-   Duration  1.35s (environment 70%, tests 15%, import 12%, transform 2%)
+   Start at  03:50:38
+   Duration  1.41s (environment 69%, import 14%, tests 14%, transform 2%)
 
-    Isolate  29 workers spawned · ~584ms startup each (spawn + environment, per file)
-             at least ~307ms faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  29 workers spawned · ~616ms startup each (spawn + environment, per file)
+             at least ~324ms faster with isolate: false — reuses workers across files instead of one per file
 
 ```
 
@@ -515,7 +515,7 @@ dist/assets/inter-latin-mqLzvy-Z.woff2               48.26 kB
 dist/assets/index-CENGxAA7.css                       15.52 kB │ gzip:  3.78 kB
 dist/assets/index-Cg60kCAY.js                       282.16 kB │ gzip: 89.18 kB
 
-✓ built in 88ms
+✓ built in 89ms
 postbuild: 404.html, _headers
 ```
 
