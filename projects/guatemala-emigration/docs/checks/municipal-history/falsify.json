@@ -1,0 +1,8 @@
+{
+ "history_sd_within_departments": 0.76,
+ "outcome_sd_within_departments": 0.87,
+ "best_to_worst_reporting_needed": {
+  "estimate": 11.7,
+  "lower_end": 9.9
+ }
+}
