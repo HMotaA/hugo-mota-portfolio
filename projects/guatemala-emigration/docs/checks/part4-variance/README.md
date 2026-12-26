@@ -5,6 +5,7 @@
 **What changes:**
 - **Urban share:** 0.71 (0.59–0.86) per standard deviation, not 0.78 (0.63–0.97). With this kind of interval it now passes the adjustment for many comparisons (Holm p = 0.005; we had published 0.17).
 - **The other municipal conditions** move too, housing most: 1.12 (0.90–1.41), not 1.33 (1.08–1.64).
+- **When unknown departure years are filled in, every published rate rises,** by 1% to 17%. We had said that some fell.
 - **None of the 12 conditions passes when each department is left out in turn.** With 18 departments, that is the stricter test.
 
 **What does not change:**
@@ -77,7 +78,10 @@ It still passes the calibration rule, and the other two models never used this c
   corrected search gives 0.4639 in both.
 - **The department SD itself is uncertain:** 95% interval 0.39 to 0.95.
 
-**Not redone:** the robustness runs and the run without the add-back, whose municipal rows have the same fault; and the score on the 4 departments set aside, which would mean reading the sealed file again. Those 4 are not a clean holdout.
+**The side runs were fitted again too** (`docs/checks/part4-robustness/`). What we had said about filling in the unknown departure years was wrong: every rate rises (1% to 17%), and none falls. Without the add-back, the urban share
+passes Holm and housing no longer does.
+
+**Not redone:** the score on the 4 departments set aside, which would mean reading the sealed file again. Those 4 are not a clean holdout.
 
 **How it was missed.** The fit reported convergence. The audit card noted that the variances had not been read (C3, a flag), and nobody read them. **Rule for the next fit:** print every variance, and fail a fit whose variance is near 0
 until a second search agrees.

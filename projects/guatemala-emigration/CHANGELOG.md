@@ -10,7 +10,9 @@ Newest first. Every change gets an entry.
   When each department is left out in turn, none of the 12 conditions passes.
 - **What does not change:** everything about people. The rates by sex and age move by at most 1.2%, and the logistic model is still the one chosen.
 - **Checked** by a second program, written from scratch and run blind (`docs/checks/part4-replication/`). The 200 refits behind the intervals of the rates were repeated: in the middle group of each table, the interval is 0.90 to 1.02 times as wide.
-- **Not redone:** the robustness runs, the run without the add-back, and the score on the 4 departments set aside, which are not a clean holdout.
+- **Side runs fitted again** (`docs/checks/part4-robustness/`): with the unknown departure years filled in, every published rate rises by 1% to 17%; we had said that some fell. Without the add-back, the urban share passes Holm
+  and housing no longer does.
+- **Not redone:** the score on the 4 departments set aside, which are not a clean holdout.
 
 ## 2026-12-26: secret scan for the shared repository (branch feat/gtm-m9-shared)
 

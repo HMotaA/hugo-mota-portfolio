@@ -216,12 +216,14 @@ out themselves and every other emigrant, and a household whose 2018 members were
 band. Neither count is shown to be a bound, so the true association with size is not identified, and size stays
 reported but not read. Children reverse too (1.44 and 1.65 against 0.73 and 0.42).
 All 41 terms were refitted in that run, 36 of them not about size or children (corrected 2026-12-24: this said they
-were not). Two readings
-move with the way size is counted (descriptive, computed after). Age: the odds ratio of ages 25–29 is 5.77 without the
-add-back, against 9.79 with it. Municipal inputs: services (p = 0.03) and housing (p = 0.01) survive the Holm adjustment
-without the add-back, and do not with it; earlier emigration, education and farm work survive in both, and the urban
-share (p = 0.15) in neither. Outputs: `reports/robustez/sin_reagregar_*.csv`. **These municipal p-values come from the same faulty
-call and have not been recomputed** (2026-12-26): do not read them.
+were not). Three
+readings move with the way size is counted (descriptive, computed after). Years: the odds ratio of 2016 against 2008 is 2.05
+without the add-back, against 1.19 with it. Age: the odds ratio of ages 25–29 is 5.77 without the
+add-back, against 9.79 with it. Municipal inputs (corrected 2026-12-26, `docs/checks/part4-robustness/`): earlier
+emigration (Holm p = 0.02), education (p = 0.03), farm work (p = 0.01) and the urban share (p = 0.005) survive with and
+without the add-back. Housing survives in neither (p = 0.84 without it). Services does not survive with it (p = 0.13) and sits on
+the line without it (p = 0.051), so it is not read. The published fit had lost its department effect and gave
+services 0.03, housing 0.01 and the urban share 0.15. Published outputs: `reports/robustez/sin_reagregar_*.csv`.
 
 **Municipal inputs** (12 per-SD coefficients, descriptive, computed after; Holm adjustment across the 12): earlier
 emigration (adjusted p < 0.0001), the education index (p = 0.002) and the farm-work index (p = 0.0006) survive; the
@@ -231,23 +233,23 @@ association resting on 18 values, as in Part 2.
 
 ## 5. Robustness, people who left and were still abroad in 2018 (prereg §5; all with the amended map; `reports/robustez/`)
 
-**From the faulty fit corrected on 2026-12-26, and not redone** (`docs/checks/part4-variance/`). The rates of the main run hardly moved, so these comparisons between runs are
-unlikely to change much, but nobody has checked.
+**Corrected on 2026-12-26.** These runs were fitted again without the fault (`docs/checks/part4-robustness/`). The reading of run (b) was wrong and is replaced below;
+the files in `reports/robustez/` are as published.
 
 | Run | What changes | Model rates against the main run |
 |---|---|---|
-| (b) bounding run | emigrants with an unknown year (9999) given a year drawn from their municipality's declared years, 20 imputations | 1% to 12% higher in crossings 1, 2, 5, 6 and 7; 6% to 13% lower for "other" identity households (0.87 to 0.94 times) and up to 13% higher for the rest; 0.80 to 1.29 times by department (8% to 20% lower in departments 6, 20, 21 and 22); the 20 imputations differ by up to 2.2% (crossing 1) |
+| (b) bounding run | emigrants with an unknown year (9999) given a year drawn from their municipality's declared years, 20 imputations | 2% to 17% higher in crossings 1, 2, 5, 6 and 7; 2% to 15% higher in crossings 3 and 4, "other" identity households included; 1.01 to 1.14 times by department; the 20 imputations differ by up to 2.3% (crossing 1) |
 | Without unlisted households | households that declared more emigrants than they listed are left out | from 2.4% lower to 0.5% higher (crossings 1 and 2) |
-| Extended model | adult schooling added | from 3.9% lower to 3.0% higher (crossings 1 and 2) |
+| Extended model | adult schooling added | from 4.2% lower to 2.9% higher (crossings 1 and 2) |
 
 **What changes and what does not** (no pass rule was pre-registered for these runs). The pattern by sex, age, area
-and year is the same in all three. Run (b) adds departures the main run leaves out, so most rates rise; but the model
-is refitted, so rates for "other" identity households and four departments fall, and run (b) is not an upper bound
-for those cells.
+and year is the same in all three. Run (b) adds departures the main run leaves out, and every published rate rises, by 1% to 17%. An earlier version
+said that rates for "other" identity households and four departments fell. That came from dividing by a main run that had
+lost its department effect. Run (b) is still not a proven upper bound.
 
 **Adult schooling (extended model, crossing 9), "possibly shaped by who left":** schooling is the highest level
 among household members aged 25 and over in 2018, after the emigrants had gone. Men 20–29 in households whose adults
-had no schooling or only pre-primary left at 1.24% a year, against 0.21% where an adult had secondary school or more (model 0.63% and
+had no schooling or only pre-primary left at 1.24% a year, against 0.21% where an adult had secondary school or more (model 0.65% and
 0.25%). The "no adult aged 25+ or not declared" group is not a schooling level and is not read: for men 30–44 it
 shows 16.4% a year on 4,351 person-years, because a household whose only adult left has, by construction, no adult
 left to report.

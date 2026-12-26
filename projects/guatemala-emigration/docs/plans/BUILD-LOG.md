@@ -1132,6 +1132,8 @@ Nothing else in M3 waits on this choice.
 - **Repeated:** the comparison of the three models (exact Laplace REML): same winner.
   The 200 refits, with the department SD searched in each by a parabola on the fREML score: 79 of 286 intervals have an end that moves by more than 10% of the rate, none leaves out a published rate.
 - **A cold reviewer and a privacy check** read the correction before it was published; the reviewer found that the model comparison and the text of four sections also rested on the faulty fit.
-- **Not redone:** the robustness runs, the run without the add-back, and the score on the 4 departments set aside, which are not a clean holdout.
+- **Side runs fitted again** (`docs/checks/part4-robustness/`): with the unknown departure years filled in, every published rate rises by 1% to 17%; we had said that some fell. Without the add-back, the urban share passes Holm
+  and housing no longer does.
+- **Not redone:** the score on the 4 departments set aside, which are not a clean holdout.
 - **My mistake:** the audit card had flagged that the variances were not read (C3), and I left the flag instead of reading them. Lesson: "converged" is not evidence; read every variance, and confirm one near 0 by
   a second search.
