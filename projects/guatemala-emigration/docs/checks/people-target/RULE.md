@@ -72,3 +72,19 @@ specification is tried. Whatever comes out is reported, and nothing here replace
 base ignores growth and moves inside Guatemala after 2002. Municipal associations: never causes, never about people.
 
 Methods: `people_target.py`, `people.R`. No municipal count, rate, residual or fitted value is written to any file.
+
+## Amendment 1, 2026-12-26, before any result on the real counts was seen
+
+**What happened.** The Mac restarted at 09:14 and erased the working folder. The committed simulation check had already
+run and **passed once** (20 simulations; planted effects and planted 0 came back, coverage 0.946 and 0.950, missing
+offset caught). The fits to the real counts were under way or finished; their output was never opened and is lost.
+
+**Change: the engine of the refits, to finish in time.** The simulations, the 18 leave-one-department-out refits, the two
+explanatory runs and the refit with log(people) as a term use `mgcv::bam` with `fREML`, the engine of the study's own
+200 refits (`src/part2.py`). The 10 full fits stay on `gam` with `REML`. A timing test on made-up data had shown the two
+engines within 0.00002 of each other.
+
+**New check, before the simulation check:** both engines on 20 simulated data sets (2 per theme model). Every one of the
+12 coefficients must agree within 0.001, or the real step refuses to run.
+
+**Unchanged:** data, models, 20 simulations, 18 refits, bars, seeds and the reading rule. The simulation check runs again.

@@ -1,8 +1,9 @@
 # Poisson multilevel models of emigrant counts with a log(base) offset, one per line of a spec file ("name<TAB>t1,t2").
 # The formula is that of src/glmm.R (department and municipality random effects, REML); only the family and offset differ.
 # Real counts are read from the study's own table and never written; every output is a coefficient or an aggregate.
-# Usage: Rscript people.R mode inputs.csv dataset.csv spec.tsv out.csv [count base | reps seed effect offset]
-#   fit   count base            own estimates of each model
+# Usage: Rscript people.R mode inputs.csv dataset.csv spec.tsv out.csv [count base engine | reps seed effect offset]
+#   fit   count base engine     estimates of each model (engine: gam = REML, bam = fREML)
+#   engine reps seed 0.3 TRUE   both engines on the same simulated counts
 #   diag  count base edges.csv  overdispersion, convergence and residual checks, one row per model
 #   plant reps seed effect offset   counts simulated from known coefficients (no real count is used)
 suppressMessages(library(mgcv))
@@ -17,9 +18,10 @@ d$muni <- factor(d$muni_2002)
 spec <- read.delim(args[4], header = FALSE, col.names = c("name", "terms"), stringsAsFactors = FALSE)
 RE <- "+ s(departamento, bs = 're') + s(muni, bs = 're')"
 
-fit_one <- function(terms, data, offset = TRUE, extra = "") {
+fit_one <- function(terms, data, offset = TRUE, extra = "", engine = "gam") {
   f <- as.formula(paste("y ~", paste(terms, collapse = " + "), extra, RE, if (offset) "+ offset(log(base))"))
-  gam(f, family = poisson, data = data, method = "REML")
+  if (engine == "bam") bam(f, family = poisson, data = data, method = "fREML") else
+    gam(f, family = poisson, data = data, method = "REML")
 }
 table_of <- function(fit, name, terms) {
   se <- sqrt(diag(fit$Vp))
@@ -46,7 +48,7 @@ diag_one <- function(name, terms, w) {
   sims <- replicate(2000, rpois(nrow(d), exp(eta + rnorm(nrow(d), 0, sd_muni))))
   pit <- rowMeans(sims < d$y) + runif(nrow(d)) * rowMeans(sims == d$y)
   z <- (u - mean(u)) / sd(u)
-  free <- fit_one(terms, d, extra = "+ log(base)")
+  free <- fit_one(terms, d, extra = "+ log(base)", engine = "bam")
   perm <- replicate(999, moran(sample(u), w))
   i <- moran(u, w)
   data.frame(modelo = name, converge = fit$converged, gradiente_max = max(abs(fit$outer.info$grad)),
@@ -71,14 +73,19 @@ plant_one <- function(name, terms, own, rep, seed, effect, offset) {
   dep <- rnorm(nlevels(d$departamento), 0, 0.4)
   s$y <- rpois(nrow(d), s$base * exp(log(0.0155) + as.matrix(d[terms]) %*% beta + dep[as.integer(d$departamento)] +
                                        rnorm(nrow(d), 0, 0.5)))
-  out <- table_of(fit_one(terms, s, offset), name, terms[seq_len(own)])
+  out <- table_of(fit_one(terms, s, offset, engine = "bam"), name, terms[seq_len(own)])
+  if (mode == "engine") {
+    g <- table_of(fit_one(terms, s, offset), name, terms[seq_len(own)])
+    out$estimado_gam <- g$estimado
+    out$ee_gam <- g$ee
+  }
   out$verdad <- unname(beta[seq_len(own)])
   out$rep <- rep
   out
 }
 
 rows <- list()
-if (mode == "plant") {
+if (mode %in% c("plant", "engine")) {
   reps <- as.integer(strsplit(args[6], ":")[[1]])
   for (r in reps[1]:reps[2]) for (i in seq_len(nrow(spec))) {
     own <- if (spec$name[i] %in% c("Geography", "Identity")) 2 else 1
@@ -102,7 +109,7 @@ if (mode == "plant") {
   for (i in seq_len(nrow(spec))) {
     terms <- strsplit(spec$terms[i], ",")[[1]]
     rows[[i]] <- if (mode == "diag") diag_one(spec$name[i], terms, w) else
-      table_of(fit_one(terms, d), spec$name[i], terms)
+      table_of(fit_one(terms, d, engine = args[8]), spec$name[i], terms)
   }
 }
 write.csv(do.call(rbind, rows), args[5], row.names = FALSE)

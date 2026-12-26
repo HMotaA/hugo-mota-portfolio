@@ -3,8 +3,9 @@
 Descriptive, computed after the results. The method and the reading rule are in RULE.md, committed before any
 coefficient. Run from the project root, in this order:
     .venv/bin/python docs/checks/people-target/people_target.py base    # the 2002 population against the printed totals
+    .venv/bin/python docs/checks/people-target/people_target.py engine  # the faster engine against gam, simulated counts
     .venv/bin/python docs/checks/people-target/people_target.py plant   # simulated counts only
-    .venv/bin/python docs/checks/people-target/people_target.py real    # the real counts; refuses if plant did not pass
+    .venv/bin/python docs/checks/people-target/people_target.py real    # the real counts; refuses if a check did not pass
 """
 
 import json
@@ -31,6 +32,7 @@ COUNT, HOUSEHOLDS_WITH = "emigrantes_2008_2018", "hogares_emig_2008_2018"
 PEOPLE, HOUSEHOLDS = "a1__poblacion_total", "hogares"
 WORKERS = 4
 REPS = 20
+SAME = 0.001  # RULE.md, amendment 1
 EFFECT = 0.3
 KEYS = [(theme, t) for theme, own in NODES.items() for t in own]
 Spec = list[tuple[str, list[str]]]
@@ -113,6 +115,17 @@ def plant(inputs: pd.DataFrame, specs: Spec) -> None:
     print(out.round(3).to_string(), json.dumps(verdict), sep="\n")  # noqa: T201
 
 
+def engine(inputs: pd.DataFrame, specs: Spec) -> None:
+    """Compare bam (fREML) with gam (REML) on 20 simulated data sets, 2 per theme model."""
+    seed = str(SEED + 200_000)
+    t = pd.concat(parallel([lambda s=s: run("engine", inputs, [s], "1:2", seed, str(EFFECT), "TRUE") for s in specs]))
+    worst = float((t["estimado"] - t["estimado_gam"]).abs().max())
+    verdict = {"data_sets": 2 * len(specs), "largest_difference": round(worst, 7),
+               "largest_se_ratio_gap": round(float((t["ee"] / t["ee_gam"] - 1).abs().max()), 5), "pass": worst < SAME}
+    (HERE / "engine.json").write_text(json.dumps(verdict, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps(verdict))  # noqa: T201
+
+
 def reading(row: pd.Series) -> str:
     """Apply RULE.md to one coefficient."""
     why = []
@@ -138,12 +151,13 @@ def log_rate(inputs: pd.DataFrame, data: pd.DataFrame, specs: Spec) -> pd.Series
 
 def real(inputs: pd.DataFrame, data: pd.DataFrame, specs: Spec) -> None:
     """Fit the 10 theme models to the real counts, 18 leave-one-department-out refits, checks and the reading."""
-    if not json.loads((HERE / "plant.json").read_text(encoding="utf-8"))["pass"]:
-        raise SystemExit("plant.json did not pass: the real counts are not read")
+    for check in ("engine.json", "plant.json"):
+        if not json.loads((HERE / check).read_text(encoding="utf-8"))["pass"]:
+            raise SystemExit(f"{check} did not pass: the real counts are not read")
     departments = sorted(inputs["departamento"].unique())
     parts = [inputs, *(inputs[inputs["departamento"] != g] for g in departments)]
-    jobs = [lambda p=p: run("fit", p, specs, COUNT, PEOPLE) for p in parts]
-    jobs += [lambda c=c, b=b: run("fit", inputs, specs, c, b)
+    jobs = [lambda p=p: run("fit", p, specs, COUNT, PEOPLE, "gam" if p is inputs else "bam") for p in parts]
+    jobs += [lambda c=c, b=b: run("fit", inputs, specs, c, b, "bam")
              for c, b in ((COUNT, HOUSEHOLDS), (HOUSEHOLDS_WITH, PEOPLE))]
     jobs += [lambda s=s: run("diag", inputs, [s], COUNT, PEOPLE, "data/derived/vecinos_2002.csv") for s in specs]
     tables = parallel(jobs)
@@ -176,7 +190,7 @@ def real(inputs: pd.DataFrame, data: pd.DataFrame, specs: Spec) -> None:
 
 
 def main() -> None:
-    """Run one step: base, plant or real."""
+    """Run one step: base, engine, plant or real."""
     step = sys.argv[1]
     os.environ.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
     os.environ[LOG_VAR] = str(HERE / f"r_stderr_{step}.log")
@@ -188,7 +202,9 @@ def main() -> None:
     frame = model_frame(data, pd.read_csv("data/derived/geo_2002.csv"), load_config(Path("config/themes.json")))
     inputs = frame.drop(columns=["y", "n"])
     specs = [s for s in model_specs() if "_directo" not in s[0]]
-    if step == "plant":
+    if step == "engine":
+        engine(inputs, specs)
+    elif step == "plant":
         plant(inputs, specs)
     elif step == "real":
         real(inputs, data, specs)
