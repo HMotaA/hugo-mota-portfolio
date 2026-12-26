@@ -1,0 +1,14 @@
+"model","gain","lo","hi","beats"
+"c",-0.01,-0.81,0.59,FALSE
+"d",0.19,-0.55,0.79,FALSE
+"a",-0.56,-1.1,0.02,FALSE
+"e",-0.46,-1.25,0.09,FALSE
+"e_lineal",0.23,-0.26,0.66,FALSE
+"e#2",-0.46,-1.25,0.09,FALSE
+"e_lineal#2",0.25,-0.26,0.71,FALSE
+"e#3",-0.46,-1.25,0.09,FALSE
+"e_lineal#3",0.31,-0.14,0.7,FALSE
+"e#4",-0.38,-1.16,0.09,FALSE
+"e_lineal#4",0.22,-0.26,0.65,FALSE
+"e_scaled",-0.46,-1.25,0.08,FALSE
+"e_lineal_scaled",0.32,-0.13,0.7,FALSE
