@@ -12,6 +12,12 @@ Newest first. Every change gets an entry.
 - **The assistant's database** can use at most 1 GB of temporary disk.
 - No published number changes.
 
+## 2026-12-26: tests for errors that nothing would have caught (branch feat/gtm-m9-test-gaps)
+
+- A hunt planted 147 errors in the code; 37 showed real gaps in the tests. The gaps in seven modules now have tests.
+- `src/dataset.py` refuses a municipality with no 2002 row; it used to give it blank inputs without a word. The published
+  data has none, and builds to the same bytes.
+
 ## 2026-12-26: secret scan for the shared repository (branch feat/gtm-m9-shared)
 
 - **Secret scan:** gitleaks runs on every push and pull request, over the commits they bring.
