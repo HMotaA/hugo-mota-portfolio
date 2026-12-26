@@ -2,6 +2,18 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-26: Part 4 corrected, its fit had lost the department effect (branch feat/gtm-m9-part4-fix)
+
+- **What was wrong:** the published fit of Part 4 had lost its effect for departments while the software reported success. The odds ratios of the municipality's 2002 conditions were wrong
+  ([what changed](docs/checks/part4-variance/README.md)).
+- **What changes:** the urban share is 0.71 (0.59 to 0.86) per standard deviation, not 0.78, and passes a Holm adjustment with the model's own interval (p = 0.005; we had published 0.17). Housing falls from 1.33 to 1.12.
+  When each department is left out in turn, none of the 12 conditions passes.
+- **What does not change:** everything about people. The rates by sex and age move by at most 1.2%, and the logistic model is still the one chosen.
+- **Checked** by a second program, written from scratch and run blind (`docs/checks/part4-replication/`). The 200 refits behind the intervals of the rates were repeated: in the middle group of each table, the interval is 0.90 to 1.02 times as wide.
+- **Side runs fitted again** (`docs/checks/part4-robustness/`): with the unknown departure years filled in, every published rate rises by 1% to 17%; we had said that some fell. Without the add-back, the urban share passes Holm
+  and housing no longer does.
+- **Not redone:** the score on the 4 departments set aside, which are not a clean holdout.
+
 ## 2026-12-26: secret scan for the shared repository (branch feat/gtm-m9-shared)
 
 - **Secret scan:** gitleaks runs on every push and pull request, over the commits they bring.

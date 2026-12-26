@@ -1122,3 +1122,18 @@ Nothing else in M3 waits on this choice.
   uploads a preview of that site, and the plan says deployment stays as it is. The change is ready in
   `docs/checks/shared-ci/cbl-workflow.patch`; it also needs `requirements.lock`, made with `uv pip compile
   requirements.txt --generate-hashes --universal --python-version 3.14`.
+
+### Part 4's lost department effect, corrected (branch feat/gtm-m9-part4-fix, 2026-12-26)
+
+- **What was wrong:** `bam(fREML, discrete = TRUE)` stopped with the department SD at 0.02 on 2.28 million sparse rows and reported convergence. The best answer is 0.60, 25 score units better.
+- **Method:** the same model, with the two SDs found by a direct search of the fREML score (`docs/checks/part4-variance/fit.R`); intervals leaving out each department in turn (jackknife, t with
+  17 degrees of freedom); Holm over the 12 municipal inputs. Checked on made-up data with known SDs, and by a second program written from scratch (penalised Newton steps, Laplace REML, Nelder-Mead), run blind: 0.591.
+- **What changed:** the municipal rows of Part 4, and the sentences that used them. Rates by sex and age move by at most 1.2%.
+- **Repeated:** the comparison of the three models (exact Laplace REML): same winner.
+  The 200 refits, with the department SD searched in each by a parabola on the fREML score: 79 of 286 intervals have an end that moves by more than 10% of the rate, none leaves out a published rate.
+- **A cold reviewer and a privacy check** read the correction before it was published; the reviewer found that the model comparison and the text of four sections also rested on the faulty fit.
+- **Side runs fitted again** (`docs/checks/part4-robustness/`): with the unknown departure years filled in, every published rate rises by 1% to 17%; we had said that some fell. Without the add-back, the urban share passes Holm
+  and housing no longer does.
+- **Not redone:** the score on the 4 departments set aside, which are not a clean holdout.
+- **My mistake:** the audit card had flagged that the variances were not read (C3), and I left the flag instead of reading them. Lesson: "converged" is not evidence; read every variance, and confirm one near 0 by
+  a second search.

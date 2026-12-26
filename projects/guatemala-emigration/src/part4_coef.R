@@ -13,6 +13,8 @@ for (k in c(keys, "dep", "muni_2002")) tr[[k]] <- factor(tr[[k]])
 f <- as.formula(paste("cbind(ev, py - ev) ~",
                       paste(c(keys, inputs, "s(dep, bs = \"re\")", "s(muni_2002, bs = \"re\")"), collapse = " + ")))
 t0 <- proc.time()[["elapsed"]]
+# Known fault (2026-12-26): this call loses the department variance on many sparse rows and still reports convergence.
+# Use docs/checks/part4-variance/fit.R for any new fit; this one is kept because it made the published numbers.
 fit <- bam(f, family = binomial, data = tr, method = "fREML", discrete = TRUE, nthreads = 8)
 secs <- proc.time()[["elapsed"]] - t0
 k <- seq_len(fit$nsdf)[-1]
