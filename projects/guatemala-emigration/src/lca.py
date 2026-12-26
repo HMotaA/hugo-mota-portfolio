@@ -1,5 +1,6 @@
 """Latent class analysis by EM on answer-pattern counts (design-part3 §3): no LCA package is installed."""
 
+import warnings
 from typing import Any
 
 import numpy as np
@@ -25,14 +26,19 @@ def log_joint(x: np.ndarray, pi: np.ndarray, theta: list[np.ndarray]) -> np.ndar
 
 
 def em(x: np.ndarray, counts: np.ndarray, pi: np.ndarray, theta: list[np.ndarray]) -> dict[str, Any]:
-    """Run EM from a start until the relative log-likelihood change is below TOL or MAX_ITER; floor at FLOOR."""
+    """Run EM from a start until the relative log-likelihood change is below TOL or MAX_ITER; floor at FLOOR.
+
+    `converged` is False when the run stopped at MAX_ITER.
+    """
     path = []
+    converged = False
     for _ in range(MAX_ITER):
         lj = log_joint(x, pi, theta)
         top = lj.max(axis=1, keepdims=True)
         lse = top[:, 0] + np.log(np.exp(lj - top).sum(axis=1))
         path.append(float(counts @ lse))
         if len(path) > 1 and abs(path[-1] - path[-2]) < TOL * abs(path[-2]):
+            converged = True
             break
         w = counts[:, None] * np.exp(lj - lse[:, None])
         pi = np.maximum(w.sum(axis=0) / counts.sum(), FLOOR)
@@ -45,13 +51,16 @@ def em(x: np.ndarray, counts: np.ndarray, pi: np.ndarray, theta: list[np.ndarray
             m = np.maximum(m / np.maximum(w.sum(axis=0), FLOOR)[:, None], FLOOR)
             new.append(m / m.sum(axis=1, keepdims=True))
         theta = new
-    return {"ll": path[-1], "pi": pi, "theta": theta, "path": path}
+    return {"ll": path[-1], "pi": pi, "theta": theta, "path": path, "converged": converged}
 
 
 def fit(  # noqa: PLR0913 - one run's inputs, passed explicitly
     x: np.ndarray, counts: np.ndarray, levels: list[int], k: int, rng: np.random.Generator, starts: int
 ) -> dict[str, Any]:
-    """Best of `starts` EM runs (highest final log-likelihood; the first wins a tie), starts drawn in order from rng."""
+    """Best of `starts` EM runs (highest final log-likelihood; the first wins a tie), starts drawn in order from rng.
+
+    Warns when the run it returns stopped at MAX_ITER: its log-likelihood was still rising.
+    """
     best = None
     for _ in range(starts):
         res = em(x, counts, *start(levels, k, rng))
@@ -59,6 +68,9 @@ def fit(  # noqa: PLR0913 - one run's inputs, passed explicitly
             best = res
     if best is None:
         raise ValueError("starts must be at least 1")
+    if not best["converged"]:
+        warnings.warn(f"LCA with {k} classes: the best of {starts} EM runs stopped at {MAX_ITER} iterations",
+                      RuntimeWarning, stacklevel=2)
     return best
 
 
