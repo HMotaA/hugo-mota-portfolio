@@ -152,7 +152,7 @@ def open_rows() -> list[dict]:
             p4,
             "src/part4_ml.py",
             "scikit-learn MLPClassifier, 5 seeds",
-            "no optimum is claimed: a network has many; its seed spread is published and part4/mlp_warnings.py read the flags",
+            "no optimum is claimed: a network has many; its seed spread is published, its flags were read",
         ),
         (
             "PRED-d",
@@ -173,8 +173,8 @@ def open_rows() -> list[dict]:
             "docs/results-part2.md",
             "src/spatial_refits.py",
             "mgcv gam REML with a map term",
-            "reused, not rerun: docs/checks/replication-2 redid all 200 subsets with laml.py; 20 of 24 shares equal, none "
-            "crosses 80%",
+            "reused, not rerun: docs/checks/replication-2 redid all 200 subsets with laml.py; 20 of 24 shares equal, "
+            "none crosses 80%",
         ),
     ]
     keys = ("fit_id", "doc", "script", "tool", "note")

@@ -4,12 +4,14 @@ Usage, from the project root: .venv/bin/python docs/checks/fit-audit/mixtures.py
 Steps: muni (diagonal and full mixtures, k = 1 to 9), ari (the 200 bootstrap refits with 5 and with 50 starts),
 homes (latent classes, counts rebuilt in memory for the 18 development departments), homes_ari.
 """
+# ruff: noqa: E402, S608
 
 import json
 import os
 import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -28,8 +30,8 @@ from src import gmm_full_check as full_check
 from src import gmm_types as gt
 from src import household_types as ht
 from src import lca
-from src.part4_data import municipal_inputs
 from src.part2 import model_frame
+from src.part4_data import municipal_inputs
 from src.predict_base import EARLIER, INPUTS
 from src.themes import load_config
 
@@ -73,7 +75,7 @@ def search(args: tuple[str, int, int, int]) -> list[tuple[float, float, list[int
         ).fit(x)
         out.append((float(m.score(x) * len(x)), spread(m), m.predict(x).tolist()))
     top = [max(o for o in out if o[1] >= f) for f in (SMALLEST, *WIDER) if any(o[1] >= f for o in out)]
-    return top + [max(out, key=lambda o: o[0])]
+    return [*top, max(out, key=lambda o: o[0])]
 
 
 def muni(scratch: Path, processes: int) -> None:
@@ -89,7 +91,7 @@ def muni(scratch: Path, processes: int) -> None:
                 cuts = np.linspace(0, total, 21).astype(int)
                 got = [
                     g
-                    for part in pool.map(search, [(kind, k, a, b) for a, b in zip(cuts, cuts[1:], strict=False)])
+                    for part in pool.map(search, [(kind, k, a, b) for a, b in pairwise(cuts)])
                     for g in part
                 ]
                 real = max([(old, spread(fit), label.tolist()), *(g for g in got if g[1] >= SMALLEST)])
@@ -187,7 +189,7 @@ def ari(scratch: Path, processes: int) -> None:
             worst, over = int(gaps.argmax()), int((gaps > LIMIT).sum())
             side = (few >= gt.ARI_MIN) == (both >= gt.ARI_MIN)
             note = (
-                f"{over} of 200 refits stop more than {LIMIT:.0f} unit short (criteria: the worst one); median agreement "
+                f"{over} of 200 refits stop more than {LIMIT:.0f} unit short (criteria: the worst); median agreement "
                 f"with the published types {few:.3f} -> {best:.3f}; best refits with the best types {both:.3f}; "
                 f"the 0.8 test {'does not change' if side else 'CHANGES'}"
             )
@@ -245,7 +247,7 @@ def two(_scratch: Path, _: int) -> None:
 class OnlyDevelopment:
     """A connection that adds the development departments' filter to every reading of a raw file."""
 
-    def __init__(self, con: Any, dev: str) -> None:
+    def __init__(self, con: Any, dev: str) -> None:  # noqa: ANN401 - duckdb is imported late
         """Keep the connection and the list of department codes."""
         self.con, self.dev = con, dev
         self.executemany = con.executemany
@@ -336,12 +338,12 @@ def homes(scratch: Path, processes: int) -> None:
                 if (
                     name in shown
                     and k in shown[name].index
-                    and abs(lca.bic(old["ll"], k, ht.LEVELS, c.sum()) - shown[name].loc[k, "bic"]) > 1e-3
+                    and abs(lca.bic(old["ll"], k, ht.LEVELS, c.sum()) - shown[name].loc[k, "bic"]) > 1e-3  # noqa: PLR2004
                 ):
                     raise ValueError(f"{name}, {k} classes: the published BIC does not come back")
                 label = lca.posterior(ht.X, old["pi"], old["theta"]).argmax(axis=1)
                 cuts = np.linspace(0, HOME_STARTS, 21).astype(int)
-                got = list(pool.map(home_search, [(c, k, a, b) for a, b in zip(cuts, cuts[1:], strict=False)]))
+                got = list(pool.map(home_search, [(c, k, a, b) for a, b in pairwise(cuts)]))
                 got.append((*em(c, k, rng, (old["pi"], old["theta"]))[:2], 1))
                 polished = got[-1][0]
                 top = max(got, key=lambda g: g[0])
@@ -349,8 +351,8 @@ def homes(scratch: Path, processes: int) -> None:
                 agree = lca.weighted_ari(label, new, c.astype(int))
                 bic[k], size[k] = lca.bic(top[0], k, ht.LEVELS, c.sum()), int(np.bincount(new, c, minlength=k).min())
                 note = (
-                    f"BIC {lca.bic(old['ll'], k, ht.LEVELS, c.sum()):.0f} -> {bic[k]:.0f}; {polished - old['ll']:.1f} of "
-                    f"the gap is the published start stopped early; agreement of the types (ARI over households) "
+                    f"BIC {lca.bic(old['ll'], k, ht.LEVELS, c.sum()):.0f} -> {bic[k]:.0f}; {polished - old['ll']:.1f} "
+                    f"of the gap is the published start stopped early; agreement of the types (ARI over households) "
                     f"{agree:.3f}; patterns that change type {pattern_changes(label, new, c)} of {int((c > 0).sum())}"
                 )
                 rows.append(

@@ -2,6 +2,7 @@
 
 Usage, from the project root: .venv/bin/python docs/checks/fit-audit/plant.py <scratch>   (writes plant.csv here)
 """
+# ruff: noqa: E402, S603, S607
 
 import os
 import subprocess

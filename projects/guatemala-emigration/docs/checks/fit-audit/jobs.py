@@ -1,4 +1,5 @@
-"""The mixed models of check A (RULE.md): data, terms and published estimate of each, built from the study's own code."""
+"""The mixed models of check A (RULE.md): data, terms and published estimate, built by the study's own code."""
+# ruff: noqa: E402, PLC0415
 
 import json
 import sys
@@ -101,11 +102,11 @@ def part2_jobs(frame: pd.DataFrame) -> Iterator[Job]:
             )
 
 
-def fold_jobs(
+def fold_jobs(  # noqa: PLR0913 - one published run's inputs
     data: pd.DataFrame,
     geo: pd.DataFrame,
     config: dict,
-    prefix: str,  # noqa: PLR0913
+    prefix: str,
     hist: pd.DataFrame | None = None,
     pred: pd.DataFrame | None = None,
 ) -> Iterator[Job]:
@@ -247,7 +248,7 @@ def history_jobs(data: pd.DataFrame, geo: pd.DataFrame, config: dict, frame: pd.
 
 
 def shape_jobs(scratch: Path) -> Iterator[Job]:
-    """The five tests of urban-shape and their versions with a map term."""
+    """Yield the five tests of urban-shape and their versions with a map term."""
     import run as us
     import shape_lib as sl
 

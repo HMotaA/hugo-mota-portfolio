@@ -4,6 +4,7 @@ The criterion of mgcv `gam(..., method = "REML")` up to a constant, written from
 random effects enter only through the covariance V of the linear predictor, so an SD of exactly 0 is allowed.
 Inner step: penalised Newton. Outer step: Nelder-Mead from the published SDs, from spread starts and from a grid.
 """
+# ruff: noqa: E402, PLR2004
 
 import itertools
 import os
@@ -100,7 +101,7 @@ class Model:
         if published is not None:
             starts.insert(0, np.clip(published, LOW, HIGH))
         if thorough:
-            values = GRID if k < 3 else GRID[1:]  # noqa: PLR2004 - four levels are enough for three or more SDs
+            values = GRID if k < 3 else GRID[1:]
             points = [np.array(p) for p in itertools.product(values, repeat=k)]
             starts += sorted(points, key=self.crit, reverse=True)[:2]
         found = []

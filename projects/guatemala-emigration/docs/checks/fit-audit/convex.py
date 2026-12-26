@@ -4,6 +4,7 @@ Usage, from the project root: .venv/bin/python docs/checks/fit-audit/convex.py <
 The studies' own code is run; every GLM that it fits is watched. The gap is half the Newton decrement: how much
 log-likelihood is still to gain. It is computed from the counts and inputs, not read from statsmodels.
 """
+# ruff: noqa: E402
 
 import sys
 from pathlib import Path

@@ -5,6 +5,7 @@ Usage, from the project root (resumable, one file per fold in <scratch>/gp; fitt
   .venv/bin/python docs/checks/fit-audit/gp.py rows <scratch>
 The likelihood is written here from its formula; the study uses scikit-learn's.
 """
+# ruff: noqa: E402
 
 import json
 import os

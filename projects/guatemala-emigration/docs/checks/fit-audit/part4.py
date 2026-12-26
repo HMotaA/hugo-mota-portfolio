@@ -3,9 +3,10 @@
 Usage, from the project root: .venv/bin/python docs/checks/fit-audit/part4.py <step> <scratch> [processes]
 Steps: load (the development cells into one compact file), run (resumable), rows.
 The published `bam(fREML, discrete = TRUE)` works on a linearised model with rounded inputs. Here the restricted
-likelihood of the same model is computed from every cell: the cells enter through their totals by municipality and trait,
+likelihood of the same model is computed from every cell: the cells enter through totals by municipality and trait,
 so nothing is rounded. SDs by Nelder-Mead from two or three starts, one of them the published answer.
 """
+# ruff: noqa: E402, S603, S607
 
 import json
 import os
@@ -61,7 +62,7 @@ def load(scratch: Path) -> None:
 
 
 @njit(cache=True)
-def totals(codes, muni, dep, py, ev, trait, place, by_sex, keep):  # type: ignore[no-untyped-def]  # noqa: ANN001, ANN201, PLR0913
+def totals(codes, muni, dep, py, ev, trait, place, by_sex, keep):  # type: ignore[no-untyped-def]  # noqa: ANN001, ANN201, C901, PLR0913
     """Return the log-likelihood, gradients and weight totals by trait, municipality and (for one slope) department."""
     nt, nm, nd = len(trait), len(place), len(by_sex)
     g_t, g_m, w_m = np.zeros(nt), np.zeros(nm), np.zeros(nm)
@@ -282,7 +283,7 @@ def run(scratch: Path, processes: int, text: str = "") -> None:
 
 
 def bakeoff(scratch: Path, got: dict[str, dict], which: str) -> dict[str, dict[str, float]]:
-    """Return the held-out scores of the logistic model, raw and recalibrated, from the published calls or the best fits."""
+    """Return the held-out scores of the logistic model, raw and recalibrated, from the published calls or the best."""
     raw, cal, py, ev = [], [], [], []
     for name in (n for n in got if n.startswith("P4-fold-")):
         g = got[name]["left_out"][0]
@@ -433,4 +434,4 @@ if __name__ == "__main__":
     if step == "run":
         run(folder, int(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else "")  # noqa: PLR2004
     else:
-        {"load": lambda s: load(s), "rows": rows}[step](folder)
+        {"load": load, "rows": rows}[step](folder)

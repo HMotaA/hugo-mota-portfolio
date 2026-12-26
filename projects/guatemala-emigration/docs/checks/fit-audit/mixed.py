@@ -3,6 +3,7 @@
 Usage, from the project root (resumable: one small file per model in <scratch>/mixed, coefficients and SDs only):
   .venv/bin/python docs/checks/fit-audit/mixed.py <scratch> <processes> [text the id must contain]
 """
+# ruff: noqa: E402, S603
 
 import json
 import os

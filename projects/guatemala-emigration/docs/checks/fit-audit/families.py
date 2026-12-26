@@ -5,6 +5,7 @@ Steps: jackknife, poisson, nb, simulated, bias, linear, bam, subsets (after bam)
 Binomial refits use the compiled fitter of interval-coverage/fitter.py (same criterion as laplace.py), each started
 from five places that include SDs near 0; the best is kept. Poisson and negative binomial refits use laplace.py.
 """
+# ruff: noqa: E402
 
 import importlib.util
 import json
@@ -478,7 +479,7 @@ def bam(scratch: Path, processes: int) -> None:
 
 
 def linear(scratch: Path, _: int) -> None:
-    """Second path of people-target: linear mixed models by statsmodels, beside the exact REML profile on a fine grid."""
+    """Second path of people-target: linear mixed models by statsmodels, beside an exact REML profile."""
     data, geo, config = jb.tables()
     f = part2.model_frame(data, geo, config)
     at = data.set_index("muni_2002")
