@@ -125,7 +125,9 @@ an earlier run had already shown three of them):
   every department, and the data suggest it is not (estimated standard deviation 0.24). With a standard deviation of 0.15 it
   contained the truth 90% of the time, and with 0.3, 78%, not 95%. Leaving out departments gave 93% to 94%. The best by the plan's
   rule is the random slope with a t distribution on 17 degrees of freedom: −0.22 (−0.42 to −0.01), p = 0.039, which does not survive
-  a Holm adjustment. For earlier emigration, the interval that leaves out departments is somewhat too wide.
+  a Holm adjustment. For earlier emigration, the interval that leaves out departments is somewhat too wide. A referee asked for harder cases:
+  with neighbours that resemble each other, heavy-tailed slopes and slopes that vary for the other terms too, the recommended interval
+  still contained the truth 94% to 95% of the time, and the published one 81% to 86%.
 - **How to read it:** the four associations are suggestive, and the urban share is the firmest of them. The pre-registered
   labels stand, because rules come before results.
 
@@ -137,6 +139,35 @@ its emigrant households than the other. Two rough extrapolations, from Mexico an
 to 8%. That would not explain the whole association, but 3% is enough for the interval that leaves departments out to include no
 association (`docs/checks/undercount/README.md`). We found no source that says where whole
 households left from.
+
+## Three more questions, asked after the results (exploratory, 2026-12-26)
+
+Each has a rule committed before its results. None gives a new finding.
+
+**Does it hold for emigrants per 1,000 people?** The plan promised this target and it was never run (`docs/checks/people-target/`). No sign
+changes, and the four associations move by 17% or less. But with departments left out, the intervals of the urban share, −0.24 (−0.50 to
++0.01), and of earlier emigration, +0.64 (−0.07 to +1.34), now reach 0. What shifts them is dividing by the people of 2002 instead of the
+households of 2018, not counting people instead of households.
+
+**Is the urban pattern a straight line?** No bend is detectable, and neither is a link with the distance to large towns among rural
+municipalities (`docs/checks/urban-shape/`). Only large departures could have been seen: a bend about half as large as the whole fall. Education's
+association shows no detectable change with earlier emigration. In a bootstrap made for few departments, the urban share (p = 0.045) and earlier emigration
+(p = 0.018) keep intervals that exclude 0; education and the border distance do not. None survives Holm over the four.
+
+**How uneven would the undercount have to be?** (`docs/checks/bias-analysis/`)
+
+| Finding | A gap in recording that removes the estimate | A gap that brings the published interval to no association |
+|---|---|---|
+| Urban share | 20 points more urban records 19% fewer | 10% fewer |
+| Earlier emigration | about 10% recorded in low departments, 100% in high ones | 3.4 points higher records 36% more |
+| Education | 1 SD higher records 24% more | 5% more |
+| Distance to the border | about 100% recorded near, 15% far | 16 km farther records 2% fewer |
+| Women against men (Part 4) | women recorded 77% less often | 69% less often |
+
+- **Most fragile:** the border distance, then education: the published interval includes no association in 62% and 51% of the draws.
+- **Most solid:** the gap between men and women, in none. If women are recorded 30% less often, an assumption, its odds ratio is 0.33 instead of 0.23.
+- **With departments left out,** a gap of 2% is enough for the urban share.
+- **The likeliest direction** is that all five are somewhat overstated. That comes from the assumptions, not from data on who is missing.
 
 ## Residual checks (diagnostic, computed after; `docs/rule-residuals.md`, B-018)
 
@@ -297,10 +328,9 @@ the split municipalities; 5 in 2009–2018. All 14 are department-subset refits,
 
 ## Promised and not run (2026-12-25)
 
-The study plan promised three more outputs that were never made (`docs/plans/FINAL-REVIEW.md` F18). The
-review plan leaves them not run and says so:
-- **The secondary target,** emigrants who left in 2008–2018 per 1,000 people counted in 2002. Nothing here says whether
-  the findings hold for the number of emigrants instead of the share of households.
+The study plan promised three more outputs that were not made (`docs/plans/FINAL-REVIEW.md` F18). The review plan left them not run and
+said so; one was run a day later:
+- **The secondary target,** emigrants who left in 2008–2018 per 1,000 people counted in 2002, was run on 2026-12-26 ("Three more questions", above).
 - **Each theme's own prediction gain beyond earlier emigration.** The theme models hold earlier
   emigration fixed (for distance and identity, only in their direct models), but no run measures how much one theme
   improves a prediction.

@@ -188,3 +188,17 @@ def test_two_types_words_follow_the_check() -> None:
     assert 0.7 < t["test_pass_rate"] < 0.8
     assert 0.45 < t["share_at_least_0.8"] < 0.55  # "about half", on the site
     assert "in only about half of the resamples" in words("site/src/findings/words.ts")
+
+
+def test_people_target_words_follow_the_table() -> None:
+    """Part 2 on emigrants per 1,000 people: no sign flips, how far the four move, and which intervals reach 0."""
+    t = pd.read_csv(TABLE.parent.parent / "people-target" / "people_target.csv").set_index("termino")
+    four = t.loc[list(ROWS)]
+    assert (four["estimado"] * four["publicado"] > 0).all()
+    assert (t["estimado"] * t["publicado"] > 0).all()
+    assert ((four["estimado"] / four["publicado"] - 1).abs() <= 0.17).all()
+    text = words("docs/results-part2.md")
+    for term in ("Urban__urbana", "emig_previa_1992_2002_pct"):
+        r = t.loc[term]
+        assert r["ic_inf"] < 0 < r["ic_sup"]
+        assert f"{signed(r['estimado'])} ({signed(r['ic_inf'])} to {signed(r['ic_sup'])})" in text

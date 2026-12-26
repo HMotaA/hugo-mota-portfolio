@@ -19,6 +19,10 @@ Newest first. Every change gets an entry.
 - **Rules audit:** 441 clauses of the 27 rule files checked against what was run: 361 followed, 54 departed and said so, 16 cannot be
   checked, and 7 departures had not been said. They are now, each beside the result it touches. No verdict changes
   (`docs/checks/rules-audit/`).
+- **The promised target of emigrants per 1,000 people** is now run: no sign changes, and two intervals that only just excluded no
+  association now reach it.
+- **Exploratory:** no bend in the urban pattern is detectable, and the undercount would have to be very uneven to erase the gap between men
+  and women, but not the border-distance or education associations.
 - **Undercount:** set against US survey data, the dated census records miss 37% to 57% of the matching arrivals of
   2010–2018. The README and the data card now say so.
 

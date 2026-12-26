@@ -3,8 +3,8 @@
 **Status: results for all four parts; the site is in progress.** Rules were committed before the results
 they judge. The exceptions are disclosed where they occur, and the one that changes a headline number is in finding 5.
 The results of the four parts were audited afterwards. Three sensitivity runs that the plan had promised were then
-run for Part 2 and the prediction, and [their main findings held](docs/results-part2.md); Parts 3 and 4 were not rerun, and
-three more outputs that the plan promised were never made. Six audit checks stay failed, five of them because a log
+run for Part 2 and the prediction, and [their main findings held](docs/results-part2.md); Parts 3 and 4 were not rerun. A fourth
+promised output, emigrants per 1,000 people, was run on 2026-12-26, and two were never made. Six audit checks stay failed, five of them because a log
 is missing or proves nothing; each is [listed with what may not be claimed](docs/checks/open_fails.json).
 
 ## The question
@@ -38,7 +38,7 @@ neighbouring municipalities resemble each other.
    municipality to its 5 nearest neighbours; the border
    distance and earlier emigration lose their signal once a spatial term is added. When each department is left out
    in turn, all four intervals widen and none survives Holm; the urban share's still excludes no association
-   (computed after). In Part 4's model of people the
+   (computed after). It is close: when emigrants are counted per person of 2002, that interval reaches no association too. In Part 4's model of people the
    urban share points the same way, but it does not survive a Holm adjustment there (p = 0.17).
 3. **Municipalities do not fall into stable types** ([Part 3, municipalities](docs/results-part3-municipios.md)).
    No number of types passes the rule; the 2-type fallback is reported as unstable. One of its two types had 2.1 times
