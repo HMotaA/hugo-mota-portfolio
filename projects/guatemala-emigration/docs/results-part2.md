@@ -129,6 +129,11 @@ an earlier run had already shown three of them):
   a Holm adjustment. For earlier emigration, the interval that leaves out departments is somewhat too wide. A referee asked for harder cases:
   with neighbours that resemble each other, heavy-tailed slopes and slopes that vary for the other terms too, the recommended interval
   still contained the truth 94% to 95% of the time, and the published one 81% to 86%.
+- **For the other conditions** (second addendum of the same check): the random slope stands for education. For the border distance it covers only 90% in the hard cases, so the interval to quote is the CR2 one,
+  −0.52 (−1.21 to +0.18), which includes 0. So only the urban share and earlier emigration keep intervals that exclude 0.
+- **What no interval repairs:** if neighbouring departments have alike associations, coverage for the urban share falls to 86% or 71%. And a condition we do not measure could make the whole urban association if it were
+  about twice as strong as the strongest one we do measure (0.44 against 0.22 log-odds per standard deviation, at a correlation of 0.5).
+- **What "none survives Holm" is worth:** little evidence of no association. With four real associations of the published size, the procedure misses all four in 38% of simulated datasets.
 - **How to read it:** the four associations are suggestive, and the urban share is the firmest of them. The pre-registered
   labels stand, because rules come before results.
 
