@@ -49,8 +49,16 @@ them.
 - **Claude's eligible cells.** 2,452 representative cells were eligible for Claude (Amendment 1); 101 of them sat on
   sheets that do not count, which leaves 2,351. Of 288 sheets, 283 were blind, 278 had every decoy right and 274 were
   both, so 274 count.
+- **The sample is not weighted (audit, 2026-12-25).** The representative set takes extra cells from small strata.
+  Weighted back to the 21,367 cells it was drawn from, the errors are 2.1% for Qwen, 1.7% for Claude and 10.9% for the
+  whole-row reader (descriptive, computed after). All stay above the 0.5% bar.
+- **Errors by table family (audit, 2026-12-25).** Table family C has the highest error for Qwen (24 of 308) and Claude
+  (17 of 302); family B has it for the whole-row reader (189 of 645) (descriptive, computed after).
 - **The hard set splits by page.** Page 89, a screenshot rather than a scan, is where every reader loses most: Qwen
   62 of 102 there against 89 of 107 elsewhere, Claude 72 of 102 against 78 of 85.
+- **The hard-set truth is one person's reading (audit, 2026-12-25).** Hugo typed seven cells twice and gave the
+  same number in four; the other three, all on page 89, were left out. In three scored cells his answer differs from the
+  published value (`data/eval/HARD-SET.md`).
 - **Most errors of the counting readers are blanks.** Over the representative and hard sets, 406 of the 493 measured
   errors are empty answers, 273 of them from the whole-row reader; without it, 133 of 210 errors are empty (63%).
   The commonest wrong digits are 6 read as 9 (7) and 6 read as 8 (6) (`reports/extraction/error_types.csv`).
@@ -63,6 +71,9 @@ them.
   the first round and 78 of 99 in the second, the one scored.
 - **Repeat runs gave the same answers.** Vision 6,891 of 6,891 cells, Qwen 50 of 50, the row reader 20 of 20 rows,
   Claude 445 of 445 crops on 19 repeat sheets (descriptive).
+- **What was not recorded (audit, 2026-12-25).** The rule asked for the Qwen file hash and the LM Studio version; neither
+  is in the run record. The second Vision pass was not kept, so its match cannot be checked again. The scorer cites the
+  rule but does not refuse to run when the rule file changes, as the rule promised.
 
 ## 3. Columns and compensating errors
 
@@ -97,9 +108,14 @@ labelled "not independent of the Claude reader".
 - **The scan is not of the best quality.** The source PDF is a scan of a printed report with skewed rows and dense
   pages (the POC needed a tilt per row, tiled OCR, and screenshots for page 89). This may have lowered every reader's accuracy, OCR most of all; it
   is a possible factor, not a measured cause.
+- **Many misses come with a crop that cuts the number (audit, 2026-12-25).** Qwen and Claude both missed 41
+  representative cells; in one look that was not blind, 39 of those crops cut off a digit. The whole-row reader, which saw
+  a wider strip, read 29 of the 41 right. So the error rates here describe the crops and the readers together.
 - **The whole-row reader did not meet its run-plan bar.** Only 90.7% of its cells were valid against a 95% bar. 203 of the 205
   rows with a short reply used the full 400-token cap the plan set; the cause was recorded before scoring
   (`data/eval/reads/row_qwen/hand_check.md`). Its numbers are shown only beside that statement.
+- **Promised but not done (audit, 2026-12-25).** The comparison with the old page split could not be made (Amendment 1).
+  The hand-check flags were listed for Hugo, and no decision on them is recorded.
 - **Speed** is wall clock: Vision and the row reader ran alone. Qwen ran with 2 parallel workers, a deviation from
   the rule's "one job at a time", so its figure is lower than one worker would give. Claude's
   figure is the sum of its sheet readers' minutes, which ran many at a time.
@@ -134,6 +150,9 @@ columns (both are in the table above); the scorer was dry-run once on Claude's r
 (Amendment 2); 5 of 288 Claude sheets were not blind and are never scored; Claude's run record cannot hold the seed,
 temperature or token fields a subagent does not expose, and lists them as deviations; the first message to 12 of the
 13 reviewers named the wrong file numbers, so they read nothing until sent the right names.
+
+The scorer's warning logs from 2026-12-18 are empty and prove nothing. In the audit of 2026-12-25 a rerun gave the same
+files byte for byte, with no warning in a log that caught a planted one.
 
 ## Correction to the answer key (2026-12-25, after results)
 

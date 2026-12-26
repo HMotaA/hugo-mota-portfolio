@@ -1,0 +1,7 @@
+EMPTY        results/agent/dev-0/loop.err: nothing captured; a planted warning in another log does not prove this one's capture path (ds-audit C1)
+EMPTY        results/agent/dev-1/loop.err: nothing captured; a planted warning in another log does not prove this one's capture path (ds-audit C1)
+EMPTY        results/agent/dev-2/loop.err: nothing captured; a planted warning in another log does not prove this one's capture path (ds-audit C1)
+EMPTY        results/agent/dev-3/loop.err: nothing captured; a planted warning in another log does not prove this one's capture path (ds-audit C1)
+EMPTY        results/agent/dev-4/loop.err: nothing captured; a planted warning in another log does not prove this one's capture path (ds-audit C1)
+EMPTY        results/agent/sealed/loop.err: nothing captured; a planted warning in another log does not prove this one's capture path (ds-audit C1)
+FAIL  0 distinct warning(s), 0 in all; 0 undisclosed; 0 bad entr(ies); 0 missing log(s); 6 empty log(s)

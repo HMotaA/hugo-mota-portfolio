@@ -1,0 +1,7 @@
+modelo,version,log_loss,brier,pendiente,intercepto,calibrado
+logistica,original,0.011137,0.001654,0.836,0.075,False
+logistica,recalibrado,0.011253,0.0016554,0.942,-0.085,True
+boosting,original,0.01167,0.0017111,0.629,-0.045,False
+boosting,recalibrado,0.01151,0.0016749,0.832,-0.295,False
+mlp,original,0.010975,0.0016538,0.836,-0.052,False
+mlp,recalibrado,0.011174,0.0016674,0.827,-0.4,False

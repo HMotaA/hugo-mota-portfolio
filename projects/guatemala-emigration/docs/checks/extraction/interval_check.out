@@ -1,0 +1,12 @@
+$ interval_check.py docs/results-extraction.md --source reports/extraction/intervals.csv --source reports/extraction/first_scoring/intervals.csv --cols est:low:high --percent
+OK    63.3% (54.4 to 71.4)
+OK    66.7% (57.8 to 74.5)
+OK    0.53% (0.41 to 0.69)
+OK    −2.7 (−7.4 to +1.7)
+OK    −17.1 (−22.6 to −10.6)
+OK    70.8% (62.2 to 78.2)
+OK    63.3% (54.4 to 71.4)
+OK    80.0% (72.0 to 86.2)
+OK    66.7% (57.8 to 74.5)
+OK    −17.1 (−22.6 to −10.6)
+PASS  10 interval(s) in results-extraction.md (role mode); 0 not found, out of order or unread

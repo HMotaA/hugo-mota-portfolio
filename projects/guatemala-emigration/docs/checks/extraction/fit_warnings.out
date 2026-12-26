@@ -1,0 +1,11 @@
+# original logs in ~/gtm-work/logs (outside the project), 2026-12-18; empty ones prove nothing
+EMPTY        night_qwen.err: nothing captured; a planted warning in another log does not prove this one's capture path (ds-audit C1)
+EMPTY        score_m1.err: nothing captured; a planted warning in another log does not prove this one's capture path (ds-audit C1)
+EMPTY        score_m1b.err: nothing captured; a planted warning in another log does not prove this one's capture path (ds-audit C1)
+FAIL  0 distinct warning(s), 0 in all; 0 undisclosed; 0 bad entr(ies); 0 missing log(s); 3 empty log(s)
+# the two reader logs that hold text
+PASS  0 distinct warning(s), 0 in all; 0 undisclosed; 0 bad entr(ies); 0 missing log(s); 0 empty log(s)
+NOTE   0 warnings: prove the capture path by planting one (--planted, ds-audit C1)
+# audit rerun of the scorer and the compensating-error script (byte-identical results), one warning planted in each log
+PLANTED      UserWarning x2: planted-ds-audit  (docs/checks/extraction/score_rerun.err:1)
+PASS  0 distinct warning(s), 0 in all; 0 undisclosed; 0 bad entr(ies); 0 missing log(s); 0 empty log(s)

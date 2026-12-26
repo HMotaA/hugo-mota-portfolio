@@ -44,6 +44,45 @@ sex and age alone give 52%.
 All three models were too confident: a slope below 1 means that where two predictions differ by 1 on the log-odds
 scale, the observed rates differ by less than 1 on that same scale, on average, in a department the model had not seen.
 
+### Brier score and reliability (promised in prereg §3; added 2026-12-25)
+
+Both were computed with the bake-off on 2026-12-14 but left out of this page. They decide nothing in the rule.
+Source: `reports/part4_comparacion/` (`scripts/part4_scores.py`); DuckDB gives the same three raw scores.
+
+| Model | Brier score, raw | Brier score, recalibrated |
+|---|---|---|
+| Logistic regression | 0.001654 | 0.001655 |
+| Gradient boosting | 0.001711 | 0.001675 |
+| MLP ensemble | 0.001654 | 0.001667 |
+
+**The Brier score hardly separates the models.** Departures are rare (0.17% a year), so predicting one rate for
+everyone, taken from the other 17 departments, already scores 0.001661 (computed after). The logistic model is 0.3%
+below that and recalibrated boosting is above it. The log loss, which decides, says more about rare events.
+
+Reliability after recalibration, each cell predicted / observed departures in % a year. Group 1 holds the tenth of
+person-years with the lowest predictions and group 10 the highest, about 8.7 million person-years each:
+
+| Group | Logistic regression | Gradient boosting | MLP ensemble |
+|---|---|---|---|
+| 1 | 0.009 / 0.010 | 0.017 / 0.010 | 0.007 / 0.009 |
+| 2 | 0.023 / 0.022 | 0.032 / 0.024 | 0.017 / 0.017 |
+| 3 | 0.037 / 0.037 | 0.048 / 0.041 | 0.029 / 0.024 |
+| 4 | 0.054 / 0.049 | 0.066 / 0.053 | 0.043 / 0.041 |
+| 5 | 0.073 / 0.069 | 0.090 / 0.072 | 0.062 / 0.055 |
+| 6 | 0.099 / 0.105 | 0.120 / 0.097 | 0.089 / 0.074 |
+| 7 | 0.141 / 0.149 | 0.163 / 0.129 | 0.131 / 0.107 |
+| 8 | 0.206 / 0.194 | 0.235 / 0.191 | 0.213 / 0.174 |
+| 9 | 0.316 / 0.280 | 0.378 / 0.338 | 0.393 / 0.328 |
+| 10 | 0.852 / 0.749 | 1.076 / 0.709 | 1.481 / 0.835 |
+
+The logistic model stays closest: its predictions are 0.94 to 1.14 times the observed rate in every group. In the top
+group, boosting predicts 1.52 times the observed rate and the MLP ensemble 1.78 times.
+
+**Did the network's convergence warning fire? No.** The rule promised to say, but the bake-off's Python messages were not
+kept. On 2026-12-25 all 90 held-out fits (5 seeds, 18 departments) were run again: their predictions equal the stored
+ones, and none of the 90 gave the warning. Each stopped by itself after 15 to 16 epochs, against a limit of 20
+(`docs/checks/part4/mlp_warnings.csv`). The 90 fits behind the MLP's recalibration were not rerun.
+
 ## 2. The recalibration map: pre-registered and amended (Amendment 1)
 
 The pre-registration fitted the final map on 3 development departments drawn at random (1, 14 and 22). Applied to the

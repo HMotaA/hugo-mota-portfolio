@@ -209,3 +209,15 @@ was made. The other 7 terms are stable on neither graph.
   in at least 91% of them). Earlier emigration is the weak spot: its sign holds in 79.7% of the 74 split k = 5 refits
   and in 4 of the 6 split Delaunay refits.
 - Cost: one refit measured 135 s on one thread (`docs/rule-spatial-stability.md`), more than the 100 s estimated above.
+
+## Promised and not run (2026-12-25)
+
+The study plan promised three more outputs that were never made (`docs/plans/FINAL-REVIEW.md` F18). They are not run
+now, because the results are known and none would decide a finding:
+- **The secondary target,** emigrants who left in 2008–2018 per 1,000 people counted in 2002. Nothing here says whether
+  the findings hold for the number of emigrants instead of the share of households.
+- **Each theme's own prediction gain beyond earlier emigration.** The theme models hold earlier
+  emigration fixed (for distance and identity, only in their direct models), but no run measures how much one theme
+  improves a prediction.
+- **The loadings of the theme indices** (how much each variable counts in its index). `config/themes.json` lists the
+  variables and `src/themes.py` rebuilds the indices; the loadings themselves were not published.

@@ -1,0 +1,33 @@
+{
+  "ds-audit-part4.md": {
+    "A3": {
+      "date": "2026-12-25",
+      "reason": "The script that opened the locked departments refused a second run but wrote no access log, and none can be made now.",
+      "not_claimed": "that a log proves the locked departments were opened only once"
+    }
+  },
+  "ds-audit-desk.md": {
+    "C1": {
+      "date": "2026-12-25",
+      "reason": "The explainer's warnings and error output were not saved in the 2026-12-18 runs and cannot be recovered.",
+      "not_claimed": "that the explainer ran without warnings"
+    },
+    "D7": {
+      "date": "2026-12-25",
+      "reason": "The judge of the 4 explanations is a Claude model, and no person has marked the same 4 cells blind.",
+      "not_claimed": "how well the explainer names causes, or that a person would agree with the judge"
+    }
+  },
+  "ds-audit-agent.md": {
+    "A3": {
+      "date": "2026-12-25",
+      "reason": "The sealed questions were opened by a script that refuses a second scored run but wrote no access log.",
+      "not_claimed": "that a log proves the sealed questions were opened only once"
+    },
+    "C1": {
+      "date": "2026-12-25",
+      "reason": "The six error logs are empty and no warning was planted, so they prove nothing; the scorer's and LM Studio's logs were not kept.",
+      "not_claimed": "that the assistant's runs gave no warning"
+    }
+  }
+}

@@ -343,3 +343,15 @@ the corrected value, so each was marked wrong once on the representative set whe
 rate by about 0.04 points, so no verdict would change.
 **Re-scored.** No. All candidates keep their published scores, by the plan Hugo approved on 2026-12-24
 (`docs/plans/REVIEW-FIXES.md`, decision 3): scoring again after seeing the answers would be weaker evidence.
+
+## Amendment 6 — 2026-12-25, after results
+
+**What happened.** The final review (F22) found that H2 is reported as "not run" while the scorer's output says "miss",
+and that no amendment records it. The rule asks for a three-reader vote. Vision OCR failed its decoy gate, so no Vision
+round counts and only two readers were left.
+**Change.** H2's verdict is "not run". The scorer's "miss" describes a two-reader vote, which the rule did not name; it
+stays in `results/extraction/run_result.json` as printed. The bar and the text of H2 stay as they are.
+**Disclosed.** Hugo chose this reading after seeing the results. It favours the vote: a strict reader may take the
+printed "miss" instead. The first scoring, which counted Vision rounds against the rule, gave "inconclusive"
+(Amendment 4). All three are in `docs/results-extraction.md` sections 1 and 6.
+**Re-scored.** No. All candidates keep their scores, because this changes a word and no number.

@@ -1,0 +1,13 @@
+dev-0 as run: questions whose results held the removed decision text 1; whose queries returned figures later rounded or withheld 5 (of 80)
+dev-0 as published now: questions whose results held the removed decision text 0; whose queries returned figures later rounded or withheld 0 (of 80)
+dev-1 as run: questions whose results held the removed decision text 0; whose queries returned figures later rounded or withheld 6 (of 80)
+dev-1 as published now: questions whose results held the removed decision text 0; whose queries returned figures later rounded or withheld 0 (of 80)
+dev-2 as run: questions whose results held the removed decision text 1; whose queries returned figures later rounded or withheld 5 (of 80)
+dev-2 as published now: questions whose results held the removed decision text 0; whose queries returned figures later rounded or withheld 0 (of 80)
+dev-3 as run: questions whose results held the removed decision text 0; whose queries returned figures later rounded or withheld 5 (of 80)
+dev-3 as published now: questions whose results held the removed decision text 0; whose queries returned figures later rounded or withheld 0 (of 80)
+dev-4 as run: questions whose results held the removed decision text 1; whose queries returned figures later rounded or withheld 5 (of 80)
+dev-4 as published now: questions whose results held the removed decision text 0; whose queries returned figures later rounded or withheld 0 (of 80)
+sealed, saved file: questions whose results held the removed decision text 0; whose queries returned figures later rounded or withheld 11 (of 80)
+sealed: 744 query rows, 0 with the count, share or gap of one of the 17 hidden municipalities (rows that carry a municipality code)
+tracked files under results/agent/sealed/: 0

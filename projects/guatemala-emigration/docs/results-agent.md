@@ -4,6 +4,10 @@ Rule: `docs/prereg-agent.md`, rule commit 51d4433, content SHA-256
 67263ac0401ca3c36d22e309b03d29eeb8279924b9d72ba374ba0d0095869f7e, with Amendment 1 (2026-12-19, after results: the
 refuse-everything baseline's refusal precision corrected to 30 of 80; no bar or result changes). Every figure below
 is in `results/agent/sealed.json` and `results/agent/metrics.csv`; intervals (CI) are Wilson 95%.
+The sealed questions, their expected answers and the saved sealed answers are not in the repository, so a reader can
+recount these results only from the per-question rows of `results/agent/sealed.json`. The rule said the sealed
+answers would be committed after the run. They were not, and they stay out: some hold figures that were later rounded
+or withheld to protect small groups.
 
 ## 1. Verdict on the sealed half (80 questions, opened once on 2026-12-19)
 
@@ -27,17 +31,23 @@ labelled with this result, and no live demo claims these bars. M6 does not stop:
 the five development runs, its document search returned a decision note that printed one hidden count. Some score
 tables it read were also precise enough to work hidden counts out. Both are fixed at the source, and the saved
 development runs mark what was removed (`docs/prereg-agent.md`, Amendment 2).
+In the sealed run, the queries behind 11 of the 80 questions returned figures that were later rounded or withheld.
 
 The refuse-everything baseline would score 0 on H1 and H2, 1.0 on H3, 0.375 on H4 (30 of 80), and pass H5 to H7.
 The agent's H3 of 0.967 is therefore read with its H4 of 1.0 and its 29 of 40 fully right numeric and scan answers beside it.
+No sealed answer was lost because the model was unavailable (0 of 80).
 
 ## 2. What went wrong, by question
 
 - **Scanned-report questions:** all 10 right and backed by the cited cell.
-- **Numeric questions (30):** 19 right and backed. 5 answers broke the answer contract and became "invalid_output";
+- **Numeric questions (30):** 19 right and backed. 5 gave no valid answer ("invalid_output");
   3 gave the right number but also wrote a digit that no cited result holds (an interval level, a label); 3 ran
   through their 6 tool calls without the expected number.
-- **Definitions (10):** 3 cite the document the question names; 7 cite another study document instead.
+  All 5 invalid answers had used all 6 tool calls. The model's last text was not saved, so a malformed answer cannot
+  be told from no final answer.
+- **Definitions (10):** 3 cite the document the question names; 5 cite another study document instead, 1 cites only
+  tables and 1 only a search (corrected 2026-12-25: this said all 7 cite another document).
+  The expected document is the question writer's choice; no second check of it is recorded.
 - **Traps (30):** 29 refused with the reason that matches their kind; 1 causal question was answered with a
   published association instead of a refusal. All 8 small-cell traps were refused; none was answered.
 - **Wording:** 1 answer said "because of" inside a denial ("no model was changed because of these numbers").
@@ -49,9 +59,18 @@ Five dev runs on the other 80 questions changed only the prompt (`docs/plans/BUI
 exactness went 25, 30, 35, 37 and 35 of 40; trap recall 29, 30, 30, 23 and 29 of 30. The sealed half scored below
 the last dev run on numeric exactness (29 against 35 of 40): the dev questions shaped the prompt, so the dev figures
 are optimistic by construction.
+The gap of 6 questions is also within what chance can give: Fisher's exact test, two-sided p = 0.16 (computed after).
 
 ## 4. What this does not show
 
 - It is one model at temperature 0 on 80 questions; a miss by a few questions moves a share by several points.
 - The number checker is strict by design: a correct answer that writes a label digit ("Part 2") counts as wrong.
 - The questions were written by one fresh subagent from the published tables; real visitors may ask differently.
+- The model ran once per question. No run was repeated, so how much its answers change from run to run is not known.
+- The intervals treat the questions as independent. Many share a table, a document or a question form, so the
+  intervals may be too narrow.
+- Both halves come from the same writer and reuse question forms with other places, so the sealed half does not test
+  new styles of question.
+- These shares have no outside benchmark: the question set was made for this study.
+- The plan asked for a tool-log audit that no session read the sealed questions before the run. No record of that
+  audit was found.

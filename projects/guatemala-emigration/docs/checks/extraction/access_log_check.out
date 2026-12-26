@@ -1,0 +1,2 @@
+ERROR  file not found: logs/locked_access.log
+exit 2

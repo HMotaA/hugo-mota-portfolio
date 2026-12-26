@@ -1,0 +1,6 @@
+OK    0.725 (CI 0.572 to 0.839)
+OK    0.778 (CI 0.637 to 0.875)
+OK    0.967 (CI 0.833 to 0.994)
+OK    1.0 (CI 0.883 to 1.0)
+OK    0.938 (CI 0.862 to 0.973)
+PASS  5 interval(s) in results-agent.md (role mode); 0 not found, out of order or unread
