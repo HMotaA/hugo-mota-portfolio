@@ -121,3 +121,42 @@ What was already seen: the quick prediction models in the three versions and the
   run and the time left is shorter. The 97.5th percentiles are therefore rougher. No threshold or setting changes.
 - **Reading the household file:** the first read stopped on place names that hold quotes, so the reader now accepts them. The household and emigrant-household
   counts must still equal the study's in each of the 266 municipalities.
+
+## Addendum 1 (2026-12-26, 10:45): harder tests, written after the results
+
+**Known when this was written:** every result above and the hostile review (`hostile_review.py`): reporting from 9% to 91% with a quarter of the dates wrong gives a median false gain of 1.26. Exploratory. Nothing above changes.
+Scripts: `quality.py` (part 2), `stress.py` (the others). Streams: `SeedSequence([20261208, 2002, 100 + part, ...])`. Repeats: 200 unless said.
+
+**Measures.** Gain of (h) over (b), as before. Slope: for thousands of runs, least squares of the outcome logit on the history logit within departments, each municipality once
+(the published kind of model takes 5 seconds a fit). The data's slope is measured in the same way, and only like is compared with like.
+
+**Part 1, map.** The section 5 simulation, over s = 0, 0.5, 0.75, 1, 1.25, 1.5, 2; m = 0, 10%, 25%, 40%; true link 0, 0.25, 0.5, 0.75, 1.
+- A cell is **impossible** if the reporting variance (of log r) is larger than history's or the outcome's observed variance within departments: reporting would then spread the places more than they are spread.
+- A possible cell **could produce the data** if the data's gain and slope both lie inside the central 95% of its runs. The map is made for the main and the one-period versions.
+
+**Part 2, what the census says about unevenness.** By municipality, used only as totals and spreads:
+- *listing*: of households that declare an emigrant, the share with at least one emigrant listed with a year. The study can count only these, so this is the part of reporting that the census shows;
+- *declaring*: of households that receive remittances, the share that declare an emigrant. A stand-in for the part it does not show. It also varies for real reasons (relatives who were never in the household, or left before 2002), which overstates unevenness; households without remittances are not seen, which could go either way.
+For each: the SD between municipalities within departments, on the logit scale, sampling noise removed (a binomial model with department and municipality effects), turned into a variance of log r. Three levels: **listing**; **listing + declaring** (variances added), called **census-supported**; and **double** (the SD of the second, twice).
+- Dates: the most of the 2002-2007 emigrants that the 2008 jump can hold = the excess of 2008 over the mean of 2007 and 2009, over 2002-2007 plus that excess.
+- Direct correction: gain and slope again after both counts are divided by the municipality's listing share.
+
+**Part of the gain that could be error.** For each level (m = 0 and m at the bound), the true link is set so that the simulated slope equals the data's. The same places are then simulated with the same true link and even, correctly dated reporting. The part due to error is the difference between the two mean gains, over the first. Beside it: the false gain with no true link (median and 97.5th percentile). The gain "stands" at a level if the data's gain is above that percentile and at least half of it remains.
+
+**Part 3, split halves.** Each municipality's households are split at random; history from one half, outcome from the other, 200 splits, main and one-period. A random split of the four household kinds (earlier only, later only, both, neither) needs only their counts. (b) is scored on the same half. Pass: the rule holds in at least 95% of splits. This removes links inside a household and shared sampling noise. It does **not** remove a municipality's shared reporting.
+The slope with one half's history as an instrument for the other half's is given too: it is free of sampling noise.
+
+**Part 4, do 2002 conditions add to history, or stand in for its noise?** Null: later emigration depends on true history only; conditions keep their observed relation to history. History is then measured with sampling noise, and with shared error at s = 0, the census-supported level and s = 1, with the link set so that the slope is the data's.
+Extra gain = error of (h) minus error of the model with history and conditions. The 12 conditions in the simple model run 200 times, for the main and the one-period versions; the Gaussian process (e+h) runs 12 times at the census-supported level and, if time allows, 12 at s = 1. The multilevel model and boosting take too long and are not simulated. The extra gain **survives** if the data's is above the 97.5th percentile of the null (for the Gaussian process, above all runs).
+
+**Part 5, noise in history.** (i) SIMEX on the study's own model, for history alone and for urban share with history: extra noise at 0.5, 1, 1.5 and 2 times each municipality's sampling variance, 6 draws each, a quadratic taken back to -1; every step again without each department, t with 17 degrees of freedom. (ii) The linear model within departments, history's variance cut to reliability 0.9, 0.8, 0.7, 0.6 and 0.5, with the same intervals. (i) corrects sampling noise only; (ii) shows what forgetting and dating noise would do. Urban share "holds" if the interval excludes 0.
+
+**Part 6, concentration.** Gain by department as a range, quartiles and the number above 0; the gain without the 1, 3 and 5 departments that carry most of it. No department is named.
+
+### Amendment 2 to the addendum (2026-12-26, 10:47)
+
+Seen before this was written: the map, part 2, the error levels and the concentration.
+- **The map was too coarse where it matters.** In the main version no possible cell without a true link gave the data, but the steps jump from s = 1.25 to 1.5, past the ceiling
+  (the s whose reporting variance is all of history's). s = 1.3, 1.35 and 1.4 are added for no true link, for both versions.
+- Two coding errors were fixed: the wrong-date bound first read an empty range (it gave 100%, now 12%), and the split-half table could not be summarised. No rule changed.
+- "Double" turns out to be past the ceiling (impossible). It stays in the table, marked so.

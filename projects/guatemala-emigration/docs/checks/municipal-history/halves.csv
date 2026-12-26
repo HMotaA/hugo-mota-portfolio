@@ -1,0 +1,3 @@
+version,error_b_mean,error_b_lo,error_b_hi,error_h_mean,error_h_lo,error_h_hi,gain_mean,gain_lo,gain_hi,gain_low_mean,gain_low_lo,gain_low_hi,rule_mean,rule_lo,rule_hi,slope_mean,slope_lo,slope_hi,reliability_of_a_half_mean,reliability_of_a_half_lo,reliability_of_a_half_hi,slope_instrument_mean,slope_instrument_lo,slope_instrument_hi
+any,3.456,3.415,3.498,2.11,2.027,2.192,1.346,1.264,1.425,0.695,0.606,0.787,1.0,1.0,1.0,0.927,0.863,0.994,0.883,0.848,0.914,1.044,1.026,1.066
+one,3.186,3.146,3.231,2.423,2.338,2.508,0.764,0.681,0.845,0.338,0.252,0.424,1.0,1.0,1.0,0.9,0.815,0.976,0.84,0.797,0.875,1.073,1.045,1.108

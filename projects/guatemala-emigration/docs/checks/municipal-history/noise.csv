@@ -1,0 +1,25 @@
+method,model,term,estimate,lo,hi
+as measured,alone,hist,0.966,0.84,1.092
+as measured,urban,Urban__urbana,-0.179,-0.253,-0.105
+as measured,urban,hist,0.935,0.796,1.073
+"SIMEX, sampling noise removed",alone,hist,1.053,0.92,1.187
+"SIMEX, sampling noise removed",urban,Urban__urbana,-0.16,-0.217,-0.102
+"SIMEX, sampling noise removed",urban,hist,1.019,0.88,1.158
+"linear, reliability 1.0",alone,hist,0.97,0.837,1.103
+"linear, reliability 1.0",urban,Urban__urbana,-0.174,-0.26,-0.089
+"linear, reliability 1.0",urban,hist,0.945,0.795,1.094
+"linear, reliability 0.9",alone,hist,1.078,0.93,1.226
+"linear, reliability 0.9",urban,Urban__urbana,-0.162,-0.238,-0.086
+"linear, reliability 0.9",urban,hist,1.052,0.887,1.216
+"linear, reliability 0.8",alone,hist,1.213,1.046,1.379
+"linear, reliability 0.8",urban,Urban__urbana,-0.146,-0.222,-0.071
+"linear, reliability 0.8",urban,hist,1.186,1.003,1.37
+"linear, reliability 0.7",alone,hist,1.386,1.196,1.576
+"linear, reliability 0.7",urban,Urban__urbana,-0.126,-0.216,-0.037
+"linear, reliability 0.7",urban,hist,1.361,1.154,1.568
+"linear, reliability 0.6",alone,hist,1.617,1.395,1.838
+"linear, reliability 0.6",urban,Urban__urbana,-0.099,-0.227,0.028
+"linear, reliability 0.6",urban,hist,1.595,1.356,1.835
+"linear, reliability 0.5",alone,hist,1.94,1.674,2.206
+"linear, reliability 0.5",urban,Urban__urbana,-0.061,-0.255,0.132
+"linear, reliability 0.5",urban,hist,1.927,1.639,2.214
