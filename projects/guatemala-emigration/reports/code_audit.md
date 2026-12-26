@@ -1,7 +1,7 @@
 # Code audit
 
 Project: guatemala-emigration
-Commit: 4ebdd7e946d688f874f811e513f4a28956edd332
+Commit: 7d3a565ff473f510fccdd5d9a38e121493963a7a
 Date: 2026-12-26
 
 Written by code-audit's `run_audit.py`. Read the manual checklist against the code, tick each item, write the
@@ -15,33 +15,33 @@ Result: PASS - 11 checks pass, 7 accepted; manual checklist ticked
 | # | Check | Command | Result | Detail |
 |---|---|---|---|---|
 | 1 | pyproject settings | `(settings read from pyproject.toml)` | PASS | rule groups, mypy strict, branch coverage set |
-| 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 167 files would be reformatted, 156 files already formatted |
-| 3 | ruff check | `ruff check .` | ACCEPTED | accepted (see Accepted findings); exit 1: [*] 130 fixable with the `--fix` option (550 hidden fixes can be enabled with the `--unsafe-fixes` option). |
-| 4 | mypy | `mypy src` | PASS | Success: no issues found in 80 source files |
-| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 1671 passed, 20 warnings in 377.10s (0:06:17) |
+| 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 168 files would be reformatted, 164 files already formatted |
+| 3 | ruff check | `ruff check .` | ACCEPTED | accepted (see Accepted findings); exit 1: [*] 134 fixable with the `--fix` option (560 hidden fixes can be enabled with the `--unsafe-fixes` option). |
+| 4 | mypy | `mypy src` | PASS | Success: no issues found in 81 source files |
+| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 1865 passed, 20 warnings in 420.40s (0:07:00) |
 | 6 | bandit | `bandit -r src -q -ll` | ACCEPTED | accepted (see Accepted findings); exit 1: Files skipped (0): |
 | 7 | pip-audit | `pip-audit -r requirements.txt` | ACCEPTED | accepted (see Accepted findings); exit 1: pillow 12.3.0  CVE-2026-137940 |
-| 8 | complexity | `radon cc src -s -n C` | PASS | no D or worse; 19 at grade C (each needs a reason under Manual findings) |
+| 8 | complexity | `radon cc src -s -n C` | PASS | no D or worse; 23 at grade C (each needs a reason under Manual findings) |
 | 9 | maintainability | `radon mi src -s` | PASS | reported, not a gate: 0 module(s) below grade A |
-| 10 | md fences | `python3 md_fence_check.py .claude/skills/agent-eval/SKILL.md .claude/skills/blind-read/SKILL.md .claude/skills/extrac...` | PASS | PASS  0 problem(s) in 244 file(s) |
+| 10 | md fences | `python3 md_fence_check.py .claude/skills/agent-eval/SKILL.md .claude/skills/blind-read/SKILL.md .claude/skills/extrac...` | PASS | PASS  0 problem(s) in 246 file(s) |
 | 11 | repo hazards | `python3 repo_hazards.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  5 hazard(s) |
-| 12 | sql hazards | `python3 sql_hazards.py src/__init__.py src/agent_check.py src/agent_docs.py src/agent_loop.py src/agent_questions.py ...` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  src/agent_questions.py:81: `split` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING S... |
+| 12 | sql hazards | `python3 sql_hazards.py src/__init__.py src/agent_check.py src/agent_docs.py src/agent_live.py src/agent_loop.py src/a...` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  src/agent_questions.py:81: `split` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING S... |
 | 13 | workflows | `python3 workflow_check.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  .github/workflows/customer-behavior-lab.yml:23: `actions/checkout@v5` is not pinned to a full commit SHA |
 | 14 | site typecheck | `npm --prefix site run typecheck` | PASS | > tsc -p tsconfig.json |
 | 15 | site lint | `npm --prefix site run lint` | PASS | > eslint . |
-| 16 | site test | `npm --prefix site run test` | PASS | at least ~324ms faster with isolate: false — reuses workers across files instead of one per file |
+| 16 | site test | `npm --prefix site run test` | PASS | learn more: https://vitest.dev/guide/improving-performance#test-environments |
 | 17 | site build | `npm --prefix site run build` | PASS | postbuild: 404.html, _headers |
 | 18 | site npm audit | `npm --prefix site audit --audit-level=high` | PASS | found 0 vulnerabilities |
 
-Rows-SHA256: a9a2f0bde28ce1a528ffcebcb24cbd3aea40621baa8132947a739894c89b34ae (written by run_audit.py; `--verify` fails a row edited by hand)
+Rows-SHA256: 520d77d61c300a23c4abbb2f39b717c3c9909c18e13acecac8ebba53bdcda7e7 (written by run_audit.py; `--verify` fails a row edited by hand)
 
 ## Accepted findings
 
 A failing check is accepted only with `run_audit.py --accept "bandit=why it is accepted"` (the check name, then the reason), which writes it here.
 
-- ruff format: 167 files predate the standard (Hugo's option A, 2026-12-16). scripts/quality_ratchet.py, a gate and a CI step, fails if one more appears in src, tests or scripts; nothing guards the one-off checks and saved method scripts
+- ruff format: 168 files outside the standard (167 on the last audit; the new one is a one-off check) (Hugo's option A, 2026-12-16). scripts/quality_ratchet.py, a gate and a CI step, fails if one more appears in src, tests or scripts; nothing guards the one-off checks and saved method scripts
 - ruff check: src has none. 360 findings in tests and scripts predate the standard (Hugo's option A, 2026-12-16), and the ratchet fails if any count grows. The rest are in one-off checks and saved method scripts kept as they ran; nothing guards those
-- bandit: 12 B608: f-string SQL that inserts only module constants, fixed column lists, table names checked by a pattern and paths from config/paths.yaml, never user or model text; the assistant's SQL goes through a locked engine, tested with the validator bypassed (tests/test_agent_tools.py). 1 B310: the address is checked to be the local LM Studio endpoint before the call
+- bandit: 12 B608: f-string SQL that inserts only module constants, fixed column lists, table names checked by a pattern and paths from config/paths.yaml, never user or model text; the assistant's SQL goes through a locked engine, tested with the validator bypassed (tests/test_agent_tools.py)
 - pip-audit: Pillow 12.3.0; version 13.0.0 keeps every crop's pixels but changes its file hash, so the update waits for Hugo (BUILD-LOG, PR E)
 - repo hazards: 5 here: Desk.tsx beside desk.css and three pairs like it have different extensions, so no import can take one for the other; .manifest-row > th is written twice on purpose, a border rule and a load animation with different properties. The other 2 are an audit file of the Customer Behavior Lab
 - sql hazards: 2 false alarms read by hand: agent_questions.split cuts a seeded permutation, and site_findings.types takes the largest gaps, not a sample
@@ -91,6 +91,11 @@ One line per finding: `- file:line - rule - why it matters - fix`. Write `- none
 - src/geo_match.py:120 - errors (messages without the value) - several older messages name the problem and not the row; the five that a new input is most likely to reach now name it - add the first bad key to the others when they are next changed, never a hidden count
 - src/part4_bakeoff.py:91 - reproducibility (no input hash in the report) - a report file alone does not show which inputs made it; the link lives in the results docs, and since B-135 in inputs.json beside the saved parts - copy the hashes into each summary when it is next rebuilt
 - src/eval_svm_baseline.py:69 - tests (public function never called) - main runs only from the command line on the cropped cells, which are not in the repository, so a change there passes the tests unseen - add a test with a few drawn crops
+- src/agent_live.py:180 - complexity (radon C 17) - evidence: it gives the numbers one tool call offers as evidence, with a branch per tool and per kind of cell - split the document tool from the table tools
+- src/agent_live.py:207 - complexity (radon C 15) - matches: it tries the units a source column can be written in, then compares with rounding and sign - move the choice of units into a helper
+- src/agent_tools.py:168 - complexity (radon C 13) - query_aggregates: it refuses a query at each stage, before, during and after it runs - move the size-capped reading of rows into a helper
+- src/agent_tools.py:87 - complexity (radon C 13) - sources: it walks the syntax tree and keeps the WITH names that are in scope at each level - none needed: split from grade D on 2026-12-26, what is left is the walk
+- scripts/unchecked_score.py:150 - errors (arguments not counted) - this script and unchecked_sheets.py stop with an index error, not a usage line, when an argument is missing - count the arguments as the other command lines do
 
 ## Output
 
@@ -144,7 +149,7 @@ Would reformat: tests/test_target2018.py
 Would reformat: tests/test_themes.py
 Would reformat: tests/test_types_muni.py
 Would reformat: tests/test_vision_reader.py
-167 files would be reformatted, 156 files already formatted
+168 files would be reformatted, 164 files already formatted
 ```
 
 ### ruff check
@@ -188,14 +193,14 @@ PT018 Assertion should be broken down into multiple parts
     |
 help: Break down assertion into multiple parts
 
-Found 2006 errors.
-[*] 130 fixable with the `--fix` option (550 hidden fixes can be enabled with the `--unsafe-fixes` option).
+Found 2024 errors.
+[*] 134 fixable with the `--fix` option (560 hidden fixes can be enabled with the `--unsafe-fixes` option).
 ```
 
 ### mypy
 
 ```text
-Success: no issues found in 80 source files
+Success: no issues found in 81 source files
 ```
 
 ### tests and coverage
@@ -224,23 +229,23 @@ src/remittances.py              69      1      8      1    97%   104
 src/residual_checks.py          58      1      6      1    97%   83
 src/seed_check.py               85      3     14      2    95%   89-90, 115
 src/sensitivity.py              72      1     16      1    98%   136
-src/site_export.py              92      1     14      1    98%   190
+src/site_export.py             101      1     16      1    98%   193
 src/site_findings.py            74      1     10      1    98%   188
 src/spatial.py                  66      1      6      1    97%   90
 src/spatial_refits.py           65      1     20      1    98%   88
 src/spatial_stability.py        69      1     18      1    98%   98
 src/step9.py                    79     19     10      2    76%   93-111, 115
 src/summaries.py                38      1     10      1    96%   57
-src/suppress.py                120      3     52      3    97%   50, 93, 176
+src/suppress.py                120      3     52      3    97%   50, 93, 179
 src/target2018.py               60      1      6      1    97%   117
 src/types_muni.py               68      1      8      1    97%   93
 src/validate_contracts.py       49      1     14      1    97%   73
 ------------------------------------------------------------------------
-TOTAL                         5100    131   1120     65    97%
+TOTAL                         5330    131   1198     65    97%
 
-27 files skipped due to complete coverage.
-Required test coverage of 85% reached. Total coverage: 96.78%
-1671 passed, 20 warnings in 377.10s (0:06:17)
+28 files skipped due to complete coverage.
+Required test coverage of 85% reached. Total coverage: 96.94%
+1865 passed, 20 warnings in 420.40s (0:07:00)
 ```
 
 ### bandit
@@ -270,7 +275,7 @@ Required test coverage of 85% reached. Total coverage: 96.78%
 --------------------------------------------------
 
 Code scanned:
-	Total lines of code: 6822
+	Total lines of code: 7166
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 
@@ -278,13 +283,13 @@ Run metrics:
 	Total issues (by severity):
 		Undefined: 0
 		Low: 2
-		Medium: 13
+		Medium: 12
 		High: 0
 	Total issues (by confidence):
 		Undefined: 0
 		Low: 1
 		Medium: 11
-		High: 3
+		High: 2
 Files skipped (0):
 ```
 
@@ -343,6 +348,9 @@ src/eval_sets.py
     F 183:0 page_split - C (12)
 src/spatial_stability.py
     F 40:0 stability - C (11)
+src/agent_live.py
+    F 180:0 evidence - C (17)
+    F 207:0 matches - C (15)
 src/budget_draws.py
     F 58:0 draw_column - C (18)
 src/suppress.py
@@ -367,6 +375,9 @@ src/eval_agent.py
     F 78:0 score_one - C (16)
 src/part2.py
     F 62:0 model_specs - C (11)
+src/agent_tools.py
+    F 87:0 sources - C (13)
+    F 168:0 query_aggregates - C (13)
 ```
 
 ### maintainability
@@ -379,8 +390,8 @@ src/agent_docs.py - A (37.67)
 src/part4_score.py - A (57.66)
 src/predict_base.py - A (45.95)
 src/budget_draws.py - A (42.41)
-src/suppress.py - A (43.45)
-src/dataset.py - A (55.23)
+src/suppress.py - A (44.49)
+src/dataset.py - A (55.40)
 src/part4_addback.py - A (42.21)
 src/agent_check.py - A (57.30)
 src/emigrant_tables.py - A (61.88)
@@ -408,7 +419,7 @@ src/compare.py - A (44.81)
 src/part2.py - A (38.81)
 src/rebuild.py - A (65.94)
 src/part4_locked.py - A (69.95)
-src/agent_tools.py - A (50.96)
+src/agent_tools.py - A (40.03)
 src/reader_model.py - A (58.24)
 src/person_years.py - A (64.03)
 src/gmm_types.py - A (47.62)
@@ -417,7 +428,7 @@ src/gmm_types.py - A (47.62)
 ### md fences
 
 ```text
-PASS  0 problem(s) in 244 file(s)
+PASS  0 problem(s) in 246 file(s)
 ```
 
 ### repo hazards
@@ -436,7 +447,7 @@ FAIL  5 hazard(s)
 ```text
 FAIL  src/agent_questions.py:81: `split` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING SAMPLE reservoir(n ROWS) REPEATABLE (seed) on a filtered subquery, or .sample(n, random_state=seed)
 FAIL  src/site_findings.py:93: `types` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING SAMPLE reservoir(n ROWS) REPEATABLE (seed) on a filtered subquery, or .sample(n, random_state=seed)
-FAIL  2 hazard(s) in 80 file(s)
+FAIL  2 hazard(s) in 81 file(s)
 ```
 
 ### workflows
@@ -482,16 +493,20 @@ FAIL  11 problem(s) in 3 workflow file(s)
 > vitest run
 
 
- RUN  v5.1.1 site
+ RUN  v5.1.1 /private/tmp/claude-501/s/326453045172/scratchpad/g/wt/projects/guatemala-emigration/site
 
+Not implemented: Window's scrollBy() method
+Not implemented: Window's scrollBy() method
+Not implemented: Window's scrollBy() method
 
- Test Files  29 passed (29)
-      Tests  207 passed (207)
-   Start at  03:50:38
-   Duration  1.41s (environment 69%, import 14%, tests 14%, transform 2%)
+ Test Files  33 passed (33)
+      Tests  226 passed (226)
+   Start at  07:43:29
+   Duration  1.93s (environment 64%, tests 19%, import 11%, transform 6%)
 
-    Isolate  29 workers spawned · ~616ms startup each (spawn + environment, per file)
-             at least ~324ms faster with isolate: false — reuses workers across files instead of one per file
+Environment  jsdom was created 33 times · 15.89s total, 64% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
 
 ```
 
@@ -504,7 +519,7 @@ FAIL  11 problem(s) in 3 workflow file(s)
 
 vite v8.3.8 building client environment for production...
 transforming...
-✓ 56 modules transformed.
+✓ 60 modules transformed.
 rendering chunks...
 computing gzip size...
 dist/index.html                                       0.64 kB │ gzip:  0.36 kB
@@ -512,10 +527,10 @@ dist/.vite/manifest.json                              0.78 kB │ gzip:  0.27 kB
 dist/assets/ibm-plex-mono-500-latin-CqTMNBTd.woff2   10.05 kB
 dist/assets/epilogue-latin-fY6PYDfg.woff2            35.68 kB
 dist/assets/inter-latin-mqLzvy-Z.woff2               48.26 kB
-dist/assets/index-CENGxAA7.css                       15.52 kB │ gzip:  3.78 kB
-dist/assets/index-Cg60kCAY.js                       282.16 kB │ gzip: 89.18 kB
+dist/assets/index-qElZqBVq.css                       16.47 kB │ gzip:  4.08 kB
+dist/assets/index-BCUNqTrG.js                       288.67 kB │ gzip: 90.97 kB
 
-✓ built in 89ms
+✓ built in 108ms
 postbuild: 404.html, _headers
 ```
 
