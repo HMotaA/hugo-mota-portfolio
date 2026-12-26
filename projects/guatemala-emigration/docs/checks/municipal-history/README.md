@@ -12,8 +12,8 @@ departments were dropped inside the query.
 - **No published richer model comes near it:** they miss by 3.13 to 3.95 points.
 - **Association:** within departments, a municipality with 10% higher odds of an earlier departure had about 10% higher odds of a later one
   (slope 0.97, 0.84 to 1.09).
-- **Error shared by both periods does not explain it at the sizes simulated.** The harsh setting gives a false slope of up to 0.62 and a false gain of up to 0.62 points.
-  The one-period version's gain is less clear of that mark (below).
+- **Uneven reporting could be part of it, not all, at the unevenness the census supports** ("Harder tests", below): about 17% to 21% of the gain.
+  Reporting alone could produce the data only near the most uneven reporting that is possible at all.
 
 **It was not available in 2002.** A user would have had this information only from a census taken in 2018, the same one that gives the outcome.
 It is a same-source benchmark, not a forecast that could have been made. It shows that places persist, not why.
@@ -106,16 +106,83 @@ A fresh agent tried to break the finding; it stands, with weaker words. Its scri
 - **Conditions beside history:** the same simple model with history and all 12 conditions misses by 1.46.
 - **Urban share, in a rough linear model:** −0.19 with history, −0.14 with 2002 household size too, and −0.07 if history were only half reliable.
 
+## Harder tests (2026-12-26, computed after)
+
+Rule: addendum 1 of [RULE.md](RULE.md), committed at b366a3b before these runs, with one amendment made after the map was seen. Scripts: `quality.py`, `stress.py`. 200 repeats unless said.
+
+**1. How uneven would reporting have to be?** Gain of history over (b) with **no** true link, main version, dates 0% to 40% wrong (`map.csv` has both versions and five true links):
+
+| 90% of municipalities list between | False gain, median | 97.5th percentile | False slope, median | Could it produce the data (1.41 and 0.97)? |
+|---|---|---|---|---|
+| the same share | −0.29 to −0.21 | 0.06 to 0.16 | −0.01 to 0.15 | no |
+| 31% and 69% | −0.17 to −0.08 | 0.17 to 0.34 | 0.11 to 0.23 | no |
+| 23% and 77% | −0.03 to 0.11 | 0.30 to 0.51 | 0.24 to 0.35 | no |
+| 16% and 84% | 0.21 to 0.40 | 0.53 to 0.84 | 0.44 to 0.51 | no |
+| 11% and 89% | 0.64 to 0.87 | 1.02 to 1.24 | 0.70 to 0.73 | no |
+| 9% and 91% | 1.13 to 1.32 | 1.50 to 1.68 | 0.89 to 0.91 | **yes** |
+
+- 9% to 91% is almost the ceiling: just past it, reporting would spread the places more than they are spread, leaving no real difference between places in a department.
+- **The one-period version is easier to fake:** 11% to 89% with 10% of dates wrong is enough (gain 0.81), also close to its ceiling.
+- With a true link of 1, every possible level of unevenness fits the data. The map cannot say how uneven reporting is.
+
+**2. What the census says about unevenness** (between municipalities within departments, sampling noise removed; `quality.csv`):
+
+| Measure | Development total | 90% of municipalities between |
+|---|---|---|
+| Declaring households with at least one emigrant listed with a year | 134,278 of 163,821 (82%) | 62% and 90% |
+| Households receiving remittances that declare an emigrant | 112,274 of 235,726 (48%) | 22% and 71% |
+| Declared emigrants never listed | 49,896 of 252,106 (20%) | 10% and 45% |
+| Declared emigrants without a year | 10,609 of 252,106 (4%) | 2% and 9% |
+
+The first is seen directly and is small. The second stands in for households that never declare; it also varies for real reasons, so it probably overstates unevenness.
+Together they equal reporting between 22% and 78%, the **census-supported** level. The 2008 jump can hold at most 12% of the 2002-2007 emigrants.
+
+| Unevenness | False gain, 97.5th percentile: main (data 1.41) | Part of the gain due to error, main | One-period (data 0.81) | Part, one-period |
+|---|---|---|---|---|
+| Listing only | 0.10 to 0.13 | 2% to 6% | 0.06 to 0.08 | 2% to 6% |
+| **Census-supported** | 0.31 to 0.37 | **17% to 21%** | 0.27 to 0.31 | **21% to 24%** |
+| 16% to 84% | 0.60 to 0.67 | 29% to 32% | 0.51 to 0.55 | 39% to 41% |
+| Double the census-supported | past the ceiling | | past the ceiling | |
+
+Low end: no wrong dates; high end: 12%. By the rule the gain **stands** at each of the first three. The parts come from simulated worlds whose gains are larger than the data's (1.73 to 1.95 against 1.41), so read them as rough.
+Dividing both counts by each municipality's listing share leaves a gain of 1.48 and a slope of 0.86.
+
+**3. Split halves.** With history from one half of the households and the outcome from the other, the gain is 1.35 (1.26 to 1.42 across splits), and 0.76 (0.68 to 0.85) in the one-period version. The rule holds in all 200 splits of both.
+So the link is not made inside households. A municipality's own way of reporting is in both halves, so this does not test it.
+
+**4. Do the 2002 conditions add to history, or stand in for its noise?** If later emigration depended on true history only, the 12 conditions would *cost* the simple model about 0.2 points and gain at most 0.13 (0.20 in the one-period version, at 16% to 84%).
+In the data they gain 0.58 (error 2.04 to 1.46), and 0.69 in the one-period version. The Gaussian process, 12 runs a level, gains at most 0.23 under the same null at the census-supported level (its median is a loss of 0.17) and nothing at 16% to 84%; in the data it gains 0.66.
+**The extra gain survives.** Not covered: reporting that is uneven *along* the conditions, for example lower in cities, which would look the same. The multilevel model and boosting were too slow to simulate.
+
+**5. Noise in history.** 92% of history's variance within departments is signal by sampling alone.
+
+| | Slope of history alone | Urban share, with history |
+|---|---|---|
+| As measured | 0.97 (0.84 to 1.09) | −0.18 (−0.25 to −0.10) |
+| Sampling noise removed (SIMEX, a method that adds noise and extrapolates back) | 1.05 (0.92 to 1.19) | −0.16 (−0.22 to −0.10) |
+| Linear model, 80% reliable | 1.21 (1.05 to 1.38) | −0.15 (−0.22 to −0.07) |
+| Linear model, 70% reliable | 1.39 (1.20 to 1.58) | −0.13 (−0.22 to −0.04) |
+| Linear model, 60% reliable | 1.62 (1.40 to 1.84) | −0.10 (−0.23 to 0.03) |
+
+Urban share holds after sampling noise is removed and down to 70% reliability; at 60% its interval reaches 0. Intervals leave out one department at a time.
+
+**6. Concentration.** By department the gain runs from −0.71 to 3.26 points (middle half 0.34 to 1.63); it is above 0 in 14 of 18, and in 74% of municipalities. One-period: −1.05 to 2.61, 13 of 18.
+Without the three departments that carry most of it, 0.79; without five, 0.57. In the one-period version, 0.48 and 0.28, under the 0.5 bar.
+
+**Verdict.** The finding stands for "the municipality's own past predicts better than its department's". Its size does not: roughly a fifth of the gain may be shared reporting error at the census-supported unevenness, and the one-period version is weaker on every test.
+
 ## Limits
 
-- How unevenly municipalities report is a judgement: no source measures it. The simulations also leave out uneven forgetting of older departures and uneven loss of whole households.
+- How unevenly municipalities report is still not measured: the census shows the listing part, and remittances only stand in for the rest. Whole households that left, and places that hide emigrants from both questions, leave no trace. The simulations also leave out uneven forgetting of older departures and uneven loss of whole households.
 - The shared-error test covers reporting and dates, not real causes. A lasting trait of a place (distance, land, networks) would give the same link.
 - The same census gives both sides. An outside count of 2002-2007 departures by municipality would settle more; none was found.
 - The rule and its amendment were committed locally, not pushed first as the project asks for its tests. The amendment came after the quick models and the main associations were seen.
+- The quick refits for part 5 repeat a known warning ("NaNs produced", in deviance residuals), which left every number finite before (`docs/results-part2.md`).
 - 18 departments; the intervals share the limits given in `docs/results-prediction.md`. The 4 test departments were not used.
 - Quick refits use the engine bam (at most 0.0001 from gam on two invented data sets). The Gaussian process printed the convergence warnings already explained in the results.
 
 ## Files
 
 `build_history.py`, `common.py`, `predict.py`, `associate.py`, `falsify.py`; `recompute.R` gives (b) and (h) again with its own fold loop (equal to three decimals in all versions).
+Harder tests: `quality.py`, `quality.R`, `stress.py`, with `map.csv`, `quality.csv`, `quality.json`, `error_part.csv`, `listing_corrected.json`, `halves.csv`, `beside.csv`, `beside_gp.csv`, `noise.csv`, `concentration.csv`.
 Tables: `scores.csv`, `gains.csv`, `associations.csv`, `falsify.csv`, `falsify.json`, `totals.json`, `years_total.csv`. The municipal table stays outside the repository.
