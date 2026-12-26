@@ -101,6 +101,24 @@ From this folder, on a Mac with the study's Python (`/opt/anaconda3`) and the pr
 
 Without R or the 2018 microdata (Linux CI, for example), the tests that need them skip and say why.
 
+## Reproduce
+
+From a clone, in this folder, with Python 3.14 (and R with `mgcv` for step 2):
+
+1. `python3.14 -m venv .venv && .venv/bin/pip install --require-hashes --no-deps -r requirements.txt` installs the
+   packages the study ran on.
+2. `.venv/bin/python -m scripts.reproduce` refits the models of Part 2 and the prediction step from
+   `data/derived/dataset_dev.csv` in about 30 minutes, and compares them with the published tables. It prints PASS or
+   every difference. The Gaussian process may differ by up to 0.02, because its fit depends on the linear algebra library.
+3. `.venv/bin/python -m src.site_export . <an existing folder>` rebuilds the site's data files; they should equal
+   `site/public/data/`.
+4. `.venv/bin/python -m src.suppress config/suppression_families.json . audit.json` checks that no published table lets
+   a hidden count be worked out.
+
+**Not possible from a clone:** Part 3's household tables and Part 4 need INE's 2018 household and emigrant files, which
+are not kept here. The readings of the scan need its page images and the models on this Mac. The step-9 test departments
+stay in one sealed file.
+
 ## What is real and what is synthetic
 
 - **Real:** every number in the results docs, from the INE 2002 census report and the 2018 census. The 2018

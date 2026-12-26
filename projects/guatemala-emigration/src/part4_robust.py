@@ -15,6 +15,7 @@ from src import part4_final as fn
 from src import part4_folds as pf
 from src import part4_outputs as po
 from src import part4_tables as tb
+from src.run_inputs import digest, guard
 
 N_IMP = 20
 N_ARGS = 10
@@ -49,6 +50,8 @@ def b_predictions(  # noqa: PLR0913 - one run's inputs, passed explicitly
     """All N_IMP prediction files, in order; workers > 1 runs the missing fits in a thread pool of that size."""
     if workers < 1:
         raise ValueError("workers must be at least 1")
+    files = [Path(cells_dir) / f"cells_b_{i:02d}.parquet" for i in range(N_IMP)] + [Path(p) for p in data]
+    guard(work / "b", "p_*.npy", files=[digest(f) for f in files], name=name, recalibrate=recalibrate)
     if workers == 1:
         return [b_prediction(i, cells_dir, data, name, recalibrate, work) for i in range(N_IMP)]
     with ThreadPoolExecutor(max_workers=workers) as pool:

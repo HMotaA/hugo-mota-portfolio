@@ -129,6 +129,11 @@ def test_main_outputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: p
     calls.clear()
     po.main(args)
     assert [c[0] for c in calls] == ["map", "refits", "coef"]
+    cells = pd.read_parquet(args[0])
+    cells.loc[cells["dep"] != 99, "py"] += 1
+    cells.to_parquet(args[0], index=False)
+    with pytest.raises(ValueError, match="frame"):  # F24: a saved prediction from other cells is refused
+        po.main(args)
 
 
 def test_main_not_recalibrated(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -14,6 +14,7 @@ from src import part4_folds as pf
 from src import part4_tables as tb
 from src.dataset import DEPT_CODES
 from src.rlog import run_rscript
+from src.run_inputs import guard
 from src.themes import load_config
 
 N_ARGS = 8
@@ -75,6 +76,7 @@ def main(argv: list[str]) -> int:
     work.mkdir(parents=True, exist_ok=True)
     ab = fn.final_map(name, frame, p4.CORE, name in win["recalibrados"], work / "map")
     path = work / "final_p.npy"
+    guard(work, path.name, name=name, frame=frame, ab=ab)
     if not path.exists():
         p = fn.fit_full(name, frame, frame, p4.CORE, work / "final")
         np.save(path, p if ab == (0.0, 1.0) else pf.apply_map(p, ab))

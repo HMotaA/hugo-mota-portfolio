@@ -290,6 +290,11 @@ def test_main_answers_then_resumes(
     assert json.loads(capsys.readouterr().out) == {"questions": 2, "answered": 2, "skipped": 0}
     assert al.main([str(qfile), str(out), "--as-of", "2026-12-19"]) == 0
     assert json.loads(capsys.readouterr().out) == {"questions": 2, "answered": 0, "skipped": 2}
+    with pytest.raises(ValueError, match="as_of"):  # F24: saved answers are never mixed with a run on other inputs
+        al.main([str(qfile), str(out), "--as-of", "2026-12-20"])
+    qfile.write_text(json.dumps(Q | {"id": "q001", "question": "Another?"}) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="questions"):
+        al.main([str(qfile), str(out), "--as-of", "2026-12-19"])
     recs = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines()]
     assert [r["answer"]["qid"] for r in recs] == ["q001", "q002"]
     assert len(seen) == 2

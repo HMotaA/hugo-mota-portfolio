@@ -11,6 +11,7 @@ import pandas as pd
 from src import part2 as p2
 from src import spatial as sp
 from src.rlog import RError
+from src.run_inputs import guard
 from src.themes import load_config
 
 N_MODELS = 10
@@ -74,6 +75,9 @@ def main(argv: list[str]) -> int:
     frame = p2.model_frame(pd.read_csv(data_csv), pd.read_csv(geo_csv), load_config(Path(themes_json)))
     drops = p2.subsets(sorted(frame["departamento"].unique().tolist()), p2.N_SUB, p2.DROP, p2.SEED)
     os.environ.update(dict.fromkeys(["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"], "1"))
+    for g, nb in graphs.items():
+        given = {"frame": frame, "neighbours": nb, "r_script": Path(r_script), "subsets": drops}
+        guard(Path(work_dir), f"{g}/*/*.*", f"{g}.inputs.json", **given)
     paths = run_all(frame, drops, graphs, p2.model_specs()[:N_MODELS], Path(r_script), Path(work_dir),
                     int(workers))
     print(json.dumps({"ajustes": len(paths), "fallidos": sum(p.suffix == ".fail" for p in paths)}))  # noqa: T201 - one result line

@@ -14,6 +14,7 @@ import yaml
 from src.agent_check import check
 from src.agent_runtime import chat, parse_final, run_tool
 from src.agent_tools import connect
+from src.run_inputs import digest, guard
 
 VALIDATOR = jsonschema.Draft202012Validator(
     json.loads(Path("contracts/answer.schema.json").read_text(encoding="utf-8"))
@@ -148,6 +149,9 @@ def main(argv: list[str] | None = None) -> int:
     cfg |= yaml.safe_load(Path("config/agent_prompt.yaml").read_text(encoding="utf-8"))
     cfg["prompt"] = cfg["prompt"].replace("{catalog}", cfg["catalog"])
     out = Path(a.out)
+    tables = [digest(Path(t["path"])) for t in cfg["allowed_tables"]]
+    given = {"questions": Path(a.questions), "config": cfg, "tables": tables, "as_of": a.as_of}
+    guard(out.parent, out.name, f"{out.stem}.inputs.json", **given)
     done = (
         {json.loads(line)["answer"]["qid"] for line in out.read_text(encoding="utf-8").splitlines()}
         if out.exists()

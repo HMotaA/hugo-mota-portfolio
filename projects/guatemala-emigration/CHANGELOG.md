@@ -2,6 +2,19 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-26: reruns that refuse stale parts, and a way to reproduce (branch feat/gtm-m9-code)
+
+- **Stale parts refused:** six long runs saved finished parts and skipped them on restart, even when an input had
+  changed. Each now keeps a hash of its inputs and stops if they differ (B-135). No published number was affected: the
+  parts behind them were made in one go.
+- **`summaries`** stops when a count is missing, instead of leaving the row out without saying so.
+- **Reproduce:** the README says what can be rebuilt from a clone, and `scripts/reproduce.py` refits Part 2 and the
+  prediction step and compares every number. A trial from a clean clone matched, except the Gaussian process, whose error
+  moved by 0.006 points with another linear algebra library.
+- **CI** also runs the suppression audit.
+- **Code audit** redone (`reports/code_audit.md`): the one function graded D was split. 11 checks pass and
+  7 fail and are accepted with a reason; 7 findings are left open there, besides the 18 complexity reasons.
+
 ## 2026-12-26: promised analyses run or declared missing (branch feat/gtm-m9-missing)
 
 - **Three sensitivity runs** the plan had promised now exist, with their rule committed first: without the municipalities
