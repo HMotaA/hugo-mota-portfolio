@@ -78,8 +78,9 @@ def year_cells(year_csv: Path) -> dict[tuple[int, str], int | None]:
     return cells
 
 
-def _national(col: list[int | None]) -> int | None:
-    """Return the sum over the departments, or None when one of them is hidden."""
+def _national(cells: dict[tuple[int, str], int | None], anio: str) -> int | None:
+    """Return a year's sum over the departments, or None when one of them is hidden."""
+    col = [v for (_, year), v in cells.items() if year == anio]
     return None if None in col else sum(v for v in col if v is not None)
 
 
@@ -95,10 +96,10 @@ def check_years(yrs: dict, year_csv: Path) -> list[str]:
         for (dep, anio), v in zip(shown, counts, strict=True)
         if cells[dep, anio] != v
     ]
-    for i, anio in enumerate(yrs["anios"]):
-        want = _national([v for (_, year), v in cells.items() if year == anio])
-        if yrs["nacional"][i] != want:
-            out.append(f"national {anio}: {yrs['nacional'][i]} differs from {want}")
+    for anio, v in zip(yrs["anios"], yrs["nacional"], strict=True):
+        want = _national(cells, anio)
+        if v != want:
+            out.append(f"national {anio}: {v} differs from {want}")
     return out
 
 
