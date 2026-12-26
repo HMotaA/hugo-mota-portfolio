@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.dataset import DEPT_CODES
+from src.dataset import locked_codes
 from src.target2018 import parent_codes
 
 MIN_CELL = 10
@@ -85,10 +85,9 @@ def main(argv: list[str]) -> int:
     if len(argv) != N_ARGS:
         raise ValueError("usage: remittances hogar_csv crosswalk_csv test_json out_dir")
     hogar_csv, crosswalk_csv, test_json, out_dir = argv
-    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
-    test_codes = {DEPT_CODES[n] for n in names}
+    locked = locked_codes(test_json)
     c = by_municipality(load(Path(hogar_csv)), parent_codes(Path(crosswalk_csv)))
-    t = publish(c, test_codes)
+    t = publish(c, locked)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     t.to_csv(out / "remesas_municipio.csv", index=False)

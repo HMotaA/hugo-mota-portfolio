@@ -62,16 +62,16 @@ def model_frame(data: pd.DataFrame, geo: pd.DataFrame, config: dict[str, Any]) -
     return x
 
 
+def theme_terms(theme: str, extra: list[str]) -> list[str]:
+    """Return a theme's variables, its parents', the extra ones, then the department mean of each but EARLIER."""
+    own = NODES[theme] + [c for p in PARENTS[theme] for c in NODES[p]] + extra
+    return own + ["m_" + c for c in own if c != EARLIER]
+
+
 def model_specs() -> list[tuple[str, list[str]]]:
     """One (name, terms) per theme: its variables, its parents' variables, department means; plus two direct models."""
-    specs = []
-    for theme, parents in PARENTS.items():
-        vars_ = NODES[theme] + [c for p in parents for c in NODES[p]]
-        specs.append((theme, vars_ + ["m_" + c for c in vars_ if c != EARLIER]))
-    for theme in ["Geography", "Identity"]:
-        vars_ = NODES[theme] + [c for p in PARENTS[theme] for c in NODES[p]] + [EARLIER]
-        specs.append((theme + "_directo", vars_ + ["m_" + c for c in vars_ if c != EARLIER]))
-    return specs
+    specs = [(theme, theme_terms(theme, [])) for theme in PARENTS]
+    return specs + [(f"{theme}_directo", theme_terms(theme, [EARLIER])) for theme in ("Geography", "Identity")]
 
 
 def fit(frame: pd.DataFrame, specs: list[tuple[str, list[str]]], r_script: Path, engine: str) -> pd.DataFrame:

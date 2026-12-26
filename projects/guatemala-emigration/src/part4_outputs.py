@@ -13,7 +13,7 @@ from src import part4_data as p4
 from src import part4_final as fn
 from src import part4_folds as pf
 from src import part4_tables as tb
-from src.dataset import DEPT_CODES
+from src.dataset import locked_codes
 from src.fits import finite
 from src.rlog import run_rscript
 from src.run_inputs import guard
@@ -26,9 +26,8 @@ COEF_SCRIPT = Path(__file__).with_name("part4_coef.R")
 def dev_frame(cells_path: str, dataset_csv: str, geo_csv: str, themes_json: str, test_json: str, keys: list[str],  # noqa: PLR0913 - one run's inputs, passed explicitly
               drop_unlisted: bool) -> pd.DataFrame:
     """Development cells collapsed on keys with the municipal inputs (test departments removed first)."""
-    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
     cells = pd.read_parquet(cells_path)
-    cells = cells[~cells["dep"].isin({DEPT_CODES[n] for n in names})]
+    cells = cells[~cells["dep"].isin(locked_codes(test_json))]
     data = pd.read_csv(dataset_csv)
     inputs = p4.municipal_inputs(data, pd.read_csv(geo_csv), load_config(Path(themes_json)),
                                  pd.Series(True, index=data.index))

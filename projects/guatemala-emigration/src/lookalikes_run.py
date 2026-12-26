@@ -13,7 +13,7 @@ from src import household_types as ht
 from src import lca
 from src import lookalikes as la
 from src.cli import arguments
-from src.dataset import DEPT_CODES
+from src.dataset import DEPT_CODES, locked_codes
 from src.themes import build_indices, load_config
 
 
@@ -85,8 +85,7 @@ def main(argv: list[str]) -> int:
         argv, "patterns_csv dataset_csv themes_json test_json types_dir out_dir"
     )
     df = pd.read_csv(patterns_csv, dtype={"version": str, "size_b": str, "kids_b": str, "old_b": str})
-    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
-    dev = set(DEPT_CODES.values()) - {DEPT_CODES[n] for n in names}
+    dev = set(DEPT_CODES.values()) - locked_codes(test_json)
     data = pd.read_csv(dataset_csv)
     idx, _ = build_indices(data, load_config(Path(themes_json)), pd.Series(True, index=data.index))
     edu = idx.set_index("muni_2002")["Education"]

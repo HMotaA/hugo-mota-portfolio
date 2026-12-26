@@ -103,6 +103,16 @@ def refuse_evaluation_pages(
                 raise ValueError(f"page {page_of[cell_id]} holds {name} cell {cell_id} and is a {split} page")
 
 
+def trainable(row: dict[str, Any]) -> str | None:
+    """Return the WEIGHTS key of a verified cell with a box and a value, else None; raise on an unknown status."""
+    if row["box"] is None or row["value"] is None or not str(row["estado"]).startswith("verificado"):
+        return None
+    key = str(row["estado"]).split(":")[0]
+    if key not in WEIGHTS:
+        raise ValueError(f"unknown estado {row['estado']!r} for {row['cell_id']}")
+    return key
+
+
 def load_cells(
     index: list[dict[str, Any]],
     pages: dict[str, str],
@@ -116,14 +126,8 @@ def load_cells(
     refuse_evaluation_pages({row["cell_id"]: row["page"] for row in index}, pages, set_cells, split)
     out: list[dict[str, Any]] = []
     for row in index:
-        if pages.get(str(row["page"])) != split or row["box"] is None or row["value"] is None:
-            continue
-        if not str(row["estado"]).startswith("verificado"):
-            continue
-        key = str(row["estado"]).split(":")[0]
-        if key not in WEIGHTS:
-            raise ValueError(f"unknown estado {row['estado']!r} for {row['cell_id']}")
-        if drop_a1 and key == "verificado A1":
+        key = trainable(row)
+        if pages.get(str(row["page"])) != split or key is None or (drop_a1 and key == "verificado A1"):
             continue
         name = hashlib.sha256(row["cell_id"].encode("utf-8")).hexdigest()[:20]
         out.append(

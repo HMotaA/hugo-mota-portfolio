@@ -11,15 +11,14 @@ from src import part4_final as fn
 from src import part4_folds as pf
 from src import part4_outputs as po
 from src import part4_score as sc
-from src.dataset import DEPT_CODES
+from src.dataset import locked_codes
 from src.themes import load_config
 
 
 def locked_frame(cells_path: str, todos_csv: str, geo_csv: str, themes_json: str, test_json: str,  # noqa: PLR0913 - one run's inputs, passed explicitly
                  keys: list[str]) -> pd.DataFrame:
     """Test-department cells with inputs from the development PCA and z-scores (fitted on non-test rows of todos)."""
-    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
-    test = {DEPT_CODES[n] for n in names}
+    test = locked_codes(test_json)
     cells = pd.read_parquet(cells_path)
     todos = pd.read_csv(todos_csv)
     inputs = p4.municipal_inputs(todos, pd.read_csv(geo_csv), load_config(Path(themes_json)),

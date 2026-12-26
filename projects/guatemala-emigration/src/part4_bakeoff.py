@@ -12,7 +12,7 @@ from src import part4_data as p4
 from src import part4_folds as pf
 from src import part4_score as sc
 from src.cli import arguments
-from src.dataset import DEPT_CODES
+from src.dataset import locked_codes
 from src.run_inputs import guard
 from src.themes import load_config
 
@@ -57,8 +57,7 @@ def main(argv: list[str]) -> int:
     cells_path, dataset_csv, geo_csv, themes_json, test_json, workdir, out_dir = arguments(
         argv, "cells_path dataset_csv geo_csv themes_json test_json workdir out_dir"
     )
-    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
-    test = {DEPT_CODES[n] for n in names}
+    test = locked_codes(test_json)
     cells = pd.read_parquet(cells_path)
     cells = cells[~cells["dep"].isin(test)]
     data = pd.read_csv(dataset_csv)

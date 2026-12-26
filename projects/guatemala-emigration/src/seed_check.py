@@ -15,7 +15,7 @@ from sklearn.metrics import adjusted_rand_score
 from src import gmm_types as gt
 from src import predict_base as pb
 from src.compare import COVER_MAX, COVER_MIN, SLOPE_MAX, SLOPE_MIN, THREAD_VARS
-from src.dataset import DEPT_CODES
+from src.dataset import locked_codes
 from src.predict_ml import model_e
 from src.step9 import test_frames
 from src.themes import load_config
@@ -96,8 +96,7 @@ def run_gp(rest: list[str], out: Path) -> int:
 def run_ari(rest: list[str], out: Path) -> int:
     """Recompute the municipality types' stability with new seed streams; write ari.csv; return the rows."""
     data_csv, geo_csv, themes_json, test_json, _ = rest
-    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
-    codes = {DEPT_CODES[name] for name in names}
+    codes = locked_codes(test_json)
     tr, te = test_frames(pd.read_csv(data_csv), pd.read_csv(geo_csv), load_config(Path(themes_json)), codes)
     xtr, _ = pb.standardise(tr, te, INPUTS)
     rows = []

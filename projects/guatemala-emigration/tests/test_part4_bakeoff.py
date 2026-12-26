@@ -12,6 +12,7 @@ from src import part4_bakeoff as bo
 from src import part4_data as p4
 from src import part4_folds as pf
 from src import part4_score as sc
+from src.dataset import DEPT_CODES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -99,7 +100,7 @@ def test_main(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.Ca
     path = tmp_path / "cells.parquet"
     pd.concat([cells, extra]).to_parquet(path, index=False)
     tj = tmp_path / "t.json"
-    monkeypatch.setitem(bo.DEPT_CODES, "Prueba", 99)
+    monkeypatch.setitem(DEPT_CODES, "Prueba", 99)
     tj.write_text(json.dumps({"test_departments": [*names, "Prueba"]}), encoding="utf-8")
     out = tmp_path / "out"
     args = [str(path), str(ROOT / "data/derived/dataset_dev.csv"), str(ROOT / "data/derived/geo_2002.csv"),
