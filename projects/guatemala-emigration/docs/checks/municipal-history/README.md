@@ -97,6 +97,15 @@ The 2009-2018 version gives the same verdicts (`associations.csv`).
 - To make the whole slope false, the best-reporting municipalities would have to list 12 times as many of their emigrants as the worst, within the same
   department and across the middle 90% (10 times, for its lower end).
 
+## A hostile review (2026-12-26, after the results)
+
+A fresh agent tried to break the finding; it stands, with weaker words. Its script is `hostile_review.py`.
+- **Leakage:** with history from a random half of the households and the outcome from the other half, the errors are 2.11 and 3.46.
+- **Concentration:** the gain is 1.22 to 1.53 without any one department, 0.79 without the three that carry most of it and 0.57 without five.
+- **"Harsh" is not a ceiling:** if places listed 9% to 91% of their emigrants, with a quarter of the dates wrong, the median false gain would be 1.26.
+- **Conditions beside history:** the same simple model with history and all 12 conditions misses by 1.46.
+- **Urban share, in a rough linear model:** −0.19 with history, −0.14 with 2002 household size too, and −0.07 if history were only half reliable.
+
 ## Limits
 
 - How unevenly municipalities report is a judgement: no source measures it. The simulations also leave out uneven forgetting of older departures and uneven loss of whole households.

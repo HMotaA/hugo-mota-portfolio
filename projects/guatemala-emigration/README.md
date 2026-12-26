@@ -29,9 +29,9 @@ neighbouring municipalities resemble each other.
    rate (0.56 points better, 95% interval −0.02 to 1.11). But with 18 departments a gain had to be at
    least 0.70 to 1.31 points, depending on the model, to be found 4 times in 5 (computed after), so this reads "not detectable here", not "the richer models do not help".
    On the 4 test departments, opened once, gradient boosting did better by 0.79 points, over the 0.5-point bar, so by the
-   rule set in advance they question this finding without naming a winner. **A municipality's own past does far better** (exploratory, computed after): its
-   departures in 2002–2007, dated in the same 2018 census, miss by 2.04 points instead of 3.45. Part of that may be reporting errors shared by both periods, and nobody could
-   have had it in advance.
+   rule set in advance they question this finding without naming a winner. **A municipality's own later record does better**
+   (exploratory, computed after): its share of households with someone who left in 2002–2007 would miss by 2.04 points instead of 3.45. It is newer, more local and from the same
+   2018 census, so it is not a forecast, and shared reporting errors may explain much of the gain.
 2. **The urban share is the firmest association, and still only suggestive** ([Part 2](docs/results-part2.md)).
    Within the same department, municipalities with a 20-point higher urban share, the usual spread inside a
    department, had about 20% lower odds of a household with a recent emigrant. Three other conditions passed the first

@@ -20,7 +20,8 @@ Newest first. Every change gets an entry.
   checked, and 7 departures had not been said. They are now, each beside the result it touches. No verdict changes
   (`docs/checks/rules-audit/`).
 - **A municipality's own past** (exploratory): its departures in 2002–2007 predict those of 2008–2018 with an error of 2.04 points, against 3.45 for the
-  department's earlier rate. No model of 2002 conditions came near it. It uses the same census as the outcome, so it is a benchmark and not a forecast.
+  department's earlier rate. No model that uses only 2002 conditions came near it. It uses the same census as the outcome, so it is a benchmark and not a forecast,
+  and shared reporting errors may explain much of the gain.
 - **A second replication** of the spatial models, the Gaussian processes and the detectable gain reached every verdict it checked.
 - **The promised target of emigrants per 1,000 people** is now run: no sign changes, and two intervals that only just excluded no
   association now reach it.

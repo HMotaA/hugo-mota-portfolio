@@ -223,17 +223,21 @@ outcome was computed; amended at 90cc498 after a restart). Development departmen
 | (h) the municipality's own 2002–2007 history, alone | 2.04 | +1.41 (0.75 to 1.97) | yes |
 | The department's 2002–2007 rate | 3.05 | +0.40 (−0.07 to 0.81) | yes |
 
-- **It passes the 0.5-point rule,** which no published model did. It also passes when households with departures in both periods are left out, +0.81 (0.38 to 1.18),
+- **It passes the 0.5-point rule,** which no published model did in development. It also passes when households with departures in both periods are left out, +0.81 (0.38 to 1.18),
   and for 2009–2018, +1.27 (0.63 to 1.81). The judge recomputed the main result by three other routes: errors of 1.99 to 2.04.
 - **With a place's past known, 2002 conditions do add:** the multilevel model with history misses by 1.40 points, +0.64 (0.35 to 0.94) better than history alone, and both
-  Gaussian processes pass the rule too; boosting, +0.48 (0.20 to 0.76), just does not. Part of that may be the form of the models.
+  Gaussian processes pass the rule too; boosting, +0.48 (0.20 to 0.76), just does not. A simple model with
+  history and all 12 conditions reaches 1.46, so the gain is not only the form of the models.
 - **Nobody could have used it in 2002 or in 2008.** The history comes from the same 2018 census as the outcome. It is a benchmark, not a forecast.
-- **Shared errors do not explain all of it.** Households that report badly do so for both periods. In simulations with no true link, a harsh version of that error gives
-  a gain of up to 0.62 points and about half of the slope. So the size of the real link is not known.
-- **What it means for "Answer" above:** no 2002 condition added detectably to the *department's* earlier emigration. The municipality's own past matters far more than
-  either. It shows that places persist, not why: distance, land or networks would leave the same trace.
+- **Shared errors could explain much of it.** Households that report badly do so for both periods. In simulations with no true link, the harsh setting fixed in advance gives
+  a gain of up to 0.62 points and about half of the slope. A hostile reviewer went further: if places listed anywhere from 9% to 91% of their emigrants, the false gain would be about 1.26,
+  close to the whole. No source measures how unevenly places report, so the size of the real link is not known.
+- **Part of the gain is newer and more local data.** Of the 1.41 points, 0.40 comes with the department's own 2002–2007 rate and 1.01 with the municipal detail. The 2002 report gives
+  no emigration by municipality. The gain is smaller without the three departments that carry most of it (0.79).
+- **What it means for "Answer" above:** no 2002 condition added detectably to the *department's* earlier emigration. The municipality's own past predicts better than either. That fits places that persist, but does not show why: distance, land or networks would leave the same trace.
 - **With that history held fixed,** the urban share keeps its association, −0.18 (−0.25 to −0.10), and it survives a Holm adjustment over six tests. The border distance
-  falls to half. Education and the department's earlier emigration change sign. This is another question: where emigration was higher than a place's past suggests.
+  falls to half. Education changes sign, and the department's earlier emigration is no longer distinguishable from zero. This is another question: where emigration was higher than a place's past
+  suggests. History comes after 2002, so this is not an effect of the urban share.
 
 ## The three promised sensitivity runs (2026-12-26)
 
