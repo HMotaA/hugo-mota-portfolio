@@ -36,7 +36,7 @@ describe("finding lines", () => {
 
   it("states the Part 4 rate with the wording rule", () => {
     expect(part4Line(data.parte4)).toBe(
-      "People aged 10 to 59 in the 18 development departments in 2008–2017 left at about 0.16% a year, and were still abroad in 2018: 126,202 departures in 78,047,224 person-years. The yearly rates by trait, in the linked document, come from a logistic regression, the only model of the bake-off inside its calibration limits.",
+      "People aged 10 to 59 in the 18 development departments in 2008–2017 left at about 0.16% a year, and were still abroad in 2018: 126,202 departures in 78,047,224 person-years. The yearly rates by trait, in the linked document, come from a logistic regression, the only model of the bake-off inside its calibration limits. The step that turns its scores into rates was changed after the results were seen; both versions are published.",
     );
   });
 

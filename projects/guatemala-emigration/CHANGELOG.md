@@ -2,6 +2,11 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-26: Part 4's changed calibration is said on the site (branch feat/gtm-m9-part4-disclosure)
+
+- The finding "Who left, year by year" now says that the step that turns the model's scores into rates was changed after the
+  results were seen. The README and the results doc already said so. No number changes.
+
 ## 2026-12-26: open findings of the code audit (branch feat/gtm-m9-findings)
 
 - **Command lines:** 28 of them now count their arguments and name the ones expected, before reading any file.

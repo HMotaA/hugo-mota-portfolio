@@ -142,7 +142,7 @@ export function predictionLines(p: Findings["prediccion"]): [string, string, str
 /** The Part 4 finding: the yearly rate of leaving in 2008–2017, with its counts. */
 export function part4Line(p: Findings["parte4"]): string {
   const rate = pct(p.eventos / p.persona_anios);
-  return `People aged 10 to 59 in the 18 development departments in 2008–2017 left at about ${rate} a year, and were still abroad in 2018: ${count.format(p.eventos)} departures in ${count.format(p.persona_anios)} person-years. The yearly rates by trait, in the linked document, come from a ${WINNER_WORDS[p.ganador] ?? p.ganador}, the only model of the bake-off inside its calibration limits.`;
+  return `People aged 10 to 59 in the 18 development departments in 2008–2017 left at about ${rate} a year, and were still abroad in 2018: ${count.format(p.eventos)} departures in ${count.format(p.persona_anios)} person-years. The yearly rates by trait, in the linked document, come from a ${WINNER_WORDS[p.ganador] ?? p.ganador}, the only model of the bake-off inside its calibration limits. The step that turns its scores into rates was changed after the results were seen; both versions are published.`;
 }
 
 /** The remittance finding: the national share, its base, and how many municipalities are published. */
