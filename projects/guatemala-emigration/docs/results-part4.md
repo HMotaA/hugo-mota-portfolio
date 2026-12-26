@@ -84,9 +84,10 @@ logistic model expects 157,396 departures against 144,639 observed, 8.8% too man
 pooled map of section 2, which expects 6.6% too few.
 
 **Did the network's convergence warning fire? No.** The rule promised to say, but the bake-off's Python messages were not
-kept. On 2026-12-25 all 90 held-out fits (5 seeds, 18 departments) were run again: their predictions equal the stored
-ones, and none of the 90 gave the warning. Each stopped by itself after 15 to 16 epochs, against a limit of 20
-(`docs/checks/part4/mlp_warnings.csv`). The 90 fits behind the MLP's recalibration were not rerun.
+kept. On 2026-12-25 all 180 network fits were run again (90 on the held-out departments, 90 behind the recalibration),
+and so were boosting's 36. They give back the stored predictions and the published recalibrated scores, and none gave a
+warning; one planted to test the capture was caught. The 90 held-out network fits stopped by themselves after 15 to 16
+epochs, against a limit of 20 (`docs/checks/part4/mlp_warnings.csv`, `docs/checks/part4/recal_warnings.csv`).
 
 ## 2. The recalibration map: pre-registered and amended (Amendment 1)
 

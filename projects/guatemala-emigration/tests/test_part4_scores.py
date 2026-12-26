@@ -1,7 +1,6 @@
 """Part 4's published Brier scores and reliability curves (scripts/part4_scores.py; prereg-part4 §3)."""
 
 import importlib.util
-import re
 from pathlib import Path
 
 import numpy as np
@@ -64,4 +63,20 @@ def test_the_results_page_quotes_the_published_scores() -> None:
     for group in range(1, 11):
         cells = [f"{f.loc[group, ('pct_predicho', m)]:.3f} / {f.loc[group, ('pct_observado', m)]:.3f}" for m in names]
         assert f"| {group} | {' | '.join(cells)} |" in page
-    assert re.search(r"none of the 90 .*warning", page.replace("\n", " "))
+
+
+def test_the_warning_claim_rests_on_every_fit() -> None:
+    """180 network and 36 boosting fits, no warning, equal to the published results; the planted warning was seen."""
+    held = pd.read_csv(ROOT / "docs/checks/part4/mlp_warnings.csv")
+    assert len(held.drop_duplicates(["pliegue", "miembro"])) == len(held) == 90
+    assert not held["aviso"].any()
+    assert held["dif_max"].max() == 0
+    rest = pd.read_csv(ROOT / "docs/checks/part4/recal_warnings.csv")
+    real, planted = rest[rest["paso"] != "planted"], rest[rest["paso"] == "planted"]
+    assert real.groupby("modelo")["ajustes"].sum().to_dict() == {"boosting": 36, "mlp": 90}
+    assert real["avisos"].sum() == 0
+    assert planted["avisos"].tolist() == [1]
+    assert rest.loc[rest["paso"].isin(["total", "directo"]), "dif_max"].max() < 1e-9
+    page = " ".join((ROOT / "docs/results-part4.md").read_text(encoding="utf-8").split())
+    assert "all 180 network fits were run again" in page
+    assert "so were boosting's 36" in page
