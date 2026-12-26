@@ -203,12 +203,15 @@ def jack(full: float, rest: np.ndarray) -> tuple[float, float, float, float]:
 
 def left_out(frame: pd.DataFrame, terms: list[str], sds: dict, model: str) -> tuple[float, np.ndarray, list[dict]]:
     """Return the first coefficient at the best fit on all departments and without each, and the refits' evidence."""
-    b, e, refits = [], [], sorted(sds)  # 0 is the fit on every department
-    for g in refits:
-        f = frame if g == 0 else frame[frame["departamento"] != g]
-        x, v = evidence(blocks(f, terms), sds[g][model])
+    b, e = [], []
+    for g in [0, *sorted(int(d) for d in frame["departamento"].unique())]:  # 0 is the fit on every department
+        z = blocks(frame if g == 0 else frame[frame["departamento"] != g], terms)
+        if g in sds and model in sds[g]:
+            x, v = evidence(z, sds[g][model])
+            e.append(v)
+        else:
+            x = best(*z)[0]
         b.append(x[0])
-        e.append(v)
     return b[0], np.array(b[1:]), e
 
 
@@ -228,12 +231,24 @@ def compare_jack(ids: tuple[str, str, str, str], got: tuple, shown: tuple) -> di
     )
 
 
-def every_sds(frame: pd.DataFrame, specs: list, engine: str) -> dict[int, dict]:
-    """Run the study's own calls on all departments (gam) and without each one."""
+def every_sds(scratch: Path, frame: pd.DataFrame, specs: list, engine: str, prefix: str) -> dict[int, dict]:
+    """Return the SDs of the study's own calls: the full fits from check A, then refits without a department.
+
+    A `gam` call takes minutes, so it is repeated for every sixth department only; `bam` is repeated for all 18.
+    """
+    full = {}
+    for m, _ in specs:
+        path = scratch / "mixed" / f"{prefix}{m}.json"
+        if path.exists():
+            r = json.loads(path.read_text(encoding="utf-8"))
+            at = dict(zip(r["names"], r["sd_published"], strict=True))
+            full[m] = np.array([at["muni"], at["dep"]])
     deps = sorted(int(g) for g in frame["departamento"].unique())
-    return {0: study_sds(frame, specs, "gam")} | {
-        g: study_sds(frame[frame["departamento"] != g], specs, engine) for g in deps
-    }
+    pick = deps if engine == "bam" else deps[::6]
+    out = {0: full}
+    for g in pick:
+        out[g] = study_sds(frame[frame["departamento"] != g], specs, engine)
+    return out
 
 
 def jackknife(scratch: Path, _: int) -> None:
@@ -241,7 +256,7 @@ def jackknife(scratch: Path, _: int) -> None:
     data, geo, config = jb.tables()
     frame, rows = part2.model_frame(data, geo, config), []
     os.environ["TMPDIR"] = str(scratch / "tmp")
-    sds = every_sds(frame, part2.model_specs()[:10], "gam")
+    sds = every_sds(scratch, frame, part2.model_specs()[:10], "gam", "P2-theme-")
     for r in pd.read_csv("docs/checks/cluster-intervals/part2_departments.csv").itertuples():
         full, rest, seen = left_out(frame, jb.first(r.modelo, r.termino), sds, r.modelo)
         ids = (
@@ -260,7 +275,7 @@ def jackknife(scratch: Path, _: int) -> None:
     for v in c.VERSIONS:
         f, _sd = a.add_history(frame, c.with_history(c.counts(v)))
         plain = [s for s in part2.model_specs()[:10] if s[0] + "+h" in dict(a.SPECS)]
-        sds = every_sds(f, [*a.SPECS, *plain], "bam")
+        sds = every_sds(scratch, f, [*a.SPECS, *plain], "bam", f"MH-{v}-")
         for r in t[t["version"] == v].itertuples():
             terms = dict(a.SPECS)[r.modelo]
             full, rest, seen = left_out(f, [r.termino, *(x for x in terms if x != r.termino)], sds, r.modelo)
@@ -280,7 +295,7 @@ def jackknife(scratch: Path, _: int) -> None:
     pql = []
     for u in tests:
         sub, terms = sl.test_frame(shape, u)
-        sds = every_sds(sub, [(u.name, terms)], "gam")
+        sds = every_sds(scratch, sub, [(u.name, terms)], "gam", "US-")
         full, rest, seen = left_out(sub, terms, sds, u.name)
         got = jack(full * u.scale, rest * u.scale)
         r = shown.loc[u.name]

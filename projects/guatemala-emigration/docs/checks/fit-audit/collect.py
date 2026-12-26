@@ -3,12 +3,16 @@
 Usage, from the project root: .venv/bin/python docs/checks/fit-audit/collect.py <scratch>
 Other scripts of this folder leave rows in <scratch>/rows/*.csv, already in the columns of fits.csv.
 """
+# ruff: noqa: E402
 
 import json
 import sys
 from pathlib import Path
 
 import pandas as pd
+
+sys.path[:0] = [".", "docs/checks/fit-audit"]
+from jobs import all_jobs
 
 HERE = Path("docs/checks/fit-audit")
 COLUMNS = [
@@ -181,12 +185,57 @@ def open_rows() -> list[dict]:
     return [dict(zip(keys, r, strict=True)) | {"verdict": "not_checked"} for r in rows]
 
 
+def not_run(scratch: Path, have: set[str]) -> list[dict]:
+    """Return a `not_checked` row for every planned job that has no result yet."""
+    late = "planned, not run before the deadline; the scripts resume where they stopped"
+    seen = "; docs/checks/replication-2 fitted the same models with another program and got the same estimates"
+    rows = []
+    for j in all_jobs(scratch):
+        if j.id not in have:
+            tool = f"mgcv gam REML, {j.family}" + (", map term" if j.form == "spatial" else "")
+            rows.append(
+                {
+                    "fit_id": j.id,
+                    "doc": j.doc,
+                    "script": j.script,
+                    "tool": tool,
+                    "note": late + (seen if j.id.startswith("P2-map") else ""),
+                }
+            )
+    predict, history = "docs/results-prediction.md", "docs/checks/municipal-history/README.md"
+    for name in ("PRED", "MH", "SENS-sin_divididos", "SENS-ventana_2009", "SENS-cota_superior"):
+        for v in ("e", "e_lineal"):
+            if not any(h.startswith(f"GP-{name}-{v}-") for h in have):
+                script = "docs/checks/municipal-history/predict.py" if name == "MH" else "src/predict_ml.py"
+                rows.append(
+                    {
+                        "fit_id": f"GP-{name}-{v}",
+                        "doc": history if name == "MH" else predict,
+                        "script": script,
+                        "tool": "scikit-learn GaussianProcessRegressor, 18 folds",
+                        "note": late,
+                    }
+                )
+    families = {
+        "SUBSETS": ("src/part2.py;src/glmm.R", "mgcv bam fREML, 200 subsets of departments"),
+        "IC-simulated": ("docs/checks/interval-coverage/run.py;docs/checks/interval-coverage/fitter.py", "own fitter"),
+        "BIAS-refits": ("docs/checks/bias-analysis/bias.py;docs/checks/bias-analysis/fitter.py", "own fitter"),
+        "JACK-PT-poisson": ("docs/checks/people-target/addendum.R", "mgcv gam REML, poisson, 18 refits of each model"),
+        "JACK-PT-nb": ("docs/checks/people-target/addendum.R", "mgcv gam REML, nb, 18 refits of each model"),
+    }
+    for name, (script, tool) in families.items():
+        if not any(h.startswith(name) for h in have):
+            rows.append({"fit_id": name, "doc": "docs/results-part2.md", "script": script, "tool": tool, "note": late})
+    return [r | {"verdict": "not_checked"} for r in rows]
+
+
 def main() -> None:
     """Write fits.csv and print the count of fits by verdict."""
     scratch = Path(sys.argv[1])
     rows = pd.DataFrame(part4_row() + mixed_rows(scratch / "mixed") + open_rows(), columns=COLUMNS)
     more = [pd.read_csv(p) for p in sorted((scratch / "rows").glob("*.csv"))]
     out = pd.concat([rows, *more], ignore_index=True)
+    out = pd.concat([out, pd.DataFrame(not_run(scratch, set(out["fit_id"])), columns=COLUMNS)], ignore_index=True)
     out["script"] = out["script"].str.replace(r" \((.*)\)$", r";\1", regex=True)
     if list(out.columns) != COLUMNS or not out["verdict"].isin(["ok", "wrong", "corrected", "not_checked"]).all():
         raise ValueError("a row has another column or verdict")
