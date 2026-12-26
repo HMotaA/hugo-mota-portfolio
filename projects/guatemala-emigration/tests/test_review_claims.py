@@ -49,13 +49,28 @@ GONE = [
     ("docs/results-part3-municipios.md", "lost more households to emigration"),
     ("docs/results-part3-households.md", "bound type 3's share between"),
     ("README.md", "could only find gains of"),
-    ("docs/ds-audit-parts1-3.md", "| E1 promised sensitivity runs | pass"),
 ]
 
 
 @pytest.mark.parametrize(("name", "old"), GONE)
 def test_old_claim_is_gone(name: str, old: str) -> None:
     assert old not in text(name)
+
+
+def test_sensitivity_runs_pass_only_with_their_results() -> None:
+    """Row E1 said "pass" for nine days with no run behind it. Its counts must be those of the three published runs."""
+    row = "| E1 " + text("docs/ds-audit-parts1-3.md").split("| E1 ", 1)[1].split("| E2 ", 1)[0]
+    models, gains = (report(f"sensibilidad/{n}.csv") for n in ("modelos_tema", "comparacion"))
+    runs = {"sin_divididos", "ventana_2009", "cota_superior"}
+    assert set(models["corrida"]) == set(gains["corrida"]) == runs
+    counts = f"{models['cambio'].sum()} of {len(models)} model rows and {gains['cambio'].sum()} of {len(gains)} gains"
+    assert row.startswith("| E1 promised sensitivity runs | pass since 2026-12-26")
+    assert counts in row
+    findings = {"dist_frontera_mx_km", "Urban__urbana", "emig_previa_1992_2002_pct", "Education"}
+    held = models[models["termino"].isin(findings) & ~models["modelo"].str.endswith("directo")]
+    assert set(held["termino"]) == findings
+    assert not held["cambio"].any()
+    assert not gains["supera_b"].any()
 
 
 @pytest.mark.parametrize("name", ["README.md", "docs/model-card.md", "docs/results-part3-municipios.md"])

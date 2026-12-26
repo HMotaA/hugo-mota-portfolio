@@ -1,0 +1,61 @@
+$ grep -niE "sensitiv|robust|repeat|rerun|reported|descriptive|replay|dropped|checks? |kept" docs/prereg-desk.md
+18:cell, and the desk is M1's vote with its column check by construction. The planned test of a saving or of more
+19:columns is therefore not testable, and it is dropped, not run. A new acceptance design (for example Qwen with the
+21:(`docs/plans/BUILD-LOG.md`, M3). What stays: the router as a replay engine, checked against M1 (D2), and the
+28:`data/eval/columns_validation.jsonl` (120 columns). Readings are replayed from files already recorded, never made
+30:a masked reading is no reading). The printed column totals (`printed_check`) are the only check the router uses. The
+35:  identical to those of M1's vote with its column check (76 of 120 test columns). Any difference is a bug.
+54:- Reported, not tested: accepted columns and cells by set and by the step that accepted them; cells of accepted
+69:  that pass A was committed before pass B and that pass B repeats pass A's causes. Reported descriptively beside D3:
+74:1. Phase 1: one run of the router on both sets. D2 is read on this run, together with the reported figures, which
+86:6. No setting is chosen from any result, and nothing is rerun after a result is seen.
+98:each is reported whatever the other says.
+106:scoring run for D3 (phase 2); no rerun after any result is seen.
+121:- data/eval/desk/disagreements.jsonl: descriptive
+122:- data/eval/desk/explanations.jsonl: descriptive
+123:- data/eval/judge/blind_causes.jsonl: descriptive
+124:- data/eval/judge/explanations.jsonl: descriptive
+133:never read labels (`tests/test_desk_router.py` checks the router takes none).
+135:**Success:** D2 passes: "the router replays M1's vote exactly". D3 passes: "N of the drawn explanations named a cause
+139:D3 miss means the site shows readings without explanations (EVALS section 3), reported with its numbers.
+141:**Dropped or kept from EVALS section 3 and BUILD-ORDER M3, with the reason:**
+142:- Threshold grid and its choice on validation (T-305): dropped, no network.
+143:- Coverage at each escalation step, error, seconds and Claude minutes per 1,000 cells: kept as reported figures.
+144:- Replays for 2 pages (T-305): kept as site data, governed by M8's schemas, not by this rule.
+145:- The desk on the 8 open columns (T-306): dropped; with the same two counting readers it can close nothing M1 left
+160:ending normally with a schema-valid answer. The first run's records are kept in `runs/desk-explain/attempt1/`.
+196:a broken run, not as a result. A rerun chosen while a miss was foreseeable is the kind of change pre-registration
+$ sed -n 74,85p docs/plans/EVALS.md
+## 3. Reading desk (M3, GT-014 A)
+
+- Threshold grid: confidence 0.50 to 0.99 in steps of 0.01; chosen on the **validation column set** as the lowest threshold whose
+  validation error ≤ the three-reader vote's error. Reported on the test column set: coverage at each escalation step,
+  error, seconds per 1,000 cells, Claude session minutes per 1,000.
+- Acceptance rule: two agreeing readers and the column sum, or network above threshold and the column sum.
+- Explanations (50 sampled disagreements, seed `20261215`): a blind Opus subagent writes its own cause from the
+  crop first, then sees the explainer's. Bars: **≥ 80%** of explanations name a cause the judge agrees is visible,
+  or say "unclear" where the judge also finds none; **0** explanations state a digit value not present in any
+  reader's answer ("invented value"). If missed, the site shows readings without explanations.
+
+## 4. Ask the study (M6, GT-006 + GT-014 C)
+$ sed -n 153,163p docs/plans/BUILD-ORDER.md
+## M3: Reading desk (GT-014 A) · branch `feat/gtm-m3-desk`
+
+| Task | Who | What | Files | Acceptance |
+|---|---|---|---|---|
+| T-301 | judge | `docs/prereg-desk.md`: threshold grid, escalation order, acceptance rule (two readers agree and the column check holds, `scan-to-verified-table` §3.2), explanation causes | prereg | Pushed before T-302's results are read |
+| T-302 | coder + judge | Router over recorded reads, per threshold: accept / escalate / accept-with-check; coverage, error, seconds | `src/desk_router.py`, tests | Replays recorded runs only |
+| T-303 | coder + judge, night | Explainer (Qwen vision: crop + readings → one cause or "unclear"); `recorded-ai-run` | `src/desk_explain.py`, tests | Schema-valid for 100%; invalid = "unclear", counted |
+| T-304 | judge (fresh subagent) | Blind check of 50 explanations (seeded) | `data/eval/judge/explanations.jsonl` | EVALS §3 bars |
+| T-305 | judge | Threshold chosen on the **validation column set**, reported on the test column set; replays for 2 pages | `reports/desk/*`, `site/public/data/replay/*.json` | Replays schema-valid |
+| T-306 | judge | Bonus: the desk on the 8 open columns; a column that now closes is a proposed correction for Hugo | `docs/data-decisions.md` | Reported as a bonus |
+| T-307 | judge | M3 PR | — | **Stop S5, non-blocking** |
+$ ls site/public/data
+anios.json
+brecha.json
+hallazgos.json
+manifiesto.json
+mesa.json
+tablero.json
+$ ls site/public/data/replay
+ls: site/public/data/replay: No such file or directory

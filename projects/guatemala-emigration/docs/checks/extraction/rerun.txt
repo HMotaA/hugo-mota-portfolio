@@ -1,0 +1,52 @@
+Rerun of scripts/m1_score.py and scripts/m1_compensating.py at 937ce94 on the old key (c57d6552), files compared with the committed ones
+identical  results/extraction/run_result.json
+identical  results/extraction/compensating.json
+identical  reports/extraction/scores.csv
+identical  reports/extraction/strata.csv
+identical  reports/extraction/error_types.csv
+identical  reports/extraction/coverage.csv
+identical  reports/extraction/vote_calibration.csv
+identical  reports/extraction/decoy_rounds.csv
+
+Same scorer on the corrected key (0892693e): lines that differ from the committed run_result.json (new <, published >)
+125,127c125,127
+<       "wrong": 63,
+<       "error": 0.027213822894168467,
+<       "upper": 0.03998441087435827,
+---
+>       "wrong": 64,
+>       "error": 0.027645788336933045,
+>       "upper": 0.0404545007611126,
+131c131
+<         "right": 2436
+---
+>         "right": 2435
+149,151c149,151
+<       "wrong": 50,
+<       "error": 0.02126754572522331,
+<       "upper": 0.029588878734220597,
+---
+>       "wrong": 51,
+>       "error": 0.021692896639727774,
+>       "upper": 0.03013155390297229,
+155c155
+<         "right": 2349
+---
+>         "right": 2348
+173,175c173,175
+<       "wrong": 282,
+<       "error": 0.12181425485961123,
+<       "upper": 0.20771940990374455,
+---
+>       "wrong": 283,
+>       "error": 0.12224622030237581,
+>       "upper": 0.20819791218252257,
+179c179
+<         "right": 2192
+---
+>         "right": 2191
+200c200
+<         "right": 2328
+---
+>         "right": 2327
+compensating pairs unchanged on the corrected key: 54 of 10000 (published 53)

@@ -1,0 +1,23 @@
+{"prereg_commit": "6a72664", "train_cells": 48372, "pages": {"test": 38, "validation": 9, "train": 85}, "representative": 2500, "decoys": 647}
+redraw page_split.json a777d06ab427 committed a777d06ab427 equal
+redraw representative.jsonl 918f0740e25f committed 918f0740e25f equal
+redraw columns_test.jsonl dd3acbdc7b59 committed dd3acbdc7b59 equal
+redraw columns_validation.jsonl 5765d663b1d4 committed 5765d663b1d4 equal
+redraw decoys.jsonl 3ed83d8eddf5 committed 3ed83d8eddf5 equal
+cells that differ between the keys: 15 ; in an M1 set or decoy pool: 3
+   A5|Retalhuleu|2|causa_tiene_que_trabajar columns_test old 12 new 9 {'vision': 0, 'qwen': 9, 'claude': 9, 'row_qwen': 9} | estado: verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila) | lectores: 
+   A5|Retalhuleu|4|causa_tiene_que_trabajar columns_test old 6 new 9 {'vision': None, 'qwen': 9, 'claude': 9, 'row_qwen': 9} | estado: verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila) | lectores: 
+   A8|San Marcos|26|r13_no_especificada representative old 6 new 9 {'vision': 0, 'qwen': 9, 'claude': 9, 'row_qwen': 9} | estado: verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila) | lectores: 
+   C2|Jutiapa|15|actividad_economica_urbana representative old 6 new 6 {'vision': 0, 'qwen': 9, 'claude': 9, 'row_qwen': 9} | estado: verificado: suma de municipios = departamento | lectores: 
+   A8|Quiché|5|r11_servicios_comunales_sociales_personales representative old 1128 new 1128 {'vision': None, 'qwen': 128, 'claude': 128, 'row_qwen': 1128} | estado: verificado: suma de municipios = departamento | lectores: 
+review 'truth wrong': [('A8|San Marcos|26|r13_no_especificada', '9'), ('A3|Izabal|1|nieto', '2,873'), ('A3|Chiquimula|3|esposo_companero', '6,077'), ('C2|Jutiapa|15|actividad_economica_urbana', '9')]
+planted pairs that keep the sum, %, old key seeds 11 to 13: [0.56, 0.61, 0.66] published 0.53
+planted pairs that keep the sum, %, new key seeds 11 to 13: [0.58, 0.61, 0.65] published 0.53
+H1 upper bound %, 2,000 resamples, seeds 20261213, 1, 2, 3: qwen [4.05, 4.06, 4.02, 4.13]
+H1 upper bound %, 2,000 resamples, seeds 20261213, 1, 2, 3: claude [3.01, 3.03, 3.02, 3.05]
+H1 upper bound %, 2,000 resamples, seeds 20261213, 1, 2, 3: row_qwen [20.82, 21.39, 21.18, 21.38]
+repeat readers marked not blind: [['columns_test-080', '5', 'no']]
+Claude repeat crops identical: 445 of 445
+row reader usage row: {'row': 'A10|141|Escuintla|0', 'png_sha256': 'f05ccdfb519de92c181d3cd3c4cecb283bee234a4995d29b7851c872c1c43407', 'seed': 1, 'retries': 0, 'cells_in_row': 5, 'numbers_in_reply': 5, 'tokens_in': 200, 'tokens_out': 240, 'latency_ms': 4851, 'raw_chars': 32}
+row reader valid cells: 6250 of 6891
+hard set: unsure 0 ; differs 75 ; excluded reasons Counter({'decoy': 30, 'round 2, D1 column 4 box bug (re-read in round 3)': 29, "Hugo's answers disagree": 6, 'read again': 4, "the 'no cuenta' cell": 1})

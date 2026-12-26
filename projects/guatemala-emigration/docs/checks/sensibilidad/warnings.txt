@@ -1,0 +1,9 @@
+R calls: 876, 219 per run
+calls with any warning or error: 14; of these 'NaNs produced': 14
+  control: 4
+  sin_divididos: 5
+  ventana_2009: 5
+  cota_superior: 0
+scripts: {'glmm.R': 804, 'glmm_pred.R': 72}; 'NaNs produced' by script: {'glmm.R': 14}
+Gaussian process values at a bound: {'k1__k2__length_scale lower': 6, 'k1__k2__length_scale upper': 164, 'k2__noise_level lower': 47}
+other Python warnings: []

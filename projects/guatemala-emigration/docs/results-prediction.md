@@ -205,3 +205,28 @@ fires; the minimum detectable effect (MDE) is the gain at which it fires in 80% 
   same hash. For 100 samples each of (d) and e_lineal, the rule applied directly at municipality level, just above
   and just below each sample's threshold, agreed in 400 of 400 cases. The run printed no warnings; a warning planted
   through the same capture path was found (ds-audit C1).
+
+## The three promised sensitivity runs (2026-12-26)
+
+Rule `docs/rule-sensitivity.md` (937ce94); the runs are described in `docs/results-part2.md`. Development departments only.
+Gain over (b), earlier emigration alone, in points of mean absolute error:
+
+| Model | Published | Without split municipalities | 2009–2018 | Upper bound |
+|---|---|---|---|---|
+| (a) one mean | −0.56 (−1.11 to +0.02) | −0.54 (−1.07 to +0.02) | −0.51 (−1.03 to +0.04) | −0.68 (−1.33 to −0.01)* |
+| (c) logistic | −0.01 (−0.80 to +0.57) | +0.09 (−0.47 to +0.53)* | +0.03 (−0.72 to +0.59)* | +0.08 (−0.72 to +0.70)* |
+| (d) gradient boosting | +0.19 (−0.59 to +0.78) | +0.34 (−0.37 to +0.85) | +0.32 (−0.40 to +0.86) | +0.25 (−0.69 to +0.92) |
+| (e) Gaussian process | −0.51 (−1.26 to +0.01) | −0.56 (−1.27 to −0.05)* | −0.41 (−1.11 to +0.08) | −0.40 (−1.35 to +0.20) |
+| (e-linear) | +0.32 (−0.13 to +0.72) | +0.24 (−0.32 to +0.69) | +0.31 (−0.12 to +0.68) | +0.42 (−0.08 to +0.86) |
+
+**"No model beat (b)" held in the three runs.** No gain reaches the 0.5-point bar with an interval above 0; the largest is
+0.42 (−0.08 to 0.86), model (e-linear) in the upper-bound run.
+
+Five of the 15 gains changed (*) by the rule. For (c), the sign flips in every run, from −0.01 to between 0.03 and 0.09:
+no signal in either. The Gaussian process (e) without split municipalities, and the one mean (a) in the upper-bound
+run, are now worse than (b) with an interval below 0. Scores, slopes and coverage are in
+`reports/sensibilidad/puntajes.csv`.
+
+**Warnings.** The Gaussian process again printed convergence warnings: length scales and the noise level at their
+bounds, the same kinds explained under "Disclosures from the ds-audit" above
+(`docs/checks/sensibilidad/warnings.txt`).

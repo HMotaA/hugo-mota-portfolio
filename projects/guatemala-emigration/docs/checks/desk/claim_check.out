@@ -1,0 +1,13 @@
+WARN  docs/results-desk.md: agency word "explain": confirm against the data
+      “Figures come from `results/desk/run_result.json`, `reports/desk/columns.csv`, `reports/desk/explanations.csv`, `reports/desk/intervals.csv` (written by hand from `run_result.json`; the scorer does not write it), `runs/de”
+WARN  docs/results-desk.md: certainty word "always": confirm against the data
+      “The explainer named faint_ink for all 4 cells; an explainer that always answered faint_ink would have scored the same here.”
+WARN  docs/results-desk.md: agency word "explain": confirm against the data
+      “- **Explainer:** `src/desk_explain.py` (briefs B-065 and B-066), Qwen 4 35B-A3B in LM Studio, temperature 0, seed 1, run record `runs/desk-explain/run.json`. 4 calls, 63.3 s in all, 519 to 1,303 tokens out.”
+WARN  docs/results-desk.md: agency word "explain": confirm against the data
+      “It is kept in `runs/desk-explain/attempt1/`.”
+WARN  docs/results-desk.md: agency word "explain": confirm against the data
+      “No script, test or data file differs. 876629f is not on any branch and will be removed from the Mac's local git objects in time, so the diff itself is kept in `runs/desk-explain/amend-876629f-to-d9d8fd6.diff`.”
+WARN  docs/results-desk.md: certainty word "never": confirm against the data
+      “The judge never saw any reader's answer in pass A.”
+PASS  0 fail(s), 6 warning(s)
