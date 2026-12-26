@@ -35,16 +35,16 @@ cells:  ## cell index and crops (OCR waits for 10 GB free and takes run/heavy.lo
 	$(PY) -m src.crops
 
 eval-extraction:  ## score readers on the M1 sets
-	@echo "not built yet (M1)"; exit 2
+	@echo "not built yet (M1); the readers were scored by scripts/m1_score.py, see docs/results-extraction.md"; exit 2
 
 train-reader:  ## the five pre-registered runs, readings and score (night window; refuses until the prereg is pushed)
 	bash scripts/m2_train_all.sh
 
 desk:  ## router, explanations, speed-accuracy curve
-	@echo "not built yet (M3)"; exit 2
+	@echo "not built yet (M3); the desk was scored by scripts/m3_score.py, see docs/results-desk.md"; exit 2
 
 budget:  ## error budget draws
-	@echo "not built yet (M4)"; exit 2
+	@echo "not built yet (M4); the draws were scored by scripts/m4_score.py, see docs/results-error-budget.md"; exit 2
 
 agent-dev:  ## agent dev eval: make agent-dev N=0 (at most 5 iterations, 0 to 4)
 	bash scripts/m6_agent.sh dev $(N)

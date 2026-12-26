@@ -48,8 +48,11 @@ def differences(name: str, got: pd.DataFrame, shown: pd.DataFrame) -> list[str]:
     return out
 
 
-def main() -> int:
-    """Run both pipelines, print PASS or every difference, and return the exit code."""
+def main(argv: list[str] | None = None) -> int:
+    """Run both pipelines and print PASS or every difference; with any argument, only print the usage."""
+    if argv:
+        print(__doc__)
+        return 0 if argv[0] in {"-h", "--help"} else 2
     got = run_variant(pd.read_csv(DATA), INPUTS)
     bad = [line for name, path in PUBLISHED.items() for line in differences(name, got[name], pd.read_csv(path))]
     for line in bad:
@@ -60,4 +63,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

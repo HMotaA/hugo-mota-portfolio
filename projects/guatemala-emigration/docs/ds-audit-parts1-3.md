@@ -11,7 +11,7 @@ Plans and rules:
 - `docs/rule-step9.md`;
 - `docs/design-part3.md` v2.
 
-Warning disclosures: `reports/disclosed_warnings.json` (to be written with the fix-list disclosures; it does not exist yet).
+Warning disclosures: `reports/disclosed_warnings.json` (written after this card, with the fix-list disclosures).
 
 Verdicts:
 - **pass:** the check holds, with evidence.

@@ -30,7 +30,7 @@ describe("FindingsList", () => {
         "results-part2.md",
         "results-prediction.md",
         "results-part4.md",
-        "data-decisions.md",
+        "results-part3-municipios.md",
         "results-extraction.md",
       ].map((d) => `${DOCS}/${d}`),
     );
@@ -46,7 +46,7 @@ describe("FindingsList", () => {
     const table = screen.getByRole("table", { name: "The four associations, per standard deviation of each condition: 58.8 km for the border distance, 26.7 points for urban share. Within a department both usually differ by less." });
     const rows = within(table).getAllByRole("row").slice(1);
     expect(rows.map((r) => [...r.children].map((c) => c.textContent))).toEqual([
-      ["Urban share, within departments", "0.746 (0.649 to 0.858)", "holds", "holds", "held in 200 of 200 readings"],
+      ["Urban share, within departments", "0.746 (0.649 to 0.858)", "holds", "holds", "held in 200 of 200 simulated readings"],
       [
         "Earlier emigration 1992–2002, between the 18 departments",
         "2.05 (1.38 to 3.05)",
@@ -59,14 +59,14 @@ describe("FindingsList", () => {
         "1.25 (1.05 to 1.49)",
         "does not hold",
         "holds on one of two graphs",
-        "held in 200 of 200 readings",
+        "held in 200 of 200 simulated readings",
       ],
       [
         "Distance to the Mexican border, within departments",
         "0.596 (0.392 to 0.907)",
         "does not hold",
         "loses its signal",
-        "held in 200 of 200 readings",
+        "held in 200 of 200 simulated readings",
       ],
     ]);
     expect(rows.map((r) => r.firstElementChild?.tagName)).toEqual(["TH", "TH", "TH", "TH"]);

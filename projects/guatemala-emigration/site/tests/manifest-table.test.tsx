@@ -121,7 +121,7 @@ describe("SizeWarning", () => {
         "show lower odds. Neither count is a bound, so the study does not read household size.",
     );
     const table = screen.getByRole("table", {
-      name: "Odds of leaving in 2008 to 2017 against households of 1 to 2 members (95% intervals)",
+      name: "Odds of leaving in 2008 to 2017, ages 10 to 59, against households of 1 to 2 members (95% intervals)",
     });
     expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual([
       "Household size",

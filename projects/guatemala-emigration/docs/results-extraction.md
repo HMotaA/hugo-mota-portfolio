@@ -82,7 +82,10 @@ them.
 
 - **The column check accepts about two thirds of columns.** A column is accepted when every cell has two counting
   readers agreeing and the agreed values sum to the printed total: 63.3% (54.4 to 71.4) of the 120 test columns and
-  66.7% (57.8 to 74.5) of the 120 validation columns.
+  66.7% (57.8 to 74.5) of the 120 validation columns. **These two intervals are Wilson intervals over columns, but the rule
+  asked for resampling pages** (found 2026-12-26). Resampling pages gives 54% to 72% for the test columns and 53% to 82% for
+  the validation columns, which sit on only 9 pages. The shares and the verdict do not change
+  (`docs/checks/second-look/column_pages.py`).
 - **Two errors rarely cancel in a column sum.** Planting two errors drawn from the measured error types into two
   cells of a test column left the sum equal to the printed total in 0.53% (0.41 to 0.69) of 10,000 pairs
   (Amendment 2; descriptive, no bar). It says how often the check could accept two wrong cells, not how often

@@ -3,7 +3,7 @@
 **Source tables:** `reports/probabilidades/` (amended, the main result), `reports/probabilidades_prereg/`
 (pre-registered map, kept for comparison), `reports/robustez/`. **Code:** `src/person_years.py` and
 `src/part4_*.py` / `src/part4_*.R` (briefs B-028 to B-047, logged in `briefs/LOG.md`). **Rules:** `docs/prereg-part4.md`, committed 2026-12-13 before any model was scored, with Amendment 1
-(2026-12-14, after results). **Scope:** the 18 development departments; the 4 test departments are opened once, in
+(2026-12-14, after results). **Who is counted:** people aged 10 to 59 in each year. **Scope:** the 18 development departments; the 4 test departments are opened once, in
 section 6.
 
 **How to read every number here.** A rate is "people with these traits in 2008–2017 left at about X% a year": the

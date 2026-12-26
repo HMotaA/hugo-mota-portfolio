@@ -87,7 +87,7 @@ export function SizeWarning({ rows }: { rows: SizeRow[] }) {
         they show lower odds. Neither count is a bound, so the study does not read household size.
       </p>
       <table>
-        <caption>Odds of leaving in 2008 to 2017 against households of 1 to 2 members (95% intervals)</caption>
+        <caption>Odds of leaving in 2008 to 2017, ages 10 to 59, against households of 1 to 2 members (95% intervals)</caption>
         <thead>
           <tr>
             <th scope="col">Household size</th>

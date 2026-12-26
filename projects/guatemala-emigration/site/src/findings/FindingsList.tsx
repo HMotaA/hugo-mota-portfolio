@@ -72,6 +72,10 @@ export function FindingsList({ data }: { data: Findings }) {
             ))}
           </tbody>
         </table>
+        <p>
+          The reading-error check is weak: a simulated misread has to keep each column&apos;s printed total, and none of
+          them changed a number the models use.
+        </p>
         <p className="findings-verdict">{everyCheckLine(data.se_sostiene)}</p>
         <p>{urbanPeopleLine(data.parte4)}</p>
       </Finding>
@@ -84,7 +88,7 @@ export function FindingsList({ data }: { data: Findings }) {
         doc="results-prediction.md"
       />
       <Finding title="Who left, year by year" lines={[part4Line(data.parte4)]} doc="results-part4.md" />
-      <Finding title="The money home" lines={[remittanceLine(data.remesas)]} doc="data-decisions.md" />
+      <Finding title="The money home" lines={[remittanceLine(data.remesas)]} doc="results-part3-municipios.md" />
       <Finding title="Rebuilding the 2002 census" lines={readerLines(data.lectores)} doc="results-extraction.md" />
     </div>
   );

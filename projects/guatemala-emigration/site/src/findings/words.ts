@@ -72,7 +72,7 @@ export function spatialWords(r: FindingHolds): string {
 /** The reading-error check in words; earlier emigration comes from a table the simulation left out. */
 export function readingWords(r: FindingHolds): string {
   if (r.termino === UNTESTED_READING) return "not tested: its table was left out";
-  return `held in ${r.lecturas[0]} of ${r.lecturas[1]} readings`;
+  return `held in ${r.lecturas[0]} of ${r.lecturas[1]} simulated readings`;
 }
 
 /** Whether a stable row survives both later checks: Holm across the 12 coefficients and the spatial term, twice. */
@@ -142,7 +142,7 @@ export function predictionLines(p: Findings["prediccion"]): [string, string, str
 /** The Part 4 finding: the yearly rate of leaving in 2008–2017, with its counts. */
 export function part4Line(p: Findings["parte4"]): string {
   const rate = pct(p.eventos / p.persona_anios);
-  return `People in the 18 development departments in 2008–2017 left at about ${rate} a year, and were still abroad in 2018: ${count.format(p.eventos)} departures in ${count.format(p.persona_anios)} person-years. The yearly rates by trait, in the linked document, come from a ${WINNER_WORDS[p.ganador] ?? p.ganador}, the only model of the bake-off inside its calibration limits.`;
+  return `People aged 10 to 59 in the 18 development departments in 2008–2017 left at about ${rate} a year, and were still abroad in 2018: ${count.format(p.eventos)} departures in ${count.format(p.persona_anios)} person-years. The yearly rates by trait, in the linked document, come from a ${WINNER_WORDS[p.ganador] ?? p.ganador}, the only model of the bake-off inside its calibration limits.`;
 }
 
 /** The remittance finding: the national share, its base, and how many municipalities are published. */
@@ -154,12 +154,12 @@ export function remittanceLine(r: Findings["remesas"]): string {
 /** The 2002 readers finding: each reader's error with its upper bound, then whether any meets the bar alone. */
 export function readerLines(readers: Findings["lectores"]): [string, string] {
   const each = readers
-    .map((r) => `${READER_WORDS[r.lector] ?? r.lector} misread ${count.format(r.errores)} of ${count.format(r.celdas)} cells (${pct(r.errores / r.celdas)}, upper bound ${storedPct(r.superior)})`)
+    .map((r) => `${READER_WORDS[r.lector] ?? r.lector} misread ${count.format(r.errores)} of ${count.format(r.celdas)} sampled cells (${pct(r.errores / r.celdas)}, upper bound ${storedPct(r.superior)})`)
     .join("; ");
   const meets = readers.filter((r) => r.errores / r.celdas <= READ_BAR.error && r.superior <= READ_BAR.upper).length;
   const bar =
     meets === 0
-      ? "Neither meets the pre-registered bar on its own (error at most 0.5%, upper bound at most 1.0%), so a person still checks the values."
+      ? "Neither meets the pre-registered bar on its own (error at most 0.5%, upper bound at most 1.0%), so the values are checked against the report's printed totals."
       : `${meets} of ${readers.length} meet the pre-registered bar on their own (error at most 0.5%, upper bound at most 1.0%).`;
   return [`Two AI readers read the scanned 2002 report cell by cell. ${each}.`, bar];
 }
