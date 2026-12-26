@@ -102,6 +102,21 @@ class Written:
     positive: bool = False
 
 
+def _is_year(value: int, before: str, unit: str | None) -> bool:
+    """Return True for a study year; with a noun after it, or outside the study's years, only when written as a date."""
+    dated = bool(YEAR_BEFORE.search(before))
+    return (value in STUDY_YEARS and (dated or not unit)) or (value in WINDOW and dated and not unit)
+
+
+def _is_named(m: re.Match[str], value: int, before: str, text: str, after: bool) -> bool:
+    """Return True for a code, an age range, a part or a type, by the words around it."""
+    named = LABEL_BEFORE.search(before)
+    if (named and named.group("code")) or re.search(r"[A-Za-z_]-$", before):
+        return value <= MAX_CODE
+    ages = AGES_BEFORE.search(before) and AGES.match(text, m.start())
+    return value <= MAX_LABEL and bool(after or named or ages)
+
+
 def _is_label(m: re.Match[str], before: str, text: str) -> bool:
     """Return True for a number that names something: a code, an age range, a part, an interval's level or a year.
 
@@ -114,17 +129,10 @@ def _is_label(m: re.Match[str], before: str, text: str) -> bool:
     if m.group("sign") or m.group("exp") or m.group("scale") or not raw.isdigit():
         return False
     value, unit = int(raw), m.group("pct") or m.group("counted")
-    dated = YEAR_BEFORE.search(before)
-    if (value in STUDY_YEARS and (dated or not unit)) or (value in WINDOW and dated and not unit):
+    if _is_year(value, before, unit):
         return True
-    after = LABEL_AFTER.match(text, m.end())
-    if unit and not after:
-        return False
-    named = LABEL_BEFORE.search(before)
-    if (named and named.group("code")) or re.search(r"[A-Za-z_]-$", before):
-        return value <= MAX_CODE
-    ages = AGES_BEFORE.search(before) and AGES.match(text, m.start())
-    return value <= MAX_LABEL and bool(after or named or ages)
+    after = bool(LABEL_AFTER.match(text, m.end()))
+    return (after or not unit) and _is_named(m, value, before, text, after)
 
 
 def numbers(text: str) -> list[Written]:

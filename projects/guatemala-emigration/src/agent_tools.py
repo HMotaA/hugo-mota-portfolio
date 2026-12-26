@@ -72,6 +72,18 @@ def parse_sql(sql: str) -> dict[str, Any] | None:
     return None if tree["error"] else tree
 
 
+def own_source(node: dict[str, Any], scope: frozenset[str]) -> list[str]:
+    """Return what one node of the tree itself reads: a table outside the WITH names in scope, a sample, a function."""
+    kind = node.get("type")
+    if kind in OTHER_SOURCES:
+        return [f"{(node.get('function') or {}).get('function_name') or str(kind).lower()}()"]
+    if kind != "BASE_TABLE":
+        return []
+    path = [p for p in (node.get("catalog_name"), node.get("schema_name"), node["table_name"]) if p]
+    table = [".".join(path)] if len(path) > 1 or path[0].lower() not in scope else []
+    return table + (["a random sample"] if node.get("sample") else [])
+
+
 def sources(node: object, scope: frozenset[str] = frozenset()) -> list[str]:
     """Return every table the tree reads that is not a WITH name in scope, and every other source as "name()".
 
@@ -85,16 +97,8 @@ def sources(node: object, scope: frozenset[str] = frozenset()) -> list[str]:
     for cte in (node.get("cte_map") or {}).get("map", []):
         out += sources(cte["value"], scope)
         scope |= {cte["key"].lower()}
-    kind = node.get("type")
-    if kind == "BASE_TABLE":
-        path = [p for p in (node.get("catalog_name"), node.get("schema_name"), node["table_name"]) if p]
-        if len(path) > 1 or path[0].lower() not in scope:
-            out.append(".".join(path))
-        if node.get("sample"):
-            out.append("a random sample")
-    elif kind in OTHER_SOURCES:
-        out.append(f"{(node.get('function') or {}).get('function_name') or str(kind).lower()}()")
-    inner = scope | {node["cte_name"].lower()} if kind == "RECURSIVE_CTE_NODE" else scope
+    out += own_source(node, scope)
+    inner = scope | {node["cte_name"].lower()} if node.get("type") == "RECURSIVE_CTE_NODE" else scope
     parts = [(v, inner if k == "right" else scope) for k, v in node.items() if k != "cte_map"]
     return out + [s for v, names in parts for s in sources(v, names)]
 
