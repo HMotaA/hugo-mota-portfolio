@@ -23,10 +23,20 @@ h1 {
 
 header,
 main,
-footer {
+footer,
+.section-nav {
   max-width: var(--space-content-max);
   margin: 0 auto;
   padding: var(--space-lg) var(--space-gutter);
+}
+
+/* The section links sit before main, so the skip link passes them; the space over the first section is its own. */
+.section-nav {
+  padding-block-end: 0;
+}
+
+main {
+  padding-block-start: 0;
 }
 
 a {

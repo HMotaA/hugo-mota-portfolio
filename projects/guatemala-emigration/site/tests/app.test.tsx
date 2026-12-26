@@ -74,7 +74,7 @@ describe("App shell", () => {
     const { container } = render(<App />);
     const ids = [...container.querySelectorAll("main > section")].map((s) => s.id);
     expect(ids).toEqual(["board", "map", "manifest", "desk", "findings", "limits"]);
-    expect(container.querySelector("main > section#board")?.previousElementSibling?.tagName).toBe("NAV");
+    expect(container.querySelector("main")?.firstElementChild?.id).toBe("board");
     await waitFor(() => expect(container.querySelector(".board-empty")).not.toBeNull());
     expect(f.mock.calls.map((c) => (c as unknown[])[0])).toContain("/data/tablero.json");
   });
@@ -99,5 +99,9 @@ describe("App shell", () => {
     expect(first?.getAttribute("href")).toBe("#content");
     expect(first?.nextElementSibling?.tagName).toBe("HEADER");
     expect(container.querySelector("main")?.id).toBe("content");
+    // The section links come before main, so the skip link passes them (M9).
+    const nav = screen.getByRole("navigation", { name: "Sections" });
+    expect(nav.previousElementSibling?.tagName).toBe("HEADER");
+    expect(nav.nextElementSibling?.id).toBe("content");
   });
 });
