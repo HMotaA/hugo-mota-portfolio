@@ -72,7 +72,7 @@ still pass there: `cuarto_exclusivo_cocinar` (B4), six on disability (C1) and tw
 six cells look swapped on the scan: `actividad_economica_rural` in Chimaltenango rows 7 and 12 (published 9 and 1, scan
 6 and 4) and Santa Rosa rows 5 and 6 (published 6 and 9, scan 9 and 6), and `actividad_economica_urbana` in Jutiapa rows
 12 and 15 (published 9 and 6, scan 6 and 9). A blind re-read
-on 2026-12-26 confirmed those six and found three more: `actividad_economica_rural` in Suchitepéquez rows 11, 18 and 19
+on 2026-12-26 gave the same reading for those six and found three more: `actividad_economica_rural` in Suchitepéquez rows 11, 18 and 19
 (published 0, 15 and 0, scan 1, 6 and 8). None is corrected yet: that waits for the author's decision
 (`docs/results-unchecked-columns.md`). No model uses these nine columns.
 

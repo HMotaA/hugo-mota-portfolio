@@ -31,7 +31,7 @@ B4,Suchitepéquez,7,cuarto_exclusivo_cocinar,2883,2883,2883,agrees,,False
 B4,Totonicapán,6,cuarto_exclusivo_cocinar,1986,1986,1986,agrees,,False
 B4,Zacapa,7,cuarto_exclusivo_cocinar,1101,1101,1101,agrees,,False
 C1,Alta Verapaz,0,deficiencia_mental,135,135,135,agrees,,False
-C1,Alta Verapaz,0,hogares_con_discapacidad,2324,324,324,likely_misread,against,False
+C1,Alta Verapaz,0,hogares_con_discapacidad,2324,2324,2324,agrees,,False
 C1,Alta Verapaz,15,ceguera,273,273,273,agrees,,False
 C1,Alta Verapaz,15,otra_discapacidad,73,73,73,agrees,,False
 C1,Alta Verapaz,3,hogares_con_discapacidad,212,212,212,agrees,,False
@@ -146,6 +146,22 @@ C2,Baja Verapaz,0,actividad_economica_urbana,33,33,33,agrees,,False
 C2,Chimaltenango,12,actividad_economica_rural,1,4,4,likely_misread,supported,True
 C2,Chimaltenango,7,actividad_economica_rural,9,6,6,likely_misread,supported,True
 C2,Chimaltenango,8,actividad_economica_urbana,45,45,45,agrees,,False
+C2,El Progreso,0,actividad_economica_rural,9,9,9,agrees,,False
+C2,El Progreso,0,actividad_economica_urbana,34,34,34,agrees,,False
+C2,El Progreso,1,actividad_economica_rural,9,9,9,agrees,,False
+C2,El Progreso,1,actividad_economica_urbana,3,3,3,agrees,,False
+C2,El Progreso,2,actividad_economica_rural,53,53,53,agrees,,False
+C2,El Progreso,2,actividad_economica_urbana,23,23,23,agrees,,False
+C2,El Progreso,3,actividad_economica_rural,14,14,14,agrees,,False
+C2,El Progreso,3,actividad_economica_urbana,2,2,2,agrees,,False
+C2,El Progreso,4,actividad_economica_rural,26,26,26,agrees,,False
+C2,El Progreso,4,actividad_economica_urbana,12,12,12,agrees,,False
+C2,El Progreso,5,actividad_economica_rural,11,11,11,agrees,,False
+C2,El Progreso,5,actividad_economica_urbana,4,4,4,agrees,,False
+C2,El Progreso,6,actividad_economica_rural,26,26,26,agrees,,False
+C2,El Progreso,6,actividad_economica_urbana,51,51,51,agrees,,False
+C2,El Progreso,7,actividad_economica_rural,14,14,14,agrees,,False
+C2,El Progreso,7,actividad_economica_urbana,6,6,6,agrees,,False
 C2,Escuintla,3,actividad_economica_urbana,33,33,33,agrees,,False
 C2,Escuintla,8,actividad_economica_rural,70,70,70,agrees,,False
 C2,Guatemala,11,actividad_economica_urbana,39,39,39,agrees,,False
@@ -165,6 +181,22 @@ C2,Quetzaltenango,1,actividad_economica_rural,7,7,7,agrees,,False
 C2,Quetzaltenango,7,actividad_economica_rural,9,9,9,agrees,,False
 C2,Quiché,11,actividad_economica_urbana,9,9,9,agrees,,False
 C2,Quiché,18,actividad_economica_rural,41,41,41,agrees,,False
+C2,Sacatepéquez,0,actividad_economica_urbana,102,102,102,agrees,,False
+C2,Sacatepéquez,10,actividad_economica_urbana,26,26,26,agrees,,False
+C2,Sacatepéquez,11,actividad_economica_urbana,53,53,53,agrees,,False
+C2,Sacatepéquez,12,actividad_economica_urbana,15,15,15,agrees,,False
+C2,Sacatepéquez,13,actividad_economica_urbana,40,40,40,agrees,,False
+C2,Sacatepéquez,14,actividad_economica_urbana,34,34,34,agrees,,False
+C2,Sacatepéquez,15,actividad_economica_urbana,4,4,4,agrees,,False
+C2,Sacatepéquez,1,actividad_economica_urbana,47,47,47,agrees,,False
+C2,Sacatepéquez,2,actividad_economica_urbana,32,32,32,agrees,,False
+C2,Sacatepéquez,3,actividad_economica_urbana,65,65,65,agrees,,False
+C2,Sacatepéquez,4,actividad_economica_urbana,79,79,79,agrees,,False
+C2,Sacatepéquez,5,actividad_economica_urbana,43,43,43,agrees,,False
+C2,Sacatepéquez,6,actividad_economica_urbana,18,18,18,agrees,,False
+C2,Sacatepéquez,7,actividad_economica_urbana,52,52,52,agrees,,False
+C2,Sacatepéquez,8,actividad_economica_urbana,33,33,33,agrees,,False
+C2,Sacatepéquez,9,actividad_economica_urbana,5,5,5,agrees,,False
 C2,San Marcos,10,actividad_economica_rural,20,20,20,agrees,,False
 C2,San Marcos,11,actividad_economica_urbana,9,,9,unsettled,,False
 C2,San Marcos,21,actividad_economica_rural,8,8,8,agrees,,False
@@ -180,35 +212,3 @@ C2,Suchitepéquez,18,actividad_economica_rural,15,6,6,likely_misread,supported,F
 C2,Suchitepéquez,19,actividad_economica_rural,0,8,8,likely_misread,supported,False
 C2,Totonicapán,2,actividad_economica_urbana,160,160,160,agrees,,False
 C2,Totonicapán,4,actividad_economica_urbana,80,80,80,agrees,,False
-C2,El Progreso,0,actividad_economica_rural,9,,,not_read,,False
-C2,El Progreso,0,actividad_economica_urbana,34,,,not_read,,False
-C2,El Progreso,1,actividad_economica_rural,9,,,not_read,,False
-C2,El Progreso,1,actividad_economica_urbana,3,,,not_read,,False
-C2,El Progreso,2,actividad_economica_rural,53,,,not_read,,False
-C2,El Progreso,2,actividad_economica_urbana,23,,,not_read,,False
-C2,El Progreso,3,actividad_economica_rural,14,,,not_read,,False
-C2,El Progreso,3,actividad_economica_urbana,2,,,not_read,,False
-C2,El Progreso,4,actividad_economica_rural,26,,,not_read,,False
-C2,El Progreso,4,actividad_economica_urbana,12,,,not_read,,False
-C2,El Progreso,5,actividad_economica_rural,11,,,not_read,,False
-C2,El Progreso,5,actividad_economica_urbana,4,,,not_read,,False
-C2,El Progreso,6,actividad_economica_rural,26,,,not_read,,False
-C2,El Progreso,6,actividad_economica_urbana,51,,,not_read,,False
-C2,El Progreso,7,actividad_economica_rural,14,,,not_read,,False
-C2,El Progreso,7,actividad_economica_urbana,6,,,not_read,,False
-C2,Sacatepéquez,0,actividad_economica_urbana,102,,,not_read,,False
-C2,Sacatepéquez,10,actividad_economica_urbana,26,,,not_read,,False
-C2,Sacatepéquez,11,actividad_economica_urbana,53,,,not_read,,False
-C2,Sacatepéquez,12,actividad_economica_urbana,15,,,not_read,,False
-C2,Sacatepéquez,13,actividad_economica_urbana,40,,,not_read,,False
-C2,Sacatepéquez,14,actividad_economica_urbana,34,,,not_read,,False
-C2,Sacatepéquez,15,actividad_economica_urbana,4,,,not_read,,False
-C2,Sacatepéquez,1,actividad_economica_urbana,47,,,not_read,,False
-C2,Sacatepéquez,2,actividad_economica_urbana,32,,,not_read,,False
-C2,Sacatepéquez,3,actividad_economica_urbana,65,,,not_read,,False
-C2,Sacatepéquez,4,actividad_economica_urbana,79,,,not_read,,False
-C2,Sacatepéquez,5,actividad_economica_urbana,43,,,not_read,,False
-C2,Sacatepéquez,6,actividad_economica_urbana,18,,,not_read,,False
-C2,Sacatepéquez,7,actividad_economica_urbana,52,,,not_read,,False
-C2,Sacatepéquez,8,actividad_economica_urbana,33,,,not_read,,False
-C2,Sacatepéquez,9,actividad_economica_urbana,5,,,not_read,,False

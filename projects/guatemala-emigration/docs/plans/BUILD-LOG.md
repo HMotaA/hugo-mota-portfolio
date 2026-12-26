@@ -1113,7 +1113,9 @@ Nothing else in M3 waits on this choice.
 
 - **Not in the approved plan;** left as an open pull request. Method: blind double reading by fresh Claude contexts, a seeded
   control sample (seed 20261226) and a 95% Wilson interval. Claude Code wrote the sheets, the scorer and the tests.
-- **13 readers,** all shown blind by their tool logs. Answers were hashed and committed before scoring. The final count was
+- **15 readers,** all shown blind by their tool logs. Answers were hashed and committed before scoring. The final count was
   recomputed from the committed files by a second path (pandas).
 - **My mistake:** the crops cut a digit off 25 cells, a problem already met in PR B. The control check caught it.
   Amendment 1 fixed 24 of the 25, and one sentence in it was wrong (Amendment 2).
+- **A fresh Claude reviewer** cut the nine cells again and agreed with the readers. It found missing disclosures, a wrong reason for the 32
+  unread cells and a scorer that read ",324" as a number. Amendment 3 read those cells; the text was corrected.

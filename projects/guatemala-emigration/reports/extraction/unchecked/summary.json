@@ -1,6 +1,5 @@
 {
-  "cells_read": 2947,
-  "not_read": 32,
+  "cells_read": 2979,
   "first_pass_differs": 31,
   "groups_before_amendment": {
     "agrees": 146,
@@ -8,9 +7,14 @@
     "likely_misread": 3,
     "unsettled": 22
   },
-  "groups": {
+  "groups_after_amendment_1": {
     "agrees": 170,
     "likely_misread": 4,
+    "unsettled": 1
+  },
+  "groups": {
+    "agrees": 203,
+    "likely_misread": 3,
     "unsettled": 1
   },
   "known": {
@@ -23,10 +27,10 @@
   },
   "control_misses": 0,
   "control_ok": true,
-  "likely_misreads_new": 4,
+  "likely_misreads_new": 3,
   "supported_new": 3,
-  "cells_base": 2941,
-  "share": 0.0013600816048962938,
-  "share_low": 0.0005290323239833742,
-  "share_high": 0.003492053037194068
+  "cells_base": 2973,
+  "share": 0.0010090817356205853,
+  "share_low": 0.0003432368658186512,
+  "share_high": 0.0029627701947637563
 }
