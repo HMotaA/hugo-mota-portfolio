@@ -30,7 +30,8 @@ in effect had none. `docs/results-part4.md` section 7 said that these variances 
 
 # Result (added after the runs, 2026-12-26)
 
-**The fault was real, and it touched the municipal rows, not the people.** The department SD is 0.60, not 0.02. The corrected fit scores 25 points better.
+**The fault was real, and it touched the municipal rows, not the people.** The department SD is 0.60, not 0.02 (both SDs here are rounded: 0.60 and 0.80). The corrected fit scores 25 points better.
+**A second program, written from scratch and run blind, agrees** (`docs/checks/part4-replication/`): 0.591 and 0.818, and the same four conditions pass Holm.
 
 | | Published | Corrected |
 |---|---|---|
@@ -52,10 +53,11 @@ Municipal conditions, odds ratio per standard deviation:
 | Housing | 1.33 (1.08–1.64) | 0.07 | 1.12 (0.90–1.41) | 1.00 | 1.12 (0.80–1.58) | 1.00 |
 
 - **One published verdict changes:** with the published kind of interval, the urban share survives Holm. With departments left out, none of the 12 does, before or after the correction.
+- **The verdict on earlier emigration is fragile:** its Holm value goes from 0.0002 to 0.40 as the department SD goes from 0.39 to 0.95. Farm work, the urban share and education pass at both ends.
 - **Slopes that may differ by department** (t, 17 degrees of freedom): women against men 0.25 (0.19–0.34), education 1.50 (1.03–2.17), farm work 1.32 (1.04–1.67), urban share 0.78 (0.60–1.02). 
 - **Validation:** on made-up data, the usual call finds a department SD of 0.46 with few rows and 0.0006 when the same data are split into many sparse rows, and says "converged" both times (`validacion.csv`). The corrected search gives
   0.4639 in both, and the same urban coefficient to seven decimals.
-- **Precision:** in our trials the score carried noise of about 0.1 from the fitting tolerance, so the search does not pin the SDs down better than a few percent.
+- **Precision:** in our trials the score carried noise of about 0.1 from the fitting tolerance, so the search does not pin the SDs down better than a few percent. The data say much less: with 18 departments, the 95% interval of the department SD is 0.39 to 0.95 (`docs/checks/part4-replication/profile.csv`).
 
 **Not redone:** the 200 refits behind the published intervals of the rates; the comparison of the three models with its inner recalibration; the robustness runs and the run without the add-back, whose municipal rows have the
 same fault; and the score on the 4 departments set aside, which would mean reading the sealed file again.
