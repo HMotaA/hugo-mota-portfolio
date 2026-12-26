@@ -11,6 +11,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "site" / "public" / "data"
 SCRIPT = ROOT / "scripts" / "check_site_data.py"
+sys.path.insert(0, str(ROOT / "scripts"))
+import check_site_data as csd  # noqa: E402
 
 
 def committed(name: str) -> dict:
@@ -89,6 +91,21 @@ def test_national_year_changed_fails(tmp_path: Path, real: tuple[dict, dict]) ->
     tab, yrs = real[0], copy.deepcopy(real[1])
     yrs["nacional"][0] += 1
     assert run(tmp_path, tab, yrs).returncode == 1
+
+
+@pytest.mark.parametrize("what", ["department", "year"])
+def test_a_missing_department_or_year_fails(tmp_path: Path, real: tuple[dict, dict], what: str) -> None:
+    """The national row was summed over the departments shown, so one left out went unseen."""
+    tab, yrs = real[0], copy.deepcopy(real[1])
+    if what == "department":
+        gone = yrs["departamentos"].pop()["conteos"]
+        yrs["nacional"] = [
+            None if n is None or g is None else n - g for n, g in zip(yrs["nacional"], gone, strict=True)
+        ]
+    else:
+        for row in (yrs["anios"], yrs["nacional"], *(d["conteos"] for d in yrs["departamentos"])):
+            row.pop()
+    assert csd.check_years(yrs, ROOT / "reports" / "emigrantes" / "emigrantes_departamento_anio.csv")
 
 
 def test_extra_field_fails_the_schema(tmp_path: Path, real: tuple[dict, dict]) -> None:
@@ -277,6 +294,12 @@ def test_desk_missed_bars_and_editors_note_are_checked(tmp_path: Path, real: tup
         (("tipos", "razon", "ic"), [1.1, 3.61]),  # an interval that leaves out no difference
         (("prediccion", "detecta"), [0.5, 1.31]),
         (("parte4", "urbana_holm"), 0.0172),
+        (("prediccion", "ic"), [0.13, 0.72]),  # an interval that leaves out zero
+        (("prediccion", "modelos"), 6),
+        (("tipos", "estable"), True),
+        (("tipos", "diferencias", 0, "tipo_2"), 1.51),
+        (("tipos", "diferencias", 2, "entrada"), "Education"),
+        (("lectores", 1), {"lector": "qwen", "celdas": 2315, "errores": 64, "superior": 0.0405}),  # one reader twice
     ],
 )
 def test_findings_value_changed_fails(tmp_path: Path, real: tuple[dict, dict], path: tuple, value: object) -> None:
