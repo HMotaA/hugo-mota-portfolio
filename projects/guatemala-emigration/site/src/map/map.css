@@ -77,9 +77,12 @@
   border-inline-start-color: var(--accent);
 }
 
+.map-tables .table-scroll {
+  margin-block: var(--space-md);
+}
+
 .map-tables table {
   border-collapse: collapse;
-  margin-block: var(--space-md);
   font-family: var(--font-data-family);
   font-size: var(--font-data-size);
 }

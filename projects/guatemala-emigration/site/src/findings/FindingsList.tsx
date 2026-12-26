@@ -1,4 +1,5 @@
 // The short findings after the desk (M8, B-105): six findings in story order, each with its source document.
+import { TableScroll } from "../data/TableScroll";
 import type { Findings } from "../data/types";
 import {
   DOCS,
@@ -46,32 +47,34 @@ export function FindingsList({ data }: { data: Findings }) {
         ]}
         doc="results-part2.md"
       >
-        <table className="findings-table">
-          <caption>
-            The four associations, per standard deviation of each condition: 58.8 km for the border distance, 26.7 points
-            for urban share. Within a department both usually differ by less.
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Condition</th>
-              <th scope="col">Odds ratio (95% interval)</th>
-              <th scope="col">Holm, 12 coefficients</th>
-              <th scope="col">With a spatial term, twice</th>
-              <th scope="col">Reading error</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.se_sostiene.map((r) => (
-              <tr key={r.termino}>
-                <th scope="row">{HOLDS_WORDS[r.termino] ?? r.termino}</th>
-                <td>{oddsWords(r)}</td>
-                <td>{r.holm < HOLM_LEVEL ? "holds" : "does not hold"}</td>
-                <td>{spatialWords(r)}</td>
-                <td>{readingWords(r)}</td>
+        <TableScroll labelledBy="findings-table-caption">
+          <table className="findings-table">
+            <caption id="findings-table-caption">
+              The four associations, per standard deviation of each condition: 58.8 km for the border distance, 26.7
+              points for urban share. Within a department both usually differ by less.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Condition</th>
+                <th scope="col">Odds ratio (95% interval)</th>
+                <th scope="col">Holm, 12 coefficients</th>
+                <th scope="col">With a spatial term, twice</th>
+                <th scope="col">Reading error</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {data.se_sostiene.map((r) => (
+                <tr key={r.termino}>
+                  <th scope="row">{HOLDS_WORDS[r.termino] ?? r.termino}</th>
+                  <td>{oddsWords(r)}</td>
+                  <td>{r.holm < HOLM_LEVEL ? "holds" : "does not hold"}</td>
+                  <td>{spatialWords(r)}</td>
+                  <td>{readingWords(r)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </TableScroll>
         <p className="findings-verdict">{everyCheckLine(data.se_sostiene)}</p>
         <p>{urbanPeopleLine(data.parte4)}</p>
       </Finding>

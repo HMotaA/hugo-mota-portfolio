@@ -46,3 +46,31 @@ for (const [w, h] of [
     expect(await page.locator(".map-pin").evaluate((el) => getComputedStyle(el).position)).toBe("sticky");
   });
 }
+
+// WCAG 1.4.12: a reader may set this spacing; the wide tables then scroll in their own box, not the page (M9).
+const TEXT_SPACING =
+  "* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }" +
+  "p { margin-bottom: 2em !important; }";
+
+for (const w of [320, 375]) {
+  test(`with text spacing at ${w} px the tables scroll in named, focusable regions and the page does not`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: w, height: 720 });
+    await page.goto("/");
+    await expect(page.locator(".findings-table tbody tr")).toHaveCount(4);
+    await page.getByRole("button", { name: "Show the figures as a table" }).click();
+    await expect(page.locator("#map-table table")).toHaveCount(3);
+    await page.addStyleTag({ content: TEXT_SPACING });
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(over).toBe(0);
+    for (const name of [/^The four associations/, /by department/, /by year of leaving/, /against the 2002 prediction/]) {
+      const region = page.getByRole("region", { name });
+      await expect(region.getByRole("table")).toHaveCount(1);
+      await region.focus();
+      await expect(region).toBeFocused();
+    }
+    const findings = page.getByRole("region", { name: /^The four associations/ });
+    expect(await findings.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+  });
+}

@@ -2,6 +2,7 @@
 // every state.
 import { useEffect, useRef, useState } from "react";
 import type { Board, Gap, Years } from "../data/types";
+import { TableScroll } from "../data/TableScroll";
 import "./map.css";
 import { gapItems, MapLegend } from "./MapLegend";
 import { MapStage } from "./MapStage";
@@ -27,64 +28,73 @@ export function pickStep(entries: InView[]): number | null {
 function FigureTables({ board, years, gap }: { board: Board; years: Years; gap: Gap }) {
   return (
     <div className="map-tables">
-      <table>
-        <caption>
-          Households with someone who left in 2008 to 2018 and was still abroad, by department (published municipalities)
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Department</th>
-            <th scope="col">Share of households (%)</th>
-            <th scope="col">Households with someone who left</th>
-          </tr>
-        </thead>
-        <tbody>
-          {board.departamentos.map((d) => (
-            <tr key={d.id}>
-              <th scope="row">{d.nombre}</th>
-              <td>{P2.format(d.porcentaje)}</td>
-              <td>{N.format(d.hogares_emigrante)}</td>
+      <TableScroll labelledBy="map-table-departments">
+        <table>
+          <caption id="map-table-departments">
+            Households with someone who left in 2008 to 2018 and was still abroad, by department (published
+            municipalities)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Department</th>
+              <th scope="col">Share of households (%)</th>
+              <th scope="col">Households with someone who left</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <table>
-        <caption>
-          People who left in 2008 to 2018 and were still abroad, by year of leaving (all departments), then those whose
-          year was not declared
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Year of leaving</th>
-            <th scope="col">People</th>
-          </tr>
-        </thead>
-        <tbody>
-          {years.anios.map((a, i) => (
-            <tr key={a}>
-              <th scope="row">{a === "no_declarado" ? "Not declared" : a}</th>
-              <td>{years.nacional[i] === null ? "Hidden" : N.format(years.nacional[i] ?? 0)}</td>
+          </thead>
+          <tbody>
+            {board.departamentos.map((d) => (
+              <tr key={d.id}>
+                <th scope="row">{d.nombre}</th>
+                <td>{P2.format(d.porcentaje)}</td>
+                <td>{N.format(d.hogares_emigrante)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableScroll>
+      <TableScroll labelledBy="map-table-years">
+        <table>
+          <caption id="map-table-years">
+            People who left in 2008 to 2018 and were still abroad, by year of leaving (all departments), then those whose
+            year was not declared
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Year of leaving</th>
+              <th scope="col">People</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <table>
-        <caption>Municipalities by 2008–2018 emigration against the 2002 prediction ({gap.nivel}% level)</caption>
-        <thead>
-          <tr>
-            <th scope="col">Gap</th>
-            <th scope="col">Municipalities</th>
-          </tr>
-        </thead>
-        <tbody>
-          {gapItems(gap).map((it) => (
-            <tr key={it.label}>
-              <th scope="row">{it.label}</th>
-              <td>{N.format(it.count)}</td>
+          </thead>
+          <tbody>
+            {years.anios.map((a, i) => (
+              <tr key={a}>
+                <th scope="row">{a === "no_declarado" ? "Not declared" : a}</th>
+                <td>{years.nacional[i] === null ? "Hidden" : N.format(years.nacional[i] ?? 0)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableScroll>
+      <TableScroll labelledBy="map-table-gap">
+        <table>
+          <caption id="map-table-gap">
+            Municipalities by 2008–2018 emigration against the 2002 prediction ({gap.nivel}% level)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Gap</th>
+              <th scope="col">Municipalities</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {gapItems(gap).map((it) => (
+              <tr key={it.label}>
+                <th scope="row">{it.label}</th>
+                <td>{N.format(it.count)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableScroll>
     </div>
   );
 }
