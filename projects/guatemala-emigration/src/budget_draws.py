@@ -58,28 +58,32 @@ def columns(index: list[dict[str, Any]]) -> list[tuple[tuple[str, str, str], lis
 def draw_column(
     rng: np.random.Generator, cells: list[dict[str, Any]], cand: Cand, check: int
 ) -> tuple[dict[str, int], bool]:
-    """Draw one column's movable cells by rejection on its printed total, then split the residual over empty cells."""
+    """Draw one column's movable cells by rejection on its printed total, then split the residual over empty cells.
+
+    After MAX_TRIES draws that miss the total, the published values are kept (second item True).
+    """
     movable = [c for c in cells if c["value"] is not None and len(cand.get(c["cell_id"], ([0], [1.0]))[0]) > 1]
     empty = [c for c in cells if c["value"] is None]
     fixed = sum(c["value"] for c in cells if c["value"] is not None and c not in movable)
     got: dict[str, int] = {}
-    kept = False
-    for attempt in range(MAX_TRIES + 1):
-        if attempt == MAX_TRIES:
-            got, kept = {c["cell_id"]: c["value"] for c in movable}, bool(movable)
-            break
-        got = {}
-        for c in movable:
-            values, weights = cand[c["cell_id"]]
-            got[c["cell_id"]] = values[int(rng.choice(len(values), p=weights))]
+    for _ in range(MAX_TRIES):
+        got = {c["cell_id"]: draw_value(rng, *cand[c["cell_id"]]) for c in movable}
         residual = check - fixed - sum(got.values())
         if residual == 0 or (empty and residual > 0):
+            kept = False
             break
-    if empty:
+    else:
+        got, kept = {c["cell_id"]: c["value"] for c in movable}, bool(movable)
         residual = check - fixed - sum(got.values())
+    if empty:
         split = rng.multinomial(residual, [1.0 / len(empty)] * len(empty))
         got |= {c["cell_id"]: int(n) for c, n in zip(empty, split, strict=True)}
     return got, kept
+
+
+def draw_value(rng: np.random.Generator, values: list[int], weights: list[float]) -> int:
+    """Return one of the values, drawn with its weight."""
+    return values[int(rng.choice(len(values), p=weights))]
 
 
 def make_draw(

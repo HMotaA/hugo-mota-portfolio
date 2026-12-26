@@ -322,13 +322,19 @@ def column_set(
     ]
 
 
+def count_train_cells(cells: list[Cell], split: dict[int, str]) -> int:
+    """Return how many verified cells with a box sit on train pages; raise if fewer than MIN_TRAIN_CELLS."""
+    n = sum(1 for c in cells if split.get(c["page"]) == "train" and verified(c) and c["box"] is not None)
+    if n < MIN_TRAIN_CELLS:
+        raise RuntimeError(f"train holds {n} cells, fewer than {MIN_TRAIN_CELLS}")
+    return n
+
+
 def draw_sets(cells: list[Cell], hard_ids: set[str], checks: dict[ColumnKey, int]) -> dict[str, Any]:
     """Return the page split, train cell count, representative rows, both column sets and the decoy pools."""
     by_id = {c["cell_id"]: c for c in cells}
     split = page_split(cells, hard_ids)
-    train_cells = sum(1 for c in cells if split.get(c["page"]) == "train" and verified(c) and c["box"] is not None)
-    if train_cells < MIN_TRAIN_CELLS:
-        raise RuntimeError(f"train holds {train_cells} cells, fewer than {MIN_TRAIN_CELLS}")
+    train_cells = count_train_cells(cells, split)
     streams = [np.random.default_rng(s) for s in np.random.SeedSequence(SET_SEED).spawn(4)]
     rep = representative(cells, split, hard_ids, streams[0])
     cols = {
@@ -338,9 +344,9 @@ def draw_sets(cells: list[Cell], hard_ids: set[str], checks: dict[ColumnKey, int
     sets = {
         "representative": [by_id[r["cell_id"]] for r in rep],
         "hard": [by_id[h] for h in sorted(hard_ids)],
-        "columns_test": [by_id[i] for col in cols["test"] for i in col["cell_ids"]],
-        "columns_validation": [by_id[i] for col in cols["validation"] for i in col["cell_ids"]],
     }
+    for part, chosen in cols.items():
+        sets[f"columns_{part}"] = [by_id[i] for col in chosen for i in col["cell_ids"]]
     used = {c["cell_id"] for rows in sets.values() for c in rows}
     decoys = [
         {"set": name, "cell_id": cid}

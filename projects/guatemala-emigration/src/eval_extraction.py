@@ -105,6 +105,13 @@ def page_bootstrap(
     return out
 
 
+def drops_to(longer: str, shorter: str) -> bool:
+    """Return True when leaving out one character of `longer` gives `shorter`."""
+    return len(longer) == len(shorter) + 1 and any(
+        longer[:i] + longer[i + 1 :] == shorter for i in range(len(longer))
+    )
+
+
 def digit_change(t: str, v: str) -> str | None:
     """Return how digit string v differs from t when one slip explains it, else None (order as in error_type)."""
     if len(v) == len(t):
@@ -114,11 +121,9 @@ def digit_change(t: str, v: str) -> str | None:
         i, j = (diff[0], diff[-1]) if diff else (0, 0)
         swapped = j == i + 1 and (t[i], t[j]) == (v[j], v[i])
         return "transposition" if swapped else None
-    if len(v) == len(t) - 1 and any(t[:i] + t[i + 1 :] == v for i in range(len(t))):
+    if drops_to(t, v):
         return "dropped digit"
-    if len(v) == len(t) + 1 and any(v[:i] + v[i + 1 :] == t for i in range(len(v))):
-        return "extra digit"
-    return None
+    return "extra digit" if drops_to(v, t) else None
 
 
 def error_type(truth: int, value: int | None, raw: str, neighbours: dict[str, set[int]] | None = None) -> str:
