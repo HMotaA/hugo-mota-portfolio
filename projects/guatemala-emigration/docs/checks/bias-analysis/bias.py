@@ -1,7 +1,7 @@
 """Quantitative bias analysis: tipping points, probabilistic draws and a planted check. Method and rules: plan.md.
 
 Run from the project root: .venv/bin/python docs/checks/bias-analysis/bias.py STAGE.
-STAGE: tipping, draws, plant, refits or further.
+STAGE: tipping, draws, plant, check, refits or further.
 Municipal counts, corrected or simulated, live in memory and in temporary files that src/part2.py deletes; none is
 printed or saved.
 """
@@ -20,12 +20,14 @@ import pandas as pd
 from scipy import optimize, special, stats
 
 sys.path.insert(0, ".")
+sys.path.insert(0, "docs/checks/bias-analysis")
+import fitter
 from src.part2 import EARLIER, fit, model_frame, model_specs
 from src.themes import load_config
 
 HERE = Path("docs/checks/bias-analysis")
 R_FILE = Path("src/glmm.R")
-SEED, WORKERS, DRAWS, CHECKS, REPS = 20261226, 5, 5000, 40, 30
+SEED, WORKERS, DRAWS, CHECKS, REPS = 20261226, 2, 5000, 40, 30
 R_MID, W_MID, TOP = 0.51, 0.29, 0.95
 Z, T17 = stats.norm.ppf(0.975), stats.t.ppf(0.975, 17)
 OWN = {"Urban": "Urban__urbana", "Earlier": EARLIER, "Education": "Education", "Geography": "dist_frontera_mx_km"}
@@ -64,6 +66,24 @@ def correct(y: np.ndarray, n: np.ndarray, r: np.ndarray, w: float) -> tuple[np.n
     # at the limit: true = TOP * (n + w (true - y))
     true = np.where(over, TOP * (n - w * y) / (1 - TOP * w), true)
     return true, n + w * (true - y), int(over.sum())
+
+
+ORDER = np.argsort(DEP, kind="stable")
+AGREE = 0.002  # largest difference from mgcv allowed, in log odds, for coefficients and errors
+
+
+def quick(theme: str, y: np.ndarray, n: np.ndarray, out: int | None = None) -> tuple[float, float]:
+    """Fit the study's model with fitter.py (same criterion as mgcv), leaving one department out if asked."""
+    rows = ORDER if out is None else ORDER[DEP[ORDER] != out]
+    x = np.column_stack([np.ones(len(rows)), FRAME[SPECS[theme]].to_numpy()[rows]])
+    start = np.append(np.unique(DEP[rows], return_index=True)[1], len(rows))
+    b, cov, _, _, ok = fitter.fit(
+        x, np.zeros(len(rows)), start, np.rint(y[rows]), np.rint(n[rows]), np.log(np.array([0.8, 0.7]))
+    )
+    if not ok:
+        raise RuntimeError(f"{theme}: no convergence")
+    j = 1 + SPECS[theme].index(OWN[theme])
+    return float(b[j]), float(np.sqrt(cov[j, j]))
 
 
 def refit(theme: str, y: np.ndarray, n: np.ndarray, engine: str, keep: np.ndarray | None = None) -> tuple[float, float]:
@@ -459,33 +479,59 @@ def plant() -> None:
     print("passes:", bool((miss["right gradient"] <= 0.03).all() and (miss["reversed gradient"] >= 0.15).all()))
 
 
-SETS = {"main": 300, "neutral": 120, "wide": 120, "declared": 120}
+SETS = {"main": 1000, "neutral": 1000, "wide": 1000, "declared": 1000}
 
 
-def refit_all(y: np.ndarray, n: np.ndarray) -> dict[str, tuple[float, float]]:
-    """Fit the four themes' models on the same counts in one R call; return each one's coefficient and error."""
-    f = FRAME.assign(y=np.rint(y), n=np.rint(n))
-    t = fit(f, list(SPECS.items()), R_FILE, "bam").set_index(["modelo", "termino"])
-    return {k: (float(t.loc[(k, v), "estimado"]), float(t.loc[(k, v), "ee"])) for k, v in OWN.items()}
+def check() -> None:
+    """Compare fitter.py with every mgcv fit already on record: published, tipping points and 160 draws."""
+    rows = []
+    for t, term in OWN.items():
+        rows.append(("published, gam", t, PUB.loc[(t, term), "estimado"], PUB.loc[(t, term), "ee"], *quick(t, Y, N)))
+    for _, r in pd.read_csv(HERE / "tipping.csv").query("rule != 'leave-one-out'").iterrows():
+        v = np.zeros(len(OWN))
+        v[list(OWN).index(r["finding"])] = PUB.loc[(r["finding"], OWN[r["finding"]]), "estimado"]
+        if r["rule"] == "published":
+            v = np.sign(v) * np.maximum(0, np.abs(v) - Z * PUB.loc[(r["finding"], OWN[r["finding"]]), "ee"])
+        y, n, _, _ = corrected(v / (1 - R_MID if r["shape"] == "logit" else 1), R_MID, r["w"], r["shape"])
+        rows.append(("tipping, gam", r["finding"], r["b_refit"], r["se_refit"], *quick(r["finding"], y, n)))
+    g, avg, w = gradients(np.random.default_rng(SEED), "main", DRAWS)
+    for _, r in pd.read_csv(HERE / "approximation.csv").iterrows():
+        i = int(r["draw"])
+        y, n, _, _ = corrected(g[i], avg[i], w[i])
+        rows.append(("draws, bam", r["finding"], r["refitted"], r["se_refitted"], *quick(r["finding"], y, n)))
+    d = pd.DataFrame(rows, columns=["source", "finding", "b_mgcv", "se_mgcv", "b_quick", "se_quick"])
+    d["b_gap"], d["se_gap"] = (d["b_quick"] - d["b_mgcv"]).abs(), (d["se_quick"] - d["se_mgcv"]).abs()
+    out = d.groupby(["source", "finding"]).agg(fits=("b_gap", "size"), b_gap=("b_gap", "max"), se_gap=("se_gap", "max"))
+    jack = {t: leave_out(t, Y, N, quick(t, Y, N)[0]) - JACK.loc[(t, term), "ee_jack"] for t, term in OWN.items()}
+    out.round(6).to_csv(HERE / "fitter_check.csv")
+    print(
+        out.round(6).to_string(), "\nleave-one-out error, difference:", {t: round(float(v), 6) for t, v in jack.items()}
+    )
+    print("accepted:", bool((out[["b_gap", "se_gap"]] <= AGREE).all().all() and max(map(abs, jack.values())) <= AGREE))
+
+
+def leave_out(theme: str, y: np.ndarray, n: np.ndarray, b: float) -> float:
+    """Return the leave-one-department-out standard error on these counts."""
+    rest = np.array([quick(theme, y, n, d)[0] for d in np.unique(DEP)])
+    return float(np.sqrt(17 / 18 * ((rest - b) ** 2).sum()))
 
 
 def refits() -> None:
-    """Refit the study's models on every draw, because the projection failed its limit (plan.md, amendment 1)."""
+    """Refit the study's models on every draw, in full and without each department (plan.md, amendments 1 and 2)."""
     rng = np.random.default_rng(SEED + 2)
     rows = []
     for name, size in SETS.items():
         g, avg, w = gradients(rng, name, size)
         counts = [corrected(g[i], avg[i], w[i]) for i in range(size)]
-        with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-            done = list(pool.map(lambda c: refit_all(c[0], c[1]), counts))
         noise = np.array([rng.standard_normal(size), rng.standard_t(17, size)])
         for t, term in OWN.items():
-            b, se = np.array([d[t] for d in done]).T
+            b, se = np.array([quick(t, y, n) for y, n, _, _ in counts]).T
+            sj = np.array([leave_out(t, y, n, bi) for (y, n, _, _), bi in zip(counts, b, strict=True)])
             pub = PUB.loc[(t, term), "estimado"]
-            sj = np.full(size, JACK.loc[(t, term), "ee_jack"])
             rows.append(
                 {"set": name, "draws": size, "finding": t, "published": pub, **summary(b, noise, se, sj, np.sign(pub))}
                 | {"stronger": np.mean(np.sign(pub) * (b - pub) > 0)}
+                | {"most_at_rate_1": max(c[2] for c in counts), "most_at_top_share": max(c[3] for c in counts)}
             )
         print(name, "done", flush=True)
     out = pd.DataFrame(rows)
@@ -500,7 +546,7 @@ def further() -> None:
     def follow(row: pd.Series) -> dict[str, object]:
         k = list(OWN).index(row["finding"])
         g0, b0, g1, b1 = row["algebra"], row["left"], row["secant"], row["left_after_secant"]
-        for step in range(1, 6):
+        for step in range(1, 6):  # noqa: B007 - reported below
             g0, b0, g1 = g1, b1, g1 - b1 * (g1 - g0) / (b1 - b0)
             v = np.zeros(len(OWN))
             v[k] = g1 / (1 - R_MID if row["shape"] == "logit" else 1)
@@ -534,6 +580,7 @@ STAGES: dict[str, Callable[[], None]] = {
     "tipping": tipping,
     "draws": draws,
     "plant": plant,
+    "check": check,
     "refits": refits,
     "further": further,
 }

@@ -82,3 +82,13 @@ coefficients, shares of draws and numbers of municipalities at a limit. Associat
   stay in `draws.csv`, not reported as results.
 - **Added:** for earlier emigration and border distance, one secant step left 0.09 and 0.07 per SD because recording cannot pass 100%.
   The secant is followed for up to 5 more steps, at `w` 0.29, in both shapes, to see whether any gradient reaches zero.
+
+## Amendment 2 (2026-12-26, 09:25)
+
+The Mac restarted at 09:14, while the refitted draws of amendment 1 were running. Nothing from that run had been printed, so none of its
+results was seen. The outputs of `plant` (passed) and `further` had been read but not committed; both are run again, same code and seeds.
+- **Faster fitter.** `fitter.py` is a byte-for-byte copy of `docs/checks/interval-coverage/fitter.py` (branch
+  `feat/gtm-m9-interval-coverage`), which maximises the same criterion as mgcv `gam`. It is used for the draws only if it
+  matches every mgcv fit already on record here (4 published, 32 tipping, 160 draws) and the 4 leave-one-out errors within 0.002.
+- **More draws, not fewer:** if it does, 1,000 draws in each set, and the leave-one-out width is refitted in each draw,
+  as first planned. If it does not, 60 draws a set with mgcv. The planted check keeps mgcv.
