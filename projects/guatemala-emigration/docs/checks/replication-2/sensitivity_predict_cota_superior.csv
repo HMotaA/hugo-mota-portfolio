@@ -1,0 +1,7 @@
+"run","model","mae","mae_hh","slope","coverage","calibrated","gain","lo","hi","beats"
+"cota_superior","a",4.64,3.91,-7.35,0.865,FALSE,-0.68,-1.31,-0.02,FALSE
+"cota_superior","b",3.96,3.37,1.03,0.868,TRUE,0,0,0,FALSE
+"cota_superior","c",3.88,2.84,0.77,0.883,FALSE,0.08,-0.72,0.72,FALSE
+"cota_superior","d",3.71,2.71,0.81,0.887,TRUE,0.25,-0.62,0.93,FALSE
+"cota_superior","e",4.53,3.84,0.16,0.789,FALSE,-0.57,-1.48,0.08,FALSE
+"cota_superior","e_lineal",3.71,2.85,0.68,0.816,FALSE,0.25,-0.37,0.79,FALSE

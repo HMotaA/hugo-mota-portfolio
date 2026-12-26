@@ -1,0 +1,17 @@
+"graph","term","subset","pieces","mine","mgcv","se","sign_differs"
+"delaunay","previa",189,1,-0.00229,-0.00229,0.2314,FALSE
+"delaunay","previa",40,1,-0.00778,-0.07546,0.2273,FALSE
+"delaunay","previa",43,1,0.01136,0.01136,0.2134,FALSE
+"delaunay","previa",93,1,-0.0117,-0.0117,0.2465,FALSE
+"delaunay","previa",94,1,0.02064,0.02064,0.2335,FALSE
+"delaunay","previa",174,1,0.02926,0.02927,0.2429,FALSE
+"delaunay","previa",194,1,0.03276,0.03277,0.2376,FALSE
+"delaunay","previa",95,1,0.03326,0.03325,0.2205,FALSE
+"knn5","Services",29,1,-0.00039,-0.00036,0.117,FALSE
+"knn5","Services",40,1,-0.00067,-0.0044,0.1105,FALSE
+"knn5","Services",44,1,0.00067,-0.00348,0.1036,TRUE
+"knn5","Services",132,2,0.00068,0.00068,0.1036,FALSE
+"knn5","maya",148,1,-2e-04,-2e-04,0.1593,FALSE
+"knn5","maya",9,1,0.00029,0.00029,0.1726,FALSE
+"knn5","maya",83,1,3e-04,0.00029,0.1601,FALSE
+"knn5","maya",93,2,-0.00044,-0.00044,0.1538,FALSE
