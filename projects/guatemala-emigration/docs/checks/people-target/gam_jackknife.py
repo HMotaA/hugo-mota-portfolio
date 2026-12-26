@@ -28,4 +28,9 @@ rest = pd.concat([t.set_index(["modelo", "termino"]).loc[keys, "estimado"] for t
 full = pd.read_csv(HERE / "people_target.csv").set_index(["modelo", "termino"]).loc[keys, "estimado"]
 ee = np.sqrt(17 / 18 * rest.sub(full, axis=0).pow(2).sum(axis=1))
 half = stats.t.ppf(0.975, 17) * ee
-print(pd.DataFrame({"estimado": full, "ee": ee, "ic_inf": full - half, "ic_sup": full + half}).round(4))  # noqa: T201
+out = pd.DataFrame({"estimado": full, "ee": ee, "ic_inf": full - half, "ic_sup": full + half})
+print(out.round(4))  # noqa: T201
+# the same refits by addendum.py; bar set on 2026-12-26, after the results
+other = pd.read_csv(HERE / "addendum_jackknife.csv").set_index(["modelo", "termino"]).loc[keys, list(out)]
+if not ((out - other).abs() <= 1e-4).all().all():  # noqa: PLR2004
+    raise SystemExit("these intervals are not the ones in addendum_jackknife.csv")
