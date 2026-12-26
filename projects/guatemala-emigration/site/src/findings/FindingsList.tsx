@@ -43,6 +43,7 @@ export function FindingsList({ data }: { data: Findings }) {
         lines={[
           "Four 2002 conditions met the pre-registered rule: an interval that excludes zero, and the same sign in at least 80% of 200 refits that each leave out 3 departments. Checks run after the results narrow them.",
           "Holm corrects for testing 12 conditions at once. The spatial term lets neighbouring municipalities resemble each other, with neighbours drawn in two ways.",
+          "The reading-error check is weak: a simulated misread has to keep each column's printed total, and none of them changed a number the models use.",
         ]}
         doc="results-part2.md"
       >
@@ -72,10 +73,6 @@ export function FindingsList({ data }: { data: Findings }) {
             ))}
           </tbody>
         </table>
-        <p>
-          The reading-error check is weak: a simulated misread has to keep each column&apos;s printed total, and none of
-          them changed a number the models use.
-        </p>
         <p className="findings-verdict">{everyCheckLine(data.se_sostiene)}</p>
         <p>{urbanPeopleLine(data.parte4)}</p>
       </Finding>

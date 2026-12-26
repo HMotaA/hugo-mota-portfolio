@@ -1097,18 +1097,6 @@ Nothing else in M3 waits on this choice.
   and were corrected before the report was signed. The checklist line "each bug found has a test that failed first" was
   checked for this review's bugs only.
 
-### Final review, PR E: shared repository (branch feat/gtm-m9-shared, cut at 3ca2966, 2026-12-26)
-
-- **Done (F29, part):** `.github/workflows/secrets.yml` (gitleaks) and `.github/dependabot.yml`. The workflow check goes
-  from 13 problems to 11, all in the Customer Behavior Lab's workflow.
-- **Stopped: Pillow 13.0.0 (F28).** The plan says E stops if the output differs. All 148,786 crops keep the same pixels,
-  so no reading can change, but the PNG files' bytes differ, and the study's recorded crop hashes are of the files.
-  Updating means recording new hashes: Hugo decides.
-- **Held: the Customer Behavior Lab's workflow (F29, 11 problems).** Pushing a change to it runs its deploy job, which
-  uploads a preview of that site, and the plan says deployment stays as it is. The change is ready in
-  `docs/checks/shared-ci/cbl-workflow.patch`; it also needs `requirements.lock`, made with `uv pip compile
-  requirements.txt --generate-hashes --universal --python-version 3.14`.
-
 ### After the final review: second look at the published copy (branch feat/gtm-m9-second-look, 2026-12-26)
 
 - **Who did it:** Claude wrote the changes, site copy and `scripts/reproduce.py` included, at Hugo's request for this night
@@ -1121,3 +1109,15 @@ Nothing else in M3 waits on this choice.
 - **Left for Hugo:** the site's storyline says "nothing in the 2002 census predicted...", but the baseline it is compared
   with, earlier emigration, also comes from that census. He approved the sentence, so it is unchanged. The sentence
   "municipal patterns, not facts about any person or household" also stands above the findings about groups of people.
+
+### Final review, PR E: shared repository (branch feat/gtm-m9-shared, cut at 3ca2966, 2026-12-26)
+
+- **Done (F29, part):** `.github/workflows/secrets.yml` (gitleaks) and `.github/dependabot.yml`. The workflow check goes
+  from 13 problems to 11, all in the Customer Behavior Lab's workflow.
+- **Stopped: Pillow 13.0.0 (F28).** The plan says E stops if the output differs. All 148,786 crops keep the same pixels,
+  so no reading can change, but the PNG files' bytes differ, and the study's recorded crop hashes are of the files.
+  Updating means recording new hashes: Hugo decides.
+- **Held: the Customer Behavior Lab's workflow (F29, 11 problems).** Pushing a change to it runs its deploy job, which
+  uploads a preview of that site, and the plan says deployment stays as it is. The change is ready in
+  `docs/checks/shared-ci/cbl-workflow.patch`; it also needs `requirements.lock`, made with `uv pip compile
+  requirements.txt --generate-hashes --universal --python-version 3.14`.

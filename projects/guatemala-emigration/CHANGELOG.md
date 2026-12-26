@@ -2,6 +2,13 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-26: secret scan for the shared repository (branch feat/gtm-m9-shared)
+
+- **Secret scan:** gitleaks runs on every push and pull request, over the commits they bring.
+- **Dependabot:** weekly pull requests for newer versions. It starts only once this file is on `main`.
+- **Not done, waiting for Hugo:** Pillow stays at 12.3.0, and the Customer Behavior Lab's workflow is unchanged (see
+  `docs/plans/BUILD-LOG.md`, PR E).
+
 ## 2026-12-26: corrections to published wording (branch feat/gtm-m9-second-look)
 
 No verdict changed, and no published table or data file did. Three fresh reviews recomputed the headline numbers and read the copy against its sources.
@@ -15,13 +22,6 @@ No verdict changed, and no published table or data file did. Three fresh reviews
 - **Site:** Part 4's rates say they cover ages 10 to 59; the reading-error check is described as weak; the remittance
   figure links to the right document; the scanned values are "checked against printed totals", with that check's limit.
 - **`scripts/reproduce.py --help`** prints the usage instead of starting a 30-minute refit.
-
-## 2026-12-26: secret scan for the shared repository (branch feat/gtm-m9-shared)
-
-- **Secret scan:** gitleaks runs on every push and pull request, over the commits they bring.
-- **Dependabot:** weekly pull requests for newer versions. It starts only once this file is on `main`.
-- **Not done, waiting for Hugo:** Pillow stays at 12.3.0, and the Customer Behavior Lab's workflow is unchanged (see
-  `docs/plans/BUILD-LOG.md`, PR E).
 
 ## 2026-12-26: reruns that refuse stale parts, and a way to reproduce (branch feat/gtm-m9-code)
 
