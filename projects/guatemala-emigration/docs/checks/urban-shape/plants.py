@@ -26,7 +26,7 @@ BASE_RATE = 0.0383  # published share of households with an emigrant, 2008-2018
 SPATIAL_SHARE = 0.35  # share of the municipality variance that is smooth over neighbours (gives Moran's I near 0.2)
 NEW = 5
 ALPHAS = {"alone": 0.05, "holm_first_step": 0.05 / NEW}
-WORKERS = 4
+WORKERS = 3
 
 
 def world() -> dict:  # type: ignore[type-arg]
@@ -191,7 +191,7 @@ W = world()
 
 def main() -> None:
     """Run the plants, the detectable effects and the size and power of the bootstrap."""
-    reps = int(sys.argv[1]) if len(sys.argv) > 1 else 500
+    reps = int(sys.argv[1]) if len(sys.argv) > 1 else 250
     f, dep = W["f"], W["f"]["departamento"].to_numpy()
     assert not set(dep) & sl.test_department_codes()
     rng = np.random.default_rng(SEED)

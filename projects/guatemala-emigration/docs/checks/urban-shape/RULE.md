@@ -89,3 +89,12 @@ published; the urban share's is borrowed, per 1 SD of log distance. This is an a
 - Published output: `results.csv`, `curves.csv`, `education_slopes.csv`, `bootstrap.csv`, `detectable.csv`,
   `bootstrap_size.csv`, `plants.json`. No municipality's count, rate, residual or fitted value.
 - Any change after this commit is an amendment at the end of this file.
+
+## Amendment 1, 2026-12-26, before any fit with the real outcome
+
+- **250 replications, not 500.** The Mac restarted during the first full run of `plants.py` and nothing of it was seen or kept;
+  the time left does not allow 500. A false-alarm rate of 5% is then known to about ±3 points and a power of 80% to
+  about ±5 points (95%).
+- At most 3 processes, not 4.
+- **Disclosed:** the rule's commit (b9d5166) also holds the output of a 40-replication trial of `plants.py`
+  (`detectable.csv`, `bootstrap_size.csv`, `plants.json`), seen before the rule was committed. The full run replaces it.

@@ -23,7 +23,7 @@ from shape_lib import HERE
 from src import spatial
 from src.part2 import EARLIER, fit
 
-WORKERS = 4
+WORKERS = 3
 MATCH = 1e-6
 GRID = np.arange(0.10, 0.851, 0.05)  # urban shares at which the curve is written
 CURVES = {"A1_urban_curve": ("Urban_bend", "Urban__urbana", "share"),
