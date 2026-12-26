@@ -6,8 +6,8 @@ before the main run (`PLAN.md`, commit b089148); the rules below are the plan's.
 ## Verdict
 
 **For the urban share, trust the random-slope interval with t on 17 degrees of freedom: −0.22 (−0.42 to −0.01),
-p = 0.039.** By the rule fixed in the plan (coverage of 93% to 97%
-at an SD of slopes of 0.15 and 0.3), three of the five intervals hold: this one, the jackknife and CR2. This one has the most power.
+p = 0.039.** By the rule fixed in the plan (coverage of 93% to 97% at an SD of slopes of 0.15 and 0.3), three of the
+five intervals hold: this one, the jackknife and CR2. This one has the most power.
 
 - **The published interval, −0.29 (−0.43 to −0.15), is right only if every department has the same slope.** It then
   covers 94.9%. With slopes that differ by a standard deviation (SD) of 0.15 it covers 90.0%, and with 0.3, 78.2%. Its
@@ -23,7 +23,7 @@ at an SD of slopes of 0.15 and 0.3), three of the five intervals hold: this one,
 **For earlier emigration, the jackknife is somewhat too wide, with 17 or 12 degrees of freedom.** Its standard error is about
 20% larger than the real spread of the estimate. It covers 95.6% to 97.3%, and its false positives are 2.4% to 3.8%, not
 5%. The published z interval is slightly too narrow (89.4% to 92.8%), because it ignores that only 12 degrees of freedom
-are left between departments. CR2 is the closest to its claim at every SD: 94.3% to 95.5%. On the real data it gives +0.72
+are left between departments. CR2 is the only one within 1 point of 95% at every SD: 94.3% to 95.5%. On the real data it gives +0.72
 (+0.09 to +1.34), p = 0.030. With t on 12, the model-based interval is +0.72 (+0.27 to +1.16), and it holds up to an
 SD of 0.3. The real data cannot show the SD here, since each department has one value.
 
