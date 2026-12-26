@@ -1,0 +1,5 @@
+run,model,mae_as_published,mae_best,folds_published_worse_by_01,largest
+cota_superior,e_lineal,3.54,3.61,1,1.06
+cota_superior,e,4.36,4.49,2,0.52
+sin_divididos,e,3.99,3.95,2,6.31
+ventana_2009,e_lineal,2.99,2.99,0,0.0
