@@ -173,7 +173,7 @@ export function FigureTables({ board, years, gap }: { board: Board; years: Years
       </TableScroll>
       <GapMunicipalities board={board} gap={gap} />
       <p className="map-table-note">
-        {`At the ${gap.nivel}% level, a gap's ${gap.nivel}% interval leaves out zero. ${GAP_CAVEAT} The ${N.format(tested)} municipalities of the four test departments were opened earlier in the study, so they are not a fresh test.`}
+        {`At the ${gap.nivel}% level, a gap's ${gap.nivel}% interval leaves out zero. ${GAP_CAVEAT} The ${N.format(tested)} municipalities of the four test departments were opened earlier in the study, so they are not a fresh test. Computed after the comparison of models. The model's calibration slope is 0.70 (limits 0.8 to 1.2), and its 90% intervals covered 88.3% of development and 96.9% of test municipalities; they leave out sampling noise.`}
       </p>
     </div>
   );

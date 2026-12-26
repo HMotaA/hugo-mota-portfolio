@@ -16,6 +16,9 @@ Newest first. Every change gets an entry.
 - **AI results said more plainly:** a fresh evaluator recomputed every published score it could and found no difference, but some
   sentences read better than the evidence. The README and the site now say what the reading sample leaves out, that 9 cells still look wrong,
   and that a program refusing every question would have passed four of the assistant's seven bars, against its three.
+- **Rules audit:** 441 clauses of the 27 rule files checked against what was run: 361 followed, 54 departed and said so, 16 cannot be
+  checked, and 7 departures had not been said. They are now, each beside the result it touches. No verdict changes
+  (`docs/checks/rules-audit/`).
 - **Undercount:** set against US survey data, the dated census records miss 37% to 57% of the matching arrivals of
   2010–2018. The README and the data card now say so.
 

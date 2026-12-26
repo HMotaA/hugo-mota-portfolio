@@ -110,6 +110,9 @@ declared. Every table sums to Part 1's development totals; no cell was under 10.
   - **Two counts from the published pattern table, which gives only each pattern's modal type and its
     probability:** households in type-3 patterns, 419,025; the same weighted by that probability, 386,013. The main
     figure is larger because it also adds type 3's probability in patterns whose modal type is another one.
+- **A gap between the design and the code** (found 2026-12-26): the design's note would leave out every household that answered
+  "yes" to the emigrant question. The code uses the upper-bound test only, so up to 24,871 of the households counted as without an
+  emigrant answered yes, for departures before 2008. The 449,116 would fall by at most 5.5%.
 - **Decisions in force:** D-30 (development only) and D-31 (the 50 applies to the look-alike count).
 
 **What a look-alike is not.** It is a household with the profile of a high-emigration group. It is not a forecast
@@ -117,5 +120,8 @@ that anyone in it will leave.
 
 ## 4. Open items
 
-None. The spatial stability refits are in `docs/results-part2.md`, the full-covariance check is in
+**Not done** (found by the rules audit of 2026-12-26): the design promised to assign the test departments' households to the three
+types after Part 4 opened them.
+
+Nothing else is open. The spatial stability refits are in `docs/results-part2.md`, the full-covariance check is in
 `docs/results-part3-municipios.md`, and the test departments were opened once for Part 4 (2026-12-14).

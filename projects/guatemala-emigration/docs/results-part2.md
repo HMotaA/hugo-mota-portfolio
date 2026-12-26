@@ -33,7 +33,8 @@ and the border distance and earlier emigration lose their signal once a spatial 
 **What "total effect" rests on.** The label comes from a causal diagram, and the diagram was checked before any outcome
 model ran (`reports/dag_checks.csv`). Of 21 implied independences, 4 failed after a Holm adjustment, 16 could not be
 judged with so few departments and 1 passed; two arrows were then added from income, which the 2002 report does not
-measure (`docs/prereg-part2.md`, Amendment 1). In the second round all 13 were uninformative, so the data neither
+measure (`docs/prereg-part2.md`, Amendment 1). In the second round all 13 were uninformative; before Holm, 3 of them failed (border distance with education, distance
+to the capital with services, and Mayan language with urban share). So the data neither
 supports nor contradicts the final diagram, and "total effect" is only as good as that diagram.
 
 **The rule contradicts itself on one model** (found by a blind replication, 2026-12-26). The pre-registration asks for the department

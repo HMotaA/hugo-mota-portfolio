@@ -1,4 +1,4 @@
-# Results, Part 4: how often people with given traits left, 2008–2017 (2026-12-14)
+# Results, Part 4: how often people with given traits left in 2008–2017 and were still abroad in 2018 (2026-12-14)
 
 **Source tables:** `reports/probabilidades/` (amended, the main result), `reports/probabilidades_prereg/`
 (pre-registered map, kept for comparison), `reports/robustez/`. **Code:** `src/person_years.py` and
@@ -108,7 +108,7 @@ published; the amended one is the main result. Refitting the pooled map with eac
 | | Pre-registered map (3 departments) | Amended map (18 departments) |
 |---|---|---|
 | Map (a, b) | 0.336, 0.948 | −0.847, 0.836 |
-| Predicted departures, 2008–2017 | 199,966 (+58%) | 117,883 (−6.6%) |
+| Predicted departures, 2008–2017, still abroad in 2018 | 199,966 (+58%) | 117,883 (−6.6%) |
 | Cells whose observed rate is inside the 95% interval | from 0% to 44%, by table | from 67% to 90%, by table |
 
 The last row is descriptive, computed after: these are the development cells the model was fitted on, so it is a
@@ -155,7 +155,7 @@ because the municipal inputs (urban share and the indices) absorb part of it; no
 high-emigration departments several times predict much more; the percentile interval keeps that skew. The observed
 rate is below the interval's lower end in 74 of 286 published cells, and above its upper end in 8.
 
-## 4. Associations adjusted for the other listed traits (odds ratios)
+## 4. Associations with leaving and still being abroad in 2018, adjusted for the other listed traits (odds ratios)
 
 From the logistic model on all 18 development departments, before the recalibration map
 (`reports/probabilidades/coeficientes.csv`; 95% intervals from mgcv's Bayesian covariance). The map multiplies every
@@ -199,7 +199,8 @@ and 126,202 departures in 2008–2017, equal to the main run), with each househo
 in it in 2018, gives odds ratios against 1–2 members of 0.64 (CI 0.63 to 0.65) for 3–4, 0.43 (CI 0.42 to 0.44) for
 5–6 and 0.151 (CI 0.147 to 0.154) for 7 or more, against 4.57, 7.34 and 7.24 with the add-back. Crude rates in
 the development departments without the add-back fall from 2.23 to 0.74 departures per 1,000 person-years from the
-smallest band to the largest (`reports/robustez/sin_reagregar_tasas_crudas.csv`). Under the rule fixed before the
+smallest band to the largest (`reports/robustez/sin_reagregar_tasas_crudas.csv`; the rule excluded other outputs, so these rates
+are an extra check). Under the rule fixed before the
 run, size does not hold. The two counts are biased in opposite directions by construction: with the add-back, every
 person who left counts in a household that includes them; without it, each one counts in a household that leaves
 out themselves and every other emigrant, and a household whose 2018 members were all born later falls in the 1–2

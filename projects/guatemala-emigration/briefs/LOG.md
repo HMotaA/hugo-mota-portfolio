@@ -1795,3 +1795,8 @@ brief's command, and should have been named.
   src/spatial_refits.py, src/agent_loop.py, src/summaries.py.
 - **Tests:** the eight test files of the brief (82, run twice).
 - **Comparison:** all eight byte-identical to the reference. **Tool log:** 24 calls (1 write, 12 edits), 0 findings.
+
+## Note, 2026-12-26: three briefs without the heavy-job rule
+
+The rules audit found that briefs B-068, B-075 and B-134 do not state the rule of `docs/rule-compute.md`, which asks every
+brief for a heavy job to state it. No result is affected.
