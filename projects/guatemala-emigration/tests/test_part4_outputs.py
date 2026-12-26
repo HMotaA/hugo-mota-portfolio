@@ -174,3 +174,24 @@ def test_crossings_window_and_override() -> None:
     hide = {1: np.zeros(len(got[1]), bool), 7: np.ones(2, bool)}
     over = po.crossings(cells, p, None, [1, 7], show=hide)
     assert not over[1]["mostrado"].any() and over[1]["p_modelo"].isna().all() and over[7]["mostrado"].all()
+
+
+def test_crossings_keep_each_refit_on_its_own_cell() -> None:
+    """Catches refits cut to the window by position: with 2018 first, they would belong to other cells than p."""
+    cells = _cells().sort_values("t", ascending=False, ignore_index=True)
+    p = np.where(cells["sex"] == 1, 0.01, 0.03) + np.where(cells["t"] == 2018, 0.5, 0.0)
+    got = po.crossings(cells, p, np.column_stack([p, p]), [7])[7]
+    assert np.allclose(got["ic_inf"], got["p_modelo"])
+    assert np.allclose(got["ic_sup"], got["p_modelo"])
+
+
+def test_dev_frame_standardises_over_every_development_row(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Catches inputs fitted without one department. Compares yes or no only: the municipal inputs are real."""
+    args, _ = _setup(tmp_path, monkeypatch, [])
+    f = po.dev_frame(args[0], *DATA, args[4], p4.CORE, False)
+    data = pd.read_csv(DATA[0])
+    inputs = p4.municipal_inputs(data, pd.read_csv(DATA[1]), po.load_config(Path(DATA[2])),
+                                 pd.Series(True, index=data.index))
+    want = f[["muni_2002"]].merge(inputs, on="muni_2002")
+    same = bool(np.allclose(f[INPUTS], want[INPUTS]))
+    assert same

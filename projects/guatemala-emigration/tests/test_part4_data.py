@@ -75,3 +75,10 @@ def test_frame() -> None:
     assert len(f) == 2 and f.loc[f["muni_2002"] == 102, pb.INPUTS[3]].item() == -3.0
     with pytest.raises(ValueError, match="without 2002 inputs"):
         p4.frame(_cells(), inputs.iloc[:1], p4.CORE, False)
+
+
+def test_frame_refuses_a_municipality_with_two_rows_of_inputs() -> None:
+    """Catches a join that doubles a municipality's person-years when its inputs are listed twice."""
+    inputs = pd.DataFrame({"muni_2002": [101, 102, 102], **dict.fromkeys(pb.INPUTS, 0.0)})
+    with pytest.raises(ValueError, match="many-to-one"):
+        p4.frame(_cells(), inputs, p4.CORE, False)

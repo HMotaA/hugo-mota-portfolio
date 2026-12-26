@@ -121,3 +121,25 @@ def test_real_data_shape() -> None:
     out = d.build(w, rate, pd.read_csv(HERE / "data/derived/target_2018_dev.csv"))
     assert len(out) == 266 and not out["departamento"].isin([2, 10, 12, 15]).any()
     assert (out["a1__poblacion_total"] > 0).all()
+
+
+def test_department_codes_agree_with_the_municipality_codes() -> None:
+    """Catches two swapped department codes: a municipality's code starts with its department's official code."""
+    keys = pd.read_csv(HERE / "data/crosswalk/filas_2002_a_codigo.csv").dropna(subset=["muni_2002"])
+    pairs = set(zip(keys["departamento"], (keys["muni_2002"] // 100).astype(int), strict=True))
+    assert pairs == set(d.DEPT_CODES.items())
+
+
+def test_load_inputs_refuses_a_row_keyed_to_two_municipalities(files: dict[str, Path]) -> None:
+    """Catches one census row counted in two municipalities because the key file lists it twice."""
+    files["keys"].write_text(KEYS + "A1,Santa Rosa,1,Guazacapan,612,\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="many-to-one"):
+        d.load_inputs(files["long"], files["keys"])
+
+
+def test_build_sorts_by_municipality() -> None:
+    """Catches an output left in the target's order."""
+    target = pd.DataFrame({"muni_2002": [610, 601], "departamento": [6, 6]})
+    rate = pd.DataFrame({"departamento": [6], "emig_previa_1992_2002_pct": [4.79]})
+    out = d.build(pd.DataFrame({"muni_2002": [601, 610]}), rate, target)
+    assert out["muni_2002"].tolist() == [601, 610]
