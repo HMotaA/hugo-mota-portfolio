@@ -87,3 +87,10 @@ The draw-0 refit kept every fitter's stderr (`reports/budget/refits/r_stderr.log
 
 The draws and candidates are written under `data/budget/` (not in git); the refits take about 26 minutes on the
 Mac Studio, almost all of it the draw-0 refit.
+
+## Correction to the published values (2026-12-25, after results)
+
+Fifteen cells were wrong in the published data (`docs/data-decisions.md` D-41). They are the kind this budget describes:
+misreads that cancel inside one column. The columns' sums could not show them; the rows' sums did. None is a model input,
+so the verdict and the claims stand. The draws keep the values they were made from; rebuilding them today would give
+different files.

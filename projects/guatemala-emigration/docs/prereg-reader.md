@@ -136,3 +136,18 @@ nothing measurable"; R2 and R5 misses are reported as findings.
 the SHA-256 of the sorted cell ids joined by a newline with no trailing newline, UTF-8. Pages are 1-based PDF page
 numbers. The character error rate is the edit distance between the printed texts (commas included), summed over cells,
 divided by the summed length of the labels. A seed's "run" is one call of `make train-reader` with that seed.
+
+## Amendment 1 — 2026-12-25, after results
+
+**What happened.** The final review added up every row of the 2002 tables and found 15 that miss their printed total
+(D-17 had listed 11 of them on 2026-12-08 and left them for a re-read). Two blind readers re-read them (`docs/rule-row-totals.md`), and one cell in each row was corrected
+(`docs/data-decisions.md` D-41). So the answer key this rule pins, `data/cells/index.jsonl`, has changed.
+**Change.** The rule text, the sets and the bars stay as they are. The scores were computed on the file with SHA-256
+c57d6552d9f57727a7ca3a753bf2da2872e2a3d4b4e71e4db19b9f31575c17b4, which git history keeps.
+The corrected file is 0892693e79d81bfdeae57ca4b3c7548da3902c13ad6078fe6db4b702c3414935.
+**Disclosed.** All results had been seen. One corrected cell was scored here (A8, San Marcos, row 26). Every
+seed had read the corrected value, so the network's 28 wrong would be 27 of 2,500 (1.08%), still a miss on R1. R4 would
+still pass (+0.036 point against a limit of 0.1). Four corrected cells (D1, Huehuetenango, page 215) were training
+labels, out of about 48,000 cells on the training pages; the network was not retrained.
+**Re-scored.** No. All candidates keep their published scores, by the plan Hugo approved on 2026-12-24
+(`docs/plans/REVIEW-FIXES.md`, decision 3): scoring again after seeing the answers would be weaker evidence.

@@ -106,7 +106,7 @@ on the explainer's answer.
 - **Same family:** the judge is Claude, and Claude is also one of the readers. The judge never saw any reader's
   answer in pass A.
 - **Accepted wrong cells:** 2 accepted cells in columns_test are wrong against M1's key. Both came through M1's vote
-  unchanged, since the desk equals that vote. The column-level outputs do not name them, so whether they are among
-  the truth corrections M1 left for Hugo's review is not checked here.
+  unchanged, since the desk equals that vote. **Note, 2026-12-25:** both are A5, Retalhuleu, rows 2 and 4, where the
+  published value was wrong and the desk was right (`docs/data-decisions.md` D-41). The score stays as published.
 - **Router property test:** `tests/test_desk_router.py`, 3,000 random columns against M1's `column_accepted` and
   `vote3`.

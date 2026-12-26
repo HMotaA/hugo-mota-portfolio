@@ -2,6 +2,18 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-25: 15 misread values of the 2002 census corrected (branch feat/gtm-m9-values-2002)
+
+- **What was wrong:** 15 cells in tables A2, A5, A8, D1 and D5, off by 2 to 64. The extraction had checked that columns
+  add up, not rows, and errors in the same column cancelled out.
+- **How they were corrected:** two blind readers re-read every cell of those rows on the scan. Both gave the same new
+  value, and with it every row and column meets its printed total (D-41).
+- **Nothing else moves:** no model input changed, so no model was rerun and no finding changed. Scores of the scan readers
+  that used the old values stay as published, with a dated note. No verdict would change.
+- **New test:** every row of the 22 municipal tables must add up.
+- **Still open:** six cells in table C2 look swapped too, and nine columns have no row total to check them (D-42). No model
+  uses them.
+
 ## 2026-12-24: public claims corrected after the final review (branch feat/gtm-m9-claims)
 
 - **Two false statements corrected.** 90% of the households assigned to the third household type had no emigrant (by the

@@ -1,0 +1,16 @@
+cuadro,departamento,municipio_ocr,fila,variable,pagina_pdf,valor_anterior,valor,estado_anterior
+A2,Baja Verapaz,Rabinal,2,idioma_otro,80,6,9,verificado: suma de municipios = departamento
+A2,Baja Verapaz,Purulhá,7,idioma_otro,80,9,6,verificado: suma de municipios = departamento (resuelto: lectura que cuadra la columna)
+A5,Quetzaltenango,Concepción Chiquirichapa,10,causa_otra,102,46,43,verificado: suma de municipios = departamento (derivado: total del departamento − resto)
+A5,Quetzaltenango,San Francisco La Unión,17,causa_otra,102,6,9,verificado: suma de municipios = departamento
+A5,Retalhuleu,Santa Cruz Muluá,2,causa_tiene_que_trabajar,102,12,9,verificado: suma de municipios = departamento (derivado: total del departamento − resto)
+A5,Retalhuleu,San Felipe,4,causa_tiene_que_trabajar,102,6,9,verificado: suma de municipios = departamento
+A8,San Marcos,La Reforma,20,r13_no_especificada,127,20,9,verificado: suma de municipios = departamento (derivado: total del departamento − resto)
+A8,San Marcos,Sipacapa,25,r13_no_especificada,127,0,8,verificado: suma de municipios = departamento
+A8,San Marcos,Esquipulas Palo Gordo,26,r13_no_especificada,127,6,9,verificado: suma de municipios = departamento
+D1,Huehuetenango,Huehuetenango,0,desocupados_abandonado,215,1580,1586,verificado: suma de municipios = departamento
+D1,Huehuetenango,Chiantia,1,desocupados_abandonado,215,2035,1971,verificado: suma de municipios = departamento (derivado: total del departamento − resto (variantes))
+D1,Huehuetenango,Cullco,3,desocupados_abandonado,215,2835,2833,verificado: suma de municipios = departamento
+D1,Huehuetenango,Jacaltenango,6,desocupados_abandonado,215,900,960,verificado: suma de municipios = departamento
+D5,Chiquimula,Quezaltepeque,8,madera,249,6,9,verificado: suma de municipios = departamento
+D5,Chiquimula,San Jacinto,9,madera,249,9,6,verificado: suma de municipios = departamento (resuelto: lectura que cuadra la columna)

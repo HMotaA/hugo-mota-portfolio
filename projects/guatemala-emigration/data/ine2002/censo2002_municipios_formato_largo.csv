@@ -7111,7 +7111,7 @@ A2,Baja Verapaz,Rabinal,2,idioma_maya,18560,80,verificado: suma de municipios = 
 A2,Baja Verapaz,Rabinal,2,idioma_xinka,1,80,verificado A1: dos lectores + suma,Q+E
 A2,Baja Verapaz,Rabinal,2,idioma_garifuna,1,80,verificado A1: dos lectores + suma,V+Q
 A2,Baja Verapaz,Rabinal,2,idioma_espanol,9780,80,verificado: suma de municipios = departamento,
-A2,Baja Verapaz,Rabinal,2,idioma_otro,6,80,verificado: suma de municipios = departamento,
+A2,Baja Verapaz,Rabinal,2,idioma_otro,9,80,verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila),
 A2,Baja Verapaz,Cubuico,3,poblacion_total,43639,80,verificado: suma de municipios = departamento,
 A2,Baja Verapaz,Cubuico,3,indigena,32933,80,verificado: suma de municipios = departamento,
 A2,Baja Verapaz,Cubuico,3,no_indigena,10706,80,verificado: suma de municipios = departamento,
@@ -7181,7 +7181,7 @@ A2,Baja Verapaz,Purulhá,7,idioma_maya,25019,80,verificado: suma de municipios =
 A2,Baja Verapaz,Purulhá,7,idioma_xinka,0,80,verificado A1: dos lectores + suma,Q+E
 A2,Baja Verapaz,Purulhá,7,idioma_garifuna,0,80,verificado A1: dos lectores + suma,Q+E
 A2,Baja Verapaz,Purulhá,7,idioma_espanol,4399,80,verificado: suma de municipios = departamento,
-A2,Baja Verapaz,Purulhá,7,idioma_otro,9,80,verificado: suma de municipios = departamento (resuelto: lectura que cuadra la columna),
+A2,Baja Verapaz,Purulhá,7,idioma_otro,6,80,verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila),
 A2,Alta Verapaz,Cobán,0,poblacion_total,144461,80,verificado: suma de municipios = departamento,
 A2,Alta Verapaz,Cobán,0,indigena,123007,80,verificado: suma de municipios = departamento,
 A2,Alta Verapaz,Cobán,0,no_indigena,21454,80,verificado: suma de municipios = departamento,
@@ -17803,7 +17803,7 @@ A5,Quetzaltenango,Concepción Chiquirichapa,10,causa_padres_no_quieren,8,102,ver
 A5,Quetzaltenango,Concepción Chiquirichapa,10,causa_quehaceres_hogar,5,102,verificado A1: dos lectores + suma,V+Q
 A5,Quetzaltenango,Concepción Chiquirichapa,10,causa_no_le_gusta,79,102,verificado: suma de municipios = departamento,
 A5,Quetzaltenango,Concepción Chiquirichapa,10,causa_ya_termino,2,102,verificado A1: dos lectores + suma,V+Q
-A5,Quetzaltenango,Concepción Chiquirichapa,10,causa_otra,46,102,verificado: suma de municipios = departamento (derivado: total del departamento − resto),
+A5,Quetzaltenango,Concepción Chiquirichapa,10,causa_otra,43,102,verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila),
 A5,Quetzaltenango,San Martin Sacatepéquez,11,asist_total_7mas,15983,102,verificado: suma de municipios = departamento,
 A5,Quetzaltenango,San Martin Sacatepéquez,11,asist_publico,5568,102,verificado: suma de municipios = departamento,
 A5,Quetzaltenango,San Martin Sacatepéquez,11,asist_privado,239,102,verificado: suma de municipios = departamento,
@@ -17894,7 +17894,7 @@ A5,Quetzaltenango,San Francisco La Unión,17,causa_padres_no_quieren,1,102,verif
 A5,Quetzaltenango,San Francisco La Unión,17,causa_quehaceres_hogar,1,102,verificado A1: dos lectores + suma,V+Q
 A5,Quetzaltenango,San Francisco La Unión,17,causa_no_le_gusta,53,102,verificado: suma de municipios = departamento,
 A5,Quetzaltenango,San Francisco La Unión,17,causa_ya_termino,0,102,verificado A1: dos lectores + suma,Q+E
-A5,Quetzaltenango,San Francisco La Unión,17,causa_otra,6,102,verificado: suma de municipios = departamento,
+A5,Quetzaltenango,San Francisco La Unión,17,causa_otra,9,102,verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila),
 A5,Quetzaltenango,El Palmar,18,asist_total_7mas,17648,102,verificado: suma de municipios = departamento,
 A5,Quetzaltenango,El Palmar,18,asist_publico,4948,102,verificado: suma de municipios = departamento,
 A5,Quetzaltenango,El Palmar,18,asist_privado,781,102,verificado: suma de municipios = departamento,
@@ -18265,7 +18265,7 @@ A5,Retalhuleu,Santa Cruz Muluá,2,asist_privado,237,102,verificado: suma de muni
 A5,Retalhuleu,Santa Cruz Muluá,2,no_asistio,5580,102,verificado: suma de municipios = departamento,
 A5,Retalhuleu,Santa Cruz Muluá,2,inasist_total_7_14,202,102,verificado: suma de municipios = departamento,
 A5,Retalhuleu,Santa Cruz Muluá,2,causa_falta_dinero,53,102,verificado: suma de municipios = departamento,
-A5,Retalhuleu,Santa Cruz Muluá,2,causa_tiene_que_trabajar,12,102,verificado: suma de municipios = departamento (derivado: total del departamento − resto),
+A5,Retalhuleu,Santa Cruz Muluá,2,causa_tiene_que_trabajar,9,102,verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila),
 A5,Retalhuleu,Santa Cruz Muluá,2,causa_no_hay_escuela,1,102,verificado A1: dos lectores + suma,Q+E
 A5,Retalhuleu,Santa Cruz Muluá,2,causa_padres_no_quieren,20,102,verificado: suma de municipios = departamento,
 A5,Retalhuleu,Santa Cruz Muluá,2,causa_quehaceres_hogar,8,102,verificado A1: dos lectores + suma,Q+E
@@ -18291,7 +18291,7 @@ A5,Retalhuleu,San Felipe,4,asist_privado,1019,102,verificado: suma de municipios
 A5,Retalhuleu,San Felipe,4,no_asistio,9109,102,verificado: suma de municipios = departamento,
 A5,Retalhuleu,San Felipe,4,inasist_total_7_14,295,102,verificado: suma de municipios = departamento,
 A5,Retalhuleu,San Felipe,4,causa_falta_dinero,101,102,verificado: suma de municipios = departamento,
-A5,Retalhuleu,San Felipe,4,causa_tiene_que_trabajar,6,102,verificado: suma de municipios = departamento,
+A5,Retalhuleu,San Felipe,4,causa_tiene_que_trabajar,9,102,verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila),
 A5,Retalhuleu,San Felipe,4,causa_no_hay_escuela,0,102,verificado A1: dos lectores + suma,Q+E
 A5,Retalhuleu,San Felipe,4,causa_padres_no_quieren,20,102,verificado: suma de municipios = departamento,
 A5,Retalhuleu,San Felipe,4,causa_quehaceres_hogar,6,102,verificado A1: dos lectores + suma,V+Q
@@ -30392,7 +30392,7 @@ A8,San Marcos,La Reforma,20,r09_administracion_publica_defensa,35,127,verificado
 A8,San Marcos,La Reforma,20,r10_ensenanza,74,127,verificado: suma de municipios = departamento,
 A8,San Marcos,La Reforma,20,r11_servicios_comunales_sociales_personales,60,127,verificado: suma de municipios = departamento,
 A8,San Marcos,La Reforma,20,r12_organizaciones_extraterritoriales,0,127,verificado: suma de municipios = departamento,
-A8,San Marcos,La Reforma,20,r13_no_especificada,20,127,verificado: suma de municipios = departamento (derivado: total del departamento − resto),
+A8,San Marcos,La Reforma,20,r13_no_especificada,9,127,verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila),
 A8,San Marcos,Pajapita,21,total,3935,127,verificado: suma de municipios = departamento,
 A8,San Marcos,Pajapita,21,r01_agricultura_caza_silvicultura_pesca,1844,127,verificado: suma de municipios = departamento,
 A8,San Marcos,Pajapita,21,r02_minas_canteras,23,127,verificado A1: dos lectores + suma,V+Q
@@ -30462,7 +30462,7 @@ A8,San Marcos,Sipacapa,25,r09_administracion_publica_defensa,19,127,verificado: 
 A8,San Marcos,Sipacapa,25,r10_ensenanza,34,127,verificado: suma de municipios = departamento,
 A8,San Marcos,Sipacapa,25,r11_servicios_comunales_sociales_personales,26,127,verificado: suma de municipios = departamento,
 A8,San Marcos,Sipacapa,25,r12_organizaciones_extraterritoriales,0,127,verificado: suma de municipios = departamento,
-A8,San Marcos,Sipacapa,25,r13_no_especificada,0,127,verificado: suma de municipios = departamento,
+A8,San Marcos,Sipacapa,25,r13_no_especificada,8,127,verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila),
 A8,San Marcos,Esquipulas Palo Gordo,26,total,1522,127,verificado: suma de municipios = departamento,
 A8,San Marcos,Esquipulas Palo Gordo,26,r01_agricultura_caza_silvicultura_pesca,589,127,verificado: suma de municipios = departamento,
 A8,San Marcos,Esquipulas Palo Gordo,26,r02_minas_canteras,26,127,verificado A1: dos lectores + suma,V+Q
@@ -30476,7 +30476,7 @@ A8,San Marcos,Esquipulas Palo Gordo,26,r09_administracion_publica_defensa,27,127
 A8,San Marcos,Esquipulas Palo Gordo,26,r10_ensenanza,21,127,verificado: suma de municipios = departamento,
 A8,San Marcos,Esquipulas Palo Gordo,26,r11_servicios_comunales_sociales_personales,131,127,verificado: suma de municipios = departamento,
 A8,San Marcos,Esquipulas Palo Gordo,26,r12_organizaciones_extraterritoriales,0,127,verificado: suma de municipios = departamento,
-A8,San Marcos,Esquipulas Palo Gordo,26,r13_no_especificada,6,127,verificado: suma de municipios = departamento,
+A8,San Marcos,Esquipulas Palo Gordo,26,r13_no_especificada,9,127,verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila),
 A8,San Marcos,Rio Blanco,27,total,1465,127,verificado: suma de municipios = departamento,
 A8,San Marcos,Rio Blanco,27,r01_agricultura_caza_silvicultura_pesca,997,127,verificado: suma de municipios = departamento,
 A8,San Marcos,Rio Blanco,27,r02_minas_canteras,0,127,verificado A1: dos lectores + suma,Q+E
@@ -63949,7 +63949,7 @@ D1,Huehuetenango,Huehuetenango,0,ocupados_uso_temporal,331,215,verificado: suma 
 D1,Huehuetenango,Huehuetenango,0,desocupados_total,3541,215,verificado: suma de municipios = departamento (derivado de identidad de fila),
 D1,Huehuetenango,Huehuetenango,0,desocupados_alquilar_vender,805,215,verificado: suma de municipios = departamento,
 D1,Huehuetenango,Huehuetenango,0,desocupados_en_construccion,1150,215,verificado A1: dos lectores + suma,V+Q
-D1,Huehuetenango,Huehuetenango,0,desocupados_abandonado,1580,215,verificado: suma de municipios = departamento,
+D1,Huehuetenango,Huehuetenango,0,desocupados_abandonado,1586,215,verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila),
 D1,Huehuetenango,Chiantia,1,locales_total,14985,215,verificado: suma de municipios = departamento,
 D1,Huehuetenango,Chiantia,1,locales_colectivos,1,215,verificado: suma de municipios = departamento,
 D1,Huehuetenango,Chiantia,1,locales_particulares,14984,215,verificado: suma de municipios = departamento,
@@ -63963,7 +63963,7 @@ D1,Huehuetenango,Chiantia,1,ocupados_uso_temporal,320,215,verificado: suma de mu
 D1,Huehuetenango,Chiantia,1,desocupados_total,2463,215,verificado: suma de municipios = departamento (derivado de identidad de fila),
 D1,Huehuetenango,Chiantia,1,desocupados_alquilar_vender,116,215,verificado: suma de municipios = departamento,
 D1,Huehuetenango,Chiantia,1,desocupados_en_construccion,376,215,verificado A1: dos lectores + suma,V+Q
-D1,Huehuetenango,Chiantia,1,desocupados_abandonado,2035,215,verificado: suma de municipios = departamento (derivado: total del departamento − resto (variantes)),
+D1,Huehuetenango,Chiantia,1,desocupados_abandonado,1971,215,verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila),
 D1,Huehuetenango,Malacatancito,2,locales_total,3797,215,verificado: suma de municipios = departamento,
 D1,Huehuetenango,Malacatancito,2,locales_colectivos,2,215,verificado: suma de municipios = departamento,
 D1,Huehuetenango,Malacatancito,2,locales_particulares,3795,215,verificado: suma de municipios = departamento,
@@ -63991,7 +63991,7 @@ D1,Huehuetenango,Cullco,3,ocupados_uso_temporal,307,215,verificado: suma de muni
 D1,Huehuetenango,Cullco,3,desocupados_total,3055,215,verificado: suma de municipios = departamento (derivado de identidad de fila),
 D1,Huehuetenango,Cullco,3,desocupados_alquilar_vender,32,215,verificado: suma de municipios = departamento,
 D1,Huehuetenango,Cullco,3,desocupados_en_construccion,190,215,verificado A1: dos lectores + suma,V+Q
-D1,Huehuetenango,Cullco,3,desocupados_abandonado,2835,215,verificado: suma de municipios = departamento,
+D1,Huehuetenango,Cullco,3,desocupados_abandonado,2833,215,verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila),
 D1,Huehuetenango,Nentón,4,locales_total,5653,215,verificado: suma de municipios = departamento,
 D1,Huehuetenango,Nentón,4,locales_colectivos,3,215,verificado: suma de municipios = departamento,
 D1,Huehuetenango,Nentón,4,locales_particulares,5650,215,verificado: suma de municipios = departamento,
@@ -64033,7 +64033,7 @@ D1,Huehuetenango,Jacaltenango,6,ocupados_uso_temporal,181,215,verificado: suma d
 D1,Huehuetenango,Jacaltenango,6,desocupados_total,1178,215,verificado: suma de municipios = departamento (derivado de identidad de fila),
 D1,Huehuetenango,Jacaltenango,6,desocupados_alquilar_vender,49,215,verificado: suma de municipios = departamento,
 D1,Huehuetenango,Jacaltenango,6,desocupados_en_construccion,169,215,verificado A1: dos lectores + suma,V+Q
-D1,Huehuetenango,Jacaltenango,6,desocupados_abandonado,900,215,verificado: suma de municipios = departamento,
+D1,Huehuetenango,Jacaltenango,6,desocupados_abandonado,960,215,verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila),
 D1,Huehuetenango,Soloma,7,locales_total,7811,215,verificado: suma de municipios = departamento,
 D1,Huehuetenango,Soloma,7,locales_colectivos,0,215,verificado: suma de municipios = departamento,
 D1,Huehuetenango,Soloma,7,locales_particulares,7811,215,verificado: suma de municipios = departamento,
@@ -76858,7 +76858,7 @@ D5,Chiquimula,Quezaltepeque,8,ladrillo_cemento,1022,249,verificado: suma de muni
 D5,Chiquimula,Quezaltepeque,8,ladrillo_barro,77,249,verificado: suma de municipios = departamento,
 D5,Chiquimula,Quezaltepeque,8,torta_cemento,1275,249,verificado: suma de municipios = departamento,
 D5,Chiquimula,Quezaltepeque,8,parque,0,249,verificado: suma de municipios = departamento (derivado: total del departamento − resto),
-D5,Chiquimula,Quezaltepeque,8,madera,6,249,verificado: suma de municipios = departamento,
+D5,Chiquimula,Quezaltepeque,8,madera,9,249,verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila),
 D5,Chiquimula,Quezaltepeque,8,tierra,2323,249,verificado: suma de municipios = departamento,
 D5,Chiquimula,Quezaltepeque,8,otro,0,249,verificado: suma de municipios = departamento,
 D5,Chiquimula,Quezaltepeque,8,no_establecido,1240,249,verificado: suma de municipios = departamento,
@@ -76868,7 +76868,7 @@ D5,Chiquimula,San Jacinto,9,ladrillo_cemento,164,249,verificado: suma de municip
 D5,Chiquimula,San Jacinto,9,ladrillo_barro,11,249,verificado: suma de municipios = departamento,
 D5,Chiquimula,San Jacinto,9,torta_cemento,775,249,verificado: suma de municipios = departamento,
 D5,Chiquimula,San Jacinto,9,parque,0,249,verificado: suma de municipios = departamento,
-D5,Chiquimula,San Jacinto,9,madera,9,249,verificado: suma de municipios = departamento (resuelto: lectura que cuadra la columna),
+D5,Chiquimula,San Jacinto,9,madera,6,249,verificado: suma de municipios = departamento (corregido 2026-12-25: dos relecturas ciegas + suma de fila),
 D5,Chiquimula,San Jacinto,9,tierra,1015,249,verificado: suma de municipios = departamento,
 D5,Chiquimula,San Jacinto,9,otro,0,249,verificado: suma de municipios = departamento,
 D5,Chiquimula,San Jacinto,9,no_establecido,405,249,verificado: suma de municipios = departamento,

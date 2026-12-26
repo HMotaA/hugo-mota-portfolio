@@ -23,12 +23,12 @@
       },
       {
         "name": "censo2002_municipios_formato_largo.csv (INE 2002 report, extracted)",
-        "sha256": "e3fe0df4e2e0fa0a186526cbe7d2f0d99e560ba7665c129e1bf077320726fbeb",
+        "sha256": "ef1b0720256191cfe05b90054ed623f55c7f0e1b844c2712dc22e5cc217e5224",
         "rows": 77123
       },
       {
         "name": "data/derived/dataset_dev.csv",
-        "sha256": "e9d1a57a1dc36adf67bab6411bc4d755a6be94878999e4c78fe8593830e7fa77",
+        "sha256": "77c9bf791279ceac0de89630e45e0cde0f5785074a78abcc28e27e157f43e5d3",
         "rows": 266
       },
       {
@@ -121,29 +121,9 @@
     "category_sums": {
       "blocks_checked": 32,
       "municipalities": 331,
-      "blocks_failing": 4,
-      "failures": {
-        "d1 desocupados": {
-          "1301": -6,
-          "1302": 64,
-          "1304": 2,
-          "1307": -60
-        },
-        "d5 piso": {
-          "2009": -3,
-          "2010": 3
-        },
-        "a2 idioma (test dept)": {
-          "1503": -3,
-          "1508": 3
-        },
-        "a8 rama (test dept)": {
-          "1221": 11,
-          "1226": -8,
-          "1227": -3
-        }
-      },
-      "note": "each failing block holds a cell derived from the department total or resolved by the column sum; pinned in tests"
+      "blocks_failing": 0,
+      "failures": {},
+      "note": "until 2026-12-25, 4 blocks failed in 11 rows; each was one misread cell, corrected from the scan (data-decisions D-41, data/ine2002/correcciones_filas_2002.csv)"
     }
   },
   "order_and_entities": {

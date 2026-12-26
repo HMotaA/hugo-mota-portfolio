@@ -328,3 +328,18 @@ and `reports/extraction/first_scoring/`, and the results doc shows both.
 
 **Re-scored.** All candidates (every reader and the vote, every set) under the fixed scorer, into the names above;
 the compensating-error rate and the review items are recomputed from the re-scored files.
+
+## Amendment 5 — 2026-12-25, after results
+
+**What happened.** The final review added up every row of the 2002 tables and found 15 that miss their printed total
+(D-17 had listed 11 of them on 2026-12-08 and left them for a re-read). Two blind readers re-read them (`docs/rule-row-totals.md`), and one cell in each row was corrected
+(`docs/data-decisions.md` D-41). So the answer key this rule pins, `data/cells/index.jsonl`, has changed.
+**Change.** The rule text, the sets and the bars stay as they are. The scores were computed on the file with SHA-256
+c57d6552d9f57727a7ca3a753bf2da2872e2a3d4b4e71e4db19b9f31575c17b4, which git history keeps.
+The corrected file is 0892693e79d81bfdeae57ca4b3c7548da3902c13ad6078fe6db4b702c3414935.
+**Disclosed.** All results had been seen. Three corrected cells were scored in M1: one representative cell (A8, San
+Marcos, row 26) and two in a test column (A5, Retalhuleu, rows 2 and 4). Qwen, Claude and the whole-row reader had all read
+the corrected value, so each was marked wrong once on the representative set where it was right. One cell moves an error
+rate by about 0.04 points, so no verdict would change.
+**Re-scored.** No. All candidates keep their published scores, by the plan Hugo approved on 2026-12-24
+(`docs/plans/REVIEW-FIXES.md`, decision 3): scoring again after seeing the answers would be weaker evidence.
