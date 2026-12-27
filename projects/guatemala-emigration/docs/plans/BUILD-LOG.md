@@ -1096,6 +1096,63 @@ Nothing else in M3 waits on this choice.
 - **Open for Hugo:** the six checks in `docs/checks/open_fails.json`. Two can still be repaired by him: marking the 4 desk
   crops blind, and comparing the assistant's marker file with its result.
 
+### After the final review: accessibility of the site (branch feat/gtm-m9-site-access, 2026-12-26)
+
+- **Who did it:** a Claude agent drove the built site in headless Chromium and found eight problems; a second one
+  reproduced seven, wrote a failing test for each and fixed them. The judge read the code. Written by Claude, not by the
+  local coder, at Hugo's request for this night. No coder brief.
+- **Why the earlier audit missed them:** `site/e2e/reflow.spec.ts` tested 320 x 720, but 400% zoom of a 1280 x 1024 screen
+  is 320 x 256. No test checked retry, a cold link to a section, or text spacing.
+- **Left:** with the map unpinned, a step's text and its map are not on the screen together. The eighth problem, a table of
+  the municipalities the gap map marks, and page width with large browser text are follow-ups.
+
+### After the final review: the map's figures as text (branch feat/gtm-m9-map-table, 2026-12-26)
+
+- **Written by** a Claude agent, on top of feat/gtm-m9-site-access; read by the judge. Names come from
+  `data/crosswalk/growth_check.csv` (INE's names); the 25 agree with the census rows of `filas_2002_a_codigo.csv`, apart from
+  accents and two short forms (Tucurú, Cahabón).
+- **Left out:** a cue other than colour on the map itself. `docs/plans/SITE.md` keeps patterns for hidden places, and an
+  outline would read as a department border. The table carries the classes in words.
+- **Found on the way:** `npm run gen:types` and `npm run budgets` name scripts that do not exist.
+
+### Intervals by department for Part 2 (branch feat/gtm-m9-cluster-intervals, 2026-12-26)
+
+- **Found by** a fresh Claude agent told to examine the study as a PhD panel would. No earlier review had raised it: the audits
+  checked that the intervals were computed as the rule says, not whether the rule's intervals fit 18 clusters.
+- **Method:** delete-one-department jackknife (t, 17 degrees of freedom) with the study's own fitter, and a random slope by
+  department (`mgcv`, REML). Committed at d045538 before the run on all 12 coefficients; three had been seen in the
+  examiner's faster version, which gave the same intervals to two decimals.
+- **Lesson:** an audit of intervals should ask which differences between clusters they leave out.
+- **Part 4, the same day (branch feat/gtm-m9-part4-departments):** Hugo approved the read of the person-year cells ("Run the
+  Part 4 check"). Method committed at 24c9e43; the first start stopped on a wrong check of the department codes, before any
+  fit; 23 fits of about 40 seconds. The 4 test departments were filtered out as the file was read. Working files stay in
+  `~/gtm-work/part4-departments`, outside the repository.
+- **Undercount study:** a Claude agent compared the census with the American Community Survey. The judge checked its nine table
+  figures against the Census Bureau's files and reran its script (`docs/checks/undercount/`).
+
+### Studies after the review, one morning of Claude agents (branch feat/gtm-m9-part4-departments, 2026-12-26)
+
+Hugo asked for heavy work with Claude, not Qwen. Each study had its own branch, a rule committed before its results where it had results to fear, and a
+check by the judge before it was merged here. Nothing was pushed.
+
+| Study | Folder in `docs/checks/` | What the judge checked |
+|---|---|---|
+| Part 4 with each department left out | `cluster-intervals/` | wrote and ran it; the examiner agent reviewed it |
+| Which interval covers | `interval-coverage/` | tables against text; a referee's harder cases were added |
+| Census undercount | `undercount/` | nine figures at the Census Bureau's files; the script rerun |
+| How uneven it would have to be | `bias-analysis/` | tables against text |
+| Two blind replications | `replication/`, `replication-2/` | the two main discrepancies, one by rerunning it (`types-stability/`) |
+| Emigrants per 1,000 people | `people-target/` | tables against text |
+| Shape of the urban pattern | `urban-shape/` | tables against text |
+| A municipality's own past | `municipal-history/` | the main result by three other routes |
+| Every rule against what was run | `rules-audit/` | the seven undisclosed departures, at the source |
+| Attack on the AI evaluation | `evals-attack/` | the count of 60 of 80; the refuse-everything baseline |
+
+- **Two restarts:** the Mac reset itself at 07:06 and 09:14, with no normal shutdown; the cause is not known. Commits survived; scratch files did not. Working
+  copies now live outside the temporary folder.
+- **Privacy:** a fresh agent attacked the files up to c07ae6b and found no new leak. 
+
+
 ### Final review, PR D: code (branch feat/gtm-m9-code, cut at 34931d7, 2026-12-26)
 
 - **Stale parts (F24):** `src/run_inputs.py` keeps a SHA-256 of each input beside the saved parts. Not covered: a change
@@ -1111,6 +1168,19 @@ Nothing else in M3 waits on this choice.
   and were corrected before the report was signed. The checklist line "each bug found has a test that failed first" was
   checked for this review's bugs only.
 
+### After the final review: second look at the published copy (branch feat/gtm-m9-second-look, 2026-12-26)
+
+- **Who did it:** Claude wrote the changes, site copy and `scripts/reproduce.py` included, at Hugo's request for this night
+  (Claude Code, not the local coder). No coder brief.
+- **Method:** three fresh Claude reviewers (numbers on the site, statistics, documents), each point then checked against
+  its source; a fourth reviewer tried to break the corrections and found nine problems in them, all fixed (one pointed to
+  the wrong document). The two new numbers were recomputed with separate code: a cluster bootstrap over pages (2,000
+  resamples, the rule's seed 20261213) and the rule's own power simulation over departments
+  (`docs/checks/second-look/`).
+- **Still open:** the site's storyline says "nothing in the 2002 census predicted...", but the baseline it is compared
+  with, earlier emigration, also comes from that census. He approved the sentence, so it is unchanged. The sentence
+  "municipal patterns, not facts about any person or household" also stands above the findings about groups of people.
+
 ### Final review, PR E: shared repository (branch feat/gtm-m9-shared, cut at 3ca2966, 2026-12-26)
 
 - **Done (F29, part):** `.github/workflows/secrets.yml` (gitleaks) and `.github/dependabot.yml`. The workflow check goes
@@ -1122,6 +1192,72 @@ Nothing else in M3 waits on this choice.
   uploads a preview of that site, and the plan says deployment stays as it is. The change is ready in
   `docs/checks/shared-ci/cbl-workflow.patch`; it also needs `requirements.lock`, made with `uv pip compile
   requirements.txt --generate-hashes --universal --python-version 3.14`.
+
+### Open findings of the code audit (branch feat/gtm-m9-findings, 2026-12-26)
+
+- **Not in the approved five-PR plan.** Hugo asked for work to go on until 9 AM; this is left as an open pull request.
+- **Who wrote it:** Claude Code wrote both the code and the tests, so no independent version confirms them. In its place, nine
+  errors were planted in the code and all were caught, and a fresh Claude reviewer read the commit.
+- **The reviewer found** a regression (a diverged training run lost its card), a test that passed on wrong code, and three
+  smaller gaps. All are fixed, with four more planted errors caught.
+- **A finding was understated:** the audit of PR D said 9 command lines do not count their arguments. The search had missed
+  one way of writing it; there were about 30.
+- **An instruction read late:** on 2026-12-25 at 23:55 Hugo asked for Claude Code, not Qwen, to write the night's code. The
+  message was read at 02:52. Qwen had written B-135 at about 02:00; its files are identical to the reference Claude had
+  written, so nothing was redone. Qwen was not used after that.
+- **Caught by the gate:** the new test file needed torch, which CI does not have. Those five tests now skip there.
+
+### Errors planted to test the tests (branch feat/gtm-m9-test-gaps, on feat/gtm-m9-findings, 2026-12-26)
+
+- **Method:** mutation testing by hand: a Claude agent planted 147 single errors, one at a time, and ran the matching tests.
+  100 were caught, 37 showed real gaps and the rest changed nothing a test could see. The tests for `suppress`,
+  `site_export`, `part4_outputs`, `part4_data`, `dataset`, `eval_extraction` and `run_inputs` are here; those for the
+  assistant are on feat/gtm-m9-assistant-hardening.
+- **Checked:** the 28 surviving errors in these modules were planted again and all are caught.
+- **Not checked:** `src/step9.py` also calls the stricter `build`, on the sealed departments, which were not opened.
+
+### A stricter local assistant (branch feat/gtm-m9-assistant-hardening, cut at 368fb20, 2026-12-26)
+
+- **Who:** a Claude agent tried to break the assistant with hand-written replies, then wrote the fixes and tests. A second
+  Claude agent reviewed them cold, in two rounds. No model was called, and the local coder wrote none of this.
+- **First review round, not ready:** the new number check wrongly refused 20 of the 244 development answers. The author had
+  reported 3, because it counted only the answers the old check passed. Lesson: replay every saved answer; a test now does.
+- **Second round, ready after two small fixes:** the question's own numbers count as a source, and a label word no longer
+  hides a count ("type 900 households"). The ban on some SQL functions became a list of those allowed.
+- **Now:** 1 of 244 is refused (dev-0 q049). Its sum is correct; refusing it is the cost of allowing copies only.
+- **The published scores use the old check** (`src/agent_check.py`), which is unchanged. Rescoring the five development runs
+  gives the same files before and after. The sealed run was not opened.
+- **Checks:** all 392 saved queries still run. Each error planted in the code fails a test; two that first got through got
+  a test of their own.
+- **What still gets past** is listed at the top of `src/agent_live.py`: the check compares numbers, not meanings.
+
+### Blind re-read of the nine unchecked 2002 columns (branch feat/gtm-m9-unchecked-columns, 2026-12-26)
+
+- **Not in the approved plan;** left as an open pull request. Method: blind double reading by fresh Claude contexts, a seeded
+  control sample (seed 20261226) and a 95% Wilson interval. Claude Code wrote the sheets, the scorer and the tests.
+- **15 readers,** all shown blind by their tool logs. Answers were hashed and committed before scoring. The final count was
+  recomputed from the committed files by a second path (pandas).
+- **My mistake:** the crops cut a digit off 25 cells, a problem already met in PR B. The control check caught it.
+  Amendment 1 fixed 24 of the 25, and one sentence in it was wrong (Amendment 2).
+- **A fresh Claude reviewer** cut the nine cells again and agreed with the readers. It found missing disclosures, a wrong reason for the 32
+  unread cells and a scorer that read ",324" as a number. Amendment 3 read those cells; the text was corrected.
+
+## 2026-12-26, second stretch: checks computed after the results (Claude wrote everything)
+
+Each study committed its rule before its numbers. Methods are named in full in each folder's README.
+
+| Study | Method | What it changed |
+|---|---|---|
+| `docs/checks/part4-variance/` | direct search of the two random-effect SDs by fREML at fixed smoothing parameters; delete-one-department jackknife (t, 17 degrees of freedom); Holm | the published fit had lost its department effect; the municipal rows of Part 4 are superseded, the rows about people are not |
+| `docs/checks/interval-coverage/`, addendum 2 | coverage by simulation; random slope with t on 17 degrees of freedom; CR2; wild cluster bootstrap; Holm by simulation | the border distance is read with CR2, and includes 0 |
+| `docs/checks/people-target/`, addendum 2 | spatial models, random slope, negative binomial, jackknife with `gam` | household size explains why the urban share weakens per person |
+| `docs/checks/municipal-history/`, addendum 1 | split halves, SIMEX, simulated uneven reporting | uneven reporting could make about a fifth of the gain |
+| `docs/checks/theme-gains/` | leave-one-department-out gain of each theme over earlier emigration | no theme adds a detectable gain |
+| `docs/checks/replication-2/` | second blind replication, with an `mgcv` cross-check | every published finding reached again; three sentences softened |
+
+- **My mistakes:** the Part 4 audit card flagged that the variances had not been read (C3), and I left it as a flag instead of reading them. The replication's first seed file reused the same
+  random draws, and its published sensitivity numbers were opened before its last run ended; both are disclosed in its README.
+- **Rounded after the run:** `municipal-history/quality.json` now holds 3 decimals; `stress.py` had run on the unrounded values.
 
 ### Part 4's lost department effect, corrected (branch feat/gtm-m9-part4-fix, 2026-12-26)
 
@@ -1137,3 +1273,11 @@ Nothing else in M3 waits on this choice.
 - **Not redone:** the score on the 4 departments set aside, which are not a clean holdout.
 - **My mistake:** the audit card had flagged that the variances were not read (C3), and I left the flag instead of reading them. Lesson: "converged" is not evidence; read every variance, and confirm one near 0 by
   a second search.
+
+### Everything else of 2026-12-26 (branch feat/gtm-m9-part4-departments; replaces pull requests 42 and 43)
+
+- **Every other published fit checked** (`docs/checks/fit-audit/`): 349 sound, 32 stopped before their best answer and are corrected on their pages, 178 not checked, each with its reason. The two municipality types were not
+  the best two-type split; a program I wrote apart gives the same better answer (`two_types_own_em.py`).
+- **Code review:** two Claude agents read every file of `src`, `scripts`, `site` and `docs/checks`. No published number changed. Functions at grade C went from 23 to 14.
+- **A new gate,** `scripts/fit_gate.py`: every published fit needs a second method, or a reason.
+- **My mistakes:** I ran a full gate once on an old commit, and a wording fix of mine failed the interval check after I had skipped it. Lesson: run the text gates before every full one.

@@ -95,3 +95,14 @@ def test_wall_seconds(tmp_path):
     one = tmp_path / "b.output"
     one.write_text('{"timestamp": "2026-12-18T01:00:00Z"}\n', encoding="utf-8")
     assert jc.wall_seconds(one) is None
+
+
+def test_only_ascii_digits_are_numbers():
+    """`isdigit` also accepts a superscript two, which int() refuses: one such answer stopped the whole join."""
+    assert jc.to_value("1\u00b2") is None
+    assert jc.parse_answer("\u00b2\t5\n1\t7\n") == {1: "7"}
+
+
+def test_wrong_arguments_print_the_usage(capsys):
+    assert jc.main([]) == 2
+    assert "usage: " in capsys.readouterr().err

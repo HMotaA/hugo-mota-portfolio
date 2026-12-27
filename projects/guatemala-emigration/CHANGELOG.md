@@ -2,6 +2,12 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-26: the tests also run as on GitHub before a push (branch feat/gtm-m9-ci-gate)
+
+- **A new gate,** `scripts/ci_like.py`: a clean copy of the commit, only the pinned packages, no R. Two tests had passed every local gate and failed on GitHub, because this Mac has more packages.
+- **Proven** on the commit that GitHub rejected: it fails there for the same reason. It cannot show what differs between macOS and Linux.
+
+
 ## 2026-12-26: Part 4 corrected, its fit had lost the department effect (branch feat/gtm-m9-part4-fix)
 
 - **What was wrong:** the published fit of Part 4 had lost its effect for departments while the software reported success. The odds ratios of the municipality's 2002 conditions were wrong
@@ -14,12 +20,119 @@ Newest first. Every change gets an entry.
   and housing no longer does.
 - **Not redone:** the score on the 4 departments set aside, which are not a clean holdout.
 
+## 2026-12-26: a gate that would have caught Part 4's lost department effect (branch feat/gtm-m9-fit-guard)
+
+- **The gate:** `scripts/fit_gate.py` reads the table of fits (`docs/checks/fit-audit/fits.csv`) and stops a push when a mixed
+  model has no row, a variance was not read, an SD near 0 has no second method that agrees, or a better answer exists. Part 4's published row fails it.
+- **The check for new fits:** `src/variance_check.R` scores a fit again on a coarse grid of SDs and stops with an error if any
+  point is better. On made-up data split into 1,152,000 sparse rows, the usual call loses a planted SD of 0.6, says "converged", and is stopped.
+- **Not published fits:** ten second programs and simulations need no row; `docs/checks/unpublished_fits.json` gives each its reason.
+- **Proposed, not applied:** the same check in the studio's audit skill (`docs/plans/fit-guard-proposal.md`).
+
+## 2026-12-26: Part 4 with each department left out, and the census undercount (branch feat/gtm-m9-part4-departments)
+
+- **People:** the gap between men and women holds when each department is left out in turn: odds ratio 0.23, now 0.17 to 0.31.
+  The patterns by age and by rural home hold too.
+- **Places:** none of the 12 municipal conditions in Part 4 survives a Holm adjustment that way. Three did with the
+  published intervals. The published table stays, with the check beside it.
+- **Which interval to believe:** in simulations, the published interval for the urban share contained the truth 78% to 90% of the
+  time, not 95%, when its slope differs by department as the data suggest. The interval to quote is −0.22 (−0.42 to −0.01).
+- **Blind replication:** a fresh Claude agent rebuilt Parts 1 to 3 in R from the written rules, without seeing the code, and
+  reached every verdict it checked. It found that the two municipality types come back in only about half of the resamples, and
+  that the pre-registration contradicts itself on one model. Both are now said; no verdict changes.
+- **AI results said more plainly:** a fresh evaluator recomputed every published score it could and found no difference, but some
+  sentences read better than the evidence. The README and the site now say what the reading sample leaves out, that 9 cells still look wrong,
+  and that a program refusing every question would have passed four of the assistant's seven bars, against its three.
+- **Rules audit:** 441 clauses of the 27 rule files checked against what was run: 361 followed, 54 departed and said so, 16 cannot be
+  checked, and 7 departures had not been said. They are now, each beside the result it touches. No verdict changes
+  (`docs/checks/rules-audit/`).
+- **A municipality's own past** (exploratory): its departures in 2002–2007 predict those of 2008–2018 with an error of 2.04 points, against 3.45 for the
+  department's earlier rate. No model that uses only 2002 conditions came near it. It uses the same census as the outcome, so it is a benchmark and not a forecast,
+  and uneven reporting could explain part of the gain, roughly a fifth at the unevenness the census suggests.
+- **A second replication** of the spatial models, the Gaussian processes and the detectable gain reached every verdict it checked.
+- **The site and the cards** were read against their sources after all this: the site now names the department's earlier emigration, a municipality's own later record and
+  the size of the undercount, and six contradictions between the README and the data card are gone. The site's opening sentence is unchanged and still to be corrected.
+- **Every other published fit checked** (`docs/checks/fit-audit/`), for a tool that says it succeeded on a wrong answer. Part 2 is sound. The two municipality types were not the best two-type answer: a better split exists, even less
+  stable, so "no stable number of types" stands. Two folds of the Gaussian process and the household fits with 4 or more types had stopped early; no conclusion changes.
+- **A new gate** (`scripts/fit_gate.py`) fails when a published fit has no second check, or a lost variance.
+- **Sources found late:** INE estimates that the 2018 census omitted 9% of the population; its form never asked where emigrants went; and a Mexican comparison gives a first source for how
+  unevenly a census records men and women. With that unevenness the odds ratio of women against men would be 0.47, not 0.23.
+- **The last promised outputs:** no single theme of 2002 conditions adds a detectable gain to the department's earlier emigration, and the weights of the six indices are published. Two index
+  names misled and are described better now.
+- **The promised target of emigrants per 1,000 people** is now run: no sign changes, and two intervals that only just excluded no
+  association now reach it.
+- **Exploratory:** no bend in the urban pattern is detectable, and the undercount would have to be very uneven to erase the gap between men
+  and women, but not the border-distance or education associations.
+- **Undercount:** set against US survey data, the dated census records miss 37% to 57% of the matching arrivals of
+  2010–2018. The README and the data card now say so.
+
+## 2026-12-26: Part 4's changed calibration is said on the site (branch feat/gtm-m9-part4-disclosure)
+
+- The finding "Who left, year by year" now says that the step that turns the model's scores into rates was changed after the
+  results were seen. The README and the results doc already said so. No number changes.
+- **Clearer wording after a cold read:** README findings 1, 2 and 4, two site lines and the note on the 4 test departments,
+  which were opened for the prediction and again for Part 4. The site now says that earlier emigration itself did not
+  detectably beat one national rate.
+- **Assistant:** a wrong server address now stops the run. It was recorded as a bad answer from the model.
+- **Tests:** one test failed whenever ReelSaver was working on this Mac; it now uses a stand-in.
+
+## 2026-12-26: open findings of the code audit (branch feat/gtm-m9-findings)
+
+- **Command lines:** 28 of them now count their arguments and name the ones expected, before reading any file.
+- **Reports** refuse a NaN, which is not valid JSON. A training run that diverges still writes its card, with a null.
+- **Error messages** in five places name the municipality or key at fault, never a count.
+- **Tests:** `compare`, `part2` and `spatial` are now run from end to end, with their slow fits replaced.
+  `make test-quick` leaves out the two tests that take over 30 seconds; the gate and CI still run them.
+- **The assistant's database** can use at most 1 GB of temporary disk.
+- No published number changes.
+
+## 2026-12-26: a stricter local assistant (branch feat/gtm-m9-assistant-hardening)
+
+- **Numbers:** the local assistant now gives an answer only if every number in it is in a result it cites or in the
+  question. A sum it worked out itself is refused, even when it is right.
+- **Queries** can call only a short list of functions, and cannot return very large results or read other files.
+- **Failures:** a broken reply from the model ends in a refusal, not a crash. The assistant talks only to this Mac.
+- **Published scores do not move:** they use the old check, which is unchanged. On the 244 answers it gave in the five
+  development runs, the new check would refuse 1, a correct sum.
+- **What still gets past:** a real number with the wrong meaning, an invented figure written as a year or a label, and
+  numbers in words with no counted noun after them. The list is at the top of `src/agent_live.py`.
+
+## 2026-12-26: tests for errors that nothing would have caught (branch feat/gtm-m9-test-gaps)
+
+- A hunt planted 147 errors in the code; 37 showed real gaps in the tests. The gaps in seven modules now have tests.
+- `src/dataset.py` refuses a municipality with no 2002 row; it used to give it blank inputs without a word. The published
+  data has none, and builds to the same bytes.
+
+## 2026-12-26: blind re-read of the nine unchecked 2002 columns (branch feat/gtm-m9-unchecked-columns)
+
+- All 2,979 cells were read again. **Nine cells of table C2 look misread:** the six already listed and three new ones in
+  Suchitepéquez. Their columns still add up, so the check against printed totals could not see them.
+- No published value changes: correcting them is an open decision. No model uses these columns.
+
 ## 2026-12-26: secret scan for the shared repository (branch feat/gtm-m9-shared)
 
 - **Secret scan:** gitleaks runs on every push and pull request, over the commits they bring.
 - **Dependabot:** weekly pull requests for newer versions. It starts only once this file is on `main`.
 - **Not done, waiting for Hugo:** Pillow stays at 12.3.0, and the Customer Behavior Lab's workflow is unchanged (see
   `docs/plans/BUILD-LOG.md`, PR E).
+
+## 2026-12-26: corrections to published wording (branch feat/gtm-m9-second-look)
+
+No verdict changed, and no published table or data file did. Three fresh reviews recomputed the headline numbers and read the copy against its sources.
+
+- **Interval method disclosed:** the two column-check intervals in `docs/results-extraction.md` were Wilson intervals,
+  but the rule asked for resampling pages. Pages give 54% to 72% (test) and 54% to 81% (validation).
+- **Corrected:** the 20-point urban gap goes with about 20% lower odds, not 19%; which condition limits the detectable gain
+  for the best model; the calibration note on the test departments.
+- **Eight mismatches corrected** after a fresh reviewer traced about 2,700 published numbers to their files: which model
+  questions finding 1 in the model card, which departments each model misses most, which places with high remittance
+  shares the gap map marks, which household type is meant, one missing range, and two roundings (1.23%, 3.4%). The eighth,
+  on the site, is the odds of leaving by household size: they cover 2008 to 2018, not 2017.
+- **README** now says that the 4 test departments question finding 1, that the gap map's model missed its calibration
+  limits, for which ages Part 4 predicts too few departures, and which promised checks were not run.
+- **Site:** Part 4's rates say they cover ages 10 to 59; the reading-error check is described as weak; the remittance
+  figure links to the right document; the scanned values are "checked against printed totals", with that check's limit.
+- **`scripts/reproduce.py --help`** prints the usage instead of starting a 30-minute refit.
 
 ## 2026-12-26: reruns that refuse stale parts, and a way to reproduce (branch feat/gtm-m9-code)
 
@@ -33,6 +146,44 @@ Newest first. Every change gets an entry.
 - **CI** also runs the suppression audit.
 - **Code audit** redone (`reports/code_audit.md`): the one function graded D was split. 11 checks pass and
   7 fail and are accepted with a reason; 7 findings are left open there, besides the 18 complexity reasons.
+
+## 2026-12-26: the map's figures as text (branch feat/gtm-m9-map-table)
+
+- "Show the figures as a table" now also names the 25 municipalities the gap map marks as more or less than predicted, and
+  gives departures by department and year. Both were readable from the map only. Municipalities hidden for small counts are
+  not named. `brecha.json` gains their names; the other four data files are byte for byte the same.
+- **Large text:** the page no longer scrolls sideways on phones at up to 200% text size.
+- **Gap map:** the table says what the 90% level means; it and the step say that those with less in Alta Verapaz are one
+  department-wide difference, and that the model missed its calibration limits. The table carries the note on the test
+  departments too.
+- **Forced colours:** the map's year labels and lines now show on a dark page.
+- **Year table:** the "Department" heading stays over the names while the years scroll.
+- **Links such as `/#desk`:** the next Tab goes on from that section, not from the top of the page.
+- **What holds:** the rule now reads "excludes no effect (an odds ratio of 1)", the scale its table uses.
+- **Keyboard:** a table is a Tab stop only when it scrolls.
+
+## 2026-12-26: the 2002 associations are worded as suggestive (branch feat/gtm-m9-cluster-intervals)
+
+- **Wider intervals, computed after:** Part 2's intervals assumed that each condition works the same way in every department.
+  If it may differ, all four widen and none of the 12 conditions survives a Holm adjustment. Urban share is the firmest:
+  −0.29 (−0.54 to −0.04). The pre-registered labels and tables stand.
+- **README, model card and site** call the urban share the firmest association, and suggestive; they said it held under
+  every check.
+- **Also said now:** earlier emigration did not detectably beat one national rate; Part 4's intervals for people's traits are
+  too narrow; whole households that left could explain the urban share.
+
+## 2026-12-26: seven accessibility fixes on the site (branch feat/gtm-m9-site-access)
+
+The page looks the same at normal sizes.
+
+- **At 400% zoom or with large text,** the map no longer covers the text of its own story: on short screens it scrolls
+  away with the page.
+- **Recorded answers:** opening one no longer throws the pressed button off the screen.
+- **Retry** moves focus to the section's heading, and a screen reader hears when the section has loaded.
+- **Skip link** now passes the section links. **Links such as `/#desk`** open at that section.
+- **Tables** scroll in their own named box when text spacing is widened, instead of the whole page.
+- **Forced colours** (Windows high contrast) keep the map legend's colours.
+- **Not tested:** a real screen reader, and browsers other than Chromium.
 
 ## 2026-12-26: promised analyses run or declared missing (branch feat/gtm-m9-missing)
 

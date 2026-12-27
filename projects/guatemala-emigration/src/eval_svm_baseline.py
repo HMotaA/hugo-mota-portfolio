@@ -72,20 +72,15 @@ def main(argv: list[str]) -> int:
     out = Path(argv[0]) if argv else ROOT / "models" / "reader" / "svm"
     index = [json.loads(x) for x in (ROOT / "data/cells/index.jsonl").read_text(encoding="utf-8").splitlines()]
     pages = json.loads((ROOT / "data/eval/page_split.json").read_text(encoding="utf-8"))["pages"]
-    set_cells: dict[str, set[str]] = {}
-    for name in rd.SET_FILES:
-        ids: set[str] = set()
-        for line in (ROOT / f"data/eval/{name}.jsonl").read_text(encoding="utf-8").splitlines():
-            rec = json.loads(line)
-            ids.update(rec["cell_ids"] if "cell_ids" in rec else [rec["cell_id"]])
-        set_cells[name] = ids
+    set_cells = rd.load_set_cells(ROOT / "data/eval")
     crops_dir = ROOT / "data" / "cells" / "crops"
     reader = load_reader()
     model, record = fit(reader, rd.load_cells(index, pages, set_cells, "train"), crops_dir)
     rows = read(reader, model, cells_to_read(), crops_dir)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "preds.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
-    (out / "card.json").write_text(json.dumps({**record, "read_cells": len(rows)}, indent=2) + "\n", encoding="utf-8")
+    (out / "preds.jsonl").write_text("".join(json.dumps(r, allow_nan=False) + "\n" for r in rows), encoding="utf-8")
+    report_text = json.dumps({**record, "read_cells": len(rows)}, indent=2, allow_nan=False)
+    (out / "card.json").write_text(report_text + "\n", encoding="utf-8")
     return 0
 
 

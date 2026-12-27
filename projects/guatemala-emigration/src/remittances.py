@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.dataset import DEPT_CODES
+from src.dataset import locked_codes
 from src.target2018 import parent_codes
 
 MIN_CELL = 10
@@ -85,17 +85,16 @@ def main(argv: list[str]) -> int:
     if len(argv) != N_ARGS:
         raise ValueError("usage: remittances hogar_csv crosswalk_csv test_json out_dir")
     hogar_csv, crosswalk_csv, test_json, out_dir = argv
-    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
-    test_codes = {DEPT_CODES[n] for n in names}
+    locked = locked_codes(test_json)
     c = by_municipality(load(Path(hogar_csv)), parent_codes(Path(crosswalk_csv)))
-    t = publish(c, test_codes)
+    t = publish(c, locked)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     t.to_csv(out / "remesas_municipio.csv", index=False)
     summary = {"hogares_si": int(c["si"].sum()), "hogares_no": int(c["no"].sum()),
                "hogares_no_declarado": int(c["no_declarado"].sum()), "municipios": len(t),
                "municipios_mostrados": int(t["mostrado"].sum())}
-    (out / "resumen.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    (out / "resumen.json").write_text(json.dumps(summary, indent=1, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps(summary))  # noqa: T201 - one result line
     return 0
 

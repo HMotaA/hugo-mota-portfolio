@@ -7,10 +7,13 @@ from pathlib import Path
 
 RUNS = ["control", "sin_divididos", "ventana_2009", "cota_superior"]
 
+if len(sys.argv) != 3:  # noqa: PLR2004 - two logs
+    raise SystemExit(__doc__)
 r_log, py_log = (Path(a).read_text(encoding="utf-8") for a in sys.argv[1:3])
 calls = re.split(r"(?m)^(?==== R)", r_log)[1:]
 size = len(calls) // len(RUNS)
-assert len(calls) == size * len(RUNS)
+if not calls or len(calls) != size * len(RUNS):
+    raise SystemExit(f"{len(calls)} R calls in the log: not the same number, at least one, for each of the {len(RUNS)} runs")
 found = [i for i, c in enumerate(calls) if re.search(r"(?i)warning|aviso|error", c)]
 nan = [i for i in found if "NaNs produced" in calls[i]]
 print(f"R calls: {len(calls)}, {size} per run")

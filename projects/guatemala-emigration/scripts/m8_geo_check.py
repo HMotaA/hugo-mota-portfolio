@@ -45,7 +45,7 @@ def distance_km(x: float, y: float, geom: dict) -> float:
     for poly in polys:
         if _in_ring(x, y, poly[0]) and not any(_in_ring(x, y, hole) for hole in poly[1:]):
             return 0.0
-    return min(_edge_km(x, y, poly[0]) for poly in polys)
+    return min(_edge_km(x, y, ring) for poly in polys for ring in poly)
 
 
 def main(argv: list[str]) -> int:
@@ -66,7 +66,7 @@ def main(argv: list[str]) -> int:
         for m, s in zip(old["muni_2002"].astype(int), old["shape_id"], strict=True)
     ]
     km_arr = np.asarray(km)
-    far = old.loc[km_arr > max_km, "shape_name"].tolist()
+    far = old.loc[~(km_arr <= max_km), "shape_name"].tolist()  # a missing distance is a miss, not a pass
     print(
         json.dumps(
             {

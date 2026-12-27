@@ -10,6 +10,7 @@ NO_R = "Rscript not found; runs on the Mac"
 def pytest_configure(config: pytest.Config) -> None:
     """Register the needs_r marker."""
     config.addinivalue_line("markers", "needs_r: the test runs R through Rscript")
+    config.addinivalue_line("markers", "slow: takes over 30 seconds; `make test-quick` leaves it out")
 
 
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:

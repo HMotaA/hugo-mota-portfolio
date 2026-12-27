@@ -64,6 +64,18 @@ describe("largestGroupLine", () => {
         "were still abroad in 2018, in the 18 departments shown.",
     );
   });
+
+  it("adds the declared periods by name, wherever the file puts the undeclared column", () => {
+    const m: Manifest = {
+      ...manifest,
+      periodos: ["no_declarado", "2008-2012", "2013-2018"],
+      grupos: [
+        { sexo: "mujer", edad: "30-44", conteos: [900, 10, 50] },
+        { sexo: "hombre", edad: "45+", conteos: [10, 20, 60] },
+      ],
+    };
+    expect(largestGroupLine(m)).toContain("Men, 45 and over at leaving are the largest group: 80 of the 140 people");
+  });
 });
 
 describe("ManifestTable", () => {
@@ -117,11 +129,11 @@ describe("SizeWarning", () => {
     expect(container.firstElementChild?.className).toBe("size-warning");
     expect(container.querySelector("p")?.textContent).toBe(
       "Household size points both ways. Counted with each emigrant put back in their 2018 household, larger " +
-        "households show higher odds that someone left in 2008 to 2017; counted only by who was there in 2018, they " +
+        "households show higher odds that someone left in 2008 to 2018; counted only by who was there in 2018, they " +
         "show lower odds. Neither count is a bound, so the study does not read household size.",
     );
     const table = screen.getByRole("table", {
-      name: "Odds of leaving in 2008 to 2017 against households of 1 to 2 members (95% intervals)",
+      name: "Odds of leaving in 2008 to 2018, ages 10 to 59, against households of 1 to 2 members (95% intervals)",
     });
     expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual([
       "Household size",

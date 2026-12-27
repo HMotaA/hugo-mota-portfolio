@@ -9,7 +9,8 @@ import pandas as pd
 
 from src import gmm_types as gt
 from src import predict_base as pb
-from src.dataset import DEPT_CODES
+from src.cli import arguments
+from src.dataset import locked_codes
 from src.step9 import test_frames
 from src.themes import load_config
 
@@ -53,9 +54,10 @@ def profiles(x: np.ndarray, types: np.ndarray) -> pd.DataFrame:
 
 def main(argv: list[str]) -> int:
     """CLI: dataset_all geo themes test_json out_dir; writes the k table, types, assignment and a summary."""
-    data_csv, geo_csv, themes_json, test_json, out_dir = argv
-    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
-    codes = {DEPT_CODES[name] for name in names}
+    data_csv, geo_csv, themes_json, test_json, out_dir = arguments(
+        argv, "data_csv geo_csv themes_json test_json out_dir"
+    )
+    codes = locked_codes(test_json)
     tr, te = test_frames(pd.read_csv(data_csv), pd.read_csv(geo_csv), load_config(Path(themes_json)), codes)
     xtr, xte = pb.standardise(tr, te, INPUTS)
     bic = gt.bic_path(xtr)
@@ -81,7 +83,7 @@ def main(argv: list[str]) -> int:
     profiles(xtr, t_tr).to_csv(out / "perfiles.csv", index=False)
     df[["muni_2002", "departamento", "muestra", "tipo"]].to_csv(out / "asignacion.csv", index=False)
     summary = {"k": choice["k"], "estable": choice["estable"]}
-    (out / "resumen.json").write_text(json.dumps(summary, sort_keys=True) + "\n", encoding="utf-8")
+    (out / "resumen.json").write_text(json.dumps(summary, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps(summary))  # noqa: T201 - one result line
     return 0
 

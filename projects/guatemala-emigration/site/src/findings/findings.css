@@ -3,8 +3,10 @@
   max-width: var(--space-measure);
 }
 
+/* The column may be narrower than the table, which then scrolls in its own box instead of widening the page. */
 .findings-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-lg);
 }
 
@@ -76,7 +78,8 @@
   border-top: 1px solid var(--rule);
 }
 
-/* On phones the table wraps to the screen: smaller type, the odds ratio may break, nothing scrolls sideways. */
+/* On phones the table wraps to the screen: smaller type, the odds ratio may break, so nothing scrolls sideways at the default
+   text spacing. */
 @media (max-width: 600px) {
   .findings-table {
     font-size: var(--font-label-size);

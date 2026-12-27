@@ -1,6 +1,6 @@
 // The information desk (M8, B-099): the recorded questions as tickets; opening one shows the recorded answer with its
 // claims, its sources and the AI-inferred and Recorded badges. Every word of an answer is read from data/mesa.json.
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { Desk, DeskAnswer, DeskCitation } from "../data/types";
 
 export const KIND_WORDS: Record<string, string> = {
@@ -51,7 +51,7 @@ export function deskLine(desk: Desk): string {
   const run = `These ${desk.respuestas.length} answers were recorded from the one sealed run of the study's assistant`;
   const names = listWords(desk.barras_fallidas.map((b) => BAR_WORDS[b] ?? b));
   const missed = bars ? `, which missed ${bars[0]} of the ${bars[1]} bars set before it ran: ${names}` : "";
-  return `${run}${missed}. They were chosen from the answers that passed every check, and each one is shown as recorded.`;
+  return `${run}${missed}. They were chosen from the 60 of 80 answers that passed every automatic check, and each one is shown as recorded. The 20 that failed are not shown.`;
 }
 
 /** Where a source points: page and check status for a printed cell, the query or section for the rest. */
@@ -104,6 +104,18 @@ export function AnswerPanel({ answer }: { answer: DeskAnswer }) {
 /** The tickets: one button per recorded question; one answer open at a time, under its own ticket. */
 export function DeskTickets({ desk }: { desk: Desk }) {
   const [open, setOpen] = useState<string | null>(null);
+  const pressed = useRef<{ button: HTMLElement; top: number } | null>(null);
+  // Closing a ticket above the pressed one pulls it up the page; scrolling by the same amount keeps it in place.
+  useLayoutEffect(() => {
+    if (pressed.current === null) return;
+    const { button, top } = pressed.current;
+    pressed.current = null;
+    window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: "instant" });
+  }, [open]);
+  const toggle = (qid: string, button: HTMLElement) => {
+    pressed.current = { button, top: button.getBoundingClientRect().top };
+    setOpen((o) => (o === qid ? null : qid));
+  };
   return (
     <ol className="desk-tickets">
       {desk.respuestas.map((a) => (
@@ -112,7 +124,7 @@ export function DeskTickets({ desk }: { desk: Desk }) {
             type="button"
             aria-expanded={open === a.qid}
             aria-controls={`answer-${a.qid}`}
-            onClick={() => setOpen((o) => (o === a.qid ? null : a.qid))}
+            onClick={(e) => toggle(a.qid, e.currentTarget)}
           >
             <span className="desk-kind">{KIND_WORDS[a.kind] ?? a.kind}</span>
             <span className="desk-question">{a.question}</span>

@@ -179,3 +179,13 @@ def test_predict_reads_the_read_list_and_every_test_page_cell():
     }
     assert set(ids) == read_list | test
     assert all((ROOT / "data/cells/crops" / c["crop"]).exists() for c in cells)
+
+
+def test_r5_needs_a_vision_reading_of_every_hard_cell() -> None:
+    """Without Vision's readings its error read as 100%, so R5 passed whatever the network did."""
+    sets = ms.load_sets()
+    vision = dict.fromkeys(sets.hard_cells, -1)
+    assert ms.vision_error(sets, vision) == 1.0
+    vision.pop(sets.hard_cells[0])
+    with pytest.raises(ValueError, match=f"no reading of 1 of {len(sets.hard_cells)} hard cells"):
+        ms.vision_error(sets, vision)

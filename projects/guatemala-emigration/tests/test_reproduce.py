@@ -66,3 +66,13 @@ def test_a_flag_or_a_missing_row_fails(monkeypatch: pytest.MonkeyPatch) -> None:
     got["comparacion"].loc[0, "supera_b"] = True
     assert run_with(monkeypatch, got) == 1
     assert run_with(monkeypatch, {**published(), "modelos": published()["modelos"].iloc[1:]}) == 1
+
+
+@pytest.mark.parametrize(("given", "code"), [("--help", 0), ("x", 2)])
+def test_an_argument_prints_the_usage_and_starts_no_fit(
+    given: str, code: int, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The refit takes half an hour, so asking for help must not start it."""
+    monkeypatch.setattr(rp, "run_variant", lambda *_: pytest.fail("a fit started"))
+    assert rp.main([given]) == code
+    assert "Usage: python -m scripts.reproduce" in capsys.readouterr().out

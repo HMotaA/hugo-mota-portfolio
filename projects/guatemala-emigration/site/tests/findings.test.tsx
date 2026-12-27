@@ -43,7 +43,8 @@ describe("Findings", () => {
   it("shows six outlines, a status line and the ecological sentence while loading", () => {
     vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>(() => undefined)));
     const { container } = render(<Findings base="/" />);
-    expect(screen.getByRole("status").textContent).toBe("Loading the findings");
+    expect(screen.getByText("Loading the findings")).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toBe("");
     const blank = container.querySelector(".findings-blank");
     expect(blank?.getAttribute("aria-hidden")).toBe("true");
     expect(blank?.querySelectorAll(".findings-blank-item")).toHaveLength(BLANK_FINDINGS);
@@ -62,13 +63,15 @@ describe("Findings", () => {
     const section = container.querySelector("section");
     expect([...(section?.children ?? [])].map((c) => c.className || c.tagName)).toEqual([
       "H2",
+      "visually-hidden",
       "findings-lead",
       "findings-list",
       "ecological",
     ]);
     expect(container.querySelector(".findings-lead")?.textContent).toBe(LEAD);
     expect(container.querySelectorAll("article.finding")).toHaveLength(6);
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByText("Loading the findings")).toBeNull();
+    expect(screen.getByRole("status").textContent).toBe("");
   });
 
   it("says no finding is published and links the documents when the file is missing", async () => {

@@ -10,9 +10,9 @@ const data = JSON.parse(readFileSync(resolve(process.cwd(), "public/data/hallazg
 describe("finding lines", () => {
   it("states the types by share, what sets them apart, and their grade", () => {
     expect(typesLines(data.tipos)).toEqual([
-      "No number of types of the 266 development municipalities, by their 2002 conditions, passes the pre-registered rule. A split into 2 types comes back when the data are resampled, but finer splits fit better and do not come back, so it is shown only as a rough split. Households with someone who left in 2008–2018: type 2 (108 municipalities): 6.03%; type 1 (158 municipalities): 2.87%.",
+      "No number of types of the 266 development municipalities, by their 2002 conditions, passes the pre-registered rule. A split into 2 types comes back well in only about half of the resamples, and finer splits fit better but do not come back, so it is shown only as a rough split. Households with someone who left in 2008–2018: type 2 (108 municipalities): 6.03%; type 1 (158 municipalities): 2.87%.",
       "Type 2's share is 2.11 times type 1's. With whole departments resampled (computed after the results), the 95% interval is 0.91 to 3.61, so the data cannot rule out no gap. Type 2 is higher in 5 of the 9 departments that have both types.",
-      "Type 2 differs from type 1 most in Mayan-language share (+1.15 against −0.786 standard deviations), Maya share (+1.05 against −0.717 standard deviations), household size (+0.726 against −0.496 standard deviations).",
+      "Type 2 differs from type 1 most in Mayan-language share (+1.15 against −0.786 standard deviations), Maya share (+1.05 against −0.717 standard deviations), large households with few adults aged 18 to 59 (+0.726 against −0.496 standard deviations).",
     ]);
     expect(typesLines({ ...data.tipos, estable: true })[0]).toMatch(
       /^The 266 development municipalities fall into 2 types by their 2002 conditions, stable by the pre-registered rule\. Households/,
@@ -25,18 +25,18 @@ describe("finding lines", () => {
 
   it("states the prediction verdict from the flag and names the best model", () => {
     expect(predictionLines(data.prediccion)).toEqual([
-      "None of the 5 models beat the baseline that uses only earlier emigration.",
+      "None of the 5 models beat the baseline that uses only the department's 1992–2002 emigration.",
       "The best, the Gaussian process with earlier emigration as its linear mean (e), had an estimated gain in mean absolute error of +0.32 percentage points (95% interval −0.13 to +0.72); the rule needed at least 0.5 with the interval above zero.",
       "With 18 departments, a gain had to be at least 0.70 to 1.31 points, depending on the model, to be found 4 times in 5 (computed after the results). A smaller gain could exist and go unseen.",
     ]);
     expect(predictionLines({ ...data.prediccion, supera: true })[0]).toBe(
-      "At least one of the 5 models beat the baseline that uses only earlier emigration.",
+      "At least one of the 5 models beat the baseline that uses only the department's 1992–2002 emigration.",
     );
   });
 
   it("states the Part 4 rate with the wording rule", () => {
     expect(part4Line(data.parte4)).toBe(
-      "People in the 18 development departments in 2008–2017 left at about 0.16% a year, and were still abroad in 2018: 126,202 departures in 78,047,224 person-years. The yearly rates by trait, in the linked document, come from a logistic regression, the only model of the bake-off inside its calibration limits.",
+      "People aged 10 to 59 in the 18 development departments in 2008–2017 left at about 0.16% a year, and were still abroad in 2018: 126,202 departures in 78,047,224 person-years. The yearly rates by trait, in the linked document, come from a logistic regression, the only model of the bake-off inside its calibration limits. The step that turns its scores into rates was changed after the results were seen; both versions are published.",
     );
   });
 
@@ -49,14 +49,14 @@ describe("finding lines", () => {
 
   it("states the remittance share over the households that answered", () => {
     expect(remittanceLine(data.remesas)).toBe(
-      "8.49% of households reported receiving remittances in 2018: 278,057 of the 3,275,931 that answered. Municipal shares pass the publication rule in 325 of 331 municipalities. Measured in 2018, so this is described, never used as an input.",
+      "8.49% of households reported receiving remittances regularly in 2018: 278,057 of the 3,275,931 that answered. Municipal shares pass the publication rule in 325 of 331 municipalities. Measured in 2018, so this is described, never used as an input.",
     );
   });
 
   it("states each reader's error and whether any meets the bar", () => {
     expect(readerLines(data.lectores)).toEqual([
-      "Two AI readers read the scanned 2002 report cell by cell. Qwen misread 64 of 2,315 cells (2.76%, upper bound 4.05%); Claude (reading blind) misread 51 of 2,351 cells (2.17%, upper bound 3.01%).",
-      "Neither meets the pre-registered bar on its own (error at most 0.5%, upper bound at most 1.0%), so a person still checks the values.",
+      "Two AI readers read the scanned 2002 report cell by cell. Qwen misread 64 of 2,315 sampled cells from columns that already added up (2.76%, upper bound 4.05%); Claude (reading blind) misread 51 of 2,351 sampled cells from columns that already added up (2.17%, upper bound 3.01%).",
+      "Neither meets the pre-registered bar on its own (error at most 0.5%, upper bound at most 1.0%), so neither is used alone: the values are checked against the report's printed totals, which can't catch misreads that cancel out.",
     ]);
     const wide = data.lectores.map((r, i) => (i === 0 ? { ...r, errores: 10, superior: 0.011 } : r));
     expect(readerLines(wide)[1]).toMatch(/^Neither meets/); // a low error with an upper bound past the bar

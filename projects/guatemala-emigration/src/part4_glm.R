@@ -4,6 +4,7 @@
 #   muni_re: TRUE adds s(muni_2002, bs = "re"); keys: comma list of the categorical cell keys (factors).
 #   test.csv with no rows: fit only (the timing run). info.json: seconds, convergence, smooth terms, row counts.
 suppressMessages(library(mgcv))
+source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])), "fit_check.R"))
 args <- commandArgs(trailingOnly = TRUE)
 inputs <- c("Services", "Housing", "Education", "Farm", "Labour", "Age", "Urban__urbana", "Identity__maya",
             "Identity__idioma_maya", "emig_previa_1992_2002_pct", "dist_capital_km", "dist_frontera_mx_km")
@@ -18,6 +19,7 @@ t0 <- proc.time()[["elapsed"]]
 # Use docs/checks/part4-variance/fit.R for any new fit; this one is kept because it made the published numbers.
 fit <- bam(f, family = binomial, data = tr, method = "fREML", discrete = TRUE, nthreads = 8)
 secs <- proc.time()[["elapsed"]] - t0
+check_fit(fit, "part 4 logistic")
 te <- read.csv(args[2])
 if (nrow(te) > 0) {
   for (k in keys) te[[k]] <- factor(te[[k]], levels = levels(tr[[k]]))

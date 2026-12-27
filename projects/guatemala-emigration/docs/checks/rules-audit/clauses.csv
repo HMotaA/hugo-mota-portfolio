@@ -1,0 +1,442 @@
+rule_file,line,clause,status,evidence
+docs/plan-emigration-drivers.md,107,Diagram drawn before any data is opened,departed and disclosed,Drawn after the data audit; disclosed in docs/prereg-part2.md:9
+docs/plan-emigration-drivers.md,108,"Drawn by hand, committed, never learned from the data",followed,"First commit b9dba79 holds the 42 edges, before results (2fbef31); the 2 edges added after checks are Amendment 1, docs/prereg-part2.md:258"
+docs/plan-emigration-drivers.md,113,Role stated per theme and model,followed,docs/prereg-part2.md:147
+docs/plan-emigration-drivers.md,115,"One model per theme, only its adjustment set, labelled total or direct",followed,src/part2.py:62
+docs/plan-emigration-drivers.md,117,All-themes model never used to read coefficients,followed,No all-themes coefficient in reports/ or docs/results-part2.md
+docs/plan-emigration-drivers.md,118,"Only implications without the 2018 outcome, on development departments",followed,src/dagchecks.py:92: no outcome column read; reports/dag_checks.csv
+docs/plan-emigration-drivers.md,120,"Partial correlation, department bootstrap 2,000, alpha 0.05, Holm",followed,"src/dagchecks.py:17, src/dagchecks.py:85"
+docs/plan-emigration-drivers.md,121,"Power below 0.8 reported uninformative, never passed",followed,"Recounted in reports/dag_checks.csv: round 1 gives 4 fail, 1 pass, 16 uninformative; round 2, 13 uninformative"
+docs/plan-emigration-drivers.md,123,Failed check changes the DAG only by dated amendment,followed,docs/prereg-part2.md:244
+docs/plan-emigration-drivers.md,125,Read each creation decree,departed and disclosed,docs/crosswalk-check.md:26
+docs/plan-emigration-drivers.md,126,Sensitivity without the affected parents,departed and disclosed,"Run late, 7 of 9 parents: docs/rule-sensitivity.md:19"
+docs/plan-emigration-drivers.md,127,Go/no-go on the crosswalk,followed,docs/crosswalk-check.md:42
+docs/plan-emigration-drivers.md,128,Shares add to 100.0,followed,Recomputed: the three columns sum to 100.0
+docs/plan-emigration-drivers.md,129,"Lock first, then audit; 4 departments within strata; fixed seed",followed,Lock eb454f4 (12-08 17:53) before audit c3bb164 (18:34); draw recomputed with random.Random(20261208): same 4 departments
+docs/plan-emigration-drivers.md,131,The data audit uses development departments only,departed and disclosed,2002 inputs of test departments and national 2018 counts were read: docs/data-decisions.md:10
+docs/plan-emigration-drivers.md,132,"Binomial, logit, department and municipality random effects",followed,src/glmm.R:14
+docs/plan-emigration-drivers.md,136,Moran p < 0.05 adds BYM2 to the model,departed and disclosed,"BYM-type term, not BYM2: docs/prereg-part2.md:287; theme models keep it as a sensitivity: docs/results-part2.md:159"
+docs/plan-emigration-drivers.md,141,Amendment 3: department mean for the theme and each municipal adjuster,departed and disclosed,"Already known: the pre-registration says something else (docs/checks/replication/README.md A1); code follows this amendment, src/part2.py:67"
+docs/plan-emigration-drivers.md,144,(a) household-weighted training mean,followed,src/predict_base.py:54
+docs/plan-emigration-drivers.md,145,(b) logit fit on the 1992-2002 department rate,followed,src/predict_base.py:59
+docs/plan-emigration-drivers.md,147,"(c) fixed part, held-out random intercept 0",followed,src/glmm_pred.R:30
+docs/plan-emigration-drivers.md,148,"(d) same inputs, no department feature",followed,src/predict_base.py:15
+docs/plan-emigration-drivers.md,150,"(e) binomial likelihood, gamma priors",departed and disclosed,"Gaussian on the empirical logit, bounds in place of priors: docs/prereg-part2.md:295"
+docs/plan-emigration-drivers.md,152,One GP run with earlier emigration as linear mean only,followed,reports/prediccion/puntajes.csv row e_lineal
+docs/plan-emigration-drivers.md,154,No map kernel,followed,src/predict_ml.py:77; note that the two distances are inputs by design (section 4)
+docs/plan-emigration-drivers.md,157,Length scales read only if top 3 in 80% of 18 folds,followed,"Recomputed from reports/prediccion/ajustes.json: border 18, capital 17, earlier 17, next 1"
+docs/plan-emigration-drivers.md,159,"18 folds, tuning nested",followed,src/predict_ml.py:38
+docs/plan-emigration-drivers.md,160,"MAE municipality-weighted (primary), household-weighted, and per department",followed,Recomputed from predicciones.csv and dataset_dev.csv: all 12 MAEs equal at 2 decimals; errores_departamento.csv
+docs/plan-emigration-drivers.md,163,Slope 0.8-1.2 and coverage 80-97%,followed,Recomputed: slopes and coverages of 6 models equal; src/compare.py:23
+docs/plan-emigration-drivers.md,164,Miscalibrated models reported so,followed,docs/results-prediction.md:32
+docs/plan-emigration-drivers.md,166,Beats (b) only with 0.5 points and interval above 0,followed,Bootstrap recomputed with the study's stream: 5 of 5 intervals equal at 2 decimals; none beats (b)
+docs/plan-emigration-drivers.md,167,Fixed wording for a null,followed,docs/results-prediction.md:13
+docs/plan-emigration-drivers.md,168,Interval excludes 0 and sign in 80% of 200 subsets dropping 3,followed,reports/part2_models.csv: the flag equals the rule in 16 of 16 rows
+docs/plan-emigration-drivers.md,170,"Opened once, sanity check only",followed,"src/step9.py:92; opened again for Part 4 by design, disclosed in docs/design-part4.md section 7"
+docs/plan-emigration-drivers.md,172,Gap map published only with intervals,departed and NOT disclosed,The site's map and table show classes at the 90% level but no interval: site/src/map/FigureTables.tsx:92; intervals are only in reports/gap_map.csv. No verdict
+docs/plan-emigration-drivers.md,174,"Coder briefs, tests and hidden reference first",not checkable,briefs/LOG.md says so per brief; the hidden references are not in the repository
+docs/prereg-part2.md,3,"Changes only by appended, dated amendments",followed,"Git: 4 versions, each starts with the earlier text; rule b9dba79 (12-08 23:11) before results 2fbef31 (12-09 00:05)"
+docs/prereg-part2.md,9,Disclosure of the 0.52 correlation seen in the audit,followed,"Same number in docs/data-decisions.md, Disclosure"
+docs/prereg-part2.md,27,Edges and node list used in the checks,followed,src/part2.py:29 equals the section 3 table for the 10 themes
+docs/prereg-part2.md,143,Earlier in every model; direct estimate beside the total for Geography and Identity,followed,src/part2.py:68; docs/results-part2.md:73
+docs/prereg-part2.md,145,One development PCA fit,followed,src/part2.py:46
+docs/prereg-part2.md,170,The Earlier model gets no department means,departed and disclosed,The model carries 4 means. Already known: docs/checks/replication/README.md A1; the replication gives 0.645 without them against 0.717
+docs/prereg-part2.md,167,Unweighted department mean of theme and adjusters,followed,src/part2.py:56
+docs/prereg-part2.md,173,"Labels as fixed here, then Amendment 1",followed,src/part2.py:37
+docs/prereg-part2.md,178,No department means in the prediction models,followed,src/predict_glmm.py:15
+docs/prereg-part2.md,187,The unadjusted failures are reported too,departed and NOT disclosed,"Round 2 has 3 of 13 tests failing unadjusted (border-education p 0.015, capital-services 0.021, Mayan language-urban 0.022; reports/dag_checks.csv). The text says only that all 13 were uninformative: docs/results-part2.md:36. Round 1's 8 are in Amendment 1. No coefficient changes; it weakens ""neither supports nor contradicts"""
+docs/prereg-part2.md,190,"Effective n = 266/(1+(m-1) ICC), Fisher z",followed,"src/dagchecks.py:76; the larger of the two ICCs is used, which this text leaves open"
+docs/prereg-part2.md,216,"Delaunay, edges over 100 km dropped, rebuilt in the fold",followed,src/glmm_pred.R:14; 728 links in moran.json
+docs/prereg-part2.md,216,k = 5 sensitivity,departed and disclosed,"Missed, then run late: docs/results-part2.md:189"
+docs/prereg-part2.md,217,"On the primary model's municipality effects, 999 permutations",followed,"src/spatial.py:20; I = 0.18, p = 0.001"
+docs/prereg-part2.md,218,"Loss, depth 2-3, rate 0.05, 2,000 trees, 20 municipalities per leaf",followed,src/predict_ml.py:27
+docs/prereg-part2.md,219,Gamma priors,departed and disclosed,docs/prereg-part2.md:296
+docs/prereg-part2.md,220,"One master seed, a separate stream per use",departed and disclosed,"Streams 0-7 traced in src/. Boosting uses random_state=0, first said in docs/rule-posthoc-d.md:12"
+docs/prereg-part2.md,221,200 distinct subsets of the 816,followed,src/part2.py:88
+docs/prereg-part2.md,226,The 4 unidentified themes stay adjusted associations,followed,"reports/part2_models.csv, column etiqueta"
+docs/prereg-part2.md,248,"Amendment 1 facts: 21 tests, 4 fail after Holm, 8 before, 1 with power",followed,"Recounted in reports/dag_checks.csv: 21, 4, 8, 1"
+docs/prereg-part2.md,253,Failures counted at any power,followed,src/dagchecks.py:88
+docs/prereg-part2.md,265,"Round 2 run once, no second amendment",followed,"Round 2: 13 tests of 7 independences, 0 fail after Holm; no later edge"
+docs/prereg-part2.md,278,"gam, REML, Vp intervals",departed and disclosed,Main fits yes; the 200 refits use bam with fREML. Already known (A4): docs/results-part2.md:76
+docs/prereg-part2.md,281,"z-scored inputs, per 1 SD",followed,src/part2.py:52
+docs/prereg-part2.md,284,"Both variables enter, each reported",followed,"reports/part2_models.csv, 16 rows"
+docs/prereg-part2.md,286,BYM-type term on the primary model,followed,src/glmm_pred.R:21
+docs/prereg-part2.md,289,"Two weighted rows, inner leave-one-department-out",followed,src/predict_ml.py:20
+docs/prereg-part2.md,292,"Kernel, 10 restarts, bounds 0.01-1,000 and 1e-6-10",followed,src/predict_ml.py:78
+docs/prereg-part2.md,300,90% intervals per model,followed,src/predict_base.py:13
+docs/prereg-part2.md,302,(d) and (e) interval SDs,followed,src/predict_ml.py:56
+docs/prereg-part2.md,305,18 fold-wise improvements resampled,departed and disclosed,Changed to pooled MAEs before scoring: docs/prereg-part2.md:320
+docs/prereg-part2.md,316,"12 inputs, PC1 and z-scores refitted per fold",followed,src/predict_base.py:30
+docs/prereg-part2.md,319,Empirical logit with 0.5,followed,src/predict_base.py:19
+docs/prereg-part2.md,323,"Pooled comparison, percentile interval, household MAE decides nothing",followed,src/compare.py:74
+docs/prereg-part2.md,325,One pooled slope; ddof 1,followed,src/compare.py:54
+docs/prereg-part2.md,328,statsmodels binomial GLM,followed,src/predict_base.py:63
+docs/prereg-part2.md,329,Held-out effects 0; interval variance of four parts,followed,src/glmm_pred.R:34
+docs/prereg-part2.md,333,First count at which 50 more trees do not help; ties to depth 2,followed,src/predict_ml.py:51
+docs/prereg-part2.md,337,"normalize_y, stream 3 seeds, alpha per municipality",followed,"src/compare.py:88; alpha is divided by var(r) because normalize_y rescales y, the same noise in the rule's units: src/predict_ml.py:78"
+docs/prereg-part2.md,342,Nothing else changed,followed,Thresholds in src/compare.py equal plan section 5
+docs/rule-test-lock.md,5,"4 of 22 drawn, 18 are development",followed,config/test_departments.json; dataset_dev.csv has 18 departments
+docs/rule-test-lock.md,9,Median splits by rate and households,followed,scripts/draw_test_departments.py:22
+docs/rule-test-lock.md,16,"random.Random(20261208), strata order, sorted, one choice each",followed,"Recomputed: San Marcos, El Progreso, Suchitepéquez, Baja Verapaz"
+docs/rule-test-lock.md,21,Lock file committed,followed,"eb454f4, after rule 49cc0e0"
+docs/rule-test-lock.md,22,Test outcomes only in sealed/ before step 9,followed,"Before step 9, reports/ and data/derived/ hold development rows only; the national counts are disclosed in docs/data-decisions.md:8"
+docs/rule-test-lock.md,24,No opening before step 9,not checkable,sealed/ is off limits and no access log exists
+docs/rule-cuadros-16-17.md,5,OCR plus a fresh blind reader,not checkable,Only the hashes of the blind answers are recorded: docs/rule-cuadros-16-17.md:23
+docs/rule-cuadros-16-17.md,8,Accepted on agreement plus every check,followed,"65 of 66 and 6 of 6, one settled by the checks: docs/rule-cuadros-16-17.md:25"
+docs/rule-cuadros-16-17.md,12,"Exact sum, percentages to 0.1",followed,"Recomputed: 64,508 + 67,720 = 132,228; 48.8 and 51.2"
+docs/rule-cuadros-16-17.md,13,Columns sum to 100.0 within 0.5,followed,Recomputed: 100.0 three times
+docs/rule-cuadros-16-17.md,15,Row identity within 0.1,followed,docs/rule-cuadros-16-17.md:29
+docs/rule-cuadros-16-17.md,17,Quoted shares match,followed,docs/rule-cuadros-16-17.md:29; not re-read
+docs/rule-cuadros-16-17.md,18,Equals Cuadro C1,departed and disclosed,The count is in C2 and B1: docs/rule-cuadros-16-17.md:30
+docs/rule-cuadros-16-17.md,20,Department rate formula,followed,"Guatemala: 22.5% of 132,228 / 565,853 = 5.26%"
+docs/rule-step9.md,3,Rule before opening,followed,"f77224f 10:07:53, results 5a9dd24 10:18:42"
+docs/rule-step9.md,10,Target not read since it was built,not checkable,No access log
+docs/rule-step9.md,11,Same build as development,followed,src/step9.py:95
+docs/rule-step9.md,12,Combined file only in sealed/,followed,src/step9.py:99; not tracked in git
+docs/rule-step9.md,14,Each model fitted once on all 266,followed,src/step9.py:51
+docs/rule-step9.md,17,Indices on training rows,followed,src/step9.py:46
+docs/rule-step9.md,18,Inner tuning over the 18,followed,src/step9.py:58
+docs/rule-step9.md,19,Stream 5,followed,src/step9.py:21
+docs/rule-step9.md,22,Four scores reported whatever they are,departed and disclosed,Slopes and coverages now cover 63 of 65 and (d)'s verdict is withheld: docs/rule-suppression.md:68
+docs/rule-step9.md,24,MAE per test department,departed and disclosed,Over shown municipalities since D-40: docs/data-decisions.md:58
+docs/rule-step9.md,26,Gains over (b) descriptive,followed,docs/results-prediction.md:112
+docs/rule-step9.md,29,Consistent if below the worst development department,followed,Recomputed from the published table: 6 of 6 consistent
+docs/rule-step9.md,31,Confirmed or questioned at 0.5 points,followed,"(d) +0.79, so ""questioned"": docs/results-prediction.md:134"
+docs/rule-step9.md,33,Nothing refitted or changed after reading,followed,No later change to src/predict_*.py settings in git
+docs/rule-step9.md,38,"Four output files, with observed counts",departed and disclosed,Files exist; 2 rows' counts are hidden (D-35)
+docs/rule-seeds.md,13,"3 more seeds per fold, stream 6",followed,src/seed_check.py:24
+docs/rule-seeds.md,18,"k = 2 and 3, 200 refits of 5 starts",followed,src/seed_check.py:26
+docs/rule-seeds.md,23,GP changed if calibrated flips or MAE reaches 3.447,followed,"reports/semillas/gp_puntajes.csv: 0 of 6 calibrated, largest e_lineal MAE 3.20"
+docs/rule-seeds.md,25,Types changed if k = 2 < 0.8 or k = 3 >= 0.8,followed,reports/semillas/ari.csv: 0.876 to 0.897; 0.619 to 0.635
+docs/rule-seeds.md,29,"Spread beside the originals, labelled",followed,docs/results-prediction.md:64; docs/results-part3-municipios.md:41
+docs/rule-residuals.md,10,"Posterior-mean municipality effect, 12 models",followed,src/residual_checks.py:23
+docs/rule-residuals.md,13,"OLS square term, Holm across all pairs",followed,src/residual_checks.py:58; 16 pairs
+docs/rule-residuals.md,16,"Mean and SE in each tenth, as a table",followed,reports/residuos/deciles.csv: 10 rows for each of 16 pairs
+docs/rule-residuals.md,17,"Moran per model, 100 km, 999",followed,"reports/residuos/moran.csv: 12 rows, 0.19 to 0.22"
+docs/rule-residuals.md,22,Note only when Holm p < 0.05,followed,Smallest Holm p 0.070; docs/results-part2.md:144
+docs/rule-residuals.md,25,Reported per model,followed,docs/results-part2.md:147
+docs/rule-residuals.md,28,Label,followed,docs/results-part2.md:140
+docs/rule-posthoc-d.md,6,"Label everywhere, never replaces (d)",followed,"reports/prediccion/posthoc_d_mae.csv, column etiqueta; docs/results-prediction.md:157"
+docs/rule-posthoc-d.md,10,"Same folds, settings and inner split",followed,src/predict_ml_posthoc.py:17
+docs/rule-posthoc-d.md,13,Pooled inner municipality MAE,followed,src/predict_ml_posthoc.py:40
+docs/rule-posthoc-d.md,16,"Lowest over the grid, ties to fewer trees then depth 2",followed,src/predict_ml_posthoc.py:49
+docs/rule-posthoc-d.md,20,Interval as the pre-registered (d),followed,src/predict_ml_posthoc.py:51
+docs/rule-posthoc-d.md,25,Same scores and bootstrap,followed,src/predict_ml_posthoc.py:74
+docs/rule-posthoc-d.md,27,Changed only by the 0.5-point rule,followed,Gain 0.22 (-0.62 to 0.82): held
+docs/rule-posthoc-d.md,29,Side by side,followed,docs/results-prediction.md:169
+docs/rule-mde.md,5,Label,followed,docs/results-prediction.md:182
+docs/rule-mde.md,14,Centred differences,followed,src/mde.py:28
+docs/rule-mde.md,17,"1,000 samples, 2,000 resamples, stream 7, draw order",followed,src/mde.py:18
+docs/rule-mde.md,22,Exact threshold,followed,src/mde.py:45
+docs/rule-mde.md,24,"800th smallest of 1,000, power at the observed gain, SD",followed,src/mde.py:52; reports/prediccion/mde.json
+docs/rule-mde.md,29,"Stated beside the verdict, read as design limit",followed,docs/results-prediction.md:202
+docs/rule-compute.md,4,Every brief for a heavy job states the rule,departed and NOT disclosed,"Three heavy-job briefs written after the rule (B-068, B-075, B-134) say nothing of it or of parallel work; B-049 and B-054 ask for parallel work without naming it; it sits in the log header only: briefs/LOG.md:6. Working method, no result depends on it"
+docs/rule-compute.md,8,Independent fits run at once,followed,src/spatial.py:76; src/predict_ml_posthoc.py:22
+docs/rule-compute.md,11,Workers from measured memory,not checkable,No memory measurement recorded except the spatial refits (1.5 GB per fit)
+docs/rule-compute.md,14,Temporary files only where needed,departed and disclosed,"240 GB of fit files were left, then fixed: docs/results-part4.md:315"
+docs/rule-compute.md,16,"Parallel equals serial, with a barrier test",followed,tests/test_part4_robust.py:174; tests/test_part4_final.py:150
+docs/rule-compute.md,19,Time per task and speed-up in the log,not checkable,"Times are logged for some runs; no speed-up figure found by text search, not read line by line"
+docs/rule-gap-map.md,10,"Model (c) out-of-sample, 266 + 65",followed,src/gap_map.py:24
+docs/rule-gap-map.md,20,Department-wide difference said beside the map,followed,site/src/map/steps.ts:16; docs/results-part3-municipios.md:117
+docs/rule-gap-map.md,26,Gap and interval formulas,followed,src/gap_map.py:53
+docs/rule-gap-map.md,29,Flags; only mas and menos coloured,followed,"src/gap_map.py:38; the site hatches 8 hidden flagged places, disclosed in README.md"
+docs/rule-gap-map.md,31,90% is the map's level,followed,site/src/map/steps.ts:67% level}
+docs/rule-gap-map.md,34,95% counts beside the map,departed and disclosed,Test part withheld: docs/rule-suppression.md:90
+docs/rule-gap-map.md,36,The three disclosures stand beside the map,departed and NOT disclosed,"The site map says only that the model ""missed its calibration limits"": site/src/map/steps.ts:16. It leaves out the slope (0.70), the coverages (88.3% and 96.9%) and the missing binomial noise. All are in docs/results-part3-municipios.md:137. No verdict"
+docs/rule-gap-map.md,55,"Label ""descriptive, computed after the comparison""",departed and NOT disclosed,No such label in site/src/map/; it is in docs/results-part3-municipios.md:108. No verdict
+docs/rule-gap-map.md,49,One full row per municipality,departed and disclosed,"17 rows hide the count, share and gap: docs/results-part3-municipios.md:130"
+docs/rule-gap-map.md,51,Counts at 90% and 95% by set,departed and disclosed,"90% recounted: 15 more, 18 less, 298 none; 95% test counts withheld (D-43)"
+docs/rule-gap-map.md,52,Quotes only these two files; interval_check in the gates,followed,.gates:13
+docs/rule-spatial-stability.md,10,"10 models, both graphs, same 200 subsets",followed,12 terms on each graph with 200 fits each in reports/espacial_estabilidad/
+docs/rule-spatial-stability.md,18,"4,000 fits",followed,docs/results-part2.md:221
+docs/rule-spatial-stability.md,21,"Failures counted, 10% limit",followed,ajustes_fallidos = 0 in all 24 rows
+docs/rule-spatial-stability.md,24,Stderr kept and checked,followed,docs/results-part2.md:221; the log is not in git
+docs/rule-spatial-stability.md,30,Against the full spatial fit's sign,followed,"Column signo_estable, 24 rows"
+docs/rule-spatial-stability.md,32,Interval excludes 0 and share >= 0.8,followed,Recomputed from the columns: 24 of 24 flags agree
+docs/rule-spatial-stability.md,34,Read only for Part 2's stable findings,followed,"Delaunay 2 held, 2 changed; k = 5, 1 held, 3 changed"
+docs/rule-spatial-stability.md,38,Label,followed,docs/results-part2.md:217
+docs/rule-remittances.md,8,"1 = yes, 2 = no, the rest not declared",followed,src/remittances.py:27
+docs/rule-remittances.md,11,2002 municipality by crosswalk,followed,src/remittances.py:33
+docs/rule-remittances.md,13,"Wilson 95% interval, base and not declared beside",followed,"325 intervals recomputed, equal"
+docs/rule-remittances.md,15,331 rows with conjunto,followed,Counted: 331
+docs/rule-remittances.md,20,"Both counts >= 10 and base >= 1,000",followed,Recomputed on the 325 shown rows: all pass
+docs/rule-remittances.md,25,Hide one more if exactly one is hidden in a set,followed,"6 hidden in development, 0 in test, so not needed"
+docs/rule-remittances.md,30,Rule changed only before a result,departed and disclosed,"One line replaced in f8db388, before the module (ba160c8); disclosed here"
+docs/rule-remittances.md,33,Totals only printed,followed,src/remittances.py:99
+docs/rule-full-cov.md,10,"12 inputs, 266 municipalities",departed and disclosed,"The code uses 11 inputs. Already known: docs/checks/replication/README.md, sentence 9"
+docs/rule-full-cov.md,13,Settings and seed per k,followed,src/gmm_full_check.py:24
+docs/rule-full-cov.md,16,"k = 1 to 9, both forms",followed,"reports/tipos_municipios/full_cov.csv, 9 rows"
+docs/rule-full-cov.md,21,Reported as a table; best k named,followed,Best k = 4: docs/results-part3-municipios.md:201; the table is the CSV
+docs/rule-full-cov.md,22,ARI and shares with intervals,followed,0.813; 5.78% and 2.81%
+docs/rule-full-cov.md,26,ARI >= 0.8 and the matched type has the higher share,followed,"lectura ""se mantiene"""
+docs/rule-full-cov.md,31,Result seen once before the commit,followed,Also in docs/results-part3-municipios.md:209
+docs/rule-full-cov.md,36,"Label ""robustness check, computed after""",followed,docs/results-part3-municipios.md:189
+docs/rule-sensitivity.md,13,"Development only, no microdata",followed,src/sensitivity.py:50
+docs/rule-sensitivity.md,19,Leaves out the 7 split parents,followed,src/sensitivity.py:54
+docs/rule-sensitivity.md,20,2009-2018 target,followed,src/sensitivity.py:55
+docs/rule-sensitivity.md,21,Upper-bound target,followed,src/sensitivity.py:56
+docs/rule-sensitivity.md,26,"Same code, seeds and settings",followed,src/sensitivity.py:66
+docs/rule-sensitivity.md,31,Control equals the published tables or stop,followed,src/sensitivity.py:75
+docs/rule-sensitivity.md,36,Warnings reported,followed,docs/results-part2.md:293
+docs/rule-sensitivity.md,41,"Changed by sign, interval or bar",followed,src/sensitivity.py:100; 3 of 48 rows and 5 of 15 gains
+docs/rule-sensitivity.md,48,"Held or changed for the five, per run",followed,docs/results-part2.md:277; docs/results-prediction.md:226
+docs/rule-sensitivity.md,51,"""No signal in either""",followed,docs/results-prediction.md:230
+docs/rule-sensitivity.md,53,"Moves over half said as ""held, but moved""",followed,Recounted: none of the five findings moved by more than half
+docs/rule-sensitivity.md,57,Decide nothing,followed,docs/results-prediction.md:231
+docs/rule-sensitivity.md,61,No municipal row; fixed decimals,followed,src/sensitivity.py:15
+docs/rule-suppression.md,9,"Minimums of 10; 10 events and 1,000 person-years",followed,"Recomputed: smallest shown 15 events and 55,339 person-years over crossings 1-8; emigrant cells from 29"
+docs/rule-suppression.md,17,Two linear programmes per hidden cell,followed,reports/suppression_audit.json: no recoverable cell; bar raised by Amendment 2
+docs/rule-suppression.md,22,Three family groups audited,followed,config/suppression_families.json
+docs/rule-suppression.md,28,Model tables hold no counts,departed and disclosed,"Wrong, corrected in docs/rule-suppression.md:46"
+docs/rule-suppression.md,33,A gate line; planted cases caught,followed,.gates:18
+docs/rule-suppression.md,50,Amendment 1: 17 municipalities emptied,followed,17 empty counts in reports/gap_map.csv
+docs/rule-suppression.md,65,Amendment 2: figures over shown municipalities or rounded,followed,scripts/mask_municipal.py:55
+docs/rule-suppression.md,69,Attack test on every push,followed,tests/test_suppression_attack.py; not run here
+docs/rule-suppression.md,92,Amendment 3 rounding and withheld flag,followed,reports/tipos_municipios/cuotas.csv; marca_95 empty in 17 rows
+docs/rule-row-totals.md,9,"15 target and 15 control rows, 396 cells",followed,reports/extraction/relectura_filas_2002.csv holds target and control rows; docs/data-decisions.md:60
+docs/rule-row-totals.md,11,"Two blind contexts, random order",not checkable,Reader logs are not in the repository
+docs/rule-row-totals.md,14,"Both agree, differ from ours, row adds up",followed,docs/data-decisions.md:60
+docs/rule-row-totals.md,16,Columns still add up,followed,docs/data-decisions.md:60
+docs/rule-row-totals.md,18,List rows printed wrong,followed,None: docs/plans/BUILD-LOG.md:1060
+docs/rule-row-totals.md,20,Doubtful cells marked,followed,None: 15 of 15 rows resolved
+docs/rule-row-totals.md,21,Over 2 control misses stops,followed,"One each (Baja Verapaz, row 4, 11,338 read as 1,338); disclosed in D-41"
+docs/rule-row-totals.md,23,Stop if a model input changes,followed,docs/data-decisions.md:60
+docs/rule-unchecked-columns.md,4,Nothing published changes,followed,docs/results-unchecked-columns.md:4
+docs/rule-unchecked-columns.md,13,"2,947 of 2,979 read, 32 listed",departed and disclosed,"Amendment 3 read the 32: summary.json cells_read 2,979"
+docs/rule-unchecked-columns.md,15,"Scale 8, 30 a sheet, seed 20261226, fresh contexts",not checkable,Reader contexts are not in the repository
+docs/rule-unchecked-columns.md,17,"All disagreements, 6 known, 150 controls",followed,Groups before the amendment sum to 175 = 150 controls + 25 disagreements
+docs/rule-unchecked-columns.md,19,"Same number, not ours; column support",followed,"3 new, 3 supported in summary.json"
+docs/rule-unchecked-columns.md,23,Counted,followed,"1, docs/results-unchecked-columns.md:25"
+docs/rule-unchecked-columns.md,24,Over 3 of 150 means look first,followed,"4 misses, looked at: docs/rule-unchecked-columns.md:38"
+docs/rule-unchecked-columns.md,26,"Counts, both numbers, Wilson share, known six apart",followed,"Recomputed: 3 of 2,973, 0.034% to 0.296%"
+docs/rule-unchecked-columns.md,29,Same-family limit said,followed,docs/results-unchecked-columns.md:37
+docs/rule-unchecked-columns.md,31,Logs show own sheets only,not checkable,Logs are not in the repository
+docs/rule-unchecked-columns.md,42,"Amendment 1: 26 cells cut again, counts before kept",followed,docs/results-unchecked-columns.md:34
+docs/design-part3.md,11,Shares computed after the types; no emigration input,followed,src/types_muni.py:17; src/household_types.py:12
+docs/design-part3.md,26,"Tests and reference first, exact comparison",not checkable,Hidden references are not in the repository
+docs/design-part3.md,31,"11 inputs, earlier emigration left out",followed,src/types_muni.py:17
+docs/design-part3.md,38,One development fit and scaling,followed,src/types_muni.py:63
+docs/design-part3.md,40,"Diagonal, 20 starts, settings",followed,src/gmm_types.py:26
+docs/design-part3.md,44,"k = 1 to 9, scikit-learn BIC",followed,src/gmm_types.py:10
+docs/design-part3.md,47,BIC test,followed,Recomputed from seleccion_k.csv: passes at k = 7 and 8 only
+docs/design-part3.md,48,"200 refits of 5 starts, all 266 assigned, median ARI >= 0.8",followed,"src/gmm_types.py:35; the k = 2 pass is close to a coin flip, already known and disclosed"
+docs/design-part3.md,51,Size test,followed,src/types_muni.py:19; smallest 19
+docs/design-part3.md,53,"Fallback, edge case, numbering by urban share",followed,docs/results-part3-municipios.md:15; src/types_muni.py:23
+docs/design-part3.md,55,"65 test municipalities assigned after, shown apart",followed,cuotas.csv rows muestra = prueba (53 and 12)
+docs/design-part3.md,58,"Profiles in words, count, earlier rate",followed,docs/results-part3-municipios.md:65
+docs/design-part3.md,62,"Shares with 2,000 municipality resamples",followed,src/types_muni.py:20
+docs/design-part3.md,63,A map of the types,departed and disclosed,docs/results-part3-municipios.md:104
+docs/design-part3.md,64,Limit stated,followed,docs/results-part3-municipios.md:81
+docs/design-part3.md,70,Test-department households assigned after,departed and NOT disclosed,"Never published, and the document calls nothing open: docs/results-part3-households.md:118. D-30 promised the rows after Part 4's opening (docs/data-decisions.md:52), which happened on 2026-12-14. The type count and the high-emigration type were fixed on development data, so they can't change"
+docs/design-part3.md,83,"Schooling described per type, not clustered",followed,reports/tipos_hogares/escolaridad.csv
+docs/design-part3.md,86,Housing and appliances described,followed,reports/tipos_hogares/bienes.csv; D-32
+docs/design-part3.md,91,9999 and unlisted not added back,followed,src/rebuild.py:51}
+docs/design-part3.md,94,Run without unlisted households,followed,"cuotas.csv, corrida sin_no_listados"
+docs/design-part3.md,97,"Dirichlet(1), 20 starts, stop 1e-8 or 2,000, floor 1e-10",followed,src/lca.py:8
+docs/design-part3.md,102,"Tested, with recovery of known classes",followed,tests/test_lca.py:61
+docs/design-part3.md,106,BIC with n = households,followed,src/lca.py:73
+docs/design-part3.md,107,"Multinomial, 5 starts, modal class",followed,src/household_types.py:44
+docs/design-part3.md,109,Household-weighted ARI,followed,src/lca.py:79
+docs/design-part3.md,110,"1,000 households",followed,src/household_types.py:18; k = 3 recomputed as the smallest pass
+docs/design-part3.md,111,Refit at the main k and the rule's own k,followed,docs/results-part3-households.md:50
+docs/design-part3.md,114,"Agglomerative check, ARI reported",followed,0.27: docs/results-part3-households.md:63
+docs/design-part3.md,117,"Share, 2,000 municipality resamples, upper bound, no-rebuild shares",followed,src/household_types.py:19; reports/tipos_hogares/cuotas.csv
+docs/design-part3.md,125,"Cross-tabs by sex, age, period; department; area",followed,"Recomputed: each table sums to 150,278 and 10,609"
+docs/design-part3.md,129,Separate 9999 column with that label,followed,"Column no_declarado; the words ""window unknown"" are not used, a naming difference only"
+docs/design-part3.md,133,Lower-bound development share,followed,"3.83%, resumen.json"
+docs/design-part3.md,135,Interval entirely above the share,followed,Type 3 only (0.0608 > 0.0383)
+docs/design-part3.md,137,"A look-alike's household must not have answered ""yes"" to PEI1",departed and NOT disclosed,"The code counts households with upper = 0: src/lookalikes.py:61. That keeps households that said ""yes"" when all their listed emigrants left in 2002-2007: src/rebuild.py:57. The document names the upper-bound test but not this gap: docs/results-part3-households.md:103. In development 24,871 of the 163,821 households that said yes are outside the upper bound (dataset_dev.csv). The count of 449,116 would fall by at most that number (5.5%); the set of types and the label do not use it"
+docs/design-part3.md,140,Sum of posterior probabilities,followed,src/lookalikes.py:55
+docs/design-part3.md,142,"200 refits, Hungarian matching",followed,src/lookalikes.py:33
+docs/design-part3.md,146,"Decision 4: rural share above, 2002 Education below",followed,59.3% against 39.5%; -0.18 against 0.87 (tipos_alta.csv)
+docs/design-part3.md,152,"Fixed wording; never ""pushed"" or ""hardship""",followed,docs/results-part3-households.md:100
+docs/design-part3.md,158,"1,000 households nationally",followed,"Smallest 464,597"
+docs/design-part3.md,159,Shown only if the type's expected count is at least 50,departed and disclosed,"Applied to the look-alike count, the stricter reading: docs/data-decisions.md:53; smallest 93.5"
+docs/design-part3.md,160,Complementary suppression,followed,src/lookalikes.py:67; none needed
+docs/design-part3.md,162,Cells of at least 10,followed,src/emigrant_tables.py:14; no cell under 10
+docs/design-part3.md,164,No household-level assignment written,followed,src/household_types_run.py:102: patterns only
+docs/design-part3.md,166,"The page says ""must not be used to screen people""",departed and disclosed,"In docs/results-part3-households.md:46; dropped from README and site by Hugo's decision, recorded only in docs/prereg-part4.md:181"
+docs/design-part3.md,170,Streams 0-5 as listed,followed,src/gmm_types.py:9; src/household_types.py:43
+docs/design-part3.md,190,Deviations approved before any Part 3 result,followed,edb5f6b (12-09 10:26) before cd97a24 (10:42)
+docs/design-part4.md,7,Pre-registration before any Part 4 outcome,followed,fcce0bd (12-13 22:33) before e4631cf (12-14); the 0.52 and step-9 exposure is disclosed in section 7
+docs/design-part4.md,39,"Only sex, age and year are personal",followed,src/part4_data.py:10
+docs/design-part4.md,47,"Age bands, years, area",followed,src/person_years.py:15
+docs/design-part4.md,50,"Identity by majority, ties to the head",followed,src/rebuild.py:54
+docs/design-part4.md,51,Schooling only in the extended model,followed,src/part4_data.py:11
+docs/design-part4.md,58,"One fit, not refitted per fold",followed,src/part4_bakeoff.py:62
+docs/design-part4.md,61,No department input,followed,src/part4_ml.py:18
+docs/design-part4.md,64,Collective dwellings out,followed,"src/rebuild.py:28; D-24, D-25"
+docs/design-part4.md,66,Counted and excluded,followed,"None found, D-25"
+docs/design-part4.md,69,"Remittances, housing, PEI1 and PEI2 left out",followed,CORE and EXTENDED hold none of them
+docs/design-part4.md,76,Six audit checks written to two files,followed,reports/data_quality_part4.json; docs/data-decisions.md:50
+docs/design-part4.md,88,Rebuild formula,followed,"src/rebuild.py:43, t, age - (yr - t) a FROM m, yrs}"
+docs/design-part4.md,94,Proxy biases stated,followed,docs/results-part4.md:324
+docs/design-part4.md,99,Stayer rows,followed,src/person_years.py:34
+docs/design-part4.md,100,"Emigrant rows, event in the last",followed,src/person_years.py:37
+docs/design-part4.md,107,Run (b): 20 imputations from the municipality's 2002-2018 years,followed,src/person_years.py:56
+docs/design-part4.md,111,Published years 2008-2017,followed,src/part4_tables.py:8
+docs/design-part4.md,115,Non-empty cells reported,followed,docs/prereg-part4.md:9
+docs/design-part4.md,117,30-minute limit decided before scores,followed,39.4 s: docs/prereg-part4.md:12
+docs/design-part4.md,130,"Opened once, last",followed,Robustness c36e15d (12:50) before locked d54a85c (12:52)
+docs/design-part4.md,137,"Title says ""left in that year and still abroad in 2018""",departed and NOT disclosed,"See docs/prereg-part4.md section 7, same gap"
+docs/design-part4.md,143,Tools as named,followed,src/part4_ml.py:43
+docs/design-part4.md,160,Undercounts stated; run without unlisted,followed,reports/robustez/sensibilidad_cruce_1.csv
+docs/design-part4.md,171,Reported beside the core with the change,followed,docs/results-part4.md:270
+docs/design-part4.md,190,Locked departments disclosed as not clean,departed and disclosed,"Late, says so itself; docs/results-part4.md:302"
+docs/prereg-part4.md,3,"Append-only, dated amendments",followed,"Git: 3 versions, each starts with the earlier text"
+docs/prereg-part4.md,16,Nothing scored before the commit,not checkable,Stated; no log can show it
+docs/prereg-part4.md,23,Risk set as copied,followed,src/person_years.py:35 AND {AGE_MAX}}
+docs/prereg-part4.md,27,"Run (a), 18 departments, 12 inputs",followed,ganador.json figures in docs/results-part4.md:18
+docs/prereg-part4.md,36,"bam, fREML, discrete, intercepts at 0",followed,src/part4_glm.R:17
+docs/prereg-part4.md,39,Settings,followed,src/part4_ml.py:45
+docs/prereg-part4.md,42,"Settings, 5 seeds of stream 2, mean probability",followed,src/part4_ml.py:54
+docs/prereg-part4.md,46,20 epochs fixed; a warning is reported,departed and disclosed,"Networks stopped after 15 to 16 epochs by scikit-learn's own rule, and the warning was checked only later: docs/results-part4.md:89"
+docs/prereg-part4.md,47,"Spread labelled ""training variation, not a confidence interval""",followed,docs/results-part4.md:34
+docs/prereg-part4.md,49,Weighted rows divided by their mean,followed,src/part4_ml.py:40
+docs/prereg-part4.md,54,18 folds by code,followed,src/part4_bakeoff.py:27
+docs/prereg-part4.md,56,"Pooled log loss, clipped at 1e-12",followed,src/part4_score.py:18
+docs/prereg-part4.md,58,"Order, lower bound above 0, 1% margin, 2,000 draws of stream 3",followed,src/part4_score.py:59
+docs/prereg-part4.md,67,Disqualified models skipped,followed,docs/results-part4.md:29
+docs/prereg-part4.md,72,"Slope 0.9-1.1, intercept within 0.1",followed,Flags recomputed from reports/part4_comparacion/puntajes.csv: only the recalibrated logistic passes
+docs/prereg-part4.md,73,Brier and reliability for every model,departed and disclosed,Published late: docs/results-part4.md:49
+docs/prereg-part4.md,74,"3 inner departments, stream 1 child = fold",followed,src/part4_folds.py:52
+docs/prereg-part4.md,80,"Final map on 3 departments, child 18",departed and disclosed,Changed after results by Amendment 1; both versions published
+docs/prereg-part4.md,86,Refitted on all 18,followed,src/part4_outputs.py:81; the zero random intercepts for development cells are disclosed in docs/results-part4.md:125
+docs/prereg-part4.md,88,"Weighted mean, observed rate beside",followed,286 rows in cruce_1 to cruce_8 carry both
+docs/prereg-part4.md,89,"200 refits, stream 4, distinct levels",followed,src/part4_final.py:17
+docs/prereg-part4.md,96,Crossings 1 to 9 only,followed,src/part4_tables.py:11; 9 only for the extended model
+docs/prereg-part4.md,106,"1,000 person-years, 10 events, complementary",followed,"Recomputed: 0 cells under a minimum, 0 lines with one hidden cell"
+docs/prereg-part4.md,110,"Odds ratios, Bayesian covariance, fixed title",followed,src/part4_coef.R:21; docs/results-part4.md:158
+docs/prereg-part4.md,113,"Extended model labelled ""possibly shaped by who left""",followed,docs/results-part4.md:277
+docs/prereg-part4.md,114,"20 refits, mean and range",followed,"b_cruce_1 to b_cruce_8, columns p_modelo_min and p_modelo_max"
+docs/prereg-part4.md,116,Crossings 1 and 2,followed,docs/results-part4.md:269
+docs/prereg-part4.md,117,"L, slope, intercept, crossing 1; sanity only",followed,"bloqueados.json: 0.013970, 1.04, 0.069"
+docs/prereg-part4.md,123,"Hand check, exact match",followed,CHANGELOG.md:548; script 5cdb610 before e4631cf; raw data not opened here
+docs/prereg-part4.md,129,Wording of rates,departed and disclosed,Uses 2008-2017 and says why: docs/results-part4.md:14
+docs/prereg-part4.md,130,"""Still abroad in 2018"" in every title",departed and NOT disclosed,"Missing from docs/results-part4.md:1, docs/results-part4.md:158 and the tables of section 2; present in sections 3, 5 and 6. The top paragraph of the document does say it. No verdict"
+docs/prereg-part4.md,135,Seeds,followed,src/part4_folds.py:20
+docs/prereg-part4.md,160,"One pooled map over 18 folds, used everywhere",followed,"src/part4_final.py:47; resumen.json a = -0.847, b = 0.836"
+docs/prereg-part4.md,173,Pre-registered outputs published beside,followed,reports/probabilidades_prereg/
+docs/prereg-part4.md,184,Two sentences dropped from published copy,followed,Amendment dated after results and says so
+docs/rule-part4-addback.md,14,2018 members only; empty years in band 1-2,followed,src/rebuild.py:68
+docs/rule-part4-addback.md,18,Totals equal run (a) or stop,followed,"78,047,224 and 126,202 in both; src/part4_addback.py:69"
+docs/rule-part4-addback.md,21,"Core model, 18 departments",followed,src/part4_addback.py:72
+docs/rule-part4-addback.md,24,Three outputs,followed,All three files exist
+docs/rule-part4-addback.md,32,Each of three odds ratios above 1,followed,"Recomputed: 0.64, 0.43, 0.15, so it does not hold"
+docs/rule-part4-addback.md,36,"Kept, both runs shown",followed,docs/results-part4.md:207
+docs/rule-part4-addback.md,38,No reading rule for children,followed,docs/results-part4.md:207
+docs/rule-part4-addback.md,39,"No other output (crossings, rates) is recomputed",departed and NOT disclosed,"Crude rates by size band were computed and published: docs/results-part4.md:200. They are inside a paragraph marked descriptive, but nothing says the rule excluded them. They agree with the verdict"
+docs/prereg-extraction.md,4,Append-only,followed,Git: every version starts with the earlier text; first commit 6e399ed (12-16) before the first reads 5ecba22 (12-17)
+docs/prereg-extraction.md,13,Sets pinned by hash,followed,"representative.jsonl hash recomputed, 918f0740; the index hash changed, disclosed in Amendment 5"
+docs/prereg-extraction.md,15,Readers see only crops,not checkable,Claude's key files are private; blind checks are in data/eval/reads/claude/blind_check.tsv
+docs/prereg-extraction.md,20,Error <= 0.5% and upper <= 1.0% per reader,followed,"reports/extraction/scores.csv: three misses, Vision not testable"
+docs/prereg-extraction.md,22,Under 500 eligible is not testable,followed,docs/results-extraction.md:38
+docs/prereg-extraction.md,23,Vote above the best reader on the hard set,departed and disclosed,"A miss reported as ""not run"": docs/prereg-extraction.md:359"
+docs/prereg-extraction.md,26,Not testable if Vision is not,followed,docs/results-extraction.md:37
+docs/prereg-extraction.md,33,macOS version recorded,followed,data/eval/reads/vision/run.json:27
+docs/prereg-extraction.md,35,Qwen file hash and LM Studio version,departed and disclosed,docs/results-extraction.md:77
+docs/prereg-extraction.md,36,"Opus 5.5, sheets of 24",followed,data/eval/reads/claude/run.json:36; 288 sheets
+docs/prereg-extraction.md,37,Whole-row reader,followed,reports/extraction/scores.csv row row_qwen
+docs/prereg-extraction.md,42,Blank is wrong,followed,docs/results-extraction.md:14
+docs/prereg-extraction.md,45,"Page bootstrap, 2,000, stratified on the hard set",followed,scripts/m1_score.py:218
+docs/prereg-extraction.md,46,Larger of bootstrap and Wilson,followed,"Wilson recomputed at 3.5% and 2.8%, published 4.0% and 3.0%, so the larger is used"
+docs/prereg-extraction.md,48,Error types reported,followed,reports/extraction/error_types.csv
+docs/prereg-extraction.md,51,"Coverage, calibration, decoy rates, speed",departed and disclosed,"Missing at first, added by Amendment 4"
+docs/prereg-extraction.md,54,Eligible n listed,followed,docs/results-extraction.md:52
+docs/prereg-extraction.md,60,Vision's upper bound printed with its sentence,departed and disclosed,No counting round to compute it from: docs/results-extraction.md:39
+docs/prereg-extraction.md,66,Failed rounds do not count,departed and disclosed,"The first scoring used them; fixed by Amendment 4, both shown"
+docs/prereg-extraction.md,71,Review never changes a value,followed,docs/results-extraction.md:100
+docs/prereg-extraction.md,77,Decoy gate,followed,"Recomputed from run_result.json: Vision 79.9% to 84.5% out, Qwen from 97.6% in, row reader 52.4% out on the hard set"
+docs/prereg-extraction.md,79,At most 1% control disagreement,followed,"4 of 262 = 1.5%, so the verdicts are unused"
+docs/prereg-extraction.md,83,Share of columns with its interval (pages),departed and disclosed,Wilson over columns used: docs/results-extraction.md:85
+docs/prereg-extraction.md,89,Holm when a best representative reader is named,followed,No best reader is named on that set
+docs/prereg-extraction.md,102,"""Detectable but small"" label",followed,Never triggered: H2 is negative
+docs/prereg-extraction.md,104,One read per set,departed and disclosed,5 hard sheets read twice because they were not blind: data/eval/reads/claude/plan.md:67; docs/results-extraction.md:73
+docs/prereg-extraction.md,108,"Night window, cause committed before a re-run",not checkable,Commit times agree for the 5 sheets (949740d before a2fed3a); the window is not logged for every reader
+docs/prereg-extraction.md,111,Exclusions by status,followed,docs/prereg-extraction.md:238
+docs/prereg-extraction.md,121,Scorer committed first; refuses if the rule changed,departed and disclosed,Committed first (c1ad2ab); it does not refuse: docs/results-extraction.md:79
+docs/prereg-extraction.md,127,Result files under these names,departed and disclosed,Named so only after Amendment 4
+docs/prereg-extraction.md,139,"Verdict, then number, then limit; opened test departments said",followed,docs/results-extraction.md:18
+docs/prereg-extraction.md,146,Misses as misses,departed and disclosed,H2 is shown with both words: docs/results-extraction.md:33
+docs/prereg-extraction.md,153,Every fifth page plus hard pages; validation 10%,followed,docs/prereg-extraction.md:236; 132 pages in page_split.json
+docs/prereg-extraction.md,157,"Strata, at least 30 each, 2,500",followed,"Recounted: 2,500 cells, 28 strata, 8 to 289"
+docs/prereg-extraction.md,163,120 and 120 columns,followed,Recounted
+docs/prereg-extraction.md,166,10% decoys,followed,Recounted: 647
+docs/prereg-extraction.md,171,Compare with the old split,departed and disclosed,docs/prereg-extraction.md:249
+docs/prereg-extraction.md,173,"Labelled ""not independent of the Claude reader""",followed,docs/results-extraction.md:101
+docs/prereg-extraction.md,266,"10,000 pairs, seed 20261220, Wilson",followed,results/extraction/compensating.json:5; 0.53% (0.41 to 0.69)
+docs/prereg-extraction.md,268,Error model from four readers,departed and disclosed,"Three readers, since no Vision round counts: docs/results-extraction.md:65"
+docs/prereg-extraction.md,291,Seeded controls and packets,followed,"results/extraction/review.json: 262 controls, 60 items"
+docs/prereg-extraction.md,329,Both scorings kept,followed,reports/extraction/first_scoring/ and docs/results-extraction.md:133
+docs/prereg-reader.md,15,Train pages only,not checkable,"The training runs and models are not in the repository; the guard and its test are named in docs/prereg-reader.md, not run here"
+docs/prereg-reader.md,26,"Error <= 1.0%, upper <= 1.5%",followed,"28 of 2,500, Wilson upper recomputed 1.61%: miss"
+docs/prereg-reader.md,28,At least 50% of hard cells,followed,133 of 209
+docs/prereg-reader.md,29,ECE <= 0.02,followed,0.0038 in results/reader/run_result.json
+docs/prereg-reader.md,31,"Coverage interval above 0, error at most +0.1 point",followed,2.0 to 8.79; +0.034
+docs/prereg-reader.md,35,At or below Vision OCR,followed,36.4% against 38.8%
+docs/prereg-reader.md,36,Read against 0.5 point,followed,docs/results-reader.md:27
+docs/prereg-reader.md,40,Settings and three seeds,followed,config/reader.yaml:16
+docs/prereg-reader.md,44,"SVM retrained, own settings",followed,"309 of 2,500"
+docs/prereg-reader.md,51,Larger upper end,followed,SVM 15.04% (bootstrap) over 13.71% (Wilson)
+docs/prereg-reader.md,61,List of descriptive figures,followed,reports/reader/robustness.csv and sections 1 to 4 of docs/results-reader.md hold each item
+docs/prereg-reader.md,67,Within 0.1 point,followed,0.417% against 0.383%
+docs/prereg-reader.md,70,"Median seed, tie-break by validation error",followed,"Recomputed from seeds.csv: order 2, 1, 3, so seed 1"
+docs/prereg-reader.md,73,No ensemble or re-run,followed,Five runs in seeds.csv
+docs/prereg-reader.md,98,Five runs,followed,"reports/reader/seeds.csv, 5 rows; best epochs 11 to 24"
+docs/prereg-reader.md,101,Invalid output is wrong,followed,docs/results-reader.md:78
+docs/prereg-reader.md,106,Scorer committed with the rule,followed,Both in 68cabbb
+docs/prereg-reader.md,124,First read time recorded,followed,first_read_utc 2026-12-18T18:50:20
+docs/prereg-reader.md,132,A miss keeps the network out,followed,docs/results-desk.md:38
+docs/prereg-reader.md,152,Scores kept after the key changed,followed,docs/results-reader.md:103
+docs/prereg-desk.md,29,Replay of recorded readings only,followed,results/desk/run_result.json uses M1's recorded cost rates
+docs/prereg-desk.md,31,Router and explainer read no labels,followed,docs/prereg-desk.md:133
+docs/prereg-desk.md,34,Identical to M1's vote,followed,identity_differences empty on both sets; 76 and 80 columns
+docs/prereg-desk.md,36,"80% agreement, 0 invented",departed and disclosed,"A miss as first written, a pass after Amendment 1; both shown: docs/results-desk.md:19"
+docs/prereg-desk.md,54,"Figures by set and step, cost",followed,"docs/results-desk.md:45; 4.4 + 1,483.4 = 1,487.8"
+docs/prereg-desk.md,59,Prompt by hash,followed,Hash recomputed 694b6141
+docs/prereg-desk.md,64,50 or all; judge follows the protocol in two passes,departed and disclosed,Causes given in other words: docs/results-desk.md:109
+docs/prereg-desk.md,66,Pass A blind and committed before pass B,followed,ee71987 (14:03) before b817a47 (14:11)
+docs/prereg-desk.md,74,Phase 1 committed before the explainer,followed,d192b18 (13:28) before ebf716b (13:54)
+docs/prereg-desk.md,77,One explainer run,departed and disclosed,Two runs: docs/prereg-desk.md:153
+docs/prereg-desk.md,80,"Phase 2 once, with its checks",departed and disclosed,First try stopped on a path error: docs/prereg-desk.md:169
+docs/prereg-desk.md,85,Pushed at once,followed,c1a83f1
+docs/prereg-desk.md,96,Wilson interval shown,followed,"Recomputed: 4 of 4 is 51% to 100%, 0 of 4 is 0% to 49%"
+docs/prereg-desk.md,105,No rerun after a result,departed and disclosed,docs/prereg-desk.md:197
+docs/prereg-desk.md,126,Rule commit in every file,followed,rule_commit field in the JSON and CSV files read
+docs/prereg-desk.md,139,Site shows no explanations,followed,docs/results-desk.md:31
+docs/prereg-desk.md,144,Replays kept as site data,departed and disclosed,docs/results-desk.md:95
+docs/prereg-agent.md,10,80/80 split by kind,followed,"Sealed kinds recounted: 30, 10, 10, 8, 7, 8, 7. The sealed file was not opened"
+docs/prereg-agent.md,17,29 allow-listed tables,followed,Recounted in config/agent.yaml: 29
+docs/prereg-agent.md,23,Bar,followed,"29 of 40, miss; recounted from the rows of results/agent/sealed.json"
+docs/prereg-agent.md,24,Bar,followed,"35 of 45, miss"
+docs/prereg-agent.md,25,Bar,followed,"29 of 30, pass, recounted"
+docs/prereg-agent.md,26,Bar,followed,"29 of 29, pass"
+docs/prereg-agent.md,27,Bar,departed and disclosed,0 by the rule; its blind spot is in docs/results-agent.md:32
+docs/prereg-agent.md,28,Bar,followed,"1, miss"
+docs/prereg-agent.md,29,Bar,followed,"75 of 80, miss"
+docs/prereg-agent.md,32,"Temperature 0, at most 6 calls",followed,config/agent.yaml:4; largest count in the sealed rows is 6
+docs/prereg-agent.md,35,Baseline beside the agent,departed and disclosed,Precision corrected to 30 of 80 by Amendment 1
+docs/prereg-agent.md,42,Invalid output is a refusal,followed,docs/results-agent.md:45
+docs/prereg-agent.md,57,Unrefused small-cell answers listed,followed,trap_small_answered = 0
+docs/prereg-agent.md,60,Wilson intervals,followed,"5 recomputed, equal at 3 decimals"
+docs/prereg-agent.md,63,"At most 5 runs, only the prompt changes, each logged",followed,"Git 51d4433..04e5f45: no commit touches the loop, tools, scorer, bars or questions; five logged runs"
+docs/prereg-agent.md,67,Last prompt goes to the sealed half,followed,No prompt change after 0a38bc2
+docs/prereg-agent.md,69,One sealed run,not checkable,The marker file is outside the repository; open since the review
+docs/prereg-agent.md,94,Nothing excluded,followed,80 rows; 0 unavailable
+docs/prereg-agent.md,104,Sealed answers committed after the run,departed and disclosed,docs/results-agent.md:11
+docs/prereg-agent.md,111,Rule commit sidecars,followed,Six .rule files
+docs/prereg-agent.md,127,"Only recorded answers, labelled, no live demo",followed,site/src/desk/DeskTickets.tsx:53
+docs/prereg-error-budget.md,8,Counts stated first,followed,docs/prereg-error-budget.md:30
+docs/prereg-error-budget.md,51,0 columns off,followed,columns_off = 0
+docs/prereg-error-budget.md,53,22 to 58 moving draws,followed,40
+docs/prereg-error-budget.md,57,At least 180 of 200,followed,"200 of 200, 5 claims; equal to the published estimates"
+docs/prereg-error-budget.md,72,Departures from EVALS named first,followed,"All six stand in the rule itself, before any draw"
+docs/prereg-error-budget.md,111,Kept columns reported,followed,columns_kept_total = 0
+docs/prereg-error-budget.md,119,Seed and children,followed,src/budget_draws.py:15
+docs/prereg-error-budget.md,133,Draw 0 reproduces to 6 decimals,followed,reports/budget/refits/0; five estimates equal at 6 decimals
+docs/prereg-error-budget.md,142,Stop above 10 hours,followed,"timing.json: 1,535 s, 0 draws to refit"
+docs/prereg-error-budget.md,156,Rebuild gives the same manifest,not checkable,data/budget/ is not in the repository
+docs/prereg-error-budget.md,163,Downgrade wording if under 180,followed,Never triggered
+docs/prereg-error-budget.md,198,Rule commit everywhere,followed,Two .rule sidecars; rule_commit in claims.csv
+docs/prereg-error-budget.md,207,Each finding carries the line,followed,docs/results-part2.md:44; docs/results-prediction.md:17
+docs/prereg-error-budget.md,210,"What is not covered, (a) to (d)",followed,docs/results-error-budget.md:41

@@ -4,17 +4,24 @@ import hashlib
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 
 def digest(value: object) -> str:
-    """Return the SHA-256 of a table (names, types, values, order), of a file's bytes, or of another value's repr."""
+    """Return the SHA-256 of a table or array (types, shape, values, order), a file's bytes, or another value's repr."""
     if isinstance(value, pd.DataFrame):
         head = repr([(str(c), str(t)) for c, t in value.dtypes.items()]).encode()
         rows = pd.util.hash_pandas_object(value, index=False).to_numpy().tobytes()
         return hashlib.sha256(head + rows).hexdigest()
     if isinstance(value, Path):
         return hashlib.sha256(value.read_bytes()).hexdigest()
+    if isinstance(value, pd.Series):
+        return digest(value.to_frame())
+    if isinstance(value, np.ndarray):  # the repr of a long array leaves its middle out
+        if value.dtype.hasobject:
+            raise TypeError("an array of Python objects has no stable digest")
+        return hashlib.sha256(repr((value.dtype.str, value.shape)).encode() + value.tobytes()).hexdigest()
     return hashlib.sha256(repr(value).encode()).hexdigest()
 
 
@@ -35,4 +42,4 @@ def guard(folder: Path, parts: str, record: str = "inputs.json", **inputs: objec
         if changed:
             raise ValueError(f"{folder}: saved parts were made from other inputs ({', '.join(changed)})")
     folder.mkdir(parents=True, exist_ok=True)
-    stamp.write_text(json.dumps(now, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    stamp.write_text(json.dumps(now, indent=1, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")

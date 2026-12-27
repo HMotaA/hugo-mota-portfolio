@@ -18,15 +18,27 @@ h1 {
   font-size: clamp(1.75rem, 4vw, var(--font-display-size));
   line-height: var(--font-display-line-height);
   letter-spacing: var(--font-display-letter-spacing);
+  /* At 200% text the longest word is wider than a 320 px screen. */
+  overflow-wrap: break-word;
   margin: 0;
 }
 
 header,
 main,
-footer {
+footer,
+.section-nav {
   max-width: var(--space-content-max);
   margin: 0 auto;
   padding: var(--space-lg) var(--space-gutter);
+}
+
+/* The section links sit before main, so the skip link passes them; the space over the first section is its own. */
+.section-nav {
+  padding-block-end: 0;
+}
+
+main {
+  padding-block-start: 0;
 }
 
 a {
@@ -74,6 +86,36 @@ h3 {
 
 .skip-link:focus {
   transform: none;
+}
+
+/* Read by screen readers only: the line that says a section has loaded after a retry. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A wide table scrolls in its own box, so the page never scrolls sideways (WCAG 1.4.10 and 1.4.12). */
+.table-scroll {
+  overflow-x: auto;
+  container-type: inline-size;
+}
+
+/* Browsers centre the blocks inside a caption, not only its text; this keeps the caption's block at the start. */
+:where(.table-scroll) caption {
+  text-align: center;
+}
+
+/* A caption is as wide as its table; held to the box's width it can be read without scrolling. */
+.scroll-caption {
+  display: block;
+  position: sticky;
+  inset-inline-start: 0;
+  max-width: 100cqi;
 }
 
 /* The sections as one row of labels, like the stops on a ticket; each link is a 28 px target. */

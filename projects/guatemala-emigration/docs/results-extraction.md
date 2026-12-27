@@ -20,7 +20,11 @@ no part here.
 
 ## 1. The verdicts
 
-**The readers work, but not yet without a person.** Qwen and Claude read 97% to 98% of cells right, and many of the
+**What "representative" means here** (said plainly since 2026-12-26): the set is drawn from cells whose columns already added up,
+21,367 of the 22,619 count cells on test pages. Harder cells are in the hard set.
+
+**The readers work, but not yet without a person.** Qwen and Claude read 97% to 98% of cells right in the
+representative set, and 72% and 80% of the hard cells, and many of the
 cells both missed came as a crop that cut the number (section 5). None reaches the
 error bar unaided, so published values still need a human in the loop, as in the proof of concept (POC) that built
 them.
@@ -82,7 +86,10 @@ them.
 
 - **The column check accepts about two thirds of columns.** A column is accepted when every cell has two counting
   readers agreeing and the agreed values sum to the printed total: 63.3% (54.4 to 71.4) of the 120 test columns and
-  66.7% (57.8 to 74.5) of the 120 validation columns.
+  66.7% (57.8 to 74.5) of the 120 validation columns. **These two intervals are Wilson intervals over columns, but the rule
+  asked for resampling pages** (found 2026-12-26). Resampling pages gives 54% to 72% for the test columns and 54% to 81% for
+  the validation columns, which sit on only 9 pages. The shares and the verdict do not change
+  (`docs/checks/second-look/column_pages.py`).
 - **Two errors rarely cancel in a column sum.** Planting two errors drawn from the measured error types into two
   cells of a test column left the sum equal to the printed total in 0.53% (0.41 to 0.69) of 10,000 pairs
   (Amendment 2; descriptive, no bar). It says how often the check could accept two wrong cells, not how often
@@ -167,4 +174,6 @@ files byte for byte, with no warning in a log that caught a planted one.
 Three cells scored here were wrong in the published data (`docs/data-decisions.md` D-41): A8, San Marcos, row 26 in the
 representative set, and A5, Retalhuleu, rows 2 and 4 in a test column. Qwen, Claude and the whole-row reader had read all
 three correctly. The first was among the four corrections suggested in section 4. Another of those four, C2, Jutiapa, row
-15, also looks right and is still open (D-42). The scores above stay as they were (Amendment 5); no verdict would change.
+15, also looks right and is still open (D-42). The scores above stay as they were (Amendment 5); no verdict would change. On the corrected
+key each of the three readers has one wrong cell fewer (63, 50 and 282), so Qwen's 2.8% would print as 2.7% and Claude's
+2.2% as 2.1%; the bounds print the same (`docs/checks/m1-rescore/README.md`).

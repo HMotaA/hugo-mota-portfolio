@@ -8,7 +8,8 @@ import duckdb
 import pandas as pd
 
 from src import rebuild as rb
-from src.dataset import DEPT_CODES
+from src.cli import arguments
+from src.dataset import DEPT_CODES, locked_codes
 
 ITEMS = {"radio": "PCH9_A", "estufa": "PCH9_B", "televisor": "PCH9_C", "cable": "PCH9_D", "refrigeradora": "PCH9_E",
          "tanque_agua": "PCH9_F", "lavadora": "PCH9_G", "computadora": "PCH9_H", "internet": "PCH9_I",
@@ -70,9 +71,9 @@ def by_type(counts: pd.DataFrame, patterns: pd.DataFrame, dev: set[int]) -> pd.D
 
 def main(argv: list[str]) -> int:
     """CLI: raw crosswalk patterns_csv test_json out_csv; development aggregates per type only; prints totals."""
-    raw, crosswalk, patterns_csv, test_json, out_csv = (Path(a) for a in argv)
-    names = json.loads(test_json.read_text(encoding="utf-8"))["test_departments"]
-    dev = set(DEPT_CODES.values()) - {DEPT_CODES[n] for n in names}
+    given = arguments(argv, "raw crosswalk patterns_csv test_json out_csv")
+    raw, crosswalk, patterns_csv, test_json, out_csv = (Path(a) for a in given)
+    dev = set(DEPT_CODES.values()) - locked_codes(test_json)
     con = duckdb.connect()
     rb.load(con, raw, crosswalk)
     rb.household_traits(con)

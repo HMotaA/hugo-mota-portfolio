@@ -7,6 +7,7 @@ from scipy.optimize import linear_sum_assignment
 from src import gmm_types as gt
 from src import household_types as ht
 from src import lca
+from src.suppress import complementary
 
 MIN_SHOWN = 50
 RURAL = 2
@@ -66,18 +67,4 @@ def expected(rows: pd.DataFrame, post_types: np.ndarray, high: list[int], keys: 
 
 def suppress(t: pd.DataFrame, minimum: float) -> pd.DataFrame:
     """Hide cells under `minimum`, then complementary cells (as emigrant_tables.suppress, with this minimum)."""
-    out = t.astype(float).where(t >= minimum)
-    changed = True
-    while changed:
-        changed = False
-        for axis in (1, 0):
-            lines = out if axis == 1 else out.T
-            for label, line in lines.iterrows():
-                if line.isna().sum() == 1 and line.notna().any():
-                    col = line.dropna().idxmin()
-                    if axis == 1:
-                        out.loc[label, col] = np.nan
-                    else:
-                        out.loc[col, label] = np.nan
-                    changed = True
-    return out
+    return complementary(t.astype(float).where(t >= minimum))

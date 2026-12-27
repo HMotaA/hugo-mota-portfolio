@@ -7,8 +7,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.dataset import DEPT_CODES
+from src.cli import arguments
+from src.dataset import DEPT_CODES, locked_codes
 from src.emigrant_years import FIRST_YEAR, LAST_YEAR, NOT_DECLARED
+from src.suppress import complementary
 
 MIN_CELL = 10
 SPLIT_YEAR = 2012
@@ -22,11 +24,15 @@ def load(path: Path, depts: set[int]) -> pd.DataFrame:
     m = pd.read_csv(path, usecols=["DEPARTAMENTO", "AREA", "PEI3", "PEI4", "PEI5"], dtype="int64",
                     encoding="utf-8-sig")
     m = m[m["DEPARTAMENTO"].isin(depts) & (m["PEI5"].between(FIRST_YEAR, LAST_YEAR) | (m["PEI5"] == NOT_DECLARED))]
-    edad = pd.cut(m["PEI4"], [-1, 14, 17, 29, 44, np.inf], labels=AGE_BANDS).astype(str)
+    edad = pd.cut(m["PEI4"], [-1, 14, 17, 29, 44, np.inf], labels=AGE_BANDS)
     periodo = np.select([m["PEI5"] <= SPLIT_YEAR, m["PEI5"] <= LAST_YEAR], PERIODS[:2], PERIODS[2])
-    return pd.DataFrame({"sexo": m["PEI3"].map({1: "hombre", 2: "mujer"}), "edad": edad,
-                         "departamento": m["DEPARTAMENTO"], "area": m["AREA"].map({1: "urbana", 2: "rural"}),
-                         "periodo": periodo}).reset_index(drop=True)
+    out = pd.DataFrame({"sexo": m["PEI3"].map({1: "hombre", 2: "mujer"}), "edad": edad.astype(str),
+                        "departamento": m["DEPARTAMENTO"], "area": m["AREA"].map({1: "urbana", 2: "rural"}),
+                        "periodo": periodo}).reset_index(drop=True)
+    unknown = [c for c in ("sexo", "area") if out[c].isna().any()] + (["edad"] if edad.isna().any() else [])
+    if unknown:  # a count by group would leave these emigrants out without a word
+        raise ValueError(f"codes outside the dictionary in: {', '.join(unknown)}")
+    return out
 
 
 def crosstab(df: pd.DataFrame, keys: list[str]) -> pd.DataFrame:
@@ -43,31 +49,15 @@ def crosstab(df: pd.DataFrame, keys: list[str]) -> pd.DataFrame:
 def suppress(t: pd.DataFrame) -> pd.DataFrame:
     """Hide cells under MIN_CELL, then the complementary cells; returns nullable integers (hidden = <NA>).
 
-    Complementary rule: in any row or column with exactly one hidden cell and another cell showing, also hide that
-    line's smallest shown cell (first in order on a tie); repeat until no line has a single hidden cell.
+    The complementary rule is that of src/suppress.py.
     """
-    out = t.astype(float).where(t >= MIN_CELL)
-    changed = True
-    while changed:
-        changed = False
-        for axis in (1, 0):
-            lines = out if axis == 1 else out.T
-            for label, line in lines.iterrows():
-                if line.isna().sum() == 1 and line.notna().any():
-                    col = line.dropna().idxmin()
-                    if axis == 1:
-                        out.loc[label, col] = np.nan
-                    else:
-                        out.loc[col, label] = np.nan
-                    changed = True
-    return out.astype("Int64")
+    return complementary(t.astype(float).where(t >= MIN_CELL)).astype("Int64")
 
 
 def main(argv: list[str]) -> int:
     """CLI: migracion_csv test_json out_dir; writes one CSV per table (development departments only)."""
-    path, test_json, out_dir = argv
-    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
-    dev = set(DEPT_CODES.values()) - {DEPT_CODES[n] for n in names}
+    path, test_json, out_dir = arguments(argv, "path test_json out_dir")
+    dev = set(DEPT_CODES.values()) - locked_codes(test_json)
     df = load(Path(path), dev)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)

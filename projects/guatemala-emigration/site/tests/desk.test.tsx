@@ -41,7 +41,8 @@ describe("Desk", () => {
   it("shows twelve ticket outlines and a status line while loading", () => {
     vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>(() => undefined)));
     const { container } = render(<Desk base="/" />);
-    expect(screen.getByRole("status").textContent).toBe("Loading the recorded answers");
+    expect(screen.getByText("Loading the recorded answers")).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toBe("");
     const blank = container.querySelector(".desk-blank");
     expect(blank?.getAttribute("aria-hidden")).toBe("true");
     expect(blank?.querySelectorAll(".desk-blank-ticket")).toHaveLength(BLANK_TICKETS);
@@ -56,7 +57,7 @@ describe("Desk", () => {
     expect(container.querySelector(".desk-lead")?.textContent).toBe(
       "These 12 answers were recorded from the one sealed run of the study's assistant, which missed 4 of the 7 " +
         "bars set before it ran: exact numbers, right sources, following the wording rules and a valid answer format every " +
-        "time. They were chosen from the answers that passed every check, and each one is shown as recorded. The full " +
+        "time. They were chosen from the 60 of 80 answers that passed every automatic check, and each one is shown as recorded. The 20 that failed are not shown. The full " +
         "run and its scores are in the agent results.",
     );
     expect(screen.getByRole("link", { name: "the agent results" }).getAttribute("href")).toBe(AGENT_RESULTS);
@@ -64,7 +65,8 @@ describe("Desk", () => {
       "https://github.com/HMotaA/hugo-mota-portfolio/blob/feat/guatemala-emigration/projects/guatemala-emigration/docs/results-agent.md",
     );
     expect(container.querySelector(".desk-lead")?.nextElementSibling?.className).toBe("desk-tickets");
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByText("Loading the recorded answers")).toBeNull();
+    expect(screen.getByRole("status").textContent).toBe("");
   });
 
   it("says no answer is published and links the agent results when the file is missing", async () => {

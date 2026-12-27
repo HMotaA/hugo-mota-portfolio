@@ -60,46 +60,60 @@ def classify(got: list[int], value: int, neighbours: list[int]) -> str:
     return "wrong"
 
 
-def main(argv: list[str]) -> int:
-    """CLI: [work_dir]; draw the pool, test each box, write the CSV and apply the 2% stop rule."""
-    work = Path(argv[0]) if argv else ROOT / "data" / "work"
-    values = confirmed_values()
-    boxes = [json.loads(line) for line in (work / "boxes.jsonl").read_text(encoding="utf-8").splitlines()]
-    pool = [
-        b
-        for b in boxes
-        if b["image"] == "page"
-        and b["box"] is not None
-        and (b["cuadro"], b["departamento"], b["fila"], b["variable"]) in values
-    ]
-    sample = random.Random(SEED).sample(  # noqa: S311 - a seeded audit sample, not security
-        pool, min(POOL_SIZE, len(pool))
-    )
-    words: dict[int, list[dict]] = {}
-    rows, result = [], Counter()
-    for b in sample:
-        if b["page"] not in words:
-            words[b["page"]] = grid.split_tokens(grid.load(work / "mh" / "tm" / f"p{b['page']:03d}.tsv"))
-        key = (b["cuadro"], b["departamento"], b["fila"], b["variable"])
-        near = [values[k] for k in ((key[0], key[1], key[2] + d, key[3]) for d in (-1, 1)) if k in values]
-        got = numbers_in(words[b["page"]], b["box"])
-        verdict = classify(got, values[key], near)
-        result[verdict] += 1
-        rows.append(
-            {
-                "cell": b["cell"],
-                "source": b["source"],
-                "page": b["page"],
-                "value": values[key],
-                "ocr_in_box": " ".join(map(str, got)),
-                "verdict": verdict,
-            }
-        )
+def cell_key(b: dict) -> tuple[str, str, int, str]:
+    """Return a box's table, department, row and variable."""
+    return b["cuadro"], b["departamento"], b["fila"], b["variable"]
+
+
+def box_row(b: dict, words: list[dict], values: dict[tuple[str, str, int, str], int]) -> dict:
+    """Return the CSV row of one box: the numbers the OCR has inside it against the confirmed value."""
+    cuadro, dept, fila, variable = cell_key(b)
+    near = [values[k] for k in ((cuadro, dept, fila + d, variable) for d in (-1, 1)) if k in values]
+    got = numbers_in(words, b["box"])
+    value = values[cell_key(b)]
+    return {
+        "cell": b["cell"],
+        "source": b["source"],
+        "page": b["page"],
+        "value": value,
+        "ocr_in_box": " ".join(map(str, got)),
+        "verdict": classify(got, value, near),
+    }
+
+
+def confirmed_boxes(path: Path, values: dict[tuple[str, str, int, str], int]) -> list[dict]:
+    """Return the boxes on a rendered page whose cell has a confirmed value; raise when there is none to test."""
+    boxes = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    pool = [b for b in boxes if b["image"] == "page" and b["box"] is not None and cell_key(b) in values]
+    if not pool:
+        raise ValueError(f"{path} holds no box of a confirmed cell: nothing to test")
+    return pool
+
+
+def write_rows(rows: list[dict]) -> None:
+    """Write the tested boxes in cell order."""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(sorted(rows, key=lambda r: r["cell"]))
+
+
+def main(argv: list[str]) -> int:
+    """CLI: [work_dir]; draw the pool, test each box, write the CSV and apply the 2% stop rule."""
+    work = Path(argv[0]) if argv else ROOT / "data" / "work"
+    values = confirmed_values()
+    pool = confirmed_boxes(work / "boxes.jsonl", values)
+    sample = random.Random(SEED).sample(  # noqa: S311 - a seeded audit sample, not security
+        pool, min(POOL_SIZE, len(pool))
+    )
+    words = {
+        page: grid.split_tokens(grid.load(work / "mh" / "tm" / f"p{page:03d}.tsv"))
+        for page in {b["page"] for b in sample}
+    }
+    rows = [box_row(b, words[b["page"]], values) for b in sample]
+    result = Counter(r["verdict"] for r in rows)
+    write_rows(rows)
     bad = result["wrong"] + result["one row off"]
     summary = {
         "pool": len(pool),

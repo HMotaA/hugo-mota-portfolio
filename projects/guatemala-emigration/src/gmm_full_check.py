@@ -13,7 +13,7 @@ from sklearn.mixture import GaussianMixture
 from src import gmm_types as gt
 from src import predict_base as pb
 from src import types_muni as tm
-from src.dataset import DEPT_CODES
+from src.dataset import locked_codes
 from src.step9 import test_frames
 from src.themes import load_config
 
@@ -65,8 +65,7 @@ def main(argv: list[str]) -> int:
     if len(argv) != N_ARGS:
         raise ValueError("usage: dataset_all geo themes test_json assignment_csv out_dir")
     data_csv, geo_csv, themes_json, test_json, assign_csv, out_dir = argv
-    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
-    codes = {DEPT_CODES[n] for n in names}
+    codes = locked_codes(test_json)
     tr, te = test_frames(pd.read_csv(data_csv), pd.read_csv(geo_csv), load_config(Path(themes_json)), codes)
     xtr, _ = pb.standardise(tr, te, tm.INPUTS)
     table = bic_table(xtr)
@@ -80,7 +79,7 @@ def main(argv: list[str]) -> int:
     out_path.mkdir(parents=True, exist_ok=True)
     table.to_csv(out_path / "full_cov.csv", index=False)
     pd.DataFrame(out["cuotas"]).to_csv(out_path / "full_cov_cuotas.csv", index=False)
-    (out_path / "full_cov_resumen.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n",
+    (out_path / "full_cov_resumen.json").write_text(json.dumps(out, indent=1, sort_keys=True, allow_nan=False) + "\n",
                                                     encoding="utf-8")
     print(json.dumps({"ari_k2": round(out["ari_k2"], 4), "k_mejor_full": out["k_mejor_full"],  # noqa: T201 - one result line
                       "lectura": out["lectura"]}))

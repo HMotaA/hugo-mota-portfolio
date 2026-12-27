@@ -73,7 +73,7 @@ It still passes the calibration rule, and the other two models never used this c
 
 - **A second program, written from scratch and run blind, agrees** (`docs/checks/part4-replication/`): SDs of 0.591 and 0.818, and the same four conditions pass Holm.
 - **The search kept its starting values,** 0.60 and 0.80: its last step did not improve the score by more than the noise. The second program puts the best at 0.59 and 0.82, 0.10 score units better. The coefficients differ by
-  at most 0.045 standard errors.
+  at most 0.045 standard errors. By the same exact criterion, the worst of the 18 fits that leave a department out is 0.22 units short (`docs/checks/fit-audit/`).
 - **Made-up data with known answers** (`validacion.csv`): the usual call finds a department SD of 0.46 with few rows and 0.0006 when the same data are split into many sparse rows, and says "converged" both times. The
   corrected search gives 0.4639 in both.
 - **The department SD itself is uncertain:** 95% interval 0.39 to 0.95.

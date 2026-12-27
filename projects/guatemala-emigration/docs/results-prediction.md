@@ -7,7 +7,8 @@ not used.
 
 ## Answer
 
-**In development, no model beat the baseline that uses only earlier emigration (b).** The 4 test departments,
+**In development, no model beat the baseline that uses only earlier emigration (b).** That baseline is the department's rate; a municipality's own history, tried later, does far
+better (section "A municipality's own history"). The 4 test departments,
 opened once afterwards, **question** that finding (step 9 below). The rule needed a gain of at least 0.5 points in
 mean absolute error with a 95% interval above zero. The best gain was +0.32 points (−0.13 to +0.72, 95% interval):
 "no detectable improvement at this sample size". How large a gain could it have detected? By simulation (computed
@@ -57,7 +58,7 @@ prediction is 1.28 points below the mean municipal share (calibration-in-the-lar
 - **GP limits (C3).** The automatic input weighting switched some inputs off, with their length scales at the
   1,000 upper bound: Labour in 16 of 18 folds and Age in 11. In the seed rerun, the noise level sat at its 10⁻⁶
   floor in 39 of 108 fits. There the GP fits training points almost exactly, so its intervals come from the kernel
-  alone. (e)'s 90% coverage is 78.6% in development (too narrow) and 95.2% on the 63 shown test municipalities. In the stored notes, earlier
+  alone. (e)'s 90% coverage is 78.6% in development (too narrow; a replication found that the optimiser missed a better fit in 2 of 18 folds, and with it coverage is 81.2%, inside the limits, while the slope still fails) and 95.2% on the 63 shown test municipalities. In the stored notes, earlier
   emigration's length scale in (e) reached its 0.01 floor in fold 9: the department-label failure above. The seed
   rerun hit the 0.01 floor in 4 of 108 fits, on input 9. That is earlier emigration in (e) or distance to the
   capital in e_lineal; the log does not say which model.
@@ -77,8 +78,8 @@ prediction is 1.28 points below the mean municipal share (calibration-in-the-lar
   but the intervals are approximate.
 - **Test better than development (F2).** All six models miss by less on the test departments than in development
   (for example (d): 2.03 against 3.25 points). Two development departments, 13 and 9 (55 municipalities), carry
-  much of the development error. Without them, development MAE is 2.4 to 3.1 points, close to the test values. The
-  4 test departments are easier, not the models better.
+  much of the development error. Without them, development MAE is 2.4 to 3.1 points, close to the test values. So
+  the likely reason is that the 4 test departments are easier, not that the models are better; 4 departments can't show which.
 
 ## Checks
 
@@ -98,8 +99,9 @@ distance to the capital (17) and earlier emigration (17). No theme index passes 
 emigration; it agrees with the per-theme models only in pointing at geography and earlier emigration.
 
 **Errors per held-out department** (`reports/prediccion/errores_departamento.csv`, mean absolute error in points):
-- Department 13 (31 municipalities, the largest fold) has the largest misses for every model: 5.7 (e, linear) to
-  9.5 (a); department 9 (24 municipalities) is next, 5.0 to 8.1.
+- Department 13 (31 municipalities, the largest fold) has the largest misses for (a) and (b), and large ones
+  for every model: 5.7 (e, linear) to 9.5 (a). Department 9 (24 municipalities) follows, 5.0 to 8.1, the largest for
+  (e). The largest are in department 17 for (c), 7.1, and in department 8 for (d) and (e, linear), 6.5.
 - Model (c) fails on department 17 (12 municipalities): 7.1 points against 0.75 to 1.6 for the others; its fixed part
   extrapolates badly there. Model (d) fails on department 8 (8 municipalities): 6.5 against 1.7 for (a).
 - No model is best everywhere, which is what the wide intervals of the comparison already say.
@@ -140,7 +142,8 @@ suppression rule withholds them over all 65. "Calibrated" is still the pre-regis
 - Taken together, the richer models may help a little, but 18 + 4 departments cannot show it at the
   pre-registered bar. The honest claim is: "no detectable improvement over earlier emigration in development; the
   test departments lean towards the richer models (gradient boosting and the multilevel model)".
-- On the test departments (b) is the model that fails calibration (slope 1.46 over the 63 shown), while (c) and both GP variants pass.
+- On the test departments (b) fails calibration (slope 1.46 over the 63 shown), while (c) and both GP variants pass.
+  (a) also fails by the rule, but it predicts one value for every municipality, so its slope is not read.
   This reverses the development pattern and is read only as a warning that 4 departments make calibration unstable.
 - No model or rule changes because of these numbers, and nothing is refitted.
 
@@ -198,13 +201,44 @@ fires; the minimum detectable effect (MDE) is the gain at which it fires in 80% 
   of (b)'s 3.45-point error, to be found reliably. Even if the observed gains were the true ones, the rule would have
   fired only 15% (boosting) to 20% (GP with the linear mean) of the time. "No model beat (b)" therefore says the
   design could not detect gains of the size seen; it does not show that the richer models do not help.
-- The MDE exceeds the 0.5-point bar for every model: the interval condition, not the bar, sets what can be detected.
+- The MDE exceeds the 0.5-point bar for every model. For most, the interval condition sets what can be detected. For
+  e-linear, the best model, the bar matters as much: on the 251 shown rows the bar alone gives 0.70 points, the interval alone
+  0.67 and both together 0.72, against 0.70 on all 266 (computed after, 2026-12-26; `docs/checks/second-look/detectable_gain.py`).
 - **Limits:** the simulation treats the 18 departments as exchangeable and resamples them with their observed
   municipality counts; it uses the errors already read, so it is descriptive, not pre-registered.
 - **Checks:** the accepted code's output is byte-identical to an independent reference run, and a rerun gives the
   same hash. For 100 samples each of (d) and e_lineal, the rule applied directly at municipality level, just above
   and just below each sample's threshold, agreed in 400 of 400 cases. The run printed no warnings; a warning planted
   through the same capture path was found (ds-audit C1).
+
+## A municipality's own history predicts far better (exploratory, computed after, 2026-12-26)
+
+The baseline (b) knows only the department's 1992–2002 rate. The 2018 census also dates departures from 2002, so each municipality's share of households
+with someone who left in 2002–2007 can be built. Rule and code: `docs/checks/municipal-history/` (rule committed at 4c00b33, before any relation with the
+outcome was computed; amended at 90cc498 after a restart). Development departments only.
+
+| Model | MAE, points | Gain over (b), 95% interval | Calibrated |
+|---|---|---|---|
+| (b) department's 1992–2002 rate | 3.45 | — | yes |
+| (h) the municipality's own 2002–2007 history, alone | 2.04 | +1.41 (0.75 to 1.97) | yes |
+| The department's 2002–2007 rate | 3.05 | +0.40 (−0.07 to 0.81) | yes |
+
+- **It passes the 0.5-point rule,** which no published model did in development. It also passes when households with departures in both periods are left out, +0.81 (0.38 to 1.18),
+  and for 2009–2018, +1.27 (0.63 to 1.81). The judge recomputed the main result by three other routes: errors of 1.99 to 2.04.
+- **With a place's past known, 2002 conditions do add:** the multilevel model with history misses by 1.40 points, +0.64 (0.35 to 0.94) better than history alone, and both
+  Gaussian processes pass the rule too; boosting, +0.48 (0.20 to 0.76), just does not. A simple model with
+  history and all 12 conditions reaches 1.46, so the gain is not only the form of the models.
+- **Nobody could have used it in 2002 or in 2008.** The history comes from the same 2018 census as the outcome. It is a benchmark, not a forecast.
+- **Uneven reporting could make part of this gain: roughly a fifth,** at the unevenness the 2018 census suggests, where 90% of municipalities list between 22% and 78% of their emigrants. It
+  could make all of it only if places listed anywhere from about 9% to 91%. The census cannot rule that out, because it does not show households that never declare an emigrant.
+- **The same households are not counted twice:** with history from one half of a municipality's households and the outcome from the other, the gain is 1.35 points, and it passes the rule in all 200
+  random splits.
+- **Part of the gain is newer and more local data.** Of the 1.41 points, 0.40 comes with the department's own 2002–2007 rate and 1.01 with the municipal detail. The 2002 report gives
+  no emigration by municipality. The gain is smaller without the three departments that carry most of it (0.79).
+- **What it means for "Answer" above:** no 2002 condition added detectably to the *department's* earlier emigration. The municipality's own past predicts better than either. That fits places that persist, but does not show why: distance, land or networks would leave the same trace.
+- **With that history held fixed,** the urban share keeps its association, −0.18 (−0.25 to −0.10), and it survives a Holm adjustment over six tests. Corrected for noise in the history it is −0.16 (−0.22 to −0.10). The border distance
+  falls to half. Education changes sign, and the department's earlier emigration is no longer distinguishable from zero. This is another question: where emigration was higher than a place's past
+  suggests. History comes after 2002, so this is not an effect of the urban share.
 
 ## The three promised sensitivity runs (2026-12-26)
 
@@ -224,7 +258,9 @@ Gain over (b), earlier emigration alone, in points of mean absolute error:
 
 Five of the 15 gains changed (*) by the rule. For (c), the sign flips in every run, from −0.01 to between 0.03 and 0.09:
 no signal in either. The Gaussian process (e) without split municipalities, and the one mean (a) in the upper-bound
-run, are now worse than (b) with an interval below 0. Scores, slopes and coverage are in
+run, are now worse than (b) with an interval below 0. For the Gaussian process this is at the edge, not firm: with better optimised fits its interval ends at 0.00
+(`docs/checks/replication-2/`, computed after). In the main run, too, two of its 18 folds had stopped early: at their best the error is 3.91 points, not 3.95, and it still does not beat (b)
+(`docs/checks/fit-audit/`). Scores, slopes and coverage are in
 `reports/sensibilidad/puntajes.csv`.
 
 **Warnings.** The Gaussian process again printed convergence warnings: length scales and the noise level at their

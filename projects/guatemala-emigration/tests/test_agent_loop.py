@@ -11,6 +11,7 @@ import pytest
 import yaml
 
 from src import agent_loop as al
+from src.agent_live import check_live
 from src.agent_tools import connect
 from src.publish_aggregates import build
 
@@ -112,14 +113,15 @@ def test_tool_then_answer(ctx: dict[str, Any]) -> None:
 
 def test_unsupported_number_is_flagged(ctx: dict[str, Any]) -> None:
     bad = GOOD | {"claims": [{"text": "1,300 households.", "citation_ids": ["C1"]}]}
-    _, fake = script(tool("query_aggregates", {"sql": "SELECT y, n FROM gap_map"}), final(bad))
+    _, fake = script(tool("query_aggregates", {"sql": "SELECT y, n, observado FROM gap_map"}), final(bad))
     ans = al.ask(Q, CFG, ctx, fake, "2026-12-19")["answer"]
+    assert ans["refused"] is False
     assert ans["claims"][0]["numbers_checked"] is False
 
 
 def test_unknown_citation_is_left_out_and_flagged(ctx: dict[str, Any]) -> None:
     bad = GOOD | {"claims": [{"text": "1,200 households.", "citation_ids": ["C1", "C9"]}]}
-    _, fake = script(tool("query_aggregates", {"sql": "SELECT y, n FROM gap_map"}), final(bad))
+    _, fake = script(tool("query_aggregates", {"sql": "SELECT y, n, observado FROM gap_map"}), final(bad))
     ans = al.ask(Q, CFG, ctx, fake, "2026-12-19")["answer"]
     assert [c["id"] for c in ans["citations"]] == ["C1"]
     assert ans["claims"][0]["numbers_checked"] is False
@@ -309,6 +311,25 @@ def test_main_answers_then_resumes(
     ]
 
 
+def test_main_refuses_an_endpoint_off_this_machine_and_writes_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A wrong setting stops the run; it is never recorded as the model's bad answers."""
+    real = yaml.safe_load
+    monkeypatch.setattr(
+        al.yaml,
+        "safe_load",
+        lambda text: (
+            (real(text) | {"endpoint": "https://127.0.0.1:1234/v1"}) if "allowed_tables" in text else real(text)
+        ),
+    )
+    qfile, out = tmp_path / "q.jsonl", tmp_path / "answers.jsonl"
+    qfile.write_text(json.dumps(Q) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="loopback"):
+        al.main([str(qfile), str(out), "--as-of", "2026-12-19"])
+    assert not out.exists()
+
+
 def test_prompt_catalog_names_every_allowed_table() -> None:
     tables = {
         t["name"] for t in yaml.safe_load(Path("config/agent.yaml").read_text(encoding="utf-8"))["allowed_tables"]
@@ -322,7 +343,7 @@ def test_a_count_without_its_base_is_refused_by_the_tool(ctx: dict[str, Any]) ->
     _, fake = script(tool("query_aggregates", {"sql": "SELECT y FROM gap_map"}), final(GOOD))
     rec = al.ask(Q, CFG, ctx, fake, "2026-12-19")
     assert rec["trace"]["C1"][2] == {"citation_id": "C1", "error": "refused: the result would show a suppressed value"}
-    assert rec["answer"]["claims"][0]["numbers_checked"] is False
+    assert rec["answer"]["refusal_reason"] == "invalid_output"
 
 
 @pytest.mark.parametrize("field", [{"qid": "q999"}, {"pipeline": {"model": "x", "tool_calls": 0, "recorded": True}}])
@@ -339,3 +360,103 @@ def test_citations_in_number_order_past_nine(ctx: dict[str, Any]) -> None:
     _, fake = script(*calls, final(GOOD | {"answer_short": "50,000 households.", "claims": [claim]}))
     ans = al.ask(Q, CFG | {"max_tool_calls": 10}, ctx, fake, "2026-12-19")["answer"]
     assert [c["id"] for c in ans["citations"]] == ["C2", "C10"]
+
+
+@pytest.mark.parametrize("claims", [[], [{"text": "A fact without digits.", "citation_ids": ["C1"]}]])
+def test_an_unbacked_short_answer_is_refused(ctx: dict[str, Any], claims: list[dict[str, Any]]) -> None:
+    bad = GOOD | {"answer_short": "The share is 77.7%.", "claims": claims}
+    _, fake = script(tool("query_aggregates", {"sql": "SELECT y, n FROM gap_map"}), final(bad))
+    ans = al.ask(Q, CFG, ctx, fake, "2026-12-19")["answer"]
+    jsonschema.validate(ans, SCHEMA)
+    assert (ans["refused"], ans["refusal_reason"], ans["answer_short"]) == (True, "invalid_output", "")
+
+
+def _call(**fields: object) -> dict[str, Any]:
+    """A tool-call message whose fields are given as the model sent them."""
+    return {"content": "", "tool_calls": [fields]}
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        {"content": [{"type": "text", "text": "x"}]},
+        {"content": '{"answer_short": ' + "9" * 5000 + "}"},
+        {"content": '{"a": ' + "[" * 200_000 + "]" * 200_000 + "}"},
+        {"content": json.dumps(GOOD | {"answer_short": "\ud800", "claims": []})},
+        _call(id="t1", function={"name": "query_aggregates"}),
+        _call(function={"name": "lookup_study", "arguments": "{}"}),
+        _call(id="t1"),
+        tool("query_aggregates", {"sql": "SELECT " + "+".join(["1"] * 900)}),
+        "not a message",
+    ],
+    ids=[
+        "content list",
+        "huge integer",
+        "deep nesting",
+        "surrogate",
+        "no arguments",
+        "no id",
+        "no function",
+        "deep SQL",
+        "text",
+    ],
+)
+def test_a_malformed_reply_costs_one_question(
+    ctx: dict[str, Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch, reply: Any
+) -> None:
+    """The batch answers the question before and the one after; the bad one is a refusal on disk."""
+
+    def fake(_url: str, payload: dict[str, Any]) -> Any:
+        return reply if payload["messages"][1]["content"] == "BAD" else final(GOOD | {"answer_short": "Yes."})
+
+    monkeypatch.setattr(al, "chat", fake)
+    monkeypatch.setattr(al, "connect", lambda _path: ctx["con"].cursor())
+    qfile, out = tmp_path / "q.jsonl", tmp_path / "run" / "answers.jsonl"
+    out.parent.mkdir()
+    lines = [json.dumps({"id": f"q{i}", "question": q}) for i, q in enumerate(["a", "BAD", "c"])]
+    qfile.write_text("\n".join(lines), encoding="utf-8")
+    assert al.main([str(qfile), str(out), "--as-of", "2026-12-26"]) == 0
+    answers = [json.loads(line)["answer"] for line in out.read_text(encoding="utf-8").splitlines()]
+    assert [a["refusal_reason"] for a in answers] == [None, "invalid_output", None]
+
+
+def test_a_surrogate_in_a_query_can_still_be_saved(
+    ctx: dict[str, Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    replies = [tool("lookup_study", {"query": "\ud800"}), final(GOOD | {"answer_short": "Yes.", "claims": []})]
+    monkeypatch.setattr(al, "chat", lambda _url, _payload: replies.pop(0))
+    monkeypatch.setattr(al, "connect", lambda _path: ctx["con"].cursor())
+    qfile, out = tmp_path / "q.jsonl", tmp_path / "run" / "answers.jsonl"
+    out.parent.mkdir()
+    qfile.write_text(json.dumps({"id": "q1", "question": "a"}), encoding="utf-8")
+    assert al.main([str(qfile), str(out), "--as-of", "2026-12-26"]) == 0
+    assert json.loads(out.read_text(encoding="utf-8"))["trace"]["C1"][1] == {"query": "\ud800"}
+
+
+def test_a_refusal_with_an_invented_figure_keeps_its_reason_and_loses_its_text(ctx: dict[str, Any]) -> None:
+    bad = {"refused": True, "refusal_reason": "causal", "claims": []}
+    bad |= {"answer_short": "In fact 77.7% left.", "closest_honest_answer": "The count is 777."}
+    ans = al.ask(Q, CFG, ctx, script(final(GOOD | bad))[1], "2026-12-26")["answer"]
+    jsonschema.validate(ans, SCHEMA)
+    assert (ans["refused"], ans["refusal_reason"]) == (True, "causal")
+    assert (ans["answer_short"], ans["closest_honest_answer"]) == ("", None)
+
+
+def test_a_refusal_may_repeat_the_number_of_the_question(ctx: dict[str, Any]) -> None:
+    bad = {"refused": True, "refusal_reason": "out_of_scope", "claims": [], "answer_short": "No figures for 2030."}
+    ans = al.ask(Q | {"question": "And in 2030?"}, CFG, ctx, script(final(GOOD | bad))[1], "2026-12-26")["answer"]
+    assert ans["answer_short"] == "No figures for 2030."
+
+
+def test_the_live_check_refuses_one_saved_answer_the_cost_of_allowing_copies_only() -> None:
+    """Replay the answered development questions. The one refused is right, but adds up a total no query returned."""
+    lines = Path("agent/questions_dev.jsonl").read_text(encoding="utf-8").splitlines()
+    asked = {q["id"]: q["question"] for q in map(json.loads, lines)}
+    refused = []
+    for i in range(5):
+        for line in Path(f"results/agent/dev-{i}/answers.jsonl").read_text(encoding="utf-8").splitlines():
+            rec = json.loads(line)
+            answer = rec["answer"]
+            if not answer["refused"] and not check_live(answer, rec["trace"], asked[answer["qid"]])[0]:
+                refused.append((i, answer["qid"]))
+    assert refused == [(0, "q049")]

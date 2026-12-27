@@ -1,9 +1,9 @@
-# Results, Part 4: how often people with given traits left, 2008–2017 (2026-12-14)
+# Results, Part 4: how often people with given traits left in 2008–2017 and were still abroad in 2018 (2026-12-14)
 
 **Source tables:** `reports/probabilidades/` (amended, the main result), `reports/probabilidades_prereg/`
 (pre-registered map, kept for comparison), `reports/robustez/`. **Code:** `src/person_years.py` and
 `src/part4_*.py` / `src/part4_*.R` (briefs B-028 to B-047, logged in `briefs/LOG.md`). **Rules:** `docs/prereg-part4.md`, committed 2026-12-13 before any model was scored, with Amendment 1
-(2026-12-14, after results). **Scope:** the 18 development departments; the 4 test departments are opened once, in
+(2026-12-14, after results). **Who is counted:** people aged 10 to 59 in each year. **Scope:** the 18 development departments; the 4 test departments are opened once, in
 section 6.
 
 **How to read every number here.** A rate is "people with these traits in 2008–2017 left at about X% a year": the
@@ -114,7 +114,7 @@ published; the amended one is the main result. Refitting the pooled map with eac
 | | Pre-registered map (3 departments) | Amended map (18 departments) |
 |---|---|---|
 | Map (a, b) | 0.336, 0.948 | −0.847, 0.836 |
-| Predicted departures, 2008–2017 | 199,966 (+58%) | 117,883 (−6.6%) |
+| Predicted departures, 2008–2017, still abroad in 2018 | 199,966 (+58%) | 117,883 (−6.6%) |
 | Cells whose observed rate is inside the 95% interval | from 0% to 44%, by table | from 67% to 90%, by table |
 
 The last row is descriptive, computed after: these are the development cells the model was fitted on, so it is a
@@ -165,7 +165,7 @@ because the municipal inputs (urban share and the indices) absorb part of it; no
 high-emigration departments several times predict much more; the percentile interval keeps that skew. The observed
 rate is below the interval's lower end in 74 of 286 published cells, and above its upper end in 8.
 
-## 4. Associations adjusted for the other listed traits (odds ratios)
+## 4. Associations with leaving and still being abroad in 2018, adjusted for the other listed traits (odds ratios)
 
 **Corrected on 2026-12-26: the municipal rows below were wrong.** The published fit had lost its department effect while reporting convergence (`docs/checks/part4-variance/`). The rows about people do not
 change. Corrected rates are 0.76 to 1.22 times the published ones, all inside the published intervals, which came from the faulty fit. The municipal rows are superseded by these, with the same kind of interval: earlier emigration 1.69 (1.20–2.39), Holm p = 0.024; education
@@ -177,6 +177,12 @@ From the logistic model on all 18 development departments, before the recalibrat
 (`reports/probabilidades/coeficientes.csv`; 95% intervals from mgcv's Bayesian covariance). The map multiplies every
 log odds ratio by b = 0.836, so each odds ratio after the map is its value here raised to 0.836 (for example, 0.23
 becomes 0.29). Each one compares groups that share the other listed traits; none is an effect.
+
+**These intervals are too narrow to read as uncertainty.** They assume that each association is the same in every
+department, and it is not: the crude odds ratio of women against men runs from 0.06 in department 7 to 0.50 in department 1
+(`reports/probabilidades/cruce_8.csv`, computed after). "If an association may differ by department", at the end of this section, gives wider ones: the main patterns by
+sex, age and rural home hold, and no municipal input survives Holm. "Survives" in the last column means with the intervals
+of this table only.
 
 | Trait | Compared with | Odds ratio (95% interval) | Holm (municipal inputs only) |
 |---|---|---|---|
@@ -209,7 +215,8 @@ and 126,202 departures in 2008–2017, equal to the main run), with each househo
 in it in 2018, gives odds ratios against 1–2 members of 0.64 (CI 0.63 to 0.65) for 3–4, 0.43 (CI 0.42 to 0.44) for
 5–6 and 0.151 (CI 0.147 to 0.154) for 7 or more, against 4.57, 7.34 and 7.24 with the add-back. Crude rates in
 the development departments without the add-back fall from 2.23 to 0.74 departures per 1,000 person-years from the
-smallest band to the largest (`reports/robustez/sin_reagregar_tasas_crudas.csv`). Under the rule fixed before the
+smallest band to the largest (`reports/robustez/sin_reagregar_tasas_crudas.csv`; the rule excluded other outputs, so these rates
+are an extra check). Under the rule fixed before the
 run, size does not hold. The two counts are biased in opposite directions by construction: with the add-back, every
 person who left counts in a household that includes them; without it, each one counts in a household that leaves
 out themselves and every other emigrant, and a household whose 2018 members were all born later falls in the 1–2
@@ -226,10 +233,50 @@ the line without it (p = 0.051), so it is not read. The published fit had lost i
 services 0.03, housing 0.01 and the urban share 0.15. Published outputs: `reports/robustez/sin_reagregar_*.csv`.
 
 **Municipal inputs** (12 per-SD coefficients, descriptive, computed after; Holm adjustment across the 12): earlier
-emigration (adjusted p < 0.0001), the education index (p = 0.002) and the farm-work index (p = 0.0006) survive; the
+emigration (adjusted p < 0.0001), the education index (p = 0.002) and the farm-work index (p = 0.0006) survive with the intervals above; the
 urban share (p = 0.17), services (p = 0.09) and housing (p = 0.07) do not. These are the published values, superseded by the correction at the top of this section. The urban share keeps the direction found in
 Part 2 (more urban, fewer departures). Earlier emigration varies only between the 18 departments, so it is a between-department
 association resting on 18 values, as in Part 2.
+
+### If an association may differ by department (descriptive, computed after; 2026-12-26)
+
+An examiner's review said that the intervals above are too narrow, because the 18 departments differ. The same two checks as
+in Part 2 were run on the same model (`docs/checks/cluster-intervals/part4_departments.py`; its method was committed at
+24c9e43, before any of these fits):
+- **Leaving out one department at a time:** 18 refits, jackknife intervals, t with 17 degrees of freedom.
+- **A random slope:** the association may differ by department, for four terms chosen in advance.
+
+The full refit gives the published table back. Only the 18 development departments were read. All 23 fits converged; R's one
+warning says that it used a single core.
+
+| Trait | Published | Leaving out departments | Random slope |
+|---|---|---|---|
+| Woman, against man | 0.23 (0.23–0.23) | 0.23 (0.17–0.31) | 0.25 (0.19–0.34) |
+| Age 20–24, against 10–14 | 10.0 (9.7–10.3) | 10.0 (6.6–15.2) | |
+| Age 45–49, against 10–14 | 2.6 (2.5–2.8) | 2.6 (2.0–3.5) | |
+| Rural home | 1.25 (1.23–1.27) | 1.25 (1.16–1.35) | |
+| Maya, Spanish-speaking, against Mayan-speaking | 0.72 (0.70–0.74) | 0.72 (0.60–0.87) | |
+| Ladino, against Maya, Mayan-speaking | 0.99 (0.97–1.01) | 0.99 (0.74–1.33) | |
+| Household of 5–6 people, against 1–2 | 7.3 (7.1–7.6) | 7.3 (6.6–8.2) | |
+| 3 or more children under 10, against none | 0.42 (0.42–0.43) | 0.42 (0.37–0.49) | |
+
+| Municipal input, per SD | Published | Corrected, leaving out departments | Holm | Corrected, random slope |
+|---|---|---|---|---|
+| Earlier emigration 1992–2002 | 1.76 (1.51–2.04) | 1.69 (0.96–2.99) | 0.67 | |
+| Education index | 1.49 (1.21–1.85) | 1.35 (1.06–1.72) | 0.21 | 1.50 (1.03–2.17) |
+| Farm-work index | 1.43 (1.20–1.70) | 1.35 (1.07–1.71) | 0.16 | 1.32 (1.04–1.67) |
+| Urban share | 0.78 (0.63–0.97) | 0.71 (0.49–1.03) | 0.67 | 0.78 (0.60–1.02) |
+
+- **What holds for groups of people:** the differences by sex, by age up to 50–54, by rural home and for
+  Spanish-speaking Maya households keep intervals that exclude 1. So do household size and children, but how size is counted still decides those (above), so they stay reported and
+  not read.
+- **What does not hold for groups of people:** households of "other" identity (1.10; now 0.78 to 1.55), the oldest
+  age band (0.85; now 0.50 to 1.45), and 2014, 2016 and 2018 against 2008. For 2015 and 2017 the published intervals already
+  included 1.
+- **Municipal inputs:** none of the 12 survives Holm when departments are left out. With the model's own intervals, corrected, four do: earlier emigration, education, farm work and the urban share.
+- **A fault corrected the same day:** the first version of this table gave spreads near 0 for the slopes of farm work and the urban share. That was the lost variance again. They are 0.24 and 0.25.
+- **The published table stays as it is.** The rates in section 3 do not use these intervals: theirs already resample whole
+  departments.
 
 ## 5. Robustness, people who left and were still abroad in 2018 (prereg §5; all with the amended map; `reports/robustez/`)
 
@@ -249,7 +296,7 @@ lost its department effect. Run (b) is still not a proven upper bound.
 
 **Adult schooling (extended model, crossing 9), "possibly shaped by who left":** schooling is the highest level
 among household members aged 25 and over in 2018, after the emigrants had gone. Men 20–29 in households whose adults
-had no schooling or only pre-primary left at 1.24% a year, against 0.21% where an adult had secondary school or more (model 0.65% and
+had no schooling or only pre-primary left at 1.23% a year, against 0.21% where an adult had secondary school or more (model 0.65% and
 0.25%). The "no adult aged 25+ or not declared" group is not a schooling level and is not read: for men 30–44 it
 shows 16.4% a year on 4,351 person-years, because a household whose only adult left has, by construction, no adult
 left to report.
@@ -298,7 +345,7 @@ so this is not a clean holdout for the outcome's municipal level (`docs/design-p
   time is partly recall.
 - **Traits are 2018 values** applied back to 2008–2017. Household size, children and schooling are measured after the
   emigrants left; size is rebuilt with them added back (section 4).
-- **No outside check:** no published figure gives departures per person-year to compare with; the totals tie to the
+- **No outside check of the rates** (for how much the census misses, see `docs/checks/undercount/README.md`): no published figure gives departures per person-year to compare with. Blanton (2026, *Population Research and Policy Review* 45, 29) finds that this census and apprehensions at the US border move together over time (r = 0.90) and rank departments in a similar order, which supports the timing and the broad geography, not the level; the totals tie to the
   census file.
 - **No person-level reading.** A rate for a group is a pattern for the group, not a fact about any person in it
   (prereg Amendment 2, 2026-12-19: published wording).

@@ -12,6 +12,8 @@ from typing import Any
 import numpy as np
 from PIL import Image, ImageFilter
 
+from src.cli import arguments
+
 ALPHABET = "0123456789,"
 HEIGHT, WIDTH = 32, 160
 IMAGE_NDIM = 2
@@ -80,6 +82,37 @@ def augment(gray: np.ndarray, rng: np.random.Generator) -> np.ndarray:
     return out.copy()
 
 
+def load_set_cells(eval_dir: Path) -> dict[str, set[str]]:
+    """Return the cell ids of every evaluation set (SET_FILES), one JSON Lines file each, of cells or of columns."""
+    out: dict[str, set[str]] = {}
+    for name in SET_FILES:
+        records = map(json.loads, (eval_dir / f"{name}.jsonl").read_text(encoding="utf-8").splitlines())
+        out[name] = {i for rec in records for i in (rec["cell_ids"] if "cell_ids" in rec else [rec["cell_id"]])}
+    return out
+
+
+def refuse_evaluation_pages(
+    page_of: dict[str, Any], pages: dict[str, str], set_cells: dict[str, set[str]], split: str
+) -> None:
+    """Raise if a page of this split holds a cell of an evaluation set that the split must not see."""
+    guarded = SET_FILES if split == "train" else ("representative", "hard_set", "columns_test")
+    for name in guarded:
+        for cell_id in sorted(set_cells.get(name, set())):
+            # str(None) == "None" is not a page key, so missing ids fail the check and are ignored.
+            if pages.get(str(page_of.get(cell_id))) == split:
+                raise ValueError(f"page {page_of[cell_id]} holds {name} cell {cell_id} and is a {split} page")
+
+
+def trainable(row: dict[str, Any]) -> str | None:
+    """Return the WEIGHTS key of a verified cell with a box and a value, else None; raise on an unknown status."""
+    if row["box"] is None or row["value"] is None or not str(row["estado"]).startswith("verificado"):
+        return None
+    key = str(row["estado"]).split(":")[0]
+    if key not in WEIGHTS:
+        raise ValueError(f"unknown estado {row['estado']!r} for {row['cell_id']}")
+    return key
+
+
 def load_cells(
     index: list[dict[str, Any]],
     pages: dict[str, str],
@@ -90,23 +123,11 @@ def load_cells(
     """Return the trainable cells of one split, sorted by cell id; raise if any evaluation page sits in it."""
     if split not in ("train", "validation"):
         raise ValueError(f"split must be 'train' or 'validation', got {split!r}")
-    page_of = {row["cell_id"]: row["page"] for row in index}
-    guarded = SET_FILES if split == "train" else ("representative", "hard_set", "columns_test")
-    for name in guarded:
-        for cell_id in sorted(set_cells.get(name, set())):
-            # str(None) == "None" is not a page key, so missing ids fail the check and are ignored.
-            if pages.get(str(page_of.get(cell_id))) == split:
-                raise ValueError(f"page {page_of[cell_id]} holds {name} cell {cell_id} and is a {split} page")
+    refuse_evaluation_pages({row["cell_id"]: row["page"] for row in index}, pages, set_cells, split)
     out: list[dict[str, Any]] = []
     for row in index:
-        if pages.get(str(row["page"])) != split or row["box"] is None or row["value"] is None:
-            continue
-        if not str(row["estado"]).startswith("verificado"):
-            continue
-        key = str(row["estado"]).split(":")[0]
-        if key not in WEIGHTS:
-            raise ValueError(f"unknown estado {row['estado']!r} for {row['cell_id']}")
-        if drop_a1 and key == "verificado A1":
+        key = trainable(row)
+        if pages.get(str(row["page"])) != split or key is None or (drop_a1 and key == "verificado A1"):
             continue
         name = hashlib.sha256(row["cell_id"].encode("utf-8")).hexdigest()[:20]
         out.append(
@@ -123,16 +144,11 @@ def load_cells(
 
 def main(argv: list[str]) -> int:
     """CLI: [index_jsonl page_split_json eval_dir]; prints cell counts and id hashes per split."""
-    index_path, split_path, eval_dir = [Path(a) for a in (argv or DEFAULT_ARGS)]
+    given = arguments(argv or DEFAULT_ARGS, "index_path split_path eval_dir")
+    index_path, split_path, eval_dir = (Path(a) for a in given)
     index = [json.loads(line) for line in index_path.read_text(encoding="utf-8").splitlines()]
     pages = json.loads(split_path.read_text(encoding="utf-8"))["pages"]
-    set_cells: dict[str, set[str]] = {}
-    for name in SET_FILES:
-        ids: set[str] = set()
-        for line in (eval_dir / f"{name}.jsonl").read_text(encoding="utf-8").splitlines():
-            rec = json.loads(line)
-            ids.update(rec["cell_ids"] if "cell_ids" in rec else [rec["cell_id"]])
-        set_cells[name] = ids
+    set_cells = load_set_cells(eval_dir)
     result: dict[str, Any] = {}
     for split in ("train", "validation"):
         cells = load_cells(index, pages, set_cells, split)

@@ -40,5 +40,6 @@ def frame(cells: pd.DataFrame, inputs: pd.DataFrame, keys: list[str], drop_unlis
     c = collapse(cells, keys, drop_unlisted)
     out = c.merge(inputs, on="muni_2002", how="left", validate="many_to_one")
     if out[INPUTS].isna().any().any():
-        raise ValueError("municipality without 2002 inputs")
+        missing = sorted(out.loc[out[INPUTS].isna().any(axis=1), "muni_2002"].unique().tolist())
+        raise ValueError(f"municipality without 2002 inputs: {missing}")
     return out

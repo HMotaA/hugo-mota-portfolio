@@ -12,6 +12,7 @@ import pandas as pd
 from scipy.special import logit
 
 from src import predict_base as pb
+from src.cli import arguments
 from src.predict_glmm import model_c
 from src.predict_ml import model_d, model_e
 from src.themes import load_config
@@ -80,7 +81,9 @@ def compare(pred: pd.DataFrame, seed: int) -> pd.DataFrame:
 
 def main(argv: list[str]) -> int:
     """CLI: data geo themes r_script neighbours out_dir; writes predictions, scores, comparison and notes."""
-    data_csv, geo_csv, themes_json, r_script, neighbours, out_dir = argv
+    data_csv, geo_csv, themes_json, r_script, neighbours, out_dir = arguments(
+        argv, "data_csv geo_csv themes_json r_script neighbours out_dir"
+    )
     depts = sorted(pd.read_csv(data_csv)["departamento"].unique().tolist())
     seeds = [int(s.generate_state(1)[0]) for s in np.random.SeedSequence(pb.SEED).spawn(4)[3].spawn(len(depts))]
     jobs = [(data_csv, geo_csv, themes_json, r_script, neighbours, d, s) for d, s in zip(depts, seeds, strict=True)]
@@ -95,7 +98,8 @@ def main(argv: list[str]) -> int:
     sc, cp = scores(pred), compare(pred, pb.SEED)
     sc.to_csv(out / "puntajes.csv", index=False)
     cp.to_csv(out / "comparacion.csv", index=False)
-    (out / "ajustes.json").write_text(json.dumps(notes, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    report_text = json.dumps(notes, indent=1, sort_keys=True, allow_nan=False)
+    (out / "ajustes.json").write_text(report_text + "\n", encoding="utf-8")
     print(json.dumps({"supera_b": cp.loc[cp["supera_b"], "modelo"].tolist()}))  # noqa: T201 - one result line
     return 0
 

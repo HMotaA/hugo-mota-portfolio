@@ -1,4 +1,5 @@
 // The scroll map's step text (M8, B-082; step 5 B-090), built from the site data so no number is typed.
+import { boardRows } from "../board/DepartureBoard";
 import type { Board, Gap, Years } from "../data/types";
 
 export interface MapStep {
@@ -11,6 +12,10 @@ const P2 = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFracti
 const P1 = new Intl.NumberFormat("en", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const N = new Intl.NumberFormat("en");
 const LATE_FROM = 2013;
+// What the README says of the gap map (finding 3); the step and the table both carry it.
+export const GAP_CAVEAT =
+  "Those with less in Alta Verapaz are one department-wide difference, and the model missed its calibration limits: " +
+  "places to look at, not findings.";
 
 /** Year label and count for each shown national year, the undeclared bin left out. */
 function declared(years: Years): [string, number][] {
@@ -22,7 +27,7 @@ function declared(years: Years): [string, number][] {
 
 /** The scroll map's steps, each a heading and one paragraph from the data; the fifth only with gap data. */
 export function mapSteps(board: Board, years: Years, gap: Gap | null = null): MapStep[] {
-  const [a, b, c] = board.departamentos;
+  const [a, b, c] = boardRows(board);
   const pct = (p: number) => `${P2.format(p)}%`;
   const dec = declared(years);
   const total = dec.reduce((s, [, v]) => s + v, 0);
@@ -60,7 +65,7 @@ export function mapSteps(board: Board, years: Years, gap: Gap | null = null): Ma
     {
       n: 5,
       heading: "More or less than predicted",
-      text: `Against what each municipality's 2002 conditions predicted, ${N.format(k.more)} had more emigration in 2008 to 2018 and ${N.format(k.less)} had less, at the ${gap.nivel}% level; ${N.format(k.none)} show no clear gap. ${N.format(k.hidden)} are hatched: too few to publish. The ${N.format(test)} municipalities of the four test departments were opened earlier in the study, so they are not a fresh test.`,
+      text: `At the ${gap.nivel}% level, ${N.format(k.more)} municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted, ${N.format(k.less)} less and ${N.format(k.none)} no clear gap. ${N.format(k.hidden)} are hatched: too few to publish. ${GAP_CAVEAT} ${N.format(test)} are in the four test departments, opened earlier: not a fresh test.`,
     },
   ];
 }

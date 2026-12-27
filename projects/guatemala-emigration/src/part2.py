@@ -11,6 +11,9 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from src.cli import arguments
+from src.fits import finite
+from src.predict_base import complete
 from src.rlog import run_rscript
 from src.themes import build_indices, load_config
 
@@ -55,19 +58,20 @@ def model_frame(data: pd.DataFrame, geo: pd.DataFrame, config: dict[str, Any]) -
             x["m_" + c] = x.groupby("departamento")[c].transform("mean")
     x["y"] = data["hogares_emig_2008_2018"].to_numpy()
     x["n"] = data["hogares"].to_numpy()
+    complete(x[[*cols, "departamento", "y", "n"]])
     return x
+
+
+def theme_terms(theme: str, extra: list[str]) -> list[str]:
+    """Return a theme's variables, its parents', the extra ones, then the department mean of each but EARLIER."""
+    own = NODES[theme] + [c for p in PARENTS[theme] for c in NODES[p]] + extra
+    return own + ["m_" + c for c in own if c != EARLIER]
 
 
 def model_specs() -> list[tuple[str, list[str]]]:
     """One (name, terms) per theme: its variables, its parents' variables, department means; plus two direct models."""
-    specs = []
-    for theme, parents in PARENTS.items():
-        vars_ = NODES[theme] + [c for p in parents for c in NODES[p]]
-        specs.append((theme, vars_ + ["m_" + c for c in vars_ if c != EARLIER]))
-    for theme in ["Geography", "Identity"]:
-        vars_ = NODES[theme] + [c for p in PARENTS[theme] for c in NODES[p]] + [EARLIER]
-        specs.append((theme + "_directo", vars_ + ["m_" + c for c in vars_ if c != EARLIER]))
-    return specs
+    specs = [(theme, theme_terms(theme, [])) for theme in PARENTS]
+    return specs + [(f"{theme}_directo", theme_terms(theme, [EARLIER])) for theme in ("Geography", "Identity")]
 
 
 def fit(frame: pd.DataFrame, specs: list[tuple[str, list[str]]], r_script: Path, engine: str) -> pd.DataFrame:
@@ -77,7 +81,9 @@ def fit(frame: pd.DataFrame, specs: list[tuple[str, list[str]]], r_script: Path,
         frame.to_csv(t / "d.csv", index=False)
         (t / "s.tsv").write_text("".join(f"{n}\t{','.join(v)}\n" for n, v in specs), encoding="utf-8")
         run_rscript(["Rscript", str(r_script), str(t / "d.csv"), str(t / "s.tsv"), str(t / "o.csv"), engine])
-        return pd.read_csv(t / "o.csv")
+        out = pd.read_csv(t / "o.csv")
+    finite(out[["estimado", "ee"]].to_numpy(), sum(len(v) for _, v in specs), "model estimates")
+    return out
 
 
 def subsets(depts: list[int], n_sub: int, drop: int, seed: int) -> list[tuple[int, ...]]:
@@ -108,7 +114,8 @@ def summarise(main: pd.DataFrame, subs: list[pd.DataFrame], specs: list[tuple[st
 
 def main(argv: list[str]) -> int:
     """CLI: dataset_csv geo_csv themes_json r_script out_csv; prints a one-line JSON summary."""
-    data_csv, geo_csv, themes_json, r_script, out_csv = (Path(a) for a in argv)
+    given = arguments(argv, "data_csv geo_csv themes_json r_script out_csv")
+    data_csv, geo_csv, themes_json, r_script, out_csv = (Path(a) for a in given)
     data = pd.read_csv(data_csv)
     frame = model_frame(data, pd.read_csv(geo_csv), load_config(themes_json))
     specs = model_specs()

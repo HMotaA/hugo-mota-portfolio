@@ -50,6 +50,9 @@ def one(job: tuple[int, tuple[int, ...], str]) -> dict[str, Any]:
 
 def main(argv: list[str]) -> int:
     """Run every subset refit in parallel and write the check JSON."""
+    if len(argv) != 2:  # noqa: PLR2004 - the two paths of the usage line
+        print("usage: scripts/m4_subset_check.py <scratch_dir> <out_json>", file=sys.stderr)
+        return 2
     scratch, out_json = argv[0], Path(argv[1])
     Path(scratch).mkdir(parents=True, exist_ok=True)
     drops = subsets(sorted(frame()["departamento"].unique().tolist()), N_SUB, DROP, SEED)
@@ -59,7 +62,7 @@ def main(argv: list[str]) -> int:
     warned = [r["subset"] for r in rows if r["warned_nans_dev_resids"]]
     bad = [r["subset"] for r in rows if not r["all_finite"]]
     print(json.dumps({"fits": len(rows), "warned": warned, "nonfinite": bad}))
-    return 0
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":

@@ -1,9 +1,11 @@
 // Tests for site/src/map/useMapData.ts (M8, B-083): the committed files served by a fake fetch.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { act, renderHook, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { DATA_PATHS, loadMapData, useMapData } from "../src/map/useMapData";
+
+afterEach(cleanup);
 
 const files: Record<string, string> = Object.fromEntries(
   Object.values(DATA_PATHS).map((p) => [p, readFileSync(resolve(process.cwd(), "public", p), "utf8")]),

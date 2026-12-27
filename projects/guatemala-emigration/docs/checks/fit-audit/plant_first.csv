@@ -1,0 +1,10 @@
+case,fault_planted,criterion_gap,limit,detail,called,right
+"bam discrete, 252 rows",False,0.0015,0.1,"reported convergence True; department SD 0.5491, best 0.5503; municipality SD 0.7725, best 0.7745",ok,True
+"bam discrete, 1,512,000 sparse rows",True,30.7698,0.1,"reported convergence True; department SD 0.0022, best 0.5503; municipality SD 0.9394, best 0.7745",wrong,True
+Urban theme model as published,False,0.0,0.1,best department SD 0.6704,ok,True
+"the same, department SD 0.02",True,45.6715,0.1,best department SD 0.6703,wrong,True
+"mixture, 4 types, 3 steps from one start",True,0.0,1.0,,ok,False
+"mixture, 2 types, 20 starts",False,1.0935,1.0,,wrong,False
+"latent classes, 5 steps from one start",True,134940.0514,1.0,,wrong,True
+"latent classes, 11 long runs",False,0.0,1.0,one start of the study's own rule is 0.18 short,ok,True
+"Gaussian process, 2 steps from one start",True,111.9096,0.1,,wrong,True

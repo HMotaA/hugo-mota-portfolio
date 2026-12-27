@@ -82,7 +82,8 @@ def main(argv: list[str]) -> int:
         "coef_convergio": info["convergio"],
         "tamano_se_sostiene": size_holds(comparison),
     }
-    (out / "sin_reagregar_resumen.json").write_text(json.dumps(summary, sort_keys=True) + "\n", encoding="utf-8")
+    report_text = json.dumps(summary, sort_keys=True, allow_nan=False)
+    (out / "sin_reagregar_resumen.json").write_text(report_text + "\n", encoding="utf-8")
     sys.stdout.write(json.dumps(summary, sort_keys=True) + "\n")
     return 0
 

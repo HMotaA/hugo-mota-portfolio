@@ -1,0 +1,14 @@
+{
+ "refits": 1500,
+ "median": 0.841,
+ "quartiles": [
+  0.25,
+  0.94
+ ],
+ "share_at_least_0.8": 0.523,
+ "median_of_200_range_95": [
+  0.56,
+  0.9
+ ],
+ "test_pass_rate": 0.74
+}

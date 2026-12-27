@@ -69,9 +69,11 @@ describe("ScrollMap states", () => {
   it("shows a loading line first, then the stage, legend, five steps and the ecological sentence", async () => {
     serve();
     const { container } = render(<ScrollMap base="/b/" />);
-    expect(screen.getByRole("status").textContent).toBe("Loading the map");
+    expect(screen.getByText("Loading the map")).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toBe("");
     await waitFor(() => expect(container.querySelector("svg.map-stage")).not.toBeNull());
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByText("Loading the map")).toBeNull();
+    expect(screen.getByRole("status").textContent).toBe("");
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Where and when");
     expect(container.querySelectorAll(".map-steps > li")).toHaveLength(5);
     expect(container.querySelector(".map-legend")).not.toBeNull();
@@ -125,6 +127,7 @@ describe("ScrollMap steps", () => {
     const { container } = render(<ScrollMap base="/b/" />);
     await waitFor(() => expect(container.querySelector("svg.map-stage")).not.toBeNull());
     const current = () => container.querySelector('.map-steps > li[aria-current="step"]')?.getAttribute("data-step");
+    await waitFor(() => expect(FakeIO.last?.els).toHaveLength(5));
     act(() => FakeIO.last?.show(2, 1));
     act(() => FakeIO.last?.show(3, 0.35));
     expect(current()).toBe("2");
@@ -137,6 +140,7 @@ describe("ScrollMap steps", () => {
     serve();
     const { container } = render(<ScrollMap base="/b/" />);
     await waitFor(() => expect(container.querySelector("svg.map-stage")).not.toBeNull());
+    await waitFor(() => expect(FakeIO.last?.els).toHaveLength(5));
     act(() => FakeIO.last?.show(3));
     act(() => FakeIO.last?.none());
     expect(container.querySelector('.map-steps > li[aria-current="step"]')?.getAttribute("data-step")).toBe("3");
@@ -152,7 +156,7 @@ describe("ScrollMap steps", () => {
 });
 
 describe("ScrollMap table", () => {
-  it("toggles the figures as three tables with captions", async () => {
+  it("toggles the figures as five tables with captions", async () => {
     serve();
     const { container } = render(<ScrollMap base="/b/" />);
     await waitFor(() => expect(container.querySelector("svg.map-stage")).not.toBeNull());
@@ -163,7 +167,7 @@ describe("ScrollMap table", () => {
     expect(button.getAttribute("aria-expanded")).toBe("true");
     expect(button.textContent).toBe("Hide the figures");
     const tables = screen.getAllByRole("table");
-    expect(tables).toHaveLength(3);
+    expect(tables).toHaveLength(5);
     const rows = [...(tables[0]?.querySelectorAll("tbody tr") ?? [])].map((r) => r.textContent);
     expect(rows).toHaveLength(22);
     expect(rows[0]).toBe("Huehuetenango11.2825,487");
@@ -171,10 +175,10 @@ describe("ScrollMap table", () => {
     const yrs = [...(tables[1]?.querySelectorAll("tbody tr") ?? [])].map((r) => r.textContent);
     expect(yrs[0]).toBe("200813,584");
     expect(yrs[11]).toBe("Not declared12,368");
-    expect(tables[2]?.querySelector("caption")?.textContent).toBe(
+    expect(tables[3]?.querySelector("caption")?.textContent).toBe(
       "Municipalities by 2008–2018 emigration against the 2002 prediction (90% level)",
     );
-    expect([...(tables[2]?.querySelectorAll("tbody tr") ?? [])].map((r) => r.textContent)).toEqual([
+    expect([...(tables[3]?.querySelectorAll("tbody tr") ?? [])].map((r) => r.textContent)).toEqual([
       "More than predicted15",
       "Less than predicted10",
       "No clear gap289",

@@ -22,6 +22,8 @@ from typing import Any
 
 import numpy as np
 
+from src.cli import arguments
+
 ROUNDS = {"r1": 1, "r2": 2, "r3": 3}
 NO_CUENTA = "no cuenta"
 BOX_BUG = (("D1", "Retalhuleu", 4), ("D1", "Suchitepéquez", 4))  # (cuadro, departamento, column index), round 2
@@ -188,10 +190,8 @@ def page_split(cells: list[Cell], hard_ids: set[str]) -> dict[int, str]:
     test = set(pages[::5]) | {c["page"] for c in cells if c["cell_id"] in hard_ids}
     rest = [p for p in pages if p not in test]
     size = round(VALIDATION_SHARE * len(rest))
-    validation = {int(p) for p in np.random.default_rng(SPLIT_SEED).choice(rest, size, replace=False)}
-    split = {p: "test" for p in test}
-    split.update({p: ("validation" if p in validation else "train") for p in rest})
-    return split
+    validation = np.random.default_rng(SPLIT_SEED).choice(rest, size, replace=False).tolist()
+    return dict.fromkeys(test, "test") | dict.fromkeys(rest, "train") | dict.fromkeys(validation, "validation")
 
 
 def digits(value: int) -> str:
@@ -320,13 +320,28 @@ def column_set(
     ]
 
 
+def count_train_cells(cells: list[Cell], split: dict[int, str]) -> int:
+    """Return how many verified cells with a box sit on train pages; raise if fewer than MIN_TRAIN_CELLS."""
+    n = sum(1 for c in cells if split.get(c["page"]) == "train" and verified(c) and c["box"] is not None)
+    if n < MIN_TRAIN_CELLS:
+        raise RuntimeError(f"train holds {n} cells, fewer than {MIN_TRAIN_CELLS}")
+    return n
+
+
+def decoys_of(
+    cells: list[Cell], sets: dict[str, list[Cell]], split: dict[int, str], rng: np.random.Generator
+) -> list[dict[str, str]]:
+    """Draw each set's decoys in turn, from verified cells that sit in no set and are no earlier set's decoy."""
+    used = {c["cell_id"] for rows in sets.values() for c in rows}
+    drawn = {name: decoy_pool(cells, rows, used, split, rng) for name, rows in sets.items()}
+    return [{"set": name, "cell_id": i} for name, ids in drawn.items() for i in ids]
+
+
 def draw_sets(cells: list[Cell], hard_ids: set[str], checks: dict[ColumnKey, int]) -> dict[str, Any]:
     """Return the page split, train cell count, representative rows, both column sets and the decoy pools."""
     by_id = {c["cell_id"]: c for c in cells}
     split = page_split(cells, hard_ids)
-    train_cells = sum(1 for c in cells if split.get(c["page"]) == "train" and verified(c) and c["box"] is not None)
-    if train_cells < MIN_TRAIN_CELLS:
-        raise RuntimeError(f"train holds {train_cells} cells, fewer than {MIN_TRAIN_CELLS}")
+    train_cells = count_train_cells(cells, split)
     streams = [np.random.default_rng(s) for s in np.random.SeedSequence(SET_SEED).spawn(4)]
     rep = representative(cells, split, hard_ids, streams[0])
     cols = {
@@ -336,15 +351,10 @@ def draw_sets(cells: list[Cell], hard_ids: set[str], checks: dict[ColumnKey, int
     sets = {
         "representative": [by_id[r["cell_id"]] for r in rep],
         "hard": [by_id[h] for h in sorted(hard_ids)],
-        "columns_test": [by_id[i] for col in cols["test"] for i in col["cell_ids"]],
-        "columns_validation": [by_id[i] for col in cols["validation"] for i in col["cell_ids"]],
     }
-    used = {c["cell_id"] for rows in sets.values() for c in rows}
-    decoys = [
-        {"set": name, "cell_id": cid}
-        for name, rows in sets.items()
-        for cid in decoy_pool(cells, rows, used, split, streams[3])
-    ]
+    for part, chosen in cols.items():
+        sets[f"columns_{part}"] = [by_id[i] for col in chosen for i in col["cell_ids"]]
+    decoys = decoys_of(cells, sets, split, streams[3])
     return {"split": split, "train_cells": train_cells, "representative": rep, "columns": cols, "decoys": decoys}
 
 
@@ -361,14 +371,16 @@ def draw_main(argv: list[str]) -> int:
         raise ValueError(f"draw needs the prereg commit first; got {argv[:1]}")
     defaults = ["data/cells/index.jsonl", "data/eval/hard_set.jsonl", "data/ine2002", "data/eval"]
     commit = argv[0]
-    index, hard, ine_dir, out = [Path(a) for a in (argv[1:] or defaults)]
+    given = arguments(argv[1:] or defaults, "index hard ine_dir out")
+    index, hard, ine_dir, out = (Path(a) for a in given)
     cells = [json.loads(line) for line in index.read_text(encoding="utf-8").splitlines()]
     hard_ids = {json.loads(line)["cell_id"] for line in hard.read_text(encoding="utf-8").splitlines()}
     d = draw_sets(cells, hard_ids, printed_checks(ine_dir))
     out.mkdir(parents=True, exist_ok=True)
     pages = {str(p): v for p, v in sorted(d["split"].items())}
     meta = {"prereg_commit": commit, "train_cells": d["train_cells"]}
-    (out / "page_split.json").write_text(json.dumps({**meta, "pages": pages}, indent=1) + "\n", encoding="utf-8")
+    report_text = json.dumps({**meta, "pages": pages}, indent=1, allow_nan=False)
+    (out / "page_split.json").write_text(report_text + "\n", encoding="utf-8")
     _write_jsonl(out / "representative.jsonl", d["representative"])
     _write_jsonl(out / "columns_test.jsonl", d["columns"]["test"])
     _write_jsonl(out / "columns_validation.jsonl", d["columns"]["validation"])
@@ -383,7 +395,8 @@ def main(argv: list[str]) -> int:
     """CLI: [records_dir ine_dir index_jsonl out_jsonl excluded_jsonl] writes the hard set; `draw` the T-107 sets."""
     if argv[:1] == ["draw"]:
         return draw_main(argv[1:])
-    records, ine_dir, index, out, out_excluded = [Path(a) for a in (argv or DEFAULT_ARGS)]
+    given = arguments(argv or DEFAULT_ARGS, "records ine_dir index out out_excluded")
+    records, ine_dir, index, out, out_excluded = (Path(a) for a in given)
     cells = {}
     for line in index.read_text(encoding="utf-8").splitlines():
         row = json.loads(line)

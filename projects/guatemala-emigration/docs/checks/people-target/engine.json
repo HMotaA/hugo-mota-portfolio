@@ -1,0 +1,6 @@
+{
+ "data_sets": 20,
+ "largest_difference": 2.49e-05,
+ "largest_se_ratio_gap": 0.00495,
+ "pass": true
+}

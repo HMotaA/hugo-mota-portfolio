@@ -10,6 +10,7 @@ import argparse
 import json
 import re
 import sys
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -140,6 +141,16 @@ def summarize(rows: list[dict[str, Any]], bars: dict[str, float]) -> dict[str, A
     return {"metrics": m, "descriptive": descriptive}
 
 
+def read_keyed(path: str, get_id: Callable[[dict[str, Any]], str], what: str) -> dict[str, dict[str, Any]]:
+    """Return a JSON Lines file's rows by id; raise on a repeated id, which would leave one of the two unscored."""
+    rows = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines()]
+    ids = [get_id(r) for r in rows]
+    twice = sorted({i for i in ids if ids.count(i) > 1})
+    if twice:
+        raise ValueError(f"repeated {what}: {twice[:5]}")
+    return dict(zip(ids, rows, strict=True))
+
+
 def main(argv: list[str] | None = None) -> int:
     """Score an answers file against its questions; write the JSON report and the answered-text Markdown."""
     p = argparse.ArgumentParser(description=__doc__)
@@ -149,13 +160,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("out_md")
     a = p.parse_args(argv)
     bars = yaml.safe_load(Path("config/agent.yaml").read_text(encoding="utf-8"))["bars"]
-    qs = {q["id"]: q for q in map(json.loads, Path(a.questions).read_text(encoding="utf-8").splitlines())}
-    recs = {r["answer"]["qid"]: r for r in map(json.loads, Path(a.answers).read_text(encoding="utf-8").splitlines())}
+    qs = read_keyed(a.questions, lambda q: str(q["id"]), "questions")
+    recs = read_keyed(a.answers, lambda r: str(r["answer"]["qid"]), "answers")
     if set(qs) != set(recs):
         raise ValueError(f"answers and questions differ: {sorted(set(qs) ^ set(recs))[:5]}")
     rows = [score_one(qs[k], recs[k]) for k in sorted(qs)]
     report = summarize(rows, bars) | {"rows": rows}
-    Path(a.out_json).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    report_text = json.dumps(report, indent=1, ensure_ascii=False, allow_nan=False)
+    Path(a.out_json).write_text(report_text + "\n", encoding="utf-8")
     lines = [f"# Answered texts ({Path(a.answers).name}), for claim_check", ""]
     lines += [f"- {r['qid']}: {t}" for r in rows if r["answered"] for t in texts(recs[r["qid"]]["answer"])]
     Path(a.out_md).write_text("\n".join(lines) + "\n", encoding="utf-8")

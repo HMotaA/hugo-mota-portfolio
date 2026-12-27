@@ -9,6 +9,7 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -33,15 +34,20 @@ def type_counts(path: Path) -> dict[str, int]:
     return dict(counts)
 
 
+def check_columns(cols: list[dict[str, Any]], values: dict[str, int]) -> None:
+    """Raise when a test column's published values do not sum to its printed check."""
+    off = [c for c in cols if sum(values[i] for i in c["cell_ids"]) != c["printed_check"]]
+    if off:
+        raise ValueError(f"{len(off)} test columns whose published values do not sum to the printed check")
+
+
 def main(out_root: Path = ROOT) -> dict[str, object]:
     """Compute the rate and write compensating.json; return it."""
     index = ms.jl("data/cells/index.jsonl")
     values = {r["cell_id"]: r["value"] for r in index}
     nb = {k: {"row": sorted(v["row"]), "column": sorted(v["column"])} for k, v in ms.neighbours(index).items()}
     cols = ms.jl("data/eval/columns_test.jsonl")
-    off = [c for c in cols if sum(values[i] for i in c["cell_ids"]) != c["printed_check"]]
-    if off:
-        raise ValueError(f"{len(off)} test columns whose published values do not sum to the printed check")
+    check_columns(cols, values)
     counts = type_counts(ROOT / "reports/extraction/error_types.csv")
     got = ec.rate(cols, values, nb, counts)
     lo, hi = ev.wilson(int(got["unchanged"]), int(got["pairs"]))

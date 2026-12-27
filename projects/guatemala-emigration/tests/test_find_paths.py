@@ -155,3 +155,11 @@ def test_symlinked_pdf_is_not_a_second_candidate(tmp_path: Path) -> None:
     (tmp_path / "Downloads/report.pdf").symlink_to(tmp_path / "Documents/a/censo2002.pdf")
     _, problems = fp.resolve(example(), tmp_path, PREFIX)
     assert problems == []
+
+
+def test_a_broken_checkout_is_an_error(tmp_path: Path) -> None:
+    """git's failure was recorded as "no commit", as if the folder were not a checkout."""
+    assert fp.head_commit(tmp_path) is None
+    (tmp_path / ".git").write_text("gitdir: nowhere\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="git could not read"):
+        fp.head_commit(tmp_path)

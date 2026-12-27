@@ -65,23 +65,26 @@ def _add(out: dict[str, set[tuple[str, int]]], cid: str, rec: dict[str, Any]) ->
                 out[cid].add((letter, int(v)))
 
 
+def _records(rel: str) -> list[tuple[list[str], dict[str, Any]]]:
+    """Return (key parts, record) for every entry of an extraction record file."""
+    return [(k.split("|"), v) for k, v in json.loads((ROOT / rel).read_text(encoding="utf-8")).items()]
+
+
 def recorded(index: list[dict[str, Any]]) -> dict[str, set[tuple[str, int]]]:
     """Return {cell_id: {(reader letter, value)}} from the A1 records, the page-89 records and M1's reads."""
     order = variable_order(index)
     ids = {r["cell_id"] for r in index}
     out: dict[str, set[tuple[str, int]]] = defaultdict(set)
-    for key, rec in json.loads((ROOT / A1_FILE).read_text(encoding="utf-8")).items():
-        code, dept, row, col = key.split("|")
-        if int(col) < len(order[code]) and f"{code}|{dept}|{row}|{order[code][int(col)]}" in ids:
-            _add(out, f"{code}|{dept}|{row}|{order[code][int(col)]}", rec)
-    for key, rec in json.loads((ROOT / P89_FILE).read_text(encoding="utf-8")).items():
-        dept, row, col = key.split("|")  # page 89 is table A3
-        if f"A3|{dept}|{row}|{order['A3'][int(col)]}" in ids:
-            _add(out, f"A3|{dept}|{row}|{order['A3'][int(col)]}", rec)
-    for reader, by_cell in m1.load_reads().items():
-        for cid, value in by_cell.items():
-            if reader in LETTER and value is not None and cid in ids:
-                out[cid].add((LETTER[reader], value))
+    page89 = [(["A3", *parts], rec) for parts, rec in _records(P89_FILE)]  # page 89 is table A3
+    for (code, dept, row, col), rec in [*_records(A1_FILE), *page89]:
+        cid = f"{code}|{dept}|{row}|{order[code][int(col)]}" if int(col) < len(order[code]) else ""
+        if cid in ids:
+            _add(out, cid, rec)
+    reads = m1.load_reads()
+    for reader, letter in LETTER.items():
+        for cid, value in reads.get(reader, {}).items():
+            if value is not None and cid in ids:
+                out[cid].add((letter, value))
     return out
 
 
@@ -117,30 +120,37 @@ def weights(cell_id: str, published: int, others: list[tuple[str, int]], rates: 
     return {published: 1 - total * scale} | {v: w * scale for v, w in out.items()}
 
 
+def moved_share(opts: list[list[tuple[int, float]]], published: tuple[int, ...], total: int) -> float:
+    """Return, among the ways to fill the movable cells that keep the total, the weight of those that move one."""
+    p_all = p_moved = 0.0
+    for combo in itertools.product(*opts):
+        values = tuple(v for v, _ in combo)
+        if sum(values) == total:
+            p = float(np.prod([w for _, w in combo]))
+            p_all += p
+            p_moved += p if values != published else 0.0
+    return p_moved / p_all if p_moved > 0 else 0.0
+
+
+def column_chance(cells: list[dict[str, Any]], check: int, rec: dict[str, set[tuple[str, int]]], rates: Rates) -> float:
+    """Return the chance that a draw moves one column, 0 when it has an empty cell or no other value."""
+    if any(c["value"] is None for c in cells):
+        return 0.0
+    movable = [c for c in cells if any(v != c["value"] for _, v in rec.get(c["cell_id"], set()))]
+    opts = [list(weights(c["cell_id"], c["value"], sorted(rec[c["cell_id"]]), rates).items()) for c in movable]
+    published = tuple(c["value"] for c in movable)
+    fixed = sum(c["value"] for c in cells) - sum(published)
+    return moved_share(opts, published, check - fixed)
+
+
 def moving_chance(index: list[dict[str, Any]], rec: dict[str, set[tuple[str, int]]], rates: Rates) -> list[float]:
     """Return, per column that can move, the chance a draw moves it (accepted tries only; the 1,000-try cap ignored)."""
     checks = m1_checks()
     cols: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
     for r in index:
         cols[(r["cuadro"], r["departamento"], r["variable"])].append(r)
-    out = []
-    for key, cells in cols.items():
-        if any(c["value"] is None for c in cells):
-            continue
-        movable = [c for c in cells if any(v != c["value"] for _, v in rec.get(c["cell_id"], set()))]
-        if not movable:
-            continue
-        fixed = sum(c["value"] for c in cells if c not in movable)
-        opts = [list(weights(c["cell_id"], c["value"], sorted(rec[c["cell_id"]]), rates).items()) for c in movable]
-        p_all = p_moved = 0.0
-        for combo in itertools.product(*opts):
-            if fixed + sum(v for v, _ in combo) == checks[key]:
-                p = float(np.prod([w for _, w in combo]))
-                p_all += p
-                p_moved += p if any(v != c["value"] for (v, _), c in zip(combo, movable, strict=True)) else 0.0
-        if p_moved > 0:
-            out.append(p_moved / p_all)
-    return out
+    chances = [column_chance(cells, checks[key], rec, rates) for key, cells in cols.items()]
+    return [p for p in chances if p > 0]
 
 
 def m1_checks() -> dict[tuple[str, str, str], int]:

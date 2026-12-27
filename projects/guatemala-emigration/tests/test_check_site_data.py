@@ -11,6 +11,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "site" / "public" / "data"
 SCRIPT = ROOT / "scripts" / "check_site_data.py"
+sys.path.insert(0, str(ROOT / "scripts"))
+import check_site_data as csd  # noqa: E402
 
 
 def committed(name: str) -> dict:
@@ -91,6 +93,21 @@ def test_national_year_changed_fails(tmp_path: Path, real: tuple[dict, dict]) ->
     assert run(tmp_path, tab, yrs).returncode == 1
 
 
+@pytest.mark.parametrize("what", ["department", "year"])
+def test_a_missing_department_or_year_fails(real: tuple[dict, dict], what: str) -> None:
+    """The national row was summed over the departments shown, so one left out went unseen."""
+    yrs = copy.deepcopy(real[1])
+    if what == "department":
+        gone = yrs["departamentos"].pop()["conteos"]
+        yrs["nacional"] = [
+            None if n is None or g is None else n - g for n, g in zip(yrs["nacional"], gone, strict=True)
+        ]
+    else:
+        for row in (yrs["anios"], yrs["nacional"], *(d["conteos"] for d in yrs["departamentos"])):
+            row.pop()
+    assert csd.check_years(yrs, ROOT / "reports" / "emigrantes" / "emigrantes_departamento_anio.csv")
+
+
 def test_extra_field_fails_the_schema(tmp_path: Path, real: tuple[dict, dict]) -> None:
     tab, yrs = copy.deepcopy(real[0]), real[1]
     tab["departamentos"][0]["municipios"] = [1301]
@@ -112,10 +129,35 @@ def test_gap_counts_and_hidden_classes(real: tuple[dict, dict]) -> None:
 def test_suppressed_class_shown_fails(tmp_path: Path, real: tuple[dict, dict]) -> None:
     gap = json.loads((DATA / "brecha.json").read_text(encoding="utf-8"))
     hidden = next(m for m in gap["municipios"] if m["clase"] is None)
-    hidden["clase"] = "less"
+    hidden["clase"], hidden["nombre"] = "less", "Named"  # named too, so the schema alone does not catch it
     r = run(tmp_path, *real, gap)
     assert r.returncode == 1
     assert f"municipality {hidden['id']}" in r.stdout
+
+
+def test_gap_names_are_the_25_shown_as_more_or_less() -> None:
+    gap = committed("brecha")
+    named = [m for m in gap["municipios"] if m["nombre"] is not None]
+    assert len(named) == 25
+    assert {m["clase"] for m in named} == {"more", "less"}
+    assert next(m["nombre"] for m in named if m["id"] == 1609) == "San Pedro Carchá"
+
+
+def test_hidden_municipality_named_fails(tmp_path: Path, real: tuple[dict, dict]) -> None:
+    gap = committed("brecha")
+    next(m for m in gap["municipios"] if m["clase"] is None)["nombre"] = "Named"
+    r = run(tmp_path, *real, gap)
+    assert r.returncode == 1
+    assert "FAIL  brecha:" in r.stdout
+
+
+def test_wrong_municipality_name_fails(tmp_path: Path, real: tuple[dict, dict]) -> None:
+    gap = committed("brecha")
+    first, second = [m for m in gap["municipios"] if m["nombre"] is not None][:2]
+    first["nombre"], second["nombre"] = second["nombre"], first["nombre"]
+    r = run(tmp_path, *real, gap)
+    assert r.returncode == 1
+    assert f"municipality {first['id']}: name" in r.stdout
 
 
 def test_test_flag_dropped_fails(tmp_path: Path, real: tuple[dict, dict]) -> None:
@@ -252,6 +294,12 @@ def test_desk_missed_bars_and_editors_note_are_checked(tmp_path: Path, real: tup
         (("tipos", "razon", "ic"), [1.1, 3.61]),  # an interval that leaves out no difference
         (("prediccion", "detecta"), [0.5, 1.31]),
         (("parte4", "urbana_holm"), 0.0172),
+        (("prediccion", "ic"), [0.13, 0.72]),  # an interval that leaves out zero
+        (("prediccion", "modelos"), 6),
+        (("tipos", "estable"), True),
+        (("tipos", "diferencias", 0, "tipo_2"), 1.51),
+        (("tipos", "diferencias", 2, "entrada"), "Education"),
+        (("lectores", 1), {"lector": "qwen", "celdas": 2315, "errores": 64, "superior": 0.0405}),  # one reader twice
     ],
 )
 def test_findings_value_changed_fails(tmp_path: Path, real: tuple[dict, dict], path: tuple, value: object) -> None:

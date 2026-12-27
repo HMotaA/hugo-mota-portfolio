@@ -1,0 +1,17 @@
+"theme","kind","term","square","p","holm"
+"Geography","main","dist_frontera",0.014459,0.78045,1
+"Geography","main","dist_capital",0.0039965,0.90362,1
+"Identity","main","maya",-0.0076314,0.94364,1
+"Identity","main","idioma_maya",-0.19487,0.063099,0.75718
+"Urban","main","urbana",-0.098882,0.043203,0.60484
+"Earlier","main","previa",-0.016718,0.77838,1
+"Age","main","Age",0.00086074,0.98068,1
+"Education","main","Education",-0.095531,0.0043825,0.07012
+"Farm","main","Farm",-0.030196,0.38708,1
+"Labour","main","Labour",0.010958,0.66446,1
+"Housing","main","Housing",-0.1299,0.0053523,0.080284
+"Services","main","Services",-0.057766,0.10786,1
+"Geography","direct","dist_frontera",0.0037012,0.94324,1
+"Geography","direct","dist_capital",0.014611,0.65858,1
+"Identity","direct","maya",-0.026731,0.80472,1
+"Identity","direct","idioma_maya",-0.20454,0.051374,0.66786

@@ -1,0 +1,4 @@
+                                   estimado      ee  ic_inf  ic_sup
+modelo  termino                                                    
+Urban   Urban__urbana               -0.2441  0.1198 -0.4970  0.0087
+Earlier emig_previa_1992_2002_pct    0.6383  0.3340 -0.0663  1.3429

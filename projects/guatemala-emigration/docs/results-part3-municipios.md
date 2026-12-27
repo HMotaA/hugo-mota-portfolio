@@ -15,6 +15,15 @@
 **By the pre-registered rule, no number of types is stable.** The rule falls back to 2 types, reported as
 **unstable**. The two types are still informative, as long as this status is kept in view.
 
+**Corrected on 2026-12-26: the two types on this page are not the best two-type answer** (`docs/checks/fit-audit/`; found by an audit and confirmed by a second program). The published fit used too few random starts. A better split
+exists, 11 log-likelihood units higher, with 95 and 171 municipalities. It agrees little with the published one (adjusted Rand index 0.27).
+- **The conclusion stands, and is firmer:** no number of types is stable. The better split returns in resamples even less often (median 0.28, under the bar of 0.8), so two types no longer pass the resampling test either.
+- **What it looks like:** 95 municipalities where few people are Maya or speak a Mayan language, farther from the Mexican border, against all the others.
+- **Emigration afterwards:** 2.36% and 5.37% of households. With whole departments resampled, the ratio is 2.28 (95% CI 0.98 to 3.74), so the data still cannot rule out no gap.
+- **The published split is a second-best answer, not nonsense.** If no type may be very tight (every variance over 0.01), the best answer is almost the published one (index 0.90).
+
+The tables below are as published.
+
 | k | BIC gain to k+1 | Passes BIC test (gain < 118.5) | Median ARI of 200 refits | Passes ARI ≥ 0.8 | Smallest type | Passes size ≥ 15 |
 |---|---|---|---|---|---|---|
 | 2 | 594.0 | no | **0.84** | **yes** | 108 | yes |
@@ -28,16 +37,19 @@
 The threshold is 10% of the gain from 1 to 2 types (1,184.7), which is 118.5.
 
 **What fails, in plain words:**
-- **Two types:** stable under resampling (0.84) and both large (108 and 158 municipalities). They fail only the BIC
-  test, because adding a third type still improves the fit a lot.
-- **Three or more types:** they never reproduce under resampling (0.66–0.76).
+- **Two types, as published:** they pass the resampling test (median 0.84) and are both large (108 and 158 municipalities), but fail the
+  BIC test, because adding a third type still improves the fit a lot. **The pass is partly luck** (computed after, 2026-12-26):
+  in 1,500 fresh refits, 52% bring the two types back well (0.8 or more) and a quarter score 0.25 or less, so the median of
+  200 refits falls between 0.56 and 0.90 and passes about 3 times in 4. A blind replication got 0.63, a fail
+  (`docs/checks/types-stability/`, `docs/checks/replication/`).
+- **Three or more types:** none passes the resampling test (0.66–0.76).
 - **Together:** a finer split fits better, but 266 municipalities are not enough to pin one down that holds.
   "Fits better" is not proof of more types. The mixture treats the inputs as uncorrelated within a type, while some
   are strongly correlated (Maya identity and Mayan language r = 0.93; services and urban share 0.79). Extra types can
   then just model those correlations. A full-covariance check, run later, is the last section.
 - **Seeds (descriptive, computed after; `docs/rule-seeds.md`):** with 3 more seed streams, the k = 2 stability is
-  0.88 to 0.90 (0.84 originally) and k = 3 is 0.62 to 0.63 (0.71 originally). The verdicts do not change
-  (`reports/semillas/ari.csv`).
+  0.88 to 0.90 (0.84 originally) and k = 3 is 0.62 to 0.63 (0.71 originally). The verdicts do not change (`reports/semillas/ari.csv`). A blind replication's three streams gave 0.66, 0.86 and 0.90 for k = 2, so the seeds alone can turn
+  this test into a fail (`docs/checks/replication-2/`).
 
 ## The two types
 
@@ -88,7 +100,7 @@ deviation). Types are numbered by urban share, which uses no outcome.
   households with an emigrant in these data, not that being Maya or poor makes people leave. The type 2 profile also mixes several conditions
   (identity, housing, schooling, household size and border distance) that this step cannot separate; Part 2's
   per-theme models are the place for that.
-- The status stays **unstable by the rule**. The two-type split is the only one that reproduces, but the rule asks
+- The status stays **unstable by the rule**. The published two-type split passes the resampling test, partly by luck, and the better one found later does not (top of this page); the rule asks
   for more than that, and the result is reported as the rule says.
 
 ## Checks
@@ -110,7 +122,7 @@ Gaps are in percentage points, observed minus predicted (`reports/gap_map.csv`, 
 
 **What the map shows.**
 - **33 of 331 municipalities are flagged at 90%:** 15 with more emigration than predicted and 18 with less. At 95%,
-  23 of the 266 development municipalities are flagged (10 more, 13 less). The other 298 are within their interval and stay uncoloured.
+  23 of the 266 development municipalities are flagged (10 more, 13 less). The 298 not flagged at 90% stay uncoloured.
 - **Less than predicted is mostly one department:** 11 of Alta Verapaz's 16 municipalities are flagged "less",
   for example Cahabón, −5.55 (−19.92 to −1.28) points, and Lanquín (flagged; its gap is not shown, see the note
   below). The
@@ -121,7 +133,8 @@ Gaps are in percentage points, observed minus predicted (`reports/gap_map.csv`, 
   and Cajolá, +27.61 (+8.89 to +31.42) points, where 32% of households reported an emigrant against about 2–5%
   predicted.
 - **Test departments:** 2 of 65 municipalities are flagged, both "less" (El Jícaro in El Progreso and Zunilito in
-  Suchitepéquez). The flags at 95% are withheld for the test departments (D-43).
+  Suchitepéquez). The 95% counts above cover the development departments only, and the 95% flag is empty for every
+  municipality whose count is hidden (D-43).
 
 **Note added 2026-12-19 (D-35).** 17 municipalities (15 development, 2 test) have fewer than 1,000 households or
 fewer than 10 households with an emigrant. Their emigrant count, observed share and gap are now hidden in
@@ -158,9 +171,9 @@ input to any model: remittances follow emigration.
   household types' table (`reports/tipos_hogares/bienes.csv`).
 - **The middle municipality's share is 8.25%;** one in ten is below 2.64% and one in ten above 20.29% (325
   municipalities shown).
-- **The highest shares are where the gap map found more emigration than predicted:** San Miguel Sigüilá, 39.66%
-  (37.19% to 42.18%), and Cajolá, 37.28% (35.54% to 39.05%), both in Quetzaltenango, then three municipalities of
-  Huehuetenango's Cuchumatanes (Todos Santos Cuchumatán 36.86% (35.65% to 38.08%)).
+- **The two highest shares are where the gap map found more emigration than predicted:** San Miguel Sigüilá, 39.66%
+  (37.19% to 42.18%), and Cajolá, 37.28% (35.54% to 39.05%), both in Quetzaltenango. Next come three municipalities of
+  Huehuetenango's Cuchumatanes, which the gap map does not mark (Todos Santos Cuchumatán 36.86% (35.65% to 38.08%)).
 - **The lowest are in Alta Verapaz,** where the gap map found less emigration than predicted: Lanquín 0.37%
   (0.22% to 0.59%), Senahú 0.42% (0.33% to 0.53%) and Tamahú 0.58% (0.38% to 0.89%).
 - Remittances and emigration describe the same places from two sides; this agreement is expected and is not a test
@@ -190,7 +203,7 @@ model can split such inputs into extra types. The check refits the same 266 deve
 covariance matrices, using the same seeds (`reports/tipos_municipios/full_cov.csv`, `full_cov_resumen.json`).
 
 **What it shows.**
-- **At two types, the split holds:** the full-covariance assignment agrees with the diagonal one with an adjusted Rand
+- **At two types, the published split held, but the best ones do not agree** (corrected 2026-12-26): with better fits of both mixtures the adjusted Rand index is 0.59, under the bar of 0.8. As published: the full-covariance assignment agrees with the diagonal one with an adjusted Rand
   index of 0.81 (bar: 0.8). The full-covariance type matching type 2 again has the higher share of households with an
   emigrant: 5.78% (4.59% to 7.11%) against 2.81% (2.32% to 3.51%), close to the main run's 6.03% and 2.87%. The types
   hold 121 and 145 municipalities, against 108 and 158.

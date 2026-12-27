@@ -12,7 +12,7 @@ none is typed from memory. Dates are 2026-12 unless stated.
 | Guatemala–Mexico border line | Natural Earth 1:10m | Distance to the Mexican border | `docs/data-decisions.md` D-18 |
 
 The 2018 microdata never leaves the Mac: only municipal or larger aggregates are in the repository (D-03), and every
-published cell passes the suppression rules (below).
+published cell passes the suppression rules (below), except 15 counts in the study inputs in `data/derived/`.
 
 ## Units and the split
 
@@ -36,11 +36,11 @@ published cell passes the suppression rules (below).
 ## The inputs (2002)
 
 - The report's municipal tables were read from the scan into 75,468 cells; each value is confirmed by the printed
-  department total or left empty and flagged doubtful (`data/ine2002/README.md`; `docs/prereg-error-budget.md`, pre-run
+  department total or left empty and flagged doubtful, except nine count columns with no total, where nine cells look wrong (`data/ine2002/README.md`; `docs/prereg-error-budget.md`, pre-run
   facts).
 - 74 cells of table A3 (page 89, blurry) are empty and not imputed; A3 feeds no model input (D-08).
 - 1,655 cells of five average columns are dropped because the scan lost their decimal point (D-06).
-- How well machines read the scan: Qwen misread 2.8% and Claude 2.2% of eligible cells on the representative set, so
+- How well machines read the scan: Qwen misread 2.8% and Claude 2.2% of eligible cells on a sample of cells whose columns already added up, so
   published values keep a human in the loop (`docs/results-extraction.md`, section 1).
 - Of the recorded alternative readings that keep every column at its printed total, none touches a model input, so
   the 5 graded claims held in 200 of 200 draws by construction. Single misreads, table 16 and the printed totals are
@@ -56,7 +56,13 @@ published cell passes the suppression rules (below).
 ## Known biases and limits
 
 - **Whole households that left** are not in the 2018 census, so the outcome undercounts emigration from places
-  where entire families left (`docs/plan-emigration-drivers.md`).
+  where entire families left (`docs/plan-emigration-drivers.md`). Set against the American Community Survey, the dated records
+  miss 37% to 57% of the matching arrivals in the United States in 2010–2018, or 17% to 44% if emigrants with
+  no declared year or not listed are counted. These are ranges over assumptions, not confidence intervals
+  (`docs/checks/undercount/README.md`). We found no source that says where the missing households left from.
+- **People the census missed:** INE estimates that the 2018 census omitted 9% of the population, among other reasons because some private urban developments did not let it in (INE, *Estimaciones y
+  proyecciones de población*, slide 13). We found no published rate by municipality. If omission was higher in cities and tied to emigration, it touches the urban association.
+- **Destination was never asked:** chapter V of the 2018 form asks each emigrant's sex, age and year of leaving only, so departures to Mexico and to the United States cannot be separated.
 - **Who left and came back** is not counted either: Part 4's rates count only people still abroad in 2018, so they are
   lower bounds (`docs/results-part4.md` section 8).
 - **Recall and listing:** emigrants without a year or not listed enter only the upper bound (D-09); early departures
@@ -72,7 +78,7 @@ published cell passes the suppression rules (below).
   against INE's published tables (D-02, D-23); the dwelling file, used only for the earth-floor indicator, was not
   (D-24, D-32).
 - **Table sums:** every 2002 row meets its printed totals since 15 misread cells were corrected (D-41). Nine count
-  columns have no total to check them, and six cells of C2 look wrong and are not corrected yet (D-42); no model uses them.
+  columns have no total to check them, and nine cells of C2 look wrong and are not corrected yet (D-42); no model uses them.
 - **Terms of use:** INE's terms of use for the microdata are still unchecked (D-03, open).
 - **Ecological level:** every result is about municipalities or groups, never about a person or a household.
 

@@ -11,6 +11,7 @@ import json
 import sys
 from collections import Counter, defaultdict
 from collections.abc import Callable
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -56,20 +57,22 @@ def load_reads() -> dict[str, dict[str, int | None]]:
     return out
 
 
+def claude_gates(reads: dict[str, int | None], truth: dict[str, int]) -> tuple[dict[str, Any], set[str]]:
+    """Return each Claude sheet's gates (blind; every decoy right) and the cells of the sheets that count."""
+    blind = {s["sheet"]: s["blind"] for s in jl("data/eval/reads/claude/sheets.jsonl")}
+    cells = {s["sheet"]: s for s in jl("data/eval/reads/claude/sheet_cells.jsonl")}
+    ok = ev.claude_sheets({k: v["decoys"] for k, v in cells.items()}, reads, truth)
+    sheets = {k: {"blind": blind[k], "decoys_all_right": ok[k], "counts": blind[k] and ok[k]} for k in cells}
+    return sheets, {c for k, v in cells.items() if sheets[k]["counts"] for c in v["cells"]}
+
+
 def gates(reads: dict[str, dict[str, int | None]], truth: dict[str, int]) -> tuple[dict, dict, set[str]]:
     """Return machine rounds {reader: {set: round}}, Claude sheet results, and the Claude cells that count."""
     decoys = defaultdict(dict)
     for d in jl("data/eval/decoys.jsonl"):
         decoys[d["set"]][d["cell_id"]] = truth[d["cell_id"]]
     rounds = {r: {s: ev.machine_round(v, decoys[s]) for s in SETS} for r, v in reads.items() if r != "claude_blind"}
-    sheets: dict[str, Any] = {}
-    counted: set[str] = set()
-    if "claude_blind" in reads:
-        blind = {s["sheet"]: s["blind"] for s in jl("data/eval/reads/claude/sheets.jsonl")}
-        cells = {s["sheet"]: s for s in jl("data/eval/reads/claude/sheet_cells.jsonl")}
-        ok = ev.claude_sheets({k: v["decoys"] for k, v in cells.items()}, reads["claude_blind"], truth)
-        sheets = {k: {"blind": blind[k], "decoys_all_right": ok[k], "counts": blind[k] and ok[k]} for k in cells}
-        counted = {c for k, v in cells.items() if sheets[k]["counts"] for c in v["cells"]}
+    sheets, counted = claude_gates(reads["claude_blind"], truth) if "claude_blind" in reads else ({}, set())
     return rounds, sheets, counted
 
 
@@ -135,102 +138,179 @@ def neighbours(index: list[dict[str, Any]]) -> dict[str, dict[str, set[int]]]:
     return out
 
 
-def main(argv: list[str]) -> int:  # noqa: C901, PLR0912, PLR0915 - one linear report, step by step
-    """CLI: score the readers and write the reports."""
-    out_root = Path(argv[0]) if argv else ROOT
+@dataclass
+class Scorer:
+    """Everything the tables are computed from: truth, sets, readings and which of them count."""
+
+    by_id: dict[str, dict[str, Any]]
+    truth: dict[str, int]
+    hard: list[dict[str, Any]]
+    strata: dict[str, str]  # the representative cells and their stratum
+    neighbours: dict[str, dict[str, set[int]]]
+    reads: dict[str, dict[str, int | None]]
+    rounds: dict[str, Any]
+    sheets: dict[str, Any]
+    counted: set[str]
+
+    @property
+    def htruth(self) -> dict[str, int]:
+        """The hard set's truth per cell."""
+        return {r["cell_id"]: r["truth"] for r in self.hard}
+
+    @property
+    def readers(self) -> list[str]:
+        """The single readers that ran, then the vote."""
+        return [*[r for r in READS if r in self.reads], "vote3"]
+
+    def usable_hard(self, *readers: str) -> list[str]:
+        """Return the hard cells where every named reader's reading may be scored."""
+        checks = [usable(r, "hard", self.rounds, self.counted) for r in readers]
+        return [r["cell_id"] for r in self.hard if all(ok(r["cell_id"]) for ok in checks)]
+
+    def score(self, cells: list[str], truth: dict[str, int], reader: str) -> list[int]:
+        """Return 0/1 per cell for a reader."""
+        return scores(self.reads, cells, truth, reader)
+
+    def hard_bootstrap(self, cells: list[str], one: str, other: str) -> np.ndarray:
+        """Return the paired page bootstrap of one reader minus the other on hard cells, by stratum."""
+        both = [self.score(cells, self.htruth, r) for r in (one, other)]
+        return ev.page_bootstrap(
+            [by_hard_page(self.hard, c) for c in cells], both, [by_hard(self.hard, c) for c in cells]
+        )
+
+
+def load_scorer() -> Scorer:
+    """Read the sets, the truth and every reader's readings; fill VOTE_READS with the readings that count."""
     index = jl("data/cells/index.jsonl")
-    by_id = {r["cell_id"]: r for r in index}
     truth = {r["cell_id"]: r["value"] for r in index if r["value"] is not None}
-    hard = jl("data/eval/hard_set.jsonl")
-    htruth = {r["cell_id"]: r["truth"] for r in hard}
     reads = load_reads()
     rounds, sheets, counted = gates(reads, truth)
-    cell_set = {r["cell_id"]: "hard" for r in jl("data/eval/hard_set.jsonl")}
-    cell_set |= {r["cell_id"]: "representative" for r in jl("data/eval/representative.jsonl")}
+    hard, rep = jl("data/eval/hard_set.jsonl"), jl("data/eval/representative.jsonl")
+    cell_set = {r["cell_id"]: "hard" for r in hard}
+    cell_set |= {r["cell_id"]: "representative" for r in rep}
     for name in ("columns_test", "columns_validation"):
         cell_set |= {c: name for col in jl(f"data/eval/{name}.jsonl") for c in col["cell_ids"]}
     VOTE_READS.clear()
     VOTE_READS.update(counting_reads(reads, rounds, counted, cell_set))
-    readers = [*[r for r in READS if r in reads], "vote3"]
-    summary: dict[str, Any] = {
-        "rule_commit": RULE_COMMIT,
-        "readers_run": [r for r in READS if r in reads],
-        "not_run": [r for r in READS if r not in reads],
-        "gates": {"machine": rounds},
-    }
-    if sheets:
-        summary["gates"]["claude_sheets"] = {
-            "sheets": len(sheets),
-            "blind": sum(v["blind"] for v in sheets.values()),
-            "decoys_all_right": sum(v["decoys_all_right"] for v in sheets.values()),
-            "counted": sum(v["counts"] for v in sheets.values()),
-        }
-    rep = jl("data/eval/representative.jsonl")
-    strata = {r["cell_id"]: r["stratum"] for r in rep}
-    table, strata_rows, error_rows = [], [], []
-    nb = neighbours(index)
-    rep_scores: dict[str, dict[str, int]] = {}
-    for reader in readers:
-        ok = usable(reader, "representative", rounds, counted)
-        elig = [c for c in strata if ok(c) and ev.eligible(by_id[c]["lectores"], reader)]
-        s = scores(reads, elig, truth, reader)
-        rep_scores[reader] = dict(zip(elig, s, strict=True))
-        pages = [by_id[c]["page"] for c in elig]
-        boot = ev.page_bootstrap(pages, [[1 - x for x in s]]) if elig and s.count(0) else None
-        res = ev.h1(s.count(0), len(s), boot) if reader != "vote3" else {"n": 0, "verdict": "descriptive only"}
-        every = [c for c in strata if ok(c)]
-        s_all = scores(reads, every, truth, reader)
-        res["all_cells"] = {"n": len(s_all), "right": sum(s_all)}
-        if reader == "vision_ocr":
-            res["all_cells"]["note"] = "OCR supplied these labels, so this is an upper bound"
-        hcells = [r["cell_id"] for r in hard if usable(reader, "hard", rounds, counted)(r["cell_id"])]
-        hs = scores(reads, hcells, htruth, reader)
-        res["hard"] = {"n": len(hs), "right": sum(hs), "accuracy": sum(hs) / len(hs) if hs else None}
-        for st in ("page 89", "other"):
-            sub = [x for x, c in zip(hs, hcells, strict=True) if by_hard(hard, c) == st]
-            res["hard"][st] = {"n": len(sub), "right": sum(sub)}
-        summary.setdefault("readers", {})[reader] = res
-        table.append(
-            {
-                "reader": reader,
-                "rep_eligible": res["n"],
-                "rep_wrong": res.get("wrong"),
-                "rep_error": res.get("error"),
-                "rep_upper": res.get("upper"),
-                "h1": res["verdict"],
-                "hard_n": res["hard"]["n"],
-                "hard_right": res["hard"]["right"],
-            }
-        )
-        per = defaultdict(lambda: [0, 0])
-        for c, x in rep_scores[reader].items():
-            per[strata[c]][0] += 1
-            per[strata[c]][1] += x
-        strata_rows += [{"reader": reader, "stratum": k, "n": v[0], "right": v[1]} for k, v in sorted(per.items())]
-        if reader != "vote3":
-            for set_name, cells, tr in (("representative", elig, truth), ("hard", hcells, htruth)):
-                kinds = Counter(
-                    ev.error_type(tr[c], reads[reader].get(c), RAW[reader].get(c, ""), nb.get(c))
-                    for c in cells
-                    if not ev.right(reads[reader].get(c), tr[c])
-                )
-                error_rows += [{"reader": reader, "set": set_name, "type": k, "n": v} for k, v in sorted(kinds.items())]
-    # H2: vote3 against the best single reader on the hard set (paired, stratified page bootstrap).
-    singles = [r for r in H2_READERS if r in reads]
-    best = max(
-        singles,
-        key=lambda r: (
-            summary["readers"][r]["hard"]["accuracy"] or 0,
-            1 - (summary["readers"][r].get("error") or 1),
-            -singles.index(r),
-        ),
+    return Scorer(
+        by_id={r["cell_id"]: r for r in index},
+        truth=truth,
+        hard=hard,
+        strata={r["cell_id"]: r["stratum"] for r in rep},
+        neighbours=neighbours(index),
+        reads=reads,
+        rounds=rounds,
+        sheets=sheets,
+        counted=counted,
     )
-    common = [r["cell_id"] for r in hard if usable(best, "hard", rounds, counted)(r["cell_id"])]
-    va, vb = scores(reads, common, htruth, "vote3"), scores(reads, common, htruth, best)
-    d = ev.page_bootstrap([by_hard_page(hard, c) for c in common], [va, vb], [by_hard(hard, c) for c in common])
+
+
+def gate_summary(sc: Scorer) -> dict[str, Any]:
+    """Return the machine rounds and, when Claude ran, how many of its sheets count."""
+    out: dict[str, Any] = {"machine": sc.rounds}
+    if sc.sheets:
+        out["claude_sheets"] = {
+            "sheets": len(sc.sheets),
+            "blind": sum(v["blind"] for v in sc.sheets.values()),
+            "decoys_all_right": sum(v["decoys_all_right"] for v in sc.sheets.values()),
+            "counted": sum(v["counts"] for v in sc.sheets.values()),
+        }
+    return out
+
+
+def hard_result(sc: Scorer, reader: str) -> dict[str, Any]:
+    """Return one reader's right answers on the hard set, whole and by stratum."""
+    cells = sc.usable_hard(reader)
+    got = sc.score(cells, sc.htruth, reader)
+    out: dict[str, Any] = {"n": len(got), "right": sum(got), "accuracy": sum(got) / len(got) if got else None}
+    for st in ("page 89", "other"):
+        part = [x for x, c in zip(got, cells, strict=True) if by_hard(sc.hard, c) == st]
+        out[st] = {"n": len(part), "right": sum(part)}
+    return out
+
+
+def h1_result(sc: Scorer, cells: list[str], s: list[int]) -> dict[str, Any]:
+    """Return a single reader's H1 result on its eligible representative cells, with a page bootstrap of its errors."""
+    pages = [sc.by_id[c]["page"] for c in cells]
+    boot = ev.page_bootstrap(pages, [[1 - x for x in s]]) if s.count(0) else None
+    return ev.h1(s.count(0), len(s), boot)
+
+
+def reader_result(sc: Scorer, reader: str) -> tuple[dict[str, Any], dict[str, int]]:
+    """Return one reader's H1 result with its hard-set result, and its 0/1 per eligible representative cell."""
+    ok = usable(reader, "representative", sc.rounds, sc.counted)
+    every = [c for c in sc.strata if ok(c)]
+    elig = [c for c in every if ev.eligible(sc.by_id[c]["lectores"], reader)]
+    s = sc.score(elig, sc.truth, reader)
+    res = {"n": 0, "verdict": "descriptive only"} if reader == "vote3" else h1_result(sc, elig, s)
+    s_all = sc.score(every, sc.truth, reader)
+    res["all_cells"] = {"n": len(s_all), "right": sum(s_all)}
+    if reader == "vision_ocr":
+        res["all_cells"]["note"] = "OCR supplied these labels, so this is an upper bound"
+    res["hard"] = hard_result(sc, reader)
+    return res, dict(zip(elig, s, strict=True))
+
+
+def table_row(reader: str, res: dict[str, Any]) -> dict[str, Any]:
+    """Return one reader's row of scores.csv."""
+    return {
+        "reader": reader,
+        "rep_eligible": res["n"],
+        "rep_wrong": res.get("wrong"),
+        "rep_error": res.get("error"),
+        "rep_upper": res.get("upper"),
+        "h1": res["verdict"],
+        "hard_n": res["hard"]["n"],
+        "hard_right": res["hard"]["right"],
+    }
+
+
+def strata_table(sc: Scorer, reader: str, rep_scores: dict[str, int]) -> list[dict[str, Any]]:
+    """Return one reader's rows of strata.csv: cells and right answers per stratum."""
+    per: dict[str, list[int]] = defaultdict(list)
+    for c, x in rep_scores.items():
+        per[sc.strata[c]].append(x)
+    return [{"reader": reader, "stratum": k, "n": len(v), "right": sum(v)} for k, v in sorted(per.items())]
+
+
+def error_table(sc: Scorer, reader: str, rep_cells: list[str]) -> list[dict[str, Any]]:
+    """Return one single reader's rows of error_types.csv; the vote has no reading of its own, so no rows."""
+    if reader == "vote3":
+        return []
+    out = []
+    got, raw = sc.reads[reader], RAW[reader]
+    for set_name, cells, tr in (
+        ("representative", rep_cells, sc.truth),
+        ("hard", sc.usable_hard(reader), sc.htruth),
+    ):
+        kinds = Counter(
+            ev.error_type(tr[c], got.get(c), raw.get(c, ""), sc.neighbours.get(c))
+            for c in cells
+            if not ev.right(got.get(c), tr[c])
+        )
+        out += [{"reader": reader, "set": set_name, "type": k, "n": v} for k, v in sorted(kinds.items())]
+    return out
+
+
+def best_single(results: dict[str, dict[str, Any]]) -> str:
+    """Return H2's comparison reader: best hard accuracy, then the lower representative error, then reader order."""
+    singles = [r for r in H2_READERS if r in results]
+
+    def key(r: str) -> tuple[float, float, int]:
+        error = results[r].get("error")
+        return results[r]["hard"]["accuracy"] or 0, 1 - (1 if error is None else error), -singles.index(r)
+
+    return max(singles, key=key)
+
+
+def h2(sc: Scorer, results: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Return H2: vote3 against the best single reader on the hard set (paired, stratified page bootstrap)."""
+    best = best_single(results)
+    common = sc.usable_hard(best)
+    d = sc.hard_bootstrap(common, "vote3", best)
     lo, hi = float(np.percentile(d, 2.5)), float(np.percentile(d, 97.5))
-    diff = (sum(va) - sum(vb)) / len(common)
-    summary["H2"] = {
+    diff = (sum(sc.score(common, sc.htruth, "vote3")) - sum(sc.score(common, sc.htruth, best))) / len(common)
+    return {
         "best_single": best,
         "n": len(common),
         "difference": diff,
@@ -239,148 +319,194 @@ def main(argv: list[str]) -> int:  # noqa: C901, PLR0912, PLR0915 - one linear r
         "verdict": "pass" if lo > 0 else ("inconclusive" if hi > 0 else "miss"),
         "small": lo > 0 and diff < H3_HARD,
     }
-    # H3: pivot reading against vision_ocr.
-    h3 = {"vision_ocr_h1": summary["readers"].get("vision_ocr", {}).get("verdict", "not run")}
-    if h3["vision_ocr_h1"] in ("not testable", "not run"):
-        h3["verdict"] = "not testable"
-    else:
-        h3["pairs"] = {}
-        for r in [x for x in readers if x != "vision_ocr"]:
-            both = [c for c in rep_scores["vision_ocr"] if c in rep_scores[r]]
-            a = [rep_scores[r][c] for c in both]
-            b = [rep_scores["vision_ocr"][c] for c in both]
-            dd = ev.page_bootstrap([by_id[c]["page"] for c in both], [a, b]) if both else np.zeros(1)
-            hc = [
-                x["cell_id"]
-                for x in hard
-                if usable(r, "hard", rounds, counted)(x["cell_id"])
-                and usable("vision_ocr", "hard", rounds, counted)(x["cell_id"])
-            ]
-            dh = (
-                ev.page_bootstrap(
-                    [by_hard_page(hard, c) for c in hc],
-                    [scores(reads, hc, htruth, r), scores(reads, hc, htruth, "vision_ocr")],
-                    [by_hard(hard, c) for c in hc],
-                )
-                if hc
-                else np.zeros(1)
-            )
-            h3["pairs"][r] = {
-                "rep_n": len(both),
-                "rep_high": float(np.percentile(dd, 97.5)),
-                "hard_n": len(hc),
-                "hard_high": float(np.percentile(dh, 97.5)),
-            }
-        holds = h3["vision_ocr_h1"] == "pass" and all(
-            v["rep_high"] < H3_REP and v["hard_high"] < H3_HARD for v in h3["pairs"].values()
-        )
-        h3["verdict"] = "holds" if holds else "does not hold"
-    summary["H3"] = h3
-    # Column sets: acceptance by two-of-three agreement and the printed check.
+
+
+def h3_pair(sc: Scorer, reader: str, rep_scores: dict[str, dict[str, int]]) -> dict[str, Any]:
+    """Return a reader minus vision_ocr: cells and the upper bound on both sets, None where they share no cell."""
+    ours, pivot = rep_scores[reader], rep_scores["vision_ocr"]
+    both = [c for c in pivot if c in ours]
+    hard = sc.usable_hard(reader, "vision_ocr")
+    rep_high = hard_high = None
+    if both:
+        pages = [sc.by_id[c]["page"] for c in both]
+        boot = ev.page_bootstrap(pages, [[ours[c] for c in both], [pivot[c] for c in both]])
+        rep_high = float(np.percentile(boot, 97.5))
+    if hard:
+        hard_high = float(np.percentile(sc.hard_bootstrap(hard, reader, "vision_ocr"), 97.5))
+    return {"rep_n": len(both), "rep_high": rep_high, "hard_n": len(hard), "hard_high": hard_high}
+
+
+def h3_verdict(vision: str, pairs: dict[str, dict[str, Any]]) -> str:
+    """Return H3's verdict: one bound over its bar refutes it; a pair without cells to compare can't confirm it."""
+    bounds = [(v[k], bar) for v in pairs.values() for k, bar in (("rep_high", H3_REP), ("hard_high", H3_HARD))]
+    if vision != "pass" or any(high is not None and high >= bar for high, bar in bounds):
+        return "does not hold"
+    return "holds" if all(high is not None for high, _ in bounds) else "not testable"
+
+
+def h3(sc: Scorer, results: dict[str, dict[str, Any]], rep_scores: dict[str, dict[str, int]]) -> dict[str, Any]:
+    """Return H3: the pivot reading against vision_ocr."""
+    vision = results.get("vision_ocr", {}).get("verdict", "not run")
+    if vision in ("not testable", "not run"):
+        return {"vision_ocr_h1": vision, "verdict": "not testable"}
+    pairs = {r: h3_pair(sc, r, rep_scores) for r in sc.readers if r != "vision_ocr"}
+    return {"vision_ocr_h1": vision, "pairs": pairs, "verdict": h3_verdict(vision, pairs)}
+
+
+def column_sets() -> dict[str, dict[str, Any]]:
+    """Return how many columns of each set the vote accepts: two of three agree and the printed check holds."""
+    out = {}
+    voters = {r: VOTE_READS.get(r, {}) for r in ev.VOTERS}
     for set_name in ("columns_test", "columns_validation"):
         cols = jl(f"data/eval/{set_name}.jsonl")
-        acc = sum(
-            ev.column_accepted(c["cell_ids"], {r: VOTE_READS.get(r, {}) for r in ev.VOTERS}, c["printed_check"])
-            for c in cols
-        )
-        summary[set_name] = {"columns": len(cols), "accepted": acc, "wilson": ev.wilson(acc, len(cols))}
-    # Speed (Amendment 4): wall clock from each run record; Claude: its sheet readers' minutes per 1,000 cells.
+        acc = sum(ev.column_accepted(c["cell_ids"], voters, c["printed_check"]) for c in cols)
+        out[set_name] = {"columns": len(cols), "accepted": acc, "wilson": ev.wilson(acc, len(cols))}
+    return out
+
+
+def speeds(sc: Scorer) -> dict[str, Any]:
+    """Return the speeds (Amendment 4): wall clock per run record; Claude: its sheet readers' minutes per 1,000."""
     asked = len(jl("data/eval/read_list.jsonl"))
-    speed: dict[str, float] = {}
+    wall: dict[str, float] = {}
     for r, folder in (("vision_ocr", "vision"), ("qwen", "qwen"), ("row_qwen", "row_qwen")):
         run_file = ROOT / f"data/eval/reads/{folder}/run.json"
-        if r in reads and run_file.exists():
-            speed[r] = wall_speed(json.loads(run_file.read_text(encoding="utf-8")), asked)
-    summary["speed_wall_seconds_per_1000"] = speed
-    if sheets:
+        if r in sc.reads and run_file.exists():
+            wall[r] = wall_speed(json.loads(run_file.read_text(encoding="utf-8")), asked)
+    out: dict[str, Any] = {"speed_wall_seconds_per_1000": wall}
+    if sc.sheets:
         minutes = sum(s["seconds"] for s in jl("data/eval/reads/claude/sheets.jsonl")) / 60
-        summary["claude_session_minutes_per_1000"] = round(minutes / asked * 1000, 1)
-    extra_rows = required_extras(reads, rounds, sheets, truth, htruth, hard, by_id, counted, summary)
-    out = out_root / "results/extraction"
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "run_result.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    rep_dir = out_root / "reports/extraction"
+        out["claude_session_minutes_per_1000"] = round(minutes / asked * 1000, 1)
+    return out
+
+
+def write_tables(rep_dir: Path, tables: dict[str, list[dict[str, Any]]]) -> None:
+    """Write each table as CSV under a first line that names the rule commit."""
     rep_dir.mkdir(parents=True, exist_ok=True)
-    for name, rows in (("scores", table), ("strata", strata_rows), ("error_types", error_rows), *extra_rows):
+    for name, rows in tables.items():
         with (rep_dir / f"{name}.csv").open("w", encoding="utf-8", newline="") as fh:
             fh.write(f"# rule_commit {RULE_COMMIT}\n")
             if rows:
                 w = csv.DictWriter(fh, fieldnames=list(rows[0]))
                 w.writeheader()
                 w.writerows(rows)
-    print(json.dumps({"readers": readers, "H2": summary["H2"]["verdict"], "H3": h3["verdict"]}))
+
+
+def all_tables(
+    sc: Scorer, results: dict[str, dict[str, Any]], rep_scores: dict[str, dict[str, int]]
+) -> dict[str, list[dict[str, Any]]]:
+    """Return every report table by its file name."""
+    return {
+        "scores": [table_row(r, results[r]) for r in sc.readers],
+        "strata": [x for r in sc.readers for x in strata_table(sc, r, rep_scores[r])],
+        "error_types": [x for r in sc.readers for x in error_table(sc, r, list(rep_scores[r]))],
+        "coverage": coverage_table(sc),
+        "vote_calibration": vote_calibration(sc),
+        "decoy_rounds": decoy_rounds(sc),
+    }
+
+
+def main(argv: list[str]) -> int:
+    """CLI: score the readers and write the reports."""
+    out_root = Path(argv[0]) if argv else ROOT
+    sc = load_scorer()
+    results, rep_scores = {}, {}
+    for reader in sc.readers:
+        results[reader], rep_scores[reader] = reader_result(sc, reader)
+    summary: dict[str, Any] = {
+        "rule_commit": RULE_COMMIT,
+        "readers_run": [r for r in READS if r in sc.reads],
+        "not_run": [r for r in READS if r not in sc.reads],
+        "gates": gate_summary(sc),
+        "readers": results,
+        "H2": h2(sc, results),
+        "H3": h3(sc, results, rep_scores),
+        **column_sets(),
+        **speeds(sc),
+        "hard_first_round": first_round(sc),
+    }
+    out = out_root / "results/extraction"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "run_result.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    write_tables(out_root / "reports/extraction", all_tables(sc, results, rep_scores))
+    print(json.dumps({"readers": sc.readers, "H2": summary["H2"]["verdict"], "H3": summary["H3"]["verdict"]}))
     return 0
 
 
-def required_extras(  # noqa: PLR0913 - the scorer's state, passed explicitly
-    reads: dict[str, dict[str, int | None]],
-    rounds: dict[str, Any],
-    sheets: dict[str, Any],
-    truth: dict[str, int],
-    htruth: dict[str, int],
-    hard: list[dict[str, Any]],
-    by_id: dict[str, dict[str, Any]],
-    counted: set[str],
-    summary: dict[str, Any],
-) -> list[tuple[str, list[dict[str, Any]]]]:
-    """Return the coverage, vote calibration and decoy-round tables; add the first-round hard sheets to summary."""
-    rep = [r["cell_id"] for r in jl("data/eval/representative.jsonl")]
-    cov, cal = [], []
-    for set_name, tr, pool in (("hard", htruth, [r["cell_id"] for r in hard]), ("representative", truth, rep)):
-        for reader in [*[r for r in READS if r in reads], "vote3"]:
-            ok = usable(reader, set_name, rounds, counted)
-            cells = [c for c in pool if ok(c) and (set_name == "hard" or ev.eligible(by_id[c]["lectores"], reader))]
+def cells_for(sc: Scorer, set_name: str, reader: str) -> tuple[list[str], dict[str, int]]:
+    """Return a reader's cells in the hard or representative set (eligible ones in the latter) and their truth."""
+    if set_name == "hard":
+        return sc.usable_hard(reader), sc.htruth
+    ok = usable(reader, set_name, sc.rounds, sc.counted)
+    return [c for c in sc.strata if ok(c) and ev.eligible(sc.by_id[c]["lectores"], reader)], sc.truth
+
+
+def votes(cells: list[str]) -> list[tuple[int | None, int]]:
+    """Return the vote and its agreement count per cell, from the readings that count."""
+    return [ev.vote3([VOTE_READS.get(r, {}).get(c) for r in ev.VOTERS]) for c in cells]
+
+
+def vote_coverage(cells: list[str], want: list[int]) -> list[dict[str, Any]]:
+    """Return the vote's coverage when it needs three, or two, readers to agree."""
+    got = votes(cells)
+    return [
+        {"confident_when": f"{level} agree", **coverage([v for v, _ in got], want, [k >= level for _, k in got])}
+        for level in (3, 2)
+    ]
+
+
+def coverage_table(sc: Scorer) -> list[dict[str, Any]]:
+    """Return coverage.csv: per set and reader, the confident answers and how many of them are right."""
+    out = []
+    for set_name in ("hard", "representative"):
+        for reader in sc.readers:
+            cells, truth = cells_for(sc, set_name, reader)
+            want = [truth[c] for c in cells]
+            base = {"reader": reader, "set": set_name}
             if reader == "vote3":
-                votes = [ev.vote3([VOTE_READS.get(r, {}).get(c) for r in ev.VOTERS]) for c in cells]
-                for level in (3, 2):
-                    pt = coverage([v for v, _ in votes], [tr[c] for c in cells], [k >= level for _, k in votes])
-                    cov.append({"reader": reader, "set": set_name, "confident_when": f"{level} agree", **pt})
-                for level in (3, 2, 0):
-                    sub = [(v, tr[c]) for (v, k), c in zip(votes, cells, strict=True) if k == level]
-                    cal.append(
-                        {
-                            "set": set_name,
-                            "agreement": level,
-                            "n": len(sub),
-                            "right": sum(ev.right(v, x) for v, x in sub),
-                        }
-                    )
+                out += [{**base, **row} for row in vote_coverage(cells, want)]
                 continue
-            vals = [reads[reader].get(c) for c in cells]
-            conf = [RAW[reader].get(c, "").strip() != "?" if reader == "claude_blind" else True for c in cells]
-            pt = coverage(vals, [tr[c] for c in cells], conf)
-            cov.append(
-                {
-                    "reader": reader,
-                    "set": set_name,
-                    "confident_when": "always" if all(conf) or reader != "claude_blind" else "not ?",
-                    **pt,
-                }
-            )
-    rounds_rows = [{"reader": r, "round": s, **v} for r, by_set in rounds.items() for s, v in by_set.items()]
-    if sheets:
-        per_sheet = {s["sheet"]: s for s in jl("data/eval/reads/claude/sheet_cells.jsonl")}
-        for k, info in sorted(sheets.items()):
-            ds = per_sheet[k]["decoys"]
-            right_n = sum(ev.right(reads["claude_blind"].get(c), truth[c]) for c in ds)
-            rounds_rows.append(
-                {
-                    "reader": "claude_blind",
-                    "round": k,
-                    "decoys": len(ds),
-                    "right": right_n,
-                    "rate": right_n / len(ds) if ds else 0.0,
-                    "counts": info["counts"],
-                }
-            )
-    first = [r for r in jl("data/eval/reads/claude/reads_first_round.jsonl") if r["cell_id"] in htruth]
-    summary["hard_first_round"] = {
+            vals = [sc.reads[reader].get(c) for c in cells]
+            conf = [reader != "claude_blind" or RAW[reader].get(c, "").strip() != "?" for c in cells]
+            out.append({**base, "confident_when": "always" if all(conf) else "not ?", **coverage(vals, want, conf)})
+    return out
+
+
+def vote_calibration(sc: Scorer) -> list[dict[str, Any]]:
+    """Return vote_calibration.csv: how often the vote is right at each agreement count."""
+    out = []
+    for set_name in ("hard", "representative"):
+        cells, truth = cells_for(sc, set_name, "vote3")
+        got = votes(cells)
+        for level in (3, 2, 0):
+            hits = [ev.right(v, truth[c]) for (v, k), c in zip(got, cells, strict=True) if k == level]
+            out.append({"set": set_name, "agreement": level, "n": len(hits), "right": sum(hits)})
+    return out
+
+
+def decoy_rounds(sc: Scorer) -> list[dict[str, Any]]:
+    """Return decoy_rounds.csv: each machine round and each Claude sheet with its decoys."""
+    out = [{"reader": r, "round": s, **v} for r, by_set in sc.rounds.items() for s, v in by_set.items()]
+    if not sc.sheets:
+        return out
+    per_sheet = {s["sheet"]: s["decoys"] for s in jl("data/eval/reads/claude/sheet_cells.jsonl")}
+    for k, info in sorted(sc.sheets.items()):
+        n = len(per_sheet[k])
+        right = sum(ev.right(sc.reads["claude_blind"].get(c), sc.truth[c]) for c in per_sheet[k])
+        row = {"decoys": n, "right": right, "rate": right / n if n else 0.0, "counts": info["counts"]}
+        out.append({"reader": "claude_blind", "round": k, **row})
+    return out
+
+
+def first_round(sc: Scorer) -> dict[str, int]:
+    """Return the five hard sheets Claude read twice: right in the first round and in the second."""
+    truth, second = sc.htruth, sc.reads.get("claude_blind", {})
+    first = [r for r in jl("data/eval/reads/claude/reads_first_round.jsonl") if r["cell_id"] in truth]
+    return {
         "sheets": 5,
         "cells": len(first),
-        "right_first": sum(ev.right(r["value"], htruth[r["cell_id"]]) for r in first),
-        "right_second": sum(ev.right(reads["claude_blind"].get(r["cell_id"]), htruth[r["cell_id"]]) for r in first),
+        "right_first": sum(ev.right(r["value"], truth[r["cell_id"]]) for r in first),
+        "right_second": sum(ev.right(second.get(r["cell_id"]), truth[r["cell_id"]]) for r in first),
     }
-    return [("coverage", cov), ("vote_calibration", cal), ("decoy_rounds", rounds_rows)]
 
 
 def by_hard(hard: list[dict[str, Any]], cell: str) -> str:

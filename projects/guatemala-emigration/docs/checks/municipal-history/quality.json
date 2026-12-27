@@ -1,0 +1,17 @@
+{
+ "reporting_log_variance": {
+  "listing": 0.013,
+  "supported": 0.152,
+  "double": 0.606
+ },
+ "misdated_bound": 0.12,
+ "totals": {
+  "declaring": 163821,
+  "visible": 134278,
+  "told": 252106,
+  "unlisted": 49896,
+  "undated": 10609,
+  "remit": 235726,
+  "remit_declaring": 112274
+ }
+}

@@ -3,1656 +3,1987 @@
  "municipios": [
   {
    "id": 101,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 102,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 103,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 104,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 105,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 106,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 107,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 108,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 109,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 110,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 111,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 112,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 113,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 114,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 115,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 116,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 117,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 201,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 202,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 203,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 204,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 205,
+   "nombre": null,
    "clase": null,
    "prueba": true
   },
   {
    "id": 206,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 207,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 208,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 301,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 302,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 303,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 304,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 305,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 306,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 307,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 308,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 309,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 310,
+   "nombre": null,
    "clase": null,
    "prueba": false
   },
   {
    "id": 311,
+   "nombre": null,
    "clase": null,
    "prueba": false
   },
   {
    "id": 312,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 313,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 314,
+   "nombre": null,
    "clase": null,
    "prueba": false
   },
   {
    "id": 315,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 316,
+   "nombre": null,
    "clase": null,
    "prueba": false
   },
   {
    "id": 401,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 402,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 403,
+   "nombre": "San Martín Jilotepeque",
    "clase": "more",
    "prueba": false
   },
   {
    "id": 404,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 405,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 406,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 407,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 408,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 409,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 410,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 411,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 412,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 413,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 414,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 415,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 416,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 501,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 502,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 503,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 504,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 505,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 506,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 507,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 508,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 509,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 510,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 511,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 512,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 513,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 601,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 602,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 603,
+   "nombre": "Santa Rosa de Lima",
    "clase": "more",
    "prueba": false
   },
   {
    "id": 604,
+   "nombre": "Casillas",
    "clase": "more",
    "prueba": false
   },
   {
    "id": 605,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 606,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 607,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 608,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 609,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 610,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 611,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 612,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 613,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 614,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 701,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 702,
+   "nombre": null,
    "clase": null,
    "prueba": false
   },
   {
    "id": 703,
+   "nombre": null,
    "clase": null,
    "prueba": false
   },
   {
    "id": 704,
+   "nombre": "Santa Lucía Utatlán",
    "clase": "more",
    "prueba": false
   },
   {
    "id": 705,
+   "nombre": "Nahualá",
    "clase": "more",
    "prueba": false
   },
   {
    "id": 706,
+   "nombre": "Santa Catarina Ixtahuacán",
    "clase": "more",
    "prueba": false
   },
   {
    "id": 707,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 708,
+   "nombre": null,
    "clase": null,
    "prueba": false
   },
   {
    "id": 709,
+   "nombre": "San Andrés Semetabaj",
    "clase": "more",
    "prueba": false
   },
   {
    "id": 710,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 711,
+   "nombre": null,
    "clase": null,
    "prueba": false
   },
   {
    "id": 712,
+   "nombre": "San Antonio Palopó",
    "clase": "more",
    "prueba": false
   },
   {
    "id": 713,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 714,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 715,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 716,
+   "nombre": null,
    "clase": null,
    "prueba": false
   },
   {
    "id": 717,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 718,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 719,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 801,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 802,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 803,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 804,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 805,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 806,
+   "nombre": "Santa María Chiquimula",
    "clase": "less",
    "prueba": false
   },
   {
    "id": 807,
+   "nombre": "Santa Lucía la Reforma",
    "clase": "less",
    "prueba": false
   },
   {
    "id": 808,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 901,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 902,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 903,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 904,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 905,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 906,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 907,
+   "nombre": "Cajolá",
    "clase": "more",
    "prueba": false
   },
   {
    "id": 908,
+   "nombre": "San Miguel Siguilá",
    "clase": "more",
    "prueba": false
   },
   {
    "id": 909,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 910,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 911,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 912,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 913,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 914,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 915,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 916,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 917,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 918,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 919,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 920,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 921,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 922,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 923,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 924,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1001,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1002,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1003,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1004,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1005,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1006,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1007,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1008,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1009,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1010,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1011,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1012,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1013,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1014,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1015,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1016,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1017,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1018,
+   "nombre": null,
    "clase": null,
    "prueba": true
   },
   {
    "id": 1019,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1020,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1101,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1102,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1103,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1104,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1105,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1106,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1107,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1108,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1109,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1201,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1202,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1203,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1204,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1205,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1206,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1207,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1208,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1209,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1210,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1211,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1212,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1213,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1214,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1215,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1216,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1217,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1218,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1219,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1220,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1221,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1222,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1223,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1224,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1225,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1226,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1227,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1228,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1229,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1301,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1302,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1303,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1304,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1305,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1306,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1307,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1308,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1309,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1310,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1311,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1312,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1313,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1314,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1315,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1316,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1317,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1318,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1319,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1320,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1321,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1322,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1323,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1324,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1325,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1326,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1327,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1328,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1329,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1330,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1331,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1401,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1402,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1403,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1404,
+   "nombre": "Zacualpa",
    "clase": "more",
    "prueba": false
   },
   {
    "id": 1405,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1406,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1407,
+   "nombre": null,
    "clase": null,
    "prueba": false
   },
   {
    "id": 1408,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1409,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1410,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1411,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1412,
+   "nombre": "Joyabaj",
    "clase": "more",
    "prueba": false
   },
   {
    "id": 1413,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1414,
+   "nombre": "San Andrés Sajcabajá",
    "clase": "more",
    "prueba": false
   },
   {
    "id": 1415,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1416,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1417,
+   "nombre": null,
    "clase": null,
    "prueba": false
   },
   {
    "id": 1418,
+   "nombre": "Canillá",
    "clase": "more",
    "prueba": false
   },
   {
    "id": 1419,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1420,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1421,
+   "nombre": "Pachalum",
    "clase": "more",
    "prueba": false
   },
   {
    "id": 1501,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1502,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1503,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1504,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1505,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1506,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1507,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1508,
+   "nombre": null,
    "clase": "none",
    "prueba": true
   },
   {
    "id": 1601,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1602,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1603,
+   "nombre": "San Cristóbal Verapaz",
    "clase": "less",
    "prueba": false
   },
   {
    "id": 1604,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1605,
+   "nombre": null,
    "clase": null,
    "prueba": false
   },
   {
    "id": 1606,
+   "nombre": "San Miguel Tucurú",
    "clase": "less",
    "prueba": false
   },
   {
    "id": 1607,
+   "nombre": null,
    "clase": null,
    "prueba": false
   },
   {
    "id": 1608,
+   "nombre": null,
    "clase": null,
    "prueba": false
   },
   {
    "id": 1609,
+   "nombre": "San Pedro Carchá",
    "clase": "less",
    "prueba": false
   },
   {
    "id": 1610,
+   "nombre": "San Juan Chamelco",
    "clase": "less",
    "prueba": false
   },
   {
    "id": 1611,
+   "nombre": null,
    "clase": null,
    "prueba": false
   },
   {
    "id": 1612,
+   "nombre": "Santa María Cahabón",
    "clase": "less",
    "prueba": false
   },
   {
    "id": 1613,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1614,
+   "nombre": "Chahal",
    "clase": "less",
    "prueba": false
   },
   {
    "id": 1615,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1616,
+   "nombre": "Santa Catalina La Tinta",
    "clase": "less",
    "prueba": false
   },
   {
    "id": 1701,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1702,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1703,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1704,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1705,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1706,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1707,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1708,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1709,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1710,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1711,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1712,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1801,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1802,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1803,
+   "nombre": "El Estor",
    "clase": "less",
    "prueba": false
   },
   {
    "id": 1804,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1805,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1901,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1902,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1903,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1904,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1905,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1906,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1907,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1908,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1909,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 1910,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2001,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2002,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2003,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2004,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2005,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2006,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2007,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2008,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2009,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2010,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2011,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2101,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2102,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2103,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2104,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2105,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2106,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2107,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2201,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2202,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2203,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2204,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2205,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2206,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2207,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2208,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2209,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2210,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2211,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2212,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2213,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2214,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2215,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2216,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   },
   {
    "id": 2217,
+   "nombre": null,
    "clase": "none",
    "prueba": false
   }

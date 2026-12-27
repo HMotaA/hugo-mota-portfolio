@@ -2,7 +2,7 @@
 # exits 2, so nothing mistakes a stub for a run. `make help` lists every target.
 PY := .venv/bin/python
 
-.PHONY: help paths test lint check-prereg audit2018 rebuild cells eval-extraction train-reader desk budget \
+.PHONY: help paths test test-quick lint check-prereg audit2018 rebuild cells eval-extraction train-reader desk budget \
 	agent-dev open-agent-sealed part4-cells open-part4-test site-data live
 
 help:  ## list the targets
@@ -13,6 +13,9 @@ paths:  ## find and verify the raw files; write config/paths.yaml (git-ignored)
 
 test:  ## pytest with the gates' Python
 	$(PY) -m pytest -q
+
+test-quick:  ## the same without the two tests that take over 30 seconds
+	$(PY) -m pytest -q -m "not slow"
 
 lint:  ## ruff (the gate's rules) and the code-audit ratchet, with the gates' Python
 	$(PY) -m ruff check src tests scripts --select E,F,W,I,B,UP,D --ignore D203,D213,D100,D104
@@ -35,16 +38,16 @@ cells:  ## cell index and crops (OCR waits for 10 GB free and takes run/heavy.lo
 	$(PY) -m src.crops
 
 eval-extraction:  ## score readers on the M1 sets
-	@echo "not built yet (M1)"; exit 2
+	@echo "not built yet (M1); the readers were scored by scripts/m1_score.py, see docs/results-extraction.md"; exit 2
 
 train-reader:  ## the five pre-registered runs, readings and score (night window; refuses until the prereg is pushed)
 	bash scripts/m2_train_all.sh
 
 desk:  ## router, explanations, speed-accuracy curve
-	@echo "not built yet (M3)"; exit 2
+	@echo "not built yet (M3); the desk was scored by scripts/m3_score.py, see docs/results-desk.md"; exit 2
 
 budget:  ## error budget draws
-	@echo "not built yet (M4)"; exit 2
+	@echo "not built yet (M4); the draws were scored by scripts/m4_score.py, see docs/results-error-budget.md"; exit 2
 
 agent-dev:  ## agent dev eval: make agent-dev N=0 (at most 5 iterations, 0 to 4)
 	bash scripts/m6_agent.sh dev $(N)

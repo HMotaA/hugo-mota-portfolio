@@ -1,5 +1,6 @@
 // The manifest section (M8, B-098): who left, by group, with the UI plan's loading, empty and error states.
 import type { Manifest as ManifestData } from "../data/types";
+import { LoadStatus, useRetryFocus } from "../data/LoadStatus";
 import { useJsonFile } from "../data/useJsonFile";
 import { ECOLOGICAL, REPO } from "../map/ScrollMap";
 import "./manifest.css";
@@ -12,10 +13,14 @@ export const SUPPRESSION_RULE = `${REPO}/blob/feat/guatemala-emigration/projects
 
 /** The manifest section: the groups and the size warning once loaded, blank rows while loading, a message otherwise. */
 export function Manifest({ base }: { base: string }) {
-  const { state, retry } = useJsonFile<ManifestData>(base, MANIFEST_PATH);
+  const { state, retry, retried } = useJsonFile<ManifestData>(base, MANIFEST_PATH);
+  const { heading, onRetry } = useRetryFocus(retry);
   return (
-    <section id="manifest" className="manifest-section" aria-labelledby="manifest-heading">
-      <h2 id="manifest-heading">Who left</h2>
+    <section id="manifest" className="manifest-section" aria-labelledby="manifest-heading" data-load={state.status}>
+      <h2 id="manifest-heading" ref={heading} tabIndex={-1}>
+        Who left
+      </h2>
+      <LoadStatus status={state.status} retried={retried} what="Manifest" />
       {state.status === "loading" ? (
         <>
           <div className="manifest-blank" aria-hidden="true">
@@ -23,7 +28,7 @@ export function Manifest({ base }: { base: string }) {
               <div key={i} className="manifest-blank-row" />
             ))}
           </div>
-          <p role="status">Loading the manifest</p>
+          <p>Loading the manifest</p>
         </>
       ) : null}
       {state.status === "empty" ? (
@@ -35,7 +40,7 @@ export function Manifest({ base }: { base: string }) {
       {state.status === "error" ? (
         <div className="manifest-message" role="alert">
           <p>The manifest did not load.</p>
-          <button type="button" onClick={retry}>
+          <button type="button" onClick={onRetry}>
             Retry
           </button>
         </div>

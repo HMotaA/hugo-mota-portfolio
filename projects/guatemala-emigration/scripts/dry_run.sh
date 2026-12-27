@@ -4,6 +4,10 @@
 # DRY_RUN_SCRIPT overrides the checker's path (tests only); paths may contain spaces.
 set -euo pipefail
 
+if [[ $# -ne 1 ]]; then
+  echo "usage: bash scripts/dry_run.sh <brief-file>" >&2
+  exit 2
+fi
 BRIEF="$1"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO"

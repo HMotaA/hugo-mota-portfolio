@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from src.cli import arguments
+
 SCHEMA_VERSION = "1.0"
 REASON_NOT_PARSED = "block not parsed by the T-102 rebuild"
 REASON_SCREENSHOT = "page 89: box is on a screenshot, not the rendered page"
@@ -26,8 +28,11 @@ def load_published(path: Path) -> list[dict[str, str]]:
 
 def load_boxes(path: Path) -> dict[tuple[str, str, int, str], dict[str, Any]]:
     """Return the box records of boxes.jsonl keyed by (cuadro, departamento, fila, variable)."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {(b["cuadro"], b["departamento"], b["fila"], b["variable"]): b for b in map(json.loads, lines)}
+    records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    boxes = {(b["cuadro"], b["departamento"], b["fila"], b["variable"]): b for b in records}
+    if len(boxes) != len(records):
+        raise ValueError(f"{path}: {len(records) - len(boxes)} box records repeat a cell")
+    return boxes
 
 
 def tilted_pages(path: Path) -> set[int]:
@@ -70,7 +75,8 @@ def cell_row(pub: dict[str, str], box: dict[str, Any] | None, tilted: set[int]) 
 
 def main(argv: list[str]) -> int:
     """CLI: [long_csv boxes_jsonl tilt_json out_jsonl]; writes the cell index."""
-    long_csv, boxes_jsonl, tilt_json, out_jsonl = [Path(a) for a in (argv or DEFAULT_ARGS)]
+    given = arguments(argv or DEFAULT_ARGS, "long_csv boxes_jsonl tilt_json out_jsonl")
+    long_csv, boxes_jsonl, tilt_json, out_jsonl = (Path(a) for a in given)
     boxes = load_boxes(boxes_jsonl)
     tilted = tilted_pages(tilt_json)
     rows = [

@@ -12,6 +12,7 @@ from scipy.special import logit
 
 from src import part4_folds as pf
 from src import part4_ml as ml
+from src.fits import binomial_glm
 from src.run_inputs import guard
 
 N_REFITS = 200
@@ -51,15 +52,22 @@ def pooled_map(name: str, folds_dir: Path) -> tuple[float, float]:
         raise FileNotFoundError(f"no fold_*.parquet in {folds_dir}")
     d = pd.concat([pd.read_parquet(f, columns=["ev", "py", name]) for f in files], ignore_index=True)
     lp = logit(np.clip(d[name].to_numpy(float), 1e-12, 1 - 1e-12))
-    res = sm.GLM(np.column_stack([d["ev"], d["py"] - d["ev"]]), sm.add_constant(lp),
-                 family=sm.families.Binomial()).fit()
-    return float(res.params[0]), float(res.params[1])
+    a, b = binomial_glm(d["ev"].to_numpy(), d["py"].to_numpy(), sm.add_constant(lp))
+    return float(a), float(b)
 
 
 def final_map(name: str, frame: pd.DataFrame, keys: list[str], recalibrate: bool,
               workdir: Path) -> tuple[float, float]:
-    """Return (0.0, 1.0) unless recalibrate, else pooled_map(name, FOLDS_DIR); frame, keys, workdir are unused."""
-    return pooled_map(name, FOLDS_DIR) if recalibrate else (0.0, 1.0)
+    """Return (0.0, 1.0) unless recalibrate, else pooled_map(name, FOLDS_DIR); keys and workdir are unused.
+
+    The bake-off holds out each department of frame once, so another number of fold files means an unfinished run.
+    """
+    if not recalibrate:
+        return (0.0, 1.0)
+    found, expected = len(list(FOLDS_DIR.glob("fold_*.parquet"))), frame["dep"].nunique()
+    if found != expected:
+        raise RuntimeError(f"{FOLDS_DIR}: {found} fold files for {expected} departments")
+    return pooled_map(name, FOLDS_DIR)
 
 
 def refit(b: int, name: str, frame: pd.DataFrame, target: pd.DataFrame, keys: list[str],  # noqa: PLR0913 - one run's inputs, passed explicitly

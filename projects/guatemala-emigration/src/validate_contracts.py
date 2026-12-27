@@ -53,6 +53,8 @@ def check(root: Path) -> list[str]:
         elif name in validators:
             problems += example_problems(ex, validators[name])
     covered = {schema_name(ex) for ex in examples}
+    if not schemas:
+        problems.append(f"{root / 'contracts'}: no schema found")
     problems += [f"{name}.schema.json: no example" for name in schemas if name not in covered]
     return problems
 

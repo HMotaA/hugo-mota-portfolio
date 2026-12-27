@@ -27,6 +27,12 @@ train() {  # name seed [drop_a1]
   echo "trained $1: $(cat "$OUT/logs/$1.out")"
 }
 
+wait_all() {  # waits for every pid, then fails if any failed (a plain `wait a b c` returns only the last status)
+  local pid failed=0
+  for pid in "$@"; do wait "$pid" || failed=1; done
+  if [ "$failed" -ne 0 ]; then echo "a training run failed: see $OUT/logs/" >&2; return 1; fi
+}
+
 echo "start $(date -u +%FT%TZ) device $DEVICE"
 if [ ! -s "$OUT/svm/preds.jsonl" ]; then
   "$PY" -m src.eval_svm_baseline "$OUT/svm" > "$OUT/logs/svm.out" 2> "$OUT/logs/svm.err" &
@@ -35,10 +41,10 @@ fi
 train seed1 1 & P1=$!
 train seed2 2 & P2=$!
 train seed3 3 & P3=$!
-wait $P1 $P2 $P3
+wait_all "$P1" "$P2" "$P3"
 train seed1_repeat 1 & P4=$!
 train seed1_noa1 1 drop_a1 & P5=$!
-wait $P4 $P5
+wait_all "$P4" "$P5"
 for run in seed1 seed2 seed3 seed1_repeat seed1_noa1; do
   if [ -s "$OUT/$run/preds.jsonl" ]; then echo "skip $run (read)"; continue; fi
   "$PY" scripts/m2_predict.py "$OUT/$run" "$DEVICE" 2> "$OUT/logs/$run.predict.err"

@@ -7,14 +7,12 @@ from pathlib import Path
 
 import pandas as pd
 
+from src import dataset
+from src.cli import arguments
+
 KEY = ["muni", "viv", "hogar"]
 UNKNOWN_YEAR = 9999
-DEPT_CODES = {
-    "Guatemala": 1, "El Progreso": 2, "Sacatepéquez": 3, "Chimaltenango": 4, "Escuintla": 5, "Santa Rosa": 6,
-    "Sololá": 7, "Totonicapán": 8, "Quetzaltenango": 9, "Suchitepéquez": 10, "Retalhuleu": 11, "San Marcos": 12,
-    "Huehuetenango": 13, "Quiché": 14, "Baja Verapaz": 15, "Alta Verapaz": 16, "Petén": 17, "Izabal": 18,
-    "Zacapa": 19, "Chiquimula": 20, "Jalapa": 21, "Jutiapa": 22,
-}
+DEPT_CODES = dataset.DEPT_CODES  # docs/checks/municipal-history imports it from here
 COLUMNS = [
     "muni_2002", "departamento", "hogares", "hogares_pei1", "hogares_emig_2008_2018", "hogares_emig_2009_2018",
     "hogares_emig_cota_sup", "emigrantes_2008_2018", "emigrantes_9999", "emigrantes_sin_detalle",
@@ -54,6 +52,9 @@ def household_flags(households: pd.DataFrame, emigrants: pd.DataFrame, parents: 
     e["unk"] = e["year"] == UNKNOWN_YEAR
     counts = e.groupby(KEY, sort=False)[["w08", "w09", "unk"]].sum().rename(
         columns={"w08": "n08", "w09": "n09", "unk": "n_unk"})
+    lost = len(counts.index.difference(pd.MultiIndex.from_frame(households[KEY])))
+    if lost:
+        raise ValueError(f"{lost} households of the emigrant file are not in the household file")
     merged = households.merge(counts, on=KEY, how="left", validate="one_to_one")
     for col in ["n08", "n09", "n_unk"]:
         merged[col] = merged[col].fillna(0).astype("int64")
@@ -101,9 +102,9 @@ def split_and_write(table: pd.DataFrame, test_depts: set[int], dev_path: Path, s
 
 def main(argv: list[str]) -> int:
     """CLI entry point: build the target table, split it, print development totals as one JSON line."""
-    hogar_csv, migracion_csv, crosswalk_csv, test_json, dev_out, sealed_out = (Path(p) for p in argv)
-    names = json.loads(test_json.read_text(encoding="utf-8"))["test_departments"]
-    codes = {DEPT_CODES[n] for n in names}
+    given = arguments(argv, "hogar_csv migracion_csv crosswalk_csv test_json dev_out sealed_out")
+    hogar_csv, migracion_csv, crosswalk_csv, test_json, dev_out, sealed_out = (Path(p) for p in given)
+    codes = dataset.locked_codes(test_json)
     table = aggregate(household_flags(load_households(hogar_csv), load_emigrants(migracion_csv),
                                        parent_codes(crosswalk_csv)))
     print(json.dumps(split_and_write(table, codes, dev_out, sealed_out)))  # noqa: T201 - one result line

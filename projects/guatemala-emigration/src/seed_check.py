@@ -15,7 +15,7 @@ from sklearn.metrics import adjusted_rand_score
 from src import gmm_types as gt
 from src import predict_base as pb
 from src.compare import COVER_MAX, COVER_MIN, SLOPE_MAX, SLOPE_MIN, THREAD_VARS
-from src.dataset import DEPT_CODES
+from src.dataset import locked_codes
 from src.predict_ml import model_e
 from src.step9 import test_frames
 from src.themes import load_config
@@ -74,31 +74,29 @@ def stability_stream(x: np.ndarray, k: int, labels: np.ndarray, stream: int) -> 
     return float(np.median(aris))
 
 
-def main(argv: list[str]) -> int:
-    """CLI: `gp dataset_dev geo themes out_dir` or `ari dataset_all geo themes test_json out_dir`."""
-    mode, *rest = argv
-    out = Path(rest[-1])
-    out.mkdir(parents=True, exist_ok=True)
-    if mode == "gp":
-        data_csv, geo_csv, themes_json, _ = rest
-        depts = sorted(pd.read_csv(data_csv)["departamento"].unique().tolist())
-        jobs = [(data_csv, geo_csv, themes_json, d, r, gp_seed(r, i, len(depts)))
-                for r in range(REPLICATES) for i, d in enumerate(depts)]
-        os.environ.update(dict.fromkeys(THREAD_VARS, "1"))
-        if WORKERS > 1:
-            with ProcessPoolExecutor(max_workers=WORKERS) as pool:
-                parts = list(pool.map(gp_fold, jobs))
-        else:
-            parts = [gp_fold(j) for j in jobs]
-        pred = pd.concat(parts, ignore_index=True)
-        pred.to_csv(out / "gp_predicciones.csv", index=False)
-        rows = [{"replica": r, "modelo": m} | score(g) for (r, m), g in pred.groupby(["replica", "modelo"])]
-        pd.DataFrame(rows).to_csv(out / "gp_puntajes.csv", index=False)
-        print(json.dumps({"filas": len(rows)}))  # noqa: T201 - one result line
-        return 0
+def run_gp(rest: list[str], out: Path) -> int:
+    """Refit GP (e) with new seeds in every fold; write gp_predicciones.csv and gp_puntajes.csv; return the rows."""
+    data_csv, geo_csv, themes_json, _ = rest
+    depts = sorted(pd.read_csv(data_csv)["departamento"].unique().tolist())
+    jobs = [(data_csv, geo_csv, themes_json, d, r, gp_seed(r, i, len(depts)))
+            for r in range(REPLICATES) for i, d in enumerate(depts)]
+    os.environ.update(dict.fromkeys(THREAD_VARS, "1"))
+    if WORKERS > 1:
+        with ProcessPoolExecutor(max_workers=WORKERS) as pool:
+            parts = list(pool.map(gp_fold, jobs))
+    else:
+        parts = [gp_fold(j) for j in jobs]
+    pred = pd.concat(parts, ignore_index=True)
+    pred.to_csv(out / "gp_predicciones.csv", index=False)
+    rows = [{"replica": r, "modelo": m} | score(g) for (r, m), g in pred.groupby(["replica", "modelo"])]
+    pd.DataFrame(rows).to_csv(out / "gp_puntajes.csv", index=False)
+    return len(rows)
+
+
+def run_ari(rest: list[str], out: Path) -> int:
+    """Recompute the municipality types' stability with new seed streams; write ari.csv; return the rows."""
     data_csv, geo_csv, themes_json, test_json, _ = rest
-    names = json.loads(Path(test_json).read_text(encoding="utf-8"))["test_departments"]
-    codes = {DEPT_CODES[name] for name in names}
+    codes = locked_codes(test_json)
     tr, te = test_frames(pd.read_csv(data_csv), pd.read_csv(geo_csv), load_config(Path(themes_json)), codes)
     xtr, _ = pb.standardise(tr, te, INPUTS)
     rows = []
@@ -107,7 +105,18 @@ def main(argv: list[str]) -> int:
         for s in ARI_STREAMS:
             rows.append({"k": k, "stream": s, "ari_mediana": stability_stream(xtr, k, labels, s)})
     pd.DataFrame(rows).to_csv(out / "ari.csv", index=False)
-    print(json.dumps({"filas": len(rows)}))  # noqa: T201 - one result line
+    return len(rows)
+
+
+def main(argv: list[str]) -> int:
+    """CLI: `gp dataset_dev geo themes out_dir` or `ari dataset_all geo themes test_json out_dir`."""
+    mode, *rest = argv
+    if mode not in ("gp", "ari"):
+        raise ValueError(f"unknown mode {mode}")
+    out = Path(rest[-1])
+    out.mkdir(parents=True, exist_ok=True)
+    rows = run_gp(rest, out) if mode == "gp" else run_ari(rest, out)
+    print(json.dumps({"filas": rows}))  # noqa: T201 - one result line
     return 0
 
 

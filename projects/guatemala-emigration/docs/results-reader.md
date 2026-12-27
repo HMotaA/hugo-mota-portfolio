@@ -11,6 +11,9 @@ read of test predictions 2026-12-18 18:50 UTC). Audit card: `docs/ds-audit-reade
   1.12% (95% CI 0.78 to 1.61), above the 1.0% bar, and the upper end is above the 1.5% the bar allows. The
   network did not meet its pre-registered bar; by the rule, M3 goes ahead without it as a reader. Its character
   error rate on the same cells is 0.38%.
+  **How near the miss is (computed after, 2026-12-26):** weighted back to the 21,367 cells the sample was drawn from, the error
+  is 0.79% (95% CI 0.46 to 1.16), and on all of those cells the three seeds misread 0.98% to 1.07%. The miss stands, because the
+  rule scores the sample unweighted.
 - **R2, at least 50% of the 209 hard cells right: pass.** 133 of 209 right (63.6%): 55 of 102 on page 89, 78 of 107
   elsewhere.
 - **R3, calibrated confidence (ECE at most 0.02): pass.** ECE 0.0038 on 21,869 test-page cells after temperature

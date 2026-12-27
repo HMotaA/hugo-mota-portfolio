@@ -5,6 +5,10 @@
 # Refuses a brief that has not passed `bash scripts/dry_run.sh <brief>` at this commit (scripts/dry_run_stamp.sh).
 set -euo pipefail
 
+if [[ $# -lt 2 || $# -gt 3 ]]; then
+  echo "usage: scripts/run_coder.sh <brief-file> <log-dir> [model]" >&2
+  exit 2
+fi
 BRIEF="$1"
 LOG_DIR="$2"
 MODEL="${3:-lmstudio/qwen/qwen4-35b-a3b}"

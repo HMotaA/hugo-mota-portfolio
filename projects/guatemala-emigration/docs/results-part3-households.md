@@ -4,7 +4,10 @@
 (B-021), `src/lca.py` (B-022), `src/household_types.py` (B-023), `src/household_types_run.py` (B-024),
 `src/emigrant_tables.py` (B-025), `src/lookalikes.py` (B-026), `src/lookalikes_run.py` (B-027). Rules:
 `docs/design-part3.md` (v2, approved 2026-12-09, before any Part 3 result). **Scope:** the 18 development departments
-only. The 4 test departments stay locked for Part 4 (D-30); their rows are kept in `sealed/`.
+only. The household data of the 4 test departments were locked when this was written (D-30); Part 4 opened them once, on 2026-12-14.
+
+**Checked on 2026-12-26** (`docs/checks/fit-audit/`): the published fits with 4 to 9 types stopped before their best answer, by 1 to 448 log-likelihood units. The three types used here were 0.7 units short, no household pattern
+changes type, and the rule still picks three.
 
 ## 1. Household types (3.4)
 
@@ -24,7 +27,7 @@ resamples; amendment-1 upper bound beside it):
 
 | Type | Main run | Upper bound | Without unlisted households | Without the rebuild |
 |---|---|---|---|---|
-| 1 | 2.7% (2.3–3.2) | 3.5% | 2.7% | 3.8% |
+| 1 | 2.7% (2.3–3.2) | 3.4% | 2.7% | 3.8% |
 | 2 | 3.8% (3.2–4.5) | 4.6% | 3.8% | 3.7% |
 | 3 | **7.2% (6.1–8.5)** | 9.8% | 7.3% | 4.1% |
 
@@ -110,6 +113,9 @@ declared. Every table sums to Part 1's development totals; no cell was under 10.
   - **Two counts from the published pattern table, which gives only each pattern's modal type and its
     probability:** households in type-3 patterns, 419,025; the same weighted by that probability, 386,013. The main
     figure is larger because it also adds type 3's probability in patterns whose modal type is another one.
+- **A gap between the design and the code** (found 2026-12-26): the design's note would leave out every household that answered
+  "yes" to the emigrant question. The code uses the upper-bound test only, so up to 24,871 of the households counted as without an
+  emigrant answered yes, for departures before 2008. The 449,116 would fall by at most 5.5%.
 - **Decisions in force:** D-30 (development only) and D-31 (the 50 applies to the look-alike count).
 
 **What a look-alike is not.** It is a household with the profile of a high-emigration group. It is not a forecast
@@ -117,5 +123,8 @@ that anyone in it will leave.
 
 ## 4. Open items
 
-- Part 3.1 spatial stability refits and the full-covariance check (carried from the Part 3.1 results).
-- The test departments' rows are released after Part 4's single opening.
+**Not done** (found by the rules audit of 2026-12-26): the design promised to assign the test departments' households to the three
+types after Part 4 opened them.
+
+Nothing else is open. The spatial stability refits are in `docs/results-part2.md`, the full-covariance check is in
+`docs/results-part3-municipios.md`, and the test departments were opened once for Part 4 (2026-12-14).

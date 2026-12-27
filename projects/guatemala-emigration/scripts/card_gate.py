@@ -19,25 +19,41 @@ TOTAL = re.compile(r"^(PASS|FAIL) {2}\S+: \d+ row\(s\), (\d+) problem\(s\)$")
 FIELDS = {"date": 10, "reason": 40, "not_claimed": 20}
 
 
+def thin_entries(listed: dict[str, dict[str, str]]) -> list[str]:
+    """Return the fields of the listed fails that are missing or too short to explain them."""
+    return [
+        f"{row}: '{k}' is missing or too short"
+        for row, entry in listed.items()
+        for k, n in FIELDS.items()
+        if len(entry.get(k, "")) < n
+    ]
+
+
+def read_fails(lines: list[str]) -> list[tuple[str, str]]:
+    """Return each problem line of the checker with the row it names as an open fail, "" when it is another problem."""
+    return [(x, m.group(1) if (m := OPEN.match(x)) else "") for x in lines if not x.startswith("PASS")]
+
+
 def problems(output: str, listed: dict[str, dict[str, str]]) -> list[str]:
     """Return what blocks the card: unlisted problems, stale or thin entries, or an output that cannot be read."""
     lines = [x for x in output.splitlines() if x.startswith(("FAIL", "ERROR", "PASS"))]
     total = TOTAL.match(lines[-1]) if lines else None
     if total is None:
         return ["the checker's last line is not its count of problems"]
-    found = [(x, m.group(1) if (m := OPEN.match(x)) else "") for x in lines[:-1] if not x.startswith("PASS")]
+    found = read_fails(lines[:-1])
     bad = [x for x, row in found if row not in listed]
     if len(found) != int(total.group(2)):
         bad.append(f"the checker counts {total.group(2)} problem(s), {len(found)} were read")
     gone = sorted(set(listed) - {row for _, row in found})
     bad += [f"{row} is listed as an open fail but the card no longer has it" for row in gone]
-    for row, entry in listed.items():
-        bad += [f"{row}: '{k}' is missing or too short" for k, n in FIELDS.items() if len(entry.get(k, "")) < n]
-    return bad
+    return bad + thin_entries(listed)
 
 
 def main(argv: list[str]) -> int:
     """Run the checker on the card and print the verdict."""
+    if len(argv) not in (2, 3):
+        print("usage: python scripts/card_gate.py CARD RESULTS_DOC [CARD_CHECK_SCRIPT]", file=sys.stderr)
+        return 2
     card, results, checker = [*argv, CHECKER][:3]
     listed = json.loads(LISTED.read_text(encoding="utf-8")).get(Path(card).name, {})
     command = [sys.executable, checker, card, "--results", results, "--root", "."]

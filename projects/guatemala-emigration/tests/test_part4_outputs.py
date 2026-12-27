@@ -13,6 +13,7 @@ from src import part4_final as fn
 from src import part4_folds as pf
 from src import part4_outputs as po
 from src import part4_tables as tb
+from src.dataset import DEPT_CODES
 from src.predict_base import INPUTS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,7 +41,7 @@ def _setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, recal: list[str]) ->
     """Write cells (with a test department 99) and a bake-off summary; fake the fits; return CLI args and calls."""
     cells = _cells()
     pd.concat([cells, cells[cells["dep"] == cells["dep"].max()].assign(dep=99)]).to_parquet(tmp_path / "c.parquet")
-    monkeypatch.setitem(po.DEPT_CODES, "Prueba", 99)
+    monkeypatch.setitem(DEPT_CODES, "Prueba", 99)
     (tmp_path / "t.json").write_text(json.dumps({"test_departments": ["Prueba"]}), encoding="utf-8")
     (tmp_path / "g.json").write_text(json.dumps({"ganador": "boosting", "recalibrados": recal}), encoding="utf-8")
     calls: list = []
@@ -174,3 +175,24 @@ def test_crossings_window_and_override() -> None:
     hide = {1: np.zeros(len(got[1]), bool), 7: np.ones(2, bool)}
     over = po.crossings(cells, p, None, [1, 7], show=hide)
     assert not over[1]["mostrado"].any() and over[1]["p_modelo"].isna().all() and over[7]["mostrado"].all()
+
+
+def test_crossings_keep_each_refit_on_its_own_cell() -> None:
+    """Catches refits cut to the window by position: with 2018 first, they would belong to other cells than p."""
+    cells = _cells().sort_values("t", ascending=False, ignore_index=True)
+    p = np.where(cells["sex"] == 1, 0.01, 0.03) + np.where(cells["t"] == 2018, 0.5, 0.0)
+    got = po.crossings(cells, p, np.column_stack([p, p]), [7])[7]
+    assert np.allclose(got["ic_inf"], got["p_modelo"])
+    assert np.allclose(got["ic_sup"], got["p_modelo"])
+
+
+def test_dev_frame_standardises_over_every_development_row(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Catches inputs fitted without one department. Compares yes or no only: the municipal inputs are real."""
+    args, _ = _setup(tmp_path, monkeypatch, [])
+    f = po.dev_frame(args[0], *DATA, args[4], p4.CORE, False)
+    data = pd.read_csv(DATA[0])
+    inputs = p4.municipal_inputs(data, pd.read_csv(DATA[1]), po.load_config(Path(DATA[2])),
+                                 pd.Series(True, index=data.index))
+    want = f[["muni_2002"]].merge(inputs, on="muni_2002")
+    same = bool(np.allclose(f[INPUTS], want[INPUTS]))
+    assert same

@@ -20,6 +20,8 @@ from pathlib import Path
 FILE_TOOLS = {"Read", "Write", "Edit"}
 ALLOWED_TOOLS = FILE_TOOLS | {"Bash", "SubagentHandback"}
 PROGRAM_DIRS = ("/opt/anaconda3/bin/", "/usr/bin/", "/bin/", "/usr/local/bin/", "/opt/homebrew/bin/")
+UNREADABLE = "call hidden by an unreadable log line"
+UP = re.compile(r"(?:^|/)\.\.(?:/|$)")  # a step to the folder above
 LISTING = re.compile(r"(^|[\s;&|(])(ls|find|grep|rg|fd|tree|locate|mdfind|glob)(\s|$)")
 PATHLIKE = re.compile(
     r"(?:/(?:Users|private|tmp|var|Volumes|home|etc|opt))[^\s'\"<>|;&)]*|gtm-private|data/eval|sheet-keys"
@@ -27,12 +29,18 @@ PATHLIKE = re.compile(
 
 
 def tool_calls(log: Path) -> list[tuple[str, dict[str, object]]]:
-    """Return (tool name, input) for every tool call in a subagent's JSONL transcript."""
+    """Return (tool name, input) for every tool call in a subagent's JSONL transcript.
+
+    A line that is not JSON may hide a call, so it comes back as the tool UNREADABLE, which no reader may use.
+    """
     calls, seen = [], set()
     for line in log.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
         try:
             row = json.loads(line)
         except json.JSONDecodeError:
+            calls.append((UNREADABLE, {}))
             continue
         content = (row.get("message") or {}).get("content")
         if isinstance(content, list):
@@ -86,6 +94,18 @@ def home_refs(cmd: str) -> list[str]:
     return out
 
 
+def bash_problems(cmd: str, folder: str, allowed: tuple[str, ...]) -> list[str]:
+    """Return what one shell command does outside the reader's own folder and the allowed paths."""
+    out = ["lists or searches files"] if LISTING.search(own_ls(cmd, folder)) else []
+    if re.search(re.escape(folder) + r"(?:[^\s'\"]*/)?\.\.(?:[/\s'\";&|)]|$)", cmd):
+        out.append("Bash leaves its own folder through ..")
+    rest = re.sub(re.escape(folder.rstrip("/")) + r"(?=[/\s'\"]|$)", " ", cmd)
+    for a in sorted(allowed, key=len, reverse=True):
+        rest = re.sub(re.escape(a) + r"(?=[\s'\";&|)]|$)", " ", rest)
+    out += [f"Bash names {p}" for p in PATHLIKE.findall(rest) if not p.startswith(PROGRAM_DIRS)]
+    return out + [f"Bash names {h}" for h in home_refs(rest)]
+
+
 def problems(calls: list[tuple[str, dict[str, object]]], folder: str, sheet_png: str, answer: str) -> list[str]:
     """Return a list of reasons the reader is not blind (empty when it is)."""
     folder = folder.rstrip("/") + "/"
@@ -96,18 +116,11 @@ def problems(calls: list[tuple[str, dict[str, object]]], folder: str, sheet_png:
             out.append(f"tool {name}")
         elif name in FILE_TOOLS:
             path = str(inp.get("file_path", ""))
-            if path not in allowed and not path.startswith(folder):
+            if path not in allowed and (UP.search(path) or not path.startswith(folder)):
                 out.append(f"{name} {path}")
         elif name == "Bash":
-            cmd = expand_vars(str(inp.get("command", "")))
-            if LISTING.search(own_ls(cmd, folder)):
-                out.append("lists or searches files")
-            rest = re.sub(re.escape(folder.rstrip("/")) + r"(?=[/\s'\"]|$)", " ", cmd)
-            for a in sorted(allowed, key=len, reverse=True):
-                rest = re.sub(re.escape(a) + r"(?=[\s'\";&|)]|$)", " ", rest)
-            out += [f"Bash names {p}" for p in PATHLIKE.findall(rest) if not p.startswith(PROGRAM_DIRS)]
-            out += [f"Bash names {h}" for h in home_refs(rest)]
-    return out
+            out += bash_problems(expand_vars(str(inp.get("command", ""))), folder, allowed)
+    return out if calls else ["the log holds no tool call"]
 
 
 def main(argv: list[str]) -> int:
@@ -117,7 +130,7 @@ def main(argv: list[str]) -> int:
     for r in rows:
         calls = tool_calls(Path(r["log"]))
         bad = problems(calls, r["folder"], r["sheet_png"], r["answer"])
-        uses = sum(n != "SubagentHandback" for n, _ in calls)
+        uses = sum(n not in ("SubagentHandback", UNREADABLE) for n, _ in calls)
         print(f"{r['sheet']}\t{uses}\t{'yes' if not bad else 'no'}\t{'; '.join(bad)[:300]}")
     return 0
 

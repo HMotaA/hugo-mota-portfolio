@@ -13,6 +13,7 @@ from scipy.special import logit
 
 from src import compare as cmp
 from src import predict_base as pb
+from src.cli import arguments
 from src.predict_ml import DEPTHS, MAX_TREES, STEP, _gbm, _two_rows
 from src.themes import load_config
 
@@ -77,7 +78,7 @@ def summarise(new: pd.DataFrame, old: pd.DataFrame) -> pd.DataFrame:
 
 def main(argv: list[str]) -> int:
     """CLI: dataset_dev geo themes predicciones out_dir; writes the post-hoc predictions, scores and notes."""
-    data_csv, geo_csv, themes_json, old_csv, out_dir = argv
+    data_csv, geo_csv, themes_json, old_csv, out_dir = arguments(argv, "data_csv geo_csv themes_json old_csv out_dir")
     depts = sorted(pd.read_csv(data_csv)["departamento"].unique().tolist())
     jobs = [(data_csv, geo_csv, themes_json, d) for d in depts]
     os.environ.update(dict.fromkeys(cmp.THREAD_VARS, "1"))
@@ -93,7 +94,7 @@ def main(argv: list[str]) -> int:
     new.to_csv(out / "posthoc_d_mae_predicciones.csv", index=False)
     table = summarise(new, pd.read_csv(old_csv))
     table.to_csv(out / "posthoc_d_mae.csv", index=False)
-    (out / "posthoc_d_mae_ajustes.json").write_text(json.dumps(notes, indent=1, sort_keys=True) + "\n",
+    (out / "posthoc_d_mae_ajustes.json").write_text(json.dumps(notes, indent=1, sort_keys=True, allow_nan=False) + "\n",
                                                      encoding="utf-8")
     print(json.dumps({"supera_b": bool(table.loc[1, "supera_b"])}))  # noqa: T201 - one result line
     return 0

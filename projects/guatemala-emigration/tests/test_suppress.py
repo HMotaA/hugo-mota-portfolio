@@ -277,3 +277,43 @@ def test_check_rows_passes_the_real_agent_tables() -> None:
             rows = [dict(zip(cols, r, strict=True)) for r in cur.fetchall()]
             assert sp.check_rows(rows) == [], t["name"]
         con.close()
+
+
+def test_check_rows_minimum_for_si_and_base_of_exactly_1000() -> None:
+    """Catches a lower minimum for si, and a base of exactly 1,000 households being refused."""
+    assert sp.check_rows([{"si": 9, "base": 2000}]) == ["row 0: si under 10"]
+    assert sp.check_rows([{"si": 10, "base": 1000}, {"y": 10, "n": 1000}]) == []
+
+
+def test_main_fails_on_a_small_shown_cell_with_nothing_recoverable(tmp_path, capsys):
+    """Catches an exit code that counts only recoverable cells and lets a shown cell under its minimum through."""
+    f = tmp_path / "f.json"
+    f.write_text(json.dumps({"emig": family(tmp_path, [35, 32, 65], 33)}))
+    assert sp.main([str(f), str(tmp_path), str(tmp_path / "r.json")]) == 1
+    assert json.loads(capsys.readouterr().out) == {"familias": 1, "ocultas": 0, "problemas": 1}
+
+
+def test_a_part_above_its_total_is_refused_with_nothing_hidden():
+    """Catches a consistency check that allows negative cells: 10 in a part of 5 needs a cell of -5."""
+    part = long(["dep"], [("1", 10)])
+    total = long([], [(5,)])
+    with pytest.raises(ValueError, match="inconsistent"):
+        sp.feasible_ranges([("dep", part, ["dep"]), ("tot", total, [])], grid())
+
+
+@pytest.mark.parametrize("status", [1, 4], ids=["iteration limit", "numerical trouble"])
+@pytest.mark.parametrize("call", [0, 1, 2])
+def test_a_solver_that_gave_up_is_not_read_as_an_answer(monkeypatch, status, call):
+    """Catches a feasibility check or a range taken from a linprog run that stopped without a solution."""
+    real, calls = sp.linprog, []
+
+    def gives_up(*args, **kwargs):
+        res = real(*args, **kwargs)
+        if len(calls) == call:
+            res.status, res.fun = status, 123.0
+        calls.append(call)
+        return res
+
+    monkeypatch.setattr(sp, "linprog", gives_up)
+    with pytest.raises(RuntimeError, match=f"status {status}"):
+        sp.feasible_ranges([("dep", long(["dep"], [("1", None), ("2", 3)]), ["dep"])], grid())
