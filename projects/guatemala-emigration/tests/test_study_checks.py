@@ -64,6 +64,7 @@ def test_the_published_models_must_be_there_and_match_on_every_municipality(
 
 def test_a_locked_department_stops_the_urban_shape_run(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """An `assert` guarded the locked departments; `python -O` drops asserts."""
+    pytest.importorskip("numba", reason="the study scripts' compiled fitter is installed on the Mac only")
     m = load(monkeypatch, "docs/checks/urban-shape/run.py")
     monkeypatch.setattr(m.sl, "load_inputs", lambda: pd.DataFrame({"departamento": [1, 99]}))
     monkeypatch.setattr(m.sl, "test_department_codes", lambda: {99})
