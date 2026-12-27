@@ -62,7 +62,8 @@ def without_r(path: str) -> str:
 
 def run_part(project: Path, files: list[str], env: dict[str, str]) -> tuple[int, str]:
     """Run pytest on some files; return its exit code and output."""
-    command = [sys.executable, "-m", "pytest", "-p", "ci_like", "-q", "-p", "no:cacheprovider", *files]
+    options = ["-p", "ci_like", "-q", "-p", "no:cacheprovider", "--continue-on-collection-errors"]
+    command = [sys.executable, "-m", "pytest", *options, *files]
     done = subprocess.run(command, cwd=project, env=env, capture_output=True, text=True, check=False)  # noqa: S603
     return done.returncode, done.stdout + done.stderr
 
