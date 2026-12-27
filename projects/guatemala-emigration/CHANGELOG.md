@@ -2,6 +2,12 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-26: the tests also run as on GitHub before a push (branch feat/gtm-m9-ci-gate)
+
+- **A new gate,** `scripts/ci_like.py`: a clean copy of the commit, only the pinned packages, no R. Two tests had passed every local gate and failed on GitHub, because this Mac has more packages.
+- **Proven** on the commit that GitHub rejected: it fails there for the same reason. It cannot show what differs between macOS and Linux.
+
+
 ## 2026-12-26: Part 4 corrected, its fit had lost the department effect (branch feat/gtm-m9-part4-fix)
 
 - **What was wrong:** the published fit of Part 4 had lost its effect for departments while the software reported success. The odds ratios of the municipality's 2002 conditions were wrong
