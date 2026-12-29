@@ -28,7 +28,7 @@ test("at 320x256 every map step's text can be scrolled into view uncovered", asy
   await page.setViewportSize({ width: 320, height: 256 });
   await page.goto("/");
   await expect(page.locator("svg.map-stage")).toBeVisible();
-  expect(await readableShares(page)).toEqual([1, 1, 1, 1, 1]);
+  expect(await readableShares(page)).toEqual([1, 1, 1, 1, 1, 1]);
   const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(over).toBe(0);
 });

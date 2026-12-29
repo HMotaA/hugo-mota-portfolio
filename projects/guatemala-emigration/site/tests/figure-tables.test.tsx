@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import type { Board, Gap, Years } from "../src/data/types";
+import { PROJECT } from "../src/limits/Limits";
 import { FigureTables } from "../src/map/FigureTables";
 
 const read = (p: string): unknown => JSON.parse(readFileSync(resolve(process.cwd(), p), "utf8"));
@@ -74,8 +75,12 @@ describe("the gap map table", () => {
   it("says under the table what the level means and what the names are not", () => {
     const { container } = render(<FigureTables board={board} years={years} gap={gap} />);
     expect(container.querySelector(".map-table-note")?.textContent).toBe(
-      "At the 90% level, a gap's 90% interval leaves out zero. Chance would mark about as many. Less in Alta Verapaz is one department-wide difference, and the model missed its calibration limits: places to look at, not findings. The 65 municipalities of the four test departments were opened earlier in the study, so they are not a fresh test. Computed after the comparison of models. The model's calibration slope is 0.70 (limits 0.8 to 1.2), and its 90% intervals covered 88.3% of development municipalities and 100% of the 63 test municipalities whose count is shown; they leave out sampling noise.",
+      "At the 90% level, a gap's 90% interval leaves out zero. Chance alone would mark about as many, and the model is not exact enough: places to look at, not findings. The places with less in Alta Verapaz count as one department-wide difference, not several. The 65 municipalities of the four test departments were opened earlier in the study, so they are not a fresh test. Computed after the comparison of models. The model missed its calibration limits: a slope of 1 matches what was observed, and its slope is 0.70 (limits 0.8 to 1.2). Its 90% intervals covered 88.3% of the municipalities used to build it and 100% of the 63 test municipalities whose count is shown; they leave out sampling noise. The intervals are in the gap table.",
     );
+    const file = "reports/gap_map.csv";
+    expect(container.querySelector(".map-table-note a")?.getAttribute("href")).toBe(`${PROJECT}/${file}`);
+    const columns = readFileSync(resolve(process.cwd(), "..", file), "utf8").split("\n")[0]?.split(",");
+    expect(columns).toEqual(expect.arrayContaining(["brecha_lo", "brecha_hi"]));
   });
 
   it("marks a test department, and leaves a hidden municipality out even if its row had a name", () => {

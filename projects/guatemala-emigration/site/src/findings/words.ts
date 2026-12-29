@@ -33,11 +33,11 @@ export const HOLDS_WORDS: Record<string, string> = {
   dist_frontera_mx_km: "Distance to the Mexican border, within departments",
 };
 export const MODEL_WORDS: Record<string, string> = {
-  a: "the national mean (a)",
-  c: "the multilevel model with a spatial term (c)",
-  d: "gradient boosting (d)",
-  e: "the Gaussian process (e)",
-  e_lineal: "the Gaussian process with earlier emigration as its linear mean (e)",
+  a: "the national mean",
+  c: "the model with levels for departments and neighbours",
+  d: "gradient boosting",
+  e: "a flexible curve model (a Gaussian process)",
+  e_lineal: "a straight line on earlier emigration plus flexible corrections (a Gaussian process)",
 };
 export const WINNER_WORDS: Record<string, string> = {
   logistica: "logistic regression",
@@ -66,9 +66,9 @@ export function graphsHeld(r: FindingHolds): number {
   return [r.z_espacial, r.z_espacial_knn5].filter((z) => Math.abs(z) >= Z_95).length;
 }
 
-/** The spatial check in words: "holds", "holds on one of two graphs" or "loses its signal". */
+/** The spatial check in words: "holds", "holds one way of the two" or "loses its signal". */
 export function spatialWords(r: FindingHolds): string {
-  return ["loses its signal", "holds on one of two graphs", "holds"][graphsHeld(r)] ?? "";
+  return ["loses its signal", "holds one way of the two", "holds"][graphsHeld(r)] ?? "";
 }
 
 /** The reading-error check in words; earlier emigration comes from a table the simulation left out. A row held in every
@@ -94,8 +94,8 @@ export function everyCheckLine(rows: FindingHolds[]): string {
 
 /** The urban share in Part 4's model of people: it passes Holm only if the association is the same everywhere. */
 export function urbanPeopleLine(p: Findings["parte4"]): string {
-  const verdict = p.urbana_holm < HOLM_LEVEL ? "survives" : "does not survive";
-  return `In the later model of people (Part 4), urban share points the same way. That is another question on the same census, not a second confirmation. It ${verdict} a Holm adjustment (p = ${p.urbana_holm.toPrecision(1)}) if the association is the same in every department, which is doubtful. If it may differ, the odds ratio is 0.78 (0.60 to 1.02) and it does not pass.`;
+  const verdict = p.urbana_holm < HOLM_LEVEL ? "passes" : "does not pass";
+  return `In the study's later model, of people leaving year by year, urban share points the same way. That is another question on the same census, not a second confirmation. It ${verdict} the correction for many tests (p = ${p.urbana_holm.toPrecision(1)}) if the association is the same in every department, which is doubtful. If it may differ, the odds ratio is 0.78 (0.60 to 1.02) and it does not pass.`;
 }
 
 /** The odds ratio and its interval as stored: "0.746 (0.649 to 0.858)". */
@@ -118,15 +118,14 @@ export function typesLines(f: Findings["tipos"]): [string, string, string] {
     .map((g) => `type ${g.tipo} (${g.municipios} municipalities): ${storedPct(g.cuota)}`)
     .join("; ");
   const grade = f.estable
-    ? `The ${f.municipios} development municipalities fall into ${f.k} types by their 2002 conditions, stable by the pre-registered rule.`
-    : `No number of types of the ${f.municipios} development municipalities, by their 2002 conditions, passes the pre-registered rule. A split into ${f.k} types comes back well in only about half of the resamples, and finer splits fit better but come back less well than the rule asks, so it is shown only as a rough split.`;
+    ? `The ${f.municipios} municipalities in the 18 departments used to build the models fall into ${f.k} types by their 2002 conditions, stable by the rule written before the results.`
+    : `The ${f.municipios} municipalities in the 18 departments used to build the models do not fall into stable types: no number of types, by their 2002 conditions, passes the rule written before the results. A split into ${f.k} types comes back well in only about half of the resamples (repeats on data drawn again), and finer splits fit better but come back less well than the rule asks, so it is shown only as a rough split.`;
   // After the published split's shares, so nobody reads those as the better split's.
   const better = ` A better-fitting split, ${BETTER_SPLIT.join(" and ")} municipalities, is not stable either.`;
   const lead = `${grade} Households with someone who left in 2008–2018: ${shares}.${f.estable ? "" : better}`;
   const [low, high] = f.razon.ic;
   const reading = low <= 1 && high >= 1 ? "so the data cannot rule out no gap" : "so chance alone is an unlikely explanation";
-  const [higher, both] = f.razon.departamentos;
-  const ratio = `Type 2's share is ${f.razon.valor} times type 1's. With whole departments resampled (computed after the results), the 95% interval is ${low} to ${high}, ${reading}. Type 2 is higher in ${higher} of the ${both} departments that have both types. The types change when some departments are left out, so the size of the gap should not be read.`;
+  const ratio = `Type 2's share is ${f.razon.valor} times type 1's. With whole departments resampled (computed after the results), the 95% interval is ${low} to ${high}, ${reading}. The types change when some departments are left out, so the size of the gap should not be read.`;
   const diffs = f.diferencias
     .map((d) => `${INPUT_WORDS[d.entrada] ?? d.entrada} (${signed(d.tipo_2)} against ${signed(d.tipo_1)} standard deviations)`)
     .join(", ");
@@ -149,15 +148,15 @@ export function predictionLines(p: Findings["prediccion"]): [string, string, str
 export function part4Lines(p: Findings["parte4"]): [string, string] {
   const rate = pct(p.eventos / p.persona_anios);
   return [
-    `Among people aged 10 to 59 in the 18 development departments, about ${rate} a year left in 2008–2017 and were still abroad in 2018, as households listed them: ${count.format(p.eventos)} departures in ${count.format(p.persona_anios)} person-years. The true rate is probably higher.`,
-    `The yearly rates by trait, in the linked document, come from a ${WINNER_WORDS[p.ganador] ?? p.ganador}. Their published intervals are too narrow: in simulations they held the true rate about 70% to 80% of the time, not 95% (computed after). It was the only model inside the calibration limits, but the steps behind that test were later judged too noisy, so it does not show that the others predict worse. The step that turns scores into rates was changed after the results were seen; both versions are published.`,
+    `Among people aged 10 to 59 in the 18 departments used to build the models, about ${rate} a year left in 2008–2017 and were still abroad in 2018, as households listed them: ${count.format(p.eventos)} departures in ${count.format(p.persona_anios)} person-years (one person followed for one year). The true rate is probably higher.`,
+    `The yearly rates by trait, in the linked document, come from a ${WINNER_WORDS[p.ganador] ?? p.ganador}. Their published intervals are too narrow: in simulations they held the true rate about 70% to 80% of the time, not 95%, and 43% for departments like these when a few places are extreme (computed after). It was the only model whose rates met the limits for matching the observed ones (calibration), but the steps behind that test were later judged too noisy, so it does not show that the others predict worse. The step that turns scores into rates was changed after the results were seen; both versions are published.`,
   ];
 }
 
 /** The remittance finding: the national share, its base, and how many municipalities are published. */
 export function remittanceLine(r: Findings["remesas"]): string {
   const base = r.hogares_si + r.hogares_no;
-  return `${pct(r.hogares_si / base)} of households reported receiving remittances regularly in 2018: ${count.format(r.hogares_si)} of the ${count.format(base)} that answered. Municipal shares pass the publication rule in ${r.municipios_mostrados} of ${r.municipios} municipalities. Measured in 2018, so this is described, never used as an input.`;
+  return `${pct(r.hogares_si / base)} of households reported receiving remittances regularly in 2018: ${count.format(r.hogares_si)} of the ${count.format(base)} that answered. Municipal shares pass the rule on small numbers and are published in ${r.municipios_mostrados} of ${r.municipios} municipalities. Measured in 2018, so this is described, never used as an input.`;
 }
 
 /** The 2002 readers finding: each reader's error with its upper bound, then whether any meets the bar alone. */
@@ -168,7 +167,7 @@ export function readerLines(readers: Findings["lectores"]): [string, string] {
   const meets = readers.filter((r) => r.errores / r.celdas <= READ_BAR.error && r.superior <= READ_BAR.upper).length;
   const bar =
     meets === 0
-      ? "Neither meets the pre-registered bar on its own (error at most 0.5%, upper bound at most 1.0%), so neither is used alone: the values are checked against the report's printed totals, which can't catch misreads that cancel out."
-      : `${meets} of ${readers.length} meet the pre-registered bar on their own (error at most 0.5%, upper bound at most 1.0%).`;
+      ? "Neither meets the bar set before the results on its own (error at most 0.5%, upper bound at most 1.0%), so neither is used alone: the values are checked against the report's printed totals, which can't catch misreads that cancel out."
+      : `${meets} of ${readers.length} meet the bar set before the results on their own (error at most 0.5%, upper bound at most 1.0%).`;
   return [`Two AI readers read the scanned 2002 report cell by cell. ${each}.`, bar];
 }

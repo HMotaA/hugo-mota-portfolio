@@ -20,7 +20,13 @@ OTHERS = ["a", "c", "d", "e", "e_lineal"]
 
 
 def dept_sums(pred: pd.DataFrame, model: str) -> tuple[np.ndarray, np.ndarray, float]:
-    """Sum centred error differences (b minus model, points) by department in sorted order; counts; observed gain."""
+    """Sum centred error differences (b minus model, points) by department in sorted order; counts; observed gain.
+
+    Raises ValueError on a missing value: the published predictions leave out the hidden counts (D-35), and a sum that
+    skips those rows gives other numbers without a word.
+    """
+    if pred[["pred", "y", "n"]].isna().any(axis=None):
+        raise ValueError("a prediction or count is missing; run it on the complete predictions of src.compare")
     err = pred.assign(e=(100 * (pred["pred"] - pred["y"] / pred["n"])).abs())
     wide = err.pivot_table(index=["departamento", "muni_2002"], columns="modelo", values="e").reset_index()
     diff = wide["b"] - wide[model]

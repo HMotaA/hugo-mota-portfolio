@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.cli import need
 from src.dataset import locked_codes
 from src.target2018 import parent_codes
 
@@ -85,6 +86,7 @@ def main(argv: list[str]) -> int:
     if len(argv) != N_ARGS:
         raise ValueError("usage: remittances hogar_csv crosswalk_csv test_json out_dir")
     hogar_csv, crosswalk_csv, test_json, out_dir = argv
+    need(hogar_csv)
     locked = locked_codes(test_json)
     c = by_municipality(load(Path(hogar_csv)), parent_codes(Path(crosswalk_csv)))
     t = publish(c, locked)

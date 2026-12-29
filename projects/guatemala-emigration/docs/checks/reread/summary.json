@@ -1,0 +1,41 @@
+{
+ "twice": {
+  "cells": 14495,
+  "read": 500,
+  "differ": 0,
+  "published_wrong": 0,
+  "reader_wrong": 0,
+  "unsettled": 0,
+  "low": 0.0,
+  "high": 0.0073506
+ },
+ "column": {
+  "cells": 795,
+  "read": 400,
+  "differ": 0,
+  "published_wrong": 0,
+  "reader_wrong": 0,
+  "unsettled": 0,
+  "low": 0.0,
+  "high": 0.0091798
+ },
+ "filled": {
+  "cells": 138,
+  "read": 138,
+  "differ": 0,
+  "published_wrong": 0,
+  "reader_wrong": 0,
+  "unsettled": 0,
+  "low": 0.0,
+  "high": 0.0263769
+ },
+ "planted": {
+  "read": 16,
+  "caught": 16
+ },
+ "all_inputs": {
+  "cells": 15428,
+  "at_most_wrong": 135,
+  "high": 0.0087595
+ }
+}

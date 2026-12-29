@@ -315,7 +315,6 @@ def _check_added(hz: dict, rep: Path) -> list[str]:
     want = {
         "valor": ratio["razon"],
         "ic": ratio["ic"],
-        "departamentos": [ratio["tipo_2_mayor"], ratio["departamentos_con_ambos"]],
     }
     if hz["tipos"]["razon"] != want:
         out.append("findings: the type ratio is not its report")

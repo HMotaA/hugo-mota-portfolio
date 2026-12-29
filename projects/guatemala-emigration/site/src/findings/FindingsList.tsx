@@ -35,7 +35,7 @@ function Finding({ title, lines, doc, children }: { title: string; lines: string
 }
 
 // The table's headings; on phones each cell carries its own, because the rows stack.
-const COLUMNS = ["Condition", "Odds ratio (95% interval)", "Holm, 12 coefficients", "With a spatial term, twice", "Reading error"] as const;
+const COLUMNS = ["Condition", "Odds ratio (95% interval)", "Corrected for 12 tests", "Allowing for neighbours, two ways", "Misread scans"] as const;
 
 /** The six short findings, in story order. */
 export function FindingsList({ data }: { data: Findings }) {
@@ -45,10 +45,10 @@ export function FindingsList({ data }: { data: Findings }) {
       <Finding
         title="Four suggestive associations"
         lines={[
-          "Four 2002 conditions met the pre-registered rule: an interval that excludes no effect (an odds ratio of 1), and the same sign in at least 80% of 200 refits that each leave out 3 departments. Checks run after the results narrow them.",
-          "Holm corrects for testing 12 conditions at once. If associations differ by department, it still finds something in 22% to 46% of simulations with nothing there.",
-          "The spatial term lets neighbouring municipalities resemble each other, with neighbours drawn in two ways. Holding there is weak support: in simulations where an unmeasured condition made the whole urban gap, urban share still held in 93% to 100% of them (computed after).",
-          "The reading-error check is weak: a simulated misread has to keep each column's printed total, and none of them changed a number the models use.",
+          "Four 2002 conditions met the rule written before the results: an interval that excludes no effect (an odds ratio of 1; below 1 means lower odds that someone left), and the same sign in at least 80% of 200 refits that each leave out 3 departments. Checks run after the results narrow them.",
+          "With 12 conditions tested at once, some would pass by luck, so the table corrects for it (Holm's method). If associations differ by department, the correction still lets a false alarm through in 22% to 46% of simulations with nothing there.",
+          "The models were also fitted letting neighbouring municipalities resemble each other, with neighbours drawn in two ways. Passing that check is weak support: in simulations where something unmeasured was behind the whole urban association, urban share still passed it in 93% to 100% of them for two kinds of unmeasured condition, and in 59% for a third (computed after).",
+          "The check on misread scans is weak: a simulated misread has to keep each column's printed total, and none of them changed a number the models use.",
         ]}
         doc="results-part2.md"
       >
@@ -88,8 +88,8 @@ export function FindingsList({ data }: { data: Findings }) {
         </TableScroll>
         <p className="findings-verdict">{everyCheckLine(data.se_sostiene)}</p>
         <p>
-          A later check, not in this table, is stricter: when each department is left out in turn, all four intervals widen and none survives
-          Holm. So urban share is the firmest of the four, but only suggestive, and part of it rests on one of the 18 departments.
+          A later check, not in this table, is stricter: when each department is left out in turn, all four intervals widen and none passes
+          the correction for many tests. So urban share is the firmest of the four, but only suggestive, and part of it rests on one of the 18 departments.
         </p>
         <p>
           If the association may differ by department, 20 points more urban goes with about 15% lower odds (1% to 27%). Even that assumes that
@@ -106,9 +106,9 @@ export function FindingsList({ data }: { data: Findings }) {
         title="No model predicted detectably better than earlier emigration"
         lines={[
           ...predictionLines(data.prediccion),
-          "Earlier emigration itself did not detectably beat one national rate: 0.56 points better, 95% interval −0.02 to 1.11.",
-          "A municipality's own record of 2002–2007 does better: 2.04 points of error against 3.45 (exploratory, computed after). It comes from the same 2018 census, so it is not a forecast, and uneven reporting could explain part of the gain, roughly a fifth at the unevenness the census suggests.",
-          "It is fragile: without one of the 18 departments, gradient boosting, refitted, gains 0.73 points (0.1 to 1.2) and passes the rule. That shows too little data, not a winner (exploratory, computed after).",
+          "The department's own 1992–2002 emigration did not itself detectably beat one national rate: 0.56 points better, 95% interval −0.02 to 1.11.",
+          "A municipality's own record of 2002–2007 does better than its department's of 1992–2002: 2.04 points of error against 3.45 (exploratory, computed after). It comes from the same 2018 census, so it is not a forecast, and uneven reporting could explain part of the gain: roughly a fifth, if reporting is as uneven as the census suggests.",
+          "The finding that no model did detectably better is fragile: without one of the 18 departments, gradient boosting, refitted, gains 0.73 points (0.1 to 1.2) and passes the rule. That shows too little data, not a winner (exploratory, computed after). Gradient boosting adds up many small decision trees.",
           "The 4 test departments, opened once afterwards, question this finding, but only weakly. There gradient boosting did better by 0.79 points, over the 0.5 set in advance. By chance alone some model would pass in 30% to 63% of groups of 4 (computed after), so this names no winner.",
         ]}
         doc="results-prediction.md"

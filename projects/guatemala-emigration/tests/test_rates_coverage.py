@@ -274,6 +274,9 @@ def test_the_page_sentences_follow_the_tables() -> None:
         2.5,
     )
     assert "by 1.13 times in total and by 0.93 to 2.5 times in single groups" in page
+    before = 118_692 / lift.loc["all departures, 2008-2017", "median"]
+    assert f"expects about {round(before, -3):,.0f} departures (118,692 / 1.128)" in page
+    assert f"(\u2212{100 * (1 - before / 126_202):.0f}%), and part of what the map corrects" in page
 
 
 def test_no_table_gives_the_observed_rate_with_departments_left_out() -> None:

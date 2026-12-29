@@ -29,6 +29,9 @@ change. So neither the scorer nor the reads explain the difference.
 columns (76 and 80 of 120) are the same. One accepted test column held two misread published values (A5, Retalhuleu, rows 2
 and 4); on the corrected key none does.
 
+**Added 2026-12-29:** six more cells were corrected (D-44), and one of them is in the representative set (C2, Jutiapa, row 15). On that key (SHA-256
+65881e65) the three readers have 62, 49 and 281 wrong. Every verdict is the same, and the published scores stay.
+
 ## Proposed edits (not made)
 
 1. `docs/results-extraction.md`, "Correction to the answer key": after "no verdict would change", add: "On the corrected

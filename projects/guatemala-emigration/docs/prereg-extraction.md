@@ -365,3 +365,15 @@ Hugo's choice to report it as "not run" stands, because a vote of two readers ca
 nothing. Both words are now shown together where the verdict is given. The bar and the text of H2 stay as they are.
 **Disclosed.** Hugo chose this reading after seeing the results, and it is kinder to the vote than the rule is.
 **Re-scored.** No. All candidates keep their scores, because this changes a word and no number.
+
+## Amendment 8 — 2026-12-26, after results
+
+**What happened.** Six more cells of the 2002 report were corrected (`docs/rule-row-totals.md`, Amendment 1; D-44), so the answer
+key this rule pins, `data/cells/index.jsonl`, has changed again.
+**Change.** The rule text, the sets and the bars stay as they are. The file goes from SHA-256
+0892693e79d81bfdeae57ca4b3c7548da3902c13ad6078fe6db4b702c3414935 (Amendment 5) to
+65881e659cb823226699c2d162c76e3cc88ad754cbf8128b72d1126d485d7007.
+**Disclosed.** All results had been seen. One corrected cell was scored in M1, in the representative set: C2, Jutiapa, row 15. Qwen, Claude
+and the whole-row reader had all read the corrected value. On the new key, with the 15 cells of Amendment 5, Qwen would have
+62 of 2,315 wrong, Claude 49 of 2,351 and the whole-row reader 281 of 2,315. H1, H2 and H3 keep their verdicts.
+**Re-scored.** No. All candidates keep their published scores, as in Amendment 5.

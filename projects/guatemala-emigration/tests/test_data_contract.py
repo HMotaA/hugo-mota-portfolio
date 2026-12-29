@@ -13,7 +13,7 @@ import pytest
 HERE = Path(__file__).resolve().parent.parent
 DATA = HERE / "data/derived/dataset_dev.csv"
 SEALED = HERE / "sealed/target_2018_test.csv"
-DATASET_SHA256 = "77c9bf791279ceac0de89630e45e0cde0f5785074a78abcc28e27e157f43e5d3"
+DATASET_SHA256 = "7ee469d4608042d83dccc359451e4f773479c569a7309fa030c538d54450ae00"
 SEALED_SHA256 = "e0ca362b939ff3c9ac300672188cc7d0baf3661e288a34ea338e4750ff97405f"
 TARGET_COLS = [
     "muni_2002", "departamento", "hogares", "hogares_pei1", "hogares_emig_2008_2018", "hogares_emig_2009_2018",

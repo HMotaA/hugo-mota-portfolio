@@ -7,7 +7,7 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-from src.cli import arguments
+from src.cli import arguments, need
 
 OPTS = "all_varchar=true, header=true, quote='\"', escape='\"', delim=','"
 FIRST, LAST = 2008, 2018
@@ -18,6 +18,7 @@ COLUMNS = ["version", "muni_2002", "dep", "area", "ident", "size_b", "kids_b", "
 
 def load(con: duckdb.DuckDBPyConnection, raw: Path, crosswalk: Path) -> None:
     """Create tables p (people with PCP5 <> 15), h (households, with muni_2002 and dep) and m (listed emigrants)."""
+    need(*(raw / name for name in ("PERSONA - BDP.csv", "HOGAR_BDP.csv", "MIGRACION_BDP.csv")))
     with crosswalk.open(encoding="utf-8") as f:
         parents = {int(r["cod_2018"]): int(r["cod_padre_2018"]) for r in csv.DictReader(f)}
     con.execute("CREATE OR REPLACE TABLE xw (mun INT, parent INT)")

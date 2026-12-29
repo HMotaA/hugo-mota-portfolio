@@ -93,7 +93,7 @@ def types(
 
     grupos has one row per type in type order (development rows only); diferencias holds the inputs with the largest
     absolute gap between type 2 and type 1 profiles, largest first (ties in file order). razon is type 2's share over
-    type 1's, with its interval over resampled departments and [type 2 higher, departments with both types].
+    type 1's, with its interval over resampled departments; the count of departments stays out of the site.
     """
     dev = shares[shares["muestra"] == "desarrollo"].sort_values("tipo")
     prof = profiles.set_index("tipo")
@@ -118,7 +118,6 @@ def types(
         "razon": {
             "valor": float(ratio["razon"]),
             "ic": [float(x) for x in ratio["ic"]],
-            "departamentos": [int(ratio["tipo_2_mayor"]), int(ratio["departamentos_con_ambos"])],
         },
     }
 

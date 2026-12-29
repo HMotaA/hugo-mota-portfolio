@@ -17,6 +17,9 @@ because hidden counts were later taken out of those files. The scorer is not the
 
 The other five metrics do not move in any run.
 
+**Added 2026-12-29:** scoring the current files
+(`python -m src.eval_agent`, in a clean clone) gives exactness 23, 29, 34, 36 and 33, and right sources 31, 37, 40, 42 and 41. The published scores stay.
+
 ## Cause and proof
 
 A privacy change of 2026-12-23 (D-40) rounded or withheld figures in the saved answers and changed one expected answer. An answer whose

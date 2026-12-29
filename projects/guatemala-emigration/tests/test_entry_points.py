@@ -66,6 +66,8 @@ def test_compare_main_joins_the_folds_and_scores_them(tmp_path: Path, monkeypatc
     assert cp.main([DATA, GEO, THEMES, "none.R", NEIGHBOURS, str(tmp_path)]) == 0
     assert sorted(j[5] for j in jobs) == sorted(pred["departamento"].unique())
     assert len({j[6] for j in jobs}) == len(jobs) == 18
+    for i, job in enumerate(sorted(jobs, key=lambda j: j[5])):  # seed stream 3, one child per department in code order
+        assert job[6] == np.random.SeedSequence(20261208, spawn_key=(3, i)).generate_state(1)[0]
     joined = pd.read_csv(tmp_path / "predicciones.csv")
     assert len(joined) == len(pred) == 266 * len(cp.MODELS)
     for name, want in (("puntajes", cp.scores(joined)), ("comparacion", cp.compare(joined, cp.pb.SEED))):

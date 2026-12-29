@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from scipy.spatial import Delaunay
 
-from src.cli import arguments
+from src.cli import arguments, need
 
 EARTH_RADIUS_KM = 6371.0088
 KM_PER_DEGREE = EARTH_RADIUS_KM * np.pi / 180.0
@@ -115,6 +115,7 @@ def main(argv: list[str]) -> int:
     """Run the full pipeline and write the geo and neighbour files."""
     given = arguments(argv, "hogar_csv crosswalk_csv border_csv geo_out neighbours_out")
     hogar_csv, crosswalk_csv, border_csv, geo_out, neighbours_out = (Path(a) for a in given)
+    need(hogar_csv)
     parents: dict[int, int] = {}
     with open(crosswalk_csv, encoding="utf-8") as fh:
         for row in csv.DictReader(fh):

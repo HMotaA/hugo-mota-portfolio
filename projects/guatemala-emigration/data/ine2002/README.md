@@ -52,7 +52,7 @@ Cross-checks that also pass:
 
 | `estado` | Cells | Meaning |
 |---|---|---|
-| `verificado: suma de municipios = departamento` (+ a note in brackets for 1,606 cells) | 70,567 | OCR reads; the column sums exactly to the department value. The bracket says when a cell was not a plain read: derived from a row identity (1,135), the department total minus the rest (108), the one reading variant that makes the column sum (321), copied from the same verified count in D2/D3 (27), or corrected after two blind re-reads and the row total (15, below) |
+| `verificado: suma de municipios = departamento` (+ a note in brackets for 1,611 cells) | 70,567 | OCR reads; the column sums exactly to the department value. The bracket says when a cell was not a plain read: derived from a row identity (1,135), the department total minus the rest (107), the one reading variant that makes the column sum (321), copied from the same verified count in D2/D3 (27), or corrected after two blind re-reads and the row total (15, below) or the reader network (6, below) |
 | `verificado A1: dos lectores + suma` | 4,824 | Two of three independent readers (Vision OCR, Qwen4 vision, Claude's blind eye) agree, and the column then sums exactly (pre-registered reading rules, amendment A1). `lectores` says which two. `(fila recuperada)` marks the 67 cells of the 5 rows recovered from the page (below); `(página 89, captura)` marks the 423 cells read from screenshots of A3's page 89 (below); `(lectura de Hugo, A2)` and `(relectura ciega)` mark the 314 cells in 16 columns closed by Hugo's own reading or a blind re-read (amendment A2); `(relectura con inclinación por fila)` marks the 253 cells in 15 columns re-read with a box fitted to each printed row's own tilt; `(lectura de Hugo, ronda 2, A3)` marks the 49 cells in 5 columns closed by Hugo's second manual round (amendment A3); `(recaja de columna D1, A3)` marks the 29 cells of D1 `poblacion_colectivos` (Retalhuleu, Suchitepéquez) re-read after their boxes were moved to the right column; `(A4: resto de la columna con dos lectores)` marks the 42 two-reader cells of the 3 columns closed under amendment A4 |
 | `verificado A4: identidad de fila + suma de columna` | 3 | Amendment A4: the value the row's own identity gives (e.g. total = sum of the parts, a rule that holds on all 23 department rows), accepted only when the column then also sums exactly. The readers read another value (a damaged digit); their readings are in `lectores` |
 | `dudoso: sin valor aceptado` | 74 | No value could be accepted; the column (8 of 5,016, all on page 89) does not sum. The value is left empty; every reading is in `municipios_celdas_dudosas.jsonl`, and the page is `pagina_pdf` |
@@ -67,13 +67,13 @@ makes the row add up. Old and new values: `correcciones_filas_2002.csv`; both re
 `reports/extraction/relectura_filas_2002.csv`; rule: `docs/rule-row-totals.md`. Every row now meets all 41 sums that hold
 in the printed department tables (`tests/test_row_totals_2002.py`), leaving out the rows with empty A3 cells.
 
-**Still wrong or unchecked.** Nine count columns (2,979 cells) belong to no row sum, so two misreads that cancel would
-still pass there: `cuarto_exclusivo_cocinar` (B4), six on disability (C1) and two on household businesses (C2). In C2,
-six cells look swapped on the scan: `actividad_economica_rural` in Chimaltenango rows 7 and 12 (published 9 and 1, scan
-6 and 4) and Santa Rosa rows 5 and 6 (published 6 and 9, scan 9 and 6), and `actividad_economica_urbana` in Jutiapa rows
-12 and 15 (published 9 and 6, scan 6 and 9). A blind re-read
-on 2026-12-26 gave the same reading for those six and found three more: `actividad_economica_rural` in Suchitepéquez rows 11, 18 and 19
-(published 0, 15 and 0, scan 1, 6 and 8). None is corrected yet: that waits for the author's decision
+**Columns without a row total (2026-12-26).** Nine count columns (2,979 cells) belong to no row sum, so two misreads that
+cancel pass both checks there: `cuarto_exclusivo_cocinar` (B4), six on disability (C1) and two on household businesses (C2). A blind
+re-read of all of them found nine cells of C2 that look misread. Six are corrected, because two blind readers and the study's reader
+network agree: `actividad_economica_rural` in Chimaltenango rows 7 and 12 and Santa Rosa rows 5 and 6, and
+`actividad_economica_urbana` in Jutiapa rows 12 and 15. Old and new values: `correcciones_columnas_2002.csv`; rule:
+`docs/rule-row-totals.md`, Amendment 1. **Still published and probably wrong:** `actividad_economica_rural` in Suchitepéquez rows 11, 18 and 19
+(published 0, 15 and 0; the blind readers saw 1, 6 and 8), because only one kind of reader backs them
 (`docs/results-unchecked-columns.md`). No model uses these nine columns.
 
 **Recovered rows.** The row rebuild had lost 5 municipality rows: Taxisco (A7, Santa Rosa), Rabinal (A4, Baja

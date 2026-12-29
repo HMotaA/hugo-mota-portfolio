@@ -274,6 +274,7 @@ def households(x: pd.DataFrame) -> None:
 
 def main() -> None:
     """Run the tests that use the published predictions."""
+    c.WORK.mkdir(parents=True, exist_ok=True)
     x = c.wide(pd.read_csv(PUBLISHED + "predicciones.csv"))
     w17, w18 = c.weights(17), c.weights(18)
     comes_back(x, w18)

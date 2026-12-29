@@ -94,3 +94,6 @@ Fifteen cells were wrong in the published data (`docs/data-decisions.md` D-41). 
 misreads that cancel inside one column. The columns' sums could not show them; the rows' sums did. None is a model input,
 so the verdict and the claims stand. The draws keep the values they were made from; rebuilding them today would give
 different files.
+
+**Six more (2026-12-26, D-44),** in two columns of C2 that no row sum covers. None is a model input, so the verdict and the claims
+stand here too.

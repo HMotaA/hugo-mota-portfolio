@@ -53,17 +53,18 @@ describe("App shell", () => {
     expect(current[0]?.textContent).toBe("Guatemala emigration");
     expect(current[0]?.getAttribute("href")).toBe("/");
     expect(trail.contains(current[0] ?? null)).toBe(true);
-    expect(screen.getByRole("navigation", { name: "Sections" }).querySelector("[aria-current]")).toBeNull();
+    // The section links mark a place in the page, not a page (section-nav.test.tsx).
+    expect(screen.getByRole("navigation", { name: "Sections" }).querySelector('[aria-current="page"]')).toBeNull();
   });
 
   it("states the storyline under the title", () => {
     vi.stubGlobal("fetch", vi.fn(() => Promise.resolve(new Response("", { status: 404 }))));
     const { container } = render(<App />);
     expect(STORYLINE).toBe(
-      "Emigration leaves Guatemala from a few places, and nothing in the 2002 census predicted where people left in " +
-        "2008 to 2018 detectably better than where they had already been leaving.",
+      "Emigration leaves Guatemala from a few places, and no model built on 2002 conditions predicted where people left " +
+        "in 2008 to 2018 detectably better than each department's earlier emigration.",
     );
-    const lede = container.querySelector("header > h1 + p");
+    const lede = container.querySelector("header > .lede");
     expect(lede?.className).toBe("lede");
     expect(lede?.textContent).toBe(STORYLINE);
   });

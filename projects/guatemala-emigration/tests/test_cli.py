@@ -11,7 +11,7 @@ import pandas as pd
 import pytest
 
 from src import dataset, part4_data, spatial
-from src.cli import arguments
+from src.cli import arguments, need
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXED = {
@@ -174,3 +174,46 @@ def test_slow_tests_are_marked() -> None:
         assert "@pytest.mark.slow" in text.split(f"def {test}(")[0].rsplit("\n\n", 1)[1]
     assert "not slow" in (ROOT / "Makefile").read_text(encoding="utf-8")
     assert "slow" not in (ROOT / ".gates").read_text(encoding="utf-8")
+
+
+# What each command line that reads the 2018 files, or what is made from them, is given here: "?" is not there.
+OUTSIDE = {
+    "rebuild": "? crosswalk out", "person_years": "? crosswalk out", "target2018": "? ? crosswalk test_json out out",
+    "geo2018": "? crosswalk border out out", "emigrant_tables": "? test_json out", "emigrant_years": "? out",
+    "remittances": "? crosswalk test_json out", "household_assets": "? crosswalk ? test_json out",
+    "household_types_run": "? test_json out", "lookalikes_run": "? dataset themes test_json types out",
+    "types_muni": "? geo themes test_json out", "gmm_full_check": "? geo themes test_json assignment out",
+    "part4_bakeoff": "? dataset geo themes test_json out out",
+    "part4_addback": "? crosswalk dataset geo themes test_json summary coefficients out out",
+}  # fmt: skip
+IN_GIT = {
+    "crosswalk": "data/crosswalk/crosswalk_2018_to_2002.csv", "border": "data/geo/frontera_mexico_ne10m.csv",
+    "test_json": "config/test_departments.json", "themes": "config/themes.json", "geo": "data/derived/geo_2002.csv",
+    "dataset": "data/derived/dataset_dev.csv", "assignment": "reports/tipos_municipios/asignacion.csv",
+    "types": "reports/tipos_hogares", "summary": "reports/probabilidades/resumen.json",
+    "coefficients": "reports/probabilidades/coeficientes.csv",
+}  # fmt: skip
+
+
+@pytest.mark.parametrize("name", sorted(OUTSIDE))
+def test_a_file_that_a_clone_lacks_stops_with_a_message_that_says_where_to_get_it(name: str, tmp_path: Path) -> None:
+    """In a clone the 2018 files are missing: the run must end in one plain sentence, not in a traceback."""
+    given = {"?": str(tmp_path / "missing"), "out": str(tmp_path / "out")}
+    argv = [given.get(word) or str(ROOT / IN_GIT[word]) for word in OUTSIDE[name].split()]
+    with pytest.raises(SystemExit, match=r"^file not found: .*missing.*docs/REPRODUCE\.md") as stop:
+        load(name).main(argv)
+    assert isinstance(stop.value.code, str)  # Python prints it and exits with 1
+
+
+def test_need_names_only_the_missing_files_and_lets_the_others_through(tmp_path: Path) -> None:
+    here = tmp_path / "here.csv"
+    here.write_text("a\n", encoding="utf-8")
+    need(here, str(here))
+    with pytest.raises(SystemExit, match=rf"^file not found: {tmp_path}/gone\.csv\. "):
+        need(here, tmp_path / "gone.csv")
+
+
+def test_the_page_that_the_message_names_has_the_files_the_hashes_and_the_address() -> None:
+    page = (ROOT / "docs/REPRODUCE.md").read_text(encoding="utf-8")
+    files = ("PERSONA - BDP.csv", "HOGAR_BDP.csv", "MIGRACION_BDP.csv", "VIVIENDA_BDP.csv")
+    assert [text for text in (*files, "SHA-256", "ine.gob.gt") if text not in page] == []

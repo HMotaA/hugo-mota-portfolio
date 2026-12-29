@@ -108,7 +108,7 @@ test("the section links follow the title with one gap, not two", async ({ page }
   await page.goto("/");
   const gap = await page.evaluate(() => {
     const at = (s: string) => (document.querySelector(s) as HTMLElement).getBoundingClientRect();
-    return at(".section-nav ol").top - at("header .lede").bottom;
+    return at(".section-nav ol").top - at("header > :last-child").bottom;
   });
   expect(gap).toBeLessThanOrEqual(48);
 });

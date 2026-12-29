@@ -15,7 +15,7 @@ To repeat the parts that read the microdata, a researcher must get these files f
 `MIGRACION_BDP.csv` and the dwelling file. They are not in the repository; [where INE offers them, and their hashes](REPRODUCE.md#the-2018-files-from-ine).
 
 The 2018 microdata never leaves the Mac: only municipal or larger aggregates are in the repository (D-03), and every
-published cell passes the suppression rules (below), except 15 counts in the study inputs in `data/derived/`.
+published cell passes the suppression rules (below), except in the study inputs in `data/derived/` (see "Why the input tables keep small counts").
 
 ## Units and the split
 
@@ -40,7 +40,7 @@ published cell passes the suppression rules (below), except 15 counts in the stu
 
 - The report's municipal tables were read from the scan into 75,468 cells; each value is confirmed by the printed
   department total or left empty and flagged doubtful, except that nine count columns belong to no row sum, so two misreads
-  that cancel would pass; nine cells there look wrong (`data/ine2002/README.md`; `docs/prereg-error-budget.md`, pre-run
+  that cancel would pass; three cells there still look wrong (`data/ine2002/README.md`; `docs/prereg-error-budget.md`, pre-run
   facts).
 - 74 cells of table A3 (page 89, blurry) are empty and not imputed; A3 feeds no model input (D-08).
 - 1,655 cells of five average columns are dropped because the scan lost their decimal point (D-06).
@@ -64,7 +64,7 @@ published cell passes the suppression rules (below), except 15 counts in the stu
   miss 37% to 57% of the matching arrivals in the United States in 2010–2018, or 17% to 44% if emigrants with
   no declared year or not listed are counted. These are ranges over assumptions, not confidence intervals
   (`docs/checks/undercount/README.md`). We found no source that says where the missing households left from.
-- **Women are probably missed more than men** (added 2026-12-26). Among people whom households in Guatemala listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31), but this gap is probably too wide. Households that left whole, which the census cannot list, may explain part of this, but probably not all: they would have to be roughly a third to three fifths of emigrants, against 10% to 15% (depending on the ages counted) in a three-year Mexican survey. Unlisted women and men missed by the US survey may also count; their weights are unknown. Outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval: fewer women than men left, by an uncertain margin. (`docs/checks/external-validation/`, `docs/checks/whole-households/`)
+- **Women may be missed more than men** (added 2026-12-26, reworded 2026-12-28). Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference. (`docs/checks/external-validation/`, `docs/checks/whole-households/`)
 - **People the census missed:** INE estimates that the 2018 census omitted 9% of the population, among other reasons because some private urban developments did not let it in (INE, *Estimaciones y
   proyecciones de población*, slide 13). We found no published rate by municipality. If omission was higher in cities and tied to emigration, it touches the urban association.
 - **Destination was never asked:** chapter V of the 2018 form asks each emigrant's sex, age and year of leaving only, so departures to Mexico and to the United States cannot be separated.
@@ -83,7 +83,7 @@ published cell passes the suppression rules (below), except 15 counts in the stu
   against INE's published tables (D-02, D-23); the dwelling file, used only for the earth-floor indicator, was not
   (D-24, D-32).
 - **Table sums:** every 2002 row meets its printed totals since 15 misread cells were corrected (D-41). Nine count
-  columns belong to no row sum, so two misreads that cancel would pass, and nine cells of C2 look wrong and are not corrected yet (D-42); no model uses them.
+  columns belong to no row sum, so two misreads that cancel would pass: six such cells of C2 were corrected, and three more look wrong and are still published (D-44); no model uses them.
 - **Terms of use:** INE's terms of use for the microdata are still unchecked (D-03, open).
 - **Ecological level:** every result is about municipalities or groups, never about a person or a household.
 
@@ -96,3 +96,9 @@ under the municipal limits show no emigrant count, share or gap (D-35), and figu
 rounded, withheld or taken over the shown ones so that no count can be worked out (D-40). **Exception:** the study
 inputs in `data/derived/` still hold the counts of the 15 hidden development municipalities; only the 2 hidden test
 ones are protected. Complementary suppression is checked across tables (`src/suppress.py`, `config/suppression.yaml`, D-33).
+
+### Why the input tables keep small counts
+
+The report tables and the site do not show a municipality's emigration figures under the limits above, so that nobody reads a rate built on a handful of households. The input tables in `data/derived/` keep them. They are sums of the
+census files that INE offers for public download, so hiding our copy would protect nobody, and it would stop others from checking the study. They hold sums by municipality only: no names, and no row for a household or a person. Please don't publish rates for the smallest
+municipalities from them.

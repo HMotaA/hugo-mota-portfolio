@@ -21,3 +21,21 @@ them, and said that fixing them needed a re-read.
 7. **Control rows:** if a reader misreads more than 2 of the control cells against our values, that reader's sheets are
    looked at before anything changes.
 8. **Model inputs:** if a value used by a model changes, work stops and Hugo gets the size of the change before any rerun.
+
+## Amendment 1 — 2026-12-26, after results (in force only once Hugo approves the change)
+
+**What happened.** Point 3 asks for a printed row total. Nine count columns belong to none, so under this rule a misread
+there can never be corrected. A blind re-read (`docs/rule-unchecked-columns.md`) found nine likely misreads in two of them,
+both in C2.
+**Change.** For a column that belongs to no row total, a value changes when all four hold: (a) two blind readers give the same
+value and it differs from ours; (b) the changes of that column and department cancel, so it still meets its printed total;
+(c) all three seeds of the study's reader network, a different kind of reader, give that value too; (d) the page was not
+one the network trained on. Points 1 to 8 stay as they are for every other column.
+**Why (c).** Point 2 says the agreement of two readers of one model family changes nothing alone.
+**Effect.** Six of the nine cells pass: Chimaltenango rows 7 and 12, Santa Rosa rows 5 and 6, Jutiapa rows 12 and 15. The three in
+Suchitepéquez do not. Their page (206) was a training page, so the network has no reading of them, and only one family of
+readers has seen them. They stay as published and are listed as doubtful.
+**Disclosed.** Every reading had been seen when this was written, and conditions (c) and (d) were chosen knowing which cells pass.
+The six were first noticed because the network differed from us, so its agreement is not a fresh confirmation; the blind
+readers are. The simple SVM baseline gives the new value in four of the six and a third number in the two of Santa Rosa. Claude
+Code also looked at the nine crops, knowing the values: all nine look like the new ones.

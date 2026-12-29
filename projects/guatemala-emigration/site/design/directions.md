@@ -101,4 +101,4 @@ loses the headline on a phone; the brief is the most readable but the least memo
 
 ## Outcome (2026-12-19)
 
-Hugo rejected all three directions as too generic and picked a new direction, "Salidas" (departures board, scroll map, manifest, information desk). Its plan is `docs/ui-plan.md`. These mockups stay as the record of the rejected options.
+Hugo rejected all three directions as too generic and picked a new direction, "Salidas" (departures board, scroll map, manifest, information desk). Its plan is `docs/ui-plan.md`. These mockups stay as the record of the rejected options. Their headline, "Nothing in the 2002 census predicted...", is wrong: earlier emigration also comes from that census.

@@ -120,26 +120,34 @@ def test_readme_states_the_computed_numbers(data, table):
     assert f"{r['women_in_families']:.0%} [C]" in text
 
 
-LONG = "probably not all: they would have to be roughly a third to three fifths of emigrants, against 10% to 15%"
-SHORT = "probably not all. Women whom households did not list, and men whom the US survey missed, may also matter."
-PAGES = {
-    "docs/results-part4.md": LONG,
-    "docs/data-card.md": LONG,
-    "docs/model-card.md": LONG,
-    "docs/checks/external-validation/README.md": LONG,
-    "README.md": SHORT,
-    "CHANGELOG.md": SHORT,
-    "docs/results-part2.md": SHORT,
-    "docs/checks/bias-analysis/README.md": SHORT,
-    "docs/checks/undercount/README.md": SHORT,
-    "site/src/manifest/ManifestTable.tsx": SHORT,
-}
+PAGES = (
+    "docs/results-part4.md",
+    "docs/data-card.md",
+    "docs/model-card.md",
+    "docs/checks/external-validation/README.md",
+    "README.md",
+    "CHANGELOG.md",
+    "docs/results-part2.md",
+    "docs/checks/bias-analysis/README.md",
+    "docs/checks/undercount/README.md",
+    "site/src/manifest/ManifestTable.tsx",
+)
 
 
 @pytest.mark.parametrize("name", PAGES)
-def test_every_page_carries_the_sentence_this_check_allows(name):
+def test_every_page_carries_the_verdict_of_the_rule(name, table):
+    """The rule says "cannot tell", so no page may say more."""
     text = " ".join((HERE.parents[2] / name).read_text(encoding="utf-8").split())
-    assert PAGES[name] in text
-    assert PAGES[name] in words()
-    assert "likely reason is that the census" not in text
+    said = f"We {a.verdict(table)} whether households that left whole explain the difference."
+    assert said in text
+    assert said in words()
     assert name.startswith("site/") or "whole-households" in text
+
+
+def test_the_page_gives_the_draws_that_reach_the_survey(table):
+    recent = table["target"].round(3) == table["target"].round(3).min()
+    assert recent.sum() == 2
+    draws = table[["p_middle_reaches", "p_most_reaches"]]
+    yes, no = draws[recent].to_numpy(), draws[~recent].to_numpy()
+    assert f"in {yes.min():.0%} to {yes.max():.0%} of draws" in words()
+    assert f"In the other two readings, in {no.min():.0%} to {no.max():.0%}." in words()

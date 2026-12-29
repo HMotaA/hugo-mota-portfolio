@@ -71,7 +71,7 @@ describe("Manifest", () => {
     expect(lead?.nextElementSibling?.firstElementChild?.className).toBe("manifest");
     const note = container.querySelector(".sex-gap");
     expect(lead?.nextElementSibling?.nextElementSibling).toBe(note);
-    expect(note?.textContent).toContain("That gap is probably too wide");
+    expect(note?.textContent).toContain("0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens");
     expect(note?.textContent).toContain("Fewer women than men left, by an uncertain margin.");
     expect(note?.nextElementSibling?.className).toBe("size-warning");
     expect(container.querySelectorAll(".manifest tbody tr")).toHaveLength(10);

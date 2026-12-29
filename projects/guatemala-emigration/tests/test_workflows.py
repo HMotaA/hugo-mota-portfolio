@@ -78,7 +78,9 @@ def test_the_site_workflow_runs_when_a_file_it_reads_changes(event: str) -> None
     read |= set(re.findall(r'"\.\./((?:docs/)?[\w-]+\.md)"', tests))
     read |= {f"docs/{d}" for d in re.findall(r'doc\("(.+?)"', tests)}
     read |= set(re.findall(r'\{ path: "([^"]+)"', limits))
-    assert {"README.md", "data/derived/geo_2002.csv", "docs/results-prediction.md", "src/suppress.py"} <= read
+    read |= set(re.findall(r'"(reports/[\w./-]+\.csv)"', tests))
+    known = {"README.md", "data/derived/geo_2002.csv", "docs/results-prediction.md", "src/suppress.py"}
+    assert known | {"reports/gap_map.csv"} <= read
     read |= {"site/package.json", "site/package-lock.json", "site/src/App.tsx"}
     assert [f for f in sorted(read) if not matches(f"{STUDY}/{f}", paths(SITE, event))] == []
     assert not matches(f"{STUDY}/src/part2.py", paths(SITE, event))

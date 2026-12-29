@@ -65,3 +65,8 @@ def test_the_shared_holm_equals_the_independent_copy_to_the_last_bit() -> None:
     spec.loader.exec_module(other)
     for p in np.random.default_rng(3).uniform(size=(200, 12)) ** 3:
         assert holm(p).tolist() == other.holm(p).tolist()
+
+
+def test_the_jackknife_spreads_around_the_full_estimate_not_around_the_mean_of_the_others() -> None:
+    """The two agree for a mean, not for a model's estimate: here 2/3 * (1 + 4 + 9), against 2/3 * (1 + 0 + 1)."""
+    assert jackknife(1.0, np.array([2.0, 3.0, 4.0])).se == pytest.approx(np.sqrt(28 / 3))

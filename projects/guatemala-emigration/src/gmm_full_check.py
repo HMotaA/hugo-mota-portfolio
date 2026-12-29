@@ -13,6 +13,7 @@ from sklearn.mixture import GaussianMixture
 from src import gmm_types as gt
 from src import predict_base as pb
 from src import types_muni as tm
+from src.cli import need
 from src.dataset import locked_codes
 from src.step9 import test_frames
 from src.themes import load_config
@@ -65,6 +66,7 @@ def main(argv: list[str]) -> int:
     if len(argv) != N_ARGS:
         raise ValueError("usage: dataset_all geo themes test_json assignment_csv out_dir")
     data_csv, geo_csv, themes_json, test_json, assign_csv, out_dir = argv
+    need(data_csv)
     codes = locked_codes(test_json)
     tr, te = test_frames(pd.read_csv(data_csv), pd.read_csv(geo_csv), load_config(Path(themes_json)), codes)
     xtr, _ = pb.standardise(tr, te, tm.INPUTS)

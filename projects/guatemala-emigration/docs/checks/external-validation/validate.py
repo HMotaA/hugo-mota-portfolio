@@ -108,7 +108,12 @@ def sex_table(s: pd.DataFrame) -> pd.DataFrame:
         k: by_sex(s, "trac_group", measure=f"arrests (events), {k}") for k in ("other", "family_adult", "child_alone")
     }
     rows = [
-        ("ACS 2018, entered 2008-2018, aged 10-59 (sets the verdict)", by_sex(s, "acs2018_10_59", full), "10-59", True),
+        (
+            "ACS 2018, entered 2008-2018, aged 10-59 (chosen after it was read)",
+            by_sex(s, "acs2018_10_59", full),
+            "10-59",
+            True,
+        ),
         ("ACS 2018, the same, all ages", by_sex(s, "acs2018_all", full), "all", True),
         ("ACS 2018, the same, aged 26-59", by_sex(s, "acs2018_26_59", full), "18+", True),
         ("ACS 2018, aged 10-59, without those living with a spouse", tuple(a - b for a, b in zip(spouse_all, spouse, strict=True)), "10-59", True),

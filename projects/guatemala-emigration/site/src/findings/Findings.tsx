@@ -12,7 +12,7 @@ export const FINDINGS_PATH = "data/hallazgos.json";
 export const BLANK_FINDINGS = 6;
 export const LEAD =
   "Six more findings, each with its number, its interval where it has one, and how firm it is by the rules written " +
-  "before the results and the checks run after them. Each links to the document it comes from.";
+  "before the results and the checks run after them. “Computed after” marks a number worked out once the results were known, and “exploratory” one that no rule was set for. Each links to the document it comes from.";
 
 /** The findings section: the six findings once loaded, outlines while loading, a message otherwise. */
 export function Findings({ base }: { base: string }) {

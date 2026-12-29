@@ -21,9 +21,11 @@ What does not change: every number still comes from `make site-data` through `sr
 
 ## Storyline (one sentence, every section serves it)
 
-**Emigration leaves Guatemala from a few places, and nothing in the 2002 census predicted where people left in 2008 to 2018 detectably better than where they had already been leaving.**
+**Emigration leaves Guatemala from a few places, and no model built on 2002 conditions predicted where people left in 2008 to 2018 detectably better than each department's earlier emigration.**
 
-The tension is the reader's question, "could a census have seen this coming?"; the turn is that nothing beat the past pattern detectably, and the gap map shows where even the predictions missed. Each section answers one question and hands the next one on:
+Rewording proposed on 2026-12-26. The sentence approved on 2026-12-19 said "nothing in the 2002 census", which was wrong: earlier emigration also comes from that census.
+
+The tension is the reader's question, "could a census have seen this coming?"; the turn is that no model built on 2002 conditions beat the past pattern detectably, and the gap map shows where even the predictions missed. Each section answers one question and hands the next one on:
 
 | Section | Question it answers | What it shows | Question it hands on |
 |---|---|---|---|

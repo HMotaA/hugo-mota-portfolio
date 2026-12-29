@@ -1,8 +1,8 @@
 # Code audit
 
 Project: guatemala-emigration
-Commit: b12a0c0eda9a1dd77ec247666379d599def441ec
-Date: 2026-12-28
+Commit: 9b36c8adbfb1bca5aba5077001e2640e7018323b
+Date: 2026-12-29
 
 Written by code-audit's `run_audit.py`. Read the manual checklist against the code, tick each item, write the
 findings, then run `run_audit.py --verify`: it sets the result to PASS only when every check below passes or is
@@ -15,16 +15,16 @@ Result: PASS - 11 checks pass, 7 accepted; manual checklist ticked
 | # | Check | Command | Result | Detail |
 |---|---|---|---|---|
 | 1 | pyproject settings | `(settings read from pyproject.toml)` | PASS | rule groups, mypy strict, branch coverage set |
-| 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 211 files would be reformatted, 261 files already formatted |
-| 3 | ruff check | `ruff check .` | ACCEPTED | accepted (see Accepted findings); exit 1: [*] 167 fixable with the `--fix` option (779 hidden fixes can be enabled with the `--unsafe-fixes` option). |
+| 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 211 files would be reformatted, 267 files already formatted |
+| 3 | ruff check | `ruff check .` | ACCEPTED | accepted (see Accepted findings); exit 1: [*] 167 fixable with the `--fix` option (785 hidden fixes can be enabled with the `--unsafe-fixes` option). |
 | 4 | mypy | `mypy src` | PASS | Success: no issues found in 83 source files |
-| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 2406 passed, 29 warnings in 644.48s (0:10:44) |
+| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 2457 passed, 32 warnings in 786.06s (0:13:06) |
 | 6 | bandit | `bandit -r src -q -ll` | ACCEPTED | accepted (see Accepted findings); exit 1: Files skipped (0): |
 | 7 | pip-audit | `pip-audit -r requirements.txt` | ACCEPTED | accepted (see Accepted findings); exit 1: pillow 12.3.0  CVE-2026-137940 |
 | 8 | complexity | `radon cc src -s -n C` | PASS | no D or worse; 6 at grade C (each needs a reason under Manual findings) |
 | 9 | maintainability | `radon mi src -s` | PASS | reported, not a gate: 0 module(s) below grade A |
-| 10 | md fences | `python md_fence_check.py .claude/skills/agent-eval/SKILL.md .claude/skills/blind-read/SKILL.md .claude/skills/extract...` | PASS | PASS  0 problem(s) in 294 file(s) |
-| 11 | repo hazards | `python repo_hazards.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  5 hazard(s) |
+| 10 | md fences | `python md_fence_check.py .claude/skills/agent-eval/SKILL.md .claude/skills/blind-read/SKILL.md .claude/skills/extract...` | PASS | PASS  0 problem(s) in 298 file(s) |
+| 11 | repo hazards | `python repo_hazards.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  6 hazard(s) |
 | 12 | sql hazards | `python sql_hazards.py src/__init__.py src/agent_check.py src/agent_docs.py src/agent_live.py src/agent_loop.py src/ag...` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  src/agent_questions.py:88: `split` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING S... |
 | 13 | workflows | `python workflow_check.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  .github/workflows/customer-behavior-lab.yml:23: `actions/checkout@v5` is not pinned to a full commit SHA |
 | 14 | site typecheck | `npm --prefix site run typecheck` | PASS | > tsc -p tsconfig.json |
@@ -33,7 +33,7 @@ Result: PASS - 11 checks pass, 7 accepted; manual checklist ticked
 | 17 | site build | `npm --prefix site run build` | PASS | postbuild: 404.html, _headers |
 | 18 | site npm audit | `npm --prefix site audit --audit-level=high` | PASS | found 0 vulnerabilities |
 
-Rows-SHA256: ba4515b550080895f429f47f0341c8c8cc5ec3c811e7b046d392e21c0148d47b (written by run_audit.py; `--verify` fails a row edited by hand)
+Rows-SHA256: 4ef54e30a43c0120ce9bc6a8e290959600af92122a86473da74f8ab16920e664 (written by run_audit.py; `--verify` fails a row edited by hand)
 
 ## Accepted findings
 
@@ -132,7 +132,7 @@ Would reformat: tests/test_target2018.py
 Would reformat: tests/test_themes.py
 Would reformat: tests/test_types_muni.py
 Would reformat: tests/test_vision_reader.py
-211 files would be reformatted, 261 files already formatted
+211 files would be reformatted, 267 files already formatted
 ```
 
 ### ruff check
@@ -176,8 +176,8 @@ PT018 Assertion should be broken down into multiple parts
     |
 help: Break down assertion into multiple parts
 
-Found 3372 errors.
-[*] 167 fixable with the `--fix` option (779 hidden fixes can be enabled with the `--unsafe-fixes` option).
+Found 3385 errors.
+[*] 167 fixable with the `--fix` option (785 hidden fixes can be enabled with the `--unsafe-fixes` option).
 ```
 
 ### mypy
@@ -189,16 +189,16 @@ Success: no issues found in 83 source files
 ### tests and coverage
 
 ```text
-src/gmm_full_check.py           63      1      8      1    97%   90
-src/household_assets.py         54      1      6      1    97%   93
-src/household_types_run.py      80      1     10      1    98%   113
+src/gmm_full_check.py           65      1      8      1    97%   92
+src/household_assets.py         55      1      6      1    97%   94
+src/household_types_run.py      81      1     10      1    98%   114
 src/knn_graph.py                36      1      6      1    95%   49
 src/log_stats.py                49      1     14      1    97%   84
-src/lookalikes_run.py           89      1      8      1    98%   130
-src/mde.py                      51      1      6      1    96%   77
+src/lookalikes_run.py           90      1      8      1    98%   131
+src/mde.py                      53      1      8      1    97%   83
 src/part2.py                    89      1     10      1    98%   133
 src/part4_addback.py            63      1     10      1    97%   92
-src/part4_bakeoff.py            80      1     16      1    98%   107
+src/part4_bakeoff.py            81      1     16      1    98%   108
 src/part4_locked.py             40      1      4      1    95%   61
 src/part4_outputs.py            78      1     12      1    98%   108
 src/part4_robust.py             92      1     28      1    98%   138
@@ -207,28 +207,28 @@ src/predict_ml_posthoc.py       79      3     14      2    95%   86-87, 104
 src/publish_aggregates.py       57      1     16      1    97%   78
 src/reader_data.py             111      1     38      2    98%   71->73, 163
 src/reader_train.py            142      1     34      1    99%   244
-src/rebuild.py                  52      1      6      1    97%   125
-src/remittances.py              68      1      8      1    97%   103
+src/rebuild.py                  53      1      6      1    97%   126
+src/remittances.py              70      1      8      1    97%   105
 src/residual_checks.py          58      1      6      1    97%   83
-src/seed_check.py               91      3     14      2    95%   90-91, 130
+src/seed_check.py               92      3     14      2    95%   90-91, 131
 src/sensitivity.py              74      1     16      1    98%   140
 src/site_export.py             101      1     16      1    98%   193
-src/site_findings.py            70      1      8      1    97%   184
+src/site_findings.py            70      1      8      1    97%   183
 src/spatial.py                  71      1      8      1    97%   96
 src/spatial_refits.py           65      1     20      1    98%   88
 src/spatial_stability.py        71      1     20      1    98%   103
 src/step9.py                    79     19     10      2    76%   93-111, 115
 src/summaries.py                40      1     10      1    96%   60
 src/suppress.py                141      2     64      2    98%   68, 216
-src/target2018.py               63      1      8      1    97%   115
-src/types_muni.py               67      1      8      1    97%   92
+src/target2018.py               64      1      8      1    97%   116
+src/types_muni.py               68      1      8      1    97%   93
 src/validate_contracts.py       51      1     16      1    97%   75
 ------------------------------------------------------------------------
-TOTAL                         5530    116   1210     64    97%
+TOTAL                         5554    116   1214     64    97%
 
 29 files skipped due to complete coverage.
-Required test coverage of 85% reached. Total coverage: 97.30%
-2406 passed, 29 warnings in 644.48s (0:10:44)
+Required test coverage of 85% reached. Total coverage: 97.31%
+2457 passed, 32 warnings in 786.06s (0:13:06)
 ```
 
 ### bandit
@@ -238,27 +238,27 @@ Required test coverage of 85% reached. Total coverage: 97.30%
    Severity: Medium   Confidence: Medium
    CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
-   Location: src/rebuild.py:97:20
-96	    """Household counts by every COLUMNS key: version '2008' (rebuilt) and '2018' (members as recorded, no rebuild)."""
-97	    con.execute(f"""CREATE OR REPLACE TABLE now AS SELECT {KEY}, count(*) size, count(*) FILTER (WHERE age < 10) kids,
-98	        count(*) FILTER (WHERE age >= 60) old FROM p GROUP BY ALL""")  # noqa: S608 - module constants only
-99	    keys = "muni_2002, dep, area, ident, size_b, kids_b, old_b, school, any08, upper, unlisted"
+   Location: src/rebuild.py:98:20
+97	    """Household counts by every COLUMNS key: version '2008' (rebuilt) and '2018' (members as recorded, no rebuild)."""
+98	    con.execute(f"""CREATE OR REPLACE TABLE now AS SELECT {KEY}, count(*) size, count(*) FILTER (WHERE age < 10) kids,
+99	        count(*) FILTER (WHERE age >= 60) old FROM p GROUP BY ALL""")  # noqa: S608 - module constants only
+100	    keys = "muni_2002, dep, area, ident, size_b, kids_b, old_b, school, any08, upper, unlisted"
 
 --------------------------------------------------
 >> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
    Severity: Medium   Confidence: Low
    CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
-   Location: src/rebuild.py:100:12
-99	    keys = "muni_2002, dep, area, ident, size_b, kids_b, old_b, school, any08, upper, unlisted"
-100	    q = f"""SELECT '{{v}}' version, {keys}, count(*) hogares FROM (SELECT ht.*, {BANDS} FROM ht
-101	        LEFT JOIN (SELECT {KEY}, size, kids, old FROM {{src}}) s USING (mun, viv, hog)) GROUP BY ALL"""  # noqa: S608 - module constants only
-102	    old = q.replace("{v}", "2008").replace("{src}", f"hy WHERE t = {FIRST}")
+   Location: src/rebuild.py:101:12
+100	    keys = "muni_2002, dep, area, ident, size_b, kids_b, old_b, school, any08, upper, unlisted"
+101	    q = f"""SELECT '{{v}}' version, {keys}, count(*) hogares FROM (SELECT ht.*, {BANDS} FROM ht
+102	        LEFT JOIN (SELECT {KEY}, size, kids, old FROM {{src}}) s USING (mun, viv, hog)) GROUP BY ALL"""  # noqa: S608 - module constants only
+103	    old = q.replace("{v}", "2008").replace("{src}", f"hy WHERE t = {FIRST}")
 
 --------------------------------------------------
 
 Code scanned:
-	Total lines of code: 7473
+	Total lines of code: 7506
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 
@@ -341,7 +341,7 @@ src/agent_tools.py
 
 ```text
 src/sensitivity.py - A (40.20)
-src/geo2018.py - A (36.21)
+src/geo2018.py - A (36.12)
 src/agent_docs.py - A (37.67)
 src/part4_score.py - A (57.76)
 src/predict_base.py - A (44.28)
@@ -350,19 +350,19 @@ src/suppress.py - A (43.57)
 src/dataset.py - A (54.83)
 src/part4_addback.py - A (42.21)
 src/agent_check.py - A (57.30)
-src/emigrant_tables.py - A (66.21)
+src/emigrant_tables.py - A (65.87)
 src/desk_explain.py - A (82.73)
 src/predict_glmm.py - A (59.67)
-src/cli.py - A (75.29)
+src/cli.py - A (66.22)
 src/agent_questions.py - A (45.76)
-src/remittances.py - A (43.68)
-src/household_assets.py - A (64.09)
+src/remittances.py - A (43.36)
+src/household_assets.py - A (63.42)
 src/desk_router.py - A (65.30)
 src/row_reader.py - A (49.80)
 src/inference.py - A (70.70)
-src/household_types_run.py - A (44.98)
+src/household_types_run.py - A (44.83)
 src/part4_data.py - A (80.25)
-src/lookalikes_run.py - A (50.51)
+src/lookalikes_run.py - A (50.35)
 src/reader_train.py - A (37.17)
 src/household_types.py - A (50.03)
 src/eval_compensating.py - A (50.69)
@@ -374,7 +374,7 @@ src/eval_extraction.py - A (47.11)
 src/eval_agent.py - A (41.08)
 src/compare.py - A (44.81)
 src/part2.py - A (39.25)
-src/rebuild.py - A (64.58)
+src/rebuild.py - A (63.86)
 src/part4_locked.py - A (69.95)
 src/agent_tools.py - A (39.11)
 src/reader_model.py - A (58.24)
@@ -385,7 +385,7 @@ src/gmm_types.py - A (55.53)
 ### md fences
 
 ```text
-PASS  0 problem(s) in 294 file(s)
+PASS  0 problem(s) in 298 file(s)
 ```
 
 ### repo hazards
@@ -395,8 +395,9 @@ name clash (case)  site/src/desk/Desk.tsx  site/src/desk/desk.css
 name clash (case)  site/src/findings/Findings.tsx  site/src/findings/findings.css
 name clash (case)  site/src/limits/Limits.tsx  site/src/limits/limits.css
 name clash (case)  site/src/manifest/Manifest.tsx  site/src/manifest/manifest.css
+css repeat  .desk-sources dd  site/src/desk/desk.css:85  site/src/desk/desk.css:100
 css repeat  .manifest-row > th  site/src/manifest/manifest.css:34  site/src/manifest/manifest.css:44
-FAIL  5 hazard(s)
+FAIL  6 hazard(s)
 ```
 
 ### sql hazards
@@ -456,12 +457,12 @@ Not implemented: Window's scrollBy() method
 Not implemented: Window's scrollBy() method
 Not implemented: Window's scrollBy() method
 
- Test Files  36 passed (36)
-      Tests  252 passed (252)
-   Start at  22:30:00
-   Duration  2.57s (environment 59%, tests 26%, import 12%, transform 3%)
+ Test Files  40 passed (40)
+      Tests  281 passed (281)
+   Start at  01:12:00
+   Duration  2.50s (environment 62%, tests 24%, import 11%, transform 4%)
 
-Environment  jsdom was created 36 times · 16.83s total, 59% of tracked time
+Environment  jsdom was created 40 times · 19.74s total, 62% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
@@ -476,18 +477,18 @@ Environment  jsdom was created 36 times · 16.83s total, 59% of tracked time
 
 vite v8.3.8 building client environment for production...
 transforming...
-✓ 62 modules transformed.
+✓ 67 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/index.html                                       0.64 kB │ gzip:  0.36 kB
+dist/index.html                                       0.75 kB │ gzip:  0.38 kB
 dist/.vite/manifest.json                              0.78 kB │ gzip:  0.27 kB
 dist/assets/ibm-plex-mono-500-latin-CqTMNBTd.woff2   10.05 kB
 dist/assets/epilogue-latin-fY6PYDfg.woff2            35.68 kB
 dist/assets/inter-latin-mqLzvy-Z.woff2               48.26 kB
-dist/assets/index-Bdx4ye8R.css                       19.55 kB │ gzip:  4.73 kB
-dist/assets/index-DOZYUpU2.js                       297.37 kB │ gzip: 94.12 kB
+dist/assets/index-D-4hl8Ju.css                       22.06 kB │ gzip:  5.13 kB
+dist/assets/index-BsLLxIfJ.js                       306.23 kB │ gzip: 97.92 kB
 
-✓ built in 100ms
+✓ built in 95ms
 postbuild: 404.html, _headers
 ```
 

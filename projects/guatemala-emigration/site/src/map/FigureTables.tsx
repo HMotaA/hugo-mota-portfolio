@@ -2,6 +2,7 @@
 // draws, in text.
 import { ScrollCaption, TableScroll } from "../data/TableScroll";
 import type { Board, Gap, GapClass, Years } from "../data/types";
+import { PROJECT } from "../limits/Limits";
 import { gapItems } from "./MapLegend";
 import { GAP_CAVEAT } from "./steps";
 
@@ -173,7 +174,8 @@ export function FigureTables({ board, years, gap }: { board: Board; years: Years
       </TableScroll>
       <GapMunicipalities board={board} gap={gap} />
       <p className="map-table-note">
-        {`At the ${gap.nivel}% level, a gap's ${gap.nivel}% interval leaves out zero. ${GAP_CAVEAT} The ${N.format(tested)} municipalities of the four test departments were opened earlier in the study, so they are not a fresh test. Computed after the comparison of models. The model's calibration slope is 0.70 (limits 0.8 to 1.2), and its 90% intervals covered 88.3% of development municipalities and 100% of the 63 test municipalities whose count is shown; they leave out sampling noise.`}
+        {`At the ${gap.nivel}% level, a gap's ${gap.nivel}% interval leaves out zero. ${GAP_CAVEAT} The ${N.format(tested)} municipalities of the four test departments were opened earlier in the study, so they are not a fresh test. Computed after the comparison of models. The model missed its calibration limits: a slope of 1 matches what was observed, and its slope is 0.70 (limits 0.8 to 1.2). Its 90% intervals covered 88.3% of the municipalities used to build it and 100% of the 63 test municipalities whose count is shown; they leave out sampling noise. The intervals are in the `}
+        <a href={`${PROJECT}/reports/gap_map.csv`}>gap table</a>.
       </p>
     </div>
   );

@@ -65,3 +65,9 @@ these cells their readings are the first and second. They are not controls.
 **Disclosed.** All earlier results were seen, and page 204 was looked at to measure the grid; its cells were not compared with our
 values. Every cell is read whatever it shows, so nothing is picked. The counts at each stage are reported.
 **Re-scored.** All cells of the nine columns, in `reports/extraction/unchecked/`.
+
+## Note — 2026-12-26: what happened next (point 10)
+
+Not a change to this rule. Amendment 1 of `docs/rule-row-totals.md` says when a cell of these columns may be corrected. Six of the
+nine likely misreads meet it. `scripts/unchecked_score.py` now undoes those corrections before scoring, so it still
+compares the readings with the values that were published when the cells were read, and gives the same files.

@@ -1,0 +1,85 @@
+slot,departamento,item,stratum
+1,Izabal,pct_total,all
+2,Escuintla,pct_rural,all
+3,Jalapa,pct_urbana,planted
+4,Escuintla,pct_total,all
+5,Alta Verapaz,pct_urbana,all
+6,Sacatepéquez,pct_urbana,all
+7,Chiquimula,pct_urbana,all
+8,Guatemala,pct_rural,all
+9,Izabal,total_hogares,all
+10,Santa Rosa,pct_rural,all
+11,Guatemala,total_hogares,all
+12,Totonicapán,pct_rural,all
+13,Totonicapán,total_hogares,all
+14,Sololá,pct_total,all
+15,Huehuetenango,total_hogares,all
+16,Petén,pct_urbana,all
+17,Totonicapán,pct_total,planted
+18,Escuintla,total_hogares,all
+19,Sololá,pct_rural,planted
+20,Chiquimula,pct_rural,planted
+21,Jutiapa,total_hogares,all
+22,Guatemala,pct_urbana,all
+23,Jutiapa,pct_urbana,all
+24,Quetzaltenango,pct_total,all
+25,Alta Verapaz,pct_urbana,planted
+26,Quetzaltenango,pct_rural,all
+27,Retalhuleu,pct_urbana,all
+28,Sololá,pct_urbana,all
+29,Sacatepéquez,pct_total,all
+30,Zacapa,pct_rural,all
+31,Quiché,total_hogares,all
+32,Quetzaltenango,pct_urbana,all
+33,Retalhuleu,pct_total,all
+34,Chimaltenango,pct_rural,all
+35,Guatemala,pct_total,all
+36,Jalapa,pct_urbana,all
+37,Huehuetenango,pct_total,planted
+38,Chiquimula,pct_total,planted
+39,Quiché,pct_total,all
+40,Sacatepéquez,pct_rural,all
+41,Santa Rosa,pct_total,all
+42,Escuintla,pct_urbana,all
+43,Chiquimula,total_hogares,all
+44,Izabal,pct_urbana,all
+45,Jalapa,pct_total,all
+46,Santa Rosa,total_hogares,all
+47,Chiquimula,pct_rural,all
+48,Escuintla,total_hogares,planted
+49,Retalhuleu,total_hogares,all
+50,Jalapa,total_hogares,all
+51,Quetzaltenango,total_hogares,all
+52,Huehuetenango,pct_urbana,all
+53,Sololá,pct_rural,all
+54,Totonicapán,pct_total,all
+55,Chiquimula,pct_total,all
+56,Retalhuleu,pct_rural,all
+57,Quiché,pct_rural,all
+58,Sacatepéquez,total_hogares,all
+59,Santa Rosa,pct_urbana,all
+60,Petén,total_hogares,all
+61,Quiché,pct_urbana,all
+62,Alta Verapaz,pct_rural,all
+63,Huehuetenango,pct_rural,all
+64,Totonicapán,pct_urbana,all
+65,Sololá,total_hogares,planted
+66,Jutiapa,pct_rural,all
+67,Chimaltenango,pct_total,all
+68,Zacapa,pct_total,all
+69,Jalapa,pct_rural,all
+70,Petén,pct_rural,all
+71,Zacapa,pct_urbana,all
+72,Alta Verapaz,pct_total,all
+73,Quiché,total_hogares,planted
+74,Chimaltenango,total_hogares,all
+75,Quetzaltenango,pct_total,planted
+76,Jutiapa,pct_total,all
+77,Huehuetenango,pct_total,all
+78,Izabal,pct_rural,all
+79,Petén,pct_total,all
+80,Sololá,total_hogares,all
+81,Zacapa,total_hogares,all
+82,Alta Verapaz,total_hogares,all
+83,Guatemala,total_hogares,planted
+84,Chimaltenango,pct_urbana,all

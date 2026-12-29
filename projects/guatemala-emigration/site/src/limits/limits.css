@@ -9,11 +9,11 @@
   margin-bottom: var(--space-xs);
 }
 
-/* Each link is past the 24 px WCAG 2.2 target. It stays inline, so the bullet sits by a wrapped link's first line. */
+/* Each link is a 44 px target, and no two overlap. It stays inline, so the bullet sits by a wrapped link's first line. */
 .limits-method li {
-  margin-block: var(--space-sm);
+  margin-block: var(--space-lg);
 }
 
 .limits-method a {
-  padding-block: var(--space-xs);
+  padding-block: calc((var(--space-target-min) - 1em) / 2);
 }

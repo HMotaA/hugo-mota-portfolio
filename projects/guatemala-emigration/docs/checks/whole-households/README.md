@@ -5,7 +5,8 @@ Associations, never causes. Sources read 2026-12-26. Marks: **[R]** read from a 
 
 ## Answer
 
-**Probably not alone. By the rule fixed in advance the verdict is "cannot tell"**, because one of three readings of the US survey leaves it possible.
+**By the rule fixed in advance the verdict is "cannot tell".** If the US survey misses newcomers more often, whole households could be enough: they reach its share in 44% to 97% of draws. In the other two readings, in 0% to 15%.
+That assumption, borrowed from Mexicans, is also the one behind the lowest figure of [the outside check](../external-validation/README.md), 0.34. (Until 2026-12-28 this began "Probably not alone".)
 
 1. **How many are missing.** People aged 10-59 who left since 2008 and lived in the United States in 2018 [C]:
 
@@ -23,7 +24,7 @@ Associations, never causes. Sources read 2026-12-26. Marks: **[R]** read from a 
    Only if the survey misses newcomers more often (35%) is it enough.
 4. **Leaving together is not supported by the dates.** Departure by stages stays possible. Families were rarely arrested at the border before 2014, but the census misses women who left up to 2012 as much as those who left later.
 
-**How sure:** in five of the six readings below, most of the missing are women. Fairly sure that whole households are not the only reason. Not known: how many Guatemalan households left whole. No source counts them.
+**How sure:** in five of the six readings below, most of the missing are women. That speaks against whole households as the only reason, but does not settle it. Not known: how many Guatemalan households left whole. No source counts them.
 
 **What could overturn this.** Three things, none measured for Guatemala:
 
@@ -92,15 +93,11 @@ with an emigrant (0.65, 0.21 to 0.87). There is room for many households that le
 
 ## The sentence to use
 
-In place of "A likely reason is that the census misses households that left whole" (and of "the likely reason for the difference, not shown here"):
+**Changed on 2026-12-28.** This page offered "probably not all", which is stronger than its own verdict. The change log keeps the old sentence. Wherever the gap between men and women is stated:
 
-> **"Households that left whole, which the census cannot list, may explain part of this, but probably not all: they would have to be roughly a third to three fifths of emigrants, against 10% to 15% (depending on the ages counted) in a three-year Mexican survey. Unlisted women and men missed by the US survey may also count; their weights are unknown."**
+> **"Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference."**
 
-Where space is short:
-
-> **"Households that left whole may explain part of this, but probably not all. Women whom households did not list, and men whom the US survey missed, may also matter."**
-
-"A third to three fifths" rounds the 31% to 59% of point 2.
+What may be added, with its base: at the Mexican mix by sex, whole households would have to be 31% to 59% of emigrants, against 10% to 15% (depending on the ages counted) in a three-year Mexican survey. That speaks against them as the only reason; it does not rule them out.
 
 ## For the owner: sources that need a download, a login or a form
 

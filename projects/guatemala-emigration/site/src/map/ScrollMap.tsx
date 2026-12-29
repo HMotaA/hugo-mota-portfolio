@@ -90,6 +90,7 @@ export function ScrollMap({ base }: { base: string }) {
                 <li key={s.n} data-step={s.n} aria-current={s.n === step ? "step" : undefined}>
                   <h3>{s.heading}</h3>
                   <p>{s.text}</p>
+                  {s.note ? <p>{s.note}</p> : null}
                 </li>
               ))}
             </ol>

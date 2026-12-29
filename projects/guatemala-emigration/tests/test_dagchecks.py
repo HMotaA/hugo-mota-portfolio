@@ -102,3 +102,16 @@ def test_real_checks_reproduce_the_audited_result(tmp_path: Path, capsys: pytest
     fs = d[(d["ronda"] == 1) & (d["var_a"] == "Farm") & (d["var_b"] == "Services")].iloc[0]
     assert fs["r_parcial"] == pytest.approx(-0.4980, abs=1e-4) and fs["estado"] == "falla"
     assert sorted(d.loc[d["estado"] == "falla", "var_b"].tolist()) == ["Age", "Education", "Services", "Services"]
+
+
+def test_the_bootstrap_interval_takes_the_controls_out_again_in_every_draw() -> None:
+    """The interval equals quantiles of partial correlations worked out from each draw's own correlation matrix."""
+    x = _synthetic().iloc[:90]
+    boots = dc.boot_rows(x["departamento"].to_numpy(), 200, 5)
+    out = dc.run_checks(x, {"A": ["a"], "B": ["b"], "U": ["u"]}, [["A", "B", ["U"]]], boots)
+    draws = []
+    for i in boots:
+        r = np.corrcoef(x[["a", "b", "u"]].to_numpy()[i].T)
+        draws.append((r[0, 1] - r[0, 2] * r[1, 2]) / np.sqrt((1 - r[0, 2] ** 2) * (1 - r[1, 2] ** 2)))
+    want = np.quantile(draws, [0.025, 0.975]).round(4)
+    assert out.loc[0, ["ic_inf", "ic_sup"]].tolist() == pytest.approx(want.tolist(), abs=1e-9)

@@ -36,7 +36,7 @@
 
 .finding-source a {
   display: inline-block;
-  padding-block: var(--space-xs);
+  padding-block: calc((var(--space-target-min) - 1lh) / 2);
 }
 
 .findings-table {

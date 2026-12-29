@@ -61,8 +61,8 @@ No sealed answer was lost because the model was unavailable (0 of 80).
 
 ## 3. Dev iterations (descriptive, computed before the sealed run)
 
-Five dev runs on the other 80 questions changed only the prompt (`docs/plans/BUILD-LOG.md`, M6). Numeric exactness went 25, 30, 35, 37 and 35 of 40, scored on the answers as they were made; the saved answers have since had figures rounded or
-withheld for privacy, so scoring today's files gives 23, 28, 34, 35 and 33 (`docs/checks/agent-rescore/`); trap recall 29, 30, 30, 23 and 29 of 30. The sealed half scored below
+Five dev runs on the other 80 questions changed only the prompt (`docs/plans/BUILD-LOG.md`, M6). Numeric exactness went 25, 30, 35, 37 and 35 of 40, scored on the answers as they were made;
+scoring the current files gives 23, 29, 34, 36 and 33 (`docs/checks/agent-rescore/`); trap recall 29, 30, 30, 23 and 29 of 30. The sealed half scored below
 the last dev run on numeric exactness (29 against 35 of 40): the dev questions shaped the prompt, so the dev figures
 are optimistic by construction.
 The gap of 6 questions is also within what chance can give: Fisher's exact test, two-sided p = 0.16 (computed after).

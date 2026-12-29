@@ -80,7 +80,8 @@ def test_the_range_we_state_covers_the_rows_it_comes_from(sources, sex):
     us = sex[sex["source"].str.startswith("ACS")]["implied_or"]
     low = v.sensitivity(sources)["undercount_recent"].min()
     assert (round(low, 1), round(us.max(), 1)) == (0.3, 0.7)
-    assert "roughly 0.3 to 0.7, a sensitivity range, not a confidence interval" in words()
+    assert "### Where 0.3 to 0.7 comes from" in words()
+    assert "all within one survey" in words()
 
 
 def test_no_undercount_leaves_the_odds_as_they_are(sources):
@@ -148,11 +149,21 @@ def test_readme_says_what_was_computed(sex, table, sources):
 
 
 VERDICT = (
-    "0.23 times men's (0.17 to 0.31)",
-    "gap is probably too wide",
-    "roughly 0.3 to 0.7, a sensitivity range, not a confidence interval",
-    "Households that left whole",
-    "may explain part of this, but probably not all",
+    "Among people whom households listed as having left in 2008-2017 and still being abroad, women's odds were 0.23 "
+    "times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap "
+    "over 2016-2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with "
+    "no spouse there, closest to those a household can still list (groups chosen after the figures were read). "
+    "Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean "
+    "towards the US survey, a judgement: it counts people living there, while arrests and returns count other "
+    "people or events, and the remittance survey asks households too. We cannot tell whether households that left "
+    "whole explain the difference."
+)
+OLD = (
+    "narrower gap, 0.59 over",
+    "probably too wide",
+    "probably not all",
+    "Outside sources suggest",
+    "sets the verdict)",
 )
 SAYS_IT = (
     "README.md",
@@ -164,17 +175,20 @@ SAYS_IT = (
     "docs/checks/bias-analysis/README.md",
     "docs/checks/undercount/README.md",
     "docs/checks/external-validation/README.md",
+    "docs/checks/whole-households/README.md",
     "site/src/manifest/ManifestTable.tsx",
 )
 
 
 @pytest.mark.parametrize("name", SAYS_IT)
 def test_every_page_that_states_the_gap_carries_the_same_verdict(name):
-    text = " ".join((HERE.parents[2] / name).read_text(encoding="utf-8").split())
-    missing = [part for part in VERDICT if part not in text]
-    assert not missing
+    text = " ".join((HERE.parents[2] / name).read_text(encoding="utf-8").split()).replace("\u2013", "-")
+    assert VERDICT in text
+    if name != "CHANGELOG.md":  # it keeps the old sentence, dated
+        quoted = 'This page offered "probably not all", which is stronger than its own verdict.'
+        assert not [part for part in OLD if part in text.replace(quoted, "")]
     assert "too wide, because" not in text
-    assert "likely reason is that the census" not in text  # docs/checks/whole-households: probably not the only one
+    assert "likely reason is that the census" not in text
     assert "The gap between men and women is firm" not in text
 
 
@@ -185,3 +199,58 @@ def test_pages_quote_the_computed_shares(sources):
         text = (HERE.parents[2] / name).read_text(encoding="utf-8")
         assert f"{pooled:.1%}" in text
         assert f"{last:.1%}" in text
+
+
+def test_the_sentence_gives_the_computed_figures(sources, sex):
+    """The pooled survey, and the lowest and highest of the four other sources taken whole."""
+    t = v.sensitivity(sources).set_index(["group", "survey"])
+    pooled = t.loc[("everyone", "2016-2019 pooled"), "implied_or"]
+    closest = t.loc[("noncitizens, no spouse at home", "2016-2019 pooled")]
+    whole = sex[~sex["source"].str.startswith("ACS") & ~sex["source"].str.contains("2008-2022")]
+    assert len(whole) == 4
+    assert f"2016-2019: {pooled:.2f} for everyone" in VERDICT
+    assert f"and {closest['implied_or']:.2f} for non-citizens with no spouse there" in VERDICT
+    assert v.OR_HI < closest["undercount_recent"] < v.OR_HI + 0.05 < closest["implied_or"]
+    assert f"{whole['implied_or'].min():.2f} to {whole['implied_or'].max():.2f}." in VERDICT
+    assert v.reading_sex(v.OR / pooled) == sex.iloc[0]["reading"]
+
+
+def test_each_row_of_the_table_names_its_census_base(sex):
+    lines = (HERE / "README.md").read_text(encoding="utf-8").splitlines()
+    for row in sex.itertuples():
+        line = next(x for x in lines if x.startswith(f"| {row.source} |"))
+        assert line.split(" | ")[4].startswith(f"{row.census_share:.1%}, "), row.source
+        assert ("not read" in line) == ("2008-2022" in row.source)
+
+
+def test_the_earlier_comparison_is_credited_and_not_counted_as_a_source(sources, sex):
+    listed, arrived = sources.loc[sources["id"] == "wb_2022", "value"]
+    said = f"women are {listed:.0f}% of the emigrants listed and {arrived:.0f}% of those who arrived in 2017-2019."
+    for name in ("docs/checks/external-validation/README.md", "docs/results-part4.md", "docs/model-card.md"):
+        text = (HERE.parents[2] / name).read_text(encoding="utf-8").replace("\u2013", "-")
+        assert said + " It uses the same US survey, so it is not another independent source." in text
+    assert not sex["source"].str.contains("World Bank").any()
+
+
+def test_the_reading_by_group_is_the_rule_s(sources):
+    t = v.sensitivity(sources).set_index(["group", "survey"])
+    row = t.loc[("noncitizens, no spouse at home", "2016-2019 pooled")]
+    first = v.OR / t.loc[("noncitizens, no spouse at home", "2016"), "undercount_recent"]
+    everyone = v.OR / t.loc[("everyone", "2016-2019 pooled"), "implied_or"]
+    ratio = v.OR / row["implied_or"]
+    assert f"R is {ratio:.2f}, not {everyone:.2f} as for everyone" in words()
+    assert f"R is {v.OR / row['undercount_recent']:.2f}, and in the survey of 2016 alone {first:.2f}" in words()
+    assert "Mexican" in v.reading_sex(ratio)
+    assert v.reading_sex(first).startswith("agrees")
+
+
+def test_order_of_departments_per_person_and_with_two_bases(table):
+    ranks = v.rank_table(table)
+    r = ranks[(ranks["group"] == "18 departments") & (ranks["version"] == "rate per person of 2002")]
+    r = r[r["source"].str.contains("2024")].iloc[0]
+    said = f"{r['rho']:.2f} ({r['boot_lo']:.2f} to {r['boot_hi']:.2f}; {r['bw_lo']:.2f} to {r['bw_hi']:.2f})"
+    assert f'per person of 2002 it is {said}, "{r["reading"]}"' in words()
+    study = table["emigrant_households"] / table["households"], table["emigrants"] / table["people2002"]
+    back = table["returns_us_2017"] / table["people2002"], table["returns_us_2017"] / table["households"]
+    one, two = (v.spearman(x.to_numpy(), y.to_numpy()) for x, y in zip(study, back, strict=True))
+    assert f"2017 gives {one:.2f} or {two:.2f}" in words()

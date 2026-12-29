@@ -122,7 +122,7 @@ labelled "not independent of the Claude reader".
 - **Many misses come with a crop that cuts the number (audit, 2026-12-25).** Qwen and Claude both missed 41
   representative cells; in one look that was not blind, 39 of those crops cut off a digit. The whole-row reader, which saw
   a wider strip, read 29 of the 41 right. The other two are the San Marcos cell whose
-  published value was wrong and a Jutiapa cell still open (D-42). So the error rates here describe the crops and the
+  published value was wrong and a Jutiapa cell that was wrong too (D-44). So the error rates here describe the crops and the
   readers together.
 - **The whole-row reader did not meet its run-plan bar.** Only 90.7% of its cells were valid against a 95% bar. 203 of the 205
   rows with a short reply used the full 400-token cap the plan set; the cause was recorded before scoring
@@ -174,6 +174,10 @@ files byte for byte, with no warning in a log that caught a planted one.
 Three cells scored here were wrong in the published data (`docs/data-decisions.md` D-41): A8, San Marcos, row 26 in the
 representative set, and A5, Retalhuleu, rows 2 and 4 in a test column. Qwen, Claude and the whole-row reader had read all
 three correctly. The first was among the four corrections suggested in section 4. Another of those four, C2, Jutiapa, row
-15, also looks right and is still open (D-42). The scores above stay as they were (Amendment 5); no verdict would change. On the corrected
+15, was right too and is corrected since 2026-12-26 (D-44). The scores above stay as they were (Amendment 5); no verdict would change. On the corrected
 key each of the three readers has one wrong cell fewer (63, 50 and 282), so Qwen's 2.8% would print as 2.7% and Claude's
 2.2% as 2.1%; the bounds print the same (`docs/checks/m1-rescore/README.md`).
+
+**Second correction (2026-12-26).** With the Jutiapa cell corrected as well, each of the three readers has one wrong cell fewer
+again (62, 49 and 281): Qwen's 2.8% would still print as 2.7% and Claude's 2.2% as 2.1%. The published scores stay and no verdict would
+change (`docs/prereg-extraction.md`, Amendment 8).

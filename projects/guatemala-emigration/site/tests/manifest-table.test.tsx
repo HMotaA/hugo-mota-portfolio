@@ -82,7 +82,7 @@ describe("ManifestTable", () => {
   it("is a captioned table that names its coverage and the left-out test departments", () => {
     render(<ManifestTable manifest={manifest} />);
     const table = screen.getByRole("table", {
-      name: "People who left in 2008 to 2018 and were still abroad, plus those with no declared year, by sex and age at leaving (18 development departments; the 4 test departments are left out)",
+      name: "People who left in 2008 to 2018 and were still abroad, plus those with no declared year, by sex and age at leaving (18 departments used to build the models; the 4 kept apart to test them are left out)",
     });
     expect(table.className).toBe("manifest");
     expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual([
@@ -130,7 +130,7 @@ describe("SizeWarning", () => {
     expect(container.querySelector("p")?.textContent).toBe(
       "Household size points both ways. Counted with each emigrant put back in their 2018 household, larger " +
         "households show higher odds that someone left in 2008 to 2018; counted only by who was there in 2018, they " +
-        "show lower odds. Neither count is shown to be a bound, so the study does not read household size.",
+        "show lower odds. The truth may lie outside both counts, so the study draws no conclusion from household size.",
     );
     const table = screen.getByRole("table", {
       name: "Odds of leaving in 2008 to 2018, ages 10 to 59, against households of 1 to 2 members (95% intervals, too narrow: they assume the same association in every department)",

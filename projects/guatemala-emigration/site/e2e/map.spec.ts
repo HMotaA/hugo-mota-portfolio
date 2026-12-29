@@ -77,7 +77,7 @@ for (const [w, h] of [
   test(`the gap map step at ${w} px: municipalities, hatch, legend, no overflow, axe`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
     await page.goto("/");
-    await page.locator('.map-steps > li[data-step="5"] p').scrollIntoViewIfNeeded();
+    await page.locator('.map-steps > li[data-step="5"] p').first().scrollIntoViewIfNeeded();
     await page.mouse.wheel(0, h / 3);
     await expect(page.locator('.map-steps > li[aria-current="step"]')).toHaveAttribute("data-step", "5");
     await expect(page.locator("path.map-municipality")).toHaveCount(331);
@@ -94,7 +94,7 @@ for (const [w, h] of [
 
 test("the gap legend lays out like the band legend, with no list markers", async ({ page }) => {
   await page.goto("/");
-  await page.locator('.map-steps > li[data-step="5"] p').scrollIntoViewIfNeeded();
+  await page.locator('.map-steps > li[data-step="5"] p').first().scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 300);
   const style = await page
     .locator(".map-legend-gap")
@@ -111,7 +111,7 @@ for (const [w, h] of [
     await page.setViewportSize({ width: w, height: h });
     await page.goto("/");
     for (const n of [1, 2, 3, 4, 5]) {
-      const p = page.locator(`.map-steps > li[data-step="${n}"] p`);
+      const p = page.locator(`.map-steps > li[data-step="${n}"] p`).first();
       await p.evaluate((el) => el.scrollIntoView({ block: "end" }));
       await page.waitForTimeout(150);
       const hits = await page.evaluate((step) => {

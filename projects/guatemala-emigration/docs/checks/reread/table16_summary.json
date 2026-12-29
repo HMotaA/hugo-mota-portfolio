@@ -1,0 +1,47 @@
+{
+  "reading": {
+    "cells": 72,
+    "differ": 0,
+    "high": 0.0499441,
+    "read_twice": 12,
+    "read_twice_the_same": 12,
+    "planted_caught": 12,
+    "rows_with_total_between_parts": 18,
+    "households_equal_municipal_sum": 18
+  },
+  "matters": {
+    "baseline_error": 3.447077,
+    "last_digit": {
+      "tried": 36,
+      "lowest": -0.0133,
+      "highest": 0.0139
+    },
+    "one_digit": {
+      "tried": 347,
+      "lowest": -0.342,
+      "highest": 9.4156,
+      "at_least_0.5": 63
+    },
+    "one_digit_total_still_between_parts": {
+      "tried": 136,
+      "lowest": -0.3025,
+      "highest": 0.1881,
+      "at_least_0.5": 0
+    },
+    "lost_decimal_point": {
+      "tried": 18,
+      "lowest": 0.6109,
+      "highest": 9.47
+    },
+    "smallest_error_in_a_share": {
+      "0.05": {
+        "departments_that_can": 18,
+        "points": 0.4
+      },
+      "0.5": {
+        "departments_that_can": 18,
+        "points": 2.6
+      }
+    }
+  }
+}
