@@ -133,3 +133,10 @@ limits and criteria above stay as they are. **Known before:** the first round's 
   `not_checked` with that reason. No fit is skipped because of what another one showed.
 - **No optimum to compare with** (boosting, neural network, mixtures whose published answer is degenerate) stays `not_checked`, and so
   does everything that needs a sealed file or the 4 set-aside departments.
+
+**Addition, 2026-12-26 18:05, before any refit it names was run.** Known by then: the other bases, the side runs up to b_11, and 31 of the 54 folds of
+the sensitivity runs (no gap in any new fit; the published side runs had lost their department effect).
+- **The 200 subset refits with a map term (SPATIAL-sign-shares)** also need only development data. `docs/checks/replication-2` found five of
+  them stopped early by more than 0.1. Those are repeated first, then every fiftieth subset for the 10 models and 2 graphs. The family is `wrong` if any
+  is over 0.1, and `corrected` if the page already carries the better share.
+- **Stopping time:** 19:40 instead of 19:15, because the run was interrupted (moved again, to 19:55, after a second interruption).
