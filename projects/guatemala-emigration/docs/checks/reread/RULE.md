@@ -75,3 +75,9 @@ If the printed number itself misses a printed total, that is the report's own er
 
 The reader is of the same family as earlier readers, so both can misread the same worn digit in the same way. A random sample
 bounds how many errors there are, not how large each one is.
+
+## Amendment 1, 2026-12-28, after reading and before any comparison
+
+**Rows and page 204.** 24 sampled cells had no box: 21 of table B3 in one department and 3 of table C2 in another. Their places were measured
+on two page images with the numbers in view, so on these two pages more was seen than single cells. Both images were cut to leave out the
+set-aside department that shares the pages. Our values were not seen. No cell was marked `?`, so nothing was cut again.
