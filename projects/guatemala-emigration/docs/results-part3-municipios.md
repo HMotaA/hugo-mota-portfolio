@@ -17,9 +17,9 @@
 
 **Corrected on 2026-12-26: the two types on this page are not the best two-type answer** (`docs/checks/fit-audit/`; found by an audit and confirmed by a second program). The published fit used too few random starts. A better split
 exists, 11 log-likelihood units higher, with 95 and 171 municipalities. It agrees little with the published one (adjusted Rand index 0.27).
-- **The conclusion stands, and is firmer:** no number of types is stable. The better split returns in resamples even less often (median 0.28, under the bar of 0.8), so two types no longer pass the resampling test either.
+- **The conclusion stands:** no number of types is stable, also when any one department is left out. The better split returns in resamples less often (median 0.28, under the bar of 0.8), but that figure is not firm: without one department, the best split passes this test in 11 of 18 refits (10 with other random seeds), and in 7 of the 18 the best split is the published one again (computed after, `docs/checks/part3-lean/`).
 - **What it looks like:** 95 municipalities where few people are Maya or speak a Mayan language, farther from the Mexican border, against all the others.
-- **Emigration afterwards:** 2.36% and 5.37% of households. With whole departments resampled, the ratio is 2.28 (95% CI 0.98 to 3.74), so the data still cannot rule out no gap.
+- **Emigration afterwards:** 2.36% and 5.37% of households. With whole departments resampled, the ratio is 2.28 (95% CI 0.98 to 3.74), so the data still cannot rule out no gap. The types change when some departments are left out, so the size of the gap should not be read.
 - **The published split is a second-best answer, not nonsense.** If no type may be very tight (every variance over 0.01), the best answer is almost the published one (index 0.90).
 
 The tables below are as published.
@@ -92,10 +92,14 @@ deviation). Types are numbered by urban share, which uses no outcome.
   may be department-level, so the intervals are narrower than a department-aware interval would be. **When whole
   departments are resampled, the ratio is 2.11 (95% CI 0.91 to 3.61), so the data cannot rule out no gap**; type 2
   is higher in 5 of the 9 departments that have both types (added 2026-12-24, computed after;
-  `reports/tipos_municipios/razon.json`, `scripts/type_ratio.py`). The 65 test municipalities, assigned
-  afterwards, show the same gap (8.3% against 3.8%).
-- Earlier emigration, a department-level figure, is about the same in both types (6.2% and 6.3%). The 2018 gap is
-  therefore not simply "places that already sent people", though a department-level rate is a coarse measure.
+  `reports/tipos_municipios/razon.json`, `scripts/type_ratio.py`). The types change when some departments are left
+  out, so the size of the gap should not be read (`docs/checks/part3-lean/`). The 65 test municipalities, assigned
+  afterwards, point the same way (8.3% against 3.8%), but only 12 of them are type 2 and they sit in 4 departments, so this confirms nothing.
+- Earlier emigration, a department-level figure, averages 6.2% and 6.3% in the two types. With departments as the
+  unit, the difference could be anywhere from −3.5 to 3.5 points with these types, and from −5.6 to 5.7 if the types
+  are fitted again each time, so these data cannot say whether the 2018 gap is simply "places that already sent
+  people" (corrected 2026-12-28; `docs/checks/part3-lean/`). A department-level rate
+  is also a coarse measure.
 - This is an ecological comparison of places. It describes which group of municipalities had the higher share of
   households with an emigrant in these data, not that being Maya or poor makes people leave. The type 2 profile also mixes several conditions
   (identity, housing, schooling, household size and border distance) that this step cannot separate; Part 2's
@@ -204,7 +208,7 @@ model can split such inputs into extra types. The check refits the same 266 deve
 covariance matrices, using the same seeds (`reports/tipos_municipios/full_cov.csv`, `full_cov_resumen.json`).
 
 **What it shows.**
-- **At two types, the published split held, but the best ones do not agree** (corrected 2026-12-26): with better fits of both mixtures the adjusted Rand index is 0.59, under the bar of 0.8. As published: the full-covariance assignment agrees with the diagonal one with an adjusted Rand
+- **At two types, the published split held, but the best ones do not agree** (corrected 2026-12-26): with better fits of both mixtures the adjusted Rand index is 0.59, under the bar of 0.8. This is fragile. As published: the full-covariance assignment agrees with the diagonal one with an adjusted Rand
   index of 0.81 (bar: 0.8). The full-covariance type matching type 2 again has the higher share of households with an
   emigrant: 5.78% (4.59% to 7.11%) against 2.81% (2.32% to 3.51%), close to the main run's 6.03% and 2.87%. The types
   hold 121 and 145 municipalities, against 108 and 158.

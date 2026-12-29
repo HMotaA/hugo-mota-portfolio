@@ -14,8 +14,8 @@ const N = new Intl.NumberFormat("en");
 const LATE_FROM = 2013;
 // What the README says of the gap map (finding 3); the step and the table both carry it.
 export const GAP_CAVEAT =
-  "Those with less in Alta Verapaz are one department-wide difference, and the model missed its calibration limits: " +
-  "places to look at, not findings.";
+  "Chance would mark about as many. Less in Alta Verapaz is one department-wide difference, and the model missed its " +
+  "calibration limits: places to look at, not findings.";
 
 /** Year label and count for each shown national year, the undeclared bin left out. */
 function declared(years: Years): [string, number][] {
@@ -54,7 +54,7 @@ export function mapSteps(board: Board, years: Years, gap: Gap | null = null): Ma
     {
       n: 4,
       heading: "Year by year",
-      text: `The largest year is ${peak[0]}, with ${N.format(peak[1])} people still abroad in 2018. Earlier years count only those who had not returned by 2018, so they are undercounted by design, and 2018 covers part of the year.${ndText}`,
+      text: `The largest year is ${peak[0]}, with ${N.format(peak[1])} people still abroad in 2018. Earlier years miss those who had returned, so they are too low by design. Dates pile up on 2008, and 2018 covers part of the year.${ndText}`,
     },
   ];
   if (gap === null) return steps;
@@ -65,7 +65,7 @@ export function mapSteps(board: Board, years: Years, gap: Gap | null = null): Ma
     {
       n: 5,
       heading: "More or less than predicted",
-      text: `At the ${gap.nivel}% level, ${N.format(k.more)} municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted, ${N.format(k.less)} less and ${N.format(k.none)} no clear gap. ${N.format(k.hidden)} are hatched: too few to publish. ${GAP_CAVEAT} ${N.format(test)} are in the four test departments, opened earlier: not a fresh test.`,
+      text: `At the ${gap.nivel}% level, ${N.format(k.more)} municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted, ${N.format(k.less)} less and ${N.format(k.none)} no clear gap. ${N.format(k.hidden)} are hatched: too few to publish. ${GAP_CAVEAT} ${N.format(test)} are in the 4 test departments, opened earlier: no fresh test.`,
     },
   ];
 }

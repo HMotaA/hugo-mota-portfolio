@@ -22,6 +22,7 @@ sys.path.insert(0, ".")
 from src import compare as cp
 from src import mde
 from src import predict_base as pb
+from src.inference import holm
 from src.themes import apply_pc1, fit_pc1, load_config, theme_shares
 
 HERE = Path("docs/checks/theme-gains")
@@ -107,13 +108,6 @@ def paired(pred: pd.DataFrame, pairs: list[tuple[str, str]]) -> pd.DataFrame:
         rows.append({"base": base, "model": model, "gain": diff.mean(), "lo": lo, "hi": hi, "p": p,
                      "rule": bool(diff.mean() >= cp.THRESHOLD and lo > 0)})
     return pd.DataFrame(rows)
-
-
-def holm(p: pd.Series) -> pd.Series:
-    """Return Holm-adjusted p-values."""
-    order = p.sort_values().index
-    steps = p[order] * np.arange(len(p), 0, -1)
-    return steps.cummax().clip(upper=1.0).reindex(p.index)
 
 
 def detectable(pred: pd.DataFrame, pairs: list[tuple[str, str]]) -> list[float]:

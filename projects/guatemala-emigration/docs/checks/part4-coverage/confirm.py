@@ -53,6 +53,35 @@ def one(job: tuple[str, str]) -> dict[str, object]:
     }  # fmt: skip
 
 
+def gate_rows(r: dict[str, object], columns: list[str]) -> list[dict[str, str]]:
+    """Return one row per variance of a fit, in the columns of fits.csv; stop when either program lacks one."""
+    name = f"P4C-{'full' if r['slope'] == 'none' else 'slope-' + str(r['slope'])}"
+    parts = ("dep", "muni") if r["slope"] == "none" else ("dep", "muni", "slope")
+    mine, exact = np.array(r["sds"], float), np.array(r["exact_sds"], float)
+    if not len(mine) == len(exact) == len(parts) or not np.isfinite([*mine, *exact]).all():
+        raise ValueError(f"{name}: the model has {len(parts)} variances; the programs give {mine} and {exact}")
+    far = float(r["score"]) - float(r["exact_score"])  # type: ignore[arg-type]
+    return [
+        dict.fromkeys(columns, "")
+        | {
+            "fit_id": name,
+            "doc": "docs/checks/part4-coverage/README.md",
+            "script": SCRIPT,
+            "tool": "PQL-REML from totals (numpy, numba)",
+            "criterion_published": f"{r['score']:.3f}",
+            "criterion_best": f"{r['exact_score']:.3f}",
+            "variances": str(len(parts)),
+            "component": part,
+            "sd_published": f"{a:.4f}",
+            "sd_checked": f"{b:.4f}",
+            "second_method": METHOD,
+            "verdict": "ok" if far <= LIMIT else "wrong",
+            "note": "the real-data fits behind recommended_intervals.csv; scores by the exact criterion",
+        }
+        for part, a, b in zip(parts, mine, exact, strict=True)
+    ]
+
+
 def main(folder: str, processes: int) -> None:
     """Fit all, then write both tables."""
     with ProcessPoolExecutor(processes) as pool:
@@ -61,27 +90,7 @@ def main(folder: str, processes: int) -> None:
     table["gap_in_se"] = (table["estimate"] - table["exact_estimate"]).abs() / table["exact_se"]
     table.round(5).to_csv(HERE / "confirmed.csv", index=False)
     old = pd.read_csv(FITS, dtype=str, keep_default_na=False)
-    rows = []
-    for r in got:
-        far = float(r["score"]) - float(r["exact_score"])  # type: ignore[arg-type]
-        for part, a, b in zip(("dep", "muni", "slope"), r["sds"], r["exact_sds"], strict=False):  # type: ignore[call-overload]
-            rows.append(
-                dict.fromkeys(old.columns, "")
-                | {
-                    "fit_id": f"P4C-{'full' if r['slope'] == 'none' else 'slope-' + str(r['slope'])}",
-                    "doc": "docs/checks/part4-coverage/README.md",
-                    "script": SCRIPT,
-                    "tool": "PQL-REML from totals (numpy, numba)",
-                    "criterion_published": f"{r['score']:.3f}",
-                    "criterion_best": f"{r['exact_score']:.3f}",
-                    "component": part,
-                    "sd_published": f"{a:.4f}",
-                    "sd_checked": f"{b:.4f}",
-                    "second_method": METHOD,
-                    "verdict": "ok" if far <= LIMIT else "wrong",
-                    "note": "the real-data fits behind recommended_intervals.csv; scores by the exact criterion",
-                }
-            )
+    rows = [row for r in got for row in gate_rows(r, list(old.columns))]
     kept = old[~old["script"].eq(SCRIPT)]
     pd.concat([kept, pd.DataFrame(rows)]).to_csv(FITS, index=False)
     sys.stdout.write(table.drop(columns=["score", "exact_score"]).round(4).to_string() + "\n")

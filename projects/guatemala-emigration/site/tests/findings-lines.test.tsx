@@ -3,15 +3,15 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Findings } from "../src/data/types";
-import { part4Line, predictionLines, readerLines, remittanceLine, typesLines, typesTitle, urbanPeopleLine } from "../src/findings/words";
+import { part4Lines, predictionLines, readerLines, remittanceLine, typesLines, typesTitle, urbanPeopleLine } from "../src/findings/words";
 
 const data = JSON.parse(readFileSync(resolve(process.cwd(), "public/data/hallazgos.json"), "utf8")) as Findings;
 
 describe("finding lines", () => {
   it("states the types by share, what sets them apart, and their grade", () => {
     expect(typesLines(data.tipos)).toEqual([
-      "No number of types of the 266 development municipalities, by their 2002 conditions, passes the pre-registered rule. A split into 2 types comes back well in only about half of the resamples, and finer splits fit better but do not come back, so it is shown only as a rough split. Households with someone who left in 2008–2018: type 2 (108 municipalities): 6.03%; type 1 (158 municipalities): 2.87%. A better-fitting split, 95 and 171 municipalities, is even less stable.",
-      "Type 2's share is 2.11 times type 1's. With whole departments resampled (computed after the results), the 95% interval is 0.91 to 3.61, so the data cannot rule out no gap. Type 2 is higher in 5 of the 9 departments that have both types.",
+      "No number of types of the 266 development municipalities, by their 2002 conditions, passes the pre-registered rule. A split into 2 types comes back well in only about half of the resamples, and finer splits fit better but come back less well than the rule asks, so it is shown only as a rough split. Households with someone who left in 2008–2018: type 2 (108 municipalities): 6.03%; type 1 (158 municipalities): 2.87%. A better-fitting split, 95 and 171 municipalities, is not stable either.",
+      "Type 2's share is 2.11 times type 1's. With whole departments resampled (computed after the results), the 95% interval is 0.91 to 3.61, so the data cannot rule out no gap. Type 2 is higher in 5 of the 9 departments that have both types. The types change when some departments are left out, so the size of the gap should not be read.",
       "Type 2 differs from type 1 most in Mayan-language share (+1.15 against −0.786 standard deviations), Maya share (+1.05 against −0.717 standard deviations), large households with few adults aged 18 to 59 (+0.726 against −0.496 standard deviations).",
     ]);
     expect(typesLines({ ...data.tipos, estable: true })[0]).toMatch(
@@ -25,26 +25,27 @@ describe("finding lines", () => {
 
   it("states the prediction verdict from the flag and names the best model", () => {
     expect(predictionLines(data.prediccion)).toEqual([
-      "None of the 5 models beat the baseline that uses only the department's 1992–2002 emigration.",
+      "None of the 5 models predicted detectably better than the baseline, the department's 1992–2002 emigration alone.",
       "The best, the Gaussian process with earlier emigration as its linear mean (e), had an estimated gain in mean absolute error of +0.32 percentage points (95% interval −0.13 to +0.72); the rule needed at least 0.5 with the interval above zero.",
       "With 18 departments, a gain had to be at least 0.70 to 1.31 points, depending on the model, to be found 4 times in 5 (computed after the results). A smaller gain could exist and go unseen.",
     ]);
     expect(predictionLines({ ...data.prediccion, supera: true })[0]).toBe(
-      "At least one of the 5 models beat the baseline that uses only the department's 1992–2002 emigration.",
+      "At least one of the 5 models predicted detectably better than the baseline, the department's 1992–2002 emigration alone.",
     );
   });
 
   it("states the Part 4 rate with the wording rule", () => {
-    expect(part4Line(data.parte4)).toBe(
-      "People aged 10 to 59 in the 18 development departments in 2008–2017 left at about 0.16% a year, and were still abroad in 2018: 126,202 departures in 78,047,224 person-years. The yearly rates by trait, in the linked document, come from a logistic regression, the only model of the bake-off inside its calibration limits. The step that turns its scores into rates was changed after the results were seen; both versions are published.",
-    );
+    expect(part4Lines(data.parte4)).toEqual([
+      "Among people aged 10 to 59 in the 18 development departments, about 0.16% a year left in 2008–2017 and were still abroad in 2018, as households listed them: 126,202 departures in 78,047,224 person-years. The true rate is probably higher.",
+      "The yearly rates by trait, in the linked document, come from a logistic regression. Their published intervals are too narrow: in simulations they held the true rate about 70% to 80% of the time, not 95% (computed after). It was the only model inside the calibration limits, but the steps behind that test were later judged too noisy, so it does not show that the others predict worse. The step that turns scores into rates was changed after the results were seen; both versions are published.",
+    ]);
   });
 
   it("says how the urban share does in the model of people", () => {
     expect(urbanPeopleLine(data.parte4)).toBe(
-      "In the later model of people (Part 4), urban share points the same way. It survives a Holm adjustment with the model's own interval (p = 0.005), but not when each department is left out in turn. That interval assumes the association is the same in every department, which is doubtful. So it is not confirmed: with 18 departments, leaving each one out is the stricter test.",
+      "In the later model of people (Part 4), urban share points the same way. That is another question on the same census, not a second confirmation. It survives a Holm adjustment (p = 0.005) if the association is the same in every department, which is doubtful. If it may differ, the odds ratio is 0.78 (0.60 to 1.02) and it does not pass.",
     );
-    expect(urbanPeopleLine({ ...data.parte4, urbana_holm: 0.049 })).toContain("It survives a Holm adjustment with the model's own interval (p = 0.05)");
+    expect(urbanPeopleLine({ ...data.parte4, urbana_holm: 0.051 })).toContain("It does not survive a Holm adjustment (p = 0.05)");
   });
 
   it("states the remittance share over the households that answered", () => {

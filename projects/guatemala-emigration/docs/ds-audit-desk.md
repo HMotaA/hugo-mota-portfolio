@@ -46,7 +46,7 @@ Verdicts: **pass** (holds, evidence given), **flag** (holds with a disclosure, w
 
 **Blocked claims:** by C1 and D7, any claim that the explainer names causes a person would see. The doc makes none: D3 is
 reported as a miss, and the rerun as descriptive. The miss also rests on the unchecked judge. D2 and the router figures
-use neither the explainer nor the judge and are not blocked by them; the open G row still holds the whole card.
+use neither the explainer nor the judge and are not blocked by them. Row G was closed on 2026-12-26 (until 2026-12-28 this said that it was open and held the whole card).
 
 **First explainer run.** It is disclosed, not hidden: its records are in `runs/desk-explain/attempt1/`, and it is scored as
 the rule was first written (0 of 4, a miss), which is the confirmatory result. Amendment 1 first said no outcome had been

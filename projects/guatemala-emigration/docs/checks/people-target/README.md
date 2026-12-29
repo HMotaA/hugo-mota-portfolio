@@ -94,6 +94,9 @@ leave-one-out interval. Holm over the 12 (`addendum_slope.csv`).
 | Education | +0.32 (−0.04 to +0.67) | +0.31 (−0.04 to +0.67) | 0.077 | 0.80 | held |
 | Distance to the Mexican border | −0.53 (−1.01 to −0.05) | −0.53 (−0.98 to −0.08) | 0.024 | 0.29 | held |
 
+**Dated note, 2026-12-28:** the random slope was later withdrawn for the border distance (`docs/checks/interval-coverage`). The interval to quote on the household target is the CR2 one, −0.52 (−1.21 to +0.18), which includes 0.
+CR2 was not computed on this target, so "held" in that row says only that the two random-slope intervals agree.
+
 The other eight include 0 on both targets. Seven held; distance to the capital changed in size, with no signal in either.
 
 ### With a spatial term

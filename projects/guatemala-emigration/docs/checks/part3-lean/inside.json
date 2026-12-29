@@ -1,0 +1,28 @@
+{
+ "departments": 18,
+ "main": {
+  "type_2_highest_share": 0,
+  "type_3_least_internet": 18,
+  "type_3_most_remittances": 9,
+  "type_3_least_secondary": 18,
+  "type_3_most_rural": 18
+ },
+ "no_add_back": {
+  "type_2_highest_share": 18,
+  "type_3_least_internet": 18,
+  "type_3_most_remittances": 3,
+  "type_3_least_secondary": 18,
+  "type_3_most_rural": 18
+ },
+ "internet_odds_ratio": [
+  0.39,
+  0.24,
+  0.63
+ ],
+ "earlier_gap_types_kept": [
+  0.0473,
+  -3.455,
+  3.5495
+ ],
+ "earlier_gap_types_kept_under_1_point": 18
+}

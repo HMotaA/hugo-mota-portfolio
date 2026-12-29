@@ -7,7 +7,7 @@ export const PROJECT = DOCS.slice(0, -"/docs".length);
 export const LIMITS: readonly string[] = [
   "It describes municipal patterns, not facts about any person or household.",
   "It shows associations, not causes: no design here isolates what made people leave.",
-  "It counts households that still had someone at home in 2018. Households that left whole are not counted, so every share of households with someone who left is probably too low. Set against US survey data, the dated records miss 37% to 57% of the matching arrivals of 2010–2018, a range over assumptions.",
+  "It counts households that still had someone at home in 2018. Households that left whole are not counted, so every share of households with someone who left is probably too low. Set against US survey data, the dated records miss 37% to 57% of the matching arrivals of 2010–2018, or 17% to 44% if emigrants with no declared year or not listed are counted. These are ranges over assumptions.",
   "Small places are hidden: a municipal figure needs at least 1,000 households and 10 with someone who left.",
   "The models were fitted on 18 development departments; 4 test departments were kept apart, but they were opened once for the prediction and once for Part 4, so they are not a clean holdout for anything shown here.",
   "Reading errors in the scanned 2002 report were simulated 200 times and none changed a model input, which the method made likely: it could draw only misreads that keep a column's total; the simulation does not cover the department totals, the earlier-emigration table or readings not on record.",
@@ -15,9 +15,9 @@ export const LIMITS: readonly string[] = [
 
 export const METHOD: readonly { path: string; text: string }[] = [
   { path: "docs/data-decisions.md", text: "Every data decision, with the number behind it" },
-  { path: "docs/results-part2.md", text: "What holds: the 2002 conditions and their checks" },
+  { path: "docs/results-part2.md", text: "The 2002 conditions that went with leaving, and how firm each is" },
   { path: "docs/results-part3-municipios.md", text: "Why the municipalities fall into no stable types" },
-  { path: "docs/results-part3-households.md", text: "Household types and the share with someone who left" },
+  { path: "docs/results-part3-households.md", text: "Household types, and how their shares depend on the way emigrants are counted" },
   { path: "docs/results-prediction.md", text: "Predicting where people left, against the baseline" },
   { path: "docs/results-part4.md", text: "Who left, year by year" },
   { path: "docs/results-extraction.md", text: "Rebuilding the 2002 census from its scans" },

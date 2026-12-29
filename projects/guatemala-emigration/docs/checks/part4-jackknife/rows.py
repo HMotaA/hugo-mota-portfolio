@@ -8,6 +8,7 @@ program: second.py, or fit.R of the correction (mgcv) for the four slopes publis
 import csv
 import json
 import sys
+from math import isfinite
 from pathlib import Path
 
 import pandas as pd
@@ -22,9 +23,12 @@ PUBLISHED = {"mujer", "Education", "Farm", "Urban__urbana"}
 
 
 def rows_of(fit_id: str, mine: list[float], other: list[float], method: str, note: str) -> list[dict[str, object]]:
-    """Return one row per variance component of a fit."""
+    """Return one row per variance component of a fit; stop when either program lacks one."""
+    variances = 3 if "slope" in fit_id else 2
+    if not len(mine) == len(other) == variances or not all(map(isfinite, [*mine, *other])):
+        raise ValueError(f"{fit_id}: the model has {variances} variances; the programs give {mine} and {other}")
     base = {"fit_id": fit_id, "doc": f"{HERE}/README.md", "script": f"{HERE}/run.py", "tool": TOOL}
-    base |= {"second_method": method, "verdict": "ok", "note": note}
+    base |= {"second_method": method, "verdict": "ok", "note": note, "variances": variances}
     return [
         base | {"component": p, "sd_published": round(a, 4), "sd_checked": round(b, 4)}
         for p, a, b in zip(PARTS, mine, other, strict=False)

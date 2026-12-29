@@ -28,11 +28,13 @@ Each department leaves the training sets and the score: 153 refits a model. Gain
 | (a) one national rate | −0.6 | −0.7 to −0.2 | 0 of 18 | 0.6 to 0.9 |
 | (c) multilevel, map term | 0.0 | not run for all | 0 of 2 tried | not run for all |
 | (d) gradient boosting | 0.2 | −0.1 to **0.73** | **1 of 18** | 0.8 to 1.4 |
-| (e) Gaussian process, best fit not checked | −0.5 | −0.7 to **0.6** | **1 of 18**, weak | 0.7 to 1.4 |
-| (e-linear), best fit not checked | 0.3 | 0.1 to 0.4 | 0 of 18 | 0.7 to 1.1 |
+| (e) Gaussian process, first fits | −0.5 | −0.7 to **0.6** | **1 of 18**, weak | 0.7 to 1.4 |
+| (e-linear), first fits | 0.3 | 0.1 to 0.4 | 0 of 18 | 0.7 to 1.1 |
 | H, new (section 5) | 0.4 | 0.2 to 0.7 | 2 of 18 | 0.6 to 0.8 |
 
-- **The same department** does it for (d), (e) and H. (e)'s flip is weak: its stricter interval reaches just below 0, and nobody checked that its refits reached their best answer.
+- **The same department** does it for (d), (e) and H. (e)'s flip is weak: its stricter interval reaches just below 0.
+- **The two Gaussian processes were searched again** from at least 200 random starts a fit (2026-12-28, `docs/checks/gp-starts/`): 38 of 306 fits had stopped short. At the best fits the counts of this table are the same, 1 of 18, weak, and 0 of 18.
+  The other figures of their two rows are from the first fits.
 - **(e-linear), the published best, never passes.**
 - **By chance,** in 1,000 simulated sets of departments with predictions kept, one deletion of 18 makes (d) pass a rule that it did not pass whole:
   - in 23% of them if its true gain is the observed 0.19 points;
@@ -108,7 +110,7 @@ departments. All are labelled exploratory. No published number changed. The chan
 An independent statistician (another Claude agent) wrote their own code and reproduced the deletion that matters (+0.73, 0.2 to 1.3; 0.1 to 1.2 here), two other deletions, the chance rate and the rank correlation. Corrected after it:
 - **Holm over the 48 tests had read p-values rounded to three decimals.** The rank correlation's is above 0.05, not under it, so nothing here calls it significant. The sign-flip test is the review's; I repeated it.
 - **"By chance about 1 time in 4" assumed a true gain of 0.19 (the published one) and kept predictions.** The rates for no true gain are now beside it.
-- The households now have their intervals, (c) says "0 of 2 tried", and (e) says that its best fit was not checked.
+- The households now have their intervals, (c) says "0 of 2 tried", and (e) said that its best fit was not checked (it is now: `docs/checks/gp-starts/`).
 
 ## Methods, by exact name
 
@@ -131,7 +133,8 @@ An independent statistician (another Claude agent) wrote their own code and repr
 ## Not finished
 
 - **Model (c) was refitted for 2 of the 18 deletions,** the two that the rule names. The other 16 are unknown.
-- **The refits of the two Gaussian processes were not checked for their best fit** (they sometimes stop short: `docs/checks/fit-audit/`), nor were those of H without pairs of departments and on the new targets with the second program.
+- **The fits of the two Gaussian processes on the new targets were not checked for their best fit;** those without a department were, on 2026-12-28 (`docs/checks/gp-starts/`).
+- **The refits of H** without pairs of departments and on the new targets were not checked with the second program.
 - **There is no chance rate with refits:** it would need thousands of fits.
 
 ## Limits and changes from the rule

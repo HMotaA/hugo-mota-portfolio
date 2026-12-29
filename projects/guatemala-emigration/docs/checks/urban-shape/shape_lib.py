@@ -9,10 +9,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from numba import njit
-from scipy import optimize, stats
+from scipy import optimize
 
 sys.path.insert(0, ".")
 from src.dataset import DEPT_CODES
+from src.inference import holm  # noqa: F401 - run.py and the interval-coverage check read it here
+from src.inference import jackknife as delete_one
 from src.part2 import EARLIER, NODES, model_frame, model_specs
 from src.rlog import run_rscript
 from src.themes import load_config
@@ -214,19 +216,8 @@ def design(f: pd.DataFrame, terms: list[str]) -> np.ndarray:
 
 def jackknife(full: float, rest: np.ndarray) -> dict[str, float]:
     """Return the leave-one-department-out interval and p-value: t with (departments - 1) degrees of freedom."""
-    g = len(rest)
-    se = float(np.sqrt((g - 1) / g * ((rest - full) ** 2).sum()))
-    half = float(stats.t.ppf(0.975, g - 1)) * se
-    return {"estimate": full, "se": se, "low": full - half, "high": full + half,
-            "p": float(2 * stats.t.sf(abs(full / se), g - 1)), "departments": g}
-
-
-def holm(p: np.ndarray) -> np.ndarray:
-    """Return Holm-adjusted p-values."""
-    order = np.argsort(p)
-    out = np.empty(len(p))
-    out[order] = np.minimum(np.maximum.accumulate(p[order] * np.arange(len(p), 0, -1)), 1)
-    return out
+    j = delete_one(full, rest)
+    return {"estimate": full, "se": float(j.se), "low": j.low, "high": j.high, "p": float(j.p), "departments": len(rest)}
 
 
 # --- wild cluster bootstrap on the scores of a linearised model ---

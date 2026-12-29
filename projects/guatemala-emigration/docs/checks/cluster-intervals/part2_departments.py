@@ -18,11 +18,12 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 from scipy import stats
 
 sys.path.insert(0, ".")
+from src.inference import holm
+from src.inference import jackknife as delete_one
 from src.part2 import EARLIER, NODES, fit, model_frame, model_specs
 from src.themes import load_config
 
@@ -39,13 +40,6 @@ def own_terms() -> list[tuple[str, str, list[str]]]:
 def estimates(table: pd.DataFrame) -> pd.Series:
     """Return the estimate of each (model, term)."""
     return table.set_index(["modelo", "termino"])["estimado"]
-
-
-def holm(p: pd.Series) -> pd.Series:
-    """Return Holm-adjusted p-values."""
-    order = p.sort_values()
-    steps = order * np.arange(len(order), 0, -1)
-    return steps.cummax().clip(upper=1.0).reindex(p.index)
 
 
 def long_table(out: pd.DataFrame) -> pd.DataFrame:
@@ -82,12 +76,9 @@ def full_and_rest(frame: pd.DataFrame, keys: list[tuple[str, str]]) -> tuple[pd.
 
 def jackknife(full: pd.Series, rest: pd.DataFrame) -> pd.DataFrame:
     """Return the delete-one-department errors, intervals, p-values and range of each coefficient."""
-    k = rest.shape[1]
-    ee = np.sqrt((k - 1) / k * rest.sub(full, axis=0).pow(2).sum(axis=1))
-    out = pd.DataFrame({"estimado": full, "ee_jack": ee})
-    half = stats.t.ppf(0.975, k - 1) * ee
-    out["ic_inf_jack"], out["ic_sup_jack"] = full - half, full + half
-    out["p_jack"] = 2 * stats.t.sf((full / ee).abs(), k - 1)
+    j = delete_one(full.to_numpy(), rest.loc[full.index].to_numpy().T)
+    out = pd.DataFrame({"estimado": full, "ee_jack": j.se})
+    out["ic_inf_jack"], out["ic_sup_jack"], out["p_jack"] = j.low, j.high, j.p
     out["holm_jack"] = holm(out["p_jack"])
     out["min_sin_un_dep"], out["max_sin_un_dep"] = rest.min(axis=1), rest.max(axis=1)
     return out

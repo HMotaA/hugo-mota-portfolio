@@ -1,0 +1,9 @@
+condition,version,estimado,ee,ic_inf,ic_sup,p,holm
+Urban__urbana,as published,-0.2929,0.119,-0.5439,-0.0418,0.0248,
+Urban__urbana,with history,-0.1786,0.0351,-0.2526,-0.1047,0.0001,0.0004
+Urban__urbana,without earlier emigration,-0.2926,,,,,
+Education,as published,0.2261,0.141,-0.0713,0.5235,0.1272,
+Education,with history,-0.0892,0.0308,-0.1543,-0.0242,0.0101,0.0226
+Education,without earlier emigration,0.226,,,,,
+dist_frontera_mx_km,as published,-0.5173,0.3212,-1.1949,0.1603,0.1257,
+dist_frontera_mx_km,with history,-0.2631,0.0868,-0.4463,-0.08,0.0075,0.0226

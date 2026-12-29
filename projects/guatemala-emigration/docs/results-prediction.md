@@ -7,7 +7,7 @@ not used.
 
 ## Answer
 
-**In development, no model beat the baseline that uses only earlier emigration (b).** This is fragile: without one department, boosting gains 0.73 points (0.1 to 1.2) and passes the rule (exploratory). That baseline is the department's rate; a municipality's own history, tried later, does far
+**In development, no model beat the baseline that uses only earlier emigration (b).** This is fragile: without one department, boosting gains 0.73 points (0.1 to 1.2) and passes the rule (exploratory). The two Gaussian processes, searched from many more starts, keep their verdicts (exploratory, `docs/checks/gp-starts/`). That baseline is the department's rate; a municipality's own history, tried later, does far
 better (section "A municipality's own history"). The 4 test departments,
 opened once afterwards, **question** that finding (step 9 below). The rule needed a gain of at least 0.5 points in
 mean absolute error with a 95% interval above zero. The best gain was +0.32 points (−0.13 to +0.72, 95% interval):
@@ -135,6 +135,10 @@ suppression rule withholds them over all 65. "Calibrated" is still the pre-regis
 - **Development conclusion "questioned":** on the test departments, gradient boosting (d) misses by 0.79 points
   less than (b), at or above the 0.5-point threshold. The rule says this questions the development finding; it does
   not declare a winner.
+- **That verdict is weak evidence** (exploratory, computed after, 2026-12-28; `docs/checks/committee/`). Over all 3,060 ways to pick 4 of the 18 development departments, with the
+  models' gain taken away, some model still reaches 0.5 points in 30% to 63%, depending on how the gain is removed, on whether (a) counts and on the size of the departments. With the gains as observed it is 43% to 51%,
+  so the rule hardly tells the two cases apart. Boosting's own +0.79 is less ordinary: by chance it reaches that in 4% to 15%. The test departments seem easier than these 18, so the
+  rates there may be lower.
 
 **Reading (descriptive, computed after the rule).**
 - Gradient boosting's error is lower than (b)'s in all 4 test departments. In development it was lower in 12 of 18,

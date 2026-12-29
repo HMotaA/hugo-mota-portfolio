@@ -19,6 +19,7 @@ import run  # noqa: E402 - sets one thread per process before numpy loads
 from fitter import fit  # noqa: E402
 from scipy import stats  # noqa: E402
 
+from src.inference import holm as adjust  # noqa: E402
 from src.part2 import EARLIER  # noqa: E402
 from src.spatial import CAP_KM, moran, weights  # noqa: E402
 
@@ -156,8 +157,7 @@ def holm(_: Path) -> None:
     half = stats.t.ppf(0.975, 17) * out["ee"]
     out["ic_inf"], out["ic_sup"] = out["estimado"] - half, out["estimado"] + half
     out["p"] = 2 * stats.t.sf((out["estimado"] / out["ee"]).abs(), 17)
-    order = out["p"].sort_values()
-    out["holm"] = (order * np.arange(len(order), 0, -1)).cummax().clip(upper=1.0)
+    out["holm"] = adjust(out["p"])
     out.round(6).to_csv(run.HERE / "recommended_intervals.csv", index=False)
     print(out.round(3).to_string())
 

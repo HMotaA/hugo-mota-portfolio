@@ -153,7 +153,7 @@ def gate_rows(name: str, dept: int, log_sd: np.ndarray, crit: float, d: dict[str
             "sd_published": round(round(float(np.exp(log_sd[i])) / STEP) * STEP, 1),
             "sd_checked": round(round(float(np.exp(other[i])) / STEP) * STEP, 1),
             "second_method": "Henderson's mixed-model equations, L-BFGS-B from four other starts",
-            "verdict": "ok",
+            "verdict": "ok" if same else "wrong",
             "note": AGREE if same else "the two programs differ",
         }
         for i, part in enumerate(PARTS)

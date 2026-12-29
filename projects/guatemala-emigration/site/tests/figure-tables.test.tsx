@@ -74,7 +74,7 @@ describe("the gap map table", () => {
   it("says under the table what the level means and what the names are not", () => {
     const { container } = render(<FigureTables board={board} years={years} gap={gap} />);
     expect(container.querySelector(".map-table-note")?.textContent).toBe(
-      "At the 90% level, a gap's 90% interval leaves out zero. Those with less in Alta Verapaz are one department-wide difference, and the model missed its calibration limits: places to look at, not findings. The 65 municipalities of the four test departments were opened earlier in the study, so they are not a fresh test. Computed after the comparison of models. The model's calibration slope is 0.70 (limits 0.8 to 1.2), and its 90% intervals covered 88.3% of development municipalities and 100% of the 63 test municipalities whose count is shown; they leave out sampling noise.",
+      "At the 90% level, a gap's 90% interval leaves out zero. Chance would mark about as many. Less in Alta Verapaz is one department-wide difference, and the model missed its calibration limits: places to look at, not findings. The 65 municipalities of the four test departments were opened earlier in the study, so they are not a fresh test. Computed after the comparison of models. The model's calibration slope is 0.70 (limits 0.8 to 1.2), and its 90% intervals covered 88.3% of development municipalities and 100% of the 63 test municipalities whose count is shown; they leave out sampling noise.",
     );
   });
 

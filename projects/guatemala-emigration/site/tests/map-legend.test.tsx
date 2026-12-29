@@ -31,7 +31,7 @@ describe("mapSteps", () => {
       "Huehuetenango leads: 11.28% of its households had someone who left in 2008 to 2018 and was still abroad in 2018, against 4.03% nationally. The shade is each department's share of households, from published municipalities only.",
       "Each line runs from a department to the year its emigrants left, weighted by people. Of the 180,356 who left in 2008 to 2018 and were still abroad, 73.0% left in 2013 to 2018. The census does not record where they went.",
       "Huehuetenango 11.28%, Quiché 7.99% and Sololá 7.54% of households had someone who left in 2008 to 2018 and was still abroad in 2018.",
-      "The largest year is 2016, with 27,182 people still abroad in 2018. Earlier years count only those who had not returned by 2018, so they are undercounted by design, and 2018 covers part of the year. 12,368 more have no declared year.",
+      "The largest year is 2016, with 27,182 people still abroad in 2018. Earlier years miss those who had returned, so they are too low by design. Dates pile up on 2008, and 2018 covers part of the year. 12,368 more have no declared year.",
     ]);
   });
 
@@ -40,7 +40,7 @@ describe("mapSteps", () => {
     const s = mapSteps(board, y);
     expect(s[1]?.text).toContain("Of the 153,174 who left in 2008 to 2018 and were still abroad, 68.3% left in 2013 to 2018.");
     expect(s[3]?.text).toBe(
-      "The largest year is 2017, with 24,661 people still abroad in 2018. Earlier years count only those who had not returned by 2018, so they are undercounted by design, and 2018 covers part of the year.",
+      "The largest year is 2017, with 24,661 people still abroad in 2018. Earlier years miss those who had returned, so they are too low by design. Dates pile up on 2008, and 2018 covers part of the year.",
     );
   });
 
@@ -102,22 +102,26 @@ describe("the gap map step (B-090)", () => {
     expect(s[4]).toEqual({
       n: 5,
       heading: "More or less than predicted",
-      text: "At the 90% level, 15 municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted, 10 less and 289 no clear gap. 17 are hatched: too few to publish. Those with less in Alta Verapaz are one department-wide difference, and the model missed its calibration limits: places to look at, not findings. 65 are in the four test departments, opened earlier: not a fresh test.",
+      text: "At the 90% level, 15 municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted, 10 less and 289 no clear gap. 17 are hatched: too few to publish. Chance would mark about as many. Less in Alta Verapaz is one department-wide difference, and the model missed its calibration limits: places to look at, not findings. 65 are in the 4 test departments, opened earlier: no fresh test.",
     });
   });
 
   it("says in its caveat what the README says", () => {
     const readme = readFileSync(resolve(process.cwd(), "../README.md"), "utf8").replace(/\s+/g, " ");
-    expect(readme).toContain("Alta Verapaz's 11 are one department-wide difference, not 11 findings");
-    expect(readme).toMatch(/the model behind the map missed its calibration limits/i);
-    expect(GAP_CAVEAT).toContain("in Alta Verapaz are one department-wide difference");
+    // Figures and key words only: the README's sentences may be reworded.
+    expect(readme).toMatch(/11 of Alta Verapaz's 16|Alta Verapaz's 11/);
+    expect(readme).toMatch(/missed (its )?calibration limits/);
+    expect(readme).toMatch(/33 of 331[^.]*by chance/);
+    for (const text of [readme, GAP_CAVEAT]) expect(text).toContain("one department-wide difference");
+    expect(GAP_CAVEAT).toContain("in Alta Verapaz is one");
+    expect(GAP_CAVEAT).toContain("Chance would mark about as many");
     expect(GAP_CAVEAT).toContain("the model missed its calibration limits");
   });
 
   it("follows the gap data, not fixed numbers", () => {
     const g: Gap = { ...gap, nivel: 95, conteos: { more: 1, less: 2, none: 3, hidden: 4 }, municipios: gap.municipios.slice(0, 1) };
     expect(mapSteps(board, years, g)[4]?.text).toBe(
-      "At the 95% level, 1 municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted, 2 less and 3 no clear gap. 4 are hatched: too few to publish. Those with less in Alta Verapaz are one department-wide difference, and the model missed its calibration limits: places to look at, not findings. 0 are in the four test departments, opened earlier: not a fresh test.",
+      "At the 95% level, 1 municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted, 2 less and 3 no clear gap. 4 are hatched: too few to publish. Chance would mark about as many. Less in Alta Verapaz is one department-wide difference, and the model missed its calibration limits: places to look at, not findings. 0 are in the 4 test departments, opened earlier: no fresh test.",
     );
   });
 

@@ -42,7 +42,7 @@ Municipal conditions, odds ratio per standard deviation:
   With a rough allowance for having only 18 departments (t, 17 degrees of freedom), only farm work and the urban share pass (`docs/checks/part4-replication/`).
 - **Slopes that may differ by department** (t, 17 degrees of freedom; `pendientes.csv`): women against men 0.25 (0.19–0.34), education 1.50 (1.03–2.17), farm work 1.32 (1.04–1.67), urban share 0.78 (0.60–1.02).
 
-**Intervals of the rates.** The 200 refits were repeated on the same resamples of departments, with the department spread searched again in each (`RULE-refits.md`, amendment 1; `intervalos.csv`). **The published intervals are close to right:** in the
+**Intervals of the rates.** The 200 refits were repeated on the same resamples of departments, with the department spread searched again in each (`RULE-refits.md`, amendment 1; `intervalos.csv`). **The published intervals are close to the corrected ones** (until 2026-12-28 this said "close to right"; both are too narrow: `../rates-coverage/`)**:** in the
 middle group of each table the corrected one is 0.90 to 1.02 times as wide, and no published rate lies outside its corrected interval. By the rule set beforehand (an end that moves by more than 10% of the rate), 79 of the 286
 intervals changed.
 

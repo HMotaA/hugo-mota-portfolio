@@ -50,7 +50,7 @@ describe("what the documents say", () => {
 
   it("the better-fitting split has these sizes and returns less often than the published one", () => {
     expect(doc("results-part3-municipios.md")).toContain(`with ${BETTER_SPLIT.join(" and ")} municipalities`);
-    expect(doc("results-part3-municipios.md")).toContain("returns in resamples even less often (median 0.28");
+    expect(doc("results-part3-municipios.md")).toContain("returns in resamples less often (median 0.28");
   });
 });
 

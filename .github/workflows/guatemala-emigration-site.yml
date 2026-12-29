@@ -1,0 +1,56 @@
+# Linux checks for the site of projects/guatemala-emigration: the four steps of `npm run check`, on the packages of the
+# lockfile. A workflow of its own, so it runs only when the site changes and never holds up the study's Python checks.
+# The end-to-end tests (Playwright, axe) and `npm audit` stay local on the Mac, in .gates. Nothing is deployed.
+name: guatemala-emigration-site
+
+# Besides the site: the files of the study that the site's tests read.
+on:
+  push:
+    paths:
+      - "projects/guatemala-emigration/site/**"
+      - "projects/guatemala-emigration/README.md"
+      - "projects/guatemala-emigration/docs/*.md"
+      - "projects/guatemala-emigration/data/geo/**"
+      - "projects/guatemala-emigration/data/derived/geo_2002.csv"
+      - "projects/guatemala-emigration/src/suppress.py"
+      - ".github/workflows/guatemala-emigration-site.yml"
+  pull_request:
+    paths:
+      - "projects/guatemala-emigration/site/**"
+      - "projects/guatemala-emigration/README.md"
+      - "projects/guatemala-emigration/docs/*.md"
+      - "projects/guatemala-emigration/data/geo/**"
+      - "projects/guatemala-emigration/data/derived/geo_2002.csv"
+      - "projects/guatemala-emigration/src/suppress.py"
+      - ".github/workflows/guatemala-emigration-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: projects/guatemala-emigration/site
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: projects/guatemala-emigration/site/package-lock.json
+      - name: Install the pinned packages (no install scripts)
+        run: npm ci
+      - name: Types (tsc)
+        run: npm run typecheck
+      - name: Lint (eslint)
+        run: npm run lint
+      - name: Tests (vitest)
+        run: npm run test
+      - name: Build (vite)
+        run: npm run build

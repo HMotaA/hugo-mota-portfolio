@@ -1,0 +1,5 @@
+model,set,fits,stopped_short,more_starts,not_sure,a_half_missed_it
+e,all 18 departments,18,2,0,0,0
+e,without one department,153,19,0,0,0
+e_lineal,all 18 departments,18,0,0,0,0
+e_lineal,without one department,153,19,2,0,1

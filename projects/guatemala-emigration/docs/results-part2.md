@@ -19,9 +19,13 @@ the sign holds in at least 80% of 200 refits that each leave out 3 departments.
 - **Part of it rests on one of the 18 departments** (computed after, 2026-12-26). Without it, the estimate is −0.19, not −0.29, and it no longer passes Holm
   (p = 0.13), though its interval still excludes 0. So "firmest" means the one that passes the most checks, not one that holds everywhere.
 - **None of the four passes a Holm adjustment when each department is left out in turn** (computed after).
+- **What the urban interval assumes** (checked on 2026-12-28, exploratory): no gap between town and country in reporting emigrants. If 20 points
+  more urban meant 1% fewer recorded, the interval to quote would include 0; two rough outside sources suggest 3% to 8% ("After a hostile review", below).
 - **These are associations between places.** Income was not measured, and households that left entirely are not counted.
 
 ## Stable results (5 of 16 rows; 4 distinct, the 5th is a repeat in the direct model)
+
+"Total effect" is the pre-registered label. Read it as "total under the study's diagram", which the data neither supports nor contradicts (below).
 
 | Theme | Label (pre-registered) | 1 SD = | Estimate (95% interval) | Odds ratio | Sign kept |
 |---|---|---|---|---|---|
@@ -130,7 +134,7 @@ an earlier run had already shown three of them):
   Mayan-language share, from +0.23 to −0.51 (−1.23 to +0.20), so even its direction is not settled.
   That interval uses t with 17 degrees of freedom. Labour changes sign too, −0.01 to +0.06, with no signal in either.
 - **The urban share and earlier emigration keep intervals that exclude 0; education does in neither check, and the border
-  distance only with a random slope.** None of the 12 survives a Holm adjustment.
+  distance only with a random slope, an interval later withdrawn for it (below).** None of the 12 survives a Holm adjustment.
 - **Earlier emigration is at the edge:** its interval excludes 0 with 17 degrees of freedom. With 12, counting the
   model's other department-level terms, its lower end reaches 0.00 and p = 0.0504.
 - **Which interval to believe for the urban share** (5,000 simulated datasets per case on the real municipalities,
@@ -176,8 +180,8 @@ says this pulls associations toward zero, which is not certain: if whole househo
 emigration from urban places would look lower than it was. At the base rate of 3.83%, missing 0.8 more households in every 100 in a place 20 points
 more urban would be enough to explain the 20% lower odds. Put another way, a place 20 points more urban would have to record 20% fewer of
 its emigrant households than the other. Two rough extrapolations, from Mexico and from a Guatemalan survey, give 3%
-to 8%. That would not explain the whole association, but 2% to 3% is enough for the interval that leaves departments out to include no
-association (`docs/checks/undercount/README.md`). We found no source that says where whole
+to 8%. That would not explain the whole association, but 2.5% to 3% is enough for the interval that leaves departments out to include no
+association (`docs/checks/undercount/README.md`), and 1% for the one with a random slope, the one to quote (2026-12-28). We found no source that says where whole
 households left from.
 
 ## Three more questions, asked after the results (exploratory, 2026-12-26)
@@ -208,8 +212,47 @@ association shows no detectable change with earlier emigration. In a bootstrap m
 - **Most solid, in direction only** (changed 2026-12-26)**:** the gap between men and women, in none. If women are recorded 30% less often, an assumption, its odds ratio is 0.33 instead of 0.23.
   The nearest evidence read then was Mexican: its 2000 census recorded 70% of the men and 34% of the women found in the US census (Ibarraran and Lubotsky 2005, PDF page 12). As uneven a loss here would give 0.47 (0.35 to 0.64), computed after.
   **Superseded on 2026-12-26:** US survey data suggest a loss more uneven than that. Among people whom households in Guatemala listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31), but this gap is probably too wide. Households that left whole may explain part of this, but probably not all. Women whom households did not list, and men whom the US survey missed, may also matter. Outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval: fewer women than men left, by an uncertain margin. (`docs/checks/external-validation/`, `docs/checks/whole-households/`)
-- **With departments left out,** a gap of 2% is enough for the urban share.
+- **With departments left out,** a gap of 2.5% to 3% is enough for the urban share (corrected on 2026-12-28: this said 2%, which leaves the upper end just below 0).
 - **The likeliest direction** is that all five are somewhat overstated. That comes from the assumptions, not from data on who is missing.
+
+## After a hostile review (exploratory, computed after; 2026-12-28)
+
+A reviewer tried to break the study. The rule was committed before the numbers were computed again, but the reviewer's own numbers were already known. Code,
+tables and what was declined: `docs/checks/committee/`.
+
+**A small uneven undercount removes the certainty, not the sign.** Refits with the counts corrected, per 1 SD of urban share:
+
+| 20 points more urban records | Published kind of interval | Departments left out | Random slope, t with 17 degrees of freedom (the one to quote) |
+|---|---|---|---|
+| the same | −0.29 (−0.43 to −0.15) | −0.29 (−0.54 to −0.04) | −0.22 (−0.42 to −0.01) |
+| 2% fewer | −0.27 (−0.41 to −0.13) | −0.27 (−0.52 to −0.01) | −0.19 (−0.39 to +0.01) |
+| 3% fewer | −0.25 (−0.39 to −0.11) | −0.25 (−0.50 to 0.00) | −0.18 (−0.38 to +0.03) |
+| 8% fewer | −0.18 (−0.32 to −0.04) | −0.18 (−0.44 to +0.07) | −0.11 (−0.31 to +0.10) |
+
+- **Where each interval reaches 0:** at 11%, 3% and 1% fewer. The table corrects only the gap. The check above also assumes that many departures go undated everywhere. It gives 10% and 2.5% for the first two (`docs/checks/committee/tipping.csv`). At 8% the published kind does not pass Holm either (p = 0.12).
+- **The direction is not known.** If rural families left whole more often, the true association is stronger.
+
+**None of the within-department rows is adjusted for a municipality's own past.** Earlier emigration is known only by department: leaving it out moves the
+urban share and education by less than 0.001. With each municipality's 2002–2007 record held fixed (same 2018 census, so another question, not a better estimate; departments
+left out):
+
+| Condition | As published | With the municipality's own record | Holm |
+|---|---|---|---|
+| Urban share | −0.29 (−0.54 to −0.04) | −0.18 (−0.25 to −0.10) | 0.0004 |
+| Distance to the Mexican border | −0.52 (−1.19 to +0.16) | −0.26 (−0.45 to −0.08) | 0.02 |
+| Education | +0.23 (−0.07 to +0.52) | −0.09 (−0.15 to −0.02) | 0.02 |
+
+**Holding with a spatial term is weak support.** Inside departments the urban share is patchy (Moran's I 0.09) and the border distance smooth (0.45). In simulations with
+**no** urban association and an unmeasured condition that makes the whole −0.29, the urban share still "held" on the Delaunay graph whenever it had passed without the term, in 390 of 390 and 400 of 400
+datasets when that condition had the patchiness of the urban share, and in 369 of 397 (93%) when it had the smoothness of the border distance. The term shrank the estimate only in the smooth case, from −0.29 to −0.18.
+Such a condition would have to be strong: 0.42 to 0.70 log-odds per SD inside departments.
+
+**Losing there means less for the border distance than for earlier emigration.** With the published association made true, and among the datasets where it passed without the term, the border
+distance lost its signal on that graph in 37%, and earlier emigration in 4%. So for earlier emigration the loss is a real warning.
+
+**Urban is a bundle.** With farm work held fixed too, the estimate is −0.23 (−0.38 to −0.08), and with departments left out −0.23 (−0.56 to +0.10); with the age index, −0.21 (−0.37 to −0.05) and
+−0.21 (−0.57 to +0.15). In the study's diagram both come after the urban share, so they are paths it may work through, not confounders. **Maya identity does not explain it:** with both
+Maya variables it is −0.28 (−0.42 to −0.14), and −0.20 (−0.41 to 0.00) with a random slope.
 
 ## Residual checks (diagnostic, computed after; `docs/rule-residuals.md`, B-018)
 

@@ -1,14 +1,25 @@
 # Linux checks for projects/guatemala-emigration (M0 T-011). The studio gates (gate.sh over .gates) stay local on the
 # Mac: they need the studio scripts, R and the sealed files. Here: lint, the tests that need no R and no microdata
 # (they skip with a reason), the data checksums, the suppression audit, the contract
-# schemas and the prereg bars.
+# schemas and the prereg bars. The site has its own workflow (guatemala-emigration-site.yml). The tests of the secret
+# scan (scripts/scan_secrets.py) live in this project, so a change to it runs them too.
 name: guatemala-emigration
 
 on:
   push:
-    paths: ["projects/guatemala-emigration/**", ".github/workflows/guatemala-emigration.yml"]
+    paths:
+      - "projects/guatemala-emigration/**"
+      - "scripts/scan_secrets.py"
+      - ".github/workflows/secrets.yml"
+      - ".github/workflows/guatemala-emigration.yml"
+      - ".github/workflows/guatemala-emigration-site.yml"
   pull_request:
-    paths: ["projects/guatemala-emigration/**", ".github/workflows/guatemala-emigration.yml"]
+    paths:
+      - "projects/guatemala-emigration/**"
+      - "scripts/scan_secrets.py"
+      - ".github/workflows/secrets.yml"
+      - ".github/workflows/guatemala-emigration.yml"
+      - ".github/workflows/guatemala-emigration-site.yml"
   workflow_dispatch:
 
 permissions:

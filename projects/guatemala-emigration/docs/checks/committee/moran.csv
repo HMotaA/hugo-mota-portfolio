@@ -1,0 +1,13 @@
+graph,links,condition,moran,shuffled_mean,p
+delaunay,all,Urban__urbana,0.0885,-0.0521,0.001
+delaunay,all,Education,0.1073,-0.0487,0.001
+delaunay,all,dist_frontera_mx_km,0.4491,-0.0547,0.001
+delaunay,inside departments,Urban__urbana,0.1247,-0.0674,0.001
+delaunay,inside departments,Education,0.1036,-0.067,0.001
+delaunay,inside departments,dist_frontera_mx_km,0.5728,-0.0729,0.001
+knn5,all,Urban__urbana,0.0733,-0.0539,0.001
+knn5,all,Education,0.0848,-0.0524,0.001
+knn5,all,dist_frontera_mx_km,0.4186,-0.0599,0.001
+knn5,inside departments,Urban__urbana,0.0988,-0.0682,0.001
+knn5,inside departments,Education,0.0812,-0.0678,0.001
+knn5,inside departments,dist_frontera_mx_km,0.5524,-0.0744,0.001

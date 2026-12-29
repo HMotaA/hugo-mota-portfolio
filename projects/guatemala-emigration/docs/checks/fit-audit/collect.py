@@ -239,16 +239,23 @@ def degenerate(out: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def variances(out: pd.DataFrame) -> pd.Series:
-    """Return how many variances the model of each row has, read from its formula, so that a missing one shows.
+MIXED = r"mgcv|REML|own Newton fitter"  # programs that fit department and municipality effects
+PLAIN = r"^(?:scikit-learn|statsmodels GLM|the study's EM|src/lca\.py|gmm_types\.|own likelihood)"  # no random effect: 0
+SLOPE = r"-slope|^IC-simulated$|^F3-H-"  # fits whose tested slope, or slopes, may differ
 
-    A fit with rows for its variances has as many as rows. The others are mgcv fits that nobody read: department and
-    municipality (2), with a map term 3; the negative binomial has no municipality effect (1; its slope models have 2).
+
+def variances(out: pd.DataFrame) -> pd.Series:
+    """Return how many variances the model of each row has, from its design, never from the rows present.
+
+    Department and municipality: 2. A map term or a slope that may differ adds 1. The negative binomial has no
+    municipality effect: 1 less. A program that is not described above stops: its count must be decided, not guessed.
     """
-    rows = out["component"].fillna("").ne("").groupby(out["fit_id"]).transform("sum")
-    tool = out["tool"].astype(str)
-    unread = tool.str.contains("mgcv") * (2 + tool.str.contains("map term") - tool.str.contains(", nb"))
-    return rows.where(rows > 0, unread).astype(int)
+    fit, tool = out["fit_id"].astype(str), out["tool"].astype(str)
+    mixed, plain = tool.str.contains(MIXED), tool.str.contains(PLAIN)
+    if not (mixed ^ plain).all():
+        raise ValueError(f"no count of variances for {dict(zip(fit[mixed == plain], tool[mixed == plain], strict=True))}")
+    design = 2 + tool.str.contains("map term").astype(int) + fit.str.contains(SLOPE) - tool.str.contains(", nb")
+    return design.where(mixed, 0).astype(int)
 
 
 def main() -> None:
