@@ -81,3 +81,24 @@ bounds how many errors there are, not how large each one is.
 **Rows and page 204.** 24 sampled cells had no box: 21 of table B3 in one department and 3 of table C2 in another. Their places were measured
 on two page images with the numbers in view, so on these two pages more was seen than single cells. Both images were cut to leave out the
 set-aside department that shares the pages. Our values were not seen. No cell was marked `?`, so nothing was cut again.
+
+## Amendment 2, 2026-12-29, after the first results and before any cell of table 16 is read
+
+**What changes.** Table 16 is the input of the baseline of finding 1 (the department's earlier emigration), so section 1 no longer leaves it
+out. It has no municipal cells: it prints one row per department, with three shares (total, urban, rural).
+1. **Population:** the 3 shares of each of the 18 development departments (54 cells), and the 18 department totals of households in C2 that turn a
+   share into a rate. All 72 are read, so there is no sampling error. The exact interval is still given, as a measure of the reading.
+2. **Not opened:** the rows of the 4 set-aside departments, and the national row. A script finds the rows from the printed names and shows only cells of
+   the 18. The national number of households with an emigrant, by which every rate is multiplied, is not read.
+3. **Reading:** as in section 3: crops with an id and the printed name, in a shuffled order (seed 20261229), readings committed before they are compared.
+4. **Planted errors:** 12 of the 72 cells, drawn by the seed, are shown a second time, and their second reading is held against our value with one digit changed.
+   The changed values are made by the script and are not looked at. All 12 must differ, and both readings of a cell must agree.
+5. **Row checks, without any national figure:** a department's total share lies between its urban and its rural share; its households in C2 equal the sum of its
+   municipalities.
+6. **How large an error would matter.** The baseline misses by 3.45 points (mean absolute error, each department predicted without itself). It is computed again
+   after changing one department's value at a time, for all 18: by the last printed digit (0.1), by any one digit read as another, by a lost decimal point. Reported: the
+   largest change of the 3.45 over the 18, and the smallest error in one share that moves it by 0.05 and by 0.5 points (the study's smallest gain that counts). Never which department.
+7. **What would count as a problem:** any wrong value, or a one-digit misread that could move the 3.45 by 0.5 points or more and that no check of this rule would catch.
+
+**Already known:** the 15,428 cells gave no error. Seen before this was written: two of the 18 household totals, on pages opened for Amendment 1; the text of
+`data/ine2002/README.md`, which says that one share is 2.3 where the first reader had read 23.
