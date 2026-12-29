@@ -88,3 +88,27 @@ if another is narrower for some.
 - Power is compared only between intervals that keep their promise.
 
 **What changes in the text:** exact replacement sentences go in the README. No results document is edited here.
+
+# Addendum, 2026-12-26, 22:13: an arm that looks like the data
+
+Written after the first 1,000 datasets of arms `a`, `c`, `b_high`, `e` and `c_two` were read (the slope interval was the only one
+that held almost everywhere, with one near thing: Mayan identity in `c_two`, 92.2%), and before any dataset of the new arm.
+
+**Why.** Fitted one at a time on the real data, the slopes of most conditions differ, not only the four in the rule: Mayan
+identity 0.64, Indigenous language 0.68. The arms with equal slopes (`a`, `b_low`, `b_high`, `d`) almost never give estimates that
+large, and `c` gives municipalities that differ too much (0.93 against 0.81) and Mayan-identity slopes that are too small. So no arm
+of the rule looks like the data.
+
+**How the setting was chosen.** `calibrate.py` tried four settings, 80 datasets each, and compared the 15 estimated SDs with the
+real ones. It looks at no interval (`calibration.csv`). In setting 3, for each of the 15 SDs, the share of datasets with an estimate at
+least as large as the real one is between 0.11 and 0.79, apart from the two distances, where the real estimate is 0.
+
+**The arm `c_match`:** department SD 0.45, municipality SD 0.65, slopes that differ for women (0.56), education (0.45) and Mayan
+identity (0.60); normal; all associations as published.
+
+**Reading.** It joins the arms that match the data, so an interval must also cover 93% there. It can only make the rule stricter. For
+how often Holm misses, `c_match` is the main answer, and `a` and `c` are shown beside it. It runs first, 2,000 datasets; then the
+second thousand of the other arms, in the order of the rule.
+
+Also added after `a` and `c` were read: the column `coverage_of_own_mean` (does the interval contain the average of its own estimates?), to tell an
+interval that is too narrow from one that aims at another quantity. It decides nothing.
