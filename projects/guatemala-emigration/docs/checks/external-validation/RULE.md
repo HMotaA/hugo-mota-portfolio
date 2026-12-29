@@ -66,3 +66,14 @@ listed and called weaker.
   the page or dropped, and it is said.
 - A figure reported only by a search summary, not seen on the page, is not used.
 - Changes to this rule are added below as dated amendments, never edited above.
+
+## Amendment 1 (2026-12-26, before any rank correlation was computed; the figures by sex had been read)
+
+- **Base of the department rates.** The rule asked for one base without naming it. Main pair: the study's share of households with an emigrant, against the
+  source's count per household of 2018. Second pair: emigrants per 1,000 people of 2002, against the source's count per 1,000 people of 2002. The main pair gives the reading;
+  if the second would give another, that is said.
+- **Best-matched US figure by sex.** Written after seeing the figures: ACS 2018, people born in Guatemala who entered in 2008-2018, aged 10 to 59 (Part 4's ages).
+  All ages, people aged 26 to 59 (at least 15 on arrival), and the 2017 and 2019 surveys are shown beside it.
+- **Interval for the ACS share.** The census site gives no margin for a custom table. The margins it publishes for the same table of all Central America without Mexico (B05008, 2018)
+  are scaled by the square root of the ratio of the populations. That is an approximation.
+- **Remittances** are dollars, so their rate is dollars per household or per person.
