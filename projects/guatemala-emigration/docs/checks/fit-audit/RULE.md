@@ -110,3 +110,26 @@ The likelihood of a Gaussian mixture has no upper bound: a type that shrinks ont
 higher. So "better" counts only between
 answers whose smallest variance is at least 0.001 (inputs are in standard deviations). Better answers below that limit
 are counted in the note, not in the verdict.
+
+## Clarification 2 (2026-12-26, second round: committed before any of its results was read)
+
+The first round left 178 fits `not_checked`. The second runs those that need only the 18 development departments. The checks,
+limits and criteria above stay as they are. **Known before:** the first round's results and `docs/checks/part4-robustness`.
+
+- **Part 4's side runs, new fits (P4R-sin, P4R-sens, P4R-ext, P4R-b):** `side_runs.py` computes the exact criterion of `part4.py` on the cells of
+  `docs/checks/part4-robustness/cells.py`, at the published SDs and at the best ones. Two starts: the published SDs, and 0.05 and 1.2 (department
+  nearly lost). Limit 0.1. P4R-b is a family of 20 fits: `wrong` if any is over the limit.
+- **Part 4's side runs, first published fits (P4-no-addback, P4-sensibilidad, P4-extended, P4-run-b):** the published `bam` call is repeated on
+  the same development cells, without opening a sealed file. `wrong` over 0.1, and `corrected` only if the page already carries the
+  new fit. The published draws of run (b) cannot be rebuilt, so its repeat is on the 20 new draws. It says how often the call
+  fails, not whether the published 20 did, and the row stays `not_checked` with that number.
+- **The 200 Part 4 refits (P4-refits):** the published call and the exact search on the first resamples, as many as time allows, in order.
+- **Models with a map term, other bases, prediction folds, leave-one-department-out refits:** checks A, B and D as written. One row per fit; the
+  leave-one-out refits are one family per printed interval.
+- **Step 9:** only the training side, which reads the 18 departments. The effect on the scored side is unknown and is said so.
+- **Part 2's 200 subsets:** the published `bam` call on the remaining subsets, the main run first. A row says how many were repeated.
+- **Three household types:** as `mixtures.py homes_ari` was written in the first round, before any result: the 0.8 test is redone with better refits.
+- **Stopping:** the order is fixed (the list above, with the other bases before the map terms). Whatever is not done by 19:15 stays
+  `not_checked` with that reason. No fit is skipped because of what another one showed.
+- **No optimum to compare with** (boosting, neural network, mixtures whose published answer is degenerate) stays `not_checked`, and so
+  does everything that needs a sealed file or the 4 set-aside departments.
