@@ -61,3 +61,8 @@ The test is women's share of (listed + supplied by the reason) against the surve
 
 Read on the page, no data file saved, no form, login or accepted terms. Each figure goes into `sources.csv` with link, place and date. A figure seen only in a search summary is not used.
 No quote over 15 words. Files that need the owner are listed. Changes to this rule are added below as dated amendments, never edited above.
+
+## Amendment 1 (2026-12-26, before any gap, share or verdict was computed; ACS counts of women by spouse and own children had been read)
+
+- **"Most" was too small.** It left out sons and daughters aged 10 or more who live with a parent, and unmarried partners, who are common in Guatemala. Both are added, for women and for men.
+  This favours the reason under test. The remaining floor is people who live with no partner, no child of their own and no parent.
