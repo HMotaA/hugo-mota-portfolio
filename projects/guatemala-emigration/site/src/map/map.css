@@ -22,6 +22,151 @@
   display: block;
   width: 100%;
   height: auto;
+  /* On a short laptop window the pinned map gives way, so the legend under it is never cut off. */
+  max-height: 64vh;
+}
+
+/* Reading one department (MapExplorer): the map takes the pointer and the arrow keys, the marks on it do not. */
+.map-explorer {
+  position: relative;
+}
+
+.map-department {
+  pointer-events: all;
+}
+
+.map-lakes,
+.map-flights,
+.map-named,
+.map-bars,
+.map-names,
+.map-picked {
+  pointer-events: none;
+}
+
+/* Just under the map, over the title of the key, whose words it repeats: it moves nothing and hides no department. */
+.map-callout {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--space-sm);
+  font-size: var(--font-small-size);
+  line-height: var(--font-small-line-height);
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-control);
+  pointer-events: none;
+}
+
+/* Step 3: the leading departments by name, light letters with an ink edge so they read on every band and line. */
+.map-name {
+  font-family: var(--font-body-family);
+  font-size: 19px;
+  font-weight: var(--font-heading-weight);
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* A name in the sea: ink on the page, and a line to its department with a page-coloured edge, to read on every band. */
+.map-name-sea {
+  fill: var(--ink);
+  stroke: var(--surface);
+}
+
+.map-leader {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+
+.map-leader-edge {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 5px;
+}
+
+/* Step 4: each year's bar grows from the rail to its count. */
+.map-bar {
+  fill: var(--ink);
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: map-bar-grow var(--motion-move-duration) var(--motion-move-easing) both;
+}
+
+.map-bar-undeclared {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+
+.map-bar-count {
+  font-family: var(--font-data-family);
+  font-size: 20px;
+  fill: var(--ink);
+}
+
+@keyframes map-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-bar {
+    animation: none;
+  }
+}
+
+/* The stage is narrowest beside the steps here; its letters grow to stay over 11 px, which leaves the counts no room. */
+@media (min-width: 821px) and (max-width: 920px) {
+  .map-rail-label,
+  .map-name {
+    font-size: 22.5px;
+  }
+
+  .map-bar-count {
+    display: none;
+  }
+}
+
+/* A short wide screen (a phone on its side) shrinks the map with its height, so its letters take more of it, and the
+   names and counts, which no longer fit, stay in the step's text and the figures table. */
+@media (min-width: 821px) and (max-height: 36em) {
+  .map-pin {
+    padding-block-start: var(--space-sm);
+  }
+
+  .map-stage {
+    overflow: visible;
+  }
+
+  .map-rail-label {
+    font-size: 25px;
+  }
+
+  .map-names,
+  .map-bar-count {
+    display: none;
+  }
+}
+
+@media (min-width: 821px) and (max-height: 29em) {
+  .map-rail-label {
+    font-size: 34px;
+  }
 }
 
 .map-placeholder {
@@ -67,6 +212,20 @@
   .map-flights {
     stroke: CanvasText;
   }
+
+  .map-bar,
+  .map-bar-count {
+    fill: CanvasText;
+  }
+
+  .map-bar-undeclared {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .map-picked {
+    stroke: Highlight;
+  }
 }
 
 .map-steps {
@@ -93,6 +252,8 @@
 }
 
 .map-tables table {
+  /* A two-column table is no narrower than its caption can be read in. */
+  min-width: min(100%, 24rem);
   border-collapse: collapse;
   font-family: var(--font-data-family);
   font-size: var(--font-data-size);
@@ -105,11 +266,19 @@
   text-align: start;
 }
 
-.map-tables td {
+.map-tables caption {
+  text-align: start;
+  padding-block-end: var(--space-xs);
+}
+
+/* A number and its heading line up on the last digit. */
+.map-tables td,
+.map-tables thead th:not(:first-child) {
   text-align: end;
 }
 
-.map-tables .map-table-words td {
+.map-tables .map-table-words td,
+.map-tables .map-table-words thead th {
   text-align: start;
 }
 
@@ -147,10 +316,14 @@
   /* The map and its legend stay on top; the step text scrolls beneath them and is read in the space below. */
   .map-pin {
     z-index: 3;
+    padding-block-start: var(--space-sm);
   }
 
+  /* The first and last year labels are taller than the drawing's margin here: they may stand out of it, and the
+     space over the pinned block, taken from the map's own height, keeps the first one on the screen. */
   .map-stage {
-    max-height: 32vh;
+    max-height: calc(32vh - var(--space-sm));
+    overflow: visible;
   }
 
   /* A compact legend leaves room below the pinned block for the longest step on a 667 px screen. */
@@ -187,5 +360,40 @@
   /* The stage is about 375 px wide here, so 36 units read at about 13 px. */
   .map-rail-label {
     font-size: 36px;
+  }
+
+  /* No room for names or counts on the map: the step's text names the departments, the figures table has the counts. */
+  .map-names,
+  .map-bar-count {
+    display: none;
+  }
+
+  /* The key's title sits closer here, so the callout over it is slimmer. */
+  .map-callout {
+    padding-block: calc(var(--space-xs) / 2);
+  }
+
+  .map-callout > .map-legend-swatch {
+    flex: none;
+  }
+
+  /* A tall tablet screen has the height, and the width, for a larger map with its names and counts. */
+  @media (min-width: 700px) and (min-height: 56em) {
+    .map-stage {
+      max-height: 48vh;
+    }
+
+    .map-rail-label {
+      font-size: 20px;
+    }
+
+    .map-names,
+    .map-bar-count {
+      display: inline;
+    }
+
+    .map-steps > li {
+      min-height: 80vh;
+    }
   }
 }

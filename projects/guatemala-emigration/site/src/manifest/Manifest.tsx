@@ -4,7 +4,7 @@ import { LoadStatus, useRetryFocus } from "../data/LoadStatus";
 import { useJsonFile } from "../data/useJsonFile";
 import { ECOLOGICAL, REPO } from "../map/ScrollMap";
 import "./manifest.css";
-import { largestGroupLine, ManifestTable, SizeWarning } from "./ManifestTable";
+import { largestGroupLine, ManifestTable, SEX_GAP_NOTE, SizeWarning } from "./ManifestTable";
 
 export const MANIFEST_PATH = "data/manifiesto.json";
 // The loading manifest keeps the final height: one blank row per group.
@@ -49,6 +49,7 @@ export function Manifest({ base }: { base: string }) {
         <>
           <p className="manifest-lead">{largestGroupLine(state.data)}</p>
           <ManifestTable manifest={state.data} />
+          <p className="sex-gap">{SEX_GAP_NOTE}</p>
           <SizeWarning rows={state.data.tamano} />
         </>
       ) : null}

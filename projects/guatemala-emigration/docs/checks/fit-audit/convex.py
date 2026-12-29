@@ -68,7 +68,7 @@ def main() -> None:
     x, shares, cfg = gains.load()
     gains.predict(x, shares, cfg, gains.model_sets()[0])
     rows.append(line("TG-glm", "docs/checks/theme-gains/README.md", "docs/checks/theme-gains/gains.py"))
-    for v in history.VERSIONS:
+    for v in history.VERSIONS if jb.has_history() else ():
         h = history.with_history(history.counts(v)).merge(data[["muni_2002", pb.EARLIER]], on="muni_2002")
         models = {
             "b": [pb.EARLIER],

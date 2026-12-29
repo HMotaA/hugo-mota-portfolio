@@ -1,0 +1,8 @@
+model,misplaced_households,typical_miss,top_fifth_holds
+a,96000.0,170.0,0.08
+b,84000.0,140.0,0.41
+c,72000.0,130.0,0.38
+d,66000.0,120.0,0.4
+e,90000.0,140.0,0.28
+e_lineal,66000.0,120.0,0.44
+perfect,0.0,0.0,0.58

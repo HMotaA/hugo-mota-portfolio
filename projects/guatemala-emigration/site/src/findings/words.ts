@@ -8,6 +8,8 @@ export const HOLM_LEVEL = 0.05;
 export const Z_95 = 1.96;
 // The one row whose only input was outside the reading-error simulation (docs/results-part2.md, Reading error).
 export const UNTESTED_READING = "emig_previa_1992_2002_pct";
+// The two-type split found after publication, by size (docs/results-part3-municipios.md, "Corrected on 2026-12-26").
+export const BETTER_SPLIT = [95, 171];
 // The pre-registered reading bar (docs/prereg-extraction.md, H1): error at most 0.5%, upper bound at most 1.0%.
 export const READ_BAR = { error: 0.005, upper: 0.01 };
 
@@ -69,9 +71,11 @@ export function spatialWords(r: FindingHolds): string {
   return ["loses its signal", "holds on one of two graphs", "holds"][graphsHeld(r)] ?? "";
 }
 
-/** The reading-error check in words; earlier emigration comes from a table the simulation left out. */
+/** The reading-error check in words; earlier emigration comes from a table the simulation left out. A row held in every
+ * simulation because none of them changed a model input, so no model was fitted again (docs/results-error-budget.md). */
 export function readingWords(r: FindingHolds): string {
   if (r.termino === UNTESTED_READING) return "not tested: its table was left out";
+  if (r.lecturas[0] === r.lecturas[1]) return `none of ${r.lecturas[1]} simulations changed an input`;
   return `held in ${r.lecturas[0]} of ${r.lecturas[1]} simulated readings`;
 }
 
@@ -83,15 +87,15 @@ export function holdsEverywhere(r: FindingHolds): boolean {
 /** The line under the table: which rows hold under every check in it, named in table order. */
 export function everyCheckLine(rows: FindingHolds[]): string {
   const names = rows.filter(holdsEverywhere).map((r) => (HOLDS_WORDS[r.termino] ?? r.termino).split(",")[0] ?? "");
-  if (names.length === 0) return "None of them holds under every check in this table.";
-  if (names.length === 1) return `Only ${(names[0] ?? "").toLowerCase()} holds under every check in this table.`;
-  return `${names.join(", ")} hold under every check in this table.`;
+  if (names.length === 0) return "None of them passes this table's checks.";
+  if (names.length === 1) return `Only ${(names[0] ?? "").toLowerCase()} passes this table's checks; it fails the stricter one below.`;
+  return `${names.join(", ")} pass this table's checks; none passes the stricter one below.`;
 }
 
 /** The urban share in Part 4's model of people: whether it survives a Holm adjustment there. */
 export function urbanPeopleLine(p: Findings["parte4"]): string {
   const verdict = p.urbana_holm < HOLM_LEVEL ? "survives" : "does not survive";
-  return `In the later model of people (Part 4), urban share points the same way. It ${verdict} a Holm adjustment with the model's own interval (p = ${p.urbana_holm.toPrecision(1)}), but not when each department is left out in turn.`;
+  return `In the later model of people (Part 4), urban share points the same way. It ${verdict} a Holm adjustment with the model's own interval (p = ${p.urbana_holm.toPrecision(1)}), but not when each department is left out in turn. That interval assumes the association is the same in every department, which is doubtful. So it is not confirmed: with 18 departments, leaving each one out is the stricter test.`;
 }
 
 /** The odds ratio and its interval as stored: "0.746 (0.649 to 0.858)". */
@@ -116,7 +120,9 @@ export function typesLines(f: Findings["tipos"]): [string, string, string] {
   const grade = f.estable
     ? `The ${f.municipios} development municipalities fall into ${f.k} types by their 2002 conditions, stable by the pre-registered rule.`
     : `No number of types of the ${f.municipios} development municipalities, by their 2002 conditions, passes the pre-registered rule. A split into ${f.k} types comes back well in only about half of the resamples, and finer splits fit better but do not come back, so it is shown only as a rough split.`;
-  const lead = `${grade} Households with someone who left in 2008–2018: ${shares}.`;
+  // After the published split's shares, so nobody reads those as the better split's.
+  const better = ` A better-fitting split, ${BETTER_SPLIT.join(" and ")} municipalities, is even less stable.`;
+  const lead = `${grade} Households with someone who left in 2008–2018: ${shares}.${f.estable ? "" : better}`;
   const [low, high] = f.razon.ic;
   const reading = low <= 1 && high >= 1 ? "so the data cannot rule out no gap" : "so chance alone is an unlikely explanation";
   const [higher, both] = f.razon.departamentos;

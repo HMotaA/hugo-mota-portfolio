@@ -20,13 +20,13 @@ export function boardRows(board: Board): BoardRow[] {
   return [...board.departamentos].sort((a, b) => b.porcentaje - a.porcentaje || a.nombre.localeCompare(b.nombre, "es"));
 }
 
-/** The line under the board: the national rate with its base, what "near" means and why it is a lower bound. */
+/** The line under the board: the national rate with its base, what "near" means and why it is probably too low. */
 export function nationalLine(board: Board): string {
   const n = board.nacional;
   return (
     `National rate: ${formatRate(n.porcentaje)} of households (${N.format(n.hogares_emigrante)} of ` +
     `${N.format(n.hogares)} in published municipalities). Near means within ${N.format(board.cerca_puntos)} percentage point of it. ` +
-    "A lower bound: households that left whole are not counted."
+    "Probably too low: households that left whole and emigrants with no declared year are not counted."
   );
 }
 

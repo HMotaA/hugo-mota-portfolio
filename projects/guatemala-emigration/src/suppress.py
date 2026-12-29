@@ -163,6 +163,19 @@ ROW_BASES = {"y": ("n",), "si": ("hogares_base", "base")}
 MIN_BASE = 1000
 
 
+def under_minimum(value: float | None, minimum: int) -> bool | None:
+    """Return whether a shown count is under its minimum; None when the cell is empty."""
+    if value is None or (isinstance(value, float) and np.isnan(value)):
+        return None
+    return bool(value < minimum)
+
+
+def lacks_base(row: dict[str, Any], col: str) -> bool:
+    """Return True for a y or si in a row that shows no base of at least MIN_BASE."""
+    bases = [row.get(b) for b in ROW_BASES.get(col, ())]
+    return col in ROW_BASES and not any(b is not None and b >= MIN_BASE for b in bases)
+
+
 def check_rows(rows: list[dict[str, Any]]) -> list[str]:
     """M6: problems in one query result: a count column under its minimum, or a y or si shown without a base of 1,000.
 
@@ -175,13 +188,12 @@ def check_rows(rows: list[dict[str, Any]]) -> list[str]:
     out = []
     for i, row in enumerate(rows):
         for col, minimum in ROW_MINIMUMS.items():
-            v = row.get(col)
-            if v is None or (isinstance(v, float) and np.isnan(v)):
+            low = under_minimum(row.get(col), minimum)
+            if low is None:
                 continue
-            if v < minimum:
+            if low:
                 out.append(f"row {i}: {col} under {minimum}")
-            bases = [row.get(b) for b in ROW_BASES.get(col, ())]
-            if col in ROW_BASES and not any(b is not None and b >= MIN_BASE for b in bases):
+            if lacks_base(row, col):
                 out.append(f"row {i}: {col} without a base of {MIN_BASE}")
     return out
 

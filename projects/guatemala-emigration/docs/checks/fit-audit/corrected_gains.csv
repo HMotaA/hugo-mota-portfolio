@@ -1,0 +1,12 @@
+corrida,modelo,base,publicado,publicado_inf,publicado_sup,mejora_vs_b,ic_inf,ic_sup
+main,e,b,-0.51,-1.26,0.01,-0.47,-1.22,0.06
+sin_divididos,e,b,-0.56,-1.27,-0.05,-0.53,-1.24,-0.02
+sin_divididos,e_lineal,b,0.24,-0.32,0.69,0.32,-0.13,0.71
+ventana_2009,e,b,-0.41,-1.11,0.08,-0.40,-1.10,0.08
+cota_superior,e,b,-0.40,-1.35,0.20,-0.53,-1.43,0.09
+cota_superior,e_lineal,b,0.42,-0.08,0.86,0.35,-0.23,0.86
+municipal-history,e+h,b,2.07,1.36,2.68,2.04,1.36,2.62
+municipal-history,e_lineal+h,b,1.99,1.25,2.63,1.98,1.24,2.63
+cota_superior,c,b,0.08,-0.72,0.70,0.10,-0.68,0.70
+municipal-history,e+h,h,0.66,0.40,0.91,0.63,0.39,0.87
+municipal-history,e_lineal+h,h,0.58,0.30,0.83,0.57,0.28,0.83

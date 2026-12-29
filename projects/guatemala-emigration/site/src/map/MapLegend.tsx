@@ -3,6 +3,7 @@
 import type { Board, Gap } from "../data/types";
 import { bandFill } from "./geometry";
 import { GAP_FILL, GAP_STEP, HATCH } from "./MapStage";
+import { BARS_STEP } from "./StepMarks";
 
 const P2 = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const P0 = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
@@ -72,6 +73,7 @@ export function MapLegend({ board, step, gap = null }: Props) {
         <p className="map-legend-lines">
           Lines: people who left in 2008 to 2018 and were still abroad, by year of leaving; width by count. 2018* covers
           part of the year. No year: the year was not declared.
+          {step === BARS_STEP ? " Bars: each year's total." : ""}
         </p>
       ) : null}
     </div>

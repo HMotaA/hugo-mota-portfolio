@@ -6,14 +6,23 @@
 `docs/design-part3.md` (v2, approved 2026-12-09, before any Part 3 result). **Scope:** the 18 development departments
 only. The household data of the 4 test departments were locked when this was written (D-30); Part 4 opened them once, on 2026-12-14.
 
-**Checked on 2026-12-26** (`docs/checks/fit-audit/`): the published fits with 4 to 9 types stopped before their best answer, by 1 to 448 log-likelihood units. The three types used here were 0.7 units short, no household pattern
+**Checked on 2026-12-26** (`docs/checks/fit-audit/`): the published fits with 4 to 9 types stopped before their best answer, by 2 to 448 log-likelihood units. The three types used here were 0.7 units short, no household pattern
 changes type, and the rule still picks three.
+
+## Answer
+
+- **Three stable household types.** The one with the largest households (99% have 5 or more people) had an emigrant in 7.2% of
+  them, against 3.83% in all 18 departments.
+- **That gap depends on how emigrants are counted.** The 7.2% counts them back into their household. Without that, the type's share is
+  3.95%. Neither count is shown to be a bound.
+- **Part of the gap is size alone:** a bigger household has more people who could leave.
 
 ## 1. Household types (3.4)
 
 **Number of types: 3, stable.** Latent class analysis on 2,835,795 rebuilt 2008 households (175 of 192 answer
 patterns seen). The plan's rule picks the smallest k whose BIC gain to k + 1 is under 10% of the 1 → 2 gain
-(1,551,420, so under 155,142; k = 1 has a closed form, so its BIC, 24,235,400, is not in the table): k = 3 (gain to 4: 126,481), with a median bootstrap ARI of 0.996 (200 refits) and a
+(1,551,420, so under 155,142; k = 1 has a closed form, so its BIC, 24,235,400, is not in the table): k = 3 (gain to 4: 126,481), with a median bootstrap ARI of 0.996 (200 refits;
+1.000 with each refit at the best of 26 long runs, as 165 of the 200 had stopped 1 to 2.5 units short: corrected 2026-12-26, `docs/checks/fit-audit/`) and a
 smallest type of 464,597 households (`seleccion_k.csv`).
 
 | Type | Households | Profile (2008, after the rebuild) | Rural | Maya, Mayan-speaking |
@@ -22,7 +31,7 @@ smallest type of 464,597 households (`seleccion_k.csv`).
 | 2 | 1,030,548 | 3–4 people (68%), 1–2 children | 36% | 22% |
 | 3 | 464,597 | 5+ people (99%), 3+ children (75%) | 59% | 50% |
 
-**Share of households with an emigrant who left in 2008–2018** (lower bound; 95% intervals by 2,000 municipality
+**Share of households with an emigrant who left in 2008–2018** (dated departures only, so probably too low, though type 3's share may be too high; 95% intervals by 2,000 municipality
 resamples; amendment-1 upper bound beside it):
 
 | Type | Main run | Upper bound | Without unlisted households | Without the rebuild |
@@ -43,7 +52,7 @@ Verapaz), above the 3.83% development share every time. The types separate mainl
 identity differ less between them. k = 3 is the rule's choice, not a BIC minimum: BIC keeps falling up to k = 9, and
 k = 4 also passes every test (`seleccion_k.csv`).
 
-**How to read it.** Type 3 households had an emigrant about twice as often as the others. This is a per-household
+**How to read it.** Type 3 households had an emigrant a little over twice as often as the others. This is a per-household
 share. A household of 7 has more people who could leave than a household of 2, so part of the gap is size alone. The
 per-person risk by household size is Part 4's question, not this table's. The types describe groups and must not be
 used to screen people.
@@ -74,7 +83,7 @@ Schooling is measured in 2018 and may be shaped by who left.
 
 **Housing and appliances (described, not clustered; D-32):** each household takes the type of its 2008 pattern, as
 in the schooling table; the items are measured in 2018. Every development household has a declared answer on all 18
-items, so each base is the type's households (`bienes.csv`). Type 3 has the fewest goods and the most remittances:
+items, so each base is the type's households (`bienes.csv`). Type 3 has the fewest of most goods and the most remittances:
 - earth floor in 42% of type-3 households, against 23% (type 1) and 23% (type 2);
 - cooking with firewood 79%, against 45% and 49%;
 - a fridge 30%, against 53% and 53%; internet 9%, against 20% and 21%;
@@ -115,7 +124,7 @@ declared. Every table sums to Part 1's development totals; no cell was under 10.
     figure is larger because it also adds type 3's probability in patterns whose modal type is another one.
 - **A gap between the design and the code** (found 2026-12-26): the design's note would leave out every household that answered
   "yes" to the emigrant question. The code uses the upper-bound test only, so up to 24,871 of the households counted as without an
-  emigrant answered yes, for departures before 2008. The 449,116 would fall by at most 5.5%.
+  emigrant answered yes, for departures before 2008. The 449,116 would fall by at most 5.6%.
 - **Decisions in force:** D-30 (development only) and D-31 (the 50 applies to the look-alike count).
 
 **What a look-alike is not.** It is a household with the profile of a high-emigration group. It is not a forecast

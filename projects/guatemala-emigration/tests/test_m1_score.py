@@ -1,7 +1,10 @@
 """Tests for scripts/m1_score.py pieces added by prereg Amendment 4."""
 
+import json
 import sys
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -56,3 +59,21 @@ def test_h2_breaks_a_tie_for_the_reader_without_errors() -> None:
         "row_qwen": {"hard": {"accuracy": 0.8}},
     }
     assert ms.best_single(results) == "claude_blind"
+
+
+def test_main_never_confirms_h3_on_a_pair_without_cells(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Vision OCR reads everything right and no other reader's round counts: H3 held on pairs that share no cell."""
+    index = {r["cell_id"]: r["value"] for r in ms.jl("data/cells/index.jsonl")}
+    hard = {r["cell_id"]: r["truth"] for r in ms.jl("data/eval/hard_set.jsonl")}
+    decoys = {d["cell_id"] for d in ms.jl("data/eval/decoys.jsonl")}
+    right = index | {c: v for c, v in hard.items() if c not in decoys}
+    wrong = {c: (-1 if c in decoys else v) for c, v in right.items()}
+    reads = {"vision_ocr": right, "qwen": wrong, "claude_blind": {}}
+    monkeypatch.setattr(ms, "RAW", {r: {} for r in reads})
+    monkeypatch.setattr(ms, "load_reads", lambda: reads)
+    monkeypatch.setattr(ms.ev, "eligible", lambda _readers, _reader: True)  # OCR supplied every published label
+    assert ms.main([str(tmp_path)]) == 0
+    h3 = json.loads((tmp_path / "results/extraction/run_result.json").read_text(encoding="utf-8"))["H3"]
+    assert h3["vision_ocr_h1"] == "pass"
+    assert h3["pairs"]["qwen"]["rep_n"] == h3["pairs"]["qwen"]["hard_n"] == 0
+    assert h3["verdict"] == "not testable"

@@ -1,7 +1,8 @@
 """Check B of RULE.md: families of refits (subsets, leave-one-department-out, simulations), each from several starts.
 
 Usage, from the project root: .venv/bin/python docs/checks/fit-audit/families.py <step> <scratch> [processes]
-Steps: jackknife, poisson, nb, simulated, bias, linear, bam, subsets (after bam). Rows go to <scratch>/rows/<step>.csv.
+Steps: jackknife, poisson, nb, simulated, bias, linear, bam, subsets (after bam), spatial,
+spatial_rows. Rows go to <scratch>/rows/<step>.csv.
 Binomial refits use the compiled fitter of interval-coverage/fitter.py (same criterion as laplace.py), each started
 from five places that include SDs near 0; the best is kept. Poisson and negative binomial refits use laplace.py.
 """
@@ -169,8 +170,8 @@ def study_sds(frame: pd.DataFrame, specs: list, engine: str) -> dict[str, np.nda
 def subsets(scratch: Path, processes: int) -> None:
     """Sign shares over the 200 subsets of three departments, recomputed from the best fits (after step bam)."""
     rows, specs = [], part2.model_specs()
-    refits = json.loads((scratch / "bam_gaps.json").read_text(encoding="utf-8"))
     for run, (frame, table) in theme_frames().items():
+        done = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((scratch / "bam").glob(f"{run}-???.json"))]
         drops = part2.subsets(sorted(frame["departamento"].unique().tolist()), part2.N_SUB, part2.DROP, part2.SEED)
         with ProcessPoolExecutor(processes) as pool:
             got = pd.DataFrame(list(pool.map(subset_estimates, [(frame, specs, d) for d in drops], chunksize=5)))
@@ -189,7 +190,7 @@ def subsets(scratch: Path, processes: int) -> None:
                 f"fits of all 200; 80% rule {'same' if side else 'CHANGES'}; department SD at the best fits "
                 f"{sd.min():.2f} to {sd.max():.2f}",
             )
-            rows += with_worst(base, refits[f"{run}|{r.modelo}"], "bam repeated on some of the 200 only. ")
+            rows += with_worst(base, [d[r.modelo] for d in done], f"bam repeated on {len(done)} of the 200. ")
     save(scratch, "subsets", rows)
 
 
@@ -272,7 +273,7 @@ def jackknife(scratch: Path, _: int) -> None:
     import shape_lib as sl  # noqa: PLC0415
 
     t = pd.read_csv("docs/checks/municipal-history/associations.csv")
-    for v in c.VERSIONS:
+    for v in c.VERSIONS if jb.has_history() else ():
         f, _sd = a.add_history(frame, c.with_history(c.counts(v)))
         plain = [s for s in part2.model_specs()[:10] if s[0] + "+h" in dict(a.SPECS)]
         sds = every_sds(scratch, f, [*a.SPECS, *plain], "bam", f"MH-{v}-")
@@ -321,22 +322,32 @@ def jackknife(scratch: Path, _: int) -> None:
     save(scratch, "pql", pql)
 
 
-def rate_fit(args: tuple[jb.Job, int]) -> tuple[np.ndarray, dict]:
-    """Repeat one published Poisson or negative binomial call, then search; return coefficients and evidence."""
-    job, _g = args
+def rate_fit(args: tuple[jb.Job, Path]) -> tuple[list[float], dict]:
+    """Repeat one published Poisson or negative binomial call, then search; keep coefficients and evidence in a file."""
+    job, folder = args
+    path = folder / f"{job.id}.json"
+    if path.exists():
+        kept = json.loads(path.read_text(encoding="utf-8"))
+        return kept["beta"], kept["evidence"]
     r = mixed.repeat(job)
     m, names = mixed.model(job)
     at = [max(r[f"sd:{k}"], 1e-3) for k in names] + ([r["theta"]] if job.family == "nb" else [])
     old, top = m.at(np.log(np.array(at)))["crit"], m.best(np.log(np.array(at)), thorough=False)
     found = np.exp(top["log_sd"]).tolist()
     kinds = (*names, "theta (dispersion)") if job.family == "nb" else tuple(names)
-    return top["beta"][1 : 1 + len(job.terms)], {
+    beta = top["beta"][1 : 1 + len(job.terms)].tolist()
+    seen = {
         "names": kinds,
         "old": old,
         "best": max(old, top["crit"]),
-        "sds": at,
+        "sds": [float(v) for v in at],
         "sds_best": found,
     }
+    path.with_suffix(".part").write_text(json.dumps({"beta": beta, "evidence": seen}) + "\n", encoding="utf-8")
+    path.with_suffix(".part").rename(path)
+    sys.stdout.write(f"{job.id} gap {top['crit'] - old:.4f}\n")
+    sys.stdout.flush()
+    return beta, seen
 
 
 def rates(scratch: Path, processes: int, family: str) -> None:
@@ -348,10 +359,11 @@ def rates(scratch: Path, processes: int, family: str) -> None:
     deps = sorted(f["departamento"].unique())
     script = "docs/checks/people-target/addendum.R;docs/checks/people-target/addendum.py"
     doc = "docs/checks/people-target/README.md"
+    (scratch / "rates").mkdir(exist_ok=True)
     jobs = {
         (m, g): (
             jb.Job(f"{family}-{m}-{g}", doc, script, f if g == 0 else f[f["departamento"] != g], terms, family=family),
-            g,
+            scratch / "rates",
         )
         for m, terms in jb.theme_specs().items()
         for g in [0, *deps]
@@ -470,29 +482,103 @@ def bias(scratch: Path, _: int) -> None:
     save(scratch, "bias", with_worst(base, seen))
 
 
-def bam_gap(args: tuple[pd.DataFrame, list, tuple, str]) -> list[tuple[str, dict]]:
-    """Run the study's bam on one subset; return each model's evidence."""
-    frame, specs, drop, tmp = args
+def bam_gap(args: tuple[pd.DataFrame, list, tuple, str, Path]) -> str:
+    """Run the study's bam on one subset unless its file exists; keep each model's evidence."""
+    frame, specs, drop, tmp, path = args
+    if path.exists():
+        return "kept"
     os.environ["TMPDIR"] = tmp
     f = frame[~frame["departamento"].isin(drop)]
     sds = study_sds(f, specs, "bam")
-    return [(name, evidence(blocks(f, terms), sds[name])[1]) for name, terms in specs]
+    got = {name: evidence(blocks(f, terms), sds[name])[1] for name, terms in specs}
+    path.with_suffix(".part").write_text(json.dumps(got) + "\n", encoding="utf-8")
+    path.with_suffix(".part").rename(path)
+    worst = max(got, key=lambda k: got[k]["best"] - got[k]["old"])
+    return f"{path.stem} worst gap {got[worst]['best'] - got[worst]['old']:.4f} ({worst})"
 
 
-def bam(scratch: Path, processes: int) -> None:
-    """Repeat the published bam refits themselves on part of the subsets (20 of the main run, 4 of each other)."""
-    out: dict[str, list[dict]] = {}
-    tmp = str(scratch / "tmp")
+def bam(scratch: Path, processes: int, only: str = "") -> None:
+    """Repeat the published bam refits: 20 of the main run and 4 of each other first, then the rest, main run first."""
+    folder, tmp = scratch / "bam", str(scratch / "tmp")
+    folder.mkdir(exist_ok=True)
+    first, later = [], []
+    for run, (frame, _table) in theme_frames().items():
+        drops = part2.subsets(sorted(frame["departamento"].unique().tolist()), part2.N_SUB, part2.DROP, part2.SEED)
+        for i, d in enumerate(drops):
+            job = (frame, part2.model_specs(), d, tmp, folder / f"{run}-{i:03d}.json")
+            (first if i % (10 if run == "base" else 50) == 0 else later).append(job)
     with ProcessPoolExecutor(processes) as pool:
-        for run, (frame, _table) in theme_frames().items():
-            drops = part2.subsets(sorted(frame["departamento"].unique().tolist()), part2.N_SUB, part2.DROP, part2.SEED)
-            pick = drops[:: 10 if run == "base" else 50]
-            for got in pool.map(bam_gap, [(frame, part2.model_specs(), d, tmp) for d in pick]):
-                for name, e in got:
-                    out.setdefault(f"{run}|{name}", []).append(e)
-            sys.stdout.write(f"{run} done\n")
+        for line in pool.map(bam_gap, [j for j in first + later if only in j[-1].stem]):
+            if line != "kept":
+                sys.stdout.write(line + "\n")
+                sys.stdout.flush()
+
+
+def spatial_fit(args: tuple[jb.Job, Path]) -> str:
+    """Repeat one published refit with a map term unless its file exists, then search from five or more starts."""
+    job, path = args
+    if not path.exists():
+        out = mixed.audit(job, mixed.repeat(job))
+        path.with_suffix(".part").write_text(json.dumps(out) + "\n", encoding="utf-8")
+        path.with_suffix(".part").rename(path)
+    r = json.loads(path.read_text(encoding="utf-8"))
+    return f"{path.stem} gap {r['gap']:.4f}, repeat differs from the kept refit by {r['gap_to_printed']:.2g}"
+
+
+def spatial(scratch: Path, processes: int) -> None:
+    """Judge the 200 subset refits with a map term: those replication-2 traced to an early stop, then every fiftieth."""
+    data, geo, config = jb.tables()
+    frame = part2.model_frame(data, geo, config)
+    folder, kept = scratch / "spatial", Path.home() / "gtm-work" / "espacial_estabilidad"
+    folder.mkdir(exist_ok=True)
+    drops = part2.subsets(sorted(frame["departamento"].unique().tolist()), part2.N_SUB, part2.DROP, part2.SEED)
+    t = pd.read_csv("docs/checks/replication-2/trace_mgcv.csv")
+    model = {"previa": "Earlier", "Services": "Services", "maya": "Identity"}
+    picks = [(r.graph, model[r.term], int(r.subset)) for r in t[t["mgcv_worse_by"] > LIMIT].itertuples()]
+    picks += [(g, m, k) for k in range(0, part2.N_SUB, 50) for g in jb.GRAPHS for m in jb.theme_specs()]
+    jobs = []
+    for g, m, k in dict.fromkeys(picks):
+        f = frame[~frame["departamento"].isin(drops[k])]
+        own = jb.own(jb.published(kept / g / m / f"{k:03d}.csv"), m)
+        script = "src/spatial_refits.py;src/spatial.R"
+        name = f"{g}-{m}-{k:03d}"
+        terms = jb.theme_specs()[m]
+        job = jb.Job(name, "docs/results-part2.md", script, f, terms, "spatial", graph=jb.GRAPHS[g], published=own)
+        jobs.append((job, folder / f"{name}.json"))
+    with ProcessPoolExecutor(processes) as pool:
+        for line in pool.map(spatial_fit, jobs):
+            sys.stdout.write(line + "\n")
             sys.stdout.flush()
-    (scratch / "bam_gaps.json").write_text(json.dumps(out) + "\n", encoding="utf-8")
+
+
+def spatial_rows(scratch: Path, _: int) -> None:
+    """Write the family row of the refits with a map term."""
+    got = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((scratch / "spatial").glob("*.json"))]
+    refits = [
+        {
+            "names": r["names"],
+            "old": -r["reml"],
+            "best": -r["reml"] + max(r["gap"], 0),
+            "sds": r["sd_published"],
+            "sds_best": r["sd_best"],
+        }
+        for r in got
+    ]
+    over = [r for r in got if r["gap"] > LIMIT]
+    base = row(
+        "SPATIAL-sign-shares",
+        "docs/results-part2.md",
+        "src/spatial_refits.py;src/spatial.R",
+        "mgcv gam REML with a map term, 200 subsets of departments, 2 graphs",
+        "laplace.py: same Laplace REML, Nelder-Mead from several starts and a grid",
+        True,
+        f"over it: {', '.join(r['id'] for r in over) or 'none'}. docs/checks/replication-2 redid all 200 subsets",
+    )
+    rows = with_worst(base, refits, f"{len(got)} of 4,000 refits repeated. ")
+    if over:
+        page = "; page corrected 2026-12-26: docs/results-part2.md, spatial section (97.5%, not 96%)"
+        rows = [r | {"verdict": "corrected", "note": r["note"] + page} for r in rows]
+    save(scratch, "spatial", rows)
 
 
 def linear(scratch: Path, _: int) -> None:
@@ -540,12 +626,15 @@ if __name__ == "__main__":
     step, folder, workers = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 1  # noqa: PLR2004
     if step in {"poisson", "nb"}:
         rates(folder, workers, step)
+    elif step == "bam":
+        bam(folder, workers, "".join(sys.argv[4:]))  # an optional run name, such as base
     else:
         {
             "subsets": subsets,
             "jackknife": jackknife,
             "simulated": simulated,
             "bias": bias,
-            "bam": bam,
             "linear": linear,
+            "spatial": spatial,
+            "spatial_rows": spatial_rows,
         }[step](folder, workers)

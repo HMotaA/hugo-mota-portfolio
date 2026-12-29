@@ -308,3 +308,14 @@ def test_the_question_s_own_numbers_may_be_repeated() -> None:
 )
 def test_a_label_word_does_not_hide_a_figure(text: str) -> None:
     assert not backed(text)
+
+
+def test_the_sections_of_a_document_are_evidence() -> None:
+    section = {"section": "s-1", "title": "Limits", "text": "at least 1,000 households"}
+    assert backed("It asks for 1,000.", ("lookup_study", {"doc": "d"}, {"doc": "d", "sections": [section]}))
+
+
+def test_a_share_of_exactly_1_is_100_percent() -> None:
+    call = sql("SELECT cuota FROM x", {"cuota": 1.0})
+    assert backed("100% of them.", call)
+    assert not backed("1% of them.", call)

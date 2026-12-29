@@ -18,6 +18,10 @@ export const PERIOD_WORDS: Record<string, string> = {
 };
 export const HIDDEN = "too few to publish";
 
+/** What the table by sex cannot show: the gap between men and women is probably too wide (docs/checks/external-validation). */
+export const SEX_GAP_NOTE =
+  "Fewer women than men left, by an uncertain margin. Among the people households listed, women's odds of leaving in 2008–2017 were 0.23 times men's (0.17 to 0.31). That gap is probably too wide: outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval. Households that left whole may explain part of this, but probably not all. Women whom households did not list, and men whom the US survey missed, may also matter.";
+
 const N = new Intl.NumberFormat("en-US");
 
 /** The row label: "Men, 18 to 29 at leaving"; an age code missing from AGE_WORDS is shown as it is. */

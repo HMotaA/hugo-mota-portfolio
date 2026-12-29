@@ -338,5 +338,14 @@
    "kind": "graphic"
   }
  ],
- "distinct": []
+ "distinct": [
+  ["data-div-3", "data-seq-1"],
+  ["data-div-3", "data-seq-2"],
+  ["data-div-3", "data-seq-3"],
+  ["data-div-3", "data-seq-4"],
+  ["data-div-3", "data-seq-5"],
+  ["data-div-3", "data-div-1"],
+  ["data-div-3", "data-div-2"],
+  ["data-div-3", "accent"]
+ ]
 }

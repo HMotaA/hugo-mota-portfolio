@@ -20,6 +20,8 @@ assert spec.loader is not None
 ms = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ms)
 
+CROPS = ROOT / "data/cells/crops"
+NO_CROPS = "no data/cells/crops: the crops of the scan are not in the repository"
 PLANTED = {"seed1": 20, "seed2": 30, "seed3": 25, "seed1_repeat": 21, "seed1_noa1": 40, "svm": 100}
 
 
@@ -28,6 +30,8 @@ def _jl(rel):
 
 
 def _build(tmp, repeat_cer=None):
+    if not CROPS.exists():
+        pytest.skip(NO_CROPS)
     runs, out = tmp / "runs", tmp / "out"
     index = {r["cell_id"]: r for r in _jl("data/cells/index.jsonl")}
     htruth = {r["cell_id"]: r["truth"] for r in _jl("data/eval/hard_set.jsonl")}
@@ -161,6 +165,7 @@ def test_old_vote_matches_m1_scoring(scored):
     assert right_old == m1["readers"]["vote3"]["all_cells"]["right"] + len(corrected)
 
 
+@pytest.mark.skipif(not CROPS.exists(), reason=NO_CROPS)
 def test_predict_reads_the_read_list_and_every_test_page_cell():
     spec_p = importlib.util.spec_from_file_location("m2_predict", ROOT / "scripts" / "m2_predict.py")
     assert spec_p is not None
@@ -178,7 +183,7 @@ def test_predict_reads_the_read_list_and_every_test_page_cell():
         if pages.get(str(r["page"])) == "test" and r["box"] is not None and r["estado"].startswith("verificado")
     }
     assert set(ids) == read_list | test
-    assert all((ROOT / "data/cells/crops" / c["crop"]).exists() for c in cells)
+    assert all((CROPS / c["crop"]).exists() for c in cells)
 
 
 def test_r5_needs_a_vision_reading_of_every_hard_cell() -> None:
@@ -189,3 +194,13 @@ def test_r5_needs_a_vision_reading_of_every_hard_cell() -> None:
     vision.pop(sets.hard_cells[0])
     with pytest.raises(ValueError, match=f"no reading of 1 of {len(sets.hard_cells)} hard cells"):
         ms.vision_error(sets, vision)
+
+
+def test_main_stops_without_visions_readings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The whole report used to be written without Vision's readings, with R5 passed against an error of 100%."""
+    kept = {r: v for r, v in ms.m1.load_reads().items() if r != "vision_ocr"}
+    monkeypatch.setattr(ms.m1, "load_reads", lambda: kept)
+    monkeypatch.setattr(ms, "edge_ink", lambda _crop: False)  # the crops are not in the repository
+    with pytest.raises(ValueError, match="vision_ocr has no reading of 209 of 209 hard cells"):
+        _build(tmp_path)
+    assert not (tmp_path / "out").exists()

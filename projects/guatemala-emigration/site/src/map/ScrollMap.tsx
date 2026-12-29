@@ -5,7 +5,7 @@ import { LoadStatus, useRetryFocus } from "../data/LoadStatus";
 import { FigureTables } from "./FigureTables";
 import "./map.css";
 import { MapLegend } from "./MapLegend";
-import { MapStage } from "./MapStage";
+import { MapExplorer } from "./MapExplorer";
 import { mapSteps } from "./steps";
 import { useMapData } from "./useMapData";
 
@@ -76,7 +76,7 @@ export function ScrollMap({ base }: { base: string }) {
         <>
           <div className="map-body">
             <div className="map-pin">
-              <MapStage
+              <MapExplorer
                 shapes={state.data.shapes}
                 board={state.data.board}
                 years={state.data.years}

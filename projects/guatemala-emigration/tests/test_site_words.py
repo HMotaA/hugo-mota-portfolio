@@ -1,6 +1,7 @@
 """Numbers typed into the site's sentences, each recomputed from the published file it comes from."""
 
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -34,10 +35,15 @@ def test_desk_line_counts_the_answers_that_passed() -> None:
 def test_gap_map_note_states_the_model_s_slope_and_coverage() -> None:
     slope = pd.read_csv(ROOT / "reports/prediccion/puntajes.csv").set_index("modelo").loc["c", "pendiente"]
     groups = json.loads((ROOT / "reports/gap_map_resumen.json").read_text(encoding="utf-8"))["por_conjunto"]
-    inside = {k: 100 * g["marca"]["ninguno"] / sum(g["marca"].values()) for k, g in groups.items()}
-    text = words("site/src/map/FigureTables.tsx")
-    assert f"slope is {slope:.2f} (limits 0.8 to 1.2)" in text
-    assert f"covered {inside['desarrollo']:.1f}% of development and {inside['prueba']:.1f}% of test" in text
+    flags = groups["desarrollo"]["marca"]
+    dev = 100 * flags["ninguno"] / sum(flags.values())
+    test = 100 * pd.read_csv(ROOT / "reports/prueba/puntajes.csv").set_index("modelo").loc["c", "cobertura_90"]
+    assert f"slope is {slope:.2f} (limits 0.8 to 1.2)" in words("site/src/map/FigureTables.tsx")
+    for page in ("site/src/map/FigureTables.tsx", "docs/results-part3-municipios.md"):  # D-40: the shown ones only
+        covered = r"covered ([\d.]+)% of development(?: municipalities)? and ([\d.]+)% of the 63 test"
+        found = re.search(covered, words(page))
+        assert found, page
+        assert (float(found[1]), float(found[2])) == (round(dev, 1), round(test, 1)), page
 
 
 def test_limits_state_the_undercount_range_of_the_readme() -> None:

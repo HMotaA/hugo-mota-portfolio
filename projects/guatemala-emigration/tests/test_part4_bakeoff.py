@@ -1,5 +1,6 @@
 """Acceptance tests for src/part4_bakeoff.py (brief B-034): the leave-one-department-out bake-off runner."""
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -175,3 +176,17 @@ def test_main_comparison_seed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -
     _run_main(tmp_path, monkeypatch, (-2.0, 0.5))
     want = np.random.default_rng(pf.seed6(3, 0, 1)).bit_generator.state["state"]["state"]
     assert seen == [(want, 4)]
+
+
+def test_summary_names_the_inputs_it_was_made_from(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """ganador.json holds each input file's SHA-256 and the hashes the saved folds were made from; the rest stays."""
+    summary, _ = _run_main(tmp_path, monkeypatch, (-2.0, 0.5))
+    files = {"cells": tmp_path / "cells.parquet", "dataset": ROOT / "data/derived/dataset_dev.csv",
+             "geo": ROOT / "data/derived/geo_2002.csv", "themes": ROOT / "config/themes.json",
+             "test_departments": tmp_path / "t.json"}
+    want = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()}
+    folds = json.loads((tmp_path / "work/inputs.json").read_text(encoding="utf-8"))
+    assert set(folds) == {"frame", "keys", "models"}
+    assert summary.pop("entradas") == {"archivos_sha256": want, "partes": folds}
+    assert set(summary) == {"ganador", "calificados", "recalibrados", "departamentos", "celdas", "persona_anios",
+                            "eventos"}

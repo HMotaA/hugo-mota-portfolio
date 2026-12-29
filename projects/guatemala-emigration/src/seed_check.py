@@ -14,6 +14,7 @@ from sklearn.metrics import adjusted_rand_score
 
 from src import gmm_types as gt
 from src import predict_base as pb
+from src.cli import arguments
 from src.compare import COVER_MAX, COVER_MIN, SLOPE_MAX, SLOPE_MIN, THREAD_VARS
 from src.dataset import locked_codes
 from src.predict_ml import model_e
@@ -26,6 +27,10 @@ REPLICATES = 3
 ARI_STREAMS = (6, 7, 8)
 ARI_KS = (2, 3)
 WORKERS = 9
+ARGS = {
+    "gp": "data_csv geo_csv themes_json out_dir",
+    "ari": "data_csv geo_csv themes_json test_json out_dir",
+}
 
 
 def gp_seed(rep: int, index: int, count: int) -> int:
@@ -110,9 +115,10 @@ def run_ari(rest: list[str], out: Path) -> int:
 
 def main(argv: list[str]) -> int:
     """CLI: `gp dataset_dev geo themes out_dir` or `ari dataset_all geo themes test_json out_dir`."""
-    mode, *rest = argv
-    if mode not in ("gp", "ari"):
-        raise ValueError(f"unknown mode {mode}")
+    mode = argv[0] if argv else ""
+    if mode not in ARGS:
+        raise ValueError(f"unknown mode {mode or '(none)'}: {' or '.join(ARGS)}")
+    rest = arguments(argv[1:], ARGS[mode])
     out = Path(rest[-1])
     out.mkdir(parents=True, exist_ok=True)
     rows = run_gp(rest, out) if mode == "gp" else run_ari(rest, out)

@@ -309,10 +309,15 @@ def test_no_text_prints_a_count_beside_the_households_of_a_hidden_municipality()
     assert bad == []
 
 
+SENTENCE = re.compile(r'(?:[^.\n"\\]|\.(?=\d))+')
+SLOPE = r"slope(?: of| is| was| on the test departments (?:is|was)|,)? [\u2212-]?(\d\.\d+)"
+
+
 def test_prose_quotes_only_the_published_test_figures() -> None:
     """The results page, cards and written answers quote test slopes and gains; each must be the published one."""
     scores = rows("reports/prueba/puntajes.csv")
     slopes = {f"{float(r['pendiente']):.2f}" for r in scores}
+    dev_slopes = {f"{float(r['pendiente']):.2f}" for r in rows("reports/prediccion/puntajes.csv")}
     page = Path("docs/results-prediction.md").read_text(encoding="utf-8")
     for r in scores:
         line = next(x for x in page.splitlines() if re.match(rf"\| \(.*\| \**{r['mae_municipio']}\** \|", x))
@@ -325,11 +330,30 @@ def test_prose_quotes_only_the_published_test_figures() -> None:
         text = Path(name).read_text(encoding="utf-8", errors="ignore")
         on_test = re.findall(r"test departments[^.|]{0,40}model[^|]{0,60}?slope (\d\.\d+)", text)
         on_test += re.findall(r"[Tt]est[ -]department[^\n.\"]*?\(pendiente\)[^\n.\"]*?(\d\.\d+)", text)
+        about_test = [s for s in SENTENCE.findall(text) if re.search(r"test[ -]departments|prueba", s, re.I)]
+        said = [x for s in about_test for x in re.findall(SLOPE, s)]
+        on_test += [x for x in said if x not in dev_slopes]  # a sentence may set the development slope beside it
         gains = re.findall(r"gained \+(\d\.\d+)", text)
         seen += len(on_test) + len(gains)
         bad += [name for x in on_test if x not in slopes] + [name for x in gains if decimals(x) > 2]
     assert seen > 0
     assert bad == []
+
+
+OTHER_WORDS = re.compile(
+    r"\bthe (?:only )?(?:one|model)(?: that| to| which)? fail(?:s|ed|ing)? (?:the )?calibration"
+    r"|\bonly \(?\w\)? fail|calibration pattern revers|revers\w+ the development pattern",
+    re.I,
+)
+
+
+def test_calibration_wording_matches_the_results_page() -> None:
+    """Texts describe calibration in the words of the results page."""
+    assert OTHER_WORDS.search("(x) is the one that fails calibration")
+    assert OTHER_WORDS.search("the calibration pattern reverses")
+    assert not OTHER_WORDS.search("(x) fails calibration")
+    texts = [n for n in tracked_text() if not n.startswith("tests/")]
+    assert [n for n in texts if OTHER_WORDS.search(Path(n).read_text("utf-8", errors="ignore"))] == []
 
 
 def test_the_questions_expect_the_published_test_figures() -> None:

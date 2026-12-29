@@ -68,7 +68,7 @@ def test_a_flag_or_a_missing_row_fails(monkeypatch: pytest.MonkeyPatch) -> None:
     assert run_with(monkeypatch, {**published(), "modelos": published()["modelos"].iloc[1:]}) == 1
 
 
-@pytest.mark.parametrize(("given", "code"), [("--help", 0), ("x", 2)])
+@pytest.mark.parametrize(("given", "code"), [("--help", 0), ("x", 2), ("0", 2)])
 def test_an_argument_prints_the_usage_and_starts_no_fit(
     given: str, code: int, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -76,3 +76,19 @@ def test_an_argument_prints_the_usage_and_starts_no_fit(
     monkeypatch.setattr(rp, "run_variant", lambda *_: pytest.fail("a fit started"))
     assert rp.main([given]) == code
     assert "Usage: python -m scripts.reproduce" in capsys.readouterr().out
+
+
+def test_a_number_limits_the_processes(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Both steps that start several processes get the limit before a fit starts."""
+    seen: list[tuple[int, int]] = []
+
+    def fake(_frame: pd.DataFrame, _inputs: list[str]) -> dict[str, pd.DataFrame]:
+        seen.append((rp.part2.WORKERS, rp.compare.WORKERS))
+        return published()
+
+    monkeypatch.setattr(rp.part2, "WORKERS", 8)
+    monkeypatch.setattr(rp.compare, "WORKERS", 9)
+    monkeypatch.setattr(rp, "run_variant", fake)
+    assert rp.main() == 0
+    assert rp.main(["3"]) == 0
+    assert seen == [(8, 9), (3, 3)]

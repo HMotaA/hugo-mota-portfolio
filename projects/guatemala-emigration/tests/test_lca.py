@@ -144,3 +144,57 @@ def test_a_run_that_hit_its_iteration_limit_is_reported(monkeypatch: pytest.Monk
     monkeypatch.setattr(lca, "MAX_ITER", 3)
     with pytest.warns(RuntimeWarning, match="LCA with 2 classes: the best of 2 EM runs stopped at 3 iterations"):
         assert lca.fit(X, counts, LEVELS, 2, np.random.default_rng(1), 2)["converged"] is False
+
+
+def _slow() -> tuple[np.ndarray, np.ndarray, list[int]]:
+    """Return patterns, counts and levels of overlapping classes, where EM climbs in many small steps."""
+    levels = [2] * 6
+    x = np.array(list(itertools.product(range(2), repeat=6)))
+    rng = np.random.default_rng(3)
+    pi = rng.dirichlet(np.full(3, 3.0))
+    theta = [rng.dirichlet(np.full(2, 2.0), size=3) for _ in levels]
+    p = np.exp(lca.log_joint(x, pi, theta)).sum(axis=1)
+    return x, rng.multinomial(300_000, p).astype(float), levels
+
+
+def test_a_stop_over_many_steps_climbs_on_where_one_step_stops() -> None:
+    """The published rule stops when one step gains little; many such steps were left (docs/checks/fit-audit)."""
+    x, counts, levels = _slow()
+    begin = lca.start(levels, 3, np.random.default_rng(1))
+    short = lca.em(x, counts, *begin)
+    longer = lca.em(x, counts, *begin, lca.LONG_STOP)
+    assert short["converged"]
+    assert longer["converged"]
+    assert longer["ll"] > short["ll"] + 1
+    assert longer["path"][: len(short["path"])] == short["path"]  # the same climb, stopped later
+    path, steps = longer["path"], lca.LONG_STOP.steps
+    assert path[-1] - path[-1 - steps] < lca.LONG_STOP.gain <= path[-2] - path[-2 - steps]
+
+
+def test_the_long_stop_is_an_option_with_its_own_limit() -> None:
+    """Without it fit gives the published answer; with it, the limit that stops a run is the option's own."""
+    rule = lca.LONG_STOP
+    assert (rule.steps, rule.gain, rule.max_iter) == (200, 0.001, 20_000)
+    x, counts, levels = _slow()
+    usual = lca.fit(x, counts, levels, 3, np.random.default_rng(1), 1)
+    assert usual["path"] == lca.em(x, counts, *lca.start(levels, 3, np.random.default_rng(1)))["path"]
+    assert lca.fit(x, counts, levels, 3, np.random.default_rng(1), 1, lca.LONG_STOP)["ll"] > usual["ll"] + 1
+    with pytest.warns(RuntimeWarning, match="the best of 1 EM runs stopped at 250 iterations"):
+        cut = lca.fit(x, counts, levels, 3, np.random.default_rng(1), 1, lca.Stop(steps=200, gain=0.001, max_iter=250))
+    assert len(cut["path"]) == 250
+
+
+@pytest.mark.parametrize(
+    ("steps", "gain", "max_iter", "problem"),
+    [
+        (0, 0.001, 100, "steps must be at least 1, got 0"),
+        (-1, 0.001, 100, "steps must be at least 1, got -1"),
+        (200, 0.0, 1000, "gain must be above 0, got 0.0"),
+        (200, float("nan"), 1000, "gain must be above 0, got nan"),
+        (200, 0.001, 200, "max_iter must be above steps, got 200 and 200"),
+    ],
+)
+def test_a_stop_rule_that_cannot_judge_is_refused(steps: int, gain: float, max_iter: int, problem: str) -> None:
+    """Zero steps compare a value with itself: the run stopped after one iteration and said it had converged."""
+    with pytest.raises(ValueError, match=f"^{problem}$"):
+        lca.Stop(steps=steps, gain=gain, max_iter=max_iter)

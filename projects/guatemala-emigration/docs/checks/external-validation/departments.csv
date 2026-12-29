@@ -1,0 +1,31 @@
+source,group,version,rho,boot_lo,boot_hi,bw_lo,bw_hi,n,reading
+"Returned from the United States, 2017",18 departments,rate per household,0.955,0.819,0.994,0.854,0.986,18,ranks alike
+"Returned from the United States, 2017",18 departments,rate per person of 2002,0.924,0.702,0.992,0.765,0.977,18,ranks alike
+"Returned from the United States, 2017",18 departments,number,0.944,0.762,1.0,0.823,0.983,18,ranks alike
+"Returned from the United States and Mexico, 2018",18 departments,rate per household,0.903,0.656,0.983,0.71,0.97,18,ranks alike
+"Returned from the United States and Mexico, 2018",18 departments,rate per person of 2002,0.901,0.653,0.985,0.705,0.969,18,ranks alike
+"Returned from the United States and Mexico, 2018",18 departments,number,0.928,0.747,0.988,0.777,0.978,18,ranks alike
+"Returned from the United States and Mexico, 2024 (second-hand copy)",18 departments,rate per household,0.618,0.157,0.903,0.168,0.855,18,ranks alike
+"Returned from the United States and Mexico, 2024 (second-hand copy)",18 departments,rate per person of 2002,0.418,-0.116,0.798,-0.082,0.75,18,no agreement shown
+"Returned from the United States and Mexico, 2024 (second-hand copy)",18 departments,number,0.571,-0.004,0.88,0.102,0.832,18,no agreement shown
+"IOM survey 2016, people abroad who send remittances",18 departments,rate per household,0.106,-0.427,0.616,-0.381,0.547,18,no agreement shown
+"IOM survey 2016, people abroad who send remittances",18 departments,rate per person of 2002,-0.036,-0.512,0.502,-0.495,0.438,18,disagrees
+"IOM survey 2016, people abroad who send remittances",18 departments,number,0.399,-0.168,0.761,-0.103,0.739,18,no agreement shown
+"IOM survey 2016, dollars received",18 departments,rate per household,0.224,-0.297,0.611,-0.277,0.629,18,no agreement shown
+"IOM survey 2016, dollars received",18 departments,rate per person of 2002,0.176,-0.29,0.556,-0.32,0.597,18,no agreement shown
+"IOM survey 2016, dollars received",18 departments,number,0.503,-0.03,0.816,0.016,0.797,18,no agreement shown
+"Returned from the United States, 2017",without the capital's,rate per household,0.949,0.797,0.998,0.829,0.985,17,ranks alike
+"Returned from the United States, 2017",without the capital's,rate per person of 2002,0.912,0.66,0.993,0.723,0.974,17,ranks alike
+"Returned from the United States, 2017",without the capital's,number,0.934,0.716,1.0,0.786,0.981,17,ranks alike
+"Returned from the United States and Mexico, 2018",without the capital's,rate per household,0.892,0.601,0.99,0.671,0.968,17,ranks alike
+"Returned from the United States and Mexico, 2018",without the capital's,rate per person of 2002,0.89,0.601,0.993,0.665,0.967,17,ranks alike
+"Returned from the United States and Mexico, 2018",without the capital's,number,0.914,0.705,0.985,0.73,0.975,17,ranks alike
+"Returned from the United States and Mexico, 2024 (second-hand copy)",without the capital's,rate per household,0.566,0.078,0.901,0.077,0.836,17,ranks loosely alike
+"Returned from the United States and Mexico, 2024 (second-hand copy)",without the capital's,rate per person of 2002,0.341,-0.22,0.766,-0.182,0.713,17,no agreement shown
+"Returned from the United States and Mexico, 2024 (second-hand copy)",without the capital's,number,0.498,-0.128,0.874,-0.009,0.801,17,no agreement shown
+"IOM survey 2016, people abroad who send remittances",without the capital's,rate per household,0.076,-0.467,0.61,-0.421,0.538,17,no agreement shown
+"IOM survey 2016, people abroad who send remittances",without the capital's,rate per person of 2002,-0.11,-0.582,0.438,-0.562,0.392,17,disagrees
+"IOM survey 2016, people abroad who send remittances",without the capital's,number,0.316,-0.296,0.748,-0.206,0.698,17,no agreement shown
+"IOM survey 2016, dollars received",without the capital's,rate per household,0.123,-0.409,0.589,-0.382,0.571,17,no agreement shown
+"IOM survey 2016, dollars received",without the capital's,rate per person of 2002,0.076,-0.4,0.516,-0.421,0.538,17,no agreement shown
+"IOM survey 2016, dollars received",without the capital's,number,0.429,-0.152,0.818,-0.089,0.764,17,no agreement shown

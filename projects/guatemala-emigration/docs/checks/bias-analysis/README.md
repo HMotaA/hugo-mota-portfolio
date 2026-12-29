@@ -20,7 +20,7 @@ leave-one-department-out for women against men. Municipal draws: 1,000 per set; 
 
 - **Most fragile, by the rule fixed in advance: the border distance (62%), then education (51%).** The order depends on the priors: with
   gradients centred on no difference it is education 32%, border 20%. Only education changes sign, in 4% of draws.
-- **Most solid: the gap between men and women**, in no main draw, although its prior is assumed.
+- **Most solid: the gap between men and women**, in no main draw, although its prior is assumed. **Dated note, 2026-12-26:** solid in direction only. Its size is not: see the note under "Men and women" below.
 - **Leaving departments out, none of the four place findings is safe:** that interval includes no association in 52% of draws for the urban
   share, 78% for earlier emigration, 86% for education and more than 99% for the border.
 - **Most plausible direction: all five are somewhat overstated**, in 69%, 75%, 64%, 86% and 95% of draws (table order).
@@ -50,6 +50,10 @@ touch it, because it compares women and men in the same places.
 IRP Discussion Paper 1308-05): leaving out people who had returned, the Mexican census held 70% of the men and 34% of the women. That is a recording ratio of 0.49, more uneven than the
 0.70 assumed here and near the edge of its range. Dividing by it gives an odds ratio of 0.47 (0.35 to 0.64), still below 1. Without married people whose spouse was present, the shares are 90% and 64%,
 a ratio of 0.71. It is another country and another census.
+
+**Dated note, 2026-12-26: the Mexican loss is no longer the most uneven one documented.** The US survey of 2018 implies a ratio of 0.37 for this census, outside the 95% range of the prior used here (0.45 to 1.08),
+so the draws above for women against men understate how much smaller the gap may be. Among people whom households in Guatemala listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31), but this gap is probably too wide. Households that left whole may explain part of this, but probably not all. Women whom households did not list, and men whom the US survey missed, may also matter. Outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval: fewer women than men left, by an uncertain margin.
+The numbers above stay as computed ([outside sources](../external-validation/README.md), [households that left whole](../whole-households/README.md)).
 
 ## Do algebra and refits agree?
 

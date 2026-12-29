@@ -51,7 +51,7 @@ def model(job: jb.Job) -> tuple[lp.Model, list[str]]:
 
 def repeat(job: jb.Job, engine: str = "gam") -> dict[str, float]:
     """Run the published mgcv call; return its coefficients, standard errors, SDs, criterion and convergence flag."""
-    with tempfile.TemporaryDirectory(dir=os.environ["AUDIT_TMP"]) as tmp:
+    with tempfile.TemporaryDirectory(dir=os.environ.get("AUDIT_TMP")) as tmp:
         src, dst = Path(tmp) / "d.csv", Path(tmp) / "o.csv"
         job.data[["muni_2002", "departamento", "y", "n", *job.terms]].to_csv(src, index=False)
         cmd = [

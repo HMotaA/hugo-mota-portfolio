@@ -165,6 +165,22 @@ def validate_sql(sql: str, allowed: set[str]) -> str | None:
     return reasons[0] if reasons else None
 
 
+class SizeError(ValueError):
+    """A result with more bytes than a tool may give."""
+
+
+def read_rows(cur: duckdb.DuckDBPyConnection, columns: list[str], row_limit: int) -> tuple[list[dict[str, Any]], bool]:
+    """Return at most row_limit rows and whether more were left; raise SizeError past MAX_BYTES of JSON."""
+    rows: list[dict[str, Any]] = []
+    size = len(json.dumps(columns))
+    while (r := cur.fetchone()) is not None and len(rows) < row_limit:
+        rows.append({c: plain(v) for c, v in zip(columns, r, strict=True)})
+        size += len(json.dumps(rows[-1]))
+        if size > MAX_BYTES:
+            raise SizeError(f"the result is over {MAX_BYTES} bytes; select fewer columns or rows")
+    return rows, r is not None
+
+
 def query_aggregates(con: duckdb.DuckDBPyConnection, sql: str, allowed: set[str], row_limit: int) -> dict[str, Any]:
     """Run a validated query; return {"columns", "rows", "truncated"} or {"error"}; rows pass suppress.check_rows."""
     reason = validate_sql(sql, allowed)
@@ -177,17 +193,13 @@ def query_aggregates(con: duckdb.DuckDBPyConnection, sql: str, allowed: set[str]
         if any(d[1].id in NESTED for d in cur.description):
             return {"error": "refused: select plain columns, not lists, maps or structs"}
         columns = [d[0] for d in cur.description]
-        rows: list[dict[str, Any]] = []
-        size = len(json.dumps(columns))
-        while (r := cur.fetchone()) is not None and len(rows) < row_limit:
-            rows.append({c: plain(v) for c, v in zip(columns, r, strict=True)})
-            size += len(json.dumps(rows[-1]))
-            if size > MAX_BYTES:
-                return {"error": f"refused: the result is over {MAX_BYTES} bytes; select fewer columns or rows"}
+        rows, truncated = read_rows(cur, columns, row_limit)
+    except SizeError as e:
+        return {"error": f"refused: {e}"}
     except duckdb.Error as e:
         return {"error": f"query failed: {type(e).__name__}"}
     finally:
         timer.cancel()
     if check_rows([{c.lower(): v for c, v in r.items()} for r in rows]):
         return {"error": "refused: the result would show a suppressed value"}
-    return {"columns": columns, "rows": rows, "truncated": r is not None}
+    return {"columns": columns, "rows": rows, "truncated": truncated}

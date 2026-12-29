@@ -1,0 +1,14 @@
+term,real_slope_sd,datasets,as_large_when_slopes_are_equal,largest_when_slopes_are_equal
+sex2,0.556,2000,0,0.044
+Services,0.363,2000,3,0.388
+Housing,0.388,2000,12,0.552
+Education,0.55,2000,0,0.486
+Farm,0.25,2000,49,0.433
+Labour,0.305,2000,7,0.42
+Age,0.314,2000,16,0.46
+Urban__urbana,0.254,2000,62,0.404
+Identity__maya,0.642,2000,2,0.696
+Identity__idioma_maya,0.684,2000,2,0.704
+emig_previa_1992_2002_pct,0.577,2000,154,1.085
+dist_capital_km,0.001,2000,2000,0.844
+dist_frontera_mx_km,0.001,2000,2000,0.815

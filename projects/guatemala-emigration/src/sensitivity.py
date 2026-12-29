@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from src import compare, part2
+from src.cli import arguments
 
 TARGET = "hogares_emig_2008_2018"
 BAR = "supera_b"
@@ -107,11 +108,14 @@ def changes(new: pd.DataFrame, base: pd.DataFrame, keys: list[str], value: str) 
 
 
 def main(argv: list[str]) -> int:
-    """CLI: data crosswalk geo themes glmm_r glmm_pred_r neighbours models_csv scores_csv gains_csv out_dir."""
-    data_csv, crosswalk_csv, *inputs, models_csv, scores_csv, gains_csv, out_dir = argv
-    parents = set(pd.read_csv(crosswalk_csv)["cod_padre_2018"])
+    """CLI: data crosswalk geo themes glmm glmm_pred neighbours models_csv scores_csv gains_csv out_dir."""
+    data, crosswalk, geo, themes, glmm, glmm_pred, neighbours, models_csv, scores_csv, gains_csv, out_dir = arguments(
+        argv, "data crosswalk geo themes glmm glmm_pred neighbours models_csv scores_csv gains_csv out_dir"
+    )
+    inputs = [geo, themes, glmm, glmm_pred, neighbours]
+    parents = set(pd.read_csv(crosswalk)["cod_padre_2018"])
     published = {"modelos": Path(models_csv), "puntajes": Path(scores_csv), "comparacion": Path(gains_csv)}
-    tables = variants(pd.read_csv(data_csv), parents)
+    tables = variants(pd.read_csv(data), parents)
     base = run_variant(tables.pop("base"), inputs)
     check_control(base, published)
     models, gains, scores = [], [], [base["puntajes"].assign(corrida="base")]

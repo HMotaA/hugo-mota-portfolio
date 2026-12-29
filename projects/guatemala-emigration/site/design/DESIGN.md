@@ -21,8 +21,8 @@ colors:
   data-div-1-dark: "#86cccf"      # oklch(0.80 0.07 200)
   data-div-2: "#7e848a"           # oklch(0.61 0.012 255); role: gap map, no clear gap
   data-div-2-dark: "#7b8187"      # oklch(0.60 0.012 255)
-  data-div-3: "#4f4b9d"           # oklch(0.46 0.13 282); role: gap map, more emigrant households than expected
-  data-div-3-dark: "#b4b7f7"      # oklch(0.80 0.09 282)
+  data-div-3: "#731e3a"           # oklch(0.38 0.12 5); role: gap map, more emigrant households than expected
+  data-div-3-dark: "#cd9392"      # oklch(0.72 0.07 20)
 typography: {}
 components:
   departures-board:
@@ -67,7 +67,7 @@ like a real flap board. The display face stays the base Epilogue, so the site re
 | data-seq-1 to 5 | 0.61 → 0.27, hue 268 → 283 / 0.58 → 0.90 | Department fill by share of households with an emigrant, lowest band to highest | The gap map, a line, anything that is not that share |
 | data-div-1 | 0.46 0.075 200 / 0.80 0.07 200 | Gap map: fewer emigrant households than the 2002 model expected | Success or "good": fewer is not better |
 | data-div-2 | 0.61 0.012 255 / 0.60 0.012 255 | Gap map: no clear gap | Suppressed municipalities (those get the hatch) |
-| data-div-3 | 0.46 0.13 282 / 0.80 0.09 282 | Gap map: more emigrant households than expected | The share ramp, beside which it would read as one more band |
+| data-div-3 | 0.38 0.12 5 / 0.72 0.07 20 | Gap map: more emigrant households than expected | The share ramp, or "bad": it is plum, apart from `danger`. Until 2026-12-26 it was an indigo (0.46 0.13 282) that read as the 3% to 5% band; it now sits at least 0.08 OKLab from every band, from `data-div-1` and from the accent, also for colour-blind readers (`audit/pairs.json`, `distinct`) |
 
 Every data colour passes 3:1 on every base surface, so a department is visible without its stroke; it still carries a
 1 px `surface` stroke (a page-coloured gap, which reads on every band, where an ink line vanishes on the
@@ -94,6 +94,9 @@ lightness, so the ramp reads in greyscale and for colour-blind readers.
 - **Five bands, not the seven the UI plan named.** The base requires every data colour to pass 3:1 on every surface;
   seven steps under that ceiling sat only 0.055 to 0.061 OKLab apart. Five give 0.086 to 0.092. The plan's text is
   amended in `docs/ui-plan.md` (Colour).
+- **Dots on `data-div-1`** (2026-12-26): the gap map's "less" is teal with dots of `surface`, on the map and in its key, because
+  in greyscale the two marked classes sit only 1.54:1 apart. Dots, not lines: the diagonal hatch means "suppressed" and
+  nothing else.
 - **Suppression hatch** is a pattern drawn in `ink` at low opacity in the map component, not a colour token; ui-audit
   checks it on the built map (T-814).
 - **The design.md linter** (`npx @google/design.md lint`) is NOT RUN: it is not in the approved install list.

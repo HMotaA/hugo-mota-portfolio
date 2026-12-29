@@ -109,7 +109,7 @@ describe("the gap map step (B-090)", () => {
   it("says in its caveat what the README says", () => {
     const readme = readFileSync(resolve(process.cwd(), "../README.md"), "utf8").replace(/\s+/g, " ");
     expect(readme).toContain("Alta Verapaz's 11 are one department-wide difference, not 11 findings");
-    expect(readme).toContain("the model behind the map missed its calibration limits");
+    expect(readme).toMatch(/the model behind the map missed its calibration limits/i);
     expect(GAP_CAVEAT).toContain("in Alta Verapaz are one department-wide difference");
     expect(GAP_CAVEAT).toContain("the model missed its calibration limits");
   });
@@ -124,7 +124,7 @@ describe("the gap map step (B-090)", () => {
   it("lists the four gap items with their fills and counts", () => {
     expect(gapItems(gap)).toEqual([
       { label: "More than predicted", fill: "var(--data-div-3)", count: 15 },
-      { label: "Less than predicted", fill: "var(--data-div-1)", count: 10 },
+      { label: "Less than predicted", fill: "url(#map-dots)", count: 10 },
       { label: "No clear gap", fill: "var(--surface-3)", count: 289 },
       { label: "Too few to publish", fill: "url(#map-hatch)", count: 17 },
     ]);

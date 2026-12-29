@@ -18,17 +18,17 @@ FIXED = {
     "agent_questions": 4, "budget_draws": 4, "budget_run": 3, "compare": 6, "dagchecks": 5, "dataset": 6,
     "emigrant_tables": 3, "geo2018": 5, "household_assets": 5, "household_types_run": 3, "knn_graph": 3,
     "log_stats": 1, "lookalikes_run": 6, "mde": 2, "part2": 5, "part4_bakeoff": 7, "person_years": 3,
-    "predict_ml_posthoc": 5, "publish_aggregates": 2, "rebuild": 3, "residual_checks": 6, "spatial": 6,
+    "predict_ml_posthoc": 5, "publish_aggregates": 2, "rebuild": 3, "residual_checks": 6, "sensitivity": 11,
+    "spatial": 6,
     "summaries": 1, "target2018": 6, "types_muni": 5,
 }  # fmt: skip
 DEFAULTS = {"cells": 4, "crops": 4, "eval_sets": 5, "reader_data": 3}
-# Each checks its own count (some take optional arguments); compare and predict_ml_posthoc only unpack a job here.
+# Each checks its own count (some take optional arguments); compare, predict_ml_posthoc, seed_check only unpack a job.
 COUNTED = {
     "compare", "emigrant_years", "gap_map", "geo_match", "gmm_full_check", "part4_addback", "part4_outputs",
-    "part4_robust", "predict_ml_posthoc", "remittances", "site_export", "spatial_refits", "spatial_stability",
+    "part4_robust", "predict_ml_posthoc", "remittances", "seed_check", "site_export", "spatial_refits",
+    "spatial_stability",
 }  # fmt: skip
-# Two command lines of variable length still fail without naming an argument.
-OPEN = {"seed_check", "sensitivity"}
 # Run once on the held-out departments and never again: their code stays as it ran.
 ONCE = {"step9", "part4_locked"}
 
@@ -88,7 +88,7 @@ def test_every_command_line_counts_and_names_its_arguments_in_order() -> None:
                     wrong.append(f"{path.stem}: {names}")
     assert seen == len(FIXED) + len(DEFAULTS) + 3
     assert wrong == []
-    assert set(bare) == COUNTED | OPEN | ONCE
+    assert set(bare) == COUNTED | ONCE
 
 
 def test_written_reports_refuse_a_nan() -> None:
@@ -114,6 +114,20 @@ def test_written_reports_refuse_a_nan() -> None:
     ("name", "given", "message"),
     [
         ("eval_sets", ["draw", "abcdef1", "x"], "expected 4 arguments: index hard ine_dir out; got 1"),
+        ("seed_check", ["gp", "x"], "expected 4 arguments: data_csv geo_csv themes_json out_dir; got 1"),
+        ("seed_check", ["gp", *"abcde"], "expected 4 arguments: data_csv geo_csv themes_json out_dir; got 5"),
+        (
+            "seed_check",
+            ["ari", *"abcd"],
+            "expected 5 arguments: data_csv geo_csv themes_json test_json out_dir; got 4",
+        ),
+        (
+            "seed_check",
+            ["ari", *"abcdef"],
+            "expected 5 arguments: data_csv geo_csv themes_json test_json out_dir; got 6",
+        ),
+        ("seed_check", ["both", "x"], "unknown mode both: gp or ari"),
+        ("seed_check", [], r"unknown mode \(none\): gp or ari"),
         ("blind_sheets", ["make", "x"], "expected 4 arguments: eval_dir crops_dir sheets_dir keys_dir; got 1"),
         ("reader_train", ["a", "1"], "expected 4 arguments: config_yaml seed out_dir device; got 2"),
         (

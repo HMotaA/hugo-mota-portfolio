@@ -112,8 +112,13 @@
     font-size: var(--font-small-size);
   }
 
-  /* The label column takes half the width, so the longest label wraps to two lines, not three. */
+  /* The label still wraps to two lines at this width, and the periods get room for two lines, not four. */
   .manifest tbody th {
-    width: 50%;
+    width: 40%;
+  }
+
+  .manifest thead th {
+    font-size: var(--font-label-size);
+    vertical-align: bottom;
   }
 }

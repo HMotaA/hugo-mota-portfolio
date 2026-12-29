@@ -43,9 +43,15 @@ Gains are in points of mean absolute error with 95% intervals; **bold** passes t
 | (d+h) boosting with history | 1.56 | **+1.89 (1.22 to 2.45)** | +0.48 (0.20 to 0.76) | 1.10 | 93% | yes |
 | (e+h) Gaussian process with history | 1.38 | **+2.07 (1.36 to 2.68)** | **+0.66 (0.40 to 0.91)** | 1.05 | 86% | yes |
 | (e-linear+h) | 1.46 | **+1.99 (1.25 to 2.63)** | **+0.58 (0.30 to 0.83)** | 1.01 | 82% | yes |
+| (e+h), corrected 2026-12-26 | 1.41 | **+2.04 (1.36 to 2.62)** | **+0.63 (0.39 to 0.87)** | 1.04 | 85% | yes |
+| (e-linear+h), corrected 2026-12-26 | 1.47 | **+1.98 (1.24 to 2.63)** | **+0.57 (0.28 to 0.83)** | 1.01 | 81% | yes |
+
+**Corrected on 2026-12-26** (`docs/checks/fit-audit/`): four folds of the two Gaussian processes with history had stopped before a better answer (a second reader found the fourth). The rows above them are as first written, as is `gains.csv`.
+The corrected rows have every fold at the best of 141 starts. Both still pass the rule.
+In (c+h) without department 3, the department SD came out at 0.003; a better answer has 0.055, by only 0.015 units.
 
 - **The municipality matters, not only the department:** the same history taken by department (hd) does not pass against (b).
-- **2002 conditions add to history:** three of the four richer models with history beat history alone by the rule, by 0.58 to 0.66 points; boosting
+- **2002 conditions add to history:** three of the four richer models with history beat history alone by the rule, by 0.57 to 0.64 points (first written as 0.58 to 0.66); boosting
   (0.48) falls just short. Part of this may come from the models' form, not the conditions: that was not separated. The simulations did not cover these models.
 - Detectable gains (4 times in 5) are in `gains.csv`: 0.90 points for (h) over (b).
 
@@ -151,7 +157,7 @@ Dividing both counts by each municipality's listing share leaves a gain of 1.48 
 So the link is not made inside households. A municipality's own way of reporting is in both halves, so this does not test it.
 
 **4. Do the 2002 conditions add to history, or stand in for its noise?** If later emigration depended on true history only, the 12 conditions would *cost* the simple model about 0.2 points and gain at most 0.13 (0.20 in the one-period version, at 16% to 84%).
-In the data they gain 0.58 (error 2.04 to 1.46), and 0.69 in the one-period version. The Gaussian process, 12 runs a level, gains at most 0.23 under the same null at the census-supported level (its median is a loss of 0.17) and nothing at 16% to 84%; in the data it gains 0.66.
+In the data they gain 0.58 (error 2.04 to 1.46), and 0.69 in the one-period version. The Gaussian process, 12 runs a level, gains at most 0.23 under the same null at the census-supported level (its median is a loss of 0.17) and nothing at 16% to 84%; in the data it gains 0.63 at the best fits found (first written as 0.66).
 **The extra gain survives.** Not covered: reporting that is uneven *along* the conditions, for example lower in cities, which would look the same. The multilevel model and boosting were too slow to simulate.
 
 **5. Noise in history.** 92% of history's variance within departments is signal by sampling alone.

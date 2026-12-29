@@ -1,0 +1,325 @@
+{
+ "ajustes": 184,
+ "arranques_en_desacuerdo": [],
+ "mayor_paso_final": 4.1713848377548685e-14,
+ "principal": {
+  "mayor_diferencia_en_ee": 0.0347,
+  "razon_ee": [
+   0.9818,
+   1.0567
+  ],
+  "holm_minimo": 0.1655,
+  "cambia_digito": [
+   "t2018",
+   "Housing",
+   "Education",
+   "Farm",
+   "Urban__urbana",
+   "emig_previa_1992_2002_pct",
+   "dist_capital_km",
+   "dist_frontera_mx_km"
+  ],
+  "cambia_intervalo": [],
+  "cambia_holm": []
+ },
+ "influencia": {
+  "emig_previa_1992_2002_pct": {
+   "parte_de_la_varianza_del_primero": 0.457,
+   "parte_de_los_tres_primeros": 0.854,
+   "ajustes_que_pasan_holm_con_intervalo_del_modelo": 12,
+   "holm_sin_el_primero": 0.083,
+   "holm_de_los_18": [
+    0.0006,
+    0.1443
+   ]
+  },
+  "Education": {
+   "parte_de_la_varianza_del_primero": 0.298,
+   "parte_de_los_tres_primeros": 0.575,
+   "ajustes_que_pasan_holm_con_intervalo_del_modelo": 12,
+   "holm_sin_el_primero": 0.011,
+   "holm_de_los_18": [
+    0.0106,
+    0.129
+   ]
+  },
+  "Farm": {
+   "parte_de_la_varianza_del_primero": 0.391,
+   "parte_de_los_tres_primeros": 0.707,
+   "ajustes_que_pasan_holm_con_intervalo_del_modelo": 16,
+   "holm_sin_el_primero": 0.053,
+   "holm_de_los_18": [
+    0.001,
+    0.054
+   ]
+  },
+  "Urban__urbana": {
+   "parte_de_la_varianza_del_primero": 0.664,
+   "parte_de_los_tres_primeros": 0.765,
+   "ajustes_que_pasan_holm_con_intervalo_del_modelo": 17,
+   "holm_sin_el_primero": 0.863,
+   "holm_de_los_18": [
+    0.0005,
+    0.8634
+   ]
+  },
+  "departamentos_distintos_en_primer_lugar": 4
+ },
+ "corridas": {
+  "main": {
+   "sds": [
+    0.5908,
+    0.8174
+   ],
+   "sds_primer_programa": [
+    0.5909,
+    0.8175
+   ],
+   "mayor_diferencia_en_ee": 0.0,
+   "sd_dep_de_los_18": [
+    0.364,
+    0.657
+   ]
+  },
+  "sin": {
+   "sds": [
+    0.5818,
+    0.7973
+   ],
+   "sds_primer_programa": [
+    0.5821,
+    0.7974
+   ],
+   "mayor_diferencia_en_ee": 0.0004,
+   "sd_dep_de_los_18": [
+    0.359,
+    0.639
+   ]
+  },
+  "sens": {
+   "sds": [
+    0.5964,
+    0.824
+   ],
+   "sds_primer_programa": [
+    0.5959,
+    0.8239
+   ],
+   "mayor_diferencia_en_ee": 0.001,
+   "sd_dep_de_los_18": [
+    0.368,
+    0.665
+   ]
+  },
+  "ext": {
+   "sds": [
+    0.5839,
+    0.8108
+   ],
+   "sds_primer_programa": [
+    0.5834,
+    0.8107
+   ],
+   "mayor_diferencia_en_ee": 0.0009,
+   "sd_dep_de_los_18": [
+    0.362,
+    0.649
+   ]
+  },
+  "b_00": {
+   "sds": [
+    0.5509,
+    0.7765
+   ],
+   "sds_primer_programa": [
+    0.5507,
+    0.7765
+   ],
+   "mayor_diferencia_en_ee": 0.0007,
+   "sd_dep_de_los_18": [
+    0.33,
+    0.616
+   ]
+  },
+  "b_01": {
+   "sds": [
+    0.5519,
+    0.7814
+   ],
+   "sds_primer_programa": [
+    0.5515,
+    0.7814
+   ],
+   "mayor_diferencia_en_ee": 0.0009,
+   "sd_dep_de_los_18": [
+    0.333,
+    0.618
+   ]
+  },
+  "b_02": {
+   "sds": [
+    0.5464,
+    0.7772
+   ],
+   "sds_primer_programa": [
+    0.5466,
+    0.7774
+   ],
+   "mayor_diferencia_en_ee": 0.0003,
+   "sd_dep_de_los_18": [
+    0.331,
+    0.612
+   ]
+  },
+  "b_03": {
+   "sds": [
+    0.5484,
+    0.7775
+   ],
+   "sds_primer_programa": [
+    0.5482,
+    0.7778
+   ],
+   "mayor_diferencia_en_ee": 0.0007,
+   "sd_dep_de_los_18": [
+    0.329,
+    0.613
+   ]
+  },
+  "b_04": {
+   "sds": [
+    0.5471,
+    0.7777
+   ],
+   "sds_primer_programa": [
+    0.5472,
+    0.7776
+   ],
+   "mayor_diferencia_en_ee": 0.0004,
+   "sd_dep_de_los_18": [
+    0.331,
+    0.611
+   ]
+  }
+ },
+ "veredictos": {
+  "main": {
+   "holm_minimo": 0.1655,
+   "pasan_holm": [],
+   "pasan_holm_con_intervalo_del_modelo": [
+    "Education",
+    "Farm",
+    "Urban__urbana",
+    "emig_previa_1992_2002_pct"
+   ],
+   "dejan_de_excluir_1": [
+    "age_b55",
+    "t2014",
+    "t2016",
+    "t2018",
+    "ident4",
+    "Services",
+    "Urban__urbana",
+    "emig_previa_1992_2002_pct"
+   ],
+   "distinto_de_la_principal": []
+  },
+  "sin": {
+   "holm_minimo": 0.2413,
+   "pasan_holm": [],
+   "pasan_holm_con_intervalo_del_modelo": [
+    "Education",
+    "Farm",
+    "Urban__urbana",
+    "emig_previa_1992_2002_pct"
+   ],
+   "dejan_de_excluir_1": [
+    "age_b50",
+    "age_b55",
+    "t2013",
+    "ident3",
+    "Services",
+    "Age",
+    "Urban__urbana",
+    "emig_previa_1992_2002_pct"
+   ],
+   "distinto_de_la_principal": [
+    "age_b50",
+    "t2013",
+    "t2014",
+    "t2015",
+    "t2016",
+    "t2017",
+    "t2018"
+   ]
+  },
+  "sens": {
+   "holm_minimo": 0.1708,
+   "pasan_holm": [],
+   "pasan_holm_con_intervalo_del_modelo": [
+    "Education",
+    "Farm",
+    "Urban__urbana",
+    "emig_previa_1992_2002_pct"
+   ],
+   "dejan_de_excluir_1": [
+    "age_b55",
+    "t2014",
+    "t2016",
+    "t2018",
+    "ident4",
+    "Services",
+    "Urban__urbana",
+    "emig_previa_1992_2002_pct"
+   ],
+   "distinto_de_la_principal": []
+  },
+  "ext": {
+   "holm_minimo": 0.0338,
+   "pasan_holm": [
+    "Education"
+   ],
+   "pasan_holm_con_intervalo_del_modelo": [
+    "Education",
+    "Farm",
+    "Urban__urbana",
+    "emig_previa_1992_2002_pct"
+   ],
+   "dejan_de_excluir_1": [
+    "age_b55",
+    "t2014",
+    "t2015",
+    "t2016",
+    "t2017",
+    "t2018",
+    "ident3",
+    "ident4",
+    "Services",
+    "Urban__urbana",
+    "emig_previa_1992_2002_pct"
+   ],
+   "distinto_de_la_principal": []
+  },
+  "b": {
+   "holm_minimo": 0.1623,
+   "pasan_holm": [],
+   "pasan_holm_con_intervalo_del_modelo": [
+    "Education",
+    "Farm",
+    "Urban__urbana",
+    "emig_previa_1992_2002_pct"
+   ],
+   "dejan_de_excluir_1": [
+    "age_b55",
+    "t2014",
+    "t2016",
+    "t2018",
+    "ident4",
+    "Services",
+    "Urban__urbana",
+    "emig_previa_1992_2002_pct"
+   ],
+   "distinto_de_la_principal": []
+  }
+ }
+}

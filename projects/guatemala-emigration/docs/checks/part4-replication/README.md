@@ -44,12 +44,13 @@ one mgcv uses (PQL) gives 0.587 and 0.812 here, about a third of the municipalit
   typical one with the same traits, at an SD of 0.59. At the ends of the interval that factor is 2.1 and 6.4. An interval
   for a new department that takes 0.60 as exact is too sure of itself. Rates of the 18 departments in the data depend on
   it far less; the 200 refits behind their published intervals were not repeated here.
-- **For the municipal inputs.** Farm work, urban share and education pass Holm at both ends of the interval
+- **For the municipal inputs.** With normal intervals, which assume the same association in every department (doubtful:
+  `docs/checks/part4-coverage/`), farm work, urban share and education pass Holm at both ends of the interval
   (`holm_by_sd.csv`). **Earlier emigration does not:** its Holm value goes from 0.0002 at 0.39 to 0.40 at 0.95.
 - **Normal p-values flatter these inputs.** Computed after the results: with a t distribution of 17 degrees of freedom,
   a rough allowance for 18 departments, only farm work (0.033) and urban share (0.037) pass; education is at
-  0.074 and earlier emigration at 0.073. The correction's stricter check, leaving out departments, passes none. That check was not
-  repeated here.
+  0.074 and earlier emigration at 0.073. The correction's stricter check, leaving out departments, passes none. That check was
+  repeated later the same day, with the same verdicts (`docs/checks/part4-jackknife/`).
 
 ## Suggested changes to the correction
 
@@ -81,4 +82,6 @@ the same code gave an identical file. `compare.py` was written after both result
 
 `fitter.py`, `prove.py`, `run.py` (blind) and `compare.py`; `summary.json`, `coefficients.csv`, `profile.csv` and
 `starts.log` (blind); `comparison.csv`, `comparison.json` and `holm_by_sd.csv` (after). To repeat:
-`python run.py train.csv`, then `python compare.py train.csv` (about 18 minutes and 1 minute).
+`python run.py train.csv`, then `python compare.py train.csv` (about 18 minutes and 1 minute). `train.csv` holds the
+2,278,657 development cells made from INE's 2018 microdata; it is not in this repository, so neither runs from a clone.
+`python prove.py` does: it uses made-up data only and writes `proof.json`.

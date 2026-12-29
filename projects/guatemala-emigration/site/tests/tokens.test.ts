@@ -15,7 +15,7 @@ describe("design tokens (T-803)", () => {
     expect([tokens.light["data-div-1"], tokens.light["data-div-2"], tokens.light["data-div-3"]]).toEqual([
       "#0c6468",
       "#7e848a",
-      "#4f4b9d",
+      "#731e3a",
     ]);
   });
 });

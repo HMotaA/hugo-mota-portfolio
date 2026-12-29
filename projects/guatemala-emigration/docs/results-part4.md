@@ -13,6 +13,18 @@ back to 2008–2017, and municipal traits are 2002 values: both are proxies for 
 are associations, not causes: patterns for groups and places, not facts about any person or household. The wording rule of prereg §7
 names the window 2008–2018; the published rates use 2008–2017 because §5 leaves out 2018, a partial year.
 
+## Answer
+
+- **Who left:** men aged 15–29 left at about 0.4% a year, roughly four times the rate of women of the same age, among the people households listed (section 3).
+- **Fewer women than men left, by an uncertain margin.** Among people whom households in Guatemala listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31), but this gap is probably too wide. Households that left whole, which the census cannot list, may explain part of this, but probably not all: they would have to be roughly a third to three fifths of emigrants, against 10% to 15% (depending on the ages counted) in a three-year Mexican survey. Unlisted women and men missed by the US survey may also count; their weights are unknown. Outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval: fewer women than men left, by an uncertain margin.
+  (Changed on 2026-12-26: this said that the gap is firm. It is firm inside the census, where 0.23 holds with each department left out, other listed traits equal (section 4), and not against outside sources: `docs/checks/external-validation/`. The sentence on households that left whole was changed the same day: `docs/checks/whole-households/`.)
+- **The municipality's 2002 conditions are not firm.** None of the 12 passes a Holm adjustment when each department is left out in
+  turn. With the model's own, narrower intervals, which assume the same association in every department, four do (section 4).
+- **Household size is not read.** Its association reverses with the way emigrants are counted (section 4).
+- **Corrected on 2026-12-26:** the published fit had lost its department effect. Rates by sex and age move by at most 1.2%; the
+  municipal rows changed (`docs/checks/part4-variance/`).
+- **Changed after the results were seen:** the map from scores to rates (section 2). Both versions are published.
+
 ## 1. Which model (the bake-off, prereg §3–§4)
 
 Three models were fitted on the same 2,278,657 cells (86,968,189 person-years, 144,639 departures, 2008–2018) and
@@ -59,7 +71,7 @@ Source: `reports/part4_comparacion/` (`scripts/part4_scores.py`); DuckDB gives t
 | MLP ensemble | 0.001654 | 0.001667 |
 
 **The Brier score hardly separates the models.** Departures are rare (0.17% a year), so predicting one rate for
-everyone, taken from the other 17 departments, already scores 0.001661 (computed after). The logistic model is 0.3%
+everyone, taken from the other 17 departments, already scores 0.001661 (computed after). The recalibrated logistic model is 0.3%
 below that; recalibrated boosting and the recalibrated MLP are above it. The log loss, which decides, says more about rare events.
 
 Reliability after recalibration, each cell predicted / observed departures in % a year. Group 1 holds the tenth of
@@ -76,7 +88,7 @@ person-years with the lowest predictions and group 10 the highest, about 8.7 mil
 | 7 | 0.141 / 0.149 | 0.163 / 0.129 | 0.131 / 0.107 |
 | 8 | 0.206 / 0.194 | 0.235 / 0.191 | 0.213 / 0.174 |
 | 9 | 0.316 / 0.280 | 0.378 / 0.338 | 0.393 / 0.328 |
-| 10 | 0.852 / 0.749 | 1.076 / 0.709 | 1.481 / 0.835 |
+| 10 | 0.852 / 0.749 | 1.076 / 0.709 | 1.481 / 0.834 |
 
 The logistic model is closest overall: its predictions are 0.94 to 1.14 times the observed rate in every group (0.32 to
 1.09 before recalibration). In the top
@@ -149,8 +161,8 @@ and part of what the map corrects is this gap.
 | Women 20–24 | 5,620,878 | 0.12% | 0.11% (0.09–0.24) |
 | Women 30–34 | 4,192,113 | 0.08% | 0.09% (0.07–0.20) |
 
-Men aged 15–29 left at about 0.4% a year, roughly four times the rate of women of the same age. By 45–49, men left at
-about 0.13% a year.
+Men aged 15–29 left at about 0.4% a year, roughly four times the rate of women of the same age, among the people households listed. By 45–49, men left at
+about 0.13% a year. The women's rates are probably too low by more than the men's (added 2026-12-26; section 4).
 
 **By year** (`cruce_7.csv`): men's rate fell from 0.27% in 2008 to 0.12% in 2009, then rose to 0.41% in 2016 (model
 0.24%, 0.12%, 0.35%). Recall is shorter for recent years: a departure in 2016 is more likely to be remembered and
@@ -169,14 +181,20 @@ rate is below the interval's lower end in 74 of 286 published cells, and above i
 
 **Corrected on 2026-12-26: the municipal rows below were wrong.** The published fit had lost its department effect while reporting convergence (`docs/checks/part4-variance/`). The rows about people do not
 change. Corrected rates are 0.76 to 1.22 times the published ones, all inside the published intervals, which came from the faulty fit. The municipal rows are superseded by these, with the same kind of interval: earlier emigration 1.69 (1.20–2.39), Holm p = 0.024; education
-1.35 (1.11–1.64), 0.024; farm work 1.35 (1.15–1.60), 0.005; **urban share 0.71 (0.59–0.86), 0.005, so it does survive**. When each department is left out in turn, the intervals widen and none of the 12
-municipal inputs survives: the smallest Holm p is 0.16. Earlier emigration is the most fragile of the four: its verdict depends on how much departments differ,
+1.35 (1.11–1.64), 0.024; farm work 1.35 (1.15–1.60), 0.005; urban share 0.71 (0.59–0.86), 0.005. **These intervals assume that each association is the same in every department.** For education it is not, and for the urban share it probably is
+not. When each may differ, none of the 12 passes Holm (lowest p = 0.23), so the four are not confirmed (`docs/checks/part4-coverage/`, added 2026-12-27; until then this said that the urban share "does survive"). When each department is left out in turn, the intervals widen and none of the 12
+municipal inputs survives: the smallest Holm p is 0.16. Added on 2026-12-26: a second program gives the same verdicts, with 0.17 as the smallest
+(`docs/checks/part4-jackknife/`). **The urban share rests on one of the 18 departments:** without it the odds ratio is 0.82 instead of 0.71 and
+it no longer survives (Holm p = 0.86), even with the model's own interval; without any other, it does. Earlier emigration is the most fragile of the four: its verdict depends on how much departments differ,
 which 18 departments leave uncertain. A second program, written from scratch, gives the same answer (`docs/checks/part4-replication/`). The table is kept as it was published.
 
 From the logistic model on all 18 development departments, before the recalibration map
 (`reports/probabilidades/coeficientes.csv`; 95% intervals from mgcv's Bayesian covariance). The map multiplies every
 log odds ratio by b = 0.836, so each odds ratio after the map is its value here raised to 0.836 (for example, 0.23
 becomes 0.29). Each one compares groups that share the other listed traits; none is an effect.
+
+**The row for women, against outside sources (added 2026-12-26, computed after).** Among people whom households in Guatemala listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31), but this gap is probably too wide. Households that left whole, which the census cannot list, may explain part of this, but probably not all: they would have to be roughly a third to three fifths of emigrants, against 10% to 15% (depending on the ages counted) in a three-year Mexican survey. Unlisted women and men missed by the US survey may also count; their weights are unknown. Outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval: fewer women than men left, by an uncertain margin. The published 0.23 stays in the tables. In the US survey, 41.5% of the Guatemalans aged 10 to 59 who had entered in 2008–2018 were women in 2018,
+and 40.1% over the surveys of 2016 to 2019; the census has 20.7% for departures of 2008–2017. How 0.3 and 0.7 come out: `docs/checks/external-validation/`. Households that left whole: `docs/checks/whole-households/`.
 
 **These intervals are too narrow to read as uncertainty.** They assume that each association is the same in every
 department, and it is not: the crude odds ratio of women against men runs from 0.06 in department 7 to 0.50 in department 1
@@ -202,7 +220,7 @@ of this table only.
 Each 2002 index is the first principal component of its theme's shares, signed so that a named share loads
 positively (`config/themes.json`): literacy for education, agricultural work for farm work.
 
-**Household size is the largest association, and the least trustworthy.** Household size is rebuilt for each year by
+**Household size is one of the largest associations, after age, and the least trustworthy.** Household size is rebuilt for each year by
 adding listed emigrants back to their household (Part 3 rebuild). Every person who left is therefore counted in a
 household that still includes them, while people who stayed are counted in households from which others may have
 left, moved within Guatemala or died. This pushes emigrants into larger size bands, so the odds ratio of 7.3 is shaped
@@ -228,7 +246,7 @@ readings move with the way size is counted (descriptive, computed after). Years:
 without the add-back, against 1.19 with it. Age: the odds ratio of ages 25–29 is 5.77 without the
 add-back, against 9.79 with it. Municipal inputs (corrected 2026-12-26, `docs/checks/part4-robustness/`): earlier
 emigration (Holm p = 0.02), education (p = 0.03), farm work (p = 0.01) and the urban share (p = 0.005) survive with and
-without the add-back. Housing survives in neither (p = 0.84 without it). Services does not survive with it (p = 0.13) and sits on
+without the add-back, with the model's own intervals, which assume the same association in every department. Housing survives in neither (p = 0.84 without it). Services does not survive with it (p = 0.13) and sits on
 the line without it (p = 0.051), so it is not read. The published fit had lost its department effect and gave
 services 0.03, housing 0.01 and the urban share 0.15. Published outputs: `reports/robustez/sin_reagregar_*.csv`.
 
@@ -260,6 +278,9 @@ warning says that it used a single core.
 | Household of 5–6 people, against 1–2 | 7.3 (7.1–7.6) | 7.3 (6.6–8.2) | |
 | 3 or more children under 10, against none | 0.42 (0.42–0.43) | 0.42 (0.37–0.49) | |
 
+Pooled over the 18 departments, women's odds were 0.23 times men's; in the average department, 0.25 times (0.19–0.34). In simulations the leave-out interval (0.17–0.31) held the average department's gap 87% to 91% of the time in the deciding runs,
+partly because it is centred on the pooled gap. The other traits were not simulated (`docs/checks/part4-coverage/`, added 2026-12-27).
+
 | Municipal input, per SD | Published | Corrected, leaving out departments | Holm | Corrected, random slope |
 |---|---|---|---|---|
 | Earlier emigration 1992–2002 | 1.76 (1.51–2.04) | 1.69 (0.96–2.99) | 0.67 | |
@@ -267,13 +288,19 @@ warning says that it used a single core.
 | Farm-work index | 1.43 (1.20–1.70) | 1.35 (1.07–1.71) | 0.16 | 1.32 (1.04–1.67) |
 | Urban share | 0.78 (0.63–0.97) | 0.71 (0.49–1.03) | 0.67 | 0.78 (0.60–1.02) |
 
-- **What holds for groups of people:** the differences by sex, by age up to 50–54, by rural home and for
+- **What holds for groups of people, inside the census** (for sex, the size is probably overstated: see the note under the first table)**:** the differences by sex, by age up to 50–54, by rural home and for
   Spanish-speaking Maya households keep intervals that exclude 1. So do household size and children, but how size is counted still decides those (above), so they stay reported and
   not read.
 - **What does not hold for groups of people:** households of "other" identity (1.10; now 0.78 to 1.55), the oldest
   age band (0.85; now 0.50 to 1.45), and 2014, 2016 and 2018 against 2008. For 2015 and 2017 the published intervals already
   included 1.
-- **Municipal inputs:** none of the 12 survives Holm when departments are left out. With the model's own intervals, corrected, four do: earlier emigration, education, farm work and the urban share.
+- **Municipal inputs** (changed 2026-12-27, `docs/checks/part4-coverage/`)**:** none of the 12 passes Holm with departments left out, or when each association in turn may differ by department. Four pass with the model's own intervals, corrected (earlier
+  emigration, education, farm work and the urban share), but in simulations with differing associations that test declared something in 23% to 36% of datasets when every average association was zero.
+  "None passes" is not proof of no association: if the published ones were real, in 36% of datasets the better test would still find none of the four.
+  Added on 2026-12-26 (`docs/checks/part4-jackknife/`): the same holds without the add-back, without unlisted households and in the bounding run
+  (5 of its 20 imputations). In the extended model one of the 12 survives with departments left out, education (1.48, 1.17 to 1.87; Holm
+  p = 0.034); that run adjusts for schooling measured after people had left, so it is not read as a finding. When the slope may differ by
+  department, none of the 12 survives.
 - **A fault corrected the same day:** the first version of this table gave spreads near 0 for the slopes of farm work and the urban share. That was the lost variance again. They are 0.24 and 0.25.
 - **The published table stays as it is.** The rates in section 3 do not use these intervals: theirs already resample whole
   departments.
@@ -340,7 +367,7 @@ so this is not a clean holdout for the outcome's municipal level (`docs/design-p
 ## 8. What this does not show
 
 - **Who left and came back, and who left with the whole household,** are not in the census: rates count only people
-  still abroad in 2018 and listed by a household still in Guatemala. They are lower bounds.
+  still abroad in 2018 and listed by a household still in Guatemala. They are probably too low, but the rates by household size could err either way (section 4).
 - **Recall:** departures early in the window are more likely to be forgotten or to have returned, so the rise over
   time is partly recall.
 - **Traits are 2018 values** applied back to 2008–2017. Household size, children and schooling are measured after the

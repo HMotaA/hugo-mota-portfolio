@@ -55,6 +55,7 @@ def test_the_results_page_quotes_the_published_scores() -> None:
     page = (ROOT / "docs/results-part4.md").read_text(encoding="utf-8")
     s = pd.read_csv(FOLDER / "puntajes.csv").set_index(["modelo", "version"])["brier"]
     f = pd.read_csv(FOLDER / "fiabilidad.csv")
+    f["pct_observado"] = 100 * f["salidas"] / f["persona_anios"]  # the column is rounded: 0.8345 is 0.83445
     f = f.pivot(index="grupo", columns="modelo", values=["pct_predicho", "pct_observado"])
     names = {"logistica": "Logistic regression", "boosting": "Gradient boosting", "mlp": "MLP ensemble"}
     for model, name in names.items():

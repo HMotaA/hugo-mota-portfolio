@@ -59,15 +59,6 @@ describe("MapStage", () => {
     expect(c.querySelector(".map-rail")).toBeNull();
   });
 
-  it("names each department with its share in a tooltip title", () => {
-    const c = stage(1);
-    const t = c.querySelector('path.map-department[data-dept="13"] > title');
-    expect(t?.textContent).toBe("Huehuetenango, 11.28% of households");
-    expect(c.querySelector('path.map-department[data-dept="3"] > title')?.textContent).toBe(
-      "Sacatepéquez, 0.73% of households",
-    );
-  });
-
   it("draws one line per shown cell from step 2, ending on the rail, hidden from screen readers", () => {
     const c = stage(2);
     const shown = years.departamentos.flatMap((d) => d.conteos.filter((v) => v !== null && v > 0));
@@ -133,15 +124,8 @@ describe("MapStage", () => {
     expect(c.querySelector('path.map-flight[data-dept="13"][data-anio="2010"]')).not.toBeNull();
   });
 
-  it("writes every share with two decimals", () => {
-    const b: Board = {
-      ...board,
-      departamentos: board.departamentos.map((d) => (d.id === 13 ? { ...d, porcentaje: 4.1 } : d)),
-    };
-    const c = render(<MapStage shapes={shapes} board={b} years={years} step={1} />).container;
-    expect(c.querySelector('path.map-department[data-dept="13"] > title')?.textContent).toBe(
-      "Huehuetenango, 4.10% of households",
-    );
+  it("carries no browser tooltip: the callout of MapExplorer shows the name and share", () => {
+    expect(stage(1).querySelector("path.map-department > title")).toBeNull();
   });
 });
 
@@ -160,7 +144,7 @@ describe("MapStage gap step", () => {
 
   it("maps each class to its diverging token and hides nothing else", () => {
     expect(GAP_STEP).toBe(5);
-    expect(GAP_FILL).toEqual({ more: "var(--data-div-3)", less: "var(--data-div-1)", none: "var(--surface-3)" });
+    expect(GAP_FILL).toEqual({ more: "var(--data-div-3)", less: "url(#map-dots)", none: "var(--surface-3)" });
     expect(HATCH).toBe("url(#map-hatch)");
   });
 
@@ -177,6 +161,9 @@ describe("MapStage gap step", () => {
     for (const k of ["more", "less", "none"] as const)
       for (const m of byClass(k)) expect(m.getAttribute("fill")).toBe(GAP_FILL[k]);
     expect(c.querySelector("pattern#map-hatch")).not.toBeNull();
+    // Dots of the page colour on the teal: in greyscale the two marked classes differ by texture.
+    expect(c.querySelector("pattern#map-dots > rect")?.getAttribute("fill")).toBe("var(--data-div-1)");
+    expect(c.querySelectorAll("pattern#map-dots > circle")).toHaveLength(1);
   });
 
   it("keeps the departments as outlines on top and drops the lines and rail", () => {

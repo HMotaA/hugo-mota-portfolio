@@ -13,7 +13,7 @@ from src import part4_folds as pf
 from src import part4_score as sc
 from src.cli import arguments
 from src.dataset import locked_codes
-from src.run_inputs import guard
+from src.run_inputs import digest, guard
 from src.themes import load_config
 
 
@@ -57,6 +57,9 @@ def main(argv: list[str]) -> int:
     cells_path, dataset_csv, geo_csv, themes_json, test_json, workdir, out_dir = arguments(
         argv, "cells_path dataset_csv geo_csv themes_json test_json workdir out_dir"
     )
+    paths = {"cells": cells_path, "dataset": dataset_csv, "geo": geo_csv, "themes": themes_json,
+             "test_departments": test_json}
+    files = {name: digest(Path(path)) for name, path in paths.items()}
     test = locked_codes(test_json)
     cells = pd.read_parquet(cells_path)
     cells = cells[~cells["dep"].isin(test)]
@@ -90,9 +93,11 @@ def main(argv: list[str]) -> int:
     pd.DataFrame(steps).to_csv(out / "pasos.csv", index=False)
     pd.concat(rel, ignore_index=True).to_csv(out / "fiabilidad.csv", index=False)
     pd.DataFrame(members).to_csv(out / "mlp_miembros.csv", index=False)
+    folds = json.loads((work / "inputs.json").read_text(encoding="utf-8"))
     summary = {"ganador": win, "calificados": qualified, "recalibrados": [
         r["modelo"] for r in rows if r["version"] == "recalibrado"], "departamentos": len(dept["logistica"]),
-        "celdas": len(pred), "persona_anios": int(py.sum()), "eventos": int(ev.sum())}
+        "celdas": len(pred), "persona_anios": int(py.sum()), "eventos": int(ev.sum()),
+        "entradas": {"archivos_sha256": files, "partes": folds}}
     (out / "ganador.json").write_text(json.dumps(summary, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps(summary, sort_keys=True))  # noqa: T201 - one result line
     return 0

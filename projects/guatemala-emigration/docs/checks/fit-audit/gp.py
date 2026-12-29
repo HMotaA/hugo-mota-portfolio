@@ -1,7 +1,8 @@
 """Check D of RULE.md for the Gaussian processes: the study's fits against this file's own likelihood and more starts.
 
 Usage, from the project root (resumable, one file per fold in <scratch>/gp; fitted settings and error sums only):
-  .venv/bin/python docs/checks/fit-audit/gp.py run  <scratch> <processes> [text the id must contain]
+  .venv/bin/python docs/checks/fit-audit/gp.py run  <scratch> <processes> [set-version, e.g. PRED-e_lineal]
+  .venv/bin/python docs/checks/fit-audit/gp.py more <scratch> <processes> [the same]   100 more starts (clarification 3)
   .venv/bin/python docs/checks/fit-audit/gp.py rows <scratch>
 The likelihood is written here from its formula; the study uses scikit-learn's.
 """
@@ -10,6 +11,7 @@ The likelihood is written here from its formula; the study uses scikit-learn's.
 import json
 import os
 import sys
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -27,10 +29,11 @@ from sklearn.gaussian_process import GaussianProcessRegressor
 
 from src import compare as cp
 from src import predict_base as pb
-from src import predict_ml
+from src import predict_ml, step9
 from src.sensitivity import variants
 
 STARTS, LIMIT = 40, 0.1
+MORE = 100  # half of them random over the whole range the study allows
 VERSIONS = ("e", "e_lineal")
 
 
@@ -74,20 +77,25 @@ def frames() -> dict[str, dict]:
     """Return each published set of folds: its data, the extra history column if any, and the fold seeds."""
     data, geo, config = jb.tables()
     parents = set(pd.read_csv("data/crosswalk/crosswalk_2018_to_2002.csv")["cod_padre_2018"])
-    sys.path.insert(0, "docs/checks/municipal-history")
-    import common as c  # noqa: PLC0415 - a check's own module, found only after the line above
-
-    hist = c.with_history(c.counts("any"))[["muni_2002", c.HIST]]
     out = {
         ("PRED" if k == "base" else f"SENS-{k}"): {"data": v, "hist": None} for k, v in variants(data, parents).items()
     }
-    out["MH"] = {"data": data, "hist": hist}
+    if jb.has_history():
+        sys.path.insert(0, "docs/checks/municipal-history")
+        import common as c  # noqa: PLC0415 - a check's own module, found only after the line above
+
+        out["MH"] = {"data": data, "hist": c.with_history(c.counts("any"))[["muni_2002", c.HIST]]}
+    out["STEP9"] = {"data": data, "hist": None}  # its training side only: every development department
     return {k: v | {"geo": geo, "config": config} for k, v in out.items()}
 
 
-def fold(name: str, spec: dict, version: str, dept: int, seed: int) -> dict:
-    """Repeat the study's fit for one fold, then search from many starts with this file's likelihood."""
+def study(name: str, spec: dict, version: str, dept: int, seed: int, search: bool = True) -> dict:  # noqa: PLR0913
+    """Run the study's code for one fold and keep its regressor, its data and its predictions.
+
+    Without `search` the regressor is not optimised: only the data it was given are wanted.
+    """
     tr, te = pb.fold_frames(spec["data"], spec["geo"], spec["config"], dept)
+    te = tr.copy() if te.empty else te  # step 9: the 4 scored departments stay closed, so there is nothing to predict
     cols, linear = list(pb.INPUTS), [pb.EARLIER] if version == "e_lineal" else []
     if spec["hist"] is not None:
         tr, te = (f.merge(spec["hist"], on="muni_2002", how="left", validate="one_to_one") for f in (tr, te))
@@ -100,6 +108,7 @@ def fold(name: str, spec: dict, version: str, dept: int, seed: int) -> dict:
 
         def fit(self, x: np.ndarray, y: np.ndarray) -> "Spy":
             """Fit and keep."""
+            self.optimizer = self.optimizer if search else None
             box["gp"], box["x"], box["r"] = super().fit(x, y), x, y
             return self
 
@@ -111,6 +120,42 @@ def fold(name: str, spec: dict, version: str, dept: int, seed: int) -> dict:
     else:
         predict_ml.GaussianProcessRegressor, predict_ml.INPUTS = Spy, cols
         shown, _ = predict_ml.model_e(tr, te, seed, bool(linear))
+    return {
+        "gp": box["gp"],
+        "x": box["x"],
+        "r": box["r"],
+        "shown": shown,
+        "tr": tr,
+        "te": te,
+        "cols": cols,
+        "lin": linear,
+    }
+
+
+def predictions(like: Likelihood, theta: np.ndarray, d: dict) -> pd.DataFrame:
+    """Return this file's predictions for the held-out rows at some settings, with 90% intervals."""
+    tr, te, linear = d["tr"], d["te"], d["lin"]
+    mean, sd = like.predict(theta, pb.standardise(tr, te, [c for c in d["cols"] if c not in linear])[1])
+    base = np.zeros(len(te))
+    if linear:
+        y = pb.emp_logit(tr["y"].to_numpy(), tr["n"].to_numpy())
+        a, b = (np.column_stack([np.ones(len(f)), f[linear].to_numpy()]) for f in (tr, te))
+        base = b @ np.linalg.lstsq(a, y, rcond=None)[0]
+    out: pd.DataFrame = pb.interval(base + mean, sd)
+    return out
+
+
+def climb(like: Likelihood, start: np.ndarray) -> tuple[float, np.ndarray]:
+    """Maximise the likelihood from one start."""
+    options = {"maxiter": 2000, "ftol": 1e-12, "gtol": 1e-6}
+    o = minimize(like.value, start, jac=True, method="L-BFGS-B", bounds=like.bounds, options=options)
+    return -float(o.fun), o.x
+
+
+def fold(name: str, spec: dict, version: str, dept: int, seed: int) -> dict:
+    """Repeat the study's fit for one fold, then search from many starts with this file's likelihood."""
+    d = study(name, spec, version, dept, seed)
+    box, shown, te, cols, linear = d, d["shown"], d["te"], d["cols"], d["lin"]
     gp, inner = box["gp"], [c for c in cols if c not in linear]
     like = Likelihood(box["x"], box["r"], np.asarray(gp.alpha))
     old = -like.value(gp.kernel_.theta)[0]
@@ -120,24 +165,11 @@ def fold(name: str, spec: dict, version: str, dept: int, seed: int) -> dict:
     low, high = np.log([0.05, *[0.2] * len(inner), 0.001]), np.log([20, *[300.0] * len(inner), 2])
     best, theta, finals = old, gp.kernel_.theta, []
     for s in [gp.kernel_.theta, *rng.uniform(low, high, (STARTS, len(low)))]:
-        o = minimize(
-            like.value,
-            s,
-            jac=True,
-            method="L-BFGS-B",
-            bounds=like.bounds,
-            options={"maxiter": 2000, "ftol": 1e-12, "gtol": 1e-6},
-        )
-        finals.append(-float(o.fun))
-        if -o.fun > best + 1e-9:
-            best, theta = -float(o.fun), o.x
-    mean, sd = like.predict(theta, pb.standardise(tr, te, inner)[1])
-    base = np.zeros(len(te))
-    if linear:
-        y = pb.emp_logit(tr["y"].to_numpy(), tr["n"].to_numpy())
-        a, b = (np.column_stack([np.ones(len(f)), f[linear].to_numpy()]) for f in (tr, te))
-        base = b @ np.linalg.lstsq(a, y, rcond=None)[0]
-    new = pb.interval(base + mean, sd)
+        top, at = climb(like, s)
+        finals.append(top)
+        if top > best + 1e-9:
+            best, theta = top, at
+    new = predictions(like, theta, d)
     keep = te[["muni_2002", "y", "n"]].reset_index(drop=True).assign(departamento=dept)
     parts = [t.reset_index(drop=True).join(keep).assign(modelo=m) for t, m in ((shown, "old"), (new, "new"))]
     return {
@@ -149,6 +181,39 @@ def fold(name: str, spec: dict, version: str, dept: int, seed: int) -> dict:
     }
 
 
+def again(args: tuple) -> str:
+    """Search one fold from 100 more starts; where a better answer turns up, keep it and its predictions."""
+    name, spec, version, dept, seed, folder = args
+    path = Path(folder) / f"{name}-{version}-{dept:02d}.json"
+    r = json.loads(path.read_text(encoding="utf-8"))
+    if "more" in r:
+        return "kept"
+    d = study(name, spec, version, dept, seed, search=False)
+    like = Likelihood(d["x"], d["r"], np.asarray(d["gp"].alpha))
+    low, high = np.array(like.bounds).T
+    near = np.log([[0.05, *[0.2] * (len(low) - 2), 0.001], [20, *[300.0] * (len(low) - 2), 2]])
+    rng = np.random.default_rng([20261226, 3, dept, len(d["cols"]), len(d["lin"])])
+    starts = [*rng.uniform(*near, (MORE // 2, len(low))), *rng.uniform(low, high, (MORE // 2, len(low)))]
+    found = [climb(like, s) for s in starts]
+    top, theta = max(found, key=lambda f: f[0])
+    first = r["lml"][1]
+    best = max(top, first)
+    if top > first + 1e-4:
+        r["lml"][1], r["lengths"][1] = top, np.exp(theta[1:-1]).round(3).tolist()
+        table = path.with_suffix(".csv")
+        if table.exists():
+            t = pd.read_csv(table)
+            t.loc[t["modelo"] == "new", ["pred", "lo", "hi"]] = predictions(like, theta, d)[
+                ["pred", "lo", "hi"]
+            ].to_numpy()
+            t.to_csv(table, index=False)
+    reach = [sum(f[0] > best - LIMIT for f in part) for part in (found[: MORE // 2], found[MORE // 2 :])]
+    r["more"] = {"first_search": first, "near_reach": reach[0], "wide_reach": reach[1]}
+    path.with_suffix(".part").write_text(json.dumps(r) + "\n", encoding="utf-8")
+    path.with_suffix(".part").rename(path)
+    return f"{path.stem} published {r['lml'][0]:.3f}, 41 starts {first:.3f}, 100 more {top:.3f}; reach {reach}"
+
+
 def one(args: tuple) -> str:
     """Do one fold unless its file exists; predictions stay in the private scratch folder."""
     name, spec, version, dept, seed, folder = args
@@ -156,13 +221,15 @@ def one(args: tuple) -> str:
     if path.exists():
         return "kept"
     r = fold(name, spec, version, dept, seed)
-    r.pop("_pred").to_csv(path.with_suffix(".csv"), index=False)
+    pred = r.pop("_pred")
+    if name != "STEP9":
+        pred.to_csv(path.with_suffix(".csv"), index=False)
     path.with_suffix(".part").write_text(json.dumps(r) + "\n", encoding="utf-8")
     path.with_suffix(".part").rename(path)
     return f"{path.stem} {r['lml'][0]:.3f} -> {r['lml'][1]:.3f}"
 
 
-def run(scratch: Path, processes: int, text: str) -> None:
+def run(scratch: Path, processes: int, text: str, job: Callable[[tuple], str] = one) -> None:
     """Run every fold that is not done."""
     folder = scratch / "gp"
     folder.mkdir(parents=True, exist_ok=True)
@@ -170,6 +237,8 @@ def run(scratch: Path, processes: int, text: str) -> None:
     for name, spec in frames().items():
         depts = sorted(int(d) for d in spec["data"]["departamento"].unique())
         seeds = [int(s.generate_state(1)[0]) for s in np.random.SeedSequence(pb.SEED).spawn(4)[3].spawn(len(depts))]
+        if name == "STEP9":
+            depts, seeds = [step9.HELD], [step9.gp_seed()]
         jobs += [
             (name, spec, v, d, s, str(folder))
             for v in VERSIONS
@@ -177,7 +246,7 @@ def run(scratch: Path, processes: int, text: str) -> None:
             if text in f"{name}-{v}"
         ]
     with ProcessPoolExecutor(processes) as pool:
-        for i, line in enumerate(pool.map(one, jobs), 1):
+        for i, line in enumerate(pool.map(job, jobs), 1):
             sys.stdout.write(f"{i}/{len(jobs)} {line}\n")
             sys.stdout.flush()
 
@@ -194,6 +263,37 @@ def scores(files: list[Path], base: pd.DataFrame) -> pd.DataFrame:
     return s.join(g, how="left")
 
 
+def reached(g: dict) -> str:
+    """Say how many starts of the second search come within the limit of the best answer found, and what it added."""
+    m = g["more"]
+    text = f"best of {STARTS + 1 + MORE} starts; of the last {MORE}, {m['near_reach']} of {MORE // 2} near and "
+    text += f"{m['wide_reach']} of {MORE // 2} wide reach it"
+    late = g["lml"][1] - m["first_search"]
+    return text + (f"; the first {STARTS + 1} had missed it by {late:.3f}" if late > 0.01 else "")  # noqa: PLR2004
+
+
+def training_row(version: str, g: dict) -> dict:
+    """Return the row of step 9's fit on the 18 development departments."""
+    gap = g["lml"][1] - g["lml"][0]
+    note = f"training side only, fitted again on the 18 development departments; {reached(g)}"
+    if gap > LIMIT:
+        note += "; the effect on the 4 scored departments is unknown: their file stays closed"
+    return {
+        "fit_id": f"STEP9-{version}",
+        "doc": "docs/results-prediction.md",
+        "script": "src/step9.py",
+        "tool": "scikit-learn GaussianProcessRegressor, 10 restarts",
+        "criterion_published": round(g["lml"][0], 4),
+        "criterion_best": round(g["lml"][1], 4),
+        "component": "",
+        "sd_published": "",
+        "sd_checked": "",
+        "second_method": f"gp.py: own likelihood, L-BFGS-B, {STARTS + 1 + MORE} starts",
+        "verdict": "wrong" if gap > LIMIT else "ok",
+        "note": note,
+    }
+
+
 def rows(scratch: Path) -> None:
     """Write one row per fold and one per published set into <scratch>/rows/gp.csv."""
     out = []
@@ -205,6 +305,8 @@ def rows(scratch: Path) -> None:
         doc, script = sets.get(name, ("docs/results-prediction.md", "src/predict_ml.py (src/sensitivity.py)"))
         for v in VERSIONS:
             files = sorted((scratch / "gp").glob(f"{name}-{v}-??.json"))
+            if name == "STEP9" and files:
+                out.append(training_row(v, json.loads(files[0].read_text(encoding="utf-8"))))
             if len(files) != 18:  # noqa: PLR2004 - development departments
                 continue
             got = [json.loads(p.read_text(encoding="utf-8")) for p in files]
@@ -231,9 +333,9 @@ def rows(scratch: Path) -> None:
             sys.stdout.write(f"{name} {v}: {sum(g['lml'][1] - g['lml'][0] > LIMIT for g in got)} of 18 folds; {text}\n")
             for p, g in zip(files, got, strict=True):
                 gap = g["lml"][1] - g["lml"][0]
-                note = f"{g['starts_within_limit']} of {STARTS + 1} starts reach the best"
+                note = reached(g)
                 if gap > LIMIT:
-                    note += f"; all 18 folds at their best: {text}"
+                    note += f"; all 18 folds at the best found: {text}"
                 out.append(
                     {
                         "fit_id": f"GP-{p.stem}",
@@ -245,7 +347,7 @@ def rows(scratch: Path) -> None:
                         "component": "",
                         "sd_published": "",
                         "sd_checked": "",
-                        "second_method": f"gp.py: own likelihood, L-BFGS-B, {STARTS + 1} starts",
+                        "second_method": f"gp.py: own likelihood, L-BFGS-B, {STARTS + 1 + MORE} starts",
                         "verdict": "wrong" if gap > LIMIT else "ok",
                         "note": note,
                     }
@@ -255,7 +357,7 @@ def rows(scratch: Path) -> None:
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "run":
-        run(Path(sys.argv[2]), int(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else "")  # noqa: PLR2004
+    if sys.argv[1] in {"run", "more"}:
+        run(Path(sys.argv[2]), int(sys.argv[3]), "".join(sys.argv[4:]), one if sys.argv[1] == "run" else again)
     else:
         rows(Path(sys.argv[2]))

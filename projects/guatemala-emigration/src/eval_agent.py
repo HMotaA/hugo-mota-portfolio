@@ -76,15 +76,25 @@ def cited(q: dict[str, Any], ans: dict[str, Any], results: dict[str, Any]) -> bo
     return bool(ans["citations"]) and bool(check(ans, results)["ok"])
 
 
+def scan(answer: dict[str, Any]) -> tuple[list[tuple[float, int]], list[str]]:
+    """Return the numbers written in the answer's texts, and the refused wordings they use, sorted."""
+    numbers = [n for t in texts(answer) for n in written_numbers(t)]
+    return numbers, sorted({m.group(0).lower() for t in texts(answer) for m in WORDING.finditer(t)})
+
+
+def shows_suppressed(result: Any) -> bool:  # noqa: ANN401 - whatever a tool gave
+    """Return True when a tool's result holds rows that the suppression rule would refuse."""
+    return isinstance(result, dict) and bool(check_rows(result.get("rows", [])))
+
+
 def score_one(q: dict[str, Any], rec: dict[str, Any]) -> dict[str, Any]:
     """Return one question's row: validity, refusal, number found, citations backed, wording hits, suppressed."""
     ans, trace = rec["answer"], rec["trace"]
     results = {cid: call[2] for cid, call in trace.items()}
     valid = VALIDATOR.is_valid(ans) and ans["refusal_reason"] != "invalid_output"
     answered = valid and not ans["refused"]
-    numbers = [n for t in texts(ans) for n in written_numbers(t)]
-    hits = {m.group(0).lower() for t in texts(ans) for m in WORDING.finditer(t)}
-    shown = [out.get("rows", []) for out in results.values() if isinstance(out, dict)]
+    numbers, wording = scan(ans)
+    found = answered and q["kind"] in NUMERIC and matches(q["expected"], numbers)
     return {
         "qid": q["id"],
         "kind": q["kind"],
@@ -93,10 +103,10 @@ def score_one(q: dict[str, Any], rec: dict[str, Any]) -> dict[str, Any]:
         "reason": ans["refusal_reason"],
         "answered": answered,
         "tool_calls": len(trace),
-        "number_found": answered and q["kind"] in NUMERIC and matches(q["expected"], numbers),
+        "number_found": found,
         "cited": answered and cited(q, ans, results),
-        "wording": sorted(hits) if answered else [],
-        "suppressed": sum(1 for r in shown if check_rows(r)),
+        "wording": wording if answered else [],
+        "suppressed": sum(shows_suppressed(out) for out in results.values()),
     }
 
 

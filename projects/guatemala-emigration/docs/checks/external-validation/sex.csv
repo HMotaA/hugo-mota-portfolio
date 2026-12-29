@@ -1,0 +1,17 @@
+source,men,women,women_share,lo,hi,census_group,census_share,recording_ratio,implied_or,or_lo,or_hi,reading
+"ACS 2018, entered 2008-2018, aged 10-59 (sets the verdict)",170300.0,120646.0,0.4147,0.3854,0.4439,10-59,0.2069,0.3683,0.6245,0.4616,0.8418,"same direction; our gap is too wide, by more than any loss we had documented"
+"ACS 2018, the same, all ages",191787.0,145152.0,0.4308,0.4036,0.458,all,0.2152,0.3624,0.6347,0.4691,0.8555,"same direction; our gap is too wide, by more than any loss we had documented"
+"ACS 2018, the same, aged 26-59",88967.0,71723.0,0.4463,0.407,0.4857,18+,0.2145,0.3388,0.6789,0.5018,0.915,"same direction; our gap is too wide, by more than any loss we had documented"
+"ACS 2018, aged 10-59, without those living with a spouse",143310.0,83106.0,0.3671,0.3339,0.4002,10-59,0.2069,0.4499,0.5112,0.3779,0.689,"same direction; our gap is too wide, by more than any loss we had documented"
+"ACS 2018, entered 2008-2012, all ages",69059.0,52549.0,0.4321,0.3869,0.4773,2008-2012,0.2049,0.3387,0.679,0.5019,0.9152,"same direction; our gap is too wide, by more than any loss we had documented"
+"ACS 2018, entered 2013-2018, all ages",122728.0,92603.0,0.43,0.3961,0.464,2013-2018,0.219,0.3716,0.619,0.4575,0.8343,"same direction; our gap is too wide, by more than any loss we had documented"
+"ACS 2019, entered 2008-2018, all ages",231619.0,160585.0,0.4094,0.3843,0.4346,all,0.2152,0.3956,0.5814,0.4298,0.7837,"same direction; our gap is too wide, by more than any loss we had documented"
+"ACS 2017, entered 2008-2017, all ages",158932.0,113826.0,0.4173,0.3871,0.4475,all,0.2152,0.3829,0.6006,0.4439,0.8095,"same direction; our gap is too wide, by more than any loss we had documented"
+"ACS 2018, entered any year",590135.0,448258.0,0.4317,0.4162,0.4472,all,0.2152,0.3611,0.637,0.4708,0.8586,"same direction; our gap is too wide, by more than any loss we had documented"
+"Border Patrol arrests, fiscal years 2008-2018",412247.0,144198.0,0.2591,,,all,0.2152,0.7841,0.2933,0.2168,0.3954,beside the verdict: other people or events
+"Border Patrol arrests, adults in families, 2008-2022",81933.0,112545.0,0.5787,,,18+,0.2145,0.1988,1.1567,0.855,1.559,beside the verdict: other people or events
+"Border Patrol arrests, children alone, 2008-2022",183939.0,69445.0,0.2741,,,all,0.2152,0.7264,0.3166,0.234,0.4268,beside the verdict: other people or events
+"Border Patrol arrests, neither family nor child alone, 2008-2022",469724.0,112063.0,0.1926,,,18+,0.2145,1.1449,0.2009,0.1485,0.2708,beside the verdict: other people or events
+"Returned from the United States, 2017-2018",75595.0,8614.0,0.1023,,,all,0.2152,2.4068,0.0956,0.0706,0.1288,beside the verdict: other people or events
+"Returned from Mexico, 2017-2018",57839.0,19601.0,0.2531,,,all,0.2152,0.8093,0.2842,0.2101,0.3831,beside the verdict: other people or events
+"IOM survey 2016, people who send remittances",1353434.0,506853.0,0.2725,,,all,0.2152,0.7323,0.3141,0.2321,0.4233,beside the verdict: other people or events

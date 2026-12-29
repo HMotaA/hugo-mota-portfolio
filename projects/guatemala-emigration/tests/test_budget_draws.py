@@ -237,3 +237,19 @@ def test_real_report_first_draws_keep_every_total() -> None:
             sums[(r["cuadro"], r["departamento"], r["variable"])] += values[r["cell_id"]]
         assert all(total == checks[k] for k, total in sums.items())
         assert sum(v is None for v in values.values()) == 0
+
+
+@pytest.mark.parametrize("movable", [True, False])
+def test_a_nan_published_value_is_refused_by_name(movable: bool) -> None:
+    """An empty cell is null in the index. A NaN is damage: drawing over it hides it, and make_draw calls it changed."""
+    cells = [_cell("A1", "Z", 0, "a", 5), _cell("A1", "Z", 1, "a", 6), _cell("A1", "Z", 2, "a", None)]
+    cells[0]["value"] = float("nan")
+    cand = {"A1|Z|0|a": ([5, 8], [0.5, 0.5])} if movable else {}
+    with pytest.raises(ValueError, match=r"^A1\|Z\|0\|a: the published value is NaN"):
+        bd.draw_column(np.random.default_rng(1), cells, cand, 11)
+
+
+def test_a_column_with_nothing_to_draw_is_never_counted_as_kept() -> None:
+    """Its cells miss the printed total, but no draw was tried and given up."""
+    cells = [_cell("A1", "Z", 0, "a", 5), _cell("A1", "Z", 1, "a", 6)]
+    assert bd.draw_column(np.random.default_rng(1), cells, {}, 12) == ({}, False)

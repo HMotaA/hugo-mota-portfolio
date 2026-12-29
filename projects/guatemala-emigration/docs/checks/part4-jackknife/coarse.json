@@ -1,0 +1,13 @@
+{
+ "mismas_sd_mayor_diferencia_de_coeficiente": 1e-05,
+ "mismas_sd_razon_ee": [
+  0.99995,
+  1.00004
+ ],
+ "criterio_que_faltaba": [
+  0.02116,
+  0.2229
+ ],
+ "otros_arranques_criterio": 1e-05,
+ "otros_arranques_coeficiente": 0.00023
+}

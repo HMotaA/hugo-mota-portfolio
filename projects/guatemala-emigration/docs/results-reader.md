@@ -76,7 +76,7 @@ blind, not a test):
 | A whole, clean number read wrong | 1 |
 
 In this one non-blind look, the judge saw a box that cuts the number or holds no digit in 20 of the 28 misses. A
-reader cannot see a digit the crop does not hold, and every M1 reader read the same crops, but this look is not a
+reader cannot see a digit the crop does not hold, and every M1 reader but the whole-row one read the same crops, but this look is not a
 measurement of cause. The scripted error types (`reports/reader/error_types.csv`) count 8 dropped digits, 8
 substitutions, 4 extra digits, 4 other, 3 empty readings and 1
 separator error. Twenty crops, drawn with a seed, are in
@@ -93,13 +93,13 @@ compute, crop loading excluded). Vision OCR took 4.4 seconds and Qwen about 1,48
 - The 38 test pages were held out from training and early stopping, but their labels were read in M1 to score other
   readers; they are not a sealed holdout (`docs/prereg-reader.md`, Locked data).
 - Section 3 is one look by the judge after results, not a blind or repeated count; it explains the misses, it does
-  not re-score them. The box problem is M1's and affects every reader; fixing boxes needs a dated change made before
+  not re-score them. The box problem is M1's and affects every reader of single crops; fixing boxes needs a dated change made before
   new readings (`scan-to-verified-table` section 4).
 - The scan is not of the best quality; that is a possible factor in every reader's accuracy, not measured here.
 - Training stderr was captured to `models/reader/logs/` and was empty (0 bytes) for every run. The capture was
   proved after the run: one warning marked planted was appended to each log through the same interpreter and
   redirect, and the scanner found all 12 (card row C1, flagged).
-- Validation error spiked for one epoch in four of the five runs (for example 1.13 at epoch 10 of the run
+- Validation error had one-epoch spikes in four of the five runs (for example 1.13 at epoch 10 of the run
   without A1) and recovered the next epoch; training keeps the best epoch's weights, so no final model comes from a
   spiked epoch (card row C2).
 
