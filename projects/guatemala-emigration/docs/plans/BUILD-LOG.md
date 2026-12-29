@@ -1423,3 +1423,12 @@ Each study committed its rule before its numbers. Methods are named in full in e
   place of the row total. The index and the dataset were first rebuilt from the old values, byte for byte; then only 6 cells of each differ.
 - **Asked for nine, done six:** the three of Suchitepéquez have no reading from the network, because it trained on their page.
 - **Checked:** the M1 scorer, the two-error rate and the reader's R1 and R4 on the new key. No verdict changes.
+
+### Links to a section, and the note on women and men (2026-12-29)
+
+- **Who:** a Claude agent wrote the code, the words and the tests. No local model ran.
+- **Method:** the browser's layout-shift entries and the section's position in every frame, at 8 widths, with one data file held back; string tests that tie the note's figures to the tables.
+- **Tests first:** the nine browser tests of the opening and the tests of the note failed on the old code.
+- **One older browser test changed:** it held the page's offset under 400 px after the reader scrolled. The page now opens on the section, so the test holds what the reader sees still, to 1 px.
+- **Tried and dropped:** correcting the position only after the layout (it painted one wrong frame), and leaving the later sections in sight (the browser counted them as moved).
+- **Not done:** Safari, Firefox, a screen reader; no new reader has read the note.

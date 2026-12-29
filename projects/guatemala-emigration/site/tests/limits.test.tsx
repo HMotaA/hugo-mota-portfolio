@@ -47,7 +47,7 @@ describe("Limits", () => {
     expect(container.querySelector(".limits-role")?.textContent).toBe(ROLE);
     const doc = readFileSync(resolve(process.cwd(), "../docs/how-the-coder-was-judged.md"), "utf8").replace(/\s+/g, " ");
     // Key words only, on both sides.
-    for (const text of [doc, ROLE]) for (const w of ["Most of", "Qwen", "Claude Code", "the plans", "the tests", "judged every result"]) expect(text).toContain(w);
+    for (const text of [doc, ROLE]) for (const w of ["Qwen", "wrote most of the study's main code", "until 26 December 2026", "Claude Code", "the plans", "the tests", "judged every Qwen result", "has written all new code since, including most of the check scripts"]) expect(text).toContain(w);
   });
 
   it("links each method document on the base branch, and every linked file exists in the repo", () => {

@@ -322,3 +322,14 @@ footer nav li + li::before {
 nav a[aria-current="page"] {
   text-decoration-thickness: var(--space-focus-ring-width);
 }
+
+/* The page opened on a section's own address and holds it in place while data arrives (hashTarget.ts). Until then the
+   section fills the screen, and what comes after it, below the screen, is hidden so that it is not seen to jump. */
+[data-opening][data-load="loading"] {
+  min-height: 100vh;
+}
+
+[data-opening] ~ *,
+main:has([data-opening]) ~ footer {
+  visibility: hidden;
+}

@@ -31,6 +31,74 @@ afterEach(() => {
   scrolled.mockClear();
   window.location.hash = "";
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+/** A fresh visit, as the browser reports it; the ResizeObserver only counts, for jsdom lays nothing out. */
+function visit(type: string): void {
+  vi.spyOn(performance, "getEntriesByType").mockReturnValue([{ type } as unknown as PerformanceEntry]);
+  vi.stubGlobal("ResizeObserver", class {
+    observe = () => undefined;
+    disconnect = () => undefined;
+  });
+}
+
+describe("scrollToHashTarget on a fresh visit", () => {
+  const opening = () => document.querySelector("[data-opening]")?.id;
+
+  it("opens on the section at once, holds it while the ones above load, and then lets go", async () => {
+    visit("navigate");
+    window.location.hash = "#b";
+    await tick();
+    cancel = scrollToHashTarget(page());
+    expect(scrolled.mock.calls).toEqual([["b", { behavior: "instant", block: "start" }]]);
+    expect(opening()).toBe("b");
+    settle("b");
+    await tick();
+    expect(scrolled).toHaveBeenCalledTimes(2);
+    expect(opening()).toBe("b");
+    settle("a");
+    await vi.waitFor(() => {
+      expect(opening()).toBeUndefined();
+    });
+    const calls = scrolled.mock.calls.length;
+    settle("c");
+    await tick();
+    expect(scrolled).toHaveBeenCalledTimes(calls);
+  });
+
+  it.each(["wheel", "touchmove", "pointerdown", "keydown"])("lets go at a %s and leaves the page alone", async (type) => {
+    visit("navigate");
+    window.location.hash = "#b";
+    await tick();
+    cancel = scrollToHashTarget(page());
+    window.dispatchEvent(new Event(type));
+    expect(opening()).toBeUndefined();
+    settle("a");
+    settle("b");
+    await tick();
+    expect(scrolled).toHaveBeenCalledTimes(1);
+  });
+
+  it("lets go when the reader drags the scrollbar", async () => {
+    visit("navigate");
+    window.location.hash = "#b";
+    await tick();
+    cancel = scrollToHashTarget(page());
+    const b = document.getElementById("b");
+    if (b) b.getBoundingClientRect = () => new DOMRect(0, 500, 100, 100);
+    window.dispatchEvent(new Event("scroll"));
+    expect(opening()).toBeUndefined();
+  });
+
+  it.each(["reload", "back_forward"])("waits for the data after a %s, which has a position of its own", async (type) => {
+    visit(type);
+    window.location.hash = "#b";
+    await tick();
+    cancel = scrollToHashTarget(page());
+    expect(scrolled).not.toHaveBeenCalled();
+    expect(opening()).toBeUndefined();
+  });
 });
 
 describe("scrollToHashTarget", () => {

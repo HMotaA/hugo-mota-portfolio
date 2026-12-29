@@ -42,6 +42,8 @@ alone, missed by 3.45 points on average. The best model gained 0.32 points (95% 
 - **A municipality's own record does better** (exploratory, computed after): its share for 2002–2007 would
   miss by 2.04 points instead of 3.45. It comes from the same 2018 census, so it is not a forecast. Uneven reporting
   could explain part of the gain, roughly a fifth at the unevenness the census suggests.
+- **With that record known, the 2002 conditions do add** (exploratory, computed after): a model with both does 0.64 points better than the
+  record alone (0.35 to 0.94), over the bar. It is still not a forecast, and reporting that is uneven along those conditions could look the same.
 
 ### 2. The urban share is the firmest association, still only suggestive, and leans on one department
 
@@ -136,8 +138,8 @@ These are people still abroad in 2018 ([Part 4](docs/results-part4.md)).
 
 - **Easy cells:** on a sample whose columns already added up, the local Qwen model misread 2.8% and Claude 2.2%, against a bar of 0.5%.
 - **Hard cells:** Qwen got 151 of 209 right and Claude 150 of 187.
-- **So neither reads alone.** The printed totals can't catch misreads that cancel: 21 such cells were corrected, and 3 more look
-  wrong and are still published (no model uses them).
+- **So neither reads alone.** Of 21 misread cells corrected later, 15 broke a printed row total. The other 6 have no row total, and their
+  errors cancelled in the column: a network trained here disagreed, and blind re-readings settled it. 3 more look wrong and are still published (no model uses them).
 - **A network trained on the Mac** misread 28 of 2,500 cells (1.12%), missed its 1.0% bar and is not used.
 
 **"Ask the study"** ([results](docs/results-agent.md)), a local model that answers from the published tables

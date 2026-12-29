@@ -1,0 +1,4 @@
+interval,settings,good_in_all,good_without_heavy,heavy_against_cautious,width_in_closest,chosen
+"map refitted, percentile",6,False,False,-11.1,4.511,False
+"map refitted, spread",6,False,False,-9.9,5.509,False
+cautious interval,6,False,True,0.0,10.722,True

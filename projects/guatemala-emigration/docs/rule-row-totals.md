@@ -39,3 +39,5 @@ readers has seen them. They stay as published and are listed as doubtful.
 The six were first noticed because the network differed from us, so its agreement is not a fresh confirmation; the blind
 readers are. The simple SVM baseline gives the new value in four of the six and a third number in the two of Santa Rosa. Claude
 Code also looked at the nine crops, knowing the values: all nine look like the new ones.
+
+**Note, 2026-12-29:** Hugo approved this amendment. It is in force since that day (`docs/data-decisions.md` D-44).

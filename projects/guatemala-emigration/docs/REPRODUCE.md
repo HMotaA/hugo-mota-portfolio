@@ -19,7 +19,7 @@ The study and its findings are in the [README](../README.md). Paths in this page
 | Path | What |
 |---|---|
 | [`docs/plan-emigration-drivers.md`](plan-emigration-drivers.md) | The approved plan: four parts, the models and the rules that pick between them |
-| `docs/prereg-*.md`, `docs/rule-*.md`, `docs/design-part*.md` | The rules, each committed before its result |
+| `docs/prereg-*.md`, `docs/rule-*.md`, `docs/design-part*.md` | The rules, each committed before its result, except where a file's own disclosure or amendment says otherwise (for example `rule-full-cov.md` and `rule-row-totals.md`); [departures from the rules](checks/rules-audit/README.md) |
 | `docs/results-*.md`, `docs/ds-audit-*.md` | The results, and the audit cards with the evidence for each check |
 | [`docs/data-decisions.md`](data-decisions.md) | Every data decision with the number behind it |
 | [`data/ine2002/`](../data/ine2002/) | The 2002 report's annex tables, extracted from a scan and checked against its own printed totals |
@@ -76,10 +76,12 @@ Most commands start 6 to 18 processes; the number is `WORKERS` at the top of the
 | `reports/dag_checks.csv` | `python -m src.dagchecks D G T config/dag_implications.json OUT/dag_checks.csv` | the same bytes |
 | `reports/espacial/` | `python -m src.spatial D G T data/derived/vecinos_2002.csv src/spatial.R OUT` | the same bytes |
 | `reports/espacial_knn5/` | `python -m src.spatial D G T data/derived/vecinos_knn5_dev.csv src/spatial.R OUT` | the same bytes |
-| `reports/residuos/` | `python -m src.residual_checks D G T data/derived/vecinos_2002.csv src/spatial.R OUT` | the same bytes, except the cells hidden in `efectos.csv` |
-| `reports/part2_models.csv`, `reports/prediccion/puntajes.csv`, `comparacion.csv` | `python -m scripts.reproduce` | no result recorded here; step 2 above prints PASS or every difference |
-| The other files of `reports/prediccion/` | `python -m src.compare D G T src/glmm_pred.R data/derived/vecinos_2002.csv OUT`, then `python -m src.summaries OUT` and `python -m src.mde OUT/predicciones.csv OUT/mde.json` | not repeated in this run; from the published predictions both refuse, because counts are hidden there |
-| `reports/semillas/gp_*`, `reports/sensibilidad/`, `reports/espacial_estabilidad/` | `src.seed_check`, `src.sensitivity`, `src.spatial_refits` with `src.spatial_stability`; the arguments are in each `main` | not repeated in this run |
+| `reports/residuos/` | `python -m src.residual_checks D G T data/derived/vecinos_2002.csv src/spatial.R OUT` | the same bytes, after `scripts/mask_municipal.py` for `efectos.csv` |
+| `reports/part2_models.csv`, `reports/prediccion/puntajes.csv`, `comparacion.csv` | `python -m scripts.reproduce 2` | PASS, in 83 minutes with 2 processes on a busy Mac |
+| The other files of `reports/prediccion/` | `python -m src.compare D G T src/glmm_pred.R data/derived/vecinos_2002.csv OUT`, then `python -m src.summaries OUT` and `python -m src.mde OUT/predicciones.csv OUT/mde.json` | the same bytes, after `scripts/mask_municipal.py`. From the published predictions the last two refuse, because counts are hidden there |
+| `reports/prediccion/posthoc_d_mae*` | `python -m src.predict_ml_posthoc D G T PRED/predicciones.csv OUT`, with `PRED` the folder that `src.compare` wrote | the same bytes, after `scripts/mask_municipal.py` |
+| `reports/semillas/gp_predicciones.csv`, `gp_puntajes.csv` | `python -m src.seed_check gp D G T OUT` | the same bytes, after `scripts/mask_municipal.py` |
+| `reports/sensibilidad/`, `reports/espacial_estabilidad/` | `src.sensitivity`, `src.spatial_refits` with `src.spatial_stability`; the arguments are in each `main` | not repeated in this run |
 | `reports/tipos_municipios/razon.csv`, `razon.json` | `python scripts/type_ratio.py` (writes in place) | the same bytes |
 | `reports/extraction/`, `results/extraction/` | `python scripts/m1_score.py OUT`; `python scripts/m1_compensating.py` (writes in place) | two wrong readings fewer for each reader, because the answer key was corrected twice later ([why](checks/m1-rescore/README.md)) |
 | `reports/budget/claims.csv`, `results/budget/` | the four commands of [results-error-budget.md](results-error-budget.md#reproduce), without the refits | the same verdicts; 37 draws move a cell, not 40 (corrected key), and the best gain is 0.32, to two decimals |

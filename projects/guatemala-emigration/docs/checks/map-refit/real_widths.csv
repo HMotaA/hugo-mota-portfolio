@@ -1,0 +1,6 @@
+interval,groups,median_upper_over_lower,median_width_over_published,median_width_over_cautious,observed_rate_inside_percent,corrected_rate_inside_percent
+"map refitted, percentile",250,2.329,0.929,0.714,66.4,100.0
+"map refitted, spread",250,2.672,1.065,0.824,86.0,100.0
+published procedure (map fixed),250,2.432,0.965,0.736,68.0,100.0
+cautious interval,250,3.272,1.309,1.0,91.6,100.0
+published (R),250,2.525,1.0,0.764,72.0,100.0

@@ -24,13 +24,13 @@ export const METHOD: readonly { path: string; text: string }[] = [
   { path: "docs/results-extraction.md", text: "Rebuilding the 2002 census from its scans" },
   { path: "docs/results-error-budget.md", text: "How much reading errors could move the results" },
   { path: "docs/results-agent.md", text: "The assistant's one run on closed questions, and its scores" },
-  { path: "docs/how-the-coder-was-judged.md", text: "How the code written by a local model was judged" },
+  { path: "docs/how-the-coder-was-judged.md", text: "Who wrote the code, and how the local model's part was judged" },
   { path: "src/suppress.py", text: "The publication rule, as code" },
 ];
 
 // Who did what, in the words of docs/how-the-coder-was-judged.md.
 export const ROLE =
-  "Most of the code was written by Qwen, an AI model run locally. Claude Code, another AI, wrote the plans and the tests and judged every result.";
+  "Qwen, an AI model run locally, wrote most of the study's main code until 26 December 2026. Claude Code, another AI, wrote the plans and the tests, judged every Qwen result, and has written all new code since, including most of the check scripts.";
 
 /** The closing section: the study's limits as a list, then one link per method document. */
 export function Limits() {
