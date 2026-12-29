@@ -112,3 +112,17 @@ second thousand of the other arms, in the order of the rule.
 
 Also added after `a` and `c` were read: the column `coverage_of_own_mean` (does the interval contain the average of its own estimates?), to tell an
 interval that is too narrow from one that aims at another quantity. It decides nothing.
+
+# Second addendum, 2026-12-27, 00:05: slopes tied to the level of the department
+
+Written after all results above were known and an independent review had been read, and before any dataset of this arm. The
+reviewer simulated slopes that correlate −0.7 with the department's level and got 92.2% for earlier emigration and 93.2%
+for Mayan identity with the recommended interval, so this arm tests a weakness that is already suspected.
+
+**The arm `g_tied`:** everything as in `c_match`, but each of the three slopes (women, education, Mayan identity) correlates −0.7 with the
+department's own effect: where more people leave, the slope is lower. 2,000 datasets, arm code 12, same seeds rule.
+
+**Reading.** All 13 terms and all intervals are reported, whatever they show. The arm joins the deciding arms for the statement "this interval
+holds": a term under 93% here is named in the README as one where the recommended interval is too narrow if slopes are tied to the level. The recommended
+interval changes for that term only if another of the first four covers at least 93% in all the deciding arms, this one included; then the README names both. The real
+data cannot say how strong this correlation is with 18 departments, so −0.7 is a stress value, not an estimate.
