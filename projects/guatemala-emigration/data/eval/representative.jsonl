@@ -1,0 +1,2500 @@
+{"cell_id": "A10|Quetzaltenango|14|solo_renta_jubilacion", "stratum": "A|1-2|flat"}
+{"cell_id": "A10|Quetzaltenango|1|solo_renta_jubilacion", "stratum": "A|1-2|flat"}
+{"cell_id": "A10|Suchitepéquez|7|solo_renta_jubilacion", "stratum": "A|1-2|flat"}
+{"cell_id": "A11|Escuintla|12|desocupada_primera_vez", "stratum": "A|1-2|flat"}
+{"cell_id": "A11|Escuintla|3|ocupada", "stratum": "A|1-2|flat"}
+{"cell_id": "A11|Escuintla|7|cuenta_propia", "stratum": "A|1-2|flat"}
+{"cell_id": "A11|Escuintla|8|familiar_no_remunerado", "stratum": "A|1-2|flat"}
+{"cell_id": "A11|Escuintla|9|cuenta_propia", "stratum": "A|1-2|flat"}
+{"cell_id": "A11|Santa Rosa|10|categoria_total", "stratum": "A|1-2|flat"}
+{"cell_id": "A11|Santa Rosa|1|familiar_no_remunerado", "stratum": "A|1-2|flat"}
+{"cell_id": "A11|Santa Rosa|6|desocupada_trabajo_antes", "stratum": "A|1-2|flat"}
+{"cell_id": "A11|Santa Rosa|8|desocupada_trabajo_antes", "stratum": "A|1-2|flat"}
+{"cell_id": "A11|Sololá|12|desocupada_trabajo_antes", "stratum": "A|1-2|flat"}
+{"cell_id": "A11|Sololá|16|familiar_no_remunerado", "stratum": "A|1-2|flat"}
+{"cell_id": "A11|Sololá|17|desocupada_trabajo_antes", "stratum": "A|1-2|flat"}
+{"cell_id": "A11|Sololá|18|desocupada_primera_vez", "stratum": "A|1-2|flat"}
+{"cell_id": "A11|Totonicapán|1|desocupada_trabajo_antes", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Alta Verapaz|11|pert_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Alta Verapaz|12|idioma_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Alta Verapaz|12|pert_otra", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Alta Verapaz|14|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Alta Verapaz|3|idioma_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Alta Verapaz|3|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Alta Verapaz|3|pert_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Alta Verapaz|6|idioma_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Alta Verapaz|9|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Baja Verapaz|1|idioma_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Baja Verapaz|2|pert_otra", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Baja Verapaz|4|idioma_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Baja Verapaz|5|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Baja Verapaz|7|pert_otra", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|0|idioma_otro", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|0|pert_otra", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|10|idioma_otro", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|13|idioma_espanol", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|14|pert_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|15|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|17|idioma_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|17|pert_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|1|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|20|pert_otra", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|21|idioma_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|22|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|25|idioma_otro", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|25|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|27|idioma_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|2|idioma_otro", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|4|idioma_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|4|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|5|pert_otra", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|7|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|7|pert_otra", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|7|pert_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|8|idioma_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|9|idioma_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Huehuetenango|9|idioma_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Petén|3|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Petén|4|idioma_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Petén|4|idioma_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Petén|9|idioma_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Petén|9|idioma_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|0|pert_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|11|idioma_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|12|idioma_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|12|pert_otra", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|14|idioma_otro", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|15|idioma_otro", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|15|pert_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|17|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|17|pert_otra", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|18|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|20|idioma_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|20|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|20|pert_otra", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|3|pert_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|4|idioma_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|4|pert_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|5|pert_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|8|idioma_otro", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|Quiché|8|idioma_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|San Marcos|0|idioma_otro", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|San Marcos|0|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|San Marcos|12|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|San Marcos|13|idioma_maya", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|San Marcos|14|idioma_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|San Marcos|17|idioma_otro", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|San Marcos|19|idioma_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|San Marcos|19|pert_otra", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|San Marcos|22|idioma_otro", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|San Marcos|28|idioma_otro", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|San Marcos|4|idioma_otro", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|San Marcos|4|idioma_xinka", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|San Marcos|5|idioma_otro", "stratum": "A|1-2|flat"}
+{"cell_id": "A2|San Marcos|5|pert_garifuna", "stratum": "A|1-2|flat"}
+{"cell_id": "A3|Huehuetenango|15|hermano", "stratum": "A|1-2|flat"}
+{"cell_id": "A3|Huehuetenango|20|hermano", "stratum": "A|1-2|flat"}
+{"cell_id": "A3|Huehuetenango|21|suegro_suegra", "stratum": "A|1-2|flat"}
+{"cell_id": "A3|Huehuetenango|24|suegro_suegra", "stratum": "A|1-2|flat"}
+{"cell_id": "A3|Huehuetenango|29|padre_madre", "stratum": "A|1-2|flat"}
+{"cell_id": "A3|Huehuetenango|6|suegro_suegra", "stratum": "A|1-2|flat"}
+{"cell_id": "A3|San Marcos|10|no_parientes", "stratum": "A|1-2|flat"}
+{"cell_id": "A3|San Marcos|18|suegro_suegra", "stratum": "A|1-2|flat"}
+{"cell_id": "A3|San Marcos|25|no_parientes", "stratum": "A|1-2|flat"}
+{"cell_id": "A3|San Marcos|2|suegro_suegra", "stratum": "A|1-2|flat"}
+{"cell_id": "A3|San Marcos|7|no_parientes", "stratum": "A|1-2|flat"}
+{"cell_id": "A3|San Marcos|9|suegro_suegra", "stratum": "A|1-2|flat"}
+{"cell_id": "A4|Huehuetenango|23|esc_preprimaria", "stratum": "A|1-2|flat"}
+{"cell_id": "A4|San Marcos|7|esc_preprimaria", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|10|causa_no_le_gusta", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|12|causa_padres_no_quieren", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|13|causa_tiene_que_trabajar", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|16|causa_quehaceres_hogar", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|17|causa_padres_no_quieren", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|18|causa_ya_termino", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|19|causa_quehaceres_hogar", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|1|causa_quehaceres_hogar", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|20|causa_tiene_que_trabajar", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|22|causa_ya_termino", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|2|causa_padres_no_quieren", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|4|causa_no_le_gusta", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|5|causa_otra", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|6|causa_no_hay_escuela", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|7|causa_falta_dinero", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|7|causa_no_le_gusta", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|7|causa_tiene_que_trabajar", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Quetzaltenango|8|causa_ya_termino", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Retalhuleu|2|causa_no_hay_escuela", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Retalhuleu|5|causa_no_hay_escuela", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Retalhuleu|7|causa_no_hay_escuela", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Retalhuleu|7|causa_padres_no_quieren", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Suchitepéquez|11|causa_padres_no_quieren", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Suchitepéquez|11|inasist_total_7_14", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Suchitepéquez|14|causa_padres_no_quieren", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Suchitepéquez|15|causa_falta_dinero", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Suchitepéquez|16|causa_ya_termino", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Suchitepéquez|1|causa_padres_no_quieren", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Suchitepéquez|6|causa_ya_termino", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Suchitepéquez|8|causa_no_hay_escuela", "stratum": "A|1-2|flat"}
+{"cell_id": "A5|Suchitepéquez|8|causa_ya_termino", "stratum": "A|1-2|flat"}
+{"cell_id": "A6|Escuintla|9|desocupada_primera_vez", "stratum": "A|1-2|flat"}
+{"cell_id": "A6|Santa Rosa|0|desocupada_trabajo_antes", "stratum": "A|1-2|flat"}
+{"cell_id": "A6|Santa Rosa|13|desocupada_primera_vez", "stratum": "A|1-2|flat"}
+{"cell_id": "A6|Sololá|12|desocupada_trabajo_antes", "stratum": "A|1-2|flat"}
+{"cell_id": "A6|Sololá|15|divorciado_separado", "stratum": "A|1-2|flat"}
+{"cell_id": "A6|Sololá|1|divorciado_separado", "stratum": "A|1-2|flat"}
+{"cell_id": "A6|Sololá|3|desocupada_primera_vez", "stratum": "A|1-2|flat"}
+{"cell_id": "A6|Sololá|5|desocupada_trabajo_antes", "stratum": "A|1-2|flat"}
+{"cell_id": "A6|Totonicapán|1|desocupada_trabajo_antes", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Alta Verapaz|11|r09_administracion_publica_defensa", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Alta Verapaz|11|r12_organizaciones_extraterritoriales", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Alta Verapaz|13|r10_ensenanza", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Alta Verapaz|13|r13_no_especificada", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Alta Verapaz|2|r13_no_especificada", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Alta Verapaz|6|r10_ensenanza", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Alta Verapaz|6|r13_no_especificada", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Alta Verapaz|7|r13_no_especificada", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Baja Verapaz|4|r07_transporte_almacenamiento_comunicaciones", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Baja Verapaz|5|r13_no_especificada", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Baja Verapaz|7|r02_minas_canteras", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Baja Verapaz|7|r08_financieros_seguros_inmuebles_servicios_empresas", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Baja Verapaz|7|r09_administracion_publica_defensa", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|10|r13_no_especificada", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|12|r04_electricidad_gas_agua", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|14|r10_ensenanza", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|17|r04_electricidad_gas_agua", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|21|r06_comercio_restaurantes_hoteles", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|22|r04_electricidad_gas_agua", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|22|r12_organizaciones_extraterritoriales", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|23|r04_electricidad_gas_agua", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|27|r13_no_especificada", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|28|r06_comercio_restaurantes_hoteles", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|2|r09_administracion_publica_defensa", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|30|r08_financieros_seguros_inmuebles_servicios_empresas", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|4|r12_organizaciones_extraterritoriales", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|6|r04_electricidad_gas_agua", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|6|r09_administracion_publica_defensa", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Huehuetenango|8|r07_transporte_almacenamiento_comunicaciones", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Petén|5|r08_financieros_seguros_inmuebles_servicios_empresas", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Petén|6|r12_organizaciones_extraterritoriales", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Petén|8|r02_minas_canteras", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Quiché|10|r02_minas_canteras", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Quiché|11|r02_minas_canteras", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Quiché|11|r09_administracion_publica_defensa", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Quiché|13|r04_electricidad_gas_agua", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Quiché|14|r04_electricidad_gas_agua", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Quiché|16|r05_construccion", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Quiché|17|r12_organizaciones_extraterritoriales", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Quiché|18|r11_servicios_comunales_sociales_personales", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Quiché|1|r08_financieros_seguros_inmuebles_servicios_empresas", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Quiché|20|r10_ensenanza", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|Quiché|6|r03_industria_manufacturera", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|San Marcos|10|r10_ensenanza", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|San Marcos|15|r02_minas_canteras", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|San Marcos|23|r05_construccion", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|San Marcos|26|r13_no_especificada", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|San Marcos|2|r13_no_especificada", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|San Marcos|3|r08_financieros_seguros_inmuebles_servicios_empresas", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|San Marcos|3|r09_administracion_publica_defensa", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|San Marcos|4|r08_financieros_seguros_inmuebles_servicios_empresas", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|San Marcos|5|r02_minas_canteras", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|San Marcos|5|r04_electricidad_gas_agua", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|San Marcos|7|r10_ensenanza", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|San Marcos|7|r11_servicios_comunales_sociales_personales", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|San Marcos|8|r06_comercio_restaurantes_hoteles", "stratum": "A|1-2|flat"}
+{"cell_id": "A8|San Marcos|9|r07_transporte_almacenamiento_comunicaciones", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|10|o01_directivos_poder_ejecutivo_legislativo", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|10|o04_empleados_oficina", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|10|o08_operadores_maquinas_montadores", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|10|o10_fuerzas_armadas", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|11|o10_fuerzas_armadas", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|12|o04_empleados_oficina", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|14|o04_empleados_oficina", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|15|o10_fuerzas_armadas", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|19|o10_fuerzas_armadas", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|1|o10_fuerzas_armadas", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|21|o05_servicios_y_vendedores", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|22|o04_empleados_oficina", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|22|o10_fuerzas_armadas", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|24|o03_tecnicos_nivel_medio", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|24|o08_operadores_maquinas_montadores", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|25|o01_directivos_poder_ejecutivo_legislativo", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|26|o01_directivos_poder_ejecutivo_legislativo", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|28|o05_servicios_y_vendedores", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|29|o10_fuerzas_armadas", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|5|o10_fuerzas_armadas", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|6|o02_profesionales_cientificos_intelectuales", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|6|o10_fuerzas_armadas", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|8|o08_operadores_maquinas_montadores", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|9|o02_profesionales_cientificos_intelectuales", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|Huehuetenango|9|o08_operadores_maquinas_montadores", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|San Marcos|13|o03_tecnicos_nivel_medio", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|San Marcos|19|o01_directivos_poder_ejecutivo_legislativo", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|San Marcos|19|o04_empleados_oficina", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|San Marcos|23|o04_empleados_oficina", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|San Marcos|25|o05_servicios_y_vendedores", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|San Marcos|25|o08_operadores_maquinas_montadores", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|San Marcos|27|o05_servicios_y_vendedores", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|San Marcos|28|o10_fuerzas_armadas", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|San Marcos|3|o02_profesionales_cientificos_intelectuales", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|San Marcos|3|o04_empleados_oficina", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|San Marcos|4|o03_tecnicos_nivel_medio", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|San Marcos|7|o01_directivos_poder_ejecutivo_legislativo", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|San Marcos|8|o05_servicios_y_vendedores", "stratum": "A|1-2|flat"}
+{"cell_id": "A9|San Marcos|8|o10_fuerzas_armadas", "stratum": "A|1-2|flat"}
+{"cell_id": "A10|Retalhuleu|1|solo_renta_jubilacion", "stratum": "A|3|flat"}
+{"cell_id": "A10|Retalhuleu|3|solo_estudio", "stratum": "A|3|flat"}
+{"cell_id": "A10|Suchitepéquez|11|solo_estudio", "stratum": "A|3|flat"}
+{"cell_id": "A10|Suchitepéquez|17|solo_estudio", "stratum": "A|3|flat"}
+{"cell_id": "A11|Escuintla|11|activa_total", "stratum": "A|3|flat"}
+{"cell_id": "A11|Escuintla|12|empleado", "stratum": "A|3|flat"}
+{"cell_id": "A11|Santa Rosa|0|cuenta_propia", "stratum": "A|3|flat"}
+{"cell_id": "A11|Santa Rosa|11|activa_total", "stratum": "A|3|flat"}
+{"cell_id": "A11|Santa Rosa|13|familiar_no_remunerado", "stratum": "A|3|flat"}
+{"cell_id": "A11|Santa Rosa|1|empleado", "stratum": "A|3|flat"}
+{"cell_id": "A11|Santa Rosa|2|empleado", "stratum": "A|3|flat"}
+{"cell_id": "A11|Santa Rosa|3|familiar_no_remunerado", "stratum": "A|3|flat"}
+{"cell_id": "A11|Santa Rosa|4|activa_total", "stratum": "A|3|flat"}
+{"cell_id": "A11|Santa Rosa|7|categoria_total", "stratum": "A|3|flat"}
+{"cell_id": "A11|Sololá|0|familiar_no_remunerado", "stratum": "A|3|flat"}
+{"cell_id": "A11|Sololá|13|categoria_total", "stratum": "A|3|flat"}
+{"cell_id": "A11|Sololá|13|inactiva", "stratum": "A|3|flat"}
+{"cell_id": "A11|Sololá|14|categoria_total", "stratum": "A|3|flat"}
+{"cell_id": "A11|Sololá|15|inactiva", "stratum": "A|3|flat"}
+{"cell_id": "A11|Sololá|17|activa_total", "stratum": "A|3|flat"}
+{"cell_id": "A11|Sololá|2|inactiva", "stratum": "A|3|flat"}
+{"cell_id": "A11|Totonicapán|3|ocupada", "stratum": "A|3|flat"}
+{"cell_id": "A11|Totonicapán|5|cuenta_propia", "stratum": "A|3|flat"}
+{"cell_id": "A1|Chimaltenango|1|edad_60_64", "stratum": "A|3|flat"}
+{"cell_id": "A1|Chimaltenango|9|edad_15_17", "stratum": "A|3|flat"}
+{"cell_id": "A1|Chiquimula|6|edad_60_64", "stratum": "A|3|flat"}
+{"cell_id": "A1|El Progreso|1|edad_15_17", "stratum": "A|3|flat"}
+{"cell_id": "A1|Guatemala|10|edad_60_64", "stratum": "A|3|flat"}
+{"cell_id": "A1|Jalapa|4|edad_60_64", "stratum": "A|3|flat"}
+{"cell_id": "A1|Jalapa|6|edad_60_64", "stratum": "A|3|flat"}
+{"cell_id": "A1|Jutiapa|11|edad_60_64", "stratum": "A|3|flat"}
+{"cell_id": "A1|Jutiapa|12|edad_60_64", "stratum": "A|3|flat"}
+{"cell_id": "A1|Jutiapa|15|edad_60_64", "stratum": "A|3|flat"}
+{"cell_id": "A1|Jutiapa|2|edad_60_64", "stratum": "A|3|flat"}
+{"cell_id": "A1|Jutiapa|7|edad_0_6", "stratum": "A|3|flat"}
+{"cell_id": "A1|Sacatepéquez|15|edad_65_mas", "stratum": "A|3|flat"}
+{"cell_id": "A1|Sacatepéquez|15|edad_7_14", "stratum": "A|3|flat"}
+{"cell_id": "A1|Sacatepéquez|4|edad_60_64", "stratum": "A|3|flat"}
+{"cell_id": "A1|Sacatepéquez|5|edad_60_64", "stratum": "A|3|flat"}
+{"cell_id": "A1|Sacatepéquez|6|edad_65_mas", "stratum": "A|3|flat"}
+{"cell_id": "A1|Sacatepéquez|8|edad_65_mas", "stratum": "A|3|flat"}
+{"cell_id": "A1|Zacapa|1|edad_65_mas", "stratum": "A|3|flat"}
+{"cell_id": "A2|Alta Verapaz|7|pert_ladina", "stratum": "A|3|flat"}
+{"cell_id": "A2|Baja Verapaz|5|pert_otra", "stratum": "A|3|flat"}
+{"cell_id": "A2|Huehuetenango|22|no_indigena", "stratum": "A|3|flat"}
+{"cell_id": "A2|Huehuetenango|27|idioma_espanol", "stratum": "A|3|flat"}
+{"cell_id": "A2|Petén|10|pert_maya", "stratum": "A|3|flat"}
+{"cell_id": "A2|Quiché|10|pert_ladina", "stratum": "A|3|flat"}
+{"cell_id": "A2|Quiché|16|idioma_espanol", "stratum": "A|3|flat"}
+{"cell_id": "A2|San Marcos|10|pert_maya", "stratum": "A|3|flat"}
+{"cell_id": "A2|San Marcos|2|indigena", "stratum": "A|3|flat"}
+{"cell_id": "A2|San Marcos|2|pert_maya", "stratum": "A|3|flat"}
+{"cell_id": "A3|Huehuetenango|10|padre_madre", "stratum": "A|3|flat"}
+{"cell_id": "A3|Huehuetenango|12|padre_madre", "stratum": "A|3|flat"}
+{"cell_id": "A3|Huehuetenango|13|padre_madre", "stratum": "A|3|flat"}
+{"cell_id": "A3|Huehuetenango|17|hermano", "stratum": "A|3|flat"}
+{"cell_id": "A3|Huehuetenango|17|padre_madre", "stratum": "A|3|flat"}
+{"cell_id": "A3|Huehuetenango|18|hermano", "stratum": "A|3|flat"}
+{"cell_id": "A3|Huehuetenango|1|otro_pariente", "stratum": "A|3|flat"}
+{"cell_id": "A3|Huehuetenango|20|yerno_nuera", "stratum": "A|3|flat"}
+{"cell_id": "A3|Huehuetenango|24|padre_madre", "stratum": "A|3|flat"}
+{"cell_id": "A3|Huehuetenango|28|nieto", "stratum": "A|3|flat"}
+{"cell_id": "A3|Huehuetenango|6|no_parientes", "stratum": "A|3|flat"}
+{"cell_id": "A3|Huehuetenango|8|padre_madre", "stratum": "A|3|flat"}
+{"cell_id": "A3|Huehuetenango|8|yerno_nuera", "stratum": "A|3|flat"}
+{"cell_id": "A3|San Marcos|11|yerno_nuera", "stratum": "A|3|flat"}
+{"cell_id": "A3|San Marcos|18|padre_madre", "stratum": "A|3|flat"}
+{"cell_id": "A3|San Marcos|22|otro_pariente", "stratum": "A|3|flat"}
+{"cell_id": "A3|San Marcos|27|jefe_hogar", "stratum": "A|3|flat"}
+{"cell_id": "A3|San Marcos|27|nieto", "stratum": "A|3|flat"}
+{"cell_id": "A3|San Marcos|2|otro_pariente", "stratum": "A|3|flat"}
+{"cell_id": "A3|San Marcos|2|yerno_nuera", "stratum": "A|3|flat"}
+{"cell_id": "A3|San Marcos|4|hermano", "stratum": "A|3|flat"}
+{"cell_id": "A3|San Marcos|4|otro_pariente", "stratum": "A|3|flat"}
+{"cell_id": "A3|San Marcos|6|padre_madre", "stratum": "A|3|flat"}
+{"cell_id": "A3|San Marcos|7|padre_madre", "stratum": "A|3|flat"}
+{"cell_id": "A4|Huehuetenango|0|esc_preprimaria", "stratum": "A|3|flat"}
+{"cell_id": "A4|Huehuetenango|13|esc_preprimaria", "stratum": "A|3|flat"}
+{"cell_id": "A4|Huehuetenango|15|esc_preprimaria", "stratum": "A|3|flat"}
+{"cell_id": "A4|Huehuetenango|23|esc_superior", "stratum": "A|3|flat"}
+{"cell_id": "A4|Huehuetenango|29|esc_preprimaria", "stratum": "A|3|flat"}
+{"cell_id": "A4|Huehuetenango|4|esc_media_4_7", "stratum": "A|3|flat"}
+{"cell_id": "A4|Huehuetenango|5|esc_preprimaria", "stratum": "A|3|flat"}
+{"cell_id": "A4|San Marcos|13|esc_media_1_3", "stratum": "A|3|flat"}
+{"cell_id": "A4|San Marcos|21|esc_media_4_7", "stratum": "A|3|flat"}
+{"cell_id": "A4|San Marcos|25|esc_media_4_7", "stratum": "A|3|flat"}
+{"cell_id": "A4|San Marcos|27|esc_media_1_3", "stratum": "A|3|flat"}
+{"cell_id": "A4|San Marcos|8|esc_media_4_7", "stratum": "A|3|flat"}
+{"cell_id": "A5|Quetzaltenango|0|causa_falta_dinero", "stratum": "A|3|flat"}
+{"cell_id": "A5|Quetzaltenango|16|causa_otra", "stratum": "A|3|flat"}
+{"cell_id": "A5|Quetzaltenango|18|causa_falta_dinero", "stratum": "A|3|flat"}
+{"cell_id": "A5|Quetzaltenango|18|causa_otra", "stratum": "A|3|flat"}
+{"cell_id": "A5|Quetzaltenango|20|causa_falta_dinero", "stratum": "A|3|flat"}
+{"cell_id": "A5|Quetzaltenango|21|causa_no_le_gusta", "stratum": "A|3|flat"}
+{"cell_id": "A5|Quetzaltenango|21|inasist_total_7_14", "stratum": "A|3|flat"}
+{"cell_id": "A5|Quetzaltenango|3|causa_falta_dinero", "stratum": "A|3|flat"}
+{"cell_id": "A5|Retalhuleu|6|causa_otra", "stratum": "A|3|flat"}
+{"cell_id": "A5|Suchitepéquez|0|causa_tiene_que_trabajar", "stratum": "A|3|flat"}
+{"cell_id": "A5|Suchitepéquez|12|causa_no_hay_escuela", "stratum": "A|3|flat"}
+{"cell_id": "A5|Suchitepéquez|15|causa_no_le_gusta", "stratum": "A|3|flat"}
+{"cell_id": "A5|Suchitepéquez|19|causa_no_le_gusta", "stratum": "A|3|flat"}
+{"cell_id": "A5|Suchitepéquez|1|causa_falta_dinero", "stratum": "A|3|flat"}
+{"cell_id": "A5|Suchitepéquez|3|causa_falta_dinero", "stratum": "A|3|flat"}
+{"cell_id": "A5|Suchitepéquez|7|causa_no_le_gusta", "stratum": "A|3|flat"}
+{"cell_id": "A6|Escuintla|4|divorciado_separado", "stratum": "A|3|flat"}
+{"cell_id": "A6|Escuintla|5|divorciado_separado", "stratum": "A|3|flat"}
+{"cell_id": "A6|Santa Rosa|12|divorciado_separado", "stratum": "A|3|flat"}
+{"cell_id": "A6|Santa Rosa|6|viudo", "stratum": "A|3|flat"}
+{"cell_id": "A6|Sololá|12|viudo", "stratum": "A|3|flat"}
+{"cell_id": "A6|Sololá|15|soltero", "stratum": "A|3|flat"}
+{"cell_id": "A6|Sololá|16|viudo", "stratum": "A|3|flat"}
+{"cell_id": "A6|Sololá|17|viudo", "stratum": "A|3|flat"}
+{"cell_id": "A6|Sololá|8|unido", "stratum": "A|3|flat"}
+{"cell_id": "A6|Totonicapán|3|divorciado_separado", "stratum": "A|3|flat"}
+{"cell_id": "A6|Totonicapán|3|viudo", "stratum": "A|3|flat"}
+{"cell_id": "A6|Totonicapán|5|viudo", "stratum": "A|3|flat"}
+{"cell_id": "A6|Totonicapán|7|unido", "stratum": "A|3|flat"}
+{"cell_id": "A7|Chimaltenango|10|familiar_no_remunerado", "stratum": "A|3|flat"}
+{"cell_id": "A7|Chimaltenango|12|patrono", "stratum": "A|3|flat"}
+{"cell_id": "A7|Chimaltenango|8|familiar_no_remunerado", "stratum": "A|3|flat"}
+{"cell_id": "A7|Chimaltenango|8|patrono", "stratum": "A|3|flat"}
+{"cell_id": "A7|Chiquimula|2|empleado_publico", "stratum": "A|3|flat"}
+{"cell_id": "A7|Chiquimula|7|patrono", "stratum": "A|3|flat"}
+{"cell_id": "A7|Chiquimula|9|activa_mujeres", "stratum": "A|3|flat"}
+{"cell_id": "A7|El Progreso|1|empleado_privado", "stratum": "A|3|flat"}
+{"cell_id": "A7|El Progreso|1|empleado_publico", "stratum": "A|3|flat"}
+{"cell_id": "A7|El Progreso|3|activa_mujeres", "stratum": "A|3|flat"}
+{"cell_id": "A7|El Progreso|3|empleado_publico", "stratum": "A|3|flat"}
+{"cell_id": "A7|El Progreso|7|activa_mujeres", "stratum": "A|3|flat"}
+{"cell_id": "A7|Guatemala|10|familiar_no_remunerado", "stratum": "A|3|flat"}
+{"cell_id": "A7|Guatemala|11|inactiva_hombres", "stratum": "A|3|flat"}
+{"cell_id": "A7|Guatemala|12|familiar_no_remunerado", "stratum": "A|3|flat"}
+{"cell_id": "A7|Guatemala|3|empleado_publico", "stratum": "A|3|flat"}
+{"cell_id": "A7|Jalapa|4|cuenta_propia", "stratum": "A|3|flat"}
+{"cell_id": "A7|Jutiapa|10|empleado_privado", "stratum": "A|3|flat"}
+{"cell_id": "A7|Jutiapa|14|empleado_publico", "stratum": "A|3|flat"}
+{"cell_id": "A7|Jutiapa|5|empleado_privado", "stratum": "A|3|flat"}
+{"cell_id": "A7|Jutiapa|9|empleado_privado", "stratum": "A|3|flat"}
+{"cell_id": "A7|Sacatepéquez|14|familiar_no_remunerado", "stratum": "A|3|flat"}
+{"cell_id": "A7|Sacatepéquez|5|patrono", "stratum": "A|3|flat"}
+{"cell_id": "A7|Sacatepéquez|8|patrono", "stratum": "A|3|flat"}
+{"cell_id": "A7|Zacapa|1|patrono", "stratum": "A|3|flat"}
+{"cell_id": "A7|Zacapa|2|familiar_no_remunerado", "stratum": "A|3|flat"}
+{"cell_id": "A7|Zacapa|4|empleado_publico", "stratum": "A|3|flat"}
+{"cell_id": "A7|Zacapa|7|activa_mujeres", "stratum": "A|3|flat"}
+{"cell_id": "A7|Zacapa|7|inactiva_hombres", "stratum": "A|3|flat"}
+{"cell_id": "A8|Alta Verapaz|11|r03_industria_manufacturera", "stratum": "A|3|flat"}
+{"cell_id": "A8|Alta Verapaz|14|r11_servicios_comunales_sociales_personales", "stratum": "A|3|flat"}
+{"cell_id": "A8|Alta Verapaz|2|r10_ensenanza", "stratum": "A|3|flat"}
+{"cell_id": "A8|Alta Verapaz|5|r06_comercio_restaurantes_hoteles", "stratum": "A|3|flat"}
+{"cell_id": "A8|Alta Verapaz|8|r13_no_especificada", "stratum": "A|3|flat"}
+{"cell_id": "A8|Baja Verapaz|0|r08_financieros_seguros_inmuebles_servicios_empresas", "stratum": "A|3|flat"}
+{"cell_id": "A8|Baja Verapaz|2|r10_ensenanza", "stratum": "A|3|flat"}
+{"cell_id": "A8|Baja Verapaz|7|r05_construccion", "stratum": "A|3|flat"}
+{"cell_id": "A8|Baja Verapaz|7|r06_comercio_restaurantes_hoteles", "stratum": "A|3|flat"}
+{"cell_id": "A8|Huehuetenango|0|r13_no_especificada", "stratum": "A|3|flat"}
+{"cell_id": "A8|Huehuetenango|11|r08_financieros_seguros_inmuebles_servicios_empresas", "stratum": "A|3|flat"}
+{"cell_id": "A8|Huehuetenango|17|r05_construccion", "stratum": "A|3|flat"}
+{"cell_id": "A8|Huehuetenango|1|r11_servicios_comunales_sociales_personales", "stratum": "A|3|flat"}
+{"cell_id": "A8|Huehuetenango|22|r06_comercio_restaurantes_hoteles", "stratum": "A|3|flat"}
+{"cell_id": "A8|Huehuetenango|22|r11_servicios_comunales_sociales_personales", "stratum": "A|3|flat"}
+{"cell_id": "A8|Huehuetenango|25|r11_servicios_comunales_sociales_personales", "stratum": "A|3|flat"}
+{"cell_id": "A8|Huehuetenango|26|r08_financieros_seguros_inmuebles_servicios_empresas", "stratum": "A|3|flat"}
+{"cell_id": "A8|Petén|10|r05_construccion", "stratum": "A|3|flat"}
+{"cell_id": "A8|Petén|10|r11_servicios_comunales_sociales_personales", "stratum": "A|3|flat"}
+{"cell_id": "A8|Petén|4|r06_comercio_restaurantes_hoteles", "stratum": "A|3|flat"}
+{"cell_id": "A8|Petén|4|r10_ensenanza", "stratum": "A|3|flat"}
+{"cell_id": "A8|Petén|5|r09_administracion_publica_defensa", "stratum": "A|3|flat"}
+{"cell_id": "A8|Petén|7|r11_servicios_comunales_sociales_personales", "stratum": "A|3|flat"}
+{"cell_id": "A8|Petén|8|r05_construccion", "stratum": "A|3|flat"}
+{"cell_id": "A8|Petén|8|r07_transporte_almacenamiento_comunicaciones", "stratum": "A|3|flat"}
+{"cell_id": "A8|Quiché|12|r13_no_especificada", "stratum": "A|3|flat"}
+{"cell_id": "A8|Quiché|14|r05_construccion", "stratum": "A|3|flat"}
+{"cell_id": "A8|Quiché|14|r11_servicios_comunales_sociales_personales", "stratum": "A|3|flat"}
+{"cell_id": "A8|Quiché|2|r01_agricultura_caza_silvicultura_pesca", "stratum": "A|3|flat"}
+{"cell_id": "A8|Quiché|5|r07_transporte_almacenamiento_comunicaciones", "stratum": "A|3|flat"}
+{"cell_id": "A8|Quiché|5|r10_ensenanza", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|0|r08_financieros_seguros_inmuebles_servicios_empresas", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|10|r03_industria_manufacturera", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|11|r03_industria_manufacturera", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|11|r06_comercio_restaurantes_hoteles", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|11|r10_ensenanza", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|12|r05_construccion", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|13|r03_industria_manufacturera", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|14|r11_servicios_comunales_sociales_personales", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|15|r08_financieros_seguros_inmuebles_servicios_empresas", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|22|r03_industria_manufacturera", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|25|r03_industria_manufacturera", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|2|r03_industria_manufacturera", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|2|r05_construccion", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|3|r10_ensenanza", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|4|r05_construccion", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|6|r05_construccion", "stratum": "A|3|flat"}
+{"cell_id": "A8|San Marcos|9|r03_industria_manufacturera", "stratum": "A|3|flat"}
+{"cell_id": "A9|Huehuetenango|10|o07_oficiales_operarios_artesanos", "stratum": "A|3|flat"}
+{"cell_id": "A9|Huehuetenango|12|o07_oficiales_operarios_artesanos", "stratum": "A|3|flat"}
+{"cell_id": "A9|Huehuetenango|14|o07_oficiales_operarios_artesanos", "stratum": "A|3|flat"}
+{"cell_id": "A9|Huehuetenango|16|o08_operadores_maquinas_montadores", "stratum": "A|3|flat"}
+{"cell_id": "A9|Huehuetenango|1|o02_profesionales_cientificos_intelectuales", "stratum": "A|3|flat"}
+{"cell_id": "A9|Huehuetenango|1|o04_empleados_oficina", "stratum": "A|3|flat"}
+{"cell_id": "A9|Huehuetenango|27|total", "stratum": "A|3|flat"}
+{"cell_id": "A9|Huehuetenango|2|o03_tecnicos_nivel_medio", "stratum": "A|3|flat"}
+{"cell_id": "A9|Huehuetenango|2|o06_agricultores_calificados", "stratum": "A|3|flat"}
+{"cell_id": "A9|Huehuetenango|5|o05_servicios_y_vendedores", "stratum": "A|3|flat"}
+{"cell_id": "A9|San Marcos|11|o05_servicios_y_vendedores", "stratum": "A|3|flat"}
+{"cell_id": "A9|San Marcos|17|o08_operadores_maquinas_montadores", "stratum": "A|3|flat"}
+{"cell_id": "A9|San Marcos|21|o06_agricultores_calificados", "stratum": "A|3|flat"}
+{"cell_id": "A9|San Marcos|6|o05_servicios_y_vendedores", "stratum": "A|3|flat"}
+{"cell_id": "A10|Quetzaltenango|10|inactiva_total", "stratum": "A|4|flat"}
+{"cell_id": "A10|Quetzaltenango|15|solo_quehaceres_hogar", "stratum": "A|4|flat"}
+{"cell_id": "A10|Quetzaltenango|16|solo_estudio", "stratum": "A|4|flat"}
+{"cell_id": "A10|Quetzaltenango|17|no_trabajo", "stratum": "A|4|flat"}
+{"cell_id": "A10|Quetzaltenango|2|solo_quehaceres_hogar", "stratum": "A|4|flat"}
+{"cell_id": "A10|Quetzaltenango|7|inactiva_total", "stratum": "A|4|flat"}
+{"cell_id": "A10|Retalhuleu|4|solo_quehaceres_hogar", "stratum": "A|4|flat"}
+{"cell_id": "A10|Retalhuleu|8|solo_quehaceres_hogar", "stratum": "A|4|flat"}
+{"cell_id": "A10|Suchitepéquez|10|no_trabajo", "stratum": "A|4|flat"}
+{"cell_id": "A10|Suchitepéquez|12|no_trabajo", "stratum": "A|4|flat"}
+{"cell_id": "A10|Suchitepéquez|14|no_trabajo", "stratum": "A|4|flat"}
+{"cell_id": "A10|Suchitepéquez|15|inactiva_total", "stratum": "A|4|flat"}
+{"cell_id": "A10|Suchitepéquez|4|no_trabajo", "stratum": "A|4|flat"}
+{"cell_id": "A10|Suchitepéquez|5|solo_quehaceres_hogar", "stratum": "A|4|flat"}
+{"cell_id": "A10|Suchitepéquez|7|no_trabajo", "stratum": "A|4|flat"}
+{"cell_id": "A10|Suchitepéquez|9|solo_estudio", "stratum": "A|4|flat"}
+{"cell_id": "A11|Escuintla|0|categoria_total", "stratum": "A|4|flat"}
+{"cell_id": "A11|Escuintla|10|pob_7_14", "stratum": "A|4|flat"}
+{"cell_id": "A11|Escuintla|3|inactiva", "stratum": "A|4|flat"}
+{"cell_id": "A11|Escuintla|5|pob_7_14", "stratum": "A|4|flat"}
+{"cell_id": "A11|Escuintla|7|inactiva", "stratum": "A|4|flat"}
+{"cell_id": "A11|Santa Rosa|10|pob_7_14", "stratum": "A|4|flat"}
+{"cell_id": "A11|Santa Rosa|5|inactiva", "stratum": "A|4|flat"}
+{"cell_id": "A11|Sololá|14|inactiva", "stratum": "A|4|flat"}
+{"cell_id": "A11|Sololá|14|pob_7_14", "stratum": "A|4|flat"}
+{"cell_id": "A11|Sololá|5|categoria_total", "stratum": "A|4|flat"}
+{"cell_id": "A11|Sololá|9|pob_7_14", "stratum": "A|4|flat"}
+{"cell_id": "A11|Totonicapán|5|categoria_total", "stratum": "A|4|flat"}
+{"cell_id": "A11|Totonicapán|5|ocupada", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chimaltenango|0|edad_65_mas", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chimaltenango|14|edad_15_17", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chimaltenango|1|edad_0_6", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chimaltenango|1|edad_15_17", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chimaltenango|3|edad_15_17", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chimaltenango|3|edad_7_14", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chimaltenango|4|edad_18_59", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chimaltenango|4|rural", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chimaltenango|6|edad_0_6", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chimaltenango|7|urbana", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chiquimula|10|edad_18_59", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chiquimula|1|poblacion_total", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chiquimula|2|urbana", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chiquimula|4|edad_15_17", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chiquimula|5|mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A1|Chiquimula|7|mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A1|El Progreso|0|edad_0_6", "stratum": "A|4|flat"}
+{"cell_id": "A1|El Progreso|0|edad_15_17", "stratum": "A|4|flat"}
+{"cell_id": "A1|El Progreso|0|edad_7_14", "stratum": "A|4|flat"}
+{"cell_id": "A1|El Progreso|1|rural", "stratum": "A|4|flat"}
+{"cell_id": "A1|El Progreso|3|edad_7_14", "stratum": "A|4|flat"}
+{"cell_id": "A1|El Progreso|5|urbana", "stratum": "A|4|flat"}
+{"cell_id": "A1|El Progreso|7|rural", "stratum": "A|4|flat"}
+{"cell_id": "A1|Guatemala|12|edad_0_6", "stratum": "A|4|flat"}
+{"cell_id": "A1|Guatemala|16|edad_15_17", "stratum": "A|4|flat"}
+{"cell_id": "A1|Guatemala|8|edad_15_17", "stratum": "A|4|flat"}
+{"cell_id": "A1|Izabal|2|edad_15_17", "stratum": "A|4|flat"}
+{"cell_id": "A1|Izabal|2|edad_65_mas", "stratum": "A|4|flat"}
+{"cell_id": "A1|Jalapa|1|edad_65_mas", "stratum": "A|4|flat"}
+{"cell_id": "A1|Jalapa|6|edad_0_6", "stratum": "A|4|flat"}
+{"cell_id": "A1|Jutiapa|10|edad_65_mas", "stratum": "A|4|flat"}
+{"cell_id": "A1|Jutiapa|12|mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A1|Jutiapa|16|mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A1|Jutiapa|1|edad_15_17", "stratum": "A|4|flat"}
+{"cell_id": "A1|Jutiapa|1|edad_18_59", "stratum": "A|4|flat"}
+{"cell_id": "A1|Jutiapa|2|edad_65_mas", "stratum": "A|4|flat"}
+{"cell_id": "A1|Jutiapa|4|edad_15_17", "stratum": "A|4|flat"}
+{"cell_id": "A1|Jutiapa|5|hombres", "stratum": "A|4|flat"}
+{"cell_id": "A1|Jutiapa|8|edad_0_6", "stratum": "A|4|flat"}
+{"cell_id": "A1|Jutiapa|8|edad_18_59", "stratum": "A|4|flat"}
+{"cell_id": "A1|Jutiapa|8|poblacion_total", "stratum": "A|4|flat"}
+{"cell_id": "A1|Sacatepéquez|12|edad_0_6", "stratum": "A|4|flat"}
+{"cell_id": "A1|Sacatepéquez|13|edad_18_59", "stratum": "A|4|flat"}
+{"cell_id": "A1|Sacatepéquez|14|mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A1|Sacatepéquez|14|poblacion_total", "stratum": "A|4|flat"}
+{"cell_id": "A1|Sacatepéquez|1|rural", "stratum": "A|4|flat"}
+{"cell_id": "A1|Sacatepéquez|5|edad_0_6", "stratum": "A|4|flat"}
+{"cell_id": "A1|Sacatepéquez|6|urbana", "stratum": "A|4|flat"}
+{"cell_id": "A1|Sacatepéquez|7|edad_18_59", "stratum": "A|4|flat"}
+{"cell_id": "A1|Sacatepéquez|8|edad_7_14", "stratum": "A|4|flat"}
+{"cell_id": "A1|Sacatepéquez|9|hombres", "stratum": "A|4|flat"}
+{"cell_id": "A1|Zacapa|0|edad_15_17", "stratum": "A|4|flat"}
+{"cell_id": "A1|Zacapa|4|edad_7_14", "stratum": "A|4|flat"}
+{"cell_id": "A1|Zacapa|5|poblacion_total", "stratum": "A|4|flat"}
+{"cell_id": "A1|Zacapa|7|hombres", "stratum": "A|4|flat"}
+{"cell_id": "A2|Alta Verapaz|13|pert_ladina", "stratum": "A|4|flat"}
+{"cell_id": "A2|Alta Verapaz|2|pert_ladina", "stratum": "A|4|flat"}
+{"cell_id": "A2|Baja Verapaz|5|idioma_espanol", "stratum": "A|4|flat"}
+{"cell_id": "A2|Baja Verapaz|5|pert_ladina", "stratum": "A|4|flat"}
+{"cell_id": "A2|Baja Verapaz|7|idioma_espanol", "stratum": "A|4|flat"}
+{"cell_id": "A2|Huehuetenango|14|pert_ladina", "stratum": "A|4|flat"}
+{"cell_id": "A2|Huehuetenango|20|poblacion_total", "stratum": "A|4|flat"}
+{"cell_id": "A2|Huehuetenango|27|indigena", "stratum": "A|4|flat"}
+{"cell_id": "A2|Huehuetenango|5|idioma_espanol", "stratum": "A|4|flat"}
+{"cell_id": "A2|Huehuetenango|7|idioma_espanol", "stratum": "A|4|flat"}
+{"cell_id": "A2|Petén|5|idioma_maya", "stratum": "A|4|flat"}
+{"cell_id": "A2|Petén|5|indigena", "stratum": "A|4|flat"}
+{"cell_id": "A2|Quiché|15|idioma_espanol", "stratum": "A|4|flat"}
+{"cell_id": "A2|Quiché|16|indigena", "stratum": "A|4|flat"}
+{"cell_id": "A2|Quiché|17|idioma_espanol", "stratum": "A|4|flat"}
+{"cell_id": "A2|Quiché|4|idioma_espanol", "stratum": "A|4|flat"}
+{"cell_id": "A2|Quiché|6|idioma_maya", "stratum": "A|4|flat"}
+{"cell_id": "A2|Quiché|6|idioma_total_3mas", "stratum": "A|4|flat"}
+{"cell_id": "A2|San Marcos|12|indigena", "stratum": "A|4|flat"}
+{"cell_id": "A2|San Marcos|15|indigena", "stratum": "A|4|flat"}
+{"cell_id": "A2|San Marcos|18|indigena", "stratum": "A|4|flat"}
+{"cell_id": "A2|San Marcos|22|idioma_maya", "stratum": "A|4|flat"}
+{"cell_id": "A2|San Marcos|28|pert_maya", "stratum": "A|4|flat"}
+{"cell_id": "A3|Huehuetenango|13|esposo_companero", "stratum": "A|4|flat"}
+{"cell_id": "A3|Huehuetenango|15|hijo_hijastro", "stratum": "A|4|flat"}
+{"cell_id": "A3|Huehuetenango|16|nieto", "stratum": "A|4|flat"}
+{"cell_id": "A3|Huehuetenango|17|jefe_hogar", "stratum": "A|4|flat"}
+{"cell_id": "A3|Huehuetenango|29|poblacion_locales_particulares", "stratum": "A|4|flat"}
+{"cell_id": "A3|Huehuetenango|30|esposo_companero", "stratum": "A|4|flat"}
+{"cell_id": "A3|Huehuetenango|5|jefe_hogar", "stratum": "A|4|flat"}
+{"cell_id": "A3|Huehuetenango|7|esposo_companero", "stratum": "A|4|flat"}
+{"cell_id": "A3|San Marcos|0|jefe_hogar", "stratum": "A|4|flat"}
+{"cell_id": "A3|San Marcos|10|nieto", "stratum": "A|4|flat"}
+{"cell_id": "A3|San Marcos|15|jefe_hogar", "stratum": "A|4|flat"}
+{"cell_id": "A3|San Marcos|25|esposo_companero", "stratum": "A|4|flat"}
+{"cell_id": "A3|San Marcos|26|poblacion_locales_particulares", "stratum": "A|4|flat"}
+{"cell_id": "A3|San Marcos|27|hijo_hijastro", "stratum": "A|4|flat"}
+{"cell_id": "A3|San Marcos|5|jefe_hogar", "stratum": "A|4|flat"}
+{"cell_id": "A3|San Marcos|6|jefe_hogar", "stratum": "A|4|flat"}
+{"cell_id": "A3|San Marcos|7|hijo_hijastro", "stratum": "A|4|flat"}
+{"cell_id": "A3|San Marcos|8|esposo_companero", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|0|esc_superior", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|10|esc_primaria_4_6", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|13|hombres", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|13|mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|14|alfabeta_mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|14|esc_primaria_1_3", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|15|alfabeta_total", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|15|hombres", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|19|alfabeta_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|19|esc_ninguno", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|21|mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|24|esc_primaria_1_3", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|27|hombres", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|2|alfabeta_mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|30|esc_ninguno", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|4|esc_primaria_4_6", "stratum": "A|4|flat"}
+{"cell_id": "A4|Huehuetenango|5|esc_primaria_1_3", "stratum": "A|4|flat"}
+{"cell_id": "A4|San Marcos|0|esc_superior", "stratum": "A|4|flat"}
+{"cell_id": "A4|San Marcos|10|esc_ninguno", "stratum": "A|4|flat"}
+{"cell_id": "A4|San Marcos|12|esc_media_4_7", "stratum": "A|4|flat"}
+{"cell_id": "A4|San Marcos|13|mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A4|San Marcos|16|alfabeta_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A4|San Marcos|21|alfabeta_total", "stratum": "A|4|flat"}
+{"cell_id": "A4|San Marcos|21|esc_primaria_4_6", "stratum": "A|4|flat"}
+{"cell_id": "A4|San Marcos|21|hombres", "stratum": "A|4|flat"}
+{"cell_id": "A4|San Marcos|24|esc_primaria_4_6", "stratum": "A|4|flat"}
+{"cell_id": "A4|San Marcos|26|alfabeta_mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A4|San Marcos|28|alfabeta_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A4|San Marcos|28|alfabeta_total", "stratum": "A|4|flat"}
+{"cell_id": "A4|San Marcos|28|pob_7mas_total", "stratum": "A|4|flat"}
+{"cell_id": "A4|San Marcos|2|esc_primaria_4_6", "stratum": "A|4|flat"}
+{"cell_id": "A4|San Marcos|8|esc_primaria_4_6", "stratum": "A|4|flat"}
+{"cell_id": "A5|Quetzaltenango|11|asist_publico", "stratum": "A|4|flat"}
+{"cell_id": "A5|Quetzaltenango|16|inasist_total_7_14", "stratum": "A|4|flat"}
+{"cell_id": "A5|Quetzaltenango|21|asist_publico", "stratum": "A|4|flat"}
+{"cell_id": "A5|Quetzaltenango|4|asist_total_7mas", "stratum": "A|4|flat"}
+{"cell_id": "A5|Quetzaltenango|7|no_asistio", "stratum": "A|4|flat"}
+{"cell_id": "A5|Quetzaltenango|9|asist_total_7mas", "stratum": "A|4|flat"}
+{"cell_id": "A5|Retalhuleu|6|asist_publico", "stratum": "A|4|flat"}
+{"cell_id": "A5|Suchitepéquez|0|asist_privado", "stratum": "A|4|flat"}
+{"cell_id": "A5|Suchitepéquez|10|no_asistio", "stratum": "A|4|flat"}
+{"cell_id": "A5|Suchitepéquez|12|inasist_total_7_14", "stratum": "A|4|flat"}
+{"cell_id": "A5|Suchitepéquez|18|asist_total_7mas", "stratum": "A|4|flat"}
+{"cell_id": "A5|Suchitepéquez|19|no_asistio", "stratum": "A|4|flat"}
+{"cell_id": "A5|Suchitepéquez|4|no_asistio", "stratum": "A|4|flat"}
+{"cell_id": "A6|Escuintla|1|divorciado_separado", "stratum": "A|4|flat"}
+{"cell_id": "A6|Escuintla|2|pea_ocupada", "stratum": "A|4|flat"}
+{"cell_id": "A6|Escuintla|7|soltero", "stratum": "A|4|flat"}
+{"cell_id": "A6|Escuintla|9|soltero", "stratum": "A|4|flat"}
+{"cell_id": "A6|Santa Rosa|0|pea_total", "stratum": "A|4|flat"}
+{"cell_id": "A6|Santa Rosa|2|casado", "stratum": "A|4|flat"}
+{"cell_id": "A6|Santa Rosa|3|pea_ocupada", "stratum": "A|4|flat"}
+{"cell_id": "A6|Santa Rosa|3|unido", "stratum": "A|4|flat"}
+{"cell_id": "A6|Santa Rosa|8|unido", "stratum": "A|4|flat"}
+{"cell_id": "A6|Santa Rosa|9|pea_ocupada", "stratum": "A|4|flat"}
+{"cell_id": "A6|Sololá|13|pea_total", "stratum": "A|4|flat"}
+{"cell_id": "A6|Sololá|16|soltero", "stratum": "A|4|flat"}
+{"cell_id": "A6|Sololá|17|conyugal_total_12mas", "stratum": "A|4|flat"}
+{"cell_id": "A6|Sololá|3|unido", "stratum": "A|4|flat"}
+{"cell_id": "A6|Sololá|5|casado", "stratum": "A|4|flat"}
+{"cell_id": "A6|Sololá|8|conyugal_total_12mas", "stratum": "A|4|flat"}
+{"cell_id": "A6|Sololá|9|casado", "stratum": "A|4|flat"}
+{"cell_id": "A6|Sololá|9|conyugal_total_12mas", "stratum": "A|4|flat"}
+{"cell_id": "A6|Totonicapán|2|unido", "stratum": "A|4|flat"}
+{"cell_id": "A6|Totonicapán|5|pea_ocupada", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chimaltenango|10|activa_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chimaltenango|12|familiar_no_remunerado", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chimaltenango|12|inactiva_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chimaltenango|12|inactiva_mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chimaltenango|13|empleado_privado", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chimaltenango|15|activa_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chimaltenango|15|empleado_privado", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chimaltenango|1|cuenta_propia", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chimaltenango|2|empleado_privado", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chimaltenango|4|inactiva_mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chimaltenango|6|cuenta_propia", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chiquimula|0|cuenta_propia", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chiquimula|1|categoria_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chiquimula|2|inactiva_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chiquimula|3|activa_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chiquimula|5|categoria_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chiquimula|5|inactiva_mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chiquimula|8|activa_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Chiquimula|9|activa_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|El Progreso|0|activa_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|El Progreso|1|categoria_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|El Progreso|2|activa_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|El Progreso|3|inactiva_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|El Progreso|3|inactiva_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|El Progreso|6|cuenta_propia", "stratum": "A|4|flat"}
+{"cell_id": "A7|El Progreso|6|empleado_privado", "stratum": "A|4|flat"}
+{"cell_id": "A7|El Progreso|7|activa_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Guatemala|10|activa_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Guatemala|15|cuenta_propia", "stratum": "A|4|flat"}
+{"cell_id": "A7|Guatemala|15|familiar_no_remunerado", "stratum": "A|4|flat"}
+{"cell_id": "A7|Guatemala|1|activa_mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Guatemala|1|empleado_publico", "stratum": "A|4|flat"}
+{"cell_id": "A7|Guatemala|5|empleado_publico", "stratum": "A|4|flat"}
+{"cell_id": "A7|Guatemala|8|activa_mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Guatemala|9|familiar_no_remunerado", "stratum": "A|4|flat"}
+{"cell_id": "A7|Izabal|2|categoria_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jalapa|2|activa_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jalapa|2|activa_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jalapa|2|categoria_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jalapa|4|activa_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jutiapa|10|categoria_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jutiapa|11|activa_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jutiapa|12|activa_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jutiapa|12|inactiva_mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jutiapa|14|activa_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jutiapa|14|categoria_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jutiapa|16|inactiva_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jutiapa|1|activa_mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jutiapa|2|activa_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jutiapa|6|familiar_no_remunerado", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jutiapa|7|inactiva_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Jutiapa|9|categoria_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Sacatepéquez|0|patrono", "stratum": "A|4|flat"}
+{"cell_id": "A7|Sacatepéquez|10|inactiva_mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Sacatepéquez|13|inactiva_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Sacatepéquez|1|cuenta_propia", "stratum": "A|4|flat"}
+{"cell_id": "A7|Sacatepéquez|1|inactiva_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Sacatepéquez|2|activa_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Sacatepéquez|2|categoria_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Sacatepéquez|2|inactiva_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Sacatepéquez|2|inactiva_mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Sacatepéquez|3|cuenta_propia", "stratum": "A|4|flat"}
+{"cell_id": "A7|Sacatepéquez|3|familiar_no_remunerado", "stratum": "A|4|flat"}
+{"cell_id": "A7|Sacatepéquez|4|cuenta_propia", "stratum": "A|4|flat"}
+{"cell_id": "A7|Sacatepéquez|5|inactiva_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Sacatepéquez|7|inactiva_mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Zacapa|2|activa_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Zacapa|4|categoria_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Zacapa|5|inactiva_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Zacapa|6|activa_hombres", "stratum": "A|4|flat"}
+{"cell_id": "A7|Zacapa|6|cuenta_propia", "stratum": "A|4|flat"}
+{"cell_id": "A7|Zacapa|6|empleado_privado", "stratum": "A|4|flat"}
+{"cell_id": "A7|Zacapa|7|categoria_total", "stratum": "A|4|flat"}
+{"cell_id": "A7|Zacapa|8|inactiva_mujeres", "stratum": "A|4|flat"}
+{"cell_id": "A8|Alta Verapaz|9|r01_agricultura_caza_silvicultura_pesca", "stratum": "A|4|flat"}
+{"cell_id": "A8|Huehuetenango|24|r01_agricultura_caza_silvicultura_pesca", "stratum": "A|4|flat"}
+{"cell_id": "A8|Huehuetenango|2|total", "stratum": "A|4|flat"}
+{"cell_id": "A8|Huehuetenango|3|r01_agricultura_caza_silvicultura_pesca", "stratum": "A|4|flat"}
+{"cell_id": "A8|Huehuetenango|9|r01_agricultura_caza_silvicultura_pesca", "stratum": "A|4|flat"}
+{"cell_id": "A8|Petén|2|total", "stratum": "A|4|flat"}
+{"cell_id": "A8|Quiché|14|r01_agricultura_caza_silvicultura_pesca", "stratum": "A|4|flat"}
+{"cell_id": "A8|Quiché|20|total", "stratum": "A|4|flat"}
+{"cell_id": "A8|Quiché|4|total", "stratum": "A|4|flat"}
+{"cell_id": "A8|Quiché|5|r11_servicios_comunales_sociales_personales", "stratum": "A|4|flat"}
+{"cell_id": "A8|San Marcos|1|r03_industria_manufacturera", "stratum": "A|4|flat"}
+{"cell_id": "A8|San Marcos|24|r01_agricultura_caza_silvicultura_pesca", "stratum": "A|4|flat"}
+{"cell_id": "A8|San Marcos|25|total", "stratum": "A|4|flat"}
+{"cell_id": "A8|San Marcos|26|total", "stratum": "A|4|flat"}
+{"cell_id": "A8|San Marcos|9|total", "stratum": "A|4|flat"}
+{"cell_id": "A9|Huehuetenango|10|total", "stratum": "A|4|flat"}
+{"cell_id": "A9|Huehuetenango|11|o09_no_calificados", "stratum": "A|4|flat"}
+{"cell_id": "A9|Huehuetenango|3|total", "stratum": "A|4|flat"}
+{"cell_id": "A9|Huehuetenango|6|o07_oficiales_operarios_artesanos", "stratum": "A|4|flat"}
+{"cell_id": "A9|San Marcos|16|total", "stratum": "A|4|flat"}
+{"cell_id": "A9|San Marcos|17|o09_no_calificados", "stratum": "A|4|flat"}
+{"cell_id": "A9|San Marcos|17|total", "stratum": "A|4|flat"}
+{"cell_id": "A9|San Marcos|23|total", "stratum": "A|4|flat"}
+{"cell_id": "A9|San Marcos|9|o09_no_calificados", "stratum": "A|4|flat"}
+{"cell_id": "A9|San Marcos|9|total", "stratum": "A|4|flat"}
+{"cell_id": "A10|Quetzaltenango|13|inactiva_total", "stratum": "A|5+|flat"}
+{"cell_id": "A10|Quetzaltenango|20|inactiva_total", "stratum": "A|5+|flat"}
+{"cell_id": "A10|Quetzaltenango|5|inactiva_total", "stratum": "A|5+|flat"}
+{"cell_id": "A10|Quetzaltenango|5|solo_quehaceres_hogar", "stratum": "A|5+|flat"}
+{"cell_id": "A10|Suchitepéquez|0|solo_quehaceres_hogar", "stratum": "A|5+|flat"}
+{"cell_id": "A11|Sololá|0|inactiva", "stratum": "A|5+|flat"}
+{"cell_id": "A11|Sololá|4|pob_7_14", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Chimaltenango|0|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Chimaltenango|0|rural", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Chimaltenango|12|urbana", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Chimaltenango|2|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Chimaltenango|5|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Chimaltenango|5|rural", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Chimaltenango|8|edad_18_59", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Chiquimula|4|edad_18_59", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Chiquimula|6|mujeres", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Chiquimula|7|rural", "stratum": "A|5+|flat"}
+{"cell_id": "A1|El Progreso|2|rural", "stratum": "A|5+|flat"}
+{"cell_id": "A1|El Progreso|6|mujeres", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Guatemala|10|rural", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Guatemala|12|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Guatemala|13|rural", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Guatemala|16|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Guatemala|4|urbana", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Guatemala|7|edad_0_6", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Guatemala|7|edad_18_59", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Guatemala|9|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Izabal|1|hombres", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Izabal|1|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Izabal|1|rural", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Izabal|1|urbana", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Izabal|3|edad_7_14", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Izabal|3|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Jalapa|0|hombres", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Jalapa|6|hombres", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Jutiapa|0|hombres", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Jutiapa|0|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Jutiapa|0|urbana", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Jutiapa|10|mujeres", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Jutiapa|12|rural", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Jutiapa|13|mujeres", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Jutiapa|15|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Jutiapa|1|rural", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Jutiapa|2|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Sacatepéquez|11|hombres", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Sacatepéquez|3|hombres", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Sacatepéquez|3|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Sacatepéquez|8|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Zacapa|0|urbana", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Zacapa|3|hombres", "stratum": "A|5+|flat"}
+{"cell_id": "A1|Zacapa|8|rural", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Alta Verapaz|0|idioma_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Alta Verapaz|10|idioma_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Alta Verapaz|10|idioma_total_3mas", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Alta Verapaz|12|indigena", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Alta Verapaz|14|idioma_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Alta Verapaz|1|idioma_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Alta Verapaz|2|idioma_total_3mas", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Alta Verapaz|5|pert_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Alta Verapaz|7|idioma_total_3mas", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Alta Verapaz|8|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Alta Verapaz|9|indigena", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Baja Verapaz|1|indigena", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Baja Verapaz|2|pert_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Baja Verapaz|3|idioma_espanol", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Baja Verapaz|6|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Huehuetenango|0|idioma_total_3mas", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Huehuetenango|15|idioma_total_3mas", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Huehuetenango|16|idioma_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Huehuetenango|17|idioma_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Huehuetenango|17|indigena", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Huehuetenango|17|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Huehuetenango|19|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Huehuetenango|23|idioma_total_3mas", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Huehuetenango|24|pert_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Huehuetenango|4|pert_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Huehuetenango|7|indigena", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Petén|11|pert_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Petén|11|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Petén|7|no_indigena", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Petén|8|idioma_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Petén|8|no_indigena", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Petén|9|no_indigena", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Quiché|0|pert_ladina", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Quiché|12|indigena", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Quiché|13|pert_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Quiché|13|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Quiché|18|indigena", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Quiché|19|no_indigena", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Quiché|5|pert_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Quiché|7|indigena", "stratum": "A|5+|flat"}
+{"cell_id": "A2|Quiché|9|pert_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A2|San Marcos|11|idioma_total_3mas", "stratum": "A|5+|flat"}
+{"cell_id": "A2|San Marcos|14|idioma_espanol", "stratum": "A|5+|flat"}
+{"cell_id": "A2|San Marcos|15|poblacion_total", "stratum": "A|5+|flat"}
+{"cell_id": "A2|San Marcos|23|idioma_espanol", "stratum": "A|5+|flat"}
+{"cell_id": "A2|San Marcos|23|no_indigena", "stratum": "A|5+|flat"}
+{"cell_id": "A2|San Marcos|25|idioma_total_3mas", "stratum": "A|5+|flat"}
+{"cell_id": "A2|San Marcos|3|idioma_total_3mas", "stratum": "A|5+|flat"}
+{"cell_id": "A2|San Marcos|3|indigena", "stratum": "A|5+|flat"}
+{"cell_id": "A2|San Marcos|4|pert_maya", "stratum": "A|5+|flat"}
+{"cell_id": "A3|Huehuetenango|0|poblacion_locales_particulares", "stratum": "A|5+|flat"}
+{"cell_id": "A3|Huehuetenango|10|hijo_hijastro", "stratum": "A|5+|flat"}
+{"cell_id": "A3|Huehuetenango|1|esposo_companero", "stratum": "A|5+|flat"}
+{"cell_id": "A3|Huehuetenango|1|jefe_hogar", "stratum": "A|5+|flat"}
+{"cell_id": "A3|Huehuetenango|26|poblacion_locales_particulares", "stratum": "A|5+|flat"}
+{"cell_id": "A3|San Marcos|12|hijo_hijastro", "stratum": "A|5+|flat"}
+{"cell_id": "A3|San Marcos|1|jefe_hogar", "stratum": "A|5+|flat"}
+{"cell_id": "A3|San Marcos|20|poblacion_locales_particulares", "stratum": "A|5+|flat"}
+{"cell_id": "A3|San Marcos|4|poblacion_locales_particulares", "stratum": "A|5+|flat"}
+{"cell_id": "A4|Huehuetenango|0|alfabeta_hombres", "stratum": "A|5+|flat"}
+{"cell_id": "A4|Huehuetenango|0|esc_primaria_4_6", "stratum": "A|5+|flat"}
+{"cell_id": "A4|Huehuetenango|0|hombres", "stratum": "A|5+|flat"}
+{"cell_id": "A4|Huehuetenango|10|alfabeta_total", "stratum": "A|5+|flat"}
+{"cell_id": "A4|Huehuetenango|11|pob_7mas_total", "stratum": "A|5+|flat"}
+{"cell_id": "A4|Huehuetenango|1|esc_primaria_1_3", "stratum": "A|5+|flat"}
+{"cell_id": "A4|Huehuetenango|25|alfabeta_total", "stratum": "A|5+|flat"}
+{"cell_id": "A4|Huehuetenango|25|esc_primaria_4_6", "stratum": "A|5+|flat"}
+{"cell_id": "A4|Huehuetenango|25|hombres", "stratum": "A|5+|flat"}
+{"cell_id": "A4|Huehuetenango|6|alfabeta_total", "stratum": "A|5+|flat"}
+{"cell_id": "A4|Huehuetenango|6|hombres", "stratum": "A|5+|flat"}
+{"cell_id": "A4|Huehuetenango|6|pob_7mas_total", "stratum": "A|5+|flat"}
+{"cell_id": "A4|San Marcos|12|esc_primaria_1_3", "stratum": "A|5+|flat"}
+{"cell_id": "A4|San Marcos|17|alfabeta_total", "stratum": "A|5+|flat"}
+{"cell_id": "A4|San Marcos|18|mujeres", "stratum": "A|5+|flat"}
+{"cell_id": "A4|San Marcos|3|esc_primaria_1_3", "stratum": "A|5+|flat"}
+{"cell_id": "A4|San Marcos|4|pob_7mas_total", "stratum": "A|5+|flat"}
+{"cell_id": "A4|San Marcos|5|esc_ninguno", "stratum": "A|5+|flat"}
+{"cell_id": "A4|San Marcos|9|hombres", "stratum": "A|5+|flat"}
+{"cell_id": "A5|Quetzaltenango|16|asist_total_7mas", "stratum": "A|5+|flat"}
+{"cell_id": "A5|Quetzaltenango|19|asist_total_7mas", "stratum": "A|5+|flat"}
+{"cell_id": "A5|Quetzaltenango|20|no_asistio", "stratum": "A|5+|flat"}
+{"cell_id": "A5|Quetzaltenango|21|asist_total_7mas", "stratum": "A|5+|flat"}
+{"cell_id": "A5|Retalhuleu|6|no_asistio", "stratum": "A|5+|flat"}
+{"cell_id": "A5|Suchitepéquez|2|asist_total_7mas", "stratum": "A|5+|flat"}
+{"cell_id": "A6|Escuintla|0|pea_total", "stratum": "A|5+|flat"}
+{"cell_id": "A6|Escuintla|6|pea_ocupada", "stratum": "A|5+|flat"}
+{"cell_id": "A6|Sololá|18|pea_total", "stratum": "A|5+|flat"}
+{"cell_id": "A6|Totonicapán|0|soltero", "stratum": "A|5+|flat"}
+{"cell_id": "A6|Totonicapán|2|casado", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Chimaltenango|0|categoria_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Chimaltenango|3|categoria_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Chimaltenango|5|activa_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Chimaltenango|5|inactiva_mujeres", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Chimaltenango|6|inactiva_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Chimaltenango|8|inactiva_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Guatemala|0|categoria_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Guatemala|10|inactiva_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Guatemala|13|inactiva_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Guatemala|14|activa_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Guatemala|14|inactiva_mujeres", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Guatemala|15|activa_hombres", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Guatemala|15|activa_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Guatemala|15|categoria_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Guatemala|1|activa_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Guatemala|1|inactiva_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Guatemala|2|empleado_privado", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Guatemala|4|inactiva_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Guatemala|7|cuenta_propia", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Guatemala|9|empleado_privado", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Jutiapa|0|inactiva_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Jutiapa|11|inactiva_total", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Jutiapa|4|inactiva_mujeres", "stratum": "A|5+|flat"}
+{"cell_id": "A7|Zacapa|0|categoria_total", "stratum": "A|5+|flat"}
+{"cell_id": "A8|Quiché|0|total", "stratum": "A|5+|flat"}
+{"cell_id": "A8|Quiché|19|total", "stratum": "A|5+|flat"}
+{"cell_id": "B1|Chimaltenango|11|otra_condicion", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Chimaltenango|13|cedido_prestado", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Guatemala|10|otra_condicion", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Guatemala|8|otra_condicion", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Jalapa|4|cedido_prestado", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Jutiapa|3|cedido_prestado", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Jutiapa|7|cedido_prestado", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Santa Rosa|11|en_alquiler", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Sololá|10|en_alquiler", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Sololá|13|en_alquiler", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Sololá|16|cedido_prestado", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Sololá|1|otra_condicion", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Sololá|4|en_alquiler", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Sololá|7|cedido_prestado", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Sololá|9|otra_condicion", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Totonicapán|7|cedido_prestado", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Totonicapán|7|en_alquiler", "stratum": "B|1-2|flat"}
+{"cell_id": "B1|Zacapa|2|otra_condicion", "stratum": "B|1-2|flat"}
+{"cell_id": "B2|Alta Verapaz|10|chorro_varios_hogares", "stratum": "B|1-2|flat"}
+{"cell_id": "B2|Alta Verapaz|15|chorro_publico", "stratum": "B|1-2|flat"}
+{"cell_id": "B2|Alta Verapaz|1|rio_lago_manantial", "stratum": "B|1-2|flat"}
+{"cell_id": "B2|Alta Verapaz|3|camion_tonel", "stratum": "B|1-2|flat"}
+{"cell_id": "B2|Alta Verapaz|4|otro_tipo", "stratum": "B|1-2|flat"}
+{"cell_id": "B2|Petén|1|chorro_varios_hogares", "stratum": "B|1-2|flat"}
+{"cell_id": "B2|Quiché|13|otro_tipo", "stratum": "B|1-2|flat"}
+{"cell_id": "B2|Quiché|1|camion_tonel", "stratum": "B|1-2|flat"}
+{"cell_id": "B2|Quiché|20|chorro_varios_hogares", "stratum": "B|1-2|flat"}
+{"cell_id": "B2|Quiché|20|rio_lago_manantial", "stratum": "B|1-2|flat"}
+{"cell_id": "B2|Quiché|2|chorro_varios_hogares", "stratum": "B|1-2|flat"}
+{"cell_id": "B2|Quiché|7|chorro_varios_hogares", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Alta Verapaz|10|compartido_letrina_pozo_ciego", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Alta Verapaz|10|exclusivo_excusado_lavable", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Alta Verapaz|11|compartido_total", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Alta Verapaz|13|exclusivo_inodoro_drenaje", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Alta Verapaz|13|exclusivo_inodoro_fosa_septica", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Alta Verapaz|2|compartido_inodoro_drenaje", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Alta Verapaz|3|compartido_letrina_pozo_ciego", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Alta Verapaz|4|exclusivo_inodoro_fosa_septica", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Alta Verapaz|5|compartido_inodoro_drenaje", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Alta Verapaz|6|compartido_inodoro_fosa_septica", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Alta Verapaz|8|compartido_excusado_lavable", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Baja Verapaz|1|compartido_inodoro_drenaje", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Baja Verapaz|5|compartido_total", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Baja Verapaz|6|compartido_inodoro_drenaje", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Petén|10|compartido_total", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Petén|2|compartido_inodoro_fosa_septica", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Petén|3|compartido_inodoro_fosa_septica", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Petén|3|compartido_letrina_pozo_ciego", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Petén|4|compartido_inodoro_drenaje", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Petén|5|exclusivo_excusado_lavable", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Petén|6|compartido_total", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Quiché|11|compartido_total", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Quiché|13|exclusivo_inodoro_fosa_septica", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Quiché|14|compartido_inodoro_drenaje", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Quiché|15|exclusivo_excusado_lavable", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Quiché|1|compartido_inodoro_fosa_septica", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Quiché|20|compartido_excusado_lavable", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Quiché|5|compartido_excusado_lavable", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Quiché|7|compartido_inodoro_drenaje", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Quiché|7|exclusivo_inodoro_fosa_septica", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Quiché|8|compartido_inodoro_drenaje", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Quiché|8|compartido_total", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|10|cocina_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|10|no_cocinan", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|13|alumbrado_otro", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|14|cocina_gas_propano", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|15|alumbrado_panel_solar", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|16|alumbrado_panel_solar", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|17|alumbrado_otro", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|17|cocina_electricidad", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|18|alumbrado_panel_solar", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|18|cocina_electricidad", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|18|no_cocinan", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|20|cocina_electricidad", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|20|cocina_gas_propano", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|23|cocina_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|27|alumbrado_candela", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|28|cocina_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|2|alumbrado_otro", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|2|alumbrado_panel_solar", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|4|cocina_carbon", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|8|cocina_carbon", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|9|cocina_gas_propano", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Huehuetenango|9|no_cocinan", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Quetzaltenango|15|alumbrado_panel_solar", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Quetzaltenango|15|cocina_electricidad", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Quetzaltenango|17|cocina_carbon", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Quetzaltenango|1|alumbrado_candela", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Quetzaltenango|1|alumbrado_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Quetzaltenango|21|alumbrado_otro", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Quetzaltenango|22|cocina_carbon", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Quetzaltenango|22|cocina_electricidad", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Quetzaltenango|22|no_cocinan", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Quetzaltenango|2|alumbrado_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Quetzaltenango|5|alumbrado_panel_solar", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Quetzaltenango|9|alumbrado_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Retalhuleu|0|cocina_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Retalhuleu|1|cocina_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Retalhuleu|2|cocina_electricidad", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Retalhuleu|3|cocina_carbon", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Retalhuleu|4|alumbrado_otro", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Retalhuleu|6|alumbrado_otro", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Retalhuleu|7|cocina_electricidad", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Retalhuleu|8|alumbrado_otro", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Retalhuleu|8|no_cocinan", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|0|cocina_carbon", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|11|alumbrado_panel_solar", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|11|no_cocinan", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|13|alumbrado_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|13|no_cocinan", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|15|alumbrado_panel_solar", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|16|alumbrado_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|1|alumbrado_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|20|cocina_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|21|cocina_carbon", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|22|no_cocinan", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|24|alumbrado_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|26|alumbrado_panel_solar", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|27|cocina_carbon", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|28|alumbrado_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|3|alumbrado_panel_solar", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|5|alumbrado_panel_solar", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|5|cocina_carbon", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|6|cocina_electricidad", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|San Marcos|9|no_cocinan", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Suchitepéquez|10|alumbrado_otro", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Suchitepéquez|11|alumbrado_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Suchitepéquez|14|no_cocinan", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Suchitepéquez|16|cocina_carbon", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Suchitepéquez|16|cocina_electricidad", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Suchitepéquez|17|alumbrado_candela", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Suchitepéquez|18|alumbrado_gas_corriente", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Suchitepéquez|19|no_cocinan", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Suchitepéquez|3|cocina_carbon", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Suchitepéquez|7|alumbrado_panel_solar", "stratum": "B|1-2|flat"}
+{"cell_id": "B4|Suchitepéquez|9|no_cocinan", "stratum": "B|1-2|flat"}
+{"cell_id": "B3|Chiquimula|0|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Chiquimula|2|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Chiquimula|4|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Chiquimula|4|compartido_total", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Chiquimula|9|compartido_inodoro_drenaje", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|11|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|11|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|12|exclusivo_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|14|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|16|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|17|compartido_inodoro_drenaje", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|17|compartido_total", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|20|exclusivo_inodoro_drenaje", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|22|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|23|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|24|compartido_total", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|26|compartido_total", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|26|exclusivo_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|27|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|27|compartido_total", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|29|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|2|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|2|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|3|compartido_total", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|8|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Huehuetenango|9|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jalapa|0|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jalapa|2|compartido_total", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jalapa|4|compartido_inodoro_drenaje", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jalapa|4|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jalapa|6|compartido_inodoro_drenaje", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jalapa|6|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jutiapa|0|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jutiapa|10|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jutiapa|11|compartido_total", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jutiapa|12|compartido_inodoro_drenaje", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jutiapa|13|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jutiapa|15|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jutiapa|3|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jutiapa|5|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jutiapa|6|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jutiapa|7|compartido_total", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jutiapa|8|compartido_inodoro_drenaje", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jutiapa|8|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Jutiapa|9|exclusivo_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|0|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|10|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|11|compartido_inodoro_drenaje", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|11|compartido_total", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|14|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|15|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|17|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|19|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|22|compartido_inodoro_drenaje", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|22|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|23|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|24|exclusivo_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|25|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|25|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|27|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|27|exclusivo_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|28|exclusivo_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|3|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|5|compartido_inodoro_drenaje", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|7|compartido_total", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|San Marcos|8|exclusivo_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Santa Rosa|2|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Santa Rosa|5|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Santa Rosa|6|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Santa Rosa|6|exclusivo_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Santa Rosa|6|exclusivo_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Santa Rosa|7|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Sololá|10|compartido_total", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Sololá|10|exclusivo_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Sololá|10|exclusivo_inodoro_drenaje", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Sololá|13|compartido_total", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Sololá|14|exclusivo_inodoro_drenaje", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Sololá|15|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Sololá|16|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Sololá|1|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Sololá|1|exclusivo_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Sololá|1|exclusivo_inodoro_drenaje", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Sololá|2|compartido_total", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Sololá|8|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Sololá|9|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Totonicapán|0|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Totonicapán|1|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Totonicapán|3|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Totonicapán|3|compartido_total", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Totonicapán|3|exclusivo_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Totonicapán|4|compartido_inodoro_fosa_septica", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Totonicapán|5|compartido_letrina_pozo_ciego", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Zacapa|4|compartido_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B3|Zacapa|6|exclusivo_excusado_lavable", "stratum": "B|1-2|tilted"}
+{"cell_id": "B1|Chimaltenango|10|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Chimaltenango|2|otra_condicion", "stratum": "B|3|flat"}
+{"cell_id": "B1|Chimaltenango|3|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Chimaltenango|5|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Chiquimula|7|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|El Progreso|5|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Escuintla|0|otra_condicion", "stratum": "B|3|flat"}
+{"cell_id": "B1|Escuintla|10|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Escuintla|4|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Guatemala|12|cedido_prestado", "stratum": "B|3|flat"}
+{"cell_id": "B1|Guatemala|1|otra_condicion", "stratum": "B|3|flat"}
+{"cell_id": "B1|Guatemala|8|cedido_prestado", "stratum": "B|3|flat"}
+{"cell_id": "B1|Izabal|0|otra_condicion", "stratum": "B|3|flat"}
+{"cell_id": "B1|Izabal|4|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Jutiapa|11|cedido_prestado", "stratum": "B|3|flat"}
+{"cell_id": "B1|Sacatepéquez|13|cedido_prestado", "stratum": "B|3|flat"}
+{"cell_id": "B1|Sacatepéquez|5|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Sacatepéquez|8|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Santa Rosa|10|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Santa Rosa|2|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Santa Rosa|3|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Santa Rosa|4|cedido_prestado", "stratum": "B|3|flat"}
+{"cell_id": "B1|Sololá|10|viviendas_ocupadas_personas_presentes", "stratum": "B|3|flat"}
+{"cell_id": "B1|Sololá|11|cedido_prestado", "stratum": "B|3|flat"}
+{"cell_id": "B1|Sololá|12|cedido_prestado", "stratum": "B|3|flat"}
+{"cell_id": "B1|Totonicapán|4|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Zacapa|1|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Zacapa|3|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Zacapa|5|en_alquiler", "stratum": "B|3|flat"}
+{"cell_id": "B1|Zacapa|8|cedido_prestado", "stratum": "B|3|flat"}
+{"cell_id": "B2|Alta Verapaz|10|rio_lago_manantial", "stratum": "B|3|flat"}
+{"cell_id": "B2|Alta Verapaz|15|otro_tipo", "stratum": "B|3|flat"}
+{"cell_id": "B2|Alta Verapaz|6|otro_tipo", "stratum": "B|3|flat"}
+{"cell_id": "B2|Alta Verapaz|7|pozo", "stratum": "B|3|flat"}
+{"cell_id": "B2|Baja Verapaz|1|rio_lago_manantial", "stratum": "B|3|flat"}
+{"cell_id": "B2|Petén|5|chorro_publico", "stratum": "B|3|flat"}
+{"cell_id": "B2|Petén|6|pozo", "stratum": "B|3|flat"}
+{"cell_id": "B2|Petén|8|otro_tipo", "stratum": "B|3|flat"}
+{"cell_id": "B2|Quiché|0|otro_tipo", "stratum": "B|3|flat"}
+{"cell_id": "B2|Quiché|11|chorro_publico", "stratum": "B|3|flat"}
+{"cell_id": "B2|Quiché|11|otro_tipo", "stratum": "B|3|flat"}
+{"cell_id": "B2|Quiché|12|chorro_publico", "stratum": "B|3|flat"}
+{"cell_id": "B2|Quiché|17|otro_tipo", "stratum": "B|3|flat"}
+{"cell_id": "B2|Quiché|17|pozo", "stratum": "B|3|flat"}
+{"cell_id": "B2|Quiché|2|pozo", "stratum": "B|3|flat"}
+{"cell_id": "B2|Quiché|3|rio_lago_manantial", "stratum": "B|3|flat"}
+{"cell_id": "B2|Quiché|4|pozo", "stratum": "B|3|flat"}
+{"cell_id": "B2|Quiché|5|pozo", "stratum": "B|3|flat"}
+{"cell_id": "B3|Alta Verapaz|0|compartido_inodoro_drenaje", "stratum": "B|3|flat"}
+{"cell_id": "B3|Alta Verapaz|2|compartido_total", "stratum": "B|3|flat"}
+{"cell_id": "B3|Alta Verapaz|5|exclusivo_excusado_lavable", "stratum": "B|3|flat"}
+{"cell_id": "B3|Alta Verapaz|5|exclusivo_inodoro_drenaje", "stratum": "B|3|flat"}
+{"cell_id": "B3|Alta Verapaz|5|exclusivo_inodoro_fosa_septica", "stratum": "B|3|flat"}
+{"cell_id": "B3|Alta Verapaz|5|no_disponen", "stratum": "B|3|flat"}
+{"cell_id": "B3|Alta Verapaz|7|compartido_letrina_pozo_ciego", "stratum": "B|3|flat"}
+{"cell_id": "B3|Alta Verapaz|7|exclusivo_inodoro_drenaje", "stratum": "B|3|flat"}
+{"cell_id": "B3|Alta Verapaz|8|exclusivo_inodoro_fosa_septica", "stratum": "B|3|flat"}
+{"cell_id": "B3|Baja Verapaz|2|compartido_total", "stratum": "B|3|flat"}
+{"cell_id": "B3|Baja Verapaz|6|exclusivo_inodoro_drenaje", "stratum": "B|3|flat"}
+{"cell_id": "B3|Baja Verapaz|7|exclusivo_inodoro_drenaje", "stratum": "B|3|flat"}
+{"cell_id": "B3|Petén|0|compartido_letrina_pozo_ciego", "stratum": "B|3|flat"}
+{"cell_id": "B3|Petén|0|no_disponen", "stratum": "B|3|flat"}
+{"cell_id": "B3|Petén|1|disponen_servicio", "stratum": "B|3|flat"}
+{"cell_id": "B3|Petén|1|total_hogares", "stratum": "B|3|flat"}
+{"cell_id": "B3|Petén|8|exclusivo_excusado_lavable", "stratum": "B|3|flat"}
+{"cell_id": "B3|Quiché|0|compartido_total", "stratum": "B|3|flat"}
+{"cell_id": "B3|Quiché|11|exclusivo_inodoro_drenaje", "stratum": "B|3|flat"}
+{"cell_id": "B3|Quiché|12|compartido_total", "stratum": "B|3|flat"}
+{"cell_id": "B3|Quiché|16|no_disponen", "stratum": "B|3|flat"}
+{"cell_id": "B3|Quiché|2|exclusivo_letrina_pozo_ciego", "stratum": "B|3|flat"}
+{"cell_id": "B3|Quiché|5|compartido_letrina_pozo_ciego", "stratum": "B|3|flat"}
+{"cell_id": "B3|Quiché|5|exclusivo_excusado_lavable", "stratum": "B|3|flat"}
+{"cell_id": "B3|Quiché|7|exclusivo_letrina_pozo_ciego", "stratum": "B|3|flat"}
+{"cell_id": "B4|Huehuetenango|0|cocina_electricidad", "stratum": "B|3|flat"}
+{"cell_id": "B4|Huehuetenango|10|cocina_gas_propano", "stratum": "B|3|flat"}
+{"cell_id": "B4|Huehuetenango|1|alumbrado_panel_solar", "stratum": "B|3|flat"}
+{"cell_id": "B4|Huehuetenango|20|alumbrado_electrico", "stratum": "B|3|flat"}
+{"cell_id": "B4|Huehuetenango|28|alumbrado_gas_corriente", "stratum": "B|3|flat"}
+{"cell_id": "B4|Huehuetenango|3|alumbrado_panel_solar", "stratum": "B|3|flat"}
+{"cell_id": "B4|Huehuetenango|6|cocina_gas_propano", "stratum": "B|3|flat"}
+{"cell_id": "B4|Huehuetenango|9|alumbrado_candela", "stratum": "B|3|flat"}
+{"cell_id": "B4|Quetzaltenango|13|cocina_electricidad", "stratum": "B|3|flat"}
+{"cell_id": "B4|Quetzaltenango|23|alumbrado_candela", "stratum": "B|3|flat"}
+{"cell_id": "B4|Quetzaltenango|8|alumbrado_candela", "stratum": "B|3|flat"}
+{"cell_id": "B4|Quetzaltenango|9|cocina_lena", "stratum": "B|3|flat"}
+{"cell_id": "B4|Quetzaltenango|9|total_hogares", "stratum": "B|3|flat"}
+{"cell_id": "B4|Retalhuleu|5|alumbrado_gas_corriente", "stratum": "B|3|flat"}
+{"cell_id": "B4|San Marcos|11|alumbrado_candela", "stratum": "B|3|flat"}
+{"cell_id": "B4|San Marcos|12|cocina_gas_propano", "stratum": "B|3|flat"}
+{"cell_id": "B4|San Marcos|14|no_cocinan", "stratum": "B|3|flat"}
+{"cell_id": "B4|San Marcos|20|alumbrado_gas_corriente", "stratum": "B|3|flat"}
+{"cell_id": "B4|San Marcos|20|cocina_gas_propano", "stratum": "B|3|flat"}
+{"cell_id": "B4|San Marcos|25|alumbrado_gas_corriente", "stratum": "B|3|flat"}
+{"cell_id": "B4|San Marcos|7|alumbrado_gas_corriente", "stratum": "B|3|flat"}
+{"cell_id": "B4|Suchitepéquez|15|alumbrado_electrico", "stratum": "B|3|flat"}
+{"cell_id": "B4|Suchitepéquez|3|alumbrado_gas_corriente", "stratum": "B|3|flat"}
+{"cell_id": "B3|Chiquimula|4|exclusivo_inodoro_fosa_septica", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Chiquimula|6|compartido_total", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Chiquimula|8|exclusivo_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Chiquimula|8|exclusivo_inodoro_fosa_septica", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Escuintla|0|compartido_excusado_lavable", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Escuintla|12|compartido_total", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Escuintla|1|exclusivo_inodoro_fosa_septica", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Escuintla|2|exclusivo_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Escuintla|2|exclusivo_inodoro_fosa_septica", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Escuintla|3|exclusivo_letrina_pozo_ciego", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Escuintla|4|compartido_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Escuintla|5|compartido_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Escuintla|8|compartido_total", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Escuintla|8|exclusivo_excusado_lavable", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Escuintla|9|exclusivo_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Huehuetenango|0|compartido_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Huehuetenango|11|exclusivo_excusado_lavable", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Huehuetenango|14|no_disponen", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Huehuetenango|15|no_disponen", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Huehuetenango|16|exclusivo_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Huehuetenango|22|no_disponen", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Huehuetenango|24|exclusivo_inodoro_fosa_septica", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Huehuetenango|24|no_disponen", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Huehuetenango|25|compartido_letrina_pozo_ciego", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Huehuetenango|28|exclusivo_total", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Huehuetenango|30|no_disponen", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Huehuetenango|9|exclusivo_letrina_pozo_ciego", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Izabal|2|exclusivo_inodoro_fosa_septica", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Jalapa|5|exclusivo_excusado_lavable", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Jalapa|5|exclusivo_letrina_pozo_ciego", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Jutiapa|10|exclusivo_excusado_lavable", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Jutiapa|11|exclusivo_excusado_lavable", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Jutiapa|13|exclusivo_excusado_lavable", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Jutiapa|13|exclusivo_inodoro_fosa_septica", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Jutiapa|1|compartido_total", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Jutiapa|2|exclusivo_excusado_lavable", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Jutiapa|2|exclusivo_letrina_pozo_ciego", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Jutiapa|3|exclusivo_excusado_lavable", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Jutiapa|5|exclusivo_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Jutiapa|6|exclusivo_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Jutiapa|7|no_disponen", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Jutiapa|8|exclusivo_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Jutiapa|9|exclusivo_letrina_pozo_ciego", "stratum": "B|3|tilted"}
+{"cell_id": "B3|San Marcos|0|compartido_total", "stratum": "B|3|tilted"}
+{"cell_id": "B3|San Marcos|0|exclusivo_excusado_lavable", "stratum": "B|3|tilted"}
+{"cell_id": "B3|San Marcos|0|exclusivo_inodoro_fosa_septica", "stratum": "B|3|tilted"}
+{"cell_id": "B3|San Marcos|10|exclusivo_letrina_pozo_ciego", "stratum": "B|3|tilted"}
+{"cell_id": "B3|San Marcos|14|compartido_letrina_pozo_ciego", "stratum": "B|3|tilted"}
+{"cell_id": "B3|San Marcos|14|compartido_total", "stratum": "B|3|tilted"}
+{"cell_id": "B3|San Marcos|15|compartido_total", "stratum": "B|3|tilted"}
+{"cell_id": "B3|San Marcos|4|exclusivo_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|San Marcos|5|exclusivo_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Santa Rosa|0|compartido_total", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Santa Rosa|13|exclusivo_inodoro_fosa_septica", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Santa Rosa|1|exclusivo_inodoro_fosa_septica", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Santa Rosa|3|exclusivo_excusado_lavable", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Santa Rosa|4|exclusivo_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Santa Rosa|6|exclusivo_letrina_pozo_ciego", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Santa Rosa|9|exclusivo_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Sololá|10|disponen_servicio", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Sololá|15|exclusivo_total", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Sololá|18|compartido_inodoro_fosa_septica", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Sololá|18|compartido_letrina_pozo_ciego", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Sololá|1|exclusivo_letrina_pozo_ciego", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Sololá|5|exclusivo_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Sololá|7|no_disponen", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Sololá|9|compartido_total", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Totonicapán|0|exclusivo_excusado_lavable", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Totonicapán|1|exclusivo_inodoro_fosa_septica", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Totonicapán|4|exclusivo_inodoro_drenaje", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Totonicapán|6|no_disponen", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Zacapa|6|exclusivo_inodoro_fosa_septica", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Zacapa|7|exclusivo_letrina_pozo_ciego", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Zacapa|8|compartido_letrina_pozo_ciego", "stratum": "B|3|tilted"}
+{"cell_id": "B3|Zacapa|8|exclusivo_excusado_lavable", "stratum": "B|3|tilted"}
+{"cell_id": "B1|Chimaltenango|4|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B1|Chimaltenango|7|viviendas_ocupadas_personas_presentes", "stratum": "B|4|flat"}
+{"cell_id": "B1|Chimaltenango|9|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B1|Chiquimula|10|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B1|Chiquimula|10|viviendas_ocupadas_personas_presentes", "stratum": "B|4|flat"}
+{"cell_id": "B1|Chiquimula|6|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B1|Chiquimula|7|viviendas_ocupadas_personas_presentes", "stratum": "B|4|flat"}
+{"cell_id": "B1|El Progreso|4|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B1|Escuintla|12|cedido_prestado", "stratum": "B|4|flat"}
+{"cell_id": "B1|Escuintla|1|en_alquiler", "stratum": "B|4|flat"}
+{"cell_id": "B1|Escuintla|6|en_alquiler", "stratum": "B|4|flat"}
+{"cell_id": "B1|Escuintla|9|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B1|Guatemala|6|viviendas_ocupadas_personas_presentes", "stratum": "B|4|flat"}
+{"cell_id": "B1|Guatemala|8|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B1|Izabal|0|cedido_prestado", "stratum": "B|4|flat"}
+{"cell_id": "B1|Jalapa|3|viviendas_ocupadas_personas_presentes", "stratum": "B|4|flat"}
+{"cell_id": "B1|Jalapa|4|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B1|Jutiapa|11|viviendas_ocupadas_personas_presentes", "stratum": "B|4|flat"}
+{"cell_id": "B1|Jutiapa|13|viviendas_ocupadas_personas_presentes", "stratum": "B|4|flat"}
+{"cell_id": "B1|Jutiapa|16|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B1|Jutiapa|6|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B1|Sacatepéquez|11|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B1|Sacatepéquez|11|viviendas_ocupadas_personas_presentes", "stratum": "B|4|flat"}
+{"cell_id": "B1|Sacatepéquez|2|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B1|Sacatepéquez|5|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B1|Santa Rosa|12|viviendas_ocupadas_personas_presentes", "stratum": "B|4|flat"}
+{"cell_id": "B1|Santa Rosa|3|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B1|Santa Rosa|4|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B1|Sololá|11|viviendas_ocupadas_personas_presentes", "stratum": "B|4|flat"}
+{"cell_id": "B1|Totonicapán|5|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B1|Totonicapán|5|viviendas_ocupadas_personas_presentes", "stratum": "B|4|flat"}
+{"cell_id": "B1|Totonicapán|6|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B1|Zacapa|2|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B1|Zacapa|4|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B1|Zacapa|5|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B1|Zacapa|5|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B1|Zacapa|6|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B1|Zacapa|7|en_propiedad", "stratum": "B|4|flat"}
+{"cell_id": "B2|Alta Verapaz|0|otro_tipo", "stratum": "B|4|flat"}
+{"cell_id": "B2|Alta Verapaz|11|rio_lago_manantial", "stratum": "B|4|flat"}
+{"cell_id": "B2|Alta Verapaz|11|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B2|Alta Verapaz|1|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B2|Alta Verapaz|5|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B2|Alta Verapaz|6|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B2|Alta Verapaz|9|rio_lago_manantial", "stratum": "B|4|flat"}
+{"cell_id": "B2|Baja Verapaz|5|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B2|Baja Verapaz|7|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B2|Petén|2|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B2|Petén|6|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B2|Petén|7|chorro_uso_exclusivo", "stratum": "B|4|flat"}
+{"cell_id": "B2|Petén|9|rio_lago_manantial", "stratum": "B|4|flat"}
+{"cell_id": "B2|Quiché|10|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B2|Quiché|1|chorro_uso_exclusivo", "stratum": "B|4|flat"}
+{"cell_id": "B2|Quiché|8|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B3|Alta Verapaz|0|exclusivo_inodoro_fosa_septica", "stratum": "B|4|flat"}
+{"cell_id": "B3|Alta Verapaz|10|exclusivo_letrina_pozo_ciego", "stratum": "B|4|flat"}
+{"cell_id": "B3|Alta Verapaz|14|exclusivo_letrina_pozo_ciego", "stratum": "B|4|flat"}
+{"cell_id": "B3|Alta Verapaz|15|exclusivo_total", "stratum": "B|4|flat"}
+{"cell_id": "B3|Alta Verapaz|3|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B3|Alta Verapaz|4|exclusivo_total", "stratum": "B|4|flat"}
+{"cell_id": "B3|Alta Verapaz|5|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B3|Alta Verapaz|6|disponen_servicio", "stratum": "B|4|flat"}
+{"cell_id": "B3|Alta Verapaz|6|exclusivo_total", "stratum": "B|4|flat"}
+{"cell_id": "B3|Alta Verapaz|7|exclusivo_total", "stratum": "B|4|flat"}
+{"cell_id": "B3|Alta Verapaz|9|exclusivo_letrina_pozo_ciego", "stratum": "B|4|flat"}
+{"cell_id": "B3|Baja Verapaz|0|exclusivo_inodoro_drenaje", "stratum": "B|4|flat"}
+{"cell_id": "B3|Baja Verapaz|1|disponen_servicio", "stratum": "B|4|flat"}
+{"cell_id": "B3|Baja Verapaz|2|exclusivo_total", "stratum": "B|4|flat"}
+{"cell_id": "B3|Baja Verapaz|4|exclusivo_total", "stratum": "B|4|flat"}
+{"cell_id": "B3|Baja Verapaz|4|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B3|Baja Verapaz|5|exclusivo_total", "stratum": "B|4|flat"}
+{"cell_id": "B3|Petén|0|exclusivo_total", "stratum": "B|4|flat"}
+{"cell_id": "B3|Petén|10|disponen_servicio", "stratum": "B|4|flat"}
+{"cell_id": "B3|Petén|4|no_disponen", "stratum": "B|4|flat"}
+{"cell_id": "B3|Petén|5|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B3|Petén|7|exclusivo_letrina_pozo_ciego", "stratum": "B|4|flat"}
+{"cell_id": "B3|Petén|9|no_disponen", "stratum": "B|4|flat"}
+{"cell_id": "B3|Quiché|15|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B3|Quiché|17|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B3|Quiché|18|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B3|Quiché|4|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|0|cocina_gas_propano", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|11|cocinan_total", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|16|alumbrado_candela", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|16|alumbrado_electrico", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|16|alumbrado_gas_corriente", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|17|cocinan_total", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|18|cocina_lena", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|21|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|23|cocina_lena", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|27|cocina_lena", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|2|cuarto_exclusivo_cocinar", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|30|cocinan_total", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|3|alumbrado_candela", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|3|alumbrado_electrico", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|4|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|5|cocinan_total", "stratum": "B|4|flat"}
+{"cell_id": "B4|Huehuetenango|8|cocina_lena", "stratum": "B|4|flat"}
+{"cell_id": "B4|Quetzaltenango|11|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B4|Quetzaltenango|14|cuarto_exclusivo_cocinar", "stratum": "B|4|flat"}
+{"cell_id": "B4|Quetzaltenango|16|alumbrado_electrico", "stratum": "B|4|flat"}
+{"cell_id": "B4|Quetzaltenango|20|alumbrado_electrico", "stratum": "B|4|flat"}
+{"cell_id": "B4|Quetzaltenango|23|alumbrado_electrico", "stratum": "B|4|flat"}
+{"cell_id": "B4|Quetzaltenango|23|cocina_lena", "stratum": "B|4|flat"}
+{"cell_id": "B4|Quetzaltenango|2|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B4|Quetzaltenango|5|alumbrado_electrico", "stratum": "B|4|flat"}
+{"cell_id": "B4|Quetzaltenango|5|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B4|Quetzaltenango|6|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B4|Quetzaltenango|7|alumbrado_electrico", "stratum": "B|4|flat"}
+{"cell_id": "B4|Quetzaltenango|7|cocinan_total", "stratum": "B|4|flat"}
+{"cell_id": "B4|Retalhuleu|1|cocina_gas_propano", "stratum": "B|4|flat"}
+{"cell_id": "B4|Retalhuleu|5|alumbrado_electrico", "stratum": "B|4|flat"}
+{"cell_id": "B4|Retalhuleu|7|cocinan_total", "stratum": "B|4|flat"}
+{"cell_id": "B4|San Marcos|12|cocinan_total", "stratum": "B|4|flat"}
+{"cell_id": "B4|San Marcos|13|alumbrado_electrico", "stratum": "B|4|flat"}
+{"cell_id": "B4|San Marcos|13|cocina_lena", "stratum": "B|4|flat"}
+{"cell_id": "B4|San Marcos|13|cuarto_exclusivo_cocinar", "stratum": "B|4|flat"}
+{"cell_id": "B4|San Marcos|16|cocina_lena", "stratum": "B|4|flat"}
+{"cell_id": "B4|San Marcos|17|cuarto_exclusivo_cocinar", "stratum": "B|4|flat"}
+{"cell_id": "B4|San Marcos|19|cocina_lena", "stratum": "B|4|flat"}
+{"cell_id": "B4|San Marcos|21|cocinan_total", "stratum": "B|4|flat"}
+{"cell_id": "B4|San Marcos|22|cocina_lena", "stratum": "B|4|flat"}
+{"cell_id": "B4|San Marcos|23|cocina_lena", "stratum": "B|4|flat"}
+{"cell_id": "B4|San Marcos|2|cocinan_total", "stratum": "B|4|flat"}
+{"cell_id": "B4|San Marcos|4|alumbrado_electrico", "stratum": "B|4|flat"}
+{"cell_id": "B4|San Marcos|6|alumbrado_gas_corriente", "stratum": "B|4|flat"}
+{"cell_id": "B4|San Marcos|8|cocina_lena", "stratum": "B|4|flat"}
+{"cell_id": "B4|Suchitepéquez|12|alumbrado_electrico", "stratum": "B|4|flat"}
+{"cell_id": "B4|Suchitepéquez|14|alumbrado_electrico", "stratum": "B|4|flat"}
+{"cell_id": "B4|Suchitepéquez|1|cocina_gas_propano", "stratum": "B|4|flat"}
+{"cell_id": "B4|Suchitepéquez|2|cocinan_total", "stratum": "B|4|flat"}
+{"cell_id": "B4|Suchitepéquez|4|cocinan_total", "stratum": "B|4|flat"}
+{"cell_id": "B4|Suchitepéquez|4|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B4|Suchitepéquez|5|cocinan_total", "stratum": "B|4|flat"}
+{"cell_id": "B4|Suchitepéquez|6|total_hogares", "stratum": "B|4|flat"}
+{"cell_id": "B4|Suchitepéquez|8|cocinan_total", "stratum": "B|4|flat"}
+{"cell_id": "B4|Suchitepéquez|9|cocina_gas_propano", "stratum": "B|4|flat"}
+{"cell_id": "B4|Suchitepéquez|9|cocinan_total", "stratum": "B|4|flat"}
+{"cell_id": "B3|Chiquimula|0|no_disponen", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Chiquimula|1|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Chiquimula|2|no_disponen", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Chiquimula|4|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Chiquimula|4|no_disponen", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Chiquimula|9|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Escuintla|0|compartido_inodoro_drenaje", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Escuintla|0|exclusivo_excusado_lavable", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Escuintla|0|exclusivo_inodoro_fosa_septica", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Escuintla|12|exclusivo_letrina_pozo_ciego", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Escuintla|4|no_disponen", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Escuintla|5|no_disponen", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Escuintla|5|total_hogares", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Huehuetenango|13|exclusivo_total", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Huehuetenango|17|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Huehuetenango|21|exclusivo_total", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Huehuetenango|30|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Huehuetenango|30|total_hogares", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Huehuetenango|6|total_hogares", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Huehuetenango|7|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Izabal|0|no_disponen", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Izabal|2|no_disponen", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Jalapa|0|exclusivo_excusado_lavable", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Jalapa|1|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Jalapa|5|exclusivo_total", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Jalapa|6|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Jalapa|6|exclusivo_letrina_pozo_ciego", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Jalapa|6|no_disponen", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Jutiapa|0|exclusivo_excusado_lavable", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Jutiapa|10|no_disponen", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Jutiapa|11|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Jutiapa|13|total_hogares", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Jutiapa|14|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Jutiapa|15|no_disponen", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Jutiapa|15|total_hogares", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Jutiapa|1|exclusivo_inodoro_drenaje", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Jutiapa|9|no_disponen", "stratum": "B|4|tilted"}
+{"cell_id": "B3|San Marcos|0|total_hogares", "stratum": "B|4|tilted"}
+{"cell_id": "B3|San Marcos|11|total_hogares", "stratum": "B|4|tilted"}
+{"cell_id": "B3|San Marcos|13|exclusivo_total", "stratum": "B|4|tilted"}
+{"cell_id": "B3|San Marcos|15|exclusivo_total", "stratum": "B|4|tilted"}
+{"cell_id": "B3|San Marcos|18|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|San Marcos|19|exclusivo_letrina_pozo_ciego", "stratum": "B|4|tilted"}
+{"cell_id": "B3|San Marcos|1|exclusivo_inodoro_drenaje", "stratum": "B|4|tilted"}
+{"cell_id": "B3|San Marcos|22|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|San Marcos|22|total_hogares", "stratum": "B|4|tilted"}
+{"cell_id": "B3|San Marcos|23|total_hogares", "stratum": "B|4|tilted"}
+{"cell_id": "B3|San Marcos|24|exclusivo_total", "stratum": "B|4|tilted"}
+{"cell_id": "B3|San Marcos|24|total_hogares", "stratum": "B|4|tilted"}
+{"cell_id": "B3|San Marcos|25|total_hogares", "stratum": "B|4|tilted"}
+{"cell_id": "B3|San Marcos|26|exclusivo_total", "stratum": "B|4|tilted"}
+{"cell_id": "B3|San Marcos|6|exclusivo_letrina_pozo_ciego", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Santa Rosa|0|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Santa Rosa|12|total_hogares", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Santa Rosa|1|exclusivo_letrina_pozo_ciego", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Santa Rosa|3|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Santa Rosa|4|exclusivo_letrina_pozo_ciego", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Santa Rosa|7|exclusivo_excusado_lavable", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Santa Rosa|7|exclusivo_inodoro_fosa_septica", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Santa Rosa|7|exclusivo_letrina_pozo_ciego", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Santa Rosa|8|exclusivo_inodoro_drenaje", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Santa Rosa|9|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Sololá|12|total_hogares", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Sololá|4|exclusivo_total", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Sololá|8|exclusivo_letrina_pozo_ciego", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Totonicapán|1|exclusivo_letrina_pozo_ciego", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Totonicapán|2|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Totonicapán|4|no_disponen", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Totonicapán|5|exclusivo_letrina_pozo_ciego", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Totonicapán|5|exclusivo_total", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Totonicapán|5|no_disponen", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Totonicapán|6|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Totonicapán|7|exclusivo_letrina_pozo_ciego", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Totonicapán|7|exclusivo_total", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Zacapa|2|total_hogares", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Zacapa|3|exclusivo_inodoro_drenaje", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Zacapa|4|exclusivo_total", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Zacapa|7|total_hogares", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Zacapa|8|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Zacapa|8|exclusivo_letrina_pozo_ciego", "stratum": "B|4|tilted"}
+{"cell_id": "B3|Zacapa|9|disponen_servicio", "stratum": "B|4|tilted"}
+{"cell_id": "B1|Chimaltenango|0|total_hogares", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Chimaltenango|0|viviendas_ocupadas_personas_presentes", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Chiquimula|0|total_hogares", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Chiquimula|0|viviendas_ocupadas_personas_presentes", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Escuintla|0|total_hogares", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Escuintla|12|total_hogares", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Escuintla|1|en_propiedad", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Guatemala|0|total_hogares", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Guatemala|14|en_alquiler", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Guatemala|15|viviendas_ocupadas_personas_presentes", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Guatemala|1|en_propiedad", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Guatemala|7|total_hogares", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Guatemala|9|en_propiedad", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Guatemala|9|total_hogares", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Izabal|0|viviendas_ocupadas_personas_presentes", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Izabal|3|en_propiedad", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Izabal|4|viviendas_ocupadas_personas_presentes", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Jalapa|0|en_propiedad", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Jutiapa|0|viviendas_ocupadas_personas_presentes", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Totonicapán|4|en_propiedad", "stratum": "B|5+|flat"}
+{"cell_id": "B1|Totonicapán|4|total_hogares", "stratum": "B|5+|flat"}
+{"cell_id": "B2|Alta Verapaz|12|total_hogares", "stratum": "B|5+|flat"}
+{"cell_id": "B2|Petén|4|total_hogares", "stratum": "B|5+|flat"}
+{"cell_id": "B2|Quiché|19|total_hogares", "stratum": "B|5+|flat"}
+{"cell_id": "B2|Quiché|5|total_hogares", "stratum": "B|5+|flat"}
+{"cell_id": "B3|Alta Verapaz|0|exclusivo_total", "stratum": "B|5+|flat"}
+{"cell_id": "B3|Alta Verapaz|8|total_hogares", "stratum": "B|5+|flat"}
+{"cell_id": "B3|Quiché|19|total_hogares", "stratum": "B|5+|flat"}
+{"cell_id": "B3|Quiché|5|disponen_servicio", "stratum": "B|5+|flat"}
+{"cell_id": "B3|Quiché|5|exclusivo_letrina_pozo_ciego", "stratum": "B|5+|flat"}
+{"cell_id": "B3|Quiché|5|exclusivo_total", "stratum": "B|5+|flat"}
+{"cell_id": "B4|Huehuetenango|25|cocinan_total", "stratum": "B|5+|flat"}
+{"cell_id": "B4|Quetzaltenango|0|alumbrado_electrico", "stratum": "B|5+|flat"}
+{"cell_id": "B4|Quetzaltenango|0|cocinan_total", "stratum": "B|5+|flat"}
+{"cell_id": "B4|Quetzaltenango|19|cuarto_exclusivo_cocinar", "stratum": "B|5+|flat"}
+{"cell_id": "B4|Quetzaltenango|19|total_hogares", "stratum": "B|5+|flat"}
+{"cell_id": "B4|San Marcos|14|alumbrado_electrico", "stratum": "B|5+|flat"}
+{"cell_id": "B4|San Marcos|14|cocinan_total", "stratum": "B|5+|flat"}
+{"cell_id": "B4|Suchitepéquez|0|cuarto_exclusivo_cocinar", "stratum": "B|5+|flat"}
+{"cell_id": "B3|Chiquimula|0|exclusivo_total", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Chiquimula|0|total_hogares", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Escuintla|0|exclusivo_inodoro_drenaje", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Escuintla|0|total_hogares", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Escuintla|1|disponen_servicio", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Escuintla|1|total_hogares", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Escuintla|6|total_hogares", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Huehuetenango|0|disponen_servicio", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Huehuetenango|0|exclusivo_total", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Huehuetenango|0|total_hogares", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Huehuetenango|25|disponen_servicio", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Huehuetenango|25|exclusivo_total", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Huehuetenango|25|total_hogares", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Izabal|0|total_hogares", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Izabal|3|total_hogares", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Jalapa|0|disponen_servicio", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Jutiapa|0|disponen_servicio", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Jutiapa|0|exclusivo_total", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Jutiapa|0|total_hogares", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|San Marcos|14|disponen_servicio", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|San Marcos|14|total_hogares", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|San Marcos|1|disponen_servicio", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|San Marcos|1|exclusivo_total", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Sololá|0|total_hogares", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Totonicapán|0|disponen_servicio", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Totonicapán|0|exclusivo_letrina_pozo_ciego", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Totonicapán|0|exclusivo_total", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Totonicapán|0|total_hogares", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Totonicapán|4|total_hogares", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Zacapa|0|disponen_servicio", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Zacapa|0|exclusivo_total", "stratum": "B|5+|tilted"}
+{"cell_id": "B3|Zacapa|0|total_hogares", "stratum": "B|5+|tilted"}
+{"cell_id": "C1|Escuintla|10|otra_discapacidad", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Escuintla|4|deficiencia_mental", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Escuintla|9|otra_discapacidad", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Escuintla|9|sordera", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Santa Rosa|0|otra_discapacidad", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Santa Rosa|10|extremidades", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Santa Rosa|12|extremidades", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Santa Rosa|12|otra_discapacidad", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Santa Rosa|13|extremidades", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Santa Rosa|2|extremidades", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Santa Rosa|3|sordera", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Santa Rosa|8|sordera", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Sololá|0|deficiencia_mental", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Sololá|10|extremidades", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Sololá|11|ceguera", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Sololá|11|sordera", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Sololá|17|deficiencia_mental", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Sololá|2|deficiencia_mental", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Sololá|2|extremidades", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Sololá|6|otra_discapacidad", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Sololá|7|deficiencia_mental", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Sololá|7|otra_discapacidad", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Sololá|7|sordera", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Totonicapán|3|ceguera", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Totonicapán|3|otra_discapacidad", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Totonicapán|3|sordera", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Totonicapán|4|otra_discapacidad", "stratum": "C|1-2|flat"}
+{"cell_id": "C1|Totonicapán|6|deficiencia_mental", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Chiquimula|1|actividad_economica_urbana", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Chiquimula|4|actividad_economica_urbana", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Chiquimula|4|servicio_privado", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Chiquimula|7|otra", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Chiquimula|8|actividad_economica_urbana", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Chiquimula|9|actividad_economica_rural", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Izabal|1|actividad_economica_urbana", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Izabal|2|actividad_economica_rural", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jalapa|1|servicio_privado", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jalapa|2|la_entierran", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jalapa|2|servicio_privado", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jalapa|3|la_entierran", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jalapa|5|otra", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jutiapa|11|actividad_economica_rural", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jutiapa|14|actividad_economica_rural", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jutiapa|14|la_entierran", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jutiapa|14|otra", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jutiapa|15|actividad_economica_urbana", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jutiapa|16|actividad_economica_urbana", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jutiapa|5|actividad_economica_rural", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jutiapa|5|otra", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jutiapa|5|servicio_privado", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jutiapa|6|actividad_economica_rural", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jutiapa|6|actividad_economica_urbana", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jutiapa|6|servicio_municipal", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Jutiapa|8|servicio_privado", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Zacapa|1|servicio_privado", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Zacapa|2|actividad_economica_urbana", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Zacapa|5|servicio_privado", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Zacapa|6|actividad_economica_urbana", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Zacapa|6|otra", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Zacapa|9|la_entierran", "stratum": "C|1-2|flat"}
+{"cell_id": "C2|Chimaltenango|10|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Chimaltenango|11|actividad_economica_urbana", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Chimaltenango|14|actividad_economica_urbana", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Chimaltenango|15|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Chimaltenango|3|servicio_municipal", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Chimaltenango|7|actividad_economica_urbana", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Escuintla|12|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Escuintla|12|actividad_economica_urbana", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Escuintla|2|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Escuintla|2|actividad_economica_urbana", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Escuintla|7|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Escuintla|7|la_entierran", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Escuintla|9|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Guatemala|11|actividad_economica_urbana", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Guatemala|15|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Guatemala|16|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Guatemala|4|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Guatemala|8|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Guatemala|8|actividad_economica_urbana", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Guatemala|8|otra", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sacatepéquez|14|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sacatepéquez|6|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sacatepéquez|8|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Santa Rosa|0|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Santa Rosa|10|otra", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Santa Rosa|11|servicio_privado", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Santa Rosa|2|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Santa Rosa|2|servicio_privado", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Santa Rosa|4|actividad_economica_urbana", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Santa Rosa|4|otra", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Santa Rosa|4|servicio_municipal", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Santa Rosa|5|servicio_privado", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Santa Rosa|7|otra", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sololá|10|la_queman", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sololá|10|otra", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sololá|11|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sololá|13|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sololá|13|otra", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sololá|13|servicio_municipal", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sololá|14|servicio_municipal", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sololá|17|otra", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sololá|17|servicio_privado", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sololá|2|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sololá|2|la_queman", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sololá|4|servicio_privado", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Sololá|6|servicio_privado", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Totonicapán|2|servicio_privado", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Totonicapán|5|servicio_municipal", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Totonicapán|7|actividad_economica_rural", "stratum": "C|1-2|tilted"}
+{"cell_id": "C2|Totonicapán|7|otra", "stratum": "C|1-2|tilted"}
+{"cell_id": "C1|Escuintla|0|deficiencia_mental", "stratum": "C|3|flat"}
+{"cell_id": "C1|Escuintla|10|ceguera", "stratum": "C|3|flat"}
+{"cell_id": "C1|Escuintla|10|extremidades", "stratum": "C|3|flat"}
+{"cell_id": "C1|Escuintla|10|sordera", "stratum": "C|3|flat"}
+{"cell_id": "C1|Escuintla|11|hogares_con_discapacidad", "stratum": "C|3|flat"}
+{"cell_id": "C1|Escuintla|12|ceguera", "stratum": "C|3|flat"}
+{"cell_id": "C1|Escuintla|12|deficiencia_mental", "stratum": "C|3|flat"}
+{"cell_id": "C1|Escuintla|1|ceguera", "stratum": "C|3|flat"}
+{"cell_id": "C1|Escuintla|8|hogares_con_discapacidad", "stratum": "C|3|flat"}
+{"cell_id": "C1|Santa Rosa|12|hogares_con_discapacidad", "stratum": "C|3|flat"}
+{"cell_id": "C1|Santa Rosa|12|sordera", "stratum": "C|3|flat"}
+{"cell_id": "C1|Santa Rosa|1|otra_discapacidad", "stratum": "C|3|flat"}
+{"cell_id": "C1|Santa Rosa|3|ceguera", "stratum": "C|3|flat"}
+{"cell_id": "C1|Santa Rosa|6|hogares_con_discapacidad", "stratum": "C|3|flat"}
+{"cell_id": "C1|Sololá|0|hogares_con_discapacidad", "stratum": "C|3|flat"}
+{"cell_id": "C1|Sololá|16|ceguera", "stratum": "C|3|flat"}
+{"cell_id": "C1|Sololá|5|extremidades", "stratum": "C|3|flat"}
+{"cell_id": "C1|Sololá|5|sordera", "stratum": "C|3|flat"}
+{"cell_id": "C1|Sololá|9|hogares_con_discapacidad", "stratum": "C|3|flat"}
+{"cell_id": "C1|Totonicapán|4|extremidades", "stratum": "C|3|flat"}
+{"cell_id": "C1|Totonicapán|5|ceguera", "stratum": "C|3|flat"}
+{"cell_id": "C1|Totonicapán|5|hogares_con_discapacidad", "stratum": "C|3|flat"}
+{"cell_id": "C2|Chiquimula|0|servicio_municipal", "stratum": "C|3|flat"}
+{"cell_id": "C2|Chiquimula|1|servicio_municipal", "stratum": "C|3|flat"}
+{"cell_id": "C2|Chiquimula|4|la_queman", "stratum": "C|3|flat"}
+{"cell_id": "C2|Chiquimula|6|otra", "stratum": "C|3|flat"}
+{"cell_id": "C2|Izabal|1|servicio_privado", "stratum": "C|3|flat"}
+{"cell_id": "C2|Izabal|2|la_tiran_cualquier_lugar", "stratum": "C|3|flat"}
+{"cell_id": "C2|Izabal|2|servicio_privado", "stratum": "C|3|flat"}
+{"cell_id": "C2|Jalapa|2|servicio_municipal", "stratum": "C|3|flat"}
+{"cell_id": "C2|Jalapa|6|otra", "stratum": "C|3|flat"}
+{"cell_id": "C2|Jutiapa|0|otra", "stratum": "C|3|flat"}
+{"cell_id": "C2|Jutiapa|0|servicio_municipal", "stratum": "C|3|flat"}
+{"cell_id": "C2|Jutiapa|11|la_entierran", "stratum": "C|3|flat"}
+{"cell_id": "C2|Jutiapa|12|servicio_privado", "stratum": "C|3|flat"}
+{"cell_id": "C2|Jutiapa|13|la_entierran", "stratum": "C|3|flat"}
+{"cell_id": "C2|Jutiapa|13|otra", "stratum": "C|3|flat"}
+{"cell_id": "C2|Jutiapa|15|la_tiran_cualquier_lugar", "stratum": "C|3|flat"}
+{"cell_id": "C2|Jutiapa|15|servicio_municipal", "stratum": "C|3|flat"}
+{"cell_id": "C2|Jutiapa|2|servicio_privado", "stratum": "C|3|flat"}
+{"cell_id": "C2|Jutiapa|3|la_tiran_cualquier_lugar", "stratum": "C|3|flat"}
+{"cell_id": "C2|Zacapa|0|la_entierran", "stratum": "C|3|flat"}
+{"cell_id": "C2|Zacapa|0|otra", "stratum": "C|3|flat"}
+{"cell_id": "C2|Zacapa|1|la_tiran_cualquier_lugar", "stratum": "C|3|flat"}
+{"cell_id": "C2|Zacapa|3|la_entierran", "stratum": "C|3|flat"}
+{"cell_id": "C2|Zacapa|4|la_tiran_cualquier_lugar", "stratum": "C|3|flat"}
+{"cell_id": "C2|Zacapa|8|la_queman", "stratum": "C|3|flat"}
+{"cell_id": "C2|Chimaltenango|12|la_queman", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Chimaltenango|13|la_queman", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Chimaltenango|13|la_tiran_cualquier_lugar", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Chimaltenango|13|otra", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Chimaltenango|15|la_queman", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Chimaltenango|15|la_tiran_cualquier_lugar", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Chimaltenango|3|la_tiran_cualquier_lugar", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Chimaltenango|5|servicio_municipal", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Chimaltenango|6|servicio_municipal", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Chimaltenango|9|la_queman", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Escuintla|12|la_entierran", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Escuintla|12|servicio_privado", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Escuintla|1|servicio_municipal", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Escuintla|5|la_tiran_cualquier_lugar", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Escuintla|6|la_entierran", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Escuintla|6|servicio_privado", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Escuintla|7|la_tiran_cualquier_lugar", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Escuintla|8|servicio_municipal", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Guatemala|10|la_entierran", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Guatemala|11|la_tiran_cualquier_lugar", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Guatemala|15|actividad_economica_urbana", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Guatemala|15|la_entierran", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Guatemala|2|la_tiran_cualquier_lugar", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Guatemala|2|otra", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Guatemala|3|servicio_municipal", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Guatemala|6|la_entierran", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Guatemala|7|la_entierran", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Guatemala|9|actividad_economica_urbana", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Guatemala|9|otra", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Santa Rosa|0|la_entierran", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Santa Rosa|10|la_tiran_cualquier_lugar", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Santa Rosa|1|otra", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Santa Rosa|4|la_entierran", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Santa Rosa|5|servicio_municipal", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Santa Rosa|6|la_queman", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Santa Rosa|6|la_tiran_cualquier_lugar", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Sololá|11|servicio_privado", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Sololá|16|la_tiran_cualquier_lugar", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Sololá|3|la_queman", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Sololá|5|otra", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Sololá|6|la_tiran_cualquier_lugar", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Sololá|7|total_hogares", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Sololá|8|la_tiran_cualquier_lugar", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Totonicapán|1|actividad_economica_rural", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Totonicapán|3|la_tiran_cualquier_lugar", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Totonicapán|4|servicio_privado", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Totonicapán|5|servicio_privado", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Totonicapán|7|la_entierran", "stratum": "C|3|tilted"}
+{"cell_id": "C2|Chiquimula|4|la_tiran_cualquier_lugar", "stratum": "C|4|flat"}
+{"cell_id": "C2|Chiquimula|5|la_tiran_cualquier_lugar", "stratum": "C|4|flat"}
+{"cell_id": "C2|Chiquimula|6|la_tiran_cualquier_lugar", "stratum": "C|4|flat"}
+{"cell_id": "C2|Chiquimula|6|total_hogares", "stratum": "C|4|flat"}
+{"cell_id": "C2|Chiquimula|7|la_queman", "stratum": "C|4|flat"}
+{"cell_id": "C2|Chiquimula|7|total_hogares", "stratum": "C|4|flat"}
+{"cell_id": "C2|Chiquimula|8|la_tiran_cualquier_lugar", "stratum": "C|4|flat"}
+{"cell_id": "C2|Chiquimula|9|la_tiran_cualquier_lugar", "stratum": "C|4|flat"}
+{"cell_id": "C2|Chiquimula|9|total_hogares", "stratum": "C|4|flat"}
+{"cell_id": "C2|Izabal|0|la_queman", "stratum": "C|4|flat"}
+{"cell_id": "C2|Izabal|1|la_queman", "stratum": "C|4|flat"}
+{"cell_id": "C2|Izabal|1|total_hogares", "stratum": "C|4|flat"}
+{"cell_id": "C2|Izabal|3|la_tiran_cualquier_lugar", "stratum": "C|4|flat"}
+{"cell_id": "C2|Izabal|4|la_queman", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jalapa|0|la_tiran_cualquier_lugar", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jalapa|1|la_tiran_cualquier_lugar", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jalapa|5|la_queman", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jalapa|6|la_queman", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jutiapa|10|la_tiran_cualquier_lugar", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jutiapa|11|la_queman", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jutiapa|11|la_tiran_cualquier_lugar", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jutiapa|11|total_hogares", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jutiapa|12|total_hogares", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jutiapa|13|la_queman", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jutiapa|13|la_tiran_cualquier_lugar", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jutiapa|14|la_queman", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jutiapa|15|la_queman", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jutiapa|16|la_queman", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jutiapa|2|la_tiran_cualquier_lugar", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jutiapa|3|la_queman", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jutiapa|5|total_hogares", "stratum": "C|4|flat"}
+{"cell_id": "C2|Jutiapa|9|la_tiran_cualquier_lugar", "stratum": "C|4|flat"}
+{"cell_id": "C2|Zacapa|0|la_tiran_cualquier_lugar", "stratum": "C|4|flat"}
+{"cell_id": "C2|Zacapa|1|servicio_municipal", "stratum": "C|4|flat"}
+{"cell_id": "C2|Zacapa|1|total_hogares", "stratum": "C|4|flat"}
+{"cell_id": "C2|Zacapa|2|la_queman", "stratum": "C|4|flat"}
+{"cell_id": "C2|Zacapa|8|la_tiran_cualquier_lugar", "stratum": "C|4|flat"}
+{"cell_id": "C2|Zacapa|9|total_hogares", "stratum": "C|4|flat"}
+{"cell_id": "C2|Chimaltenango|0|la_tiran_cualquier_lugar", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Chimaltenango|10|la_queman", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Chimaltenango|12|total_hogares", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Chimaltenango|13|total_hogares", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Chimaltenango|15|total_hogares", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Chimaltenango|2|la_entierran", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Chimaltenango|3|la_entierran", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Chimaltenango|4|total_hogares", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Chimaltenango|6|la_queman", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Chimaltenango|6|otra", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Chimaltenango|6|total_hogares", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Chimaltenango|7|total_hogares", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Escuintla|10|servicio_municipal", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Escuintla|1|la_tiran_cualquier_lugar", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Escuintla|1|servicio_privado", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Escuintla|4|total_hogares", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Escuintla|7|la_queman", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Escuintla|8|la_queman", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Escuintla|9|la_queman", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Guatemala|10|la_queman", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Guatemala|10|total_hogares", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Guatemala|12|la_queman", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Guatemala|15|la_queman", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Guatemala|2|servicio_municipal", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Guatemala|4|la_tiran_cualquier_lugar", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Guatemala|5|servicio_municipal", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Guatemala|6|la_queman", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Guatemala|7|la_tiran_cualquier_lugar", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Guatemala|9|servicio_municipal", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Santa Rosa|13|la_queman", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Santa Rosa|3|total_hogares", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Santa Rosa|7|servicio_privado", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Santa Rosa|8|la_queman", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Sololá|14|total_hogares", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Sololá|16|total_hogares", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Sololá|18|servicio_municipal", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Sololá|4|la_tiran_cualquier_lugar", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Sololá|5|la_tiran_cualquier_lugar", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Totonicapán|0|la_queman", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Totonicapán|1|la_tiran_cualquier_lugar", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Totonicapán|2|la_queman", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Totonicapán|2|la_tiran_cualquier_lugar", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Totonicapán|2|total_hogares", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Totonicapán|3|la_entierran", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Totonicapán|5|la_entierran", "stratum": "C|4|tilted"}
+{"cell_id": "C2|Chiquimula|0|total_hogares", "stratum": "C|5+|flat"}
+{"cell_id": "C2|Izabal|0|total_hogares", "stratum": "C|5+|flat"}
+{"cell_id": "C2|Izabal|3|la_queman", "stratum": "C|5+|flat"}
+{"cell_id": "C2|Izabal|3|total_hogares", "stratum": "C|5+|flat"}
+{"cell_id": "C2|Izabal|4|total_hogares", "stratum": "C|5+|flat"}
+{"cell_id": "C2|Jalapa|0|total_hogares", "stratum": "C|5+|flat"}
+{"cell_id": "C2|Jutiapa|0|total_hogares", "stratum": "C|5+|flat"}
+{"cell_id": "C2|Zacapa|0|total_hogares", "stratum": "C|5+|flat"}
+{"cell_id": "C2|Chimaltenango|0|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Chimaltenango|2|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Chimaltenango|5|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Escuintla|0|servicio_municipal", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Escuintla|0|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Escuintla|12|la_queman", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Escuintla|12|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Escuintla|1|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Escuintla|6|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|0|la_tiran_cualquier_lugar", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|0|servicio_municipal", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|0|servicio_privado", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|0|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|13|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|14|servicio_municipal", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|14|servicio_privado", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|14|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|15|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|16|servicio_privado", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|16|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|1|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|5|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|7|servicio_municipal", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|7|servicio_privado", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|7|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|9|la_queman", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Guatemala|9|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Sololá|0|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Totonicapán|0|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "C2|Totonicapán|4|total_hogares", "stratum": "C|5+|tilted"}
+{"cell_id": "D1|Alta Verapaz|1|poblacion_colectivos", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Alta Verapaz|3|poblacion_sin_local", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Alta Verapaz|4|poblacion_sin_local", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Baja Verapaz|3|poblacion_colectivos", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Baja Verapaz|4|desocupados_alquilar_vender", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Izabal|2|poblacion_colectivos", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Petén|1|desocupados_alquilar_vender", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Petén|1|ocupados_uso_temporal", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Petén|4|poblacion_sin_local", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Petén|7|poblacion_sin_local", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|10|locales_colectivos", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|11|poblacion_colectivos", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|14|locales_colectivos", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|14|poblacion_colectivos", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|15|locales_colectivos", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|16|ocupados_personas_ausentes", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|17|desocupados_alquilar_vender", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|18|desocupados_alquilar_vender", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|1|poblacion_colectivos", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|20|ocupados_uso_temporal", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|2|ocupados_uso_temporal", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|4|desocupados_alquilar_vender", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|4|poblacion_colectivos", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|6|locales_colectivos", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|7|poblacion_colectivos", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|8|ocupados_uso_temporal", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quiché|9|locales_colectivos", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|Huehuetenango|10|apartamento", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|Huehuetenango|13|rancho", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|Huehuetenango|14|cuarto_casa_vecindad", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|Huehuetenango|16|casa_improvisada", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|Huehuetenango|21|otro_tipo", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|Huehuetenango|26|otro_tipo", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|Huehuetenango|27|casa_improvisada", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|Huehuetenango|28|cuarto_casa_vecindad", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|Huehuetenango|3|otro_tipo", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|Huehuetenango|5|cuarto_casa_vecindad", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|Huehuetenango|6|cuarto_casa_vecindad", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|Huehuetenango|7|apartamento", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|Huehuetenango|7|casa_improvisada", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|Huehuetenango|9|casa_improvisada", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|San Marcos|11|cuarto_casa_vecindad", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|San Marcos|13|otro_tipo", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|San Marcos|15|apartamento", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|San Marcos|1|apartamento", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|San Marcos|20|otro_tipo", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|San Marcos|21|apartamento", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|San Marcos|23|casa_improvisada", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|San Marcos|25|cuarto_casa_vecindad", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|San Marcos|27|casa_improvisada", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|San Marcos|5|cuarto_casa_vecindad", "stratum": "D|1-2|flat"}
+{"cell_id": "D2|San Marcos|6|casa_improvisada", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|0|lepa_palo_cana", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|10|concreto", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|10|lamina_metalica", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|11|bajareque", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|14|ladrillo", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|18|bajareque", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|1|concreto", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|1|ladrillo", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|1|madera", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|20|bajareque", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|22|bajareque", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|3|otro", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|7|bajareque", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|7|lepa_palo_cana", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|9|ladrillo", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|9|lamina_metalica", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Quetzaltenango|9|lepa_palo_cana", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Retalhuleu|4|bajareque", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Retalhuleu|5|adobe", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Retalhuleu|5|ladrillo", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Retalhuleu|6|bajareque", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Retalhuleu|7|otro", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Suchitepéquez|10|bajareque", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Suchitepéquez|16|lamina_metalica", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Suchitepéquez|17|concreto", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Suchitepéquez|3|adobe", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Suchitepéquez|4|ladrillo", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Suchitepéquez|5|ladrillo", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Suchitepéquez|6|ladrillo", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Suchitepéquez|7|concreto", "stratum": "D|1-2|flat"}
+{"cell_id": "D3|Suchitepéquez|8|lamina_metalica", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Chimaltenango|13|ladrillo_ceramico", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Chimaltenango|14|ladrillo_barro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Chimaltenango|3|parque", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Chimaltenango|4|ladrillo_ceramico", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Chimaltenango|5|ladrillo_barro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Chimaltenango|5|otro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Chimaltenango|7|parque", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Chiquimula|0|otro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Chiquimula|1|ladrillo_barro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Chiquimula|2|ladrillo_barro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Chiquimula|5|otro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Chiquimula|6|otro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Chiquimula|7|ladrillo_barro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Chiquimula|7|madera", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|El Progreso|1|ladrillo_ceramico", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|El Progreso|1|otro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|El Progreso|2|ladrillo_barro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|El Progreso|2|parque", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Guatemala|12|madera", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Guatemala|15|madera", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Guatemala|3|ladrillo_ceramico", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Guatemala|8|otro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Izabal|1|otro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Izabal|4|parque", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Jalapa|2|parque", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Jalapa|3|parque", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Jutiapa|0|parque", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Jutiapa|11|madera", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Jutiapa|11|otro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Jutiapa|14|ladrillo_ceramico", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Jutiapa|3|ladrillo_ceramico", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Jutiapa|7|ladrillo_barro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Jutiapa|8|parque", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Sacatepéquez|10|ladrillo_barro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Sacatepéquez|10|ladrillo_cemento", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Sacatepéquez|13|ladrillo_barro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Sacatepéquez|14|parque", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Sacatepéquez|15|ladrillo_barro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Sacatepéquez|3|parque", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Sacatepéquez|9|ladrillo_barro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Sacatepéquez|9|ladrillo_ceramico", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Zacapa|0|madera", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Zacapa|6|otro", "stratum": "D|1-2|flat"}
+{"cell_id": "D5|Zacapa|8|madera", "stratum": "D|1-2|flat"}
+{"cell_id": "D1|Quetzaltenango|10|locales_colectivos", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|11|poblacion_colectivos", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|12|locales_colectivos", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|12|ocupados_personas_ausentes", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|12|poblacion_colectivos", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|14|locales_colectivos", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|14|ocupados_uso_temporal", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|22|poblacion_sin_local", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|23|poblacion_colectivos", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|2|locales_colectivos", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|3|desocupados_alquilar_vender", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|4|desocupados_alquilar_vender", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|4|poblacion_sin_local", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|5|poblacion_sin_local", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|8|ocupados_personas_ausentes", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|8|poblacion_colectivos", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Quetzaltenango|9|poblacion_colectivos", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Retalhuleu|2|ocupados_personas_ausentes", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Retalhuleu|4|ocupados_uso_temporal", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Retalhuleu|6|desocupados_en_construccion", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Suchitepéquez|11|locales_colectivos", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Suchitepéquez|12|ocupados_personas_ausentes", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Suchitepéquez|14|ocupados_uso_temporal", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Suchitepéquez|16|desocupados_alquilar_vender", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Suchitepéquez|16|locales_colectivos", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Suchitepéquez|16|ocupados_personas_ausentes", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Suchitepéquez|17|locales_colectivos", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Suchitepéquez|18|ocupados_personas_ausentes", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Suchitepéquez|18|ocupados_uso_temporal", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Suchitepéquez|4|desocupados_en_construccion", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Suchitepéquez|5|desocupados_en_construccion", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Suchitepéquez|5|locales_colectivos", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Suchitepéquez|8|desocupados_en_construccion", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Suchitepéquez|8|ocupados_uso_temporal", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Escuintla|0|bajareque", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Escuintla|10|ladrillo", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Escuintla|11|bajareque", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Escuintla|12|otro", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Escuintla|4|otro", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Escuintla|7|concreto", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Escuintla|8|bajareque", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Escuintla|9|adobe", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Escuintla|9|bajareque", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Santa Rosa|11|lamina_metalica", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Santa Rosa|12|concreto", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Santa Rosa|13|lamina_metalica", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Santa Rosa|2|ladrillo", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Santa Rosa|4|lepa_palo_cana", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Santa Rosa|6|ladrillo", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Sololá|0|bajareque", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Sololá|10|madera", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Sololá|11|ladrillo", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Sololá|12|adobe", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Sololá|13|bajareque", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Sololá|14|otro", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Sololá|1|madera", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Sololá|3|lepa_palo_cana", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Sololá|4|lamina_metalica", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Sololá|5|ladrillo", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Sololá|6|ladrillo", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Sololá|9|ladrillo", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Totonicapán|1|ladrillo", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Totonicapán|2|ladrillo", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Totonicapán|4|concreto", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Totonicapán|4|ladrillo", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Totonicapán|4|lamina_metalica", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Totonicapán|6|ladrillo", "stratum": "D|1-2|tilted"}
+{"cell_id": "D3|Totonicapán|6|lamina_metalica", "stratum": "D|1-2|tilted"}
+{"cell_id": "D4|Escuintla|11|asbesto_cemento", "stratum": "D|1-2|tilted"}
+{"cell_id": "D4|Santa Rosa|10|paja_palma", "stratum": "D|1-2|tilted"}
+{"cell_id": "D4|Santa Rosa|12|concreto", "stratum": "D|1-2|tilted"}
+{"cell_id": "D4|Santa Rosa|1|paja_palma", "stratum": "D|1-2|tilted"}
+{"cell_id": "D4|Santa Rosa|6|teja", "stratum": "D|1-2|tilted"}
+{"cell_id": "D4|Sololá|11|otro", "stratum": "D|1-2|tilted"}
+{"cell_id": "D4|Sololá|13|concreto", "stratum": "D|1-2|tilted"}
+{"cell_id": "D4|Sololá|15|otro", "stratum": "D|1-2|tilted"}
+{"cell_id": "D4|Sololá|16|asbesto_cemento", "stratum": "D|1-2|tilted"}
+{"cell_id": "D4|Sololá|6|paja_palma", "stratum": "D|1-2|tilted"}
+{"cell_id": "D4|Totonicapán|5|asbesto_cemento", "stratum": "D|1-2|tilted"}
+{"cell_id": "D4|Totonicapán|6|asbesto_cemento", "stratum": "D|1-2|tilted"}
+{"cell_id": "D1|Alta Verapaz|11|desocupados_total", "stratum": "D|3|flat"}
+{"cell_id": "D1|Alta Verapaz|11|ocupados_uso_temporal", "stratum": "D|3|flat"}
+{"cell_id": "D1|Alta Verapaz|14|desocupados_alquilar_vender", "stratum": "D|3|flat"}
+{"cell_id": "D1|Alta Verapaz|1|desocupados_abandonado", "stratum": "D|3|flat"}
+{"cell_id": "D1|Alta Verapaz|8|ocupados_personas_ausentes", "stratum": "D|3|flat"}
+{"cell_id": "D1|Baja Verapaz|7|desocupados_abandonado", "stratum": "D|3|flat"}
+{"cell_id": "D1|Izabal|0|desocupados_en_construccion", "stratum": "D|3|flat"}
+{"cell_id": "D1|Izabal|1|desocupados_alquilar_vender", "stratum": "D|3|flat"}
+{"cell_id": "D1|Izabal|3|desocupados_en_construccion", "stratum": "D|3|flat"}
+{"cell_id": "D1|Izabal|4|desocupados_en_construccion", "stratum": "D|3|flat"}
+{"cell_id": "D1|Izabal|4|ocupados_uso_temporal", "stratum": "D|3|flat"}
+{"cell_id": "D1|Petén|0|desocupados_abandonado", "stratum": "D|3|flat"}
+{"cell_id": "D1|Petén|1|locales_total", "stratum": "D|3|flat"}
+{"cell_id": "D1|Petén|9|desocupados_abandonado", "stratum": "D|3|flat"}
+{"cell_id": "D1|Quiché|10|ocupados_personas_ausentes", "stratum": "D|3|flat"}
+{"cell_id": "D1|Quiché|16|desocupados_abandonado", "stratum": "D|3|flat"}
+{"cell_id": "D1|Quiché|17|desocupados_abandonado", "stratum": "D|3|flat"}
+{"cell_id": "D1|Quiché|19|poblacion_colectivos", "stratum": "D|3|flat"}
+{"cell_id": "D1|Quiché|1|desocupados_total", "stratum": "D|3|flat"}
+{"cell_id": "D1|Quiché|20|desocupados_alquilar_vender", "stratum": "D|3|flat"}
+{"cell_id": "D1|Quiché|2|desocupados_abandonado", "stratum": "D|3|flat"}
+{"cell_id": "D1|Quiché|3|ocupados_uso_temporal", "stratum": "D|3|flat"}
+{"cell_id": "D1|Quiché|4|ocupados_uso_temporal", "stratum": "D|3|flat"}
+{"cell_id": "D1|Quiché|6|ocupados_total", "stratum": "D|3|flat"}
+{"cell_id": "D1|Quiché|9|ocupados_personas_ausentes", "stratum": "D|3|flat"}
+{"cell_id": "D2|Huehuetenango|26|casa_improvisada", "stratum": "D|3|flat"}
+{"cell_id": "D2|Huehuetenango|6|rancho", "stratum": "D|3|flat"}
+{"cell_id": "D2|San Marcos|11|otro_tipo", "stratum": "D|3|flat"}
+{"cell_id": "D2|San Marcos|19|rancho", "stratum": "D|3|flat"}
+{"cell_id": "D2|San Marcos|4|rancho", "stratum": "D|3|flat"}
+{"cell_id": "D2|San Marcos|6|rancho", "stratum": "D|3|flat"}
+{"cell_id": "D3|Quetzaltenango|0|otro", "stratum": "D|3|flat"}
+{"cell_id": "D3|Quetzaltenango|17|adobe", "stratum": "D|3|flat"}
+{"cell_id": "D3|Quetzaltenango|18|lepa_palo_cana", "stratum": "D|3|flat"}
+{"cell_id": "D3|Quetzaltenango|23|concreto", "stratum": "D|3|flat"}
+{"cell_id": "D3|Quetzaltenango|23|madera", "stratum": "D|3|flat"}
+{"cell_id": "D3|Quetzaltenango|4|block", "stratum": "D|3|flat"}
+{"cell_id": "D3|Retalhuleu|7|concreto", "stratum": "D|3|flat"}
+{"cell_id": "D3|Retalhuleu|8|lamina_metalica", "stratum": "D|3|flat"}
+{"cell_id": "D3|Suchitepéquez|0|adobe", "stratum": "D|3|flat"}
+{"cell_id": "D3|Suchitepéquez|0|ladrillo", "stratum": "D|3|flat"}
+{"cell_id": "D3|Suchitepéquez|12|concreto", "stratum": "D|3|flat"}
+{"cell_id": "D3|Suchitepéquez|13|concreto", "stratum": "D|3|flat"}
+{"cell_id": "D3|Suchitepéquez|14|lepa_palo_cana", "stratum": "D|3|flat"}
+{"cell_id": "D3|Suchitepéquez|15|madera", "stratum": "D|3|flat"}
+{"cell_id": "D3|Suchitepéquez|17|block", "stratum": "D|3|flat"}
+{"cell_id": "D3|Suchitepéquez|19|lepa_palo_cana", "stratum": "D|3|flat"}
+{"cell_id": "D3|Suchitepéquez|4|block", "stratum": "D|3|flat"}
+{"cell_id": "D3|Suchitepéquez|9|lamina_metalica", "stratum": "D|3|flat"}
+{"cell_id": "D5|Chimaltenango|15|tierra", "stratum": "D|3|flat"}
+{"cell_id": "D5|Chimaltenango|4|torta_cemento", "stratum": "D|3|flat"}
+{"cell_id": "D5|Chimaltenango|7|tierra", "stratum": "D|3|flat"}
+{"cell_id": "D5|Chiquimula|0|ladrillo_ceramico", "stratum": "D|3|flat"}
+{"cell_id": "D5|Chiquimula|1|no_establecido", "stratum": "D|3|flat"}
+{"cell_id": "D5|Chiquimula|2|ladrillo_cemento", "stratum": "D|3|flat"}
+{"cell_id": "D5|Chiquimula|4|ladrillo_cemento", "stratum": "D|3|flat"}
+{"cell_id": "D5|El Progreso|0|ladrillo_ceramico", "stratum": "D|3|flat"}
+{"cell_id": "D5|El Progreso|1|ladrillo_cemento", "stratum": "D|3|flat"}
+{"cell_id": "D5|El Progreso|2|ladrillo_cemento", "stratum": "D|3|flat"}
+{"cell_id": "D5|El Progreso|6|ladrillo_barro", "stratum": "D|3|flat"}
+{"cell_id": "D5|Guatemala|12|tierra", "stratum": "D|3|flat"}
+{"cell_id": "D5|Guatemala|14|madera", "stratum": "D|3|flat"}
+{"cell_id": "D5|Guatemala|1|tierra", "stratum": "D|3|flat"}
+{"cell_id": "D5|Guatemala|7|ladrillo_barro", "stratum": "D|3|flat"}
+{"cell_id": "D5|Izabal|1|ladrillo_ceramico", "stratum": "D|3|flat"}
+{"cell_id": "D5|Izabal|1|madera", "stratum": "D|3|flat"}
+{"cell_id": "D5|Jalapa|0|madera", "stratum": "D|3|flat"}
+{"cell_id": "D5|Jalapa|1|ladrillo_cemento", "stratum": "D|3|flat"}
+{"cell_id": "D5|Jalapa|5|no_establecido", "stratum": "D|3|flat"}
+{"cell_id": "D5|Jutiapa|12|no_establecido", "stratum": "D|3|flat"}
+{"cell_id": "D5|Jutiapa|12|torta_cemento", "stratum": "D|3|flat"}
+{"cell_id": "D5|Jutiapa|14|no_establecido", "stratum": "D|3|flat"}
+{"cell_id": "D5|Jutiapa|5|no_establecido", "stratum": "D|3|flat"}
+{"cell_id": "D5|Jutiapa|5|torta_cemento", "stratum": "D|3|flat"}
+{"cell_id": "D5|Jutiapa|6|no_establecido", "stratum": "D|3|flat"}
+{"cell_id": "D5|Jutiapa|9|no_establecido", "stratum": "D|3|flat"}
+{"cell_id": "D5|Sacatepéquez|2|ladrillo_cemento", "stratum": "D|3|flat"}
+{"cell_id": "D5|Sacatepéquez|4|tierra", "stratum": "D|3|flat"}
+{"cell_id": "D5|Sacatepéquez|4|torta_cemento", "stratum": "D|3|flat"}
+{"cell_id": "D5|Sacatepéquez|8|ladrillo_cemento", "stratum": "D|3|flat"}
+{"cell_id": "D5|Zacapa|4|ladrillo_ceramico", "stratum": "D|3|flat"}
+{"cell_id": "D5|Zacapa|7|torta_cemento", "stratum": "D|3|flat"}
+{"cell_id": "D1|Quetzaltenango|0|ocupados_uso_temporal", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Quetzaltenango|11|desocupados_abandonado", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Quetzaltenango|11|desocupados_total", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Quetzaltenango|13|desocupados_abandonado", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Quetzaltenango|18|desocupados_abandonado", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Quetzaltenango|18|desocupados_alquilar_vender", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Quetzaltenango|21|desocupados_total", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Quetzaltenango|22|desocupados_alquilar_vender", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Quetzaltenango|23|desocupados_en_construccion", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Quetzaltenango|2|desocupados_abandonado", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Quetzaltenango|2|desocupados_total", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Quetzaltenango|5|desocupados_total", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Quetzaltenango|6|ocupados_uso_temporal", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Quetzaltenango|9|desocupados_alquilar_vender", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Retalhuleu|1|desocupados_total", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Suchitepéquez|0|desocupados_en_construccion", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Suchitepéquez|11|locales_total", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Suchitepéquez|13|desocupados_total", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Suchitepéquez|16|ocupados_uso_temporal", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Suchitepéquez|1|desocupados_en_construccion", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Suchitepéquez|8|desocupados_abandonado", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Suchitepéquez|9|desocupados_total", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Escuintla|0|concreto", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Escuintla|0|ladrillo", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Escuintla|11|adobe", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Escuintla|1|ladrillo", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Escuintla|2|adobe", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Escuintla|4|lepa_palo_cana", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Escuintla|5|lamina_metalica", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Escuintla|5|lepa_palo_cana", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Santa Rosa|1|bajareque", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Sololá|10|block", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Sololá|15|block", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Sololá|15|total_viviendas", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Sololá|17|adobe", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Sololá|18|concreto", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Sololá|6|madera", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Sololá|9|adobe", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Sololá|9|madera", "stratum": "D|3|tilted"}
+{"cell_id": "D3|Totonicapán|2|concreto", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Escuintla|5|asbesto_cemento", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Escuintla|5|concreto", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Escuintla|8|paja_palma", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Santa Rosa|0|asbesto_cemento", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Santa Rosa|2|teja", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Santa Rosa|5|teja", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Santa Rosa|7|concreto", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Santa Rosa|8|asbesto_cemento", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Sololá|10|total_viviendas", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Sololá|11|concreto", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Sololá|17|concreto", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Sololá|1|lamina_metalica", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Sololá|4|paja_palma", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Totonicapán|0|asbesto_cemento", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Totonicapán|2|asbesto_cemento", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Totonicapán|4|asbesto_cemento", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Totonicapán|4|concreto", "stratum": "D|3|tilted"}
+{"cell_id": "D4|Totonicapán|4|paja_palma", "stratum": "D|3|tilted"}
+{"cell_id": "D1|Alta Verapaz|11|locales_particulares", "stratum": "D|4|flat"}
+{"cell_id": "D1|Alta Verapaz|14|ocupados_total", "stratum": "D|4|flat"}
+{"cell_id": "D1|Alta Verapaz|15|ocupados_total", "stratum": "D|4|flat"}
+{"cell_id": "D1|Alta Verapaz|5|locales_total", "stratum": "D|4|flat"}
+{"cell_id": "D1|Alta Verapaz|6|locales_total", "stratum": "D|4|flat"}
+{"cell_id": "D1|Alta Verapaz|6|ocupados_personas_presentes", "stratum": "D|4|flat"}
+{"cell_id": "D1|Baja Verapaz|0|ocupados_personas_presentes", "stratum": "D|4|flat"}
+{"cell_id": "D1|Baja Verapaz|2|locales_particulares", "stratum": "D|4|flat"}
+{"cell_id": "D1|Baja Verapaz|2|ocupados_personas_presentes", "stratum": "D|4|flat"}
+{"cell_id": "D1|Baja Verapaz|2|ocupados_total", "stratum": "D|4|flat"}
+{"cell_id": "D1|Baja Verapaz|3|ocupados_personas_presentes", "stratum": "D|4|flat"}
+{"cell_id": "D1|Baja Verapaz|3|ocupados_uso_temporal", "stratum": "D|4|flat"}
+{"cell_id": "D1|Baja Verapaz|6|ocupados_total", "stratum": "D|4|flat"}
+{"cell_id": "D1|Petén|0|locales_particulares", "stratum": "D|4|flat"}
+{"cell_id": "D1|Petén|10|ocupados_personas_presentes", "stratum": "D|4|flat"}
+{"cell_id": "D1|Petén|2|desocupados_total", "stratum": "D|4|flat"}
+{"cell_id": "D1|Petén|5|ocupados_personas_presentes", "stratum": "D|4|flat"}
+{"cell_id": "D1|Petén|5|ocupados_total", "stratum": "D|4|flat"}
+{"cell_id": "D1|Quiché|10|ocupados_total", "stratum": "D|4|flat"}
+{"cell_id": "D1|Quiché|12|ocupados_personas_presentes", "stratum": "D|4|flat"}
+{"cell_id": "D1|Quiché|13|ocupados_personas_presentes", "stratum": "D|4|flat"}
+{"cell_id": "D1|Quiché|16|ocupados_personas_presentes", "stratum": "D|4|flat"}
+{"cell_id": "D1|Quiché|18|locales_total", "stratum": "D|4|flat"}
+{"cell_id": "D1|Quiché|18|ocupados_personas_presentes", "stratum": "D|4|flat"}
+{"cell_id": "D1|Quiché|19|desocupados_total", "stratum": "D|4|flat"}
+{"cell_id": "D1|Quiché|3|desocupados_total", "stratum": "D|4|flat"}
+{"cell_id": "D1|Quiché|3|locales_particulares", "stratum": "D|4|flat"}
+{"cell_id": "D1|Quiché|3|ocupados_personas_presentes", "stratum": "D|4|flat"}
+{"cell_id": "D1|Quiché|6|locales_particulares", "stratum": "D|4|flat"}
+{"cell_id": "D1|Quiché|8|ocupados_total", "stratum": "D|4|flat"}
+{"cell_id": "D2|Huehuetenango|12|casa_formal", "stratum": "D|4|flat"}
+{"cell_id": "D2|Huehuetenango|13|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D2|Huehuetenango|16|casa_formal", "stratum": "D|4|flat"}
+{"cell_id": "D2|Huehuetenango|18|casa_formal", "stratum": "D|4|flat"}
+{"cell_id": "D2|Huehuetenango|19|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D2|Huehuetenango|22|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D2|Huehuetenango|4|casa_formal", "stratum": "D|4|flat"}
+{"cell_id": "D2|Huehuetenango|5|casa_formal", "stratum": "D|4|flat"}
+{"cell_id": "D2|Huehuetenango|5|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D2|San Marcos|0|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D2|San Marcos|12|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D2|San Marcos|13|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D2|San Marcos|14|rancho", "stratum": "D|4|flat"}
+{"cell_id": "D2|San Marcos|18|casa_formal", "stratum": "D|4|flat"}
+{"cell_id": "D2|San Marcos|26|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D3|Quetzaltenango|0|concreto", "stratum": "D|4|flat"}
+{"cell_id": "D3|Quetzaltenango|19|madera", "stratum": "D|4|flat"}
+{"cell_id": "D3|Quetzaltenango|20|block", "stratum": "D|4|flat"}
+{"cell_id": "D3|Quetzaltenango|20|concreto", "stratum": "D|4|flat"}
+{"cell_id": "D3|Quetzaltenango|23|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D3|Quetzaltenango|4|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D3|Quetzaltenango|6|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D3|Retalhuleu|4|madera", "stratum": "D|4|flat"}
+{"cell_id": "D3|Retalhuleu|4|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D3|Suchitepéquez|19|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D3|Suchitepéquez|5|madera", "stratum": "D|4|flat"}
+{"cell_id": "D3|Suchitepéquez|9|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D5|Chimaltenango|0|tierra", "stratum": "D|4|flat"}
+{"cell_id": "D5|Chimaltenango|0|torta_cemento", "stratum": "D|4|flat"}
+{"cell_id": "D5|Chimaltenango|2|torta_cemento", "stratum": "D|4|flat"}
+{"cell_id": "D5|Chimaltenango|5|torta_cemento", "stratum": "D|4|flat"}
+{"cell_id": "D5|Chimaltenango|8|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D5|Chiquimula|2|tierra", "stratum": "D|4|flat"}
+{"cell_id": "D5|Chiquimula|3|torta_cemento", "stratum": "D|4|flat"}
+{"cell_id": "D5|Chiquimula|5|tierra", "stratum": "D|4|flat"}
+{"cell_id": "D5|El Progreso|2|tierra", "stratum": "D|4|flat"}
+{"cell_id": "D5|El Progreso|3|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D5|El Progreso|6|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D5|Guatemala|0|tierra", "stratum": "D|4|flat"}
+{"cell_id": "D5|Guatemala|10|no_establecido", "stratum": "D|4|flat"}
+{"cell_id": "D5|Guatemala|10|tierra", "stratum": "D|4|flat"}
+{"cell_id": "D5|Guatemala|11|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D5|Guatemala|12|no_establecido", "stratum": "D|4|flat"}
+{"cell_id": "D5|Guatemala|15|tierra", "stratum": "D|4|flat"}
+{"cell_id": "D5|Guatemala|2|ladrillo_cemento", "stratum": "D|4|flat"}
+{"cell_id": "D5|Guatemala|2|tierra", "stratum": "D|4|flat"}
+{"cell_id": "D5|Guatemala|6|ladrillo_cemento", "stratum": "D|4|flat"}
+{"cell_id": "D5|Izabal|1|torta_cemento", "stratum": "D|4|flat"}
+{"cell_id": "D5|Izabal|4|no_establecido", "stratum": "D|4|flat"}
+{"cell_id": "D5|Izabal|4|torta_cemento", "stratum": "D|4|flat"}
+{"cell_id": "D5|Jalapa|2|tierra", "stratum": "D|4|flat"}
+{"cell_id": "D5|Jalapa|6|no_establecido", "stratum": "D|4|flat"}
+{"cell_id": "D5|Jutiapa|11|ladrillo_cemento", "stratum": "D|4|flat"}
+{"cell_id": "D5|Jutiapa|4|torta_cemento", "stratum": "D|4|flat"}
+{"cell_id": "D5|Jutiapa|7|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D5|Sacatepéquez|0|ladrillo_cemento", "stratum": "D|4|flat"}
+{"cell_id": "D5|Sacatepéquez|0|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D5|Sacatepéquez|13|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D5|Sacatepéquez|6|total_viviendas", "stratum": "D|4|flat"}
+{"cell_id": "D5|Zacapa|2|torta_cemento", "stratum": "D|4|flat"}
+{"cell_id": "D1|Quetzaltenango|10|locales_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Quetzaltenango|10|ocupados_personas_presentes", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Quetzaltenango|13|locales_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Quetzaltenango|14|ocupados_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Quetzaltenango|16|locales_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Quetzaltenango|16|ocupados_personas_presentes", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Quetzaltenango|18|ocupados_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Quetzaltenango|19|desocupados_abandonado", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Quetzaltenango|4|locales_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Quetzaltenango|4|ocupados_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Quetzaltenango|4|poblacion_particulares", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Quetzaltenango|5|locales_particulares", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Quetzaltenango|9|locales_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Retalhuleu|1|locales_particulares", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Retalhuleu|1|locales_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Retalhuleu|2|ocupados_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Retalhuleu|4|ocupados_personas_presentes", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Retalhuleu|6|ocupados_personas_presentes", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Retalhuleu|7|ocupados_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Retalhuleu|8|ocupados_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Suchitepéquez|12|ocupados_personas_presentes", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Suchitepéquez|12|ocupados_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Suchitepéquez|13|locales_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Suchitepéquez|14|locales_particulares", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Suchitepéquez|16|locales_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Suchitepéquez|18|ocupados_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Suchitepéquez|18|poblacion_particulares", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Suchitepéquez|19|locales_particulares", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Suchitepéquez|1|ocupados_total", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Suchitepéquez|3|locales_particulares", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Suchitepéquez|5|locales_particulares", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Suchitepéquez|9|ocupados_personas_presentes", "stratum": "D|4|tilted"}
+{"cell_id": "D3|Escuintla|10|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D3|Escuintla|2|block", "stratum": "D|4|tilted"}
+{"cell_id": "D3|Santa Rosa|0|block", "stratum": "D|4|tilted"}
+{"cell_id": "D3|Santa Rosa|10|adobe", "stratum": "D|4|tilted"}
+{"cell_id": "D3|Santa Rosa|10|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D3|Santa Rosa|9|bajareque", "stratum": "D|4|tilted"}
+{"cell_id": "D3|Santa Rosa|9|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D3|Sololá|14|adobe", "stratum": "D|4|tilted"}
+{"cell_id": "D3|Sololá|14|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D3|Sololá|17|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D3|Sololá|3|block", "stratum": "D|4|tilted"}
+{"cell_id": "D3|Sololá|3|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D3|Sololá|5|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D3|Totonicapán|1|block", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Escuintla|2|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Escuintla|4|lamina_metalica", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Santa Rosa|10|lamina_metalica", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Santa Rosa|10|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Santa Rosa|13|lamina_metalica", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Santa Rosa|3|lamina_metalica", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Santa Rosa|4|lamina_metalica", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Santa Rosa|5|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Santa Rosa|6|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Santa Rosa|9|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Sololá|18|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Sololá|6|lamina_metalica", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Totonicapán|2|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Totonicapán|3|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Totonicapán|5|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D4|Totonicapán|7|total_viviendas", "stratum": "D|4|tilted"}
+{"cell_id": "D1|Alta Verapaz|10|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Alta Verapaz|12|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Alta Verapaz|13|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Alta Verapaz|15|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Alta Verapaz|1|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Alta Verapaz|2|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Alta Verapaz|6|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Alta Verapaz|8|ocupados_total", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Baja Verapaz|2|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Baja Verapaz|3|locales_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Izabal|0|ocupados_total", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Izabal|4|ocupados_personas_presentes", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Izabal|4|ocupados_total", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Izabal|4|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Petén|0|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Petén|2|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Petén|4|ocupados_total", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Petén|7|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Petén|8|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Petén|9|locales_total", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Quiché|11|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Quiché|12|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Quiché|4|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Quiché|5|ocupados_total", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Quiché|5|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Quiché|8|poblacion_particulares", "stratum": "D|5+|flat"}
+{"cell_id": "D2|Huehuetenango|1|total_viviendas", "stratum": "D|5+|flat"}
+{"cell_id": "D2|Huehuetenango|25|casa_formal", "stratum": "D|5+|flat"}
+{"cell_id": "D2|San Marcos|14|casa_formal", "stratum": "D|5+|flat"}
+{"cell_id": "D2|San Marcos|6|casa_formal", "stratum": "D|5+|flat"}
+{"cell_id": "D3|Quetzaltenango|0|total_viviendas", "stratum": "D|5+|flat"}
+{"cell_id": "D3|Quetzaltenango|19|total_viviendas", "stratum": "D|5+|flat"}
+{"cell_id": "D3|Retalhuleu|0|total_viviendas", "stratum": "D|5+|flat"}
+{"cell_id": "D5|Guatemala|13|total_viviendas", "stratum": "D|5+|flat"}
+{"cell_id": "D5|Guatemala|15|total_viviendas", "stratum": "D|5+|flat"}
+{"cell_id": "D5|Guatemala|4|total_viviendas", "stratum": "D|5+|flat"}
+{"cell_id": "D5|Guatemala|7|ladrillo_cemento", "stratum": "D|5+|flat"}
+{"cell_id": "D5|Guatemala|7|torta_cemento", "stratum": "D|5+|flat"}
+{"cell_id": "D5|Guatemala|9|torta_cemento", "stratum": "D|5+|flat"}
+{"cell_id": "D5|Guatemala|9|total_viviendas", "stratum": "D|5+|flat"}
+{"cell_id": "D5|Izabal|0|total_viviendas", "stratum": "D|5+|flat"}
+{"cell_id": "D5|Izabal|1|total_viviendas", "stratum": "D|5+|flat"}
+{"cell_id": "D1|Quetzaltenango|0|poblacion_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Quetzaltenango|11|poblacion_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Quetzaltenango|19|ocupados_personas_presentes", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Quetzaltenango|1|poblacion_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Quetzaltenango|20|poblacion_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Quetzaltenango|21|poblacion_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Quetzaltenango|22|poblacion_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Quetzaltenango|3|poblacion_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Retalhuleu|0|locales_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Retalhuleu|0|locales_total", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Retalhuleu|0|ocupados_personas_presentes", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Retalhuleu|1|poblacion_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Retalhuleu|8|poblacion_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Suchitepéquez|0|locales_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Suchitepéquez|0|ocupados_total", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Suchitepéquez|0|poblacion_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Suchitepéquez|13|poblacion_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Suchitepéquez|19|poblacion_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Suchitepéquez|2|poblacion_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D1|Suchitepéquez|3|poblacion_particulares", "stratum": "D|5+|tilted"}
+{"cell_id": "D3|Escuintla|12|block", "stratum": "D|5+|tilted"}
+{"cell_id": "D3|Escuintla|12|total_viviendas", "stratum": "D|5+|tilted"}
+{"cell_id": "D3|Escuintla|1|total_viviendas", "stratum": "D|5+|tilted"}
+{"cell_id": "D3|Sololá|4|total_viviendas", "stratum": "D|5+|tilted"}
+{"cell_id": "D3|Totonicapán|4|total_viviendas", "stratum": "D|5+|tilted"}
+{"cell_id": "D4|Escuintla|0|lamina_metalica", "stratum": "D|5+|tilted"}
+{"cell_id": "D4|Escuintla|12|total_viviendas", "stratum": "D|5+|tilted"}
+{"cell_id": "D4|Escuintla|1|lamina_metalica", "stratum": "D|5+|tilted"}
+{"cell_id": "D4|Escuintla|5|total_viviendas", "stratum": "D|5+|tilted"}
+{"cell_id": "D4|Escuintla|8|total_viviendas", "stratum": "D|5+|tilted"}
+{"cell_id": "D4|Sololá|0|total_viviendas", "stratum": "D|5+|tilted"}
+{"cell_id": "D4|Sololá|4|total_viviendas", "stratum": "D|5+|tilted"}
+{"cell_id": "D4|Totonicapán|0|total_viviendas", "stratum": "D|5+|tilted"}
+{"cell_id": "D4|Totonicapán|4|teja", "stratum": "D|5+|tilted"}
+{"cell_id": "D4|Totonicapán|4|total_viviendas", "stratum": "D|5+|tilted"}

@@ -1,0 +1,7 @@
+"run","model","mae","mae_hh","slope","coverage","calibrated","gain","lo","hi","beats"
+"ventana_2009","a",3.8,3.23,-7.63,0.891,FALSE,-0.51,-1.02,0.03,FALSE
+"ventana_2009","b",3.29,2.83,1.14,0.883,TRUE,0,0,0,FALSE
+"ventana_2009","c",3.26,2.38,0.71,0.883,FALSE,0.03,-0.73,0.62,FALSE
+"ventana_2009","d",2.97,2.17,0.86,0.895,TRUE,0.32,-0.37,0.86,FALSE
+"ventana_2009","e",3.69,3.04,0.06,0.812,FALSE,-0.4,-1.12,0.11,FALSE
+"ventana_2009","e_lineal",3.07,2.3,0.64,0.831,FALSE,0.23,-0.23,0.64,FALSE

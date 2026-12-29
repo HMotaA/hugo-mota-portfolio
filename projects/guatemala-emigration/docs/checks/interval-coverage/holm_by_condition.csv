@@ -1,0 +1,241 @@
+arm,test,rule,condition,real,rejected,mean_estimate
+none real,recommended,Holm,dist_capital_km,False,0.25,0.0057
+none real,recommended,Holm,dist_frontera_mx_km,False,0.3056,0.0081
+none real,recommended,Holm,Identity__maya,False,0.2222,-0.0008
+none real,recommended,Holm,Identity__idioma_maya,False,0.3056,0.0011
+none real,recommended,Holm,Urban__urbana,False,0.3333,-0.0006
+none real,recommended,Holm,emig_previa_1992_2002_pct,False,0.4444,0.0048
+none real,recommended,Holm,Age,False,0.1389,0.0036
+none real,recommended,Holm,Education,False,0.0556,-0.0036
+none real,recommended,Holm,Farm,False,0.2222,0.0032
+none real,recommended,Holm,Labour,False,0.1667,-0.0002
+none real,recommended,Holm,Housing,False,0.1667,0.0048
+none real,recommended,Holm,Services,False,0.0556,-0.004
+none real,recommended,no adjustment,dist_capital_km,False,4.2778,0.0057
+none real,recommended,no adjustment,dist_frontera_mx_km,False,4.4444,0.0081
+none real,recommended,no adjustment,Identity__maya,False,4.9722,-0.0008
+none real,recommended,no adjustment,Identity__idioma_maya,False,5.6389,0.0011
+none real,recommended,no adjustment,Urban__urbana,False,4.6389,-0.0006
+none real,recommended,no adjustment,emig_previa_1992_2002_pct,False,2.9167,0.0048
+none real,recommended,no adjustment,Age,False,2.9444,0.0036
+none real,recommended,no adjustment,Education,False,3.25,-0.0036
+none real,recommended,no adjustment,Farm,False,3.5833,0.0032
+none real,recommended,no adjustment,Labour,False,3.6111,-0.0002
+none real,recommended,no adjustment,Housing,False,4.0833,0.0048
+none real,recommended,no adjustment,Services,False,3.7778,-0.004
+none real,published,Holm,dist_capital_km,False,1.2778,0.0057
+none real,published,Holm,dist_frontera_mx_km,False,1.1111,0.0081
+none real,published,Holm,Identity__maya,False,1.9167,-0.0008
+none real,published,Holm,Identity__idioma_maya,False,3.1944,0.0011
+none real,published,Holm,Urban__urbana,False,4.6111,-0.0006
+none real,published,Holm,emig_previa_1992_2002_pct,False,1.5,0.0048
+none real,published,Holm,Age,False,1.1944,0.0036
+none real,published,Holm,Education,False,2.1667,-0.0036
+none real,published,Holm,Farm,False,2.8611,0.0032
+none real,published,Holm,Labour,False,3.6111,-0.0002
+none real,published,Holm,Housing,False,1.8333,0.0048
+none real,published,Holm,Services,False,1.6944,-0.004
+none real,published,no adjustment,dist_capital_km,False,8.6389,0.0057
+none real,published,no adjustment,dist_frontera_mx_km,False,7.6389,0.0081
+none real,published,no adjustment,Identity__maya,False,10.7222,-0.0008
+none real,published,no adjustment,Identity__idioma_maya,False,14.6111,0.0011
+none real,published,no adjustment,Urban__urbana,False,17.3333,-0.0006
+none real,published,no adjustment,emig_previa_1992_2002_pct,False,6.9444,0.0048
+none real,published,no adjustment,Age,False,8.4444,0.0036
+none real,published,no adjustment,Education,False,10.8056,-0.0036
+none real,published,no adjustment,Farm,False,12.8056,0.0032
+none real,published,no adjustment,Labour,False,15.5278,-0.0002
+none real,published,no adjustment,Housing,False,10.5556,0.0048
+none real,published,no adjustment,Services,False,10.1944,-0.004
+four real,recommended,Holm,dist_capital_km,False,0.1667,-0.0036
+four real,recommended,Holm,dist_frontera_mx_km,True,13.3889,-0.5154
+four real,recommended,Holm,Identity__maya,False,0.0833,0.0023
+four real,recommended,Holm,Identity__idioma_maya,False,0.2222,-0.0063
+four real,recommended,Holm,Urban__urbana,True,34.6389,-0.2897
+four real,recommended,Holm,emig_previa_1992_2002_pct,True,29.9722,0.7162
+four real,recommended,Holm,Age,False,0.0278,-0.0025
+four real,recommended,Holm,Education,True,9.3333,0.2245
+four real,recommended,Holm,Farm,False,0.1111,0.0007
+four real,recommended,Holm,Labour,False,0.3333,0.0022
+four real,recommended,Holm,Housing,False,0.1111,0.0019
+four real,recommended,Holm,Services,False,0.0833,0.0002
+four real,recommended,no adjustment,dist_capital_km,False,3.5278,-0.0036
+four real,recommended,no adjustment,dist_frontera_mx_km,True,50.4167,-0.5154
+four real,recommended,no adjustment,Identity__maya,False,3.9722,0.0023
+four real,recommended,no adjustment,Identity__idioma_maya,False,4.3056,-0.0063
+four real,recommended,no adjustment,Urban__urbana,True,73.9444,-0.2897
+four real,recommended,no adjustment,emig_previa_1992_2002_pct,True,69.0,0.7162
+four real,recommended,no adjustment,Age,False,2.0278,-0.0025
+four real,recommended,no adjustment,Education,True,40.8333,0.2245
+four real,recommended,no adjustment,Farm,False,3.3611,0.0007
+four real,recommended,no adjustment,Labour,False,3.6111,0.0022
+four real,recommended,no adjustment,Housing,False,3.3056,0.0019
+four real,recommended,no adjustment,Services,False,4.0,0.0002
+four real,published,Holm,dist_capital_km,False,1.0278,-0.0036
+four real,published,Holm,dist_frontera_mx_km,True,31.4722,-0.5154
+four real,published,Holm,Identity__maya,False,1.1667,0.0023
+four real,published,Holm,Identity__idioma_maya,False,2.25,-0.0063
+four real,published,Holm,Urban__urbana,True,76.0833,-0.2897
+four real,published,Holm,emig_previa_1992_2002_pct,True,70.0278,0.7162
+four real,published,Holm,Age,False,1.3056,-0.0025
+four real,published,Holm,Education,True,38.0,0.2245
+four real,published,Holm,Farm,False,2.0833,0.0007
+four real,published,Holm,Labour,False,2.9167,0.0022
+four real,published,Holm,Housing,False,1.4444,0.0019
+four real,published,Holm,Services,False,1.9167,0.0002
+four real,published,no adjustment,dist_capital_km,False,7.1111,-0.0036
+four real,published,no adjustment,dist_frontera_mx_km,True,62.1111,-0.5154
+four real,published,no adjustment,Identity__maya,False,7.9167,0.0023
+four real,published,no adjustment,Identity__idioma_maya,False,11.1389,-0.0063
+four real,published,no adjustment,Urban__urbana,True,90.8611,-0.2897
+four real,published,no adjustment,emig_previa_1992_2002_pct,True,92.2222,0.7162
+four real,published,no adjustment,Age,False,7.3889,-0.0025
+four real,published,no adjustment,Education,True,64.3056,0.2245
+four real,published,no adjustment,Farm,False,11.1389,0.0007
+four real,published,no adjustment,Labour,False,12.6944,0.0022
+four real,published,no adjustment,Housing,False,9.3056,0.0019
+four real,published,no adjustment,Services,False,10.0833,0.0002
+all real,recommended,Holm,dist_capital_km,True,0.1389,0.031
+all real,recommended,Holm,dist_frontera_mx_km,True,10.8611,-0.528
+all real,recommended,Holm,Identity__maya,True,0.3611,-0.1031
+all real,recommended,Holm,Identity__idioma_maya,True,1.9444,0.2213
+all real,recommended,Holm,Urban__urbana,True,32.8333,-0.2909
+all real,recommended,Holm,emig_previa_1992_2002_pct,True,30.0,0.7051
+all real,recommended,Holm,Age,True,2.6667,0.1775
+all real,recommended,Holm,Education,True,8.5278,0.2245
+all real,recommended,Holm,Farm,True,2.7778,0.1368
+all real,recommended,Holm,Labour,True,0.0833,-0.0069
+all real,recommended,Holm,Housing,True,0.0556,-0.0209
+all real,recommended,Holm,Services,True,2.3889,0.1737
+all real,recommended,no adjustment,dist_capital_km,True,2.6944,0.031
+all real,recommended,no adjustment,dist_frontera_mx_km,True,48.6111,-0.528
+all real,recommended,no adjustment,Identity__maya,True,4.9444,-0.1031
+all real,recommended,no adjustment,Identity__idioma_maya,True,14.7222,0.2213
+all real,recommended,no adjustment,Urban__urbana,True,73.6667,-0.2909
+all real,recommended,no adjustment,emig_previa_1992_2002_pct,True,68.3889,0.7051
+all real,recommended,no adjustment,Age,True,19.5833,0.1775
+all real,recommended,no adjustment,Education,True,37.8889,0.2245
+all real,recommended,no adjustment,Farm,True,19.9722,0.1368
+all real,recommended,no adjustment,Labour,True,3.0278,-0.0069
+all real,recommended,no adjustment,Housing,True,2.9167,-0.0209
+all real,recommended,no adjustment,Services,True,18.5833,0.1737
+all real,published,Holm,dist_capital_km,True,0.9722,0.031
+all real,published,Holm,dist_frontera_mx_km,True,30.5556,-0.528
+all real,published,Holm,Identity__maya,True,2.6389,-0.1031
+all real,published,Holm,Identity__idioma_maya,True,9.25,0.2213
+all real,published,Holm,Urban__urbana,True,74.6667,-0.2909
+all real,published,Holm,emig_previa_1992_2002_pct,True,69.7222,0.7051
+all real,published,Holm,Age,True,15.3333,0.1775
+all real,published,Holm,Education,True,34.5278,0.2245
+all real,published,Holm,Farm,True,17.6944,0.1368
+all real,published,Holm,Labour,True,3.1111,-0.0069
+all real,published,Holm,Housing,True,1.8333,-0.0209
+all real,published,Holm,Services,True,13.7778,0.1737
+all real,published,no adjustment,dist_capital_km,True,6.0,0.031
+all real,published,no adjustment,dist_frontera_mx_km,True,61.6667,-0.528
+all real,published,no adjustment,Identity__maya,True,10.8333,-0.1031
+all real,published,no adjustment,Identity__idioma_maya,True,26.7778,0.2213
+all real,published,no adjustment,Urban__urbana,True,90.6111,-0.2909
+all real,published,no adjustment,emig_previa_1992_2002_pct,True,91.0278,0.7051
+all real,published,no adjustment,Age,True,37.5556,0.1775
+all real,published,no adjustment,Education,True,61.75,0.2245
+all real,published,no adjustment,Farm,True,40.4722,0.1368
+all real,published,no adjustment,Labour,True,13.4167,-0.0069
+all real,published,no adjustment,Housing,True,8.7778,-0.0209
+all real,published,no adjustment,Services,True,35.0556,0.1737
+"none real, hard",recommended,Holm,dist_capital_km,False,1.2286,-0.0042
+"none real, hard",recommended,Holm,dist_frontera_mx_km,False,1.4857,0.0074
+"none real, hard",recommended,Holm,Identity__maya,False,0.1143,0.0055
+"none real, hard",recommended,Holm,Identity__idioma_maya,False,0.2857,-0.0007
+"none real, hard",recommended,Holm,Urban__urbana,False,0.3429,-0.0006
+"none real, hard",recommended,Holm,emig_previa_1992_2002_pct,False,1.4571,-0.0015
+"none real, hard",recommended,Holm,Age,False,0.2,0.0031
+"none real, hard",recommended,Holm,Education,False,0.6571,-0.0004
+"none real, hard",recommended,Holm,Farm,False,0.1714,-0.0006
+"none real, hard",recommended,Holm,Labour,False,0.2571,0.002
+"none real, hard",recommended,Holm,Housing,False,0.7143,-0.0008
+"none real, hard",recommended,Holm,Services,False,0.3429,-0.001
+"none real, hard",recommended,no adjustment,dist_capital_km,False,10.8571,-0.0042
+"none real, hard",recommended,no adjustment,dist_frontera_mx_km,False,11.1143,0.0074
+"none real, hard",recommended,no adjustment,Identity__maya,False,4.0286,0.0055
+"none real, hard",recommended,no adjustment,Identity__idioma_maya,False,4.7714,-0.0007
+"none real, hard",recommended,no adjustment,Urban__urbana,False,5.4857,-0.0006
+"none real, hard",recommended,no adjustment,emig_previa_1992_2002_pct,False,8.5714,-0.0015
+"none real, hard",recommended,no adjustment,Age,False,3.5143,0.0031
+"none real, hard",recommended,no adjustment,Education,False,6.8857,-0.0004
+"none real, hard",recommended,no adjustment,Farm,False,3.6857,-0.0006
+"none real, hard",recommended,no adjustment,Labour,False,3.7714,0.002
+"none real, hard",recommended,no adjustment,Housing,False,7.8571,-0.0008
+"none real, hard",recommended,no adjustment,Services,False,5.2286,-0.001
+"none real, hard",published,Holm,dist_capital_km,False,9.3714,-0.0042
+"none real, hard",published,Holm,dist_frontera_mx_km,False,9.1714,0.0074
+"none real, hard",published,Holm,Identity__maya,False,2.0286,0.0055
+"none real, hard",published,Holm,Identity__idioma_maya,False,4.4,-0.0007
+"none real, hard",published,Holm,Urban__urbana,False,6.1143,-0.0006
+"none real, hard",published,Holm,emig_previa_1992_2002_pct,False,5.7714,-0.0015
+"none real, hard",published,Holm,Age,False,2.3714,0.0031
+"none real, hard",published,Holm,Education,False,5.1714,-0.0004
+"none real, hard",published,Holm,Farm,False,3.9429,-0.0006
+"none real, hard",published,Holm,Labour,False,3.8286,0.002
+"none real, hard",published,Holm,Housing,False,6.9143,-0.0008
+"none real, hard",published,Holm,Services,False,4.3429,-0.001
+"none real, hard",published,no adjustment,dist_capital_km,False,24.9714,-0.0042
+"none real, hard",published,no adjustment,dist_frontera_mx_km,False,25.0,0.0074
+"none real, hard",published,no adjustment,Identity__maya,False,10.6857,0.0055
+"none real, hard",published,no adjustment,Identity__idioma_maya,False,16.2857,-0.0007
+"none real, hard",published,no adjustment,Urban__urbana,False,19.1143,-0.0006
+"none real, hard",published,no adjustment,emig_previa_1992_2002_pct,False,16.9714,-0.0015
+"none real, hard",published,no adjustment,Age,False,11.9143,0.0031
+"none real, hard",published,no adjustment,Education,False,18.7714,-0.0004
+"none real, hard",published,no adjustment,Farm,False,15.4571,-0.0006
+"none real, hard",published,no adjustment,Labour,False,14.4286,0.002
+"none real, hard",published,no adjustment,Housing,False,20.0571,-0.0008
+"none real, hard",published,no adjustment,Services,False,16.5429,-0.001
+"four real, hard",recommended,Holm,dist_capital_km,False,0.9429,-0.0383
+"four real, hard",recommended,Holm,dist_frontera_mx_km,True,11.4857,-0.5193
+"four real, hard",recommended,Holm,Identity__maya,False,0.1714,0.0001
+"four real, hard",recommended,Holm,Identity__idioma_maya,False,0.2571,-0.0029
+"four real, hard",recommended,Holm,Urban__urbana,True,37.4571,-0.2917
+"four real, hard",recommended,Holm,emig_previa_1992_2002_pct,True,18.2,0.7208
+"four real, hard",recommended,Holm,Age,False,0.0857,-0.004
+"four real, hard",recommended,Holm,Education,True,11.6286,0.2209
+"four real, hard",recommended,Holm,Farm,False,0.2,0.0047
+"four real, hard",recommended,Holm,Labour,False,0.2286,0.0065
+"four real, hard",recommended,Holm,Housing,False,0.6286,0.0027
+"four real, hard",recommended,Holm,Services,False,0.3143,-0.007
+"four real, hard",recommended,no adjustment,dist_capital_km,False,8.6,-0.0383
+"four real, hard",recommended,no adjustment,dist_frontera_mx_km,True,37.8857,-0.5193
+"four real, hard",recommended,no adjustment,Identity__maya,False,3.3429,0.0001
+"four real, hard",recommended,no adjustment,Identity__idioma_maya,False,4.4,-0.0029
+"four real, hard",recommended,no adjustment,Urban__urbana,True,75.4857,-0.2917
+"four real, hard",recommended,no adjustment,emig_previa_1992_2002_pct,True,46.2286,0.7208
+"four real, hard",recommended,no adjustment,Age,False,1.9429,-0.004
+"four real, hard",recommended,no adjustment,Education,True,40.5714,0.2209
+"four real, hard",recommended,no adjustment,Farm,False,2.8571,0.0047
+"four real, hard",recommended,no adjustment,Labour,False,3.5714,0.0065
+"four real, hard",recommended,no adjustment,Housing,False,6.6,0.0027
+"four real, hard",recommended,no adjustment,Services,False,5.0286,-0.007
+"four real, hard",published,Holm,dist_capital_km,False,8.2571,-0.0383
+"four real, hard",published,Holm,dist_frontera_mx_km,True,40.0571,-0.5193
+"four real, hard",published,Holm,Identity__maya,False,1.8857,0.0001
+"four real, hard",published,Holm,Identity__idioma_maya,False,4.2286,-0.0029
+"four real, hard",published,Holm,Urban__urbana,True,77.4,-0.2917
+"four real, hard",published,Holm,emig_previa_1992_2002_pct,True,44.0286,0.7208
+"four real, hard",published,Holm,Age,False,1.6,-0.004
+"four real, hard",published,Holm,Education,True,38.1143,0.2209
+"four real, hard",published,Holm,Farm,False,3.4,0.0047
+"four real, hard",published,Holm,Labour,False,3.6571,0.0065
+"four real, hard",published,Holm,Housing,False,6.2286,0.0027
+"four real, hard",published,Holm,Services,False,4.5429,-0.007
+"four real, hard",published,no adjustment,dist_capital_km,False,22.7429,-0.0383
+"four real, hard",published,no adjustment,dist_frontera_mx_km,True,59.9143,-0.5193
+"four real, hard",published,no adjustment,Identity__maya,False,9.3143,0.0001
+"four real, hard",published,no adjustment,Identity__idioma_maya,False,14.6,-0.0029
+"four real, hard",published,no adjustment,Urban__urbana,True,91.1429,-0.2917
+"four real, hard",published,no adjustment,emig_previa_1992_2002_pct,True,67.5429,0.7208
+"four real, hard",published,no adjustment,Age,False,8.6286,-0.004
+"four real, hard",published,no adjustment,Education,True,62.3143,0.2209
+"four real, hard",published,no adjustment,Farm,False,13.0857,0.0047
+"four real, hard",published,no adjustment,Labour,False,13.7143,0.0065
+"four real, hard",published,no adjustment,Housing,False,19.1714,0.0027
+"four real, hard",published,no adjustment,Services,False,15.5714,-0.007

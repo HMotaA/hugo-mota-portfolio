@@ -1,0 +1,41 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "gtm/site/tablero.schema.json",
+ "title": "Departures board: households with someone abroad in 2018, by department, published municipalities only",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["nacional", "cortes", "cerca_puntos", "departamentos"],
+ "properties": {
+  "nacional": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["hogares", "hogares_emigrante", "porcentaje"],
+   "properties": {
+    "hogares": {"type": "integer", "minimum": 1000},
+    "hogares_emigrante": {"type": "integer", "minimum": 10},
+    "porcentaje": {"type": "number", "minimum": 0, "maximum": 100}
+   }
+  },
+  "cortes": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+  "cerca_puntos": {"type": "number", "exclusiveMinimum": 0},
+  "departamentos": {
+   "type": "array",
+   "minItems": 22,
+   "maxItems": 22,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "nombre", "hogares", "hogares_emigrante", "porcentaje", "estado", "banda"],
+    "properties": {
+     "id": {"type": "integer", "minimum": 1, "maximum": 22},
+     "nombre": {"type": "string", "minLength": 1},
+     "hogares": {"type": "integer", "minimum": 1000},
+     "hogares_emigrante": {"type": "integer", "minimum": 10},
+     "porcentaje": {"type": "number", "minimum": 0, "maximum": 100},
+     "estado": {"enum": ["above", "near", "below"]},
+     "banda": {"type": "integer", "minimum": 1, "maximum": 5}
+    }
+   }
+  }
+ }
+}

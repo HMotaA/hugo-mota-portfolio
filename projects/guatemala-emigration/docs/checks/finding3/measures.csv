@@ -1,0 +1,36 @@
+measure,model,gain,lo,hi,jack_lo,jack_hi,holm_under_0.05
+households,a,-0.4,-0.9,0.3,-1.1,0.2,False
+households,c,0.4,-0.9,1.3,-1.0,1.8,False
+households,d,0.6,-0.6,1.4,-0.6,1.9,False
+households,e,-0.2,-1.5,0.5,-1.4,0.9,False
+households,e_lineal,0.6,-0.1,1.2,-0.4,1.6,False
+root mean square,a,-0.8,-1.4,0.3,-1.7,0.2,False
+root mean square,c,-0.1,-1.1,0.7,-1.3,1.0,False
+root mean square,d,0.3,-0.6,0.8,-0.5,1.1,False
+root mean square,e,-0.8,-1.7,0.0,-2.0,0.4,False
+root mean square,e_lineal,0.2,-0.4,0.7,-0.5,0.9,False
+log-odds,a,-0.2,-0.3,-0.0,-0.3,0.0,False
+log-odds,c,0.0,-0.2,0.2,-0.2,0.2,False
+log-odds,d,0.0,-0.1,0.2,-0.1,0.2,False
+log-odds,e,-0.2,-0.4,-0.0,-0.4,0.0,False
+log-odds,e_lineal,0.1,-0.0,0.2,-0.1,0.2,False
+departments equal,a,-0.3,-0.8,0.2,-0.9,0.2,False
+departments equal,c,-0.2,-1.0,0.5,-1.1,0.7,False
+departments equal,d,0.0,-0.6,0.6,-0.6,0.7,False
+departments equal,e,-0.4,-1.2,0.0,-1.1,0.2,False
+departments equal,e_lineal,0.2,-0.2,0.6,-0.2,0.6,False
+deviance,a,-20.0,-50.0,10.0,-50.0,10.0,False
+deviance,c,-0.0,-20.0,10.0,-20.0,10.0,False
+deviance,d,10.0,-10.0,20.0,-10.0,20.0,False
+deviance,e,-30.0,-60.0,-10.0,-60.0,-0.0,False
+deviance,e_lineal,-0.0,-20.0,10.0,-20.0,20.0,False
+rank,a,-1.2,-1.5,-0.6,-1.8,-0.6,True
+rank,c,-0.0,-0.3,0.3,-0.3,0.3,False
+rank,d,-0.0,-0.3,0.3,-0.4,0.4,False
+rank,e,-0.4,-0.8,-0.0,-0.9,0.1,False
+rank,e_lineal,0.1,-0.0,0.2,-0.1,0.2,False
+rank inside departments,a,0.0,0.0,0.0,0.0,0.0,False
+rank inside departments,c,0.2,0.0,0.3,0.0,0.3,False
+rank inside departments,d,0.34,0.16,0.5,0.15,0.52,True
+rank inside departments,e,0.2,0.1,0.4,0.0,0.4,False
+rank inside departments,e_lineal,0.1,0.0,0.3,0.0,0.3,False

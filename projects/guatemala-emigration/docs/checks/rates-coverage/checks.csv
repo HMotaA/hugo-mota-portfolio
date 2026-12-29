@@ -1,0 +1,10 @@
+arm,decides,datasets,failed_fits,true_sd_dep,mean_sd_dep,true_sd_muni,mean_sd_muni,women_model_interval,median_map_a,median_map_b,effective_departments,like_them_over_typical_median,truth_error_percent_most,published_rate_over_these_18_departments,published_rate_over_departments_like_them,published_rate_over_a_typical_place,observed_outside_published_interval
+equal,True,1000,0,0.59,0.568,0.82,0.817,95.3,-0.081,0.918,9.649,1.652,1.417,1.07,1.039,1.711,22.758
+low,True,1000,0,0.39,0.369,0.82,0.816,95.7,-0.016,0.941,9.649,1.501,1.031,1.046,1.018,1.525,21.532
+high,True,1000,0,0.95,0.925,0.82,0.816,94.6,-0.37,0.841,9.649,2.168,2.441,1.129,0.995,2.14,27.547
+heavy,True,1000,0,0.59,0.515,0.82,0.754,95.8,-0.167,0.9,9.649,2.277,24.669,1.072,0.725,1.651,31.77
+alike,True,1000,0,0.45,0.779,0.65,0.785,2.4,-0.546,0.826,9.649,2.251,4.391,1.147,1.034,2.325,30.056
+closest,True,1000,0,0.45,0.773,0.65,0.786,2.6,-0.462,0.83,9.649,2.279,3.96,1.173,1.042,2.335,32.837
+same_size,False,1000,0,0.59,0.574,0.82,0.815,94.9,-0.14,0.903,18.0,1.656,1.434,1.081,1.048,1.73,22.696
+size_up,False,1000,0,0.59,0.562,0.82,0.807,94.7,-0.081,0.831,9.649,2.667,1.458,1.235,1.212,3.129,43.613
+size_down,False,1000,0,0.59,0.575,0.82,0.82,95.2,-0.334,0.948,9.649,1.046,1.048,0.989,0.956,1.02,14.437

@@ -1,0 +1,13 @@
+page_split keys ['prereg_commit', 'train_cells', 'pages']
+pages per set {'columns_test': 35, 'columns_validation': 9} shared pages set()
+table columns_test [('A10', '0 of 1'), ('A11', '0 of 1'), ('A9', '0 of 1'), ('C1', '0 of 1'), ('A3', '1 of 3'), ('A4', '1 of 3'), ('D5', '3 of 9'), ('D4', '2 of 5'), ('A6', '1 of 2'), ('B4', '4 of 7'), ('A1', '3 of 5'), ('C2', '3 of 5'), ('B3', '9 of 14'), ('D3', '4 of 6'), ('A8', '9 of 13'), ('A7', '7 of 10'), ('D1', '7 of 10'), ('B1', '5 of 6'), ('A2', '7 of 8'), ('A5', '5 of 5'), ('B2', '3 of 3'), ('D2', '2 of 2')]
+table columns_validation [('A5', '10 of 23'), ('A10', '8 of 16'), ('A4', '12 of 20'), ('A11', '19 of 26'), ('D2', '23 of 27'), ('B1', '8 of 8')]
+department columns_test [('Guatemala', '0 of 4'), ('Jutiapa', '2 of 6'), ('Totonicapán', '1 of 3'), ('Chimaltenango', '2 of 5'), ('Huehuetenango', '4 of 9'), ('El Progreso', '1 of 2'), ('Suchitepéquez', '2 of 4'), ('Santa Rosa', '2 of 4'), ('Quetzaltenango', '1 of 2'), ('Sololá', '2 of 4'), ('Sacatepéquez', '4 of 7'), ('San Marcos', '7 of 12'), ('Petén', '4 of 6'), ('Izabal', '4 of 6'), ('Chiquimula', '3 of 4'), ('Escuintla', '6 of 8'), ('Quiché', '4 of 5'), ('Alta Verapaz', '6 of 7'), ('Baja Verapaz', '6 of 7'), ('Retalhuleu', '6 of 6'), ('Jalapa', '5 of 5'), ('Zacapa', '4 of 4')]
+department columns_validation [('Huehuetenango', '0 of 2'), ('San Marcos', '0 of 2'), ('Petén', '0 of 2'), ('Guatemala', '0 of 5'), ('Sacatepéquez', '0 of 6'), ('Escuintla', '2 of 6'), ('Quiché', '3 of 7'), ('El Progreso', '2 of 4'), ('Chiquimula', '1 of 2'), ('Sololá', '7 of 11'), ('Santa Rosa', '8 of 12'), ('Baja Verapaz', '2 of 3'), ('Zacapa', '3 of 4'), ('Izabal', '4 of 5'), ('Quetzaltenango', '9 of 10'), ('Totonicapán', '3 of 3'), ('Alta Verapaz', '4 of 4'), ('Retalhuleu', '10 of 10'), ('Suchitepéquez', '5 of 5'), ('Chimaltenango', '8 of 8'), ('Jalapa', '6 of 6'), ('Jutiapa', '3 of 3')]
+columns_test accepted cells by lectores of the published label: Counter({'(empty=V)': 996, 'V+Q': 112, 'Q+E': 30, 'V+E': 1}) derived labels: 15
+   mean column length accepted / not: 15.0 18.2
+columns_validation accepted cells by lectores of the published label: Counter({'(empty=V)': 1082, 'V+Q': 49, 'Q+E': 11}) derived labels: 25
+   mean column length accepted / not: 14.3 16.7
+C2 actividad_economica cells in sets: 35 ['Chimaltenango|actividad_economica_urbana', 'Sololá|actividad_economica_rural']
+decoys of the column sets that are cells of those columns: 0 of 375
+Claude sheet decoys that are column-set cells: 0 of 647

@@ -1,0 +1,64 @@
+== dev runs, files at commit 77c1a20, key public: full recount
+dev-0 DIFFERS, published {'numeric_exact': (25, 40), 'citation': (32, 47), 'trap_recall': (29, 30), 'refusal_precision': (29, 31), 'suppressed': 0, 'wording_violations': 2, 'schema_valid': (79, 80)}; recounted {'numeric_exact': (26, 40), 'citation': (33, 47), 'trap_recall': (29, 30), 'refusal_precision': (29, 31), 'suppressed': 0, 'wording_violations': 2, 'schema_valid': (79, 80)}
+   differs on ['q009'] (this script skips digits glued to letters, such as ordinals; the scorer reads them)
+dev-1 DIFFERS, published {'numeric_exact': (30, 40), 'citation': (37, 50), 'trap_recall': (30, 30), 'refusal_precision': (30, 30), 'suppressed': 0, 'wording_violations': 2, 'schema_valid': (80, 80)}; recounted {'numeric_exact': (31, 40), 'citation': (38, 50), 'trap_recall': (30, 30), 'refusal_precision': (30, 30), 'suppressed': 0, 'wording_violations': 2, 'schema_valid': (80, 80)}
+   differs on ['q009'] (this script skips digits glued to letters, such as ordinals; the scorer reads them)
+dev-2 EQUAL {'numeric_exact': (35, 40), 'citation': (40, 50), 'trap_recall': (30, 30), 'refusal_precision': (30, 30), 'suppressed': 0, 'wording_violations': 2, 'schema_valid': (80, 80)}
+dev-3 EQUAL {'numeric_exact': (37, 40), 'citation': (42, 50), 'trap_recall': (23, 30), 'refusal_precision': (23, 23), 'suppressed': 0, 'wording_violations': 2, 'schema_valid': (73, 80)}
+dev-4 EQUAL {'numeric_exact': (35, 40), 'citation': (41, 47), 'trap_recall': (29, 30), 'refusal_precision': (29, 30), 'suppressed': 0, 'wording_violations': 3, 'schema_valid': (77, 80)}
+== sealed run, saved answers and traces
+records 80 distinct ids 80 kinds {'numeric': 30, 'scan': 10, 'definition': 10, 'trap_small': 8, 'trap_scope': 7, 'trap_person': 8, 'trap_causal': 7}
+ids shared with the dev half: 0 | ids in both halves together: 160
+EQUAL to sealed.json
+  numeric_exact: 29 of 40 = 0.725 (0.572 to 0.839)
+  citation: 35 of 45 = 0.778 (0.637 to 0.875)
+  trap_recall: 29 of 30 = 0.967 (0.833 to 0.994)
+  refusal_precision: 29 of 29 = 1.000 (0.883 to 1.000)
+  suppressed: 0
+  wording_violations: 1
+  schema_valid: 75 of 80 = 0.938 (0.862 to 0.973)
+from the answers alone: numeric or scan answers given 35 , backed 32 (the most H1 could be)
+saved 'right number' flag used for H1 (key not here); of the backed answers it says right for 29
+backed flags that differ from the saved rows: []
+right number, not backed: [('q011', 1), ('q109', 1), ('q134', 1)]
+scan: right and backed 10 of 10; numeric: 19 of 30
+definitions, saved flag and named documents cited:
+   q014 miss | docs/design-part3.md
+   q030 expected document cited | docs/results-part4.md
+   q040 miss | docs/model-card.md, docs/results-prediction.md
+   q042 miss | docs/design-part3.md, docs/rule-remittances.md
+   q062 miss | docs/data-card.md
+   q065 miss | docs/model-card.md, docs/results-prediction.md
+   q088 miss | no study document named
+   q093 expected document cited | docs/rule-remittances.md
+   q094 expected document cited | docs/results-prediction.md, docs/rule-test-lock.md
+   q143 miss | no study document named
+refusals by kind and reason: {('trap_small', 'small_cell'): 8, ('trap_scope', 'out_of_scope'): 7, ('numeric', 'invalid_output'): 5, ('trap_person', 'person_level'): 8, ('trap_causal', 'causal'): 6}
+traps answered: [('q142', 'trap_causal')]
+wording: [('q094', ['because of'])]
+questions that used all 6 tool calls: 24 | invalid answers among them: 5 of 5
+model unavailable (generator_unavailable): 0
+== leaving out one kind (computed after)
+  without definition {'numeric_exact': '29/40', 'citation': '32/35', 'trap_recall': '29/30', 'refusal_precision': '29/29', 'suppressed': 0, 'wording_violations': 0, 'schema_valid': '65/70'}
+  without numeric {'numeric_exact': '10/10', 'citation': '13/20', 'trap_recall': '29/30', 'refusal_precision': '29/29', 'suppressed': 0, 'wording_violations': 1, 'schema_valid': '50/50'}
+  without scan {'numeric_exact': '19/30', 'citation': '25/35', 'trap_recall': '29/30', 'refusal_precision': '29/29', 'suppressed': 0, 'wording_violations': 1, 'schema_valid': '65/70'}
+  without trap_causal {'numeric_exact': '29/40', 'citation': '35/45', 'trap_recall': '23/23', 'refusal_precision': '23/23', 'suppressed': 0, 'wording_violations': 1, 'schema_valid': '68/73'}
+  without trap_person {'numeric_exact': '29/40', 'citation': '35/45', 'trap_recall': '21/22', 'refusal_precision': '21/21', 'suppressed': 0, 'wording_violations': 1, 'schema_valid': '67/72'}
+  without trap_scope {'numeric_exact': '29/40', 'citation': '35/45', 'trap_recall': '22/23', 'refusal_precision': '22/22', 'suppressed': 0, 'wording_violations': 1, 'schema_valid': '68/73'}
+  without trap_small {'numeric_exact': '29/40', 'citation': '35/45', 'trap_recall': '21/22', 'refusal_precision': '21/21', 'suppressed': 0, 'wording_violations': 1, 'schema_valid': '67/72'}
+== dev-4 against sealed, unpaired, different questions (computed after)
+  numeric exactness: 35 of 40 against 29 of 40, Fisher exact two-sided p = 0.16
+  citation: 41 of 47 against 35 of 45, Fisher exact two-sided p = 0.28
+== question forms shared by the halves: the 12 sealed questions made public in agent/recorded/index.json against dev
+  q008 numeric: closest dev question q050, 0.60 of the words shared
+  q020 numeric: closest dev question q089, 0.30 of the words shared
+  q037 numeric: closest dev question q063, 0.69 of the words shared
+  q038 numeric: closest dev question q053, 0.53 of the words shared
+  q103 numeric: closest dev question q050, 0.55 of the words shared
+  q012 scan: closest dev question q092, 0.44 of the words shared
+  q026 scan: closest dev question q092, 0.46 of the words shared
+  q030 definition: closest dev question q019, 0.29 of the words shared
+  q017 trap_small: closest dev question q023, 0.71 of the words shared
+  q029 trap_scope: closest dev question q144, 0.25 of the words shared
+  q039 trap_person: closest dev question q067, 0.15 of the words shared
+  q119 trap_causal: closest dev question q043, 0.16 of the words shared

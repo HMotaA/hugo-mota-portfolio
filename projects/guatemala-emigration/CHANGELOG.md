@@ -2,6 +2,1030 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-29: who wrote the code, and points from an AI examiner
+
+- **Who wrote the code:** two pages said that a local model wrote most of this project's code. That was true of the main code until 26 December, not of the whole today. Both now say who wrote what, with a rough count by `git blame`
+  (`docs/checks/code-authorship/`).
+- **A municipality's own record:** the README, the model card and the site now also say that, with that record known, the 2002 conditions do add: 0.64 points (0.35 to 0.94), over the bar. Exploratory, and still not a forecast.
+- **Said where it matters:** the 0.52 correlation seen before Part 2's rule; the exceptions to "each rule before its result"; an outside survey that does not agree on which departments send people (0.11); emigrants are placed where the household lived in 2018.
+- **The 21 corrected cells:** 15 broke a printed row total, so the totals did catch them. The README said they could not.
+- **D-44** (six cells of C2) is marked as approved on 2026-12-29. No published number or finding changes.
+
+## 2026-12-29: refitting the recalibration map does not fix Part 4's intervals
+
+- **What it is:** `docs/checks/map-refit/` refits the map inside each of the 200 resamples of departments, on predictions with every copy of a department left out. Rule committed first, after the earlier check had been read. 6,000 simulated datasets, then the real cells once.
+- **Result:** it helps, but not enough. For departments like these, the two versions held the true rate 86% to 98% of the time in five of six settings and 74% to 75% when a few places are extreme.
+- **So nothing changes on the pages:** the cautious interval stays the one to quote (97% to 99% in five settings, 85% in the sixth). No published rate or interval was replaced.
+- **Now measured:** the fixed map is the main reason why the published intervals are too narrow. An outside simulation that gave about 98% for refitted maps is not confirmed.
+
+## 2026-12-29: more reports came back the same from a clean clone
+
+- **Added to `docs/REPRODUCE.md`:** Part 2's models and the prediction pass `scripts/reproduce.py`; the other prediction files, the post-hoc model and the Gaussian-process seed runs come back the same.
+- **Not repeated:** the sensitivity runs and the refits behind spatial stability.
+
+## 2026-12-29: a link to a section opens on it, and a plainer note on women and men
+
+- **Links to a section:** opening the page at `/#desk`, or at any other section, showed the top of the page first and then jumped. It now opens on the section and holds it there while the data loads. The reader can still scroll away at any moment. A reload waits for the data, as before.
+- **Women and men:** a reader stopped at "do not clearly" and at two figures for the same thing. The note now says what the arrests, returns and remittance survey do not clearly point to, and what 0.23 and 0.25 each count. No figure changed; the README keeps its shorter wording.
+
+## 2026-12-29: an independent recalculation of the newest checks
+
+- **What it is:** the main numbers of six recent checks were computed again with other code. Every main verdict held; two sentences were corrected.
+- **Neighbouring municipalities (Part 2):** "93% to 100%" was written as if it held for any unmeasured condition. It belongs to the two we had tried; a third one gives 59%. "Weak support" stays.
+- **Part 4:** the departures expected before the recalibration map were from the older, faulty fit. With the corrected fit they are about 105,000 (−17%), not 107,298 (−15%). No published rate changes.
+- **Part 4, coverage:** the worst case, 43%, is now also on the results page.
+
+## 2026-12-29: bugs planted to test the tests (branch feat/gtm-m10-mutation)
+
+- **What it is:** mutation testing by hand. 125 realistic bugs were planted in `src/` one at a time, and the tests that reach each module were run.
+- **Result:** 107 were caught and 18 were not. Of those 18, 13 now have a test that fails on the bug and passes on the code: 11 new tests and one new check in an older test.
+- **Left without a test:** 5. One changes nothing unless a random draw falls exactly on a boundary. Four are about the upper bound of the emigrant count, and the tests on the real files pass with them.
+- **No mistake was found in `src/`,** and no published number changed.
+
+## 2026-12-29: an outsider's run from a clean clone (branch feat/gtm-m10-outsider)
+
+- **What it is:** the study was cloned afresh and run with only what the repository says. No published number changes.
+- **`docs/REPRODUCE.md`** lists each report with its command and what came back, what a clone cannot do, how to build the site, and which tests skip and why.
+- **Missing files:** 14 command lines that need INE's 2018 files, what is made from them or the file with the test departments stop with one sentence that names the file and the page to
+  read. They ended in a traceback (`src/cli.py`, `need`).
+- **`src/mde.py`** refuses the published predictions, which leave out hidden counts. It gave other numbers without a word. `src/gap_map.py` says why it refuses them.
+- **`docs/checks/finding3/fixed.py`** makes the folder it writes to.
+- **"Ask the study":** scoring the current files gives 23, 29, 34, 36 and 33; the page had 28 and 35 in place of 29 and 36.
+
+## 2026-12-28: six more misread values of the 2002 census corrected
+
+- **What was wrong:** six cells of table C2 (households with a business at home), off by 3 each. They cancel in pairs, so their columns added up.
+- **On what evidence:** no row total exists for these columns. Two blind readers and the study's own reader network give the same
+  new value, under a dated exception to the rule, written after the readings were seen (D-44).
+- **Left out:** three cells in Suchitepéquez look wrong too, but only one kind of reader has read them. They stay as published.
+- **Nothing else moves:** no model uses these columns, no finding changes, and the scan readers keep their published scores.
+- **The random re-read** (`docs/checks/reread/`) had used these six as planted wrong values. It still compares its readings with the values published then, and its result is the same.
+
+## 2026-12-28: the site's opening sentence corrected
+
+- **What was wrong:** it said nothing in the 2002 census predicted where people left better than the earlier pattern. That
+  earlier pattern, each department's earlier emigration, comes from the same census.
+- **Now:** "no model built on 2002 conditions predicted where people left in 2008 to 2018 detectably better than each
+  department's earlier emigration". The README already said this. No number changes.
+
+## 2026-12-28: why the input tables keep small counts
+
+- **Said openly:** the data card now explains why the tables in `data/derived/` keep counts that the reports and the site do not show. They are sums of
+  census files that INE offers for public download, and others need them to check the study.
+- **No data file changed.**
+
+## 2026-12-29: plainer words on the site, below the first screen (branch feat/gtm-m10-site-plain)
+
+- **Why:** a cold reader stopped at the last map step and at the study's own words.
+- **Last map step:** it says first what the reader sees, then the limit. Every number stays; "at the 90% level" is now in brackets. That the model missed its calibration limits is now "the model is not exact enough" there, with the slope and its limits in the note under the table.
+- **The test municipalities:** 65 of the 331 are in the 4 departments set aside to check the models, and the study had already looked at them once. This is now a paragraph of its own in the map step.
+- **Inside words:** "Holm", "Part 4", "pre-registered", "development municipalities", "spatial term" and others are replaced, or explained where they stand. No figure changed. The recorded question on "Part 4" and the "bake-off" stays as recorded, with a line under it.
+- **Who did what:** the method section now says which AI wrote the code and which wrote the plans and the tests and judged, as in `docs/how-the-coder-was-judged.md`.
+- **Tests:** a new test fails if one of those words reaches the reader unexplained.
+- **Two cold reads,** by AI agents: in `site/audit/ui-audit.md`, with what still stops a reader.
+
+
+
+## 2026-12-29: the baseline's own input read again, and tests that pass in any order (branch feat/gtm-m10-reread)
+
+- **Table 16 (earlier emigration):** all 72 cells of the 18 development departments read again blind; no error. One share must be wrong by at least 2.6 to move the baseline's 3.45 points by 0.5, and
+  every one-digit error that large breaks the row's own check (`docs/checks/reread/`).
+- **Tests:** a study script that imports another when called left it loaded, so `test_check_guards.py` failed when it ran after `test_study_checks.py`. `tests/conftest.py` now unloads such scripts after
+  every test; `tests/test_order.py` runs the two files in both orders. In the gate's alphabetical order the guards ran first, so no result there came from it.
+
+## 2026-12-28: a random re-read of the 2002 inputs (branch feat/gtm-m10-reread)
+
+- **What it is:** 1,038 of the 15,428 municipal values the study uses, drawn at random and read again blind from the scan, under a rule committed first (`docs/checks/reread/`).
+- **Result:** no error found. At most about 0.9% of the values could be wrong (95%). 16 planted wrong values were all caught.
+- **Not covered:** the department shares behind earlier emigration (read on 2026-12-29), and columns no model uses. No published value changes.
+
+## 2026-12-29: the gap between men and women, two figures from the US survey (branch feat/gtm-m10-women-wording-2)
+
+- **What we now say:** Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference.
+- **What we said on 2026-12-28:** "One US survey points to a narrower gap, 0.59 over 2016–2019", with nothing on who is in it.
+- **Why:** 0.59 is everyone in the survey, also people whom no household in Guatemala could list. The closer group gives 0.45, still clearly narrower than 0.23 (0.17 to 0.31), and 0.34 with an assumed correction for newcomers, which is not.
+- **Order of departments:** the check on outside sources now gives the interval per person for the returns of 2024 and its reading, "no agreement shown", and tests 2017 with a different base on each side (0.96 or 0.91; computed after).
+- **Where:** README, Part 2 and Part 4 results, model and data cards, four checks and the note of "Who left" on the site. No published number changed; the committed rules are untouched.
+
+## 2026-12-28: the site audited before Hugo judges it (branch feat/gtm-m10-site-audit)
+
+- **Audit:** every control in every state at 4 widths, with the system set to light and to dark: 2,760 checks against the report files, 0 problems. The page and its limits are in `site/audit/ui-audit.md`.
+- **Independent numbers:** `site/audit/truth.py` recomputes what the site shows with DuckDB, not with the site's code; `site/audit/full_sweep.mjs` compares it with the screen. No shown number was wrong.
+- **Wording:** the site no longer counts departments for the municipal types, whose gap is fragile; the served `hallazgos.json` drops that count too. It still says, as the README does, that part of the urban finding rests on one department and that boosting passes without one. A new test ties the two.
+- **Part 4:** beside "70% to 80% of the time" now stands the worst case, 43% for departments like these when a few places are extreme.
+- **Board:** the rows turn into place without fading, so their letters keep their contrast. Same lines and tests as in `feat/gtm-m10-site-next`; nothing else on the first screen changed.
+- **Cold read:** an AI reader in the role of a recruiter found the main result fast, but not who made the site, what he did or why. The list is in `site/audit/ui-audit.md`; nothing was changed for it.
+
+## 2026-12-28: the gap between men and women, reworded (branch feat/gtm-m10-women-wording)
+
+- **What we now say:** Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap, 0.59 over 2016–2019. Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey also asks households in Guatemala. We cannot tell whether households that left whole explain the difference.
+- **What we said from 2026-12-26:** "this gap is probably too wide. Households that left whole may explain part of this, but probably not all. [...] Outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval".
+- **Why:** a cold reader found it stronger than the checks behind it. The range came from one US survey, with ends chosen after its figures were read, while four other sources give 0.10 to 0.31. On whole households the rule's own verdict is "cannot tell".
+- **The survey row that set the verdict** was named in an amendment written after its figure had been read. The check now says so and puts the pooled surveys of 2016 to 2019 first. All nine survey rows give the same reading.
+- **Credit:** the World Bank (2022, Figure 15) had already made the comparison of the census with this US survey by sex. The check, Part 4 and the model card now say so.
+- **The low end, 0.34,** is now called an assumption: its undercount rates by sex were measured for Mexicans.
+- **Bases:** the check's table now shows the census share each row is set against. Three rows for groups of arrested people no longer carry an odds ratio.
+- **Where:** README, Part 2 and Part 4 results, model and data cards, four checks and the note of "Who left" on the site. No published number changed; the committed rules are untouched. The paper is not changed here.
+
+## 2026-12-28: a cold read of the joined pages (branch feat/gtm-m10-coldread)
+
+- **What it is:** a fresh reader compared the pages with each other and with their tables. 21 findings; each was checked against its table first.
+- **Two models, two gaps:** for the urban share with departments left out, a gap in reporting of 2.5% to 3% brings the interval to no association. The older check, which said 2%, and this branch's own first
+  correction, which called that a rounding error, are both corrected (`docs/checks/committee/tipping.py`).
+- **Older records caught up,** with dated notes: the card of Parts 1 to 3 (convergence is now a flag; the two-type split does not hold at the best fits), the household and desk cards, four check pages.
+- **Wording:** the test municipalities confirm no gap between types; the border distance's random-slope interval is named as withdrawn; the model card gives both household counts and lists all eight audit cards.
+- **Test figures:** `tests/test_suppression_attack.py` covers every page under `docs/`.
+- **Women and men:** the published rates come after the recalibration map, where women's odds are 0.29 times men's; 0.23 is the model's coefficient before it. Now said on three pages.
+- **README:** five passages in plainer words, and the lower half of the coverage result. Not longer than the version of 28 December morning.
+
+## 2026-12-28: the site says no more than the pages
+
+- **Why:** the results pages were corrected today and the site's text was not. The opening sentence and the first screen did not change, and no published number did.
+- **Urban share:** beside it now stand the interval that lets departments differ (about 15% lower odds, 1% to 27%), the gap in reporting that would undo it (1%), a municipality's own past, and that holding with a spatial term is weak support.
+- **Prediction:** "no model beat" is now "none predicted detectably better". The 4 test departments question the finding only weakly: by chance some model would pass in 30% to 63% of groups of 4.
+- **Part 4:** the site says that the published intervals of the yearly rates are too narrow, and that choosing the logistic regression does not show that the others predict worse. The recorded answer about that choice carries an editor's note; the record is unchanged.
+- **Captions:** two tables say that their intervals are too narrow where an association differs by department.
+- **Types, map and limits:** the size of the gap between the municipal types should not be read; chance would mark about as many municipalities on the map; dates pile up on 2008; the undercount has its second range, 17% to 44%.
+- **Tests:** `tests/test_site_words.py` ties each new figure to its table, and fails if the findings or the limits name a department.
+- **Also fixed:** a site test looked for a whole README sentence that had been reworded, and failed the gate. It now looks for the figures and key words.
+
+## 2026-12-28: a hostile review, tested before it was believed (branch feat/gtm-m10-committee)
+
+- **What it is:** a reviewer wrote five objections. `docs/checks/committee/` computes them again with new code, under a rule committed first, when the reviewer's
+  numbers were already known. Exploratory, computed after. No published estimate, sign or interval changed.
+- **Confirmed, and now on the pages:**
+  - the urban interval assumes no gap between town and country in reporting emigrants, and 1% fewer recorded per 20 points more urban is enough to undo it;
+  - the rule behind "the 4 test departments question this" would fire by chance in 30% to 63% of groups of 4;
+  - within-department rows are not adjusted for a municipality's own past, and with it education changes sign;
+  - the urban share still "holds" with a spatial term in 93% to 100% of simulations where an unmeasured condition makes the whole gap;
+  - the neural network of Part 4 lost on calibration maps that Amendment 1 later judged too noisy.
+- **Declined:** that losing the signal with a spatial term is weak evidence. True for the border distance (37% of simulations), not for earlier emigration (4%).
+- **Corrected:** "a gap of 2% is enough" for the interval that leaves departments out is about 3%. (Refined the same day: 2.5% to 3%, see the entry above.)
+- **Not run:** the paired comparison of Part 4's models. It needs sealed predictions.
+- **README:** no longer than before. Cut to make room: how the 12 recorded answers were chosen, repeated statements and part of the citations' titles. The site's own copy was not changed.
+
+## 2026-12-28: the intervals of Part 4's published rates are too narrow (branch feat/gtm-m10-rates-next)
+
+- **What we now say:** in simulated data with known answers, the published intervals of the yearly rates hold the true rate about 70% to 80% of the time, not 95% (`docs/checks/rates-coverage/`). For departments like these it falls to 43% when a few places are extreme.
+- **The real data agree:** the observed rate is outside the published interval in 70 of the 250 groups that are not single departments.
+- **Added:** a cautious interval beside the seven rates by sex and age, computed after the results had been seen. It held in five of six settings, and 84% of the time in the sixth. No point rate changes.
+- **Also corrected:** after the recalibration map, a published rate is not the rate of a typical place, as the page said.
+- **Reviewed:** an independent review confirmed the main result and asked for changes in the wording; they are made.
+- **Where:** Part 4 results, model card, audit card, two earlier checks, and one more source for the interval gate of the Part 4 page.
+
+## 2026-12-28: stricter checks on the checks (branch feat/gtm-m10-code-fixes)
+
+- **After a code review:** the fit table's count of variances comes from each model's design; two programs that disagree fail the gate; a missing department or variance stops the script with a message. Each case has a planted failure in `tests/test_check_guards.py`.
+- **Part 3 sentences:** the proof now covers all 23 (37 numbers, was 25). All came back and no verdict changed.
+- **One shared Holm adjustment and one delete-one-department jackknife** (`src/inference.py`) replace copies in ten check scripts and the site export. Second programs keep their own. No published number changed.
+
+## 2026-12-28: the Gaussian processes of finding 1, searched again (branch feat/gtm-m10-gp-next)
+
+- **New check** (`docs/checks/gp-starts/`, exploratory; its rule was committed first): each Gaussian-process fit that leaves a department out was searched again from at least 200 random starts, chosen on the training data only.
+- **Result:** 38 of 306 fits had stopped before a better answer. No verdict changes, and finding 1 stays as fragile as it was.
+- **Where:** finding 3's check page, one sentence in the prediction results, two rows in `docs/checks/fit-audit/fits.csv`, and tests. No published number changed.
+
+## 2026-12-28: older access problems of the site fixed (branch feat/gtm-m10-site-access)
+
+The site is not online. The first-screen branch below is merged into it. No figure, finding or opening sentence changed.
+
+- **Contrast:** the board's rows turn into place without fading, so their letters are never dim. With reduced motion they still show at once.
+- **Targets:** every link and button outside a sentence is at least 44 px; 17 were 27 to 33 px tall. The list of method documents is longer for it.
+  The first screen on phones keeps its 4 and 9 rows of the board: the gaps around the links gave the room.
+- **Where am I:** the section links mark the section being read, also when the page opens at a section's address. On wide, tall screens they now stay
+  at the top; on phones they scroll away as before, because the pinned map needs the room.
+- **A source line:** one answer named its source by an internal id; it now says section 1, "Which model", and the answer is marked "Reworded" like the others.
+- **Dark mode:** not added. The site is light only by Hugo's decision of 2026-12-19 (`docs/ui-plan.md`).
+- **Checks:** `site/audit/ui-audit.md`. A screen reader and five new readers are still owed.
+
+## 2026-12-28: three changes to the site's first screen (branch feat/gtm-m10-first-screen)
+
+The site is not online. Each letter is two commits, the change and its fix after an independent review, so any of them can be left out; delete its line here too.
+
+- **B, who and how:** a line with the author's name, the two censuses and what the study's own audit of its rules found, linked to Limits and method. On
+  phones only the name and the link show. That section now links the audit and says what the order of commits cannot show; it no longer says when
+  results were read. The gap map's note says where its intervals are.
+- **C, the figures first:** the line under the title gives the highest department's share of households with someone who left (11.28%, Huehuetenango)
+  against the national rate (4.03%). The site reads both from `tablero.json`; none is typed.
+- **D, plain example answers:** recorded queries show as the tables they read, and Spanish field names as what they mean. No number changes, and
+  `mesa.json` keeps the recorded text; the section says so and links to it. Each reworded answer says what was reworded.
+- **With B and C:** on wide screens the lines sit side by side, so the board stays above the fold. On a phone 390 px wide, the opening sentence
+  and 4 rows show at first with the browser's bars (664 px high) and 9 without them (844 px), as before B and C; the first version showed 0 and 3.
+- **Not included:** the map before the table (A).
+
+
+## 2026-12-28: how firm each headline sentence of Part 3 is (branch feat/gtm-m10-part3-lean)
+
+- **New check** (`docs/checks/part3-lean/`, exploratory, computed after; its rule was committed first): 23 sentences, each repeated without each of the 18 departments, with departments as the unit, and without putting emigrants back.
+  10 hold, 11 are fragile and 2 do not hold.
+- **Household types:** three types come back every time. Type 3's high emigration survives every department left out (at least 1.5 times the average), but only while emigrants are put back into their household.
+- **Municipal types:** no number of types is stable in any refit. The best two-type split jumps between two answers when a department is left out, so the size of the gap between the types should not be read.
+- **Not supported:** that earlier emigration is about the same in both municipal types (difference −3.5 to 3.5 points), and that the better split is even less stable.
+- **Pages reworded** (branch feat/gtm-m10-part3-next): README finding 3, both Part 3 results pages and the households audit card. No published number
+  changed. The sentences the check found too strong are gone, for example that the 2018 gap is not simply "places that already sent people".
+- **Limits added:** leaving out some departments changes the municipal types, so the size of their gap should not be read; type 3's lead in remittances
+  exists only when emigrants are put back and is not firm.
+- **After an independent review:** no verdict changed. Two sentences had become too weak: without putting emigrants back, type 2 has the highest share inside each of the 18 departments, and type 3 has less internet in each of the 18.
+  Added: the wide department interval of the look-alikes, the better split's own instability, a dated amendment to the rule, and where not to trust the jackknife. Some findings change noticeably when one department is left out; the check says so once, and not which.
+- **Tests** in `tests/test_part3_lean.py` tie each reworded figure to the check's tables. Finding 3 is not longer than before.
+
+## 2026-12-28: the README's first minute (branch feat/gtm-m10-first-minute)
+
+- **Rewritten:** the opening now gives the question, the answer, how sure it is and why to trust it, in that order, and links the 5-minute review.
+  Terms are explained nearer their use, and the status says the website is not online. No number changed.
+- **Tested on AI readers, not people:** two fresh Claude agents per version answered four questions, scored blind by a third against a key fixed first
+  (14 points). Old text 13.0 on average; new text 13.5, then 14.0 after one revision. A second revision scored 13.0 and was dropped.
+- **How to read that:** the gap is too small to show an improvement, the author wrote the key, and the kept version is the best of three. The clearest
+  sign: both readers of the old text took the prediction test to rest on 4 departments; none of the six readers of the new versions did.
+- **Fixed after an independent review; the reader scores belong to the version before this fix:** one sentence read as if earlier emigration had failed
+  to beat the national rate in the 4 test departments. That result is from the other 18; in the 4 it missed by 0.31 points less, with no interval. The
+  opening now also says that the test names no winner. Two definitions that the rewrite had lost are back: leaving out departments, and what the 18 are for.
+
+## 2026-12-28: two gaps in the checks on GitHub (branch feat/gtm-m10-ci-gaps)
+
+- **The secret scan was green while it read almost nothing:** 2 of 857 commits on a long pull request (simulated), 0 on four pushes of merges (GitHub's logs).
+  `scripts/scan_secrets.py` now has gitleaks read every commit, merges included, and fails when gitleaks read fewer than git counts with text.
+- **How that count was checked:** on the 25 runs so far it equals the number that gitleaks printed, 25 of 25.
+- **The site has its own workflow,** `guatemala-emigration-site.yml`: `npm ci`, types, lint, unit tests, build. An update of the site's packages no longer goes green untested.
+- **Not shown yet:** gitleaks is not on the Mac. The commit ranges were tested with a stand-in and a harmless marker, so the first real run is on GitHub.
+- **After a review:** a `.gitattributes` line could hide text files from the scan while it passed. It no longer can, and a gitleaks config in the checkout fails the run.
+- **Known limits:** gitleaks does not read binary files; the script lists the others. The site's browser tests and `npm audit` still run only on the Mac. Older commits were not all read: run the workflow by hand once it is on `main`.
+
+## 2026-12-28: what the pages say about the department that the urban share leans on
+
+- **Said plainly:** the pages do not name it, but the public data and code are enough to work it out. Two pages read as if it could not be known.
+- **The fit audit's table** (`docs/checks/fit-audit/fits.csv`) has shorter notes. Every verdict stays, and no finding or estimate changed.
+- **`docs/checks/part4-coverage/recommended_intervals.csv`** gave another interval than its page for 8 of 13 terms; the page was right.
+- **The map:** after Escape the mouse reads it again, and a tap no longer passes through the first department of the list.
+- **Test coverage of model (c):** one results page and the site's map gave it over all 65 test municipalities, although D-40 says to use only the 63
+  whose count is shown. It is now 100% of those 63. The gap map's dated rule keeps the old figure.
+- **Wording and figures** in several files now match the results pages. No result changed.
+- **Every number of thirteen pages was traced to its table again** (2,594 values; 98 cannot be checked from the public files). No finding or verdict changed. Corrected: nine 2002 columns lack a row sum,
+  not a total; the 33 municipalities flagged on the map are about as many as chance would flag; two roundings now agree; a sentence with no source left;
+  household size is not the largest association of Part 4, age is; and ten smaller words or roundings.
+- **Wording:** "Women are probably missed more than men", as its own text says; the fit audit's total is up to date.
+
+## 2026-12-27: about this day's history
+
+- **The public history of 26 and 27 December was condensed:** first the rule of each check, as it was written, then one commit with all the results.
+  The original commits and their times are on the author's computer. So the public order alone does not prove that a rule came before its results, and
+  some commit numbers named in the checks of these two days are not public; the commits of the rules name the original ones.
+
+## 2026-12-27: how firm "no model beat earlier emigration" is (branch feat/gtm-m9-finding3)
+
+- **What we now say:** finding 1 is fragile. Without one of the 18 departments, gradient boosting, refitted, gains 0.73 points (0.1 to 1.2) over earlier emigration and passes the rule. That shows too little data, not a winner.
+- **Also new:** boosting partly orders municipalities inside departments (mean rank correlation 0.34, 0.15 to 0.52), which the baseline cannot do. This is a description, not a significant result.
+- **Tried and not passed:** three new models, seven measures of error and rank, two new targets (`docs/checks/finding3/`, exploratory, checked by an independent review).
+- **Where:** README, prediction results, model card. The site's findings page says it too. No published number changed.
+
+## 2026-12-27: how far Part 4's intervals can be trusted (branch feat/gtm-m9-part4-coverage)
+
+- **What we now say:** four municipal conditions pass Holm in Part 4 only if each association is the same in every department. For education it is not, and for the urban share it probably is not. When each may differ, none of the 12 passes
+  (lowest p 0.23), and the urban share is 0.78 (0.60–1.02) instead of 0.71 (0.59–0.86). "None passes" is not proof of no association.
+- **Women against men:** 0.23 stays the published number, pooled over the 18 departments. Beside it, 0.25 (0.19–0.34) in the average department.
+- **Why:** 24,000 simulated datasets with known answers (`docs/checks/part4-coverage/`), reproduced by an independent review. With differing associations, the model's own interval lets Holm declare something in 23% to 36% of datasets when every
+  average association is zero.
+- **Weak spot:** if associations are lower where more people leave, the recommended interval is too narrow for the distance to the Mexican border (91.2%).
+- **Where:** README, Part 4 results, model card, audit card, four checks and the site's note on the urban share. No published number changed. The paper is not changed.
+
+## 2026-12-26: households that left whole are probably not the only reason (branch feat/gtm-m9-whole-households)
+
+- **Corrected on 2026-12-28:** "probably not all" went past the rule's verdict, "cannot tell". See the entry of that day.
+- **What we now say:** Households that left whole may explain part of the gap between men and women, but probably not all. The pages used to call them the likely reason, which nobody had tested.
+- **Why:** if whole households in Guatemala had the mix by sex of those that left Mexico, they would have to be roughly a third to three fifths of emigrants, against 10% to 15% (depending on the ages counted) in a three-year Mexican survey (`docs/checks/whole-households/`).
+- **How sure:** by the rule committed first, the verdict is "cannot tell". Departure by stages, or a US survey that misses more newcomers than assumed, could still make them enough.
+- **Where:** README, Part 2 and Part 4 results, model and data cards, three checks, the entry below on the gap, and the note of "Who left" on the site. No published number changed. The paper is not changed.
+
+## 2026-12-26: the urban share leans on one department (branch feat/gtm-m9-part4-jackknife)
+
+- **Part 4:** a second program confirms that none of the 12 conditions passes Holm when each department is left out in turn (smallest p 0.17; published 0.16). The urban share rests on one of the 18 departments: without it the odds ratio is 0.82
+  instead of 0.71 and it no longer passes, even with the model's own interval (`docs/checks/part4-jackknife/`).
+- **Part 2:** the same department carries part of the urban share there: without it the estimate is −0.19 instead of −0.29 and Holm p is 0.13. It still excludes no association, also with a spatial term. README, Part 2, Part 4 and the model card say so.
+- **Side runs of Part 4:** no condition passes with departments left out, except education in the extended model (Holm p = 0.034), which is not read as a finding.
+- **No published number changed.** The site's text and the paper are not changed yet; the paper's sentences are listed in the check's README.
+
+## 2026-12-26: the instructions for repeating the study, tried from a clean clone (branch feat/gtm-m9-clean-reproduce)
+
+- **`docs/REPRODUCE.md`:** step 3 left out the command that writes `hallazgos.json`. It now also says that step 2 runs up to 9 processes, which checks need `numba` or `mypy`, and where INE offers the 2018 files, with their names and hashes.
+- **`scripts/reproduce.py`** takes a number that limits its processes.
+- **`docs/checks/fit-audit`** stopped on a table that only exists on the study's Mac. It now leaves those fits out with a message, and does not write over `fits.csv` without them.
+- `mixed.py` no longer needs a setting that no page named.
+- Nine tests of the reader's scores crashed where the scan's crops are missing; they now skip and say why.
+- **How to repeat** `part4-variance`, `part4-replication`, `fit-audit` and `people-target`: added to their pages, with what cannot run without the 2018 microdata.
+- No published number changed.
+
+## 2026-12-26: the gap between men and women is probably too wide (branch feat/gtm-m9-sex-gap)
+
+- **Corrected on 2026-12-28:** the range came from one US survey, not from "outside sources". See the entry of that day.
+- **What we now say:** Among people whom households in Guatemala listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31), but this gap is probably too wide. Households that left whole may explain part of this, but probably not all. Women whom households did not list, and men whom the US survey missed, may also matter. Outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval: fewer women than men left, by an uncertain margin.
+- **Why:** in the US survey, 40.1% of the Guatemalans aged 10 to 59 who had entered since 2008 were women (surveys of 2016 to 2019; 41.5% in 2018, the highest year). The census has 20.7% for departures of 2008–2017.
+- **What it is not:** a correction. The survey also misses people, more men than women. The two ends come from the choice of group and of undercount (`docs/checks/external-validation/`).
+- **Where:** README, Part 2 and Part 4 results, model and data cards, the bias and undercount checks, and "Who left" on the site. No published number changed; the sentences that called the gap firm are marked.
+- **Superseded:** the entry below that put the gap at 0.47 with the most uneven loss then documented, Mexico's.
+- **Departments:** the share of households with an emigrant ranks the 18 departments like the people returned from the United States in 2017, per household (rank correlation 0.95, 0.82 to 0.99), and not like an IOM survey of 2016 (0.11, −0.43 to 0.62).
+
+## 2026-12-26: the fit audit's second round, and 14 fits corrected on their pages (branch feat/gtm-m9-fit-audit-2)
+
+- **Every row of the table that development data can judge now has a verdict:** for 656, no better answer in the starts tried; 71 are corrected on their pages; 16 stay open (15 have nothing to compare with, 1 needs a closed file).
+  Some rows stand for a family of refits, and several families were only sampled (last point).
+- **14 newly found, and no conclusion changes.** Nine are folds of the three sensitivity runs: the largest gain over the simple model is 0.35 points (−0.23 to 0.86), published as 0.42. Four are Gaussian processes with municipal history: they still beat history alone,
+  by 0.63 and 0.57 points (published 0.66 and 0.58). One is the stability of the three household types: 1.000, published as 0.996.
+- **An independent reader found the fourteenth,** which this check had missed with 41 starts. All 182 Gaussian-process fits were searched again from 100 more: no other changed.
+- **Part 4:** the published call, repeated on development cells, lost the department effect in three side runs. Their pages already carried the correction.
+- **Published numbers stay visible** beside the corrected ones, and `docs/checks/fit-audit/corrected_gains.csv` feeds the interval gate.
+- **Some families were only sampled** (111 of 200 subset refits of the main run; 6 of 4,000 with a map term; 8 of Part 4's 200; 4 fits in each of 17 leave-one-out families; part of bias-analysis and of the simulations). `docs/checks/fit-audit/README.md` lists them.
+- **Fits with unread variances:** the list in `docs/checks/unread_fits.json` went from 15 entries to 1, the fit on the 4 set-aside departments, whose file stays closed.
+
+## 2026-12-26: the fit gate and the as-on-GitHub check, after an independent review broke them (branch feat/gtm-m9-night)
+
+- **`scripts/fit_gate.py` no longer passes** a second method called "none", a fit "corrected" to 0, a table in which nothing was checked, or a variance left out: `fits.csv` has a new column, `variances`, the number each model has.
+- **154 fits have variances that nobody read.** That was so before; the gate did not say it. They are the runs that the fit audit had planned and not done, or that need a sealed file. `docs/checks/unread_fits.json` lists them with the reason, and the gate prints them each time. No number in the table changed.
+- **`scripts/ci_like.py`** keeps what a listed package needs, lets pytest decide what a test is before it splits the work, and prints the skipped tests and the workflow steps it does not repeat.
+- **`src/variance_check.R` stops** when the score never moves, which means that the refit ignored the values it was given.
+- **Tests:** each fault failed on the old code first. One more second program is listed as unpublished (`replication-2/sensitivity_gp_study.py`).
+
+## 2026-12-26: the site's findings say no more than their checks (branch feat/gtm-m9-ui-pass)
+
+- **Shares are "probably too low", not "a lower bound".** Households that left whole and emigrants with no declared year are not counted.
+- **"What holds" is now "Four suggestive associations".** Only the urban share passes the table's checks, and it fails the stricter one, leaving each department out; its result in Part 4 does not confirm it.
+- **Reading errors:** none of the 200 simulations changed an input, so no model was fitted again. The table had said that each finding "held in 200 of 200", which reads as a test passed.
+- **Types of municipality:** a better-fitting split, 95 and 171 municipalities, is even less stable.
+
+## 2026-12-26: the map does what its text says, and its colours are told apart (branch feat/gtm-m9-ui-pass)
+
+- **Step 3 names the three departments with the highest shares; step 4 draws a bar for each year.** The approved plan promised both, and the map had not changed at those steps.
+- **Pointing at a department, tapping it or using the arrow keys** shows its name and its published share, under the map so that no department is covered. The map is one Tab stop, and a passing mouse does not change a choice made with the keys.
+- **"More than predicted" is now plum.** It was almost the purple of the 3% to 5% band; it is now distinct from every other map colour, also for colour-blind readers. "Less than predicted" carries dots, so the two differ in greyscale too.
+- **Phones and tablets:** the findings table stacks with its headings, bullets sit by a link's first line, the map uses the height of a tall tablet, and its letters stay readable on a phone held sideways.
+
+## 2026-12-26: layout fixes from a pass over every state of the site (branch feat/gtm-m9-ui-pass)
+
+- **Phones and tablets:** the first year beside the map, 2008, is no longer cut by the top of the screen, and the headings of the "Who left" table take 2 lines at 390 px, not 4.
+- **Short laptop windows:** the pinned map shrinks, so its legend is no longer cut off.
+- **Figures tables:** captions start at the left and are not squeezed into a narrow column; each heading sits over its numbers.
+- **Spacing:** the board's status stands clear of the count, the section links sit closer to the title, and a recorded answer's sources stand clear of its claims.
+- **No word or number changed.** Each fix has a test in `site/e2e/layout-details.spec.ts` that fails on the old page.
+
+## 2026-12-26: the README and three results pages say the answer first (branch feat/gtm-m9-story-pass)
+
+- **README:** it opens with the short answer, then one idea per sentence. The checks on the four 2002 conditions are now a table. No finding changed; every correction, limit and interval is still there.
+- **Added to the README** from published tables: the national share (4.03%), the highest and lowest departments (11.28% and 0.73%), and the interval of the best model's gain (−0.13 to +0.72 points).
+- **Results pages:** Part 2, Part 3 households and Part 4 now start with an "Answer" section.
+- **Part 4 correction page:** the stricter test, which no condition passes, now follows the urban share's new value directly.
+- **Two overstatements corrected:** shares and rates are "probably too low", not "a lower bound", because household types and sizes depend on how emigrants are counted. In Part 4, no 2002 condition passes a Holm adjustment with departments left out, though farm work and education keep intervals that exclude 1.
+- **Moved:** the review path, the file map and most commands are now in `docs/REPRODUCE.md`.
+
+## 2026-12-26: the tests also run as on GitHub before a push (branch feat/gtm-m9-ci-gate)
+
+- **A new gate,** `scripts/ci_like.py`: a clean copy of the commit, only the pinned packages, no R. Two tests had passed every local gate and failed on GitHub, because this Mac has more packages.
+- **Proven** on the commit that GitHub rejected: it fails there for the same reason. It cannot show what differs between macOS and Linux.
+
+## 2026-12-26: what the code audit had left open (branch feat/gtm-m9-loose-ends)
+
+- **No published number changes.** Two command lines now count and name their arguments. A new comparison of the Part 4 models
+  names the hashes of its inputs in its summary; the saved reports stay as they are.
+- **Tests that were missing:** one planted difference in the Part 4 hand check, the digit-reader baseline run whole, and two faults of the scan
+  scorers, each shown to fail on the code before its fix.
+- **Eight complex functions split,** with the same result for every saved answer of the assistant's development runs and all 200 saved error draws.
+- **For new fits only:** more starts with a floor on the variance (municipality types), and a stop rule over 200 steps (household types).
+
+## 2026-12-26: Part 4 corrected, its fit had lost the department effect (branch feat/gtm-m9-part4-fix)
+
+- **What was wrong:** the published fit of Part 4 had lost its effect for departments while the software reported success. The odds ratios of the municipality's 2002 conditions were wrong
+  ([what changed](docs/checks/part4-variance/README.md)).
+- **What changes:** the urban share is 0.71 (0.59 to 0.86) per standard deviation, not 0.78, and passes a Holm adjustment with the model's own interval (p = 0.005; we had published 0.17). Housing falls from 1.33 to 1.12.
+  When each department is left out in turn, none of the 12 conditions passes.
+- **What does not change:** everything about people. The rates by sex and age move by at most 1.2%, and the logistic model is still the one chosen.
+- **Checked** by a second program, written from scratch and run blind (`docs/checks/part4-replication/`). The 200 refits behind the intervals of the rates were repeated: in the middle group of each table, the interval is 0.90 to 1.02 times as wide.
+- **Side runs fitted again** (`docs/checks/part4-robustness/`): with the unknown departure years filled in, every published rate rises by 1% to 17%; we had said that some fell. Without the add-back, the urban share passes Holm
+  and housing no longer does.
+- **Not redone:** the score on the 4 departments set aside, which are not a clean holdout.
+
+## 2026-12-26: a gate that would have caught Part 4's lost department effect (branch feat/gtm-m9-fit-guard)
+
+- **The gate:** `scripts/fit_gate.py` reads the table of fits (`docs/checks/fit-audit/fits.csv`) and stops a push when a mixed
+  model has no row, a variance was not read, an SD near 0 has no second method that agrees, or a better answer exists. Part 4's published row fails it.
+- **The check for new fits:** `src/variance_check.R` scores a fit again on a coarse grid of SDs and stops with an error if any
+  point is better. On made-up data split into 1,152,000 sparse rows, the usual call loses a planted SD of 0.6, says "converged", and is stopped.
+- **Not published fits:** ten second programs and simulations need no row; `docs/checks/unpublished_fits.json` gives each its reason.
+- **Proposed, not applied:** the same check in the studio's audit skill (`docs/plans/fit-guard-proposal.md`).
+
+## 2026-12-26: Part 4 with each department left out, and the census undercount (branch feat/gtm-m9-part4-departments)
+
+- **People:** the gap between men and women holds when each department is left out in turn: odds ratio 0.23, now 0.17 to 0.31.
+  The patterns by age and by rural home hold too.
+- **Places:** none of the 12 municipal conditions in Part 4 survives a Holm adjustment that way. Three did with the
+  published intervals. The published table stays, with the check beside it.
+- **Which interval to believe:** in simulations, the published interval for the urban share contained the truth 78% to 90% of the
+  time, not 95%, when its slope differs by department as the data suggest. The interval to quote is −0.22 (−0.42 to −0.01).
+- **Blind replication:** a fresh Claude agent rebuilt Parts 1 to 3 in R from the written rules, without seeing the code, and
+  reached every verdict it checked. It found that the two municipality types come back in only about half of the resamples, and
+  that the pre-registration contradicts itself on one model. Both are now said; no verdict changes.
+- **AI results said more plainly:** a fresh evaluator recomputed every published score it could and found no difference, but some
+  sentences read better than the evidence. The README and the site now say what the reading sample leaves out, that 9 cells still look wrong,
+  and that a program refusing every question would have passed four of the assistant's seven bars, against its three.
+- **Rules audit:** 441 clauses of the 27 rule files checked against what was run: 361 followed, 54 departed and said so, 16 cannot be
+  checked, and 7 departures had not been said. They are now, each beside the result it touches. No verdict changes
+  (`docs/checks/rules-audit/`).
+- **A municipality's own past** (exploratory): its departures in 2002–2007 predict those of 2008–2018 with an error of 2.04 points, against 3.45 for the
+  department's earlier rate. No model that uses only 2002 conditions came near it. It uses the same census as the outcome, so it is a benchmark and not a forecast,
+  and uneven reporting could explain part of the gain, roughly a fifth at the unevenness the census suggests.
+- **A second replication** of the spatial models, the Gaussian processes and the detectable gain reached every verdict it checked.
+- **The site and the cards** were read against their sources after all this: the site now names the department's earlier emigration, a municipality's own later record and
+  the size of the undercount, and six contradictions between the README and the data card are gone. The site's opening sentence is unchanged and still to be corrected.
+- **Every other published fit checked** (`docs/checks/fit-audit/`), for a tool that says it succeeded on a wrong answer. Part 2 is sound. The two municipality types were not the best two-type answer: a better split exists, even less
+  stable, so "no stable number of types" stands. Two folds of the Gaussian process and the household fits with 4 or more types had stopped early; no conclusion changes.
+- **A new gate** (`scripts/fit_gate.py`) fails when a published fit has no second check, or a lost variance.
+- **Sources found late:** INE estimates that the 2018 census omitted 9% of the population; its form never asked where emigrants went; and a Mexican comparison gives a first source for how
+  unevenly a census records men and women. With that unevenness the odds ratio of women against men would be 0.47, not 0.23 (superseded the same day by the newest entry).
+- **The last promised outputs:** no single theme of 2002 conditions adds a detectable gain to the department's earlier emigration, and the weights of the six indices are published. Two index
+  names misled and are described better now.
+- **The promised target of emigrants per 1,000 people** is now run: no sign changes, and two intervals that only just excluded no
+  association now reach it.
+- **Exploratory:** no bend in the urban pattern is detectable, and the undercount would have to be very uneven to erase the gap between men
+  and women, but not the border-distance or education associations.
+- **Undercount:** set against US survey data, the dated census records miss 37% to 57% of the matching arrivals of
+  2010–2018. The README and the data card now say so.
+
+## 2026-12-26: Part 4's changed calibration is said on the site (branch feat/gtm-m9-part4-disclosure)
+
+- The finding "Who left, year by year" now says that the step that turns the model's scores into rates was changed after the
+  results were seen. The README and the results doc already said so. No number changes.
+- **Clearer wording after a cold read:** README findings 1, 2 and 4, two site lines and the note on the 4 test departments,
+  which were opened for the prediction and again for Part 4. The site now says that earlier emigration itself did not
+  detectably beat one national rate.
+- **Assistant:** a wrong server address now stops the run. It was recorded as a bad answer from the model.
+- **Tests:** one test failed whenever ReelSaver was working on this Mac; it now uses a stand-in.
+
+## 2026-12-26: open findings of the code audit (branch feat/gtm-m9-findings)
+
+- **Command lines:** 28 of them now count their arguments and name the ones expected, before reading any file.
+- **Reports** refuse a NaN, which is not valid JSON. A training run that diverges still writes its card, with a null.
+- **Error messages** in five places name the municipality or key at fault, never a count.
+- **Tests:** `compare`, `part2` and `spatial` are now run from end to end, with their slow fits replaced.
+  `make test-quick` leaves out the two tests that take over 30 seconds; the gate and CI still run them.
+- **The assistant's database** can use at most 1 GB of temporary disk.
+- No published number changes.
+
+## 2026-12-26: a stricter local assistant (branch feat/gtm-m9-assistant-hardening)
+
+- **Numbers:** the local assistant now gives an answer only if every number in it is in a result it cites or in the
+  question. A sum it worked out itself is refused, even when it is right.
+- **Queries** can call only a short list of functions, and cannot return very large results or read other files.
+- **Failures:** a broken reply from the model ends in a refusal, not a crash. The assistant talks only to this Mac.
+- **Published scores do not move:** they use the old check, which is unchanged. On the 244 answers it gave in the five
+  development runs, the new check would refuse 1, a correct sum.
+- **What still gets past:** a real number with the wrong meaning, an invented figure written as a year or a label, and
+  numbers in words with no counted noun after them. The list is at the top of `src/agent_live.py`.
+
+## 2026-12-26: tests for errors that nothing would have caught (branch feat/gtm-m9-test-gaps)
+
+- A hunt planted 147 errors in the code; 37 showed real gaps in the tests. The gaps in seven modules now have tests.
+- `src/dataset.py` refuses a municipality with no 2002 row; it used to give it blank inputs without a word. The published
+  data has none, and builds to the same bytes.
+
+## 2026-12-26: blind re-read of the nine unchecked 2002 columns (branch feat/gtm-m9-unchecked-columns)
+
+- All 2,979 cells were read again. **Nine cells of table C2 look misread:** the six already listed and three new ones in
+  Suchitepéquez. Their columns still add up, so the check against printed totals could not see them.
+- No published value changes: correcting them is an open decision. No model uses these columns.
+
+## 2026-12-26: secret scan for the shared repository (branch feat/gtm-m9-shared)
+
+- **Secret scan:** gitleaks runs on every push and pull request. (Corrected 2026-12-28: until then it read only part of the commits,
+  at most the first 30 of a pull request, and none on a push that is a merge. This entry said "over the commits they bring".)
+- **Dependabot:** weekly pull requests for newer versions. It starts only once this file is on `main`.
+- **Not done, waiting for Hugo:** Pillow stays at 12.3.0, and the Customer Behavior Lab's workflow is unchanged (see
+  `docs/plans/BUILD-LOG.md`, PR E).
+
+## 2026-12-26: corrections to published wording (branch feat/gtm-m9-second-look)
+
+No verdict changed, and no published table or data file did. Three fresh reviews recomputed the headline numbers and read the copy against its sources.
+
+- **Interval method disclosed:** the two column-check intervals in `docs/results-extraction.md` were Wilson intervals,
+  but the rule asked for resampling pages. Pages give 54% to 72% (test) and 54% to 81% (validation).
+- **Corrected:** the 20-point urban gap goes with about 20% lower odds, not 19%; which condition limits the detectable gain
+  for the best model; the calibration note on the test departments.
+- **Eight mismatches corrected** after a fresh reviewer traced about 2,700 published numbers to their files: which model
+  questions finding 1 in the model card, which departments each model misses most, which places with high remittance
+  shares the gap map marks, which household type is meant, one missing range, and two roundings (1.23%, 3.4%). The eighth,
+  on the site, is the odds of leaving by household size: they cover 2008 to 2018, not 2017.
+- **README** now says that the 4 test departments question finding 1, that the gap map's model missed its calibration
+  limits, for which ages Part 4 predicts too few departures, and which promised checks were not run.
+- **Site:** Part 4's rates say they cover ages 10 to 59; the reading-error check is described as weak; the remittance
+  figure links to the right document; the scanned values are "checked against printed totals", with that check's limit.
+- **`scripts/reproduce.py --help`** prints the usage instead of starting a 30-minute refit.
+
+## 2026-12-26: reruns that refuse stale parts, and a way to reproduce (branch feat/gtm-m9-code)
+
+- **Stale parts refused:** six long runs saved finished parts and skipped them on restart, even when an input had
+  changed. Each now keeps a hash of its inputs and stops if they differ (B-135). No published number was affected: the
+  parts behind them were made in one go.
+- **`summaries`** stops when a count is missing, instead of leaving the row out without saying so.
+- **Reproduce:** the README says what can be rebuilt from a clone, and `scripts/reproduce.py` refits Part 2 and the
+  prediction step and compares every number. A trial from a clean clone matched, except the Gaussian process, whose error
+  moved by 0.006 points with another linear algebra library.
+- **CI** also runs the suppression audit.
+- **Code audit** redone (`reports/code_audit.md`): the one function graded D was split. 11 checks pass and
+  7 fail and are accepted with a reason; 7 findings are left open there, besides the 18 complexity reasons.
+
+## 2026-12-26: the map's figures as text (branch feat/gtm-m9-map-table)
+
+- "Show the figures as a table" now also names the 25 municipalities the gap map marks as more or less than predicted, and
+  gives departures by department and year. Both were readable from the map only. Municipalities hidden for small counts are
+  not named. `brecha.json` gains their names; the other four data files are byte for byte the same.
+- **Large text:** the page no longer scrolls sideways on phones at up to 200% text size.
+- **Gap map:** the table says what the 90% level means; it and the step say that those with less in Alta Verapaz are one
+  department-wide difference, and that the model missed its calibration limits. The table carries the note on the test
+  departments too.
+- **Forced colours:** the map's year labels and lines now show on a dark page.
+- **Year table:** the "Department" heading stays over the names while the years scroll.
+- **Links such as `/#desk`:** the next Tab goes on from that section, not from the top of the page.
+- **What holds:** the rule now reads "excludes no effect (an odds ratio of 1)", the scale its table uses.
+- **Keyboard:** a table is a Tab stop only when it scrolls.
+
+## 2026-12-26: the 2002 associations are worded as suggestive (branch feat/gtm-m9-cluster-intervals)
+
+- **Wider intervals, computed after:** Part 2's intervals assumed that each condition works the same way in every department.
+  If it may differ, all four widen and none of the 12 conditions survives a Holm adjustment. Urban share is the firmest:
+  −0.29 (−0.54 to −0.04). The pre-registered labels and tables stand.
+- **README, model card and site** call the urban share the firmest association, and suggestive; they said it held under
+  every check.
+- **Also said now:** earlier emigration did not detectably beat one national rate; Part 4's intervals for people's traits are
+  too narrow; whole households that left could explain the urban share.
+
+## 2026-12-26: seven accessibility fixes on the site (branch feat/gtm-m9-site-access)
+
+The page looks the same at normal sizes.
+
+- **At 400% zoom or with large text,** the map no longer covers the text of its own story: on short screens it scrolls
+  away with the page.
+- **Recorded answers:** opening one no longer throws the pressed button off the screen.
+- **Retry** moves focus to the section's heading, and a screen reader hears when the section has loaded.
+- **Skip link** now passes the section links. **Links such as `/#desk`** open at that section.
+- **Tables** scroll in their own named box when text spacing is widened, instead of the whole page.
+- **Forced colours** (Windows high contrast) keep the map legend's colours.
+- **Not tested:** a real screen reader, and browsers other than Chromium.
+
+## 2026-12-26: promised analyses run or declared missing (branch feat/gtm-m9-missing)
+
+- **Three sensitivity runs** the plan had promised now exist, with their rule committed first: without the municipalities
+  later split, departures of 2009–2018 only, and the upper bound for undeclared years. All five main findings held.
+  Three other rows and five prediction gains changed by the rule; none is a finding (`docs/results-part2.md`,
+  `docs/results-prediction.md`, `reports/sensibilidad/`).
+- **Part 4:** the promised Brier scores and reliability tables are published. All 216 fits of the model comparison were
+  repeated with warnings kept: none warned, and the predictions are the same.
+- **Not run, said plainly:** emigrants per 1,000 people, each theme's gain beyond earlier emigration, and the loadings of
+  the first component.
+- **Audit cards** for the scan reading, the reconciliation desk and the AI assistant, and a repaired one for Part 4. The
+  gate now checks them. Six checks stay failed, each listed with what may not be claimed (`docs/checks/open_fails.json`).
+- **Extraction rule, Amendments 6 and 7:** hypothesis H2 stays "not run", as Hugo decided; under Amendment 4 it would be
+  a miss.
+- **Correction to the entry about the desk below:** it says the site shows readings without explanations. The site shows
+  error rates only, no readings.
+
+## 2026-12-26: two published figures made coarser for privacy (incident D-43, branch feat/gtm-m9-counts-fix)
+
+- The gap map's flag at 95% is empty for the 17 hidden municipalities, and its totals cover the 266 development ones. The
+  intervals of the test departments' shares by type have 3 decimals. With other public files, these could narrow at least
+  one suppressed count. The 90% flags, the site and every finding are unchanged.
+- The test that attacks the published files now covers both, and prints nothing about a count when it fails.
+
+## 2026-12-25: 15 misread values of the 2002 census corrected (branch feat/gtm-m9-values-2002)
+
+- **What was wrong:** 15 cells in tables A2, A5, A8, D1 and D5, off by 2 to 64. The extraction had checked that columns
+  add up, not rows, and errors in the same column cancelled out.
+- **How they were corrected:** two blind readers re-read every cell of those rows on the scan. Both gave the same new
+  value, and with it every row and column meets its printed total (D-41).
+- **Nothing else moves:** no model input changed, so no model was rerun and no finding changed. Scores of the scan readers
+  that used the old values stay as published, with a dated note. No verdict would change.
+- **New test:** every row of the 22 municipal tables must add up.
+- **Still open:** six cells in table C2 look swapped too, and nine columns have no row total to check them (D-42). No model
+  uses them.
+
+## 2026-12-24: public claims corrected after the final review (branch feat/gtm-m9-claims)
+
+- **Two false statements corrected.** 90% of the households assigned to the third household type had no emigrant (by the
+  upper-bound test; 93% by the main definition), not 97%. And Part 4's run without counting emigrants back did refit the other traits: without the add-back, ages 25–29
+  have an odds ratio of 5.77 instead of 9.79, and services and housing survive a Holm adjustment.
+- **The site says who it counts:** people who left in 2008 to 2018 and were still abroad, not everyone abroad in 2018.
+- **Municipality types:** the title is now "No stable types". The ratio between the two types, 2.11, has a 95%
+  interval from 0.91 to 3.61 when whole departments are resampled, so the data cannot rule out no gap (computed after).
+- **Now stated:** the gains the prediction rule could detect, the checks of the causal diagram, the bars the scan
+  readers and the assistant missed, the recalibration changed after results, and the boundary sources.
+- **Reopened:** the audit card of Parts 1 to 3 said "pass" for sensitivity runs that nobody had run.
+- **Map fixed:** on a laptop the scroll map could stop on the next step while the current one was still in full view.
+- No model was refitted and no pre-registered verdict changed. The final review and its fix plan are published.
+
+## 2026-12-23: hidden counts can no longer be worked out from published figures (branch feat/gtm-m9-privacy)
+
+- Some model scores and shares were precise enough to give back municipal counts that the project hides. They are now
+  rounded, taken over the municipalities whose count is shown, or withheld (D-40).
+- **Published numbers that changed:** the test departments' calibration slopes and coverages, now over 63 of 65
+  municipalities; both department error tables; and precision elsewhere. Model (d)'s test calibration verdict is
+  withheld. No model was refitted and no conclusion changed.
+- The attack is now a test, and the suppression check fails on cases it used to let through.
+- **Not hidden:** the study's input files in `data/derived/` still hold the counts of 15 development municipalities.
+
+## 2026-12-23: style debt cleared in `src` (branch feat/gtm-m9-style)
+
+- The 100 style findings left in `src` from the 2026-12-16 baseline are cleared: 45 fixed (mostly limits written as
+  bare numbers, now named) and 55 exempted, each with its reason on the line. No published number or file changed.
+- `tests/test_style_clean.py` keeps it so: it fails on a new finding, an exemption without a reason, a kind of
+  exemption not on its list, or a named limit whose value changes.
+
+## 2026-12-22: type debt cleared in `src` (branch feat/gtm-m9-close)
+
+- The 88 type findings accepted as a baseline on 2026-12-16 are fixed: `mypy --strict` now reports none in the 77
+  modules, and the ratchet's baseline is 0, so a new one fails the gate. No published number or file changed.
+- `src/lca.py` refuses a fit with zero starts with a clear error instead of returning nothing.
+
+## 2026-12-20: self-hosted fonts (branch feat/gtm-m8-fonts)
+
+- The page now loads its own fonts: Epilogue for headings, Inter for text and IBM Plex Mono for the board and
+  labels; before this, every reader saw system fonts (Courier on the board). Three WOFF2 files, 94 KB in all, latin
+  subsets from Google Fonts, unchanged, under the SIL Open Font License 1.1; the licences ship with the site in
+  `licences/`. The heading face is preloaded. Lighthouse (phone, median of 3): performance 100, accessibility 100,
+  best practices 96, LCP 1,111 ms, CLS 0.000.
+- The departures board fits a 320 px phone screen (the WCAG reflow width): it was 6 px too wide and the page
+  scrolled sideways. On screens up to 360 px its cells and type tighten; an end-to-end test checks 320 px.
+
+## 2026-12-20: M8 finishing (branch feat/gtm-m8-finish)
+
+- Section and sub-section headings take their size from the type tokens; sub-headings were the browser's default.
+- The footer is a trail, Portfolio / Guatemala emigration, with this study marked as the current page.
+- `npm run lighthouse` works (it pointed to a missing script): three mobile runs on the built site; median
+  performance 100, accessibility 100, best practices 96, LCP 1,123 ms.
+- UI audit: the interaction sweep (every desk ticket and the figures table, at laptop and phone widths, checked
+  against the published data) and the poster frame now run and pass; "where am I" passes.
+
+## 2026-12-20: M8 site, findings, limits and audit fixes
+
+- Six short findings after the desk ("What else the study found"): the two kinds of municipality, what holds (the
+  four 2002 conditions with odds ratio, Holm, spatial term and reading error), prediction against the baseline,
+  Part 4, remittances and the 2002 rebuild; each with its interval and a link to its document. Numbers come from
+  `site/public/data/hallazgos.json`, written by `src/site_findings.py` and checked by an independent path in
+  `scripts/check_site_data.py`.
+- Odds-ratio intervals are exported with the ratio, so the page never re-rounds a rounded number (the upper bound
+  had shown 3.03 for 3.05).
+- "Limits and method" closes the page: six limits and eleven links to the method documents, each tested to exist.
+- Earlier on 2026-12-20: the departures board, the manifest (who left, by sex and age at leaving) and the
+  information desk (12 recorded answers of the study's assistant) reached the page, after the scroll map.
+- From the UI audit: a skip link, the sections as one row of labels, styled Retry and table buttons, and every
+  link and button at least 24 px tall. Lighthouse (phone): performance 100, accessibility 100.
+- After a cold read of the page: the prediction finding no longer claims a tie or a cut in error that its interval
+  does not show, the readers finding drops "help", "lower bound" is limited to the shares it covers, the test
+  departments are defined, and the board's national base says it counts published municipalities.
+
+## 2026-12-19: M8 gap map, the scroll map's last step
+
+- Step 5, "More or less than predicted", switches the stage to the 331 municipalities: 15 with more emigration in 2018
+  than their 2002 conditions predicted and 10 with less (90% level), 289 with no clear gap, and 17 hatched because
+  their counts are too small to publish. Its legend and the figures table give the same counts. The year rail's
+  labels are larger and read "2018*" and "No year", explained in the legend.
+
+## 2026-12-19: M8 scroll map, first four steps
+
+- The page now has its first section, "Where and when": the 22 departments shaded by the share of households with
+  someone abroad in 2018, then lines from each department to the year its emigrants left, with four step paragraphs
+  built from the data, a legend, a table of the same figures, and the loading, missing-data and error states. Light
+  only; laptop and phone layouts checked in the browser. The gap map (step 5) comes next.
+
+## 2026-12-19: M8 site data (T-804)
+
+- `make site-data` writes the departures board (`site/public/data/tablero.json`: 22 departments, share of households
+  with someone abroad in 2018 over the 314 published municipalities, status against the national 4.03%) and the year
+  rail (`anios.json`), validated against schemas and recomputed from the published tables.
+
+## 2026-12-19: M8 emigrants by year of leaving (T-804a)
+
+- `reports/emigrantes/emigrantes_departamento_anio.csv`: emigrants still abroad in 2018, by department (all 22) and
+  year of leaving, 2008 to 2018, with a not-declared bin; 192,724 emigrants, no cell under 10. A year counts only
+  those who left that year and were still abroad in 2018, so early years are undercounted by design.
+
+## 2026-12-19: M8 map geometry (T-802b)
+
+- `site/public/geo/muni2002.topo.json`: Guatemala's 331 municipalities on 2002 boundaries, its 22 departments and
+  2 lakes, in one 155 KB file built from geoBoundaries (CC BY 3.0 IGO). No coordinate finer than the municipal
+  boundary.
+
+## 2026-12-19: M8 design tokens (T-803)
+
+- `site/design/DESIGN.md`: the Salidas colours on the studio base, light only. A boarding-orange accent, five ink-blue
+  bands for the share of households with an emigrant, and three gap-map classes. Every colour passes the base's
+  contrast rules; the page stays light on a dark-mode system.
+
+## 2026-12-19: M8 site scaffold (T-803)
+
+- `site/`: React, Vite and TypeScript shell from Customer Behavior Lab's setup, light only, with map packages from
+  d3 and topojson. Type, lint, unit, build, end-to-end and accessibility checks pass and run in the gate.
+
+## 2026-12-19: M8 Salidas approved; municipal boundaries (T-801)
+
+- Hugo approved the Salidas storyline and the five recommendations. `docs/plans/SITE.md` carries a dated amendment:
+  light only, and the new chapter order.
+- Municipal boundaries from geoBoundaries (CC BY 3.0 IGO), fetched and hash-checked by `scripts/fetch_geo.sh`;
+  licence and attribution in `data/geo/LICENSES.md`.
+- Each of the 342 boundary polygons is matched to its municipality on 2002 boundaries (331, each once), to the
+  parent of the 9 municipalities created since, or marked as a lake: `data/geo/poligonos_a_muni2002.csv` (T-802a).
+
+## 2026-12-19: M8 the site, direction "Salidas" (plan for Hugo's approval)
+
+- Hugo rejected the three directions as too generic and picked "Salidas": a departures board of the 22 departments,
+  a scroll map whose lines leave each department, a manifest of groups and an information desk, light theme only.
+  `docs/ui-plan.md` is rewritten as its plan, with what each section reads, what exists today, and five decisions
+  (boundaries, where the lines go, board columns, manifest rows, the other findings). The census has no destination
+  for emigrants, so the plan points the lines at the year of leaving. A cold review found that the board's rates
+  counted suppressed municipalities in their base (national 3.96% instead of 4.03%) and that a single-year table could
+  undo suppression; both fixed in the plan.
+- At Hugo's request the plan states one storyline in one sentence and shows, section by section, the question
+  each part answers and the one it hands on, and which marks carry across sections.
+
+## 2026-12-19: M8 the site, three art directions (stop S5b)
+
+- Three directions for the site, each shown on the first screen and the gap map in light and dark:
+  `site/design/directions.md` and `site/design/mockups/` (the ledger, the atlas, the brief). The map colours are the
+  published gap map; municipalities are dots until the open-licence boundaries are downloaded. The UX plan is
+  `docs/ui-plan.md`.
+
+## 2026-12-19: M7 Part 4, published wording and the list of runs
+
+- **Household size without the add-back (T-710; rule `docs/rule-part4-addback.md`, pushed before the run):** on the
+  same risk set, counting each household only by its 2018 members, the size odds ratios reverse (5-6 members: 0.43
+  against 7.34 with the add-back), so size stays reported but not read. Code by the local coder (B-075, first
+  attempt, byte-identical to the reference). The README's household finding now says its gap depends on the add-back.
+- Part 4's rule gets Amendment 2 (after results, words only): following Hugo's stop S4 decision, published copy no
+  longer carries "never a probability for a named person or household" or "not for screening people". The
+  thresholds, suppression, titles and the sentence that group rates are not facts about any person stay.
+  `docs/results-part4.md` and the README follow.
+- `docs/plans/part4-runs.md` lists every Part 4 run the plan and rule promised, each with its output; all are done.
+  One run was never promised and is missing: household size without the emigrants added back.
+
+## 2026-12-19: M6 "Ask the study", sealed result
+
+- The sealed half (80 questions) was opened once: the agent misses four of seven bars (numeric exactness 29 of 40,
+  citation 35 of 45, 1 wording violation, 75 of 80 schema-valid) and passes three (trap recall 29 of 30, refusal
+  precision 29 of 29, 0 suppressed values). `docs/results-agent.md` reports it; the site will show only recorded
+  answers checked by hand, labelled with this result.
+- Five dev runs changed only the prompt (`config/agent_prompt.yaml`, iterations 0 to 4).
+- 12 recorded showcase answers from the sealed run in `agent/recorded/`, each re-derived from the tables by a test.
+
+## 2026-12-19: M6 "Ask the study", tools, loop, scorer and pre-registration
+
+- The agent's three tools (`src/agent_tools.py`, `src/agent_docs.py`), its runtime pieces and loop
+  (`src/agent_runtime.py`, `src/agent_loop.py`), written by the local coder (B-070 to B-074, each accepted on the
+  first attempt). SQL is locked at the engine and every result passes `suppress.check_rows`.
+- 160 questions written by a fresh subagent: 80 dev in `agent/questions_dev.jsonl`, 80 sealed outside the repo.
+- The scorer `src/eval_agent.py`, the runner `scripts/m6_agent.sh` (`make agent-dev N=0`, `make
+  open-agent-sealed`) and the rule `docs/prereg-agent.md`, committed before any answer.
+- The coder note's counts now include B-070 to B-074.
+
+## 2026-12-19: suppression incident, municipal counts hidden in published tables (D-35)
+
+- 17 municipalities (15 development, 2 test) with fewer than 1,000 households or fewer than 10 households with an
+  emigrant had their 2018 emigrant count, observed share and gap shown in `reports/gap_map.csv` and in five
+  prediction files since 2026-12-08. These values are now hidden; flags, predictions and household counts stay.
+- `tests/test_municipal_suppression.py` fails on a shown row under the limits, on a hidden row that still gives
+  the count back, and on any tracked municipal count table it does not list. `scripts/mask_municipal.py` hides
+  them.
+- `docs/results-part3-municipios.md` no longer quotes Lanquín's gap. `docs/rule-suppression.md` has Amendment 1.
+  The study inputs in `data/derived/` keep the full counts (D-35). Git history was not rewritten.
+
+## 2026-12-19: M5, the cards and the coder note (T-501 to T-504)
+
+- `docs/data-card.md`: sources, units and the split, the outcome and inputs, and the known biases (households that
+  left entirely, people who came back, recall, 2018 traits applied back, the scan's printed totals), every number
+  linked to the file it comes from.
+- `docs/model-card.md`: every model and AI component with its role (pre-registered, sensitivity or post hoc), its
+  headline and its rule and results files.
+- `docs/how-the-coder-was-judged.md` (397 words): how the local coder's work was judged, with counts from
+  `src/log_stats.py` (B-069, written by the local coder) on `briefs/LOG.md`, checked by a test.
+- A cold read of the cards found 5 majors (one overclaim about reading error, a wrong count of changed file hashes,
+  the test departments' second opening, missing biases, and the step-9 result left out of Part 1); all fixed.
+
+## 2026-12-19: M4 results, the error budget (T-401 to T-404)
+
+- Results in `docs/results-error-budget.md`, under the rule committed and pushed before any draw (5d6375d), no
+  amendments. 200 draws of the 2002 report's cells from the values readers recorded, each column held to its printed
+  department total: every column met its total (B1 pass), 40 of 200 draws moved a filled cell (B0 pass, 22 to 58
+  required), and no draw changed a model input, so each of the five graded claims (four in Part 2, one in Part 1) held in 200 of 200 draws. The rule
+  predicted this before the run: none of the 28 columns where recorded misreads could cancel is a model input.
+- The result covers only recorded misreads that cancel inside a column, and it trusts the printed totals: 82
+  cells with a recorded alternative in model-input columns are ruled out only by those totals. Not covered: table 16, the department
+  totals, single misreads and misreads nobody wrote down. Each finding in `docs/results-part2.md` and
+  `docs/results-prediction.md` now carries this line.
+- New disclosure: 4 of Part 2's 200 department-subset refits log an mgcv warning (NaNs in deviance residuals) that
+  the earlier audit, which reran 20 of them, never saw. All 200 refits have finite estimates; no published number
+  changes.
+
+
+## 2026-12-18: M3 results, the reading desk (T-301 to T-305)
+
+- Results in `docs/results-desk.md`, under the rule committed before any M3 result (35f8a27), with two disclosed
+  amendments made during the run and one after results (Amendment 3). With the network out (M2) and Vision OCR not
+  counting in the column sets (M1), the desk is M1's vote by construction; the router reproduces that vote exactly on
+  both column sets (D2 pass).
+- Readers gave different answers on 4 cells. The explainer's first allowed run returned empty answers, which the rule
+  scores as "unclear": 0 of 4, a miss. After a disclosed change to its token limit it ran once more, and a Claude
+  judge, after a blind first pass, agreed with all 4 explanations, with no invented numbers (pass on the bars; 95%
+  interval 51% to 100%). Hugo chose the first-written reading: D3 is a miss, the rerun is descriptive, and the site
+  shows readings without explanations. With 4 cells and one cause named for all of them, neither run shows a rate.
+- New: `src/desk_router.py` and `src/desk_explain.py` (local coder, briefs B-064 to B-066), the scorer
+  `scripts/m3_score.py`, the explainer runner `scripts/m3_explain.py` and its run record, and `scripts/m3_attempt1.py`
+  (attempt 1 scored as first written).
+
+## 2026-12-18: M2 results, the reader network (T-204 to T-207)
+
+- Results in `docs/results-reader.md`, under the rule committed before training (68cabbb). The network read 28 of
+  2,500 representative cells wrong (1.12%), just over its 1.0% bar, so by the rule it does not join M3 as a reader.
+  It passed the other bars: 133 of 209 hard cells right, calibrated confidence, a vote that covers more cells, and a
+  lower hard-set error than Vision OCR. It is far ahead of the POC's SVM reader (12.36% wrong).
+- One non-blind look at the 28 misses after results: in 20 of them the crop's box cuts off part of the number or
+  holds no digit. Every reader saw the same crops; the look is descriptive, not a measurement.
+- Audit card `docs/ds-audit-reader.md`; a 20-crop gallery in `reports/reader/gallery.md`.
+
+## 2026-12-18: M2 reader network, rule and training code (T-201 to T-204, before any run)
+
+- A small reader network (1.15 million parameters) will be trained on the train pages of the scanned 2002 report and
+  scored on M1's sets. Its bars (at most 1.0% wrong on the 2,500 representative cells, at least 50% of the 209 hard
+  cells right, calibrated confidence, a vote that covers more cells) are fixed in `docs/prereg-reader.md`, committed
+  before any training run, with the script that scores it.
+- The training code was written by the local coder (`src/reader_data.py`, `src/reader_model.py`,
+  `src/reader_train.py`); the POC's SVM digit reader is retrained on the same pages as the baseline.
+
+## 2026-12-18: M1 results (T-109 to T-116)
+
+- Results in `docs/results-extraction.md`. The readers work, but not yet without a person: Qwen and Claude read 97%
+  to 98% of cells right (2.8% and 2.2% wrong against a 0.5% bar), so published values still need human review, as in
+  the POC. H2 was not run: Vision OCR did not pass its quality check, so no three-reader vote was possible
+  (Hugo's choice, after results). H3: not testable. The column check accepts 76 and 80 of 120 columns.
+- New limits: M1 tested the POC's single-crop OCR, not its page OCR with column sums; the source scan is not of the
+  best quality, a possible factor in every reader's accuracy.
+- Prereg Amendment 4 (after results): the scorer now follows the rule's own text; the first scoring is kept in
+  `first_scoring/` and shown beside the re-scored numbers.
+- The mismatch review was over its 1% control limit (4 of 262); its verdicts are not used, and its 4 suggested
+  corrections stay for Hugo's review.
+
+## 2026-12-18: M1 readers, scorer and night runs (T-108 to T-113, in progress)
+
+- Claude's blind reads of the 288 sheets are joined to the keys: 283 sheets blind, 5 not blind and never scored;
+  every answer matched its hash. Rerun agreement on 19 repeat sheets: 445 of 445 crops identical (descriptive).
+- Vision OCR read all 6,891 cells; the Qwen and whole-row Qwen runs started in the night window.
+- Added before any scoring: the scorer (`src/eval_extraction.py`), the compensating-error method (prereg
+  Amendment 2), the whole-row reader (`src/row_reader.py`, written by the local coder) and the hand-check flags.
+
+## 2026-12-16: code-audit standard adopted with a ratchet baseline (M0 T-012, Hugo: option A)
+
+- mypy, radon and pytest-cov installed from the hashed lock; `pyproject.toml` carries the studio standard (ruff rule
+  groups, strict mypy, 85% branch coverage; coverage is 95%).
+- Findings that predate the standard (452 ruff, 96 unformatted files, 88 mypy errors) are counted in
+  `config/quality_baseline.json`. `scripts/quality_ratchet.py`, a gate and a CI step, fails if any count grows, and
+  when one falls until the baseline is lowered. Coder briefs lower it alongside M1.
+- `reports/code_audit.md` passes `--verify` with five rows accepted for written reasons and the manual findings
+  listed. CI actions are pinned by commit; `requirements.txt` is the CI lock.
+- README: how to run it, and what is real, synthetic or illustrative.
+
+## 2026-12-16: results-first README, Makefile targets, Linux CI (M0 T-009 to T-011)
+
+- `README.md` now leads with the five findings, each with its limit, the ecological sentence and a 5-minute review
+  path; the repository's root README gains a Guatemala row ("results; site in progress").
+- `make help` lists every command of CLAUDE.md; targets of later milestones say "not built yet (<milestone>)" and
+  exit 2; `make open-part4-test` refuses (opened once on 2026-12-14). `make check-prereg`
+  (`scripts/check_prereg.py`) compares the bars a prereg copies with `config/*.yaml`; it is also a gate.
+- Linux CI (`.github/workflows/guatemala-emigration.yml`): ruff, the tests that need no R and no microdata, data
+  checksums, contract schemas (`src/validate_contracts.py`, also a gate) and prereg bars, with hash-pinned packages
+  at the study's versions (`requirements.txt`).
+
+## 2026-12-16: what the prediction comparison could detect (M0 T-007)
+
+- `docs/results-prediction.md`: the Answer now says how large a gain the rule could find, and a new last section
+  (computed after) gives the minimum detectable effect by simulation: 0.70 to 1.31 points at 80% power, against
+  observed gains of +0.19 and +0.32. "No model beat (b)" reads as "the design could not detect gains of that size".
+  Rule `docs/rule-mde.md` pushed first. No pre-registered result changes.
+
+## 2026-12-16: post-hoc model (d) tuned on municipality MAE (M0 T-006)
+
+- `docs/results-prediction.md`, new last section, labelled "post hoc, computed after": tuned on the metric it is
+  scored on, boosting still does not beat (b) (gain +0.22, −0.62 to +0.82 points). Its calibration slope moves from
+  0.75 to 0.83, inside the pre-registered range. Rule `docs/rule-posthoc-d.md` pushed first. The pre-registered
+  result is unchanged.
+
+## 2026-12-15: Part 4 locked-department disclosure (M0 T-008, D-34)
+
+- `docs/design-part4.md` §7 and a line in `docs/results-part4.md` §6: the 4 test departments' municipal emigration
+  shares were opened at Part 2's step 9, so Part 4's locked test is not clean for the outcome's municipal level.
+  Disclosed after Part 4's results (it was due before). No number or rule changed.
+
+## 2026-12-15: footnote for baseline (b)'s "calibrated" (M0 T-005)
+
+- `docs/results-prediction.md`: (b)'s "yes" now says it is the pre-registered slope and coverage rule only, and that
+  (b) under-predicts the municipal mean by 1.28 points like every model. No pre-registered number changes.
+
+## 2026-12-15: spatial stability refits read (ds-audit E1 closed)
+
+- `src/spatial_stability.py` (B-053) on the 4,000 refits (none failed, no R warnings; a planted warning was caught):
+  `reports/espacial_estabilidad/`. Coder output byte-identical to the hidden reference; sign shares recomputed by SQL.
+- `docs/results-part2.md`, new last section (sensitivity, computed after): urban share held on both graphs, education
+  on Delaunay only; the border and earlier-emigration findings changed (full-fit intervals reach 0; signs kept in at
+  least 90.5% of refits). Card row E1 and "Still open" item 1 in `docs/ds-audit-parts1-3.md` updated; the two tables
+  added to the interval gate.
+
+## 2026-12-15: remittance share, suppression audit, spatial stability refits started
+
+- `docs/rule-remittances.md`, `src/remittances.py` (B-050), `reports/remesas/`: households receiving remittances
+  regularly, by municipality (8.5% nationally); 6 small municipalities hidden. Section in
+  `docs/results-part3-municipios.md`.
+- `docs/rule-suppression.md` (D-33), `src/suppress.py` (B-052), `config/suppression_families.json`,
+  `reports/suppression_audit.json`: every published count table checked for minimums and for hidden cells
+  recoverable by sums (20 families, 0 problems); added to `.gates`.
+- `docs/rule-spatial-stability.md`, `src/spatial_refits.py` (B-049): the 4,000 spatial stability refits are running
+  (resumable, outside iCloud); their reading comes in a later entry.
+- `docs/rule-full-cov.md`: the full-covariance check's rule, with a disclosed early look (see BUILD-LOG).
+
+## 2026-12-15: gap map (plan step 10)
+
+- Start of the Full-scope hand-off (Portafolio-Ideas `plans/guatemala-full`, HANDOFF v2): start check and the tasks
+  already done are in `docs/plans/BUILD-LOG.md`.
+- `docs/rule-gap-map.md` (committed before the map), `src/gap_map.py` (B-048), `reports/gap_map.csv` and
+  `reports/gap_map_resumen.json`: model (c)'s out-of-sample prediction against the observed share, 90% interval.
+  33 of 331 municipalities flagged (15 more, 18 less). Section added to
+  `docs/results-part3-municipios.md`, with its miscalibration and department-level limits beside the numbers.
+  Descriptive, computed after the comparison.
+- `.gates`: the results doc's `interval_check` line also reads `reports/gap_map.csv`.
+
+## 2026-12-14 (later): Part 4 results, robustness, locked departments, audit; temp-file cleanup
+- **Bake-off:** logistic regression wins as the only calibrated model (held-out log loss 0.011253 recalibrated); the
+  MLP ensemble had the lowest raw log loss (0.010975) but failed calibration. Baselines computed after: one rate
+  0.012447, sex and age 0.011768.
+- **Amendment 1 (Hugo):** the pre-registered 3-department map predicted 199,966 departures in 2008–2017 against
+  126,202 observed (+58%); the final map is now fitted on all 18 held-out departments (117,883, −6.6%). Both are
+  published (`reports/probabilidades/`, `reports/probabilidades_prereg/`).
+- **Robustness** (`reports/robustez/`): run (b), the sensitivity run and the extended model keep the pattern by sex,
+  age, area and year; run (b) moves identity and department rates by −20% to +29%.
+- **Locked departments, opened once** (`reports/part4_bloqueados/`): slope 1.04, intercept 0.069, −7.6% in total; age
+  misfit of 0.68 to 3.52 times.
+- **Results doc and audit:** `docs/results-part4.md`, card `docs/ds-audit-part4.md`, checks in `docs/checks/part4/`;
+  a cold audit found 14 issues (5 major), all fixed. Gates now cover the new doc and the Part 4 warning disclosures.
+- **Temp files:** the amended run left 240 GB of fit files in `sealed/` (iCloud-synced). Moved to the Trash with
+  Hugo's approval, with 5 GB of other leftovers and 24 GB from run (b); refits and robustness fits now delete their
+  own temp files (B-046, B-047, written by the local model, identical to the references).
+
+## 2026-12-14: Part 4 code complete; housing and appliances per type; Part 3 audit
+- **Part 4 code, B-031 to B-041,** all written by the local model and identical to the hidden references: scores and
+  winner rule, boosting and MLP, bake-off pieces and runner, published crossings with the publication rule, final
+  fit and 200 department refits, odds ratios in R, the output runner, the robustness runs (extended model, run (b),
+  sensitivity) and the locked-department check (refuses a second opening). The bake-off is running.
+- **Fixes found by the gates:** Part 4's R call bypassed `rlog.run_rscript` and dropped R's warnings (B-035; caught by
+  the full suite, before any fold finished); a missing final newline in an R file led to `tests/test_src_hygiene.py`.
+- **Hand check** (prereg §6, `docs/checks/part4_hand_check.py`): three crossing-2 cells recomputed from the raw CSVs
+  by a separate query; person-years and events equal.
+- **Housing and appliances per household type** (D-32 fixed first; B-042; `reports/tipos_hogares/bienes.csv`): type
+  3 has the fewest goods (earth floor 42% against 23%) and the most remittances (10.8% against 7.2% and 8.7%).
+- **ds-audit card for the household part** (`docs/ds-audit-part3-households.md`); the doc now gives the
+  department leave-out range for type 3 (5.9% to 8.3%) beside the municipality-resample intervals.
+
+## 2026-12-13: Part 3 households, emigrant tables, look-alikes; Part 4 cells and pre-registration
+- **Audit 3.2:** 2018 data contract (`tests/test_data_contract_2018.py`), D-23 to D-28.
+- **Part 3 (3.4–3.6), B-021 to B-027,** all written by the local model, identical to the hidden references:
+  3 stable household types; type 3 (large households) sent emigrants at 7.2% (6.1–8.5) against 3.83%; it is the one
+  high-emigration type and meets the decision-4 label; 449,116 expected look-alikes. Results:
+  `docs/results-part3-households.md`. Development departments only (D-30); D-31.
+- **Part 4:** person-year cells (B-028; 100,444,352 person-years, 173,925 events, equal to an independent recount),
+  model frame (B-029), logistic model in R (B-030). Timing run 39.4 s: the municipality random intercept stays.
+  `docs/prereg-part4.md` committed after a cold review, before any model is scored; D-29.
+
+
+
+
+
+## 2026-12-09: interval checks in the gates
+- `.gates` runs the studio's `interval_check.py` on the three results docs: every interval must come from a report
+  row (46 intervals, all found). A planted +1.12 made the gate fail.
+## 2026-12-09: ds-audit fix list (Parts 1–3)
+- **Seeds** (`docs/rule-seeds.md`, `src/seed_check.py`, B-017; `reports/semillas/`): 3 more seeds for the GP and the
+  Part 3 stability change no verdict (e_lineal MAE 3.13–3.20; k = 2 ARI 0.84–0.90; k = 3 ARI 0.62–0.71).
+- **Residual checks** (`docs/rule-residuals.md`, `src/residual_checks.py`, B-018; `reports/residuos/`): no curvature
+  after Holm; every model's residuals cluster on the map (Moran's I 0.19–0.22).
+- **Disclosures** in the three results docs: Holm and BH for Part 2 (computed after), residuals, GP limits, boosting
+  at its smallest tree count, calibration-in-the-large, (c)'s median-type target, the bootstrap limit, test-easier
+  departments, the weak step-9 consistency check, Part 3 interval and covariance caveats.
+  `reports/disclosed_warnings.json` lists every Python fit warning with its reason.
+- **R logging** (`src/rlog.py`, B-019; B-020): every R call runs with English messages and keeps stderr, in the
+  log named by `R_STDERR_LOG` or as a Python warning.
+## 2026-12-09: pre-registered k = 5 graph sensitivity (ds-audit E1)
+- `src/knn_graph.py` (B-016) and `data/derived/vecinos_knn5_dev.csv` (833 edges). The Part 2 spatial sensitivity
+  was rerun on this graph (`reports/espacial_knn5/`): Moran's I 0.14 (p = 0.001). Education's interval now reaches
+  0, so **only urban share holds in all three fits**. Results in `docs/results-part2.md`. R stderr was kept and
+  scanned: no warnings.
+- Fixed two rounding errors in `results-part2.md`, found by checking every interval against the report files:
+  earlier emigration's upper bound is +1.11, not +1.12, and the Delaunay urban lower bound is −0.40, not −0.41.
+## 2026-12-09: first ds-audit of Parts 1–3
+- `docs/ds-audit-parts1-3.md`: the studio `ds-audit` card. A cold audit corrected 7 of 29 rows. Fails: E1 (the
+  pre-registered k = 5 nearest-neighbour sensitivity was never run), E2 (GP and Part 3 ARI on one seed) and F4 (no
+  multiple-comparison control in Part 2: under Holm, computed after, only Urban and Earlier emigration remain).
+  Flags: C3, C4, C5, D3, F2. The card lists the blocked claims and a 5-item fix list.
+- C1: every R fit discarded its stderr; all 51 R fits were rerun with stderr kept, and there were no warnings. The
+  capture was proven by planting a warning, which exposed a scanner bug (Spanish "Aviso:"), fixed in studio PR #11.
 ## 2026-12-09
 
 - **results(part3):** municipality types (`src/gmm_types.py` B-014, `src/types_muni.py` B-015, both accepted first
@@ -96,3 +1120,16 @@ Newest first. Every change gets an entry.
 - **docs(plan):** the approved emigration plan (v4), with the owner's decisions and two cold reviews applied.
 - **feat(data):** the checked 2002 census annex tables (INE report, extracted from a scan; 5,008 of 5,016 columns
   sum to the report's printed totals; 74 doubtful cells left empty), with SHA-256 checksums.
+
+## 2026-12-16: M1 extraction, T-101 to T-103
+
+- `extraction/`: the method and records that read the INE 2002 report, imported byte-identical from the
+  extraction repo (`extraction/SOURCE.md` lists the source commit and every file's SHA-256).
+- `reports/extraction/box_test.csv` and `box_test_review.md`: the box test on 500 confirmed cells, 0 wrong boxes.
+- `data/cells/index.jsonl`: 75,468 municipal count cells with their boxes (74,393) or the reason a box is missing.
+- Extraction pre-registration `docs/prereg-extraction.md` (6e399ed, pushed before any reading) and the drawn sets
+  in `data/eval/`: page split, 2,500 representative cells, 120 + 120 whole columns, 647 decoys (Amendment 1).
+- `data/eval/hard_set.jsonl` and `HARD-SET.md`: 209 cells read by Hugo, his typed answer as truth; exclusions and
+  differences from the published values listed.
+- `make cells`: rebuilds the working layout, boxes, index and crops (crops stay on the Mac; `data/cells/crops.sha256` is
+  tracked).

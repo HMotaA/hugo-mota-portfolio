@@ -1,10 +1,13 @@
 """Prediction comparison, shared parts and baselines (a), (b) (plan §5 steps 5-6, prereg amendments 2-3)."""
 
+from typing import Any
+
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 from scipy.special import expit, logit
 
+from src.fits import binomial_glm
 from src.themes import build_indices
 
 SEED = 20261208
@@ -16,10 +19,20 @@ INPUTS = ["Services", "Housing", "Education", "Farm", "Labour", "Age", "Urban__u
 
 def emp_logit(k: np.ndarray, n: np.ndarray) -> np.ndarray:
     """Empirical logit log((k + 0.5) / (n - k + 0.5))."""
-    return np.log((k + 0.5) / (n - k + 0.5))
+    logits: np.ndarray = np.log((k + 0.5) / (n - k + 0.5))
+    return logits
 
 
-def fold_frames(data: pd.DataFrame, geo: pd.DataFrame, config: dict, dept: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+def complete(frame: pd.DataFrame) -> None:
+    """Raise if a model frame has a missing or infinite value: R drops such rows from a fit without a word."""
+    bad = [c for c in frame.columns if not np.isfinite(frame[c].to_numpy(float)).all()]
+    if bad:
+        raise ValueError(f"missing or infinite values in the model frame: {', '.join(bad)}")
+
+
+def fold_frames(
+    data: pd.DataFrame, geo: pd.DataFrame, config: dict[str, Any], dept: int
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Training and held-out frames for one department: indices fitted on training rows, raw inputs, counts."""
     train = data["departamento"] != dept
     idx, _ = build_indices(data, config, train)
@@ -30,6 +43,7 @@ def fold_frames(data: pd.DataFrame, geo: pd.DataFrame, config: dict, dept: int) 
     x["y"] = data["hogares_emig_2008_2018"].to_numpy()
     x["n"] = data["hogares"].to_numpy()
     cols = ["muni_2002", "departamento", *INPUTS, "y", "n"]
+    complete(x[cols])
     return x.loc[train.to_numpy(), cols].reset_index(drop=True), x.loc[~train.to_numpy(), cols].reset_index(drop=True)
 
 
@@ -55,6 +69,6 @@ def model_b(tr: pd.DataFrame, te: pd.DataFrame) -> pd.DataFrame:
     """Predict (b): binomial GLM on the department's earlier rate; interval from the training residual SD."""
     xtr = sm.add_constant(tr[[EARLIER]].to_numpy(), has_constant="add")
     xte = sm.add_constant(te[[EARLIER]].to_numpy(), has_constant="add")
-    fit = sm.GLM(np.column_stack([tr["y"], tr["n"] - tr["y"]]), xtr, family=sm.families.Binomial()).fit()
-    sd = float(np.std(emp_logit(tr["y"], tr["n"]) - xtr @ fit.params, ddof=1))
-    return interval(xte @ fit.params, sd)
+    params = binomial_glm(tr["y"].to_numpy(), tr["n"].to_numpy(), xtr)
+    sd = float(np.std(emp_logit(tr["y"], tr["n"]) - xtr @ params, ddof=1))
+    return interval(xte @ params, sd)

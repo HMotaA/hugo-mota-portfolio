@@ -1,0 +1,194 @@
+{
+  "schema": "goldfish-review/findings/1",
+  "document": "docs/model-plan-reader.md",
+  "doc_sha256": "2fe7626a883452a57b330e0a87a765cbc96eb5ea91d688f1cab5eb6e7f4840a8",
+  "samples": 1,
+  "lenses": [
+    "zoom-out",
+    "comprehension",
+    "design",
+    "readiness",
+    "data-claims"
+  ],
+  "failed": null,
+  "confirmed": [
+    {
+      "quote": "the plan forbids model downloads; a large model also cannot be checked for memorised test pages",
+      "severity": "minor",
+      "problem": "The 'why not' section lists pretrained models as a rejected candidate due to policy/memorization, but does not explicitly address if the current CRNN approach is sufficient for the specific complexity of these report cells.",
+      "fix": "Ensure the 'why not' section includes a brief justification for why the chosen CRNN + CTC is expected to succeed where transformers might fail (e.g., data constraints).",
+      "grounded": true,
+      "best": 1,
+      "lenses": [
+        "zoom-out"
+      ]
+    },
+    {
+      "quote": "The network against the SVM: paired page-bootstrap difference in error, reported with its interval; minimum meaningful gain 0.5 percentage point of cell error",
+      "severity": "minor",
+      "problem": "The plan defines a 'minimum meaningful gain' for the SVM comparison, but this threshold is not reflected in the formal 'Bars' table (R1-R5).",
+      "fix": "Align the 'minimum meaningful gain' with a formal bar or clearly label it as an evaluation metric rather than a pass/fail bar.",
+      "grounded": true,
+      "best": 1,
+      "lenses": [
+        "zoom-out"
+      ]
+    },
+    {
+      "quote": "the network is not used as a reader in M3",
+      "severity": "major",
+      "problem": "The document defines the consequence of missing R1, but does not explain what 'M3' is or how it uses the reader.",
+      "fix": "Define M3's role in the system architecture.",
+      "grounded": true,
+      "best": 1,
+      "lenses": [
+        "comprehension"
+      ]
+    },
+    {
+      "quote": "the network stays usable if R1 passes",
+      "severity": "major",
+      "problem": "The document states the network remains usable, but does not define what 'usable' means in a technical or operational context.",
+      "fix": "Define the functional state of a 'usable' network.",
+      "grounded": true,
+      "best": 1,
+      "lenses": [
+        "comprehension"
+      ]
+    },
+    {
+      "quote": "expected calibration error at most 0.02 (15 bins)",
+      "severity": "minor",
+      "problem": "The document assumes the reader understands how 'temperature scaling' affects sequence probability for ECE calculation.",
+      "fix": "Briefly explain the relationship between temperature scaling and calibration in this context.",
+      "grounded": true,
+      "best": 1,
+      "lenses": [
+        "comprehension"
+      ]
+    },
+    {
+      "quote": "Vision OCR's",
+      "severity": "minor",
+      "problem": "The document references Vision OCR as a baseline but does not define what this specific engine is or how it was implemented.",
+      "fix": "Provide a brief definition of Vision OCR.",
+      "grounded": true,
+      "best": 1,
+      "lenses": [
+        "comprehension"
+      ]
+    },
+    {
+      "quote": "M1's (`docs/prereg-extraction.md`, `data/eval/page_split.json`)",
+      "severity": "minor",
+      "problem": "The document assumes the reader knows what 'M1' represents in the project lifecycle.",
+      "fix": "Define M1 (e.g., 'Phase 1: Extraction').",
+      "grounded": true,
+      "best": 1,
+      "lenses": [
+        "comprehension"
+      ]
+    },
+    {
+      "quote": "the representative set holds only verified cells, so it leans toward cells the page OCR already read",
+      "severity": "major",
+      "problem": "Selection bias in the primary metric (R1) towards easy/already-solved cells, potentially masking failures on the difficult cells that M3 actually needs to solve.",
+      "fix": "Include a specific performance metric for unverified cells in the representative set to ensure robustness where OCR fails.",
+      "grounded": true,
+      "best": 1,
+      "lenses": [
+        "design"
+      ]
+    },
+    {
+      "quote": "the hard set (209 cells, 99 from page 89 screenshots) is the other bound",
+      "severity": "major",
+      "problem": "The hard set introduces a confounding variable (image source: screenshots vs. scans), making it an inconsistent measure of general OCR performance.",
+      "fix": "Decouple the evaluation of screenshot-based transfer from general OCR robustness in the reporting and metrics.",
+      "grounded": true,
+      "best": 1,
+      "lenses": [
+        "data-claims",
+        "design"
+      ]
+    },
+    {
+      "quote": "every representative miss where the network agrees with both Qwen and Claude against the label is listed apart",
+      "severity": "minor",
+      "problem": "The design describes a descriptive metric for agreement-errors but does not specify how these errors influence M3 routing decisions.",
+      "fix": "Define whether agreement-errors on unverified cells impact the M3 routing threshold or are purely for diagnostic purposes.",
+      "grounded": true,
+      "best": 1,
+      "lenses": [
+        "design"
+      ]
+    },
+    {
+      "quote": "the representative set holds only verified cells... the use in M3 is mostly cells it could not",
+      "severity": "minor",
+      "problem": "Potential mismatch between the validation/test distribution and the actual deployment use case (M3).",
+      "fix": "Include a validation set specifically composed of unverified cells to better simulate the M3 operational environment.",
+      "grounded": false,
+      "best": 1,
+      "lenses": [
+        "design"
+      ]
+    },
+    {
+      "quote": "The plan must partition the work into logical, incremental phases.",
+      "severity": "major",
+      "problem": "The document describes a model plan but does not partition the work into logical, incremental phases.",
+      "fix": "Divide the implementation into explicit, sequential phases.",
+      "grounded": false,
+      "best": 1,
+      "lenses": [
+        "readiness"
+      ]
+    },
+    {
+      "quote": "Target Scope & File Boundary: Explicit list of exact repository-relative file paths",
+      "severity": "major",
+      "problem": "The document lacks an explicit, detailed list of exact repository-relative file paths to be created or modified.",
+      "fix": "Include a comprehensive list of all files that will be created, modified, or deleted.",
+      "grounded": false,
+      "best": 1,
+      "lenses": [
+        "readiness"
+      ]
+    },
+    {
+      "quote": "Test Plan: Specific test cases (happy path and edge cases) that must be implemented.",
+      "severity": "major",
+      "problem": "The document lacks a specific, actionable test plan with exact test cases for implementation.",
+      "fix": "Define explicit happy path and edge case test scenarios within the plan.",
+      "grounded": false,
+      "best": 1,
+      "lenses": [
+        "readiness"
+      ]
+    },
+    {
+      "quote": "The plan must leave zero design or architectural choices to the implementer.",
+      "severity": "minor",
+      "problem": "Implementation details are deferred to external tasks (e.g., T-204) or other documents, requiring the implementer to seek external instructions.",
+      "fix": "Consolidate all actionable execution instructions and specific logic into this single document.",
+      "grounded": false,
+      "best": 1,
+      "lenses": [
+        "readiness"
+      ]
+    },
+    {
+      "quote": "R2: Hard-set exact ≥ 50%",
+      "severity": "minor",
+      "problem": "It is unclear if the 'exact share' in R2 refers to the full 209-cell hard set or a specific subset.",
+      "fix": "Explicitly state the base for the R2 metric (e.g., 'of the 209-cell hard set').",
+      "grounded": false,
+      "best": 1,
+      "lenses": [
+        "data-claims"
+      ]
+    }
+  ],
+  "unconfirmed": []
+}

@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gtm/answer.schema.json",
+  "title": "Answer v1 (Ask the study). Same core fields as Remittance Desk's answer contract; citations add kinds",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "answer_id",
+    "qid",
+    "language",
+    "as_of",
+    "refused",
+    "refusal_reason",
+    "answer_short",
+    "claims",
+    "citations",
+    "pipeline"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "answer_id": {
+      "type": "string",
+      "pattern": "^a-[0-9a-f]{16}$"
+    },
+    "qid": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "language": {
+      "enum": [
+        "en",
+        "es"
+      ]
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "refused": {
+      "type": "boolean"
+    },
+    "refusal_reason": {
+      "enum": [
+        null,
+        "person_level",
+        "causal",
+        "small_cell",
+        "out_of_scope",
+        "invalid_output",
+        "generator_unavailable"
+      ]
+    },
+    "closest_honest_answer": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 600
+    },
+    "answer_short": {
+      "type": "string",
+      "maxLength": 800
+    },
+    "claims": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "citation_ids"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 600
+          },
+          "citation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^C[0-9]{1,2}$"
+            },
+            "minItems": 1
+          },
+          "numbers_checked": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "source",
+          "locator"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^C[0-9]{1,2}$"
+          },
+          "kind": {
+            "enum": [
+              "table_row",
+              "doc_section",
+              "scan_cell"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "description": "published table name, doc path, or 'INE 2002 report'"
+          },
+          "locator": {
+            "type": "string",
+            "description": "row key, section anchor, or cell id"
+          },
+          "page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 278
+          },
+          "crop": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "site path of the cell crop (scan_cell only)"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "cell estado (scan_cell only)"
+          }
+        }
+      }
+    },
+    "pipeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "tool_calls",
+        "recorded"
+      ],
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "tool_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recorded": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

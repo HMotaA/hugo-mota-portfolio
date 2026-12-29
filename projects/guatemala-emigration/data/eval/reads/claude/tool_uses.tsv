@@ -1,0 +1,11 @@
+sheet	tool_uses	seconds	tokens	counts	note
+hard-001	9	36.2	93290	no	zoomed the sheet in the shared scratchpad; its zoom files were overwritten by another reader's, so it saw another sheet's crops once (it reports re-cropping into its own folder and reading only those)
+hard-002	2	9.7	80132	yes	
+hard-003	5	19.3	86955	no	zoomed the sheet in the shared scratchpad (top.png, bot.png), the same file names hard-001 used at the same time: its answers may come from hard-001's crops
+hard-004	2	9.4	80052	yes	
+hard-005	5	19.0	83421	no	zoomed the sheet in the shared scratchpad (stack.png)
+hard-006	2	6.9	79826	yes	
+hard-007	2	8.4	79935	yes	
+hard-008	2	10.0	80044	yes	
+hard-009	4	14.2	81542	no	zoomed the sheet in the shared scratchpad (c3.png)
+hard-010	5	14.9	80991	no	zoomed the sheet in the shared scratchpad

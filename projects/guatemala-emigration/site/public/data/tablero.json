@@ -1,0 +1,214 @@
+{
+ "nacional": {
+  "hogares": 3213140,
+  "hogares_emigrante": 129614,
+  "porcentaje": 4.03
+ },
+ "cortes": [
+  2.0,
+  3.0,
+  5.0,
+  7.0
+ ],
+ "cerca_puntos": 1.0,
+ "departamentos": [
+  {
+   "id": 13,
+   "nombre": "Huehuetenango",
+   "hogares": 226029,
+   "hogares_emigrante": 25487,
+   "porcentaje": 11.28,
+   "estado": "above",
+   "banda": 5
+  },
+  {
+   "id": 14,
+   "nombre": "Quiché",
+   "hogares": 167397,
+   "hogares_emigrante": 13377,
+   "porcentaje": 7.99,
+   "estado": "above",
+   "banda": 5
+  },
+  {
+   "id": 7,
+   "nombre": "Sololá",
+   "hogares": 82081,
+   "hogares_emigrante": 6193,
+   "porcentaje": 7.54,
+   "estado": "above",
+   "banda": 5
+  },
+  {
+   "id": 9,
+   "nombre": "Quetzaltenango",
+   "hogares": 174830,
+   "hogares_emigrante": 11530,
+   "porcentaje": 6.59,
+   "estado": "above",
+   "banda": 4
+  },
+  {
+   "id": 12,
+   "nombre": "San Marcos",
+   "hogares": 203694,
+   "hogares_emigrante": 13292,
+   "porcentaje": 6.53,
+   "estado": "above",
+   "banda": 4
+  },
+  {
+   "id": 15,
+   "nombre": "Baja Verapaz",
+   "hogares": 68003,
+   "hogares_emigrante": 4244,
+   "porcentaje": 6.24,
+   "estado": "above",
+   "banda": 4
+  },
+  {
+   "id": 22,
+   "nombre": "Jutiapa",
+   "hogares": 116767,
+   "hogares_emigrante": 6406,
+   "porcentaje": 5.49,
+   "estado": "above",
+   "banda": 4
+  },
+  {
+   "id": 21,
+   "nombre": "Jalapa",
+   "hogares": 73468,
+   "hogares_emigrante": 3760,
+   "porcentaje": 5.12,
+   "estado": "above",
+   "banda": 4
+  },
+  {
+   "id": 20,
+   "nombre": "Chiquimula",
+   "hogares": 90917,
+   "hogares_emigrante": 4488,
+   "porcentaje": 4.94,
+   "estado": "near",
+   "banda": 3
+  },
+  {
+   "id": 8,
+   "nombre": "Totonicapán",
+   "hogares": 77530,
+   "hogares_emigrante": 3382,
+   "porcentaje": 4.36,
+   "estado": "near",
+   "banda": 3
+  },
+  {
+   "id": 4,
+   "nombre": "Chimaltenango",
+   "hogares": 126803,
+   "hogares_emigrante": 5147,
+   "porcentaje": 4.06,
+   "estado": "near",
+   "banda": 3
+  },
+  {
+   "id": 6,
+   "nombre": "Santa Rosa",
+   "hogares": 98292,
+   "hogares_emigrante": 3474,
+   "porcentaje": 3.53,
+   "estado": "near",
+   "banda": 3
+  },
+  {
+   "id": 11,
+   "nombre": "Retalhuleu",
+   "hogares": 73712,
+   "hogares_emigrante": 2448,
+   "porcentaje": 3.32,
+   "estado": "near",
+   "banda": 3
+  },
+  {
+   "id": 17,
+   "nombre": "Petén",
+   "hogares": 124650,
+   "hogares_emigrante": 3796,
+   "porcentaje": 3.05,
+   "estado": "near",
+   "banda": 3
+  },
+  {
+   "id": 10,
+   "nombre": "Suchitepéquez",
+   "hogares": 122377,
+   "hogares_emigrante": 2835,
+   "porcentaje": 2.32,
+   "estado": "below",
+   "banda": 2
+  },
+  {
+   "id": 18,
+   "nombre": "Izabal",
+   "hogares": 94786,
+   "hogares_emigrante": 2157,
+   "porcentaje": 2.28,
+   "estado": "below",
+   "banda": 2
+  },
+  {
+   "id": 19,
+   "nombre": "Zacapa",
+   "hogares": 59432,
+   "hogares_emigrante": 1321,
+   "porcentaje": 2.22,
+   "estado": "below",
+   "banda": 2
+  },
+  {
+   "id": 2,
+   "nombre": "El Progreso",
+   "hogares": 40757,
+   "hogares_emigrante": 823,
+   "porcentaje": 2.02,
+   "estado": "below",
+   "banda": 2
+  },
+  {
+   "id": 1,
+   "nombre": "Guatemala",
+   "hogares": 752843,
+   "hogares_emigrante": 11031,
+   "porcentaje": 1.47,
+   "estado": "below",
+   "banda": 1
+  },
+  {
+   "id": 5,
+   "nombre": "Escuintla",
+   "hogares": 184274,
+   "hogares_emigrante": 2208,
+   "porcentaje": 1.2,
+   "estado": "below",
+   "banda": 1
+  },
+  {
+   "id": 16,
+   "nombre": "Alta Verapaz",
+   "hogares": 190811,
+   "hogares_emigrante": 1751,
+   "porcentaje": 0.92,
+   "estado": "below",
+   "banda": 1
+  },
+  {
+   "id": 3,
+   "nombre": "Sacatepéquez",
+   "hogares": 63687,
+   "hogares_emigrante": 464,
+   "porcentaje": 0.73,
+   "estado": "below",
+   "banda": 1
+  }
+ ]
+}

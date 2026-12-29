@@ -1,0 +1,6 @@
+test,municipalities,departments,largest_department_share,effective_departments,median_se,false_alarms_alone,detectable_alone,planted_found_alone,planted_mean_estimate_alone,false_alarms_holm_first_step,detectable_holm_first_step,planted_found_holm_first_step,planted_mean_estimate_holm_first_step
+A1_urban_curve,266,18,0.141,12.7,0.1383,0.028,0.4231,0.8,0.4251,0.012,0.5503,0.764,0.5485
+A2_rural_town_km50,187,17,0.22,8.2,0.1946,0.068,0.6292,0.776,0.6193,0.024,0.8114,0.772,0.8019
+A2_rural_town_km20,176,17,0.182,9.0,0.1449,0.056,0.4432,0.812,0.4597,0.004,0.5737,0.776,0.59
+B1_education_x_earlier,266,18,0.222,6.4,0.1687,0.088,0.5732,0.72,0.5624,0.024,0.7332,0.684,0.7189
+B2_education_curve,266,18,0.158,9.5,0.2077,0.036,0.6721,0.788,0.6482,0.008,0.8472,0.748,0.8146

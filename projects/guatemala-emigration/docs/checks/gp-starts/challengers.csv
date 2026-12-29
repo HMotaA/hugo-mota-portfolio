@@ -1,0 +1,5 @@
+search,model,gain,lo,hi,jack_lo,jack_hi,passes
+study,M,0.2,0.0,0.4,0.0,0.5,False
+study,S,0.5,-0.2,1.0,-0.2,1.1,False
+best,M,0.2,0.0,0.4,0.0,0.5,False
+best,S,0.5,-0.1,1.0,-0.1,1.1,False

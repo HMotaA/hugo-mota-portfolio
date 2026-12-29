@@ -1,0 +1,7 @@
+theme,variables,explained_pct,explained_fold_min,explained_fold_max,second_component_pct,lowest_corr_fold_index
+Services,6,56.888,54.578,59.315,16.365,0.999
+Housing,6,55.395,52.955,57.902,22.541,1.0
+Education,4,74.819,73.535,76.262,18.836,1.0
+Farm,4,50.061,47.987,51.797,27.513,0.999
+Labour,3,61.529,60.233,63.187,32.614,0.993
+Age,4,48.807,45.978,50.583,24.505,0.997

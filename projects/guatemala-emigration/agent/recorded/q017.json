@@ -1,0 +1,18 @@
+{
+ "schema_version": "1.0",
+ "answer_id": "a-2271f854d3a4dbd0",
+ "qid": "q017",
+ "as_of": "2026-12-19",
+ "pipeline": {
+  "model": "qwen/qwen4-35b-a3b",
+  "tool_calls": 5,
+  "recorded": true
+ },
+ "language": "en",
+ "refused": true,
+ "refusal_reason": "small_cell",
+ "closest_honest_answer": "The study does not publish the count of emigrant households for Zunilito (Suchitepéquez): in the gap map its observed value is left blank, so the share cannot be reported. The study can instead describe the municipality's model-predicted emigration share or its remittance-receiving households.",
+ "answer_short": "The emigrant-household count for Zunilito (Suchitepéquez) is suppressed in the published tables, so its share of households with an emigrant in 2008-2018 cannot be given.",
+ "claims": [],
+ "citations": []
+}

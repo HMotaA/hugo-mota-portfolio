@@ -1,0 +1,7 @@
+vista,ajuste,estimado,ic_inf,ic_sup
+urbana_pendiente,completo,-0.2165,-0.4205,-0.0124
+urbana_pendiente,sin_el_primero,-0.1891,-0.3536,-0.0246
+urbana_vecinos_2002,completo,-0.2778,-0.4047,-0.1508
+urbana_vecinos_2002,sin_el_primero,-0.1752,-0.3124,-0.0381
+urbana_vecinos_knn5_dev,completo,-0.2714,-0.3985,-0.1444
+urbana_vecinos_knn5_dev,sin_el_primero,-0.1773,-0.316,-0.0387

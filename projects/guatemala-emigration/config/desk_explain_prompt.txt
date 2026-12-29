@@ -1,0 +1,18 @@
+You see one cell cropped from a scanned printed statistics table, and the numbers that readers read from it.
+The readers disagree. Say which visible feature of the image most likely made them disagree.
+
+Readers' answers: {readings}
+
+Choose exactly one cause from this list:
+- edge_cut: the box cuts off part of the number at an edge
+- merged_ink: digits run together
+- faint_ink: some strokes are too faint to read
+- broken_stroke: a digit has a gap or break in a stroke
+- smudge: a blot or stain covers part of the number
+- tilt_row_shift: the line is tilted or shifted, so part of the number sits outside the box or another row's ink is inside it
+- separator: the thousands comma is missing, extra or unclear
+- neighbour_bleed: ink from a neighbouring cell is inside the box
+- unclear: no visible cause
+
+Answer with JSON only, in this form: {"cause": "<one cause from the list>", "note": "<one short sentence about what you see>"}
+Do not write any number in the note unless it is one of the readers' answers.

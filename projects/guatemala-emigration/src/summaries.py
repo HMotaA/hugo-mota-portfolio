@@ -3,14 +3,17 @@
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
+
+from src.cli import arguments
 
 TOP = 3
 SHARE = 0.8
 
 
-def length_scale_rule(notes: dict, run: str, top: int, share: float) -> pd.DataFrame:
+def length_scale_rule(notes: dict[str, Any], run: str, top: int, share: float) -> pd.DataFrame:
     """Per input: folds where it ranks in the top `top` by 1 / length scale, and whether that share reaches `share`."""
     counts: dict[str, int] = {}
     for fold in sorted(notes):
@@ -27,7 +30,13 @@ def length_scale_rule(notes: dict, run: str, top: int, share: float) -> pd.DataF
 
 
 def per_department(pred: pd.DataFrame) -> pd.DataFrame:
-    """Mean absolute error in points per held-out department and model, with the department's municipality count."""
+    """Mean absolute error in points per held-out department and model, with the department's municipality count.
+
+    Raises ValueError on a missing count: the published predictions blank the hidden ones (D-35), and a mean that
+    skips them is another number.
+    """
+    if pred[["pred", "y", "n"]].isna().any(axis=None):
+        raise ValueError("per_department: a prediction or count is missing; run it on the complete predictions")
     err = pred.assign(error=(100 * (pred["pred"] - pred["y"] / pred["n"])).abs())
     wide = err.pivot_table(index="departamento", columns="modelo", values="error", aggfunc="mean")
     wide.columns.name = None
@@ -37,12 +46,13 @@ def per_department(pred: pd.DataFrame) -> pd.DataFrame:
 
 def main(argv: list[str]) -> int:
     """CLI: prediction_dir; writes escalas_gp.csv and errores_departamento.csv into it."""
-    d = Path(argv[0])
+    (prediction_dir,) = arguments(argv, "prediction_dir")
+    d = Path(prediction_dir)
     notes = json.loads((d / "ajustes.json").read_text(encoding="utf-8"))
     rule = length_scale_rule(notes, "e", TOP, SHARE)
     rule.to_csv(d / "escalas_gp.csv", index=False)
     per_department(pd.read_csv(d / "predicciones.csv")).to_csv(d / "errores_departamento.csv", index=False)
-    print(json.dumps({"se_leen": rule.loc[rule["se_lee"], "entrada"].tolist()}))
+    print(json.dumps({"se_leen": rule.loc[rule["se_lee"], "entrada"].tolist()}))  # noqa: T201 - one result line
     return 0
 
 

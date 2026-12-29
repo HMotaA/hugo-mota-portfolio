@@ -1,0 +1,13 @@
+finding,rule,sd_in_units,step,per_sd,ratio_per_step,ratio_per_sd,ratio_middle_90pct
+Urban,estimate,26.6654,20.0,-0.2929,0.8028,0.7461,0.3994
+Urban,published,26.6654,20.0,-0.1527,0.8918,0.8584,0.6197
+Urban,leave-one-out,26.6654,20.0,-0.0418,0.9691,0.959,0.8771
+Earlier,estimate,3.3674,1.0,0.7167,1.2372,2.0477,8.7112
+Earlier,published,3.3674,1.0,0.3186,1.0992,1.3752,2.6173
+Earlier,leave-one-out,3.3674,1.0,0.0212,1.0063,1.0215,1.0663
+Education,estimate,1.0,1.0,0.2261,1.2537,1.2537,2.1123
+Education,published,1.0,1.0,0.0509,1.0523,1.0523,1.1835
+Education,leave-one-out,1.0,1.0,0.0,1.0,1.0,1.0
+Geography,estimate,58.7684,16.0,-0.5173,0.8686,0.5961,0.1985
+Geography,published,58.7684,16.0,-0.0979,0.9737,0.9067,0.7364
+Geography,leave-one-out,58.7684,16.0,-0.0,1.0,1.0,1.0

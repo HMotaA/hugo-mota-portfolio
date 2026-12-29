@@ -1,0 +1,24 @@
+sentence,shown_in_full,verdict
+S1,True,holds
+S2,True,fragile
+S3,True,fragile
+S4,True,does not hold
+S5,True,does not hold
+S6,True,fragile
+S7,True,holds
+S8,True,holds
+S9,True,fragile
+S10,True,fragile
+S11,True,holds
+S12,True,fragile
+S13,True,holds
+S14,True,fragile
+S15,True,holds
+S16,True,fragile
+S17,True,holds
+S18,True,fragile
+S19,True,fragile
+S20,True,holds
+S21,True,holds
+S22,True,holds
+S23,True,fragile

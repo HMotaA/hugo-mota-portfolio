@@ -1,0 +1,1 @@
+Read every numbered cell in this image. Each shows one printed number from a statistics table. Write one line per cell: `<number>\t<digits exactly as printed, commas kept>`, or `<number>\t?` if you cannot read it. Do not guess from context. Do not open any other file.

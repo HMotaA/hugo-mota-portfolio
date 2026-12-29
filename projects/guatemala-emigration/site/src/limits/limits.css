@@ -1,0 +1,19 @@
+/* Limits and method (M8, B-107): two plain lists at reading width, closing the page. */
+.limits {
+  max-width: var(--space-measure);
+  padding-top: var(--space-sm);
+  border-top: 2px solid var(--ink);
+}
+
+.limits-list li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Each link is a 44 px target, and no two overlap. It stays inline, so the bullet sits by a wrapped link's first line. */
+.limits-method li {
+  margin-block: var(--space-lg);
+}
+
+.limits-method a {
+  padding-block: calc((var(--space-target-min) - 1em) / 2);
+}

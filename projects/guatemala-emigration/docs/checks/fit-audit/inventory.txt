@@ -1,0 +1,266 @@
+src/compare.py
+  37: out["c"] = model_c(tr, te, Path(r_script), Path(neighbours))
+  38: out["d"], notes["d"] = model_d(tr, te)
+  39: out["e"], notes["e"] = model_e(tr, te, seed, False)
+  40: out["e_lineal"], notes["e_lineal"] = model_e(tr, te, seed, True)
+src/eval_svm_baseline.py
+  47: def fit(reader: Any, cells: list[dict[str, Any]], crops_dir: Path) -> tuple[Any, dict[str, Any]]:  # noqa: ANN
+  84: model, record = fit(reader, rd.load_cells(index, pages, set_cells, "train"), crops_dir)
+src/glmm.R
+  15: fit <- if (args[4] == "bam") bam(f, family = binomial, data = d, method = "fREML") else
+  16: gam(f, family = binomial, data = d, method = "REML")
+src/glmm_pred.R
+  22: fit <- gam(f, family = binomial, data = tr, method = "REML")
+src/gmm_full_check.py
+  24: def fit_full(x: np.ndarray, k: int, seed: int, n_init: int) -> GaussianMixture:
+  26: return GaussianMixture(n_components=k, covariance_type="full", reg_covar=1e-6, max_iter=1000, tol=1e-6,
+  27: n_init=n_init, init_params="kmeans", random_state=seed).fit(x)
+  35: bic_diag = float(gt.fit_gmm(x, k, seed, gt.N_INIT).bic(x))
+  36: bic_full = float(fit_full(x, k, seed, gt.N_INIT).bic(x))
+  73: full = fit_full(xtr, 2, gt.child_seed(0, 1, len(gt.KS)), gt.N_INIT).predict(xtr)
+src/gmm_types.py
+  24: def fit_gmm(x: np.ndarray, k: int, seed: int, n_init: int) -> GaussianMixture:
+  26: return GaussianMixture(n_components=k, covariance_type="diag", reg_covar=1e-6, max_iter=1000, tol=1e-6,
+  27: n_init=n_init, init_params="kmeans", random_state=seed).fit(x)
+  32: return {k: float(fit_gmm(x, k, child_seed(0, k - 1, len(KS)), N_INIT).bic(x)) for k in KS}
+  41: refit = fit_gmm(x[idx], k, seed, N_INIT_BOOT)
+src/household_types.py
+  45: res = lca.fit(X, boot, LEVELS, k, rng, gt.N_INIT_BOOT)
+  53: fits = {k: lca.fit(X, counts, LEVELS, k, np.random.default_rng(gt.child_seed(3, k - 1, len(gt.KS))), gt.N_INIT
+src/household_types_run.py
+  86: fit_u = lca.fit(ht.X, cu, ht.LEVELS, k, np.random.default_rng(gt.child_seed(3, k - 1, len(gt.KS))), gt.N_INIT)
+src/lca.py
+  51: def fit(  # noqa: PLR0913 - one run's inputs, passed explicitly
+src/lookalikes.py
+  46: res = lca.fit(ht.X, boot, ht.LEVELS, k, rng, gt.N_INIT_BOOT)
+src/lookalikes_run.py
+  95: fit = lca.fit(ht.X, counts, ht.LEVELS, k, np.random.default_rng(gt.child_seed(3, k - 1, len(gt.KS))), gt.N_INI
+src/part2.py
+  74: def fit(frame: pd.DataFrame, specs: list[tuple[str, list[str]]], r_script: Path, engine: str) -> pd.DataFrame:
+  80: run_rscript(["Rscript", str(r_script), str(t / "d.csv"), str(t / "s.tsv"), str(t / "o.csv"), engine])
+  117: main_fit = fit(frame, specs, r_script, "gam")
+  120: subs = list(pool.map(lambda dr: fit(frame[~frame["departamento"].isin(dr)], specs, r_script, "bam"), drops))
+src/part4_coef.R
+  18: fit <- bam(f, family = binomial, data = tr, method = "fREML", discrete = TRUE, nthreads = 8)
+src/part4_final.py
+  36: def fit_full(name: str, tr: pd.DataFrame, te: pd.DataFrame, keys: list[str], workdir: Path,  # noqa: PLR0913 -
+  55: family=sm.families.Binomial()).fit()
+  75: p = fit_full(name, resample(frame, draw(b, frame["dep"].nunique())), target, keys,
+src/part4_folds.py
+  37: run_rscript(["Rscript", str(R_SCRIPT), *map(str, paths), "TRUE", ",".join(keys)])
+  63: family=sm.families.Binomial()).fit()
+src/part4_glm.R
+  19: fit <- bam(f, family = binomial, data = tr, method = "fREML", discrete = TRUE, nthreads = 8)
+src/part4_locked.py
+  47: p = fn.fit_full(name, dev, locked, p4.CORE, work / "fit")
+src/part4_ml.py
+  45: m = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.1, max_leaf_nodes=31, early_stopping=False,
+  47: return m.fit(x, y, sample_weight=w)
+  54: m = MLPClassifier(hidden_layer_sizes=(64, 32), activation="relu", solver="adam", learning_rate_init=0.001,
+  56: out.append(m.fit(x, y, sample_weight=w))
+src/part4_outputs.py
+  41: run_rscript(["Rscript", str(COEF_SCRIPT), *map(str, paths), ",".join(keys)])
+  81: p = fn.fit_full(name, frame, frame, p4.CORE, work / "final")
+src/part4_robust.py
+  27: p = fn.fit_full(name, frame, frame, keys, workdir / "fit")
+src/part4_score.py
+  29: slope = sm.GLM(endog, sm.add_constant(lp), family=sm.families.Binomial()).fit().params[1]
+  30: inter = sm.GLM(endog, np.ones((len(p), 1)), family=sm.families.Binomial(), offset=lp).fit().params[0]
+src/predict_base.py
+  63: fit = sm.GLM(np.column_stack([tr["y"], tr["n"] - tr["y"]]), xtr, family=sm.families.Binomial()).fit()
+src/predict_glmm.py
+  13: def model_c(tr: pd.DataFrame, te: pd.DataFrame, r_script: Path, neighbours: Path) -> pd.DataFrame:
+  22: run_rscript(["Rscript", str(r_script), str(t / "tr.csv"), str(t / "te.csv"), str(neighbours),
+src/predict_ml.py
+  27: return GradientBoostingClassifier(learning_rate=0.05, max_depth=depth, n_estimators=trees, min_samples_leaf=40
+  31: def model_d(tr: pd.DataFrame, te: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
+  42: m = _gbm(d, MAX_TREES).fit(xs, ys, sample_weight=ws)
+  58: m = _gbm(depth, trees).fit(xs, ys, sample_weight=ws)
+  63: def model_e(tr: pd.DataFrame, te: pd.DataFrame, seed: int, linear_earlier: bool) -> tuple[pd.DataFrame, dict[s
+  78: gp = GaussianProcessRegressor(kernel, alpha=alpha / np.var(r), normalize_y=True, n_restarts_optimizer=10,
+  79: random_state=seed).fit(xtr, r)
+src/predict_ml_posthoc.py
+  35: m = _gbm(d, MAX_TREES).fit(xs, ys, sample_weight=ws)
+  53: m = _gbm(depth, int(counts[i])).fit(xs, ys, sample_weight=ws)
+src/residual_checks.py
+  33: fit = sm.OLS(re, np.column_stack([np.ones(len(z)), z, z**2])).fit()
+src/rlog.py
+  12: def run_rscript(cmd: list[str]) -> subprocess.CompletedProcess[str]:
+src/seed_check.py
+  49: out, _ = model_e(tr, te, seed, linear)
+  72: refit = gt.fit_gmm(x[idx], k, seed, gt.N_INIT_BOOT)
+  106: labels = gt.fit_gmm(xtr, k, gt.child_seed(0, k - 1, len(gt.KS)), gt.N_INIT).predict(xtr)
+src/spatial.R
+  15: fit <- gam(as.formula(base), family = binomial, data = d, method = "REML")
+  27: fit <- gam(as.formula(paste(base, "+ s(sp, bs = 'mrf', xt = list(nb = nb))")), family = binomial, data = d,
+src/spatial.py
+  61: run_rscript(cmd + ([name] if name else []))
+src/step9.py
+  57: out["c"] = model_c(tr, te, r_script, neighbours)
+  58: out["d"], notes["d"] = model_d(tr, te)
+  59: out["e"], notes["e"] = model_e(tr, te, seed, False)
+  60: out["e_lineal"], notes["e_lineal"] = model_e(tr, te, seed, True)
+src/types_muni.py
+  67: models[k] = gt.fit_gmm(xtr, k, gt.child_seed(0, k - 1, len(gt.KS)), gt.N_INIT)
+docs/checks/bias-analysis/bias.py
+  81: b, cov, _, _, ok = fitter.fit(
+  93: t = fit(f if keep is None else f[keep], [(theme, SPECS[theme])], R_FILE, engine).set_index("termino")
+  412: table = fit(FRAME, [(theme, SPECS[theme])], R_FILE, "bam").set_index("termino")
+docs/checks/bias-analysis/fitter.py
+  3: The same criterion as mgcv `gam(..., method = "REML")` in src/glmm.R and cluster-intervals/slopes.R, with the
+  78: def fit(x, z, start, y, n, theta):
+docs/checks/cluster-intervals/part2_departments.py
+  78: fits = list(pool.map(lambda f: estimates(fit(f, specs, Path("src/glmm.R"), "gam"))[keys], parts))
+  93: slopes = fit(frame, slope_specs, HERE / "slopes.R", "")
+docs/checks/cluster-intervals/part4_departments.py
+  74: run_rscript([*cmd, str(left_out), slope])
+docs/checks/cluster-intervals/part4_fit.R
+  18: fit <- bam(f, family = binomial, data = tr, method = "fREML", discrete = TRUE, nthreads = 6)
+docs/checks/cluster-intervals/slopes.R
+  14: fit <- gam(f, family = binomial, data = d, method = "REML")
+docs/checks/interval-coverage/extend.py
+  71: _, _, theta, eta, _ = fit(d["x"], d["x"][:, 0].copy(), d["start"], y, d["n"], run.BEGIN)
+docs/checks/interval-coverage/fitter.py
+  3: The same criterion as mgcv `gam(..., method = "REML")` in src/glmm.R and cluster-intervals/slopes.R, with the
+  78: def fit(x, z, start, y, n, theta):
+docs/checks/interval-coverage/run.py
+  52: beta, cov, theta, _, ok = fit(x, x[:, 0].copy(), start, y, n, BEGIN)
+  88: beta, cov, theta, eta, ok = fit(x, z, start, y, n, BEGIN)
+  94: b, _, _, _, ok = fit(x[keep], z[keep], begin, y[keep], n[keep], theta)
+  101: b, c, t, _, ok = fit(x, z, start, y, n, np.r_[theta, np.log(0.2)])
+  152: b, c, t, _, ok = fit(e["x"][rows_kept], z[rows_kept], starts, y[rows_kept], e["n"][rows_kept], theta)
+  155: r = part2.fit(frame.iloc[rows_kept], [(name, e["terms"])], Path(script), "gam").iloc[0]
+docs/checks/interval-coverage/stress.py
+  157: _, _, theta, eta, _ = fit(x, x[:, 0].copy(), start, y, n, run.BEGIN)
+  165: _, _, t2, eta2, _ = fit(x, x[:, 0].copy(), start, y, n, np.r_[theta, np.log(0.2)])
+  225: beta, cov, theta, _, ok = fit(x, x[:, 0].copy(), start, y, n, run.BEGIN)
+  233: b, _, _, _, ok = fit(x[keep], x[keep, col].copy(), begin, y[keep], n[keep], theta)
+  239: b, c, _, _, ok = fit(x, x[:, col].copy(), start, y, n, np.r_[theta, np.log(0.2)])
+  283: _, _, t, _, _ = fit(x, x[:, 0].copy(), start, y, d["n"], run.BEGIN)
+  284: t3 = fit(x, x[:, 0].copy(), start, y, d["n"], np.r_[t, np.log(0.2)])[2]
+docs/checks/municipal-history/associate.py
+  49: fits = list(pool.map(lambda p: estimates(fit(p[0], specs, Path("src/glmm.R"), p[1]))[keys], parts))
+  64: mine = estimates(fit(frame, plain, Path("src/glmm.R"), "gam"))
+docs/checks/municipal-history/common.py
+  59: def glm(tr: pd.DataFrame, te: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
+  63: fit = sm.GLM(np.column_stack([tr["y"], tr["n"] - tr["y"]]), xtr, family=sm.families.Binomial()).fit()
+  73: rows += [glm(tr, te, cols).assign(modelo=m, departamento=g, muni_2002=te["muni_2002"].to_numpy(),
+docs/checks/municipal-history/falsify.py
+  37: t = fit(f, [("s", [c.HIST, "m_" + c.HIST])], Path("src/glmm.R"), "bam")
+docs/checks/municipal-history/hostile_review.py
+  15: p=c.glm(tr,te,cols);e+=list((100*(p.pred-te.y.to_numpy()/te.n.to_numpy())).abs())
+  27: fit=lambda *a:sm.OLS(Y,np.column_stack(a)).fit().params.round(3)
+  28: print("urban alone",fit(U),"urban,hist",fit(U,H),"urban,hist,hhsize",fit(U,H,S),"hist,hhsize",fit(H,S))
+docs/checks/municipal-history/predict.py
+  45: fit = GaussianProcessRegressor(kernel, alpha=alpha / np.var(r), normalize_y=True, n_restarts_optimizer=10,
+  46: random_state=seed).fit(xtr, r)
+  70: out = predict_glmm.model_c(tr, te, Path("src/glmm_pred.R"), Path("data/derived/vecinos_2002.csv"))
+  72: out = predict_ml.model_d(tr, te)[0]
+  74: out = predict_ml.model_e(tr, te, seed, False)[0]
+docs/checks/municipal-history/quality.R
+  10: fit <- gam(cbind(k, n - k) ~ s(dep, bs = "re") + s(muni, bs = "re"), family = binomial, data = x, method = "RE
+docs/checks/municipal-history/quality.py
+  65: run_rscript(["Rscript", str(c.HERE / "quality.R"), str(src), str(dst)])
+docs/checks/municipal-history/recompute.R
+  12: fit <- glm(cbind(y, n - y)[!out, ] ~ x[!out], family = binomial)
+docs/checks/municipal-history/stress.py
+  330: p = predict_ml.model_e(tr, te, 1000 * run + f, False)[0]["pred"].to_numpy()
+  377: t = fit(f, specs, Path("src/glmm.R"), "bam").set_index(["modelo", "termino"])["estimado"]
+docs/checks/part3_households/leave_one_department_out.py
+  21: fit = lca.fit(ht.X, c, ht.LEVELS, 3, np.random.default_rng(gt.child_seed(3, 2, len(gt.KS))), gt.N_INIT)
+docs/checks/part4/audit_checks.py
+  48: p = fn.fit_full("logistica", frame, frame, p4.CORE, Path(tmp) / "fit")
+  57: r = sm.GLM(np.column_stack([d["ev"], d["py"] - d["ev"]]), sm.add_constant(lp), family=sm.families.Binomial()).
+docs/checks/part4/recal_warnings.py
+  47: _, seen = kept(lambda: MLPClassifier((4,), max_iter=1, random_state=0).fit(x, y))
+docs/checks/part4-variance/assemble.py
+  41: a, b = sm.GLM(y, sm.add_constant(lp), family=sm.families.Binomial()).fit().params
+docs/checks/part4-variance/final.R
+  13: scale <- sapply(bam(f, family = binomial, data = d, method = "fREML", discrete = TRUE, fit = FALSE)$smooth, `[
+  14: fit <- bam(f, family = binomial, data = d, method = "fREML", discrete = TRUE, sp = scale / c(s$sd_dep, s$sd_mu
+docs/checks/part4-variance/fit.R
+  28: scale <- sapply(bam(f, family = binomial, data = tr, method = "fREML", discrete = TRUE, fit = FALSE)$smooth, `
+  32: bam(f, family = binomial, data = tr, method = "fREML", discrete = TRUE, sp = scale / exp(2 * lsd))
+docs/checks/part4-variance/validate.R
+  28: b <- bam(f, family = binomial, data = x, method = "fREML", discrete = TRUE)
+docs/checks/people-target/addendum.R
+  45: fit <- gam(as.formula(f), family = family, data = d, method = "REML")
+docs/checks/people-target/addendum.py
+  50: run_rscript(["Rscript", str(HERE / "addendum.R"), form, str(t / "inputs.csv"), str(DATA), str(t / "s.tsv"),
+  207: + " + C(departamento)", x.assign(z=z)).fit() if term != EARLIER else None
+docs/checks/people-target/people.R
+  23: if (engine == "bam") bam(f, family = poisson, data = data, method = "fREML") else
+  24: gam(f, family = poisson, data = data, method = "REML")
+  37: plain <- gam(as.formula(paste("y ~", paste(terms, collapse = " + "),
+docs/checks/people-target/people_target.py
+  53: run_rscript(["Rscript", str(HERE / "people.R"), mode, str(t / "inputs.csv"), str(DATA), str(t / "s.tsv"),
+  147: fits = {name: smf.mixedlm("z ~ " + " + ".join(v), f, groups=f["departamento"]).fit(reml=True).params
+docs/checks/replication/laml.R
+  18: o <- optim(c(-1.5,-1), fn, method="BFGS", control=list(reltol=1e-12, maxit=200), gr=function(th){h<-1e-4; c(fn
+docs/checks/replication/part2.R
+  19: g <- gam(as.formula(paste("cbind(k,o) ~", paste(rhs,collapse="+"), "+ s(dep,bs='re') + s(muni,bs='re')")), fam
+docs/checks/replication/prediction.R
+  8: f_b <- function(tr,te){ d <- data.frame(k=k,o=N-k,x=D$emig_previa_1992_2002_pct); g <- glm(cbind(k,o)~x,binomi
+  12: g <- gam(as.formula(paste("cbind(k,o) ~",paste(INP,collapse="+"),"+s(dep,bs='re')+s(muni,bs='re')+s(m2,bs='mrf
+docs/checks/replication/stability_types.py
+  7: L={k:g.fit_gmm(X,k,g.child_seed(0,k-1,9),20).predict(X) for k in range(2,9)}
+  9: k,b=j; r=np.random.default_rng([k,b]); return A(L[k],g.fit_gmm(X[r.integers(0,266,266)],k,b,5).predict(X))
+docs/checks/replication/starts_types.py
+  4: F=[G(3,covariance_type="diag",reg_covar=1e-6,max_iter=1000,tol=1e-6,random_state=s).fit(X) for s in range(1000
+docs/checks/replication-2/compare_spatial.py
+  22: g, m = a; M, own = design(X, dep, SPECS[m]); W = G[g]; r = fit(M, dep, k, N, W); sg = []; pieces = 0
+  24: i = ~np.isin(dep, t); q = fit(M[i], dep[i], k[i], N[i], W[np.ix_(i, i)], start=r["rho"].clip(-9, 3))
+docs/checks/replication-2/diagram.R
+  7: rs <- function(v,S,i) lm.fit(cbind(1,X[i,S,drop=FALSE]),X[i,v])$residuals
+docs/checks/replication-2/gp.R
+  18: for (i in 1:nrow(st)) { o <- optim(st[i,], function(t) ev(t)$f, function(t) ev(t)$g, method="L-BFGS-B", lower=
+  27: if (linear) { q <- lm.fit(cbind(1,X[tr,"previa"]), elogit[tr])$coefficients; base <- q[1]+q[2]*X[,"previa"]; X
+docs/checks/replication-2/gp_optimum.R
+  13: S <- do.call(rbind,lapply(c(FALSE,TRUE),function(l){ o <- matrix(NA,266,4); for (i in which(J$lin==l)) o[dep==
+docs/checks/replication-2/laml.py
+  100: def fit(Xf, dep, k, N, W=None, start=None):
+  158: o = minimize(nll, x0, jac=True, method="L-BFGS-B", bounds=[(-12, 5)] * nv, options=dict(ftol=1e-12, gtol=1e-5,
+docs/checks/replication-2/mgcv_check.R
+  5: g <- gam(as.formula(paste("cbind(k,o) ~",paste(rhs,collapse="+"),"+s(dep,bs='re')+s(muni,bs='re')+s(m2,bs='mrf
+docs/checks/replication-2/sensitivity_gp_starts.R
+  6: for (f in L) { tr <- dep!=f; d <- data.frame(k=k,o=N-k,x=D$emig_previa_1992_2002_pct); err_b[!tr] <- 100*abs(o
+docs/checks/replication-2/sensitivity_gp_study.py
+  27: def fit(self, X, y):
+  28: r = super().fit(X, y); box["l"] = r.log_marginal_likelihood_value_; return r
+  29: ml.GaussianProcessRegressor = GP; p, _ = ml.model_e(tr, te, s, lin); out.append((box["l"], 100 * np.abs(p["pre
+docs/checks/replication-2/sensitivity_themes.py
+  19: spec = SPECS[m]; M, own = design(X, dep, spec); r = fit(M, dep, k, N); sg = []; bad = 0
+  21: i = ~np.isin(dep, t3[u]); q = fit(M[i], dep[i], k[i], N[i], start=r["rho"].clip(-9, 3)); bad += not q["ok"]
+docs/checks/replication-2/spatial.py
+  15: g, m, means = a; spec = SPECS[m]; M, own = design(X, dep, spec, means); W = G[g]; r = fit(M, dep, k, N, W)
+  19: q = fit(M[i], dep[i], k[i], N[i], None if W is None else W[np.ix_(i, i)], start=r["rho"].clip(-9, 3))
+docs/checks/replication-2/trace_mgcv.R
+  6: g <- gam(as.formula(paste("cbind(k,o) ~",paste(rhs,collapse="+"),"+s(dep,bs='re')+s(muni,bs='re')+s(m2,bs='mrf
+docs/checks/replication-2/trace_optimum.py
+  11: laml.minimize = at; a = laml.fit(M[i], dep[i], k[i], N[i], W, start=rho)
+  12: laml.minimize = real; b = min((laml.fit(M[i], dep[i], k[i], N[i], W, start=s) for s in (None, (-3, -3, 1), (-1
+docs/checks/replication-2/trace_signs.py
+  12: f = [fit(M[i], dep[i], k[i], N[i], S, start=s) for s in STARTS]
+  13: w = fit(M[i], dep[i], k[i], N[i], S, start=fit(M, dep, k, N, W)["rho"].clip(-9, 3)); b = min(f + [w], key=lamb
+docs/checks/theme-gains/gains.py
+  65: def glm(tr: pd.DataFrame, te: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
+  69: fit = sm.GLM(np.column_stack([tr["y"], tr["n"] - tr["y"]]), a, family=sm.families.Binomial()).fit()
+  82: rows += [glm(tr, te, cols).assign(modelo=m, departamento=d, muni_2002=te["muni_2002"].to_numpy(),
+docs/checks/theme-gains/recompute.R
+  31: f <- glm.fit(cbind(1, x)[tr, ], y[tr] / n[tr], weights = n[tr], family = binomial())
+docs/checks/types-stability/two_types.py
+  34: LABELS = g.fit_gmm(X, 2, g.child_seed(0, 1, 9), 20).predict(X)
+  41: refit = g.fit_gmm(X[rows], 2, int(rng.integers(2**31)), 5)
+docs/checks/urban-shape/extra.R
+  15: fit <- gam(as.formula(base), family = binomial, data = d, method = "REML")
+  19: pooled <- glm(as.formula(paste("cbind(y, n - y) ~", paste(terms, collapse = " + "))), family = binomial, data 
+  34: fit <- gam(as.formula(paste(base, "+ s(sp, bs = 'mrf', xt = list(nb = nb))")), family = binomial, data = d,
+docs/checks/urban-shape/plants.py
+  241: r = fit(f.assign(y=y), [(t.name, t.terms)], Path("src/glmm.R"), "gam").set_index("termino")["estimado"]
+docs/checks/urban-shape/run.py
+  37: fit(f, [(key, terms)], Path("src/glmm.R"), "gam").to_csv(path, index=False)
+docs/checks/urban-shape/shape_lib.py
+  191: best = optimize.minimize(lambda t, z=z, w=w: _reml(np.clip(t, -7, 3), z, w, x, s)[0], theta, method="Nelder-Me
+  310: run_rscript(["Rscript", str(HERE / "extra.R"), mode, str(t / "d.csv"), str(t / "e.csv"), str(t / "o.csv"),
+scripts/m4_subset_check.py
+  40: out = fit(data[~data["departamento"].isin(drop)], model_specs(), Path("src/glmm.R"), "bam")

@@ -1,0 +1,13 @@
+true_gain,case,sets,one_deletion_creates_beats
+the observed gain,c,1000,0.11
+the observed gain,d,1000,0.23
+the observed gain,e,1000,0.0
+the observed gain,e_lineal,1000,0.17
+the observed gain,any of the four,1000,0.28
+no gain,c,1000,0.12
+no gain,d,1000,0.1
+no gain,e,1000,0.1
+no gain,e_lineal,1000,0.01
+no gain,any of the four,1000,0.25
+planted,one department hides 1 point,1,1.0
+planted,"the same mean gain, spread evenly",1,0.0

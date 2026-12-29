@@ -1,0 +1,26 @@
+Read the number inside the red box (cells_to_read.png). Digits only (1,230 -> 1230); add ? if unsure.
+Type your reading after the colon. Page 89 cells: zoom in on the original page in your PDF viewer.
+
+M01:      1684    # p.89, A3 Zacapa, Huité, column 2
+M02:       855   # p.89, A3 Zacapa, San Diego, column 3
+M03:     6615     # p.89, A3 Jalapa, Jalapa, column 6
+M04:       1093   # p.89, A3 Zacapa, Río Hondo, column 6
+M05:       29659   # p.89, A3 Izabal, Los Amates, column 4
+M06:    14605      # p.89, A3 Jalapa, Jalapa, column 3
+M07:   3933       # p.89, A3 Izabal, Los Amates, column 6
+M08:     118     # p.205, C2 Sololá, Concepción, column 6
+M09:     5     # p.165, B1 Sololá, San Juan La Laguna, column 6
+M10:     1     # p.127, A8 Huehuetenango, San Sebastian Huehuetenango, column 13
+M11:     3     # p.191, B4 Huehuetenango, Santa Eulalia, column 13
+M12:    1      # p.185, B3 Jutiapa, Atescatempa, column 11
+M13:    288      # p.89, A3 Jalapa, San Pedro Pinula, column 8
+M14:     6     # p.183, B3 San Marcos, Tacaná, column 10
+M15:    1103      # p.89, A3 Izabal, Puerto Barrios, column 5
+M16:     6     # p.204, C2 Sacatepéquez, Santo Domingo Xenacoj, column 9
+M17:       0   # p.79, A2 Huehuetenango, Colotenango, column 12
+M18:     1     # p.183, B3 San Marcos, Sibinal, column 11
+M19:      289    # p.89, A3 Izabal, Puerto Barrios, column 9
+M20:     5     # p.181, B3 Sololá, San Pablo La Laguna, column 9
+M21:    3      # p.184, B3 Baja Verapaz, Granados, column 
+M22:     0     # p.229, D3 Sololá, San Marcos La Laguna, column 2
+M23:    1      # p.230, D3 Quetzaltenango, Olintepeque, column 8

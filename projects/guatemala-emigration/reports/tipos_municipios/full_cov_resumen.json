@@ -1,0 +1,28 @@
+{
+ "ari_k2": 0.813337581301631,
+ "cuotas": [
+  {
+   "cuota_2018": 0.0281,
+   "emig_previa_media": 6.166482758620689,
+   "ic_inf": 0.0232,
+   "ic_sup": 0.0351,
+   "municipios": 145,
+   "tipo": 1
+  },
+  {
+   "cuota_2018": 0.0578,
+   "emig_previa_media": 6.3005785123966955,
+   "ic_inf": 0.0459,
+   "ic_sup": 0.0711,
+   "municipios": 121,
+   "tipo": 2
+  }
+ ],
+ "emparejamiento": {
+  "1": 1,
+  "2": 2
+ },
+ "k_mejor_full": 4,
+ "lectura": "se mantiene",
+ "tipo_mayor_cuota": 2
+}

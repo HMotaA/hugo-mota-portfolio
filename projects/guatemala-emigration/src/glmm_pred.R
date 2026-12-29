@@ -2,6 +2,7 @@
 # from the fixed part only, with a 90% interval variance (prereg amendment 3, item 6).
 # Usage: Rscript glmm_pred.R train.csv test.csv neighbours.csv out.csv term1,term2,...
 suppressMessages(library(mgcv))
+source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])), "fit_check.R"))
 a <- commandArgs(trailingOnly = TRUE)
 tr <- read.csv(a[1])
 te <- read.csv(a[2])
@@ -20,6 +21,7 @@ names(nb) <- lv
 f <- as.formula(paste("cbind(y, n - y) ~", paste(terms, collapse = " + "),
                       "+ s(departamento, bs = 're') + s(muni, bs = 're') + s(sp, bs = 'mrf', xt = list(nb = nb))"))
 fit <- gam(f, family = binomial, data = tr, method = "REML")
+check_fit(fit, "model c")
 nd <- te
 nd$departamento <- factor(rep(levels(tr$departamento)[1], nrow(te)), levels = levels(tr$departamento))
 nd$muni <- factor(rep(lv[1], nrow(te)), levels = lv)

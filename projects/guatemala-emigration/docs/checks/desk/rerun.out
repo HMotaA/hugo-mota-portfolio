@@ -1,0 +1,17 @@
+== old key
+run_result.json byte-identical: True
+disagreements.jsonl byte-identical: True
+columns.csv rows equal: True 240
+explanations.csv rows equal: True 4
+{"n": 4, "agree": 0, "share": 0.0, "wilson": [0.0, 0.4898908364545973], "invented": 0, "verdict": "miss"}
+d3_attempt1.json byte-identical: True
+exit 0
+== new key
+run_result.json byte-identical: False
+  differs: columns_test {0: {'columns': 76, 'cells': 1139, 'wrong': 0}}
+disagreements.jsonl byte-identical: True
+columns.csv rows equal: True 240
+explanations.csv rows equal: True 4
+{"n": 4, "agree": 0, "share": 0.0, "wilson": [0.0, 0.4898908364545973], "invented": 0, "verdict": "miss"}
+d3_attempt1.json byte-identical: True
+exit 0

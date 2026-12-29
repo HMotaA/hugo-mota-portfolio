@@ -1,0 +1,8 @@
+fit,estimate,se,mgcv_estimate,mgcv_se,largest_difference,mgcv_seconds
+"plain, published",-0.292876,0.071529,-0.292876,0.071529,0.0,
+"random slope, published",-0.216452,0.096703,-0.216432,0.096713,2e-05,
+"spatial delaunay, published",-0.27776,0.064778,-0.27776,0.064778,0.0,
+"spatial knn5, published",-0.271437,0.064828,-0.271447,0.064831,1e-05,
+"spatial delaunay, simulated in world 1",0.006659,0.062673,0.00666,0.062674,2e-06,189.449793
+"spatial delaunay, simulated in world 2",-0.21839,0.06772,-0.218389,0.067722,2e-06,146.723677
+"spatial delaunay, simulated in world 5",-0.22865,0.050832,-0.228651,0.050833,1e-06,103.751516

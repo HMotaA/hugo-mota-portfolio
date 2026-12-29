@@ -1,0 +1,17 @@
+WARN  docs/results-extraction.md: ranking word "best": confirm against the data
+      “- **H2, is a 2-of-3 vote more accurate than the best single reader on the hard set: not run.** Vision OCR did not pass its quality check, so no three-reader vote was possible.”
+WARN  docs/results-extraction.md: ranking word "beat": confirm against the data
+      “The scorer, applying the rule mechanically, prints "miss" for a two-reader vote (Qwen and Claude agreeing), which cannot beat Claude alone; Hugo chose to report H2 as not run, after results (section 6).”
+WARN  docs/results-extraction.md: certainty word "always": confirm against the data
+      “- **Coverage and confidence.** Claude answered "?" on 28 of 187 hard cells and was right on 150 of the 159 it answered; Qwen has no way to abstain, so it counts as always confident.”
+WARN  docs/results-extraction.md: certainty word "never": confirm against the data
+      “The vote agreed on 121 of 209 hard cells and was right on 118 of those; it never had three counting voters (`coverage.csv`, `vote_calibration.csv`).”
+WARN  docs/results-extraction.md: ranking word "best": confirm against the data
+      “- **The scan is not of the best quality.** The source PDF is a scan of a printed report with skewed rows and dense pages (the POC needed a tilt per row, tiled OCR, and screenshots for page 89).”
+WARN  docs/results-extraction.md: size wording "most of" with no percentage beside it
+      “This may have lowered every reader's accuracy, OCR most of all; it is a possible factor, not a measured cause.”
+WARN  docs/results-extraction.md: certainty word "never": confirm against the data
+      “Amendment 4 names the first scoring's 85 of 120 test columns but not its 96 of 120 validation columns (both are in the table above); the scorer was dry-run once on Claude's reads alone before any scoring, with no number ”
+WARN  docs/results-extraction.md: agency word "prove": confirm against the data
+      “The scorer's warning logs from 2026-12-18 are empty and prove nothing.”
+PASS  0 fail(s), 8 warning(s)

@@ -1,0 +1,121 @@
+# Do households that left whole explain why the census lists so few women?
+
+Rule: `RULE.md`, committed at 7fb98f7f before any new figure was looked up; amendments 1 and 2 came after some figures were read and before the script was written. Descriptive, computed after the study's results.
+Associations, never causes. Sources read 2026-12-26. Marks: **[R]** read from a source, **[C]** computed here, **[A]** assumed.
+
+## Answer
+
+**By the rule fixed in advance the verdict is "cannot tell".** If the US survey misses newcomers more often, whole households could be enough: they reach its share in 44% to 97% of draws. In the other two readings, in 0% to 15%.
+That assumption, borrowed from Mexicans, is also the one behind the lowest figure of [the outside check](../external-validation/README.md), 0.34. (Until 2026-12-28 this began "Probably not alone".)
+
+1. **How many are missing.** People aged 10-59 who left since 2008 and lived in the United States in 2018 [C]:
+
+   | | Women | Men | Women's share |
+   |---|---|---|---|
+   | US survey, plus the average it is thought to miss | 122,000 | 189,000 | 39.2% (36.4% to 42.0%) |
+   | Census, everyone households declared | 48,000 | 164,000 | 22.6% (21.1% to 24.1%) |
+   | **Missing from the census** | **74,000** | **25,000** | **75% (63% to 90%)** |
+
+   With the survey as counted, 93% of the missing must be women. If it misses newcomers more often, 54%. Counting only dated departures, 47% to 68%.
+2. **Whole households hide men too.** In a Mexican survey that followed people for three years (2002-2005), 14.5% of migrants of all ages left in whole households, and 56.2% of those were women or girls [R]. At that mix, whole households would have to be **37% to 59% of all emigrants** [C].
+   Half of those Mexicans were under 15. At ages 15 and over, closer to our 10-59, about 10% left whole, 62% of them women if half the children were girls [A], and **31% to 50%** would be needed [C].
+   If as many left whole as in Mexico, women's share would rise from 22.6% to 27.5%, about a quarter of the way.
+3. **The most they can supply is close, but short.** Suppose that everybody who lives in the US with a spouse, a partner, a child or a parent had left nobody behind. Women's share would then reach 37% to 39%, against 39% to 41% in the survey.
+   Only if the survey misses newcomers more often (35%) is it enough.
+4. **Leaving together is not supported by the dates.** Departure by stages stays possible. Families were rarely arrested at the border before 2014, but the census misses women who left up to 2012 as much as those who left later.
+
+**How sure:** in five of the six readings below, most of the missing are women. That speaks against whole households as the only reason, but does not settle it. Not known: how many Guatemalan households left whole. No source counts them.
+
+**What could overturn this.** Three things, none measured for Guatemala:
+
+- *For left whole:* departure by stages over 11 years, which a three-year survey sees only in part, so the Mexican 14.5% may be too low here.
+- *For left whole:* the US survey may miss newcomers more often than assumed. Its undercount rates are for Mexicans without papers, not Guatemalans.
+- *Against it:* many of the families seen in the US were formed there, and hid nobody when they left.
+
+## The test
+
+Share of 10,000 draws in which women's share reaches the survey's. "Middle" counts only families that can have existed before leaving; "most" counts all.
+
+| Survey read as | Survey's share | Census base | With the middle | With the most |
+|---|---|---|---|---|
+| As counted | 41.5% | Everyone declared | 36.1%; reaches in 0% | 37.6%; 0% |
+| Average undercount | 39.2% | Everyone declared | 35.7%; 0% | 37.0%; 2% |
+| Newcomers missed more | 35.1% | Everyone declared | 35.0%; 44% | 35.8%; 73% |
+| As counted | 41.5% | Dated only | 37.4%; 0% | 38.9%; 0% |
+| Average undercount | 39.2% | Dated only | 37.0%; 1% | 38.2%; 15% |
+| Newcomers missed more | 35.1% | Dated only | 36.1%; 84% | 36.8%; 97% |
+
+- "Enough alone" needed 90% in every row, "not enough alone" 10% or less in the last column of every row. Neither holds.
+- Against 38% instead of the survey's share, the middle reaches in 0% to 20% of draws, so the verdict is the same.
+- In the first row the middle supplies 39,000 men, and only 6,000 are missing: that many whole households would contradict the census's own count of men.
+- After the middle, 6,000 to 22,000 women are still missing.
+
+**Who lives with family in the US survey** (`families.csv`; entered 2008-2018, aged 10-59) [C from R]:
+
+| Lives with | Women, most | Women, middle | Men, most | Men, middle |
+|---|---|---|---|---|
+| Spouse | 37,540 | 30,599 | 26,990 | 21,291 |
+| Own child, no spouse | 19,019 | 16,707 | 2,085 | 1,736 |
+| Unmarried partner | 8,699 | 5,335 | 8,754 | 5,153 |
+| A parent | 25,923 | 13,180 | 29,860 | 10,164 |
+| Grown son or daughter | 926 | 926 | 569 | 569 |
+| None of these | 28,539 | 0 | 102,042 | 0 |
+
+Even the middle is generous: it assumes that no parent, sibling or other relative in Guatemala was left in the household to list them.
+
+## Every reason, alone
+
+How far each moves women's share, from 22.6% towards the survey's 41.5% (18.9 points; `reasons.csv`).
+
+| Reason | Most it moves | Verdict | What it predicts, and what the data show |
+|---|---|---|---|
+| Left whole, together or by stages | 15.0 points; 4.9 at the Mexican size | Left together: **not enough alone** (the dates do not support it). By stages, or both: **cannot tell** | Together: a smaller gap before 2014. **Not seen**, though arrests before fiscal year 2012 are poorly classified. More empty dwellings where emigration is high: seen, but it proves little |
+| Household still there, women not listed | No limit known; 5.2 at the Mexican size and mix (36.2% of migrants, 37% women) | **Cannot tell**, size unknown | Few wives listed: in the IOM survey of 2016, 5.8% of women abroad are the head's spouse, against 21% of men. Fits this reason and the first |
+| Declared but not described (58,866 people, sex unknown) | 13.9, if all were women | **Cannot tell**, but hardly alone | Enough only if nearly all were women and the survey misses newcomers more often. Among people with no year, 28.9% are women |
+| US survey misses more men | 2.3 on average; 6.4 with newcomers missed more | **Not enough alone**; part | Needs 2.7 men for each man counted ([outside sources](../external-validation/README.md)) |
+| Other destinations | 2.9, if every listed person there were a man | **Not enough alone** | 3% to 11% of emigrants |
+| 18 departments instead of 22 | 0.5 | **Ruled out** as a main reason | |
+| Men returned more often, women stay longer | 0 | **Ruled out** for this comparison | Both sides count only people still abroad. It matters for who ever left |
+| Fear, or remittances, change what is reported | No source for its size | **Cannot tell** | INE says households may not share everything; nothing by sex was found |
+
+- **Women who joined a husband** are in the first row if his household is gone and in the second if it is still there. No public table separates them.
+- **Is any reason needed?** None is shown to be: the second has no known limit, so it could fill the gap alone in arithmetic. Several together are the simplest reading, but that is a judgement.
+
+## The two checks on left whole
+
+**Dates** (`timing.csv`). Of equal true numbers, the census records 34 women per 100 men for 2008-2012 (28 to 41) and 37 for 2013-2018 (32 to 43) [C]. Border Patrol arrested 1,890 Guatemalan children in families in fiscal years 2008-2013 and 66,736 in
+2014-2018 [R]. If those children are complete, families held at most 14% of the women arrested in the first period; in 2014 and 2016-2018, 54% [C].
+**The early figures are weak:** the source leaves 62,795 arrests of fiscal years 2008-2011 as "Unknown" and shows no adults in families before 2012, so families of those years may be undercounted. The dates therefore do not support leaving together as the reason for the first gap, but they do not rule it out.
+Leaving by stages, or with a visa, stays possible.
+
+**Empty dwellings** [R, C]. The census found 17.9% of private dwellings empty or of temporary use, against 13.2% in 2002: 185,000 more than at the old share. Across the 18 departments, the share of empty dwellings ranks with the share of households
+with an emigrant (0.65, 0.21 to 0.87). There is room for many households that left whole. But second homes and houses built with remittances predict the same.
+
+## The sentence to use
+
+**Changed on 2026-12-28.** This page offered "probably not all", which is stronger than its own verdict. The change log keeps the old sentence. Wherever the gap between men and women is stated:
+
+> **"Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference."**
+
+What may be added, with its base: at the Mexican mix by sex, whole households would have to be 31% to 59% of emigrants, against 10% to 15% (depending on the ages counted) in a three-year Mexican survey. That speaks against them as the only reason; it does not rule them out.
+
+## For the owner: sources that need a download, a login or a form
+
+| Source | What it would settle |
+|---|---|
+| ACS microdata, [IPUMS USA](https://usa.ipums.org/usa/) (account and terms) | Whether spouses and children entered in the same year, a later year or not at all: together against by stages |
+| Border Patrol arrests by sex, family group and year together ([CBP](https://www.cbp.gov/newsroom/stats/usbp-sw-border-apprehensions) or TRAC) | Women in families in each year, without borrowing one mix for all years |
+| A survey in the US that asks who still lives in the home left behind | The only direct answer. None was found for Guatemala |
+
+## Limits
+
+- **The survey cannot say whether anyone was left at home.** The most and the middle are limits, not estimates.
+- The Mexican mix is from 153 people in 42 households that left whole in 2002-2005, 80 of them aged 15 or more [R]; Guatemala may differ.
+- Entry year is not departure year, and age is at interview, not at departure. Women's share of people listed comes from the 18 development departments and is applied to all 22 [A]. The range for people declared but not described, 20.7% to 37%, is assumed.
+- The undercount rates are for Mexicans [R]; the survey may miss Guatemalans differently. Its margins are approximate, scaled from a published table. The arrest shares use one mix by sex for all years [A]. Arrests count events, and families give themselves up more often.
+- One-person households that left whole are in "none of these": 102,042 men and 28,539 women. They would hide mostly men, so they do not help.
+- The CRS and Senate pages with families by year gave no table or refused; the arrests page has no adults in families for 2015.
+- The INE report was read in memory; the reading tool keeps copies of the other PDFs it opens. No data file was saved.
+- Methods: demographic accounting by sex; Monte Carlo simulation, 10,000 draws, seed 20261226; Spearman's rank correlation with the percentile bootstrap and the Bonett-Wright interval (the one shown).
+
+Run: `.venv/bin/python docs/checks/whole-households/account.py`. Tests: `tests/test_whole_households.py`.

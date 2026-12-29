@@ -1,0 +1,18 @@
+dataset,shortcut,against,groups,"point, ratio, lowest","point, ratio, median","point, ratio, highest","lower end, ratio, lowest","lower end, ratio, median","lower end, ratio, highest","upper end, ratio, lowest","upper end, ratio, median","upper end, ratio, highest","log width, ratio, lowest","log width, ratio, median","log width, ratio, highest"
+real,spread searched,full refits,286,1.0,1.0,1.0,1.0,1.01,1.053,1.001,1.015,1.156,0.95,1.006,1.151
+real,spread searched,published (R),286,0.769,1.002,1.206,0.779,1.035,1.334,0.79,1.004,1.314,0.796,0.967,1.209
+real,spread searched,"corrected (R), crossing 1",20,0.992,0.997,1.004,0.996,1.011,1.054,0.962,1.004,1.07,0.935,0.994,1.027
+real,spread lost,full refits,286,1.0,1.0,1.0,1.0,1.011,1.069,1.001,1.011,1.12,0.916,1.001,1.174
+real,spread lost,published (R),286,1.006,1.032,1.078,0.9,1.072,1.524,0.504,0.89,1.225,0.523,0.792,1.126
+800000,spread searched,full refits,286,1.0,1.0,1.0,1.0,1.056,1.138,1.0,1.001,1.165,0.83,0.934,1.345
+800000,spread lost,full refits,286,1.0,1.0,1.0,0.996,1.054,1.118,0.999,1.001,1.079,0.863,0.944,1.083
+800001,spread searched,full refits,286,1.0,1.0,1.0,1.003,1.009,1.038,1.001,1.006,1.105,0.976,0.998,1.066
+800001,spread lost,full refits,286,1.0,1.0,1.0,1.002,1.011,1.038,1.0,1.006,1.054,0.973,0.997,1.038
+800002,spread searched,full refits,286,1.0,1.0,1.0,1.001,1.034,1.099,1.009,1.035,1.311,0.933,1.004,1.19
+800002,spread lost,full refits,286,1.0,1.0,1.0,1.008,1.039,1.103,1.001,1.047,1.326,0.916,1.01,1.182
+800003,spread searched,full refits,286,1.0,1.0,1.0,1.001,1.021,1.108,0.999,1.027,1.114,0.948,1.003,1.05
+800003,spread lost,full refits,286,1.0,1.0,1.0,1.001,1.027,1.093,1.001,1.024,1.127,0.941,0.997,1.088
+800004,spread searched,full refits,286,1.0,1.0,1.0,1.003,1.022,1.09,1.001,1.005,1.1,0.951,0.989,1.076
+800004,spread lost,full refits,286,1.0,1.0,1.0,1.002,1.019,1.07,1.0,1.003,1.085,0.938,0.987,1.047
+800005,spread searched,full refits,286,1.0,1.0,1.0,1.002,1.017,1.045,1.001,1.012,1.143,0.967,0.997,1.099
+800005,spread lost,full refits,286,1.0,1.0,1.0,1.001,1.014,1.045,1.0,1.012,1.068,0.955,0.999,1.048

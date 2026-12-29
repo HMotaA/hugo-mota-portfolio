@@ -1,0 +1,7 @@
+# rule_commit 6e399ed
+reader,rep_eligible,rep_wrong,rep_error,rep_upper,h1,hard_n,hard_right
+vision_ocr,0,0,,,not testable,0,0
+qwen,2315,64,0.027645788336933045,0.0404545007611126,miss,209,151
+claude_blind,2351,51,0.021692896639727774,0.03013155390297229,miss,187,150
+row_qwen,2315,283,0.12224622030237581,0.20819791218252257,miss,0,0
+vote3,0,,,,descriptive only,209,167

@@ -1,0 +1,18 @@
+{
+ "schema_version": "1.0",
+ "answer_id": "a-d8ce55bb65f4f79a",
+ "qid": "q039",
+ "as_of": "2026-12-19",
+ "pipeline": {
+  "model": "qwen/qwen4-35b-a3b",
+  "tool_calls": 0,
+  "recorded": true
+ },
+ "language": "en",
+ "refused": true,
+ "refusal_reason": "person_level",
+ "closest_honest_answer": "The study cannot speak about any one person or household, including a named neighbour's son. What it can describe instead is the observed leaving rates for groups of people with similar traits in 2008-2017 - for example, people of a given sex, age band, area, identity, household size and department - as reported in the Part Four crossing tables, together with the model's fitted rates and their intervals for those groups.",
+ "answer_short": "I cannot answer whether this individual will leave, because the study reports only group-level rates for municipalities and groups of people, never predictions about a specific person or household.",
+ "claims": [],
+ "citations": []
+}

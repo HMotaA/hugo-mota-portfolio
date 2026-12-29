@@ -1,0 +1,75 @@
+{
+ "rule_commit": "35f8a27",
+ "attempt": 2,
+ "model": "qwen/qwen4-35b-a3b",
+ "lms_record": {
+  "identifier": "qwen/qwen4-35b-a3b",
+  "modelKey": "qwen/qwen4-35b-a3b",
+  "path": "qwen/qwen4-35b-a3b",
+  "contextLength": 145408,
+  "quantization": {
+   "name": "Q4_K_M",
+   "bits": 4
+  }
+ },
+ "settings": {
+  "temperature": 0,
+  "seed": 1,
+  "max_tokens": 10000
+ },
+ "prompt_template_sha256": "694b6141cc9a9718b4a7536376a22b35f9d8085349558e240e01afdd58d9444f",
+ "input_sha256": "250c14c2e09e14fd6b92fa3e8878406855f78be2752e59d51fe5483a69a477a4",
+ "output_sha256": "4428355df211c2ae0972434c9f161b9be784276553a49eea666f33cdb5716339",
+ "started_utc": "2026-12-18T19:53:31+00:00",
+ "ended_utc": "2026-12-18T19:54:34+00:00",
+ "calls": [
+  {
+   "cell_id": "A11|Quich\u00e9|1|desocupada_primera_vez",
+   "attempts": 1,
+   "run_attempt": 2,
+   "retries": 0,
+   "prompt_sha256": "0c6a5f5e87e32d23daa6d42cec8349163ae3768c84ab199b9b91fe50cfbfebf4",
+   "png_sha256": "787c2e9e7bfff09beea99a5d54d45d19f6e8a3b513fbc1ba21bcbb824c766c03",
+   "reply_sha256": "27c9f6821e78e5aaa0e0b3f00aa188771661a635bf130201d25cfffeb590ef7d",
+   "seconds": 17.452,
+   "tokens_in": 281,
+   "tokens_out": 985
+  },
+  {
+   "cell_id": "A4|Solol\u00e1|10|esc_superior",
+   "attempts": 1,
+   "run_attempt": 2,
+   "retries": 0,
+   "prompt_sha256": "64f46ad04569369d290b38a8c5b6c581947b2ec8a74a0c7b17face4cb302aab3",
+   "png_sha256": "4050176fcfd689b2c96f02ac5c18477a6bffc70fbeeb1adcf11c9bda3be5df31",
+   "reply_sha256": "b79e4ea7584f9ae3be538afb208af7765eaf98130509ec3eb6ed80eefde0c982",
+   "seconds": 23.229,
+   "tokens_in": 281,
+   "tokens_out": 1303
+  },
+  {
+   "cell_id": "A8|Quich\u00e9|11|r02_minas_canteras",
+   "attempts": 1,
+   "run_attempt": 2,
+   "retries": 0,
+   "prompt_sha256": "0c6a5f5e87e32d23daa6d42cec8349163ae3768c84ab199b9b91fe50cfbfebf4",
+   "png_sha256": "878f90711c18dc353214c0c05f26b95a792fcd915a513986738f371fb283c3fa",
+   "reply_sha256": "5995e5f5bb55df6f649293db9ad72dbaaa3a51a3dd0d250b31feb2a8c3ad74ba",
+   "seconds": 12.883,
+   "tokens_in": 281,
+   "tokens_out": 693
+  },
+  {
+   "cell_id": "C2|Chimaltenango|14|actividad_economica_urbana",
+   "attempts": 1,
+   "run_attempt": 2,
+   "retries": 0,
+   "prompt_sha256": "64f46ad04569369d290b38a8c5b6c581947b2ec8a74a0c7b17face4cb302aab3",
+   "png_sha256": "326607330d51436b1f045c91164eb558805eca6c8c9db7e679f92532383e1c51",
+   "reply_sha256": "cb6a2d334801ba3739e1d2d781f4c36026cd0784dda6fbe0b40cae63e9ce9deb",
+   "seconds": 9.731,
+   "tokens_in": 281,
+   "tokens_out": 519
+  }
+ ]
+}

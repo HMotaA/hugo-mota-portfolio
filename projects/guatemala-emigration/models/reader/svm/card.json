@@ -1,0 +1,6 @@
+{
+  "train_cells": 48372,
+  "digit_samples": 128082,
+  "fit_seconds": 80.6,
+  "read_cells": 23790
+}

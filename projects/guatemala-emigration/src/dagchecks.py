@@ -3,25 +3,29 @@
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
 
+from src.cli import arguments
 from src.themes import build_indices, load_config
 
 SEED = 20261208
 N_BOOT = 2000
 RHO = 0.3
 ALPHA = 0.05
+MIN_POWER = 0.8
 
 
 def residual(y: np.ndarray, z: np.ndarray) -> np.ndarray:
     """Residual of y after least squares on an intercept plus the columns of z (z may have 0 columns)."""
     a = np.column_stack([np.ones(len(y)), z])
     coef, *_ = np.linalg.lstsq(a, y, rcond=None)
-    return y - a @ coef
+    left: np.ndarray = y - a @ coef
+    return left
 
 
 def icc(r: np.ndarray, groups: np.ndarray) -> float:
@@ -53,7 +57,9 @@ def boot_rows(groups: np.ndarray, n_boot: int, seed: int) -> list[np.ndarray]:
             for _ in range(n_boot)]
 
 
-def run_checks(x: pd.DataFrame, nodes: dict, implications: list, boots: list[np.ndarray]) -> pd.DataFrame:
+def run_checks(
+    x: pd.DataFrame, nodes: dict[str, Any], implications: list[Any], boots: list[np.ndarray]
+) -> pd.DataFrame:
     """One row per variable pair of every implication: partial r, effective n, power, bootstrap p and 95% interval."""
     groups = x["departamento"].to_numpy()
     rows = []
@@ -78,13 +84,15 @@ def run_checks(x: pd.DataFrame, nodes: dict, implications: list, boots: list[np.
     out = pd.DataFrame(rows)
     out["falla_holm"] = multipletests(out["p_boot"], alpha=ALPHA, method="holm")[0]
     out["falla_sin_ajuste"] = out["p_boot"] < ALPHA
-    out["estado"] = np.where(out["falla_holm"], "falla", np.where(out["potencia"] >= 0.8, "pasa", "no informativa"))
+    informative = np.where(out["potencia"] >= MIN_POWER, "pasa", "no informativa")
+    out["estado"] = np.where(out["falla_holm"], "falla", informative)
     return out
 
 
 def main(argv: list[str]) -> int:
     """CLI: dataset_csv geo_csv themes_json implications_json out_csv; runs rounds 1 and 2, prints a JSON summary."""
-    data_csv, geo_csv, themes_json, imp_json, out_csv = (Path(a) for a in argv)
+    given = arguments(argv, "data_csv geo_csv themes_json imp_json out_csv")
+    data_csv, geo_csv, themes_json, imp_json, out_csv = (Path(a) for a in given)
     data = pd.read_csv(data_csv)
     idx, _ = build_indices(data, load_config(themes_json), pd.Series(True, index=data.index))
     geo = pd.read_csv(geo_csv)[["muni_2002", "dist_capital_km", "dist_frontera_mx_km"]]
@@ -102,7 +110,7 @@ def main(argv: list[str]) -> int:
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(out_csv, index=False)
     summary = {f"ronda_{k}": out[out["ronda"] == k]["estado"].value_counts().to_dict() for k in (1, 2)}
-    print(json.dumps(summary, sort_keys=True))
+    print(json.dumps(summary, sort_keys=True))  # noqa: T201 - one result line
     return 0
 
 

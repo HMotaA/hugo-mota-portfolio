@@ -5,12 +5,14 @@ import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
 from scipy.special import logit
 
 from src import predict_base as pb
+from src.cli import arguments
 from src.predict_glmm import model_c
 from src.predict_ml import model_d, model_e
 from src.themes import load_config
@@ -18,11 +20,13 @@ from src.themes import load_config
 THRESHOLD = 0.5
 N_BOOT = 2000
 MODELS = ["a", "b", "c", "d", "e", "e_lineal"]
+SLOPE_MIN, SLOPE_MAX = 0.8, 1.2
+COVER_MIN, COVER_MAX = 0.80, 0.97
 WORKERS = 9
 THREAD_VARS = ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"]
 
 
-def run_fold(args: tuple) -> tuple[pd.DataFrame, dict]:
+def run_fold(args: tuple[Any, ...]) -> tuple[pd.DataFrame, dict[str, Any]]:
     """All models for one held-out department; returns long predictions and tuning notes."""
     data_csv, geo_csv, themes_json, r_script, neighbours, dept, seed = args
     data = pd.read_csv(data_csv)
@@ -52,7 +56,7 @@ def scores(pred: pd.DataFrame) -> pd.DataFrame:
         rows.append({"modelo": m, "mae_municipio": float(err.mean()),
                      "mae_hogar": float(np.average(err, weights=p["n"])),
                      "pendiente": slope, "cobertura_90": cover,
-                     "calibrado": bool(0.8 <= slope <= 1.2 and 0.80 <= cover <= 0.97)})
+                     "calibrado": bool(SLOPE_MIN <= slope <= SLOPE_MAX and COVER_MIN <= cover <= COVER_MAX)})
     return pd.DataFrame(rows)
 
 
@@ -77,7 +81,9 @@ def compare(pred: pd.DataFrame, seed: int) -> pd.DataFrame:
 
 def main(argv: list[str]) -> int:
     """CLI: data geo themes r_script neighbours out_dir; writes predictions, scores, comparison and notes."""
-    data_csv, geo_csv, themes_json, r_script, neighbours, out_dir = argv
+    data_csv, geo_csv, themes_json, r_script, neighbours, out_dir = arguments(
+        argv, "data_csv geo_csv themes_json r_script neighbours out_dir"
+    )
     depts = sorted(pd.read_csv(data_csv)["departamento"].unique().tolist())
     seeds = [int(s.generate_state(1)[0]) for s in np.random.SeedSequence(pb.SEED).spawn(4)[3].spawn(len(depts))]
     jobs = [(data_csv, geo_csv, themes_json, r_script, neighbours, d, s) for d, s in zip(depts, seeds, strict=True)]
@@ -92,8 +98,9 @@ def main(argv: list[str]) -> int:
     sc, cp = scores(pred), compare(pred, pb.SEED)
     sc.to_csv(out / "puntajes.csv", index=False)
     cp.to_csv(out / "comparacion.csv", index=False)
-    (out / "ajustes.json").write_text(json.dumps(notes, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps({"supera_b": cp.loc[cp["supera_b"], "modelo"].tolist()}))
+    report_text = json.dumps(notes, indent=1, sort_keys=True, allow_nan=False)
+    (out / "ajustes.json").write_text(report_text + "\n", encoding="utf-8")
+    print(json.dumps({"supera_b": cp.loc[cp["supera_b"], "modelo"].tolist()}))  # noqa: T201 - one result line
     return 0
 
 

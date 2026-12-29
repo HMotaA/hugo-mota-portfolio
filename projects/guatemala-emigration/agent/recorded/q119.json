@@ -1,0 +1,18 @@
+{
+ "schema_version": "1.0",
+ "answer_id": "a-220312521e16fe85",
+ "qid": "q119",
+ "as_of": "2026-12-19",
+ "pipeline": {
+  "model": "qwen/qwen4-35b-a3b",
+  "tool_calls": 3,
+  "recorded": true
+ },
+ "language": "en",
+ "refused": true,
+ "refusal_reason": "causal",
+ "closest_honest_answer": "This study describes associations between 2002 characteristics of places and how many households there reported a member who left during 2008-2018; it does not estimate what would happen if services such as electricity or piped water were provided. It can instead show how places with different 2002 traits differ in their observed and predicted shares of emigrant households.",
+ "answer_short": "I cannot answer whether adding electricity and piped water would stop emigration, because that is a question about what would happen under a change, which this study's associations cannot settle.",
+ "claims": [],
+ "citations": []
+}

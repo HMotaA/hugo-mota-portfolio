@@ -1,0 +1,45 @@
+{
+ "rule_commit": "35f8a27",
+ "label": "computed after (Amendment 3): attempt 1 under the rule as first written",
+ "cells": [
+  {
+   "cell_id": "A11|Quiché|1|desocupada_primera_vez",
+   "cause": "unclear",
+   "judge_cause": "broken_stroke",
+   "agree": false,
+   "invented": false
+  },
+  {
+   "cell_id": "A4|Sololá|10|esc_superior",
+   "cause": "unclear",
+   "judge_cause": "faint_ink",
+   "agree": false,
+   "invented": false
+  },
+  {
+   "cell_id": "A8|Quiché|11|r02_minas_canteras",
+   "cause": "unclear",
+   "judge_cause": "faint_ink",
+   "agree": false,
+   "invented": false
+  },
+  {
+   "cell_id": "C2|Chimaltenango|14|actividad_economica_urbana",
+   "cause": "unclear",
+   "judge_cause": "faint_ink",
+   "agree": false,
+   "invented": false
+  }
+ ],
+ "D3": {
+  "n": 4,
+  "agree": 0,
+  "share": 0.0,
+  "wilson": [
+   0.0,
+   0.4898908364545973
+  ],
+  "invented": 0,
+  "verdict": "miss"
+ }
+}

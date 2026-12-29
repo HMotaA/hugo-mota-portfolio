@@ -1,0 +1,1087 @@
+{
+ "H001": {
+  "key": "D1|Suchitepéquez|5|5",
+  "decoy": false,
+  "value": null
+ },
+ "H002": {
+  "key": "D1|Retalhuleu|3|4",
+  "decoy": false,
+  "value": null
+ },
+ "H003": {
+  "key": "A3|Izabal|2|5",
+  "decoy": false,
+  "value": null
+ },
+ "H004": {
+  "key": "D4|Sololá|10|4",
+  "decoy": false,
+  "value": null
+ },
+ "H005": {
+  "key": "A3|Izabal|0|4",
+  "decoy": false,
+  "value": null
+ },
+ "H006": {
+  "key": "A3|Chiquimula|0|2",
+  "decoy": false,
+  "value": null
+ },
+ "H007": {
+  "key": "D1|Suchitepéquez|10|4",
+  "decoy": false,
+  "value": null
+ },
+ "H008": {
+  "key": "A3|Zacapa|7|2",
+  "decoy": false,
+  "value": null
+ },
+ "H009": {
+  "key": "A3|Jutiapa|5|5",
+  "decoy": true,
+  "value": 850
+ },
+ "H010": {
+  "key": "A3|Chiquimula|6|2",
+  "decoy": false,
+  "value": null
+ },
+ "H011": {
+  "key": "A3|Jalapa|6|3",
+  "decoy": false,
+  "value": null
+ },
+ "H012": {
+  "key": "A3|Chiquimula|10|2",
+  "decoy": false,
+  "value": null
+ },
+ "H013": {
+  "key": "A3|Zacapa|0|1",
+  "decoy": false,
+  "value": null
+ },
+ "H014": {
+  "key": "D1|Retalhuleu|7|5",
+  "decoy": false,
+  "value": null
+ },
+ "H015": {
+  "key": "D1|Suchitepéquez|1|4",
+  "decoy": false,
+  "value": null
+ },
+ "H016": {
+  "key": "A3|Chiquimula|7|2",
+  "decoy": false,
+  "value": null
+ },
+ "H017": {
+  "key": "A3|Zacapa|1|1",
+  "decoy": false,
+  "value": null
+ },
+ "H018": {
+  "key": "D1|Retalhuleu|4|5",
+  "decoy": false,
+  "value": null
+ },
+ "H019": {
+  "key": "D1|Retalhuleu|0|4",
+  "decoy": false,
+  "value": null
+ },
+ "H020": {
+  "key": "A3|Zacapa|9|1",
+  "decoy": false,
+  "value": null
+ },
+ "H021": {
+  "key": "D1|Retalhuleu|6|4",
+  "decoy": false,
+  "value": null
+ },
+ "H022": {
+  "key": "D1|Suchitepéquez|6|4",
+  "decoy": false,
+  "value": null
+ },
+ "H023": {
+  "key": "D1|Suchitepéquez|0|4",
+  "decoy": false,
+  "value": null
+ },
+ "H024": {
+  "key": "D1|Suchitepéquez|13|5",
+  "decoy": false,
+  "value": null
+ },
+ "H025": {
+  "key": "A3|Izabal|2|4",
+  "decoy": false,
+  "value": null
+ },
+ "H026": {
+  "key": "A3|Chiquimula|2|1",
+  "decoy": false,
+  "value": null
+ },
+ "H027": {
+  "key": "A3|Zacapa|6|5",
+  "decoy": false,
+  "value": null
+ },
+ "H028": {
+  "key": "D1|Suchitepéquez|8|4",
+  "decoy": false,
+  "value": null
+ },
+ "H029": {
+  "key": "C2|Sololá|5|5",
+  "decoy": false,
+  "value": null
+ },
+ "H030": {
+  "key": "A3|Zacapa|8|5",
+  "decoy": false,
+  "value": null
+ },
+ "H031": {
+  "key": "A3|Chiquimula|6|9",
+  "decoy": true,
+  "value": 761
+ },
+ "H032": {
+  "key": "D4|Sololá|1|4",
+  "decoy": false,
+  "value": null
+ },
+ "H033": {
+  "key": "A3|Zacapa|4|6",
+  "decoy": true,
+  "value": 117
+ },
+ "H034": {
+  "key": "A3|Chiquimula|2|2",
+  "decoy": false,
+  "value": null
+ },
+ "H035": {
+  "key": "A3|Izabal|2|7",
+  "decoy": false,
+  "value": null
+ },
+ "H036": {
+  "key": "D4|Sololá|17|4",
+  "decoy": false,
+  "value": null
+ },
+ "H037": {
+  "key": "A3|Zacapa|5|4",
+  "decoy": true,
+  "value": 133
+ },
+ "H038": {
+  "key": "A3|Chiquimula|4|1",
+  "decoy": false,
+  "value": null
+ },
+ "H039": {
+  "key": "D4|Sololá|15|6",
+  "decoy": true,
+  "value": 6
+ },
+ "H040": {
+  "key": "C2|Sololá|12|7",
+  "decoy": true,
+  "value": 46
+ },
+ "H041": {
+  "key": "A3|Izabal|1|4",
+  "decoy": false,
+  "value": null
+ },
+ "H042": {
+  "key": "A3|Chiquimula|3|2",
+  "decoy": false,
+  "value": null
+ },
+ "H043": {
+  "key": "A3|Zacapa|5|2",
+  "decoy": false,
+  "value": null
+ },
+ "H044": {
+  "key": "C2|Sololá|8|5",
+  "decoy": false,
+  "value": null
+ },
+ "H045": {
+  "key": "D4|Sololá|3|5",
+  "decoy": true,
+  "value": 37
+ },
+ "H046": {
+  "key": "D4|Sololá|14|6",
+  "decoy": true,
+  "value": 1
+ },
+ "H047": {
+  "key": "A3|Chiquimula|10|1",
+  "decoy": false,
+  "value": null
+ },
+ "H048": {
+  "key": "A3|Zacapa|3|2",
+  "decoy": false,
+  "value": null
+ },
+ "H049": {
+  "key": "A3|Izabal|0|5",
+  "decoy": false,
+  "value": null
+ },
+ "H050": {
+  "key": "A3|Izabal|1|7",
+  "decoy": false,
+  "value": null
+ },
+ "H051": {
+  "key": "D1|Suchitepéquez|12|4",
+  "decoy": false,
+  "value": null
+ },
+ "H052": {
+  "key": "A3|Jalapa|5|3",
+  "decoy": false,
+  "value": null
+ },
+ "H053": {
+  "key": "A3|Izabal|3|3",
+  "decoy": false,
+  "value": null
+ },
+ "H054": {
+  "key": "C2|Sololá|15|8",
+  "decoy": true,
+  "value": 0
+ },
+ "H055": {
+  "key": "A3|Chiquimula|10|3",
+  "decoy": false,
+  "value": null
+ },
+ "H056": {
+  "key": "C2|Sololá|10|5",
+  "decoy": false,
+  "value": null
+ },
+ "H057": {
+  "key": "C2|Sololá|4|5",
+  "decoy": false,
+  "value": null
+ },
+ "H058": {
+  "key": "D4|Sololá|7|4",
+  "decoy": false,
+  "value": null
+ },
+ "H059": {
+  "key": "A3|Chiquimula|2|7",
+  "decoy": false,
+  "value": null
+ },
+ "H060": {
+  "key": "D4|Sololá|5|4",
+  "decoy": false,
+  "value": null
+ },
+ "H061": {
+  "key": "A3|Zacapa|8|2",
+  "decoy": false,
+  "value": null
+ },
+ "H062": {
+  "key": "D1|Suchitepéquez|1|5",
+  "decoy": false,
+  "value": null
+ },
+ "H063": {
+  "key": "D1|Suchitepéquez|9|5",
+  "decoy": false,
+  "value": null
+ },
+ "H064": {
+  "key": "A3|Izabal|4|7",
+  "decoy": false,
+  "value": null
+ },
+ "H065": {
+  "key": "D1|Suchitepéquez|14|4",
+  "decoy": false,
+  "value": null
+ },
+ "H066": {
+  "key": "C2|Sololá|0|5",
+  "decoy": false,
+  "value": null
+ },
+ "H067": {
+  "key": "D1|Suchitepéquez|9|4",
+  "decoy": false,
+  "value": null
+ },
+ "H068": {
+  "key": "D1|Suchitepéquez|17|5",
+  "decoy": false,
+  "value": null
+ },
+ "H069": {
+  "key": "A3|Zacapa|0|2",
+  "decoy": false,
+  "value": null
+ },
+ "H070": {
+  "key": "A3|Chiquimula|9|1",
+  "decoy": false,
+  "value": null
+ },
+ "H071": {
+  "key": "A3|Chiquimula|8|7",
+  "decoy": false,
+  "value": null
+ },
+ "H072": {
+  "key": "A3|Jalapa|4|3",
+  "decoy": false,
+  "value": null
+ },
+ "H073": {
+  "key": "A3|Izabal|1|3",
+  "decoy": false,
+  "value": null
+ },
+ "H074": {
+  "key": "A3|Izabal|4|4",
+  "decoy": false,
+  "value": null
+ },
+ "H075": {
+  "key": "A3|Zacapa|5|1",
+  "decoy": false,
+  "value": null
+ },
+ "H076": {
+  "key": "A3|Chiquimula|8|2",
+  "decoy": false,
+  "value": null
+ },
+ "H077": {
+  "key": "A3|Jalapa|2|3",
+  "decoy": false,
+  "value": null
+ },
+ "H078": {
+  "key": "A3|Chiquimula|1|2",
+  "decoy": false,
+  "value": null
+ },
+ "H079": {
+  "key": "A3|Zacapa|2|5",
+  "decoy": false,
+  "value": null
+ },
+ "H080": {
+  "key": "A3|Chiquimula|4|8",
+  "decoy": true,
+  "value": 81
+ },
+ "H081": {
+  "key": "A3|Jalapa|0|3",
+  "decoy": false,
+  "value": null
+ },
+ "H082": {
+  "key": "A3|Zacapa|9|2",
+  "decoy": false,
+  "value": null
+ },
+ "H083": {
+  "key": "A3|Izabal|4|3",
+  "decoy": false,
+  "value": null
+ },
+ "H084": {
+  "key": "D1|Suchitepéquez|0|5",
+  "decoy": false,
+  "value": null
+ },
+ "H085": {
+  "key": "D4|Sololá|8|4",
+  "decoy": false,
+  "value": null
+ },
+ "H086": {
+  "key": "A3|Chiquimula|5|3",
+  "decoy": false,
+  "value": null
+ },
+ "H087": {
+  "key": "C2|Sololá|7|5",
+  "decoy": false,
+  "value": null
+ },
+ "H088": {
+  "key": "D1|Suchitepéquez|17|4",
+  "decoy": false,
+  "value": null
+ },
+ "H089": {
+  "key": "D1|Suchitepéquez|11|4",
+  "decoy": false,
+  "value": null
+ },
+ "H090": {
+  "key": "D1|Suchitepéquez|8|5",
+  "decoy": false,
+  "value": null
+ },
+ "H091": {
+  "key": "D1|Retalhuleu|8|5",
+  "decoy": false,
+  "value": null
+ },
+ "H092": {
+  "key": "A3|Chiquimula|4|3",
+  "decoy": false,
+  "value": null
+ },
+ "H093": {
+  "key": "D1|Suchitepéquez|13|4",
+  "decoy": false,
+  "value": null
+ },
+ "H094": {
+  "key": "A3|Chiquimula|9|3",
+  "decoy": false,
+  "value": null
+ },
+ "H095": {
+  "key": "D4|Sololá|16|4",
+  "decoy": false,
+  "value": null
+ },
+ "H096": {
+  "key": "D4|Sololá|2|6",
+  "decoy": true,
+  "value": 1
+ },
+ "H097": {
+  "key": "A3|Jalapa|3|3",
+  "decoy": false,
+  "value": null
+ },
+ "H098": {
+  "key": "D4|Sololá|4|4",
+  "decoy": false,
+  "value": null
+ },
+ "H099": {
+  "key": "A3|Jutiapa|6|9",
+  "decoy": true,
+  "value": 275
+ },
+ "H100": {
+  "key": "A3|Chiquimula|9|7",
+  "decoy": false,
+  "value": null
+ },
+ "H101": {
+  "key": "A3|Zacapa|1|2",
+  "decoy": false,
+  "value": null
+ },
+ "H102": {
+  "key": "C2|Sololá|3|5",
+  "decoy": false,
+  "value": null
+ },
+ "H103": {
+  "key": "A3|Zacapa|3|1",
+  "decoy": false,
+  "value": null
+ },
+ "H104": {
+  "key": "A3|Chiquimula|6|1",
+  "decoy": false,
+  "value": null
+ },
+ "H105": {
+  "key": "A3|Zacapa|5|5",
+  "decoy": false,
+  "value": null
+ },
+ "H106": {
+  "key": "D4|Sololá|13|4",
+  "decoy": false,
+  "value": null
+ },
+ "H107": {
+  "key": "D1|Suchitepéquez|15|4",
+  "decoy": false,
+  "value": null
+ },
+ "H108": {
+  "key": "D4|Sololá|2|4",
+  "decoy": false,
+  "value": null
+ },
+ "H109": {
+  "key": "D1|Suchitepéquez|4|5",
+  "decoy": false,
+  "value": null
+ },
+ "H110": {
+  "key": "C2|Sololá|14|5",
+  "decoy": false,
+  "value": null
+ },
+ "H111": {
+  "key": "D1|Suchitepéquez|3|4",
+  "decoy": false,
+  "value": null
+ },
+ "H112": {
+  "key": "A3|Chiquimula|8|3",
+  "decoy": false,
+  "value": null
+ },
+ "H113": {
+  "key": "A3|Chiquimula|0|7",
+  "decoy": false,
+  "value": null
+ },
+ "H114": {
+  "key": "D4|Sololá|2|5",
+  "decoy": true,
+  "value": 0
+ },
+ "H115": {
+  "key": "A3|Chiquimula|7|1",
+  "decoy": false,
+  "value": null
+ },
+ "H116": {
+  "key": "D1|Retalhuleu|6|5",
+  "decoy": false,
+  "value": null
+ },
+ "H117": {
+  "key": "A3|Izabal|3|4",
+  "decoy": false,
+  "value": null
+ },
+ "H118": {
+  "key": "C2|Sololá|17|5",
+  "decoy": false,
+  "value": null
+ },
+ "H119": {
+  "key": "D1|Retalhuleu|7|4",
+  "decoy": false,
+  "value": null
+ },
+ "H120": {
+  "key": "D1|Suchitepéquez|7|5",
+  "decoy": false,
+  "value": null
+ },
+ "H121": {
+  "key": "C2|Sololá|13|5",
+  "decoy": false,
+  "value": null
+ },
+ "H122": {
+  "key": "A3|Chiquimula|7|3",
+  "decoy": false,
+  "value": null
+ },
+ "H123": {
+  "key": "A3|Zacapa|4|5",
+  "decoy": false,
+  "value": null
+ },
+ "H124": {
+  "key": "D1|Suchitepéquez|18|4",
+  "decoy": false,
+  "value": null
+ },
+ "H125": {
+  "key": "C2|Sololá|12|5",
+  "decoy": false,
+  "value": null
+ },
+ "H126": {
+  "key": "A3|Chiquimula|6|7",
+  "decoy": false,
+  "value": null
+ },
+ "H127": {
+  "key": "C2|Sololá|2|5",
+  "decoy": false,
+  "value": null
+ },
+ "H128": {
+  "key": "D4|Sololá|3|6",
+  "decoy": true,
+  "value": 12
+ },
+ "H129": {
+  "key": "D1|Retalhuleu|3|5",
+  "decoy": false,
+  "value": null
+ },
+ "H130": {
+  "key": "D1|Retalhuleu|1|5",
+  "decoy": false,
+  "value": null
+ },
+ "H131": {
+  "key": "C2|Sololá|0|8",
+  "decoy": true,
+  "value": 267
+ },
+ "H132": {
+  "key": "D1|Suchitepéquez|4|4",
+  "decoy": false,
+  "value": null
+ },
+ "H133": {
+  "key": "A3|Chiquimula|5|7",
+  "decoy": false,
+  "value": null
+ },
+ "H134": {
+  "key": "D1|Suchitepéquez|2|4",
+  "decoy": false,
+  "value": null
+ },
+ "H135": {
+  "key": "D1|Suchitepéquez|3|5",
+  "decoy": false,
+  "value": null
+ },
+ "H136": {
+  "key": "D1|Suchitepéquez|19|4",
+  "decoy": false,
+  "value": null
+ },
+ "H137": {
+  "key": "A3|Zacapa|4|2",
+  "decoy": false,
+  "value": null
+ },
+ "H138": {
+  "key": "C2|Sololá|1|5",
+  "decoy": false,
+  "value": null
+ },
+ "H139": {
+  "key": "A3|Jutiapa|14|0",
+  "decoy": true,
+  "value": 8319
+ },
+ "H140": {
+  "key": "A3|Chiquimula|3|3",
+  "decoy": false,
+  "value": null
+ },
+ "H141": {
+  "key": "D1|Retalhuleu|5|5",
+  "decoy": false,
+  "value": null
+ },
+ "H142": {
+  "key": "D4|Sololá|6|4",
+  "decoy": false,
+  "value": null
+ },
+ "H143": {
+  "key": "C2|Sololá|18|5",
+  "decoy": false,
+  "value": null
+ },
+ "H144": {
+  "key": "A3|Izabal|0|7",
+  "decoy": false,
+  "value": null
+ },
+ "H145": {
+  "key": "A3|Izabal|1|5",
+  "decoy": false,
+  "value": null
+ },
+ "H146": {
+  "key": "D4|Sololá|0|4",
+  "decoy": false,
+  "value": null
+ },
+ "H147": {
+  "key": "A3|Chiquimula|3|1",
+  "decoy": false,
+  "value": null
+ },
+ "H148": {
+  "key": "A3|Chiquimula|4|7",
+  "decoy": false,
+  "value": null
+ },
+ "H149": {
+  "key": "A3|Chiquimula|0|3",
+  "decoy": false,
+  "value": null
+ },
+ "H150": {
+  "key": "D4|Sololá|18|4",
+  "decoy": false,
+  "value": null
+ },
+ "H151": {
+  "key": "A3|Chiquimula|10|7",
+  "decoy": false,
+  "value": null
+ },
+ "H152": {
+  "key": "A3|Izabal|3|7",
+  "decoy": false,
+  "value": null
+ },
+ "H153": {
+  "key": "D4|Sololá|15|4",
+  "decoy": false,
+  "value": null
+ },
+ "H154": {
+  "key": "D1|Retalhuleu|2|4",
+  "decoy": false,
+  "value": null
+ },
+ "H155": {
+  "key": "D1|Suchitepéquez|7|4",
+  "decoy": false,
+  "value": null
+ },
+ "H156": {
+  "key": "D1|Retalhuleu|4|4",
+  "decoy": false,
+  "value": null
+ },
+ "H157": {
+  "key": "A3|Izabal|0|3",
+  "decoy": false,
+  "value": null
+ },
+ "H158": {
+  "key": "C2|Sololá|15|5",
+  "decoy": false,
+  "value": null
+ },
+ "H159": {
+  "key": "D4|Sololá|9|4",
+  "decoy": false,
+  "value": null
+ },
+ "H160": {
+  "key": "D1|Suchitepéquez|2|5",
+  "decoy": false,
+  "value": null
+ },
+ "H161": {
+  "key": "D1|Suchitepéquez|10|5",
+  "decoy": false,
+  "value": null
+ },
+ "H162": {
+  "key": "D1|Suchitepéquez|18|5",
+  "decoy": false,
+  "value": null
+ },
+ "H163": {
+  "key": "A3|Zacapa|4|1",
+  "decoy": false,
+  "value": null
+ },
+ "H164": {
+  "key": "D4|Sololá|12|4",
+  "decoy": false,
+  "value": null
+ },
+ "H165": {
+  "key": "A3|Chiquimula|5|1",
+  "decoy": false,
+  "value": null
+ },
+ "H166": {
+  "key": "A3|Chiquimula|9|2",
+  "decoy": false,
+  "value": null
+ },
+ "H167": {
+  "key": "D1|Suchitepéquez|5|4",
+  "decoy": false,
+  "value": null
+ },
+ "H168": {
+  "key": "C2|Sololá|11|5",
+  "decoy": false,
+  "value": null
+ },
+ "H169": {
+  "key": "D1|Suchitepéquez|12|5",
+  "decoy": false,
+  "value": null
+ },
+ "H170": {
+  "key": "A3|Jalapa|1|3",
+  "decoy": false,
+  "value": null
+ },
+ "H171": {
+  "key": "A3|Zacapa|7|5",
+  "decoy": false,
+  "value": null
+ },
+ "H172": {
+  "key": "A3|Zacapa|1|5",
+  "decoy": false,
+  "value": null
+ },
+ "H173": {
+  "key": "D1|Suchitepéquez|15|5",
+  "decoy": false,
+  "value": null
+ },
+ "H174": {
+  "key": "C2|Sololá|9|5",
+  "decoy": false,
+  "value": null
+ },
+ "H175": {
+  "key": "A3|Jutiapa|11|2",
+  "decoy": true,
+  "value": 3547
+ },
+ "H176": {
+  "key": "D1|Retalhuleu|1|4",
+  "decoy": false,
+  "value": null
+ },
+ "H177": {
+  "key": "D1|Retalhuleu|0|5",
+  "decoy": false,
+  "value": null
+ },
+ "H178": {
+  "key": "A3|Zacapa|6|2",
+  "decoy": false,
+  "value": null
+ },
+ "H179": {
+  "key": "A3|Chiquimula|4|2",
+  "decoy": false,
+  "value": null
+ },
+ "H180": {
+  "key": "A3|Zacapa|0|5",
+  "decoy": false,
+  "value": null
+ },
+ "H181": {
+  "key": "A3|Chiquimula|1|3",
+  "decoy": false,
+  "value": null
+ },
+ "H182": {
+  "key": "D4|Sololá|3|4",
+  "decoy": false,
+  "value": null
+ },
+ "H183": {
+  "key": "D1|Retalhuleu|2|5",
+  "decoy": false,
+  "value": null
+ },
+ "H184": {
+  "key": "A3|Zacapa|7|1",
+  "decoy": false,
+  "value": null
+ },
+ "H185": {
+  "key": "D1|Suchitepéquez|19|5",
+  "decoy": false,
+  "value": null
+ },
+ "H186": {
+  "key": "D1|Retalhuleu|8|4",
+  "decoy": false,
+  "value": null
+ },
+ "H187": {
+  "key": "D1|Retalhuleu|5|4",
+  "decoy": false,
+  "value": null
+ },
+ "H188": {
+  "key": "A3|Zacapa|3|5",
+  "decoy": false,
+  "value": null
+ },
+ "H189": {
+  "key": "A3|Izabal|3|5",
+  "decoy": false,
+  "value": null
+ },
+ "H190": {
+  "key": "A3|Zacapa|2|2",
+  "decoy": false,
+  "value": null
+ },
+ "H191": {
+  "key": "A3|Zacapa|9|5",
+  "decoy": false,
+  "value": null
+ },
+ "H192": {
+  "key": "C2|Sololá|16|5",
+  "decoy": false,
+  "value": null
+ },
+ "H193": {
+  "key": "A3|Chiquimula|7|7",
+  "decoy": false,
+  "value": null
+ },
+ "H194": {
+  "key": "D1|Suchitepéquez|11|5",
+  "decoy": false,
+  "value": null
+ },
+ "H195": {
+  "key": "A3|Chiquimula|0|9",
+  "decoy": true,
+  "value": 1552
+ },
+ "H196": {
+  "key": "A3|Chiquimula|2|3",
+  "decoy": false,
+  "value": null
+ },
+ "H197": {
+  "key": "A3|Chiquimula|3|7",
+  "decoy": false,
+  "value": null
+ },
+ "H198": {
+  "key": "C2|Sololá|6|5",
+  "decoy": false,
+  "value": null
+ },
+ "H199": {
+  "key": "A3|Chiquimula|1|1",
+  "decoy": false,
+  "value": null
+ },
+ "H200": {
+  "key": "A3|Chiquimula|6|3",
+  "decoy": false,
+  "value": null
+ },
+ "H201": {
+  "key": "D4|Sololá|14|4",
+  "decoy": false,
+  "value": null
+ },
+ "H202": {
+  "key": "A3|Zacapa|8|1",
+  "decoy": false,
+  "value": null
+ },
+ "H203": {
+  "key": "D4|Sololá|4|6",
+  "decoy": true,
+  "value": 5
+ },
+ "H204": {
+  "key": "D1|Suchitepéquez|16|4",
+  "decoy": false,
+  "value": null
+ },
+ "H205": {
+  "key": "A3|Jalapa|5|2",
+  "decoy": true,
+  "value": 2897
+ },
+ "H206": {
+  "key": "D4|Sololá|11|4",
+  "decoy": false,
+  "value": null
+ },
+ "H207": {
+  "key": "A3|Chiquimula|8|1",
+  "decoy": false,
+  "value": null
+ },
+ "H208": {
+  "key": "A3|Chiquimula|1|7",
+  "decoy": false,
+  "value": null
+ },
+ "H209": {
+  "key": "A3|Chiquimula|5|2",
+  "decoy": false,
+  "value": null
+ },
+ "H210": {
+  "key": "A3|Izabal|2|3",
+  "decoy": false,
+  "value": null
+ },
+ "H211": {
+  "key": "D1|Suchitepéquez|16|5",
+  "decoy": false,
+  "value": null
+ },
+ "H212": {
+  "key": "A3|Zacapa|2|1",
+  "decoy": false,
+  "value": null
+ },
+ "H213": {
+  "key": "A3|Chiquimula|0|1",
+  "decoy": false,
+  "value": null
+ },
+ "H214": {
+  "key": "D1|Suchitepéquez|6|5",
+  "decoy": false,
+  "value": null
+ },
+ "H215": {
+  "key": "A3|Izabal|4|5",
+  "decoy": false,
+  "value": null
+ },
+ "H216": {
+  "key": "A3|Zacapa|6|1",
+  "decoy": false,
+  "value": null
+ },
+ "H217": {
+  "key": "D1|Suchitepéquez|14|5",
+  "decoy": false,
+  "value": null
+ }
+}

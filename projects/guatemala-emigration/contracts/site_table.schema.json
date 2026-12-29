@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gtm/site_table.schema.json",
+  "title": "SiteTable v1 (a published aggregate table)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "table",
+    "source_files",
+    "suppression",
+    "columns",
+    "rows"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "table": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "source_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "suppression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "suppressed_primary",
+        "suppressed_complementary"
+      ],
+      "properties": {
+        "rule": {
+          "enum": [
+            "municipal",
+            "part4",
+            "none_needed"
+          ]
+        },
+        "suppressed_primary": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "suppressed_complementary": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "string",
+              "integer",
+              "number"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": [
+            "string",
+            "number",
+            "integer",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+qwen: 64 misses; the whole-row reader is right on 49; by family (right, misses) {'A': (8, 9), 'B': (12, 16), 'C': (19, 24), 'D': (10, 15)}
+claude: 51 misses; the whole-row reader is right on 37; by family (right, misses) {'A': (5, 6), 'B': (10, 15), 'C': (14, 17), 'D': (8, 13)}
+missed by both: 41 ; whole-row reader right on 29

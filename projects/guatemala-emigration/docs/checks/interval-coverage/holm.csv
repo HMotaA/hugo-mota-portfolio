@@ -1,0 +1,21 @@
+arm,test,rule,sims,any_false,any_false_low,any_false_high,sims_with_failed_fit,any_true,any_true_low,any_true_high,mean_true_found
+none real,recommended,Holm,3600,2.5833,2.1135,3.1543,0,,,,
+none real,recommended,no adjustment,3600,35.5278,33.9806,37.1058,0,,,,
+none real,published,Holm,3600,22.0,20.6771,23.3826,0,,,,
+none real,published,no adjustment,3600,72.0278,70.5386,73.47,0,,,,
+four real,recommended,Holm,3600,1.0556,0.77,1.4454,0,62.2222,60.6262,63.7922,0.8733
+four real,recommended,no adjustment,3600,23.0278,21.6817,24.4314,0,97.25,96.6633,97.7359,2.3419
+four real,published,Holm,3600,12.1111,11.0855,13.2174,0,96.5833,95.9385,97.1288,2.1558
+four real,published,no adjustment,3600,52.3333,50.7002,53.9615,0,99.8333,99.6368,99.9236,3.095
+all real,recommended,Holm,3600,,,,0,62.5833,60.99,64.1499,0.9264
+all real,recommended,no adjustment,3600,,,,0,98.5833,98.1423,98.9208,3.15
+all real,published,Holm,3600,,,,0,97.5556,96.9981,98.0116,2.7408
+all real,published,no adjustment,3600,,,,0,99.9722,99.8428,99.9951,4.8394
+"none real, hard",recommended,Holm,3500,6.7714,5.9855,7.6521,0,,,,
+"none real, hard",recommended,no adjustment,3500,52.5429,50.8866,54.1935,0,,,,
+"none real, hard",published,Holm,3500,45.9429,44.2972,47.5974,0,,,,
+"none real, hard",published,no adjustment,3500,88.0571,86.9408,89.09,0,,,,
+"four real, hard",recommended,Holm,3500,2.8,2.3031,3.4004,0,58.8,57.1606,60.4201,0.7877
+"four real, hard",recommended,no adjustment,3500,29.7714,28.2794,31.3078,0,94.8857,94.1054,95.5676,2.0017
+"four real, hard",published,Holm,3500,27.5429,26.0881,29.0469,0,94.8286,94.0445,95.5143,1.996
+"four real, hard",published,no adjustment,3500,68.8857,67.3319,70.3981,0,99.6857,99.4381,99.8244,2.8091

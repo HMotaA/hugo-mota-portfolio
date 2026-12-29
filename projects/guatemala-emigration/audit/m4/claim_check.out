@@ -1,0 +1,55 @@
+WARN  docs/results-error-budget.md: ranking word "beats": confirm against the data
+      “Part 1, no model beats baseline (b): best gain, model (e) linear | 200 of 200 | 0.315554 (0.315554 to 0.315554) | n/a”
+WARN  docs/results-error-budget.md: certainty word "never": confirm against the data
+      “- **Single misreads.** A column must meet its printed total exactly, so one misread alone can never be drawn.”
+WARN  docs/results-part2.md: agency word "explain": confirm against the data
+      “Each model's municipality random effect (the part of each municipality's outcome the model does not explain) was checked (`reports/residuos/`):”
+WARN  docs/results-prediction.md: agency word "predict": confirm against the data
+      “# Prediction comparison: can 2002 conditions predict a held-out department's 2008–2018 emigration?”
+WARN  docs/results-prediction.md: ranking word "beat": confirm against the data
+      “**In development, no model beat the baseline that uses only earlier emigration (b).** The 4 test departments, opened once afterwards, **question** that finding (step 9 below).”
+WARN  docs/results-prediction.md: ranking word "best": confirm against the data
+      “The best gain was +0.32 points (−0.13 to +0.72, 95% interval):”
+WARN  docs/results-prediction.md: ranking word "beat": confirm against the data
+      “**Reading error** (M4, `docs/results-error-budget.md`, rule 5d6375d), for the finding that no model beat (b):”
+WARN  docs/results-prediction.md: agency word "predicts": confirm against the data
+      “\* (a) predicts one value per fold, so its slope only reflects 18 fold means; it is shown, not read. † "Calibrated" means the pre-registered rule only: a slope within 0.8–1.2 (1.16) and 90% intervals covering 80–97% of h”
+WARN  docs/results-prediction.md: ranking word "better": confirm against the data
+      “- The richer models (c, d, e-linear) do better on the **household-weighted** score (2.3–2.5 vs 2.95 points): they fit large municipalities better.”
+WARN  docs/results-prediction.md: ranking word "best": confirm against the data
+      “**50 is the smallest count tried** (the search steps by 50), and it was chosen in 7 of 18 folds and on the test fit, so the best count may be lower than the grid allows.”
+WARN  docs/results-prediction.md: agency word "predicts": confirm against the data
+      “- **What (c) predicts (D).** For a held-out department, (c) sets the department and municipality effects to zero.”
+WARN  docs/results-prediction.md: agency word "predicts": confirm against the data
+      “That predicts a typical municipality (median prediction 3.07%, against a median observed share of 3.26%), not the mean.”
+WARN  docs/results-prediction.md: ranking word "better": confirm against the data
+      “- **Test better than development (F2).** All six models miss by less on the test departments than in development (for example (d): 2.03 against 3.25 points).”
+WARN  docs/results-prediction.md: ranking word "better": confirm against the data
+      “The 4 test departments are easier, not the models better.”
+WARN  docs/results-prediction.md: ranking word "best": confirm against the data
+      “- No model is best everywhere, which is what the wide intervals of the comparison already say.”
+WARN  docs/results-prediction.md: certainty word "never": confirm against the data
+      “It never replaces the pre-registered (d) above.”
+WARN  docs/results-prediction.md: ranking word "beat": confirm against the data
+      “- **The verdict held:** tuned on the metric it is scored on, (d) still does not beat (b).”
+WARN  docs/results-prediction.md: ranking word "beat": confirm against the data
+      “"No model beat (b)" therefore says the design could not detect gains of the size seen; it does not show that the richer models do not help.”
+WARN  CHANGELOG.md: certainty word "never": confirm against the data
+      “- New disclosure: 4 of Part 2's 200 department-subset refits log an mgcv warning (NaNs in deviance residuals) that the earlier audit, which reran 20 of them, never saw.”
+WARN  CHANGELOG.md: ranking word "best": confirm against the data
+      “M1 tested the POC's single-crop OCR, not its page OCR with column sums; the source scan is not of the best quality, a possible factor in every reader's accuracy.”
+WARN  CHANGELOG.md: certainty word "never": confirm against the data
+      “- Claude's blind reads of the 288 sheets are joined to the keys: 283 sheets blind, 5 not blind and never scored; every answer matched its hash.”
+WARN  CHANGELOG.md: ranking word "beat": confirm against the data
+      “"No model beat (b)" reads as "the design could not detect gains of that size".”
+WARN  CHANGELOG.md: ranking word "beat": confirm against the data
+      “- `docs/results-prediction.md`, new last section, labelled "post hoc, computed after": tuned on the metric it is scored on, boosting still does not beat (b) (gain +0.22, −0.62 to +0.82 points).”
+WARN  CHANGELOG.md: agency word "predicts": confirm against the data
+      “(b)'s "yes" now says it is the pre-registered slope and coverage rule only, and that (b) under-predicts the municipal mean by 1.28 points like every model.”
+WARN  CHANGELOG.md: ranking word "wins": confirm against the data
+      “- **Bake-off:** logistic regression wins as the only calibrated model (held-out log loss 0.011253 recalibrated); the MLP ensemble had the lowest raw log loss (0.010975) but failed calibration.”
+WARN  CHANGELOG.md: certainty word "never": confirm against the data
+      “E1 (the pre-registered k = 5 nearest-neighbour sensitivity was never run), E2 (GP and Part 3 ARI on one seed) and F4 (no multiple-comparison control in Part 2: under Holm, computed after, only Urban and Earlier emigratio”
+WARN  CHANGELOG.md: ranking word "beats": confirm against the data
+      “No model beats the earlier-emigration baseline (b) (MAE 3.45 points; best gain +0.32, 95% interval −0.13 to +0.72); only (b) is calibrated. `docs/results-prediction.md`, `reports/prediccion/`.”
+PASS  0 fail(s), 27 warning(s)

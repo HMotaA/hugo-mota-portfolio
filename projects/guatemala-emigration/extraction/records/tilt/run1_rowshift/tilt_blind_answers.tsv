@@ -1,0 +1,223 @@
+T001	7	sure	
+T002	0	sure	
+T003	0	sure	
+T004	34	sure	
+T005	0	sure	
+T006	7	sure	
+T007	0	sure	
+T008	0	sure	
+T009	14	sure	
+T010	0	sure	
+T011	1	sure	
+T012	3	sure	
+T013	845	sure	
+T014	17	sure	
+T015	26	unsure	box left edge cuts through the 2; only 6 fully inside
+T016	6	sure	
+T017	3	sure	
+T018	0	sure	
+T019	7	sure	
+T020	0	sure	
+T021	0	sure	
+T022	7969	sure	
+T023	0	sure	
+T024	40	sure	
+T025	4	sure	
+T026	1860	sure	
+T027	19	sure	
+T028	15	sure	
+T029	0	sure	
+T030	2	sure	
+T031	2	sure	
+T032	5	sure	
+T033	0	sure	
+T034	37	sure	
+T035	2	sure	
+T036	0	sure	
+T037	0	sure	
+T038	13	sure	
+T039	0	sure	
+T040	0	sure	
+T041	0	sure	
+T042	0	sure	
+T043	2	sure	
+T044	0	sure	
+T045	0	sure	
+T046	6	sure	
+T047	11	sure	
+T048	96	sure	
+T049	19	sure	
+T050	6	sure	
+T051	1	sure	
+T052	7	sure	
+T053	52	sure	
+T054	0	sure	
+T055	0	sure	
+T056	108	sure	
+T057	13	sure	
+T058	10	sure	
+T059	0	sure	
+T060	20	unsure	box left edge between 2 and 0; printed number appears to be 20
+T061	6	sure	
+T062	7	sure	
+T063	1	sure	
+T064	0	sure	
+T065	34	unsure	box left edge cuts through the 3
+T066	6	sure	
+T067	13	sure	
+T068	0	sure	
+T069	0	sure	
+T070	2647	sure	number sits high in box
+T071	3467	sure	
+T072	3	sure	
+T073	661	sure	
+T074	0	sure	
+T075	5	sure	digit extends below box
+T076	1338	sure	
+T077	11	sure	speck on second 1
+T078	2	sure	digit on box left edge
+T079	2	sure	digit on box left edge
+T080	0	sure	
+T081	1	sure	
+T082	0	sure	
+T083	0	sure	
+T084	2	sure	
+T085	8	sure	
+T086	0	sure	
+T087	3	sure	
+T088	0	sure	
+T089	2	sure	
+T090	0	sure	
+T091	6014	sure	
+T092	1143	sure	
+T093	0	sure	
+T094	11	sure	digits extend below box
+T095	2	sure	
+T096	0	sure	
+T097	0	sure	
+T098	0	unsure	bottom of a 2 above pokes into box top; main number is 0
+T099	55	sure	
+T100	19	sure	
+T101	0	sure	
+T102	10	unsure	box left edge between 1 and 0; printed number appears to be 10
+T103	0	sure	
+T104	14	sure	
+T105	66	unsure	first digit malformed, could be 56
+T106	7380	sure	number sits at top edge of box
+T107	0	sure	
+T108	1110	sure	
+T109	2	sure	
+T110	41	sure	
+T111	0	sure	
+T112	0	sure	
+T113	1	sure	
+T114	34	sure	
+T115	0	sure	
+T116	54	sure	
+T117	0	sure	
+T118	0	sure	
+T119	67	sure	
+T120	0	sure	
+T121	0	sure	
+T122	5	sure	
+T123	0	sure	
+T124	25	sure	
+T125	1	sure	
+T126	0	sure	
+T127	436	sure	
+T128	43	sure	
+T129	0	sure	
+T130	23	sure	
+T131	0	sure	
+T132	2	sure	
+T133	4	sure	
+T134	0	sure	
+T135	17	sure	
+T136	22	sure	
+T137	2	sure	
+T138	0	sure	
+T139	2	sure	
+T140	8777	sure	
+T141	11	sure	
+T142	118	unsure	last digit smudged/overprinted; could be 113
+T143	10	sure	
+T144	7	sure	digit extends below box
+T145	272	sure	
+T146	0	sure	
+T147	2	sure	
+T148	37	unsure	box left edge cuts through the 3
+T149	0	sure	
+T150	0	sure	
+T151	0	sure	
+T152	2	sure	
+T153	2	sure	
+T154	17	sure	
+T155	88	sure	
+T156	0	sure	
+T157	1459	sure	
+T158	1	sure	
+T159	0	sure	
+T160	0	sure	
+T161	24	sure	
+T162	68	sure	
+T163	41	sure	
+T164	49	sure	
+T165	300	sure	
+T166	38	unsure	box sits between rows: lower half of 38 at top edge, top of a 0 at bottom edge; box centre is blank
+T167	21	sure	
+T168	0	sure	digit extends below box
+T169	0	sure	
+T170	3070	sure	
+T171	6	sure	
+T172	0	sure	
+T173	30	sure	
+T174	1005	sure	
+T175	2	sure	
+T176	2	sure	
+T177	5	sure	
+T178	0	sure	
+T179	0	sure	
+T180	3076	unsure	box sits between rows: lower half of 11,939 at top edge, upper half of 3,076 at bottom edge; roughly equal overlap
+T181	0	sure	
+T182	0	sure	
+T183	94	sure	
+T184	388	sure	
+T185	13	sure	
+T186	3	sure	
+T187	15	sure	
+T188	0	sure	
+T189	257	sure	
+T190	51	sure	
+T191	15	sure	number sits at top edge of box
+T192	0	sure	
+T193	0	sure	
+T194	11	sure	
+T195	7	sure	
+T196	445	sure	
+T197	0	sure	
+T198	53	sure	number extends below box
+T199	0	sure	
+T200	0	sure	
+T201	16	sure	number sits at top edge of box
+T202	0	sure	
+T203	1	sure	
+T204	0	sure	
+T205	241	sure	
+T206	70	sure	
+T207	213	sure	
+T208	3076	sure	
+T209	170	sure	
+T210	38	sure	
+T211	37	sure	
+T212	5	sure	
+T213	1	sure	
+T214	47	sure	
+T215	17	sure	
+T216	10	sure	number sits at top edge of box
+T217	2	sure	
+T218	226	sure	
+T219	605	sure	
+T220	20	sure	
+T221	0	sure	
+T222	3	sure	
+T223	1	sure	digit extends below box

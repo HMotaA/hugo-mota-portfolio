@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "cell_id": "A2|Huehuetenango|0|idioma_garifuna",
+  "reader": "network",
+  "reader_version": "crnn-v1 weights sha256:3f9a…",
+  "value": 9,
+  "raw": "9",
+  "confidence": 0.973,
+  "seconds": 0.0021,
+  "run_id": "r-0a1b2c3d4e5f"
+}

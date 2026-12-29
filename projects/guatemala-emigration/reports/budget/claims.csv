@@ -1,0 +1,6 @@
+rule_commit,claim,holds,of,estimate_published,estimate_p2_5,estimate_p97_5,downgraded,verdict_changes_stated
+5d6375d,border,200,200,-0.517306,-0.517306,-0.517306,False,False
+5d6375d,urban,200,200,-0.292876,-0.292876,-0.292876,False,False
+5d6375d,earlier,200,200,0.716737,0.716737,0.716737,False,False
+5d6375d,education,200,200,0.226094,0.226094,0.226094,False,False
+5d6375d,part1_no_model_beats_b,200,200,0.315554,0.315554,0.315554,False,False

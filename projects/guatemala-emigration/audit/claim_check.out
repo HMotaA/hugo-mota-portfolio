@@ -1,0 +1,9 @@
+WARN  docs/results-reader.md: ranking word "Best": confirm against the data
+      “Run | Representative wrong | Hard right | ECE | Best epoch”
+WARN  docs/results-reader.md: agency word "explains": confirm against the data
+      “- Section 3 is one look by the judge after results, not a blind or repeated count; it explains the misses, it does not re-score them.”
+WARN  docs/results-reader.md: ranking word "best": confirm against the data
+      “- The scan is not of the best quality; that is a possible factor in every reader's accuracy, not measured here.”
+WARN  docs/results-reader.md: ranking word "best": confirm against the data
+      “- Validation error spiked for one epoch in four of the five runs (for example 1.13 at epoch 10 of the run without A1) and recovered the next epoch; training keeps the best epoch's weights, so no final model comes from a ”
+PASS  0 fail(s), 4 warning(s)

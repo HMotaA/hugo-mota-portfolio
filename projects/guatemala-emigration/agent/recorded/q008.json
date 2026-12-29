@@ -1,0 +1,36 @@
+{
+ "schema_version": "1.0",
+ "answer_id": "a-b8bdebc05644bdfd",
+ "qid": "q008",
+ "as_of": "2026-12-19",
+ "pipeline": {
+  "model": "qwen/qwen4-35b-a3b",
+  "tool_calls": 1,
+  "recorded": true
+ },
+ "language": "en",
+ "refused": false,
+ "refusal_reason": null,
+ "closest_honest_answer": null,
+ "answer_short": "In Comapa (Jutiapa), 5.05 percent of households reported an emigrant who left in 2008-2018: 358 of 7,086 households.",
+ "claims": [
+  {
+   "text": "Comapa (Jutiapa) has 358 households with an emigrant in 2008-2018 out of 7,086 households, an observed share of 5.05 percent.",
+   "citation_ids": [
+    "C1"
+   ],
+   "numbers_checked": true
+  }
+ ],
+ "citations": [
+  {
+   "id": "C1",
+   "kind": "table_row",
+   "source": "published tables",
+   "locator": "SELECT m.muni_2002, m.municipio, m.departamento, g.conjunto, g.y, g.n, g.observado FROM municipios m JOIN gap_map g ON g.muni_2002 = m.muni_2002 WHERE m.municipio ILIKE '%Comapa%'",
+   "page": null,
+   "crop": null,
+   "status": null
+  }
+ ]
+}

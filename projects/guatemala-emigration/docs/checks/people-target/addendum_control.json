@@ -1,0 +1,10 @@
+{
+ "delaunay": 0.0,
+ "knn5": 0.0,
+ "slope": 4.2e-07,
+ "nb_mean": -0.31,
+ "nb_error_in_ee": -0.7,
+ "nb_slope_mean": -0.289,
+ "nb_slope_error_in_ee": 0.53,
+ "pass": true
+}

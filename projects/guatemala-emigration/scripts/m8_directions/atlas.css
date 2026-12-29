@@ -1,0 +1,11 @@
+.eyebrow{font-size:13px;color:var(--ink-faint);margin:0 0 10px;font-family:'IBM Plex Mono',monospace}
+.hero{position:relative;padding:24px;max-width:1280px;margin:0 auto}
+.hero .map{margin:0 0 0 30%}
+.panel{position:absolute;top:32px;left:24px;width:min(400px,32%);background:var(--surface);padding:20px 20px 16px;border:1px solid var(--rule);border-radius:8px}
+h1{font-size:clamp(26px,3vw,38px);line-height:1.08;font-weight:800;letter-spacing:-.035em;margin:0 0 14px}
+.finds{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:1232px;margin:8px auto 0;padding:0 24px}
+.finds li{border-top:2px solid var(--ink);padding:14px 20px 18px 0}
+.finds h3{font-size:19px;line-height:1.2;margin:6px 0;font-weight:700;letter-spacing:-.02em}
+.finds p{color:var(--ink-muted);font-size:14px;margin:0 0 8px}.big{font-size:30px}
+.ch{max-width:1232px;margin:40px auto;padding:0 24px}h2{font-size:28px;letter-spacing:-.03em;margin:0 0 10px}
+@media (max-width:767px){.hero .map{margin:0}.panel{position:static;width:auto;margin-top:12px}.finds{grid-template-columns:1fr}}

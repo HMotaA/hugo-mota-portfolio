@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gtm/cell_read.schema.json",
+  "title": "CellRead v1 (one reader, one cell)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "cell_id",
+    "reader",
+    "reader_version",
+    "value",
+    "raw",
+    "confidence",
+    "seconds",
+    "run_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "cell_id": {
+      "type": "string",
+      "pattern": "^[A-D][0-9]{1,2}\\|[^|]+\\|[0-9]+\\|[a-z0-9_]+$"
+    },
+    "reader": {
+      "enum": [
+        "vision_ocr",
+        "qwen",
+        "claude_blind",
+        "row_qwen",
+        "network",
+        "svm"
+      ]
+    },
+    "reader_version": {
+      "type": "string",
+      "description": "model id + file hash, Swift binary hash, or weights hash"
+    },
+    "value": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "raw": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^r-[0-9a-f]{12}$"
+    }
+  }
+}

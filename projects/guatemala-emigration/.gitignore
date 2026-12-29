@@ -2,3 +2,42 @@ sealed/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+.venv/
+.venv
+data/work/
+data/work
+data/cells/crops/
+data/cells/crops
+logs/
+run/
+config/paths.yaml
+.coverage
+.coverage.*
+.mypy_cache/
+data/eval/sheets/
+
+# M2: only the median seed's weights are committed (the rule reads the bars on it); the other runs keep cards, readings and logs
+models/reader/*/weights.pt
+!models/reader/seed1/weights.pt
+
+# M4 error budget: candidate inventory and the 200 draws (rebuilt by scripts/m4_inventory.py and T-402)
+data/budget/
+
+# M6: the agent database is rebuilt by src/publish_aggregates.py
+agent/aggregates.duckdb
+agent/aggregates.duckdb.wal
+
+# T-801: raw boundaries, fetched by scripts/fetch_geo.sh
+data/geo/geoBoundaries-GTM-ADM2.geojson
+
+# M8 site: packages live in ~/gtm-work/site-deps (site/scripts/install.sh); node_modules is a link to them
+site/node_modules
+site/dist/
+site/test-results/
+site/playwright-report/
+# Lighthouse reports from npm run lighthouse (about 0.5 MB each); the audit cites their numbers
+site/audit/lh/
+# ui-audit screenshots (poster frames, sweep failures, cold states): local evidence, numbers in ui-audit.md
+site/audit/poster/
+site/audit/sweep/
+site/audit/states/

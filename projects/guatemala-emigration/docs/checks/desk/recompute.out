@@ -1,0 +1,44 @@
+cells in both sets: 0
+
+== OLD key: sha256 c57d6552d9f57727a7ca3a753bf2da2872e2a3d4b4e71e4db19b9f31575c17b4
+decoy gate vis [('columns_test', '155 of 194', 'masked'), ('columns_validation', '153 of 181', 'masked')]
+decoy gate qw [('columns_test', '192 of 194', 'counts'), ('columns_validation', '177 of 181', 'counts')]
+Claude sheets that count: (274, 288)
+columns_test: 120 columns, 1941 cells; accepted 76 columns, 1139 cells; accepted cells wrong 2 [('A5|Retalhuleu|2|causa_tiene_que_trabajar', 9, 12), ('A5|Retalhuleu|4|causa_tiene_que_trabajar', 9, 6)]
+   unaccepted columns: no agreed value on some cell / full but sum fails: (43, 1) | cells with 2+ counting readings before Claude: 0 | cells missing Qwen, Claude reading: (39, 119)
+columns_validation: 120 columns, 1809 cells; accepted 80 columns, 1142 cells; accepted cells wrong 0 []
+   unaccepted columns: no agreed value on some cell / full but sum fails: (39, 1) | cells with 2+ counting readings before Claude: 0 | cells missing Qwen, Claude reading: (43, 138)
+accept flags differing from reports/desk/columns.csv: 0 of 240
+disagreements: 4
+   ('A11|Quiché|1|desocupada_primera_vez', None, 7, 9, 9)
+   ('A4|Sololá|10|esc_superior', None, 1, 7, 7)
+   ('A8|Quiché|11|r02_minas_canteras', None, 7, 9, 9)
+   ('C2|Chimaltenango|14|actividad_economica_urbana', None, 1, 7, 7)
+
+== CORRECTED key: sha256 0892693e79d81bfdeae57ca4b3c7548da3902c13ad6078fe6db4b702c3414935
+decoy gate vis [('columns_test', '155 of 194', 'masked'), ('columns_validation', '153 of 181', 'masked')]
+decoy gate qw [('columns_test', '192 of 194', 'counts'), ('columns_validation', '177 of 181', 'counts')]
+Claude sheets that count: (274, 288)
+columns_test: 120 columns, 1941 cells; accepted 76 columns, 1139 cells; accepted cells wrong 0 []
+   unaccepted columns: no agreed value on some cell / full but sum fails: (43, 1) | cells with 2+ counting readings before Claude: 0 | cells missing Qwen, Claude reading: (39, 119)
+columns_validation: 120 columns, 1809 cells; accepted 80 columns, 1142 cells; accepted cells wrong 0 []
+   unaccepted columns: no agreed value on some cell / full but sum fails: (39, 1) | cells with 2+ counting readings before Claude: 0 | cells missing Qwen, Claude reading: (43, 138)
+disagreements: 4
+   ('A11|Quiché|1|desocupada_primera_vez', None, 7, 9, 9)
+   ('A4|Sololá|10|esc_superior', None, 1, 7, 7)
+   ('A8|Quiché|11|r02_minas_canteras', None, 7, 9, 9)
+   ('C2|Chimaltenango|14|actividad_economica_urbana', None, 1, 7, 7)
+
+== D3
+same cells in all files: True
+attempt 1: empty answers 4 judge 'unclear' 0 agree 0 of 4, Wilson (0.0, 0.4899)
+attempt 2: agree 4 of 4 Wilson (0.5101, 1.0) ; same cause 3 ; causes ['faint_ink']
+numbers in notes not given by a reader: []
+explainer seconds 63.3 tokens out 519 to 1303
+M1 cost inputs {'vision_ocr': 4.4, 'qwen': 1483.4, 'row_qwen': 1873.6} 81.9 sum Vision+Qwen 1487.8 M1 accepted 76 80
+pass A inputs hash 7fb107b81f3cfc44937a6514e14acb391ee42f9fecb54c58f6f9e0b49c4212ce
+crop bytes = read list = run records: True
+hash config/desk_explain_prompt.txt True
+hash data/eval/desk/disagreements.jsonl True
+hash data/eval/desk/explanations.jsonl True
+hash docs/prompts/desk-judge.md True

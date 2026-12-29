@@ -1,0 +1,13 @@
+ine_2002_report:
+  title: "Censos Nacionales XI de Población y VI de Habitación 2002: Características de la población y de los locales de habitación censados"
+  publisher: INE Guatemala (with UNFPA), July 2003
+  url: https://www.ine.gob.gt/sistema/uploads/2014/02/20/jZqeGe1H9WdUDngYXkWt3GIhUUQCukcg.pdf
+  sha256_prefix: 5ecb14a493961466
+  redistribute_pdf: false
+  crops_on_site: true      # cell crops with citation; terms of use not verified; cite INE
+ine_2018_microdata:
+  publisher: INE Guatemala, Censo 2018
+  in_repo: aggregates only
+boundaries:
+  preferred: geoBoundaries gbOpen, Guatemala ADM2
+  licence_required: open (CC BY 4.0, ODbL or public domain); otherwise stop

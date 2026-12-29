@@ -1,0 +1,36 @@
+{
+ "schema_version": "1.0",
+ "answer_id": "a-a934f680e8a09034",
+ "qid": "q026",
+ "as_of": "2026-12-19",
+ "pipeline": {
+  "model": "qwen/qwen4-35b-a3b",
+  "tool_calls": 3,
+  "recorded": true
+ },
+ "language": "en",
+ "refused": false,
+ "refusal_reason": null,
+ "closest_honest_answer": null,
+ "answer_short": "Table A9 of the printed 2002 census report gives 3287 for workers in unskilled occupations (o09_no_calificados) in Santa Cruz Verapaz, Alta Verapaz.",
+ "claims": [
+  {
+   "text": "The accepted cell for the variable o09_no_calificados in table A9 for Santa Cruz Verapaz (municipality code 1602, department of Alta Verapaz) is 3287, on page 136 of the printed report, with the status 'verificado: suma de municipios = departamento'.",
+   "citation_ids": [
+    "C3"
+   ],
+   "numbers_checked": true
+  }
+ ],
+ "citations": [
+  {
+   "id": "C3",
+   "kind": "scan_cell",
+   "source": "INE 2002 report",
+   "locator": "A9|1602|o09_no_calificados",
+   "page": 136,
+   "crop": null,
+   "status": "verificado: suma de municipios = departamento"
+  }
+ ]
+}

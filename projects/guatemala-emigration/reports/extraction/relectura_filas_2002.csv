@@ -1,0 +1,397 @@
+grupo,cuadro,departamento,fila,variable,pagina_pdf,valor_publicado,lector_a,lector_b
+control,A2,Baja Verapaz,0,poblacion_total,80,47274,47274,47274
+control,A2,Baja Verapaz,0,indigena,80,10617,10617,10617
+control,A2,Baja Verapaz,0,no_indigena,80,36657,36657,36657
+control,A2,Baja Verapaz,0,pert_maya,80,10330,10330,10330
+control,A2,Baja Verapaz,0,pert_xinka,80,19,19,19
+control,A2,Baja Verapaz,0,pert_garifuna,80,18,18,18
+control,A2,Baja Verapaz,0,pert_ladina,80,36872,36872,36872
+control,A2,Baja Verapaz,0,pert_otra,80,35,35,35
+control,A2,Baja Verapaz,0,idioma_total_3mas,80,43373,43373,43373
+control,A2,Baja Verapaz,0,idioma_maya,80,7477,7477,7477
+control,A2,Baja Verapaz,0,idioma_xinka,80,5,5,5
+control,A2,Baja Verapaz,0,idioma_garifuna,80,20,20,20
+control,A2,Baja Verapaz,0,idioma_espanol,80,35856,35856,35856
+control,A2,Baja Verapaz,0,idioma_otro,80,15,15,15
+objetivo,A2,Baja Verapaz,2,poblacion_total,80,31168,31168,31168
+objetivo,A2,Baja Verapaz,2,indigena,80,25500,25500,25500
+objetivo,A2,Baja Verapaz,2,no_indigena,80,5668,5668,5668
+objetivo,A2,Baja Verapaz,2,pert_maya,80,25591,25591,25591
+objetivo,A2,Baja Verapaz,2,pert_xinka,80,1,1,1
+objetivo,A2,Baja Verapaz,2,pert_garifuna,80,0,0,0
+objetivo,A2,Baja Verapaz,2,pert_ladina,80,5572,5572,5572
+objetivo,A2,Baja Verapaz,2,pert_otra,80,4,4,4
+objetivo,A2,Baja Verapaz,2,idioma_total_3mas,80,28351,28351,28351
+objetivo,A2,Baja Verapaz,2,idioma_maya,80,18560,18560,18560
+objetivo,A2,Baja Verapaz,2,idioma_xinka,80,1,1,1
+objetivo,A2,Baja Verapaz,2,idioma_garifuna,80,1,1,1
+objetivo,A2,Baja Verapaz,2,idioma_espanol,80,9780,9780,9780
+objetivo,A2,Baja Verapaz,2,idioma_otro,80,6,9,9
+control,A2,Baja Verapaz,4,poblacion_total,80,11338,1338,1338
+control,A2,Baja Verapaz,4,indigena,80,1032,1032,1032
+control,A2,Baja Verapaz,4,no_indigena,80,10306,10306,10306
+control,A2,Baja Verapaz,4,pert_maya,80,992,992,992
+control,A2,Baja Verapaz,4,pert_xinka,80,4,4,4
+control,A2,Baja Verapaz,4,pert_garifuna,80,0,0,0
+control,A2,Baja Verapaz,4,pert_ladina,80,10342,10342,10342
+control,A2,Baja Verapaz,4,pert_otra,80,0,0,0
+control,A2,Baja Verapaz,4,idioma_total_3mas,80,10473,10473,10473
+control,A2,Baja Verapaz,4,idioma_maya,80,738,738,738
+control,A2,Baja Verapaz,4,idioma_xinka,80,2,2,2
+control,A2,Baja Verapaz,4,idioma_garifuna,80,1,1,1
+control,A2,Baja Verapaz,4,idioma_espanol,80,9730,9730,9730
+control,A2,Baja Verapaz,4,idioma_otro,80,2,2,2
+objetivo,A2,Baja Verapaz,7,poblacion_total,80,33366,33366,33366
+objetivo,A2,Baja Verapaz,7,indigena,80,30964,30964,30964
+objetivo,A2,Baja Verapaz,7,no_indigena,80,2402,2402,2402
+objetivo,A2,Baja Verapaz,7,pert_maya,80,30876,30876,30876
+objetivo,A2,Baja Verapaz,7,pert_xinka,80,0,0,0
+objetivo,A2,Baja Verapaz,7,pert_garifuna,80,0,0,0
+objetivo,A2,Baja Verapaz,7,pert_ladina,80,2483,2483,2483
+objetivo,A2,Baja Verapaz,7,pert_otra,80,7,7,7
+objetivo,A2,Baja Verapaz,7,idioma_total_3mas,80,29424,29424,29424
+objetivo,A2,Baja Verapaz,7,idioma_maya,80,25019,25019,25019
+objetivo,A2,Baja Verapaz,7,idioma_xinka,80,0,0,0
+objetivo,A2,Baja Verapaz,7,idioma_garifuna,80,0,0,0
+objetivo,A2,Baja Verapaz,7,idioma_espanol,80,4399,4399,4399
+objetivo,A2,Baja Verapaz,7,idioma_otro,80,9,6,6
+control,A5,Quetzaltenango,5,asist_total_7mas,102,14629,14629,14629
+control,A5,Quetzaltenango,5,asist_publico,102,5425,5425,5425
+control,A5,Quetzaltenango,5,asist_privado,102,944,944,944
+control,A5,Quetzaltenango,5,no_asistio,102,8260,8260,8260
+control,A5,Quetzaltenango,5,inasist_total_7_14,102,220,220,220
+control,A5,Quetzaltenango,5,causa_falta_dinero,102,61,61,61
+control,A5,Quetzaltenango,5,causa_tiene_que_trabajar,102,9,9,9
+control,A5,Quetzaltenango,5,causa_no_hay_escuela,102,0,0,0
+control,A5,Quetzaltenango,5,causa_padres_no_quieren,102,10,10,10
+control,A5,Quetzaltenango,5,causa_quehaceres_hogar,102,17,17,17
+control,A5,Quetzaltenango,5,causa_no_le_gusta,102,98,98,98
+control,A5,Quetzaltenango,5,causa_ya_termino,102,1,1,1
+control,A5,Quetzaltenango,5,causa_otra,102,24,24,24
+control,A5,Quetzaltenango,8,asist_total_7mas,102,31861,31861,31861
+control,A5,Quetzaltenango,8,asist_publico,102,9034,9034,9034
+control,A5,Quetzaltenango,8,asist_privado,102,1831,1831,1831
+control,A5,Quetzaltenango,8,no_asistio,102,20996,20996,20996
+control,A5,Quetzaltenango,8,inasist_total_7_14,102,1340,1340,1340
+control,A5,Quetzaltenango,8,causa_falta_dinero,102,465,465,465
+control,A5,Quetzaltenango,8,causa_tiene_que_trabajar,102,89,89,89
+control,A5,Quetzaltenango,8,causa_no_hay_escuela,102,13,13,13
+control,A5,Quetzaltenango,8,causa_padres_no_quieren,102,79,79,79
+control,A5,Quetzaltenango,8,causa_quehaceres_hogar,102,78,78,78
+control,A5,Quetzaltenango,8,causa_no_le_gusta,102,472,472,472
+control,A5,Quetzaltenango,8,causa_ya_termino,102,8,8,8
+control,A5,Quetzaltenango,8,causa_otra,102,136,136,136
+objetivo,A5,Quetzaltenango,10,asist_total_7mas,102,12524,12524,12524
+objetivo,A5,Quetzaltenango,10,asist_publico,102,4579,4579,4579
+objetivo,A5,Quetzaltenango,10,asist_privado,102,878,878,878
+objetivo,A5,Quetzaltenango,10,no_asistio,102,7067,7067,7067
+objetivo,A5,Quetzaltenango,10,inasist_total_7_14,102,203,203,203
+objetivo,A5,Quetzaltenango,10,causa_falta_dinero,102,53,53,53
+objetivo,A5,Quetzaltenango,10,causa_tiene_que_trabajar,102,13,13,13
+objetivo,A5,Quetzaltenango,10,causa_no_hay_escuela,102,0,0,0
+objetivo,A5,Quetzaltenango,10,causa_padres_no_quieren,102,8,8,8
+objetivo,A5,Quetzaltenango,10,causa_quehaceres_hogar,102,5,5,5
+objetivo,A5,Quetzaltenango,10,causa_no_le_gusta,102,79,79,79
+objetivo,A5,Quetzaltenango,10,causa_ya_termino,102,2,2,2
+objetivo,A5,Quetzaltenango,10,causa_otra,102,46,43,43
+objetivo,A5,Quetzaltenango,17,asist_total_7mas,102,5899,5899,5899
+objetivo,A5,Quetzaltenango,17,asist_publico,102,2136,2136,2136
+objetivo,A5,Quetzaltenango,17,asist_privado,102,167,167,167
+objetivo,A5,Quetzaltenango,17,no_asistio,102,3596,3596,3596
+objetivo,A5,Quetzaltenango,17,inasist_total_7_14,102,70,70,70
+objetivo,A5,Quetzaltenango,17,causa_falta_dinero,102,5,5,5
+objetivo,A5,Quetzaltenango,17,causa_tiene_que_trabajar,102,1,1,1
+objetivo,A5,Quetzaltenango,17,causa_no_hay_escuela,102,0,0,0
+objetivo,A5,Quetzaltenango,17,causa_padres_no_quieren,102,1,1,1
+objetivo,A5,Quetzaltenango,17,causa_quehaceres_hogar,102,1,1,1
+objetivo,A5,Quetzaltenango,17,causa_no_le_gusta,102,53,53,53
+objetivo,A5,Quetzaltenango,17,causa_ya_termino,102,0,0,0
+objetivo,A5,Quetzaltenango,17,causa_otra,102,6,9,9
+control,A5,Retalhuleu,1,asist_total_7mas,102,17434,17434,17434
+control,A5,Retalhuleu,1,asist_publico,102,4926,4926,4926
+control,A5,Retalhuleu,1,asist_privado,102,583,583,583
+control,A5,Retalhuleu,1,no_asistio,102,11925,11925,11925
+control,A5,Retalhuleu,1,inasist_total_7_14,102,565,565,565
+control,A5,Retalhuleu,1,causa_falta_dinero,102,171,171,171
+control,A5,Retalhuleu,1,causa_tiene_que_trabajar,102,29,29,29
+control,A5,Retalhuleu,1,causa_no_hay_escuela,102,16,16,16
+control,A5,Retalhuleu,1,causa_padres_no_quieren,102,55,55,55
+control,A5,Retalhuleu,1,causa_quehaceres_hogar,102,13,13,13
+control,A5,Retalhuleu,1,causa_no_le_gusta,102,199,199,199
+control,A5,Retalhuleu,1,causa_ya_termino,102,1,1,1
+control,A5,Retalhuleu,1,causa_otra,102,81,81,81
+objetivo,A5,Retalhuleu,2,asist_total_7mas,102,8412,8412,8412
+objetivo,A5,Retalhuleu,2,asist_publico,102,2595,2595,2595
+objetivo,A5,Retalhuleu,2,asist_privado,102,237,237,237
+objetivo,A5,Retalhuleu,2,no_asistio,102,5580,5580,5580
+objetivo,A5,Retalhuleu,2,inasist_total_7_14,102,202,202,202
+objetivo,A5,Retalhuleu,2,causa_falta_dinero,102,53,53,53
+objetivo,A5,Retalhuleu,2,causa_tiene_que_trabajar,102,12,9,9
+objetivo,A5,Retalhuleu,2,causa_no_hay_escuela,102,1,1,1
+objetivo,A5,Retalhuleu,2,causa_padres_no_quieren,102,20,20,20
+objetivo,A5,Retalhuleu,2,causa_quehaceres_hogar,102,8,8,8
+objetivo,A5,Retalhuleu,2,causa_no_le_gusta,102,53,53,53
+objetivo,A5,Retalhuleu,2,causa_ya_termino,102,8,8,8
+objetivo,A5,Retalhuleu,2,causa_otra,102,50,50,50
+control,A5,Retalhuleu,3,asist_total_7mas,102,6406,6406,6406
+control,A5,Retalhuleu,3,asist_publico,102,1933,1933,1933
+control,A5,Retalhuleu,3,asist_privado,102,193,193,193
+control,A5,Retalhuleu,3,no_asistio,102,4280,4280,4280
+control,A5,Retalhuleu,3,inasist_total_7_14,102,161,161,161
+control,A5,Retalhuleu,3,causa_falta_dinero,102,72,72,72
+control,A5,Retalhuleu,3,causa_tiene_que_trabajar,102,2,2,2
+control,A5,Retalhuleu,3,causa_no_hay_escuela,102,1,1,1
+control,A5,Retalhuleu,3,causa_padres_no_quieren,102,20,20,20
+control,A5,Retalhuleu,3,causa_quehaceres_hogar,102,5,5,5
+control,A5,Retalhuleu,3,causa_no_le_gusta,102,42,42,42
+control,A5,Retalhuleu,3,causa_ya_termino,102,0,0,0
+control,A5,Retalhuleu,3,causa_otra,102,19,19,19
+objetivo,A5,Retalhuleu,4,asist_total_7mas,102,13888,13888,13888
+objetivo,A5,Retalhuleu,4,asist_publico,102,3760,3760,3760
+objetivo,A5,Retalhuleu,4,asist_privado,102,1019,1019,1019
+objetivo,A5,Retalhuleu,4,no_asistio,102,9109,9109,9109
+objetivo,A5,Retalhuleu,4,inasist_total_7_14,102,295,295,295
+objetivo,A5,Retalhuleu,4,causa_falta_dinero,102,101,101,101
+objetivo,A5,Retalhuleu,4,causa_tiene_que_trabajar,102,6,9,9
+objetivo,A5,Retalhuleu,4,causa_no_hay_escuela,102,0,0,0
+objetivo,A5,Retalhuleu,4,causa_padres_no_quieren,102,20,20,20
+objetivo,A5,Retalhuleu,4,causa_quehaceres_hogar,102,6,6,6
+objetivo,A5,Retalhuleu,4,causa_no_le_gusta,102,77,77,77
+objetivo,A5,Retalhuleu,4,causa_ya_termino,102,1,1,1
+objetivo,A5,Retalhuleu,4,causa_otra,102,81,81,81
+control,A8,San Marcos,2,total,127,3332,3332,3332
+control,A8,San Marcos,2,r01_agricultura_caza_silvicultura_pesca,127,2190,2190,2190
+control,A8,San Marcos,2,r02_minas_canteras,127,0,0,0
+control,A8,San Marcos,2,r03_industria_manufacturera,127,270,270,270
+control,A8,San Marcos,2,r04_electricidad_gas_agua,127,6,6,6
+control,A8,San Marcos,2,r05_construccion,127,158,158,158
+control,A8,San Marcos,2,r06_comercio_restaurantes_hoteles,127,253,253,253
+control,A8,San Marcos,2,r07_transporte_almacenamiento_comunicaciones,127,128,128,128
+control,A8,San Marcos,2,r08_financieros_seguros_inmuebles_servicios_empresas,127,43,43,43
+control,A8,San Marcos,2,r09_administracion_publica_defensa,127,136,136,136
+control,A8,San Marcos,2,r10_ensenanza,127,52,52,52
+control,A8,San Marcos,2,r11_servicios_comunales_sociales_personales,127,66,66,66
+control,A8,San Marcos,2,r12_organizaciones_extraterritoriales,127,1,1,1
+control,A8,San Marcos,2,r13_no_especificada,127,29,29,29
+control,A8,San Marcos,11,total,127,7447,7447,7447
+control,A8,San Marcos,11,r01_agricultura_caza_silvicultura_pesca,127,6046,6046,6046
+control,A8,San Marcos,11,r02_minas_canteras,127,1,1,1
+control,A8,San Marcos,11,r03_industria_manufacturera,127,258,258,258
+control,A8,San Marcos,11,r04_electricidad_gas_agua,127,4,4,4
+control,A8,San Marcos,11,r05_construccion,127,178,178,178
+control,A8,San Marcos,11,r06_comercio_restaurantes_hoteles,127,278,278,278
+control,A8,San Marcos,11,r07_transporte_almacenamiento_comunicaciones,127,84,84,84
+control,A8,San Marcos,11,r08_financieros_seguros_inmuebles_servicios_empresas,127,38,38,38
+control,A8,San Marcos,11,r09_administracion_publica_defensa,127,62,62,62
+control,A8,San Marcos,11,r10_ensenanza,127,191,191,191
+control,A8,San Marcos,11,r11_servicios_comunales_sociales_personales,127,277,277,277
+control,A8,San Marcos,11,r12_organizaciones_extraterritoriales,127,0,0,0
+control,A8,San Marcos,11,r13_no_especificada,127,30,30,30
+objetivo,A8,San Marcos,20,total,127,3835,3835,3835
+objetivo,A8,San Marcos,20,r01_agricultura_caza_silvicultura_pesca,127,3327,3327,3327
+objetivo,A8,San Marcos,20,r02_minas_canteras,127,0,0,0
+objetivo,A8,San Marcos,20,r03_industria_manufacturera,127,89,89,89
+objetivo,A8,San Marcos,20,r04_electricidad_gas_agua,127,15,15,15
+objetivo,A8,San Marcos,20,r05_construccion,127,61,61,61
+objetivo,A8,San Marcos,20,r06_comercio_restaurantes_hoteles,127,108,108,108
+objetivo,A8,San Marcos,20,r07_transporte_almacenamiento_comunicaciones,127,45,45,45
+objetivo,A8,San Marcos,20,r08_financieros_seguros_inmuebles_servicios_empresas,127,12,12,12
+objetivo,A8,San Marcos,20,r09_administracion_publica_defensa,127,35,35,35
+objetivo,A8,San Marcos,20,r10_ensenanza,127,74,74,74
+objetivo,A8,San Marcos,20,r11_servicios_comunales_sociales_personales,127,60,60,60
+objetivo,A8,San Marcos,20,r12_organizaciones_extraterritoriales,127,0,0,0
+objetivo,A8,San Marcos,20,r13_no_especificada,127,20,9,9
+control,A8,San Marcos,21,total,127,3935,3935,3935
+control,A8,San Marcos,21,r01_agricultura_caza_silvicultura_pesca,127,1844,1844,1844
+control,A8,San Marcos,21,r02_minas_canteras,127,23,23,23
+control,A8,San Marcos,21,r03_industria_manufacturera,127,323,323,323
+control,A8,San Marcos,21,r04_electricidad_gas_agua,127,41,41,41
+control,A8,San Marcos,21,r05_construccion,127,254,254,254
+control,A8,San Marcos,21,r06_comercio_restaurantes_hoteles,127,752,752,752
+control,A8,San Marcos,21,r07_transporte_almacenamiento_comunicaciones,127,236,236,236
+control,A8,San Marcos,21,r08_financieros_seguros_inmuebles_servicios_empresas,127,93,93,93
+control,A8,San Marcos,21,r09_administracion_publica_defensa,127,67,67,67
+control,A8,San Marcos,21,r10_ensenanza,127,76,76,76
+control,A8,San Marcos,21,r11_servicios_comunales_sociales_personales,127,191,191,191
+control,A8,San Marcos,21,r12_organizaciones_extraterritoriales,127,1,1,1
+control,A8,San Marcos,21,r13_no_especificada,127,34,34,34
+objetivo,A8,San Marcos,25,total,127,1305,1305,1305
+objetivo,A8,San Marcos,25,r01_agricultura_caza_silvicultura_pesca,127,894,894,894
+objetivo,A8,San Marcos,25,r02_minas_canteras,127,1,1,1
+objetivo,A8,San Marcos,25,r03_industria_manufacturera,127,194,194,194
+objetivo,A8,San Marcos,25,r04_electricidad_gas_agua,127,0,0,0
+objetivo,A8,San Marcos,25,r05_construccion,127,38,38,38
+objetivo,A8,San Marcos,25,r06_comercio_restaurantes_hoteles,127,64,64,64
+objetivo,A8,San Marcos,25,r07_transporte_almacenamiento_comunicaciones,127,21,21,21
+objetivo,A8,San Marcos,25,r08_financieros_seguros_inmuebles_servicios_empresas,127,6,6,6
+objetivo,A8,San Marcos,25,r09_administracion_publica_defensa,127,19,19,19
+objetivo,A8,San Marcos,25,r10_ensenanza,127,34,34,34
+objetivo,A8,San Marcos,25,r11_servicios_comunales_sociales_personales,127,26,26,26
+objetivo,A8,San Marcos,25,r12_organizaciones_extraterritoriales,127,0,0,0
+objetivo,A8,San Marcos,25,r13_no_especificada,127,0,8,8
+objetivo,A8,San Marcos,26,total,127,1522,1522,1522
+objetivo,A8,San Marcos,26,r01_agricultura_caza_silvicultura_pesca,127,589,589,589
+objetivo,A8,San Marcos,26,r02_minas_canteras,127,26,26,26
+objetivo,A8,San Marcos,26,r03_industria_manufacturera,127,67,67,67
+objetivo,A8,San Marcos,26,r04_electricidad_gas_agua,127,15,15,15
+objetivo,A8,San Marcos,26,r05_construccion,127,364,364,364
+objetivo,A8,San Marcos,26,r06_comercio_restaurantes_hoteles,127,155,155,155
+objetivo,A8,San Marcos,26,r07_transporte_almacenamiento_comunicaciones,127,86,86,86
+objetivo,A8,San Marcos,26,r08_financieros_seguros_inmuebles_servicios_empresas,127,32,32,32
+objetivo,A8,San Marcos,26,r09_administracion_publica_defensa,127,27,27,27
+objetivo,A8,San Marcos,26,r10_ensenanza,127,21,21,21
+objetivo,A8,San Marcos,26,r11_servicios_comunales_sociales_personales,127,131,131,131
+objetivo,A8,San Marcos,26,r12_organizaciones_extraterritoriales,127,0,0,0
+objetivo,A8,San Marcos,26,r13_no_especificada,127,6,9,9
+objetivo,D1,Huehuetenango,0,locales_total,215,19584,19584,19584
+objetivo,D1,Huehuetenango,0,locales_colectivos,215,3,3,3
+objetivo,D1,Huehuetenango,0,locales_particulares,215,19581,19581,19581
+objetivo,D1,Huehuetenango,0,poblacion_particulares,215,80652,80652,80652
+objetivo,D1,Huehuetenango,0,poblacion_colectivos,215,633,633,633
+objetivo,D1,Huehuetenango,0,poblacion_sin_local,215,9,9,9
+objetivo,D1,Huehuetenango,0,ocupados_total,215,16040,16040,16040
+objetivo,D1,Huehuetenango,0,ocupados_personas_presentes,215,15378,15378,15378
+objetivo,D1,Huehuetenango,0,ocupados_personas_ausentes,215,331,331,331
+objetivo,D1,Huehuetenango,0,ocupados_uso_temporal,215,331,331,331
+objetivo,D1,Huehuetenango,0,desocupados_total,215,3541,3541,3541
+objetivo,D1,Huehuetenango,0,desocupados_alquilar_vender,215,805,805,805
+objetivo,D1,Huehuetenango,0,desocupados_en_construccion,215,1150,1150,1150
+objetivo,D1,Huehuetenango,0,desocupados_abandonado,215,1580,1586,1586
+objetivo,D1,Huehuetenango,1,locales_total,215,14985,14985,14985
+objetivo,D1,Huehuetenango,1,locales_colectivos,215,1,1,1
+objetivo,D1,Huehuetenango,1,locales_particulares,215,14984,14984,14984
+objetivo,D1,Huehuetenango,1,poblacion_particulares,215,74976,74976,74976
+objetivo,D1,Huehuetenango,1,poblacion_colectivos,215,2,2,2
+objetivo,D1,Huehuetenango,1,poblacion_sin_local,215,0,0,0
+objetivo,D1,Huehuetenango,1,ocupados_total,215,12521,12521,12521
+objetivo,D1,Huehuetenango,1,ocupados_personas_presentes,215,12096,12096,12096
+objetivo,D1,Huehuetenango,1,ocupados_personas_ausentes,215,105,105,105
+objetivo,D1,Huehuetenango,1,ocupados_uso_temporal,215,320,320,320
+objetivo,D1,Huehuetenango,1,desocupados_total,215,2463,2463,2463
+objetivo,D1,Huehuetenango,1,desocupados_alquilar_vender,215,116,116,116
+objetivo,D1,Huehuetenango,1,desocupados_en_construccion,215,376,376,376
+objetivo,D1,Huehuetenango,1,desocupados_abandonado,215,2035,1971,1971
+control,D1,Huehuetenango,2,locales_total,215,3797,3797,3797
+control,D1,Huehuetenango,2,locales_colectivos,215,2,2,2
+control,D1,Huehuetenango,2,locales_particulares,215,3795,3795,3795
+control,D1,Huehuetenango,2,poblacion_particulares,215,15512,15512,15512
+control,D1,Huehuetenango,2,poblacion_colectivos,215,28,28,28
+control,D1,Huehuetenango,2,poblacion_sin_local,215,0,0,0
+control,D1,Huehuetenango,2,ocupados_total,215,2901,2901,2901
+control,D1,Huehuetenango,2,ocupados_personas_presentes,215,2796,2796,2796
+control,D1,Huehuetenango,2,ocupados_personas_ausentes,215,52,52,52
+control,D1,Huehuetenango,2,ocupados_uso_temporal,215,53,53,53
+control,D1,Huehuetenango,2,desocupados_total,215,894,894,894
+control,D1,Huehuetenango,2,desocupados_alquilar_vender,215,78,78,78
+control,D1,Huehuetenango,2,desocupados_en_construccion,215,169,169,169
+control,D1,Huehuetenango,2,desocupados_abandonado,215,647,647,647
+objetivo,D1,Huehuetenango,3,locales_total,215,11138,11138,11138
+objetivo,D1,Huehuetenango,3,locales_colectivos,215,1,1,1
+objetivo,D1,Huehuetenango,3,locales_particulares,215,11137,11137,11137
+objetivo,D1,Huehuetenango,3,poblacion_particulares,215,46397,46397,46397
+objetivo,D1,Huehuetenango,3,poblacion_colectivos,215,10,10,10
+objetivo,D1,Huehuetenango,3,poblacion_sin_local,215,0,0,0
+objetivo,D1,Huehuetenango,3,ocupados_total,215,8082,8082,8082
+objetivo,D1,Huehuetenango,3,ocupados_personas_presentes,215,7588,7588,7588
+objetivo,D1,Huehuetenango,3,ocupados_personas_ausentes,215,187,187,187
+objetivo,D1,Huehuetenango,3,ocupados_uso_temporal,215,307,307,307
+objetivo,D1,Huehuetenango,3,desocupados_total,215,3055,3055,3055
+objetivo,D1,Huehuetenango,3,desocupados_alquilar_vender,215,32,32,32
+objetivo,D1,Huehuetenango,3,desocupados_en_construccion,215,190,190,190
+objetivo,D1,Huehuetenango,3,desocupados_abandonado,215,2835,2833,2833
+objetivo,D1,Huehuetenango,6,locales_total,215,8194,8194,8194
+objetivo,D1,Huehuetenango,6,locales_colectivos,215,4,4,4
+objetivo,D1,Huehuetenango,6,locales_particulares,215,8190,8190,8190
+objetivo,D1,Huehuetenango,6,poblacion_particulares,215,34367,34367,34367
+objetivo,D1,Huehuetenango,6,poblacion_colectivos,215,29,29,29
+objetivo,D1,Huehuetenango,6,poblacion_sin_local,215,1,1,1
+objetivo,D1,Huehuetenango,6,ocupados_total,215,7012,7012,7012
+objetivo,D1,Huehuetenango,6,ocupados_personas_presentes,215,6730,6730,6730
+objetivo,D1,Huehuetenango,6,ocupados_personas_ausentes,215,101,101,101
+objetivo,D1,Huehuetenango,6,ocupados_uso_temporal,215,181,181,181
+objetivo,D1,Huehuetenango,6,desocupados_total,215,1178,1178,1178
+objetivo,D1,Huehuetenango,6,desocupados_alquilar_vender,215,49,49,49
+objetivo,D1,Huehuetenango,6,desocupados_en_construccion,215,169,169,169
+objetivo,D1,Huehuetenango,6,desocupados_abandonado,215,900,960,960
+control,D1,Huehuetenango,12,locales_total,215,4644,4644,4644
+control,D1,Huehuetenango,12,locales_colectivos,215,0,0,0
+control,D1,Huehuetenango,12,locales_particulares,215,4644,4644,4644
+control,D1,Huehuetenango,12,poblacion_particulares,215,21805,21805,21805
+control,D1,Huehuetenango,12,poblacion_colectivos,215,0,0,0
+control,D1,Huehuetenango,12,poblacion_sin_local,215,0,0,0
+control,D1,Huehuetenango,12,ocupados_total,215,3387,3387,3387
+control,D1,Huehuetenango,12,ocupados_personas_presentes,215,3206,3206,3206
+control,D1,Huehuetenango,12,ocupados_personas_ausentes,215,80,80,80
+control,D1,Huehuetenango,12,ocupados_uso_temporal,215,101,101,101
+control,D1,Huehuetenango,12,desocupados_total,215,1257,1257,1257
+control,D1,Huehuetenango,12,desocupados_alquilar_vender,215,21,21,21
+control,D1,Huehuetenango,12,desocupados_en_construccion,215,68,68,68
+control,D1,Huehuetenango,12,desocupados_abandonado,215,1168,1168,1168
+control,D1,Huehuetenango,22,locales_total,215,4702,4702,4702
+control,D1,Huehuetenango,22,locales_colectivos,215,0,0,0
+control,D1,Huehuetenango,22,locales_particulares,215,4702,4702,4702
+control,D1,Huehuetenango,22,poblacion_particulares,215,19367,19367,19367
+control,D1,Huehuetenango,22,poblacion_colectivos,215,0,0,0
+control,D1,Huehuetenango,22,poblacion_sin_local,215,0,0,0
+control,D1,Huehuetenango,22,ocupados_total,215,3700,3700,3700
+control,D1,Huehuetenango,22,ocupados_personas_presentes,215,3062,3062,3062
+control,D1,Huehuetenango,22,ocupados_personas_ausentes,215,185,185,185
+control,D1,Huehuetenango,22,ocupados_uso_temporal,215,453,453,453
+control,D1,Huehuetenango,22,desocupados_total,215,1002,1002,1002
+control,D1,Huehuetenango,22,desocupados_alquilar_vender,215,59,59,59
+control,D1,Huehuetenango,22,desocupados_en_construccion,215,178,178,178
+control,D1,Huehuetenango,22,desocupados_abandonado,215,765,765,765
+control,D1,Huehuetenango,24,locales_total,215,3963,3963,3963
+control,D1,Huehuetenango,24,locales_colectivos,215,1,1,1
+control,D1,Huehuetenango,24,locales_particulares,215,3962,3962,3962
+control,D1,Huehuetenango,24,poblacion_particulares,215,18020,18020,18020
+control,D1,Huehuetenango,24,poblacion_colectivos,215,2,2,2
+control,D1,Huehuetenango,24,poblacion_sin_local,215,0,0,0
+control,D1,Huehuetenango,24,ocupados_total,215,2923,2923,2923
+control,D1,Huehuetenango,24,ocupados_personas_presentes,215,2865,2865,2865
+control,D1,Huehuetenango,24,ocupados_personas_ausentes,215,16,16,16
+control,D1,Huehuetenango,24,ocupados_uso_temporal,215,42,42,42
+control,D1,Huehuetenango,24,desocupados_total,215,1039,1039,1039
+control,D1,Huehuetenango,24,desocupados_alquilar_vender,215,18,18,18
+control,D1,Huehuetenango,24,desocupados_en_construccion,215,78,78,78
+control,D1,Huehuetenango,24,desocupados_abandonado,215,943,943,943
+control,D5,Chiquimula,6,total_viviendas,249,10127,10127,10127
+control,D5,Chiquimula,6,ladrillo_ceramico,249,765,765,765
+control,D5,Chiquimula,6,ladrillo_cemento,249,1991,1991,1991
+control,D5,Chiquimula,6,ladrillo_barro,249,79,79,79
+control,D5,Chiquimula,6,torta_cemento,249,2649,2649,2649
+control,D5,Chiquimula,6,parque,249,0,0,0
+control,D5,Chiquimula,6,madera,249,39,39,39
+control,D5,Chiquimula,6,tierra,249,2773,2773,2773
+control,D5,Chiquimula,6,otro,249,0,0,0
+control,D5,Chiquimula,6,no_establecido,249,1831,1831,1831
+control,D5,Chiquimula,7,total_viviendas,249,3686,3686,3686
+control,D5,Chiquimula,7,ladrillo_ceramico,249,63,63,63
+control,D5,Chiquimula,7,ladrillo_cemento,249,1018,1018,1018
+control,D5,Chiquimula,7,ladrillo_barro,249,70,70,70
+control,D5,Chiquimula,7,torta_cemento,249,1102,1102,1102
+control,D5,Chiquimula,7,parque,249,0,0,0
+control,D5,Chiquimula,7,madera,249,3,3,3
+control,D5,Chiquimula,7,tierra,249,369,369,369
+control,D5,Chiquimula,7,otro,249,0,0,0
+control,D5,Chiquimula,7,no_establecido,249,1061,1061,1061
+objetivo,D5,Chiquimula,8,total_viviendas,249,6025,6025,6025
+objetivo,D5,Chiquimula,8,ladrillo_ceramico,249,79,79,79
+objetivo,D5,Chiquimula,8,ladrillo_cemento,249,1022,1022,1022
+objetivo,D5,Chiquimula,8,ladrillo_barro,249,77,77,77
+objetivo,D5,Chiquimula,8,torta_cemento,249,1275,1275,1275
+objetivo,D5,Chiquimula,8,parque,249,0,0,0
+objetivo,D5,Chiquimula,8,madera,249,6,9,9
+objetivo,D5,Chiquimula,8,tierra,249,2323,2323,2323
+objetivo,D5,Chiquimula,8,otro,249,0,0,0
+objetivo,D5,Chiquimula,8,no_establecido,249,1240,1240,1240
+objetivo,D5,Chiquimula,9,total_viviendas,249,2396,2396,2396
+objetivo,D5,Chiquimula,9,ladrillo_ceramico,249,20,20,20
+objetivo,D5,Chiquimula,9,ladrillo_cemento,249,164,164,164
+objetivo,D5,Chiquimula,9,ladrillo_barro,249,11,11,11
+objetivo,D5,Chiquimula,9,torta_cemento,249,775,775,775
+objetivo,D5,Chiquimula,9,parque,249,0,0,0
+objetivo,D5,Chiquimula,9,madera,249,9,6,6
+objetivo,D5,Chiquimula,9,tierra,249,1015,1015,1015
+objetivo,D5,Chiquimula,9,otro,249,0,0,0
+objetivo,D5,Chiquimula,9,no_establecido,249,405,405,405

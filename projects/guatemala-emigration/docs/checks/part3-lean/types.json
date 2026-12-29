@@ -1,0 +1,47 @@
+{
+ "household_types_chosen": [
+  3
+ ],
+ "deletions_with_three_stable": 18,
+ "without_add_back": {
+  "k": 3,
+  "stable": true,
+  "ari": 0.993
+ },
+ "ari_left_out_min": 0.98,
+ "ari_departments_resampled": [
+  0.939,
+  0.984,
+  0.999
+ ],
+ "departments_above_without_add_back": [
+  4,
+  5
+ ],
+ "municipal": {
+  "published": {
+   "deletions_not_stable": 18,
+   "agreement_with_full_types": [
+    0.1,
+    1.0
+   ],
+   "deletions_agreement_0.8": 15,
+   "deletions_bootstrap_covers_1": 14,
+   "deletions_two_types_0.8": 8,
+   "names_differ": 0
+  },
+  "longer": {
+   "deletions_not_stable": 18,
+   "agreement_with_full_types": [
+    0.18,
+    1.0
+   ],
+   "deletions_agreement_0.8": 11,
+   "deletions_bootstrap_covers_1": 17,
+   "deletions_on_the_other_split": 7,
+   "deletions_two_types_0.8": 11,
+   "names_differ": 0
+  }
+ },
+ "deletions_both_searches_cover_1": 14
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "page": 79,
+  "image": "/replay/p079.webp",
+  "threshold": 0.93,
+  "run_id": "r-0a1b2c3d4e5f",
+  "steps": [
+    {
+      "cell_id": "A2|Huehuetenango|0|idioma_garifuna",
+      "box": [
+        0.612,
+        0.233,
+        0.664,
+        0.2514
+      ],
+      "outcome": "accepted_agreement",
+      "readings": {
+        "network": "9",
+        "vision_ocr": "6",
+        "qwen": "9"
+      },
+      "explanation_cause": "faint_ink",
+      "column_closed": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+test,model,holm_under_0.05
+rank,a,True
+rank inside departments,d,False
+rank inside departments,e,False
+challenger,M,False
+rank inside departments,c,False
+rank inside departments,e_lineal,False
+deviance,e,False
+any_date,a,False

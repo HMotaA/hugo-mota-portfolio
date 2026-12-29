@@ -1,0 +1,1 @@
+This image shows one number from a printed statistics table. Reply with the number only (digits and commas), nothing else.

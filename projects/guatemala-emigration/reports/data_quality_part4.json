@@ -1,0 +1,222 @@
+{
+  "audit": "Part 3 step 3.2 / Part 4 step 1 (data-audit phase A), 2026-12-13. National aggregate queries only (DuckDB over the raw CSVs, which stay outside the repo, D-03). No outcome rate computed.",
+  "files": {
+    "PERSONA - BDP.csv": {
+      "sha256": "c202561e82a5931bd4ffc6b1320659f313990b0311b4843b9ca7943d95a2c4df",
+      "bytes": 3181672941,
+      "ine_published_sha256": "da9c7b33f96cb695ac51df914f1c3988b38f1053e0de1ad91515ceb4bfae483e",
+      "ine_published_bytes": 3510737511,
+      "matches_ine_published_hash": false,
+      "rows": 14901286,
+      "columns": 85,
+      "content_check": {
+        "against": "INE Cuadro A1 (population by sex, five-year age band, area)",
+        "municipalities_total_and_men": {
+          "compared": 340,
+          "disagree": 0
+        },
+        "departments_by_sex": {
+          "compared": 22,
+          "disagree": 0
+        },
+        "departments_by_age_band": {
+          "compared": 462,
+          "disagree": 0
+        }
+      }
+    },
+    "HOGAR_BDP.csv": {
+      "sha256": "acefbcc15c8b859eded4b8bc0101bde5c6c513a4dcdd57dcfab325dcc84ceef2",
+      "rows": 3275931,
+      "note": "D-02"
+    },
+    "MIGRACION_BDP.csv": {
+      "sha256": "b864f7c65c38735aa75bb30c37366fcb7889a1a86cbad1378572911e48f2c88a",
+      "rows": 242203,
+      "matches_ine_published_hash": true
+    },
+    "VIVIENDA_BDP.csv": {
+      "sha256": "235f0e8f1d3f95c06553a38c2c5c1ad67b5565b2f3fe97bafbe2898235f0005f",
+      "ine_published_sha256": "9c9bd9b17043a1c79bdf487fc6c53ecac6eec63c42bdf1d14b161a49a7b92422",
+      "matches_ine_published_hash": false,
+      "note": "used only for this audit's dwelling-type check (D-24)"
+    }
+  },
+  "keys": {
+    "household_duplicate_keys": 0,
+    "persons_not_in_a_household": {
+      "total": 43752,
+      "all_pcp5_15": true
+    },
+    "households_without_persons": 0,
+    "heads_per_household": {
+      "1": 3275931
+    },
+    "total_pers_equals_person_rows": {
+      "equal": 3275931,
+      "differ": 0
+    },
+    "pei2e_equals_emigrant_rows": {
+      "equal": 3275931,
+      "differ": 0
+    }
+  },
+  "dwellings": {
+    "households_by_pcv1": {
+      "1": 3096387,
+      "2": 52732,
+      "3": 44602,
+      "4": 57864,
+      "5": 23774,
+      "6": 572
+    },
+    "persons_by_pcv1": {
+      "1": 14144803,
+      "10": 42536,
+      "11": 1216,
+      "2": 168963,
+      "3": 153501,
+      "4": 279110,
+      "5": 108557,
+      "6": 2600
+    }
+  },
+  "codes": {
+    "area": {
+      "1": 8024508,
+      "2": 6876778
+    },
+    "pcp5": {
+      "1": 3275931,
+      "10": 45124,
+      "11": 300992,
+      "12": 17555,
+      "13": 4324,
+      "14": 92154,
+      "15": 43752,
+      "2": 2327193,
+      "3": 6980526,
+      "4": 105995,
+      "5": 333168,
+      "6": 1034916,
+      "7": 152541,
+      "8": 137623,
+      "9": 49492
+    },
+    "pcp6": {
+      "1": 7223096,
+      "2": 7678190
+    },
+    "pcp12": {
+      "1": 6207503,
+      "2": 19529,
+      "3": 264167,
+      "4": 27647,
+      "5": 8346120,
+      "6": 36320
+    },
+    "pcp15": {
+      "": 1334389,
+      "1": 124338,
+      "10": 1054818,
+      "11": 411089,
+      "12": 590641,
+      "13": 2011,
+      "14": 10787,
+      "15": 133074,
+      "16": 166261,
+      "17": 1127387,
+      "18": 6528,
+      "19": 4155,
+      "2": 55290,
+      "20": 3009,
+      "21": 72436,
+      "22": 5125,
+      "23": 2755,
+      "24": 2856,
+      "25": 9488838,
+      "26": 7824,
+      "27": 2216,
+      "28": 26542,
+      "3": 10145,
+      "4": 16663,
+      "5": 21550,
+      "6": 58592,
+      "7": 406,
+      "8": 114997,
+      "9": 32568,
+      "98": 13996
+    },
+    "pcp17a": {
+      "": 1334389,
+      "1": 2777739,
+      "2": 625829,
+      "3": 5863497,
+      "4": 3615461,
+      "5": 618880,
+      "6": 57482,
+      "7": 8009
+    }
+  },
+  "ages": {
+    "pcp7_min_max": [
+      0,
+      124
+    ],
+    "pcp7_100_plus": 1173,
+    "pei4_min_max": [
+      0,
+      106
+    ],
+    "pei4_90_plus": 38,
+    "pei4_90_plus_by_age": {
+      "90": 8,
+      "91": 2,
+      "92": 5,
+      "94": 1,
+      "95": 1,
+      "96": 1,
+      "97": 2,
+      "98": 5,
+      "99": 1,
+      "100": 5,
+      "101": 1,
+      "102": 4,
+      "103": 1,
+      "106": 1
+    }
+  },
+  "emigrants": {
+    "by_sex": {
+      "1": 187756,
+      "2": 54447
+    },
+    "by_year": {
+      "2002": 5980,
+      "2003": 8848,
+      "2004": 8254,
+      "2005": 9891,
+      "2006": 9326,
+      "2007": 7180,
+      "2008": 13584,
+      "2009": 5982,
+      "2010": 10383,
+      "2011": 7153,
+      "2012": 11519,
+      "2013": 15708,
+      "2014": 18673,
+      "2015": 21874,
+      "2016": 27182,
+      "2017": 24661,
+      "2018": 23637,
+      "9999": 12368
+    },
+    "households_unlisted": {
+      "households": 30076,
+      "emigrants": 58866
+    },
+    "households_pei1_yes_none_listed": 27212
+  },
+  "skip_logic": "PCP15 and PCP17_A are blank exactly for ages 0-3 (asked from age 4); tested",
+  "outside_check_f1": "No INE table of households by number of emigrants is on this machine; F1 stays open (downloading one needs the owner's word)"
+}

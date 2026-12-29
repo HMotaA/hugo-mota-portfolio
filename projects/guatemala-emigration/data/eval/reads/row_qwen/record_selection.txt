@@ -1,0 +1,2355 @@
+A10|141|Escuintla|0
+A10|141|Escuintla|1
+A10|141|Escuintla|10
+A10|141|Escuintla|11
+A10|141|Escuintla|12
+A10|141|Escuintla|2
+A10|141|Escuintla|3
+A10|141|Escuintla|4
+A10|141|Escuintla|5
+A10|141|Escuintla|6
+A10|141|Escuintla|7
+A10|141|Escuintla|8
+A10|141|Escuintla|9
+A10|141|Santa Rosa|0
+A10|141|Santa Rosa|1
+A10|141|Santa Rosa|10
+A10|141|Santa Rosa|11
+A10|141|Santa Rosa|12
+A10|141|Santa Rosa|13
+A10|141|Santa Rosa|2
+A10|141|Santa Rosa|3
+A10|141|Santa Rosa|4
+A10|141|Santa Rosa|5
+A10|141|Santa Rosa|6
+A10|141|Santa Rosa|7
+A10|141|Santa Rosa|8
+A10|141|Santa Rosa|9
+A10|141|Sololá|0
+A10|141|Sololá|1
+A10|141|Sololá|10
+A10|141|Sololá|11
+A10|141|Sololá|12
+A10|141|Sololá|13
+A10|141|Sololá|14
+A10|141|Sololá|15
+A10|141|Sololá|16
+A10|141|Sololá|17
+A10|141|Sololá|18
+A10|141|Sololá|2
+A10|141|Sololá|3
+A10|141|Sololá|4
+A10|141|Sololá|5
+A10|141|Sololá|6
+A10|141|Sololá|7
+A10|141|Sololá|8
+A10|141|Sololá|9
+A10|141|Totonicapán|0
+A10|141|Totonicapán|1
+A10|141|Totonicapán|2
+A10|141|Totonicapán|3
+A10|141|Totonicapán|4
+A10|141|Totonicapán|5
+A10|141|Totonicapán|6
+A10|141|Totonicapán|7
+A10|142|Quetzaltenango|1
+A10|142|Quetzaltenango|10
+A10|142|Quetzaltenango|13
+A10|142|Quetzaltenango|14
+A10|142|Quetzaltenango|15
+A10|142|Quetzaltenango|16
+A10|142|Quetzaltenango|17
+A10|142|Quetzaltenango|2
+A10|142|Quetzaltenango|20
+A10|142|Quetzaltenango|5
+A10|142|Quetzaltenango|6
+A10|142|Quetzaltenango|7
+A10|142|Retalhuleu|1
+A10|142|Retalhuleu|3
+A10|142|Retalhuleu|4
+A10|142|Retalhuleu|7
+A10|142|Retalhuleu|8
+A10|142|Suchitepéquez|0
+A10|142|Suchitepéquez|1
+A10|142|Suchitepéquez|10
+A10|142|Suchitepéquez|11
+A10|142|Suchitepéquez|12
+A10|142|Suchitepéquez|13
+A10|142|Suchitepéquez|14
+A10|142|Suchitepéquez|15
+A10|142|Suchitepéquez|16
+A10|142|Suchitepéquez|17
+A10|142|Suchitepéquez|18
+A10|142|Suchitepéquez|19
+A10|142|Suchitepéquez|2
+A10|142|Suchitepéquez|3
+A10|142|Suchitepéquez|4
+A10|142|Suchitepéquez|5
+A10|142|Suchitepéquez|6
+A10|142|Suchitepéquez|7
+A10|142|Suchitepéquez|8
+A10|142|Suchitepéquez|9
+A10|143|Huehuetenango|0
+A10|143|Huehuetenango|1
+A10|143|Huehuetenango|10
+A10|143|Huehuetenango|11
+A10|143|Huehuetenango|12
+A10|143|Huehuetenango|13
+A10|143|Huehuetenango|14
+A10|143|Huehuetenango|15
+A10|143|Huehuetenango|16
+A10|143|Huehuetenango|17
+A10|143|Huehuetenango|18
+A10|143|Huehuetenango|19
+A10|143|Huehuetenango|2
+A10|143|Huehuetenango|20
+A10|143|Huehuetenango|21
+A10|143|Huehuetenango|22
+A10|143|Huehuetenango|23
+A10|143|Huehuetenango|24
+A10|143|Huehuetenango|25
+A10|143|Huehuetenango|26
+A10|143|Huehuetenango|27
+A10|143|Huehuetenango|28
+A10|143|Huehuetenango|29
+A10|143|Huehuetenango|3
+A10|143|Huehuetenango|30
+A10|143|Huehuetenango|4
+A10|143|Huehuetenango|5
+A10|143|Huehuetenango|6
+A10|143|Huehuetenango|7
+A10|143|Huehuetenango|8
+A10|143|Huehuetenango|9
+A10|143|San Marcos|0
+A10|143|San Marcos|1
+A10|143|San Marcos|10
+A10|143|San Marcos|11
+A10|143|San Marcos|12
+A10|143|San Marcos|13
+A10|143|San Marcos|14
+A10|143|San Marcos|15
+A10|143|San Marcos|16
+A10|143|San Marcos|17
+A10|143|San Marcos|18
+A10|143|San Marcos|19
+A10|143|San Marcos|2
+A10|143|San Marcos|20
+A10|143|San Marcos|21
+A10|143|San Marcos|22
+A10|143|San Marcos|23
+A10|143|San Marcos|24
+A10|143|San Marcos|25
+A10|143|San Marcos|26
+A10|143|San Marcos|27
+A10|143|San Marcos|28
+A10|143|San Marcos|3
+A10|143|San Marcos|4
+A10|143|San Marcos|5
+A10|143|San Marcos|6
+A10|143|San Marcos|7
+A10|143|San Marcos|8
+A10|143|San Marcos|9
+A11|149|Escuintla|0
+A11|149|Escuintla|1
+A11|149|Escuintla|10
+A11|149|Escuintla|11
+A11|149|Escuintla|12
+A11|149|Escuintla|3
+A11|149|Escuintla|5
+A11|149|Escuintla|7
+A11|149|Escuintla|8
+A11|149|Escuintla|9
+A11|149|Santa Rosa|0
+A11|149|Santa Rosa|1
+A11|149|Santa Rosa|10
+A11|149|Santa Rosa|11
+A11|149|Santa Rosa|12
+A11|149|Santa Rosa|13
+A11|149|Santa Rosa|2
+A11|149|Santa Rosa|3
+A11|149|Santa Rosa|4
+A11|149|Santa Rosa|5
+A11|149|Santa Rosa|6
+A11|149|Santa Rosa|7
+A11|149|Santa Rosa|8
+A11|149|Santa Rosa|9
+A11|149|Sololá|0
+A11|149|Sololá|12
+A11|149|Sololá|13
+A11|149|Sololá|14
+A11|149|Sololá|15
+A11|149|Sololá|16
+A11|149|Sololá|17
+A11|149|Sololá|18
+A11|149|Sololá|2
+A11|149|Sololá|4
+A11|149|Sololá|5
+A11|149|Sololá|6
+A11|149|Sololá|7
+A11|149|Sololá|8
+A11|149|Sololá|9
+A11|149|Totonicapán|1
+A11|149|Totonicapán|3
+A11|149|Totonicapán|4
+A11|149|Totonicapán|5
+A11|149|Totonicapán|6
+A11|149|Totonicapán|7
+A11|150|Quetzaltenango|0
+A11|150|Quetzaltenango|1
+A11|150|Quetzaltenango|10
+A11|150|Quetzaltenango|11
+A11|150|Quetzaltenango|12
+A11|150|Quetzaltenango|13
+A11|150|Quetzaltenango|14
+A11|150|Quetzaltenango|15
+A11|150|Quetzaltenango|16
+A11|150|Quetzaltenango|17
+A11|150|Quetzaltenango|18
+A11|150|Quetzaltenango|19
+A11|150|Quetzaltenango|2
+A11|150|Quetzaltenango|20
+A11|150|Quetzaltenango|21
+A11|150|Quetzaltenango|22
+A11|150|Quetzaltenango|23
+A11|150|Quetzaltenango|3
+A11|150|Quetzaltenango|4
+A11|150|Quetzaltenango|5
+A11|150|Quetzaltenango|6
+A11|150|Quetzaltenango|7
+A11|150|Quetzaltenango|8
+A11|150|Quetzaltenango|9
+A11|150|Retalhuleu|0
+A11|150|Retalhuleu|1
+A11|150|Retalhuleu|2
+A11|150|Retalhuleu|3
+A11|150|Retalhuleu|4
+A11|150|Retalhuleu|5
+A11|150|Retalhuleu|6
+A11|150|Retalhuleu|7
+A11|150|Retalhuleu|8
+A11|150|Suchitepéquez|0
+A11|150|Suchitepéquez|1
+A11|150|Suchitepéquez|10
+A11|150|Suchitepéquez|11
+A11|150|Suchitepéquez|12
+A11|150|Suchitepéquez|13
+A11|150|Suchitepéquez|14
+A11|150|Suchitepéquez|15
+A11|150|Suchitepéquez|16
+A11|150|Suchitepéquez|17
+A11|150|Suchitepéquez|18
+A11|150|Suchitepéquez|19
+A11|150|Suchitepéquez|2
+A11|150|Suchitepéquez|3
+A11|150|Suchitepéquez|4
+A11|150|Suchitepéquez|5
+A11|150|Suchitepéquez|6
+A11|150|Suchitepéquez|7
+A11|150|Suchitepéquez|8
+A11|150|Suchitepéquez|9
+A11|152|Alta Verapaz|0
+A11|152|Alta Verapaz|1
+A11|152|Alta Verapaz|10
+A11|152|Alta Verapaz|11
+A11|152|Alta Verapaz|12
+A11|152|Alta Verapaz|13
+A11|152|Alta Verapaz|14
+A11|152|Alta Verapaz|15
+A11|152|Alta Verapaz|2
+A11|152|Alta Verapaz|3
+A11|152|Alta Verapaz|4
+A11|152|Alta Verapaz|5
+A11|152|Alta Verapaz|6
+A11|152|Alta Verapaz|7
+A11|152|Alta Verapaz|8
+A11|152|Alta Verapaz|9
+A11|152|Baja Verapaz|0
+A11|152|Baja Verapaz|1
+A11|152|Baja Verapaz|2
+A11|152|Baja Verapaz|3
+A11|152|Baja Verapaz|4
+A11|152|Baja Verapaz|5
+A11|152|Baja Verapaz|6
+A11|152|Baja Verapaz|7
+A11|152|Petén|0
+A11|152|Petén|1
+A11|152|Petén|10
+A11|152|Petén|11
+A11|152|Petén|2
+A11|152|Petén|3
+A11|152|Petén|4
+A11|152|Petén|5
+A11|152|Petén|6
+A11|152|Petén|7
+A11|152|Petén|8
+A11|152|Petén|9
+A11|152|Quiché|0
+A11|152|Quiché|1
+A11|152|Quiché|10
+A11|152|Quiché|11
+A11|152|Quiché|12
+A11|152|Quiché|13
+A11|152|Quiché|14
+A11|152|Quiché|15
+A11|152|Quiché|16
+A11|152|Quiché|17
+A11|152|Quiché|18
+A11|152|Quiché|19
+A11|152|Quiché|2
+A11|152|Quiché|20
+A11|152|Quiché|3
+A11|152|Quiché|4
+A11|152|Quiché|5
+A11|152|Quiché|6
+A11|152|Quiché|7
+A11|152|Quiché|8
+A11|152|Quiché|9
+A1|68|Chimaltenango|0
+A1|68|Chimaltenango|1
+A1|68|Chimaltenango|10
+A1|68|Chimaltenango|12
+A1|68|Chimaltenango|14
+A1|68|Chimaltenango|2
+A1|68|Chimaltenango|3
+A1|68|Chimaltenango|4
+A1|68|Chimaltenango|5
+A1|68|Chimaltenango|6
+A1|68|Chimaltenango|7
+A1|68|Chimaltenango|8
+A1|68|Chimaltenango|9
+A1|68|El Progreso|0
+A1|68|El Progreso|1
+A1|68|El Progreso|2
+A1|68|El Progreso|3
+A1|68|El Progreso|4
+A1|68|El Progreso|5
+A1|68|El Progreso|6
+A1|68|El Progreso|7
+A1|68|Guatemala|0
+A1|68|Guatemala|1
+A1|68|Guatemala|10
+A1|68|Guatemala|11
+A1|68|Guatemala|12
+A1|68|Guatemala|13
+A1|68|Guatemala|14
+A1|68|Guatemala|15
+A1|68|Guatemala|16
+A1|68|Guatemala|2
+A1|68|Guatemala|3
+A1|68|Guatemala|4
+A1|68|Guatemala|5
+A1|68|Guatemala|6
+A1|68|Guatemala|7
+A1|68|Guatemala|8
+A1|68|Guatemala|9
+A1|68|Sacatepéquez|0
+A1|68|Sacatepéquez|1
+A1|68|Sacatepéquez|10
+A1|68|Sacatepéquez|11
+A1|68|Sacatepéquez|12
+A1|68|Sacatepéquez|13
+A1|68|Sacatepéquez|14
+A1|68|Sacatepéquez|15
+A1|68|Sacatepéquez|2
+A1|68|Sacatepéquez|3
+A1|68|Sacatepéquez|4
+A1|68|Sacatepéquez|5
+A1|68|Sacatepéquez|6
+A1|68|Sacatepéquez|7
+A1|68|Sacatepéquez|8
+A1|68|Sacatepéquez|9
+A1|73|Chiquimula|1
+A1|73|Chiquimula|10
+A1|73|Chiquimula|2
+A1|73|Chiquimula|4
+A1|73|Chiquimula|5
+A1|73|Chiquimula|6
+A1|73|Chiquimula|7
+A1|73|Izabal|1
+A1|73|Izabal|2
+A1|73|Izabal|3
+A1|73|Izabal|4
+A1|73|Jalapa|0
+A1|73|Jalapa|1
+A1|73|Jalapa|3
+A1|73|Jalapa|4
+A1|73|Jalapa|6
+A1|73|Jutiapa|0
+A1|73|Jutiapa|1
+A1|73|Jutiapa|10
+A1|73|Jutiapa|11
+A1|73|Jutiapa|12
+A1|73|Jutiapa|13
+A1|73|Jutiapa|15
+A1|73|Jutiapa|16
+A1|73|Jutiapa|2
+A1|73|Jutiapa|4
+A1|73|Jutiapa|5
+A1|73|Jutiapa|7
+A1|73|Jutiapa|8
+A1|73|Zacapa|0
+A1|73|Zacapa|1
+A1|73|Zacapa|2
+A1|73|Zacapa|3
+A1|73|Zacapa|4
+A1|73|Zacapa|5
+A1|73|Zacapa|7
+A1|73|Zacapa|8
+A2|79|Huehuetenango|0
+A2|79|Huehuetenango|1
+A2|79|Huehuetenango|10
+A2|79|Huehuetenango|11
+A2|79|Huehuetenango|13
+A2|79|Huehuetenango|14
+A2|79|Huehuetenango|15
+A2|79|Huehuetenango|16
+A2|79|Huehuetenango|17
+A2|79|Huehuetenango|18
+A2|79|Huehuetenango|19
+A2|79|Huehuetenango|2
+A2|79|Huehuetenango|20
+A2|79|Huehuetenango|21
+A2|79|Huehuetenango|22
+A2|79|Huehuetenango|23
+A2|79|Huehuetenango|24
+A2|79|Huehuetenango|25
+A2|79|Huehuetenango|27
+A2|79|Huehuetenango|3
+A2|79|Huehuetenango|4
+A2|79|Huehuetenango|5
+A2|79|Huehuetenango|7
+A2|79|Huehuetenango|8
+A2|79|Huehuetenango|9
+A2|79|San Marcos|0
+A2|79|San Marcos|1
+A2|79|San Marcos|10
+A2|79|San Marcos|11
+A2|79|San Marcos|12
+A2|79|San Marcos|13
+A2|79|San Marcos|14
+A2|79|San Marcos|15
+A2|79|San Marcos|16
+A2|79|San Marcos|17
+A2|79|San Marcos|18
+A2|79|San Marcos|19
+A2|79|San Marcos|2
+A2|79|San Marcos|20
+A2|79|San Marcos|21
+A2|79|San Marcos|22
+A2|79|San Marcos|23
+A2|79|San Marcos|24
+A2|79|San Marcos|25
+A2|79|San Marcos|26
+A2|79|San Marcos|27
+A2|79|San Marcos|28
+A2|79|San Marcos|3
+A2|79|San Marcos|4
+A2|79|San Marcos|5
+A2|79|San Marcos|6
+A2|79|San Marcos|7
+A2|79|San Marcos|8
+A2|79|San Marcos|9
+A2|80|Alta Verapaz|0
+A2|80|Alta Verapaz|1
+A2|80|Alta Verapaz|10
+A2|80|Alta Verapaz|11
+A2|80|Alta Verapaz|12
+A2|80|Alta Verapaz|13
+A2|80|Alta Verapaz|14
+A2|80|Alta Verapaz|15
+A2|80|Alta Verapaz|2
+A2|80|Alta Verapaz|3
+A2|80|Alta Verapaz|4
+A2|80|Alta Verapaz|5
+A2|80|Alta Verapaz|6
+A2|80|Alta Verapaz|7
+A2|80|Alta Verapaz|8
+A2|80|Alta Verapaz|9
+A2|80|Baja Verapaz|0
+A2|80|Baja Verapaz|1
+A2|80|Baja Verapaz|2
+A2|80|Baja Verapaz|3
+A2|80|Baja Verapaz|4
+A2|80|Baja Verapaz|5
+A2|80|Baja Verapaz|6
+A2|80|Baja Verapaz|7
+A2|80|Petén|0
+A2|80|Petén|1
+A2|80|Petén|10
+A2|80|Petén|11
+A2|80|Petén|2
+A2|80|Petén|3
+A2|80|Petén|4
+A2|80|Petén|5
+A2|80|Petén|6
+A2|80|Petén|7
+A2|80|Petén|8
+A2|80|Petén|9
+A2|80|Quiché|0
+A2|80|Quiché|1
+A2|80|Quiché|10
+A2|80|Quiché|11
+A2|80|Quiché|12
+A2|80|Quiché|13
+A2|80|Quiché|14
+A2|80|Quiché|15
+A2|80|Quiché|16
+A2|80|Quiché|17
+A2|80|Quiché|18
+A2|80|Quiché|19
+A2|80|Quiché|2
+A2|80|Quiché|20
+A2|80|Quiché|3
+A2|80|Quiché|4
+A2|80|Quiché|5
+A2|80|Quiché|6
+A2|80|Quiché|7
+A2|80|Quiché|8
+A2|80|Quiché|9
+A3|87|Huehuetenango|0
+A3|87|Huehuetenango|1
+A3|87|Huehuetenango|10
+A3|87|Huehuetenango|11
+A3|87|Huehuetenango|12
+A3|87|Huehuetenango|13
+A3|87|Huehuetenango|14
+A3|87|Huehuetenango|15
+A3|87|Huehuetenango|16
+A3|87|Huehuetenango|17
+A3|87|Huehuetenango|18
+A3|87|Huehuetenango|19
+A3|87|Huehuetenango|2
+A3|87|Huehuetenango|20
+A3|87|Huehuetenango|21
+A3|87|Huehuetenango|22
+A3|87|Huehuetenango|23
+A3|87|Huehuetenango|24
+A3|87|Huehuetenango|25
+A3|87|Huehuetenango|26
+A3|87|Huehuetenango|27
+A3|87|Huehuetenango|28
+A3|87|Huehuetenango|29
+A3|87|Huehuetenango|3
+A3|87|Huehuetenango|30
+A3|87|Huehuetenango|4
+A3|87|Huehuetenango|5
+A3|87|Huehuetenango|6
+A3|87|Huehuetenango|7
+A3|87|Huehuetenango|8
+A3|87|Huehuetenango|9
+A3|87|San Marcos|0
+A3|87|San Marcos|1
+A3|87|San Marcos|10
+A3|87|San Marcos|11
+A3|87|San Marcos|12
+A3|87|San Marcos|13
+A3|87|San Marcos|14
+A3|87|San Marcos|15
+A3|87|San Marcos|16
+A3|87|San Marcos|17
+A3|87|San Marcos|18
+A3|87|San Marcos|19
+A3|87|San Marcos|2
+A3|87|San Marcos|20
+A3|87|San Marcos|21
+A3|87|San Marcos|22
+A3|87|San Marcos|23
+A3|87|San Marcos|24
+A3|87|San Marcos|25
+A3|87|San Marcos|26
+A3|87|San Marcos|27
+A3|87|San Marcos|28
+A3|87|San Marcos|3
+A3|87|San Marcos|4
+A3|87|San Marcos|5
+A3|87|San Marcos|6
+A3|87|San Marcos|7
+A3|87|San Marcos|8
+A3|87|San Marcos|9
+A4|93|Escuintla|0
+A4|93|Escuintla|1
+A4|93|Escuintla|10
+A4|93|Escuintla|11
+A4|93|Escuintla|12
+A4|93|Escuintla|2
+A4|93|Escuintla|3
+A4|93|Escuintla|4
+A4|93|Escuintla|5
+A4|93|Escuintla|6
+A4|93|Escuintla|7
+A4|93|Escuintla|8
+A4|93|Escuintla|9
+A4|93|Santa Rosa|0
+A4|93|Santa Rosa|1
+A4|93|Santa Rosa|10
+A4|93|Santa Rosa|11
+A4|93|Santa Rosa|12
+A4|93|Santa Rosa|13
+A4|93|Santa Rosa|2
+A4|93|Santa Rosa|3
+A4|93|Santa Rosa|4
+A4|93|Santa Rosa|5
+A4|93|Santa Rosa|6
+A4|93|Santa Rosa|7
+A4|93|Santa Rosa|8
+A4|93|Santa Rosa|9
+A4|93|Sololá|0
+A4|93|Sololá|1
+A4|93|Sololá|10
+A4|93|Sololá|11
+A4|93|Sololá|12
+A4|93|Sololá|13
+A4|93|Sololá|14
+A4|93|Sololá|15
+A4|93|Sololá|16
+A4|93|Sololá|17
+A4|93|Sololá|18
+A4|93|Sololá|2
+A4|93|Sololá|3
+A4|93|Sololá|4
+A4|93|Sololá|5
+A4|93|Sololá|6
+A4|93|Sololá|7
+A4|93|Sololá|8
+A4|93|Sololá|9
+A4|93|Totonicapán|0
+A4|93|Totonicapán|1
+A4|93|Totonicapán|2
+A4|93|Totonicapán|3
+A4|93|Totonicapán|4
+A4|93|Totonicapán|5
+A4|93|Totonicapán|6
+A4|93|Totonicapán|7
+A4|95|Huehuetenango|0
+A4|95|Huehuetenango|1
+A4|95|Huehuetenango|10
+A4|95|Huehuetenango|11
+A4|95|Huehuetenango|12
+A4|95|Huehuetenango|13
+A4|95|Huehuetenango|14
+A4|95|Huehuetenango|15
+A4|95|Huehuetenango|16
+A4|95|Huehuetenango|17
+A4|95|Huehuetenango|18
+A4|95|Huehuetenango|19
+A4|95|Huehuetenango|2
+A4|95|Huehuetenango|20
+A4|95|Huehuetenango|21
+A4|95|Huehuetenango|22
+A4|95|Huehuetenango|23
+A4|95|Huehuetenango|24
+A4|95|Huehuetenango|25
+A4|95|Huehuetenango|26
+A4|95|Huehuetenango|27
+A4|95|Huehuetenango|28
+A4|95|Huehuetenango|29
+A4|95|Huehuetenango|3
+A4|95|Huehuetenango|30
+A4|95|Huehuetenango|4
+A4|95|Huehuetenango|5
+A4|95|Huehuetenango|6
+A4|95|Huehuetenango|7
+A4|95|Huehuetenango|8
+A4|95|Huehuetenango|9
+A4|95|San Marcos|0
+A4|95|San Marcos|1
+A4|95|San Marcos|10
+A4|95|San Marcos|11
+A4|95|San Marcos|12
+A4|95|San Marcos|13
+A4|95|San Marcos|14
+A4|95|San Marcos|15
+A4|95|San Marcos|16
+A4|95|San Marcos|17
+A4|95|San Marcos|18
+A4|95|San Marcos|19
+A4|95|San Marcos|2
+A4|95|San Marcos|20
+A4|95|San Marcos|21
+A4|95|San Marcos|22
+A4|95|San Marcos|23
+A4|95|San Marcos|24
+A4|95|San Marcos|25
+A4|95|San Marcos|26
+A4|95|San Marcos|27
+A4|95|San Marcos|28
+A4|95|San Marcos|3
+A4|95|San Marcos|4
+A4|95|San Marcos|5
+A4|95|San Marcos|6
+A4|95|San Marcos|7
+A4|95|San Marcos|8
+A4|95|San Marcos|9
+A5|100|Chimaltenango|0
+A5|100|Chimaltenango|1
+A5|100|Chimaltenango|10
+A5|100|Chimaltenango|11
+A5|100|Chimaltenango|12
+A5|100|Chimaltenango|13
+A5|100|Chimaltenango|14
+A5|100|Chimaltenango|15
+A5|100|Chimaltenango|2
+A5|100|Chimaltenango|3
+A5|100|Chimaltenango|4
+A5|100|Chimaltenango|5
+A5|100|Chimaltenango|6
+A5|100|Chimaltenango|7
+A5|100|Chimaltenango|8
+A5|100|Chimaltenango|9
+A5|100|El Progreso|0
+A5|100|El Progreso|1
+A5|100|El Progreso|2
+A5|100|El Progreso|3
+A5|100|El Progreso|4
+A5|100|El Progreso|5
+A5|100|El Progreso|6
+A5|100|El Progreso|7
+A5|100|Guatemala|0
+A5|100|Guatemala|1
+A5|100|Guatemala|10
+A5|100|Guatemala|11
+A5|100|Guatemala|12
+A5|100|Guatemala|13
+A5|100|Guatemala|14
+A5|100|Guatemala|15
+A5|100|Guatemala|16
+A5|100|Guatemala|2
+A5|100|Guatemala|3
+A5|100|Guatemala|4
+A5|100|Guatemala|5
+A5|100|Guatemala|6
+A5|100|Guatemala|7
+A5|100|Guatemala|8
+A5|100|Guatemala|9
+A5|100|Sacatepéquez|0
+A5|100|Sacatepéquez|1
+A5|100|Sacatepéquez|10
+A5|100|Sacatepéquez|11
+A5|100|Sacatepéquez|12
+A5|100|Sacatepéquez|13
+A5|100|Sacatepéquez|14
+A5|100|Sacatepéquez|15
+A5|100|Sacatepéquez|2
+A5|100|Sacatepéquez|3
+A5|100|Sacatepéquez|4
+A5|100|Sacatepéquez|5
+A5|100|Sacatepéquez|6
+A5|100|Sacatepéquez|7
+A5|100|Sacatepéquez|8
+A5|100|Sacatepéquez|9
+A5|102|Quetzaltenango|0
+A5|102|Quetzaltenango|1
+A5|102|Quetzaltenango|10
+A5|102|Quetzaltenango|11
+A5|102|Quetzaltenango|12
+A5|102|Quetzaltenango|13
+A5|102|Quetzaltenango|14
+A5|102|Quetzaltenango|15
+A5|102|Quetzaltenango|16
+A5|102|Quetzaltenango|17
+A5|102|Quetzaltenango|18
+A5|102|Quetzaltenango|19
+A5|102|Quetzaltenango|2
+A5|102|Quetzaltenango|20
+A5|102|Quetzaltenango|21
+A5|102|Quetzaltenango|22
+A5|102|Quetzaltenango|23
+A5|102|Quetzaltenango|3
+A5|102|Quetzaltenango|4
+A5|102|Quetzaltenango|5
+A5|102|Quetzaltenango|6
+A5|102|Quetzaltenango|7
+A5|102|Quetzaltenango|8
+A5|102|Quetzaltenango|9
+A5|102|Retalhuleu|0
+A5|102|Retalhuleu|1
+A5|102|Retalhuleu|2
+A5|102|Retalhuleu|3
+A5|102|Retalhuleu|4
+A5|102|Retalhuleu|5
+A5|102|Retalhuleu|6
+A5|102|Retalhuleu|7
+A5|102|Retalhuleu|8
+A5|102|Suchitepéquez|0
+A5|102|Suchitepéquez|1
+A5|102|Suchitepéquez|10
+A5|102|Suchitepéquez|11
+A5|102|Suchitepéquez|12
+A5|102|Suchitepéquez|13
+A5|102|Suchitepéquez|14
+A5|102|Suchitepéquez|15
+A5|102|Suchitepéquez|16
+A5|102|Suchitepéquez|17
+A5|102|Suchitepéquez|18
+A5|102|Suchitepéquez|19
+A5|102|Suchitepéquez|2
+A5|102|Suchitepéquez|3
+A5|102|Suchitepéquez|4
+A5|102|Suchitepéquez|5
+A5|102|Suchitepéquez|6
+A5|102|Suchitepéquez|7
+A5|102|Suchitepéquez|8
+A5|102|Suchitepéquez|9
+A6|109|Escuintla|0
+A6|109|Escuintla|1
+A6|109|Escuintla|2
+A6|109|Escuintla|4
+A6|109|Escuintla|5
+A6|109|Escuintla|6
+A6|109|Escuintla|7
+A6|109|Escuintla|8
+A6|109|Escuintla|9
+A6|109|Santa Rosa|0
+A6|109|Santa Rosa|11
+A6|109|Santa Rosa|12
+A6|109|Santa Rosa|13
+A6|109|Santa Rosa|2
+A6|109|Santa Rosa|3
+A6|109|Santa Rosa|4
+A6|109|Santa Rosa|5
+A6|109|Santa Rosa|6
+A6|109|Santa Rosa|7
+A6|109|Santa Rosa|8
+A6|109|Santa Rosa|9
+A6|109|Sololá|0
+A6|109|Sololá|1
+A6|109|Sololá|10
+A6|109|Sololá|11
+A6|109|Sololá|12
+A6|109|Sololá|13
+A6|109|Sololá|14
+A6|109|Sololá|15
+A6|109|Sololá|16
+A6|109|Sololá|17
+A6|109|Sololá|18
+A6|109|Sololá|2
+A6|109|Sololá|3
+A6|109|Sololá|4
+A6|109|Sololá|5
+A6|109|Sololá|6
+A6|109|Sololá|7
+A6|109|Sololá|8
+A6|109|Sololá|9
+A6|109|Totonicapán|0
+A6|109|Totonicapán|1
+A6|109|Totonicapán|2
+A6|109|Totonicapán|3
+A6|109|Totonicapán|5
+A6|109|Totonicapán|7
+A7|116|Chimaltenango|0
+A7|116|Chimaltenango|1
+A7|116|Chimaltenango|10
+A7|116|Chimaltenango|11
+A7|116|Chimaltenango|12
+A7|116|Chimaltenango|13
+A7|116|Chimaltenango|14
+A7|116|Chimaltenango|15
+A7|116|Chimaltenango|2
+A7|116|Chimaltenango|3
+A7|116|Chimaltenango|4
+A7|116|Chimaltenango|5
+A7|116|Chimaltenango|6
+A7|116|Chimaltenango|7
+A7|116|Chimaltenango|8
+A7|116|Chimaltenango|9
+A7|116|El Progreso|0
+A7|116|El Progreso|1
+A7|116|El Progreso|2
+A7|116|El Progreso|3
+A7|116|El Progreso|4
+A7|116|El Progreso|5
+A7|116|El Progreso|6
+A7|116|El Progreso|7
+A7|116|Guatemala|0
+A7|116|Guatemala|1
+A7|116|Guatemala|10
+A7|116|Guatemala|11
+A7|116|Guatemala|12
+A7|116|Guatemala|13
+A7|116|Guatemala|14
+A7|116|Guatemala|15
+A7|116|Guatemala|16
+A7|116|Guatemala|2
+A7|116|Guatemala|3
+A7|116|Guatemala|4
+A7|116|Guatemala|5
+A7|116|Guatemala|6
+A7|116|Guatemala|7
+A7|116|Guatemala|8
+A7|116|Guatemala|9
+A7|116|Sacatepéquez|0
+A7|116|Sacatepéquez|1
+A7|116|Sacatepéquez|10
+A7|116|Sacatepéquez|13
+A7|116|Sacatepéquez|14
+A7|116|Sacatepéquez|2
+A7|116|Sacatepéquez|3
+A7|116|Sacatepéquez|4
+A7|116|Sacatepéquez|5
+A7|116|Sacatepéquez|7
+A7|116|Sacatepéquez|8
+A7|116|Sacatepéquez|9
+A7|121|Chiquimula|0
+A7|121|Chiquimula|1
+A7|121|Chiquimula|10
+A7|121|Chiquimula|2
+A7|121|Chiquimula|3
+A7|121|Chiquimula|4
+A7|121|Chiquimula|5
+A7|121|Chiquimula|6
+A7|121|Chiquimula|7
+A7|121|Chiquimula|8
+A7|121|Chiquimula|9
+A7|121|Izabal|1
+A7|121|Izabal|2
+A7|121|Izabal|4
+A7|121|Jalapa|0
+A7|121|Jalapa|1
+A7|121|Jalapa|2
+A7|121|Jalapa|3
+A7|121|Jalapa|4
+A7|121|Jalapa|5
+A7|121|Jalapa|6
+A7|121|Jutiapa|0
+A7|121|Jutiapa|1
+A7|121|Jutiapa|10
+A7|121|Jutiapa|11
+A7|121|Jutiapa|12
+A7|121|Jutiapa|13
+A7|121|Jutiapa|14
+A7|121|Jutiapa|15
+A7|121|Jutiapa|16
+A7|121|Jutiapa|2
+A7|121|Jutiapa|3
+A7|121|Jutiapa|4
+A7|121|Jutiapa|5
+A7|121|Jutiapa|6
+A7|121|Jutiapa|7
+A7|121|Jutiapa|8
+A7|121|Jutiapa|9
+A7|121|Zacapa|0
+A7|121|Zacapa|1
+A7|121|Zacapa|2
+A7|121|Zacapa|3
+A7|121|Zacapa|4
+A7|121|Zacapa|5
+A7|121|Zacapa|6
+A7|121|Zacapa|7
+A7|121|Zacapa|8
+A7|121|Zacapa|9
+A8|127|Huehuetenango|0
+A8|127|Huehuetenango|1
+A8|127|Huehuetenango|10
+A8|127|Huehuetenango|11
+A8|127|Huehuetenango|12
+A8|127|Huehuetenango|13
+A8|127|Huehuetenango|14
+A8|127|Huehuetenango|15
+A8|127|Huehuetenango|16
+A8|127|Huehuetenango|17
+A8|127|Huehuetenango|18
+A8|127|Huehuetenango|19
+A8|127|Huehuetenango|2
+A8|127|Huehuetenango|20
+A8|127|Huehuetenango|21
+A8|127|Huehuetenango|22
+A8|127|Huehuetenango|23
+A8|127|Huehuetenango|24
+A8|127|Huehuetenango|25
+A8|127|Huehuetenango|26
+A8|127|Huehuetenango|27
+A8|127|Huehuetenango|28
+A8|127|Huehuetenango|29
+A8|127|Huehuetenango|3
+A8|127|Huehuetenango|30
+A8|127|Huehuetenango|4
+A8|127|Huehuetenango|5
+A8|127|Huehuetenango|6
+A8|127|Huehuetenango|7
+A8|127|Huehuetenango|8
+A8|127|Huehuetenango|9
+A8|127|San Marcos|0
+A8|127|San Marcos|1
+A8|127|San Marcos|10
+A8|127|San Marcos|11
+A8|127|San Marcos|12
+A8|127|San Marcos|13
+A8|127|San Marcos|14
+A8|127|San Marcos|15
+A8|127|San Marcos|16
+A8|127|San Marcos|17
+A8|127|San Marcos|18
+A8|127|San Marcos|19
+A8|127|San Marcos|2
+A8|127|San Marcos|20
+A8|127|San Marcos|21
+A8|127|San Marcos|22
+A8|127|San Marcos|23
+A8|127|San Marcos|24
+A8|127|San Marcos|25
+A8|127|San Marcos|26
+A8|127|San Marcos|27
+A8|127|San Marcos|28
+A8|127|San Marcos|3
+A8|127|San Marcos|4
+A8|127|San Marcos|5
+A8|127|San Marcos|6
+A8|127|San Marcos|7
+A8|127|San Marcos|8
+A8|127|San Marcos|9
+A8|128|Alta Verapaz|0
+A8|128|Alta Verapaz|1
+A8|128|Alta Verapaz|10
+A8|128|Alta Verapaz|11
+A8|128|Alta Verapaz|12
+A8|128|Alta Verapaz|13
+A8|128|Alta Verapaz|14
+A8|128|Alta Verapaz|15
+A8|128|Alta Verapaz|2
+A8|128|Alta Verapaz|3
+A8|128|Alta Verapaz|4
+A8|128|Alta Verapaz|5
+A8|128|Alta Verapaz|6
+A8|128|Alta Verapaz|7
+A8|128|Alta Verapaz|8
+A8|128|Alta Verapaz|9
+A8|128|Baja Verapaz|0
+A8|128|Baja Verapaz|1
+A8|128|Baja Verapaz|2
+A8|128|Baja Verapaz|3
+A8|128|Baja Verapaz|4
+A8|128|Baja Verapaz|5
+A8|128|Baja Verapaz|6
+A8|128|Baja Verapaz|7
+A8|128|Petén|0
+A8|128|Petén|1
+A8|128|Petén|10
+A8|128|Petén|11
+A8|128|Petén|2
+A8|128|Petén|3
+A8|128|Petén|4
+A8|128|Petén|5
+A8|128|Petén|6
+A8|128|Petén|7
+A8|128|Petén|8
+A8|128|Petén|9
+A8|128|Quiché|0
+A8|128|Quiché|1
+A8|128|Quiché|10
+A8|128|Quiché|11
+A8|128|Quiché|12
+A8|128|Quiché|13
+A8|128|Quiché|14
+A8|128|Quiché|15
+A8|128|Quiché|16
+A8|128|Quiché|17
+A8|128|Quiché|18
+A8|128|Quiché|19
+A8|128|Quiché|2
+A8|128|Quiché|20
+A8|128|Quiché|3
+A8|128|Quiché|4
+A8|128|Quiché|5
+A8|128|Quiché|6
+A8|128|Quiché|7
+A8|128|Quiché|8
+A8|128|Quiché|9
+A9|135|Huehuetenango|1
+A9|135|Huehuetenango|10
+A9|135|Huehuetenango|11
+A9|135|Huehuetenango|12
+A9|135|Huehuetenango|14
+A9|135|Huehuetenango|15
+A9|135|Huehuetenango|16
+A9|135|Huehuetenango|18
+A9|135|Huehuetenango|19
+A9|135|Huehuetenango|2
+A9|135|Huehuetenango|21
+A9|135|Huehuetenango|22
+A9|135|Huehuetenango|24
+A9|135|Huehuetenango|25
+A9|135|Huehuetenango|26
+A9|135|Huehuetenango|27
+A9|135|Huehuetenango|28
+A9|135|Huehuetenango|29
+A9|135|Huehuetenango|3
+A9|135|Huehuetenango|30
+A9|135|Huehuetenango|5
+A9|135|Huehuetenango|6
+A9|135|Huehuetenango|8
+A9|135|Huehuetenango|9
+A9|135|San Marcos|0
+A9|135|San Marcos|1
+A9|135|San Marcos|10
+A9|135|San Marcos|11
+A9|135|San Marcos|12
+A9|135|San Marcos|13
+A9|135|San Marcos|14
+A9|135|San Marcos|15
+A9|135|San Marcos|16
+A9|135|San Marcos|17
+A9|135|San Marcos|18
+A9|135|San Marcos|19
+A9|135|San Marcos|2
+A9|135|San Marcos|20
+A9|135|San Marcos|21
+A9|135|San Marcos|22
+A9|135|San Marcos|23
+A9|135|San Marcos|24
+A9|135|San Marcos|25
+A9|135|San Marcos|26
+A9|135|San Marcos|27
+A9|135|San Marcos|28
+A9|135|San Marcos|3
+A9|135|San Marcos|4
+A9|135|San Marcos|5
+A9|135|San Marcos|6
+A9|135|San Marcos|7
+A9|135|San Marcos|8
+A9|135|San Marcos|9
+B1|164|Chimaltenango|0
+B1|164|Chimaltenango|1
+B1|164|Chimaltenango|10
+B1|164|Chimaltenango|11
+B1|164|Chimaltenango|12
+B1|164|Chimaltenango|13
+B1|164|Chimaltenango|14
+B1|164|Chimaltenango|15
+B1|164|Chimaltenango|2
+B1|164|Chimaltenango|3
+B1|164|Chimaltenango|4
+B1|164|Chimaltenango|5
+B1|164|Chimaltenango|6
+B1|164|Chimaltenango|7
+B1|164|Chimaltenango|8
+B1|164|Chimaltenango|9
+B1|164|El Progreso|1
+B1|164|El Progreso|2
+B1|164|El Progreso|3
+B1|164|El Progreso|4
+B1|164|El Progreso|5
+B1|164|Guatemala|0
+B1|164|Guatemala|1
+B1|164|Guatemala|10
+B1|164|Guatemala|12
+B1|164|Guatemala|14
+B1|164|Guatemala|15
+B1|164|Guatemala|2
+B1|164|Guatemala|3
+B1|164|Guatemala|6
+B1|164|Guatemala|7
+B1|164|Guatemala|8
+B1|164|Guatemala|9
+B1|164|Sacatepéquez|0
+B1|164|Sacatepéquez|1
+B1|164|Sacatepéquez|10
+B1|164|Sacatepéquez|11
+B1|164|Sacatepéquez|12
+B1|164|Sacatepéquez|13
+B1|164|Sacatepéquez|14
+B1|164|Sacatepéquez|15
+B1|164|Sacatepéquez|2
+B1|164|Sacatepéquez|3
+B1|164|Sacatepéquez|4
+B1|164|Sacatepéquez|5
+B1|164|Sacatepéquez|6
+B1|164|Sacatepéquez|7
+B1|164|Sacatepéquez|8
+B1|164|Sacatepéquez|9
+B1|165|Escuintla|0
+B1|165|Escuintla|1
+B1|165|Escuintla|10
+B1|165|Escuintla|12
+B1|165|Escuintla|2
+B1|165|Escuintla|4
+B1|165|Escuintla|6
+B1|165|Escuintla|8
+B1|165|Escuintla|9
+B1|165|Santa Rosa|10
+B1|165|Santa Rosa|11
+B1|165|Santa Rosa|12
+B1|165|Santa Rosa|2
+B1|165|Santa Rosa|3
+B1|165|Santa Rosa|4
+B1|165|Santa Rosa|6
+B1|165|Santa Rosa|9
+B1|165|Sololá|1
+B1|165|Sololá|10
+B1|165|Sololá|11
+B1|165|Sololá|12
+B1|165|Sololá|13
+B1|165|Sololá|16
+B1|165|Sololá|4
+B1|165|Sololá|7
+B1|165|Sololá|9
+B1|165|Totonicapán|2
+B1|165|Totonicapán|4
+B1|165|Totonicapán|5
+B1|165|Totonicapán|6
+B1|165|Totonicapán|7
+B1|166|Quetzaltenango|0
+B1|166|Quetzaltenango|1
+B1|166|Quetzaltenango|10
+B1|166|Quetzaltenango|11
+B1|166|Quetzaltenango|12
+B1|166|Quetzaltenango|13
+B1|166|Quetzaltenango|14
+B1|166|Quetzaltenango|15
+B1|166|Quetzaltenango|16
+B1|166|Quetzaltenango|17
+B1|166|Quetzaltenango|18
+B1|166|Quetzaltenango|19
+B1|166|Quetzaltenango|2
+B1|166|Quetzaltenango|20
+B1|166|Quetzaltenango|21
+B1|166|Quetzaltenango|22
+B1|166|Quetzaltenango|23
+B1|166|Quetzaltenango|3
+B1|166|Quetzaltenango|4
+B1|166|Quetzaltenango|5
+B1|166|Quetzaltenango|6
+B1|166|Quetzaltenango|7
+B1|166|Quetzaltenango|8
+B1|166|Quetzaltenango|9
+B1|166|Retalhuleu|0
+B1|166|Retalhuleu|1
+B1|166|Retalhuleu|2
+B1|166|Retalhuleu|3
+B1|166|Retalhuleu|4
+B1|166|Retalhuleu|5
+B1|166|Retalhuleu|6
+B1|166|Retalhuleu|7
+B1|166|Retalhuleu|8
+B1|166|Suchitepéquez|0
+B1|166|Suchitepéquez|1
+B1|166|Suchitepéquez|10
+B1|166|Suchitepéquez|11
+B1|166|Suchitepéquez|12
+B1|166|Suchitepéquez|13
+B1|166|Suchitepéquez|14
+B1|166|Suchitepéquez|15
+B1|166|Suchitepéquez|16
+B1|166|Suchitepéquez|17
+B1|166|Suchitepéquez|18
+B1|166|Suchitepéquez|19
+B1|166|Suchitepéquez|2
+B1|166|Suchitepéquez|3
+B1|166|Suchitepéquez|4
+B1|166|Suchitepéquez|5
+B1|166|Suchitepéquez|6
+B1|166|Suchitepéquez|7
+B1|166|Suchitepéquez|8
+B1|166|Suchitepéquez|9
+B1|169|Chiquimula|0
+B1|169|Chiquimula|1
+B1|169|Chiquimula|10
+B1|169|Chiquimula|2
+B1|169|Chiquimula|3
+B1|169|Chiquimula|4
+B1|169|Chiquimula|5
+B1|169|Chiquimula|6
+B1|169|Chiquimula|7
+B1|169|Chiquimula|8
+B1|169|Chiquimula|9
+B1|169|Izabal|0
+B1|169|Izabal|3
+B1|169|Izabal|4
+B1|169|Jalapa|0
+B1|169|Jalapa|1
+B1|169|Jalapa|2
+B1|169|Jalapa|3
+B1|169|Jalapa|4
+B1|169|Jalapa|5
+B1|169|Jalapa|6
+B1|169|Jutiapa|0
+B1|169|Jutiapa|1
+B1|169|Jutiapa|10
+B1|169|Jutiapa|11
+B1|169|Jutiapa|12
+B1|169|Jutiapa|13
+B1|169|Jutiapa|14
+B1|169|Jutiapa|15
+B1|169|Jutiapa|16
+B1|169|Jutiapa|2
+B1|169|Jutiapa|3
+B1|169|Jutiapa|4
+B1|169|Jutiapa|5
+B1|169|Jutiapa|6
+B1|169|Jutiapa|7
+B1|169|Jutiapa|8
+B1|169|Jutiapa|9
+B1|169|Zacapa|1
+B1|169|Zacapa|2
+B1|169|Zacapa|3
+B1|169|Zacapa|4
+B1|169|Zacapa|5
+B1|169|Zacapa|6
+B1|169|Zacapa|7
+B1|169|Zacapa|8
+B2|176|Alta Verapaz|0
+B2|176|Alta Verapaz|1
+B2|176|Alta Verapaz|10
+B2|176|Alta Verapaz|11
+B2|176|Alta Verapaz|12
+B2|176|Alta Verapaz|14
+B2|176|Alta Verapaz|15
+B2|176|Alta Verapaz|3
+B2|176|Alta Verapaz|4
+B2|176|Alta Verapaz|5
+B2|176|Alta Verapaz|6
+B2|176|Alta Verapaz|7
+B2|176|Alta Verapaz|8
+B2|176|Alta Verapaz|9
+B2|176|Baja Verapaz|0
+B2|176|Baja Verapaz|1
+B2|176|Baja Verapaz|2
+B2|176|Baja Verapaz|3
+B2|176|Baja Verapaz|4
+B2|176|Baja Verapaz|5
+B2|176|Baja Verapaz|6
+B2|176|Baja Verapaz|7
+B2|176|Petén|0
+B2|176|Petén|1
+B2|176|Petén|2
+B2|176|Petén|4
+B2|176|Petén|5
+B2|176|Petén|6
+B2|176|Petén|7
+B2|176|Petén|8
+B2|176|Petén|9
+B2|176|Quiché|0
+B2|176|Quiché|1
+B2|176|Quiché|10
+B2|176|Quiché|11
+B2|176|Quiché|12
+B2|176|Quiché|13
+B2|176|Quiché|14
+B2|176|Quiché|15
+B2|176|Quiché|16
+B2|176|Quiché|17
+B2|176|Quiché|18
+B2|176|Quiché|19
+B2|176|Quiché|2
+B2|176|Quiché|20
+B2|176|Quiché|3
+B2|176|Quiché|4
+B2|176|Quiché|5
+B2|176|Quiché|6
+B2|176|Quiché|7
+B2|176|Quiché|8
+B2|176|Quiché|9
+B3|181|Escuintla|0
+B3|181|Escuintla|1
+B3|181|Escuintla|10
+B3|181|Escuintla|11
+B3|181|Escuintla|12
+B3|181|Escuintla|2
+B3|181|Escuintla|3
+B3|181|Escuintla|4
+B3|181|Escuintla|5
+B3|181|Escuintla|6
+B3|181|Escuintla|7
+B3|181|Escuintla|8
+B3|181|Escuintla|9
+B3|181|Santa Rosa|0
+B3|181|Santa Rosa|1
+B3|181|Santa Rosa|10
+B3|181|Santa Rosa|12
+B3|181|Santa Rosa|13
+B3|181|Santa Rosa|2
+B3|181|Santa Rosa|3
+B3|181|Santa Rosa|4
+B3|181|Santa Rosa|5
+B3|181|Santa Rosa|6
+B3|181|Santa Rosa|7
+B3|181|Santa Rosa|8
+B3|181|Santa Rosa|9
+B3|181|Sololá|0
+B3|181|Sololá|1
+B3|181|Sololá|10
+B3|181|Sololá|12
+B3|181|Sololá|13
+B3|181|Sololá|14
+B3|181|Sololá|15
+B3|181|Sololá|16
+B3|181|Sololá|17
+B3|181|Sololá|18
+B3|181|Sololá|2
+B3|181|Sololá|3
+B3|181|Sololá|4
+B3|181|Sololá|5
+B3|181|Sololá|7
+B3|181|Sololá|8
+B3|181|Sololá|9
+B3|181|Totonicapán|0
+B3|181|Totonicapán|1
+B3|181|Totonicapán|2
+B3|181|Totonicapán|3
+B3|181|Totonicapán|4
+B3|181|Totonicapán|5
+B3|181|Totonicapán|6
+B3|181|Totonicapán|7
+B3|183|Huehuetenango|0
+B3|183|Huehuetenango|1
+B3|183|Huehuetenango|10
+B3|183|Huehuetenango|11
+B3|183|Huehuetenango|12
+B3|183|Huehuetenango|13
+B3|183|Huehuetenango|14
+B3|183|Huehuetenango|15
+B3|183|Huehuetenango|16
+B3|183|Huehuetenango|17
+B3|183|Huehuetenango|18
+B3|183|Huehuetenango|19
+B3|183|Huehuetenango|2
+B3|183|Huehuetenango|20
+B3|183|Huehuetenango|21
+B3|183|Huehuetenango|22
+B3|183|Huehuetenango|23
+B3|183|Huehuetenango|24
+B3|183|Huehuetenango|25
+B3|183|Huehuetenango|26
+B3|183|Huehuetenango|27
+B3|183|Huehuetenango|28
+B3|183|Huehuetenango|29
+B3|183|Huehuetenango|3
+B3|183|Huehuetenango|30
+B3|183|Huehuetenango|4
+B3|183|Huehuetenango|5
+B3|183|Huehuetenango|6
+B3|183|Huehuetenango|7
+B3|183|Huehuetenango|8
+B3|183|Huehuetenango|9
+B3|183|San Marcos|0
+B3|183|San Marcos|1
+B3|183|San Marcos|10
+B3|183|San Marcos|11
+B3|183|San Marcos|12
+B3|183|San Marcos|13
+B3|183|San Marcos|14
+B3|183|San Marcos|15
+B3|183|San Marcos|16
+B3|183|San Marcos|17
+B3|183|San Marcos|18
+B3|183|San Marcos|19
+B3|183|San Marcos|2
+B3|183|San Marcos|20
+B3|183|San Marcos|21
+B3|183|San Marcos|22
+B3|183|San Marcos|23
+B3|183|San Marcos|24
+B3|183|San Marcos|25
+B3|183|San Marcos|26
+B3|183|San Marcos|27
+B3|183|San Marcos|28
+B3|183|San Marcos|3
+B3|183|San Marcos|4
+B3|183|San Marcos|5
+B3|183|San Marcos|6
+B3|183|San Marcos|7
+B3|183|San Marcos|8
+B3|183|San Marcos|9
+B3|184|Alta Verapaz|0
+B3|184|Alta Verapaz|10
+B3|184|Alta Verapaz|11
+B3|184|Alta Verapaz|13
+B3|184|Alta Verapaz|14
+B3|184|Alta Verapaz|15
+B3|184|Alta Verapaz|2
+B3|184|Alta Verapaz|3
+B3|184|Alta Verapaz|4
+B3|184|Alta Verapaz|5
+B3|184|Alta Verapaz|6
+B3|184|Alta Verapaz|7
+B3|184|Alta Verapaz|8
+B3|184|Alta Verapaz|9
+B3|184|Baja Verapaz|0
+B3|184|Baja Verapaz|1
+B3|184|Baja Verapaz|2
+B3|184|Baja Verapaz|3
+B3|184|Baja Verapaz|4
+B3|184|Baja Verapaz|5
+B3|184|Baja Verapaz|6
+B3|184|Baja Verapaz|7
+B3|184|Petén|0
+B3|184|Petén|1
+B3|184|Petén|10
+B3|184|Petén|11
+B3|184|Petén|2
+B3|184|Petén|3
+B3|184|Petén|4
+B3|184|Petén|5
+B3|184|Petén|6
+B3|184|Petén|7
+B3|184|Petén|8
+B3|184|Petén|9
+B3|184|Quiché|0
+B3|184|Quiché|1
+B3|184|Quiché|10
+B3|184|Quiché|11
+B3|184|Quiché|12
+B3|184|Quiché|13
+B3|184|Quiché|14
+B3|184|Quiché|15
+B3|184|Quiché|16
+B3|184|Quiché|17
+B3|184|Quiché|18
+B3|184|Quiché|19
+B3|184|Quiché|2
+B3|184|Quiché|20
+B3|184|Quiché|3
+B3|184|Quiché|4
+B3|184|Quiché|5
+B3|184|Quiché|7
+B3|184|Quiché|8
+B3|185|Chiquimula|0
+B3|185|Chiquimula|1
+B3|185|Chiquimula|2
+B3|185|Chiquimula|4
+B3|185|Chiquimula|6
+B3|185|Chiquimula|7
+B3|185|Chiquimula|8
+B3|185|Chiquimula|9
+B3|185|Izabal|0
+B3|185|Izabal|1
+B3|185|Izabal|2
+B3|185|Izabal|3
+B3|185|Izabal|4
+B3|185|Jalapa|0
+B3|185|Jalapa|1
+B3|185|Jalapa|2
+B3|185|Jalapa|3
+B3|185|Jalapa|4
+B3|185|Jalapa|5
+B3|185|Jalapa|6
+B3|185|Jutiapa|0
+B3|185|Jutiapa|1
+B3|185|Jutiapa|10
+B3|185|Jutiapa|11
+B3|185|Jutiapa|12
+B3|185|Jutiapa|13
+B3|185|Jutiapa|14
+B3|185|Jutiapa|15
+B3|185|Jutiapa|16
+B3|185|Jutiapa|2
+B3|185|Jutiapa|3
+B3|185|Jutiapa|4
+B3|185|Jutiapa|5
+B3|185|Jutiapa|6
+B3|185|Jutiapa|7
+B3|185|Jutiapa|8
+B3|185|Jutiapa|9
+B3|185|Zacapa|0
+B3|185|Zacapa|1
+B3|185|Zacapa|2
+B3|185|Zacapa|3
+B3|185|Zacapa|4
+B3|185|Zacapa|5
+B3|185|Zacapa|6
+B3|185|Zacapa|7
+B3|185|Zacapa|8
+B3|185|Zacapa|9
+B4|190|Quetzaltenango|0
+B4|190|Quetzaltenango|1
+B4|190|Quetzaltenango|10
+B4|190|Quetzaltenango|11
+B4|190|Quetzaltenango|12
+B4|190|Quetzaltenango|13
+B4|190|Quetzaltenango|14
+B4|190|Quetzaltenango|15
+B4|190|Quetzaltenango|16
+B4|190|Quetzaltenango|17
+B4|190|Quetzaltenango|18
+B4|190|Quetzaltenango|19
+B4|190|Quetzaltenango|2
+B4|190|Quetzaltenango|20
+B4|190|Quetzaltenango|21
+B4|190|Quetzaltenango|22
+B4|190|Quetzaltenango|23
+B4|190|Quetzaltenango|3
+B4|190|Quetzaltenango|4
+B4|190|Quetzaltenango|5
+B4|190|Quetzaltenango|6
+B4|190|Quetzaltenango|7
+B4|190|Quetzaltenango|8
+B4|190|Quetzaltenango|9
+B4|190|Retalhuleu|0
+B4|190|Retalhuleu|1
+B4|190|Retalhuleu|2
+B4|190|Retalhuleu|3
+B4|190|Retalhuleu|4
+B4|190|Retalhuleu|5
+B4|190|Retalhuleu|6
+B4|190|Retalhuleu|7
+B4|190|Retalhuleu|8
+B4|190|Suchitepéquez|0
+B4|190|Suchitepéquez|1
+B4|190|Suchitepéquez|10
+B4|190|Suchitepéquez|11
+B4|190|Suchitepéquez|12
+B4|190|Suchitepéquez|13
+B4|190|Suchitepéquez|14
+B4|190|Suchitepéquez|15
+B4|190|Suchitepéquez|16
+B4|190|Suchitepéquez|17
+B4|190|Suchitepéquez|18
+B4|190|Suchitepéquez|19
+B4|190|Suchitepéquez|2
+B4|190|Suchitepéquez|3
+B4|190|Suchitepéquez|4
+B4|190|Suchitepéquez|5
+B4|190|Suchitepéquez|6
+B4|190|Suchitepéquez|7
+B4|190|Suchitepéquez|8
+B4|190|Suchitepéquez|9
+B4|191|Huehuetenango|0
+B4|191|Huehuetenango|1
+B4|191|Huehuetenango|10
+B4|191|Huehuetenango|11
+B4|191|Huehuetenango|12
+B4|191|Huehuetenango|13
+B4|191|Huehuetenango|14
+B4|191|Huehuetenango|15
+B4|191|Huehuetenango|16
+B4|191|Huehuetenango|17
+B4|191|Huehuetenango|18
+B4|191|Huehuetenango|19
+B4|191|Huehuetenango|2
+B4|191|Huehuetenango|20
+B4|191|Huehuetenango|21
+B4|191|Huehuetenango|22
+B4|191|Huehuetenango|23
+B4|191|Huehuetenango|24
+B4|191|Huehuetenango|25
+B4|191|Huehuetenango|26
+B4|191|Huehuetenango|27
+B4|191|Huehuetenango|28
+B4|191|Huehuetenango|29
+B4|191|Huehuetenango|3
+B4|191|Huehuetenango|30
+B4|191|Huehuetenango|4
+B4|191|Huehuetenango|5
+B4|191|Huehuetenango|6
+B4|191|Huehuetenango|7
+B4|191|Huehuetenango|8
+B4|191|Huehuetenango|9
+B4|191|San Marcos|0
+B4|191|San Marcos|1
+B4|191|San Marcos|10
+B4|191|San Marcos|11
+B4|191|San Marcos|12
+B4|191|San Marcos|13
+B4|191|San Marcos|14
+B4|191|San Marcos|15
+B4|191|San Marcos|16
+B4|191|San Marcos|17
+B4|191|San Marcos|18
+B4|191|San Marcos|19
+B4|191|San Marcos|2
+B4|191|San Marcos|20
+B4|191|San Marcos|21
+B4|191|San Marcos|22
+B4|191|San Marcos|23
+B4|191|San Marcos|24
+B4|191|San Marcos|25
+B4|191|San Marcos|26
+B4|191|San Marcos|27
+B4|191|San Marcos|28
+B4|191|San Marcos|3
+B4|191|San Marcos|4
+B4|191|San Marcos|5
+B4|191|San Marcos|6
+B4|191|San Marcos|7
+B4|191|San Marcos|8
+B4|191|San Marcos|9
+C1|197|Escuintla|0
+C1|197|Escuintla|1
+C1|197|Escuintla|10
+C1|197|Escuintla|11
+C1|197|Escuintla|12
+C1|197|Escuintla|2
+C1|197|Escuintla|3
+C1|197|Escuintla|4
+C1|197|Escuintla|5
+C1|197|Escuintla|6
+C1|197|Escuintla|7
+C1|197|Escuintla|8
+C1|197|Escuintla|9
+C1|197|Santa Rosa|0
+C1|197|Santa Rosa|1
+C1|197|Santa Rosa|10
+C1|197|Santa Rosa|12
+C1|197|Santa Rosa|13
+C1|197|Santa Rosa|2
+C1|197|Santa Rosa|3
+C1|197|Santa Rosa|4
+C1|197|Santa Rosa|6
+C1|197|Santa Rosa|7
+C1|197|Santa Rosa|8
+C1|197|Sololá|0
+C1|197|Sololá|10
+C1|197|Sololá|11
+C1|197|Sololá|16
+C1|197|Sololá|17
+C1|197|Sololá|18
+C1|197|Sololá|2
+C1|197|Sololá|5
+C1|197|Sololá|6
+C1|197|Sololá|7
+C1|197|Sololá|9
+C1|197|Totonicapán|3
+C1|197|Totonicapán|4
+C1|197|Totonicapán|5
+C1|197|Totonicapán|6
+C2|204|Chimaltenango|0
+C2|204|Chimaltenango|1
+C2|204|Chimaltenango|10
+C2|204|Chimaltenango|11
+C2|204|Chimaltenango|12
+C2|204|Chimaltenango|13
+C2|204|Chimaltenango|14
+C2|204|Chimaltenango|15
+C2|204|Chimaltenango|2
+C2|204|Chimaltenango|3
+C2|204|Chimaltenango|4
+C2|204|Chimaltenango|5
+C2|204|Chimaltenango|6
+C2|204|Chimaltenango|7
+C2|204|Chimaltenango|8
+C2|204|Chimaltenango|9
+C2|204|Guatemala|0
+C2|204|Guatemala|1
+C2|204|Guatemala|10
+C2|204|Guatemala|11
+C2|204|Guatemala|12
+C2|204|Guatemala|13
+C2|204|Guatemala|14
+C2|204|Guatemala|15
+C2|204|Guatemala|16
+C2|204|Guatemala|2
+C2|204|Guatemala|3
+C2|204|Guatemala|4
+C2|204|Guatemala|5
+C2|204|Guatemala|6
+C2|204|Guatemala|7
+C2|204|Guatemala|8
+C2|204|Guatemala|9
+C2|205|Escuintla|0
+C2|205|Escuintla|1
+C2|205|Escuintla|10
+C2|205|Escuintla|11
+C2|205|Escuintla|12
+C2|205|Escuintla|2
+C2|205|Escuintla|3
+C2|205|Escuintla|4
+C2|205|Escuintla|5
+C2|205|Escuintla|6
+C2|205|Escuintla|7
+C2|205|Escuintla|8
+C2|205|Escuintla|9
+C2|205|Santa Rosa|0
+C2|205|Santa Rosa|1
+C2|205|Santa Rosa|10
+C2|205|Santa Rosa|11
+C2|205|Santa Rosa|12
+C2|205|Santa Rosa|13
+C2|205|Santa Rosa|2
+C2|205|Santa Rosa|3
+C2|205|Santa Rosa|4
+C2|205|Santa Rosa|5
+C2|205|Santa Rosa|6
+C2|205|Santa Rosa|7
+C2|205|Santa Rosa|8
+C2|205|Sololá|0
+C2|205|Sololá|1
+C2|205|Sololá|10
+C2|205|Sololá|11
+C2|205|Sololá|12
+C2|205|Sololá|13
+C2|205|Sololá|14
+C2|205|Sololá|15
+C2|205|Sololá|16
+C2|205|Sololá|17
+C2|205|Sololá|18
+C2|205|Sololá|2
+C2|205|Sololá|3
+C2|205|Sololá|4
+C2|205|Sololá|5
+C2|205|Sololá|6
+C2|205|Sololá|7
+C2|205|Sololá|8
+C2|205|Sololá|9
+C2|205|Totonicapán|0
+C2|205|Totonicapán|1
+C2|205|Totonicapán|2
+C2|205|Totonicapán|3
+C2|205|Totonicapán|4
+C2|205|Totonicapán|5
+C2|205|Totonicapán|7
+C2|209|Chiquimula|0
+C2|209|Chiquimula|1
+C2|209|Chiquimula|10
+C2|209|Chiquimula|3
+C2|209|Chiquimula|4
+C2|209|Chiquimula|5
+C2|209|Chiquimula|6
+C2|209|Chiquimula|7
+C2|209|Chiquimula|8
+C2|209|Chiquimula|9
+C2|209|Izabal|0
+C2|209|Izabal|1
+C2|209|Izabal|2
+C2|209|Izabal|3
+C2|209|Izabal|4
+C2|209|Jalapa|0
+C2|209|Jalapa|1
+C2|209|Jalapa|2
+C2|209|Jalapa|3
+C2|209|Jalapa|5
+C2|209|Jalapa|6
+C2|209|Jutiapa|0
+C2|209|Jutiapa|10
+C2|209|Jutiapa|11
+C2|209|Jutiapa|12
+C2|209|Jutiapa|13
+C2|209|Jutiapa|14
+C2|209|Jutiapa|15
+C2|209|Jutiapa|16
+C2|209|Jutiapa|2
+C2|209|Jutiapa|3
+C2|209|Jutiapa|4
+C2|209|Jutiapa|5
+C2|209|Jutiapa|6
+C2|209|Jutiapa|8
+C2|209|Jutiapa|9
+C2|209|Zacapa|0
+C2|209|Zacapa|1
+C2|209|Zacapa|2
+C2|209|Zacapa|3
+C2|209|Zacapa|4
+C2|209|Zacapa|5
+C2|209|Zacapa|6
+C2|209|Zacapa|8
+C2|209|Zacapa|9
+D1|214|Quetzaltenango|0
+D1|214|Quetzaltenango|1
+D1|214|Quetzaltenango|10
+D1|214|Quetzaltenango|11
+D1|214|Quetzaltenango|12
+D1|214|Quetzaltenango|13
+D1|214|Quetzaltenango|14
+D1|214|Quetzaltenango|16
+D1|214|Quetzaltenango|17
+D1|214|Quetzaltenango|18
+D1|214|Quetzaltenango|19
+D1|214|Quetzaltenango|2
+D1|214|Quetzaltenango|20
+D1|214|Quetzaltenango|21
+D1|214|Quetzaltenango|22
+D1|214|Quetzaltenango|23
+D1|214|Quetzaltenango|3
+D1|214|Quetzaltenango|4
+D1|214|Quetzaltenango|5
+D1|214|Quetzaltenango|6
+D1|214|Quetzaltenango|8
+D1|214|Quetzaltenango|9
+D1|214|Retalhuleu|0
+D1|214|Retalhuleu|1
+D1|214|Retalhuleu|2
+D1|214|Retalhuleu|3
+D1|214|Retalhuleu|4
+D1|214|Retalhuleu|5
+D1|214|Retalhuleu|6
+D1|214|Retalhuleu|7
+D1|214|Retalhuleu|8
+D1|214|Suchitepéquez|0
+D1|214|Suchitepéquez|1
+D1|214|Suchitepéquez|10
+D1|214|Suchitepéquez|11
+D1|214|Suchitepéquez|12
+D1|214|Suchitepéquez|13
+D1|214|Suchitepéquez|14
+D1|214|Suchitepéquez|15
+D1|214|Suchitepéquez|16
+D1|214|Suchitepéquez|17
+D1|214|Suchitepéquez|18
+D1|214|Suchitepéquez|19
+D1|214|Suchitepéquez|2
+D1|214|Suchitepéquez|3
+D1|214|Suchitepéquez|4
+D1|214|Suchitepéquez|5
+D1|214|Suchitepéquez|6
+D1|214|Suchitepéquez|7
+D1|214|Suchitepéquez|8
+D1|214|Suchitepéquez|9
+D1|216|Alta Verapaz|0
+D1|216|Alta Verapaz|1
+D1|216|Alta Verapaz|10
+D1|216|Alta Verapaz|11
+D1|216|Alta Verapaz|12
+D1|216|Alta Verapaz|13
+D1|216|Alta Verapaz|14
+D1|216|Alta Verapaz|15
+D1|216|Alta Verapaz|2
+D1|216|Alta Verapaz|3
+D1|216|Alta Verapaz|4
+D1|216|Alta Verapaz|5
+D1|216|Alta Verapaz|6
+D1|216|Alta Verapaz|7
+D1|216|Alta Verapaz|8
+D1|216|Alta Verapaz|9
+D1|216|Baja Verapaz|0
+D1|216|Baja Verapaz|1
+D1|216|Baja Verapaz|2
+D1|216|Baja Verapaz|3
+D1|216|Baja Verapaz|4
+D1|216|Baja Verapaz|5
+D1|216|Baja Verapaz|6
+D1|216|Baja Verapaz|7
+D1|216|Izabal|0
+D1|216|Izabal|1
+D1|216|Izabal|2
+D1|216|Izabal|3
+D1|216|Izabal|4
+D1|216|Petén|0
+D1|216|Petén|1
+D1|216|Petén|10
+D1|216|Petén|11
+D1|216|Petén|2
+D1|216|Petén|3
+D1|216|Petén|4
+D1|216|Petén|5
+D1|216|Petén|7
+D1|216|Petén|8
+D1|216|Petén|9
+D1|216|Quiché|0
+D1|216|Quiché|1
+D1|216|Quiché|10
+D1|216|Quiché|11
+D1|216|Quiché|12
+D1|216|Quiché|13
+D1|216|Quiché|14
+D1|216|Quiché|15
+D1|216|Quiché|16
+D1|216|Quiché|17
+D1|216|Quiché|18
+D1|216|Quiché|19
+D1|216|Quiché|2
+D1|216|Quiché|20
+D1|216|Quiché|3
+D1|216|Quiché|4
+D1|216|Quiché|5
+D1|216|Quiché|6
+D1|216|Quiché|7
+D1|216|Quiché|8
+D1|216|Quiché|9
+D2|222|Quetzaltenango|0
+D2|222|Quetzaltenango|1
+D2|222|Quetzaltenango|10
+D2|222|Quetzaltenango|11
+D2|222|Quetzaltenango|12
+D2|222|Quetzaltenango|13
+D2|222|Quetzaltenango|14
+D2|222|Quetzaltenango|15
+D2|222|Quetzaltenango|16
+D2|222|Quetzaltenango|17
+D2|222|Quetzaltenango|18
+D2|222|Quetzaltenango|19
+D2|222|Quetzaltenango|2
+D2|222|Quetzaltenango|20
+D2|222|Quetzaltenango|21
+D2|222|Quetzaltenango|22
+D2|222|Quetzaltenango|23
+D2|222|Quetzaltenango|3
+D2|222|Quetzaltenango|4
+D2|222|Quetzaltenango|5
+D2|222|Quetzaltenango|6
+D2|222|Quetzaltenango|7
+D2|222|Quetzaltenango|8
+D2|222|Quetzaltenango|9
+D2|222|Retalhuleu|0
+D2|222|Retalhuleu|1
+D2|222|Retalhuleu|2
+D2|222|Retalhuleu|3
+D2|222|Retalhuleu|4
+D2|222|Retalhuleu|5
+D2|222|Retalhuleu|6
+D2|222|Retalhuleu|7
+D2|222|Retalhuleu|8
+D2|222|Suchitepéquez|0
+D2|222|Suchitepéquez|1
+D2|222|Suchitepéquez|10
+D2|222|Suchitepéquez|11
+D2|222|Suchitepéquez|12
+D2|222|Suchitepéquez|13
+D2|222|Suchitepéquez|14
+D2|222|Suchitepéquez|15
+D2|222|Suchitepéquez|16
+D2|222|Suchitepéquez|17
+D2|222|Suchitepéquez|18
+D2|222|Suchitepéquez|19
+D2|222|Suchitepéquez|2
+D2|222|Suchitepéquez|3
+D2|222|Suchitepéquez|4
+D2|222|Suchitepéquez|5
+D2|222|Suchitepéquez|6
+D2|222|Suchitepéquez|7
+D2|222|Suchitepéquez|8
+D2|222|Suchitepéquez|9
+D2|223|Huehuetenango|0
+D2|223|Huehuetenango|1
+D2|223|Huehuetenango|10
+D2|223|Huehuetenango|11
+D2|223|Huehuetenango|12
+D2|223|Huehuetenango|13
+D2|223|Huehuetenango|14
+D2|223|Huehuetenango|15
+D2|223|Huehuetenango|16
+D2|223|Huehuetenango|17
+D2|223|Huehuetenango|18
+D2|223|Huehuetenango|19
+D2|223|Huehuetenango|2
+D2|223|Huehuetenango|20
+D2|223|Huehuetenango|21
+D2|223|Huehuetenango|22
+D2|223|Huehuetenango|23
+D2|223|Huehuetenango|24
+D2|223|Huehuetenango|25
+D2|223|Huehuetenango|26
+D2|223|Huehuetenango|27
+D2|223|Huehuetenango|28
+D2|223|Huehuetenango|29
+D2|223|Huehuetenango|3
+D2|223|Huehuetenango|30
+D2|223|Huehuetenango|4
+D2|223|Huehuetenango|5
+D2|223|Huehuetenango|6
+D2|223|Huehuetenango|7
+D2|223|Huehuetenango|8
+D2|223|Huehuetenango|9
+D2|223|San Marcos|0
+D2|223|San Marcos|1
+D2|223|San Marcos|11
+D2|223|San Marcos|12
+D2|223|San Marcos|13
+D2|223|San Marcos|14
+D2|223|San Marcos|15
+D2|223|San Marcos|16
+D2|223|San Marcos|18
+D2|223|San Marcos|19
+D2|223|San Marcos|20
+D2|223|San Marcos|21
+D2|223|San Marcos|22
+D2|223|San Marcos|23
+D2|223|San Marcos|24
+D2|223|San Marcos|25
+D2|223|San Marcos|26
+D2|223|San Marcos|27
+D2|223|San Marcos|4
+D2|223|San Marcos|5
+D2|223|San Marcos|6
+D2|225|Chiquimula|0
+D2|225|Chiquimula|1
+D2|225|Chiquimula|10
+D2|225|Chiquimula|2
+D2|225|Chiquimula|3
+D2|225|Chiquimula|4
+D2|225|Chiquimula|5
+D2|225|Chiquimula|6
+D2|225|Chiquimula|7
+D2|225|Chiquimula|8
+D2|225|Chiquimula|9
+D2|225|Izabal|0
+D2|225|Izabal|1
+D2|225|Izabal|2
+D2|225|Izabal|3
+D2|225|Izabal|4
+D2|225|Jalapa|0
+D2|225|Jalapa|1
+D2|225|Jalapa|2
+D2|225|Jalapa|3
+D2|225|Jalapa|4
+D2|225|Jalapa|5
+D2|225|Jalapa|6
+D2|225|Jutiapa|0
+D2|225|Jutiapa|1
+D2|225|Jutiapa|10
+D2|225|Jutiapa|11
+D2|225|Jutiapa|12
+D2|225|Jutiapa|13
+D2|225|Jutiapa|14
+D2|225|Jutiapa|15
+D2|225|Jutiapa|16
+D2|225|Jutiapa|2
+D2|225|Jutiapa|3
+D2|225|Jutiapa|4
+D2|225|Jutiapa|5
+D2|225|Jutiapa|6
+D2|225|Jutiapa|7
+D2|225|Jutiapa|8
+D2|225|Jutiapa|9
+D2|225|Zacapa|0
+D2|225|Zacapa|1
+D2|225|Zacapa|2
+D2|225|Zacapa|3
+D2|225|Zacapa|4
+D2|225|Zacapa|5
+D2|225|Zacapa|6
+D2|225|Zacapa|7
+D2|225|Zacapa|8
+D2|225|Zacapa|9
+D3|229|Escuintla|0
+D3|229|Escuintla|1
+D3|229|Escuintla|10
+D3|229|Escuintla|11
+D3|229|Escuintla|12
+D3|229|Escuintla|2
+D3|229|Escuintla|3
+D3|229|Escuintla|4
+D3|229|Escuintla|5
+D3|229|Escuintla|6
+D3|229|Escuintla|7
+D3|229|Escuintla|8
+D3|229|Escuintla|9
+D3|229|Santa Rosa|0
+D3|229|Santa Rosa|1
+D3|229|Santa Rosa|10
+D3|229|Santa Rosa|11
+D3|229|Santa Rosa|12
+D3|229|Santa Rosa|13
+D3|229|Santa Rosa|2
+D3|229|Santa Rosa|3
+D3|229|Santa Rosa|4
+D3|229|Santa Rosa|5
+D3|229|Santa Rosa|6
+D3|229|Santa Rosa|7
+D3|229|Santa Rosa|8
+D3|229|Santa Rosa|9
+D3|229|Sololá|0
+D3|229|Sololá|1
+D3|229|Sololá|10
+D3|229|Sololá|11
+D3|229|Sololá|12
+D3|229|Sololá|13
+D3|229|Sololá|14
+D3|229|Sololá|15
+D3|229|Sololá|16
+D3|229|Sololá|17
+D3|229|Sololá|18
+D3|229|Sololá|2
+D3|229|Sololá|3
+D3|229|Sololá|4
+D3|229|Sololá|5
+D3|229|Sololá|6
+D3|229|Sololá|7
+D3|229|Sololá|8
+D3|229|Sololá|9
+D3|229|Totonicapán|0
+D3|229|Totonicapán|1
+D3|229|Totonicapán|2
+D3|229|Totonicapán|3
+D3|229|Totonicapán|4
+D3|229|Totonicapán|5
+D3|229|Totonicapán|6
+D3|229|Totonicapán|7
+D3|230|Quetzaltenango|0
+D3|230|Quetzaltenango|1
+D3|230|Quetzaltenango|10
+D3|230|Quetzaltenango|11
+D3|230|Quetzaltenango|14
+D3|230|Quetzaltenango|15
+D3|230|Quetzaltenango|17
+D3|230|Quetzaltenango|18
+D3|230|Quetzaltenango|19
+D3|230|Quetzaltenango|2
+D3|230|Quetzaltenango|20
+D3|230|Quetzaltenango|22
+D3|230|Quetzaltenango|23
+D3|230|Quetzaltenango|3
+D3|230|Quetzaltenango|4
+D3|230|Quetzaltenango|5
+D3|230|Quetzaltenango|6
+D3|230|Quetzaltenango|7
+D3|230|Quetzaltenango|9
+D3|230|Retalhuleu|0
+D3|230|Retalhuleu|2
+D3|230|Retalhuleu|4
+D3|230|Retalhuleu|5
+D3|230|Retalhuleu|6
+D3|230|Retalhuleu|7
+D3|230|Retalhuleu|8
+D3|230|Suchitepéquez|0
+D3|230|Suchitepéquez|1
+D3|230|Suchitepéquez|10
+D3|230|Suchitepéquez|11
+D3|230|Suchitepéquez|12
+D3|230|Suchitepéquez|13
+D3|230|Suchitepéquez|14
+D3|230|Suchitepéquez|15
+D3|230|Suchitepéquez|16
+D3|230|Suchitepéquez|17
+D3|230|Suchitepéquez|18
+D3|230|Suchitepéquez|19
+D3|230|Suchitepéquez|2
+D3|230|Suchitepéquez|3
+D3|230|Suchitepéquez|4
+D3|230|Suchitepéquez|5
+D3|230|Suchitepéquez|6
+D3|230|Suchitepéquez|7
+D3|230|Suchitepéquez|8
+D3|230|Suchitepéquez|9
+D4|237|Escuintla|0
+D4|237|Escuintla|1
+D4|237|Escuintla|10
+D4|237|Escuintla|11
+D4|237|Escuintla|12
+D4|237|Escuintla|2
+D4|237|Escuintla|3
+D4|237|Escuintla|4
+D4|237|Escuintla|5
+D4|237|Escuintla|6
+D4|237|Escuintla|7
+D4|237|Escuintla|8
+D4|237|Escuintla|9
+D4|237|Santa Rosa|0
+D4|237|Santa Rosa|1
+D4|237|Santa Rosa|10
+D4|237|Santa Rosa|11
+D4|237|Santa Rosa|12
+D4|237|Santa Rosa|13
+D4|237|Santa Rosa|2
+D4|237|Santa Rosa|3
+D4|237|Santa Rosa|4
+D4|237|Santa Rosa|5
+D4|237|Santa Rosa|6
+D4|237|Santa Rosa|7
+D4|237|Santa Rosa|8
+D4|237|Santa Rosa|9
+D4|237|Sololá|0
+D4|237|Sololá|1
+D4|237|Sololá|10
+D4|237|Sololá|11
+D4|237|Sololá|12
+D4|237|Sololá|13
+D4|237|Sololá|14
+D4|237|Sololá|15
+D4|237|Sololá|16
+D4|237|Sololá|17
+D4|237|Sololá|18
+D4|237|Sololá|2
+D4|237|Sololá|3
+D4|237|Sololá|4
+D4|237|Sololá|5
+D4|237|Sololá|6
+D4|237|Sololá|7
+D4|237|Sololá|8
+D4|237|Sololá|9
+D4|237|Totonicapán|0
+D4|237|Totonicapán|1
+D4|237|Totonicapán|2
+D4|237|Totonicapán|3
+D4|237|Totonicapán|4
+D4|237|Totonicapán|5
+D4|237|Totonicapán|6
+D4|237|Totonicapán|7
+D5|244|Chimaltenango|0
+D5|244|Chimaltenango|1
+D5|244|Chimaltenango|10
+D5|244|Chimaltenango|11
+D5|244|Chimaltenango|12
+D5|244|Chimaltenango|13
+D5|244|Chimaltenango|14
+D5|244|Chimaltenango|15
+D5|244|Chimaltenango|2
+D5|244|Chimaltenango|3
+D5|244|Chimaltenango|4
+D5|244|Chimaltenango|5
+D5|244|Chimaltenango|6
+D5|244|Chimaltenango|7
+D5|244|Chimaltenango|8
+D5|244|Chimaltenango|9
+D5|244|El Progreso|0
+D5|244|El Progreso|1
+D5|244|El Progreso|2
+D5|244|El Progreso|3
+D5|244|El Progreso|6
+D5|244|Guatemala|0
+D5|244|Guatemala|1
+D5|244|Guatemala|10
+D5|244|Guatemala|11
+D5|244|Guatemala|12
+D5|244|Guatemala|13
+D5|244|Guatemala|14
+D5|244|Guatemala|15
+D5|244|Guatemala|16
+D5|244|Guatemala|2
+D5|244|Guatemala|3
+D5|244|Guatemala|4
+D5|244|Guatemala|5
+D5|244|Guatemala|6
+D5|244|Guatemala|7
+D5|244|Guatemala|8
+D5|244|Guatemala|9
+D5|244|Sacatepéquez|0
+D5|244|Sacatepéquez|1
+D5|244|Sacatepéquez|10
+D5|244|Sacatepéquez|11
+D5|244|Sacatepéquez|12
+D5|244|Sacatepéquez|13
+D5|244|Sacatepéquez|14
+D5|244|Sacatepéquez|15
+D5|244|Sacatepéquez|2
+D5|244|Sacatepéquez|3
+D5|244|Sacatepéquez|4
+D5|244|Sacatepéquez|5
+D5|244|Sacatepéquez|6
+D5|244|Sacatepéquez|7
+D5|244|Sacatepéquez|8
+D5|244|Sacatepéquez|9
+D5|249|Chiquimula|0
+D5|249|Chiquimula|1
+D5|249|Chiquimula|10
+D5|249|Chiquimula|2
+D5|249|Chiquimula|3
+D5|249|Chiquimula|4
+D5|249|Chiquimula|5
+D5|249|Chiquimula|6
+D5|249|Chiquimula|7
+D5|249|Chiquimula|8
+D5|249|Chiquimula|9
+D5|249|Izabal|0
+D5|249|Izabal|1
+D5|249|Izabal|4
+D5|249|Jalapa|0
+D5|249|Jalapa|1
+D5|249|Jalapa|2
+D5|249|Jalapa|3
+D5|249|Jalapa|5
+D5|249|Jalapa|6
+D5|249|Jutiapa|0
+D5|249|Jutiapa|1
+D5|249|Jutiapa|10
+D5|249|Jutiapa|11
+D5|249|Jutiapa|12
+D5|249|Jutiapa|13
+D5|249|Jutiapa|14
+D5|249|Jutiapa|15
+D5|249|Jutiapa|16
+D5|249|Jutiapa|2
+D5|249|Jutiapa|3
+D5|249|Jutiapa|4
+D5|249|Jutiapa|5
+D5|249|Jutiapa|6
+D5|249|Jutiapa|7
+D5|249|Jutiapa|8
+D5|249|Jutiapa|9
+D5|249|Zacapa|0
+D5|249|Zacapa|1
+D5|249|Zacapa|2
+D5|249|Zacapa|3
+D5|249|Zacapa|4
+D5|249|Zacapa|5
+D5|249|Zacapa|6
+D5|249|Zacapa|7
+D5|249|Zacapa|8
+D5|249|Zacapa|9

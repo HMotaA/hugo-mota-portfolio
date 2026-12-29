@@ -1,0 +1,46 @@
+{
+ "schema_version": "1.0",
+ "answer_id": "a-0864e531dbd1734a",
+ "qid": "q038",
+ "as_of": "2026-12-19",
+ "pipeline": {
+  "model": "qwen/qwen4-35b-a3b",
+  "tool_calls": 2,
+  "recorded": true
+ },
+ "language": "en",
+ "refused": false,
+ "refusal_reason": null,
+ "closest_honest_answer": null,
+ "answer_short": "Listed women emigrants of all ages total 24,132 in 2013-2018.",
+ "claims": [
+  {
+   "text": "Summing the listed women emigrants across all age groups (<15, 15-17, 18-29, 30-44, 45+) gives 24,132 for 2013-2018.",
+   "citation_ids": [
+    "C1",
+    "C2"
+   ],
+   "numbers_checked": true
+  }
+ ],
+ "citations": [
+  {
+   "id": "C1",
+   "kind": "table_row",
+   "source": "published tables",
+   "locator": "SELECT * FROM emigrantes_sexo_edad",
+   "page": null,
+   "crop": null,
+   "status": null
+  },
+  {
+   "id": "C2",
+   "kind": "table_row",
+   "source": "published tables",
+   "locator": "SELECT SUM(\"2013-2018\") AS mujeres_2013_2018 FROM emigrantes_sexo_edad WHERE sexo = 'mujer'",
+   "page": null,
+   "crop": null,
+   "status": null
+  }
+ ]
+}

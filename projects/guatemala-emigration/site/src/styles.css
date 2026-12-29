@@ -1,0 +1,335 @@
+/* Page base, from the generated tokens only (site/design/DESIGN.md). Light only: index.html sets data-theme="light". */
+:root {
+  color-scheme: light;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body-family);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line-height);
+  /* The height of the section links while they stay at the top of the screen; no height where they scroll away. */
+  --section-bar: 0px;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  font-family: var(--font-display-family);
+  font-weight: var(--font-display-weight);
+  font-size: clamp(1.75rem, 4vw, var(--font-display-size));
+  line-height: var(--font-display-line-height);
+  letter-spacing: var(--font-display-letter-spacing);
+  /* At 200% text the longest word is wider than a 320 px screen. */
+  overflow-wrap: break-word;
+  margin: 0;
+}
+
+header,
+main,
+footer,
+.section-nav {
+  max-width: var(--space-content-max);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-gutter);
+}
+
+/* The section links belong to the title: one gap between them, not the header's and their own. */
+header {
+  padding-block-end: 0;
+}
+
+/* The section links sit before main, so the skip link passes them; the space over the first section is its own.
+   Their 44 px targets already hold most of the gap under the header (M10). */
+.section-nav {
+  padding-block: var(--space-xs) 0;
+}
+
+/* The section being read: the base's nav-current, ink on a surface-3 pill, and a heavier underline, so it is not
+   told by colour alone. Every label keeps the pill's room, so marking one moves nothing. */
+.section-nav ol {
+  gap: 0;
+  margin-inline: calc(-1 * var(--space-sm));
+}
+
+.section-nav a > span {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+}
+
+.section-nav a[aria-current="location"] {
+  text-decoration-thickness: var(--space-focus-ring-width);
+}
+
+.section-nav a[aria-current="location"] > span {
+  background: var(--surface-3);
+}
+
+/* Wide and tall enough for the pinned map, its legend and this row together: the row stays, so the mark is in sight
+   while reading, and sections, the map and focused controls stop under it (--section-bar). On other screens the map
+   needs that height. In em, so a larger text size counts as a shorter screen. */
+@media (min-width: 821px) and (min-height: 45em) {
+  :root {
+    --section-bar: calc(var(--space-target-min) + 2 * var(--space-xs) + 1px);
+    scroll-padding-top: calc(var(--section-bar) + var(--space-md));
+  }
+
+  .section-nav {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    padding-block: var(--space-xs);
+    background: var(--surface);
+    border-block-end: 1px solid var(--rule);
+  }
+}
+
+main {
+  padding-block-start: 0;
+}
+
+a {
+  color: var(--ink);
+}
+
+/* Section and sub-section headings from the type tokens; h3 takes the lede size, one step under h2. */
+h2 {
+  font-family: var(--font-heading-family);
+  font-size: var(--font-heading-size);
+  font-weight: var(--font-heading-weight);
+  line-height: var(--font-heading-line-height);
+  letter-spacing: var(--font-heading-letter-spacing);
+}
+
+h3 {
+  font-family: var(--font-heading-family);
+  font-size: var(--font-lede-size);
+  font-weight: var(--font-heading-weight);
+  line-height: var(--font-heading-line-height);
+}
+
+:focus-visible {
+  outline: var(--space-focus-ring-width) solid var(--focus);
+  outline-offset: var(--space-focus-ring-offset);
+}
+
+/* The headline figures, over the lede: the same size, heavier, so the numbers are read first. */
+.lead-numbers {
+  font-family: var(--font-lede-family);
+  font-size: var(--font-lede-size);
+  line-height: var(--font-lede-line-height);
+  font-weight: var(--font-heading-weight);
+  max-width: var(--space-measure);
+}
+
+/* On a wide screen the figures sit beside the opening sentence, so the board keeps its place above the fold.
+   The rule is written for this line alone: the page also works without the other one (M10). */
+@media (min-width: 1024px) {
+  header:has(.lead-numbers) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-xl);
+  }
+
+  header:has(.lead-numbers) > h1 {
+    flex: 0 0 100%;
+  }
+
+  header:has(.lead-numbers) > .lede {
+    flex: 8 1 0;
+  }
+
+  .lead-numbers {
+    flex: 6 1 0;
+  }
+}
+
+/* The figures take room over the board, so the gaps around the section links and the board's heading give it back. */
+header:has(.lead-numbers) + .section-nav {
+  padding-block-start: var(--space-xs);
+}
+
+header:has(.lead-numbers) ~ main .departures h2 {
+  margin-block: var(--space-sm) var(--space-xs);
+}
+
+header:has(.lead-numbers) ~ main .board caption {
+  padding-block-end: var(--space-xs);
+}
+
+/* On phones the figures and the sentence take the body size, as the board does there, with one small gap between lines. */
+@media (max-width: 600px) {
+  header:has(.lead-numbers) {
+    padding-block-start: var(--space-md);
+  }
+
+  .lead-numbers,
+  .lead-numbers + .lede {
+    margin-block: var(--space-sm) 0;
+    font-size: var(--font-body-size);
+    line-height: var(--font-body-line-height);
+  }
+
+  /* A 44 px link holds 12 px of room over and under its words, so no gap is added to it on either side. */
+  header:has(.lead-numbers) + .section-nav {
+    padding-block-start: 0;
+  }
+
+  header:has(.lead-numbers) ~ main .departures h2 {
+    margin-block-start: 0;
+  }
+}
+
+.lede {
+  font-family: var(--font-lede-family);
+  font-size: var(--font-lede-size);
+  line-height: var(--font-lede-line-height);
+  font-weight: var(--font-lede-weight);
+  max-width: var(--space-measure);
+}
+
+/* Who made this and how, under the lede: the base byline (small type, muted ink); its link keeps the page's ink. */
+.byline {
+  font-family: var(--font-small-family);
+  font-size: var(--font-small-size);
+  line-height: var(--font-small-line-height);
+  color: var(--ink-muted);
+  max-width: var(--space-measure);
+}
+
+/* On phones the author and the link make one line; Limits and method, where the link goes, has the rest. */
+@media (max-width: 600px) {
+  .byline-method {
+    display: none;
+  }
+
+  .byline {
+    margin-block: var(--space-sm) 0;
+  }
+}
+
+/* On a wide screen the byline sits beside the opening sentence, so the board keeps its place above the fold.
+   The rule is written for this line alone: the page also works without the other one (M10). */
+@media (min-width: 1024px) {
+  header:has(.byline) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-xl);
+  }
+
+  header:has(.byline) > h1 {
+    flex: 0 0 100%;
+  }
+
+  header:has(.byline) > .lede {
+    flex: 8 1 0;
+  }
+
+  .byline {
+    flex: 5 1 0;
+  }
+}
+
+/* The first Tab stop: hidden above the page until it takes focus. */
+.skip-link {
+  position: absolute;
+  left: var(--space-gutter);
+  top: var(--space-sm);
+  box-sizing: border-box;
+  min-height: var(--space-target-min);
+  padding: calc((var(--space-target-min) - 1lh) / 2) var(--space-sm);
+  background: var(--surface);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Read by screen readers only: the line that says a section has loaded after a retry. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A wide table scrolls in its own box, so the page never scrolls sideways (WCAG 1.4.10 and 1.4.12). */
+.table-scroll {
+  overflow-x: auto;
+  container-type: inline-size;
+}
+
+/* Browsers centre the blocks inside a caption, not only its text; this keeps the caption's block at the start. */
+:where(.table-scroll) caption {
+  text-align: center;
+}
+
+/* A caption is as wide as its table; held to the box's width it can be read without scrolling. */
+.scroll-caption {
+  display: block;
+  position: sticky;
+  inset-inline-start: 0;
+  max-width: 100cqi;
+}
+
+/* The sections as one row of labels, like the stops on a ticket; each link is a 44 px target. */
+nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-label-family);
+  font-size: var(--font-label-size);
+  letter-spacing: var(--font-label-letter-spacing);
+}
+
+nav a {
+  display: inline-block;
+  padding-block: calc((var(--space-target-min) - 1lh) / 2);
+}
+
+/* Plain buttons (Retry, the figures table). :where keeps this rule below every component's own button rule. */
+:where(button) {
+  min-height: var(--space-target-min);
+  padding: var(--space-xs) var(--space-md);
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+:where(button):hover {
+  background: var(--state-hover);
+}
+
+/* The footer trail: portfolio, then this study, marked as the page the reader is on. */
+footer nav li + li::before {
+  content: "/" / "";
+  margin-inline-end: var(--space-md);
+  color: var(--ink-muted);
+}
+
+nav a[aria-current="page"] {
+  text-decoration-thickness: var(--space-focus-ring-width);
+}
+
+/* The page opened on a section's own address and holds it in place while data arrives (hashTarget.ts). Until then the
+   section fills the screen, and what comes after it, below the screen, is hidden so that it is not seen to jump. */
+[data-opening][data-load="loading"] {
+  min-height: 100vh;
+}
+
+[data-opening] ~ *,
+main:has([data-opening]) ~ footer {
+  visibility: hidden;
+}

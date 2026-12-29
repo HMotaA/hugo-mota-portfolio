@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gtm/cell.schema.json",
+  "title": "Cell v1 (one row of data/cells/index.jsonl)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "cell_id",
+    "cuadro",
+    "departamento",
+    "municipio_ocr",
+    "fila",
+    "variable",
+    "page",
+    "box",
+    "value",
+    "estado",
+    "lectores",
+    "split"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "cell_id": {
+      "type": "string",
+      "pattern": "^[A-D][0-9]{1,2}\\|[^|]+\\|[0-9]+\\|[a-z0-9_]+$"
+    },
+    "cuadro": {
+      "type": "string"
+    },
+    "departamento": {
+      "type": "string"
+    },
+    "municipio_ocr": {
+      "type": "string"
+    },
+    "fila": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "variable": {
+      "type": "string"
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 278
+    },
+    "box": {
+      "description": "[left, top, right, bottom] as shares of the page width and height, or null with box_missing_reason",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "box_missing_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "estado": {
+      "type": "string"
+    },
+    "lectores": {
+      "type": "string"
+    },
+    "tilted_page": {
+      "type": "boolean"
+    },
+    "split": {
+      "enum": [
+        "train",
+        "val",
+        "test",
+        "none"
+      ],
+      "description": "M2 page split; 'none' before M2"
+    }
+  }
+}

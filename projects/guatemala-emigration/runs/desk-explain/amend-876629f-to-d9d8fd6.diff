@@ -1,0 +1,13 @@
+diff --git a/projects/guatemala-emigration/docs/prereg-desk.md b/projects/guatemala-emigration/docs/prereg-desk.md
+index a45d11b..6644cc8 100644
+--- a/projects/guatemala-emigration/docs/prereg-desk.md
++++ b/projects/guatemala-emigration/docs/prereg-desk.md
+@@ -172,7 +172,7 @@ any result.
+ error before writing anything: it read the phase-1 result with `git show HEAD:results/desk/run_result.json`, a path
+ git reads from the repository's top, while the project sits two folders below it. The scorer's git test used a
+ scratch repository whose top was the project folder, so it could not see this.
+-**Change.** The scorer reads committed files with `git show HEAD:./<path>` (relative to the project folder), through a
++**Change.** The scorer reads committed files with `git show HEAD:./` followed by the file path (relative to the project folder), through a
+ new helper `committed_text`, with a test whose scratch repository has the project two levels down. A planted return to
+ the old form fails that test. Nothing else in the scorer, the bars or the data changes; phase 2 runs once after this
+ amendment is committed.

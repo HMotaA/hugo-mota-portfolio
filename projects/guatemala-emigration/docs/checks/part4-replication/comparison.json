@@ -1,0 +1,36 @@
+{
+ "sd_department": [
+  0.590798214689812,
+  0.6
+ ],
+ "sd_municipality": [
+  0.8175586704312023,
+  0.8
+ ],
+ "sd_gap_pct": [
+  1.5575174537416636,
+  -2.147695457983634
+ ],
+ "score_gain_over_bad_sd": [
+  25.58313064230606,
+  25.46999999973923
+ ],
+ "as_committed": {
+  "coef_gap_in_se": 0.044797991140373965,
+  "coef_term": "dist_frontera_mx_km",
+  "se_gap_pct": 2.0444494282387593,
+  "se_term": "Labour",
+  "se_gap_pct_people_and_years": 0.006751215775291364,
+  "coef_gap_in_se_people_and_years": 0.001289145126530329
+ },
+ "refit_at_correction_sds": {
+  "coef_gap_in_se": 4.196099873809249e-05,
+  "coef_term": "ident3",
+  "se_gap_pct": 0.006770750709450546,
+  "se_term": "sex2",
+  "se_gap_pct_people_and_years": 0.006770750709450546,
+  "coef_gap_in_se_people_and_years": 4.196099873809249e-05
+ },
+ "drop_in_refit_criterion_at_correction_sds": 0.10410152422264218,
+ "holm_verdicts_that_differ": []
+}

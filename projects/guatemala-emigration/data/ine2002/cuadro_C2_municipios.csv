@@ -47,12 +47,12 @@ Chimaltenango,Comalapa,3,6938,23,283,1286,906,1016,3424,126,91
 Chimaltenango,Santa Apolonia,4,1897,136,25,856,569,163,148,6,56
 Chimaltenango,Tecpán Guatemala,5,10253,970,1418,4279,2096,1286,204,73,317
 Chimaltenango,Patzún,6,8134,140,1221,1861,2167,1338,1407,185,241
-Chimaltenango,Pochuta,7,1647,699,123,165,520,94,46,15,9
+Chimaltenango,Pochuta,7,1647,699,123,165,520,94,46,15,6
 Chimaltenango,Patzicia,8,4628,118,345,1458,999,822,886,45,18
 Chimaltenango,Santa Cruz Balanyá,9,1227,1,0,457,533,82,154,33,0
 Chimaltenango,Acatenango,10,3621,16,379,1235,896,768,327,12,11
 Chimaltenango,Yepocapa,11,4125,1604,78,1071,704,413,255,18,20
-Chimaltenango,San Andrés Itzapa,12,4105,28,297,808,777,402,1793,42,1
+Chimaltenango,San Andrés Itzapa,12,4105,28,297,808,777,402,1793,42,4
 Chimaltenango,Parramos,13,1863,17,514,652,197,364,119,37,3
 Chimaltenango,Zaragoza,14,3599,51,599,1849,397,322,381,7,48
 Chimaltenango,El Tejar,15,2755,2054,27,320,173,102,79,55,3
@@ -74,8 +74,8 @@ Santa Rosa,Barberena,1,8195,847,1491,3797,1492,362,206,62,29
 Santa Rosa,Santa Rosa de Lima,2,3096,9,7,1616,1108,194,162,3,12
 Santa Rosa,Casillas,3,4072,41,79,1283,2198,394,77,16,11
 Santa Rosa,San Rafael Las Flores,4,1831,4,86,593,901,235,12,9,6
-Santa Rosa,Oratorio,5,4080,665,26,2075,1171,137,6,18,6
-Santa Rosa,San Juan Tecuaco,6,1473,280,7,775,356,26,29,19,9
+Santa Rosa,Oratorio,5,4080,665,26,2075,1171,137,6,18,9
+Santa Rosa,San Juan Tecuaco,6,1473,280,7,775,356,26,29,19,6
 Santa Rosa,Chiquimulilla,7,9212,554,1313,6156,1047,96,46,39,38
 Santa Rosa,Taxisco,8,4825,146,375,4004,222,67,11,49,22
 Santa Rosa,Santa Maria Ixhuatán,9,4077,80,48,1324,2421,201,3,18,10
@@ -325,8 +325,8 @@ Jutiapa,El Adelanto,8,1088,0,2,371,669,43,3,0,1
 Jutiapa,Zapotitlán,9,1708,27,1,311,1345,22,2,2,3
 Jutiapa,Comapa,10,4828,109,17,1306,2583,319,494,3,17
 Jutiapa,Jalpatagua,11,4827,41,505,2973,1144,110,54,15,20
-Jutiapa,Conguaco,12,2824,9,151,941,1568,153,2,9,14
+Jutiapa,Conguaco,12,2824,9,151,941,1568,153,2,6,14
 Jutiapa,Moyuta,13,7047,407,113,4145,2083,197,102,11,144
 Jutiapa,Pasaco,14,1724,1,13,1388,290,26,6,4,6
-Jutiapa,San José Acatempa,15,2731,299,32,1385,905,63,47,6,1
+Jutiapa,San José Acatempa,15,2731,299,32,1385,905,63,47,9,1
 Jutiapa,Quezada,16,3597,36,261,2320,835,127,18,5,71

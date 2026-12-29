@@ -1,0 +1,132 @@
+{
+ "Urban__urbana": {
+  "completo": {
+   "estimado": -0.2929,
+   "ee": 0.0715,
+   "ic_inf": -0.4331,
+   "ic_sup": -0.1527,
+   "holm": 0.0005
+  },
+  "sin_el_primero": {
+   "estimado": -0.1891,
+   "ic_inf": -0.3412,
+   "ic_sup": -0.037,
+   "holm": 0.1338
+  },
+  "parte_del_primero": 0.718,
+  "excluyen_0": 18,
+  "pasan_holm": 17,
+  "puesto_del_departamento_de_la_parte_4": 1
+ },
+ "emig_previa_1992_2002_pct": {
+  "completo": {
+   "estimado": 0.7167,
+   "ee": 0.2031,
+   "ic_inf": 0.3186,
+   "ic_sup": 1.1149,
+   "holm": 0.0046
+  },
+  "sin_el_primero": {
+   "estimado": 0.9201,
+   "ic_inf": 0.5049,
+   "ic_sup": 1.3354,
+   "holm": 0.0002
+  },
+  "parte_del_primero": 0.36,
+  "excluyen_0": 18,
+  "pasan_holm": 18,
+  "puesto_del_departamento_de_la_parte_4": 4
+ },
+ "Education": {
+  "completo": {
+   "estimado": 0.2261,
+   "ee": 0.0894,
+   "ic_inf": 0.0509,
+   "ic_sup": 0.4012,
+   "holm": 0.1141
+  },
+  "sin_el_primero": {
+   "estimado": 0.2997,
+   "ic_inf": 0.1077,
+   "ic_sup": 0.4918,
+   "holm": 0.0244
+  },
+  "parte_del_primero": 0.258,
+  "excluyen_0": 17,
+  "pasan_holm": 2,
+  "puesto_del_departamento_de_la_parte_4": 2
+ },
+ "dist_frontera_mx_km": {
+  "completo": {
+   "estimado": -0.5173,
+   "ee": 0.214,
+   "ic_inf": -0.9367,
+   "ic_sup": -0.0979,
+   "holm": 0.1407
+  },
+  "sin_el_primero": {
+   "estimado": -0.3237,
+   "ic_inf": -0.752,
+   "ic_sup": 0.1046,
+   "holm": 0.7236
+  },
+  "parte_del_primero": 0.343,
+  "excluyen_0": 17,
+  "pasan_holm": 1,
+  "puesto_del_departamento_de_la_parte_4": 11
+ },
+ "urbana_pendiente": {
+  "completo": {
+   "estimado": -0.2165,
+   "ic_inf": -0.4205,
+   "ic_sup": -0.0124
+  },
+  "sin_el_primero": {
+   "estimado": -0.1891,
+   "ic_inf": -0.3536,
+   "ic_sup": -0.0246
+  },
+  "excluyen_0": 8,
+  "ajustes_sin_un_departamento": 18,
+  "rango_de_estimados": [
+   -0.2808,
+   -0.1793
+  ]
+ },
+ "urbana_vecinos_2002": {
+  "completo": {
+   "estimado": -0.2778,
+   "ic_inf": -0.4047,
+   "ic_sup": -0.1508
+  },
+  "sin_el_primero": {
+   "estimado": -0.1752,
+   "ic_inf": -0.3124,
+   "ic_sup": -0.0381
+  },
+  "excluyen_0": 1,
+  "ajustes_sin_un_departamento": 1,
+  "rango_de_estimados": [
+   -0.1752,
+   -0.1752
+  ]
+ },
+ "urbana_vecinos_knn5_dev": {
+  "completo": {
+   "estimado": -0.2714,
+   "ic_inf": -0.3985,
+   "ic_sup": -0.1444
+  },
+  "sin_el_primero": {
+   "estimado": -0.1773,
+   "ic_inf": -0.316,
+   "ic_sup": -0.0387
+  },
+  "excluyen_0": 1,
+  "ajustes_sin_un_departamento": 1,
+  "rango_de_estimados": [
+   -0.1773,
+   -0.1773
+  ]
+ }
+}

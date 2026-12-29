@@ -1,0 +1,11 @@
+order: [network, vision_ocr, qwen, claude_blind]
+threshold_grid: {start: 0.50, stop: 0.99, step: 0.01}
+choose_on: validation_pages
+rule: lowest threshold whose validation error <= three-reader vote error
+accept: ["two agreeing readers + column sum", "network >= threshold + column sum"]
+explainer:
+  model: qwen/qwen4-35b-a3b
+  causes: [edge_cut, merged_ink, faint_ink, broken_stroke, smudge, tilt_row_shift, separator, neighbour_bleed, unclear]
+  judge_sample: 50
+  seed: 20261215
+  bars: {agree_min: 0.80, invented_values_max: 0}

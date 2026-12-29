@@ -1,0 +1,71 @@
+{
+ "rule_commit": "5d6375d",
+ "draws": 200,
+ "columns_off": 0,
+ "moving_draws": 40,
+ "columns_kept_total": 0,
+ "columns_kept_max": 0,
+ "moving_band": [
+  22,
+  58
+ ],
+ "sampler_pass": true,
+ "refit_draws": [],
+ "claims": [
+  {
+   "rule_commit": "5d6375d",
+   "claim": "border",
+   "holds": 200,
+   "of": 200,
+   "estimate_published": -0.517306,
+   "estimate_p2_5": -0.517306,
+   "estimate_p97_5": -0.517306,
+   "downgraded": false,
+   "verdict_changes_stated": false
+  },
+  {
+   "rule_commit": "5d6375d",
+   "claim": "urban",
+   "holds": 200,
+   "of": 200,
+   "estimate_published": -0.292876,
+   "estimate_p2_5": -0.292876,
+   "estimate_p97_5": -0.292876,
+   "downgraded": false,
+   "verdict_changes_stated": false
+  },
+  {
+   "rule_commit": "5d6375d",
+   "claim": "earlier",
+   "holds": 200,
+   "of": 200,
+   "estimate_published": 0.716737,
+   "estimate_p2_5": 0.716737,
+   "estimate_p97_5": 0.716737,
+   "downgraded": false,
+   "verdict_changes_stated": false
+  },
+  {
+   "rule_commit": "5d6375d",
+   "claim": "education",
+   "holds": 200,
+   "of": 200,
+   "estimate_published": 0.226094,
+   "estimate_p2_5": 0.226094,
+   "estimate_p97_5": 0.226094,
+   "downgraded": false,
+   "verdict_changes_stated": false
+  },
+  {
+   "rule_commit": "5d6375d",
+   "claim": "part1_no_model_beats_b",
+   "holds": 200,
+   "of": 200,
+   "estimate_published": 0.315554,
+   "estimate_p2_5": 0.315554,
+   "estimate_p97_5": 0.315554,
+   "downgraded": false,
+   "verdict_changes_stated": false
+  }
+ ]
+}

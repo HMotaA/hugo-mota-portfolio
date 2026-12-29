@@ -1,0 +1,266 @@
+{
+ "A6|Huehuetenango|30|9": {
+  "B": 1,
+  "V": [],
+  "Q": [
+   1
+  ],
+  "E": null,
+  "pick": 1,
+  "pair": "Q+B",
+  "ok": true
+ },
+ "A3|Izabal|4|3": {
+  "B": 29650,
+  "V": [
+   29650,
+   29680
+  ],
+  "Q": [
+   29689
+  ],
+  "E": 29659,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "B1|Sololá|16|5": {
+  "B": 5,
+  "V": [],
+  "Q": [],
+  "E": 5,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "D3|Quetzaltenango|2|7": {
+  "B": 1,
+  "V": [],
+  "Q": [
+   4
+  ],
+  "E": 1,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "B3|San Marcos|6|9": {
+  "B": 6,
+  "V": [],
+  "Q": [
+   0
+  ],
+  "E": 6,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "B3|Sololá|14|8": {
+  "B": 5,
+  "V": [],
+  "Q": [],
+  "E": 5,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "A3|Izabal|0|4": {
+  "B": 1903,
+  "V": [
+   1903
+  ],
+  "Q": [],
+  "E": 1103,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "A3|Zacapa|7|2": {
+  "B": 656,
+  "V": [
+   655
+  ],
+  "Q": [
+   866,
+   885
+  ],
+  "E": 855,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "A3|Zacapa|9|1": {
+  "B": 1684,
+  "V": [
+   1084,
+   1614
+  ],
+  "Q": [
+   1604
+  ],
+  "E": 1694,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "B3|Baja Verapaz|4|9": {
+  "B": 3,
+  "V": [],
+  "Q": [
+   2
+  ],
+  "E": 3,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "A3|Jalapa|0|5": {
+  "B": 6615,
+  "V": [
+   8615
+  ],
+  "Q": [],
+  "E": 6615,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "B4|Huehuetenango|16|12": {
+  "B": 3,
+  "V": [],
+  "Q": [],
+  "E": 3,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "A3|Izabal|0|8": {
+  "B": 289,
+  "V": [
+   233,
+   239
+  ],
+  "Q": [
+   280
+  ],
+  "E": 289,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "A3|Jalapa|0|2": {
+  "B": 14605,
+  "V": [
+   54005
+  ],
+  "Q": [],
+  "E": 14605,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "C2|Sacatepéquez|4|8": {
+  "B": 0,
+  "V": [],
+  "Q": [],
+  "E": 0,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "A8|Huehuetenango|19|12": {
+  "B": 1,
+  "V": [],
+  "Q": [
+   4
+  ],
+  "E": 1,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "A3|Izabal|4|5": {
+  "B": 3903,
+  "V": [],
+  "Q": [
+   3903
+  ],
+  "E": 3933,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "A3|Jalapa|1|7": {
+  "B": 288,
+  "V": [],
+  "Q": [
+   268
+  ],
+  "E": 288,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "C2|Sololá|7|5": {
+  "B": 119,
+  "V": [
+   118
+  ],
+  "Q": [
+   119
+  ],
+  "E": null,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "B3|Jutiapa|6|10": {
+  "B": 1,
+  "V": [],
+  "Q": [],
+  "E": 1,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "D3|Sololá|15|1": {
+  "B": 0,
+  "V": [],
+  "Q": [],
+  "E": 0,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "A3|Zacapa|2|5": {
+  "B": 1093,
+  "V": [
+   1093
+  ],
+  "Q": [],
+  "E": 1098,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "A2|Huehuetenango|18|11": {
+  "B": 0,
+  "V": [],
+  "Q": [],
+  "E": 0,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ },
+ "B3|San Marcos|7|10": {
+  "B": 1,
+  "V": [],
+  "Q": [
+   4
+  ],
+  "E": 1,
+  "pick": null,
+  "pair": null,
+  "ok": false
+ }
+}

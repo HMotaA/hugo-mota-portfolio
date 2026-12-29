@@ -1,0 +1,46 @@
+{
+  "docs/checks/replication/compare.R": {
+    "date": "2026-12-26",
+    "reason": "A second program, written blind to check the published fits: its answers are compared with them, never published."
+  },
+  "docs/checks/replication/laml.R": {
+    "date": "2026-12-26",
+    "reason": "A second program, written blind to check the published fits: its answers are compared with them, never published."
+  },
+  "docs/checks/replication/part2.R": {
+    "date": "2026-12-26",
+    "reason": "A second program, written blind to check the published fits: its answers are compared with them, never published."
+  },
+  "docs/checks/replication/prediction.R": {
+    "date": "2026-12-26",
+    "reason": "A second program, written blind to check the published fits: its answers are compared with them, never published."
+  },
+  "docs/checks/replication-2/compare_checks.R": {
+    "date": "2026-12-26",
+    "reason": "A second program, written blind to check the published fits: its answers are compared with them, never published."
+  },
+  "docs/checks/replication-2/laml.py": {
+    "date": "2026-12-26",
+    "reason": "A second program, written blind to check the published fits: its answers are compared with them, never published."
+  },
+  "docs/checks/replication-2/mgcv_check.R": {
+    "date": "2026-12-26",
+    "reason": "A second program, written blind to check the published fits: its answers are compared with them, never published."
+  },
+  "docs/checks/replication-2/residuals.R": {
+    "date": "2026-12-26",
+    "reason": "A second program, written blind to check the published fits: its answers are compared with them, never published."
+  },
+  "docs/checks/replication-2/trace_mgcv.R": {
+    "date": "2026-12-26",
+    "reason": "A second program, written blind to check the published fits: its answers are compared with them, never published."
+  },
+  "docs/checks/part4-variance/validate.R": {
+    "date": "2026-12-26",
+    "reason": "Simulated data with known SDs, made to show the fault: no published number comes from it."
+  },
+  "docs/checks/replication-2/sensitivity_gp_study.py": {
+    "date": "2026-12-26",
+    "reason": "A second program, written blind to check the published fits: its answers are compared with them, never published."
+  }
+}

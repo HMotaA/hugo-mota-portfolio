@@ -1,0 +1,24 @@
+{
+ "one_department": {
+  "ratio": 1.67,
+  "left_out": [
+   0.99,
+   1.75
+  ],
+  "deletions_that_keep_it": 17,
+  "leans_on_one_department": true,
+  "verdict": "does not hold"
+ },
+ "every_department": {
+  "ratio": 1.88,
+  "left_out": [
+   1.87,
+   1.89
+  ],
+  "deletions_that_keep_it": 18,
+  "leans_on_one_department": false,
+  "verdict": "holds"
+ },
+ "renumbered_types_matched": true,
+ "passes": true
+}

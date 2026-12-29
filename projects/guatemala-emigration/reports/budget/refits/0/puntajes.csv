@@ -1,0 +1,7 @@
+modelo,mae_municipio,mae_hogar,pendiente,cobertura_90,calibrado
+a,4.0,3.39,-7.76,0.898,False
+b,3.45,2.95,1.16,0.891,True
+c,3.46,2.53,0.7,0.883,False
+d,3.25,2.33,0.75,0.891,False
+e,3.95,3.19,0.06,0.786,False
+e_lineal,3.13,2.31,0.76,0.835,False

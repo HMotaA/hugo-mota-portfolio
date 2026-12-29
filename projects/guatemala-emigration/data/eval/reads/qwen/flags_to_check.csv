@@ -1,0 +1,170 @@
+item,rule,raw
+A10|Escuintla|1|solo_renta_jubilacion,not just a number,",221"
+A10|Huehuetenango|19|no_trabajo,not just a number,",308"
+A10|Huehuetenango|25|no_trabajo,empty reply,
+A10|Huehuetenango|26|no_trabajo,empty reply,
+A10|Huehuetenango|27|no_trabajo,not just a number,",476"
+A10|Huehuetenango|28|no_trabajo,not just a number,",731"
+A10|Huehuetenango|30|no_trabajo,empty reply,
+A10|San Marcos|13|no_trabajo,not just a number,",573"
+A10|San Marcos|14|no_trabajo,not just a number,",854"
+A10|San Marcos|15|solo_estudio,not just a number,.283
+A10|San Marcos|17|no_trabajo,not just a number,",269"
+A10|San Marcos|19|no_trabajo,empty reply,
+A10|San Marcos|20|no_trabajo,empty reply,
+A10|San Marcos|21|no_trabajo,not just a number,",833"
+A10|Santa Rosa|2|no_trabajo,empty reply,
+A10|Sololá|11|solo_quehaceres_hogar,empty reply,
+A10|Sololá|16|solo_quehaceres_hogar,not just a number,",262"
+A10|Suchitepéquez|13|solo_estudio,not just a number,",483"
+A11|Baja Verapaz|0|activa_total,not just a number,",263"
+A11|Petén|4|cuenta_propia,empty reply,
+A11|Petén|7|desocupada_primera_vez,empty reply,
+A11|Quiché|0|activa_total,not just a number,",129"
+A11|Quiché|0|categoria_total,not just a number,",112"
+A11|Quiché|11|categoria_total,not just a number,",162"
+A11|Quiché|14|activa_total,empty reply,
+A11|Quiché|15|categoria_total,empty reply,
+A11|Quiché|19|activa_total,empty reply,
+A11|Quiché|4|categoria_total,empty reply,
+A11|Sololá|14|pob_7_14,empty reply,
+A1|Guatemala|2|edad_65_mas,empty reply,
+A2|Alta Verapaz|12|indigena,empty reply,
+A2|San Marcos|24|no_indigena,not just a number,",172"
+A3|Chiquimula|0|jefe_hogar,empty reply,
+A3|Chiquimula|0|padre_madre,empty reply,
+A3|Chiquimula|10|jefe_hogar,not just a number,3.991
+A3|Chiquimula|1|esposo_companero,not just a number,1.083
+A3|Chiquimula|5|esposo_companero,not just a number,2.529
+A3|Chiquimula|5|jefe_hogar,not just a number,3.319
+A3|Chiquimula|6|esposo_companero,empty reply,
+A3|Chiquimula|8|hijo_hijastro,not just a number,13.062
+A3|Huehuetenango|0|no_parientes,empty reply,
+A3|Huehuetenango|0|otro_pariente,empty reply,
+A3|Huehuetenango|19|nieto,empty reply,
+A3|Huehuetenango|9|nieto,not just a number,",313"
+A3|Izabal|1|yerno_nuera,empty reply,
+A3|Jalapa|0|esposo_companero,empty reply,
+A3|Jalapa|0|nieto,not just a number,6.615
+A3|Zacapa|2|esposo_companero,not just a number,2.977
+A3|Zacapa|4|jefe_hogar,not just a number,3.255
+A3|Zacapa|5|jefe_hogar,not just a number,1.887
+A3|Zacapa|6|nieto,not just a number,1.162
+A3|Zacapa|7|jefe_hogar,empty reply,
+A3|Zacapa|8|jefe_hogar,not just a number,4.316
+A3|Zacapa|9|nieto,empty reply,
+A4|Escuintla|5|esc_ninguno,not just a number,8.768
+A4|Escuintla|6|esc_media_4_7,empty reply,
+A4|Huehuetenango|18|esc_ninguno,not just a number,8.993
+A4|Huehuetenango|23|alfabeta_mujeres,not just a number,3.437
+A4|Huehuetenango|25|alfabeta_total,not just a number,.152
+A4|San Marcos|16|alfabeta_hombres,not just a number,8.669
+A4|San Marcos|18|esc_media_4_7,empty reply,
+A4|Santa Rosa|13|esc_media_1_3,empty reply,
+A4|Santa Rosa|6|alfabeta_mujeres,empty reply,
+A4|Santa Rosa|6|esc_ninguno,empty reply,
+A4|Santa Rosa|7|esc_media_1_3,empty reply,
+A4|Santa Rosa|8|esc_media_1_3,empty reply,
+A4|Sololá|16|esc_primaria_4_6,not just a number,",720"
+A4|Sololá|5|esc_media_1_3,empty reply,
+A6|Sololá|7|pea_total,empty reply,
+A7|Chiquimula|5|familiar_no_remunerado,empty reply,
+A7|Guatemala|1|empleado_publico,not just a number,",186"
+A8|Huehuetenango|1|r05_construccion,empty reply,
+A8|Petén|3|r11_servicios_comunales_sociales_personales,empty reply,
+A8|San Marcos|26|total,empty reply,
+B1|Jalapa|2|viviendas_ocupadas_personas_presentes,empty reply,
+B3|Huehuetenango|30|no_disponen,empty reply,
+B3|Izabal|4|exclusivo_excusado_lavable,not just a number,",310"
+B3|Jutiapa|14|disponen_servicio,not just a number,"1,0"
+B3|Jutiapa|4|exclusivo_letrina_pozo_ciego,not just a number,",137"
+B3|Quiché|10|exclusivo_inodoro_drenaje,not just a number,.157
+B3|San Marcos|0|total_hogares,not just a number,.771
+B3|San Marcos|25|exclusivo_total,not just a number,",791"
+B3|San Marcos|26|exclusivo_total,empty reply,
+B3|Santa Rosa|7|exclusivo_inodoro_fosa_septica,not just a number,",136"
+B3|Totonicapán|5|compartido_letrina_pozo_ciego,empty reply,
+B3|Totonicapán|7|compartido_total,empty reply,
+B4|Huehuetenango|16|alumbrado_gas_corriente,empty reply,
+B4|Huehuetenango|1|alumbrado_candela,empty reply,
+B4|Huehuetenango|2|alumbrado_candela,not just a number,",160"
+B4|Huehuetenango|2|cuarto_exclusivo_cocinar,not just a number,2.656
+B4|Huehuetenango|8|alumbrado_gas_corriente,empty reply,
+B4|Huehuetenango|8|cocina_lena,not just a number,4.731
+B4|Quetzaltenango|21|alumbrado_otro,empty reply,
+B4|Quetzaltenango|4|cocinan_total,not just a number,",580"
+B4|Quetzaltenango|7|alumbrado_electrico,not just a number,",193"
+B4|San Marcos|12|alumbrado_candela,empty reply,
+B4|San Marcos|12|cocinan_total,not just a number,6.593
+B4|San Marcos|21|cocinan_total,not just a number,",197"
+B4|Suchitepéquez|4|total_hogares,not just a number,",503"
+C1|Escuintla|0|hogares_con_discapacidad,empty reply,
+C2|Chimaltenango|7|total_hogares,empty reply,
+C2|Chiquimula|5|la_tiran_cualquier_lugar,empty reply,
+C2|Chiquimula|6|la_queman,not just a number,",773"
+C2|Chiquimula|7|la_queman,empty reply,
+C2|Escuintla|12|total_hogares,not just a number,",176"
+C2|Escuintla|7|la_queman,not just a number,",750"
+C2|Escuintla|9|la_queman,empty reply,
+C2|Guatemala|14|total_hogares,not just a number,78.969
+C2|Guatemala|16|la_queman,empty reply,
+C2|Guatemala|16|total_hogares,empty reply,
+C2|Guatemala|5|la_queman,not just a number,2.371
+C2|Guatemala|7|servicio_municipal,empty reply,
+C2|Izabal|3|total_hogares,empty reply,
+C2|Jalapa|6|la_queman,not just a number,",597"
+C2|Jutiapa|11|la_tiran_cualquier_lugar,empty reply,
+C2|Jutiapa|13|la_queman,not just a number,",145"
+C2|Jutiapa|14|otra,empty reply,
+C2|Jutiapa|15|la_queman,not just a number,.385
+C2|Jutiapa|3|la_queman,not just a number,",705"
+C2|Sololá|3|actividad_economica_urbana,empty reply,
+C2|Sololá|7|la_entierran,empty reply,
+C2|Totonicapán|1|la_tiran_cualquier_lugar,empty reply,
+C2|Zacapa|5|servicio_privado,empty reply,
+D1|Alta Verapaz|3|poblacion_sin_local,empty reply,
+D1|Alta Verapaz|4|poblacion_sin_local,empty reply,
+D1|Baja Verapaz|5|ocupados_personas_presentes,empty reply,
+D1|Izabal|4|poblacion_particulares,empty reply,
+D1|Petén|4|ocupados_total,not just a number,12.586
+D1|Petén|5|ocupados_personas_presentes,not just a number,",755"
+D1|Quetzaltenango|9|locales_total,empty reply,
+D1|Retalhuleu|0|poblacion_sin_local,empty reply,
+D1|Retalhuleu|2|poblacion_sin_local,empty reply,
+D1|Retalhuleu|3|poblacion_sin_local,empty reply,
+D1|Retalhuleu|4|poblacion_sin_local,empty reply,
+D1|Retalhuleu|5|poblacion_sin_local,empty reply,
+D1|Retalhuleu|7|poblacion_sin_local,empty reply,
+D1|Retalhuleu|8|ocupados_total,not just a number,",184"
+D1|Retalhuleu|8|poblacion_sin_local,empty reply,
+D1|Suchitepéquez|15|poblacion_colectivos,empty reply,
+D1|Suchitepéquez|16|poblacion_sin_local,empty reply,
+D1|Suchitepéquez|17|poblacion_sin_local,empty reply,
+D1|Suchitepéquez|18|poblacion_sin_local,empty reply,
+D1|Suchitepéquez|19|poblacion_sin_local,empty reply,
+D1|Suchitepéquez|7|poblacion_sin_local,empty reply,
+D2|Chiquimula|10|cuarto_casa_vecindad,empty reply,
+D2|Izabal|0|total_viviendas,not just a number,",467"
+D2|Izabal|1|total_viviendas,empty reply,
+D2|Izabal|2|total_viviendas,empty reply,
+D2|Izabal|4|total_viviendas,not just a number,",102"
+D2|Quetzaltenango|13|apartamento,empty reply,
+D2|Zacapa|7|total_viviendas,not just a number,",444"
+D3|Sololá|14|lepa_palo_cana,empty reply,
+D3|Sololá|17|lepa_palo_cana,empty reply,
+D3|Sololá|18|lepa_palo_cana,empty reply,
+D3|Suchitepéquez|7|block,not just a number,",529"
+D3|Totonicapán|3|lamina_metalica,empty reply,
+D3|Totonicapán|6|ladrillo,empty reply,
+D3|Totonicapán|6|lamina_metalica,empty reply,
+D4|Escuintla|12|lamina_metalica,empty reply,
+D4|Escuintla|1|lamina_metalica,empty reply,
+D4|Santa Rosa|3|lamina_metalica,empty reply,
+D4|Totonicapán|0|total_viviendas,not just a number,",177"
+D4|Totonicapán|7|teja,empty reply,
+D5|Guatemala|8|ladrillo_cemento,not just a number,",517"
+D5|Izabal|0|total_viviendas,empty reply,
+D5|Jutiapa|15|otro,empty reply,
+D5|Sacatepéquez|13|torta_cemento,not just a number,",200"
+D5|Sacatepéquez|7|total_viviendas,empty reply,
+D5|Sacatepéquez|8|torta_cemento,empty reply,

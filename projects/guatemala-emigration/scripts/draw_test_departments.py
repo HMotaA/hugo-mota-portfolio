@@ -13,25 +13,30 @@ OUT = HERE / "config/test_departments.json"
 SEED = 20261208
 
 
+DEPARTMENTS = 22
+
+
+def split(rate: dict[str, float], size: dict[str, int], m_rate: float, m_size: float) -> dict[str, list[str]]:
+    """Return the four strata, each sorted by name; raise unless they hold every department once."""
+    strata: dict[str, list[str]] = {f"{r}_rate_{s}": [] for r in ("high", "low") for s in ("large", "small")}
+    for d in sorted(rate):
+        strata[f"{'high' if rate[d] > m_rate else 'low'}_rate_{'large' if size[d] > m_size else 'small'}"].append(d)
+    held = sum(len(v) for v in strata.values())
+    if held != DEPARTMENTS:
+        raise ValueError(f"the strata hold {held} departments, not {DEPARTMENTS}")
+    return strata
+
+
 def main() -> int:
     """Read the 22 departments, build the four strata, draw one per stratum, write the lock file."""
-    rows = list(csv.DictReader(SRC.open(encoding="utf-8")))
-    assert len(rows) == 22, len(rows)
+    with SRC.open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
     rate = {r["departamento"]: float(r["tasa_hogares_con_emigrante_pct"]) for r in rows}
     size = {r["departamento"]: int(r["total_hogares_C2"]) for r in rows}
     m_rate, m_size = statistics.median(rate.values()), statistics.median(size.values())
-    strata = {
-        "high_rate_large": lambda d: rate[d] > m_rate and size[d] > m_size,
-        "high_rate_small": lambda d: rate[d] > m_rate and size[d] <= m_size,
-        "low_rate_large": lambda d: rate[d] <= m_rate and size[d] > m_size,
-        "low_rate_small": lambda d: rate[d] <= m_rate and size[d] <= m_size,
-    }
+    members = split(rate, size, m_rate, m_size)
     rng = random.Random(SEED)
-    members, test = {}, []
-    for name, rule in strata.items():
-        members[name] = sorted(d for d in rate if rule(d))
-        test.append(rng.choice(members[name]))
-    assert sum(len(v) for v in members.values()) == 22
+    test = [rng.choice(stratum) for stratum in members.values()]
     OUT.write_text(json.dumps({
         "rule": "docs/rule-test-lock.md", "seed": SEED, "python": sys.version.split()[0],
         "median_rate_pct": m_rate, "median_households": m_size,

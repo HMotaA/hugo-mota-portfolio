@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "answer_id": "a-00112233445566aa",
+  "qid": "dev-012",
+  "language": "en",
+  "as_of": "2026-12-28",
+  "refused": false,
+  "refusal_reason": null,
+  "closest_honest_answer": null,
+  "answer_short": "The printed 2002 report shows 9 for Huehuetenango municipality in Cuadro A2, column idioma_garifuna (illustrative example).",
+  "claims": [
+    {
+      "text": "Huehuetenango municipality, Cuadro A2, idioma_garifuna: 9 (Censo 2002, page 79).",
+      "citation_ids": [
+        "C1"
+      ],
+      "numbers_checked": true
+    }
+  ],
+  "citations": [
+    {
+      "id": "C1",
+      "kind": "scan_cell",
+      "source": "INE 2002 report",
+      "locator": "A2|Huehuetenango|0|idioma_garifuna",
+      "page": 79,
+      "crop": "/crops/A2-huehuetenango-0-idioma_garifuna.webp",
+      "status": "verificado A1: dos lectores + suma (lectura de Hugo, A2)"
+    }
+  ],
+  "pipeline": {
+    "model": "qwen/qwen4-35b-a3b",
+    "tool_calls": 1,
+    "recorded": true
+  }
+}

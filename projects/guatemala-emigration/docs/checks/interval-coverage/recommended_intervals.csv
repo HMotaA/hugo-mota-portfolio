@@ -1,0 +1,13 @@
+modelo,termino,vista,estimado,ee,ic_inf,ic_sup,p,holm
+Geography,dist_capital_km,"pendiente aleatoria, t17",0.036332,0.186893,-0.357978,0.430642,0.848167,1.0
+Geography,dist_frontera_mx_km,"pendiente aleatoria, t17",-0.531323,0.227807,-1.011954,-0.050692,0.032233,0.386792
+Identity,Identity__maya,"pendiente aleatoria, t17",-0.398386,0.297518,-1.026094,0.229322,0.198191,1.0
+Identity,Identity__idioma_maya,"pendiente aleatoria, t17",-0.51359,0.338631,-1.228039,0.200859,0.147726,1.0
+Urban,Urban__urbana,"pendiente aleatoria, t17",-0.216432,0.096713,-0.420479,-0.012385,0.038906,0.427963
+Earlier,emig_previa_1992_2002_pct,"sin un departamento, t17",0.716737,0.329646,0.021245,1.412229,0.044098,0.440975
+Age,Age,"pendiente aleatoria, t17",0.138615,0.116293,-0.106742,0.383972,0.249657,1.0
+Education,Education,"pendiente aleatoria, t17",0.316649,0.168248,-0.038323,0.671621,0.077065,0.693587
+Farm,Farm,"pendiente aleatoria, t17",0.093386,0.094668,-0.106346,0.293118,0.337741,1.0
+Labour,Labour,"pendiente aleatoria, t17",0.058219,0.109839,-0.173521,0.289959,0.602939,1.0
+Housing,Housing,"pendiente aleatoria, t17",-0.168691,0.155276,-0.496295,0.158913,0.292469,1.0
+Services,Services,"pendiente aleatoria, t17",0.233672,0.129553,-0.039661,0.507005,0.089032,0.712257

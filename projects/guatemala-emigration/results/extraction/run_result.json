@@ -1,0 +1,258 @@
+{
+  "rule_commit": "6e399ed",
+  "readers_run": [
+    "vision_ocr",
+    "qwen",
+    "claude_blind",
+    "row_qwen"
+  ],
+  "not_run": [],
+  "gates": {
+    "machine": {
+      "vision_ocr": {
+        "hard": {
+          "decoys": 21,
+          "right": 17,
+          "rate": 0.8095238095238095,
+          "counts": false
+        },
+        "representative": {
+          "decoys": 251,
+          "right": 205,
+          "rate": 0.8167330677290837,
+          "counts": false
+        },
+        "columns_test": {
+          "decoys": 194,
+          "right": 155,
+          "rate": 0.7989690721649485,
+          "counts": false
+        },
+        "columns_validation": {
+          "decoys": 181,
+          "right": 153,
+          "rate": 0.8453038674033149,
+          "counts": false
+        }
+      },
+      "qwen": {
+        "hard": {
+          "decoys": 21,
+          "right": 21,
+          "rate": 1.0,
+          "counts": true
+        },
+        "representative": {
+          "decoys": 251,
+          "right": 245,
+          "rate": 0.9760956175298805,
+          "counts": true
+        },
+        "columns_test": {
+          "decoys": 194,
+          "right": 192,
+          "rate": 0.9896907216494846,
+          "counts": true
+        },
+        "columns_validation": {
+          "decoys": 181,
+          "right": 177,
+          "rate": 0.9779005524861878,
+          "counts": true
+        }
+      },
+      "row_qwen": {
+        "hard": {
+          "decoys": 21,
+          "right": 11,
+          "rate": 0.5238095238095238,
+          "counts": false
+        },
+        "representative": {
+          "decoys": 251,
+          "right": 227,
+          "rate": 0.9043824701195219,
+          "counts": true
+        },
+        "columns_test": {
+          "decoys": 194,
+          "right": 176,
+          "rate": 0.9072164948453608,
+          "counts": true
+        },
+        "columns_validation": {
+          "decoys": 181,
+          "right": 170,
+          "rate": 0.9392265193370166,
+          "counts": true
+        }
+      }
+    },
+    "claude_sheets": {
+      "sheets": 288,
+      "blind": 283,
+      "decoys_all_right": 278,
+      "counted": 274
+    }
+  },
+  "readers": {
+    "vision_ocr": {
+      "n": 0,
+      "wrong": 0,
+      "verdict": "not testable",
+      "error": null,
+      "all_cells": {
+        "n": 0,
+        "right": 0,
+        "note": "OCR supplied these labels, so this is an upper bound"
+      },
+      "hard": {
+        "n": 0,
+        "right": 0,
+        "accuracy": null,
+        "page 89": {
+          "n": 0,
+          "right": 0
+        },
+        "other": {
+          "n": 0,
+          "right": 0
+        }
+      }
+    },
+    "qwen": {
+      "n": 2315,
+      "wrong": 64,
+      "error": 0.027645788336933045,
+      "upper": 0.0404545007611126,
+      "verdict": "miss",
+      "all_cells": {
+        "n": 2500,
+        "right": 2435
+      },
+      "hard": {
+        "n": 209,
+        "right": 151,
+        "accuracy": 0.722488038277512,
+        "page 89": {
+          "n": 102,
+          "right": 62
+        },
+        "other": {
+          "n": 107,
+          "right": 89
+        }
+      }
+    },
+    "claude_blind": {
+      "n": 2351,
+      "wrong": 51,
+      "error": 0.021692896639727774,
+      "upper": 0.03013155390297229,
+      "verdict": "miss",
+      "all_cells": {
+        "n": 2399,
+        "right": 2348
+      },
+      "hard": {
+        "n": 187,
+        "right": 150,
+        "accuracy": 0.8021390374331551,
+        "page 89": {
+          "n": 102,
+          "right": 72
+        },
+        "other": {
+          "n": 85,
+          "right": 78
+        }
+      }
+    },
+    "row_qwen": {
+      "n": 2315,
+      "wrong": 283,
+      "error": 0.12224622030237581,
+      "upper": 0.20819791218252257,
+      "verdict": "miss",
+      "all_cells": {
+        "n": 2500,
+        "right": 2191
+      },
+      "hard": {
+        "n": 0,
+        "right": 0,
+        "accuracy": null,
+        "page 89": {
+          "n": 0,
+          "right": 0
+        },
+        "other": {
+          "n": 0,
+          "right": 0
+        }
+      }
+    },
+    "vote3": {
+      "n": 0,
+      "verdict": "descriptive only",
+      "all_cells": {
+        "n": 2500,
+        "right": 2327
+      },
+      "hard": {
+        "n": 209,
+        "right": 118,
+        "accuracy": 0.5645933014354066,
+        "page 89": {
+          "n": 102,
+          "right": 53
+        },
+        "other": {
+          "n": 107,
+          "right": 65
+        }
+      }
+    }
+  },
+  "H2": {
+    "best_single": "claude_blind",
+    "n": 187,
+    "difference": -0.1711229946524064,
+    "low": -0.22570297300583655,
+    "high": -0.10614525139664799,
+    "verdict": "miss",
+    "small": false
+  },
+  "H3": {
+    "vision_ocr_h1": "not testable",
+    "verdict": "not testable"
+  },
+  "columns_test": {
+    "columns": 120,
+    "accepted": 76,
+    "wilson": [
+      0.5442242408550699,
+      0.7141706480999424
+    ]
+  },
+  "columns_validation": {
+    "columns": 120,
+    "accepted": 80,
+    "wilson": [
+      0.5783110162063498,
+      0.7446825949874156
+    ]
+  },
+  "speed_wall_seconds_per_1000": {
+    "vision_ocr": 4.4,
+    "qwen": 1483.4,
+    "row_qwen": 1873.6
+  },
+  "claude_session_minutes_per_1000": 81.9,
+  "hard_first_round": {
+    "sheets": 5,
+    "cells": 99,
+    "right_first": 78,
+    "right_second": 78
+  }
+}

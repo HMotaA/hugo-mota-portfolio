@@ -1,0 +1,3 @@
+refits 200; all predictions finite and in (0, 1): True
+expected departures 2008-2017: median 122,267; 2.5th 104,807; 97.5th 223,258; above twice the median 4
+refits 84 and 151 rank (1 = lowest): 41, 135

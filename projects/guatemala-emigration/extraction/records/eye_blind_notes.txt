@@ -1,0 +1,4 @@
+197 crop cut at right edge; low confidence
+220 two numbers, picked nearer centre (3804 vs 8326)
+257 last digit cut at right edge; read 1203 from comma grouping
+272 cut at right edge; low confidence

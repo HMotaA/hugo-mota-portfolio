@@ -1,0 +1,25 @@
+pooled map a=-0.846520 b=0.836252
+A2 window 2008-2017 development: person-years 78047224 events 126202
+B1 all years, development / locked (person-years, events): [(False, 86968189, 144639), (True, 13476163, 29286)]
+A2 map by hand vs final_p.npy: max abs diff 0.0
+A2 expected events 2008-2017 from final_p: 117883
+A1 refit vs final_p: identical True max abs diff 0.0
+C6 map without dep  1: a=-0.859 b=0.828 expected 2008-2017 122,398
+C6 map without dep  3: a=-0.868 b=0.831 expected 2008-2017 118,885
+C6 map without dep  4: a=-0.857 b=0.838 expected 2008-2017 115,645
+C6 map without dep  5: a=-0.859 b=0.833 expected 2008-2017 118,488
+C6 map without dep  6: a=-0.833 b=0.840 expected 2008-2017 116,639
+C6 map without dep  7: a=-0.750 b=0.861 expected 2008-2017 112,266
+C6 map without dep  8: a=-0.704 b=0.853 expected 2008-2017 123,414
+C6 map without dep  9: a=-0.857 b=0.832 expected 2008-2017 119,549
+C6 map without dep 11: a=-0.849 b=0.835 expected 2008-2017 118,246
+C6 map without dep 13: a=-1.011 b=0.809 expected 2008-2017 117,244
+C6 map without dep 14: a=-0.880 b=0.844 expected 2008-2017 109,247
+C6 map without dep 16: a=-0.885 b=0.819 expected 2008-2017 125,559
+C6 map without dep 17: a=-0.794 b=0.849 expected 2008-2017 115,586
+C6 map without dep 18: a=-0.845 b=0.836 expected 2008-2017 118,118
+C6 map without dep 19: a=-0.843 b=0.836 expected 2008-2017 118,567
+C6 map without dep 20: a=-0.877 b=0.833 expected 2008-2017 116,777
+C6 map without dep 21: a=-0.848 b=0.835 expected 2008-2017 118,438
+C6 map without dep 22: a=-0.868 b=0.834 expected 2008-2017 117,134
+D2 held-out log loss: overall rate 0.012447; sex x age rate 0.011768; logistic raw 0.011137

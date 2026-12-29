@@ -1,0 +1,986 @@
+{
+ "T001": {
+  "key": "D1|Retalhuleu|1|5",
+  "decoy_value": null
+ },
+ "T002": {
+  "key": "B3|Totonicapán|6|8",
+  "decoy_value": null
+ },
+ "T003": {
+  "key": "C2|Sololá|18|5",
+  "decoy_value": null
+ },
+ "T004": {
+  "key": "B1|Huehuetenango|14|5",
+  "decoy_value": null
+ },
+ "T005": {
+  "key": "D4|Sololá|17|4",
+  "decoy_value": null
+ },
+ "T006": {
+  "key": "D1|Quetzaltenango|16|5",
+  "decoy_value": null
+ },
+ "T007": {
+  "key": "D1|Suchitepéquez|2|5",
+  "decoy_value": null
+ },
+ "T008": {
+  "key": "B3|San Marcos|0|0",
+  "decoy_value": 6771
+ },
+ "T009": {
+  "key": "D1|Quetzaltenango|9|5",
+  "decoy_value": null
+ },
+ "T010": {
+  "key": "D1|Suchitepéquez|2|4",
+  "decoy_value": null
+ },
+ "T011": {
+  "key": "B3|Totonicapán|1|10",
+  "decoy_value": null
+ },
+ "T012": {
+  "key": "D1|Suchitepéquez|11|4",
+  "decoy_value": null
+ },
+ "T013": {
+  "key": "D1|Suchitepéquez|9|4",
+  "decoy_value": null
+ },
+ "T014": {
+  "key": "D1|Quetzaltenango|14|5",
+  "decoy_value": null
+ },
+ "T015": {
+  "key": "B1|Huehuetenango|12|5",
+  "decoy_value": null
+ },
+ "T016": {
+  "key": "D3|Jutiapa|2|9",
+  "decoy_value": null
+ },
+ "T017": {
+  "key": "D1|Suchitepéquez|12|5",
+  "decoy_value": null
+ },
+ "T018": {
+  "key": "B3|Huehuetenango|21|9",
+  "decoy_value": null
+ },
+ "T019": {
+  "key": "C2|Sacatepéquez|15|8",
+  "decoy_value": null
+ },
+ "T020": {
+  "key": "C2|Sacatepéquez|9|8",
+  "decoy_value": null
+ },
+ "T021": {
+  "key": "D3|Jutiapa|12|9",
+  "decoy_value": null
+ },
+ "T022": {
+  "key": "B3|Sololá|3|10",
+  "decoy_value": null
+ },
+ "T023": {
+  "key": "B3|Sololá|0|10",
+  "decoy_value": null
+ },
+ "T024": {
+  "key": "D1|Quetzaltenango|8|5",
+  "decoy_value": null
+ },
+ "T025": {
+  "key": "C2|Sololá|9|5",
+  "decoy_value": null
+ },
+ "T026": {
+  "key": "B1|Huehuetenango|1|5",
+  "decoy_value": null
+ },
+ "T027": {
+  "key": "D1|Totonicapán|2|4",
+  "decoy_value": null
+ },
+ "T028": {
+  "key": "B3|Sololá|11|10",
+  "decoy_value": null
+ },
+ "T029": {
+  "key": "B1|Huehuetenango|8|5",
+  "decoy_value": null
+ },
+ "T030": {
+  "key": "D4|Sololá|9|4",
+  "decoy_value": null
+ },
+ "T031": {
+  "key": "C2|Sololá|2|5",
+  "decoy_value": null
+ },
+ "T032": {
+  "key": "B1|Huehuetenango|23|5",
+  "decoy_value": null
+ },
+ "T033": {
+  "key": "B1|Huehuetenango|26|5",
+  "decoy_value": null
+ },
+ "T034": {
+  "key": "D1|Suchitepéquez|6|4",
+  "decoy_value": null
+ },
+ "T035": {
+  "key": "C2|Sololá|3|5",
+  "decoy_value": null
+ },
+ "T036": {
+  "key": "B3|Huehuetenango|11|10",
+  "decoy_value": null
+ },
+ "T037": {
+  "key": "B3|Huehuetenango|0|9",
+  "decoy_value": null
+ },
+ "T038": {
+  "key": "C2|Santa Rosa|2|2",
+  "decoy_value": 7
+ },
+ "T039": {
+  "key": "D3|Jutiapa|4|9",
+  "decoy_value": null
+ },
+ "T040": {
+  "key": "B1|Huehuetenango|10|5",
+  "decoy_value": null
+ },
+ "T041": {
+  "key": "D1|Retalhuleu|8|5",
+  "decoy_value": null
+ },
+ "T042": {
+  "key": "C2|Sololá|16|5",
+  "decoy_value": null
+ },
+ "T043": {
+  "key": "B1|Huehuetenango|3|5",
+  "decoy_value": null
+ },
+ "T044": {
+  "key": "D1|Suchitepéquez|17|4",
+  "decoy_value": null
+ },
+ "T045": {
+  "key": "C2|Sololá|13|5",
+  "decoy_value": null
+ },
+ "T046": {
+  "key": "D1|Suchitepéquez|13|5",
+  "decoy_value": null
+ },
+ "T047": {
+  "key": "D1|Santa Rosa|12|9",
+  "decoy_value": 144
+ },
+ "T048": {
+  "key": "B3|Sololá|4|10",
+  "decoy_value": null
+ },
+ "T049": {
+  "key": "D4|Sololá|3|4",
+  "decoy_value": null
+ },
+ "T050": {
+  "key": "D1|Quetzaltenango|17|5",
+  "decoy_value": null
+ },
+ "T051": {
+  "key": "D1|Retalhuleu|6|5",
+  "decoy_value": null
+ },
+ "T052": {
+  "key": "B3|Huehuetenango|5|10",
+  "decoy_value": null
+ },
+ "T053": {
+  "key": "C2|Sacatepéquez|14|8",
+  "decoy_value": null
+ },
+ "T054": {
+  "key": "B3|Sololá|9|10",
+  "decoy_value": null
+ },
+ "T055": {
+  "key": "D1|Retalhuleu|0|5",
+  "decoy_value": null
+ },
+ "T056": {
+  "key": "D3|Jutiapa|3|9",
+  "decoy_value": null
+ },
+ "T057": {
+  "key": "B3|Totonicapán|0|8",
+  "decoy_value": null
+ },
+ "T058": {
+  "key": "B3|Huehuetenango|7|9",
+  "decoy_value": null
+ },
+ "T059": {
+  "key": "D1|Retalhuleu|0|4",
+  "decoy_value": null
+ },
+ "T060": {
+  "key": "D1|Suchitepéquez|5|5",
+  "decoy_value": null
+ },
+ "T061": {
+  "key": "D1|Quetzaltenango|20|5",
+  "decoy_value": null
+ },
+ "T062": {
+  "key": "B3|Huehuetenango|5|9",
+  "decoy_value": null
+ },
+ "T063": {
+  "key": "D4|Sololá|7|4",
+  "decoy_value": null
+ },
+ "T064": {
+  "key": "C2|Sololá|6|5",
+  "decoy_value": null
+ },
+ "T065": {
+  "key": "D1|Quetzaltenango|13|5",
+  "decoy_value": null
+ },
+ "T066": {
+  "key": "D1|Suchitepéquez|8|4",
+  "decoy_value": null
+ },
+ "T067": {
+  "key": "B3|Huehuetenango|1|10",
+  "decoy_value": null
+ },
+ "T068": {
+  "key": "D1|Retalhuleu|3|5",
+  "decoy_value": null
+ },
+ "T069": {
+  "key": "D1|Quetzaltenango|0|5",
+  "decoy_value": null
+ },
+ "T070": {
+  "key": "D3|Jutiapa|0|9",
+  "decoy_value": null
+ },
+ "T071": {
+  "key": "D1|Suchitepéquez|14|5",
+  "decoy_value": null
+ },
+ "T072": {
+  "key": "B3|Sololá|17|10",
+  "decoy_value": null
+ },
+ "T073": {
+  "key": "B3|Sololá|6|10",
+  "decoy_value": null
+ },
+ "T074": {
+  "key": "B1|Huehuetenango|15|5",
+  "decoy_value": null
+ },
+ "T075": {
+  "key": "D3|Sololá|5|9",
+  "decoy_value": null
+ },
+ "T076": {
+  "key": "D1|Quetzaltenango|7|5",
+  "decoy_value": null
+ },
+ "T077": {
+  "key": "D1|Suchitepéquez|19|4",
+  "decoy_value": null
+ },
+ "T078": {
+  "key": "D3|Sololá|4|9",
+  "decoy_value": null
+ },
+ "T079": {
+  "key": "D1|Quetzaltenango|2|5",
+  "decoy_value": null
+ },
+ "T080": {
+  "key": "C2|Sacatepéquez|2|8",
+  "decoy_value": null
+ },
+ "T081": {
+  "key": "D1|Retalhuleu|7|5",
+  "decoy_value": null
+ },
+ "T082": {
+  "key": "B3|Totonicapán|5|10",
+  "decoy_value": null
+ },
+ "T083": {
+  "key": "B3|Jutiapa|2|9",
+  "decoy_value": null
+ },
+ "T084": {
+  "key": "D1|Retalhuleu|2|5",
+  "decoy_value": null
+ },
+ "T085": {
+  "key": "C2|Sacatepéquez|5|8",
+  "decoy_value": null
+ },
+ "T086": {
+  "key": "B3|Huehuetenango|4|10",
+  "decoy_value": null
+ },
+ "T087": {
+  "key": "D3|Sololá|18|9",
+  "decoy_value": null
+ },
+ "T088": {
+  "key": "B3|Huehuetenango|11|3",
+  "decoy_value": 1987
+ },
+ "T089": {
+  "key": "D1|Suchitepéquez|14|4",
+  "decoy_value": null
+ },
+ "T090": {
+  "key": "C2|Sololá|14|5",
+  "decoy_value": null
+ },
+ "T091": {
+  "key": "D1|Suchitepéquez|11|5",
+  "decoy_value": null
+ },
+ "T092": {
+  "key": "C2|Sololá|5|5",
+  "decoy_value": null
+ },
+ "T093": {
+  "key": "D3|Jutiapa|8|9",
+  "decoy_value": null
+ },
+ "T094": {
+  "key": "C2|Sacatepéquez|13|8",
+  "decoy_value": null
+ },
+ "T095": {
+  "key": "D1|Suchitepéquez|3|5",
+  "decoy_value": null
+ },
+ "T096": {
+  "key": "B1|Huehuetenango|17|5",
+  "decoy_value": null
+ },
+ "T097": {
+  "key": "D3|Jutiapa|1|9",
+  "decoy_value": null
+ },
+ "T098": {
+  "key": "C2|Sololá|1|3",
+  "decoy_value": 139
+ },
+ "T099": {
+  "key": "B3|Huehuetenango|0|10",
+  "decoy_value": null
+ },
+ "T100": {
+  "key": "D4|Sololá|4|4",
+  "decoy_value": null
+ },
+ "T101": {
+  "key": "D4|Sololá|15|4",
+  "decoy_value": null
+ },
+ "T102": {
+  "key": "B3|Huehuetenango|3|10",
+  "decoy_value": null
+ },
+ "T103": {
+  "key": "C2|Sololá|4|5",
+  "decoy_value": null
+ },
+ "T104": {
+  "key": "D1|Suchitepéquez|19|5",
+  "decoy_value": null
+ },
+ "T105": {
+  "key": "D1|Suchitepéquez|3|4",
+  "decoy_value": null
+ },
+ "T106": {
+  "key": "C2|Sololá|7|5",
+  "decoy_value": null
+ },
+ "T107": {
+  "key": "C2|Sacatepéquez|3|5",
+  "decoy_value": 221
+ },
+ "T108": {
+  "key": "D4|Sololá|14|4",
+  "decoy_value": null
+ },
+ "T109": {
+  "key": "D4|Sololá|8|4",
+  "decoy_value": null
+ },
+ "T110": {
+  "key": "B3|Jutiapa|11|9",
+  "decoy_value": null
+ },
+ "T111": {
+  "key": "D1|Suchitepéquez|1|4",
+  "decoy_value": null
+ },
+ "T112": {
+  "key": "B1|Huehuetenango|19|5",
+  "decoy_value": null
+ },
+ "T113": {
+  "key": "D1|Suchitepéquez|16|4",
+  "decoy_value": null
+ },
+ "T114": {
+  "key": "D1|Suchitepéquez|7|4",
+  "decoy_value": null
+ },
+ "T115": {
+  "key": "D3|Sololá|3|9",
+  "decoy_value": null
+ },
+ "T116": {
+  "key": "D1|Quetzaltenango|10|5",
+  "decoy_value": null
+ },
+ "T117": {
+  "key": "D1|Quetzaltenango|21|5",
+  "decoy_value": null
+ },
+ "T118": {
+  "key": "B1|Huehuetenango|2|5",
+  "decoy_value": null
+ },
+ "T119": {
+  "key": "D1|Quetzaltenango|5|5",
+  "decoy_value": null
+ },
+ "T120": {
+  "key": "C2|Chimaltenango|11|4",
+  "decoy_value": 704
+ },
+ "T121": {
+  "key": "C2|Santa Rosa|13|5",
+  "decoy_value": 541
+ },
+ "T122": {
+  "key": "D3|Jutiapa|11|9",
+  "decoy_value": null
+ },
+ "T123": {
+  "key": "B3|Totonicapán|0|10",
+  "decoy_value": null
+ },
+ "T124": {
+  "key": "D1|Suchitepéquez|7|5",
+  "decoy_value": null
+ },
+ "T125": {
+  "key": "D4|Santa Rosa|2|4",
+  "decoy_value": 785
+ },
+ "T126": {
+  "key": "D4|Sololá|10|4",
+  "decoy_value": null
+ },
+ "T127": {
+  "key": "B1|Huehuetenango|30|5",
+  "decoy_value": null
+ },
+ "T128": {
+  "key": "D4|Sololá|13|4",
+  "decoy_value": null
+ },
+ "T129": {
+  "key": "D4|Sololá|5|4",
+  "decoy_value": null
+ },
+ "T130": {
+  "key": "C2|Sololá|0|5",
+  "decoy_value": null
+ },
+ "T131": {
+  "key": "B3|Sololá|13|10",
+  "decoy_value": null
+ },
+ "T132": {
+  "key": "D4|Sololá|0|4",
+  "decoy_value": null
+ },
+ "T133": {
+  "key": "D1|Quetzaltenango|12|5",
+  "decoy_value": null
+ },
+ "T134": {
+  "key": "D1|Suchitepéquez|1|5",
+  "decoy_value": null
+ },
+ "T135": {
+  "key": "B3|Jutiapa|3|9",
+  "decoy_value": null
+ },
+ "T136": {
+  "key": "D1|Suchitepéquez|16|5",
+  "decoy_value": null
+ },
+ "T137": {
+  "key": "C2|Sacatepéquez|8|8",
+  "decoy_value": null
+ },
+ "T138": {
+  "key": "D1|Quetzaltenango|4|5",
+  "decoy_value": null
+ },
+ "T139": {
+  "key": "D1|Retalhuleu|8|4",
+  "decoy_value": null
+ },
+ "T140": {
+  "key": "D1|Quetzaltenango|22|5",
+  "decoy_value": null
+ },
+ "T141": {
+  "key": "D4|Sololá|16|4",
+  "decoy_value": null
+ },
+ "T142": {
+  "key": "B3|Totonicapán|3|8",
+  "decoy_value": null
+ },
+ "T143": {
+  "key": "D3|Jutiapa|6|9",
+  "decoy_value": null
+ },
+ "T144": {
+  "key": "C2|Sacatepéquez|6|8",
+  "decoy_value": null
+ },
+ "T145": {
+  "key": "B1|Huehuetenango|11|2",
+  "decoy_value": 5553
+ },
+ "T146": {
+  "key": "D3|Sololá|17|9",
+  "decoy_value": null
+ },
+ "T147": {
+  "key": "C2|Sacatepéquez|11|8",
+  "decoy_value": null
+ },
+ "T148": {
+  "key": "B3|Sololá|12|10",
+  "decoy_value": null
+ },
+ "T149": {
+  "key": "B1|Huehuetenango|9|5",
+  "decoy_value": null
+ },
+ "T150": {
+  "key": "D1|Suchitepéquez|8|5",
+  "decoy_value": null
+ },
+ "T151": {
+  "key": "D1|Suchitepéquez|6|5",
+  "decoy_value": null
+ },
+ "T152": {
+  "key": "D1|Quetzaltenango|18|5",
+  "decoy_value": null
+ },
+ "T153": {
+  "key": "B3|Sololá|18|10",
+  "decoy_value": null
+ },
+ "T154": {
+  "key": "D1|Suchitepéquez|4|4",
+  "decoy_value": null
+ },
+ "T155": {
+  "key": "B3|Huehuetenango|14|10",
+  "decoy_value": null
+ },
+ "T156": {
+  "key": "B1|Huehuetenango|0|5",
+  "decoy_value": null
+ },
+ "T157": {
+  "key": "D1|Retalhuleu|7|4",
+  "decoy_value": null
+ },
+ "T158": {
+  "key": "D4|Sololá|2|4",
+  "decoy_value": null
+ },
+ "T159": {
+  "key": "B1|Huehuetenango|5|5",
+  "decoy_value": null
+ },
+ "T160": {
+  "key": "D1|Quetzaltenango|23|5",
+  "decoy_value": null
+ },
+ "T161": {
+  "key": "C2|Sacatepéquez|12|8",
+  "decoy_value": null
+ },
+ "T162": {
+  "key": "D1|Suchitepéquez|9|5",
+  "decoy_value": null
+ },
+ "T163": {
+  "key": "D1|Totonicapán|0|4",
+  "decoy_value": null
+ },
+ "T164": {
+  "key": "C2|Sololá|1|5",
+  "decoy_value": null
+ },
+ "T165": {
+  "key": "D1|Retalhuleu|6|4",
+  "decoy_value": null
+ },
+ "T166": {
+  "key": "B3|Jutiapa|0|9",
+  "decoy_value": null
+ },
+ "T167": {
+  "key": "D1|Quetzaltenango|11|5",
+  "decoy_value": null
+ },
+ "T168": {
+  "key": "C2|Sacatepéquez|0|8",
+  "decoy_value": null
+ },
+ "T169": {
+  "key": "D3|Jutiapa|13|9",
+  "decoy_value": null
+ },
+ "T170": {
+  "key": "B3|Jutiapa|1|9",
+  "decoy_value": null
+ },
+ "T171": {
+  "key": "D1|Suchitepéquez|0|5",
+  "decoy_value": null
+ },
+ "T172": {
+  "key": "D1|Quetzaltenango|15|5",
+  "decoy_value": null
+ },
+ "T173": {
+  "key": "D1|Suchitepéquez|18|4",
+  "decoy_value": null
+ },
+ "T174": {
+  "key": "D3|Sololá|9|9",
+  "decoy_value": null
+ },
+ "T175": {
+  "key": "D3|Jutiapa|5|9",
+  "decoy_value": null
+ },
+ "T176": {
+  "key": "C2|Sololá|10|5",
+  "decoy_value": null
+ },
+ "T177": {
+  "key": "B3|Sololá|8|10",
+  "decoy_value": null
+ },
+ "T178": {
+  "key": "D3|Sololá|2|9",
+  "decoy_value": null
+ },
+ "T179": {
+  "key": "B1|Huehuetenango|13|5",
+  "decoy_value": null
+ },
+ "T180": {
+  "key": "D1|Suchitepéquez|0|4",
+  "decoy_value": null
+ },
+ "T181": {
+  "key": "B3|Huehuetenango|9|9",
+  "decoy_value": null
+ },
+ "T182": {
+  "key": "D1|Suchitepéquez|15|5",
+  "decoy_value": null
+ },
+ "T183": {
+  "key": "D1|Suchitepéquez|13|4",
+  "decoy_value": null
+ },
+ "T184": {
+  "key": "B3|Jutiapa|4|9",
+  "decoy_value": null
+ },
+ "T185": {
+  "key": "B3|Huehuetenango|6|10",
+  "decoy_value": null
+ },
+ "T186": {
+  "key": "B3|Chiquimula|4|11",
+  "decoy_value": 67
+ },
+ "T187": {
+  "key": "C2|Sololá|15|5",
+  "decoy_value": null
+ },
+ "T188": {
+  "key": "D1|Quetzaltenango|6|5",
+  "decoy_value": null
+ },
+ "T189": {
+  "key": "B3|Jutiapa|6|9",
+  "decoy_value": null
+ },
+ "T190": {
+  "key": "D1|Suchitepéquez|5|4",
+  "decoy_value": null
+ },
+ "T191": {
+  "key": "D1|Retalhuleu|3|4",
+  "decoy_value": null
+ },
+ "T192": {
+  "key": "B3|Huehuetenango|1|9",
+  "decoy_value": null
+ },
+ "T193": {
+  "key": "D3|Sololá|12|9",
+  "decoy_value": null
+ },
+ "T194": {
+  "key": "D1|Retalhuleu|4|5",
+  "decoy_value": null
+ },
+ "T195": {
+  "key": "D4|Sololá|18|4",
+  "decoy_value": null
+ },
+ "T196": {
+  "key": "B3|Sololá|5|10",
+  "decoy_value": null
+ },
+ "T197": {
+  "key": "B3|Huehuetenango|25|9",
+  "decoy_value": null
+ },
+ "T198": {
+  "key": "B3|Totonicapán|2|8",
+  "decoy_value": null
+ },
+ "T199": {
+  "key": "D3|Sololá|0|9",
+  "decoy_value": null
+ },
+ "T200": {
+  "key": "D1|Retalhuleu|2|4",
+  "decoy_value": null
+ },
+ "T201": {
+  "key": "B3|Totonicapán|4|10",
+  "decoy_value": null
+ },
+ "T202": {
+  "key": "D1|Escuintla|3|13",
+  "decoy_value": 112
+ },
+ "T203": {
+  "key": "B3|Totonicapán|0|9",
+  "decoy_value": null
+ },
+ "T204": {
+  "key": "B3|Huehuetenango|4|9",
+  "decoy_value": null
+ },
+ "T205": {
+  "key": "D1|Retalhuleu|1|4",
+  "decoy_value": null
+ },
+ "T206": {
+  "key": "D3|Totonicapán|7|8",
+  "decoy_value": null
+ },
+ "T207": {
+  "key": "B1|Huehuetenango|4|5",
+  "decoy_value": null
+ },
+ "T208": {
+  "key": "D3|Sololá|16|9",
+  "decoy_value": null
+ },
+ "T209": {
+  "key": "D1|Suchitepéquez|10|5",
+  "decoy_value": null
+ },
+ "T210": {
+  "key": "C2|Sololá|11|5",
+  "decoy_value": null
+ },
+ "T211": {
+  "key": "D1|Suchitepéquez|4|5",
+  "decoy_value": null
+ },
+ "T212": {
+  "key": "B3|Huehuetenango|2|10",
+  "decoy_value": null
+ },
+ "T213": {
+  "key": "C2|Sololá|12|5",
+  "decoy_value": null
+ },
+ "T214": {
+  "key": "B3|Totonicapán|1|8",
+  "decoy_value": null
+ },
+ "T215": {
+  "key": "C2|Sacatepéquez|3|8",
+  "decoy_value": null
+ },
+ "T216": {
+  "key": "C2|Sololá|17|5",
+  "decoy_value": null
+ },
+ "T217": {
+  "key": "D3|Escuintla|0|5",
+  "decoy_value": 3486
+ },
+ "T218": {
+  "key": "B1|Huehuetenango|7|5",
+  "decoy_value": null
+ },
+ "T219": {
+  "key": "C2|Sacatepéquez|13|0",
+  "decoy_value": 3124
+ },
+ "T220": {
+  "key": "D3|Jalapa|1|3",
+  "decoy_value": 28
+ },
+ "T221": {
+  "key": "D1|Suchitepéquez|12|1",
+  "decoy_value": 1
+ },
+ "T222": {
+  "key": "B1|Huehuetenango|6|5",
+  "decoy_value": null
+ },
+ "T223": {
+  "key": "B1|Huehuetenango|11|5",
+  "decoy_value": null
+ },
+ "T224": {
+  "key": "D1|Suchitepéquez|6|6",
+  "decoy_value": 1936
+ },
+ "T225": {
+  "key": "B3|Huehuetenango|0|5",
+  "decoy_value": 98
+ },
+ "T226": {
+  "key": "B3|Sololá|1|10",
+  "decoy_value": null
+ },
+ "T227": {
+  "key": "D3|Jutiapa|14|9",
+  "decoy_value": null
+ },
+ "T228": {
+  "key": "D1|Escuintla|4|0",
+  "decoy_value": 8244
+ },
+ "T229": {
+  "key": "D1|Suchitepéquez|17|5",
+  "decoy_value": null
+ },
+ "T230": {
+  "key": "C2|Sololá|8|5",
+  "decoy_value": null
+ },
+ "T231": {
+  "key": "B3|Santa Rosa|5|4",
+  "decoy_value": 379
+ },
+ "T232": {
+  "key": "D3|Zacapa|7|4",
+  "decoy_value": 893
+ },
+ "T233": {
+  "key": "D1|Retalhuleu|5|4",
+  "decoy_value": null
+ },
+ "T234": {
+  "key": "D1|Quetzaltenango|19|5",
+  "decoy_value": null
+ },
+ "T235": {
+  "key": "D3|Jutiapa|15|9",
+  "decoy_value": null
+ },
+ "T236": {
+  "key": "B3|Sololá|10|10",
+  "decoy_value": null
+ },
+ "T237": {
+  "key": "B3|Sololá|7|10",
+  "decoy_value": null
+ },
+ "T238": {
+  "key": "B3|Santa Rosa|7|6",
+  "decoy_value": 2709
+ },
+ "T239": {
+  "key": "D1|Suchitepéquez|12|4",
+  "decoy_value": null
+ },
+ "T240": {
+  "key": "D3|Jutiapa|16|9",
+  "decoy_value": null
+ },
+ "T241": {
+  "key": "B3|Sololá|4|11",
+  "decoy_value": 33
+ },
+ "T242": {
+  "key": "D1|Retalhuleu|5|5",
+  "decoy_value": null
+ },
+ "T243": {
+  "key": "D1|Suchitepéquez|18|5",
+  "decoy_value": null
+ },
+ "T244": {
+  "key": "D1|Santa Rosa|4|8",
+  "decoy_value": 18
+ },
+ "T245": {
+  "key": "D1|Quetzaltenango|1|5",
+  "decoy_value": null
+ },
+ "T246": {
+  "key": "D4|Sololá|11|4",
+  "decoy_value": null
+ }
+}

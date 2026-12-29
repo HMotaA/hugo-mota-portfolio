@@ -1,0 +1,450 @@
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpcyc12981/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpqyqhevbd/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpnptrq3ph/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpzzdscgjp/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpgjoy81dg/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp14h0x086/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpyb6h7kqz/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpe7h96df8/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp7ikia4wa/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpyn59i284/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmplxwua6yb/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpk9t_3cob/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp05sl4vf3/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp3d4p79kv/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpm4v50vlu/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpbaogvl4q/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpnrzohurt/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpg8vjkmwz/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpjbfq6qeg/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpui2_agy2/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp5tspugta/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpww8n40ca/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp4gyrd1ry/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpjxcmi3f8/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp4hktu6hy/d.csv
+Warning message:
+In sqrt(family$dev.resids(object$y, object$fitted.values, object$prior.weights)) :
+  NaNs produced
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp3c_w6ds6/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpj1_al5rj/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpbf2gh4y0/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpet9phmj5/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpczeuf9hm/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp3k1dxf88/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp9f9z9v7a/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpy6l6xv1g/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpo9wgvqvb/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp9ovpqnoj/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpcisa9zlf/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp7pu3upbi/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpp2oacqoh/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpwrgrc8gf/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp4dl_txlx/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpf5dncabs/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpnm3nal47/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpy11gmt3m/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmptgzj4mgh/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmptceya49h/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpg06j3a2s/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpe29mro3f/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp12kboxar/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpi__pnwa1/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpcqqghcot/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpi_ezrr_p/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp0e8ly2km/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpwm0bvgah/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpv3yu_79v/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpjhwwtpju/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpuxxgzfke/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpog7922xo/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp9cqa9rmw/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpdgteo7z8/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpity00761/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp5s95dj2o/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmppcb4la8q/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpjc1frfki/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpjpts95wn/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpy_69tgo4/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpbu3g41e4/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmppry0u20d/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp2ah6juo5/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpnrca_xxu/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpdivg4nqz/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp5pw5t6qp/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpae_86hjj/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp_zy04pdi/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmplld4qd19/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpip8b77c_/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp4iqomh6t/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpu9qjvj0x/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmprduoga7x/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpvtqtp_co/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp5g4tj_mg/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpf6bxvpw6/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp0p26rub3/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp6ou67wxr/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpih_637a3/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp28_6zg9u/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp6xhctsy6/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp7ev1fje6/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpnqcb35d8/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp426m7bql/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp7rkwgnze/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp8bonnwiv/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmphmy2pwvl/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp1cekqxqh/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp2rrvhw2x/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpm8xev6np/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpvxeqg6xc/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp9swi3e2s/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpa2n70yrn/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpuw3p2w63/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpkfhx_aif/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpyzwlb044/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp0crmhv_5/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpordfuqtk/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpbd6vnu30/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpvc6_x9t0/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpxjre8j17/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpy10hj3vq/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp7cb2ugu0/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp5rzuxmue/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpenjkp3b6/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpu1f6su4p/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpl3secwt9/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpweojr2a8/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpgw10m24p/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpsd73vauh/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpzmmly55y/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpxzr09bip/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpla28p3e0/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp9b793qmb/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmphtjprfk6/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpmxm0a3hg/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmppwz3cu7s/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp0fwgh5t7/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp6tynpvp7/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpxqnx8rx3/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpqitb6u1w/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpk98hnir5/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmplej0_bk9/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp9svx5y19/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpdsnyrvqi/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpc5ng4dl4/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpt6ep9bid/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmptq9u9hr2/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmptfdndbxg/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp4fnktc4y/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpk29qi5m5/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpnop1i0m5/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmph6zhvlcy/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpqwiqw052/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpahgl1hwv/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpty98c0n5/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpxgnzp22v/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpmx7jz7oo/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpub9fdc5d/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmprbho9o37/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpjkgfg09z/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpevxsqzzt/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpuefrz_94/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpqzuvgf3j/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpukd0uvi2/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmplth33_8i/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp1gmdo5ap/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpnbdfxcm5/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpgi9_jrxg/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp6b983zob/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp8lju_9hf/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpuvx5lqjg/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpxykxlh7a/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpwbpjtbj8/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpny1t33xc/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmprb3t7spw/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpnwf1_5tw/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpsoo5562h/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpsur7cpdg/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpo02dwtfd/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpom8ke7y5/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpsxkm3g0c/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpisyvngc0/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpxgpg3ctx/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp3hgghugt/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpbv1z83hb/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpp0ohi0z0/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp_2ex45tx/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpjhezydut/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpkpl0cv4i/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpfve3lh2n/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp4duk1r1h/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpq9i3k4co/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp4gjp0bev/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpddhtxtuf/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpgfuy2k65/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp3j0fqxu2/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmps6635l7d/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpvsrdcjzm/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp33x67qc2/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp12o3f_vj/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpmttxw8mi/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpu5qn1aht/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpvwzwdz_z/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpepieuwg5/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmplc_m9yi4/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpwvquhlsc/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp_20t5_p_/d.csv
+Warning message:
+In sqrt(family$dev.resids(object$y, object$fitted.values, object$prior.weights)) :
+  NaNs produced
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmph3kubimz/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmppjcoitz3/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpi8cpt5sl/d.csv
+Warning message:
+In sqrt(family$dev.resids(object$y, object$fitted.values, object$prior.weights)) :
+  NaNs produced
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp36zcuhiy/d.csv
+Warning message:
+In sqrt(family$dev.resids(object$y, object$fitted.values, object$prior.weights)) :
+  NaNs produced
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpmmivy14l/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpri680ihd/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpdj62g_13/d.csv
+
+=== Rscript src/glmm.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp1wgnyasv/d.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpa7jf7zf2/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpwou29cyz/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpsl_d62s6/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpxca3oxcc/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp0gy87q9_/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpkt0vbg30/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpr5i0upsh/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp5hxsgu0y/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpyxy3jdav/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpz8d2yxb_/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpiippa2n5/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpqq5gs5p1/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpr6jf6m5a/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpltq93yg7/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpdm8lq2n0/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpl6151ynm/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmpjdq0f7mp/tr.csv
+
+=== Rscript src/glmm_pred.R /var/folders/wf/d7xc5nq91zv3_45gr72b4sxh0000gn/T/tmp09g765na/tr.csv
+
