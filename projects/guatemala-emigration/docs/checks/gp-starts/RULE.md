@@ -64,3 +64,8 @@ The same as finding3: gain over (b) in points of mean absolute error, percentile
 
 Settings, predictions and results by deletion stay in `~/gtm-work/gp-starts/`. Here: this rule, scripts, and tables of summaries over the deletions, rounded to one decimal as in finding3 (`docs/data-card.md`). How many fits stopped short is given over
 all pairs, never by department.
+
+## Amendment 1 (2026-12-28, after the results)
+
+This changes what is shown, not what was run or decided. Sections 6 and 9 promised summaries over the deletions. The tables now give counts of deletions that pass and gains with all 18 departments only.
+Ranges over the deletions, their intervals, detectable gains and largest differences are not given; they stay in `~/gtm-work/gp-starts/`.
