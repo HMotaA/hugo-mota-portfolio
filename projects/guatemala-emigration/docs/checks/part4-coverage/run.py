@@ -16,13 +16,15 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-sys.path[:0] = [str(Path(__file__).parent)]
+sys.path[:0] = [str(Path(__file__).parent), "."]
 from fitter import Array, Cells, Fit  # noqa: I001 - fitter sets the thread limits before numpy is imported
 
 import numpy as np
 import pandas as pd
 from numba import njit
 from scipy import stats
+
+from src.inference import holm
 
 HERE = Path(__file__).parent
 TRUTH = Path("docs/checks/part4-replication/coefficients.csv")
@@ -227,16 +229,6 @@ def wilson(hits: int, n: int) -> tuple[float, float]:
     """Return the 95% Wilson interval of a share, in percent."""
     ci = stats.binomtest(int(hits), int(n)).proportion_ci(method="wilson")
     return round(100 * ci.low, 1), round(100 * ci.high, 1)
-
-
-def holm(p: Array) -> Array:
-    """Return Holm-adjusted p-values, one family per row."""
-    order = np.argsort(p, axis=1)
-    k = p.shape[1]
-    up = np.maximum.accumulate(np.take_along_axis(p, order, axis=1) * np.arange(k, 0, -1), axis=1)
-    out = np.empty_like(p)
-    np.put_along_axis(out, order, np.minimum(up, 1.0), axis=1)
-    return out
 
 
 def summary(folder: Path) -> None:

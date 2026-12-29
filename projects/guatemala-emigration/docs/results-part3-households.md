@@ -45,12 +45,12 @@ Development share: 3.83%.
 **How sure (ds-audit; descriptive, computed after).** The intervals resample municipalities. Emigration clusters by
 department, so they are too narrow. Resampling the 18 development departments instead (4,000 draws), type 3's share
 spans 4.1% to 10.7%, and its ratio to the development share spans 1.51 to 2.22 (point 1.89). Within each of the 18
-departments, type 3's share is above the department's own share
-(`docs/checks/part3_households/department_bootstrap.txt`). Refitting k = 3 with each development department left out in turn gives
-the same types (ARI 0.980–1.000) and a type-3 share between 5.9% (without Huehuetenango) and 8.3% (without Alta
-Verapaz), above the 3.83% development share every time. The types separate mainly on size and children; area and
-identity differ less between them. k = 3 is the rule's choice, not a BIC minimum: BIC keeps falling up to k = 9, and
-k = 4 also passes every test (`seleccion_k.csv`).
+departments, type 3's share is above the department's own share when emigrants are put back
+(`docs/checks/part3_households/department_bootstrap.txt`); when they are not, in 4 of the 18
+(`docs/checks/part3-lean/`). Refitting k = 3 with each development department left out in turn gives the same types
+(ARI 0.980–1.000) and a type-3 share between 5.9% and 8.3%, above the 3.83% development share every time. The types
+separate mainly on size and children; area and identity differ less between them. k = 3 is the rule's choice, not a
+BIC minimum: BIC keeps falling up to k = 9, and k = 4 also passes every test (`seleccion_k.csv`).
 
 **How to read it.** Type 3 households had an emigrant a little over twice as often as the others. This is a per-household
 share. A household of 7 has more people who could leave than a household of 2, so part of the gap is size alone. The
@@ -64,7 +64,9 @@ used to screen people.
   children born after 2008 and drops the emigrants, so many households without an emigrant become large ones.
 - **Without adding emigrants back** (descriptive, computed after; found by the cold audit): keep the rebuild's
   2008 members (people born by 2008 and still present in 2018) but do not put the emigrants back. Type 3's share is
-  then 3.95%, barely above the 3.83% development share, and type 2 has the highest share (4.71%). With the rebuild,
+  then 3.95%, barely above the 3.83% development share, and type 2 has the highest share (4.71%). It is
+  also highest inside each of the 18 departments, though the size of its lead over the next type is uncertain (1.19
+  times; 0.86 to 1.65 with departments as the unit; `docs/checks/part3-lean/`). With the rebuild,
   33,668 households with an emigrant are in type 3; without the add-back, 17,719 are
   (`docs/checks/part3_households/without_add_back.txt`).
   - **Why it matters:** the rebuild can put back emigrants, but not members who moved within Guatemala or died, and
@@ -83,7 +85,11 @@ Schooling is measured in 2018 and may be shaped by who left.
 
 **Housing and appliances (described, not clustered; D-32):** each household takes the type of its 2008 pattern, as
 in the schooling table; the items are measured in 2018. Every development household has a declared answer on all 18
-items, so each base is the type's households (`bienes.csv`). Type 3 has the fewest of most goods and the most remittances:
+items, so each base is the type's households (`bienes.csv`). Type 3 has less of 11 of the 13 goods asked about
+(not the stove or the temazcal). Its regular remittances are the highest only when emigrants are put back, and with
+departments as the unit that lead cannot be told from none (2.1 points, −1.2 to 5.3; without the add-back −0.9).
+Its gap in internet is there in each of the 18 departments, but its size is uncertain (−11.3 points). All computed
+after (`docs/checks/part3-lean/`):
 - earth floor in 42% of type-3 households, against 23% (type 1) and 23% (type 2);
 - cooking with firewood 79%, against 45% and 49%;
 - a fridge 30%, against 53% and 53%; internet 9%, against 20% and 21%;
@@ -117,6 +123,10 @@ declared. Every table sums to Part 1's development totals; no cell was under 10.
   assigned to type 3, 90% (419,025, below) had none by that same upper-bound test, and 93% by the main definition. (Corrected 2026-12-24: this said 97%, which divided the expected
   count by the assigned one, two different bases.) That 95% interval, by 200 matched refits, covers refit noise
   only, not department clustering, the rebuild, or the choice of the high type.
+  With departments as the unit it would be far wider: about 241,000 to 658,000 (computed after,
+  `docs/checks/part3-lean/`).
+  With departments as the unit, the 90% without an emigrant could be 85% to 95%; without the add-back it is 93%
+  (computed after, `docs/checks/part3-lean/`).
   - Per municipality: `parecidos_municipio.csv`. All 266 counts are at least 50 (the smallest is 93.5), so no cell
     is hidden.
   - **Two counts from the published pattern table, which gives only each pattern's modal type and its
@@ -124,7 +134,7 @@ declared. Every table sums to Part 1's development totals; no cell was under 10.
     figure is larger because it also adds type 3's probability in patterns whose modal type is another one.
 - **A gap between the design and the code** (found 2026-12-26): the design's note would leave out every household that answered
   "yes" to the emigrant question. The code uses the upper-bound test only, so up to 24,871 of the households counted as without an
-  emigrant answered yes, for departures before 2008. The 449,116 would fall by at most 5.6%.
+  emigrant answered yes, for departures before 2008. The 449,116 would fall by at most 5.5%.
 - **Decisions in force:** D-30 (development only) and D-31 (the 50 applies to the look-alike count).
 
 **What a look-alike is not.** It is a household with the profile of a high-emigration group. It is not a forecast

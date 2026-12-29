@@ -149,7 +149,7 @@ Education gave 93.0% (91.9–94.1). **The weak spot was another one, distance to
 - **"The truth" is the average department** of a population like these 18, not the average person who left.
 - **Not simulated:** neighbouring departments alike, a missing condition, slopes tied to how many people a department has, and the intervals of age, household size, children, home area and identity groups.
   In Part 2 the first two made every interval too narrow.
-- **The intervals of the published rates** (200 resamples of departments) were not tested. They are a different method.
+- **The intervals of the published rates** (200 resamples of departments) were not tested here. They are a different method. Tested on 2026-12-28: too narrow (`../rates-coverage/`).
 - **`c_match` is one setting that looks like the data, not the only one** (`calibration.csv`; 4 tried). Its slopes were chosen to match 15 estimated SDs, without looking at intervals.
 - `h_hard` was not run again with a fitter that takes smaller steps.
 

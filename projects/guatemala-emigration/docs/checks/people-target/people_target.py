@@ -22,6 +22,7 @@ import statsmodels.formula.api as smf
 from scipy import stats
 
 sys.path.insert(0, ".")
+from src.inference import holm
 from src.part2 import NODES, SEED, model_frame, model_specs
 from src.rlog import LOG_VAR, run_rscript
 from src.themes import load_config
@@ -36,12 +37,6 @@ SAME = 0.001  # RULE.md, amendment 1
 EFFECT = 0.3
 KEYS = [(theme, t) for theme, own in NODES.items() for t in own]
 Spec = list[tuple[str, list[str]]]
-
-
-def holm(p: pd.Series) -> pd.Series:
-    """Return Holm-adjusted p-values."""
-    order = p.sort_values()
-    return (order * np.arange(len(order), 0, -1)).cummax().clip(upper=1.0).reindex(p.index)
 
 
 def run(mode: str, inputs: pd.DataFrame, specs: Spec, *extra: str) -> pd.DataFrame:

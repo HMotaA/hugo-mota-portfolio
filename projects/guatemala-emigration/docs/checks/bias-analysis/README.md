@@ -14,6 +14,9 @@ Rules and priors: `plan.md`, committed at e7eb3e9 before any result, with two am
 | Distance to the Mexican border, -0.52 per 58.8 km | recording from about 100% near to 15% far | 16 km farther records 2% fewer | already included | -0.40 (-0.62 to -0.20; -0.89 to +0.09) | 62% |
 | Women against men, odds ratio 0.23 | women recorded 77% less often than men | 69% less often | the published interval is already this one | 0.33 (0.21 to 0.50; 0.19 to 0.56) | 0% |
 
+**Dated note, 2026-12-28:** for the urban share with departments left out, the exact gap in this model is 2.5% (rounded down to 2% in the table). At 2% that interval still ends just below 0. If only the gap is corrected, and not the half of all
+departures missing everywhere, it is 3%, and 11% for the published interval (`docs/checks/committee/`).
+
 Gaps are ratios of recording rates: "19% fewer" means 81 recorded for every 100 the other place records, of equal true numbers.
 "Low" and "high", "near" and "far" are the 5th and 95th percentiles of municipalities. Random error is the published one, and
 leave-one-department-out for women against men. Municipal draws: 1,000 per set; sex: 5,000.
@@ -28,8 +31,8 @@ leave-one-department-out for women against men. Municipal draws: 1,000 per set; 
 
 ## Each finding in plain words
 
-**Urban share.** Cities would have to miss clearly more than villages. The two sources read put the gap at 4% (Mexico) and 8% (IOM
-survey) per 20 points, under the 10% and 19% needed. The estimate never reached zero in the main draws. But 2% is enough for the interval that leaves
+**Urban share.** Cities would have to miss clearly more than villages. The two sources read put the gap at 4% (Mexico; 3.5% before rounding, and other pages say 3%) and 8% (IOM
+survey) per 20 points, under the 10% and 19% needed. The estimate never reached zero in the main draws. But 2.5% to 3% (corrected 2026-12-28; this said 2%) is enough for the interval that leaves
 departments out, which was close to zero from the start.
 
 **Earlier emigration.** No modest gap removes it. The simple arithmetic (2.0 times the recording per 3.4 points) is not enough, because

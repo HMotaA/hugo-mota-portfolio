@@ -15,7 +15,6 @@ os.environ.update(dict.fromkeys(["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL
                                  "VECLIB_MAXIMUM_THREADS"], "1"))
 import numpy as np
 import pandas as pd
-from scipy import stats
 from scipy.special import expit
 
 sys.path.insert(0, "docs/checks/municipal-history")
@@ -24,6 +23,7 @@ from falsify import spread
 
 from src import predict_base as pb
 from src import predict_ml
+from src.inference import jackknife as delete_one
 from src.part2 import fit, model_frame, model_specs
 
 RUNS = 200
@@ -350,9 +350,8 @@ def beside_gp(workers: int) -> None:
 
 def jack(full: np.ndarray, rest: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Return the interval ends from the estimates without each department (rows), t with 17 degrees of freedom."""
-    g = len(rest)
-    half = stats.t.ppf(0.975, g - 1) * np.sqrt((g - 1) / g * ((rest - full) ** 2).sum(axis=0))
-    return full - half, full + half
+    j = delete_one(full, rest)
+    return j.low, j.high
 
 
 def linear(d: dict, columns: tuple, keep: np.ndarray, rel: float) -> np.ndarray:

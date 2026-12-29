@@ -142,7 +142,7 @@ docs/rule-gap-map.md,26,Gap and interval formulas,followed,src/gap_map.py:53
 docs/rule-gap-map.md,29,Flags; only mas and menos coloured,followed,"src/gap_map.py:38; the site hatches 8 hidden flagged places, disclosed in README.md"
 docs/rule-gap-map.md,31,90% is the map's level,followed,site/src/map/steps.ts:67% level}
 docs/rule-gap-map.md,34,95% counts beside the map,departed and disclosed,Test part withheld: docs/rule-suppression.md:90
-docs/rule-gap-map.md,36,The three disclosures stand beside the map,departed and NOT disclosed,"The site map says only that the model ""missed its calibration limits"": site/src/map/steps.ts:16. It leaves out the slope (0.70), the coverages (88.3% and 96.9%) and the missing binomial noise. All are in docs/results-part3-municipios.md:137. No verdict"
+docs/rule-gap-map.md,36,The three disclosures stand beside the map,departed and NOT disclosed,"The site map says only that the model ""missed its calibration limits"": site/src/map/steps.ts:16. It leaves out the slope (0.70), the coverages (88.3% in development) and the missing binomial noise. All are in docs/results-part3-municipios.md:137. No verdict"
 docs/rule-gap-map.md,55,"Label ""descriptive, computed after the comparison""",departed and NOT disclosed,No such label in site/src/map/; it is in docs/results-part3-municipios.md:108. No verdict
 docs/rule-gap-map.md,49,One full row per municipality,departed and disclosed,"17 rows hide the count, share and gap: docs/results-part3-municipios.md:130"
 docs/rule-gap-map.md,51,Counts at 90% and 95% by set,departed and disclosed,"90% recounted: 15 more, 18 less, 298 none; 95% test counts withheld (D-43)"

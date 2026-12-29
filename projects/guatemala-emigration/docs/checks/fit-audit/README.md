@@ -4,7 +4,7 @@ Part 4's `bam` lost its department effect and still said "converged" (`docs/chec
 the same of the other
 published fits. The rule (`RULE.md`) was committed before any result. Every fit is one or more rows in `fits.csv`.
 All of it is descriptive, computed after the published results. Only the 18 development departments were read. No
-published page was edited.
+published page was edited during the audit; the pages were corrected afterwards, the same day.
 
 ## Answer
 
@@ -71,7 +71,8 @@ only. It was interrupted twice by the network and once by a power cut; every res
 | After the second round | 657 | 13 | 56 | 17 |
 | Now, after a second reader's check and with the pages corrected | 656 | 0 | 71 | 16 |
 | Then, with the 22 fits of `docs/checks/part4-jackknife` (P4J-*) | 678 | 0 | 71 | 16 |
-| The table now, with 36 fits of `docs/checks/finding3` (F3-*) and 14 of `docs/checks/part4-coverage` (P4C-*) | 728 | 0 | 71 | 16 |
+| Then, with 36 fits of `docs/checks/finding3` (F3-*) and 14 of `docs/checks/part4-coverage` (P4C-*) | 728 | 0 | 71 | 16 |
+| The table now, with 14 fits of `docs/checks/committee` (CM-*), 4 rows of `docs/checks/part3-lean` (P3L-*) and 2 of `docs/checks/gp-starts` (GPS-*), 2026-12-28 | 748 | 0 | 71 | 16 |
 
 Some open rows stood for 12 or 18 fits, so the totals differ. The third line moves three fits: GP-MH-e_lineal-20 (below); (c+h) without department 3, `ok` by the
 rule but with a department SD near 0 that the check does not confirm (0.003 against 0.055, 0.015 units); and P4-run-b, whose row is now the same call on new draws.
@@ -293,7 +294,7 @@ Fits by verdict (one family of refits counts once):
 - The published stability of three household types was not redone with better refits.
 
 
-## Proposed edits (none made)
+## Proposed edits (none made during the audit; made the same day, see "After this audit")
 
 1. `docs/results-part3-municipios.md:20-22`: beside k = 2 and k = 3, say that a better answer exists (log-likelihood
    11 and 45 units higher) and that the stability of

@@ -2,6 +2,101 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-28: a cold read of the joined pages (branch feat/gtm-m10-coldread)
+
+- **What it is:** a fresh reader compared the pages with each other and with their tables. 21 findings; each was checked against its table first.
+- **Two models, two gaps:** for the urban share with departments left out, a gap in reporting of 2.5% to 3% brings the interval to no association. The older check, which said 2%, and this branch's own first
+  correction, which called that a rounding error, are both corrected (`docs/checks/committee/tipping.py`).
+- **Older records caught up,** with dated notes: the card of Parts 1 to 3 (convergence is now a flag; the two-type split does not hold at the best fits), the household and desk cards, four check pages.
+- **Wording:** the test municipalities confirm no gap between types; the border distance's random-slope interval is named as withdrawn; the model card gives both household counts and lists all eight audit cards.
+- **Test figures:** `tests/test_suppression_attack.py` covers every page under `docs/`.
+- **Women and men:** the published rates come after the recalibration map, where women's odds are 0.29 times men's; 0.23 is the model's coefficient before it. Now said on three pages.
+- **README:** five passages in plainer words, and the lower half of the coverage result. Not longer than the version of 28 December morning.
+
+## 2026-12-28: the site says no more than the pages
+
+- **Why:** the results pages were corrected today and the site's text was not. The opening sentence and the first screen did not change, and no published number did.
+- **Urban share:** beside it now stand the interval that lets departments differ (about 15% lower odds, 1% to 27%), the gap in reporting that would undo it (1%), a municipality's own past, and that holding with a spatial term is weak support.
+- **Prediction:** "no model beat" is now "none predicted detectably better". The 4 test departments question the finding only weakly: by chance some model would pass in 30% to 63% of groups of 4.
+- **Part 4:** the site says that the published intervals of the yearly rates are too narrow, and that choosing the logistic regression does not show that the others predict worse. The recorded answer about that choice carries an editor's note; the record is unchanged.
+- **Captions:** two tables say that their intervals are too narrow where an association differs by department.
+- **Types, map and limits:** the size of the gap between the municipal types should not be read; chance would mark about as many municipalities on the map; dates pile up on 2008; the undercount has its second range, 17% to 44%.
+- **Tests:** `tests/test_site_words.py` ties each new figure to its table, and fails if the findings or the limits name a department.
+- **Also fixed:** a site test looked for a whole README sentence that had been reworded, and failed the gate. It now looks for the figures and key words.
+
+## 2026-12-28: a hostile review, tested before it was believed (branch feat/gtm-m10-committee)
+
+- **What it is:** a reviewer wrote five objections. `docs/checks/committee/` computes them again with new code, under a rule committed first, when the reviewer's
+  numbers were already known. Exploratory, computed after. No published estimate, sign or interval changed.
+- **Confirmed, and now on the pages:**
+  - the urban interval assumes no gap between town and country in reporting emigrants, and 1% fewer recorded per 20 points more urban is enough to undo it;
+  - the rule behind "the 4 test departments question this" would fire by chance in 30% to 63% of groups of 4;
+  - within-department rows are not adjusted for a municipality's own past, and with it education changes sign;
+  - the urban share still "holds" with a spatial term in 93% to 100% of simulations where an unmeasured condition makes the whole gap;
+  - the neural network of Part 4 lost on calibration maps that Amendment 1 later judged too noisy.
+- **Declined:** that losing the signal with a spatial term is weak evidence. True for the border distance (37% of simulations), not for earlier emigration (4%).
+- **Corrected:** "a gap of 2% is enough" for the interval that leaves departments out is about 3%. (Refined the same day: 2.5% to 3%, see the entry above.)
+- **Not run:** the paired comparison of Part 4's models. It needs sealed predictions.
+- **README:** no longer than before. Cut to make room: how the 12 recorded answers were chosen, repeated statements and part of the citations' titles. The site's own copy was not changed.
+
+## 2026-12-28: the intervals of Part 4's published rates are too narrow (branch feat/gtm-m10-rates-next)
+
+- **What we now say:** in simulated data with known answers, the published intervals of the yearly rates hold the true rate about 70% to 80% of the time, not 95% (`docs/checks/rates-coverage/`). For departments like these it falls to 43% when a few places are extreme.
+- **The real data agree:** the observed rate is outside the published interval in 70 of the 250 groups that are not single departments.
+- **Added:** a cautious interval beside the seven rates by sex and age, computed after the results had been seen. It held in five of six settings, and 84% of the time in the sixth. No point rate changes.
+- **Also corrected:** after the recalibration map, a published rate is not the rate of a typical place, as the page said.
+- **Reviewed:** an independent review confirmed the main result and asked for changes in the wording; they are made.
+- **Where:** Part 4 results, model card, audit card, two earlier checks, and one more source for the interval gate of the Part 4 page.
+
+## 2026-12-28: stricter checks on the checks (branch feat/gtm-m10-code-fixes)
+
+- **After a code review:** the fit table's count of variances comes from each model's design; two programs that disagree fail the gate; a missing department or variance stops the script with a message. Each case has a planted failure in `tests/test_check_guards.py`.
+- **Part 3 sentences:** the proof now covers all 23 (37 numbers, was 25). All came back and no verdict changed.
+- **One shared Holm adjustment and one delete-one-department jackknife** (`src/inference.py`) replace copies in ten check scripts and the site export. Second programs keep their own. No published number changed.
+
+## 2026-12-28: the Gaussian processes of finding 1, searched again (branch feat/gtm-m10-gp-next)
+
+- **New check** (`docs/checks/gp-starts/`, exploratory; its rule was committed first): each Gaussian-process fit that leaves a department out was searched again from at least 200 random starts, chosen on the training data only.
+- **Result:** 38 of 306 fits had stopped before a better answer. No verdict changes, and finding 1 stays as fragile as it was.
+- **Where:** finding 3's check page, one sentence in the prediction results, two rows in `docs/checks/fit-audit/fits.csv`, and tests. No published number changed.
+
+## 2026-12-28: how firm each headline sentence of Part 3 is (branch feat/gtm-m10-part3-lean)
+
+- **New check** (`docs/checks/part3-lean/`, exploratory, computed after; its rule was committed first): 23 sentences, each repeated without each of the 18 departments, with departments as the unit, and without putting emigrants back.
+  10 hold, 11 are fragile and 2 do not hold.
+- **Household types:** three types come back every time. Type 3's high emigration survives every department left out (at least 1.5 times the average), but only while emigrants are put back into their household.
+- **Municipal types:** no number of types is stable in any refit. The best two-type split jumps between two answers when a department is left out, so the size of the gap between the types should not be read.
+- **Not supported:** that earlier emigration is about the same in both municipal types (difference −3.5 to 3.5 points), and that the better split is even less stable.
+- **Pages reworded** (branch feat/gtm-m10-part3-next): README finding 3, both Part 3 results pages and the households audit card. No published number
+  changed. The sentences the check found too strong are gone, for example that the 2018 gap is not simply "places that already sent people".
+- **Limits added:** leaving out some departments changes the municipal types, so the size of their gap should not be read; type 3's lead in remittances
+  exists only when emigrants are put back and is not firm.
+- **After an independent review:** no verdict changed. Two sentences had become too weak: without putting emigrants back, type 2 has the highest share inside each of the 18 departments, and type 3 has less internet in each of the 18.
+  Added: the wide department interval of the look-alikes, the better split's own instability, a dated amendment to the rule, and where not to trust the jackknife. Some findings change noticeably when one department is left out; the check says so once, and not which.
+- **Tests** in `tests/test_part3_lean.py` tie each reworded figure to the check's tables. Finding 3 is not longer than before.
+
+## 2026-12-28: the README's first minute (branch feat/gtm-m10-first-minute)
+
+- **Rewritten:** the opening now gives the question, the answer, how sure it is and why to trust it, in that order, and links the 5-minute review.
+  Terms are explained nearer their use, and the status says the website is not online. No number changed.
+- **Tested on AI readers, not people:** two fresh Claude agents per version answered four questions, scored blind by a third against a key fixed first
+  (14 points). Old text 13.0 on average; new text 13.5, then 14.0 after one revision. A second revision scored 13.0 and was dropped.
+- **How to read that:** the gap is too small to show an improvement, the author wrote the key, and the kept version is the best of three. The clearest
+  sign: both readers of the old text took the prediction test to rest on 4 departments; none of the six readers of the new versions did.
+- **Fixed after an independent review; the reader scores belong to the version before this fix:** one sentence read as if earlier emigration had failed
+  to beat the national rate in the 4 test departments. That result is from the other 18; in the 4 it missed by 0.31 points less, with no interval. The
+  opening now also says that the test names no winner. Two definitions that the rewrite had lost are back: leaving out departments, and what the 18 are for.
+
+## 2026-12-28: two gaps in the checks on GitHub (branch feat/gtm-m10-ci-gaps)
+
+- **The secret scan was green while it read almost nothing:** 2 of 857 commits on a long pull request (simulated), 0 on four pushes of merges (GitHub's logs).
+  `scripts/scan_secrets.py` now has gitleaks read every commit, merges included, and fails when gitleaks read fewer than git counts with text.
+- **How that count was checked:** on the 25 runs so far it equals the number that gitleaks printed, 25 of 25.
+- **The site has its own workflow,** `guatemala-emigration-site.yml`: `npm ci`, types, lint, unit tests, build. An update of the site's packages no longer goes green untested.
+- **Not shown yet:** gitleaks is not on the Mac. The commit ranges were tested with a stand-in and a harmless marker, so the first real run is on GitHub.
+- **After a review:** a `.gitattributes` line could hide text files from the scan while it passed. It no longer can, and a gitleaks config in the checkout fails the run.
+- **Known limits:** gitleaks does not read binary files; the script lists the others. The site's browser tests and `npm audit` still run only on the Mac. Older commits were not all read: run the workflow by hand once it is on `main`.
+
 ## 2026-12-28: what the pages say about the department that the urban share leans on
 
 - **Said plainly:** the pages do not name it, but the public data and code are enough to work it out. Two pages read as if it could not be known.
@@ -241,7 +336,8 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-26: secret scan for the shared repository (branch feat/gtm-m9-shared)
 
-- **Secret scan:** gitleaks runs on every push and pull request, over the commits they bring.
+- **Secret scan:** gitleaks runs on every push and pull request. (Corrected 2026-12-28: until then it read only part of the commits,
+  at most the first 30 of a pull request, and none on a push that is a merge. This entry said "over the commits they bring".)
 - **Dependabot:** weekly pull requests for newer versions. It starts only once this file is on `main`.
 - **Not done, waiting for Hugo:** Pillow stays at 12.3.0, and the Customer Behavior Lab's workflow is unchanged (see
   `docs/plans/BUILD-LOG.md`, PR E).

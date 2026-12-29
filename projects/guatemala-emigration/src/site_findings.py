@@ -8,6 +8,7 @@ from typing import Any
 
 import pandas as pd
 
+from src import inference
 from src.site_export import significant, write_json
 
 PART2 = "reports/part2_models.csv"
@@ -38,13 +39,8 @@ N_ARGS = 2
 
 
 def holm(p: list[float]) -> list[float]:
-    """Return Holm-adjusted p-values in input order: ascending p times (m - rank), running maximum, capped at 1."""
-    order = sorted(range(len(p)), key=lambda i: p[i])
-    adjusted = [0.0] * len(p)
-    running = 0.0
-    for rank, i in enumerate(order):
-        running = max(running, min(1.0, (len(p) - rank) * p[i]))
-        adjusted[i] = running
+    """Return Holm-adjusted p-values in input order, as a list."""
+    adjusted: list[float] = inference.holm(p).tolist()
     return adjusted
 
 

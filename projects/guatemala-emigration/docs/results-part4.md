@@ -17,7 +17,9 @@ names the window 2008–2018; the published rates use 2008–2017 because §5 le
 
 - **Who left:** men aged 15–29 left at about 0.4% a year, roughly four times the rate of women of the same age, among the people households listed (section 3).
 - **Fewer women than men left, by an uncertain margin.** Among people whom households in Guatemala listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31), but this gap is probably too wide. Households that left whole, which the census cannot list, may explain part of this, but probably not all: they would have to be roughly a third to three fifths of emigrants, against 10% to 15% (depending on the ages counted) in a three-year Mexican survey. Unlisted women and men missed by the US survey may also count; their weights are unknown. Outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval: fewer women than men left, by an uncertain margin.
+  In the published rates, which come after the recalibration map, women's odds are 0.29 times men's, other listed traits equal; 0.23 is the model's coefficient before the map.
   (Changed on 2026-12-26: this said that the gap is firm. It is firm inside the census, where 0.23 holds with each department left out, other listed traits equal (section 4), and not against outside sources: `docs/checks/external-validation/`. The sentence on households that left whole was changed the same day: `docs/checks/whole-households/`.)
+- **That level is probably too low:** set against US survey data, the census lists about 74 men for every 100 (`docs/checks/external-validation/`).
 - **The municipality's 2002 conditions are not firm.** None of the 12 passes a Holm adjustment when each department is left out in
   turn. With the model's own, narrower intervals, which assume the same association in every department, four do (section 4).
 - **Household size is not read.** Its association reverses with the way emigrants are counted (section 4).
@@ -48,6 +50,11 @@ Two things the table shows and the rule does not reward:
   only on calibration: its probabilities were too spread out, and recalibration on 3 inner departments made its
   intercept worse (−0.400). The spread across its 5 seeds (0.011030 to 0.011111) is training variation, not a
   confidence interval.
+- **Amendment 1 weakens the reason for that exclusion** (added 2026-12-28, after a review). It later judged a map from 3 departments too noisy for the published rates (section 2), and the bake-off
+  still rests on such maps. A pooled map fitted on the same predictions gives any of the three models a slope of 1 and an intercept of 0 by construction, so all would qualify and
+  the paired comparison would decide. **It was not run,** because it needs sealed predictions. On the scores as recalibrated here, the network is 0.7% ahead (0.4% against the corrected fit), under the
+  rule's 1%; on the raw ones, 1.5%. So "logistic regression won" is what the rule says, not evidence that a network predicts worse. The odds
+  ratios of section 4 come from the logistic model by design.
 - **Recalibration made the logistic model's log loss slightly worse** (0.011137 to 0.011253, +1.0%) while it fixed
   the slope. The rule asks for calibrated probabilities first, because the published numbers are probabilities.
 
@@ -143,30 +150,39 @@ probability; the interval is the 2.5th to 97.5th percentile of 200 department-cl
 same map (a, b), so the intervals leave out the map's own uncertainty (−7.3% to +6.5% in total departures, section 2)
 and the choice between maps (+58% with the pre-registered one).
 
+**These intervals are too narrow (added 2026-12-28, computed after; `docs/checks/rates-coverage/`).** In simulations with known answers, intervals made this way held the true rate about 70% to 80% of the time, not 95%.
+The main reason is probably the map, which stays fixed in every refit. The real data agree: the observed rate is outside the published interval in 70 of the 250 groups that are not single departments.
+For what the census recorded in these 18 departments, read the observed rate. It counts only people whom a household listed and who were still abroad, so it is not the full rate of leaving. For departments like these, use the cautious interval in the last
+column below. It held the average rate in 97% to 99% of cases in five of six settings and 84% in the sixth, and less for some single groups.
+
 **Which place a rate describes.** Every prediction sets the department and municipality random intercepts to 0, as
 the bake-off did for held-out departments; for the development cells this is a choice made in the code (B-037), not
-stated in the pre-registration. In a logistic model that gives the rate in a typical department and municipality,
-not the average over places: without the map, the model expects 107,298 departures against 126,202 observed (−15%),
+stated in the pre-registration. Before the map, that gives the rate in a typical department and municipality, not the average over places. The map then moves it, by 1.13 times in total and by 0.93 to 2.5 times in single groups
+(corrected fit), so a published rate is not the rate of a typical place. Without the map, the model expects 107,298 departures against 126,202 observed (−15%),
 and part of what the map corrects is this gap.
 
 **By sex and age** (`reports/probabilidades/cruce_1.csv`, selected rows):
 
-| Group | Person-years | Observed | Model (95% interval) |
-|---|---|---|---|
-| Men 15–19 | 6,277,407 | 0.45% | 0.37% (0.31–0.60) |
-| Men 20–24 | 5,146,123 | 0.45% | 0.38% (0.33–0.65) |
-| Men 30–34 | 3,670,648 | 0.31% | 0.28% (0.25–0.53) |
-| Men 45–49 | 2,112,625 | 0.13% | 0.13% (0.11–0.26) |
-| Women 15–19 | 6,613,849 | 0.09% | 0.10% (0.08–0.21) |
-| Women 20–24 | 5,620,878 | 0.12% | 0.11% (0.09–0.24) |
-| Women 30–34 | 4,192,113 | 0.08% | 0.09% (0.07–0.20) |
+| Group | Person-years | Observed | Model (95% interval, as published) | Cautious interval (added 2026-12-28) |
+|---|---|---|---|---|
+| Men 15–19 | 6,277,407 | 0.45% | 0.37% (0.31–0.60) | 0.21–0.63 |
+| Men 20–24 | 5,146,123 | 0.45% | 0.38% (0.33–0.65) | 0.23–0.63 |
+| Men 30–34 | 3,670,648 | 0.31% | 0.28% (0.25–0.53) | 0.17–0.47 |
+| Men 45–49 | 2,112,625 | 0.13% | 0.13% (0.11–0.26) | 0.08–0.23 |
+| Women 15–19 | 6,613,849 | 0.09% | 0.10% (0.08–0.21) | 0.06–0.18 |
+| Women 20–24 | 5,620,878 | 0.12% | 0.11% (0.09–0.24) | 0.06–0.19 |
+| Women 30–34 | 4,192,113 | 0.08% | 0.09% (0.07–0.20) | 0.05–0.16 |
+
+The cautious intervals are in % a year, from the corrected fit, and were computed after the results had been seen. No point rate changes. **The intervals in `cruce_1.csv` to `cruce_7.csv` are the published, too narrow ones;** the cautious ones for all their
+250 groups are in `docs/checks/rates-coverage/real_intervals.csv`. The table by department (`cruce_8.csv`) gets none.
 
 Men aged 15–29 left at about 0.4% a year, roughly four times the rate of women of the same age, among the people households listed. By 45–49, men left at
 about 0.13% a year. The women's rates are probably too low by more than the men's (added 2026-12-26; section 4).
 
 **By year** (`cruce_7.csv`): men's rate fell from 0.27% in 2008 to 0.12% in 2009, then rose to 0.41% in 2016 (model
 0.24%, 0.12%, 0.35%). Recall is shorter for recent years: a departure in 2016 is more likely to be remembered and
-listed in 2018 than one in 2008, and people who left in 2008 and came back are not counted.
+listed in 2018 than one in 2008, and people who left in 2008 and came back are not counted. The dates also pile up on 2008, "ten years ago" in 2018: 11,122
+dated departures, against 5,977 in 2007 and 4,995 in 2009, men and women together (`docs/checks/municipal-history/years_total.csv`; added 2026-12-28). So part of the fall from 2008 to 2009 may be a matter of dates, not of departures.
 
 **By rural or urban home** (`cruce_2.csv`): rural men 15–19 left at 0.70% a year against 0.25% for urban men of the
 same age; the model gives 0.48% and 0.28%. The model narrows the gap, possibly because the place intercepts are set to 0 or
@@ -190,8 +206,8 @@ which 18 departments leave uncertain. A second program, written from scratch, gi
 
 From the logistic model on all 18 development departments, before the recalibration map
 (`reports/probabilidades/coeficientes.csv`; 95% intervals from mgcv's Bayesian covariance). The map multiplies every
-log odds ratio by b = 0.836, so each odds ratio after the map is its value here raised to 0.836 (for example, 0.23
-becomes 0.29). Each one compares groups that share the other listed traits; none is an effect.
+log odds ratio by b = 0.836, so each odds ratio after the map is its value here raised to 0.836 (for example, women
+against men, 0.23 becomes 0.29). Each one compares groups that share the other listed traits; none is an effect.
 
 **The row for women, against outside sources (added 2026-12-26, computed after).** Among people whom households in Guatemala listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31), but this gap is probably too wide. Households that left whole, which the census cannot list, may explain part of this, but probably not all: they would have to be roughly a third to three fifths of emigrants, against 10% to 15% (depending on the ages counted) in a three-year Mexican survey. Unlisted women and men missed by the US survey may also count; their weights are unknown. Outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval: fewer women than men left, by an uncertain margin. The published 0.23 stays in the tables. In the US survey, 41.5% of the Guatemalans aged 10 to 59 who had entered in 2008–2018 were women in 2018,
 and 40.1% over the surveys of 2016 to 2019; the census has 20.7% for departures of 2008–2017. How 0.3 and 0.7 come out: `docs/checks/external-validation/`. Households that left whole: `docs/checks/whole-households/`.
@@ -302,8 +318,7 @@ partly because it is centred on the pooled gap. The other traits were not simula
   p = 0.034); that run adjusts for schooling measured after people had left, so it is not read as a finding. When the slope may differ by
   department, none of the 12 survives.
 - **A fault corrected the same day:** the first version of this table gave spreads near 0 for the slopes of farm work and the urban share. That was the lost variance again. They are 0.24 and 0.25.
-- **The published table stays as it is.** The rates in section 3 do not use these intervals: theirs already resample whole
-  departments.
+- **The published table stays as it is.** The rates in section 3 do not use these intervals: theirs resample whole departments, and are still too narrow (section 3).
 
 ## 5. Robustness, people who left and were still abroad in 2018 (prereg §5; all with the amended map; `reports/robustez/`)
 
@@ -377,6 +392,6 @@ so this is not a clean holdout for the outcome's municipal level (`docs/design-p
 - **No person-level reading.** A rate for a group is a pattern for the group, not a fact about any person in it
   (prereg Amendment 2, 2026-12-19: published wording).
 - **Department differences are large and mostly not explained by the listed traits** (held out, 0.26 to 6.65 times
-  the prediction). The published rates set the department and municipality intercepts to 0, so a group's rate is the
-  rate in a typical place, not the average over places and not the rate in any one department.
-- **The intervals hold the map fixed** (section 3): they cover department resampling, not the map's uncertainty.
+  the prediction). The published rates set the department and municipality intercepts to 0, so a group's rate is not the rate in any one department. After the map it is not the
+  rate in a typical place either (section 3).
+- **The intervals hold the map fixed** (section 3): they cover department resampling, not the map's uncertainty, and are too narrow for it (section 3).

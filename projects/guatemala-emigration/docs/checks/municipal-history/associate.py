@@ -12,13 +12,13 @@ os.environ.update(dict.fromkeys(["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL
                                  "VECLIB_MAXIMUM_THREADS"], "1"))
 import numpy as np
 import pandas as pd
-from scipy import stats
 
 sys.path.insert(0, "docs/checks/municipal-history")
 sys.path.insert(0, "docs/checks/cluster-intervals")
 import common as c
 from part2_departments import estimates, holm
 
+from src.inference import jackknife as delete_one
 from src.part2 import EARLIER, NODES, fit, model_frame, model_specs
 
 FOUR = {"Urban": "Urban__urbana", "Education": "Education", "Geography": "dist_frontera_mx_km", "Earlier": EARLIER}
@@ -47,12 +47,10 @@ def jackknife(frame: pd.DataFrame, specs: list, keys: list) -> pd.DataFrame:
     parts = [(frame, "gam"), *((frame[frame["departamento"] != g], "bam") for g in departments)]
     with ThreadPoolExecutor(max_workers=3) as pool:
         fits = list(pool.map(lambda p: estimates(fit(p[0], specs, Path("src/glmm.R"), p[1]))[keys], parts))
-    full, rest, k = fits[0], pd.concat(fits[1:], axis=1), len(departments)
-    ee = np.sqrt((k - 1) / k * rest.sub(full, axis=0).pow(2).sum(axis=1))
-    half = stats.t.ppf(0.975, k - 1) * ee
-    return pd.DataFrame({"estimate": full, "se": ee, "lo": full - half, "hi": full + half,
-                         "p": 2 * stats.t.sf((full / ee).abs(), k - 1), "min_without_one": rest.min(axis=1),
-                         "max_without_one": rest.max(axis=1)})
+    full, rest = fits[0], pd.concat(fits[1:], axis=1)
+    j = delete_one(full.to_numpy(), rest.loc[full.index].to_numpy().T)
+    return pd.DataFrame({"estimate": full, "se": j.se, "lo": j.low, "hi": j.high, "p": j.p,
+                         "min_without_one": rest.min(axis=1), "max_without_one": rest.max(axis=1)})
 
 
 def main() -> None:

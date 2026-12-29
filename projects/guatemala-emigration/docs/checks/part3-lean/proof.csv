@@ -1,0 +1,38 @@
+sentence,number,published,here,comes_back
+S2,"ratio, published types",2.11,2.11,True
+S4,"ratio, longer search",2.28,2.28,True
+S2,"share, type 1 (%)",2.87,2.87,True
+S2,"share, type 2 (%)",6.03,6.03,True
+S1,"median agreement, two published types",0.84,0.84,True
+S4,"median agreement, better split",0.28,0.28,True
+S3,"95% interval of the ratio, published types, low",0.91,0.91,True
+S3,"95% interval of the ratio, published types, high",3.61,3.61,True
+S3,"95% interval of the ratio, longer search, low",0.98,0.98,True
+S3,"95% interval of the ratio, longer search, high",3.74,3.74,True
+S5,"earlier emigration, type 1 (%)",6.21,6.21,True
+S5,"earlier emigration, type 2 (%)",6.26,6.26,True
+S6,agreement of the two best splits,0.59,0.59,True
+S7,flags more,15.0,15.0,True
+S8,number of types the rule picks,3.0,3.0,True
+S8,"median agreement of 200 refits, three types",0.996,0.996,True
+S8,"smallest type, households",464597.0,464597.0,True
+S9,type 3's share (%),7.25,7.25,True
+S9,ratio to all,1.89,1.89,True
+S10,"type 1's share, next to type 3 (%)",2.7,2.7,True
+S10,"type 2's share, next to type 3 (%)",3.8,3.8,True
+S11,type 3's share without the add-back (%),3.95,3.95,True
+S12,type 2's share without the add-back (%),4.71,4.71,True
+S13,type 3's households with 5 or more people (%),99.0,99.0,True
+S14,departments where type 3 is above,18.0,18.0,True
+S15,"rural share, type 3 less all (points)",19.8,19.8,True
+S15,"Education index, type 3 less all",-1.05,-1.05,True
+S16,"earth floor, less the next type (points)",18.8,18.8,True
+S16,"remittances, less the next type (points)",2.1,2.1,True
+S17,"secondary schooling, less the next type (points)",-16.4,-16.4,True
+S18,"look-alikes, the published fit",449116.0,449116.0,True
+S19,without an emigrant (%),90.0,90.0,True
+S20,"men 18-29, 2013-2018",42091.0,42091.0,True
+S21,per-year ratio,2.29,2.29,True
+S22,rise among boys under 15 (times),6.3,6.3,True
+S22,rise among girls under 15 (times),8.3,8.3,True
+S23,rural over urban,1.57,1.57,True

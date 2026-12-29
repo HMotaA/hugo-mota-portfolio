@@ -1346,3 +1346,10 @@ Each study committed its rule before its numbers. Methods are named in full in e
 - **Result:** no published or new model passes on all 18 departments; without one department, boosting does (0.73, 0.1 to 1.2).
 - **My mistakes, found by the review:** Holm was computed from p-values already rounded for print, and a chance rate was quoted without the true gain it assumes. Lesson: adjust before rounding, and name the assumption beside every simulated rate.
 - **Not done:** 16 of 18 deletions for model (c); a best-fit check of the Gaussian process refits; a chance rate with refits; the site and the paper.
+
+### The site's text after the corrections of the pages (branch feat/gtm-m10-site-text, 2026-12-28)
+
+- **Who:** a Claude agent compared the site's texts with the results pages and wrote the tests and the new sentences. No local model ran, and no figure is new.
+- **Method:** reading, then string tests. Each figure is recomputed from the table of the check it comes from (`tests/test_site_words.py`); six of the first seven tests failed on the old text.
+- **My mistakes, found by the browser tests:** two map steps became too long for a 375 by 667 screen and covered their own heading. Both were shortened. Lesson: in a map step, a new limit has to replace words.
+- **Not done:** the first screen, which waits for Hugo; a cold reader; a screen reader.

@@ -1,0 +1,16 @@
+added,interval,estimado,ee,ic_inf,ic_sup,p
+as published,published kind,-0.2929,0.0715,-0.4331,-0.1527,0.0
+as published,slope may differ,-0.2165,0.0967,-0.4205,-0.0124,0.0389
+as published,departments left out,-0.2929,0.119,-0.5439,-0.0418,0.0248
+farm work,published kind,-0.2313,0.0775,-0.3831,-0.0795,0.0028
+farm work,slope may differ,-0.1216,0.1072,-0.3479,0.1046,0.2725
+farm work,departments left out,-0.2313,0.1548,-0.5579,0.0953,0.1534
+age index,published kind,-0.212,0.0829,-0.3745,-0.0496,0.0105
+age index,slope may differ,-0.1214,0.1074,-0.348,0.1053,0.2743
+age index,departments left out,-0.212,0.1698,-0.5704,0.1463,0.2288
+both Maya variables,published kind,-0.2821,0.0724,-0.424,-0.1401,0.0001
+both Maya variables,slope may differ,-0.2045,0.0984,-0.4121,0.0031,0.0531
+both Maya variables,departments left out,-0.2821,0.1231,-0.5419,-0.0223,0.035
+all other conditions,published kind,-0.3782,0.0975,-0.5693,-0.1871,0.0001
+all other conditions,slope may differ,-0.2824,0.119,-0.5334,-0.0314,0.0297
+all other conditions,departments left out,-0.3782,0.1925,-0.7843,0.0279,0.066

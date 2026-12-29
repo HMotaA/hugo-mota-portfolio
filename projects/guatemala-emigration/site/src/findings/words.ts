@@ -92,10 +92,10 @@ export function everyCheckLine(rows: FindingHolds[]): string {
   return `${names.join(", ")} pass this table's checks; none passes the stricter one below.`;
 }
 
-/** The urban share in Part 4's model of people: whether it survives a Holm adjustment there. */
+/** The urban share in Part 4's model of people: it passes Holm only if the association is the same everywhere. */
 export function urbanPeopleLine(p: Findings["parte4"]): string {
   const verdict = p.urbana_holm < HOLM_LEVEL ? "survives" : "does not survive";
-  return `In the later model of people (Part 4), urban share points the same way. It ${verdict} a Holm adjustment with the model's own interval (p = ${p.urbana_holm.toPrecision(1)}), but not when each department is left out in turn. That interval assumes the association is the same in every department, which is doubtful. So it is not confirmed: with 18 departments, leaving each one out is the stricter test.`;
+  return `In the later model of people (Part 4), urban share points the same way. That is another question on the same census, not a second confirmation. It ${verdict} a Holm adjustment (p = ${p.urbana_holm.toPrecision(1)}) if the association is the same in every department, which is doubtful. If it may differ, the odds ratio is 0.78 (0.60 to 1.02) and it does not pass.`;
 }
 
 /** The odds ratio and its interval as stored: "0.746 (0.649 to 0.858)". */
@@ -119,14 +119,14 @@ export function typesLines(f: Findings["tipos"]): [string, string, string] {
     .join("; ");
   const grade = f.estable
     ? `The ${f.municipios} development municipalities fall into ${f.k} types by their 2002 conditions, stable by the pre-registered rule.`
-    : `No number of types of the ${f.municipios} development municipalities, by their 2002 conditions, passes the pre-registered rule. A split into ${f.k} types comes back well in only about half of the resamples, and finer splits fit better but do not come back, so it is shown only as a rough split.`;
+    : `No number of types of the ${f.municipios} development municipalities, by their 2002 conditions, passes the pre-registered rule. A split into ${f.k} types comes back well in only about half of the resamples, and finer splits fit better but come back less well than the rule asks, so it is shown only as a rough split.`;
   // After the published split's shares, so nobody reads those as the better split's.
-  const better = ` A better-fitting split, ${BETTER_SPLIT.join(" and ")} municipalities, is even less stable.`;
+  const better = ` A better-fitting split, ${BETTER_SPLIT.join(" and ")} municipalities, is not stable either.`;
   const lead = `${grade} Households with someone who left in 2008–2018: ${shares}.${f.estable ? "" : better}`;
   const [low, high] = f.razon.ic;
   const reading = low <= 1 && high >= 1 ? "so the data cannot rule out no gap" : "so chance alone is an unlikely explanation";
   const [higher, both] = f.razon.departamentos;
-  const ratio = `Type 2's share is ${f.razon.valor} times type 1's. With whole departments resampled (computed after the results), the 95% interval is ${low} to ${high}, ${reading}. Type 2 is higher in ${higher} of the ${both} departments that have both types.`;
+  const ratio = `Type 2's share is ${f.razon.valor} times type 1's. With whole departments resampled (computed after the results), the 95% interval is ${low} to ${high}, ${reading}. Type 2 is higher in ${higher} of the ${both} departments that have both types. The types change when some departments are left out, so the size of the gap should not be read.`;
   const diffs = f.diferencias
     .map((d) => `${INPUT_WORDS[d.entrada] ?? d.entrada} (${signed(d.tipo_2)} against ${signed(d.tipo_1)} standard deviations)`)
     .join(", ");
@@ -134,21 +134,24 @@ export function typesLines(f: Findings["tipos"]): [string, string, string] {
   return [lead, ratio, apart];
 }
 
-/** The prediction finding: whether any model beat the baseline, the best gain, and the gain the rule could detect. */
+/** The prediction finding: whether any model did detectably better than the baseline, the best gain, and the gain the rule could detect. */
 export function predictionLines(p: Findings["prediccion"]): [string, string, string] {
   const verdict = p.supera
-    ? `At least one of the ${p.modelos} models beat the baseline that uses only the department's 1992–2002 emigration.`
-    : `None of the ${p.modelos} models beat the baseline that uses only the department's 1992–2002 emigration.`;
+    ? `At least one of the ${p.modelos} models predicted detectably better than the baseline, the department's 1992–2002 emigration alone.`
+    : `None of the ${p.modelos} models predicted detectably better than the baseline, the department's 1992–2002 emigration alone.`;
   const best = `The best, ${MODEL_WORDS[p.mejor] ?? p.mejor}, had an estimated gain in mean absolute error of ${signed(p.mejora)} percentage points (95% interval ${signed(p.ic[0])} to ${signed(p.ic[1])}); the rule needed at least 0.5 with the interval above zero.`;
   const [least, most] = p.detecta;
   const power = `With 18 departments, a gain had to be at least ${least.toFixed(2)} to ${most.toFixed(2)} points, depending on the model, to be found 4 times in 5 (computed after the results). A smaller gain could exist and go unseen.`;
   return [verdict, best, power];
 }
 
-/** The Part 4 finding: the yearly rate of leaving in 2008–2017, with its counts. */
-export function part4Line(p: Findings["parte4"]): string {
+/** The Part 4 finding: the yearly rate of leaving in 2008–2017 with its counts, then how far the rates by trait go. */
+export function part4Lines(p: Findings["parte4"]): [string, string] {
   const rate = pct(p.eventos / p.persona_anios);
-  return `People aged 10 to 59 in the 18 development departments in 2008–2017 left at about ${rate} a year, and were still abroad in 2018: ${count.format(p.eventos)} departures in ${count.format(p.persona_anios)} person-years. The yearly rates by trait, in the linked document, come from a ${WINNER_WORDS[p.ganador] ?? p.ganador}, the only model of the bake-off inside its calibration limits. The step that turns its scores into rates was changed after the results were seen; both versions are published.`;
+  return [
+    `Among people aged 10 to 59 in the 18 development departments, about ${rate} a year left in 2008–2017 and were still abroad in 2018, as households listed them: ${count.format(p.eventos)} departures in ${count.format(p.persona_anios)} person-years. The true rate is probably higher.`,
+    `The yearly rates by trait, in the linked document, come from a ${WINNER_WORDS[p.ganador] ?? p.ganador}. Their published intervals are too narrow: in simulations they held the true rate about 70% to 80% of the time, not 95% (computed after). It was the only model inside the calibration limits, but the steps behind that test were later judged too noisy, so it does not show that the others predict worse. The step that turns scores into rates was changed after the results were seen; both versions are published.`,
+  ];
 }
 
 /** The remittance finding: the national share, its base, and how many municipalities are published. */

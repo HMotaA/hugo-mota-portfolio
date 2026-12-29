@@ -19,6 +19,7 @@ from scipy import stats
 sys.path[:0] = [".", "docs/checks/people-target"]
 from people_target import COUNT, DATA, HERE, HOUSEHOLDS, HOUSEHOLDS_WITH, KEYS, PEOPLE, holm, reading  # noqa: E402
 
+from src.inference import jackknife as delete_one  # noqa: E402
 from src.part2 import EARLIER, model_frame, model_specs  # noqa: E402
 from src.rlog import LOG_VAR, run_rscript  # noqa: E402
 from src.themes import load_config  # noqa: E402
@@ -96,7 +97,8 @@ def refits(inputs: pd.DataFrame, family: str) -> tuple[pd.DataFrame, pd.DataFram
 
 def jack(full: pd.DataFrame, rest: pd.DataFrame) -> pd.DataFrame:
     """Return the delete-one-department intervals, t with 17 degrees of freedom."""
-    out = with_t17(full["estimado"], np.sqrt(17 / 18 * rest.sub(full["estimado"], axis=0).pow(2).sum(axis=1)))
+    b = full["estimado"]
+    out = with_t17(b, pd.Series(delete_one(b.to_numpy(), rest.loc[b.index].to_numpy().T).se, index=b.index))
     out["min_sin_un_dep"], out["max_sin_un_dep"] = rest.min(axis=1), rest.max(axis=1)
     return out
 

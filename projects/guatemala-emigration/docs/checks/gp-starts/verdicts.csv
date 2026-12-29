@@ -1,0 +1,9 @@
+search,model,gain_all,beats_all,passes_in,weak_in
+study,e,-0.5,False,1,1
+study,e_lineal,0.3,False,0,0
+best,e,-0.5,False,1,1
+best,e_lineal,0.3,False,0,0
+half_1,e,-0.5,False,1,1
+half_1,e_lineal,0.3,False,0,0
+half_2,e,-0.5,False,1,1
+half_2,e_lineal,0.3,False,0,0

@@ -103,7 +103,7 @@ describe("AnswerPanel", () => {
         "table it was read from, and women whose year of leaving was not declared are not counted.",
     );
     expect(note?.previousElementSibling?.textContent).toBe(byId("q038").answer_short);
-    expect(desk.respuestas.filter((a) => a.nota_editor !== null).map((a) => a.qid)).toEqual(["q038"]);
+    expect(desk.respuestas.filter((a) => a.nota_editor !== null).map((a) => a.qid)).toEqual(["q038", "q030"]);
     cleanup();
     expect(render(<AnswerPanel answer={byId("q037")} />).container.querySelector(".desk-note")).toBeNull();
   });

@@ -1,0 +1,36 @@
+model,form,component,sd,sd_second,estimado,estimate_second,settled
+gap 2%,plain,dep,0.6703,0.6703,-0.2661,-0.2661,True
+gap 2%,plain,muni,0.8181,0.8181,-0.2661,-0.2661,True
+gap 2%,slope,dep,0.7006,0.7006,-0.1896,-0.1896,True
+gap 2%,slope,muni,0.7987,0.7987,-0.1896,-0.1896,True
+gap 2%,slope,slope,0.2379,0.2379,-0.1896,-0.1896,True
+gap 3%,plain,dep,0.6703,0.6703,-0.2525,-0.2525,True
+gap 3%,plain,muni,0.8185,0.8185,-0.2525,-0.2525,True
+gap 3%,slope,dep,0.7007,0.7007,-0.1759,-0.1759,True
+gap 3%,slope,muni,0.7991,0.7991,-0.1759,-0.1759,True
+gap 3%,slope,slope,0.2379,0.2379,-0.1759,-0.1759,True
+gap 8%,plain,dep,0.6702,0.6702,-0.1824,-0.1824,True
+gap 8%,plain,muni,0.8205,0.8205,-0.1824,-0.1824,True
+gap 8%,slope,dep,0.7012,0.7012,-0.1054,-0.1054,True
+gap 8%,slope,muni,0.801,0.801,-0.1054,-0.1054,True
+gap 8%,slope,slope,0.2377,0.2377,-0.1054,-0.1054,True
+with farm work,plain,dep,0.5696,0.5696,-0.2313,-0.2313,True
+with farm work,plain,muni,0.8106,0.8106,-0.2313,-0.2313,True
+with farm work,slope,dep,0.5974,0.5974,-0.1216,-0.1216,True
+with farm work,slope,muni,0.7856,0.7856,-0.1216,-0.1216,True
+with farm work,slope,slope,0.2684,0.2684,-0.1216,-0.1216,True
+with age index,plain,dep,0.6454,0.6454,-0.212,-0.212,True
+with age index,plain,muni,0.8118,0.8118,-0.212,-0.212,True
+with age index,slope,dep,0.6556,0.6556,-0.1214,-0.1214,True
+with age index,slope,muni,0.7902,0.7902,-0.1214,-0.1214,True
+with age index,slope,slope,0.2527,0.2527,-0.1214,-0.1214,True
+with both Maya variables,plain,dep,0.7214,0.7214,-0.2821,-0.2821,True
+with both Maya variables,plain,muni,0.8189,0.8189,-0.2821,-0.2821,True
+with both Maya variables,slope,dep,0.7447,0.7447,-0.2045,-0.2045,True
+with both Maya variables,slope,muni,0.7989,0.7989,-0.2045,-0.2045,True
+with both Maya variables,slope,slope,0.2454,0.2454,-0.2045,-0.2045,True
+with all other conditions,plain,dep,0.6969,0.6969,-0.3782,-0.3782,True
+with all other conditions,plain,muni,0.7876,0.7876,-0.3782,-0.3782,True
+with all other conditions,slope,dep,0.7317,0.7317,-0.2824,-0.2824,True
+with all other conditions,slope,muni,0.7709,0.7709,-0.2824,-0.2824,True
+with all other conditions,slope,slope,0.2284,0.2284,-0.2824,-0.2824,True

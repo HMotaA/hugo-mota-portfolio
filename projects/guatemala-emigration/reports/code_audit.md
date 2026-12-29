@@ -1,7 +1,7 @@
 # Code audit
 
 Project: guatemala-emigration
-Commit: 349345be817dee002ac7432a3d69f6d93117c546
+Commit: b12a0c0eda9a1dd77ec247666379d599def441ec
 Date: 2026-12-28
 
 Written by code-audit's `run_audit.py`. Read the manual checklist against the code, tick each item, write the
@@ -15,15 +15,15 @@ Result: PASS - 11 checks pass, 7 accepted; manual checklist ticked
 | # | Check | Command | Result | Detail |
 |---|---|---|---|---|
 | 1 | pyproject settings | `(settings read from pyproject.toml)` | PASS | rule groups, mypy strict, branch coverage set |
-| 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 209 files would be reformatted, 228 files already formatted |
-| 3 | ruff check | `ruff check .` | ACCEPTED | accepted (see Accepted findings); exit 1: [*] 165 fixable with the `--fix` option (771 hidden fixes can be enabled with the `--unsafe-fixes` option). |
-| 4 | mypy | `mypy src` | PASS | Success: no issues found in 82 source files |
-| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 2254 passed, 23 warnings in 826.52s (0:13:46) |
+| 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 211 files would be reformatted, 261 files already formatted |
+| 3 | ruff check | `ruff check .` | ACCEPTED | accepted (see Accepted findings); exit 1: [*] 167 fixable with the `--fix` option (779 hidden fixes can be enabled with the `--unsafe-fixes` option). |
+| 4 | mypy | `mypy src` | PASS | Success: no issues found in 83 source files |
+| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 2406 passed, 29 warnings in 644.48s (0:10:44) |
 | 6 | bandit | `bandit -r src -q -ll` | ACCEPTED | accepted (see Accepted findings); exit 1: Files skipped (0): |
 | 7 | pip-audit | `pip-audit -r requirements.txt` | ACCEPTED | accepted (see Accepted findings); exit 1: pillow 12.3.0  CVE-2026-137940 |
 | 8 | complexity | `radon cc src -s -n C` | PASS | no D or worse; 6 at grade C (each needs a reason under Manual findings) |
 | 9 | maintainability | `radon mi src -s` | PASS | reported, not a gate: 0 module(s) below grade A |
-| 10 | md fences | `python md_fence_check.py .claude/skills/agent-eval/SKILL.md .claude/skills/blind-read/SKILL.md .claude/skills/extract...` | PASS | PASS  0 problem(s) in 286 file(s) |
+| 10 | md fences | `python md_fence_check.py .claude/skills/agent-eval/SKILL.md .claude/skills/blind-read/SKILL.md .claude/skills/extract...` | PASS | PASS  0 problem(s) in 294 file(s) |
 | 11 | repo hazards | `python repo_hazards.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  5 hazard(s) |
 | 12 | sql hazards | `python sql_hazards.py src/__init__.py src/agent_check.py src/agent_docs.py src/agent_live.py src/agent_loop.py src/ag...` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  src/agent_questions.py:88: `split` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING S... |
 | 13 | workflows | `python workflow_check.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  .github/workflows/customer-behavior-lab.yml:23: `actions/checkout@v5` is not pinned to a full commit SHA |
@@ -33,7 +33,7 @@ Result: PASS - 11 checks pass, 7 accepted; manual checklist ticked
 | 17 | site build | `npm --prefix site run build` | PASS | postbuild: 404.html, _headers |
 | 18 | site npm audit | `npm --prefix site audit --audit-level=high` | PASS | found 0 vulnerabilities |
 
-Rows-SHA256: 9cfe30ec3821de25b04353b57e5799618bddf4966454281b25e1b2aaa05dcab9 (written by run_audit.py; `--verify` fails a row edited by hand)
+Rows-SHA256: ba4515b550080895f429f47f0341c8c8cc5ec3c811e7b046d392e21c0148d47b (written by run_audit.py; `--verify` fails a row edited by hand)
 
 ## Accepted findings
 
@@ -132,7 +132,7 @@ Would reformat: tests/test_target2018.py
 Would reformat: tests/test_themes.py
 Would reformat: tests/test_types_muni.py
 Would reformat: tests/test_vision_reader.py
-209 files would be reformatted, 228 files already formatted
+211 files would be reformatted, 261 files already formatted
 ```
 
 ### ruff check
@@ -176,14 +176,14 @@ PT018 Assertion should be broken down into multiple parts
     |
 help: Break down assertion into multiple parts
 
-Found 3297 errors.
-[*] 165 fixable with the `--fix` option (771 hidden fixes can be enabled with the `--unsafe-fixes` option).
+Found 3372 errors.
+[*] 167 fixable with the `--fix` option (779 hidden fixes can be enabled with the `--unsafe-fixes` option).
 ```
 
 ### mypy
 
 ```text
-Success: no issues found in 82 source files
+Success: no issues found in 83 source files
 ```
 
 ### tests and coverage
@@ -213,7 +213,7 @@ src/residual_checks.py          58      1      6      1    97%   83
 src/seed_check.py               91      3     14      2    95%   90-91, 130
 src/sensitivity.py              74      1     16      1    98%   140
 src/site_export.py             101      1     16      1    98%   193
-src/site_findings.py            74      1     10      1    98%   188
+src/site_findings.py            70      1      8      1    97%   184
 src/spatial.py                  71      1      8      1    97%   96
 src/spatial_refits.py           65      1     20      1    98%   88
 src/spatial_stability.py        71      1     20      1    98%   103
@@ -224,11 +224,11 @@ src/target2018.py               63      1      8      1    97%   115
 src/types_muni.py               67      1      8      1    97%   92
 src/validate_contracts.py       51      1     16      1    97%   75
 ------------------------------------------------------------------------
-TOTAL                         5502    116   1210     64    97%
+TOTAL                         5530    116   1210     64    97%
 
-28 files skipped due to complete coverage.
-Required test coverage of 85% reached. Total coverage: 97.29%
-2254 passed, 23 warnings in 826.52s (0:13:46)
+29 files skipped due to complete coverage.
+Required test coverage of 85% reached. Total coverage: 97.30%
+2406 passed, 29 warnings in 644.48s (0:10:44)
 ```
 
 ### bandit
@@ -258,7 +258,7 @@ Required test coverage of 85% reached. Total coverage: 97.29%
 --------------------------------------------------
 
 Code scanned:
-	Total lines of code: 7432
+	Total lines of code: 7473
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 
@@ -340,7 +340,6 @@ src/agent_tools.py
 ### maintainability
 
 ```text
-src/spatial.py - A (47.22)
 src/sensitivity.py - A (40.20)
 src/geo2018.py - A (36.21)
 src/agent_docs.py - A (37.67)
@@ -360,6 +359,7 @@ src/remittances.py - A (43.68)
 src/household_assets.py - A (64.09)
 src/desk_router.py - A (65.30)
 src/row_reader.py - A (49.80)
+src/inference.py - A (70.70)
 src/household_types_run.py - A (44.98)
 src/part4_data.py - A (80.25)
 src/lookalikes_run.py - A (50.51)
@@ -385,7 +385,7 @@ src/gmm_types.py - A (55.53)
 ### md fences
 
 ```text
-PASS  0 problem(s) in 286 file(s)
+PASS  0 problem(s) in 294 file(s)
 ```
 
 ### repo hazards
@@ -403,8 +403,8 @@ FAIL  5 hazard(s)
 
 ```text
 FAIL  src/agent_questions.py:88: `split` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING SAMPLE reservoir(n ROWS) REPEATABLE (seed) on a filtered subquery, or .sample(n, random_state=seed)
-FAIL  src/site_findings.py:93: `types` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING SAMPLE reservoir(n ROWS) REPEATABLE (seed) on a filtered subquery, or .sample(n, random_state=seed)
-FAIL  2 hazard(s) in 82 file(s)
+FAIL  src/site_findings.py:89: `types` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING SAMPLE reservoir(n ROWS) REPEATABLE (seed) on a filtered subquery, or .sample(n, random_state=seed)
+FAIL  2 hazard(s) in 83 file(s)
 ```
 
 ### workflows
@@ -421,7 +421,7 @@ FAIL  .github/workflows/customer-behavior-lab.yml:107: actions/checkout without 
 FAIL  .github/workflows/customer-behavior-lab.yml:108: `actions/setup-node@v5` is not pinned to a full commit SHA
 FAIL  .github/workflows/customer-behavior-lab.yml:118: `cloudflare/wrangler-action@v4.1.3` is not pinned to a full commit SHA
 FAIL  .github/workflows/customer-behavior-lab.yml:30: `pip install` without --require-hashes (install from a hashed lock)
-FAIL  11 problem(s) in 3 workflow file(s)
+FAIL  11 problem(s) in 4 workflow file(s)
 ```
 
 ### site typecheck
@@ -458,10 +458,10 @@ Not implemented: Window's scrollBy() method
 
  Test Files  36 passed (36)
       Tests  252 passed (252)
-   Start at  20:30:36
-   Duration  2.74s (environment 61%, tests 25%, import 10%, transform 3%)
+   Start at  22:30:00
+   Duration  2.57s (environment 59%, tests 26%, import 12%, transform 3%)
 
-Environment  jsdom was created 36 times · 20.18s total, 61% of tracked time
+Environment  jsdom was created 36 times · 16.83s total, 59% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
@@ -485,9 +485,9 @@ dist/assets/ibm-plex-mono-500-latin-CqTMNBTd.woff2   10.05 kB
 dist/assets/epilogue-latin-fY6PYDfg.woff2            35.68 kB
 dist/assets/inter-latin-mqLzvy-Z.woff2               48.26 kB
 dist/assets/index-Bdx4ye8R.css                       19.55 kB │ gzip:  4.73 kB
-dist/assets/index-C3fvvQ5m.js                       295.43 kB │ gzip: 93.42 kB
+dist/assets/index-DOZYUpU2.js                       297.37 kB │ gzip: 94.12 kB
 
-✓ built in 120ms
+✓ built in 100ms
 postbuild: 404.html, _headers
 ```
 

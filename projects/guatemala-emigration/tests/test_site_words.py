@@ -1,9 +1,11 @@
 """Numbers typed into the site's sentences, each recomputed from the published file it comes from."""
 
 import json
+import math
 import re
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,3 +52,100 @@ def test_limits_state_the_undercount_range_of_the_readme() -> None:
     """tests/test_cluster_intervals.py ties the README's range to the undercount script."""
     assert "miss 37% to 57% of the matching arrivals" in words("site/src/limits/Limits.tsx")
     assert "37% to 57%" in words("README.md")
+
+
+CHECKS = ROOT / "docs/checks"
+LIST, WORDS = "site/src/findings/FindingsList.tsx", "site/src/findings/words.ts"
+
+
+def test_the_urban_share_carries_its_limits_beside_it() -> None:
+    """The interval that lets departments differ, the undercount that undoes it, and a place's own past."""
+    t = pd.read_csv(CHECKS / "committee/undercount.csv").query("base == 'grows' and interval == 'slope may differ'")
+    same = t.set_index("gap").loc[0.0]
+    mid, low, high = (100 * (1 - same[f"odds_20_{k}"]) for k in ("estimado", "ic_sup", "ic_inf"))
+    text = words(LIST)
+    assert f"20 points more urban goes with about {mid:.0f}% lower odds ({low:.0f}% to {high:.0f}%)" in text
+    needed = 100 * (1 - math.exp(same["ic_sup"] * 20 / (100 * urban_share()).std(ddof=0)))
+    assert f"if 20 points more urban meant {needed:.0f}% fewer recorded" in text
+    assert "Two rough outside sources suggest 3% to 8%" in text
+    assert "3% to 8%" in words("README.md")
+    h = pd.read_csv(CHECKS / "committee/history.csv").set_index(["condition", "version"])
+    held = h.loc[("Urban__urbana", "with history"), ["estimado", "ic_sup", "ic_inf"]].astype(float)
+    odds = 100 * (1 - np.exp(held * 20 / (100 * urban_share()).std(ddof=0)))
+    assert "({:.0f}% lower odds, {:.0f}% to {:.0f}%)".format(*odds) in text
+    border = h["estimado"]["dist_frontera_mx_km"]
+    assert 0.45 < border["with history"] / border["as published"] < 0.55
+    assert h["estimado"]["Education"]["with history"] < 0 < h["estimado"]["Education"]["as published"]
+    assert "the border distance halves and education changes sign" in text
+
+
+def urban_share() -> pd.Series:
+    """Urban share of each development municipality in 2002, from 0 to 1."""
+    d = pd.read_csv(ROOT / "data/derived/dataset_dev.csv")
+    return d["a1__urbana"] / d["a1__poblacion_total"]
+
+
+def test_holding_in_the_table_is_said_to_be_weak() -> None:
+    sim = pd.read_csv(CHECKS / "committee/simulation.csv").set_index("world")["holds_delaunay"].loc[[2, 3, 5]]
+    text = words(LIST)
+    assert f"urban share still held in {100 * sim.min():.0f}% to {100 * sim.max():.0f}% of them" in text
+    assert "in 22% to 46% of simulations with nothing there" in text
+    assert "22% to 46%" in words("README.md")  # tests/test_committee.py ties it
+
+
+def test_the_test_departments_question_the_finding_only_weakly() -> None:
+    chance = pd.read_csv(CHECKS / "committee/chance.csv").query("way != 'as published'")["questioned"]
+    mae = pd.read_csv(ROOT / "reports/prueba/puntajes.csv").set_index("modelo")["mae_municipio"]
+    text = words(LIST)
+    assert f"by {mae['b'] - mae['d']:.2f} points" in text
+    assert f"in {100 * chance.min():.0f}% to {100 * chance.max():.0f}% of groups of 4" in text
+    assert "question this finding, but only weakly" in text
+
+
+def test_part4_ranges_are_said_to_be_too_narrow() -> None:
+    c = pd.read_csv(CHECKS / "rates-coverage/coverage.csv")
+    c = c[(c["interval"] == "refits, percentile (published procedure)") & (c["crossing"] == "1 to 7")]
+    c = c[c["arm"].isin(["equal", "low", "high", "alike", "closest"])]
+    c = c[c["truth"].isin(["these 18 departments", "departments like them"])]["coverage"]
+    assert (round(c.min(), -1), round(c.max(), -1)) == (70, 80)
+    assert "about 70% to 80% of the time, not 95%" in words(WORDS)
+    slope = pd.read_csv(CHECKS / "part4-variance/pendientes.csv").set_index("termino").loc["Urban__urbana"]
+    odds = [math.exp(slope[k]) for k in ("estimado", "ic_inf", "ic_sup")]
+    assert "{:.2f} ({:.2f} to {:.2f})".format(*odds) in words(WORDS)
+    women = pd.read_csv(CHECKS / "part4-variance/pendientes.csv").set_index("termino").loc["sex2"]
+    average = "{:.2f} times ({:.2f} to {:.2f})".format(*women[["or", "or_inf", "or_sup"]])
+    assert f"{average} in the average department" in words("site/src/manifest/ManifestTable.tsx")
+    assert "too narrow" in words("site/src/manifest/ManifestTable.tsx")
+
+
+def test_the_gap_map_says_how_many_chance_would_mark() -> None:
+    marks = json.loads((ROOT / "reports/gap_map_resumen.json").read_text(encoding="utf-8"))["por_conjunto"]
+    flags = pd.DataFrame({k: v["marca"] for k, v in marks.items()}).fillna(0).sum(axis=1)
+    assert 0.08 < 1 - flags["ninguno"] / flags.sum() < 0.12  # a 90% interval marks one in ten by chance
+    assert "Chance would mark about as many" in words("site/src/map/steps.ts")
+
+
+def test_limits_give_both_undercount_ranges() -> None:
+    both = "17% to 44% if emigrants with no declared year or not listed are counted"
+    assert "17% to 44%" in words("README.md")
+    assert both in words("site/src/limits/Limits.tsx")
+
+
+def test_no_finding_names_a_department() -> None:
+    """One finding leans on one department: the text beside it names none of the 22."""
+    board = json.loads((ROOT / "site/public/data/tablero.json").read_text(encoding="utf-8"))
+    names = [d["nombre"] for d in board["departamentos"]]
+    assert len(names) == 22
+    pages = (LIST, WORDS, "site/src/findings/Findings.tsx", "site/src/limits/Limits.tsx")
+    for page in pages:
+        body = words(page).replace("Guatemala emigration", "")
+        named = [n for n in names if re.search(rf"\b{n}\b", body)]
+        assert not named, page
+
+
+def test_the_year_step_says_that_dates_pile_up() -> None:
+    years = json.loads((ROOT / "site/public/data/anios.json").read_text(encoding="utf-8"))
+    count = dict(zip(years["anios"], years["nacional"], strict=True))
+    assert count["2008"] > max(count["2009"], count["2010"])  # more than either year after it
+    assert "Dates pile up on 2008" in words("site/src/map/steps.ts")
+    assert "The dates also pile up on 2008" in words("docs/results-part4.md")

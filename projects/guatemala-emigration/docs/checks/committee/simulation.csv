@@ -1,0 +1,9 @@
+world,what,datasets,not_settled,plain_excludes_0,passed_plain,holds_delaunay,lo_delaunay,hi_delaunay,holds_both,lo_both,hi_both,mean_plain,mean_delaunay,mean_knn5,moran_of_missing,r,effect_per_sd,own_spread_left
+1,"slope 0, nothing missing",400,0,0.04,16,0.25,0.1018,0.495,0.25,0.1018,0.495,-0.0016,0.0027,0.0007,,,,
+2,"slope 0, missing condition as patchy as the urban share, r 0.5, makes the whole gap",400,0,0.975,390,1.0,0.9902,1.0,0.9974,0.9856,0.9995,-0.2872,-0.2912,-0.2884,0.0873,0.5,-0.4195,0.7936
+3,"slope 0, missing condition as patchy as the urban share, r 0.3, makes the whole gap",400,0,1.0,400,1.0,0.9905,1.0,1.0,0.9905,1.0,-0.2935,-0.2937,-0.2938,0.0885,0.3,-0.6992,0.3042
+4,"slope 0, missing condition as patchy as the urban share, r 0.5, makes a third of the gap",400,0,0.265,106,0.717,0.6248,0.794,0.6226,0.5276,0.7091,-0.0935,-0.0947,-0.0906,0.0873,0.5,-0.1398,0.9771
+5,"slope 0, missing condition as smooth as the border distance, r 0.3, makes the whole gap",400,0,0.9925,397,0.9295,0.9,0.9508,0.9144,0.8827,0.9381,-0.287,-0.181,-0.2027,0.4396,0.2999,-0.6992,0.3042
+6,"true slope of the published size, nothing missing",400,0,0.965,386,0.9974,0.9855,0.9995,0.9922,0.9774,0.9974,-0.2904,-0.2921,-0.2898,,,,
+7,"border distance: true slope of the published size, nothing missing",400,0,0.6075,243,0.6255,0.5632,0.684,0.5844,0.5216,0.6445,-0.5269,-0.5168,-0.5118,,,,
+8,"earlier emigration: true slope of the published size, nothing missing",400,0,0.8175,327,0.9602,0.9332,0.9766,0.9266,0.8931,0.9502,0.7287,0.7292,0.7318,,,,

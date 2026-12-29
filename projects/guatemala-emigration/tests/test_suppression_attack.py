@@ -340,6 +340,48 @@ def test_prose_quotes_only_the_published_test_figures() -> None:
     assert bad == []
 
 
+# Committed rules and pre-registrations are append-only: their text stays as written, so they are not read here.
+RULES = re.compile(r"/(?:rule|prereg)-[^/]*\.md$|/RULE\.md$")
+TEST_COVERAGE = re.compile(
+    r"(\d+(?:\.\d+)?)% (?:(?:of|on|in|over|for) )?(?:the |all )?(?:\d+ )?(?:shown )?test\b"
+    r"|\btest\b(?: (?:departments|municipalities|set))?(?: (?:it )?(?:is|was)|:)? (\d+(?:\.\d+)?)%",
+    re.I,
+)
+
+
+def unpublished_coverages(text: str) -> list[str]:
+    """Return the test coverages a text gives that the published table, over shown municipalities, does not hold."""
+    shares = [100 * float(r["cobertura_90"]) for r in rows("reports/prueba/puntajes.csv")]
+    table = {f"{s:.{d}f}" for s in shares for d in (0, 1)}
+    about = [s for s in SENTENCE.findall(" ".join(text.split())) if re.search(r"cover(?:age|ed|s)\b", s, re.I)]
+    said = [a or b for s in about for a, b in TEST_COVERAGE.findall(s)]
+    return [x for x in said if x not in table]
+
+
+def test_the_coverage_reader_can_catch_and_can_pass() -> None:
+    """Plant an invented figure in three phrasings; then the published one and a development one, which must pass."""
+    for bad in (
+        "(x)'s 90% coverage is 70.1% in development (too narrow) and 12.3% on test.",
+        "its 90% intervals covered 70.1% of development and 12.3% of test municipalities",
+        "coverage on the test municipalities was 12.3%, too low",
+    ):
+        assert unpublished_coverages(bad) == ["12.3"]
+    shown = 100 * float(next(r for r in rows("reports/prueba/puntajes.csv") if r["modelo"] == "e")["cobertura_90"])
+    for good in (
+        f"90% coverage is 70.1% in development and {shown:.1f}% on the 63 shown test municipalities",
+        "coverage is 70.1% in development, too low",
+        "the share was 12.3% on test",
+    ):
+        assert unpublished_coverages(good) == []
+
+
+def test_pages_give_only_the_published_test_coverages() -> None:
+    """Cards, check pages and results pages: a test coverage covers the shown municipalities only (D-40)."""
+    pages = [p for p in Path("docs").rglob("*") if p.suffix in {".md", ".csv"} and not RULES.search(str(p))]
+    assert len(pages) > 100
+    assert not any(unpublished_coverages(p.read_text(encoding="utf-8")) for p in pages), "see D-40"
+
+
 OTHER_WORDS = re.compile(
     r"\bthe (?:only )?(?:one|model)(?: that| to| which)? fail(?:s|ed|ing)? (?:the )?calibration"
     r"|\bonly \(?\w\)? fail|calibration pattern revers|revers\w+ the development pattern",

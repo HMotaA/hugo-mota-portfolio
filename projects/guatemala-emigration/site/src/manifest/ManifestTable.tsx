@@ -20,7 +20,7 @@ export const HIDDEN = "too few to publish";
 
 /** What the table by sex cannot show: the gap between men and women is probably too wide (docs/checks/external-validation). */
 export const SEX_GAP_NOTE =
-  "Fewer women than men left, by an uncertain margin. Among the people households listed, women's odds of leaving in 2008–2017 were 0.23 times men's (0.17 to 0.31). That gap is probably too wide: outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval. Households that left whole may explain part of this, but probably not all. Women whom households did not list, and men whom the US survey missed, may also matter.";
+  "Fewer women than men left, by an uncertain margin. Among the people households listed, other listed traits equal, women's odds of leaving in 2008–2017 were 0.23 times men's (0.17 to 0.31), and 0.25 times (0.19 to 0.34) in the average department. That gap is probably too wide: outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval. Households that left whole may explain part of this, but probably not all. Women whom households did not list, and men whom the US survey missed, may also matter.";
 
 const N = new Intl.NumberFormat("en-US");
 
@@ -92,12 +92,13 @@ export function SizeWarning({ rows }: { rows: SizeRow[] }) {
       <p>
         <strong>Household size points both ways.</strong> Counted with each emigrant put back in their 2018 household,
         larger households show higher odds that someone left in 2008 to 2018; counted only by who was there in 2018,
-        they show lower odds. Neither count is a bound, so the study does not read household size.
+        they show lower odds. Neither count is shown to be a bound, so the study does not read household size.
       </p>
       <TableScroll labelledBy="size-warning-caption">
         <table>
           <ScrollCaption id="size-warning-caption">
-            Odds of leaving in 2008 to 2018, ages 10 to 59, against households of 1 to 2 members (95% intervals)
+            Odds of leaving in 2008 to 2018, ages 10 to 59, against households of 1 to 2 members (95% intervals, too
+            narrow: they assume the same association in every department)
           </ScrollCaption>
           <thead>
             <tr>

@@ -192,6 +192,8 @@ def spearman(x: np.ndarray, y: np.ndarray) -> float:
 
 def intervals(x: np.ndarray, y: np.ndarray) -> dict[str, float]:
     """Rank correlation with its two intervals."""
+    if not (np.isfinite(x).all() and np.isfinite(y).all()):
+        raise ValueError("a department has a missing value")
     r, n = spearman(x, y), len(x)
     half = Z95 * sqrt((1 + r**2 / 2) / (n - 3))
     rng = np.random.default_rng(SEED)
@@ -206,6 +208,8 @@ def intervals(x: np.ndarray, y: np.ndarray) -> dict[str, float]:
 
 def reading_rank(r: dict[str, float]) -> str:
     """The words fixed in RULE.md."""
+    if not np.isfinite([r["rho"], r["boot_lo"], r["bw_lo"]]).all():
+        raise ValueError("no reading without a rank correlation and its intervals")
     if r["rho"] < 0:
         return "disagrees"
     if min(r["boot_lo"], r["bw_lo"]) <= 0:
@@ -225,7 +229,10 @@ def departments(s: pd.DataFrame) -> pd.DataFrame:
     t = s[s["area"].str.match(r"^\d+ ")].copy()
     t["code"] = t["area"].str.split(" ").str[0].astype(int)
     wide = t.pivot(index="code", columns="id", values="value")
-    return g.join(wide.loc[~wide.index.isin(SET_ASIDE)], how="left", validate="one_to_one")
+    out = g.join(wide.loc[~wide.index.isin(SET_ASIDE)], how="left", validate="one_to_one")
+    if out.isna().any(axis=None):
+        raise ValueError(f"a department is missing from: {', '.join(out.columns[out.isna().any()])}")
+    return out
 
 
 SOURCES = {
