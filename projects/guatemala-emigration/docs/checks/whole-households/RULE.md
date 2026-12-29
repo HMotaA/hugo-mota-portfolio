@@ -66,3 +66,14 @@ No quote over 15 words. Files that need the owner are listed. Changes to this ru
 
 - **"Most" was too small.** It left out sons and daughters aged 10 or more who live with a parent, and unmarried partners, who are common in Guatemala. Both are added, for women and for men.
   This favours the reason under test. The remaining floor is people who live with no partner, no child of their own and no parent.
+
+## Amendment 2 (2026-12-26, before the script was written; the sources had been read and rough sums made by hand)
+
+The hand sums pointed to a close call: at its most, left whole comes near the survey's share. These choices were made knowing that.
+
+- **Middle, made exact.** Wives and husbands married by the year of entry, or with an own child who can have been born in Guatemala (not only children under 6 when entry was 2012 or earlier); the
+  same child test for parents without a spouse. Partners: the share of spouses married by entry. Sons and daughters: the share of arrested Guatemalan girls (boys) who came with a family rather than alone, to fiscal year 2018.
+- **Listed** means everyone the household declared: dated, undated, and declared but not described (58,866 people, sex unknown). Women's share of the last is drawn from 20.7% to 37%. The test is repeated with dated people only.
+- **Survey's share** is tested three ways: as counted, with the average undercount, and with newcomers missed more often. "Enough" or "not enough" must hold in all of them; if not, "cannot tell".
+- **Two checks added.** *Mix:* whole-household migrants from Mexico were 56.2% women and 14.5% of migrants; which share of all emigrants would have to be such people? *Timing:* families were rarely arrested before 2014, so
+  if leaving together were the reason, the gap should be smaller for 2008-2012 than for 2013-2018.
