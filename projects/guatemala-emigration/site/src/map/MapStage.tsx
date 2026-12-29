@@ -1,4 +1,5 @@
-// The scroll map's SVG stage (M8, B-081): departments filled by band from step 1, lines to the year rail from step 2.
+// The scroll map's SVG stage (M8, B-081): departments filled by band from step 1, lines to the year rail from step 2,
+// the leading departments named at step 3 and a bar per year at step 4 (M9).
 import { useMemo } from "react";
 import type { Board, Gap, GapClass, Years } from "../data/types";
 import {
@@ -14,12 +15,13 @@ import {
   VIEW_HEIGHT,
   VIEW_WIDTH,
 } from "./geometry";
+import { BARS_STEP, Names, nameplates, NAMES_STEP, YearBars } from "./StepMarks";
 
-const PERCENT = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export const GAP_STEP = 5;
+// Teal carries dots of the page colour: without colour the two marked classes would look alike (DESIGN.md).
 export const GAP_FILL: Record<GapClass, string> = {
   more: "var(--data-div-3)",
-  less: "var(--data-div-1)",
+  less: "url(#map-dots)",
   none: "var(--surface-3)",
 };
 export const HATCH = "url(#map-hatch)";
@@ -34,7 +36,9 @@ export function railLabel(anio: string, last: string): string {
 export function stageTitle(step: number): string {
   const fill = "Share of households with someone who left in 2008 to 2018 and was still abroad, by department";
   if (step >= GAP_STEP) return "Municipalities with more or less emigration than their 2002 conditions predicted";
-  return step >= 2 ? `${fill}, and emigrants by year of leaving` : fill;
+  const lines = step >= 2 ? `${fill}, and emigrants by year of leaving` : fill;
+  if (step === NAMES_STEP) return `${lines}; the three highest shares are named`;
+  return step === BARS_STEP ? `${lines}, with a bar for each year's total` : lines;
 }
 
 interface Props {
@@ -43,14 +47,19 @@ interface Props {
   years: Years;
   step: number;
   gap?: Gap | null;
+  /** The department the reader points at, outlined; see MapExplorer. */
+  picked?: number | null;
 }
 
-export function MapStage({ shapes, board, years, step, gap = null }: Props) {
+export function MapStage({ shapes, board, years, step, gap = null, picked = null }: Props) {
   const projection = useMemo(() => projectionFor(shapes), [shapes]);
   const centre = useMemo(() => centres(shapes, projection), [shapes, projection]);
   const rows = new Map(board.departamentos.map((d) => [d.id, d]));
   const max = Math.max(0, ...years.departamentos.flatMap((d) => d.conteos.map((c) => c ?? 0)));
   const n = years.anios.length;
+  const plates = step === NAMES_STEP ? nameplates(board, shapes, projection) : [];
+  const named = new Set(plates.map((p) => p.id));
+  const pickedShape = shapes.departamentos.features.find((f) => f.properties.id === picked);
   const showGap = step >= GAP_STEP && gap !== null;
   const gapClass = new Map(gap?.municipios.map((m) => [m.id, m.clase]) ?? []);
   const last = years.anios.filter((a) => a !== "no_declarado").at(-1) ?? "";
@@ -68,6 +77,10 @@ export function MapStage({ shapes, board, years, step, gap = null }: Props) {
         <pattern id="map-hatch" width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width={6} height={6} fill="var(--surface)" />
           <line x1={0} y1={0} x2={0} y2={6} stroke="var(--ink-muted)" strokeWidth={2} />
+        </pattern>
+        <pattern id="map-dots" width={9} height={9} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width={9} height={9} fill="var(--data-div-1)" />
+          <circle cx={4.5} cy={4.5} r={2} fill="var(--surface)" />
         </pattern>
       </defs>
       {showGap ? (
@@ -101,9 +114,7 @@ export function MapStage({ shapes, board, years, step, gap = null }: Props) {
               fill={showGap ? "none" : step >= 1 && row ? bandFill(row.banda) : "var(--surface-3)"}
               stroke={showGap ? "var(--ink)" : "var(--surface)"}
               strokeWidth={showGap ? 1.5 : 1}
-            >
-              {row ? <title>{`${row.nombre}, ${PERCENT.format(row.porcentaje)}% of households`}</title> : null}
-            </path>
+            />
           );
         })}
       </g>
@@ -126,6 +137,16 @@ export function MapStage({ shapes, board, years, step, gap = null }: Props) {
           ))}
         </g>
       ) : null}
+      {plates.length > 0 ? (
+        <g className="map-named" aria-hidden="true" fill="none" stroke="var(--surface)" strokeWidth={4}>
+          {shapes.departamentos.features
+            .filter((f) => named.has(f.properties.id))
+            .map((f) => (
+              <path key={f.properties.id} d={pathOf(f, projection)} />
+            ))}
+        </g>
+      ) : null}
+      {step === BARS_STEP ? <YearBars years={years} /> : null}
       {step >= 2 && !showGap ? (
         <g className="map-rail" fill="var(--ink)" fontSize={20} fontFamily="var(--font-data-family)">
           {years.anios.map((a, i) => (
@@ -134,6 +155,10 @@ export function MapStage({ shapes, board, years, step, gap = null }: Props) {
             </text>
           ))}
         </g>
+      ) : null}
+      {plates.length > 0 ? <Names plates={plates} /> : null}
+      {pickedShape ? (
+        <path className="map-picked" d={pathOf(pickedShape, projection)} fill="none" stroke="var(--accent)" strokeWidth={4} />
       ) : null}
     </svg>
   );

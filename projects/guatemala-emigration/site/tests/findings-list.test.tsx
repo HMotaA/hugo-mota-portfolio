@@ -18,7 +18,7 @@ describe("FindingsList", () => {
     const articles = [...container.querySelectorAll("article.finding")];
     expect(articles.map((a) => a.querySelector("h3")?.textContent)).toEqual([
       "No stable types of municipality",
-      "What holds",
+      "Four suggestive associations",
       "No model beat the department's earlier emigration",
       "Who left, year by year",
       "The money home",
@@ -42,6 +42,9 @@ describe("FindingsList", () => {
       "A municipality's own record of 2002–2007 does better: 2.04 points of error against 3.45 (exploratory, computed after). It comes from the same 2018 census, so it is not a forecast, and uneven reporting could explain part of the gain, roughly a fifth at the unevenness the census suggests.",
     );
     expect(articles[2]?.querySelectorAll(":scope > p")[5]?.textContent).toBe(
+      "It is fragile: without one of the 18 departments, gradient boosting, refitted, gains 0.73 points (0.1 to 1.2) and passes the rule. That shows too little data, not a winner (exploratory, computed after).",
+    );
+    expect(articles[2]?.querySelectorAll(":scope > p")[6]?.textContent).toBe(
       "The 4 test departments, opened once afterwards and not a clean holdout, question this finding.",
     );
     expect(articles[3]?.querySelector("p")?.textContent).toBe(part4Line(data.parte4));
@@ -52,7 +55,7 @@ describe("FindingsList", () => {
     const table = screen.getByRole("table", { name: "The four associations, per standard deviation of each condition: 58.8 km for the border distance, 26.7 points for urban share. Within a department both usually differ by less." });
     const rows = within(table).getAllByRole("row").slice(1);
     expect(rows.map((r) => [...r.children].map((c) => c.textContent))).toEqual([
-      ["Urban share, within departments", "0.746 (0.649 to 0.858)", "holds", "holds", "held in 200 of 200 simulated readings"],
+      ["Urban share, within departments", "0.746 (0.649 to 0.858)", "holds", "holds", "none of 200 simulations changed an input"],
       [
         "Earlier emigration 1992–2002, between the 18 departments",
         "2.05 (1.38 to 3.05)",
@@ -65,22 +68,22 @@ describe("FindingsList", () => {
         "1.25 (1.05 to 1.49)",
         "does not hold",
         "holds on one of two graphs",
-        "held in 200 of 200 simulated readings",
+        "none of 200 simulations changed an input",
       ],
       [
         "Distance to the Mexican border, within departments",
         "0.596 (0.392 to 0.907)",
         "does not hold",
         "loses its signal",
-        "held in 200 of 200 simulated readings",
+        "none of 200 simulations changed an input",
       ],
     ]);
     expect(rows.map((r) => r.firstElementChild?.tagName)).toEqual(["TH", "TH", "TH", "TH"]);
     expect(document.querySelector(".findings-verdict")?.textContent).toBe(
-      "Only urban share holds under every check in this table.",
+      "Only urban share passes this table's checks; it fails the stricter one below.",
     );
     expect(document.querySelector(".findings-verdict + p")?.textContent).toBe(
-      "A later check, not in this table, is stricter: when each department is left out in turn, all four intervals widen and none survives Holm. So urban share is the firmest of the four, and still only suggestive.",
+      "A later check, not in this table, is stricter: when each department is left out in turn, all four intervals widen and none survives Holm. So urban share is the firmest of the four, but only suggestive, and part of it rests on one of the 18 departments.",
     );
     expect(document.querySelector(".findings-verdict + p + p")?.textContent).toBe(urbanPeopleLine(data.parte4));
   });

@@ -164,3 +164,7 @@ R printed no warnings in the follow-up's 487 calls.
 
 Files: `people_target.py`, `people.R`, `people_target.csv` (all intervals), `diagnostics.csv`, `warning_check.py`,
 `gam_jackknife.py`, `addendum.py`, `addendum.R`, `addendum_*.csv`, and R's messages in `r_stderr_*.log`. No municipal count, rate, residual or fitted value was written to a file.
+
+To repeat, from the project folder; everything it reads is in the repository. `.venv/bin/python docs/checks/people-target/people_target.py STEP`, with STEP `base`, `engine`, `plant`,
+`real`, in that order; then `warning_check.py`, `gam_jackknife.py` and `addendum.py STEP [processes]`, with STEP `control` first, then `slope`, `jackknife`, `spatial`, `base`, `nb`.
+They write over the tables here, so `git diff` shows what did not come back.

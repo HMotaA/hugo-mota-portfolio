@@ -9,9 +9,12 @@
 # The second argument is the SAME call with `sp = sp` added. For another tool, call check_variances(score, sd) with a
 # function that gives the criterion (lower is better) at fixed SDs, and the named SDs of the fit. Copy the SDs it prints
 # into docs/checks/fit-audit/fits.csv. It costs up to 7 fits per variance plus 5, each with its SDs fixed. The grid moves one
-# SD at a time, then all to the same value: a pass means no point of it is better, not that the optimum is proven.
+# SD at a time, then all to the same value. It also STOPS when moving one SD never changes the score: then
+# refit() ignores `sp`, or the data say nothing about that variance, and nothing was tested. A pass means no point of it is
+# better, not that the optimum is proven.
 
 GRID <- c(0.4, 0.8, 0.2, 1.6, 0.1)  # log-odds scale, the likeliest first: the check stops at the first better point
+NO_CHANGE <- 1e-6  # score units: over a grid that spans 0.1 to 1.6, a score that moves less does not depend on the SD
 
 # score: function(sd) giving the criterion, lower is better. sd: the fitted SDs, named. tolerance: how much better a point
 # must be; bam's own noise is about 0.1. Prints the fitted SDs; returns the grid and its scores, invisibly.
@@ -21,8 +24,15 @@ check_variances <- function(score, sd, grid = GRID, tolerance = 0.5) {
   fitted <- score(sd)
   if (!is.finite(fitted)) stop("variance check: the criterion at the fitted SDs is not a number")
   points <- list()
-  for (i in order(sd)) for (s in c(grid, sd[[i]] * c(0.5, 2))) points <- c(points, list(replace(sd, i, s)))
-  if (length(sd) > 1) for (s in grid) points <- c(points, list(replace(sd, seq_along(sd), s)))
+  moved <- integer(0)  # which SD each point moves; 0 for all of them
+  for (i in order(sd)) for (s in c(grid, sd[[i]] * c(0.5, 2))) {
+    points <- c(points, list(replace(sd, i, s)))
+    moved <- c(moved, i)
+  }
+  if (length(sd) > 1) for (s in grid) {
+    points <- c(points, list(replace(sd, seq_along(sd), s)))
+    moved <- c(moved, 0)
+  }
   values <- numeric(0)
   for (p in points) {
     value <- score(p)
@@ -33,6 +43,9 @@ check_variances <- function(score, sd, grid = GRID, tolerance = 0.5) {
                    at, fitted - value, paste(names(sd), signif(sd, 3), sep = " = ", collapse = ", ")))
     values <- c(values, value)
   }
+  for (i in seq_along(sd)) if (all(abs(values[moved == i] - fitted) <= NO_CHANGE))
+    stop("variance check: the score never changes when the SD of ", names(sd)[i], " does, so nothing was tested: ",
+         "does refit() pass `sp` on?")
   invisible(data.frame(do.call(rbind, points), score = values, fitted = fitted, check.names = FALSE))
 }
 

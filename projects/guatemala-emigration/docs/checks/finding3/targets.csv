@@ -1,0 +1,13 @@
+target,model,mean_share,error_b,error,gain,lo,hi,smallest,stricter_above_0,holm_under_0.05
+any_date,a,7.7,4.4,5.2,-0.8,-1.6,-0.1,1.1,False,False
+any_date,c,7.7,4.4,4.4,-0.0,-0.9,0.6,1.4,False,False
+any_date,d,7.7,4.4,4.3,0.1,-0.9,0.8,1.4,False,False
+any_date,e,7.7,4.4,5.1,-0.8,-1.8,-0.1,1.6,False,False
+any_date,e_lineal,7.7,4.4,4.0,0.4,-0.1,0.9,0.8,False,False
+any_date,H,7.7,4.4,3.9,0.5,-0.1,1.0,0.8,False,False
+people,a,7.4,5.1,5.8,-0.8,-1.5,0.1,1.1,False,False
+people,c,7.4,5.1,4.9,0.1,-1.0,1.0,1.8,False,False
+people,d,7.4,5.1,4.6,0.5,-0.6,1.4,1.6,False,False
+people,e,7.4,5.1,5.7,-0.6,-1.6,0.1,1.6,False,False
+people,e_lineal,7.4,5.1,4.5,0.5,-0.1,1.1,0.9,False,False
+people,H,7.4,5.1,4.3,0.7,0.1,1.4,0.9,False,False

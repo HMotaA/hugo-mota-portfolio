@@ -59,7 +59,7 @@ describe("Manifest", () => {
     expect(screen.queryByRole("table")).toBeNull();
   });
 
-  it("shows the lead sentence, the manifest and the size warning, in that order, once loaded", async () => {
+  it("shows the lead sentence, the manifest, the note on women and men and the size warning, in that order, once loaded", async () => {
     stubFetch({ status: 200, body: data });
     const { container } = render(<Manifest base="/" />);
     await screen.findAllByRole("table");
@@ -69,7 +69,11 @@ describe("Manifest", () => {
         "and were still abroad in 2018, in the 18 departments shown.",
     );
     expect(lead?.nextElementSibling?.firstElementChild?.className).toBe("manifest");
-    expect(lead?.nextElementSibling?.nextElementSibling?.className).toBe("size-warning");
+    const note = container.querySelector(".sex-gap");
+    expect(lead?.nextElementSibling?.nextElementSibling).toBe(note);
+    expect(note?.textContent).toContain("That gap is probably too wide");
+    expect(note?.textContent).toContain("Fewer women than men left, by an uncertain margin.");
+    expect(note?.nextElementSibling?.className).toBe("size-warning");
     expect(container.querySelectorAll(".manifest tbody tr")).toHaveLength(10);
     expect(container.querySelectorAll(".size-warning tbody tr")).toHaveLength(3);
     expect(screen.queryByText("Loading the manifest")).toBeNull();

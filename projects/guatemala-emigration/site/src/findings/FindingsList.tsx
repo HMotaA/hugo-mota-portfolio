@@ -34,13 +34,16 @@ function Finding({ title, lines, doc, children }: { title: string; lines: string
   );
 }
 
+// The table's headings; on phones each cell carries its own, because the rows stack.
+const COLUMNS = ["Condition", "Odds ratio (95% interval)", "Holm, 12 coefficients", "With a spatial term, twice", "Reading error"] as const;
+
 /** The six short findings, in story order. */
 export function FindingsList({ data }: { data: Findings }) {
   return (
     <div className="findings-list">
       <Finding title={typesTitle(data.tipos)} lines={typesLines(data.tipos)} doc="results-part3-municipios.md" />
       <Finding
-        title="What holds"
+        title="Four suggestive associations"
         lines={[
           "Four 2002 conditions met the pre-registered rule: an interval that excludes no effect (an odds ratio of 1), and the same sign in at least 80% of 200 refits that each leave out 3 departments. Checks run after the results narrow them.",
           "Holm corrects for testing 12 conditions at once. The spatial term lets neighbouring municipalities resemble each other, with neighbours drawn in two ways.",
@@ -49,28 +52,33 @@ export function FindingsList({ data }: { data: Findings }) {
         doc="results-part2.md"
       >
         <TableScroll labelledBy="findings-table-caption">
-          <table className="findings-table">
+          <table className="findings-table" role="table">
             <ScrollCaption id="findings-table-caption">
               The four associations, per standard deviation of each condition: 58.8 km for the border distance, 26.7
               points for urban share. Within a department both usually differ by less.
             </ScrollCaption>
-            <thead>
-              <tr>
-                <th scope="col">Condition</th>
-                <th scope="col">Odds ratio (95% interval)</th>
-                <th scope="col">Holm, 12 coefficients</th>
-                <th scope="col">With a spatial term, twice</th>
-                <th scope="col">Reading error</th>
+            <thead role="rowgroup">
+              <tr role="row">
+                {COLUMNS.map((c) => (
+                  <th scope="col" role="columnheader" key={c}>
+                    {c}
+                  </th>
+                ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {data.se_sostiene.map((r) => (
-                <tr key={r.termino}>
-                  <th scope="row">{HOLDS_WORDS[r.termino] ?? r.termino}</th>
-                  <td>{oddsWords(r)}</td>
-                  <td>{r.holm < HOLM_LEVEL ? "holds" : "does not hold"}</td>
-                  <td>{spatialWords(r)}</td>
-                  <td>{readingWords(r)}</td>
+                <tr key={r.termino} role="row">
+                  <th scope="row" role="rowheader">
+                    {HOLDS_WORDS[r.termino] ?? r.termino}
+                  </th>
+                  {[oddsWords(r), r.holm < HOLM_LEVEL ? "holds" : "does not hold", spatialWords(r), readingWords(r)].map(
+                    (words, i) => (
+                      <td key={COLUMNS[i + 1]} role="cell" data-label={COLUMNS[i + 1]}>
+                        {words}
+                      </td>
+                    ),
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -79,7 +87,7 @@ export function FindingsList({ data }: { data: Findings }) {
         <p className="findings-verdict">{everyCheckLine(data.se_sostiene)}</p>
         <p>
           A later check, not in this table, is stricter: when each department is left out in turn, all four intervals widen and none survives
-          Holm. So urban share is the firmest of the four, and still only suggestive.
+          Holm. So urban share is the firmest of the four, but only suggestive, and part of it rests on one of the 18 departments.
         </p>
         <p>{urbanPeopleLine(data.parte4)}</p>
       </Finding>
@@ -89,6 +97,7 @@ export function FindingsList({ data }: { data: Findings }) {
           ...predictionLines(data.prediccion),
           "Earlier emigration itself did not detectably beat one national rate: 0.56 points better, 95% interval −0.02 to 1.11.",
           "A municipality's own record of 2002–2007 does better: 2.04 points of error against 3.45 (exploratory, computed after). It comes from the same 2018 census, so it is not a forecast, and uneven reporting could explain part of the gain, roughly a fifth at the unevenness the census suggests.",
+          "It is fragile: without one of the 18 departments, gradient boosting, refitted, gains 0.73 points (0.1 to 1.2) and passes the rule. That shows too little data, not a winner (exploratory, computed after).",
           "The 4 test departments, opened once afterwards and not a clean holdout, question this finding.",
         ]}
         doc="results-prediction.md"

@@ -181,3 +181,9 @@ def test_h1_uses_the_97_5th_percentile_and_passes_at_the_limit() -> None:
     """Catches another percentile for the upper bound, and an upper bound of exactly 1% being refused."""
     assert ev.h1(12, 2500, np.arange(1001) / 1e5)["upper"] == pytest.approx(0.00975)
     assert ev.h1(12, 2500, np.full(10, 0.010))["verdict"] == "pass"
+
+
+def test_strata_are_drawn_in_name_order_not_page_order() -> None:
+    """The seeded draws follow this order, so another order gives other published intervals."""
+    pages, strata = np.array([1, 2, 3, 3]), np.array(["z", "a", "z", "z"])
+    assert ev.pages_by_stratum(pages, strata) == [[2], [1, 3]]

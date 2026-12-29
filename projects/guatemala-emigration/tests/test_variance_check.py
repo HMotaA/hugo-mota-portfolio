@@ -41,33 +41,80 @@ def test_a_refit_of_another_model_is_refused(fits: pd.DataFrame) -> None:
     assert "not the same model" in fits.loc["lied", "said"]
 
 
-CORE = """
-source("{helper}")
+@pytest.mark.needs_r
+def test_a_normal_outcome_passes_and_its_sds_are_those_of_mgcv(fits: pd.DataFrame) -> None:
+    assert fits.loc["normal", "said"] == "passed"
+    assert bool(fits.loc["normal", "converged"])  # here: the SDs it prints equal gam.vcomp's
+
+
+@pytest.mark.needs_r
+def test_a_refit_that_ignores_sp_and_a_fit_without_reml_are_refused(fits: pd.DataFrame) -> None:
+    assert "never changes" in fits.loc["deaf", "said"]
+    assert "fit with REML, ML or fREML" in fits.loc["gcv", "said"]
+
+
+FORMULA = """
+a <- commandArgs(TRUE); source(a[1])
 well <- function(sd) 100 + 9 * sum(log(sd / c(0.6, 0.8))^2)
-said <- function(code) tryCatch({{ code; "passed" }}, error = conditionMessage)
+said <- function(code) tryCatch({ code; "passed" }, error = conditionMessage)
 start <- function(d, m) c(dep = d, muni = m)
+hole <- function(p) said(check_variances(  # a better answer at one point only: the grid must go there
+  function(sd) if (isTRUE(all.equal(unname(sd), p))) 90 else well(sd), start(0.6, 0.8)))
+one <- function(sd) 100 + 9 * log(sd[[1]] / 0.6)^2
+seen <- 0
+count <- function(sd) { seen <<- seen + 1; well(sd) }
+table <- check_variances(count, start(0.6, 0.8))
 out <- c(best = said(check_variances(well, start(0.6, 0.8))),
          lost = said(check_variances(well, start(0.02, 0.8))),
          second = said(check_variances(well, start(0.6, 0.01))),
          unnamed = said(check_variances(well, c(0.6, 0.8))),
          zero = said(check_variances(well, start(0, 0.8))),
          silent = said(check_variances(function(sd) if (sd[[1]] == 0.6) 100 else NaN, start(0.6, 0.8))),
-         blind = said(check_variances(function(sd) NA_real_, start(0.6, 0.8))))
-write.csv(data.frame(name = names(out), said = out), "{out}", row.names = FALSE)
+         blind = said(check_variances(function(sd) NA_real_, start(0.6, 0.8))),
+         ignores = said(check_variances(function(sd) 100, start(0.02, 0.8))),
+         ignores_one = said(check_variances(one, start(0.6, 0.8))),
+         ignores_only = said(check_variances(function(sd) 100, c(dep = 0.02))),
+         short_1 = said(check_variances(function(sd) well(sd) - (sd[[1]] == 0.4) * (9 * log(0.4 / 0.6)^2 + 0.7),
+                                        start(0.6, 0.8))),
+         noise = said(check_variances(function(sd) well(sd) - (sd[[1]] == 0.4) * (9 * log(0.4 / 0.6)^2 + 0.3),
+                                      start(0.6, 0.8))),
+         strict = said(check_variances(function(sd) well(sd) - (sd[[1]] == 0.4) * (9 * log(0.4 / 0.6)^2 + 0.3),
+                                       start(0.6, 0.8), tolerance = 0.1)),
+         low = hole(c(0.1, 0.8)), high = hole(c(1.6, 0.8)), half = hole(c(0.3, 0.8)), twice = hole(c(1.2, 0.8)),
+         together = hole(c(0.2, 0.2)), other = hole(c(0.6, 0.1)),
+         points = paste(nrow(table), seen), table = paste(names(table), collapse = " "))
+write.csv(data.frame(name = names(out), said = out), a[2], row.names = FALSE)
 """
+WANT = {
+    "best": "passed",
+    "lost": "SDs dep = 0.4, muni = 0.8 score",
+    "second": "not at its best answer",
+    "unnamed": "names(sd)",
+    "zero": "sd > 0",
+    "silent": "no criterion at SDs",
+    "blind": "is not a number",
+    "ignores": "never changes when the SD of dep",
+    "ignores_one": "never changes when the SD of muni",
+    "ignores_only": "never changes when the SD of dep",
+    "short_1": "score 0.70 better",
+    "noise": "passed",
+    "strict": "score 0.30 better",
+    "low": "dep = 0.1, muni = 0.8 score",
+    "high": "dep = 1.6, muni = 0.8 score",
+    "half": "dep = 0.3, muni = 0.8 score",
+    "twice": "dep = 1.2, muni = 0.8 score",
+    "together": "dep = 0.2, muni = 0.2 score",
+    "other": "dep = 0.6, muni = 0.1 score",
+    "points": "19 20",
+    "table": "dep muni score fitted",
+}
 
 
 @pytest.mark.needs_r
 def test_the_check_works_for_any_tool_and_never_passes_in_silence(tmp_path: Path) -> None:
-    """A criterion known by formula: only the fit at its minimum passes; a score that is not a number is an error."""
+    """A criterion known by formula: only its minimum passes; no answer, or one that never moves, is an error."""
     script, out = tmp_path / "core.R", tmp_path / "said.csv"
-    script.write_text(CORE.format(helper=ROOT / "src/variance_check.R", out=out), encoding="utf-8")
-    run_rscript(["Rscript", str(script)])
-    said = pd.read_csv(out).set_index("name")["said"]
-    assert said["best"] == "passed"
-    assert "SDs dep = 0.4, muni = 0.8 score" in said["lost"]
-    assert "not at its best answer" in said["second"]
-    assert "names(sd)" in said["unnamed"]
-    assert "sd > 0" in said["zero"]
-    assert "no criterion at SDs" in said["silent"]
-    assert "is not a number" in said["blind"]
+    script.write_text(FORMULA, encoding="utf-8")
+    run_rscript(["Rscript", str(script), str(ROOT / "src/variance_check.R"), str(out)])
+    said = pd.read_csv(out).set_index("name")["said"].astype(str)
+    assert {k: said[k] for k, text in WANT.items() if text not in said[k]} == {}

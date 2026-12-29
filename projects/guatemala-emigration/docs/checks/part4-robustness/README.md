@@ -1,7 +1,8 @@
 # Part 4's side runs, fitted again (2026-12-26)
 
 **Answer.** The rows about people hold in all four runs. Three things change:
-1. **Without the add-back, the municipal verdicts change.** The urban share survives Holm (0.005, was 0.15). Housing does not (0.84, was 0.01). Services lands on the line (0.051, was 0.03).
+1. **Without the add-back, the municipal verdicts change.** With the model's own intervals, the urban share survives Holm (0.005, was 0.15), housing does not (0.84, was 0.01), and services lands on the line (0.051, was 0.03).
+   Every "survives Holm" on this page uses those intervals, which assume the same association in every department; that is doubtful (`docs/checks/part4-coverage/`, added 2026-12-27).
 2. **The published reading of the bounding run was wrong.** With the unknown years filled in, the rates rise in every published group, 1% to 17%. No rate falls: not for "other" identity, not in departments 6, 20, 21 and 22.
 3. **The extended model** moves by a few tenths of a point. The run without unlisted households does not change.
 
@@ -33,7 +34,7 @@ was fitted well, and the main run it was divided by was not. The falls by depart
 - **The 29 terms about people and years hold** to every printed digit: size 0.64, 0.43 and 0.151; children 1.44 and 1.65; ages 25–29 5.77. Under the rule of `docs/rule-part4-addback.md`, size still does not hold.
 - **Two verdicts are fragile** (`fragilidad.csv`, added after reading this fit). As the department SD goes from 0.40 to 0.95, Holm for services goes from 0.042 to 0.065, and for earlier emigration from 0.0003 to 0.38.
   Education, farm work and the urban share pass at every value tried.
-- These are the model's own intervals. Leaving out departments was not done for this run. In the main run, no input survives that.
+- These are the model's own intervals. With departments left out, no input survives, as in the main run (added 2026-12-26, `docs/checks/part4-jackknife/`).
 
 ## 2. Bounding run (unknown years filled in, 20 imputations)
 
@@ -93,4 +94,4 @@ three"; the observed rates by schooling; the note on the group with no adult age
 - **Rates:** random effects at 0, then the corrected recalibration map (−0.797, 0.840), against the main run fitted by the same program.
 - **Files:** `cells.py`, `fits.py`, `report.py`, `fragility.py`; `coeficientes.csv`, `razones.csv` (side run over main run), `tasas.csv`, `fragilidad.csv`, `resumen.json`. The tables in `reports/robustez/` were not replaced.
 
-**Not done:** intervals leaving out departments, or by refits, for the side runs; new versions of `reports/robustez/`; anything on the 4 set-aside departments.
+**Not done:** intervals by refits for the side runs (those that leave out departments were added on 2026-12-26, in `docs/checks/part4-jackknife/`); new versions of `reports/robustez/`; anything on the 4 set-aside departments.

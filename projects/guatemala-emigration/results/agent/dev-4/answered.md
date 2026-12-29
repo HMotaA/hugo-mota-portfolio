@@ -114,7 +114,7 @@
 - q117: The test departments are San Marcos, El Progreso, Suchitepéquez and Baja Verapaz, with 65 municipalities, and they were opened once at step 9 on 2026-12-09.
 - q117: The holdout is not perfectly comparable to development: the test base rate is 4.82% against 3.83% in development, and with 4 departments there is no interval and no ranking.
 - q117: The pre-registered consistency check is weak by design: it could only fail above each model's worst development department (6.5 to 9.5 points), against test errors of 2.0 to 3.1 points, so it rules out a breakdown but not a small shift.
-- q117: The calibration pattern reverses between development and test — on the test departments the earlier-emigration-only model (b) fails calibration (slope [withheld]) while the multilevel model and both Gaussian process variants pass — which the study reads only as a warning that 4 departments make calibration unstable.
+- q117: The calibration results differ between development and test — on the test departments the earlier-emigration-only model (b) fails calibration (slope [withheld]) while the multilevel model and both Gaussian process variants pass — which the study reads only as a warning that 4 departments make calibration unstable.
 - q117: No model or rule changes were made because of these numbers, and nothing was refitted after the test departments were opened.
 - q121: The table of emigrants by sex and age lists 9559 men in the age group 30-44 for 2008-2012.
 - q121: Men in the age group 30-44 number 9559 in the 2008-2012 period (and 19199 in 2013-2018, with 2067 not declared).

@@ -72,9 +72,10 @@ for (const w of [320, 375]) {
         .poll(() => region.evaluate((el) => el.scrollWidth > el.clientWidth === (el.getAttribute("tabindex") === "0")))
         .toBe(true);
     }
-    const findings = page.getByRole("region", { name: /^The four associations/ });
-    expect(await findings.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
-    await findings.focus();
-    await expect(findings).toBeFocused();
+    // The findings table stacks on phones; the table of years is the one that still scrolls.
+    const lines = page.getByRole("region", { name: /^The lines/ });
+    expect(await lines.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+    await lines.focus();
+    await expect(lines).toBeFocused();
   });
 }

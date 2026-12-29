@@ -78,19 +78,52 @@
   border-top: 1px solid var(--rule);
 }
 
-/* On phones the table wraps to the screen: smaller type, the odds ratio may break, so nothing scrolls sideways at the default
-   text spacing. */
+/* On phones five columns are too narrow to read: each row stacks under its condition, every value beside its heading.
+   The roles in the markup keep it a table for screen readers. */
 @media (max-width: 600px) {
-  .findings-table {
-    font-size: var(--font-label-size);
+  .findings-table,
+  .findings-table tbody,
+  .findings-table tr,
+  .findings-table tbody th {
+    display: block;
+  }
+
+  /* Hidden to the eye only, like .visually-hidden: the cells carry these words in data-label. */
+  .findings-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .findings-table caption {
+    display: block;
+  }
+
+  .findings-table tr {
+    padding-block: var(--space-sm);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .findings-table tbody th,
+  .findings-table td {
+    padding: var(--space-xs) 0;
+    border-bottom: 0;
+  }
+
+  .findings-table td {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-sm);
   }
 
   .findings-table td:nth-child(2) {
     white-space: normal;
   }
 
-  .findings-table th,
-  .findings-table td {
-    padding-right: var(--space-xs);
+  .findings-table td::before {
+    content: attr(data-label) / "";
+    color: var(--ink-muted);
   }
 }

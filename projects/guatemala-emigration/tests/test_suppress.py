@@ -317,3 +317,8 @@ def test_a_solver_that_gave_up_is_not_read_as_an_answer(monkeypatch, status, cal
     monkeypatch.setattr(sp, "linprog", gives_up)
     with pytest.raises(RuntimeError, match=f"status {status}"):
         sp.feasible_ranges([("dep", long(["dep"], [("1", None), ("2", 3)]), ["dep"])], grid())
+
+
+def test_check_rows_reports_a_low_count_and_its_missing_base_together() -> None:
+    """A made-up count under its minimum does not hide that the row shows no base."""
+    assert sp.check_rows([{"y": 3}]) == ["row 0: y under 10", "row 0: y without a base of 1000"]

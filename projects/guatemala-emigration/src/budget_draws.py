@@ -55,6 +55,35 @@ def columns(index: list[dict[str, Any]]) -> list[tuple[tuple[str, str, str], lis
     return [(k, sorted(v, key=lambda r: r["fila"])) for k, v in cols.items()]
 
 
+def filled_cells(cells: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Return the cells with a published value; refuse a NaN, which is damage: an empty cell is None."""
+    filled = [c for c in cells if c["value"] is not None]
+    for c in filled:
+        if np.isnan(c["value"]):
+            raise ValueError(f"{c['cell_id']}: the published value is NaN; an empty cell must be null")
+    return filled
+
+
+def with_a_choice(cells: list[dict[str, Any]], cand: Cand) -> list[dict[str, Any]]:
+    """Return the cells with more than one candidate value."""
+    return [c for c in cells if c["cell_id"] in cand and len(cand[c["cell_id"]][0]) > 1]
+
+
+def draw_to_total(
+    rng: np.random.Generator, movable: list[dict[str, Any]], cand: Cand, total: int, room: bool
+) -> tuple[dict[str, int], bool]:
+    """Draw the movable cells until they sum to the total, or to less when empty cells have room for the rest.
+
+    After MAX_TRIES draws that miss it, the published values are kept (second item True when there are any).
+    """
+    for _ in range(MAX_TRIES):
+        got = {c["cell_id"]: draw_value(rng, *cand[c["cell_id"]]) for c in movable}
+        residual = total - sum(got.values())
+        if residual == 0 or (room and residual > 0):
+            return got, False
+    return {c["cell_id"]: c["value"] for c in movable}, bool(movable)
+
+
 def draw_column(
     rng: np.random.Generator, cells: list[dict[str, Any]], cand: Cand, check: int
 ) -> tuple[dict[str, int], bool]:
@@ -62,21 +91,13 @@ def draw_column(
 
     After MAX_TRIES draws that miss the total, the published values are kept (second item True).
     """
-    movable = [c for c in cells if c["value"] is not None and len(cand.get(c["cell_id"], ([0], [1.0]))[0]) > 1]
     empty = [c for c in cells if c["value"] is None]
-    fixed = sum(c["value"] for c in cells if c["value"] is not None and c not in movable)
-    got: dict[str, int] = {}
-    for _ in range(MAX_TRIES):
-        got = {c["cell_id"]: draw_value(rng, *cand[c["cell_id"]]) for c in movable}
-        residual = check - fixed - sum(got.values())
-        if residual == 0 or (empty and residual > 0):
-            kept = False
-            break
-    else:
-        got, kept = {c["cell_id"]: c["value"] for c in movable}, bool(movable)
-        residual = check - fixed - sum(got.values())
+    filled = filled_cells(cells)
+    movable = with_a_choice(filled, cand)
+    free = check - sum(c["value"] for c in filled) + sum(c["value"] for c in movable)  # the total less the fixed cells
+    got, kept = draw_to_total(rng, movable, cand, free, bool(empty))
     if empty:
-        split = rng.multinomial(residual, [1.0 / len(empty)] * len(empty))
+        split = rng.multinomial(free - sum(got.values()), [1.0 / len(empty)] * len(empty))
         got |= {c["cell_id"]: int(n) for c, n in zip(empty, split, strict=True)}
     return got, kept
 

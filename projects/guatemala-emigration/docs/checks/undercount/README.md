@@ -11,6 +11,9 @@ Marks: **[R]** read from a source, **[C]** computed in `undercount.py`, **[A]** 
 
 **Mismatches:** the window is 2010–2018, because the table's break is 2010. Entry year is not departure year. US figures cover all of 2018, the census only to July–August. Both sides omit returns and deaths. "Missing" mixes whole households, non-reporting and lost dates.
 
+**Dated note, 2026-12-26: the loss is uneven by sex.** The shares above are for men and women together. Set against the US survey of 2018, the census lists about 74 men and 27 women for every 100 who had entered in 2008–2018 (73 and 28 with the share of women that UNDP gives for all 22 departments), more uneven than the Mexican census of 2000,
+the most uneven loss documented here before. Among people whom households in Guatemala listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31), but this gap is probably too wide. Households that left whole may explain part of this, but probably not all. Women whom households did not list, and men whom the US survey missed, may also matter. Outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval: fewer women than men left, by an uncertain margin. ([Outside sources](../external-validation/README.md), [households that left whole](../whole-households/README.md).)
+
 ## Could it explain the urban finding?
 
 An even loss changes nothing; only a loss that differs by place does. For equal true odds, the more urban municipality must record 20% fewer of its emigrant households, relative to the other [C]:

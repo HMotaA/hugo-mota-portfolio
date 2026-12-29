@@ -27,7 +27,7 @@ export const tokens = {
     "data-seq-5": "#221b55",
     "data-div-1": "#0c6468",
     "data-div-2": "#7e848a",
-    "data-div-3": "#4f4b9d"
+    "data-div-3": "#731e3a"
   },
   "dark": {
     "surface": "#0c1015",
@@ -56,7 +56,7 @@ export const tokens = {
     "data-seq-5": "#d8dbff",
     "data-div-1": "#86cccf",
     "data-div-2": "#7b8187",
-    "data-div-3": "#b4b7f7"
+    "data-div-3": "#cd9392"
   },
   "scales": {
     "font-display-hero-family": "\"Epilogue\", system-ui, sans-serif",

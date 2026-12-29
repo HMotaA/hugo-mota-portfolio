@@ -28,9 +28,9 @@ describe("manifest.css", () => {
     expect(css).toContain(".manifest td {\n  text-align: right;");
   });
 
-  it("gives the label half the width on phones and ends with that block", () => {
+  it("gives the label 40% of the width on phones, the headings the label size, and ends with that block", () => {
     const phone = css.slice(css.lastIndexOf("@media (max-width: 600px)"));
-    expect(phone).toContain(".manifest tbody th {\n    width: 50%;\n  }");
+    expect(phone).toContain(".manifest tbody th {\n    width: 40%;\n  }");
     expect(phone).toContain("font-size: var(--font-small-size);");
     expect(css.trimEnd().endsWith("}\n}")).toBe(true);
   });

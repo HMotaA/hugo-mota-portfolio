@@ -1281,3 +1281,68 @@ Each study committed its rule before its numbers. Methods are named in full in e
 - **Code review:** two Claude agents read every file of `src`, `scripts`, `site` and `docs/checks`. No published number changed. Functions at grade C went from 23 to 14.
 - **A new gate,** `scripts/fit_gate.py`: every published fit needs a second method, or a reason.
 - **My mistakes:** I ran a full gate once on an old commit, and a wording fix of mine failed the interval check after I had skipped it. Lesson: run the text gates before every full one.
+
+### What the code audit left open (branch feat/gtm-m9-loose-ends, 2026-12-26)
+
+- **Who:** Claude Code wrote the tests and the code; no coder brief, because the local model was not to run.
+- **Tests on the old code (28b8094):** the audit's own tests of `vision_error` and H3 failed there only because the functions did not exist yet. Two new ones run `main`:
+  the old `m2_score.py` writes its report without Vision's readings, and the old `m1_score.py` says that H3 "holds" on pairs with no cell in common. The hand check from
+  before 3134c20 ends with exit 0 on a planted difference.
+- **Proof that the split changed nothing:** one script ran on the old and the new code and gave the same file: 400 saved answers of the development runs scored, 850 query
+  runs (425 saved queries, two row limits), 16,323 evidence numbers, 125,457 number matches, the scan scorer's reports, 10,000 planted pairs and 200 error draws. The draws also
+  equal the saved ones when made from the cell index of before the 2002 corrections. DuckDB ran on one thread: a query without ORDER BY gives its rows in any order.
+- **Methods added as options:** Gaussian mixture (scikit-learn, diagonal) from 300 starts, half k-means and half random rows, keeping only fits with every variance at 0.001 or
+  more; EM for latent classes stopped when 200 steps together gain under 0.001. On the 11 published inputs the first reaches the audit's better two-type answer (-3,484.0
+  against -3,495.3). The defaults give the published BIC back, and the old and new code agree bit for bit.
+- **Not done:** no published fit was run again with the options, and the command lines of the type runs do not offer them.
+- **After an independent review (same day):** on the 11 inputs no fit with 8 or 9 types keeps every variance at 0.001 or more, and that error lost the whole BIC path. Now such
+  a number of types is missing with its reason, and neither it nor the one before it, whose gain is then unknown, can be chosen. A bootstrap resample without a sound
+  fit counts as no agreement. A stop rule of 0 steps is refused; so is a NaN published value in the error draws, because an empty cell is null and a NaN is damage.
+  Seven faults that the reviewer planted unseen now each fail a test. The published path and choice, the saved answers and the 200 draws still come out the same.
+
+### The gap between men and women against outside sources (branches feat/gtm-m9-external-validation and feat/gtm-m9-sex-gap, 2026-12-26)
+
+- **Who:** a Claude agent collected the sources and wrote the check; an independent demographer's review (another agent) reproduced it and asked for fixes; the first agent checked each point and made them.
+- **Methods:** ratio of odds as a recording ratio (census odds of a woman over the source's); error propagation on the log scale, with margins scaled from ACS table B05008; scenario analysis with the coverage error of Van Hook et al. (2021)
+  for Mexicans, 10% of men and 1% of women, and three times that for newcomers; Spearman's rank correlation with a percentile bootstrap over departments (10,000 resamples) and the Bonett-Wright interval.
+- **Rule:** committed before any outside figure was read (1de9455). One amendment came after the figures by sex and before any rank correlation. The range 0.3 to 0.7 came after the review, so it is descriptive.
+- **Points confirmed:** 0.62 is the US odds times 0.88, so it is not a correction; 2018 is the highest of four survey years; the census share stops at 2017; returns do cancel for "still abroad" and not for "left".
+- **Small differences from the review:** non-citizens pooled are 38.8% women here (38.7% there); the newcomer scenario gives 0.48 and 0.35 for 2018 (0.49 and 0.36 there), because the rate for 5 to 9 years is our assumption.
+- **My mistakes:** I first wrote "corrected odds ratio" for a number that is only the other source's mix; and I committed once with a failing test, because the command read the exit code of `tail`. Lesson: never decide a commit on a piped test.
+- **Not done:** the paper, which another agent edits; apprehensions by department, which need a download by Hugo.
+
+### Do households that left whole explain the gap between men and women (branch feat/gtm-m9-whole-households, 2026-12-26)
+
+- **Who:** a Claude agent wrote the rule, the check and the text changes; an independent demographer's review (another agent) reproduced it and asked for fixes, made the same day. No local model ran.
+- **Methods:** demographic accounting by sex (people in the ACS of 2018 less people the census lists); Monte Carlo simulation of sampling error and of stated ranges (10,000 draws, seed 20261226), with margins scaled from ACS table B05008;
+  scenario analysis with the coverage error of Van Hook et al. (2021) for Mexicans; Spearman's rank correlation with a percentile bootstrap over departments and the Bonett-Wright interval.
+- **Rule:** committed before any new figure was looked up (7fb98f7f). Amendment 1 came after some survey counts were read; amendment 2 after the sources were read and rough sums made by hand.
+- **Result:** "cannot tell", probably not alone. 31% to 59% of emigrants would have to have left whole.
+- **My mistakes, found by the review:** I gave 80 people as the Mexican sample, which is only those aged 15 or more (153 in all); I set a figure for all ages against our ages 10-59; and I wrote that leaving together "fails" on dates,
+  although the arrests of 2008-2011 are poorly classified. Lesson: before using a published share, copy its base, ages and period beside it.
+- **Another mistake:** I waited for a test run by the process number of another agent's run. Lesson: check a process's folder before relying on it.
+- **Not done:** the paper, which another agent edits.
+
+### How far Part 4's intervals can be trusted (branch feat/gtm-m9-part4-coverage, 2026-12-26 and 27)
+
+- **Who:** a Claude agent wrote the rule, the simulation and the text changes; an independent statistician's review (another agent) reproduced the coverage with its own generator and fit, and asked for fixes. No local model ran.
+- **Methods:** parametric simulation from the corrected fit on the real cells (12 arms, 2,000 datasets each); binomial logit with department and municipality random intercepts, fitted by penalised quasi-likelihood with REML (PQL-REML, as mgcv's `bam`)
+  and checked against the exact Laplace REML; delete-one-department jackknife; one random slope at a time; t with 17 degrees of freedom; Holm over 12 conditions; Wilson intervals for the Monte Carlo error.
+- **Rule:** committed before any coverage was read (a450c84). Two addenda added an arm each, before that arm ran. All of it is descriptive: Part 4's results were known.
+- **Result:** the interval with a slope that may differ holds at least 93% for all 13 terms in seven deciding arms, and for 12 of 13 in the eighth, where slopes are tied to the level (distance to the Mexican border: 91.2%).
+- **My mistakes, found by the review:** I proposed to replace 0.23 by 0.25, which is another quantity; I wrote "too narrow" with no condition; and I called "nothing is real" what is "every average association is zero".
+  Lesson: before calling an interval wrong, name the quantity it aims at.
+- **Not explained:** the review got 92.2% for earlier emigration with tied slopes, and our run 97.2%.
+- **Not done:** the paper; intervals of the traits other than sex; the intervals of the published rates.
+
+### How firm finding 1 is (branch feat/gtm-m9-finding3, 2026-12-26 and 27)
+
+- **Who:** a Claude agent wrote the rule, the code and the text changes; an independent statistician's review (another agent) reproduced the main deletion, two others, the chance rate and the rank correlation with its own code, and asked
+  for fixes. No local model ran.
+- **Methods:** leave-one-department-out cross-validation without each department in turn (153 pair refits a model); percentile cluster bootstrap (2,000); delete-one-department jackknife, t with 17 (16) degrees of freedom; Holm; hierarchical
+  linear mixed model on the empirical logit by restricted maximum likelihood (REML; Nelder-Mead, checked with Henderson's equations and L-BFGS-B); mean of logits; super learner (least absolute error, linear programming); SIMEX; Spearman's rank
+  correlation with a sign-flip test; the suppression rule checked by a separate script.
+- **Rule:** `docs/checks/finding3/RULE.md` (d5c4e3be), committed before any result. All of it is exploratory: the published results were known.
+- **Result:** no published or new model passes on all 18 departments; without one department, boosting does (0.73, 0.1 to 1.2).
+- **My mistakes, found by the review:** Holm was computed from p-values already rounded for print, and a chance rate was quoted without the true gain it assumes. Lesson: adjust before rounding, and name the assumption beside every simulated rate.
+- **Not done:** 16 of 18 deletions for model (c); a best-fit check of the Gaussian process refits; a chance rate with refits; the site and the paper.

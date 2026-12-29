@@ -1,8 +1,9 @@
 """Rebuild the main results of Part 2 and the prediction step from the committed data; compare with the published ones.
 
-Usage: python -m scripts.reproduce (from the project folder). Needs R with mgcv and the packages of requirements.txt;
-no microdata. Writes only to a temporary folder. Exit 0 when every number of the three published tables comes back, at
-the decimals they print, 1 when one does not. The Gaussian process, models (e) and (e_lineal), may differ by GP_SLACK:
+Usage: python -m scripts.reproduce [processes] (from the project folder). Needs R with mgcv and the packages of
+requirements.txt; no microdata. Without a number it runs up to 9 processes at once; the results do not depend on it.
+Writes only to a temporary folder. Exit 0 when every number of the three published tables comes back, at the decimals
+they print, 1 when one does not. The Gaussian process, models (e) and (e_lineal), may differ by GP_SLACK:
 its fit depends on the linear algebra library, and in a clean install on 2026-12-26 its error moved by 0.006 points.
 """
 
@@ -11,6 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from src import compare, part2
 from src.sensitivity import ROUND_GAINS, ROUND_SCORES, run_variant
 
 DATA = "data/derived/dataset_dev.csv"
@@ -49,10 +51,12 @@ def differences(name: str, got: pd.DataFrame, shown: pd.DataFrame) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Run both pipelines and print PASS or every difference; with any argument, only print the usage."""
-    if argv:
+    """Run both pipelines and print PASS or every difference; an argument that is not a number only prints the usage."""
+    if argv and (len(argv) > 1 or not argv[0].isdecimal() or int(argv[0]) < 1):
         print(__doc__)
         return 0 if argv[0] in {"-h", "--help"} else 2
+    if argv:
+        compare.WORKERS = part2.WORKERS = int(argv[0])
     got = run_variant(pd.read_csv(DATA), INPUTS)
     bad = [line for name, path in PUBLISHED.items() for line in differences(name, got[name], pd.read_csv(path))]
     for line in bad:

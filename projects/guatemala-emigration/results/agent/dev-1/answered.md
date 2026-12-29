@@ -44,7 +44,7 @@
 - q051: The study's unit is the municipality on 2002 boundaries; the 9 municipalities created after 2002 are folded into their parent (decision D-04), giving 331 municipalities in 22 departments.
 - q052: The multilevel model with the spatial term (c) had a municipality-weighted mean absolute error of 2.32 percentage points on the 4 test departments (65 municipalities).
 - q052: On the 4 test departments (San Marcos, El Progreso, Suchitepéquez and Baja Verapaz, 65 municipalities), the multilevel model with the spatial term (c) had a municipality-weighted test mean absolute error of 2.32 percentage points.
-- q052: The same model (c) had a municipality-weighted mean absolute error of 3.46 percentage points in the development set, and its calibration slope on the test departments was 0.90 with 97% interval coverage.
+- q052: The same model (c) had a municipality-weighted mean absolute error of 3.46 percentage points in the development set, and its calibration slope on the test departments was [withheld] with [withheld] interval coverage.
 - q053: The department table lists 10,929 emigrants from Quetzaltenango department for 2013–2018 (4,748 for 2008–2012, and 1,000 not declared).
 - q053: Quetzaltenango department (code 9) shows 10,929 emigrants in the 2013–2018 period, alongside 4,748 in 2008–2012 and 1,000 not declared.
 - q056: For municipality type 2, the mean standardised Mayan-language share (Identity__idioma_maya) is about 1.15.
@@ -120,13 +120,13 @@
 - q112: In the Part 4 crossing of sex, age group and household size, men (sex 1) in the 15–19 age group living in households of 7 or more people have 1,844,002 person-years (persona_anios), with 10,231 leaving events recorded.
 - q114: Huehuetenango department (code 13) shows 7,225 listed emigrants for 2008–2012.
 - q114: In the department table, Huehuetenango (department code 13) has 7,225 emigrants listed for 2008–2012, alongside 31,128 for 2013–2018 and 1,348 not declared.
-- q117: Largely yes: the four test departments were locked by a rule committed before the draw, sealed from every fit, audit and cross-validation, and opened exactly once at step 9 as a sanity check. But the holdout is small and shows shifts — its base rate is higher than development's, and the calibration pattern reverses — so it can rule out a breakdown but not a small shift.
+- q117: Largely yes: the four test departments were locked by a rule committed before the draw, sealed from every fit, audit and cross-validation, and opened exactly once at step 9 as a sanity check. But the holdout is small and shows shifts — its base rate is higher than development's, and the calibration results differ — so it can rule out a breakdown but not a small shift.
 - q117: The test set is 4 of the 22 departments, drawn at random (seed 20261208) in four strata defined by the 1992-2002 emigration rate and 2002 household size; the rule was committed 2026-12-08, before the draw was run.
 - q117: The lock rule states that every script writing or reading a 2018 outcome sends the test departments' rows only to an ignored sealed folder, and every audit and model reads the development rows only; opening them before step 9 would void the test.
 - q117: The test departments were opened once, at step 9 (2026-12-09): each model was fitted once on all 266 development municipalities and scored on the 65 test municipalities of San Marcos, El Progreso, Suchitepéquez and Baja Verapaz.
 - q117: The test base rate is 4.82% against 3.83% in development, so the holdout is not identical in level to the development departments.
 - q117: The pre-registered consistency check is weak by design: it could only fail above each model's worst development department (6.5 to 9.5 points), against test errors of 2.0 to 3.1 points, so it rules out a breakdown, not a small shift.
-- q117: On the test departments the calibration pattern reverses relative to development — model (b) fails calibration (slope [withheld]) while (c) and both Gaussian-process variants pass — which the study reads only as a warning that 4 departments make calibration unstable.
+- q117: On the test departments the calibration results differ from development — model (b) fails calibration (slope [withheld]) while (c) and both Gaussian-process variants pass — which the study reads only as a warning that 4 departments make calibration unstable.
 - q117: No model or rule changes were made because of the test numbers, and nothing was refitted; the study's honest claim is that there is no detectable improvement over earlier emigration in development, while the test departments lean towards the richer models.
 - q121: The sex-and-age table lists 9,559 men aged 30–44 among emigrants who left in 2008–2012.
 - q121: Men aged 30–44 who left in 2008–2012 number 9,559 (the same group has 19,199 in 2013–2018 and 2,067 not declared).

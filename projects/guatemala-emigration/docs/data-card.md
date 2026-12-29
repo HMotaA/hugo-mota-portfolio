@@ -11,6 +11,9 @@ none is typed from memory. Dates are 2026-12 unless stated.
 | 2002 census report (scanned printed tables) | INE Guatemala | The inputs: municipal tables A to D, and tables 16 and 17 (households with an emigrant 1992–2002 by department and area) | `data/ine2002/README.md`; `docs/results-extraction.md` |
 | Guatemala–Mexico border line | Natural Earth 1:10m | Distance to the Mexican border | `docs/data-decisions.md` D-18 |
 
+To repeat the parts that read the microdata, a researcher must get these files from INE: `PERSONA - BDP.csv`, `HOGAR_BDP.csv`,
+`MIGRACION_BDP.csv` and the dwelling file. They are not in the repository; [where INE offers them, and their hashes](REPRODUCE.md#the-2018-files-from-ine).
+
 The 2018 microdata never leaves the Mac: only municipal or larger aggregates are in the repository (D-03), and every
 published cell passes the suppression rules (below), except 15 counts in the study inputs in `data/derived/`.
 
@@ -36,7 +39,8 @@ published cell passes the suppression rules (below), except 15 counts in the stu
 ## The inputs (2002)
 
 - The report's municipal tables were read from the scan into 75,468 cells; each value is confirmed by the printed
-  department total or left empty and flagged doubtful, except nine count columns with no total, where nine cells look wrong (`data/ine2002/README.md`; `docs/prereg-error-budget.md`, pre-run
+  department total or left empty and flagged doubtful, except that nine count columns belong to no row sum, so two misreads
+  that cancel would pass; nine cells there look wrong (`data/ine2002/README.md`; `docs/prereg-error-budget.md`, pre-run
   facts).
 - 74 cells of table A3 (page 89, blurry) are empty and not imputed; A3 feeds no model input (D-08).
 - 1,655 cells of five average columns are dropped because the scan lost their decimal point (D-06).
@@ -60,11 +64,12 @@ published cell passes the suppression rules (below), except 15 counts in the stu
   miss 37% to 57% of the matching arrivals in the United States in 2010–2018, or 17% to 44% if emigrants with
   no declared year or not listed are counted. These are ranges over assumptions, not confidence intervals
   (`docs/checks/undercount/README.md`). We found no source that says where the missing households left from.
+- **Women are probably missed more than men** (added 2026-12-26). Among people whom households in Guatemala listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31), but this gap is probably too wide. Households that left whole, which the census cannot list, may explain part of this, but probably not all: they would have to be roughly a third to three fifths of emigrants, against 10% to 15% (depending on the ages counted) in a three-year Mexican survey. Unlisted women and men missed by the US survey may also count; their weights are unknown. Outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval: fewer women than men left, by an uncertain margin. (`docs/checks/external-validation/`, `docs/checks/whole-households/`)
 - **People the census missed:** INE estimates that the 2018 census omitted 9% of the population, among other reasons because some private urban developments did not let it in (INE, *Estimaciones y
   proyecciones de población*, slide 13). We found no published rate by municipality. If omission was higher in cities and tied to emigration, it touches the urban association.
 - **Destination was never asked:** chapter V of the 2018 form asks each emigrant's sex, age and year of leaving only, so departures to Mexico and to the United States cannot be separated.
 - **Who left and came back** is not counted either: Part 4's rates count only people still abroad in 2018, so they are
-  lower bounds (`docs/results-part4.md` section 8).
+  probably too low (`docs/results-part4.md` section 8).
 - **Recall and listing:** emigrants without a year or not listed enter only the upper bound (D-09); early departures
   are more often forgotten or returned, so part of the rise over time is recall (`docs/results-part4.md` section 8).
 - **Traits measured in 2018:** Part 4 applies 2018 household traits to 2008–2017; size, children and schooling are
@@ -78,7 +83,7 @@ published cell passes the suppression rules (below), except 15 counts in the stu
   against INE's published tables (D-02, D-23); the dwelling file, used only for the earth-floor indicator, was not
   (D-24, D-32).
 - **Table sums:** every 2002 row meets its printed totals since 15 misread cells were corrected (D-41). Nine count
-  columns have no total to check them, and nine cells of C2 look wrong and are not corrected yet (D-42); no model uses them.
+  columns belong to no row sum, so two misreads that cancel would pass, and nine cells of C2 look wrong and are not corrected yet (D-42); no model uses them.
 - **Terms of use:** INE's terms of use for the microdata are still unchecked (D-03, open).
 - **Ecological level:** every result is about municipalities or groups, never about a person or a household.
 

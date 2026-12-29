@@ -22,8 +22,9 @@ describe("map.css", () => {
 
   it("keeps the map and legend above the step text on phones, compact enough for a 667 px screen", () => {
     const phone = css.slice(css.lastIndexOf("@media (max-width: 820px)"));
-    expect(phone).toContain(".map-pin {\n    z-index: 3;\n  }");
-    expect(phone).toContain(".map-stage {\n    max-height: 32vh;\n  }");
+    expect(phone).toContain(".map-pin {\n    z-index: 3;\n    padding-block-start: var(--space-sm);\n  }");
+    expect(phone).toContain(".map-stage {\n    max-height: calc(32vh - var(--space-sm));\n    overflow: visible;\n  }");
+    expect(phone).toContain(".map-names,\n  .map-bar-count {\n    display: none;\n  }");
     expect(phone).toContain(
       ".map-legend p,\n  .map-legend ol,\n  .map-legend ul {\n    margin-block: var(--space-xs);\n  }",
     );

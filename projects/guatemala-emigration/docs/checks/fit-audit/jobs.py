@@ -22,6 +22,14 @@ CHECKS = Path("docs/checks")
 KEY = ["modelo", "termino"]
 
 
+def has_history() -> bool:
+    """Say if the municipal-history table is on this computer: it comes from the 2018 microdata, not from a clone."""
+    if (HISTORY / "municipal_history.csv").exists():
+        return True
+    sys.stderr.write(f"municipal-history fits left out: no {HISTORY} (needs INE's 2018 microdata)\n")
+    return False
+
+
 @dataclass
 class Job:
     """One published mixed model."""
@@ -290,7 +298,7 @@ def all_jobs(scratch: Path) -> list[Job]:
         *part2_jobs(frame),
         *fold_jobs(data, geo, config, "PRED-c-fold", pred=pred[pred["modelo"] == "c"]),
         *people_jobs(frame, data),
-        *history_jobs(data, geo, config, frame),
+        *(history_jobs(data, geo, config, frame) if has_history() else ()),
         *shape_jobs(scratch),
         *sensitivity_jobs(data, geo, config),
     ]

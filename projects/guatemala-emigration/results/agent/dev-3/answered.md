@@ -37,7 +37,7 @@
 - q051: The study uses the municipality on 2002 boundaries as its unit: the 9 municipalities created after 2002 are folded into their parent municipality, giving 331 municipalities in 22 departments.
 - q051: The study's unit is the municipality on 2002 boundaries, and the 9 municipalities created after 2002 are folded into their parent (decision D-04, docs/crosswalk-check.md), yielding 331 municipalities in 22 departments.
 - q052: The multilevel model with the spatial term (c) had a municipality-weighted test mean absolute error of 2.32 percentage points on the 4 test departments (65 municipalities of San Marcos, El Progreso, Suchitepéquez and Baja Verapaz).
-- q052: On the 4 test departments, the multilevel model with the spatial term (c) scored a test MAE of 2.32 points (municipality-weighted), with a calibration slope of 0.90 and interval coverage of 97%.
+- q052: On the 4 test departments, the multilevel model with the spatial term (c) scored a test MAE of 2.32 points (municipality-weighted), with a calibration slope of [withheld] and interval coverage of [withheld].
 - q052: The test set is the 65 municipalities of San Marcos, El Progreso, Suchitepéquez and Baja Verapaz, scored against a test base rate of 4.82%.
 - q053: The department of Quetzaltenango (code 9) lists 10929 emigrants for 2013-2018.
 - q053: In the emigrants-by-department table, the department of Quetzaltenango (code 9) shows 10929 emigrants in the 2013-2018 period, alongside 4748 in 2008-2012 and 1000 not declared.

@@ -144,7 +144,8 @@ before, was removed for the same reason.
 
 **Limits, beside the numbers.**
 - Model (c) is miscalibrated on the development folds (pooled slope 0.70, outside 0.8–1.2), and its 90% intervals
-  covered 88.3% of development and 96.9% of test municipalities. The flags inherit that: a slope below 1 means
+  covered 88.3% of development and 100% of the 63 test
+  municipalities whose count is shown (D-40). The flags inherit that: a slope below 1 means
   that differences between predictions are larger than the matching differences in outcomes. Separately, the predictions
   vary less than the outcomes, so large observed shares tend to sit above their prediction (corrected 2026-12-24).
 - The intervals are wide and lopsided (they are built on the logit scale), so a flag says the gap's sign is clear,

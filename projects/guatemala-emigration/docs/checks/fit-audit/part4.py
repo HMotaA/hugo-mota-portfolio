@@ -423,6 +423,8 @@ def rows(scratch: Path, _: int = 0) -> None:
             f"{n} {old[r['names'].index(n)]:.3f} -> {new[r['names'].index(n)]:.3f}"
             for n in ("sex2", "Education", "Urban__urbana")
         ]
+        if name.rsplit("-", 1)[-1].isdigit():  # one department left out: its code never stands beside a coefficient
+            moved = []
         kind = name.split("-")[1]
         script = {
             "slope": "docs/checks/cluster-intervals/part4_fit.R",
@@ -432,7 +434,7 @@ def rows(scratch: Path, _: int = 0) -> None:
         # `corrected` only where docs/checks/part4-variance already holds the corrected fit; the maps were never redone
         verdict = {"verdict": "corrected"} if gap > LIMIT and kind != "map" else {}
         after = "; published number not corrected yet" if kind == "map" else "; corrected in docs/checks/part4-variance"
-        note = "; ".join(moved) + ("" if gap <= LIMIT else after)
+        note = ("; ".join(moved) + ("" if gap <= LIMIT else after)).removeprefix("; ")
         for part, a, b in zip(r["parts"], r["sd_published"], r["sd_best"], strict=True):
             out.append(
                 row(

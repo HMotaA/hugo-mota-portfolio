@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path[:0] = [".", "docs/checks/fit-audit"]
-from jobs import all_jobs
+from jobs import all_jobs, has_history
 
 HERE = Path("docs/checks/fit-audit")
 COLUMNS = [
@@ -40,7 +40,7 @@ def sds_differ(a: float, b: float) -> bool:
 
 
 def consequence(r: dict) -> str:
-    """Say what changes in the model's own coefficients, or in the held-out error, at the best fit."""
+    """Say what changes in the model's own coefficients at the best fit; held-out errors are given pooled only."""
     parts = []
     for t, (b, se, b2, se2) in r["own"].items():
         flips = ((b - Z * se) * (b + Z * se) > 0) != ((b2 - Z * se2) * (b2 + Z * se2) > 0)
@@ -48,9 +48,6 @@ def consequence(r: dict) -> str:
             f"{t} {b:.3f} (se {se:.3f}) -> {b2:.3f} (se {se2:.3f})"
             + ("; its 95% interval changes side of 0" if flips else "")
         )
-    if "abs_error_sum" in r:
-        a, b, n = r["abs_error_sum"]
-        parts.append(f"mean error in this department {a / n:.3f} -> {b / n:.3f} points")
     return "; ".join(parts)
 
 
@@ -242,9 +239,23 @@ def degenerate(out: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def variances(out: pd.DataFrame) -> pd.Series:
+    """Return how many variances the model of each row has, read from its formula, so that a missing one shows.
+
+    A fit with rows for its variances has as many as rows. The others are mgcv fits that nobody read: department and
+    municipality (2), with a map term 3; the negative binomial has no municipality effect (1; its slope models have 2).
+    """
+    rows = out["component"].fillna("").ne("").groupby(out["fit_id"]).transform("sum")
+    tool = out["tool"].astype(str)
+    unread = tool.str.contains("mgcv") * (2 + tool.str.contains("map term") - tool.str.contains(", nb"))
+    return rows.where(rows > 0, unread).astype(int)
+
+
 def main() -> None:
     """Write fits.csv and print the count of fits by verdict."""
     scratch = Path(sys.argv[1])
+    if not has_history():
+        raise SystemExit("fits.csv not written: it would lose the municipal-history rows")
     rows = pd.DataFrame(part4_row() + mixed_rows(scratch / "mixed") + open_rows(), columns=COLUMNS)
     more = [pd.read_csv(p) for p in sorted((scratch / "rows").glob("*.csv"))]
     out = pd.concat([rows, *more], ignore_index=True)
@@ -256,6 +267,7 @@ def main() -> None:
         raise ValueError("a row has another column or verdict")
     if out.duplicated(["fit_id", "component"]).any() or out.groupby("fit_id")["verdict"].nunique().max() > 1:
         raise ValueError("a fit has a repeated component or two verdicts")
+    out.insert(COLUMNS.index("component"), "variances", variances(out))
     out.to_csv(HERE / "fits.csv", index=False)
     sys.stdout.write(out.groupby("verdict")["fit_id"].nunique().to_string() + "\n")
 

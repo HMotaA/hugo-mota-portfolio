@@ -177,6 +177,21 @@ def _text_sources(text: str) -> list[tuple[float, str]]:
     return [(w.value * w.scale, "") for w in numbers(text)]
 
 
+def _document_evidence(result: dict[str, Any]) -> list[tuple[float, str]]:
+    """Return the numbers in the titles and texts that the document tool gives."""
+    parts = [result, *result.get("hits", []), *result.get("sections", [])]
+    return [s for p in parts for key in ("title", "snippet", "text") for s in _text_sources(str(p.get(key) or ""))]
+
+
+def _cell_evidence(column: str, value: object) -> list[tuple[float, str]]:
+    """Return what one table cell gives: its number, or the numbers in its text; a municipality code gives nothing."""
+    if column.lower() in CODE_COLUMNS or isinstance(value, bool) or value is None:
+        return []
+    if isinstance(value, int | float):
+        return [(float(value), column.lower())]
+    return _text_sources(str(value))
+
+
 def evidence(call: Call) -> list[tuple[float, str]]:
     """Return the (number, column) pairs one tool call gives as evidence.
 
@@ -187,26 +202,17 @@ def evidence(call: Call) -> list[tuple[float, str]]:
     if "error" in result:
         return []
     if name == "lookup_study":
-        parts = [result, *result.get("hits", []), *result.get("sections", [])]
-        return [s for p in parts for key in ("title", "snippet", "text") for s in _text_sources(str(p.get(key) or ""))]
+        return _document_evidence(result)
     literals = sql_literals(str(args.get("sql", ""))) if name == "query_aggregates" else set()
     if literals is None:
         return []
-    out: list[tuple[float, str]] = []
-    for row in [*result.get("rows", []), *result.get("cells", [])]:
-        for column, value in row.items():
-            if column.lower() in CODE_COLUMNS or isinstance(value, bool) or value is None:
-                continue
-            if isinstance(value, int | float):
-                out.append((float(value), column.lower()))
-            else:
-                out += _text_sources(str(value))
+    rows = [*result.get("rows", []), *result.get("cells", [])]
+    out = [s for row in rows for column, value in row.items() for s in _cell_evidence(column, value)]
     return [(v, c) for v, c in out if v not in literals]
 
 
-def matches(w: Written, source: tuple[float, str]) -> bool:
-    """Return True when the source, in the unit the text gives, rounds to the written number with the same sign."""
-    value, column = source
+def _factors(w: Written, value: float, column: str) -> list[int]:
+    """Return what the source may be multiplied by to reach the text's unit: 1 as it stands, 100 for a share."""
     small = abs(value) <= 1
     factors = []
     no_percent = column in COUNT_COLUMNS or (column in SHARE_COLUMNS and small) or (column and abs(value) > HUNDRED)
@@ -214,8 +220,14 @@ def matches(w: Written, source: tuple[float, str]) -> bool:
         factors.append(1)
     if small and not w.counted and column not in COUNT_COLUMNS | PERCENT_COLUMNS:
         factors.append(100)
+    return factors
+
+
+def matches(w: Written, source: tuple[float, str]) -> bool:
+    """Return True when the source, in the unit the text gives, rounds to the written number with the same sign."""
+    value, column = source
     half = 0.5 * 10.0**-w.decimals * (1 + 1e-9)
-    found = [value * k / w.scale for k in factors]
+    found = [value * k / w.scale for k in _factors(w, value, column)]
     return any(abs(x - w.value) <= half or (w.value > 0 and not w.positive and abs(x + w.value) <= half) for x in found)
 
 

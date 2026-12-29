@@ -77,6 +77,7 @@
 }
 
 .desk-claims {
+  margin-block: var(--space-md);
   padding-inline-start: var(--space-md);
 }
 

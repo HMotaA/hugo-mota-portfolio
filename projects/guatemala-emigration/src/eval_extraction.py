@@ -75,6 +75,14 @@ def vote3(readings: Sequence[int | None]) -> tuple[int | None, int]:
     return (value, k) if k >= 2 else (None, 0)  # noqa: PLR2004 - two of three agree
 
 
+def pages_by_stratum(pg: np.ndarray, st: np.ndarray) -> list[list[int]]:
+    """Return the sorted pages of each stratum, strata in name order; a page's stratum is that of its first cell."""
+    groups: dict[str, list[int]] = {}
+    for p in sorted(set(pg.tolist())):
+        groups.setdefault(str(st[pg == p][0]), []).append(p)
+    return [groups[g] for g in sorted(groups)]
+
+
 def page_bootstrap(
     pages: Sequence[int],
     scores: Sequence[Sequence[float]],
@@ -90,16 +98,12 @@ def page_bootstrap(
     pg = np.asarray(pages)
     mats = [np.asarray(s, dtype=float) for s in scores]
     st = np.asarray(strata) if strata is not None else np.zeros(len(pg), dtype=int).astype(str)
-    groups: dict[str, list[int]] = {}
-    for p in sorted(set(pg.tolist())):
-        groups.setdefault(str(st[pg == p][0]), []).append(p)
+    groups = pages_by_stratum(pg, st)
     cells = {p: np.flatnonzero(pg == p) for p in set(pg.tolist())}
     rng = np.random.default_rng(SEED)
     out = np.empty(RESAMPLES)
     for b in range(RESAMPLES):
-        idx = np.concatenate(
-            [cells[p] for g in sorted(groups) for p in rng.choice(groups[g], len(groups[g]), replace=True)]
-        )
+        idx = np.concatenate([cells[p] for g in groups for p in rng.choice(g, len(g), replace=True)])
         draw = [m[idx] for m in mats]
         out[b] = stat(draw) if stat else (draw[0].mean() - draw[1].mean() if len(draw) > 1 else draw[0].mean())
     return out

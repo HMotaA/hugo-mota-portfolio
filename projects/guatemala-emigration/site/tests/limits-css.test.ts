@@ -11,7 +11,7 @@ describe("limits.css", () => {
   });
 
   it("pads each method link into a target past 24 px", () => {
-    expect(css).toContain(".limits-method a {\n  display: inline-block;\n  padding-block: var(--space-xs);\n}");
+    expect(css).toContain(".limits-method a {\n  padding-block: var(--space-xs);\n}");
   });
 
   it("uses no raw colour and no accent", () => {

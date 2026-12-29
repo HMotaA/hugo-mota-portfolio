@@ -1,10 +1,11 @@
 # Repeat the published Part 4 call (src/part4_glm.R, src/part4_coef.R) without some departments; read its SDs and fREML.
-# Usage: Rscript part4_published.R train.csv out.csv left_out slope
+# Usage: Rscript part4_published.R train.csv out.csv left_out slope [extra trait]
 #   left_out: department codes joined by commas, or 0. slope: none, mujer or a 2002 input (cluster-intervals/part4_fit.R).
 # out.csv holds coefficients, SDs, the criterion and the convergence flag only.
 suppressMessages(library(mgcv))
 a <- commandArgs(TRUE)
 keys <- c("sex", "age_b", "t", "area", "ident", "size_b", "kids_b")
+if (length(a) > 4) keys <- c(keys, a[5])
 inputs <- c("Services", "Housing", "Education", "Farm", "Labour", "Age", "Urban__urbana", "Identity__maya",
             "Identity__idioma_maya", "emig_previa_1992_2002_pct", "dist_capital_km", "dist_frontera_mx_km")
 d <- read.csv(a[1])

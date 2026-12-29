@@ -390,9 +390,13 @@ def pattern_changes(a: np.ndarray, b: np.ndarray, counts: np.ndarray) -> int:
     return int(sum(match[int(i)] != j for i, j in zip(b[seen], a[seen], strict=True)))
 
 
-def home_refit(args: tuple[np.ndarray, int, int]) -> list[float]:
-    """Repeat one published bootstrap refit as published and with 25 long runs; return both agreements and the gap."""
-    counts, k, b = args
+def home_refit(args: tuple[np.ndarray, int, int, Path]) -> list[float]:
+    """Repeat one published bootstrap refit as published and with 25 long runs; keep both agreements and the gap."""
+    counts, k, b, folder = args
+    path = folder / f"k{k}-{b:03d}.json"
+    if path.exists():
+        kept: list[float] = json.loads(path.read_text(encoding="utf-8"))
+        return kept
     rng0 = np.random.default_rng(gt.child_seed(3, k - 1, len(gt.KS)))
     main = lca.fit(ht.X, counts, ht.LEVELS, k, rng0, gt.N_INIT)
     label = lca.posterior(ht.X, main["pi"], main["theta"]).argmax(axis=1)
@@ -404,17 +408,21 @@ def home_refit(args: tuple[np.ndarray, int, int]) -> list[float]:
     first = max(got, key=lambda g: g[0])[2]
     top = max((em(boot, k, rng, pair) for pair in (first, (old["pi"], old["theta"]))), key=lambda g: g[0])
     w = counts.astype(int)
-    return [lca.weighted_ari(label, few, w), lca.weighted_ari(label, top[1], w), old["ll"], top[0]]
+    out = [float(v) for v in (lca.weighted_ari(label, few, w), lca.weighted_ari(label, top[1], w), old["ll"], top[0])]
+    path.with_suffix(".part").write_text(json.dumps(out) + "\n", encoding="utf-8")
+    path.with_suffix(".part").rename(path)
+    return out
 
 
 def homes_ari(scratch: Path, processes: int) -> None:
     """Redo the stability test of three household types with better refits."""
-    c = home_counts()["2008"]
+    c, folder = home_counts()["2008"], scratch / "home_refits"
+    folder.mkdir(exist_ok=True)
     shown = pd.read_csv("reports/tipos_hogares/seleccion_k.csv").set_index("k")
     rows = []
     with ProcessPoolExecutor(processes) as pool:
         for k in (3,):  # the published choice
-            t = np.array(list(pool.map(home_refit, [(c, k, b) for b in range(gt.N_BOOT)], chunksize=5)))
+            t = np.array(list(pool.map(home_refit, [(c, k, b, folder) for b in range(gt.N_BOOT)], chunksize=5)))
             few, best = np.median(t[:, 0]), np.median(t[:, 1])
             if abs(few - shown.loc[k, "ari_mediana"]) > 1e-6:  # noqa: PLR2004
                 raise ValueError("the published stability does not come back")

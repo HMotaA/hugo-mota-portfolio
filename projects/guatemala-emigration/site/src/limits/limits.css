@@ -9,8 +9,11 @@
   margin-bottom: var(--space-xs);
 }
 
-/* Each link is at least 28 px tall (20 px of text and 8 px of padding), past the 24 px WCAG 2.2 target. */
+/* Each link is past the 24 px WCAG 2.2 target. It stays inline, so the bullet sits by a wrapped link's first line. */
+.limits-method li {
+  margin-block: var(--space-sm);
+}
+
 .limits-method a {
-  display: inline-block;
   padding-block: var(--space-xs);
 }

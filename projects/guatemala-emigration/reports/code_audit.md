@@ -1,8 +1,8 @@
 # Code audit
 
 Project: guatemala-emigration
-Commit: ee746c3a3ad7a6197e1c4ace59ed78fb7487625e
-Date: 2026-12-26
+Commit: 349345be817dee002ac7432a3d69f6d93117c546
+Date: 2026-12-28
 
 Written by code-audit's `run_audit.py`. Read the manual checklist against the code, tick each item, write the
 findings, then run `run_audit.py --verify`: it sets the result to PASS only when every check below passes or is
@@ -15,25 +15,25 @@ Result: PASS - 11 checks pass, 7 accepted; manual checklist ticked
 | # | Check | Command | Result | Detail |
 |---|---|---|---|---|
 | 1 | pyproject settings | `(settings read from pyproject.toml)` | PASS | rule groups, mypy strict, branch coverage set |
-| 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 209 files would be reformatted, 194 files already formatted |
-| 3 | ruff check | `ruff check .` | ACCEPTED | accepted (see Accepted findings); exit 1: [*] 165 fixable with the `--fix` option (758 hidden fixes can be enabled with the `--unsafe-fixes` option). |
+| 2 | ruff format | `ruff format --check .` | ACCEPTED | accepted (see Accepted findings); exit 1: 209 files would be reformatted, 228 files already formatted |
+| 3 | ruff check | `ruff check .` | ACCEPTED | accepted (see Accepted findings); exit 1: [*] 165 fixable with the `--fix` option (771 hidden fixes can be enabled with the `--unsafe-fixes` option). |
 | 4 | mypy | `mypy src` | PASS | Success: no issues found in 82 source files |
-| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 2021 passed, 20 warnings in 450.53s (0:07:30) |
+| 5 | tests and coverage | `python -m pytest tests -q --cov=src --cov-branch --cov-report=term-missing --cov-fail-under=85` | PASS | 2254 passed, 23 warnings in 826.52s (0:13:46) |
 | 6 | bandit | `bandit -r src -q -ll` | ACCEPTED | accepted (see Accepted findings); exit 1: Files skipped (0): |
 | 7 | pip-audit | `pip-audit -r requirements.txt` | ACCEPTED | accepted (see Accepted findings); exit 1: pillow 12.3.0  CVE-2026-137940 |
-| 8 | complexity | `radon cc src -s -n C` | PASS | no D or worse; 14 at grade C (each needs a reason under Manual findings) |
+| 8 | complexity | `radon cc src -s -n C` | PASS | no D or worse; 6 at grade C (each needs a reason under Manual findings) |
 | 9 | maintainability | `radon mi src -s` | PASS | reported, not a gate: 0 module(s) below grade A |
-| 10 | md fences | `python3 md_fence_check.py .claude/skills/agent-eval/SKILL.md .claude/skills/blind-read/SKILL.md .claude/skills/extrac...` | PASS | PASS  0 problem(s) in 273 file(s) |
-| 11 | repo hazards | `python3 repo_hazards.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  5 hazard(s) |
-| 12 | sql hazards | `python3 sql_hazards.py src/__init__.py src/agent_check.py src/agent_docs.py src/agent_live.py src/agent_loop.py src/a...` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  src/agent_questions.py:88: `split` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING S... |
-| 13 | workflows | `python3 workflow_check.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  .github/workflows/customer-behavior-lab.yml:23: `actions/checkout@v5` is not pinned to a full commit SHA |
+| 10 | md fences | `python md_fence_check.py .claude/skills/agent-eval/SKILL.md .claude/skills/blind-read/SKILL.md .claude/skills/extract...` | PASS | PASS  0 problem(s) in 286 file(s) |
+| 11 | repo hazards | `python repo_hazards.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  5 hazard(s) |
+| 12 | sql hazards | `python sql_hazards.py src/__init__.py src/agent_check.py src/agent_docs.py src/agent_live.py src/agent_loop.py src/ag...` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  src/agent_questions.py:88: `split` is about sampling but takes the first rows (LIMIT, head, a [:n] slice or nsmallest) and never samples: use USING S... |
+| 13 | workflows | `python workflow_check.py` | ACCEPTED | accepted (see Accepted findings); exit 1: fail  .github/workflows/customer-behavior-lab.yml:23: `actions/checkout@v5` is not pinned to a full commit SHA |
 | 14 | site typecheck | `npm --prefix site run typecheck` | PASS | > tsc -p tsconfig.json |
 | 15 | site lint | `npm --prefix site run lint` | PASS | > eslint . |
 | 16 | site test | `npm --prefix site run test` | PASS | learn more: https://vitest.dev/guide/improving-performance#test-environments |
 | 17 | site build | `npm --prefix site run build` | PASS | postbuild: 404.html, _headers |
 | 18 | site npm audit | `npm --prefix site audit --audit-level=high` | PASS | found 0 vulnerabilities |
 
-Rows-SHA256: 8f1b6eacf4c78bd1b62916fa15a3dfabc131112df8a7f221acef870d7c07bc9c (written by run_audit.py; `--verify` fails a row edited by hand)
+Rows-SHA256: 9cfe30ec3821de25b04353b57e5799618bddf4966454281b25e1b2aaa05dcab9 (written by run_audit.py; `--verify` fails a row edited by hand)
 
 ## Accepted findings
 
@@ -68,20 +68,12 @@ A failing check is accepted only with `run_audit.py --accept "bandit=why it is a
 
 One line per finding: `- file:line - rule - why it matters - fix`. Write `- none` when there are none.
 
-- src/agent_live.py:180 - complexity (radon C 17) - evidence: it gives the numbers one tool call offers as evidence, with a branch per tool and per kind of cell - split the document tool from the table tools
-- src/agent_live.py:207 - complexity (radon C 15) - matches: it tries the units a source column can be written in, then compares with rounding and sign - move the choice of units into a helper
-- src/budget_draws.py:58 - complexity (radon C 18) - draw_column: it redraws a column until its printed total is met, with a separate path for empty cells and for the last try - split the rejection loop from the share-out of the rest
-- src/suppress.py:166 - complexity (radon C 12) - check_rows: each cell can fail for a missing base or for a low count, and missing values are skipped - one helper per kind of failure
 - src/agent_check.py:64 - complexity (radon C 18) - check: it checks the short answer and every claim against the numbers of the results they cite - one helper that returns the row of a claim
 - src/agent_check.py:34 - complexity (radon C 14) - source_numbers: it returns the numbers of each JSON type, one branch per type - none needed: one return per type
-- src/eval_compensating.py:60 - complexity (radon C 15) - rate: it redraws a pair until both errors can be planted, with a limit on tries - move the draw of one planted value into a helper
 - src/eval_compensating.py:20 - complexity (radon C 11) - slip: it has one branch per kind of planted reading error - none needed: one small case per kind
-- src/eval_extraction.py:78 - complexity (radon C 11) - page_bootstrap: it groups pages by stratum, then resamples them, with an optional statistic - separate the grouping from the resampling
-- src/eval_extraction.py:127 - complexity (radon C 11) - error_type: it returns one label per kind of error, in the documented order - none needed: it was grade D and was split on 2026-12-26
-- src/eval_agent.py:113 - complexity (radon C 18) - metrics: it computes seven metrics, each with its own filter - none needed: one line per metric
-- src/eval_agent.py:79 - complexity (radon C 16) - score_one: it builds one row with twelve fields, several of them conditional - separate the text scan from the row
+- src/eval_extraction.py:131 - complexity (radon C 11) - error_type: it returns one label per kind of error, in the documented order - none needed: it was grade D and was split on 2026-12-26
+- src/eval_agent.py:123 - complexity (radon C 18) - metrics: it computes seven metrics, each with its own filter - none needed: one line per metric
 - src/agent_tools.py:87 - complexity (radon C 13) - sources: it walks the syntax tree and keeps the WITH names that are in scope at each level - none needed: split from grade D on 2026-12-26, what is left is the walk
-- src/agent_tools.py:168 - complexity (radon C 13) - query_aggregates: it refuses a query at each stage, before, during and after it runs - move the size-capped reading of rows into a helper
 - src/seed_check.py:79 - errors (arguments not counted) - this command line and sensitivity.py take a variable number of arguments and stop with an error that does not name them - check the count per mode and print the usage line
 - src/part4_bakeoff.py:91 - reproducibility (no input hash in the report) - a report file alone does not show which inputs made it; the link lives in the results docs and in inputs.json beside the saved parts - copy the hashes into each summary when it is next rebuilt
 - src/eval_svm_baseline.py:69 - tests (main never called) - its fit and read are tested on drawn crops, but main runs only from the command line on crops that are not in the repository - add a test that runs main on a few drawn crops
@@ -140,7 +132,7 @@ Would reformat: tests/test_target2018.py
 Would reformat: tests/test_themes.py
 Would reformat: tests/test_types_muni.py
 Would reformat: tests/test_vision_reader.py
-209 files would be reformatted, 194 files already formatted
+209 files would be reformatted, 228 files already formatted
 ```
 
 ### ruff check
@@ -184,8 +176,8 @@ PT018 Assertion should be broken down into multiple parts
     |
 help: Break down assertion into multiple parts
 
-Found 3262 errors.
-[*] 165 fixable with the `--fix` option (758 hidden fixes can be enabled with the `--unsafe-fixes` option).
+Found 3297 errors.
+[*] 165 fixable with the `--fix` option (771 hidden fixes can be enabled with the `--unsafe-fixes` option).
 ```
 
 ### mypy
@@ -206,7 +198,7 @@ src/lookalikes_run.py           89      1      8      1    98%   130
 src/mde.py                      51      1      6      1    96%   77
 src/part2.py                    89      1     10      1    98%   133
 src/part4_addback.py            63      1     10      1    97%   92
-src/part4_bakeoff.py            77      1     16      1    98%   102
+src/part4_bakeoff.py            80      1     16      1    98%   107
 src/part4_locked.py             40      1      4      1    95%   61
 src/part4_outputs.py            78      1     12      1    98%   108
 src/part4_robust.py             92      1     28      1    98%   138
@@ -218,8 +210,8 @@ src/reader_train.py            142      1     34      1    99%   244
 src/rebuild.py                  52      1      6      1    97%   125
 src/remittances.py              68      1      8      1    97%   103
 src/residual_checks.py          58      1      6      1    97%   83
-src/seed_check.py               88      3     14      2    95%   85-86, 124
-src/sensitivity.py              72      1     16      1    98%   136
+src/seed_check.py               91      3     14      2    95%   90-91, 130
+src/sensitivity.py              74      1     16      1    98%   140
 src/site_export.py             101      1     16      1    98%   193
 src/site_findings.py            74      1     10      1    98%   188
 src/spatial.py                  71      1      8      1    97%   96
@@ -227,16 +219,16 @@ src/spatial_refits.py           65      1     20      1    98%   88
 src/spatial_stability.py        71      1     20      1    98%   103
 src/step9.py                    79     19     10      2    76%   93-111, 115
 src/summaries.py                40      1     10      1    96%   60
-src/suppress.py                135      2     62      2    98%   68, 204
+src/suppress.py                141      2     64      2    98%   68, 216
 src/target2018.py               63      1      8      1    97%   115
 src/types_muni.py               67      1      8      1    97%   92
 src/validate_contracts.py       51      1     16      1    97%   75
 ------------------------------------------------------------------------
-TOTAL                         5395    130   1188     64    97%
+TOTAL                         5502    116   1210     64    97%
 
 28 files skipped due to complete coverage.
-Required test coverage of 85% reached. Total coverage: 97.02%
-2021 passed, 20 warnings in 450.53s (0:07:30)
+Required test coverage of 85% reached. Total coverage: 97.29%
+2254 passed, 23 warnings in 826.52s (0:13:46)
 ```
 
 ### bandit
@@ -266,7 +258,7 @@ Required test coverage of 85% reached. Total coverage: 97.02%
 --------------------------------------------------
 
 Code scanned:
-	Total lines of code: 7261
+	Total lines of code: 7432
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 
@@ -332,41 +324,30 @@ pillow 12.3.0  CVE-2026-137940
 ### complexity
 
 ```text
-src/agent_live.py
-    F 180:0 evidence - C (17)
-    F 207:0 matches - C (15)
-src/budget_draws.py
-    F 58:0 draw_column - C (18)
-src/suppress.py
-    F 166:0 check_rows - C (12)
 src/agent_check.py
     F 64:0 check - C (18)
     F 34:0 source_numbers - C (14)
 src/eval_compensating.py
-    F 60:0 rate - C (15)
     F 20:0 slip - C (11)
 src/eval_extraction.py
-    F 78:0 page_bootstrap - C (11)
-    F 127:0 error_type - C (11)
+    F 131:0 error_type - C (11)
 src/eval_agent.py
-    F 113:0 metrics - C (18)
-    F 79:0 score_one - C (16)
+    F 123:0 metrics - C (18)
 src/agent_tools.py
     F 87:0 sources - C (13)
-    F 168:0 query_aggregates - C (13)
 ```
 
 ### maintainability
 
 ```text
 src/spatial.py - A (47.22)
-src/sensitivity.py - A (40.50)
+src/sensitivity.py - A (40.20)
 src/geo2018.py - A (36.21)
 src/agent_docs.py - A (37.67)
 src/part4_score.py - A (57.76)
 src/predict_base.py - A (44.28)
-src/budget_draws.py - A (45.70)
-src/suppress.py - A (44.56)
+src/budget_draws.py - A (47.23)
+src/suppress.py - A (43.57)
 src/dataset.py - A (54.83)
 src/part4_addback.py - A (42.21)
 src/agent_check.py - A (57.30)
@@ -384,27 +365,27 @@ src/part4_data.py - A (80.25)
 src/lookalikes_run.py - A (50.51)
 src/reader_train.py - A (37.17)
 src/household_types.py - A (50.03)
-src/eval_compensating.py - A (52.95)
+src/eval_compensating.py - A (50.69)
 src/cells.py - A (48.57)
 src/validate_contracts.py - A (62.04)
 src/blind_sheets.py - A (49.35)
 src/summaries.py - A (66.44)
-src/eval_extraction.py - A (47.63)
-src/eval_agent.py - A (40.90)
+src/eval_extraction.py - A (47.11)
+src/eval_agent.py - A (41.08)
 src/compare.py - A (44.81)
 src/part2.py - A (39.25)
 src/rebuild.py - A (64.58)
 src/part4_locked.py - A (69.95)
-src/agent_tools.py - A (40.03)
+src/agent_tools.py - A (39.11)
 src/reader_model.py - A (58.24)
 src/person_years.py - A (64.03)
-src/gmm_types.py - A (47.62)
+src/gmm_types.py - A (55.53)
 ```
 
 ### md fences
 
 ```text
-PASS  0 problem(s) in 273 file(s)
+PASS  0 problem(s) in 286 file(s)
 ```
 
 ### repo hazards
@@ -469,18 +450,18 @@ FAIL  11 problem(s) in 3 workflow file(s)
 > vitest run
 
 
- RUN  v5.1.1 <project>/site
+ RUN  v5.1.1 /Users/hm/gtm-work/gate/wt/projects/guatemala-emigration/site
 
 Not implemented: Window's scrollBy() method
 Not implemented: Window's scrollBy() method
 Not implemented: Window's scrollBy() method
 
- Test Files  34 passed (34)
-      Tests  232 passed (232)
-   Start at  17:03:09
-   Duration  2.11s (environment 61%, tests 25%, import 11%, transform 2%)
+ Test Files  36 passed (36)
+      Tests  252 passed (252)
+   Start at  20:30:36
+   Duration  2.74s (environment 61%, tests 25%, import 10%, transform 3%)
 
-Environment  jsdom was created 34 times · 12.43s total, 61% of tracked time
+Environment  jsdom was created 36 times · 20.18s total, 61% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
@@ -495,7 +476,7 @@ Environment  jsdom was created 34 times · 12.43s total, 61% of tracked time
 
 vite v8.3.8 building client environment for production...
 transforming...
-✓ 60 modules transformed.
+✓ 62 modules transformed.
 rendering chunks...
 computing gzip size...
 dist/index.html                                       0.64 kB │ gzip:  0.36 kB
@@ -503,10 +484,10 @@ dist/.vite/manifest.json                              0.78 kB │ gzip:  0.27 kB
 dist/assets/ibm-plex-mono-500-latin-CqTMNBTd.woff2   10.05 kB
 dist/assets/epilogue-latin-fY6PYDfg.woff2            35.68 kB
 dist/assets/inter-latin-mqLzvy-Z.woff2               48.26 kB
-dist/assets/index-qElZqBVq.css                       16.47 kB │ gzip:  4.08 kB
-dist/assets/index-B7FUHcYk.js                       289.70 kB │ gzip: 91.39 kB
+dist/assets/index-Bdx4ye8R.css                       19.55 kB │ gzip:  4.73 kB
+dist/assets/index-C3fvvQ5m.js                       295.43 kB │ gzip: 93.42 kB
 
-✓ built in 90ms
+✓ built in 120ms
 postbuild: 404.html, _headers
 ```
 

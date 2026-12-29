@@ -140,3 +140,14 @@ the sensitivity runs (no gap in any new fit; the published side runs had lost th
   them stopped early by more than 0.1. Those are repeated first, then every fiftieth subset for the 10 models and 2 graphs. The family is `wrong` if any
   is over 0.1, and `corrected` if the page already carries the better share.
 - **Stopping time:** 19:40 instead of 19:15, because the run was interrupted (moved again, to 19:55, after a second interruption).
+
+## Clarification 3 (2026-12-26, 22:40, after a second reader's check, before the runs it names)
+
+**Known by then:** the second reader refitted 13 fits with their own code and found one missed fault: GP-MH-e_lineal-20 can score 0.141 more than published, where the
+41 starts here found 0.014. So "no better answer found" depends on the number and the range of the starts.
+- **Every Gaussian-process fold still called `ok`** is searched again from 100 more starts: 50 in the range of the first search, 50 random over the whole range the study
+  allows (each length 0.01 to 1,000, signal 1e-5 to 1e5, noise 1e-6 to 10). Limit 0.1 as before. The number of folds that change is reported whatever it is.
+- **Wording:** a fit is at the "best of N starts", never at "the best".
+- **Disclosure: the stopping time was not kept.** Clarification 2 said 19:40, then 19:55. A power cut stopped the work at 19:09, and it went on from 20:56 to 21:58. The
+  results of that time (map terms of people-target and urban-shape, step 9, part of the Gaussian processes and of the refits) were made after the time written in this rule. None was left out because
+  of what it showed.

@@ -94,6 +94,13 @@
   }
 }
 
+/* The status starts a column of its own, clear of the count that ends beside it. */
+@media (min-width: 601px) {
+  .board tr > :last-child {
+    padding-inline-start: var(--space-xl);
+  }
+}
+
 /* On phones the board keeps department, share and status; the counts stay in the map's figures table. */
 @media (max-width: 600px) {
   .board-count {

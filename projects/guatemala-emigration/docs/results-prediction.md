@@ -7,7 +7,7 @@ not used.
 
 ## Answer
 
-**In development, no model beat the baseline that uses only earlier emigration (b).** That baseline is the department's rate; a municipality's own history, tried later, does far
+**In development, no model beat the baseline that uses only earlier emigration (b).** This is fragile: without one department, boosting gains 0.73 points (0.1 to 1.2) and passes the rule (exploratory). That baseline is the department's rate; a municipality's own history, tried later, does far
 better (section "A municipality's own history"). The 4 test departments,
 opened once afterwards, **question** that finding (step 9 below). The rule needed a gain of at least 0.5 points in
 mean absolute error with a 95% interval above zero. The best gain was +0.32 points (−0.13 to +0.72, 95% interval):
@@ -144,7 +144,7 @@ suppression rule withholds them over all 65. "Calibrated" is still the pre-regis
   test departments lean towards the richer models (gradient boosting and the multilevel model)".
 - On the test departments (b) fails calibration (slope 1.46 over the 63 shown), while (c) and both GP variants pass.
   (a) also fails by the rule, but it predicts one value for every municipality, so its slope is not read.
-  This reverses the development pattern and is read only as a warning that 4 departments make calibration unstable.
+  This differs from development and is read only as a warning that 4 departments make calibration unstable.
 - No model or rule changes because of these numbers, and nothing is refitted.
 
 **Checks.**
@@ -224,9 +224,9 @@ outcome was computed; amended at 90cc498 after a restart). Development departmen
 | The department's 2002–2007 rate | 3.05 | +0.40 (−0.07 to 0.81) | yes |
 
 - **It passes the 0.5-point rule,** which no published model did in development. It also passes when households with departures in both periods are left out, +0.81 (0.38 to 1.18),
-  and for 2009–2018, +1.27 (0.63 to 1.81). The judge recomputed the main result by three other routes: errors of 1.99 to 2.04.
+  and for 2009–2018, +1.27 (0.63 to 1.81).
 - **With a place's past known, 2002 conditions do add:** the multilevel model with history misses by 1.40 points, +0.64 (0.35 to 0.94) better than history alone, and both
-  Gaussian processes pass the rule too; boosting, +0.48 (0.20 to 0.76), just does not. A simple model with
+  Gaussian processes pass the rule too (+0.63 and +0.57 at the best fits found, corrected 2026-12-26; published 0.66 and 0.58); boosting, +0.48 (0.20 to 0.76), just does not. A simple model with
   history and all 12 conditions reaches 1.46, so the gain is not only the form of the models.
 - **Nobody could have used it in 2002 or in 2008.** The history comes from the same 2018 census as the outcome. It is a benchmark, not a forecast.
 - **Uneven reporting could make part of this gain: roughly a fifth,** at the unevenness the 2018 census suggests, where 90% of municipalities list between 22% and 78% of their emigrants. It
@@ -235,7 +235,7 @@ outcome was computed; amended at 90cc498 after a restart). Development departmen
   random splits.
 - **Part of the gain is newer and more local data.** Of the 1.41 points, 0.40 comes with the department's own 2002–2007 rate and 1.01 with the municipal detail. The 2002 report gives
   no emigration by municipality. The gain is smaller without the three departments that carry most of it (0.79).
-- **What it means for "Answer" above:** no 2002 condition added detectably to the *department's* earlier emigration. The municipality's own past predicts better than either. That fits places that persist, but does not show why: distance, land or networks would leave the same trace.
+- **What it means for "Answer" above:** no 2002 condition added detectably to the *department's* earlier emigration in average error. Boosting did partly order municipalities inside departments (mean rank correlation 0.34, 0.15 to 0.52; exploratory), which (b) cannot do. The municipality's own past predicts better than either. That fits places that persist, but does not show why: distance, land or networks would leave the same trace.
 - **With that history held fixed,** the urban share keeps its association, −0.18 (−0.25 to −0.10), and it survives a Holm adjustment over six tests. Corrected for noise in the history it is −0.16 (−0.22 to −0.10). The border distance
   falls to half. Education changes sign, and the department's earlier emigration is no longer distinguishable from zero. This is another question: where emigration was higher than a place's past
   suggests. History comes after 2002, so this is not an effect of the urban share.
@@ -252,14 +252,20 @@ Gain over (b), earlier emigration alone, in points of mean absolute error:
 | (d) gradient boosting | +0.19 (−0.59 to +0.78) | +0.34 (−0.37 to +0.85) | +0.32 (−0.40 to +0.86) | +0.25 (−0.69 to +0.92) |
 | (e) Gaussian process | −0.51 (−1.26 to +0.01) | −0.56 (−1.27 to −0.05)* | −0.41 (−1.11 to +0.08) | −0.40 (−1.35 to +0.20) |
 | (e-linear) | +0.32 (−0.13 to +0.72) | +0.24 (−0.32 to +0.69) | +0.31 (−0.12 to +0.68) | +0.42 (−0.08 to +0.86) |
+| **Corrected 2026-12-26:** (c) | no change | no change | no change | +0.10 (−0.68 to +0.70)* |
+| (e), corrected | −0.47 (−1.22 to +0.06) | −0.53 (−1.24 to −0.02)* | −0.40 (−1.10 to +0.08) | −0.53 (−1.43 to +0.09) |
+| (e-linear), corrected | no change | +0.32 (−0.13 to +0.71) | no change | +0.35 (−0.23 to +0.86) |
+
+**Corrected on 2026-12-26** (`docs/checks/fit-audit/`, computed after): nine of the 162 fits of (c), (e) and (e-linear) in these runs had stopped before a better answer. The rows (c), (e) and (e-linear) are
+as published; the corrected rows have every fold at the best answer found (141 starts for each Gaussian process), and are the ones to read. No verdict changes. `reports/sensibilidad/` keeps the published values.
 
 **"No model beat (b)" held in the three runs.** No gain reaches the 0.5-point bar with an interval above 0; the largest is
-0.42 (−0.08 to 0.86), model (e-linear) in the upper-bound run.
+0.35 (−0.23 to 0.86), model (e-linear) in the upper-bound run (published as 0.42, −0.08 to 0.86).
 
-Five of the 15 gains changed (*) by the rule. For (c), the sign flips in every run, from −0.01 to between 0.03 and 0.09:
+Five of the 15 gains changed (*) by the rule. For (c), the sign flips in every run, from −0.01 to between 0.03 and 0.10 (published as 0.09):
 no signal in either. The Gaussian process (e) without split municipalities, and the one mean (a) in the upper-bound
-run, are now worse than (b) with an interval below 0. For the Gaussian process this is at the edge, not firm: with better optimised fits its interval ends at 0.00
-(`docs/checks/replication-2/`, computed after). In the main run, too, two of its 18 folds had stopped early: at their best the error is 3.91 points, not 3.95, and it still does not beat (b)
+run, are now worse than (b) with an interval below 0. For the Gaussian process this is at the edge, not firm: with every fold at the best answer found its interval ends at −0.02, and in a
+second replication at 0.00 (`docs/checks/replication-2/`, computed after). In the main run, too, two of its 18 folds had stopped early: at their best the error is 3.91 points, not 3.95, and it still does not beat (b)
 (`docs/checks/fit-audit/`). Scores, slopes and coverage are in
 `reports/sensibilidad/puntajes.csv`.
 

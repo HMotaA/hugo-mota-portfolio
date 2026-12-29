@@ -57,6 +57,30 @@ def plant_any(
     return None
 
 
+def plant_pair(
+    column: dict[str, Any],
+    values: dict[str, int],
+    neighbours: dict[str, dict[str, list[int]]],
+    errors: tuple[list[str], np.ndarray],
+    rng: np.random.Generator,
+) -> int | None:
+    """Return the column's sum with errors in two drawn cells; None when one of the two takes no error."""
+    ids = column["cell_ids"]
+    pair = [ids[int(i)] for i in rng.choice(len(ids), 2, replace=False)]
+    planted = [plant_any(values[cid], *errors, neighbours.get(cid, {}), rng) for cid in pair]
+    change = [new - values[cid] for cid, new in zip(pair, planted, strict=True) if new is not None]
+    return sum(values[c] for c in ids) + sum(change) if len(change) == len(pair) else None
+
+
+def error_kinds(type_counts: dict[str, int]) -> tuple[list[str], np.ndarray]:
+    """Return the plantable kinds of error, sorted, and the share of each."""
+    kinds = sorted(k for k, n in type_counts.items() if n > 0 and k not in SKIP)
+    if not kinds:
+        raise ValueError("no plantable error types in type_counts")
+    weights = np.array([type_counts[k] for k in kinds], dtype=float)
+    return kinds, weights / weights.sum()
+
+
 def rate(  # noqa: PLR0913 - pairs and seed are explicit for tests
     columns: Sequence[dict[str, Any]],
     values: dict[str, int],
@@ -66,11 +90,7 @@ def rate(  # noqa: PLR0913 - pairs and seed are explicit for tests
     seed: int = SEED,
 ) -> dict[str, Any]:
     """Return {pairs, unchanged, share}: planted pairs whose column sum still equals the printed check."""
-    kinds = sorted(k for k, n in type_counts.items() if n > 0 and k not in SKIP)
-    if not kinds:
-        raise ValueError("no plantable error types in type_counts")
-    weights = np.array([type_counts[k] for k in kinds], dtype=float)
-    weights /= weights.sum()
+    errors = error_kinds(type_counts)
     cols = [c for c in columns if len(c["cell_ids"]) >= 2]  # noqa: PLR2004 - a pair needs two cells
     if not cols:
         raise ValueError("no column has two cells to plant a pair in")
@@ -81,12 +101,9 @@ def rate(  # noqa: PLR0913 - pairs and seed are explicit for tests
         if draws > MAX_DRAWS_PER_PAIR * pairs:
             raise ValueError("too many redrawn pairs: the error model cannot apply to these columns")
         col = cols[int(rng.integers(len(cols)))]
-        i, j = rng.choice(len(col["cell_ids"]), 2, replace=False)
-        ids = [col["cell_ids"][int(i)], col["cell_ids"][int(j)]]
-        a, b = [plant_any(values[cid], kinds, weights, neighbours.get(cid, {}), rng) for cid in ids]
-        if a is None or b is None:
+        total = plant_pair(col, values, neighbours, errors, rng)
+        if total is None:
             continue
-        total = sum(values[c] for c in col["cell_ids"]) - values[ids[0]] - values[ids[1]] + a + b
         unchanged += int(total == col["printed_check"])
         done += 1
     return {"pairs": pairs, "unchanged": unchanged, "share": unchanged / pairs}

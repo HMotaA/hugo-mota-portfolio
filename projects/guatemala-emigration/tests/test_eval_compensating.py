@@ -71,3 +71,11 @@ def test_rate_stops_when_no_type_can_apply() -> None:
     cols = [{"cell_ids": ["a", "b"], "printed_check": 2}]
     with pytest.raises(ValueError, match="too many redrawn"):
         ec.rate(cols, {"a": 1, "b": 1}, {}, {"dropped digit": 1}, pairs=5)
+
+
+def test_a_pair_needs_both_errors() -> None:
+    """The 7 has no digit 1 to misread, so a pair with it is redrawn, never counted with one error."""
+    column = {"cell_ids": ["a", "b"], "printed_check": 17}
+    errors = ec.error_kinds({"s:1>2": 1})
+    assert ec.plant_pair(column, {"a": 10, "b": 7}, {}, errors, rng()) is None
+    assert ec.plant_pair(column, {"a": 10, "b": 71}, {}, errors, rng()) == 20 + 72

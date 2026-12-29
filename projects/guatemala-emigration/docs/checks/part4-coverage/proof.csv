@@ -1,0 +1,121 @@
+what,term,fast,exact,gap_in_se,se_ratio
+"real data, model",sex2,-1.47408,-1.47408,0.0002,1.0
+"real data, departments left out",sex2,-1.47408,-1.47408,0.0,0.9924
+"real data, model",Services,0.33086,0.3309,0.0003,0.9926
+"real data, departments left out",Services,0.33086,0.3309,0.0002,0.9997
+"real data, model",Housing,0.11919,0.11935,0.0014,0.9927
+"real data, departments left out",Housing,0.11919,0.11935,0.001,0.9994
+"real data, model",Education,0.30119,0.30151,0.0032,0.9926
+"real data, departments left out",Education,0.30119,0.30151,0.0028,0.9989
+"real data, model",Farm,0.30399,0.30414,0.0016,0.9926
+"real data, departments left out",Farm,0.30399,0.30414,0.0013,0.9989
+"real data, model",Labour,-0.00458,-0.00447,0.0015,0.9925
+"real data, departments left out",Labour,-0.00458,-0.00447,0.0015,0.9986
+"real data, model",Age,0.14921,0.14922,0.0001,0.9925
+"real data, departments left out",Age,0.14921,0.14922,0.0001,1.0002
+"real data, model",Urban__urbana,-0.33884,-0.33885,0.0001,0.9926
+"real data, departments left out",Urban__urbana,-0.33884,-0.33885,0.0,1.0003
+"real data, model",Identity__maya,0.06978,0.06972,0.0004,0.9927
+"real data, departments left out",Identity__maya,0.06978,0.06972,0.0003,1.0019
+"real data, model",Identity__idioma_maya,-0.02138,-0.02142,0.0002,0.9926
+"real data, departments left out",Identity__idioma_maya,-0.02138,-0.02142,0.0001,1.0009
+"real data, model",emig_previa_1992_2002_pct,0.52786,0.52814,0.0016,0.9941
+"real data, departments left out",emig_previa_1992_2002_pct,0.52786,0.52814,0.001,0.9995
+"real data, model",dist_capital_km,0.00497,0.00499,0.0001,0.9933
+"real data, departments left out",dist_capital_km,0.00497,0.00499,0.0001,1.0001
+"real data, model",dist_frontera_mx_km,-0.15328,-0.15302,0.0018,0.9932
+"real data, departments left out",dist_frontera_mx_km,-0.15328,-0.15302,0.0013,1.0019
+"real data, slope may differ",sex2,-1.36899,-1.36899,0.0,0.9999
+"real data, slope may differ",Education,0.40143,0.40255,0.0064,0.9863
+"real data, slope may differ",Farm,0.27172,0.27193,0.0019,0.9933
+"real data, slope may differ",Urban__urbana,-0.24105,-0.23997,0.0087,0.9889
+"simulated, arm a, dataset 90000",sex2,-1.47259,-1.47259,0.0,1.0
+"simulated, arm a, dataset 90000",Services,0.14218,0.14219,0.0001,0.9944
+"simulated, arm a, dataset 90000",Housing,0.06803,0.06802,0.0001,0.9942
+"simulated, arm a, dataset 90000",Education,0.28844,0.28852,0.0007,0.9945
+"simulated, arm a, dataset 90000",Farm,0.33757,0.33746,0.0011,0.9943
+"simulated, arm a, dataset 90000",Labour,-0.00254,-0.00262,0.001,0.9944
+"simulated, arm a, dataset 90000",Age,0.01583,0.01592,0.0007,0.9944
+"simulated, arm a, dataset 90000",Urban__urbana,-0.25877,-0.25887,0.0009,0.9945
+"simulated, arm a, dataset 90000",Identity__maya,0.32712,0.32714,0.0001,0.9943
+"simulated, arm a, dataset 90000",Identity__idioma_maya,-0.26437,-0.26413,0.0012,0.9943
+"simulated, arm a, dataset 90000",emig_previa_1992_2002_pct,0.68834,0.68831,0.0002,0.9926
+"simulated, arm a, dataset 90000",dist_capital_km,-0.08185,-0.08148,0.0027,0.9935
+"simulated, arm a, dataset 90000",dist_frontera_mx_km,-0.09195,-0.09186,0.0006,0.9935
+"simulated, arm a, dataset 90000, slope may differ",Education,0.29706,0.29708,0.0001,0.9953
+"simulated, arm a, dataset 90000, slope may differ",sex2,-1.47258,-1.47258,0.0005,1.0005
+"simulated, arm a, dataset 90001",sex2,-1.46717,-1.46717,0.0,1.0
+"simulated, arm a, dataset 90001",Services,0.49067,0.49061,0.0004,0.9956
+"simulated, arm a, dataset 90001",Housing,0.21535,0.2153,0.0005,0.9954
+"simulated, arm a, dataset 90001",Education,0.18508,0.18501,0.0007,0.9957
+"simulated, arm a, dataset 90001",Farm,0.32381,0.32364,0.0019,0.9956
+"simulated, arm a, dataset 90001",Labour,0.04388,0.04385,0.0003,0.9956
+"simulated, arm a, dataset 90001",Age,0.23319,0.23315,0.0004,0.9956
+"simulated, arm a, dataset 90001",Urban__urbana,-0.21461,-0.21481,0.002,0.9957
+"simulated, arm a, dataset 90001",Identity__maya,0.22865,0.22856,0.0005,0.9956
+"simulated, arm a, dataset 90001",Identity__idioma_maya,-0.14497,-0.14477,0.0011,0.9956
+"simulated, arm a, dataset 90001",emig_previa_1992_2002_pct,0.41017,0.41007,0.0006,0.9934
+"simulated, arm a, dataset 90001",dist_capital_km,0.01321,0.01334,0.001,0.9946
+"simulated, arm a, dataset 90001",dist_frontera_mx_km,-0.0397,-0.03984,0.0009,0.9946
+"simulated, arm a, dataset 90001, slope may differ",Education,0.20363,0.20326,0.0032,0.9974
+"simulated, arm a, dataset 90001, slope may differ",sex2,-1.47121,-1.47121,0.0001,0.9999
+"simulated, arm a, dataset 90002",sex2,-1.47236,-1.47236,0.0,1.0
+"simulated, arm a, dataset 90002",Services,0.33783,0.33808,0.0017,0.995
+"simulated, arm a, dataset 90002",Housing,0.10478,0.10487,0.0007,0.9948
+"simulated, arm a, dataset 90002",Education,0.38169,0.38184,0.0014,0.995
+"simulated, arm a, dataset 90002",Farm,0.40049,0.40055,0.0007,0.9949
+"simulated, arm a, dataset 90002",Labour,0.0167,0.01673,0.0004,0.995
+"simulated, arm a, dataset 90002",Age,0.05314,0.05317,0.0003,0.995
+"simulated, arm a, dataset 90002",Urban__urbana,-0.41368,-0.41402,0.0032,0.9951
+"simulated, arm a, dataset 90002",Identity__maya,0.16233,0.16234,0.0,0.995
+"simulated, arm a, dataset 90002",Identity__idioma_maya,0.09561,0.09567,0.0003,0.995
+"simulated, arm a, dataset 90002",emig_previa_1992_2002_pct,0.47404,0.47401,0.0002,0.9937
+"simulated, arm a, dataset 90002",dist_capital_km,0.03104,0.0312,0.0013,0.9943
+"simulated, arm a, dataset 90002",dist_frontera_mx_km,-0.08973,-0.08977,0.0004,0.9943
+"simulated, arm a, dataset 90002, slope may differ",Education,0.42025,0.42,0.0021,0.9966
+"simulated, arm a, dataset 90002, slope may differ",sex2,-1.47236,-1.47236,0.0,1.0002
+"simulated, arm c_two, dataset 90000",sex2,-1.64652,-1.64652,0.0,1.0
+"simulated, arm c_two, dataset 90000",Services,0.23655,0.23651,0.0003,0.9959
+"simulated, arm c_two, dataset 90000",Housing,0.09544,0.09505,0.0038,0.9961
+"simulated, arm c_two, dataset 90000",Education,0.24271,0.24276,0.0006,0.9958
+"simulated, arm c_two, dataset 90000",Farm,0.33708,0.33736,0.0036,0.9959
+"simulated, arm c_two, dataset 90000",Labour,-0.05323,-0.05331,0.0012,0.9958
+"simulated, arm c_two, dataset 90000",Age,0.3741,0.37395,0.0015,0.9958
+"simulated, arm c_two, dataset 90000",Urban__urbana,-0.20187,-0.20197,0.0011,0.9958
+"simulated, arm c_two, dataset 90000",Identity__maya,0.52335,0.52343,0.0005,0.9959
+"simulated, arm c_two, dataset 90000",Identity__idioma_maya,-0.5959,-0.59599,0.0005,0.9959
+"simulated, arm c_two, dataset 90000",emig_previa_1992_2002_pct,0.30012,0.3005,0.0024,0.9992
+"simulated, arm c_two, dataset 90000",dist_capital_km,-0.07739,-0.07751,0.001,0.9974
+"simulated, arm c_two, dataset 90000",dist_frontera_mx_km,-0.29349,-0.29309,0.003,0.9973
+"simulated, arm c_two, dataset 90000, slope may differ",Education,0.25964,0.25966,0.0001,0.9915
+"simulated, arm c_two, dataset 90000, slope may differ",sex2,-1.4501,-1.45011,0.0,0.9989
+"simulated, arm c_two, dataset 90001",sex2,-1.23453,-1.23453,0.0,1.0
+"simulated, arm c_two, dataset 90001",Services,0.41485,0.4147,0.0011,0.998
+"simulated, arm c_two, dataset 90001",Housing,0.06415,0.06407,0.0008,0.9982
+"simulated, arm c_two, dataset 90001",Education,0.24454,0.24471,0.0017,0.9979
+"simulated, arm c_two, dataset 90001",Farm,0.38723,0.38733,0.0012,0.998
+"simulated, arm c_two, dataset 90001",Labour,-0.02585,-0.0259,0.0007,0.9979
+"simulated, arm c_two, dataset 90001",Age,0.09847,0.09851,0.0004,0.9979
+"simulated, arm c_two, dataset 90001",Urban__urbana,-0.38993,-0.38987,0.0006,0.9979
+"simulated, arm c_two, dataset 90001",Identity__maya,0.14921,0.14922,0.0001,0.998
+"simulated, arm c_two, dataset 90001",Identity__idioma_maya,-0.04934,-0.04929,0.0003,0.998
+"simulated, arm c_two, dataset 90001",emig_previa_1992_2002_pct,0.38856,0.38857,0.0001,0.9997
+"simulated, arm c_two, dataset 90001",dist_capital_km,-0.14562,-0.14541,0.0017,0.9988
+"simulated, arm c_two, dataset 90001",dist_frontera_mx_km,-0.27551,-0.27557,0.0005,0.9988
+"simulated, arm c_two, dataset 90001, slope may differ",Education,0.19694,0.19697,0.0002,0.9962
+"simulated, arm c_two, dataset 90001, slope may differ",sex2,-1.42008,-1.42009,0.0,0.9986
+"simulated, arm c_two, dataset 90002",sex2,-1.40779,-1.40779,0.0,1.0
+"simulated, arm c_two, dataset 90002",Services,0.27541,0.27543,0.0002,0.9968
+"simulated, arm c_two, dataset 90002",Housing,-0.0058,-0.00583,0.0003,0.9968
+"simulated, arm c_two, dataset 90002",Education,0.13552,0.13556,0.0003,0.9968
+"simulated, arm c_two, dataset 90002",Farm,0.24889,0.24894,0.0005,0.9968
+"simulated, arm c_two, dataset 90002",Labour,0.10445,0.10442,0.0004,0.9968
+"simulated, arm c_two, dataset 90002",Age,0.18078,0.18078,0.0,0.9968
+"simulated, arm c_two, dataset 90002",Urban__urbana,-0.17541,-0.17544,0.0003,0.9968
+"simulated, arm c_two, dataset 90002",Identity__maya,-0.01812,-0.01806,0.0004,0.9968
+"simulated, arm c_two, dataset 90002",Identity__idioma_maya,0.16863,0.16856,0.0004,0.9968
+"simulated, arm c_two, dataset 90002",emig_previa_1992_2002_pct,0.59139,0.59141,0.0002,0.9972
+"simulated, arm c_two, dataset 90002",dist_capital_km,0.14116,0.14114,0.0002,0.997
+"simulated, arm c_two, dataset 90002",dist_frontera_mx_km,-0.14638,-0.14641,0.0002,0.997
+"simulated, arm c_two, dataset 90002, slope may differ",Education,0.229,0.22897,0.0002,0.9973
+"simulated, arm c_two, dataset 90002, slope may differ",sex2,-1.71265,-1.71265,0.0,0.9995

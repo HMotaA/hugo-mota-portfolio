@@ -1,0 +1,145 @@
+"""Households that left whole: copied figures add up, the test can come out either way, the README matches."""
+
+import importlib.util
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+HERE = Path(__file__).resolve().parent.parent / "docs/checks/whole-households"
+_spec = importlib.util.spec_from_file_location("whole_households", HERE / "account.py")
+a = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(a)
+
+
+@pytest.fixture(scope="module")
+def data():
+    return a.read()
+
+
+@pytest.fixture(scope="module")
+def table(data):
+    return pd.DataFrame(
+        [dict(survey=v, base=b) | a.try_whole(a.draws(*data, v, b)) for b in a.BASES for v in a.SURVEYS]
+    )
+
+
+def words():
+    return " ".join((HERE / "README.md").read_text(encoding="utf-8").split())
+
+
+def test_copied_figures_add_up_to_totals_printed_elsewhere(data):
+    s, _ = data
+    total = lambda i, x: a.pick(s, i, x)["value"].sum()  # noqa: E731
+    assert (total("relation", "men"), total("relation", "women")) == (170_300, 120_646)
+    assert a.pick(s, "wives", "women", "own child")["value"].sum() == 37_540
+    assert total("mothers_no_spouse", "women") == 7_299 + 7_269 + 4_451
+    assert (total("married_since_2008", "women"), total("married_since_2008", "men")) == (29_016, 19_764)
+    assert a.pick(s, "minors", "women")["value"].sum() == 18_289
+    assert a.pick(s, "minors", "men")["value"].sum() == 26_125
+    year = s[s["id"] == "trac_family_year"].groupby("measure")["value"].sum()
+    assert year.to_dict() == {"family_adult": 194_479, "family_child": 224_794, "child_alone": 253_384}
+    d = s[s["id"] == "dwellings_department"]
+    empty = d["measure"].str.startswith("empty")
+    assert (d.loc[~empty, "value"].sum(), d.loc[empty, "value"].sum()) == (3_942_042, 628_281)
+    assert not s.isna().any().any()
+    assert s["url"].str.startswith("https://").all()
+
+
+def test_families_partition_the_survey_and_the_middle_never_passes_the_most(data):
+    f = a.families(*data)
+    assert f.groupby("sex")["most"].sum().to_dict() == {"men": 170_300, "women": 120_646}
+    assert (f["middle"] <= f["most"]).all()
+    assert (f["most"] > 0).all()
+
+
+def test_a_child_under_6_only_cannot_have_been_born_before_an_entry_in_2012():
+    t = pd.DataFrame(dict(period=["2012", "2013", "2010", "2015"], value=[1, 10, 100, 1000],
+                          measure=["under 6 only", "under 6 only", "both ages", "no own child"]))  # fmt: skip
+    assert a.child_before(t) == 110
+
+
+def world(whole_women, whole_men, extra_women=0.0):
+    """A made-up country where the census misses whole households, and perhaps also women not reported."""
+    one = np.ones(100)
+    d = {("listed", "men"): 160 * one, ("listed", "women"): 40 * one}
+    d |= {(k, x): v * one for k in ("middle", "most") for x, v in (("women", whole_women), ("men", whole_men))}
+    d |= {("abroad", "women"): (40 + whole_women + extra_women) * one, ("abroad", "men"): (160 + whole_men) * one}
+    return d
+
+
+def test_the_test_finds_a_planted_answer_and_its_opposite():
+    yes, no = (pd.DataFrame([a.try_whole(world(100, 60, x))]) for x in (0, 60))
+    assert a.verdict(yes) == "enough alone"
+    assert a.verdict(no) == "not enough alone"
+    assert a.verdict(pd.concat([yes, no])) == "cannot tell"
+
+
+def test_too_many_men_is_not_enough():
+    d = world(100, 60)
+    d["middle", "men"] = d["middle", "men"] + 1
+    d["middle", "women"] = d["middle", "women"] + 50
+    assert a.try_whole(d)["p_middle_reaches"] == 0
+
+
+def test_saved_tables_are_what_the_script_makes(data, table):
+    saved = pd.read_csv(HERE / "account.csv")
+    pd.testing.assert_frame_equal(saved, table.round(4), check_dtype=False, atol=2e-4, rtol=1e-6)
+    pd.testing.assert_frame_equal(pd.read_csv(HERE / "reasons.csv"), a.reasons(*data).round(4), atol=2e-4)
+    pd.testing.assert_frame_equal(pd.read_csv(HERE / "timing.csv"), a.timing(data[1]).round(4), atol=2e-4)
+
+
+def test_the_gap_by_hand(table):
+    row = table[(table["survey"] == "average undercount") & (table["base"] == "everyone declared")].iloc[0]
+    in_us = (991_516 / 1_118_115 + 0.971) / 2
+    assert row["gap_women"] == pytest.approx(120_646 / 0.99 - row["listed_women"], rel=0.01)
+    assert row["listed_men"] + row["listed_women"] == pytest.approx(
+        180_356 * 301_069 / 229_835 * in_us * 0.9686, rel=0.01
+    )
+
+
+def test_readme_states_the_computed_numbers(data, table):
+    s, e = data
+    text = words()
+    assert a.verdict(table) == "cannot tell"
+    assert 'the verdict is "cannot tell"' in text
+    for _, r in table.iterrows():
+        assert f"{r['share_middle']:.1%}" in text
+        assert f"{r['share_most']:.1%}; {r['p_most_reaches']:.0%}" in text
+    need = [a.mix_check(s, r["target"], r["share_listed"])["needed"] for _, r in table.iterrows()]
+    assert f"{min(need):.0%} to {max(need):.0%} of all emigrants" in text
+    old = [a.mix_check(s, r["target"], r["share_listed"])["needed_15"] for _, r in table.iterrows()]
+    assert f"{min(old):.0%} to {max(old):.0%}** would be needed" in text
+    for v in a.families(s, e)[["most", "middle"]].to_numpy().ravel():
+        assert f"{v:,.0f}" in text
+    d, r = a.dwellings(s), a.arrests(s, e)
+    assert f"{d['rho']:.2f}, {d['bw_lo']:.2f} to {d['bw_hi']:.2f}" in text
+    assert round(d["excess"], -3) == 185_000
+    assert f"at most {r['early_most']:.0%}" in text
+    assert f"{r['women_in_families']:.0%} [C]" in text
+
+
+LONG = "probably not all: they would have to be roughly a third to three fifths of emigrants, against 10% to 15%"
+SHORT = "probably not all. Women whom households did not list, and men whom the US survey missed, may also matter."
+PAGES = {
+    "docs/results-part4.md": LONG,
+    "docs/data-card.md": LONG,
+    "docs/model-card.md": LONG,
+    "docs/checks/external-validation/README.md": LONG,
+    "README.md": SHORT,
+    "CHANGELOG.md": SHORT,
+    "docs/results-part2.md": SHORT,
+    "docs/checks/bias-analysis/README.md": SHORT,
+    "docs/checks/undercount/README.md": SHORT,
+    "site/src/manifest/ManifestTable.tsx": SHORT,
+}
+
+
+@pytest.mark.parametrize("name", PAGES)
+def test_every_page_carries_the_sentence_this_check_allows(name):
+    text = " ".join((HERE.parents[2] / name).read_text(encoding="utf-8").split())
+    assert PAGES[name] in text
+    assert PAGES[name] in words()
+    assert "likely reason is that the census" not in text
+    assert name.startswith("site/") or "whole-households" in text

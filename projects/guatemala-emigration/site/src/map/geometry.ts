@@ -58,6 +58,17 @@ export function centres(shapes: MapShapes, projection: GeoProjection): Map<numbe
   return new Map(shapes.departamentos.features.map((f) => [f.properties.id, path.centroid(f)]));
 }
 
+/** Department id to the height of its projected shape. */
+export function heights(shapes: MapShapes, projection: GeoProjection): Map<number, number> {
+  const path = geoPath(projection);
+  return new Map(
+    shapes.departamentos.features.map((f) => {
+      const [[, top], [, bottom]] = path.bounds(f);
+      return [f.properties.id, bottom - top];
+    }),
+  );
+}
+
 /** The y of slot i of n on the rail, evenly spaced between PAD and VIEW_HEIGHT - PAD, top to bottom. */
 export function railY(i: number, n: number): number {
   if (n < 2) return VIEW_HEIGHT / 2;

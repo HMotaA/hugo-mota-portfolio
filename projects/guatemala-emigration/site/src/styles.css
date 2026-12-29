@@ -32,6 +32,11 @@ footer,
   padding: var(--space-lg) var(--space-gutter);
 }
 
+/* The section links belong to the title: one gap between them, not the header's and their own. */
+header {
+  padding-block-end: 0;
+}
+
 /* The section links sit before main, so the skip link passes them; the space over the first section is its own. */
 .section-nav {
   padding-block-end: 0;

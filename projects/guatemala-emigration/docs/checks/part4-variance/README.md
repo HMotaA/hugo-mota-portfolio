@@ -3,10 +3,11 @@
 **What was wrong.** The model behind Part 4 has an effect for each department. In the published fit that effect had vanished, and the software still reported success. So the odds ratios of the **municipality's 2002 conditions** were wrong.
 
 **What changes:**
-- **Urban share:** 0.71 (0.59–0.86) per standard deviation, not 0.78 (0.63–0.97). With this kind of interval it now passes the adjustment for many comparisons (Holm p = 0.005; we had published 0.17).
+- **Urban share:** 0.71 (0.59–0.86) per standard deviation, not 0.78 (0.63–0.97). With this kind of interval it passes Holm (p = 0.005; we had published 0.17), but that interval assumes one association for all departments. If it may differ, it is 0.78 (0.60–1.02) and does not pass (`docs/checks/part4-coverage/`).
+- **That does not confirm it.** None of the 12 conditions passes that adjustment when each department is left out in turn, though farm work and education keep intervals that exclude 1. With 18 departments, that is the stricter test.
+- **The urban share rests on one of the 18 departments** (added 2026-12-26): without it the odds ratio is 0.82 instead of 0.71 and it no longer passes, even with the model's own interval (`docs/checks/part4-jackknife/`).
 - **The other municipal conditions** move too, housing most: 1.12 (0.90–1.41), not 1.33 (1.08–1.64).
 - **When unknown departure years are filled in, every published rate rises,** by 1% to 17%. We had said that some fell.
-- **None of the 12 conditions passes when each department is left out in turn.** With 18 departments, that is the stricter test.
 
 **What does not change:**
 - **Everything about people:** sex, age, home area, identity, household size and children, to 3 decimals.
@@ -71,7 +72,7 @@ It still passes the calibration rule, and the other two models never used this c
 
 ## How sure is the correction?
 
-- **A second program, written from scratch and run blind, agrees** (`docs/checks/part4-replication/`): SDs of 0.591 and 0.818, and the same four conditions pass Holm.
+- **A second program, written from scratch and run blind, agrees** (`docs/checks/part4-replication/`): SDs of 0.591 and 0.818, and the same four conditions pass Holm with the model's own intervals.
 - **The search kept its starting values,** 0.60 and 0.80: its last step did not improve the score by more than the noise. The second program puts the best at 0.59 and 0.82, 0.10 score units better. The coefficients differ by
   at most 0.045 standard errors. By the same exact criterion, the worst of the 18 fits that leave a department out is 0.22 units short (`docs/checks/fit-audit/`).
 - **Made-up data with known answers** (`validacion.csv`): the usual call finds a department SD of 0.46 with few rows and 0.0006 when the same data are split into many sparse rows, and says "converged" both times. The
@@ -79,7 +80,7 @@ It still passes the calibration rule, and the other two models never used this c
 - **The department SD itself is uncertain:** 95% interval 0.39 to 0.95.
 
 **The side runs were fitted again too** (`docs/checks/part4-robustness/`). What we had said about filling in the unknown departure years was wrong: every rate rises (1% to 17%), and none falls. Without the add-back, the urban share
-passes Holm and housing no longer does.
+passes Holm and housing no longer does, with the model's own intervals, which assume one association for all departments.
 
 **Not redone:** the score on the 4 departments set aside, which would mean reading the sealed file again. Those 4 are not a clean holdout.
 
@@ -115,3 +116,11 @@ in effect had none. `docs/results-part4.md` section 7 said that these variances 
 ## Can it be trusted?
 
 `validate.R`: simulated data with known SDs, once with few rows (where the usual call works) and once with every cell split into many sparse rows (where it fails). The corrected fit must give the same answer in both.
+
+## To repeat
+
+- **From a clone,** the simulated data only, from the project folder, with `DIR` an existing folder outside the repository (it needs about 0.8 GB):
+  `Rscript docs/checks/part4-variance/validate.R DIR`, then `Rscript docs/checks/part4-variance/fit.R DIR/few.csv DIR/few 0 none` and the same with `many` in place of `few`
+  (2 and 13 minutes on a busy Mac). The SDs are in `DIR/usual.csv`, `DIR/few_coef.csv` and `DIR/many_coef.csv`; compare them with `validacion.csv`.
+- **Not from a clone:** the fits on the real cells (`fit.R`, `final.R`, `search.R`, `assemble.py`, `refit_intervals.py`). Their input, called `TRAIN_CSV` or `train.csv` in the scripts, is made from
+  INE's 2018 microdata and is not in this repository. The aggregate tables here can be checked against each other.

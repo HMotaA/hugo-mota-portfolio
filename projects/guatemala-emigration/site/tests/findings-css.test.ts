@@ -17,11 +17,11 @@ describe("findings.css", () => {
     expect(css).toContain("border-bottom: 1px solid var(--rule);");
   });
 
-  it("keeps the odds ratio on one line on wide screens and lets it wrap on phones, in the last block", () => {
+  it("keeps the odds ratio on one line on wide screens and stacks the rows on phones, each value by its heading, in the last block", () => {
     expect(css).toContain(".findings-table td:nth-child(2) {\n  white-space: nowrap;\n}");
     const phone = css.slice(css.lastIndexOf("@media (max-width: 600px)"));
     expect(phone).toContain(".findings-table td:nth-child(2) {\n    white-space: normal;\n  }");
-    expect(phone).toContain("font-size: var(--font-label-size);");
+    expect(phone).toContain('.findings-table td::before {\n    content: attr(data-label) / "";');
     expect(css).not.toContain("overflow-x");
     expect(css.trimEnd().endsWith("}\n}")).toBe(true);
   });
