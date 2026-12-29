@@ -19,6 +19,7 @@ export function GalaxyCanvas({ galaxy, names, selected, onSelect, reducedMotion 
   const canvas = useRef<HTMLCanvasElement>(null);
   const typeLabels = useRef<(HTMLButtonElement | null)[]>([]);
   const tickLabels = useRef<(HTMLSpanElement | null)[]>([]);
+  const labelBox = useRef<HTMLDivElement>(null);
   const scene = useRef<GalaxyScene | null>(null);
   const selectedNow = useRef(selected);
 
@@ -48,7 +49,8 @@ export function GalaxyCanvas({ galaxy, names, selected, onSelect, reducedMotion 
       if (!live) return;
       const s = createGalaxyScene(el, galaxy, {
         reducedMotion,
-        onLabels: (types, ticks) => {
+        onLabels: (types, ticks, opacity) => {
+          if (labelBox.current) labelBox.current.style.opacity = String(opacity);
           const spots = layoutLabels(
             types,
             typeLabels.current.map(size),
@@ -89,7 +91,7 @@ export function GalaxyCanvas({ galaxy, names, selected, onSelect, reducedMotion 
         role="img"
         aria-label="31,294 bank customers as points, gathered into ten customer types. Height shows how likely each type is to say yes."
       />
-      <div className="labels">
+      <div className="labels" ref={labelBox}>
         {names.map((name, i) => (
           <button
             key={name}

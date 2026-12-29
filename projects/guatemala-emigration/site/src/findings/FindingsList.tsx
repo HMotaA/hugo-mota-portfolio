@@ -110,6 +110,7 @@ export function FindingsList({ data }: { data: Findings }) {
           "A municipality's own record of 2002–2007 does better than its department's of 1992–2002: 2.04 points of error against 3.45 (exploratory, computed after). It comes from the same 2018 census, so it is not a forecast, and uneven reporting could explain part of the gain: roughly a fifth, if reporting is as uneven as the census suggests.",
           "The finding that no model did detectably better is fragile: without one of the 18 departments, gradient boosting, refitted, gains 0.73 points (0.1 to 1.2) and passes the rule. That shows too little data, not a winner (exploratory, computed after). Gradient boosting adds up many small decision trees.",
           "The 4 test departments, opened once afterwards, question this finding, but only weakly. There gradient boosting did better by 0.79 points, over the 0.5 set in advance. By chance alone some model would pass in 30% to 63% of groups of 4 (computed after), so this names no winner.",
+          "With a municipality's own record known, the 2002 conditions do add: over the 18 departments, a model with both does 0.64 points better than the record alone (0.35 to 0.94), over the bar set in advance. It is still not a forecast, and reporting that is uneven along those conditions could look the same (exploratory, computed after).",
         ]}
         doc="results-prediction.md"
       />

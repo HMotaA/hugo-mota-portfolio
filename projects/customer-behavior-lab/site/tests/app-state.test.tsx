@@ -4,6 +4,14 @@ import { MemoryRouter, useLocation } from "react-router";
 import { describe, expect, test } from "vitest";
 import { CHAPTERS, chapterByPath } from "../src/app/chapters";
 import { parseTypeParam, useSelectedType, withType } from "../src/app/selectedType";
+import built from "../src/chapters/Built.tsx?raw";
+import meetThem from "../src/chapters/MeetThem.tsx?raw";
+import persona from "../src/chapters/Persona.tsx?raw";
+import tenKinds from "../src/chapters/TenKinds.tsx?raw";
+import trust from "../src/chapters/Trust.tsx?raw";
+import tryIt from "../src/chapters/Try.tsx?raw";
+import why from "../src/chapters/Why.tsx?raw";
+import postbuild from "../scripts/postbuild.mjs?raw";
 
 describe("chapters", () => {
   test("seven chapters in reading order with unique paths", () => {
@@ -12,12 +20,22 @@ describe("chapters", () => {
     expect(new Set(CHAPTERS.map((c) => c.path)).size).toBe(7);
   });
 
-  test("questions word for word from the plan, and which chapters are built", () => {
-    expect(CHAPTERS.map((c) => c.question)).toEqual([
-      "Who are the bank's customers?", "Who says yes?", "Why would someone still say no?",
-      "Where does the offer lose people?", "What would my offer do?", "Does it hold up?", "What's real, what's synthetic?",
+  test("the names word for word as the owner approved them (2026-12-19), one string each, and which chapters are built", () => {
+    expect(CHAPTERS.map((c) => c.title)).toEqual([
+      "Who are the customers?", "Who says yes?", "Why do they say no? AI personas answer", "Which channel reaches them?",
+      "What would my offer do?", "Did the algorithm hold up a year later?", "What's real, what's synthetic?",
     ]);
+    for (const c of CHAPTERS) expect(Object.keys(c).sort()).toEqual(["arrives", "n", "path", "title"]);
     expect(CHAPTERS.filter((c) => c.arrives === null).map((c) => c.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+  });
+
+  test("one string per chapter: every eyebrow reads its name from CHAPTERS, and so do the static page titles", () => {
+    const sources = [meetThem, tenKinds, persona, why, tryIt, trust, built];
+    sources.forEach((src, i) => {
+      expect(src).toContain(`${i + 1} · <span className="q">{chapterNumber(${i + 1}).title}</span>`);
+    });
+    expect(built).toContain("Chapter 6: {chapterNumber(6).title}</Link>");
+    for (const c of CHAPTERS) expect(postbuild).toContain(`["${c.path}", "${c.title}"]`);
   });
 
   test("chapterByPath ignores a trailing slash and knows nothing else", () => {

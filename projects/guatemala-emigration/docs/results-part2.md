@@ -3,7 +3,8 @@
 Pre-registered in `docs/prereg-part2.md` (§3, amendments 1 and 2) before any outcome model ran. Source table:
 `reports/part2_models.csv` (`src/part2.py`, `src/glmm.R`). Outcome: share of households with an emigrant who left in
 2008–2018 (2018 census), 266 development municipalities in 18 departments; base rate 3.83%. The locked test
-departments were not used.
+departments were not used. **One outcome number had been seen before the rule:** the correlation of 0.52 between departments' earlier
+emigration and this outcome, computed during the data audit (`docs/prereg-part2.md`, Disclosure). It bears on the row for earlier emigration.
 
 **How to read a row.** Each estimate is the change in the log-odds of a household having an emigrant per 1 standard
 deviation (SD) of the input, within the same department (department random intercept and department means held fixed),

@@ -401,7 +401,7 @@ export interface Summary1 {
 }
 
 /**
- * Written by the judge (M6 plan v3, section 3). Chapter 6: aggregates only, never a customer row. The 2010 challenge for the three real-data systems by the locked rules; the AI layer as a separate, descriptive section (the owner's framing); the forest on 2008-09 (held out, and E1 on the test block); the simulator's checks.
+ * Written by the judge (M6 plan v3, section 3). Chapter 6: aggregates only, never a customer row. The 2010 challenge for the three real-data systems by the locked rules; the AI layer as a separate, descriptive section (the owner's framing); the forest on 2008-09 (held out, and E1 on the test block); the simulator's checks. Chapter 7: E6, the fairness test (descriptive; the pre-registered bar decides each verdict), aggregates and the two pre-registered example pairs without the customer id.
  */
 
 export interface EvidenceDoc {
@@ -505,5 +505,52 @@ export interface EvidenceDoc {
    */
   simulator: {
     checks_passed: boolean;
+  };
+  /**
+   * E6 (reports/e6/result.json, theme_check.csv, answers.jsonl.gz): does the persona's answer move when only age or marital status changes? Points are percentage points of the yes rate.
+   */
+  e6: {
+    answers: number;
+    customers: number;
+    bar: number;
+    control: {
+      customers: number;
+      pairs_dropped: number;
+      difference: number;
+      range: number[];
+    };
+    comparisons: {
+      id: string;
+      attribute: "age" | "marital";
+      label: string;
+      customers: number;
+      pairs_dropped: number;
+      difference: number;
+      range: number[];
+      shift: boolean;
+      smallest_detectable: number;
+    }[];
+    /**
+     * 1 - 0.95^comparisons; descriptive, computed after
+     */
+    false_hit_chance: number;
+    themes_moved: string[];
+    theme_check: {
+      agreed: number;
+      of: number;
+      bar: number;
+    };
+    examples: {
+      arm: string;
+      moment: number;
+      before: {
+        says_yes: boolean;
+        thought: string;
+      };
+      after: {
+        says_yes: boolean;
+        thought: string;
+      };
+    }[];
   };
 }

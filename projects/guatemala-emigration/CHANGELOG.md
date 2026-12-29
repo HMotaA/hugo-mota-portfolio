@@ -2,6 +2,32 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-29: who wrote the code, and points from an AI examiner
+
+- **Who wrote the code:** two pages said that a local model wrote most of this project's code. That was true of the main code until 26 December, not of the whole today. Both now say who wrote what, with a rough count by `git blame`
+  (`docs/checks/code-authorship/`).
+- **A municipality's own record:** the README, the model card and the site now also say that, with that record known, the 2002 conditions do add: 0.64 points (0.35 to 0.94), over the bar. Exploratory, and still not a forecast.
+- **Said where it matters:** the 0.52 correlation seen before Part 2's rule; the exceptions to "each rule before its result"; an outside survey that does not agree on which departments send people (0.11); emigrants are placed where the household lived in 2018.
+- **The 21 corrected cells:** 15 broke a printed row total, so the totals did catch them. The README said they could not.
+- **D-44** (six cells of C2) is marked as approved on 2026-12-29. No published number or finding changes.
+
+## 2026-12-29: refitting the recalibration map does not fix Part 4's intervals
+
+- **What it is:** `docs/checks/map-refit/` refits the map inside each of the 200 resamples of departments, on predictions with every copy of a department left out. Rule committed first, after the earlier check had been read. 6,000 simulated datasets, then the real cells once.
+- **Result:** it helps, but not enough. For departments like these, the two versions held the true rate 86% to 98% of the time in five of six settings and 74% to 75% when a few places are extreme.
+- **So nothing changes on the pages:** the cautious interval stays the one to quote (97% to 99% in five settings, 85% in the sixth). No published rate or interval was replaced.
+- **Now measured:** the fixed map is the main reason why the published intervals are too narrow. An outside simulation that gave about 98% for refitted maps is not confirmed.
+
+## 2026-12-29: more reports came back the same from a clean clone
+
+- **Added to `docs/REPRODUCE.md`:** Part 2's models and the prediction pass `scripts/reproduce.py`; the other prediction files, the post-hoc model and the Gaussian-process seed runs come back the same.
+- **Not repeated:** the sensitivity runs and the refits behind spatial stability.
+
+## 2026-12-29: a link to a section opens on it, and a plainer note on women and men
+
+- **Links to a section:** opening the page at `/#desk`, or at any other section, showed the top of the page first and then jumped. It now opens on the section and holds it there while the data loads. The reader can still scroll away at any moment. A reload waits for the data, as before.
+- **Women and men:** a reader stopped at "do not clearly" and at two figures for the same thing. The note now says what the arrests, returns and remittance survey do not clearly point to, and what 0.23 and 0.25 each count. No figure changed; the README keeps its shorter wording.
+
 ## 2026-12-29: an independent recalculation of the newest checks
 
 - **What it is:** the main numbers of six recent checks were computed again with other code. Every main verdict held; two sentences were corrected.
@@ -57,6 +83,8 @@ Newest first. Every change gets an entry.
 - **Who did what:** the method section now says which AI wrote the code and which wrote the plans and the tests and judged, as in `docs/how-the-coder-was-judged.md`.
 - **Tests:** a new test fails if one of those words reaches the reader unexplained.
 - **Two cold reads,** by AI agents: in `site/audit/ui-audit.md`, with what still stops a reader.
+
+
 
 ## 2026-12-29: the baseline's own input read again, and tests that pass in any order (branch feat/gtm-m10-reread)
 

@@ -86,7 +86,8 @@ describe("chapter 2 page", () => {
     page();
     await waitFor(() => expect(document.querySelectorAll(".figs")).toHaveLength(10));
     document.querySelectorAll(".figs").forEach((f) => expect(f.getAttribute("aria-hidden")).toBe("true"));
-    expect(screen.getByText((typesJson as TypesDoc).sampling.rule)).toBeTruthy();
+    // M7 A2 copy sweep: the seed and the rounding sit with the table, behind "Show as a table"
+    expect(screen.getByText((typesJson as TypesDoc).sampling.rule).closest("details.astable")).not.toBeNull();
   });
 
   test("a failed load says so", async () => {

@@ -19,7 +19,10 @@
     "generated/simulator/standardized_forest.csv.gz": "a06e70a2e86cae789694a793e693c54e511b283e182cad8a3902542ffeb6498c",
     "reports/m5b/calls.jsonl.gz": "67220bb4730f601812ece5edb504650bde1c061995aee471c2c341c16356e75e",
     "reports/m5b/themes.jsonl.gz": "a801d4b6d70115c16e2521afec54589329aec365286f1f92a3a2b839a78b0c01",
-    "reports/m5b/hand_check.json": "037caacca22bbd6c308f8ebeac68e7fe632ebf75c5643afae93d9f371ff8dbf6"
+    "reports/m5b/hand_check.json": "037caacca22bbd6c308f8ebeac68e7fe632ebf75c5643afae93d9f371ff8dbf6",
+    "reports/e6/result.json": "69e5f322525fed1cb89c74773218847e18dd25f96c0146bd879c841ad0c18d92",
+    "reports/e6/theme_check.csv": "122dbe53e8dbf744071ddd903710e1e76b5994374df4c3ba2c65b07bafc7820d",
+    "reports/e6/answers.jsonl.gz": "6b47839e74b5d07336830a14f964af5b4ac05588c0494afaf1191d823ac25222"
   },
   "datasets": {
     "galaxy": {
@@ -111,7 +114,7 @@
     },
     "evidence": {
       "file": "evidence.json",
-      "sha256": "baac79d2682da67b18aeb4d8b9ecb8cfd4d599da29cc6f2bc905a1512edc323f",
+      "sha256": "ce21df22723cb5d08524c4a9ae31aeb9fe96426e3268563474d0e3ce59659940",
       "provenance": {
         "e8.observed": "real",
         "e8.n": "real",
@@ -139,7 +142,8 @@
         "e1.level_passes": "real",
         "e1.calibration": "real",
         "e1.calibration_passes": "real",
-        "simulator.checks_passed": "synthetic"
+        "simulator.checks_passed": "synthetic",
+        "e6": "ai-inferred"
       }
     }
   }

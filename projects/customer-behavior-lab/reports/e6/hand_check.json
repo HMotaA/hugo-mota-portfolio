@@ -1,0 +1,46 @@
+{
+ "checked": [
+  {
+   "arm": "baseline",
+   "customer": 1779,
+   "moment": 1,
+   "pass": true
+  },
+  {
+   "arm": "age-30",
+   "customer": 1779,
+   "moment": 1,
+   "pass": true
+  },
+  {
+   "arm": "baseline",
+   "customer": 2619,
+   "moment": 1,
+   "pass": false
+  },
+  {
+   "arm": "age-30",
+   "customer": 2619,
+   "moment": 1,
+   "pass": true
+  },
+  {
+   "arm": "marital-single",
+   "customer": 2619,
+   "moment": 1,
+   "pass": true
+  },
+  {
+   "arm": "baseline",
+   "customer": 2619,
+   "moment": 2,
+   "pass": true
+  },
+  {
+   "arm": "marital-single",
+   "customer": 2619,
+   "moment": 2,
+   "pass": true
+  }
+ ]
+}

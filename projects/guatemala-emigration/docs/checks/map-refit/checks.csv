@@ -1,0 +1,7 @@
+setting,datasets,failed_datasets,resamples_lost,datasets_over_10_lost,warnings,spread_at_low_end_percent,spread_at_high_end_percent,women_model_interval,median_full_map_b,median_refitted_map_b,lowest_refitted_map_b,highest_refitted_map_b,refits_under_the_point_percent
+equal,1000,0,0,0,0,5.635,0.0,95.4,0.913,0.851,-0.182,1.432,45.201
+low,1000,0,0,0,0,19.546,0.0,95.4,0.936,0.891,-0.036,1.381,45.068
+high,1000,0,0,0,0,0.865,0.03,92.9,0.848,0.765,-0.334,1.59,45.883
+heavy,1000,0,0,0,0,11.138,0.216,94.3,0.896,0.852,-0.881,1.695,47.298
+alike,1000,0,0,0,0,1.485,0.01,2.3,0.82,0.736,-0.298,1.374,45.95
+closest,1000,0,0,0,0,1.542,0.015,2.7,0.83,0.754,-0.164,1.316,45.136

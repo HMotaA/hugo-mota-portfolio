@@ -73,6 +73,8 @@ describe("Manifest", () => {
     expect(lead?.nextElementSibling?.nextElementSibling).toBe(note);
     expect(note?.textContent).toContain("0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens");
     expect(note?.textContent).toContain("Fewer women than men left, by an uncertain margin.");
+    expect(note?.textContent).toContain("a remittance survey do not clearly point to a narrower gap: counting everyone that each of them covers, they give 0.10 to 0.31");
+    expect(note?.textContent).toContain("takes the 18 departments together, so those with more departures weigh more");
     expect(note?.nextElementSibling?.className).toBe("size-warning");
     expect(container.querySelectorAll(".manifest tbody tr")).toHaveLength(10);
     expect(container.querySelectorAll(".size-warning tbody tr")).toHaveLength(3);

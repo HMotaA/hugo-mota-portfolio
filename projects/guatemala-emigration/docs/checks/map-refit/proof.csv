@@ -1,0 +1,9 @@
+setting,dataset,groups,failed,warnings,"lower end, ratio, lowest","lower end, ratio, median","lower end, ratio, highest","upper end, ratio, lowest","upper end, ratio, median","upper end, ratio, highest","log width, ratio, lowest","log width, ratio, median","log width, ratio, highest"
+closest,900000.0,286,0.0,0.0,0.988,0.998,1.022,0.987,0.998,1.012,0.978,1.0,1.011
+closest,900001.0,286,0.0,0.0,0.951,0.993,1.041,0.926,0.98,1.008,0.961,0.994,1.012
+closest,900002.0,286,0.0,0.0,0.971,0.997,1.033,0.981,0.998,1.044,0.979,1.0,1.042
+heavy,900000.0,286,0.0,0.0,1.0,1.0,1.002,1.0,1.0,1.0,0.999,1.0,1.0
+heavy,900001.0,286,0.0,0.0,0.999,1.0,1.007,0.995,1.0,1.006,0.996,1.0,1.005
+heavy,900002.0,286,0.0,0.0,1.0,1.0,1.004,0.999,1.0,1.001,0.996,1.0,1.001
+real,0.0,286,0.0,0.0,0.969,0.997,1.021,0.984,1.0,1.11,0.974,1.004,1.139
+six made-up datasets together,,1716,,,,,,,,,,1.0,

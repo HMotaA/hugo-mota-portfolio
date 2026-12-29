@@ -1,6 +1,7 @@
 """Outside sources: the copied figures add up, the methods can fail, and the README says what was computed."""
 
 import importlib.util
+import re
 from pathlib import Path
 
 import numpy as np
@@ -158,6 +159,20 @@ VERDICT = (
     "people or events, and the remittance survey asks households too. We cannot tell whether households that left "
     "whole explain the difference."
 )
+# The site says the same for a reader who has only the paragraph: what each figure counts, and no clause left hanging.
+SITE_VERDICT = (
+    "Among people whom households listed as having left in 2008-2017 and still being abroad, women's odds were 0.23 "
+    "times men's (0.17 to 0.31) in the model, 0.29 in the published rates. That 0.23 takes the 18 departments "
+    "together, so those with more departures weigh more; in the average department the model's odds were 0.25 times "
+    "(0.19 to 0.34). One US survey points to a narrower gap over 2016-2019: 0.59 for everyone, even families with "
+    "nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still "
+    "list (groups chosen after the figures were read). Border arrests, returns and a remittance survey do not clearly "
+    "point to a narrower gap: counting everyone that each of them covers, they give 0.10 to 0.31. We lean towards the "
+    "US survey, a judgement: it counts people living there, while arrests and returns count other people or events, "
+    "and the remittance survey asks households too. We cannot tell whether households that left whole explain the "
+    "difference."
+)
+SITE_NOTE = "site/src/manifest/ManifestTable.tsx"
 OLD = (
     "narrower gap, 0.59 over",
     "probably too wide",
@@ -183,13 +198,21 @@ SAYS_IT = (
 @pytest.mark.parametrize("name", SAYS_IT)
 def test_every_page_that_states_the_gap_carries_the_same_verdict(name):
     text = " ".join((HERE.parents[2] / name).read_text(encoding="utf-8").split()).replace("\u2013", "-")
-    assert VERDICT in text
+    assert (SITE_VERDICT if name == SITE_NOTE else VERDICT) in text
     if name != "CHANGELOG.md":  # it keeps the old sentence, dated
         quoted = 'This page offered "probably not all", which is stronger than its own verdict.'
         assert not [part for part in OLD if part in text.replace(quoted, "")]
     assert "too wide, because" not in text
     assert "likely reason is that the census" not in text
     assert "The gap between men and women is firm" not in text
+
+
+def test_the_site_gives_the_figures_of_the_other_pages_and_leaves_no_clause_hanging():
+    numbers = re.compile(r"\d+\.\d+|\d{4}")
+    average = ["0.25", "0.19", "0.34"]
+    site = [n for n in numbers.findall(SITE_VERDICT) if n not in average]
+    assert sorted(site) == sorted([*numbers.findall(VERDICT), "0.23"])  # 0.23 is named again beside the average
+    assert "do not clearly:" not in SITE_VERDICT
 
 
 def test_pages_quote_the_computed_shares(sources):

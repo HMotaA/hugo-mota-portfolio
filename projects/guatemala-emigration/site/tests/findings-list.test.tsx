@@ -47,6 +47,9 @@ describe("FindingsList", () => {
     expect(articles[2]?.querySelectorAll(":scope > p")[6]?.textContent).toBe(
       "The 4 test departments, opened once afterwards, question this finding, but only weakly. There gradient boosting did better by 0.79 points, over the 0.5 set in advance. By chance alone some model would pass in 30% to 63% of groups of 4 (computed after), so this names no winner.",
     );
+    expect(articles[2]?.querySelectorAll(":scope > p")[7]?.textContent).toBe(
+      "With a municipality's own record known, the 2002 conditions do add: over the 18 departments, a model with both does 0.64 points better than the record alone (0.35 to 0.94), over the bar set in advance. It is still not a forecast, and reporting that is uneven along those conditions could look the same (exploratory, computed after).",
+    );
     expect([...(articles[3]?.querySelectorAll(":scope > p:not(.finding-source)") ?? [])].map((p) => p.textContent)).toEqual(part4Lines(data.parte4));
   });
 

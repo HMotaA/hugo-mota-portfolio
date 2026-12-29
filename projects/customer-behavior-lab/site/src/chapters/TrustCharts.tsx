@@ -64,7 +64,7 @@ export function LevelChart({ e8 }: { e8: EvidenceDoc["e8"] }) {
 }
 
 /** Type by type: each scored type's real 2010 rate (its colour, a tick) against the three systems' predictions. */
-export function PerTypeChart({ e8 }: { e8: EvidenceDoc["e8"] }) {
+export function PerTypeChart({ e8, names }: { e8: EvidenceDoc["e8"]; names: Record<number, string> }) {
   const rowH = 30;
   const top = 12;
   const bottom = top + rowH * e8.types_scored.length;
@@ -76,18 +76,18 @@ export function PerTypeChart({ e8 }: { e8: EvidenceDoc["e8"] }) {
         return (
           <g key={t.type_id} className="row">
             <text className="name" x={LEFT - 12} y={y + 4} textAnchor="end">
-              Type {t.type_id} ({t.n})
+              {names[t.type_id] ?? `Type ${t.type_id}`} ({t.n})
             </text>
             <line className="real" x1={xAt(t.observed, LEFT, PLOT)} x2={xAt(t.observed, LEFT, PLOT)} y1={y - 10} y2={y + 10}
               style={{ stroke: `var(--type-${t.type_id})` }}>
-              <title>{`Type ${t.type_id}: ${pct(t.observed)} really said yes`}</title>
+              <title>{`${names[t.type_id] ?? `Type ${t.type_id}`}: ${pct(t.observed)} really said yes`}</title>
             </line>
             {SYSTEM_ORDER.map((id) => {
               const p = e8.systems.find((s) => s.id === id)?.per_type.find((x) => x.type_id === t.type_id)?.predicted;
               return p === undefined ? null : (
                 <path key={id} d={markPath(MARK[id].shape, xAt(p, LEFT, PLOT), y, 4.5)}
                   style={id === "forest" ? { fill: "none", stroke: MARK[id].color, strokeWidth: 1.5 } : { fill: MARK[id].color }}>
-                  <title>{`${systemName(id)}: ${pct(p)} predicted for type ${t.type_id}`}</title>
+                  <title>{`${systemName(id)}: ${pct(p)} predicted for ${names[t.type_id] ?? `type ${t.type_id}`}`}</title>
                 </path>
               );
             })}
@@ -151,14 +151,14 @@ export function CalibrationChart({ heldOut, testBlock }: {
         </path>
       ))}
       {testBlock.map((c, i) => (
-        <path key={`t${i}`} d={markPath("triangle", at(c.predicted), y(c.observed), 5)} style={{ fill: "var(--accent)" }}>
+        <path key={`t${i}`} d={markPath("triangle", at(c.predicted), y(c.observed), 5)} style={{ fill: MARK.forest_types.color }}>
           <title>{`${WORDS.test_block}: predicted ${pct(c.predicted)}, real ${pct(c.observed)}`}</title>
         </path>
       ))}
       <g className="legend">
         <path d={markPath("circle", size + 8, 40, 4.5)} style={{ fill: "var(--star)" }} />
         <text x={size + 18} y={44}>Held out</text>
-        <path d={markPath("triangle", size + 8, 64, 5)} style={{ fill: "var(--accent)" }} />
+        <path d={markPath("triangle", size + 8, 64, 5)} style={{ fill: MARK.forest_types.color }} />
         <text x={size + 18} y={68}>Test block</text>
         <text x={size + 2} y={96} className="note">Dashed: exact</text>
       </g>

@@ -1,5 +1,6 @@
 /** Whom to contact (decision B, chapter 5): a value-to-cost slider, and for each type contact or not, how many of the
- * 20 forests agree, the label and the type's break-even ratio. Real data (standardized); the ratio is illustrative. */
+ * 20 forests agree and the type's break-even ratio (no Robust/Leaning label here: on this page that word means the
+ * futures of the chart above, M7 A2). Real data (standardized); the ratio is illustrative. */
 import { useMemo, useState } from "react";
 import story from "../content/story.json";
 import type { EngineDoc } from "../data/schema-types";
@@ -34,7 +35,7 @@ export function WhomToContact({ block, names }: { block: EngineDoc["decision_b"]
             <span className="tname">{names[row.type_id] ?? `Type ${row.type_id}`}</span>
             <b>{row.contact ? WORDS.contact : WORDS.skip}</b>
             <span className="meta">
-              {row.label} · {WORDS.agree.replace("{n}", String(Math.round(row.agree * 20)))} ·{" "}
+              {WORDS.agree.replace("{n}", String(Math.round(row.agree * 20)))} ·{" "}
               {WORDS.break_even.replace("{r}", row.breakEven.toFixed(1))}
             </span>
           </li>

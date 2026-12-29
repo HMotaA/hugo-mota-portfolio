@@ -1,8 +1,8 @@
 5 · WHAT WOULD MY OFFER DO?
 
-How to reach this type: 200 possible futures ◇ Synthetic
+200 futures show whether one channel leads ◇ Synthetic
 
-One offer (a plain 3-month offer at 2%, sent after payday), four channels, and 200 possible futures drawn from the simulated message history. Each dot is one future's acceptance rate. The label says how often the leading channel stays within 1 point of the best: Robust (80% of futures or more), Leaning (50–80%), Depends on assumptions (under 50%). The numbers show the method, not real behaviour. Change the offer below the chart.
+One offer (a plain 3-month offer at 2%, sent after payday), four channels, and 200 possible futures drawn from the simulated message history. Each dot is one future's acceptance rate. The label says how often the leading channel stays within 1 point of the best: Robust (160 of 200 futures or more), Leaning (100 to 159), Depends on assumptions (under 100). The numbers show the method, not real behaviour. Change the offer below the chart.
 
 TYPE
 1 · Older manual workers
@@ -17,7 +17,7 @@ TYPE
 10 · Previous responders
 Run again
 
-APP PUSH LEADS FOR MARRIED GRADUATES: WITHIN 1 POINT OF THE BEST IN 98% OF 200 FUTURES (ROBUST), AS GOOD: SMS.
+App push leads for Married graduates: within 1 point of the best in 195 of 200 futures (Robust), as good: SMS.
 
 Build an offer
 the story's example
@@ -36,7 +36,7 @@ RATE
 
 Differences between offers follow this project's stated assumptions (chapter 7), not measured behaviour.
 
-AI persona answers to this call are on chapter 3.
+AI persona answers to this call are in chapter 3.
 
 Show as a table
 
@@ -44,53 +44,53 @@ White ticks are medians; the ring marks the leading channel's middle 80%. Future
 
 Whom to contact ● Real model, standardized
 
-From real data: 20 random forests, each trained on a different resample of the 2008–09 customers, estimate each type's chance of a yes, with everyone set to the same contact and campaign so the types compare fairly. Contacting a type pays when that chance times the value of a yes is more than the cost of a contact.
+From real data: 20 versions of the algorithm, each trained on a different resample of the 2008–09 customers, estimate each type's chance of a yes, with everyone set to the same contact and campaign so the types compare fairly. Contacting a type pays when that chance times the value of a yes is more than the cost of a contact.
 
-A yes is worth 20 times the cost of a contact
+A yes is worth 10 times the cost of a contact
 Illustrative: set it to your own numbers.
 1
 Older manual workers
-Contact
-Robust · 20 of 20 forests agree · pays above 15.9×
+Don't contact
+20 of 20 versions agree · worth contacting above 15.9×
 2
 Young manual workers
-Contact
-Robust · 20 of 20 forests agree · pays above 14.5×
+Don't contact
+20 of 20 versions agree · worth contacting above 14.5×
 3
 Service workers
-Contact
-Robust · 20 of 20 forests agree · pays above 14.2×
+Don't contact
+20 of 20 versions agree · worth contacting above 14.2×
 4
 Technicians
-Contact
-Robust · 20 of 20 forests agree · pays above 13.8×
+Don't contact
+20 of 20 versions agree · worth contacting above 13.8×
 5
 Missing-data group
-Contact
-Robust · 20 of 20 forests agree · pays above 12.2×
+Don't contact
+20 of 20 versions agree · worth contacting above 12.2×
 6
 Married graduates
-Contact
-Robust · 20 of 20 forests agree · pays above 13.5×
+Don't contact
+20 of 20 versions agree · worth contacting above 13.5×
 7
 Young single graduates
-Contact
-Robust · 20 of 20 forests agree · pays above 11.3×
+Don't contact
+20 of 20 versions agree · worth contacting above 11.3×
 8
 Young singles
 Contact
-Robust · 20 of 20 forests agree · pays above 9.2×
+17 of 20 versions agree · worth contacting above 9.2×
 9
 Retirees
 Contact
-Robust · 20 of 20 forests agree · pays above 6.0×
+20 of 20 versions agree · worth contacting above 6.0×
 10
 Previous responders
 Contact
-Robust · 20 of 20 forests agree · pays above 3.2×
+20 of 20 versions agree · worth contacting above 3.2×
 
-The 20 forests agree with each other on 2008–09. On 2010, the algorithm's order of the types did not hold (chapter 6).
+The 20 versions agree with each other on 2008–09. In 2010, the algorithm's order of the types did not hold (chapter 6).
 
 But a simulation is only worth something if it holds up. Did it, on a year no model saw?
 
-Chapter 6: Can we trust it? →
+Chapter 6: Did the algorithm hold up a year later? →

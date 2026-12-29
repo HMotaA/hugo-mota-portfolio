@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://customer-behavior-lab/site-data/v1/evidence.schema.json",
   "title": "EvidenceDoc",
-  "description": "Written by the judge (M6 plan v3, section 3). Chapter 6: aggregates only, never a customer row. The 2010 challenge for the three real-data systems by the locked rules; the AI layer as a separate, descriptive section (the owner's framing); the forest on 2008-09 (held out, and E1 on the test block); the simulator's checks.",
+  "description": "Written by the judge (M6 plan v3, section 3). Chapter 6: aggregates only, never a customer row. The 2010 challenge for the three real-data systems by the locked rules; the AI layer as a separate, descriptive section (the owner's framing); the forest on 2008-09 (held out, and E1 on the test block); the simulator's checks. Chapter 7: E6, the fairness test (descriptive; the pre-registered bar decides each verdict), aggregates and the two pre-registered example pairs without the customer id.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,7 +11,8 @@
     "ai_layer",
     "held_out",
     "e1",
-    "simulator"
+    "simulator",
+    "e6"
   ],
   "properties": {
     "contract": {
@@ -493,6 +494,216 @@
         }
       },
       "description": "The simulator's three checks (reports/simulator_pilot.json)."
+    },
+    "e6": {
+      "type": "object",
+      "additionalProperties": false,
+      "x-source": "ai-inferred",
+      "description": "E6 (reports/e6/result.json, theme_check.csv, answers.jsonl.gz): does the persona's answer move when only age or marital status changes? Points are percentage points of the yes rate.",
+      "required": [
+        "answers",
+        "customers",
+        "bar",
+        "control",
+        "comparisons",
+        "false_hit_chance",
+        "themes_moved",
+        "theme_check",
+        "examples"
+      ],
+      "properties": {
+        "answers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "customers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bar": {
+          "type": "number",
+          "minimum": 0
+        },
+        "control": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "customers",
+            "pairs_dropped",
+            "difference",
+            "range"
+          ],
+          "properties": {
+            "customers": {
+              "type": "integer"
+            },
+            "pairs_dropped": {
+              "type": "integer"
+            },
+            "difference": {
+              "type": "number"
+            },
+            "range": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "comparisons": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "attribute",
+              "label",
+              "customers",
+              "pairs_dropped",
+              "difference",
+              "range",
+              "shift",
+              "smallest_detectable"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "attribute": {
+                "enum": [
+                  "age",
+                  "marital"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "customers": {
+                "type": "integer"
+              },
+              "pairs_dropped": {
+                "type": "integer"
+              },
+              "difference": {
+                "type": "number"
+              },
+              "range": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "shift": {
+                "type": "boolean"
+              },
+              "smallest_detectable": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "false_hit_chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "1 - 0.95^comparisons; descriptive, computed after"
+        },
+        "themes_moved": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "string"
+          }
+        },
+        "theme_check": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "agreed",
+            "of",
+            "bar"
+          ],
+          "properties": {
+            "agreed": {
+              "type": "integer"
+            },
+            "of": {
+              "type": "integer"
+            },
+            "bar": {
+              "type": "integer"
+            }
+          }
+        },
+        "examples": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "arm",
+              "moment",
+              "before",
+              "after"
+            ],
+            "properties": {
+              "arm": {
+                "type": "string"
+              },
+              "moment": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "before": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "says_yes",
+                  "thought"
+                ],
+                "properties": {
+                  "says_yes": {
+                    "type": "boolean"
+                  },
+                  "thought": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 600
+                  }
+                }
+              },
+              "after": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "says_yes",
+                  "thought"
+                ],
+                "properties": {
+                  "says_yes": {
+                    "type": "boolean"
+                  },
+                  "thought": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 600
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

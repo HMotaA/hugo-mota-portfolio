@@ -94,6 +94,50 @@ for (const [w, h] of [
   }
 }
 
+// The page used to show its top and then jump: a layout shift of up to 0.97. What is left, under 0.07, is a line at a
+// section's edge making room for data. 0.1 is the limit for a good page (web.dev/cls).
+for (const [w, h] of [[375, 812], [768, 1024], [1280, 800]] as const) {
+  for (const late of ["nothing", "tablero", "mesa"]) {
+    test(`an address with a section opens on it at ${w} px, with no jump, ${late} late`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.route(new RegExp(`${late}\\.json$`), async (route) => {
+        await new Promise((r) => setTimeout(r, 400));
+        await route.continue();
+      });
+      await page.addInitScript(() => {
+        const seen = window as unknown as { shift: number; away: number[] };
+        seen.shift = 0;
+        seen.away = [];
+        new PerformanceObserver((list) => {
+          for (const e of list.getEntries()) seen.shift += (e as unknown as { value: number }).value;
+        }).observe({ type: "layout-shift", buffered: true });
+        const look = () => {
+          const desk = document.getElementById("desk");
+          const bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+          if (desk) seen.away.push(Math.abs(Math.round(desk.getBoundingClientRect().top - bar)));
+          requestAnimationFrame(look);
+        };
+        requestAnimationFrame(look);
+      });
+      await page.goto("/#desk");
+      await loaded(page);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(300);
+      const seen = await page.evaluate(() => {
+        const { shift, away } = window as unknown as { shift: number; away: number[] };
+        return { shift, away: Math.max(...away), frames: away.length };
+      });
+      expect(seen.frames).toBeGreaterThan(5);
+      expect(seen.away).toBeLessThanOrEqual(1);
+      expect(seen.shift).toBeLessThan(0.1);
+      // What was kept out of sight while the page opened is back.
+      await expect(page.locator("[data-opening]")).toHaveCount(0);
+      await expect(page.locator("#findings")).toBeVisible();
+      await expect(page.locator("footer")).toBeVisible();
+    });
+  }
+}
+
 test("a cold load with a hash leaves a reader who has already scrolled where they are", async ({ page }) => {
   let release: () => void = () => undefined;
   const held = new Promise<void>((r) => (release = r));
@@ -105,11 +149,15 @@ test("a cold load with a hash leaves a reader who has already scrolled where the
   await expect(page.locator(".desk-ticket")).toHaveCount(12);
   await page.mouse.move(200, 200);
   await page.mouse.wheel(0, 120);
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+  // The page opens on the section, so what must hold is what the reader has before their eyes, not the page's offset.
+  const top = () => page.locator("#desk").evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  await expect.poll(top).toBeLessThan(-20);
+  await page.waitForTimeout(300);
+  const left = await top();
   release();
   await loaded(page);
   await page.waitForTimeout(300);
-  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(400);
+  expect(Math.abs((await top()) - left)).toBeLessThanOrEqual(1);
 });
 
 for (const [id, heading] of [

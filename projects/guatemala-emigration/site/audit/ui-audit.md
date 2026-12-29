@@ -237,3 +237,14 @@ the agent at 390x664 and 1280x720. **Not run again:** Lighthouse, layout with te
 does the same, so its earlier audit missed it: the shift depends on when the data arrives. A normal load shifts 0.000. Not fixed here.
 
 Not run: Lighthouse, a cold read of the joined page, a screen reader.
+
+## 2026-12-29: a link to a section, and the note on women and men
+
+The open point above is closed for a followed or typed link. The page used to show its top and then jump to the section; it now opens on the section, before
+anything is painted, and holds it there while the data loads. Chromium counted part of the old shift because the page scrolled and grew in the same frame, but
+the jump was also there to see. Measured at 8 widths from 320 to 1440 px, for each section, with the data on time and with the board 0.4 s late:
+at `/#desk` at most 0.059, at any section at most 0.064. What is left is a line at a section's edge making room for data.
+Until the section is in place, what comes after it, below the screen, is hidden; any scroll, key or touch ends that at once.
+
+**Open:** a reload waits for the data, as before, and can still shift. In a browser that does not keep the view when content above grows, scrolling during the
+first second can still move the text; Safari and Firefox were not tried.

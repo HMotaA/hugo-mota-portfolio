@@ -120,7 +120,7 @@ def test_part4_ranges_are_said_to_be_too_narrow() -> None:
     assert "{:.2f} ({:.2f} to {:.2f})".format(*odds) in words(WORDS)
     women = pd.read_csv(CHECKS / "part4-variance/pendientes.csv").set_index("termino").loc["sex2"]
     average = "{:.2f} times ({:.2f} to {:.2f})".format(*women[["or", "or_inf", "or_sup"]])
-    assert f"{average} in the average department" in words("site/src/manifest/ManifestTable.tsx")
+    assert f"in the average department the model's odds were {average}" in words("site/src/manifest/ManifestTable.tsx")
     assert "too narrow" in words("site/src/manifest/ManifestTable.tsx")
 
 

@@ -59,7 +59,7 @@ const people = () => Array.from(document.querySelectorAll<HTMLElement>(".people 
 describe("chapter 3, the AI personas", () => {
   test("question, heading with the AI badge, the approved lede, and the honest line at the top", async () => {
     page("/persona?type=9");
-    expect(screen.getByText("Why would someone still say no?")).toBeTruthy();
+    expect(screen.getByText("Why do they say no? AI personas answer")).toBeTruthy();
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1.textContent).toBe(`${story.persona.h1} ✦ AI`);
     expect(h1.querySelector('.chip[data-source="ai-inferred"]')).not.toBeNull();
@@ -81,7 +81,7 @@ describe("chapter 3, the AI personas", () => {
     expect(people().map((p) => p.querySelector("h3")?.textContent)).toEqual([
       "Customer #8951 60, retired, married, professional course",
       "Customer #20354 58, retired, married, university degree",
-      "Customer #37425 66, retired, unknown, 9 years of school",
+      "Customer #37425 66, retired, marital status unknown, 9 years of school",
       "Customer #38007 71, retired, married, 4 years of school",
     ]);
   });

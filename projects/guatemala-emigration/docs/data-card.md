@@ -72,6 +72,8 @@ published cell passes the suppression rules (below), except in the study inputs 
   probably too low (`docs/results-part4.md` section 8).
 - **Recall and listing:** emigrants without a year or not listed enter only the upper bound (D-09); early departures
   are more often forgotten or returned, so part of the rise over time is recall (`docs/results-part4.md` section 8).
+- **Place is where the household lived in 2018** (`docs/plan-emigration-drivers.md` §6b). If a household moved inside Guatemala after someone left, that emigrant is counted in the new place and set beside its 2002 conditions.
+  How often this happened was not measured; moves to towns would touch the urban association.
 - **Traits measured in 2018:** Part 4 applies 2018 household traits to 2008–2017; size, children and schooling are
   measured after people left (`docs/results-part4.md` section 8).
 - **2018 geography for 2002 inputs:** centres are one point per populated place and distances are 2018 measurements
