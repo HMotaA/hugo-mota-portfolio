@@ -1,0 +1,90 @@
+# Rule: how far can Part 4's intervals be trusted with 18 departments?
+
+Written on 2026-12-26, before any simulated interval was compared with its truth. All of Part 4's real results were
+already known, so this is **descriptive, computed after**.
+
+## Already known when this was written
+
+- The corrected fit (`docs/checks/part4-variance/`): department SD 0.59 (0.39 to 0.95), municipality SD 0.82. Four conditions
+  pass Holm with the model's normal interval, two with t on 17 degrees of freedom, none with departments left out.
+- Slopes fitted one at a time differ by department with an SD of 0.56 (women), 0.56 (education), 0.24 (farm work) and
+  0.25 (urban share). The exact likelihood gains 2,655, 12.2, 2.0 and 1.3 units: certain for women and education, likely
+  or possible for the other two.
+- The same exercise for Part 2 (`docs/checks/interval-coverage/`): the published normal interval was too narrow when
+  slopes differ; the interval with a slope that may differ (t17) held for the urban share.
+- Seen of this simulation: the fast fitter against the exact fits of the real data (at most 0.009 standard errors apart),
+  and the time, SDs and departures of 8 trial datasets (numbers 90001 to 90004). No coverage was looked at.
+- Expected, so that it can be wrong: the two distances vary mostly between departments, and with 12 conditions only
+  18 − 1 − 12 = 5 degrees of freedom are left there. The normal interval should do worst for them.
+
+## What is simulated
+
+**Real and fixed:** 2,278,657 cells, 86,968,189 person-years, 18 departments, 266 municipalities, all traits and conditions.
+**Drawn anew each time:** department effects, municipality effects, departments' own slopes, and the departures of every cell
+(binomial). **True values:** the coefficients of `docs/checks/part4-replication/coefficients.csv`.
+
+| Arm | Department SD | Municipality SD | Slopes that differ | Tails | True associations |
+|---|---|---|---|---|---|
+| `a` | 0.59 | 0.82 | none | normal | all, as published (corrected) |
+| `b_low` | 0.39 | 0.82 | none | normal | same |
+| `b_high` | 0.95 | 0.82 | none | normal | same |
+| `c` | 0.59 | 0.82 | women 0.56, education 0.56, farm work 0.24, urban share 0.25, all at once | normal | same |
+| `c_two` | 0.41 | 0.75 | women 0.56, education 0.56 (the SDs of education's own slope fit) | normal | same |
+| `d` | 0.59 | 0.82 | none | department effects from a t with 3 degrees of freedom, same SD | same |
+| `e` | 0.59 | 0.82 | none | normal | none of the 12 |
+| `e_slopes` | 0.59 | 0.82 | as `c`, around an average of 0 | normal | none of the 12 |
+| `f_four` | 0.59 | 0.82 | none | normal | only earlier emigration, education, farm work, urban share |
+| `h_hard` | 0.59 | 0.82 | as `c` | department, municipality and slopes all t with 3 degrees of freedom | as published |
+
+The four slope SDs were estimated one at a time, so `c`, with all at once, is harsher than the data; `c_two` is milder.
+**The truth** is the coefficient itself; where slopes differ, the average over the population the 18 departments come from.
+
+## Intervals (95%), for women against men and each of the 12 conditions
+
+1. The model's own, normal (published).
+2. The model's own, t with 17 degrees of freedom.
+3. Departments left out one at a time (jackknife centred on the full estimate), t17.
+4. A slope that may differ by department, for that term only, t17.
+5. Reserve, for the conditions where 1 to 4 fail: the model's own with t on 5 degrees of freedom.
+6. The faulty fit: the same model with the department SD held at 0.02, normal. **It should cover badly.**
+
+All variances are estimated again in every fit. A dataset whose fit fails is kept, counted, and scored as a miss.
+
+## Size, seeds, time
+
+- **1,000 datasets per arm** first, in the order a, c, b_high, e, c_two, b_low, d, e_slopes, f_four, h_hard. Then up to **2,000**
+  in the same order while time lasts: no new chunk after 23:30 local time. The number never depends on a result.
+- Monte Carlo 95% error at a coverage of 95%: ±1.4 points with 1,000, ±1.0 with 2,000.
+- Measured cost: about 1.7 s per dataset on one core, 0.5 GB; 4 processes.
+- Seed of dataset `i` of an arm: `SeedSequence([20261226, 4, arm code, i])`; the codes are in `run.py`. `run.py rebuild` makes
+  any dataset again.
+- **Fitter:** `fitter.py`, the PQL-REML that mgcv's `bam` uses, from totals. `prove.py` compares it with the exact Laplace fits
+  on the real data and on 6 simulated datasets. If a gap is over 0.05 standard errors, or an error differs by over 5%, for any
+  of the 13 terms, nothing is read until the reason is found.
+- **Two shortcuts:** the fits without a department and the conditions' slopes reuse the full fit's linearisation. `prove.py` covers both.
+
+## How it will be read
+
+**First, can the simulation be believed?** In arm `a`, women against men with the model's normal interval must cover 93.5% to
+96.5% (there the model is exactly true), the average SDs must be near the true ones, and the faulty fit must cover under
+90% for at least one condition. If not, nothing else is read until the reason is found.
+
+**An interval stands for a term** if it covers at least 93% in every arm that matches what the data suggest: `a`, `b_low`,
+`b_high`, `c`, `c_two`, `d`. `h_hard` is reported and does not decide. An interval over 97% is called wide, not wrong.
+
+**Which to quote, term by term:** the narrowest (median width in `c`) of intervals 1 to 4 that stand. If none stands, the reserve
+(5) if it does. If that fails too, the one whose worst coverage is highest, and the README says that no interval keeps its
+promise there. A coverage whose Monte Carlo interval crosses 93% is called a near thing.
+
+**For one simple sentence to readers:** if a single interval stands for all 12 conditions, it is recommended for the whole table, even
+if another is narrower for some.
+
+**Holm over the 12:**
+- It keeps its promise with an interval if at most 5% of the datasets of `e` and `e_slopes` have any false finding, allowing for Monte
+  Carlo error; above 7% it is called broken. The same share is computed in every arm from the estimates minus their truth.
+- How often it misses: in `a` and `c`, the share of datasets in which each of the four published conditions passes, any of them, and all.
+- If the intervals that keep the promise find none of the four in half the datasets or more, the README says that "none passes when
+  departments are left out" is weak evidence that nothing is there.
+- Power is compared only between intervals that keep their promise.
+
+**What changes in the text:** exact replacement sentences go in the README. No results document is edited here.
