@@ -110,3 +110,20 @@ def test_summarise_keeps_own_terms_and_applies_the_stability_rule() -> None:
     assert out.loc[0, "ic_inf"] == pytest.approx(0.4 - 1.959963984540054 * 0.1)
     assert out.loc[2, "etiqueta"] == "efecto total, dentro de departamentos (directo, con emigración previa)"
     assert out.loc[0, "etiqueta"] == "asociación ajustada, dentro de departamentos"
+
+
+def test_subsets_come_from_seed_stream_2() -> None:
+    """The 200 of the 816 triples are those that stream 2 of the master seed draws."""
+    triples = [(a, b, c) for a in range(1, 19) for b in range(a + 1, 19) for c in range(b + 1, 19)]
+    stream = np.random.SeedSequence(20261208, spawn_key=(2,))
+    pick = np.random.default_rng(stream).choice(816, 200, replace=False)
+    assert p.subsets(list(range(1, 19)), 200, 3, 20261208) == [triples[i] for i in sorted(pick)]
+
+
+def test_a_sign_kept_in_exactly_80_percent_of_the_refits_is_stable() -> None:
+    """The rule is at least 80%: 8 of 10 refits pass, 7 of 10 do not."""
+    main = pd.DataFrame({"modelo": ["Farm"], "termino": ["Farm"], "estimado": [0.4], "ee": [0.1]})
+    for kept, stable in ((8, True), (7, False)):
+        subs = [main.assign(estimado=0.2 if i < kept else -0.2) for i in range(10)]
+        out = p.summarise(main, subs, [("Farm", ["Farm"])])
+        assert (out.loc[0, "signo_estable"], bool(out.loc[0, "estable"])) == (kept / 10, stable)

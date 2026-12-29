@@ -151,3 +151,17 @@ still pass (+0.036 point against a limit of 0.1). Four corrected cells (D1, Hueh
 labels, out of about 48,000 cells on the training pages; the network was not retrained.
 **Re-scored.** No. All candidates keep their published scores, by the plan Hugo approved on 2026-12-24
 (`docs/plans/REVIEW-FIXES.md`, decision 3): scoring again after seeing the answers would be weaker evidence.
+
+## Amendment 2 — 2026-12-26, after results
+
+**What happened.** Six more cells of the 2002 report were corrected (`docs/rule-row-totals.md`, Amendment 1; D-44), so the answer
+key this rule pins, `data/cells/index.jsonl`, has changed again. The network's own readings are part of the evidence for them.
+**Change.** The rule text, the sets and the bars stay as they are. The file goes from SHA-256
+0892693e79d81bfdeae57ca4b3c7548da3902c13ad6078fe6db4b702c3414935 (Amendment 1) to
+65881e659cb823226699c2d162c76e3cc88ad754cbf8128b72d1126d485d7007.
+**Disclosed.** All results had been seen. One corrected cell was scored here (C2, Jutiapa, row 15), and every seed had read
+the corrected value. With the 15 cells of Amendment 1, the network's 28 wrong would be 26 of 2,500: 1.04%, upper end 1.52%, against bars
+of 1.0% and 1.5%, so R1 is still a miss. The gap is now one cell, and the repeat of seed 1, which the rule does not read for R1, would be on the
+bar (25 wrong). R4 would still pass (+0.038 point against a limit of 0.1). No corrected cell was a training label.
+**Re-scored.** No. All candidates keep their published scores, as in Amendment 1. Correcting a key with the help of the
+network that is scored on it favours the network, one more reason not to use the new count.

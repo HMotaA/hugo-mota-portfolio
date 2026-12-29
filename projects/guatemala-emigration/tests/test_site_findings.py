@@ -122,7 +122,7 @@ def test_types() -> None:
             {"entrada": "C", "tipo_1": 0.5, "tipo_2": -0.5},
             {"entrada": "D", "tipo_1": -1.0, "tipo_2": 0.0},
         ],
-        "razon": {"valor": 2.11, "ic": [0.91, 3.61], "departamentos": [5, 9]},
+        "razon": {"valor": 2.11, "ic": [0.91, 3.61]},
     }
 
 
@@ -152,7 +152,7 @@ def test_findings_on_the_committed_reports() -> None:
         "ganador": "logistica",
         "urbana_holm": 0.00543,
     }
-    assert out["tipos"]["razon"] == {"valor": 2.11, "ic": [0.91, 3.61], "departamentos": [5, 9]}
+    assert out["tipos"]["razon"] == {"valor": 2.11, "ic": [0.91, 3.61]}
     # education: past 1.96 on the Delaunay graph (2.36), short of it on the k = 5 graph
     assert [abs(r["z_espacial_knn5"]) >= 1.96 for r in out["se_sostiene"]] == [True, False, False, False]
     assert out["remesas"] == {

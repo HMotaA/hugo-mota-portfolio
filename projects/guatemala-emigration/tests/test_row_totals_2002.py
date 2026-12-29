@@ -1,6 +1,7 @@
 """Every 2002 municipal row adds up to its printed totals (docs/rule-row-totals.md, F23 and F32)."""
 
 import csv
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -9,6 +10,8 @@ import pytest
 HERE = Path(__file__).resolve().parents[1]
 INE = HERE / "data/ine2002"
 CORRECTIONS = INE / "correcciones_filas_2002.csv"
+COLUMN_CORRECTIONS = INE / "correcciones_columnas_2002.csv"  # Amendment 1: columns without a row total
+SEEDS = ("seed1", "seed2", "seed3")
 LONG = INE / "censo2002_municipios_formato_largo.csv"
 TABLES = sorted(p.name.split("_")[1] for p in INE.glob("cuadro_*_municipios.csv"))
 N_IDENTITIES = 41
@@ -88,8 +91,9 @@ def test_wide_and_long_files_agree() -> None:
 
 def test_columns_still_add_up_after_the_corrections() -> None:
     """In each corrected column the municipalities still sum to the department, and the changes cancel out."""
-    fixes = pd.read_csv(CORRECTIONS)
-    assert len(fixes) == 15
+    rows, columns = pd.read_csv(CORRECTIONS), pd.read_csv(COLUMN_CORRECTIONS)
+    assert (len(rows), len(columns)) == (15, 6)
+    fixes = pd.concat([rows, columns])
     assert not fixes.duplicated(["cuadro", "departamento", "fila"]).any()
     assert (fixes["valor"] != fixes["valor_anterior"]).all()
     net = (fixes["valor"] - fixes["valor_anterior"]).groupby([fixes[k] for k in KEY if k != "fila"]).sum()
@@ -104,8 +108,11 @@ def test_corrections_are_in_the_long_file_and_marked() -> None:
     """Each corrected cell holds the new value, says it was corrected, and no other cell says so."""
     with LONG.open(encoding="utf-8", newline="") as f:
         marked = {tuple(r[k] for k in KEY): r["valor"] for r in csv.DictReader(f) if "corregido" in r["estado"]}
-    with CORRECTIONS.open(encoding="utf-8", newline="") as f:
-        assert marked == {tuple(r[k] for k in KEY): r["valor"] for r in csv.DictReader(f)}
+    listed = {}
+    for path in (CORRECTIONS, COLUMN_CORRECTIONS):
+        with path.open(encoding="utf-8", newline="") as f:
+            listed |= {tuple(r[k] for k in KEY): r["valor"] for r in csv.DictReader(f)}
+    assert marked == listed
 
 
 def test_both_blind_readers_gave_the_corrected_value() -> None:
@@ -119,3 +126,38 @@ def test_both_blind_readers_gave_the_corrected_value() -> None:
     differ = reads[(reads["lector_a"] != reads["valor_publicado"]) | (reads["lector_b"] != reads["valor_publicado"])]
     assert (differ["grupo"] == "objetivo").sum() == 15
     assert (differ["grupo"] == "control").sum() == 1
+
+
+def backed(cell: dict[str, str], reads: dict[tuple[str, ...], dict[str, str]], nets: list[dict[str, int]]) -> bool:
+    """Say whether Amendment 1 lets one cell change: two blind readers and every network seed give the new value."""
+    key = tuple(cell[k] for k in KEY)
+    new, read = cell["valor"], reads.get(key, {})
+    blind = read.get("first") == read.get("second") == new != read.get("published")
+    return blind and read["column"] == "supported" and all(net.get("|".join(key)) == int(new) for net in nets)
+
+
+def evidence() -> tuple[dict[tuple[str, ...], dict[str, str]], list[dict[str, int]]]:
+    """Return the blind readings by cell and each network seed's value per cell."""
+    with (HERE / "reports/extraction/unchecked/cells.csv").open(encoding="utf-8", newline="") as f:
+        reads = {tuple(r[k] for k in KEY): r for r in csv.DictReader(f)}
+    nets = []
+    for seed in SEEDS:
+        lines = (HERE / f"models/reader/{seed}/preds.jsonl").read_text(encoding="utf-8").splitlines()
+        nets.append({r["cell_id"]: r["value"] for r in map(json.loads, lines)})
+    return reads, nets
+
+
+def test_a_column_correction_needs_both_kinds_of_reader() -> None:
+    """Amendment 1's rule, run on every likely misread, picks exactly the six corrected cells and leaves three."""
+    reads, nets = evidence()
+    likely = [r | {"valor": r["first"]} for r in reads.values() if r["group"] == "likely_misread"]
+    assert len(likely) == 9
+    chosen = {(*(r[k] for k in KEY), r["valor"]) for r in likely if backed(r, reads, nets)}
+    with COLUMN_CORRECTIONS.open(encoding="utf-8", newline="") as f:
+        assert chosen == {(*(r[k] for k in KEY), r["valor"]) for r in csv.DictReader(f)}
+    left = {r["departamento"] for r in likely if (*(r[k] for k in KEY), r["valor"]) not in chosen}
+    assert left == {"Suchitep\u00e9quez"}
+    one = next(r for r in likely if (*(r[k] for k in KEY), r["valor"]) in chosen)
+    assert not backed(one | {"valor": "7"}, reads, nets)
+    cell = "|".join(one[k] for k in KEY)
+    assert not backed(one, reads, [nets[0], nets[1], nets[2] | {cell: int(one["published"])}])

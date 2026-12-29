@@ -161,3 +161,13 @@ SUMMARY = {
     "e_lineal": {"ganancia_observada": -2.013245, "mde": 0.814142, "potencia_en_observada": 0.0,
                  "de_estimacion": 0.339884},
 }
+
+
+@pytest.mark.parametrize("column", ["y", "n", "pred"])
+def test_missing_counts_are_refused(column: str) -> None:
+    """The published predictions leave out hidden counts; skipping those rows would print other numbers in silence."""
+    pred = _pred()
+    pred[column] = pred[column].astype(float)
+    pred.loc[pred.index[0], column] = np.nan
+    with pytest.raises(ValueError, match="run it on the complete predictions"):
+        mde.dept_sums(pred, "d")

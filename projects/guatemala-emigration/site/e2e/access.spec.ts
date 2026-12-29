@@ -75,7 +75,9 @@ for (const [w, h] of [
       const gap = () =>
         section.evaluate((el) => {
           const end = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
-          return end <= 1 ? 0 : Math.abs(Math.round(el.getBoundingClientRect().top));
+          // Where the section links stay on the screen, a section lands just under them.
+          const bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+          return end <= 1 ? 0 : Math.abs(Math.round(el.getBoundingClientRect().top - bar));
         });
       await expect.poll(gap).toBeLessThanOrEqual(1);
       await expect(section).toBeInViewport();

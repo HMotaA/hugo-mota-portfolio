@@ -1,0 +1,1055 @@
+slot	name	reading
+1	San Miguel Acatán	25
+2	Cuilco	4683
+3	Santa Cruz Naranjo	3
+4	San Jacinto	6
+5	San Cristóbal Verapaz	43260
+6	Panajachel	59
+7	San Carlos Alzatate	1320
+8	Jocotán	219
+9	San José	611
+10	Senahú	1301
+11	San Juan Sacatepéquez	60865
+12	Colomba	7376
+13	Villa Canales	686
+14	Ixtahuacán	5135
+15	Santa María Ixhuatán	19478
+16	Jacaltenango	6890
+17	Sayaxché	34197
+18	Santiago Atitlán	6544
+19	Ixcán	7275
+20	Fray Bartolomé de Las Casas	743
+21	Chinique	341
+22	San Antonio Huista	3110
+23	Uspantán	41892
+24	San Juan Ixcoy	3074
+25	Jacaltenango	6890
+26	Cunén	25595
+27	San José del Golfo	12
+28	San Gaspar Ixchil	0
+29	Siquinalá	429
+30	Quezaltepeque	9
+31	Palestina de Los Altos	11682
+32	San Diego	77
+33	San Pablo La Laguna	5674
+34	La Democracia	1224
+35	Santa Catarina Barahona	2957
+36	Santa Cruz Balanyá	85
+37	Concepción Las Minas	1851
+38	Monjas	3542
+39	San Rafael La Independencia	194
+40	Antigua Guatemala	40398
+41	Masagua	8628
+42	Petapa	22760
+43	Nahualá	8890
+44	Fraijanes	28868
+45	Escuintla	28638
+46	Cuilco	46397
+47	Teculután	7054
+48	La Esperanza	6
+49	Quetzaltenango	106879
+50	Santiago Sacatepéquez	21994
+51	El Adelanto	6
+52	Cunén	4103
+53	Conguaco	2758
+54	Santa María Visitación	350
+55	Retalhuleu	14563
+56	Nentón	2166
+57	La Unión	23705
+58	Santa Rosa de Lima	3
+59	Santa Lucía Milpas Altas	2121
+60	San Pedro Necta	6634
+61	Aguacatán	1222
+62	San Pedro Carchá	1286
+63	San Juan Ermita	1138
+64	Santa Catalina La Tinta	4698
+65	Patzité	2147
+66	Asunción Mita	60
+67	Tamahú	91
+68	Casillas	22
+69	San José Poaquil	3995
+70	Pastores	1979
+71	San Martín Sacatepéquez	4554
+72	Sumpango	27886
+73	San Sebastián	4221
+74	Malacatancito	9
+75	Guazacapán	2854
+76	Oratorio	120
+77	Nueva Santa Rosa	5261
+78	Chiquimulilla	11005
+79	Olintepeque	4269
+80	San Pedro Ayampuc	4616
+81	Barillas	11746
+82	San Pedro Pinula	43085
+83	San Lucas Tolimán	72
+84	Nueva Santa Rosa	619
+85	Chiantla	1971
+86	Tecpán Guatemala	813
+87	El Adelanto	779
+88	San Pedro La Laguna	1987
+89	San Lucas Sacatepéquez	55
+90	Taxisco	6032
+91	Siquinalá	3340
+92	Agua Blanca	14
+93	Gualán	39829
+94	Tecpán Guatemala	1616
+95	Chinautla	19378
+96	La Esperanza	3184
+97	San Andrés Sajcabajá	11
+98	San Martín Sacatepéquez	3384
+99	Jalpatagua	3863
+100	Santa María Ixhuatán	4633
+101	San Juan Tecuaco	6
+102	Santa Ana	7129
+103	Conguaco	5
+104	Cuilco	2833
+105	San Cristóbal Totonicapán	4233
+106	Fraijanes	14864
+107	San Marcos La Laguna	499
+108	Fraijanes	935
+109	Santa Cruz La Laguna	128
+110	Santa Cruz Muluá	9
+111	San José	0
+112	San Andrés Itzapa	4
+113	Jalpatagua	1789
+114	Ixcán	10105
+115	Santa Cruz Muluá	3019
+116	Santa Apolonia	48
+117	Acatenango	412
+118	Aguacatán	41671
+119	Poptún	6923
+120	Palín	7900
+121	Magdalena Milpas Altas	399
+122	Guazacapán	211
+123	Colotenango	8993
+124	Monjas	19589
+125	Alotenango	126
+126	Livingston	3286
+127	Poptún	27075
+128	Ostuncalco	2819
+129	Patzún	8134
+130	San Marcos La Laguna	429
+131	San Lucas Tolimán	3864
+132	San Pablo La Laguna	6
+133	San José La Arada	1619
+134	Villa Nueva	291883
+135	Livingston	3779
+136	Colomba	322
+137	Siquinalá	577
+138	Santa Rosa de Lima	7533
+139	Santa Eulalia	2845
+140	Fray Bartolomé de Las Casas	7549
+141	Santa Cruz del Quiché	11720
+142	Iztapa	1759
+143	Oratorio	15
+144	San Cristóbal Totonicapán	8605
+145	Gualán	8394
+146	San José Acatempa	9
+147	Santa Cruz del Quiché	39002
+148	Guatemala	7337
+149	San Pablo La Laguna	1050
+150	Nueva Concepción	59563
+151	Santa Lucía Utatlán	2525
+152	El Estor	2866
+153	Mataquescuintla	6163
+154	Teculután	314
+155	Nueva Santa Rosa	2254
+156	Coatepeque	2065
+157	Melchor de Mencos	4115
+158	Parramos	17
+159	San Andrés Xecul	46
+160	San Martín Zapotitlán	456
+161	Comalapa	429
+162	Palencia	1316
+163	Todos Santos Cuchumatán	4299
+164	Fraijanes	200
+165	Dolores	4569
+166	San Lucas Sacatepéquez	18271
+167	Atescatempa	12248
+168	Sibilia	1580
+169	Mixco	180550
+170	La Unión	1
+171	Amatitlán	82858
+172	Tucurú	32
+173	San Pedro La Laguna	1129
+174	Palín	36708
+175	Huehuetenango	1586
+176	Ostuncalco	2884
+177	Soloma	887
+178	Quezada	14
+179	Tiquisate	3655
+180	Todos Santos Cuchumatán	26116
+181	Santa Catarina Barahona	2
+182	Conguaco	16349
+183	San Benito	2
+184	Nentón	1292
+185	Yupiltepeque	2788
+186	Cuilapa	30655
+187	San José del Golfo	3340
+188	Santa Cruz Muluá	533
+189	Guatemala	33548
+190	Cuilapa	80
+191	San Marcos La Laguna	4
+192	Santa Lucía Cotzumalguapa	24749
+193	Sololá	5524
+194	Santa Lucía Cotzumalguapa	1307
+195	Patzicía	23386
+196	La Democracia	9667
+197	Mataquescuintla	32858
+198	Cajolá	2144
+199	Jocotán	7694
+200	Barberena	35663
+201	San José	433
+202	Santa Catalina La Tinta	6819
+203	Santa Ana	7417
+204	Barillas	12747
+205	San Antonio Aguas Calientes	8
+206	Sibilia	410
+207	San Francisco La Unión	1
+208	Tucurú	28380
+209	Chahal	1242
+210	Pochuta	8427
+211	Chuarrancho	485
+212	Magdalena Milpas Altas	16
+213	San Rafael Petzal	283
+214	San Martín Zapotitlán	1623
+215	San José Acatempa	84
+216	Santa Catarina Pinula	13623
+217	Dolores	4315
+218	Jalpatagua	14
+219	San Luis Jilotepeque	1179
+220	Conguaco	1890
+221	Santa Catarina Barahona	632
+222	Jerez	5
+223	Santiago Sacatepéquez	4835
+224	Iztapa	383
+225	Santa Bárbara	1944
+226	Comapa	23715
+227	Chahal	16838
+228	San Andrés	1299
+229	Magdalena Milpas Altas	1569
+230	El Asintal	578
+231	Ixcán	18428
+232	Ostuncalco	3
+233	San José La Arada	1927
+234	San Miguel Dueñas	8937
+235	San Francisco	354
+236	Huehuetenango	80652
+237	Lanquín	2736
+238	Antigua Guatemala	38363
+239	Jerez	1665
+240	Fray Bartolomé de Las Casas	1510
+241	San Juan Ermita	11911
+242	San Juan Chamelco	13130
+243	Colotenango	2
+244	Salcajá	5527
+245	Antigua Guatemala	9890
+246	Palencia	9461
+247	Chiantla	38079
+248	Patzité	147
+249	Lanquín	595
+250	San Cristóbal Verapaz	638
+251	Ostuncalco	53
+252	Tucurú	422
+253	San José	8584
+254	San Juan Ixcoy	7320
+255	San Juan Cotzal	5088
+256	La Libertad	3122
+257	Cuilapa	7344
+258	San Francisco el Alto	3998
+259	Zapotitlán	8592
+260	Yupiltepeque	13079
+261	Zacualpa	7
+262	Santa Cruz Verapaz	7
+263	San José La Arada	7
+264	Olintepeque	22544
+265	Nebaj	498
+266	San Mateo	8
+267	San Pedro Pinula	4446
+268	Ciudad Vieja	5041
+269	Santa Apolonia	4660
+270	Agua Blanca	1463
+271	Colotenango	6
+272	San Andrés Sajcabajá	2679
+273	Guanagazapa	2751
+274	San Andrés Xecul	561
+275	Nuevo San Carlos	28
+276	Santa Catarina Palopó	88
+277	San Benito	6025
+278	Huité	368
+279	Concepción Chiquirichapa	1
+280	Chisec	17105
+281	San Raimundo	807
+282	San Miguel Sigüilá	2205
+283	Canillá	66
+284	Magdalena Milpas Altas	21
+285	San Rafael Las Flores	184
+286	San Juan Cotzal	20046
+287	Olintepeque	18045
+288	Melchor de Mencos	9436
+289	Concepción Huista	10
+290	San Francisco	2316
+291	Chajul	7696
+292	Santa Cruz del Quiché	2488
+293	Tamahú	452
+294	El Palmar	22913
+295	San Pedro Sacatepéquez	36
+296	Santa María Chiquimula	5843
+297	San José	41024
+298	Santiago Atitlán	5
+299	Magdalena Milpas Altas	2943
+300	San José	9145
+301	Santa Ana	2570
+302	San José Poaquil	3610
+303	Sibilia	1484
+304	Panajachel	1272
+305	Pueblo Nuevo Viñas	20164
+306	San Rafael Petzal	4
+307	San Juan Ermita	4597
+308	Siquinalá	31
+309	Nuevo San Carlos	130
+310	Santa Cruz Verapaz	200
+311	Zacapa	2062
+312	Santiago Chimaltenango	1453
+313	San Manuel Chaparrón	441
+314	San Juan Sacatepéquez	2038
+315	Guanagazapa	2499
+316	San Carlos Sija	5261
+317	Flores Costa Cuca	3443
+318	Camotán	31
+319	Santa Catarina Barahona	0
+320	Zunil	2178
+321	El Palmar	1077
+322	San Francisco La Unión	9
+323	San Pedro Jocopilas	21775
+324	Patzicía	18784
+325	San Luis Jilotepeque	10836
+326	Patzún	8134
+327	San Juan Tecuaco	7895
+328	Magdalena Milpas Altas	0
+329	San Antonio Aguas Calientes	1774
+330	San Andrés Semetabaj	9357
+331	Santiago Sacatepéquez	4312
+332	Santa Rosa de Lima	2932
+333	San José Chacayá	1868
+334	Esquipulas	8581
+335	San Carlos Sija	4611
+336	San Pedro Ayampuc	724
+337	San Diego	5
+338	Asunción Mita	2939
+339	San Antonio Aguas Calientes	9
+340	San Bartolomé Jocotenango	8631
+341	Chinique	593
+342	Palín	2763
+343	San Martín Sacatepéquez	4554
+344	Retalhuleu	147
+345	San Martín Zapotitlán	233
+346	Tactic	24519
+347	San Juan Atitán	13365
+348	Teculután	14422
+349	Santa Catarina Mita	1415
+350	Gualán	14977
+351	Pueblo Nuevo Viñas	312
+352	San Bartolo	1
+353	El Progreso	386
+354	San Manuel Chaparrón	1
+355	San Juan Sacatepéquez	28297
+356	Pachalum	421
+357	El Tejar	32
+358	Antigua Guatemala	15842
+359	Santa Ana	0
+360	San Pedro Pinula	7790
+361	Cahabón	37735
+362	San Rafael Las Flores	3
+363	Chiantla	12294
+364	Sibilia	115
+365	La Democracia	6319
+366	San Andrés Villa Seca	12730
+367	Conguaco	8103
+368	Morales	3468
+369	Ixcán	60884
+370	La Unión	4316
+371	Sumpango	5447
+372	Santa Ana Huista	330
+373	Joyabaj	52476
+374	San Luis Jilotepeque	1
+375	San Pedro Jocopilas	3559
+376	San Antonio Ilotenango	170
+377	San Sebastián Coatán	453
+378	Villa Nueva	1438
+379	El Progreso	1596
+380	Pasaco	1
+381	Concepción	204
+382	Tucurú	5725
+383	San Antonio Aguas Calientes	1774
+384	Chuarrancho	1887
+385	San Pablo La Laguna	1144
+386	San Manuel Chaparrón	3
+387	Flores	29261
+388	San José del Golfo	4806
+389	Nahualá	42
+390	Melchor de Mencos	3784
+391	Atescatempa	7
+392	Pochuta	6
+393	Chahal	0
+394	Sololá	53718
+395	San Sebastián Coatán	18020
+396	Livingston	9493
+397	Quetzaltenango	126759
+398	Ostuncalco	10219
+399	Santa Ana Huista	1508
+400	San Pedro Sacatepéquez	4441
+401	Aguacatán	1716
+402	La Unión	92
+403	San Pedro Jocopilas	1
+404	Colotenango	6
+405	Acatenango	6
+406	Tactic	4671
+407	Cajolá	177
+408	Canillá	2347
+409	Santa Bárbara	2531
+410	Zacualpa	2359
+411	Santa Catarina Palopó	922
+412	La Democracia	18353
+413	San Antonio Ilotenango	6489
+414	Cobán	1894
+415	Flores Costa Cuca	20
+416	San José	913
+417	Atescatempa	3344
+418	El Asintal	27812
+419	Santa Cruz Muluá	558
+420	Cantel	30108
+421	Conguaco	16390
+422	Jocotenango	424
+423	Panajachel	11
+424	Villa Canales	6284
+425	Moyuta	2837
+426	San Andrés Semetabaj	11
+427	Jutiapa	109368
+428	Santa Cruz Balanyá	6492
+429	San Sebastián	583
+430	Santa Cruz La Laguna	17
+431	Nentón	14688
+432	Concepción Huista	2408
+433	Zacapa	15269
+434	Santa Eulalia	22914
+435	Santa María Visitación	1783
+436	Usumatlán	180
+437	Melchor de Mencos	5475
+438	Villa Nueva	2892
+439	San Juan Ermita	3
+440	Canillá	1108
+441	Santiago Chimaltenango	2503
+442	San Cristóbal Totonicapán	30605
+443	San Rafael La Independencia	1641
+444	Barillas	75949
+445	Concepción Las Minas	6
+446	Chichicastenango	1788
+447	San Jacinto	18
+448	San Gaspar Ixchil	682
+449	Nahualá	21592
+450	Canillá	1
+451	Guanagazapa	667
+452	San Rafael Las Flores	9078
+453	San Miguel Sigüilá	6501
+454	Salcajá	14828
+455	Panzós	22177
+456	Santa Cruz Naranjo	2752
+457	San Martín Sacatepéquez	6655
+458	Camotán	40
+459	Asunción Mita	8851
+460	Salcajá	1057
+461	San Manuel Chaparrón	25
+462	Acatenango	714
+463	Santa Cruz La Laguna	2
+464	San Raimundo	3495
+465	Lanquín	2175
+466	Nuevo San Carlos	5222
+467	Colotenango	7523
+468	Casillas	10271
+469	Malacatancito	7978
+470	Ixtahuacán	6977
+471	El Estor	7408
+472	San Vicente Pacaya	2712
+473	San Mateo	2165
+474	Santa Lucía La Reforma	13479
+475	Santa Catarina Ixtahuacán	6995
+476	Retalhuleu	70333
+477	Momostenango	13902
+478	Comalapa	23773
+479	San José Acatempa	6718
+480	San Carlos Alzatate	2086
+481	Cuilco	24056
+482	Ixtahuacán	15603
+483	Santa Catarina Palopó	2869
+484	Santa Cruz Naranjo	3
+485	Sayaxché	27057
+486	San Antonio Aguas Calientes	1
+487	Huitán	3
+488	Palestina de Los Altos	5556
+489	Cunén	714
+490	Santiago Atitlán	1450
+491	Santa Bárbara	2531
+492	Huehuetenango	42387
+493	Flores Costa Cuca	9701
+494	Yepocapa	1309
+495	Nentón	4861
+496	Malacatancito	8927
+497	San Francisco	1454
+498	Nueva Concepción	47676
+499	Santiago Chimaltenango	5811
+500	Concepción Huista	6859
+501	Ixcán	3648
+502	Cuilapa	1173
+503	San Sebastián	189
+504	Ciudad Vieja	479
+505	Guazacapán	12922
+506	Guatemala	221969
+507	Concepción	4297
+508	Nueva Santa Rosa	28646
+509	Santo Domingo Xenacoj	7935
+510	Tectitán	846
+511	Salcajá	148
+512	Pasaco	3
+513	Santa María de Jesús	13184
+514	Santa Cruz Muluá	10661
+515	La Gomera	2699
+516	Antigua Guatemala	3713
+517	Momostenango	87338
+518	San Francisco el Alto	7310
+519	Nebaj	53558
+520	Santa Lucía Milpas Altas	636
+521	San Antonio Ilotenango	1470
+522	San Miguel Dueñas	284
+523	Santa Catarina Ixtahuacán	1312
+524	San Andrés Itzapa	3899
+525	San Rafael La Independencia	1575
+526	Santa Catarina Mita	10
+527	San Raimundo	11
+528	Nuevo San Carlos	5538
+529	La Unión	49
+530	Mixco	51436
+531	Comapa	11
+532	Flores Costa Cuca	19405
+533	Joyabaj	9175
+534	Parramos	52
+535	San José Pinula	47100
+536	San Antonio Ilotenango	6
+537	Patzún	42326
+538	Santa Ana Huista	0
+539	Concepción Huista	705
+540	El Tejar	2755
+541	Huité	1609
+542	Chinique	3371
+543	Olopa	3319
+544	San Jacinto	2005
+545	San Carlos Alzatate	5077
+546	Mataquescuintla	5435
+547	Ixcán	45258
+548	Monjas	1
+549	Casillas	1143
+550	Zacualpa	17258
+551	Momostenango	226
+552	Cuilapa	6488
+553	Flores Costa Cuca	19405
+554	San Juan Tecuaco	1473
+555	Camotán	13899
+556	Pastores	4173
+557	Asunción Mita	212
+558	Santa Cruz Naranjo	11241
+559	San Antonio Huista	12675
+560	Huehuetenango	1566
+561	Concepción Huista	503
+562	Quezaltepeque	24759
+563	San Francisco	562
+564	Santa María Chiquimula	1492
+565	Usumatlán	312
+566	Santa Apolonia	11748
+567	Ipala	3
+568	Chichicastenango	107167
+569	Santa María de Jesús	1364
+570	Cobán	26392
+571	San Francisco el Alto	3381
+572	Yupiltepeque	2591
+573	San Sebastián Coatán	10
+574	San Andrés Semetabaj	8702
+575	San Miguel Acatán	8924
+576	Santa Cruz La Laguna	4197
+577	Dolores	16076
+578	San Antonio Ilotenango	2731
+579	Guatemala	114691
+580	Zunil	3
+581	Chinique	7992
+582	Colotenango	21444
+583	Cunén	4534
+584	Ciudad Vieja	25577
+585	Amatitlán	17868
+586	San Rafael Petzal	1096
+587	Jocotenango	399
+588	San Juan Cotzal	478
+589	Ostuncalco	9678
+590	Concepción Chiquirichapa	2663
+591	Usumatlán	5761
+592	San José del Golfo	1102
+593	San Antonio Aguas Calientes	564
+594	San Martín Sacatepéquez	3413
+595	Concepción Las Minas	583
+596	San Gaspar Ixchil	5809
+597	Oratorio	1595
+598	San Luis Jilotepeque	1941
+599	Fraijanes	16059
+600	San Carlos Sija	28389
+601	San Luis	24131
+602	San Mateo	967
+603	Nahualá	51939
+604	Almolonga	13880
+605	San Pedro Pinula	3585
+606	Asunción Mita	10378
+607	La Libertad	17516
+608	La Democracia	2966
+609	Tactic	3039
+610	Santa Bárbara	3346
+611	Santa Eulalia	453
+612	San Martín Zapotitlán	58
+613	Santa Clara La Laguna	1254
+614	San Sebastián Huehuetenango	3388
+615	Chiquimula	16451
+616	Petapa	22760
+617	Ostuncalco	1675
+618	San Pedro Carchá	8954
+619	Ciudad Vieja	35
+620	Moyuta	22
+621	Concepción	4329
+622	San Sebastián	361
+623	Santa Ana Huista	7368
+624	Acatenango	18330
+625	Chinautla	35847
+626	Comapa	4828
+627	Senahú	54454
+628	San Francisco	3
+629	Todos Santos Cuchumatán	294
+630	La Esperanza	97
+631	San Carlos Alzatate	7
+632	San José Pinula	9515
+633	Sacapulas	35706
+634	Senahú	9593
+635	San Vicente Pacaya	2712
+636	San Martín Jilotepeque	1152
+637	San Pedro Necta	13116
+638	Nueva Concepción	12176
+639	Moyuta	7047
+640	Cahabón	42945
+641	Oratorio	19515
+642	Flores Costa Cuca	141
+643	Alotenango	4746
+644	Atescatempa	3
+645	Tucurú	331
+646	San Miguel Dueñas	8
+647	Santa Cruz Muluá	58
+648	San Bartolomé Milpas Altas	1039
+649	Patzité	4695
+650	Champerico	5241
+651	San Mateo	17
+652	Santo Domingo Xenacoj	1685
+653	Malacatancito	2817
+654	San Marcos La Laguna	338
+655	Santa Apolonia	5
+656	Pastores	11682
+657	Chiquimulilla	1658
+658	Chimaltenango	6827
+659	La Esperanza	14456
+660	Santa Cruz La Laguna	3
+661	Santa Clara La Laguna	6859
+662	Chimaltenango	73148
+663	Mixco	92426
+664	Escuintla	26235
+665	Cuilco	8964
+666	Aguacatán	7097
+667	San Sebastián Huehuetenango	21191
+668	San Andrés	2042
+669	Pachalum	6
+670	Tucurú	14348
+671	San Mateo Ixtatán	3291
+672	Amatitlán	2524
+673	Nebaj	9404
+674	El Progreso	4115
+675	San José Acatempa	6
+676	San Rafael Petzal	6419
+677	San Manuel Chaparrón	1612
+678	Guanagazapa	3076
+679	Poptún	5316
+680	San Lucas Tolimán	21449
+681	Asunción Mita	40354
+682	Chiché	19105
+683	Guazacapán	1115
+684	Momostenango	1487
+685	Totonicapán	17272
+686	Palín	266
+687	Santa Catarina Barahona	247
+688	San Pedro Necta	26021
+689	Chinique	194
+690	Patzún	221
+691	San Pedro Sacatepéquez	31503
+692	Coatepeque	27966
+693	San Luis Jilotepeque	387
+694	Usumatlán	120
+695	Santa Catalina La Tinta	475
+696	Panzós	936
+697	Santa Catarina Pinula	130
+698	San Antonio Huista	2509
+699	San José Pinula	226
+700	Santa Apolonia	2
+701	Guatemala	87466
+702	Río Hondo	1109
+703	Canillá	80
+704	Santa Lucía Cotzumalguapa	225
+705	San Andrés Itzapa	3846
+706	San Andrés	1587
+707	Estanzuela	10210
+708	El Asintal	32
+709	Parramos	1973
+710	San Sebastián Huehuetenango	1395
+711	Zaragoza	91
+712	Chahal	2776
+713	Puerto Barrios	80307
+714	Conguaco	4
+715	Comalapa	6390
+716	El Estor	3724
+717	Zacapa	58271
+718	Chicamán	1003
+719	San Miguel Acatán	45
+720	Chajul	400
+721	Tecpán Guatemala	145
+722	Chiantla	2546
+723	Nahualá	8890
+724	Jocotenango	3929
+725	Santa Lucía La Reforma	2211
+726	Jacaltenango	34367
+727	Santa Cruz Muluá	500
+728	Oratorio	9
+729	San Mateo	4982
+730	Zapotitlán	2
+731	Barberena	9524
+732	Santa Lucía Cotzumalguapa	2597
+733	Villa Nueva	11362
+734	Tecpán Guatemala	59813
+735	San Pedro Jocopilas	2220
+736	Fray Bartolomé de Las Casas	17
+737	Colomba	38722
+738	Puerto Barrios	908
+739	Santa Cruz Naranjo	3337
+740	Retalhuleu	57554
+741	Pachalum	1430
+742	Guatemala	516761
+743	Parramos	718
+744	Quetzaltenango	1157
+745	La Libertad	866
+746	Barillas	35
+747	Nuevo San Carlos	27274
+748	Morales	4449
+749	San Antonio Palopó	2081
+750	El Asintal	5105
+751	San Antonio Palopó	8
+752	San Andrés	2862
+753	Canillá	9073
+754	Jacaltenango	960
+755	San Juan La Laguna	11
+756	Pastores	24
+757	Soloma	18712
+758	La Libertad	67252
+759	San Martín Jilotepeque	13531
+760	Cabañas	1889
+761	Santa Lucía La Reforma	2975
+762	Ixtahuacán	2935
+763	San Andrés Itzapa	102
+764	Jocotenango	2612
+765	Cunén	1629
+766	Colotenango	3478
+767	Magdalena Milpas Altas	4149
+768	San Bartolo	8683
+769	Jalpatagua	4827
+770	Santa Cruz Verapaz	164
+771	Palín	1051
+772	Malacatancito	2817
+773	Zaragoza	17902
+774	Palestina de Los Altos	0
+775	Panzós	402
+776	Santa Cruz Verapaz	2882
+777	Santa Cruz Naranjo	11241
+778	Oratorio	19550
+779	San Francisco el Alto	45203
+780	Santiago Chimaltenango	0
+781	Jocotenango	9671
+782	Ciudad Vieja	703
+783	Pastores	1358
+784	Santa Bárbara	4
+785	Pochuta	821
+786	Chimaltenango	624
+787	San Antonio Aguas Calientes	8632
+788	Concepción Las Minas	11987
+789	Fraijanes	6186
+790	Tamahú	12673
+791	Génova	30531
+792	El Progreso	3382
+793	San Bartolo	2220
+794	Santa Apolonia	317
+795	La Democracia	17801
+796	Sololá	1161
+797	San Juan Ermita	1813
+798	Concepción Las Minas	2662
+799	Santa María de Jesús	5192
+800	Ostuncalco	41150
+801	Santa Bárbara	15318
+802	Jacaltenango	1862
+803	Chinautla	35694
+804	Guazacapán	87
+805	Patzité	2
+806	Malacatancito	4814
+807	Santa Lucía La Reforma	1922
+808	Génova	6407
+809	La Esperanza	6112
+810	Canillá	0
+811	Ixcán	9566
+812	San Pablo La Laguna	788
+813	Santa Rosa de Lima	14823
+814	Senahú	10263
+815	Cajolá	4
+816	San Francisco La Unión	1268
+817	El Asintal	27794
+818	Sibilia	3
+819	San Miguel Sigüilá	56
+820	Santa Lucía La Reforma	3639
+821	San Carlos Sija	1500
+822	San Jacinto	699
+823	San Juan Ermita	4597
+824	Asunción Mita	11807
+825	Sayaxché	55573
+826	San Pedro Carchá	25116
+827	Cabañas	595
+828	Barberena	8195
+829	San Gaspar Ixchil	906
+830	Barillas	391
+831	Quezada	17852
+832	Cabricán	3027
+833	La Libertad	7618
+834	Barberena	799
+835	Cobán	93858
+836	Senahú	1599
+837	San Felipe	9
+838	San Juan Tecuaco	686
+839	San Andrés Xecul	574
+840	Champerico	4073
+841	San Juan Tecuaco	10
+842	Estanzuela	1577
+843	Amatitlán	7138
+844	San Martín Zapotitlán	8096
+845	Santa Cruz Balanyá	1
+846	Santa Cruz Balanyá	6504
+847	Almolonga	12258
+848	Palestina de Los Altos	431
+849	Pastores	7
+850	Chiché	1722
+851	Chiché	19746
+852	San Mateo Ixtatán	6
+853	Santa Ana	2671
+854	Santa Apolonia	64
+855	Atescatempa	7527
+856	Santa Cruz Muluá	2095
+857	Jerez	1224
+858	Conguaco	6
+859	Monjas	1061
+860	Nahualá	1351
+861	Chimaltenango	14367
+862	Yepocapa	293
+863	San Andrés Sajcabajá	3603
+864	Cabricán	324
+865	Fray Bartolomé de Las Casas	12679
+866	San Juan Tecuaco	5
+867	Santa Eulalia	8563
+868	Santiago Chimaltenango	2
+869	San José La Arada	3
+870	San Juan Cotzal	14882
+871	Santa Eulalia	6605
+872	Petapa	858
+873	Barillas	12747
+874	Santa Catalina La Tinta	23
+875	Pastores	2402
+876	Concepción Chiquirichapa	43
+877	San Miguel Dueñas	2941
+878	Puerto Barrios	18274
+879	San Andrés Xecul	22362
+880	San Bartolo	1549
+881	Todos Santos Cuchumatán	132
+882	Cabañas	4395
+883	El Asintal	61
+884	Camotán	6347
+885	Pochuta	2165
+886	Sololá	10148
+887	San Mateo Ixtatán	6118
+888	Cabricán	1
+889	Chiché	45
+890	San Raimundo	4262
+891	Santiago Chimaltenango	2503
+892	Santa Catarina Pinula	4025
+893	La Libertad	3640
+894	Tectitán	3474
+895	Chiantla	2334
+896	San Rafael La Independencia	915
+897	Santa Cruz Balanyá	1227
+898	San Cristóbal Verapaz	8513
+899	San José Acatempa	1336
+900	Fray Bartolomé de Las Casas	12679
+901	Palestina de Los Altos	2040
+902	Asunción Mita	98
+903	Nuevo San Carlos	27225
+904	San Juan Chamelco	2216
+905	Escuintla	118691
+906	Concepción Huista	5959
+907	San Bartolomé Milpas Altas	3
+908	Dolores	0
+909	Santa Clara La Laguna	6881
+910	Santa Bárbara	0
+911	Santa Lucía Cotzumalguapa	18072
+912	Jerez	5143
+913	San Pedro La Laguna	7616
+914	Santa Cruz Muluá	2095
+915	Santa Lucía La Reforma	839
+916	Santa Eulalia	4567
+917	Antigua Guatemala	6587
+918	Cunén	4103
+919	Ixtahuacán	30463
+920	El Estor	42970
+921	Santo Domingo Xenacoj	4
+922	Santa Catarina Ixtahuacán	1072
+923	San José Pinula	522
+924	San Francisco La Unión	1210
+925	Tiquisate	36515
+926	San Diego	55
+927	San José Chacayá	314
+928	Poptún	17805
+929	Pasaco	1724
+930	San Rafael La Independencia	94
+931	San Antonio Aguas Calientes	694
+932	Momostenango	14799
+933	Santa Clara La Laguna	70
+934	Sacapulas	1816
+935	Usumatlán	12
+936	Huité	0
+937	San Bartolo	27
+938	Jerez	6
+939	San Miguel Sigüilá	3354
+940	Malacatancito	15512
+941	Pasaco	687
+942	San Juan Sacatepéquez	152416
+943	San Raimundo	22615
+944	San Raimundo	687
+945	Pochuta	1647
+946	Morales	91
+947	Casillas	4072
+948	San Mateo	6
+949	Moyuta	35045
+950	Chiquimula	79758
+951	Santa Cruz Verapaz	3308
+952	Soloma	390
+953	Taxisco	21
+954	Jutiapa	58
+955	San Gaspar Ixchil	1
+956	Concepción Chiquirichapa	2581
+957	Antigua Guatemala	8732
+958	Yupiltepeque	646
+959	San Felipe	5875
+960	Santa Catarina Mita	6
+961	San Andrés Villa Seca	79
+962	Morales	2930
+963	San Lucas Sacatepéquez	1390
+964	San Lucas Tolimán	18
+965	Sayaxché	21664
+966	Chiquimulilla	43
+967	Colomba	3874
+968	San Andrés Semetabaj	55
+969	Santiago Sacatepéquez	20288
+970	Cabañas	2688
+971	Lanquín	2661
+972	Santa Cruz Naranjo	404
+973	Santa Rosa de Lima	3866
+974	El Estor	1292
+975	Morales	17853
+976	Jerez	2504
+977	Agua Blanca	6
+978	Chiché	1292
+979	El Palmar	207
+980	Yupiltepeque	4
+981	El Tejar	116
+982	San Pedro Sacatepéquez	355
+983	San Bartolomé Jocotenango	812
+984	Santa Catarina Palopó	1
+985	Huitán	9769
+986	San Andrés	20295
+987	San Vicente Pacaya	598
+988	Panzós	10854
+989	Chicamán	7009
+990	Alotenango	4731
+991	Zacapa	7950
+992	Sololá	10148
+993	Santa Cruz Balanyá	1
+994	San Juan Atitán	13321
+995	Santa Cruz Verapaz	19008
+996	San José	3584
+997	Santa María Chiquimula	36
+998	Santa Bárbara	8
+999	El Progreso	8305
+1000	Santa María de Jesús	80
+1001	Soloma	11201
+1002	Huité	4250
+1003	San Manuel Chaparrón	14
+1004	Almolonga	5
+1005	Salcajá	54
+1006	San Bartolomé Milpas Altas	11
+1007	San Pedro Carchá	148275
+1008	Uspantán	41849
+1009	San Antonio Ilotenango	17204
+1010	Tiquisate	14883
+1011	Jacaltenango	17880
+1012	Flores	585
+1013	Cajolá	559
+1014	Tecpán Guatemala	10253
+1015	Concepción Huista	1221
+1016	Sayaxché	9779
+1017	Zacualpa	22755
+1018	Santa Eulalia	30102
+1019	Tectitán	280
+1020	Villa Canales	25179
+1021	Huité	1
+1022	San Cristóbal Totonicapán	23
+1023	San Martín Sacatepéquez	3593
+1024	Sumpango	5238
+1025	Santa Catarina Pinula	63751
+1026	Tamahú	4779
+1027	Escuintla	18161
+1028	Sacapulas	5902
+1029	Jerez	1568
+1030	Chuarrancho	267
+1031	Siquinalá	14764
+1032	Chisec	8982
+1033	Guanagazapa	1927
+1034	Sibilia	7796
+1035	San Felipe	2102
+1036	Colotenango	0
+1037	San Sebastián	229
+1038	San Pedro Sacatepéquez	2528
+1039	Cabricán	3027
+1040	Momostenango	9596
+1041	Chimaltenango	24689
+1042	Chimaltenango	47738
+1043	San Antonio Huista	466
+1044	Cuilco	16
+1045	San Andrés Itzapa	4500
+1046	San Miguel Dueñas	1536
+1047	Tamahú	637
+1048	Cahabón	16
+1049	Estanzuela	4345
+1050	Cobán	26392
+1051	La Democracia	1085
+1052	Cahabón	70
+1053	San José La Arada	7476
+1054	Jalapa	4078

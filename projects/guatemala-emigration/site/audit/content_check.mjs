@@ -6,6 +6,12 @@ const ECOLOGICAL = "These are municipal patterns, not facts about any person or 
 const norm = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
 const pct2 = (x) => `${x.toFixed(2)}%`;
 const count = (n) => n.toLocaleString("en-US");
+// A database query, a field name (snake_case) or the Spanish check status: none may reach the reader (M10).
+const RAW = /\bSELECT\b|\b(?:FROM|JOIN) \w+_\w+|\b[a-z0-9]+_[a-z_]+\b|\bverificado\b/;
+const figures = (s) => (norm(s).match(/-?\d[\d.,]*\d|\d/g) ?? []).join(" ");
+// The recorded text, or, where it holds raw names, the same figures in the same order without those names.
+const NAME = /\b[a-z0-9]+_[a-z_]+\b/g;
+const shows = (panel, recorded) => RAW.test(recorded) ? figures(panel).includes(figures(recorded.replace(NAME, ""))) : panel.includes(norm(recorded));
 
 export async function setup(base) {
   const get = async (f) => {
@@ -35,6 +41,7 @@ export async function check({ page, data }) {
     const text = (e) => (e?.textContent ?? "").replace(/\s+/g, " ").trim();
     return {
       body: text(document.body),
+      desk: text(document.querySelector("#desk")),
       board: [...document.querySelectorAll("table.board tbody tr")].map((tr) => [...tr.children].map(text)),
       figures: (() => {
         const box = document.querySelector("#map-table");
@@ -44,6 +51,7 @@ export async function check({ page, data }) {
       })(),
       expanded: [...document.querySelectorAll('.desk-ticket > button[aria-expanded="true"]')].map((b) => ({
         question: text(b.querySelector(".desk-question")),
+        qid: (b.getAttribute("aria-controls") ?? "").replace("answer-", ""),
         panel: b.getAttribute("aria-controls"),
       })),
       panels: [...document.querySelectorAll(".desk-answer")].map((p) => ({ id: p.id, text: text(p) })),
@@ -79,16 +87,23 @@ export async function check({ page, data }) {
   if (seen.expanded.length > 1) problems.push(`${seen.expanded.length} desk answers are open at once; the desk opens one`);
   if (seen.panels.length !== seen.expanded.length) problems.push(`${seen.panels.length} answer panels shown for ${seen.expanded.length} open tickets`);
   for (const e of seen.expanded) {
-    const a = data.desk.respuestas.find((r) => norm(r.question) === e.question);
+    const a = data.desk.respuestas.find((r) => (RAW.test(r.question) ? r.qid === e.qid && figures(r.question.replace(NAME, "")) === figures(e.question) : norm(r.question) === e.question));
     if (!a) { problems.push(`an open ticket asks "${e.question.slice(0, 60)}", a question the recorded run does not have`); continue; }
     const panel = seen.panels.find((p) => p.id === e.panel);
     if (!panel) { problems.push(`the open ticket for ${a.qid} has no answer panel`); continue; }
     if (panel.id !== `answer-${a.qid}`) problems.push(`the ticket for ${a.qid} opens ${panel.id}`);
-    if (!panel.text.includes(norm(a.answer_short))) problems.push(`${a.qid}: the panel does not show the recorded answer`);
+    if (!shows(panel.text, a.answer_short)) problems.push(`${a.qid}: the panel does not show the recorded answer`);
     if (!/AI-inferred/.test(panel.text) || !/Recorded/.test(panel.text)) problems.push(`${a.qid}: the AI-inferred and Recorded badges must both show`);
     if (a.refused !== panel.text.includes("Refused because")) problems.push(`${a.qid}: refused is ${a.refused} in the data, the panel ${a.refused ? "does not say" : "says"} it was refused`);
-    for (const c of a.claims ?? []) if (!a.refused && !panel.text.includes(norm(c.text))) problems.push(`${a.qid}: a recorded claim is missing from the panel`);
+    for (const c of a.claims ?? []) if (!a.refused && !shows(panel.text, c.text)) problems.push(`${a.qid}: a recorded claim is missing from the panel`);
   }
+
+  const raw = RAW.exec(seen.desk);
+  if (raw) problems.push(`the desk shows a query or a field name: "${raw[0]}"`);
+
+  // No word boundary first: the page's text runs together, so an id can follow the file name directly.
+  const id = /\d+-[a-z]+(?:-[a-z0-9]+)+/.exec(seen.desk);
+  if (id) problems.push(`the desk shows a section id: "${id[0]}"`);
 
   // The ecological sentence closes the board, the map and the manifest.
   const eco = seen.body.split(ECOLOGICAL).length - 1;

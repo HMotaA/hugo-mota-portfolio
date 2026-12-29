@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 from src import dataset
-from src.cli import arguments
+from src.cli import arguments, need
 
 KEY = ["muni", "viv", "hogar"]
 UNKNOWN_YEAR = 9999
@@ -104,6 +104,7 @@ def main(argv: list[str]) -> int:
     """CLI entry point: build the target table, split it, print development totals as one JSON line."""
     given = arguments(argv, "hogar_csv migracion_csv crosswalk_csv test_json dev_out sealed_out")
     hogar_csv, migracion_csv, crosswalk_csv, test_json, dev_out, sealed_out = (Path(p) for p in given)
+    need(hogar_csv, migracion_csv)
     codes = dataset.locked_codes(test_json)
     table = aggregate(household_flags(load_households(hogar_csv), load_emigrants(migracion_csv),
                                        parent_codes(crosswalk_csv)))

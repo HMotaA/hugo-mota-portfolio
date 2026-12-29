@@ -135,3 +135,10 @@ def test_main_refuses_wrong_argument_count():
     """The CLI refuses a wrong argument count."""
     with pytest.raises(ValueError):
         rm.main(["a", "b"])
+
+
+def test_publish_hides_a_municipality_where_almost_everyone_receives():
+    """The minimum of 10 holds for both answers, on invented counts."""
+    t = rm.publish(counts([1991, 1990, 300, 1995], [9, 10, 700, 5], [0] * 4, [101, 102, 103, 104]), set())
+    assert t["mostrado"].tolist() == [False, True, True, False]
+    assert t.loc[[0, 3], ["si", "cuota", "ic_inf", "ic_sup"]].isna().all().all()

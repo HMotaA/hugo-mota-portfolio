@@ -11,9 +11,11 @@ function canStillMove(root: HTMLElement, target: Element): boolean {
   );
 }
 
-/** Whether the page has been scrolled somewhere other than to `target` (a dragged scrollbar, a restored position). */
+/** Whether the page has been scrolled somewhere other than to `target` (a dragged scrollbar, a restored position).
+    A target sits under the section bar where that stays on the screen: the page's scroll padding. */
 function scrolledElsewhere(target: Element): boolean {
-  return window.scrollY > 0 && Math.abs(target.getBoundingClientRect().top) > 1;
+  const bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  return window.scrollY > 0 && Math.abs(target.getBoundingClientRect().top - bar) > 1;
 }
 
 /** Scrolls once, at once (no smooth motion), to the address's section when it can no longer move; returns a cancel. */

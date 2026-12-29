@@ -15,7 +15,7 @@ test("at 375x667 with 200% text every map step's text can be scrolled into view 
   await page.goto("/");
   await expect(page.locator("svg.map-stage")).toBeVisible();
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe("32px");
-  expect(await readableShares(page)).toEqual([1, 1, 1, 1, 1]);
+  expect(await readableShares(page)).toEqual([1, 1, 1, 1, 1, 1]);
 });
 
 // The board from 125% and the manifest at 200% used to widen the page (M9).

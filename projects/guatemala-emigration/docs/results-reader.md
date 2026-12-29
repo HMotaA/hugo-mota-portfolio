@@ -2,7 +2,7 @@
 
 Rule: `docs/prereg-reader.md`, rule commit 68cabbb (content SHA-256
 90adb7fe1f4386385c9581f5ac6aa10c91160b8189b1c8d976db2bb351e981a6), committed and pushed before any training run. Amendment 1
-(2026-12-25, after results) records a corrected answer key. Scores: `results/reader/run_result.json` and `reports/reader/` (written by `scripts/m2_score.py`, first
+(2026-12-25, after results) and Amendment 2 (2026-12-26) record a corrected answer key. Scores: `results/reader/run_result.json` and `reports/reader/` (written by `scripts/m2_score.py`, first
 read of test predictions 2026-12-18 18:50 UTC). Audit card: `docs/ds-audit-reader.md`.
 
 ## 1. Verdicts (median seed: seed 1)
@@ -108,3 +108,7 @@ compute, crop loading excluded). Vision OCR took 4.4 seconds and Qwen about 1,48
 One of the 2,500 representative cells was wrong in the published data, not in the network's reading (A8, San Marcos, row
 26: printed 9, published 6). It is corrected (`docs/data-decisions.md` D-41). The scores above stay as they were. With the
 corrected value the network's 28 wrong would be 27, or 1.08%, still above the 1.0% bar (computed after).
+
+**Second correction (2026-12-26).** Another representative cell was wrong in the published data (C2, Jutiapa, row 15: printed 9,
+published 6), and every seed had read 9 (D-44; `docs/prereg-reader.md`, Amendment 2). With both cells corrected the count
+would be 26, or 1.04%, upper end 1.52%: still a miss (computed after).

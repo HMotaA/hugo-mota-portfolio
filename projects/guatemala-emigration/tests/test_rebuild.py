@@ -166,3 +166,16 @@ def test_real_data_ties_out() -> None:
         assert (a["hogares"] == dev["hogares"]).all()
         assert (a["e"] == dev["hogares_emig_2008_2018"]).all()
         assert (a["u"] == dev["hogares_emig_cota_sup"]).all()
+
+
+def test_identity_counts_a_member_aged_exactly_10() -> None:
+    """Head Ladino, two Mayan-speaking members of 10: they are the majority. At 9 they do not count."""
+    for age, ident in ((10, 1), (9, 3)):
+        c = duckdb.connect()
+        c.execute("""CREATE TABLE h AS SELECT 101 mun, 1 viv, 1 hog, 101 muni_2002, 1 dep, 1 area, 2 pei1, 0 pei2,
+            0 pei2e""")
+        c.execute("CREATE TABLE p (mun INT, viv INT, hog INT, pcp5 INT, age INT, pcp12 INT, pcp15 INT, pcp17a INT)")
+        c.executemany("INSERT INTO p VALUES (101, 1, 1, ?, ?, ?, ?, 3)", [(1, 40, 5, 25), *[(3, age, 1, 10)] * 2])
+        c.execute("CREATE TABLE m (mun INT, viv INT, hog INT, sex INT, age INT, yr INT)")
+        rebuild.household_traits(c)
+        assert c.execute("SELECT ident FROM ht").fetchall() == [(ident,)]

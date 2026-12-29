@@ -12,7 +12,7 @@ from src import gmm_types as gt
 from src import household_types as ht
 from src import lca
 from src import lookalikes as la
-from src.cli import arguments
+from src.cli import arguments, need
 from src.dataset import DEPT_CODES, locked_codes
 from src.themes import build_indices, load_config
 
@@ -84,6 +84,7 @@ def main(argv: list[str]) -> int:
     patterns_csv, dataset_csv, themes_json, test_json, types_dir, out_dir = arguments(
         argv, "patterns_csv dataset_csv themes_json test_json types_dir out_dir"
     )
+    need(patterns_csv)
     df = pd.read_csv(patterns_csv, dtype={"version": str, "size_b": str, "kids_b": str, "old_b": str})
     dev = set(DEPT_CODES.values()) - locked_codes(test_json)
     data = pd.read_csv(dataset_csv)

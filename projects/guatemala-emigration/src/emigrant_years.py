@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.cli import need
 from src.dataset import DEPT_CODES
 
 MIN_CELL = 10
@@ -71,6 +72,7 @@ def main(argv: list[str]) -> int:
     if len(argv) != N_ARGS:
         raise ValueError(f"usage: emigrant_years <migracion_csv> <out_csv>; got {len(argv)} arguments")
     path, out_csv = argv
+    need(path)
     df = load_years(Path(path))
     t = hide(count_long(df, sorted(DEPT_CODES.values())))
     Path(out_csv).parent.mkdir(parents=True, exist_ok=True)

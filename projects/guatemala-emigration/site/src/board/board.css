@@ -17,6 +17,7 @@
 .board caption {
   color: var(--ink);
   font-family: var(--font-heading-family);
+  line-height: var(--font-heading-line-height);
   text-align: left;
   padding-block-end: var(--space-sm);
 }
@@ -51,7 +52,8 @@
   border-top: 1px solid var(--ink-muted);
 }
 
-/* Each row flips down once into place, the row above first (the delay is set per row). */
+/* Each row flips down once into place, the row above first (the delay is set per row). It turns edge-on and never
+   fades: a half-faded letter is below 4.5:1 on the panel, so the letters keep their full colour all the way (M10). */
 .board-row {
   animation: board-flip var(--motion-enter-duration) var(--motion-enter-easing) both;
 }
@@ -59,12 +61,10 @@
 @keyframes board-flip {
   from {
     transform: rotateX(90deg);
-    opacity: 0;
   }
 
   to {
     transform: none;
-    opacity: 1;
   }
 }
 

@@ -190,3 +190,13 @@ def test_summary_names_the_inputs_it_was_made_from(tmp_path: Path, monkeypatch: 
     assert summary.pop("entradas") == {"archivos_sha256": want, "partes": folds}
     assert set(summary) == {"ganador", "calificados", "recalibrados", "departamentos", "celdas", "persona_anios",
                             "eventos"}
+
+
+def test_the_reliability_table_shows_the_recalibrated_predictions(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The map undoes boosting's doubled logit, so each decile's mean prediction is its observed rate."""
+    _, out = _run_main(tmp_path, monkeypatch, (-2.0, 0.5))
+    rel = pd.read_csv(out / "fiabilidad.csv").query("modelo == 'boosting'")
+    assert len(rel) == 10
+    assert rel["p_media"].tolist() == pytest.approx(rel["tasa_observada"].tolist(), rel=1e-9)

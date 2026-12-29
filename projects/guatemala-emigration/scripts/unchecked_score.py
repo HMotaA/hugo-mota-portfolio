@@ -17,6 +17,7 @@ from typing import Any
 
 from scripts.unchecked_sheets import INDEX, SEED, STILL_CUT, cells
 
+CORRECTIONS = Path("data/ine2002/correcciones_columnas_2002.csv")
 CONTROLS = 150
 MAX_CONTROL_MISSES = 3
 Z95 = 1.959964
@@ -59,9 +60,16 @@ def answers(read_dir: Path, name: str) -> dict[str, int | None]:
 
 
 def published() -> dict[str, int]:
-    """Return our published value of every cell in the index."""
+    """Return every cell's value as published when the cells were read: the later corrections (D-44) are undone."""
     rows = [json.loads(line) for line in INDEX.read_text(encoding="utf-8").splitlines()]
-    return {r["cell_id"]: r["value"] for r in rows}
+    ours = {r["cell_id"]: r["value"] for r in rows}
+    with CORRECTIONS.open(encoding="utf-8", newline="") as fh:
+        for fix in csv.DictReader(fh):
+            cell = "|".join(fix[k] for k in ("cuadro", "departamento", "fila", "variable"))
+            if ours[cell] != int(fix["valor"]):
+                raise ValueError(f"{cell}: the index does not hold the corrected value")
+            ours[cell] = int(fix["valor_anterior"])
+    return ours
 
 
 def second_ids(first: dict[str, int | None], ours: dict[str, int]) -> list[str]:

@@ -18,9 +18,9 @@ export const PERIOD_WORDS: Record<string, string> = {
 };
 export const HIDDEN = "too few to publish";
 
-/** What the table by sex cannot show: the gap between men and women is probably too wide (docs/checks/external-validation). */
+/** What the table by sex cannot show: outside sources disagree on the size of the gap between men and women (docs/checks/external-validation). */
 export const SEX_GAP_NOTE =
-  "Fewer women than men left, by an uncertain margin. Among the people households listed, other listed traits equal, women's odds of leaving in 2008–2017 were 0.23 times men's (0.17 to 0.31), and 0.25 times (0.19 to 0.34) in the average department. That gap is probably too wide: outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval. Households that left whole may explain part of this, but probably not all. Women whom households did not list, and men whom the US survey missed, may also matter.";
+  "Fewer women than men left, by an uncertain margin. Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference. The model's odds were 0.25 times (0.19 to 0.34) in the average department.";
 
 const N = new Intl.NumberFormat("en-US");
 
@@ -58,7 +58,7 @@ export function ManifestTable({ manifest }: { manifest: Manifest }) {
       <table className="manifest">
         <ScrollCaption id="manifest-caption">
           People who left in 2008 to 2018 and were still abroad, plus those with no declared year, by sex and age at
-          leaving ({manifest.departamentos} development departments; the 4 test departments are left out)
+          leaving ({manifest.departamentos} departments used to build the models; the 4 kept apart to test them are left out)
         </ScrollCaption>
         <thead>
           <tr>
@@ -92,7 +92,7 @@ export function SizeWarning({ rows }: { rows: SizeRow[] }) {
       <p>
         <strong>Household size points both ways.</strong> Counted with each emigrant put back in their 2018 household,
         larger households show higher odds that someone left in 2008 to 2018; counted only by who was there in 2018,
-        they show lower odds. Neither count is shown to be a bound, so the study does not read household size.
+        they show lower odds. The truth may lie outside both counts, so the study draws no conclusion from household size.
       </p>
       <TableScroll labelledBy="size-warning-caption">
         <table>

@@ -1347,9 +1347,79 @@ Each study committed its rule before its numbers. Methods are named in full in e
 - **My mistakes, found by the review:** Holm was computed from p-values already rounded for print, and a chance rate was quoted without the true gain it assumes. Lesson: adjust before rounding, and name the assumption beside every simulated rate.
 - **Not done:** 16 of 18 deletions for model (c); a best-fit check of the Gaussian process refits; a chance rate with refits; the site and the paper.
 
+### The first screen, proposals B, C and D (branch feat/gtm-m10-first-screen, 2026-12-28)
+
+- **Who:** a Claude agent wrote the code and the tests; no local model ran and no brief was written. Waits for Hugo's yes.
+- **How:** one commit per letter. Each of the six partial combinations was built from the base with `git cherry-pick` and passed typecheck, lint, unit
+  tests, build and browser tests, as did all three together. Checks and results: `site/audit/ui-audit.md`.
+- **Different from the pictures:** B adds "with the exceptions disclosed", because the picture's line claimed more than Limits and method does, and uses the
+  base byline style (small, muted). On wide screens the lines sit side by side.
+- **My mistakes:** the first version pushed the board down and made the page jump at 375 px; the audit found both. The font fix then broke a browser test I had
+  not rerun before committing; the commit was redone. Lesson: run the whole browser suite before each commit, not only the new file.
+- **Found by an independent review, not by me:** at 390x664, a phone with its browser bars, no row of the board showed; I had measured only 390x844. The
+  byline said when results were read, which commits cannot show. Two wrong wordings in D passed every test. Each is fixed, and has a test that failed first.
+  Lesson: measure the first screen with the browser's bars, and pin the full text of a rewording.
+- **With `feat/gtm-m10-site-access`:** the two merge without conflicts, but 7 browser tests then fail. Four count 39 targets and there are 40 with the audit's
+  link; three ask for 4 and 9 rows, and the 44 px section links leave 3 and 8.
+
+### The site's older access problems (branch feat/gtm-m10-site-access, 2026-12-28)
+
+- **Who:** a Claude agent wrote the code and the tests; no local model ran and no brief was written. Waits for Hugo's yes.
+- **How:** one commit per problem, each with a test that failed on the page before it; the whole unit and browser suite before each commit. A fifth
+  commit rounds the skip link up to 44 px and repairs an audit rule. Results: `site/audit/ui-audit.md`.
+- **Changes a decision:** on 2026-12-20 the judge chose no current-section mark, because the links scroll away and a fixed row could cover the focus.
+  The row now stays where there is room, and a browser test walks the focus back up the page to check that nothing is covered.
+- **Mistakes:** the audit's new section-id rule passed the old page, because the page's joined text has no word boundary before the id; and the first
+  audit rerun measured a blank page. Lesson: run each rule on the old page first, and check that a measured page has content.
+- **Joined with the first-screen branch, the same day:** the 7 failing tests pass. The count of targets is 40, for the new link to the rules audit. The 4 and 9
+  rows on phones came back from the gaps around the links and the caption's line height; no row test was changed.
+- **Moved to `feat/gtm-m10-site-next`, the same day:** cherry-picked onto `feat/gtm-m10-next`. Its figures and sentences won in the one conflict on the page, the
+  gap map's note, which keeps the link to the gap table. The site's workflow on GitHub now also runs when the rules audit or the gap table changes, because
+  the site's tests read both; an existing test caught the first, and now checks the second.
+
 ### The site's text after the corrections of the pages (branch feat/gtm-m10-site-text, 2026-12-28)
 
 - **Who:** a Claude agent compared the site's texts with the results pages and wrote the tests and the new sentences. No local model ran, and no figure is new.
 - **Method:** reading, then string tests. Each figure is recomputed from the table of the check it comes from (`tests/test_site_words.py`); six of the first seven tests failed on the old text.
 - **My mistakes, found by the browser tests:** two map steps became too long for a 375 by 667 screen and covered their own heading. Both were shortened. Lesson: in a map step, a new limit has to replace words.
 - **Not done:** the first screen, which waits for Hugo; a cold reader; a screen reader.
+
+### The gap between men and women, reworded (branch feat/gtm-m10-women-wording, 2026-12-28)
+
+- **Who:** a cold reader (a Claude agent) raised four points; another Claude agent judged each against the rules and tables, and made the changes. No local model ran, and no figure of the study is new.
+- **Method:** reading against `sex.csv`, `sensitivity.csv` and `account.csv`, then string tests that recompute each figure in the sentence. The World Bank's shares were read in its report, in the figure and in the text.
+- **Points that hold:** all four. The third is the plainest: the pages said "probably not all" where the rule's verdict is "cannot tell".
+- **My mistake, found by a test:** one census share in the new column was rounded from a value already rounded. Lesson: round once, from the source.
+- **Not done:** the paper, which another agent edits; a census share at ages that match the survey's 26 to 59.
+
+### The site audited (branch feat/gtm-m10-site-audit, 2026-12-28)
+
+- **Who:** a Claude agent ran the audit, wrote the recompute and made the wording changes. No local model ran.
+- **Methods:** the studio's `ui-audit` scripts; Playwright over every state; an independent recompute with DuckDB (SQL) of the figures from the report files; axe-core; Lighthouse, median of 3 runs.
+- **Result:** no shown number was wrong. One sentence counted departments for the municipal types and was changed; its test failed on the old text. The fade of the board's rows was removed (contrast).
+- **Taken back:** a first version also removed the two sentences on what one department carries. The README says both openly, so the site has them again. Lesson: before removing a limit, compare with the README.
+- **Lesson:** a rule about wording also applies to the data files that the site serves, so the test reads both.
+- **Not done:** a screen reader, five people who have not seen the site, what the cold read (another agent) found, and the first screen, which waits for Hugo.
+
+### Plainer words on the site (branch feat/gtm-m10-site-plain, 2026-12-29)
+
+- **Who:** a Claude agent changed the words and the tests; another, with no knowledge of the study, did the second cold read. No local model ran.
+- **Method:** a list of the study's own words, searched in every string the site shows (`tests/test_site_words.py`); unit and browser tests; the full sweep against the recomputed figures.
+- **My mistake, found by a browser test:** the map step was twice too long for a 375 by 667 screen and covered its heading. It has no spare line there: new words have to replace old ones.
+- **Not done:** what Hugo decided is not on the site, because neither the README nor the document on the coder says it; the paragraph on women and men; a screen reader. A third agent read seven screens; the sentences changed after that were not read again.
+
+### The site's opening sentence (proposed, 2026-12-26 and 28)
+
+- **Changed:** `site/src/App.tsx`, its test and the storyline in `docs/ui-plan.md`. Waits for Hugo's yes
+  (`docs/plans/ready/opening-sentence.md`). Claude Code wrote it; no coder brief.
+- **Not changed, on purpose:** briefs B-095 and B-130, and the three mockups rejected on 2026-12-19, which keep the old
+  claim as records. `site/design/directions.md` now says so.
+- **Read again on 2026-12-28** against the README and `docs/results-prediction.md`: the sentence holds, and the plan now names the three results it leaves out.
+
+### Six cells of C2 corrected (proposed, 2026-12-26 and 28)
+
+- **Waits for Hugo's yes** (`docs/plans/ready/nine-cells.md`). Claude Code wrote the amendment, the code and the tests; no coder brief.
+- **Method:** the same as D-41 (`scripts/apply_row_corrections.py`, now with a second list), with agreement of two kinds of reader in
+  place of the row total. The index and the dataset were first rebuilt from the old values, byte for byte; then only 6 cells of each differ.
+- **Asked for nine, done six:** the three of Suchitepéquez have no reading from the network, because it trained on their page.
+- **Checked:** the M1 scorer, the two-error rate and the reader's R1 and R4 on the new key. No verdict changes.

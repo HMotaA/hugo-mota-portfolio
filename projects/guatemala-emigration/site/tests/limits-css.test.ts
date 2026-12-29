@@ -10,8 +10,8 @@ describe("limits.css", () => {
     expect(css).toContain(".limits {\n  max-width: var(--space-measure);\n  padding-top: var(--space-sm);\n  border-top: 2px solid var(--ink);\n}");
   });
 
-  it("pads each method link into a target past 24 px", () => {
-    expect(css).toContain(".limits-method a {\n  padding-block: var(--space-xs);\n}");
+  it("pads each method link into a 44 px target, inline so its bullet stays by the first line", () => {
+    expect(css).toContain(".limits-method a {\n  padding-block: calc((var(--space-target-min) - 1em) / 2);\n}");
   });
 
   it("uses no raw colour and no accent", () => {

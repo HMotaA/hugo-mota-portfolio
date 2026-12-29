@@ -42,6 +42,12 @@ describe("board.css", () => {
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\) \{\s*\.board-row \{\s*animation: none;\s*\}\s*\}/);
   });
 
+  it("turns the rows in without fading them, so no letter passes through a low contrast (M10)", () => {
+    const flip = css.slice(css.indexOf("@keyframes board-flip"), css.indexOf(".board-blank {\n  display"));
+    expect(flip).toContain("rotateX(90deg)");
+    expect(flip).not.toContain("opacity");
+  });
+
   it("hides the count column and steps the type down to body size on phones", () => {
     expect(css).toMatch(
       /@media \(max-width: 600px\) \{\s*\.board-count \{\s*display: none;\s*\}\s*\.board,\s*\.board-blank \{\s*font-size: var\(--font-body-size\);\s*\}\s*\}/,

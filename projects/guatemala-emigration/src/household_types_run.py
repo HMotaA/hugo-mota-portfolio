@@ -12,7 +12,7 @@ from sklearn.cluster import AgglomerativeClustering
 from src import gmm_types as gt
 from src import household_types as ht
 from src import lca
-from src.cli import arguments
+from src.cli import arguments, need
 from src.dataset import DEPT_CODES, locked_codes
 
 SAMPLES = {"desarrollo": False, "prueba": True}
@@ -71,6 +71,7 @@ def agglomerative_ari(counts: np.ndarray, labels: np.ndarray, k: int) -> float:
 def main(argv: list[str]) -> int:
     """CLI: patterns_csv test_json out_dir; writes the k tables, shares, profiles, schooling, patterns, summary."""
     patterns_csv, test_json, out_dir = arguments(argv, "patterns_csv test_json out_dir")
+    need(patterns_csv)
     df = pd.read_csv(patterns_csv, dtype={"version": str, "size_b": str, "kids_b": str, "old_b": str})
     test = locked_codes(test_json)
     dev = set(DEPT_CODES.values()) - test

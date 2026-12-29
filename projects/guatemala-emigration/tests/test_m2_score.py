@@ -157,11 +157,12 @@ def test_old_vote_matches_m1_scoring(scored):
     m1 = json.loads((ROOT / "results/extraction/run_result.json").read_text(encoding="utf-8"))
     r4 = res["R4"]
     right_old = r4["covered_old"] - round(r4["error_old"] * r4["covered_old"])
-    # M1 keeps its published scores (D-41). One representative cell corrected since then was a hit counted as a miss.
-    fixes = pd.read_csv(ROOT / "data/ine2002/correcciones_filas_2002.csv", dtype=str)
+    # M1 keeps its published scores (D-41, D-44). Two representative cells corrected since were hits counted as misses.
+    lists = ("correcciones_filas_2002.csv", "correcciones_columnas_2002.csv")
+    fixes = pd.concat([pd.read_csv(ROOT / "data/ine2002" / name, dtype=str) for name in lists])
     fixed = {"|".join(r) for r in fixes[["cuadro", "departamento", "fila", "variable"]].itertuples(index=False)}
     corrected = fixed & {r["cell_id"] for r in _jl("data/eval/representative.jsonl")}
-    assert corrected == {"A8|San Marcos|26|r13_no_especificada"}
+    assert corrected == {"A8|San Marcos|26|r13_no_especificada", "C2|Jutiapa|15|actividad_economica_urbana"}
     assert right_old == m1["readers"]["vote3"]["all_cells"]["right"] + len(corrected)
 
 

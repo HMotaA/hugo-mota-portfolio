@@ -29,6 +29,25 @@ for (const [w, h] of [
       expect(result.violations).toEqual([]);
     });
 
+    // The flip is stopped at five moments, so the result does not depend on when axe happens to read the page (M10).
+    test("keeps its contrast at every moment of the flip", async ({ page }) => {
+      await page.goto("/");
+      await expect(page.locator("tbody tr.board-row")).toHaveCount(22);
+      for (const ms of [100, 300, 500, 700, 900]) {
+        const flipping = await page.evaluate((at) => {
+          const rows = [...document.querySelectorAll("tr.board-row")].flatMap((r) => r.getAnimations());
+          for (const a of rows) {
+            a.pause();
+            a.currentTime = at;
+          }
+          return rows.filter((a) => (a.effect?.getComputedTiming().progress ?? 0) % 1 !== 0).length;
+        }, ms);
+        expect(flipping, `rows mid-flip at ${ms} ms`).toBeGreaterThan(0);
+        const result = await new AxeBuilder({ page }).include("#board").withRules(["color-contrast"]).analyze();
+        expect(result.violations.map((v) => v.nodes.map((n) => n.target)), `at ${ms} ms`).toEqual([]);
+      }
+    });
+
     test("fits the longest name on one line and shows the count column only on wide screens", async ({ page }) => {
       await page.goto("/");
       const name = page.getByRole("rowheader", { name: "Quetzaltenango" });

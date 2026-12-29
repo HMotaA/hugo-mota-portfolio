@@ -9,14 +9,14 @@ for (const [w, h] of [
   test.describe(`limits at ${w} px`, () => {
     test.use({ viewport: { width: w, height: h } });
 
-    test("shows six limits and eleven links, each at least 24 px tall, and passes axe", async ({ page }) => {
+    test("shows six limits and twelve links, each at least 24 px tall, and passes axe", async ({ page }) => {
       await page.goto("/");
       const section = page.getByRole("region", { name: "Limits and method" });
       await expect(section.locator(".limits-list li")).toHaveCount(6);
       const heights = await section
         .locator(".limits-method a")
         .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
-      expect(heights).toHaveLength(11);
+      expect(heights).toHaveLength(12);
       expect(Math.min(...heights)).toBeGreaterThanOrEqual(24);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow).toBeLessThanOrEqual(0);

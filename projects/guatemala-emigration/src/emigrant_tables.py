@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.cli import arguments
+from src.cli import arguments, need
 from src.dataset import DEPT_CODES, locked_codes
 from src.emigrant_years import FIRST_YEAR, LAST_YEAR, NOT_DECLARED
 from src.suppress import complementary
@@ -57,6 +57,7 @@ def suppress(t: pd.DataFrame) -> pd.DataFrame:
 def main(argv: list[str]) -> int:
     """CLI: migracion_csv test_json out_dir; writes one CSV per table (development departments only)."""
     path, test_json, out_dir = arguments(argv, "path test_json out_dir")
+    need(path)
     dev = set(DEPT_CODES.values()) - locked_codes(test_json)
     df = load(Path(path), dev)
     out = Path(out_dir)

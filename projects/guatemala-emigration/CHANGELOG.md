@@ -2,6 +2,103 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-29: an independent recalculation of the newest checks
+
+- **What it is:** the main numbers of six recent checks were computed again with other code. Every main verdict held; two sentences were corrected.
+- **Neighbouring municipalities (Part 2):** "93% to 100%" was written as if it held for any unmeasured condition. It belongs to the two we had tried; a third one gives 59%. "Weak support" stays.
+- **Part 4:** the departures expected before the recalibration map were from the older, faulty fit. With the corrected fit they are about 105,000 (−17%), not 107,298 (−15%). No published rate changes.
+- **Part 4, coverage:** the worst case, 43%, is now also on the results page.
+
+## 2026-12-29: bugs planted to test the tests (branch feat/gtm-m10-mutation)
+
+- **What it is:** mutation testing by hand. 125 realistic bugs were planted in `src/` one at a time, and the tests that reach each module were run.
+- **Result:** 107 were caught and 18 were not. Of those 18, 13 now have a test that fails on the bug and passes on the code: 11 new tests and one new check in an older test.
+- **Left without a test:** 5. One changes nothing unless a random draw falls exactly on a boundary. Four are about the upper bound of the emigrant count, and the tests on the real files pass with them.
+- **No mistake was found in `src/`,** and no published number changed.
+
+## 2026-12-29: an outsider's run from a clean clone (branch feat/gtm-m10-outsider)
+
+- **What it is:** the study was cloned afresh and run with only what the repository says. No published number changes.
+- **`docs/REPRODUCE.md`** lists each report with its command and what came back, what a clone cannot do, how to build the site, and which tests skip and why.
+- **Missing files:** 14 command lines that need INE's 2018 files, what is made from them or the file with the test departments stop with one sentence that names the file and the page to
+  read. They ended in a traceback (`src/cli.py`, `need`).
+- **`src/mde.py`** refuses the published predictions, which leave out hidden counts. It gave other numbers without a word. `src/gap_map.py` says why it refuses them.
+- **`docs/checks/finding3/fixed.py`** makes the folder it writes to.
+- **"Ask the study":** scoring the current files gives 23, 29, 34, 36 and 33; the page had 28 and 35 in place of 29 and 36.
+
+## 2026-12-28: six more misread values of the 2002 census corrected
+
+- **What was wrong:** six cells of table C2 (households with a business at home), off by 3 each. They cancel in pairs, so their columns added up.
+- **On what evidence:** no row total exists for these columns. Two blind readers and the study's own reader network give the same
+  new value, under a dated exception to the rule, written after the readings were seen (D-44).
+- **Left out:** three cells in Suchitepéquez look wrong too, but only one kind of reader has read them. They stay as published.
+- **Nothing else moves:** no model uses these columns, no finding changes, and the scan readers keep their published scores.
+- **The random re-read** (`docs/checks/reread/`) had used these six as planted wrong values. It still compares its readings with the values published then, and its result is the same.
+
+## 2026-12-28: the site's opening sentence corrected
+
+- **What was wrong:** it said nothing in the 2002 census predicted where people left better than the earlier pattern. That
+  earlier pattern, each department's earlier emigration, comes from the same census.
+- **Now:** "no model built on 2002 conditions predicted where people left in 2008 to 2018 detectably better than each
+  department's earlier emigration". The README already said this. No number changes.
+
+## 2026-12-28: why the input tables keep small counts
+
+- **Said openly:** the data card now explains why the tables in `data/derived/` keep counts that the reports and the site do not show. They are sums of
+  census files that INE offers for public download, and others need them to check the study.
+- **No data file changed.**
+
+## 2026-12-29: plainer words on the site, below the first screen (branch feat/gtm-m10-site-plain)
+
+- **Why:** a cold reader stopped at the last map step and at the study's own words.
+- **Last map step:** it says first what the reader sees, then the limit. Every number stays; "at the 90% level" is now in brackets. That the model missed its calibration limits is now "the model is not exact enough" there, with the slope and its limits in the note under the table.
+- **The test municipalities:** 65 of the 331 are in the 4 departments set aside to check the models, and the study had already looked at them once. This is now a paragraph of its own in the map step.
+- **Inside words:** "Holm", "Part 4", "pre-registered", "development municipalities", "spatial term" and others are replaced, or explained where they stand. No figure changed. The recorded question on "Part 4" and the "bake-off" stays as recorded, with a line under it.
+- **Who did what:** the method section now says which AI wrote the code and which wrote the plans and the tests and judged, as in `docs/how-the-coder-was-judged.md`.
+- **Tests:** a new test fails if one of those words reaches the reader unexplained.
+- **Two cold reads,** by AI agents: in `site/audit/ui-audit.md`, with what still stops a reader.
+
+## 2026-12-29: the baseline's own input read again, and tests that pass in any order (branch feat/gtm-m10-reread)
+
+- **Table 16 (earlier emigration):** all 72 cells of the 18 development departments read again blind; no error. One share must be wrong by at least 2.6 to move the baseline's 3.45 points by 0.5, and
+  every one-digit error that large breaks the row's own check (`docs/checks/reread/`).
+- **Tests:** a study script that imports another when called left it loaded, so `test_check_guards.py` failed when it ran after `test_study_checks.py`. `tests/conftest.py` now unloads such scripts after
+  every test; `tests/test_order.py` runs the two files in both orders. In the gate's alphabetical order the guards ran first, so no result there came from it.
+
+## 2026-12-28: a random re-read of the 2002 inputs (branch feat/gtm-m10-reread)
+
+- **What it is:** 1,038 of the 15,428 municipal values the study uses, drawn at random and read again blind from the scan, under a rule committed first (`docs/checks/reread/`).
+- **Result:** no error found. At most about 0.9% of the values could be wrong (95%). 16 planted wrong values were all caught.
+- **Not covered:** the department shares behind earlier emigration (read on 2026-12-29), and columns no model uses. No published value changes.
+
+## 2026-12-29: the gap between men and women, two figures from the US survey (branch feat/gtm-m10-women-wording-2)
+
+- **What we now say:** Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference.
+- **What we said on 2026-12-28:** "One US survey points to a narrower gap, 0.59 over 2016–2019", with nothing on who is in it.
+- **Why:** 0.59 is everyone in the survey, also people whom no household in Guatemala could list. The closer group gives 0.45, still clearly narrower than 0.23 (0.17 to 0.31), and 0.34 with an assumed correction for newcomers, which is not.
+- **Order of departments:** the check on outside sources now gives the interval per person for the returns of 2024 and its reading, "no agreement shown", and tests 2017 with a different base on each side (0.96 or 0.91; computed after).
+- **Where:** README, Part 2 and Part 4 results, model and data cards, four checks and the note of "Who left" on the site. No published number changed; the committed rules are untouched.
+
+## 2026-12-28: the site audited before Hugo judges it (branch feat/gtm-m10-site-audit)
+
+- **Audit:** every control in every state at 4 widths, with the system set to light and to dark: 2,760 checks against the report files, 0 problems. The page and its limits are in `site/audit/ui-audit.md`.
+- **Independent numbers:** `site/audit/truth.py` recomputes what the site shows with DuckDB, not with the site's code; `site/audit/full_sweep.mjs` compares it with the screen. No shown number was wrong.
+- **Wording:** the site no longer counts departments for the municipal types, whose gap is fragile; the served `hallazgos.json` drops that count too. It still says, as the README does, that part of the urban finding rests on one department and that boosting passes without one. A new test ties the two.
+- **Part 4:** beside "70% to 80% of the time" now stands the worst case, 43% for departments like these when a few places are extreme.
+- **Board:** the rows turn into place without fading, so their letters keep their contrast. Same lines and tests as in `feat/gtm-m10-site-next`; nothing else on the first screen changed.
+- **Cold read:** an AI reader in the role of a recruiter found the main result fast, but not who made the site, what he did or why. The list is in `site/audit/ui-audit.md`; nothing was changed for it.
+
+## 2026-12-28: the gap between men and women, reworded (branch feat/gtm-m10-women-wording)
+
+- **What we now say:** Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap, 0.59 over 2016–2019. Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey also asks households in Guatemala. We cannot tell whether households that left whole explain the difference.
+- **What we said from 2026-12-26:** "this gap is probably too wide. Households that left whole may explain part of this, but probably not all. [...] Outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval".
+- **Why:** a cold reader found it stronger than the checks behind it. The range came from one US survey, with ends chosen after its figures were read, while four other sources give 0.10 to 0.31. On whole households the rule's own verdict is "cannot tell".
+- **The survey row that set the verdict** was named in an amendment written after its figure had been read. The check now says so and puts the pooled surveys of 2016 to 2019 first. All nine survey rows give the same reading.
+- **Credit:** the World Bank (2022, Figure 15) had already made the comparison of the census with this US survey by sex. The check, Part 4 and the model card now say so.
+- **The low end, 0.34,** is now called an assumption: its undercount rates by sex were measured for Mexicans.
+- **Bases:** the check's table now shows the census share each row is set against. Three rows for groups of arrested people no longer carry an odds ratio.
+- **Where:** README, Part 2 and Part 4 results, model and data cards, four checks and the note of "Who left" on the site. No published number changed; the committed rules are untouched. The paper is not changed here.
+
 ## 2026-12-28: a cold read of the joined pages (branch feat/gtm-m10-coldread)
 
 - **What it is:** a fresh reader compared the pages with each other and with their tables. 21 findings; each was checked against its table first.
@@ -59,6 +156,35 @@ Newest first. Every change gets an entry.
 - **New check** (`docs/checks/gp-starts/`, exploratory; its rule was committed first): each Gaussian-process fit that leaves a department out was searched again from at least 200 random starts, chosen on the training data only.
 - **Result:** 38 of 306 fits had stopped before a better answer. No verdict changes, and finding 1 stays as fragile as it was.
 - **Where:** finding 3's check page, one sentence in the prediction results, two rows in `docs/checks/fit-audit/fits.csv`, and tests. No published number changed.
+
+## 2026-12-28: older access problems of the site fixed (branch feat/gtm-m10-site-access)
+
+The site is not online. The first-screen branch below is merged into it. No figure, finding or opening sentence changed.
+
+- **Contrast:** the board's rows turn into place without fading, so their letters are never dim. With reduced motion they still show at once.
+- **Targets:** every link and button outside a sentence is at least 44 px; 17 were 27 to 33 px tall. The list of method documents is longer for it.
+  The first screen on phones keeps its 4 and 9 rows of the board: the gaps around the links gave the room.
+- **Where am I:** the section links mark the section being read, also when the page opens at a section's address. On wide, tall screens they now stay
+  at the top; on phones they scroll away as before, because the pinned map needs the room.
+- **A source line:** one answer named its source by an internal id; it now says section 1, "Which model", and the answer is marked "Reworded" like the others.
+- **Dark mode:** not added. The site is light only by Hugo's decision of 2026-12-19 (`docs/ui-plan.md`).
+- **Checks:** `site/audit/ui-audit.md`. A screen reader and five new readers are still owed.
+
+## 2026-12-28: three changes to the site's first screen (branch feat/gtm-m10-first-screen)
+
+The site is not online. Each letter is two commits, the change and its fix after an independent review, so any of them can be left out; delete its line here too.
+
+- **B, who and how:** a line with the author's name, the two censuses and what the study's own audit of its rules found, linked to Limits and method. On
+  phones only the name and the link show. That section now links the audit and says what the order of commits cannot show; it no longer says when
+  results were read. The gap map's note says where its intervals are.
+- **C, the figures first:** the line under the title gives the highest department's share of households with someone who left (11.28%, Huehuetenango)
+  against the national rate (4.03%). The site reads both from `tablero.json`; none is typed.
+- **D, plain example answers:** recorded queries show as the tables they read, and Spanish field names as what they mean. No number changes, and
+  `mesa.json` keeps the recorded text; the section says so and links to it. Each reworded answer says what was reworded.
+- **With B and C:** on wide screens the lines sit side by side, so the board stays above the fold. On a phone 390 px wide, the opening sentence
+  and 4 rows show at first with the browser's bars (664 px high) and 9 without them (844 px), as before B and C; the first version showed 0 and 3.
+- **Not included:** the map before the table (A).
+
 
 ## 2026-12-28: how firm each headline sentence of Part 3 is (branch feat/gtm-m10-part3-lean)
 
@@ -136,6 +262,7 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-26: households that left whole are probably not the only reason (branch feat/gtm-m9-whole-households)
 
+- **Corrected on 2026-12-28:** "probably not all" went past the rule's verdict, "cannot tell". See the entry of that day.
 - **What we now say:** Households that left whole may explain part of the gap between men and women, but probably not all. The pages used to call them the likely reason, which nobody had tested.
 - **Why:** if whole households in Guatemala had the mix by sex of those that left Mexico, they would have to be roughly a third to three fifths of emigrants, against 10% to 15% (depending on the ages counted) in a three-year Mexican survey (`docs/checks/whole-households/`).
 - **How sure:** by the rule committed first, the verdict is "cannot tell". Departure by stages, or a US survey that misses more newcomers than assumed, could still make them enough.
@@ -161,6 +288,7 @@ Newest first. Every change gets an entry.
 
 ## 2026-12-26: the gap between men and women is probably too wide (branch feat/gtm-m9-sex-gap)
 
+- **Corrected on 2026-12-28:** the range came from one US survey, not from "outside sources". See the entry of that day.
 - **What we now say:** Among people whom households in Guatemala listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31), but this gap is probably too wide. Households that left whole may explain part of this, but probably not all. Women whom households did not list, and men whom the US survey missed, may also matter. Outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval: fewer women than men left, by an uncertain margin.
 - **Why:** in the US survey, 40.1% of the Guatemalans aged 10 to 59 who had entered since 2008 were women (surveys of 2016 to 2019; 41.5% in 2018, the highest year). The census has 20.7% for departures of 2008–2017.
 - **What it is not:** a correction. The survey also misses people, more men than women. The two ends come from the choice of group and of undercount (`docs/checks/external-validation/`).

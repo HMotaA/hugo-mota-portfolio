@@ -1,0 +1,7 @@
+cuadro,departamento,municipio_ocr,fila,variable,pagina_pdf,valor_anterior,valor,estado_anterior
+C2,Chimaltenango,Pochuta,7,actividad_economica_rural,204,9,6,verificado: suma de municipios = departamento
+C2,Chimaltenango,San Andrés Itzapa,12,actividad_economica_rural,204,1,4,verificado: suma de municipios = departamento (derivado: total del departamento − resto (variantes))
+C2,Santa Rosa,Oratorio,5,actividad_economica_rural,205,6,9,verificado: suma de municipios = departamento
+C2,Santa Rosa,San Juan Tecuaco,6,actividad_economica_rural,205,9,6,verificado: suma de municipios = departamento
+C2,Jutiapa,Conguaco,12,actividad_economica_urbana,209,9,6,verificado: suma de municipios = departamento
+C2,Jutiapa,San José Acatempa,15,actividad_economica_urbana,209,6,9,verificado: suma de municipios = departamento

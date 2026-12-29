@@ -55,6 +55,10 @@ Development departments only (266 municipalities, 18 departments). No sealed fil
 | 7. True border association | 61% | 63% (56 to 68) | 58% (52 to 64) | −0.53, −0.52 |
 | 8. True earlier-emigration association | 82% | 96% (93 to 98) | 93% (89 to 95) | 0.73, 0.73 |
 
+**Added 2026-12-29, an independent recalculation (computed after).** Other code, same Delaunay graph. The smooth condition of row 5 gave 92.6% (277 of 299). A condition just as smooth (Moran's I 0.45), built through the study's own
+neighbour covariance, passed in 59% (147 of 248; 53% to 65%), and a rougher one (0.39) in 99.5%. So the share depends on how the missing condition is built. Passing stays weak support, because a missing condition
+alone passes more often than not in all of them. That code is not in this repository.
+
 - **The test cannot tell world 6 from worlds 2 and 3.** In world 5 the estimate shrinks by over a third; in the real data it moved from −0.29 to −0.28.
 - **How strong the missing condition must be:** 0.42 (world 2) and 0.70 (worlds 3 and 5) log-odds per SD inside departments. No measured condition is that strong (`docs/checks/interval-coverage`). So this shows what the
   test cannot see, not that such a condition exists.

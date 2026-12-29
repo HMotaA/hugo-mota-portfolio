@@ -76,7 +76,7 @@ describe("what holds", () => {
     expect(data.se_sostiene.map(spatialWords)).toEqual([
       "holds",
       "loses its signal",
-      "holds on one of two graphs",
+      "holds one way of the two",
       "loses its signal",
     ]);
     expect(readingWords(row("emig_previa_1992_2002_pct"))).toBe("not tested: its table was left out");

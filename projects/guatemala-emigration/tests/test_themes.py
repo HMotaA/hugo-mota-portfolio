@@ -100,3 +100,11 @@ def test_real_development_indices() -> None:
         assert fit["loadings"][cfg[theme]["anchor"]] > 0
     got = {k: round(v["explained"], 2) for k, v in fits.items()}
     assert got == {"Services": 0.57, "Housing": 0.55, "Education": 0.75, "Farm": 0.50, "Labour": 0.62, "Age": 0.49}
+
+
+def test_theme_shares_refuses_one_missing_part_of_a_sum() -> None:
+    """Catches a missing numerator counted as zero when the other parts of the sum are there."""
+    d = _toy()
+    d.loc[2, "x2"] = np.nan
+    with pytest.raises(ValueError, match="NaN share"):
+        t.theme_shares(d, SPEC)

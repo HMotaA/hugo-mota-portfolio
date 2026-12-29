@@ -95,3 +95,13 @@ def test_winner_order_and_qualification() -> None:
     assert (w3, steps3) == ("mlp", [])
     with pytest.raises(ValueError, match="no qualified model"):
         sc.winner(dept, {"logistica": False, "boosting": False, "mlp": False}, idx)
+
+
+def test_predictions_that_are_too_high_are_not_calibrated_either() -> None:
+    """The intercept's limit holds on both sides: a shift of +0.2 fails as one of -0.2 does, +0.099 passes."""
+    lp = np.linspace(-5, -1, 40)
+    py = np.full(40, 1e6)
+    high = sc.scores(expit(lp + 0.2), py, expit(lp) * py)
+    assert high["intercepto"] == pytest.approx(-0.2, abs=1e-4)
+    assert high["calibrado"] is False
+    assert sc.scores(expit(lp + 0.099), py, expit(lp) * py)["calibrado"] is True

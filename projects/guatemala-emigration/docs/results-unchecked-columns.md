@@ -1,7 +1,7 @@
 # Results: the nine 2002 columns that no row total checks (D-42)
 
 Rule: `docs/rule-unchecked-columns.md`, first commit `1bda650`, pushed before any cell was read; three amendments, all after the
-first readings were seen. Data: `reports/extraction/unchecked/`. **No published value has changed. That is Hugo's decision.**
+first readings were seen. Data: `reports/extraction/unchecked/`. **Six of the nine cells are corrected since (last section).**
 
 **Nine cells of C2 look misread: the six already suspected and three new ones.** In each department the misreads cancel, so
 the column still adds up to its printed total. That is why the first check could not see them.
@@ -42,3 +42,13 @@ with us could still differ on a second reading (95% Wilson bound), so 0.10% is a
 **What depends on these cells.** No model of the study uses these columns. One of the nine, Jutiapa row 15, was scored in the
 reader evaluation against our value, which looks wrong; no verdict there changes (`docs/results-extraction.md`, correction to
 the answer key).
+
+## Correction of six cells (2026-12-26, after results)
+
+"Published" above means the value when the cells were read. The six cells of Chimaltenango, Santa Rosa and Jutiapa are now
+corrected under Amendment 1 of `docs/rule-row-totals.md` (D-44): the two blind readers and all three seeds of the reader
+network agree on them. **The three of Suchitepéquez are not:** the network trained on their page, so only the two blind
+readers, both of one model family, back them. Old and new values: `data/ine2002/correcciones_columnas_2002.csv`. The counts above stand.
+
+A later re-read (`docs/checks/reread/`) gave the corrected value for all six. It adds little: the reader is of the same family as the two blind ones and had
+read the list of these cells.

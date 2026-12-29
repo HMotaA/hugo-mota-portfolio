@@ -11,7 +11,7 @@ import pandas as pd
 from src import part4_data as p4
 from src import part4_folds as pf
 from src import part4_score as sc
-from src.cli import arguments
+from src.cli import arguments, need
 from src.dataset import locked_codes
 from src.run_inputs import digest, guard
 from src.themes import load_config
@@ -57,6 +57,7 @@ def main(argv: list[str]) -> int:
     cells_path, dataset_csv, geo_csv, themes_json, test_json, workdir, out_dir = arguments(
         argv, "cells_path dataset_csv geo_csv themes_json test_json workdir out_dir"
     )
+    need(cells_path)
     paths = {"cells": cells_path, "dataset": dataset_csv, "geo": geo_csv, "themes": themes_json,
              "test_departments": test_json}
     files = {name: digest(Path(path)) for name, path in paths.items()}

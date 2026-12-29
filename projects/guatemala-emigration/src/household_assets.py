@@ -8,7 +8,7 @@ import duckdb
 import pandas as pd
 
 from src import rebuild as rb
-from src.cli import arguments
+from src.cli import arguments, need
 from src.dataset import DEPT_CODES, locked_codes
 
 ITEMS = {"radio": "PCH9_A", "estufa": "PCH9_B", "televisor": "PCH9_C", "cable": "PCH9_D", "refrigeradora": "PCH9_E",
@@ -73,6 +73,7 @@ def main(argv: list[str]) -> int:
     """CLI: raw crosswalk patterns_csv test_json out_csv; development aggregates per type only; prints totals."""
     given = arguments(argv, "raw crosswalk patterns_csv test_json out_csv")
     raw, crosswalk, patterns_csv, test_json, out_csv = (Path(a) for a in given)
+    need(patterns_csv, raw / "VIVIENDA_BDP.csv")
     dev = set(DEPT_CODES.values()) - locked_codes(test_json)
     con = duckdb.connect()
     rb.load(con, raw, crosswalk)

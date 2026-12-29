@@ -48,7 +48,8 @@ export function Desk({ base }: { base: string }) {
       {state.status === "ready" ? (
         <>
           <p className="desk-lead">
-            {deskLine(state.data)} The full run and its scores are in <a href={AGENT_RESULTS}>the agent results</a>.
+            {deskLine(state.data)} The full run and its scores are in <a href={AGENT_RESULTS}>the agent results</a>, and
+            the exact recorded text is in <a href={`${base}${DESK_PATH}`}>the data file</a>.
           </p>
           <DeskTickets desk={state.data} />
         </>

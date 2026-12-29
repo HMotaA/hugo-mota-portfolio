@@ -29,7 +29,10 @@ def load_predictions(dev_csv: str, test_csv: str) -> pd.DataFrame:
         twice = sorted(d.loc[d["muni_2002"].duplicated(), "muni_2002"].unique().tolist())
         raise ValueError(f"a municipality appears more than once: {twice}")
     if (d["n"] <= 0).any() or d[["y", "n", "pred", "lo", "hi"]].isna().any().any():
-        raise ValueError("non-positive counts or missing values")
+        raise ValueError(
+            "non-positive counts or missing values: the published predictions leave out the hidden counts, "
+            "so run it on the complete ones"
+        )
     return d.sort_values("muni_2002").reset_index(drop=True)
 
 

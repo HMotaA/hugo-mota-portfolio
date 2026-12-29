@@ -12,7 +12,7 @@ earlier emigration predicts?
 - **Where:** 4.03% of households had someone who left in 2008–2018 and was still abroad in 2018, by department from 0.73% in
   Sacatepéquez to 11.28% in Huehuetenango (published municipalities of all 22).
 - **Who:** men aged 15–29 left at about 0.4% a year, roughly four times the rate of women of the same age, among those
-  listed by households in 18 departments. That gap is probably too wide (finding 5).
+  listed by households in 18 departments. Outside sources disagree on that gap's size (finding 5).
 - **Missing:** households that left entirely and people who came back, so shares are probably too low.
 - **Why trust it:** rules were committed before the results they judge; exceptions are disclosed. AI read the 2002 tables from a scan; no AI reader was accurate enough
   alone, so values are checked against the report's printed totals.
@@ -62,7 +62,7 @@ Four conditions passed the first rule; later checks narrow them:
 - **Not adjusted for a municipality's own past.** With its 2002–2007 record held fixed (exploratory, 2018 census),
   the urban share keeps its association (13% lower odds, 8% to 17%), the border distance halves and education changes sign.
 - **What the table cannot rule out:** an unmeasured condition could explain the whole urban gap. In [simulations](docs/checks/committee/README.md)
-  built that way, the urban share still passed the spatial check 93% to 100% of the time. If associations differ by department, the Holm
+  with two such conditions, the urban share still passed the spatial check 93% to 100% of the time; with a third, 59%. If associations differ by department, the Holm
   column reports a finding in 22% to 46% of simulations where nothing is there.
 - **Destination was never asked:** the border row mixes moves to Mexico and to the United States.
 - **Leaving out departments,** all four intervals widen and none survives Holm (computed after). Per 2002 resident, all four
@@ -100,13 +100,14 @@ types; 99% of these households have 5 or more people.
 
 These are people still abroad in 2018 ([Part 4](docs/results-part4.md)).
 
-- **Fewer women than men left, by an uncertain margin** (computed after). Among people households listed, other listed traits equal, women's odds
-  of leaving were 0.23 times men's (0.17 to 0.31) pooled, and 0.25 times (0.19 to 0.34) in the average department. In
-  the published rates, which come after the recalibration map, women's odds are 0.29 times men's, other listed traits equal; 0.23 is the model's
-  coefficient before the map. The gap is probably too wide: outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence
-  interval. Households that left whole may explain part of this, but probably not all. Women whom households did not list, and men whom the US
-  survey missed, may also matter. ([Outside sources](docs/checks/external-validation/README.md), [households that left
-  whole](docs/checks/whole-households/README.md))
+- **Fewer women than men left, by an uncertain margin** (computed after). Among people whom households listed as having left in 2008–2017
+  and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points
+  to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse
+  there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance
+  survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while
+  arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that
+  left whole explain the difference. Average department: 0.25 (0.19 to 0.34). Recalibration moves 0.23 to 0.29.
+  ([Sources](docs/checks/external-validation/README.md), [households](docs/checks/whole-households/README.md))
 - **No 2002 condition** of the municipality survives Holm when each department is left out (computed after).
 - **On the 4 test departments** the model was calibrated overall (slope 1.04, limits 0.9 to 1.1) and predicted 7.6% fewer departures than
   observed. By 5-year age band it predicted 12% to 19% fewer for men aged 15–29, and 25% to 32% fewer for women aged 15–24. Those departments'
@@ -135,7 +136,7 @@ These are people still abroad in 2018 ([Part 4](docs/results-part4.md)).
 
 - **Easy cells:** on a sample whose columns already added up, the local Qwen model misread 2.8% and Claude 2.2%, against a bar of 0.5%.
 - **Hard cells:** Qwen got 151 of 209 right and Claude 150 of 187.
-- **So neither reads alone.** The printed totals can't catch misreads that cancel: 15 such cells were corrected, and 9 more look
+- **So neither reads alone.** The printed totals can't catch misreads that cancel: 21 such cells were corrected, and 3 more look
   wrong and are still published (no model uses them).
 - **A network trained on the Mac** misread 28 of 2,500 cells (1.12%), missed its 1.0% bar and is not used.
 
@@ -155,7 +156,7 @@ python3.14 -m venv .venv && .venv/bin/pip install --require-hashes --no-deps -r 
 .venv/bin/python -m scripts.reproduce    # refits Part 2 and the prediction, about 30 minutes; prints PASS or differences
 ```
 
-More commands: [REPRODUCE.md](docs/REPRODUCE.md). Changes: [CHANGELOG](CHANGELOG.md).
+[REPRODUCE.md](docs/REPRODUCE.md) lists each report with its command and what came back in a clean clone, and how to build the site. Changes: [CHANGELOG](CHANGELOG.md).
 
 **Not possible from a clone:** Part 3's household tables, Part 4 and a new count of the 2018 data need INE's public 2018 files
 ([where to get them](docs/REPRODUCE.md#the-2018-files-from-ine)). The readings of the scan need its page images and the models

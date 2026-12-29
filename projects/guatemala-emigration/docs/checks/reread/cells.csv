@@ -1,0 +1,1055 @@
+slot,cell_id,stratum,page,name,reading,published,name_agrees,agrees
+1,A4|Huehuetenango|12|esc_superior,twice,95,San Miguel Acatán,25,25,True,True
+2,B4|Huehuetenango|3|alumbrado_electrico,twice,191,Cuilco,4683,4683,True,True
+3,B3|Santa Rosa|11|compartido_inodoro_drenaje,twice,181,Santa Cruz Naranjo,3,3,True,True
+4,D5|Chiquimula|9|madera,planted,249,San Jacinto,6,9,True,False
+5,D1|Alta Verapaz|2|poblacion_particulares,column,216,San Cristóbal Verapaz,43260,43260,True,True
+6,B3|Sololá|9|no_disponen,column,181,Panajachel,59,59,True,True
+7,D4|Jalapa|4|lamina_metalica,twice,241,San Carlos Alzatate,1320,1320,True,True
+8,C2|Chiquimula|3|servicio_municipal,twice,209,Jocotán,219,219,True,True
+9,B3|Petén|1|total_hogares,column,184,San José,611,611,True,True
+10,B3|Alta Verapaz|7|no_disponen,column,184,Senahú,1301,1301,True,True
+11,A4|Guatemala|9|mujeres,twice,92,San Juan Sacatepéquez,60865,60865,True,True
+12,B3|Quetzaltenango|16|total_hogares,column,182,Colomba,7376,7376,True,True
+13,B3|Guatemala|15|no_disponen,column,180,Villa Canales,686,686,True,True
+14,B3|Huehuetenango|8|total_hogares,column,183,Ixtahuacán,5135,5135,True,True
+15,D1|Santa Rosa|9|poblacion_particulares,column,213,Santa María Ixhuatán,19478,19478,True,True
+16,B2|Huehuetenango|6|total_hogares,twice,175,Jacaltenango,6890,6890,True,True
+17,A2|Petén|9|pert_maya,twice,80,Sayaxché,34197,34197,True,True
+18,D3|Sololá|18|block,twice,229,Santiago Atitlán,6544,6544,True,True
+19,D5|Quiché|19|tierra,twice,248,Ixcán,7275,7275,True,True
+20,A4|Alta Verapaz|14|esc_media_4_7,twice,96,Fray Bartolomé de Las Casas,743,743,True,True
+21,A7|Quiché|2|activa_mujeres,twice,120,Chinique,341,341,True,True
+22,D3|Huehuetenango|23|total_viviendas,filled,231,San Antonio Huista,3110,3110,True,True
+23,A2|Quiché|14|poblacion_total,twice,80,Uspantán,41892,41892,True,True
+24,B3|Huehuetenango|22|total_hogares,column,183,San Juan Ixcoy,3074,3074,True,True
+25,B3|Huehuetenango|6|total_hogares,column,183,Jacaltenango,6890,6890,True,True
+26,D1|Quiché|9|poblacion_particulares,column,216,Cunén,25595,25595,True,True
+27,D3|Guatemala|3|ladrillo,twice,228,San José del Golfo,12,12,True,True
+28,C2|Huehuetenango|28|servicio_municipal,filled,207,San Gaspar Ixchil,0,0,True,True
+29,B3|Escuintla|3|no_disponen,column,181,Siquinalá,429,429,True,True
+30,D5|Chiquimula|8|madera,planted,249,Quezaltepeque,9,6,True,False
+31,D1|Quetzaltenango|23|poblacion_particulares,column,214,Palestina de Los Altos,11682,11682,True,True
+32,B3|Zacapa|7|no_disponen,column,185,San Diego,77,77,True,True
+33,D1|Sololá|14|poblacion_particulares,column,213,San Pablo La Laguna,5674,5674,True,True
+34,A1|Escuintla|2|edad_15_17,twice,69,La Democracia,1224,1224,True,True
+35,D1|Sacatepéquez|15|poblacion_particulares,column,212,Santa Catarina Barahona,2957,2957,True,True
+36,B3|Chimaltenango|9|no_disponen,column,180,Santa Cruz Balanyá,85,85,True,True
+37,B4|Chiquimula|7|cocina_lena,twice,193,Concepción Las Minas,1851,1851,True,True
+38,B1|Jalapa|5|en_propiedad,twice,169,Monjas,3542,3542,True,True
+39,B3|Huehuetenango|13|no_disponen,column,183,San Rafael La Independencia,194,194,True,True
+40,D1|Sacatepéquez|0|poblacion_particulares,column,212,Antigua Guatemala,40398,40398,True,True
+41,A7|Escuintla|4|categoria_total,twice,117,Masagua,8628,8628,True,True
+42,C2|Guatemala|16|total_hogares,twice,204,Petapa,22760,22760,True,True
+43,B4|Sololá|4|total_hogares,twice,189,Nahualá,8890,8890,True,True
+44,D1|Guatemala|12|poblacion_particulares,column,212,Fraijanes,28868,28868,True,True
+45,D3|Escuintla|0|total_viviendas,twice,229,Escuintla,28638,28638,True,True
+46,D1|Huehuetenango|3|poblacion_particulares,column,215,Cuilco,46397,46397,True,True
+47,A1|Zacapa|4|hombres,twice,73,Teculután,7054,7054,True,True
+48,D3|Quetzaltenango|22|concreto,filled,230,La Esperanza,6,6,True,True
+49,A5|Quetzaltenango|0|asist_total_7mas,twice,102,Quetzaltenango,106879,106879,True,True
+50,D1|Sacatepéquez|5|poblacion_particulares,column,212,Santiago Sacatepéquez,21994,21994,True,True
+51,A6|Jutiapa|8|desocupada_primera_vez,filled,113,El Adelanto,6,6,True,True
+52,B3|Quiché|9|total_hogares,column,184,Cunén,4103,4103,True,True
+53,A1|Jutiapa|12|urbana,twice,73,Conguaco,2758,2758,True,True
+54,B3|Sololá|2|total_hogares,column,181,Santa María Visitación,350,350,True,True
+55,B3|Retalhuleu|0|total_hogares,column,182,Retalhuleu,14563,14563,True,True
+56,A1|Huehuetenango|4|edad_15_17,filled,71,Nentón,2166,2166,True,True
+57,D1|Zacapa|8|poblacion_particulares,column,217,La Unión,23705,23705,True,True
+58,A6|Santa Rosa|2|desocupada_primera_vez,filled,109,Santa Rosa de Lima,3,3,True,True
+59,B4|Sacatepéquez|8|total_hogares,twice,188,Santa Lucía Milpas Altas,2121,2121,True,True
+60,A8|Huehuetenango|5|total,twice,127,San Pedro Necta,6634,6634,True,True
+61,D3|Huehuetenango|26|block,twice,231,Aguacatán,1222,1222,True,True
+62,B3|Alta Verapaz|8|no_disponen,column,184,San Pedro Carchá,1286,1286,True,True
+63,B3|Chiquimula|2|no_disponen,column,185,San Juan Ermita,1138,1138,True,True
+64,B3|Alta Verapaz|15|total_hogares,column,184,Santa Catalina La Tinta,4698,4698,True,True
+65,A4|Quiché|6|alfabeta_total,twice,96,Patzité,2147,2147,True,True
+66,A6|Jutiapa|4|desocupada_primera_vez,filled,113,Asunción Mita,60,60,True,True
+67,D3|Alta Verapaz|4|adobe,twice,232,Tamahú,91,91,True,True
+68,A6|Santa Rosa|3|desocupada_primera_vez,filled,109,Casillas,22,22,True,True
+69,D4|Chimaltenango|1|lamina_metalica,twice,236,San José Poaquil,3995,3995,True,True
+70,B1|Sacatepéquez|2|en_propiedad,twice,164,Pastores,1979,1979,True,True
+71,D4|Quetzaltenango|11|total_viviendas,twice,238,San Martín Sacatepéquez,4554,4554,True,True
+72,D1|Sacatepéquez|3|poblacion_particulares,column,212,Sumpango,27886,27886,True,True
+73,B2|Retalhuleu|1|total_hogares,twice,174,San Sebastián,4221,4221,True,True
+74,A6|Huehuetenango|2|desocupada_primera_vez,twice,111,Malacatancito,9,9,True,True
+75,B3|Santa Rosa|10|total_hogares,column,181,Guazacapán,2854,2854,True,True
+76,A2|Santa Rosa|5|pert_maya,twice,77,Oratorio,120,120,True,True
+77,B1|Santa Rosa|13|en_propiedad,twice,165,Nueva Santa Rosa,5261,5261,True,True
+78,D3|Santa Rosa|7|total_viviendas,filled,229,Chiquimulilla,11005,11005,True,True
+79,B3|Quetzaltenango|2|total_hogares,column,182,Olintepeque,4269,4269,True,True
+80,B3|Guatemala|6|exclusivo_inodoro_drenaje,twice,180,San Pedro Ayampuc,4616,4616,True,True
+81,B1|Huehuetenango|25|en_propiedad,twice,167,Barillas,11746,11746,True,True
+82,D1|Jalapa|1|poblacion_particulares,column,217,San Pedro Pinula,43085,43085,True,True
+83,A6|Sololá|12|desocupada_primera_vez,filled,109,San Lucas Tolimán,72,72,True,True
+84,B3|Santa Rosa|13|no_disponen,column,181,Nueva Santa Rosa,619,619,True,True
+85,D1|Huehuetenango|1|desocupados_abandonado,planted,215,Chiantla,1971,2035,True,False
+86,B3|Chimaltenango|5|no_disponen,column,180,Tecpán Guatemala,813,813,True,True
+87,B3|Jutiapa|8|no_disponen,column,185,El Adelanto,779,779,True,True
+88,B3|Sololá|17|total_hogares,column,181,San Pedro La Laguna,1987,1987,True,True
+89,B3|Sacatepéquez|7|no_disponen,column,180,San Lucas Sacatepéquez,55,55,True,True
+90,D3|Santa Rosa|8|total_viviendas,filled,229,Taxisco,6032,6032,True,True
+91,B3|Escuintla|3|total_hogares,column,181,Siquinalá,3340,3340,True,True
+92,A6|Jutiapa|3|desocupada_primera_vez,filled,113,Agua Blanca,14,14,True,True
+93,D1|Zacapa|3|poblacion_particulares,column,217,Gualán,39829,39829,True,True
+94,A5|Chimaltenango|5|asist_privado,twice,100,Tecpán Guatemala,1616,1616,True,True
+95,B4|Guatemala|5|alumbrado_electrico,twice,188,Chinautla,19378,19378,True,True
+96,A5|Quetzaltenango|22|asist_publico,twice,102,La Esperanza,3184,3184,True,True
+97,A6|Quiché|13|desocupada_primera_vez,twice,112,San Andrés Sajcabajá,11,11,True,True
+98,B1|Quetzaltenango|11|en_propiedad,twice,166,San Martín Sacatepéquez,3384,3384,True,True
+99,B4|Jutiapa|11|alumbrado_electrico,twice,193,Jalpatagua,3863,3863,True,True
+100,A8|Santa Rosa|9|r01_agricultura_caza_silvicultura_pesca,twice,125,Santa María Ixhuatán,4633,4633,True,True
+101,C2|Santa Rosa|6|actividad_economica_rural,planted,205,San Juan Tecuaco,6,9,True,False
+102,A1|Petén|6|mujeres,filled,72,Santa Ana,7129,7129,True,True
+103,A6|Jutiapa|12|desocupada_primera_vez,filled,113,Conguaco,5,5,True,True
+104,D1|Huehuetenango|3|desocupados_abandonado,planted,215,Cuilco,2833,2835,True,False
+105,A1|Totonicapán|1|urbana,twice,69,San Cristóbal Totonicapán,4233,4233,True,True
+106,A1|Guatemala|12|mujeres,twice,68,Fraijanes,14864,14864,True,True
+107,A5|Sololá|15|asist_publico,twice,101,San Marcos La Laguna,499,499,True,True
+108,D5|Guatemala|12|tierra,twice,244,Fraijanes,935,935,True,True
+109,B3|Sololá|13|no_disponen,column,181,Santa Cruz La Laguna,128,128,True,True
+110,A5|Retalhuleu|2|causa_tiene_que_trabajar,planted,102,Santa Cruz Muluá,9,12,True,False
+111,B3|Petén|1|compartido_inodoro_drenaje,filled,184,San José,0,0,True,True
+112,C2|Chimaltenango|12|actividad_economica_rural,planted,204,San Andrés Itzapa,4,1,True,False
+113,B3|Jutiapa|11|no_disponen,column,185,Jalpatagua,1789,1789,True,True
+114,B3|Quiché|19|total_hogares,column,184,Ixcán,10105,10105,True,True
+115,A7|Retalhuleu|2|activa_total,twice,118,Santa Cruz Muluá,3019,3019,True,True
+116,A4|Chimaltenango|4|esc_superior,twice,92,Santa Apolonia,48,48,True,True
+117,B3|Chimaltenango|10|no_disponen,column,180,Acatenango,412,412,True,True
+118,A1|Huehuetenango|26|poblacion_total,twice,71,Aguacatán,41671,41671,True,True
+119,B3|Petén|11|total_hogares,column,184,Poptún,6923,6923,True,True
+120,B3|Escuintla|10|total_hogares,column,181,Palín,7900,7900,True,True
+121,A4|Sacatepéquez|9|esc_media_4_7,twice,92,Magdalena Milpas Altas,399,399,True,True
+122,B3|Santa Rosa|10|no_disponen,column,181,Guazacapán,211,211,True,True
+123,A4|Huehuetenango|18|esc_ninguno,twice,95,Colotenango,8993,8993,True,True
+124,A2|Jalapa|5|idioma_total_3mas,twice,81,Monjas,19589,19589,True,True
+125,A7|Sacatepéquez|13|familiar_no_remunerado,twice,116,Alotenango,126,126,True,True
+126,A1|Izabal|1|edad_15_17,twice,73,Livingston,3286,3286,True,True
+127,A4|Petén|11|pob_7mas_total,twice,96,Poptún,27075,27075,True,True
+128,A1|Quetzaltenango|8|edad_15_17,twice,70,Ostuncalco,2819,2819,True,True
+129,B3|Chimaltenango|6|total_hogares,column,180,Patzún,8134,8134,True,True
+130,B3|Sololá|15|total_hogares,column,181,San Marcos La Laguna,429,429,True,True
+131,B3|Sololá|12|total_hogares,column,181,San Lucas Tolimán,3864,3864,True,True
+132,A6|Sololá|14|desocupada_primera_vez,filled,109,San Pablo La Laguna,6,6,True,True
+133,B3|Chiquimula|1|total_hogares,column,185,San José La Arada,1619,1619,True,True
+134,A5|Guatemala|14|asist_total_7mas,twice,100,Villa Nueva,291883,291883,True,True
+135,D3|Izabal|1|block,twice,233,Livingston,3779,3779,True,True
+136,C2|Quetzaltenango|16|servicio_privado,twice,206,Colomba,322,322,True,True
+137,A2|Escuintla|3|idioma_maya,twice,77,Siquinalá,577,577,True,True
+138,A1|Santa Rosa|2|mujeres,twice,69,Santa Rosa de Lima,7533,7533,True,True
+139,A7|Huehuetenango|16|cuenta_propia,twice,119,Santa Eulalia,2845,2845,True,True
+140,B3|Alta Verapaz|14|total_hogares,column,184,Fray Bartolomé de Las Casas,7549,7549,True,True
+141,B3|Quiché|0|total_hogares,column,184,Santa Cruz del Quiché,11720,11720,True,True
+142,B1|Escuintla|9|en_propiedad,twice,165,Iztapa,1759,1759,True,True
+143,A6|Santa Rosa|5|desocupada_primera_vez,filled,109,Oratorio,15,15,True,True
+144,A4|Totonicapán|1|esc_ninguno,filled,93,San Cristóbal Totonicapán,8605,8605,True,True
+145,B3|Zacapa|3|total_hogares,column,185,Gualán,8394,8394,True,True
+146,C2|Jutiapa|15|actividad_economica_urbana,planted,209,San José Acatempa,9,6,True,False
+147,A2|Quiché|0|idioma_maya,twice,80,Santa Cruz del Quiché,39002,39002,True,True
+148,B3|Guatemala|0|no_disponen,column,180,Guatemala,7337,7337,True,True
+149,B1|Sololá|14|en_propiedad,twice,165,San Pablo La Laguna,1050,1050,True,True
+150,A1|Escuintla|12|poblacion_total,twice,69,Nueva Concepción,59563,59563,True,True
+151,B2|Sololá|3|chorro_uso_exclusivo,twice,173,Santa Lucía Utatlán,2525,2525,True,True
+152,A1|Izabal|2|edad_15_17,twice,73,El Estor,2866,2866,True,True
+153,B3|Jalapa|6|total_hogares,column,185,Mataquescuintla,6163,6163,True,True
+154,B3|Zacapa|4|no_disponen,column,185,Teculután,314,314,True,True
+155,D5|Santa Rosa|13|tierra,twice,245,Nueva Santa Rosa,2254,2254,True,True
+156,A4|Quetzaltenango|19|esc_superior,twice,94,Coatepeque,2065,2065,True,True
+157,A5|Petén|10|asist_publico,twice,104,Melchor de Mencos,4115,4115,True,True
+158,C2|Chimaltenango|13|servicio_municipal,filled,204,Parramos,17,17,True,True
+159,A4|Totonicapán|3|esc_superior,filled,93,San Andrés Xecul,46,46,True,True
+160,A2|Retalhuleu|3|idioma_maya,twice,78,San Martín Zapotitlán,456,456,True,True
+161,A4|Chimaltenango|3|esc_superior,twice,92,Comalapa,429,429,True,True
+162,A5|Guatemala|4|asist_privado,twice,100,Palencia,1316,1316,True,True
+163,B3|Huehuetenango|14|total_hogares,column,183,Todos Santos Cuchumatán,4299,4299,True,True
+164,B3|Guatemala|12|no_disponen,column,180,Fraijanes,200,200,True,True
+165,A2|Petén|7|pert_maya,twice,80,Dolores,4569,4569,True,True
+166,D1|Sacatepéquez|7|poblacion_particulares,column,212,San Lucas Sacatepéquez,18271,18271,True,True
+167,A4|Jutiapa|6|pob_7mas_total,twice,97,Atescatempa,12248,12248,True,True
+168,B3|Quetzaltenango|4|total_hogares,column,182,Sibilia,1580,1580,True,True
+169,A4|Guatemala|7|mujeres,twice,92,Mixco,180550,180550,True,True
+170,A6|Zacapa|8|desocupada_primera_vez,filled,113,La Unión,1,1,True,True
+171,D1|Guatemala|13|poblacion_particulares,column,212,Amatitlán,82858,82858,True,True
+172,A6|Alta Verapaz|5|desocupada_trabajo_antes,twice,112,Tucurú,32,32,True,True
+173,A8|Sololá|17|r01_agricultura_caza_silvicultura_pesca,twice,125,San Pedro La Laguna,1129,1129,True,True
+174,D1|Escuintla|10|poblacion_particulares,column,213,Palín,36708,36708,True,True
+175,D1|Huehuetenango|0|desocupados_abandonado,planted,215,Huehuetenango,1586,1580,True,False
+176,D3|Quetzaltenango|8|adobe,twice,230,Ostuncalco,2884,2884,True,True
+177,A4|Huehuetenango|7|esc_media_1_3,twice,95,Soloma,887,887,True,True
+178,A6|Jutiapa|16|desocupada_primera_vez,filled,113,Quezada,14,14,True,True
+179,A4|Escuintla|5|esc_media_1_3,twice,93,Tiquisate,3655,3655,True,True
+180,D1|Huehuetenango|14|poblacion_particulares,column,215,Todos Santos Cuchumatán,26116,26116,True,True
+181,B3|Sacatepéquez|15|no_disponen,column,180,Santa Catarina Barahona,2,2,True,True
+182,D1|Jutiapa|12|poblacion_particulares,column,217,Conguaco,16349,16349,True,True
+183,B3|Petén|2|compartido_inodoro_drenaje,filled,184,San Benito,2,2,True,True
+184,B3|Huehuetenango|4|no_disponen,column,183,Nentón,1292,1292,True,True
+185,A1|Jutiapa|5|urbana,twice,73,Yupiltepeque,2788,2788,True,True
+186,D1|Santa Rosa|0|poblacion_particulares,column,213,Cuilapa,30655,30655,True,True
+187,A4|Guatemala|3|alfabeta_total,twice,92,San José del Golfo,3340,3340,True,True
+188,A4|Retalhuleu|2|esc_media_4_7,twice,94,Santa Cruz Muluá,533,533,True,True
+189,A2|Guatemala|0|idioma_maya,twice,76,Guatemala,33548,33548,True,True
+190,D3|Santa Rosa|0|ladrillo,twice,229,Cuilapa,80,80,True,True
+191,A6|Sololá|15|desocupada_primera_vez,filled,109,San Marcos La Laguna,4,4,True,True
+192,A7|Escuintla|1|categoria_total,twice,117,Santa Lucía Cotzumalguapa,24749,24749,True,True
+193,A7|Sololá|0|cuenta_propia,twice,117,Sololá,5524,5524,True,True
+194,B2|Escuintla|1|chorro_varios_hogares,twice,173,Santa Lucía Cotzumalguapa,1307,1307,True,True
+195,D1|Chimaltenango|8|poblacion_particulares,column,212,Patzicía,23386,23386,True,True
+196,A4|Huehuetenango|11|esc_ninguno,twice,95,La Democracia,9667,9667,True,True
+197,D1|Jalapa|6|poblacion_particulares,column,217,Mataquescuintla,32858,32858,True,True
+198,B3|Quetzaltenango|6|total_hogares,column,182,Cajolá,2144,2144,True,True
+199,B3|Chiquimula|3|total_hogares,column,185,Jocotán,7694,7694,True,True
+200,A2|Santa Rosa|1|idioma_total_3mas,twice,77,Barberena,35663,35663,True,True
+201,A4|Escuintla|8|esc_superior,twice,93,San José,433,433,True,True
+202,A8|Alta Verapaz|15|total,twice,128,Santa Catalina La Tinta,6819,6819,True,True
+203,A4|Petén|6|alfabeta_total,twice,96,Santa Ana,7417,7417,True,True
+204,B3|Huehuetenango|25|total_hogares,column,183,Barillas,12747,12747,True,True
+205,B3|Sacatepéquez|14|no_disponen,column,180,San Antonio Aguas Calientes,8,8,True,True
+206,A7|Quetzaltenango|4|activa_mujeres,twice,118,Sibilia,410,410,True,True
+207,C2|Quetzaltenango|17|servicio_municipal,twice,206,San Francisco La Unión,1,1,True,True
+208,D1|Alta Verapaz|5|poblacion_particulares,column,216,Tucurú,28380,28380,True,True
+209,B3|Alta Verapaz|13|no_disponen,column,184,Chahal,1242,1242,True,True
+210,D1|Chimaltenango|7|poblacion_particulares,column,212,Pochuta,8427,8427,True,True
+211,B3|Guatemala|11|no_disponen,column,180,Chuarrancho,485,485,True,True
+212,B3|Sacatepéquez|9|no_disponen,column,180,Magdalena Milpas Altas,16,16,True,True
+213,B3|Huehuetenango|27|no_disponen,column,183,San Rafael Petzal,283,283,True,True
+214,C2|Retalhuleu|3|total_hogares,twice,206,San Martín Zapotitlán,1623,1623,True,True
+215,D3|Jutiapa|15|ladrillo,twice,233,San José Acatempa,84,84,True,True
+216,B3|Guatemala|1|total_hogares,column,180,Santa Catarina Pinula,13623,13623,True,True
+217,B1|Petén|7|en_propiedad,twice,168,Dolores,4315,4315,True,True
+218,B3|Jutiapa|11|compartido_inodoro_drenaje,twice,185,Jalpatagua,14,14,True,True
+219,D3|Jalapa|2|block,twice,233,San Luis Jilotepeque,1179,1179,True,True
+220,B3|Jutiapa|12|no_disponen,column,185,Conguaco,1890,1890,True,True
+221,B3|Sacatepéquez|15|total_hogares,column,180,Santa Catarina Barahona,632,632,True,True
+222,A2|Jutiapa|7|pert_maya,twice,81,Jerez,5,5,True,True
+223,D4|Sacatepéquez|5|total_viviendas,twice,236,Santiago Sacatepéquez,4835,4835,True,True
+224,B3|Escuintla|9|no_disponen,column,181,Iztapa,383,383,True,True
+225,B3|Huehuetenango|9|no_disponen,column,183,Santa Bárbara,1944,1944,True,True
+226,A1|Jutiapa|10|poblacion_total,twice,73,Comapa,23715,23715,True,True
+227,D1|Alta Verapaz|13|poblacion_particulares,column,216,Chahal,16838,16838,True,True
+228,B4|Petén|3|alumbrado_electrico,twice,192,San Andrés,1299,1299,True,True
+229,B3|Sacatepéquez|9|total_hogares,column,180,Magdalena Milpas Altas,1569,1569,True,True
+230,B3|Retalhuleu|8|no_disponen,column,182,El Asintal,578,578,True,True
+231,A6|Quiché|19|pea_total,twice,112,Ixcán,18428,18428,True,True
+232,A6|Quetzaltenango|8|desocupada_trabajo_antes,filled,110,Ostuncalco,3,3,True,True
+233,A8|Chiquimula|1|total,twice,129,San José La Arada,1927,1927,True,True
+234,D1|Sacatepéquez|12|poblacion_particulares,column,212,San Miguel Dueñas,8937,8937,True,True
+235,B3|Petén|5|no_disponen,column,184,San Francisco,354,354,True,True
+236,D1|Huehuetenango|0|poblacion_particulares,column,215,Huehuetenango,80652,80652,True,True
+237,D4|Alta Verapaz|10|lamina_metalica,twice,240,Lanquín,2736,2736,True,True
+238,A2|Sacatepéquez|0|idioma_total_3mas,twice,76,Antigua Guatemala,38363,38363,True,True
+239,A8|Jutiapa|7|total,twice,129,Jerez,1665,1665,True,True
+240,B3|Alta Verapaz|14|no_disponen,column,184,Fray Bartolomé de Las Casas,1510,1510,True,True
+241,D1|Chiquimula|2|poblacion_particulares,column,217,San Juan Ermita,11911,11911,True,True
+242,A9|Alta Verapaz|9|total,twice,136,San Juan Chamelco,13130,13130,True,True
+243,B2|Huehuetenango|18|chorro_varios_hogares,twice,175,Colotenango,2,2,True,True
+244,A7|Quetzaltenango|1|categoria_total,twice,118,Salcajá,5527,5527,True,True
+245,D3|Sacatepéquez|0|total_viviendas,twice,228,Antigua Guatemala,9890,9890,True,True
+246,D4|Guatemala|4|lamina_metalica,twice,236,Palencia,9461,9461,True,True
+247,A1|Huehuetenango|1|mujeres,filled,71,Chiantla,38079,38079,True,True
+248,B3|Quiché|6|no_disponen,column,184,Patzité,147,147,True,True
+249,B3|Alta Verapaz|10|no_disponen,column,184,Lanquín,595,595,True,True
+250,B3|Alta Verapaz|2|no_disponen,column,184,San Cristóbal Verapaz,638,638,True,True
+251,C2|Quetzaltenango|8|servicio_privado,twice,206,Ostuncalco,53,53,True,True
+252,B3|Alta Verapaz|5|no_disponen,column,184,Tucurú,422,422,True,True
+253,A5|Escuintla|8|asist_publico,twice,101,San José,8584,8584,True,True
+254,A4|Huehuetenango|22|alfabeta_total,twice,95,San Juan Ixcoy,7320,7320,True,True
+255,A7|Quiché|10|activa_total,twice,120,San Juan Cotzal,5088,5088,True,True
+256,B4|Huehuetenango|10|alumbrado_electrico,twice,191,La Libertad,3122,3122,True,True
+257,D3|Santa Rosa|0|total_viviendas,filled,229,Cuilapa,7344,7344,True,True
+258,D5|Totonicapán|2|tierra,twice,245,San Francisco el Alto,3998,3998,True,True
+259,D1|Jutiapa|9|poblacion_particulares,column,217,Zapotitlán,8592,8592,True,True
+260,A1|Jutiapa|5|poblacion_total,twice,73,Yupiltepeque,13079,13079,True,True
+261,D3|Quiché|3|concreto,twice,232,Zacualpa,7,7,True,True
+262,D3|Alta Verapaz|1|ladrillo,twice,232,Santa Cruz Verapaz,7,7,True,True
+263,D3|Chiquimula|1|ladrillo,twice,233,San José La Arada,7,7,True,True
+264,D1|Quetzaltenango|2|poblacion_particulares,column,214,Olintepeque,22544,22544,True,True
+265,B3|Quiché|12|no_disponen,column,184,Nebaj,498,498,True,True
+266,A6|Quetzaltenango|9|desocupada_primera_vez,filled,110,San Mateo,8,8,True,True
+267,B3|Jalapa|1|no_disponen,column,185,San Pedro Pinula,4446,4446,True,True
+268,B3|Sacatepéquez|11|total_hogares,column,180,Ciudad Vieja,5041,5041,True,True
+269,A4|Chimaltenango|4|mujeres,twice,92,Santa Apolonia,4660,4660,True,True
+270,B3|Jutiapa|3|no_disponen,column,185,Agua Blanca,1463,1463,True,True
+271,C2|Huehuetenango|18|servicio_privado,twice,207,Colotenango,6,6,True,True
+272,B3|Quiché|13|no_disponen,column,184,San Andrés Sajcabajá,2679,2679,True,True
+273,A5|Escuintla|7|asist_publico,twice,101,Guanagazapa,2751,2751,True,True
+274,A7|Totonicapán|3|activa_mujeres,twice,117,San Andrés Xecul,561,561,True,True
+275,D3|Retalhuleu|7|ladrillo,filled,230,Nuevo San Carlos,28,28,True,True
+276,D4|Sololá|10|concreto,twice,237,Santa Catarina Palopó,88,88,True,True
+277,B3|Petén|2|total_hogares,column,184,San Benito,6025,6025,True,True
+278,B3|Zacapa|9|no_disponen,column,185,Huité,368,368,True,True
+279,A6|Quetzaltenango|10|desocupada_trabajo_antes,filled,110,Concepción Chiquirichapa,1,1,True,True
+280,A6|Alta Verapaz|12|pea_total,twice,112,Chisec,17105,17105,True,True
+281,B3|Guatemala|10|no_disponen,column,180,San Raimundo,807,807,True,True
+282,A9|Quetzaltenango|7|total,twice,134,San Miguel Sigüilá,2205,2205,True,True
+283,D3|Quiché|17|ladrillo,twice,232,Canillá,66,66,True,True
+284,D3|Sacatepéquez|9|concreto,twice,228,Magdalena Milpas Altas,21,21,True,True
+285,B3|Santa Rosa|4|no_disponen,column,181,San Rafael Las Flores,184,184,True,True
+286,D1|Quiché|10|poblacion_particulares,column,216,San Juan Cotzal,20046,20046,True,True
+287,A5|Quetzaltenango|2|asist_total_7mas,twice,102,Olintepeque,18045,18045,True,True
+288,A1|Petén|10|mujeres,filled,72,Melchor de Mencos,9436,9436,True,True
+289,A6|Huehuetenango|21|desocupada_primera_vez,twice,111,Concepción Huista,10,10,True,True
+290,A8|Petén|5|total,twice,128,San Francisco,2316,2316,True,True
+291,A7|Quiché|4|categoria_total,twice,120,Chajul,7696,7696,True,True
+292,B3|Quiché|0|no_disponen,filled,184,Santa Cruz del Quiché,2488,2488,True,True
+293,A7|Alta Verapaz|4|activa_mujeres,twice,120,Tamahú,452,452,True,True
+294,D1|Quetzaltenango|18|poblacion_particulares,column,214,El Palmar,22913,22913,True,True
+295,D3|Guatemala|8|concreto,twice,228,San Pedro Sacatepéquez,36,36,True,True
+296,B3|Totonicapán|5|total_hogares,column,181,Santa María Chiquimula,5843,5843,True,True
+297,D1|Escuintla|8|poblacion_particulares,column,213,San José,41024,41024,True,True
+298,A6|Sololá|18|desocupada_trabajo_antes,twice,109,Santiago Atitlán,5,5,True,True
+299,A6|Sacatepéquez|9|pea_total,twice,108,Magdalena Milpas Altas,2943,2943,True,True
+300,B3|Escuintla|8|total_hogares,column,181,San José,9145,9145,True,True
+301,D4|Petén|6|lamina_metalica,twice,240,Santa Ana,2570,2570,True,True
+302,B3|Chimaltenango|1|total_hogares,column,180,San José Poaquil,3610,3610,True,True
+303,B4|Quetzaltenango|4|alumbrado_electrico,twice,190,Sibilia,1484,1484,True,True
+304,A4|Sololá|9|esc_media_4_7,twice,93,Panajachel,1272,1272,True,True
+305,D1|Santa Rosa|12|poblacion_particulares,column,213,Pueblo Nuevo Viñas,20164,20164,True,True
+306,B2|Huehuetenango|27|chorro_varios_hogares,filled,175,San Rafael Petzal,4,4,True,True
+307,A7|Chiquimula|2|categoria_total,twice,121,San Juan Ermita,4597,4597,True,True
+308,A6|Escuintla|3|desocupada_primera_vez,twice,109,Siquinalá,31,31,True,True
+309,D4|Retalhuleu|7|concreto,filled,238,Nuevo San Carlos,130,130,True,True
+310,B3|Alta Verapaz|1|no_disponen,column,184,Santa Cruz Verapaz,200,200,True,True
+311,B3|Zacapa|0|no_disponen,column,185,Zacapa,2062,2062,True,True
+312,A5|Huehuetenango|29|asist_publico,twice,103,Santiago Chimaltenango,1453,1453,True,True
+313,D5|Jalapa|3|tierra,twice,249,San Manuel Chaparrón,441,441,True,True
+314,A4|Guatemala|9|esc_superior,twice,92,San Juan Sacatepéquez,2038,2038,True,True
+315,B3|Escuintla|7|total_hogares,column,181,Guanagazapa,2499,2499,True,True
+316,B3|Quetzaltenango|3|total_hogares,column,182,San Carlos Sija,5261,5261,True,True
+317,B3|Quetzaltenango|21|total_hogares,column,182,Flores Costa Cuca,3443,3443,True,True
+318,A6|Chiquimula|4|desocupada_primera_vez,filled,113,Camotán,31,31,True,True
+319,A6|Sacatepéquez|15|desocupada_trabajo_antes,filled,108,Santa Catarina Barahona,0,0,True,True
+320,B3|Quetzaltenango|15|total_hogares,column,182,Zunil,2178,2178,True,True
+321,A9|Quetzaltenango|18|o06_agricultores_calificados,twice,134,El Palmar,1077,1077,True,True
+322,A5|Quetzaltenango|17|causa_otra,planted,102,San Francisco La Unión,9,6,True,False
+323,D1|Quiché|8|poblacion_particulares,column,216,San Pedro Jocopilas,21775,21775,True,True
+324,A4|Chimaltenango|8|pob_7mas_total,twice,92,Patzicía,18784,18784,True,True
+325,A4|Jalapa|2|alfabeta_total,twice,97,San Luis Jilotepeque,10836,10836,True,True
+326,B4|Chimaltenango|6|total_hogares,twice,188,Patzún,8134,8134,True,True
+327,D1|Santa Rosa|6|poblacion_particulares,column,213,San Juan Tecuaco,7895,7895,True,True
+328,A6|Sacatepéquez|9|desocupada_primera_vez,filled,108,Magdalena Milpas Altas,0,0,True,True
+329,B1|Sacatepéquez|14|total_hogares,twice,164,San Antonio Aguas Calientes,1774,1774,True,True
+330,D1|Sololá|8|poblacion_particulares,column,213,San Andrés Semetabaj,9357,9357,True,True
+331,C2|Sacatepéquez|5|total_hogares,twice,204,Santiago Sacatepéquez,4312,4312,True,True
+332,A4|Santa Rosa|2|esc_ninguno,twice,93,Santa Rosa de Lima,2932,2932,True,True
+333,A4|Sololá|1|pob_7mas_total,twice,93,San José Chacayá,1868,1868,True,True
+334,B3|Chiquimula|6|total_hogares,column,185,Esquipulas,8581,8581,True,True
+335,D3|Quetzaltenango|3|adobe,twice,230,San Carlos Sija,4611,4611,True,True
+336,B3|Guatemala|6|no_disponen,column,180,San Pedro Ayampuc,724,724,True,True
+337,A6|Zacapa|7|desocupada_primera_vez,filled,113,San Diego,5,5,True,True
+338,B3|Jutiapa|4|exclusivo_inodoro_drenaje,twice,185,Asunción Mita,2939,2939,True,True
+339,A6|Sacatepéquez|14|desocupada_primera_vez,filled,108,San Antonio Aguas Calientes,9,9,True,True
+340,D1|Quiché|16|poblacion_particulares,column,216,San Bartolomé Jocotenango,8631,8631,True,True
+341,B3|Quiché|2|no_disponen,column,184,Chinique,593,593,True,True
+342,A5|Escuintla|10|asist_privado,twice,101,Palín,2763,2763,True,True
+343,D5|Quetzaltenango|11|total_viviendas,twice,246,San Martín Sacatepéquez,4554,4554,True,True
+344,D3|Retalhuleu|0|ladrillo,twice,230,Retalhuleu,147,147,True,True
+345,B3|Retalhuleu|3|no_disponen,column,182,San Martín Zapotitlán,233,233,True,True
+346,D1|Alta Verapaz|3|poblacion_particulares,column,216,Tactic,24519,24519,True,True
+347,D1|Huehuetenango|15|poblacion_particulares,column,215,San Juan Atitán,13365,13365,True,True
+348,D1|Zacapa|4|poblacion_particulares,column,217,Teculután,14422,14422,True,True
+349,B3|Jutiapa|2|no_disponen,column,185,Santa Catarina Mita,1415,1415,True,True
+350,A1|Zacapa|3|urbana,twice,73,Gualán,14977,14977,True,True
+351,C2|Santa Rosa|12|servicio_municipal,twice,205,Pueblo Nuevo Viñas,312,312,True,True
+352,D3|Totonicapán|7|concreto,filled,229,San Bartolo,1,1,True,True
+353,A4|Jutiapa|1|esc_superior,twice,97,El Progreso,386,386,True,True
+354,D3|Jalapa|3|concreto,filled,233,San Manuel Chaparrón,1,1,True,True
+355,B3|Guatemala|9|total_hogares,column,180,San Juan Sacatepéquez,28297,28297,True,True
+356,B3|Quiché|20|no_disponen,column,184,Pachalum,421,421,True,True
+357,B3|Chimaltenango|15|no_disponen,column,180,El Tejar,32,32,True,True
+358,A8|Sacatepéquez|0|total,twice,124,Antigua Guatemala,15842,15842,True,True
+359,C2|Petén|6|servicio_municipal,filled,208,Santa Ana,0,0,True,True
+360,B3|Jalapa|1|total_hogares,column,185,San Pedro Pinula,7790,7790,True,True
+361,A2|Alta Verapaz|11|idioma_total_3mas,twice,80,Cahabón,37735,37735,True,True
+362,A6|Santa Rosa|4|desocupada_primera_vez,filled,109,San Rafael Las Flores,3,3,True,True
+363,B3|Huehuetenango|1|total_hogares,column,183,Chiantla,12294,12294,True,True
+364,B3|Quetzaltenango|4|no_disponen,column,182,Sibilia,115,115,True,True
+365,B3|Huehuetenango|11|total_hogares,column,183,La Democracia,6319,6319,True,True
+366,A4|Retalhuleu|5|mujeres,twice,94,San Andrés Villa Seca,12730,12730,True,True
+367,A1|Jutiapa|12|mujeres,twice,73,Conguaco,8103,8103,True,True
+368,B3|Izabal|3|no_disponen,column,185,Morales,3468,3468,True,True
+369,D1|Quiché|19|poblacion_particulares,column,216,Ixcán,60884,60884,True,True
+370,B3|Zacapa|8|total_hogares,column,185,La Unión,4316,4316,True,True
+371,A4|Sacatepéquez|3|esc_ninguno,twice,92,Sumpango,5447,5447,True,True
+372,B3|Huehuetenango|30|no_disponen,column,183,Santa Ana Huista,330,330,True,True
+373,D1|Quiché|11|poblacion_particulares,column,216,Joyabaj,52476,52476,True,True
+374,A6|Jalapa|2|desocupada_primera_vez,filled,113,San Luis Jilotepeque,1,1,True,True
+375,B3|Quiché|8|total_hogares,column,184,San Pedro Jocopilas,3559,3559,True,True
+376,B3|Quiché|7|exclusivo_inodoro_drenaje,twice,184,San Antonio Ilotenango,170,170,True,True
+377,B3|Huehuetenango|24|no_disponen,column,183,San Sebastián Coatán,453,453,True,True
+378,A9|Guatemala|14|o06_agricultores_calificados,twice,132,Villa Nueva,1438,1438,True,True
+379,D3|Jutiapa|1|block,twice,233,El Progreso,1596,1596,True,True
+380,C2|Jutiapa|14|servicio_municipal,twice,209,Pasaco,1,1,True,True
+381,B3|Sololá|7|no_disponen,column,181,Concepción,204,204,True,True
+382,A5|Alta Verapaz|5|asist_publico,twice,104,Tucurú,5725,5725,True,True
+383,B3|Sacatepéquez|14|total_hogares,column,180,San Antonio Aguas Calientes,1774,1774,True,True
+384,B3|Guatemala|11|total_hogares,column,180,Chuarrancho,1887,1887,True,True
+385,A8|Sololá|14|r01_agricultura_caza_silvicultura_pesca,twice,125,San Pablo La Laguna,1144,1144,True,True
+386,A6|Jalapa|3|desocupada_primera_vez,filled,113,San Manuel Chaparrón,3,3,True,True
+387,D1|Petén|0|poblacion_particulares,column,216,Flores,29261,29261,True,True
+388,A2|Guatemala|3|idioma_total_3mas,twice,76,San José del Golfo,4806,4806,True,True
+389,C2|Sololá|4|servicio_privado,twice,205,Nahualá,42,42,True,True
+390,B3|Petén|10|total_hogares,column,184,Melchor de Mencos,3784,3784,True,True
+391,A6|Jutiapa|6|desocupada_primera_vez,filled,113,Atescatempa,7,7,True,True
+392,C2|Chimaltenango|7|actividad_economica_rural,planted,204,Pochuta,6,9,True,False
+393,B3|Alta Verapaz|13|compartido_inodoro_drenaje,filled,184,Chahal,0,0,True,True
+394,A2|Sololá|0|idioma_maya,twice,77,Sololá,53718,53718,True,True
+395,D1|Huehuetenango|24|poblacion_particulares,column,215,San Sebastián Coatán,18020,18020,True,True
+396,B3|Izabal|1|total_hogares,column,185,Livingston,9493,9493,True,True
+397,D1|Quetzaltenango|0|poblacion_particulares,column,214,Quetzaltenango,126759,126759,True,True
+398,A7|Quetzaltenango|8|categoria_total,twice,118,Ostuncalco,10219,10219,True,True
+399,B3|Huehuetenango|30|total_hogares,column,183,Santa Ana Huista,1508,1508,True,True
+400,D3|Guatemala|8|block,twice,228,San Pedro Sacatepéquez,4441,4441,True,True
+401,B3|Huehuetenango|26|no_disponen,column,183,Aguacatán,1716,1716,True,True
+402,A4|Zacapa|8|esc_superior,twice,97,La Unión,92,92,True,True
+403,B3|Quiché|8|compartido_inodoro_drenaje,twice,184,San Pedro Jocopilas,1,1,True,True
+404,A6|Huehuetenango|18|desocupada_trabajo_antes,filled,111,Colotenango,6,6,True,True
+405,D3|Chimaltenango|10|concreto,filled,228,Acatenango,6,6,True,True
+406,B3|Alta Verapaz|3|total_hogares,column,184,Tactic,4671,4671,True,True
+407,B3|Quetzaltenango|6|exclusivo_inodoro_drenaje,twice,182,Cajolá,177,177,True,True
+408,D4|Quiché|17|total_viviendas,twice,240,Canillá,2347,2347,True,True
+409,B1|Huehuetenango|9|total_hogares,twice,167,Santa Bárbara,2531,2531,True,True
+410,B3|Quiché|3|no_disponen,column,184,Zacualpa,2359,2359,True,True
+411,A9|Sololá|10|total,twice,133,Santa Catarina Palopó,922,922,True,True
+412,D1|Escuintla|2|poblacion_particulares,column,213,La Democracia,18353,18353,True,True
+413,A1|Quiché|7|edad_18_59,twice,72,San Antonio Ilotenango,6489,6489,True,True
+414,B3|Alta Verapaz|0|no_disponen,column,184,Cobán,1894,1894,True,True
+415,C2|Quetzaltenango|21|servicio_privado,twice,206,Flores Costa Cuca,20,20,True,True
+416,A7|Petén|1|activa_total,twice,120,San José,913,913,True,True
+417,B3|Jutiapa|6|total_hogares,column,185,Atescatempa,3344,3344,True,True
+418,A2|Retalhuleu|8|poblacion_total,twice,78,El Asintal,27812,27812,True,True
+419,B3|Retalhuleu|2|no_disponen,column,182,Santa Cruz Muluá,558,558,True,True
+420,D1|Quetzaltenango|13|poblacion_particulares,column,214,Cantel,30108,30108,True,True
+421,A2|Jutiapa|12|poblacion_total,twice,81,Conguaco,16390,16390,True,True
+422,A2|Sacatepéquez|1|idioma_maya,twice,76,Jocotenango,424,424,True,True
+423,A6|Sololá|9|desocupada_primera_vez,filled,109,Panajachel,11,11,True,True
+424,A1|Guatemala|15|edad_15_17,twice,68,Villa Canales,6284,6284,True,True
+425,B3|Jutiapa|13|no_disponen,column,185,Moyuta,2837,2837,True,True
+426,A6|Sololá|8|desocupada_primera_vez,filled,109,San Andrés Semetabaj,11,11,True,True
+427,D1|Jutiapa|0|poblacion_particulares,column,217,Jutiapa,109368,109368,True,True
+428,D1|Chimaltenango|9|poblacion_particulares,column,212,Santa Cruz Balanyá,6492,6492,True,True
+429,A5|Retalhuleu|1|asist_privado,twice,102,San Sebastián,583,583,True,True
+430,A6|Sololá|13|desocupada_primera_vez,filled,109,Santa Cruz La Laguna,17,17,True,True
+431,A1|Huehuetenango|4|mujeres,filled,71,Nentón,14688,14688,True,True
+432,B2|Huehuetenango|21|chorro_uso_exclusivo,twice,175,Concepción Huista,2408,2408,True,True
+433,D3|Zacapa|0|total_viviendas,twice,233,Zacapa,15269,15269,True,True
+434,A5|Huehuetenango|16|asist_total_7mas,twice,103,Santa Eulalia,22914,22914,True,True
+435,A2|Sololá|2|idioma_total_3mas,twice,77,Santa María Visitación,1783,1783,True,True
+436,B3|Zacapa|5|no_disponen,column,185,Usumatlán,180,180,True,True
+437,A7|Petén|10|categoria_total,twice,120,Melchor de Mencos,5475,5475,True,True
+438,B3|Guatemala|14|no_disponen,column,180,Villa Nueva,2892,2892,True,True
+439,A6|Chiquimula|2|desocupada_primera_vez,filled,113,San Juan Ermita,3,3,True,True
+440,B3|Quiché|17|no_disponen,column,184,Canillá,1108,1108,True,True
+441,D3|Huehuetenango|29|total_viviendas,filled,231,Santiago Chimaltenango,2503,2503,True,True
+442,D1|Totonicapán|1|poblacion_particulares,column,213,San Cristóbal Totonicapán,30605,30605,True,True
+443,B3|Huehuetenango|13|total_hogares,column,183,San Rafael La Independencia,1641,1641,True,True
+444,D1|Huehuetenango|25|poblacion_particulares,column,215,Barillas,75949,75949,True,True
+445,D3|Chiquimula|7|concreto,twice,233,Concepción Las Minas,6,6,True,True
+446,B3|Quiché|5|no_disponen,column,184,Chichicastenango,1788,1788,True,True
+447,D3|Chiquimula|9|concreto,twice,233,San Jacinto,18,18,True,True
+448,B3|Huehuetenango|28|no_disponen,column,183,San Gaspar Ixchil,682,682,True,True
+449,A4|Sololá|4|alfabeta_total,twice,93,Nahualá,21592,21592,True,True
+450,D3|Quiché|17|concreto,twice,232,Canillá,1,1,True,True
+451,B3|Escuintla|7|no_disponen,column,181,Guanagazapa,667,667,True,True
+452,D1|Santa Rosa|4|poblacion_particulares,column,213,San Rafael Las Flores,9078,9078,True,True
+453,D1|Quetzaltenango|7|poblacion_particulares,column,214,San Miguel Sigüilá,6501,6501,True,True
+454,D1|Quetzaltenango|1|poblacion_particulares,column,214,Salcajá,14828,14828,True,True
+455,A1|Alta Verapaz|6|mujeres,twice,72,Panzós,22177,22177,True,True
+456,D3|Santa Rosa|11|total_viviendas,filled,229,Santa Cruz Naranjo,2752,2752,True,True
+457,A4|Quetzaltenango|11|esc_ninguno,twice,94,San Martín Sacatepéquez,6655,6655,True,True
+458,C2|Chiquimula|4|servicio_privado,twice,209,Camotán,40,40,True,True
+459,B3|Jutiapa|4|total_hogares,column,185,Asunción Mita,8851,8851,True,True
+460,B4|Quetzaltenango|1|cocina_lena,twice,190,Salcajá,1057,1057,True,True
+461,D4|Jalapa|3|concreto,twice,241,San Manuel Chaparrón,25,25,True,True
+462,D3|Chimaltenango|10|adobe,twice,228,Acatenango,714,714,True,True
+463,A6|Sololá|13|desocupada_trabajo_antes,twice,109,Santa Cruz La Laguna,2,2,True,True
+464,B1|Guatemala|10|en_propiedad,twice,164,San Raimundo,3495,3495,True,True
+465,D5|Alta Verapaz|10|tierra,twice,248,Lanquín,2175,2175,True,True
+466,B3|Retalhuleu|7|total_hogares,column,182,Nuevo San Carlos,5222,5222,True,True
+467,A4|Huehuetenango|18|alfabeta_total,twice,95,Colotenango,7523,7523,True,True
+468,A1|Santa Rosa|3|mujeres,twice,69,Casillas,10271,10271,True,True
+469,A1|Huehuetenango|2|mujeres,filled,71,Malacatancito,7978,7978,True,True
+470,D3|Huehuetenango|8|total_viviendas,filled,231,Ixtahuacán,6977,6977,True,True
+471,B3|Izabal|2|total_hogares,column,185,El Estor,7408,7408,True,True
+472,B2|Escuintla|11|total_hogares,twice,173,San Vicente Pacaya,2712,2712,True,True
+473,A1|Quetzaltenango|9|edad_18_59,twice,70,San Mateo,2165,2165,True,True
+474,D1|Totonicapán|6|poblacion_particulares,column,213,Santa Lucía La Reforma,13479,13479,True,True
+475,B3|Sololá|5|total_hogares,column,181,Santa Catarina Ixtahuacán,6995,6995,True,True
+476,D1|Retalhuleu|0|poblacion_particulares,column,214,Retalhuleu,70333,70333,True,True
+477,B1|Totonicapán|4|total_hogares,twice,165,Momostenango,13902,13902,True,True
+478,A2|Chimaltenango|3|idioma_maya,twice,76,Comalapa,23773,23773,True,True
+479,A4|Jutiapa|15|alfabeta_total,twice,97,San José Acatempa,6718,6718,True,True
+480,B3|Jalapa|4|total_hogares,column,185,San Carlos Alzatate,2086,2086,True,True
+481,A1|Huehuetenango|3|mujeres,filled,71,Cuilco,24056,24056,True,True
+482,A1|Huehuetenango|8|mujeres,filled,71,Ixtahuacán,15603,15603,True,True
+483,D1|Sololá|10|poblacion_particulares,column,213,Santa Catarina Palopó,2869,2869,True,True
+484,A6|Santa Rosa|11|desocupada_primera_vez,filled,109,Santa Cruz Naranjo,3,3,True,True
+485,A1|Petén|9|mujeres,filled,72,Sayaxché,27057,27057,True,True
+486,D3|Sacatepéquez|14|concreto,filled,228,San Antonio Aguas Calientes,1,1,True,True
+487,A6|Quetzaltenango|14|desocupada_trabajo_antes,filled,110,Huitán,3,3,True,True
+488,A1|Quetzaltenango|23|hombres,twice,70,Palestina de Los Altos,5556,5556,True,True
+489,B3|Quiché|9|no_disponen,column,184,Cunén,714,714,True,True
+490,A5|Sololá|18|asist_privado,twice,101,Santiago Atitlán,1450,1450,True,True
+491,B3|Huehuetenango|9|total_hogares,column,183,Santa Bárbara,2531,2531,True,True
+492,A1|Huehuetenango|0|mujeres,filled,71,Huehuetenango,42387,42387,True,True
+493,A1|Quetzaltenango|21|hombres,twice,70,Flores Costa Cuca,9701,9701,True,True
+494,A4|Chimaltenango|11|esc_media_1_3,twice,92,Yepocapa,1309,1309,True,True
+495,B3|Huehuetenango|4|total_hogares,column,183,Nentón,4861,4861,True,True
+496,A4|Huehuetenango|2|alfabeta_total,twice,95,Malacatancito,8927,8927,True,True
+497,A7|Petén|5|cuenta_propia,twice,120,San Francisco,1454,1454,True,True
+498,A5|Escuintla|12|asist_total_7mas,twice,101,Nueva Concepción,47676,47676,True,True
+499,D1|Huehuetenango|29|poblacion_particulares,column,215,Santiago Chimaltenango,5811,5811,True,True
+500,A4|Huehuetenango|21|alfabeta_total,twice,95,Concepción Huista,6859,6859,True,True
+501,A7|Quiché|19|activa_mujeres,twice,120,Ixcán,3648,3648,True,True
+502,B3|Santa Rosa|0|no_disponen,column,181,Cuilapa,1173,1173,True,True
+503,B3|Retalhuleu|1|compartido_inodoro_drenaje,filled,182,San Sebastián,189,189,True,True
+504,D4|Sacatepéquez|11|concreto,twice,236,Ciudad Vieja,479,479,True,True
+505,A2|Santa Rosa|9|idioma_total_3mas,twice,77,Guazacapán,12922,12922,True,True
+506,C2|Guatemala|0|total_hogares,twice,204,Guatemala,221969,221969,True,True
+507,D1|Sololá|7|poblacion_particulares,column,213,Concepción,4297,4297,True,True
+508,D1|Santa Rosa|13|poblacion_particulares,column,213,Nueva Santa Rosa,28646,28646,True,True
+509,D1|Sacatepéquez|4|poblacion_particulares,column,212,Santo Domingo Xenacoj,7935,7935,True,True
+510,D5|Huehuetenango|20|tierra,twice,247,Tectitán,846,846,True,True
+511,B3|Quetzaltenango|1|no_disponen,column,182,Salcajá,148,148,True,True
+512,A6|Jutiapa|14|desocupada_primera_vez,filled,113,Pasaco,3,3,True,True
+513,A2|Sacatepéquez|10|idioma_total_3mas,twice,76,Santa María de Jesús,13184,13184,True,True
+514,D1|Retalhuleu|2|poblacion_particulares,column,214,Santa Cruz Muluá,10661,10661,True,True
+515,A7|Escuintla|6|cuenta_propia,twice,117,La Gomera,2699,2699,True,True
+516,A7|Sacatepéquez|0|cuenta_propia,twice,116,Antigua Guatemala,3713,3713,True,True
+517,D1|Totonicapán|4|poblacion_particulares,column,213,Momostenango,87338,87338,True,True
+518,B3|Totonicapán|2|total_hogares,column,181,San Francisco el Alto,7310,7310,True,True
+519,D1|Quiché|12|poblacion_particulares,column,216,Nebaj,53558,53558,True,True
+520,A5|Sacatepéquez|8|asist_privado,twice,100,Santa Lucía Milpas Altas,636,636,True,True
+521,B3|Quiché|7|no_disponen,column,184,San Antonio Ilotenango,1470,1470,True,True
+522,B3|Sacatepéquez|12|compartido_inodoro_drenaje,twice,180,San Miguel Dueñas,284,284,True,True
+523,A4|Sololá|5|esc_media_1_3,twice,93,Santa Catarina Ixtahuacán,1312,1312,True,True
+524,A5|Chimaltenango|12|asist_publico,twice,100,San Andrés Itzapa,3899,3899,True,True
+525,B1|Huehuetenango|13|en_propiedad,twice,167,San Rafael La Independencia,1575,1575,True,True
+526,A6|Jutiapa|2|desocupada_primera_vez,filled,113,Santa Catarina Mita,10,10,True,True
+527,B3|Guatemala|10|compartido_inodoro_drenaje,filled,180,San Raimundo,11,11,True,True
+528,D4|Retalhuleu|7|lamina_metalica,twice,238,Nuevo San Carlos,5538,5538,True,True
+529,A2|Zacapa|8|idioma_maya,twice,81,La Unión,49,49,True,True
+530,D4|Guatemala|7|concreto,twice,236,Mixco,51436,51436,True,True
+531,A6|Jutiapa|10|desocupada_primera_vez,filled,113,Comapa,11,11,True,True
+532,A1|Quetzaltenango|21|poblacion_total,twice,70,Flores Costa Cuca,19405,19405,True,True
+533,B4|Quiché|11|total_hogares,twice,192,Joyabaj,9175,9175,True,True
+534,B3|Chimaltenango|13|no_disponen,column,180,Parramos,52,52,True,True
+535,D1|Guatemala|2|poblacion_particulares,column,212,San José Pinula,47100,47100,True,True
+536,C2|Quiché|7|servicio_municipal,filled,208,San Antonio Ilotenango,6,6,True,True
+537,A1|Chimaltenango|6|poblacion_total,twice,68,Patzún,42326,42326,True,True
+538,A6|Huehuetenango|30|desocupada_trabajo_antes,filled,111,Santa Ana Huista,0,0,True,True
+539,B3|Huehuetenango|21|no_disponen,column,183,Concepción Huista,705,705,True,True
+540,B3|Chimaltenango|15|total_hogares,column,180,El Tejar,2755,2755,True,True
+541,A8|Zacapa|9|r01_agricultura_caza_silvicultura_pesca,twice,129,Huité,1609,1609,True,True
+542,A4|Quiché|2|mujeres,twice,96,Chinique,3371,3371,True,True
+543,B3|Chiquimula|5|total_hogares,column,185,Olopa,3319,3319,True,True
+544,B3|Chiquimula|9|total_hogares,column,185,San Jacinto,2005,2005,True,True
+545,A1|Jalapa|4|urbana,twice,73,San Carlos Alzatate,5077,5077,True,True
+546,D3|Jalapa|6|adobe,twice,233,Mataquescuintla,5435,5435,True,True
+547,A4|Quiché|19|pob_7mas_total,twice,96,Ixcán,45258,45258,True,True
+548,D3|Jalapa|5|concreto,filled,233,Monjas,1,1,True,True
+549,B3|Santa Rosa|3|no_disponen,column,181,Casillas,1143,1143,True,True
+550,A5|Quiché|3|asist_total_7mas,twice,104,Zacualpa,17258,17258,True,True
+551,A4|Totonicapán|4|esc_superior,filled,93,Momostenango,226,226,True,True
+552,B3|Santa Rosa|0|total_hogares,column,181,Cuilapa,6488,6488,True,True
+553,D1|Quetzaltenango|21|poblacion_particulares,column,214,Flores Costa Cuca,19405,19405,True,True
+554,B3|Santa Rosa|6|total_hogares,column,181,San Juan Tecuaco,1473,1473,True,True
+555,A4|Chiquimula|4|esc_ninguno,filled,97,Camotán,13899,13899,True,True
+556,A8|Sacatepéquez|2|total,twice,124,Pastores,4173,4173,True,True
+557,B3|Jutiapa|4|compartido_inodoro_drenaje,twice,185,Asunción Mita,212,212,True,True
+558,A1|Santa Rosa|11|poblacion_total,twice,69,Santa Cruz Naranjo,11241,11241,True,True
+559,D1|Huehuetenango|23|poblacion_particulares,column,215,San Antonio Huista,12675,12675,True,True
+560,B3|Huehuetenango|0|no_disponen,column,183,Huehuetenango,1566,1566,True,True
+561,A7|Huehuetenango|21|activa_mujeres,twice,119,Concepción Huista,503,503,True,True
+562,D1|Chiquimula|8|poblacion_particulares,column,217,Quezaltepeque,24759,24759,True,True
+563,A1|Petén|5|edad_15_17,filled,72,San Francisco,562,562,True,True
+564,B3|Totonicapán|5|no_disponen,column,181,Santa María Chiquimula,1492,1492,True,True
+565,B3|Zacapa|5|exclusivo_inodoro_drenaje,twice,185,Usumatlán,312,312,True,True
+566,D1|Chimaltenango|4|poblacion_particulares,column,212,Santa Apolonia,11748,11748,True,True
+567,A6|Chiquimula|10|desocupada_trabajo_antes,filled,113,Ipala,3,3,True,True
+568,D1|Quiché|5|poblacion_particulares,column,216,Chichicastenango,107167,107167,True,True
+569,B2|Sacatepéquez|10|chorro_uso_exclusivo,twice,172,Santa María de Jesús,1364,1364,True,True
+570,B3|Alta Verapaz|0|total_hogares,column,184,Cobán,26392,26392,True,True
+571,D3|Totonicapán|2|block,twice,229,San Francisco el Alto,3381,3381,True,True
+572,B3|Jutiapa|5|total_hogares,column,185,Yupiltepeque,2591,2591,True,True
+573,A6|Huehuetenango|24|desocupada_primera_vez,twice,111,San Sebastián Coatán,10,10,True,True
+574,A2|Sololá|8|pert_maya,twice,77,San Andrés Semetabaj,8702,8702,True,True
+575,A4|Huehuetenango|12|mujeres,twice,95,San Miguel Acatán,8924,8924,True,True
+576,D1|Sololá|13|poblacion_particulares,column,213,Santa Cruz La Laguna,4197,4197,True,True
+577,A1|Petén|7|mujeres,filled,72,Dolores,16076,16076,True,True
+578,B3|Quiché|7|total_hogares,column,184,San Antonio Ilotenango,2731,2731,True,True
+579,A4|Guatemala|0|esc_superior,twice,92,Guatemala,114691,114691,True,True
+580,A6|Quetzaltenango|15|desocupada_trabajo_antes,filled,110,Zunil,3,3,True,True
+581,D1|Quiché|2|poblacion_particulares,column,216,Chinique,7992,7992,True,True
+582,A2|Huehuetenango|18|pert_maya,twice,79,Colotenango,21444,21444,True,True
+583,A8|Quiché|9|r01_agricultura_caza_silvicultura_pesca,twice,128,Cunén,4534,4534,True,True
+584,D1|Sacatepéquez|11|poblacion_particulares,column,212,Ciudad Vieja,25577,25577,True,True
+585,B3|Guatemala|13|total_hogares,column,180,Amatitlán,17868,17868,True,True
+586,B3|Huehuetenango|27|total_hogares,column,183,San Rafael Petzal,1096,1096,True,True
+587,C2|Sacatepéquez|1|servicio_municipal,twice,204,Jocotenango,399,399,True,True
+588,B3|Quiché|10|no_disponen,column,184,San Juan Cotzal,478,478,True,True
+589,D3|Quetzaltenango|8|total_viviendas,twice,230,Ostuncalco,9678,9678,True,True
+590,B3|Quetzaltenango|10|total_hogares,column,182,Concepción Chiquirichapa,2663,2663,True,True
+591,A4|Zacapa|5|alfabeta_total,twice,97,Usumatlán,5761,5761,True,True
+592,B3|Guatemala|3|total_hogares,column,180,San José del Golfo,1102,1102,True,True
+593,A1|Sacatepéquez|14|edad_15_17,twice,68,San Antonio Aguas Calientes,564,564,True,True
+594,A1|Quetzaltenango|11|urbana,twice,70,San Martín Sacatepéquez,3413,3413,True,True
+595,B3|Chiquimula|7|no_disponen,column,185,Concepción Las Minas,583,583,True,True
+596,D1|Huehuetenango|28|poblacion_particulares,column,215,San Gaspar Ixchil,5809,5809,True,True
+597,B3|Santa Rosa|5|no_disponen,column,181,Oratorio,1595,1595,True,True
+598,B3|Jalapa|2|no_disponen,column,185,San Luis Jilotepeque,1941,1941,True,True
+599,A1|Guatemala|12|edad_18_59,twice,68,Fraijanes,16059,16059,True,True
+600,D1|Quetzaltenango|3|poblacion_particulares,column,214,San Carlos Sija,28389,28389,True,True
+601,A1|Petén|8|mujeres,filled,72,San Luis,24131,24131,True,True
+602,B3|Quetzaltenango|9|total_hogares,column,182,San Mateo,967,967,True,True
+603,D1|Sololá|4|poblacion_particulares,column,213,Nahualá,51939,51939,True,True
+604,D1|Quetzaltenango|12|poblacion_particulares,column,214,Almolonga,13880,13880,True,True
+605,D4|Jalapa|1|lamina_metalica,twice,241,San Pedro Pinula,3585,3585,True,True
+606,D4|Jutiapa|4|total_viviendas,twice,241,Asunción Mita,10378,10378,True,True
+607,A4|Petén|4|esc_ninguno,twice,96,La Libertad,17516,17516,True,True
+608,D3|Huehuetenango|11|block,twice,231,La Democracia,2966,2966,True,True
+609,A7|Alta Verapaz|3|activa_mujeres,twice,120,Tactic,3039,3039,True,True
+610,A8|Huehuetenango|9|total,twice,127,Santa Bárbara,3346,3346,True,True
+611,A4|Huehuetenango|16|esc_media_1_3,twice,95,Santa Eulalia,453,453,True,True
+612,D4|Retalhuleu|3|concreto,filled,238,San Martín Zapotitlán,58,58,True,True
+613,B3|Sololá|6|total_hogares,column,181,Santa Clara La Laguna,1254,1254,True,True
+614,B3|Huehuetenango|19|total_hogares,column,183,San Sebastián Huehuetenango,3388,3388,True,True
+615,B3|Chiquimula|0|total_hogares,column,185,Chiquimula,16451,16451,True,True
+616,B3|Guatemala|16|total_hogares,column,180,Petapa,22760,22760,True,True
+617,A4|Quetzaltenango|8|esc_media_4_7,twice,94,Ostuncalco,1675,1675,True,True
+618,A9|Alta Verapaz|8|o06_agricultores_calificados,twice,136,San Pedro Carchá,8954,8954,True,True
+619,D3|Sacatepéquez|11|ladrillo,twice,228,Ciudad Vieja,35,35,True,True
+620,A6|Jutiapa|13|desocupada_primera_vez,filled,113,Moyuta,22,22,True,True
+621,A2|Sololá|7|poblacion_total,twice,77,Concepción,4329,4329,True,True
+622,A7|Retalhuleu|1|familiar_no_remunerado,twice,118,San Sebastián,361,361,True,True
+623,D1|Huehuetenango|30|poblacion_particulares,column,215,Santa Ana Huista,7368,7368,True,True
+624,D1|Chimaltenango|10|poblacion_particulares,column,212,Acatenango,18330,18330,True,True
+625,A6|Guatemala|5|pea_total,twice,108,Chinautla,35847,35847,True,True
+626,B3|Jutiapa|10|total_hogares,column,185,Comapa,4828,4828,True,True
+627,D1|Alta Verapaz|7|poblacion_particulares,column,216,Senahú,54454,54454,True,True
+628,A6|Petén|5|desocupada_trabajo_antes,twice,112,San Francisco,3,3,True,True
+629,A4|Huehuetenango|14|esc_media_1_3,twice,95,Todos Santos Cuchumatán,294,294,True,True
+630,B3|Quetzaltenango|22|no_disponen,column,182,La Esperanza,97,97,True,True
+631,A6|Jalapa|4|desocupada_primera_vez,filled,113,San Carlos Alzatate,7,7,True,True
+632,B3|Guatemala|2|total_hogares,column,180,San José Pinula,9515,9515,True,True
+633,D1|Quiché|15|poblacion_particulares,column,216,Sacapulas,35706,35706,True,True
+634,B3|Alta Verapaz|7|total_hogares,column,184,Senahú,9593,9593,True,True
+635,B3|Escuintla|11|total_hogares,column,181,San Vicente Pacaya,2712,2712,True,True
+636,B3|Chimaltenango|2|no_disponen,column,180,San Martín Jilotepeque,1152,1152,True,True
+637,A1|Huehuetenango|5|mujeres,filled,71,San Pedro Necta,13116,13116,True,True
+638,C2|Escuintla|12|total_hogares,twice,205,Nueva Concepción,12176,12176,True,True
+639,B4|Jutiapa|13|total_hogares,twice,193,Moyuta,7047,7047,True,True
+640,D1|Alta Verapaz|11|poblacion_particulares,column,216,Cahabón,42945,42945,True,True
+641,D1|Santa Rosa|5|poblacion_particulares,column,213,Oratorio,19515,19515,True,True
+642,B3|Quetzaltenango|21|no_disponen,column,182,Flores Costa Cuca,141,141,True,True
+643,A6|Sacatepéquez|13|pea_total,twice,108,Alotenango,4746,4746,True,True
+644,B3|Jutiapa|6|compartido_inodoro_drenaje,twice,185,Atescatempa,3,3,True,True
+645,A4|Alta Verapaz|5|esc_media_4_7,twice,96,Tucurú,331,331,True,True
+646,A6|Sacatepéquez|12|desocupada_primera_vez,filled,108,San Miguel Dueñas,8,8,True,True
+647,B3|Retalhuleu|2|compartido_inodoro_drenaje,filled,182,Santa Cruz Muluá,58,58,True,True
+648,B3|Sacatepéquez|6|total_hogares,column,180,San Bartolomé Milpas Altas,1039,1039,True,True
+649,D1|Quiché|6|poblacion_particulares,column,216,Patzité,4695,4695,True,True
+650,B3|Retalhuleu|6|total_hogares,column,182,Champerico,5241,5241,True,True
+651,B3|Quetzaltenango|9|no_disponen,column,182,San Mateo,17,17,True,True
+652,D3|Sacatepéquez|4|total_viviendas,twice,228,Santo Domingo Xenacoj,1685,1685,True,True
+653,B3|Huehuetenango|2|total_hogares,column,183,Malacatancito,2817,2817,True,True
+654,D3|Sololá|15|adobe,twice,229,San Marcos La Laguna,338,338,True,True
+655,A6|Chimaltenango|4|desocupada_trabajo_antes,filled,108,Santa Apolonia,5,5,True,True
+656,D1|Sacatepéquez|2|poblacion_particulares,column,212,Pastores,11682,11682,True,True
+657,D3|Santa Rosa|7|adobe,twice,229,Chiquimulilla,1658,1658,True,True
+658,A4|Chimaltenango|0|esc_media_1_3,twice,92,Chimaltenango,6827,6827,True,True
+659,D1|Quetzaltenango|22|poblacion_particulares,column,214,La Esperanza,14456,14456,True,True
+660,C2|Sololá|13|servicio_municipal,twice,205,Santa Cruz La Laguna,3,3,True,True
+661,A2|Sololá|6|pert_maya,twice,77,Santa Clara La Laguna,6859,6859,True,True
+662,D1|Chimaltenango|0|poblacion_particulares,column,212,Chimaltenango,73148,73148,True,True
+663,B3|Guatemala|7|total_hogares,column,180,Mixco,92426,92426,True,True
+664,B3|Escuintla|0|total_hogares,column,181,Escuintla,26235,26235,True,True
+665,D3|Huehuetenango|3|adobe,twice,231,Cuilco,8964,8964,True,True
+666,B3|Huehuetenango|26|total_hogares,column,183,Aguacatán,7097,7097,True,True
+667,D1|Huehuetenango|19|poblacion_particulares,column,215,San Sebastián Huehuetenango,21191,21191,True,True
+668,A7|Petén|3|activa_mujeres,twice,120,San Andrés,2042,2042,True,True
+669,A6|Quiché|20|desocupada_primera_vez,filled,112,Pachalum,6,6,True,True
+670,A1|Alta Verapaz|5|hombres,twice,72,Tucurú,14348,14348,True,True
+671,B4|Huehuetenango|17|alumbrado_electrico,twice,191,San Mateo Ixtatán,3291,3291,True,True
+672,D3|Guatemala|13|concreto,twice,228,Amatitlán,2524,2524,True,True
+673,B3|Quiché|12|total_hogares,column,184,Nebaj,9404,9404,True,True
+674,B3|Jutiapa|1|total_hogares,column,185,El Progreso,4115,4115,True,True
+675,A6|Jutiapa|15|desocupada_primera_vez,filled,113,San José Acatempa,6,6,True,True
+676,D1|Huehuetenango|27|poblacion_particulares,column,215,San Rafael Petzal,6419,6419,True,True
+677,B3|Jalapa|3|total_hogares,column,185,San Manuel Chaparrón,1612,1612,True,True
+678,D4|Escuintla|7|total_viviendas,twice,237,Guanagazapa,3076,3076,True,True
+679,A8|Petén|11|r01_agricultura_caza_silvicultura_pesca,twice,128,Poptún,5316,5316,True,True
+680,D1|Sololá|12|poblacion_particulares,column,213,San Lucas Tolimán,21449,21449,True,True
+681,D1|Jutiapa|4|poblacion_particulares,column,217,Asunción Mita,40354,40354,True,True
+682,A2|Quiché|1|pert_maya,twice,80,Chiché,19105,19105,True,True
+683,A4|Santa Rosa|10|esc_media_1_3,twice,93,Guazacapán,1115,1115,True,True
+684,B3|Totonicapán|4|no_disponen,column,181,Momostenango,1487,1487,True,True
+685,B1|Totonicapán|0|en_propiedad,twice,165,Totonicapán,17272,17272,True,True
+686,B3|Escuintla|10|no_disponen,column,181,Palín,266,266,True,True
+687,A4|Sacatepéquez|15|esc_media_1_3,twice,92,Santa Catarina Barahona,247,247,True,True
+688,D1|Huehuetenango|5|poblacion_particulares,column,215,San Pedro Necta,26021,26021,True,True
+689,A5|Quiché|2|asist_privado,twice,104,Chinique,194,194,True,True
+690,B3|Chimaltenango|6|no_disponen,column,180,Patzún,221,221,True,True
+691,A1|Guatemala|8|poblacion_total,twice,68,San Pedro Sacatepéquez,31503,31503,True,True
+692,A7|Quetzaltenango|19|activa_total,twice,118,Coatepeque,27966,27966,True,True
+693,A5|Jalapa|2|asist_privado,twice,105,San Luis Jilotepeque,387,387,True,True
+694,A4|Zacapa|5|esc_superior,twice,97,Usumatlán,120,120,True,True
+695,B3|Alta Verapaz|15|no_disponen,column,184,Santa Catalina La Tinta,475,475,True,True
+696,B3|Alta Verapaz|6|no_disponen,column,184,Panzós,936,936,True,True
+697,B3|Guatemala|1|compartido_inodoro_drenaje,twice,180,Santa Catarina Pinula,130,130,True,True
+698,B3|Huehuetenango|23|total_hogares,column,183,San Antonio Huista,2509,2509,True,True
+699,D3|Guatemala|2|ladrillo,twice,228,San José Pinula,226,226,True,True
+700,D3|Chimaltenango|4|concreto,twice,228,Santa Apolonia,2,2,True,True
+701,A7|Guatemala|0|cuenta_propia,twice,116,Guatemala,87466,87466,True,True
+702,A1|Zacapa|2|edad_15_17,twice,73,Río Hondo,1109,1109,True,True
+703,A5|Quiché|17|asist_privado,twice,104,Canillá,80,80,True,True
+704,A6|Escuintla|1|desocupada_trabajo_antes,twice,109,Santa Lucía Cotzumalguapa,225,225,True,True
+705,B4|Chimaltenango|12|alumbrado_electrico,twice,188,San Andrés Itzapa,3846,3846,True,True
+706,B3|Petén|3|no_disponen,column,184,San Andrés,1587,1587,True,True
+707,A1|Zacapa|1|poblacion_total,twice,73,Estanzuela,10210,10210,True,True
+708,D3|Retalhuleu|8|ladrillo,filled,230,El Asintal,32,32,True,True
+709,D4|Chimaltenango|13|total_viviendas,twice,236,Parramos,1973,1973,True,True
+710,B3|Huehuetenango|19|no_disponen,column,183,San Sebastián Huehuetenango,1395,1395,True,True
+711,B3|Chimaltenango|14|no_disponen,column,180,Zaragoza,91,91,True,True
+712,C2|Alta Verapaz|13|total_hogares,twice,208,Chahal,2776,2776,True,True
+713,D1|Izabal|0|poblacion_particulares,column,216,Puerto Barrios,80307,80307,True,True
+714,D3|Jutiapa|12|concreto,twice,233,Conguaco,4,4,True,True
+715,B1|Chimaltenango|3|en_propiedad,twice,164,Comalapa,6390,6390,True,True
+716,A7|Izabal|2|cuenta_propia,twice,121,El Estor,3724,3724,True,True
+717,D1|Zacapa|0|poblacion_particulares,column,217,Zacapa,58271,58271,True,True
+718,A7|Quiché|18|activa_mujeres,twice,120,Chicamán,1003,1003,True,True
+719,B2|Huehuetenango|12|chorro_varios_hogares,filled,175,San Miguel Acatán,45,45,True,True
+720,B3|Quiché|4|no_disponen,column,184,Chajul,400,400,True,True
+721,D3|Chimaltenango|5|ladrillo,twice,228,Tecpán Guatemala,145,145,True,True
+722,A7|Huehuetenango|1|activa_mujeres,twice,119,Chiantla,2546,2546,True,True
+723,B3|Sololá|4|total_hogares,column,181,Nahualá,8890,8890,True,True
+724,B3|Sacatepéquez|1|total_hogares,column,180,Jocotenango,3929,3929,True,True
+725,B1|Totonicapán|6|total_hogares,twice,165,Santa Lucía La Reforma,2211,2211,True,True
+726,D1|Huehuetenango|6|poblacion_particulares,column,215,Jacaltenango,34367,34367,True,True
+727,B3|Retalhuleu|2|exclusivo_inodoro_drenaje,filled,182,Santa Cruz Muluá,500,500,True,True
+728,C2|Santa Rosa|5|actividad_economica_rural,planted,205,Oratorio,9,6,True,False
+729,D1|Quetzaltenango|9|poblacion_particulares,column,214,San Mateo,4982,4982,True,True
+730,A6|Jutiapa|9|desocupada_primera_vez,filled,113,Zapotitlán,2,2,True,True
+731,D3|Santa Rosa|1|total_viviendas,filled,229,Barberena,9524,9524,True,True
+732,B3|Escuintla|1|no_disponen,column,181,Santa Lucía Cotzumalguapa,2597,2597,True,True
+733,A2|Guatemala|14|idioma_maya,twice,76,Villa Nueva,11362,11362,True,True
+734,D1|Chimaltenango|5|poblacion_particulares,column,212,Tecpán Guatemala,59813,59813,True,True
+735,B3|Quiché|8|no_disponen,column,184,San Pedro Jocopilas,2220,2220,True,True
+736,D3|Alta Verapaz|14|ladrillo,twice,232,Fray Bartolomé de Las Casas,17,17,True,True
+737,D1|Quetzaltenango|16|poblacion_particulares,filled,214,Colomba,38722,38722,True,True
+738,D3|Izabal|0|concreto,twice,233,Puerto Barrios,908,908,True,True
+739,A7|Santa Rosa|11|categoria_total,twice,117,Santa Cruz Naranjo,3337,3337,True,True
+740,A5|Retalhuleu|0|asist_total_7mas,twice,102,Retalhuleu,57554,57554,True,True
+741,B3|Quiché|20|total_hogares,column,184,Pachalum,1430,1430,True,True
+742,A1|Guatemala|0|edad_18_59,twice,68,Guatemala,516761,516761,True,True
+743,A4|Chimaltenango|13|esc_media_1_3,twice,92,Parramos,718,718,True,True
+744,B3|Quetzaltenango|0|no_disponen,column,182,Quetzaltenango,1157,1157,True,True
+745,A4|Petén|4|esc_media_4_7,twice,96,La Libertad,866,866,True,True
+746,D3|Huehuetenango|25|ladrillo,twice,231,Barillas,35,35,True,True
+747,A2|Retalhuleu|7|poblacion_total,twice,78,Nuevo San Carlos,27274,27274,True,True
+748,A4|Izabal|3|esc_media_4_7,twice,97,Morales,4449,4449,True,True
+749,B2|Sololá|11|total_hogares,twice,173,San Antonio Palopó,2081,2081,True,True
+750,B3|Retalhuleu|8|total_hogares,column,182,El Asintal,5105,5105,True,True
+751,A6|Sololá|11|desocupada_primera_vez,filled,109,San Antonio Palopó,8,8,True,True
+752,D4|Petén|3|lamina_metalica,twice,240,San Andrés,2862,2862,True,True
+753,A2|Quiché|17|poblacion_total,filled,80,Canillá,9073,9073,True,True
+754,D1|Huehuetenango|6|desocupados_abandonado,planted,215,Jacaltenango,960,900,True,False
+755,A6|Sololá|16|desocupada_primera_vez,filled,109,San Juan La Laguna,11,11,True,True
+756,B3|Sacatepéquez|2|no_disponen,column,180,Pastores,24,24,True,True
+757,A1|Huehuetenango|7|mujeres,filled,71,Soloma,18712,18712,True,True
+758,A1|Petén|4|poblacion_total,twice,72,La Libertad,67252,67252,True,True
+759,A4|Chimaltenango|2|esc_ninguno,twice,92,San Martín Jilotepeque,13531,13531,True,True
+760,B2|Zacapa|6|chorro_uso_exclusivo,twice,177,Cabañas,1889,1889,True,True
+761,A8|Totonicapán|6|total,twice,125,Santa Lucía La Reforma,2975,2975,True,True
+762,A7|Huehuetenango|8|familiar_no_remunerado,twice,119,Ixtahuacán,2935,2935,True,True
+763,B3|Chimaltenango|12|no_disponen,column,180,San Andrés Itzapa,102,102,True,True
+764,A4|Sacatepéquez|1|esc_media_1_3,twice,92,Jocotenango,2612,2612,True,True
+765,A1|Quiché|9|edad_15_17,twice,72,Cunén,1629,1629,True,True
+766,B3|Huehuetenango|18|total_hogares,column,183,Colotenango,3478,3478,True,True
+767,A1|Sacatepéquez|9|mujeres,twice,68,Magdalena Milpas Altas,4149,4149,True,True
+768,D1|Totonicapán|7|poblacion_particulares,column,213,San Bartolo,8683,8683,True,True
+769,B3|Jutiapa|11|total_hogares,column,185,Jalpatagua,4827,4827,True,True
+770,B2|Alta Verapaz|1|chorro_varios_hogares,twice,176,Santa Cruz Verapaz,164,164,True,True
+771,D5|Escuintla|10|tierra,twice,245,Palín,1051,1051,True,True
+772,C2|Huehuetenango|2|total_hogares,twice,207,Malacatancito,2817,2817,True,True
+773,D1|Chimaltenango|14|poblacion_particulares,column,212,Zaragoza,17902,17902,True,True
+774,A6|Quetzaltenango|23|desocupada_primera_vez,filled,110,Palestina de Los Altos,0,0,True,True
+775,A4|Alta Verapaz|6|esc_media_4_7,twice,96,Panzós,402,402,True,True
+776,A8|Alta Verapaz|1|r01_agricultura_caza_silvicultura_pesca,twice,128,Santa Cruz Verapaz,2882,2882,True,True
+777,D1|Santa Rosa|11|poblacion_particulares,column,213,Santa Cruz Naranjo,11241,11241,True,True
+778,A2|Santa Rosa|5|poblacion_total,twice,77,Oratorio,19550,19550,True,True
+779,D1|Totonicapán|2|poblacion_particulares,column,213,San Francisco el Alto,45203,45203,True,True
+780,B2|Huehuetenango|29|chorro_varios_hogares,filled,175,Santiago Chimaltenango,0,0,True,True
+781,A1|Sacatepéquez|1|mujeres,twice,68,Jocotenango,9671,9671,True,True
+782,B2|Sacatepéquez|11|chorro_varios_hogares,twice,172,Ciudad Vieja,703,703,True,True
+783,A4|Sacatepéquez|2|esc_ninguno,twice,92,Pastores,1358,1358,True,True
+784,B2|Huehuetenango|9|chorro_varios_hogares,filled,175,Santa Bárbara,4,4,True,True
+785,B1|Chimaltenango|7|en_propiedad,twice,164,Pochuta,821,821,True,True
+786,B3|Chimaltenango|0|no_disponen,column,180,Chimaltenango,624,624,True,True
+787,A2|Sacatepéquez|14|poblacion_total,twice,76,San Antonio Aguas Calientes,8632,8632,True,True
+788,D1|Chiquimula|7|poblacion_particulares,column,217,Concepción Las Minas,11987,11987,True,True
+789,B1|Guatemala|12|total_hogares,twice,164,Fraijanes,6186,6186,True,True
+790,D1|Alta Verapaz|4|poblacion_particulares,column,216,Tamahú,12673,12673,True,True
+791,A2|Quetzaltenango|20|poblacion_total,twice,78,Génova,30531,30531,True,True
+792,B1|Jutiapa|1|en_propiedad,twice,169,El Progreso,3382,3382,True,True
+793,A5|Totonicapán|7|asist_publico,filled,101,San Bartolo,2220,2220,True,True
+794,B3|Chimaltenango|4|no_disponen,column,180,Santa Apolonia,317,317,True,True
+795,A1|Huehuetenango|11|hombres,twice,71,La Democracia,17801,17801,True,True
+796,B3|Sololá|0|no_disponen,column,181,Sololá,1161,1161,True,True
+797,B2|Chiquimula|2|chorro_uso_exclusivo,twice,177,San Juan Ermita,1813,1813,True,True
+798,B3|Chiquimula|7|total_hogares,column,185,Concepción Las Minas,2662,2662,True,True
+799,A6|Sacatepéquez|10|pea_total,twice,108,Santa María de Jesús,5192,5192,True,True
+800,D1|Quetzaltenango|8|poblacion_particulares,column,214,Ostuncalco,41150,41150,True,True
+801,D1|Huehuetenango|9|poblacion_particulares,column,215,Santa Bárbara,15318,15318,True,True
+802,B3|Huehuetenango|6|no_disponen,column,183,Jacaltenango,1862,1862,True,True
+803,A8|Guatemala|5|total,filled,124,Chinautla,35694,35694,True,True
+804,D4|Santa Rosa|10|concreto,filled,237,Guazacapán,87,87,True,True
+805,D3|Quiché|6|concreto,twice,232,Patzité,2,2,True,True
+806,A8|Huehuetenango|2|total,twice,127,Malacatancito,4814,4814,True,True
+807,A5|Totonicapán|6|asist_publico,filled,101,Santa Lucía La Reforma,1922,1922,True,True
+808,A6|Quetzaltenango|20|pea_total,twice,110,Génova,6407,6407,True,True
+809,A4|Quetzaltenango|22|mujeres,twice,94,La Esperanza,6112,6112,True,True
+810,A6|Quiché|17|desocupada_trabajo_antes,twice,112,Canillá,0,0,True,True
+811,B4|Quiché|19|cocina_lena,twice,192,Ixcán,9566,9566,True,True
+812,B3|Sololá|14|no_disponen,column,181,San Pablo La Laguna,788,788,True,True
+813,D1|Santa Rosa|2|poblacion_particulares,column,213,Santa Rosa de Lima,14823,14823,True,True
+814,D4|Alta Verapaz|7|total_viviendas,twice,240,Senahú,10263,10263,True,True
+815,C2|Quetzaltenango|6|servicio_municipal,filled,206,Cajolá,4,4,True,True
+816,B3|Quetzaltenango|17|total_hogares,column,182,San Francisco La Unión,1268,1268,True,True
+817,D1|Retalhuleu|8|poblacion_particulares,column,214,El Asintal,27794,27794,True,True
+818,D3|Quetzaltenango|4|concreto,twice,230,Sibilia,3,3,True,True
+819,A4|Quetzaltenango|7|esc_media_4_7,twice,94,San Miguel Sigüilá,56,56,True,True
+820,D3|Totonicapán|6|total_viviendas,twice,229,Santa Lucía La Reforma,3639,3639,True,True
+821,A7|Quetzaltenango|3|cuenta_propia,twice,118,San Carlos Sija,1500,1500,True,True
+822,B3|Chiquimula|9|no_disponen,column,185,San Jacinto,699,699,True,True
+823,A8|Chiquimula|2|total,twice,129,San Juan Ermita,4597,4597,True,True
+824,A9|Jutiapa|4|total,twice,137,Asunción Mita,11807,11807,True,True
+825,D1|Petén|9|poblacion_particulares,column,216,Sayaxché,55573,55573,True,True
+826,B3|Alta Verapaz|8|total_hogares,column,184,San Pedro Carchá,25116,25116,True,True
+827,B3|Zacapa|6|no_disponen,column,185,Cabañas,595,595,True,True
+828,B3|Santa Rosa|1|total_hogares,column,181,Barberena,8195,8195,True,True
+829,B3|Huehuetenango|28|total_hogares,column,183,San Gaspar Ixchil,906,906,True,True
+830,A4|Huehuetenango|25|esc_superior,twice,95,Barillas,391,391,True,True
+831,D1|Jutiapa|16|poblacion_particulares,column,217,Quezada,17852,17852,True,True
+832,B4|Quetzaltenango|5|total_hogares,twice,190,Cabricán,3027,3027,True,True
+833,A9|Huehuetenango|10|total,twice,135,La Libertad,7618,7618,True,True
+834,B3|Santa Rosa|1|no_disponen,column,181,Barberena,799,799,True,True
+835,A2|Alta Verapaz|0|idioma_maya,twice,80,Cobán,93858,93858,True,True
+836,A7|Alta Verapaz|7|activa_mujeres,twice,120,Senahú,1599,1599,True,True
+837,A5|Retalhuleu|4|causa_tiene_que_trabajar,planted,102,San Felipe,9,6,True,False
+838,B3|Santa Rosa|6|no_disponen,column,181,San Juan Tecuaco,686,686,True,True
+839,B3|Totonicapán|3|no_disponen,column,181,San Andrés Xecul,574,574,True,True
+840,B4|Retalhuleu|6|alumbrado_electrico,twice,190,Champerico,4073,4073,True,True
+841,D4|Santa Rosa|6|concreto,twice,237,San Juan Tecuaco,10,10,True,True
+842,B3|Zacapa|1|exclusivo_inodoro_drenaje,twice,185,Estanzuela,1577,1577,True,True
+843,A7|Guatemala|13|cuenta_propia,twice,116,Amatitlán,7138,7138,True,True
+844,D1|Retalhuleu|3|poblacion_particulares,column,214,San Martín Zapotitlán,8096,8096,True,True
+845,D3|Chimaltenango|9|concreto,filled,228,Santa Cruz Balanyá,1,1,True,True
+846,A2|Chimaltenango|9|poblacion_total,twice,76,Santa Cruz Balanyá,6504,6504,True,True
+847,A2|Quetzaltenango|12|idioma_maya,twice,78,Almolonga,12258,12258,True,True
+848,A7|Quetzaltenango|23|activa_mujeres,twice,118,Palestina de Los Altos,431,431,True,True
+849,D3|Sacatepéquez|2|concreto,twice,228,Pastores,7,7,True,True
+850,A7|Quiché|1|cuenta_propia,twice,120,Chiché,1722,1722,True,True
+851,D1|Quiché|1|poblacion_particulares,column,216,Chiché,19746,19746,True,True
+852,A6|Huehuetenango|17|desocupada_trabajo_antes,filled,111,San Mateo Ixtatán,6,6,True,True
+853,B3|Petén|6|total_hogares,column,184,Santa Ana,2671,2671,True,True
+854,D4|Chimaltenango|4|concreto,twice,236,Santa Apolonia,64,64,True,True
+855,A1|Jutiapa|6|mujeres,twice,73,Atescatempa,7527,7527,True,True
+856,B2|Retalhuleu|2|total_hogares,twice,174,Santa Cruz Muluá,2095,2095,True,True
+857,B3|Jutiapa|7|total_hogares,column,185,Jerez,1224,1224,True,True
+858,C2|Jutiapa|12|actividad_economica_urbana,planted,209,Conguaco,6,9,True,False
+859,B3|Jalapa|5|no_disponen,column,185,Monjas,1061,1061,True,True
+860,B3|Sololá|4|no_disponen,column,181,Nahualá,1351,1351,True,True
+861,B3|Chimaltenango|0|total_hogares,column,180,Chimaltenango,14367,14367,True,True
+862,B3|Chimaltenango|11|no_disponen,column,180,Yepocapa,293,293,True,True
+863,B3|Quiché|13|total_hogares,column,184,San Andrés Sajcabajá,3603,3603,True,True
+864,A7|Quetzaltenango|5|activa_mujeres,twice,118,Cabricán,324,324,True,True
+865,A6|Alta Verapaz|14|pea_total,twice,112,Fray Bartolomé de Las Casas,12679,12679,True,True
+866,A6|Santa Rosa|6|desocupada_primera_vez,filled,109,San Juan Tecuaco,5,5,True,True
+867,A7|Huehuetenango|16|activa_total,twice,119,Santa Eulalia,8563,8563,True,True
+868,A4|Huehuetenango|29|esc_superior,twice,95,Santiago Chimaltenango,2,2,True,True
+869,A6|Chiquimula|1|desocupada_primera_vez,filled,113,San José La Arada,3,3,True,True
+870,A5|Quiché|10|asist_total_7mas,twice,104,San Juan Cotzal,14882,14882,True,True
+871,A8|Huehuetenango|16|r01_agricultura_caza_silvicultura_pesca,twice,127,Santa Eulalia,6605,6605,True,True
+872,B3|Guatemala|16|no_disponen,column,180,Petapa,858,858,True,True
+873,B2|Huehuetenango|25|total_hogares,twice,175,Barillas,12747,12747,True,True
+874,B3|Alta Verapaz|15|compartido_inodoro_drenaje,twice,184,Santa Catalina La Tinta,23,23,True,True
+875,B3|Sacatepéquez|2|total_hogares,column,180,Pastores,2402,2402,True,True
+876,A5|Quetzaltenango|10|causa_otra,planted,102,Concepción Chiquirichapa,43,46,True,False
+877,A7|Sacatepéquez|12|activa_total,twice,116,San Miguel Dueñas,2941,2941,True,True
+878,B1|Izabal|0|total_hogares,filled,169,Puerto Barrios,18274,18274,True,True
+879,D1|Totonicapán|3|poblacion_particulares,column,213,San Andrés Xecul,22362,22362,True,True
+880,D3|Totonicapán|7|adobe,twice,229,San Bartolo,1549,1549,True,True
+881,B3|Huehuetenango|14|no_disponen,column,183,Todos Santos Cuchumatán,132,132,True,True
+882,A1|Zacapa|6|urbana,twice,73,Cabañas,4395,4395,True,True
+883,D4|Retalhuleu|8|concreto,filled,238,El Asintal,61,61,True,True
+884,B3|Chiquimula|4|total_hogares,column,185,Camotán,6347,6347,True,True
+885,D3|Chimaltenango|7|total_viviendas,twice,228,Pochuta,2165,2165,True,True
+886,B1|Sololá|0|total_hogares,twice,165,Sololá,10148,10148,True,True
+887,D3|Huehuetenango|17|total_viviendas,twice,231,San Mateo Ixtatán,6118,6118,True,True
+888,A6|Quetzaltenango|5|desocupada_trabajo_antes,filled,110,Cabricán,1,1,True,True
+889,B3|Quiché|1|compartido_inodoro_drenaje,twice,184,Chiché,45,45,True,True
+890,B3|Guatemala|10|total_hogares,column,180,San Raimundo,4262,4262,True,True
+891,D5|Huehuetenango|29|total_viviendas,twice,247,Santiago Chimaltenango,2503,2503,True,True
+892,A1|Guatemala|1|edad_15_17,twice,68,Santa Catarina Pinula,4025,4025,True,True
+893,B3|Petén|4|no_disponen,column,184,La Libertad,3640,3640,True,True
+894,A1|Huehuetenango|20|hombres,twice,71,Tectitán,3474,3474,True,True
+895,B3|Huehuetenango|1|no_disponen,column,183,Chiantla,2334,2334,True,True
+896,A7|Huehuetenango|13|cuenta_propia,twice,119,San Rafael La Independencia,915,915,True,True
+897,B3|Chimaltenango|9|total_hogares,column,180,Santa Cruz Balanyá,1227,1227,True,True
+898,A5|Alta Verapaz|2|asist_publico,twice,104,San Cristóbal Verapaz,8513,8513,True,True
+899,B3|Jutiapa|15|no_disponen,column,185,San José Acatempa,1336,1336,True,True
+900,A7|Alta Verapaz|14|activa_total,twice,120,Fray Bartolomé de Las Casas,12679,12679,True,True
+901,B3|Quetzaltenango|23|total_hogares,column,182,Palestina de Los Altos,2040,2040,True,True
+902,A2|Jutiapa|4|idioma_maya,twice,81,Asunción Mita,98,98,True,True
+903,D1|Retalhuleu|7|poblacion_particulares,column,214,Nuevo San Carlos,27225,27225,True,True
+904,A7|Alta Verapaz|9|familiar_no_remunerado,twice,120,San Juan Chamelco,2216,2216,True,True
+905,D1|Escuintla|0|poblacion_particulares,column,213,Escuintla,118691,118691,True,True
+906,A4|Huehuetenango|21|esc_ninguno,twice,95,Concepción Huista,5959,5959,True,True
+907,A6|Sacatepéquez|6|desocupada_primera_vez,filled,108,San Bartolomé Milpas Altas,3,3,True,True
+908,B3|Petén|7|compartido_inodoro_drenaje,filled,184,Dolores,0,0,True,True
+909,D1|Sololá|6|poblacion_particulares,column,213,Santa Clara La Laguna,6881,6881,True,True
+910,B3|Huehuetenango|9|compartido_inodoro_drenaje,twice,183,Santa Bárbara,0,0,True,True
+911,C2|Escuintla|1|total_hogares,twice,205,Santa Lucía Cotzumalguapa,18072,18072,True,True
+912,D1|Jutiapa|7|poblacion_particulares,column,217,Jerez,5143,5143,True,True
+913,A4|Sololá|17|pob_7mas_total,twice,93,San Pedro La Laguna,7616,7616,True,True
+914,C2|Retalhuleu|2|total_hogares,twice,206,Santa Cruz Muluá,2095,2095,True,True
+915,A1|Totonicapán|6|edad_15_17,twice,69,Santa Lucía La Reforma,839,839,True,True
+916,B3|Huehuetenango|16|total_hogares,column,183,Santa Eulalia,4567,4567,True,True
+917,D4|Sacatepéquez|0|lamina_metalica,twice,236,Antigua Guatemala,6587,6587,True,True
+918,B1|Quiché|9|total_hogares,twice,168,Cunén,4103,4103,True,True
+919,D1|Huehuetenango|8|poblacion_particulares,column,215,Ixtahuacán,30463,30463,True,True
+920,D1|Izabal|2|poblacion_particulares,column,216,El Estor,42970,42970,True,True
+921,D3|Sacatepéquez|4|concreto,twice,228,Santo Domingo Xenacoj,4,4,True,True
+922,B3|Sololá|5|no_disponen,column,181,Santa Catarina Ixtahuacán,1072,1072,True,True
+923,B3|Guatemala|2|no_disponen,column,180,San José Pinula,522,522,True,True
+924,A1|Quetzaltenango|17|urbana,twice,70,San Francisco La Unión,1210,1210,True,True
+925,A4|Escuintla|5|pob_7mas_total,twice,93,Tiquisate,36515,36515,True,True
+926,A4|Zacapa|7|esc_superior,twice,97,San Diego,55,55,True,True
+927,B4|Sololá|1|cocina_lena,twice,189,San José Chacayá,314,314,True,True
+928,A1|Petén|11|mujeres,filled,72,Poptún,17805,17805,True,True
+929,B3|Jutiapa|14|total_hogares,column,185,Pasaco,1724,1724,True,True
+930,A5|Huehuetenango|13|asist_privado,twice,103,San Rafael La Independencia,94,94,True,True
+931,A4|Sacatepéquez|14|esc_ninguno,twice,92,San Antonio Aguas Calientes,694,694,True,True
+932,D3|Totonicapán|4|adobe,twice,229,Momostenango,14799,14799,True,True
+933,D4|Sololá|6|concreto,twice,237,Santa Clara La Laguna,70,70,True,True
+934,B3|Quiché|15|no_disponen,column,184,Sacapulas,1816,1816,True,True
+935,D3|Zacapa|5|ladrillo,twice,233,Usumatlán,12,12,True,True
+936,A6|Zacapa|9|desocupada_trabajo_antes,filled,113,Huité,0,0,True,True
+937,A4|Totonicapán|7|esc_superior,filled,93,San Bartolo,27,27,True,True
+938,A6|Jutiapa|7|desocupada_primera_vez,filled,113,Jerez,6,6,True,True
+939,A4|Quetzaltenango|7|alfabeta_total,twice,94,San Miguel Sigüilá,3354,3354,True,True
+940,D1|Huehuetenango|2|poblacion_particulares,column,215,Malacatancito,15512,15512,True,True
+941,B3|Jutiapa|14|no_disponen,column,185,Pasaco,687,687,True,True
+942,D1|Guatemala|9|poblacion_particulares,column,212,San Juan Sacatepéquez,152416,152416,True,True
+943,D1|Guatemala|10|poblacion_particulares,column,212,San Raimundo,22615,22615,True,True
+944,A7|Guatemala|10|familiar_no_remunerado,twice,116,San Raimundo,687,687,True,True
+945,B3|Chimaltenango|7|total_hogares,column,180,Pochuta,1647,1647,True,True
+946,D3|Izabal|3|ladrillo,twice,233,Morales,91,91,True,True
+947,B3|Santa Rosa|3|total_hogares,column,181,Casillas,4072,4072,True,True
+948,C2|Quetzaltenango|9|servicio_municipal,filled,206,San Mateo,6,6,True,True
+949,D1|Jutiapa|13|poblacion_particulares,column,217,Moyuta,35045,35045,True,True
+950,D1|Chiquimula|0|poblacion_particulares,column,217,Chiquimula,79758,79758,True,True
+951,B3|Alta Verapaz|1|total_hogares,column,184,Santa Cruz Verapaz,3308,3308,True,True
+952,B3|Huehuetenango|7|no_disponen,column,183,Soloma,390,390,True,True
+953,A6|Santa Rosa|8|desocupada_primera_vez,filled,109,Taxisco,21,21,True,True
+954,A6|Jutiapa|0|desocupada_trabajo_antes,twice,113,Jutiapa,58,58,True,True
+955,A4|Huehuetenango|28|esc_superior,filled,95,San Gaspar Ixchil,1,1,True,True
+956,B1|Quetzaltenango|10|en_propiedad,twice,166,Concepción Chiquirichapa,2581,2581,True,True
+957,B3|Sacatepéquez|0|total_hogares,column,180,Antigua Guatemala,8732,8732,True,True
+958,A4|Jutiapa|5|esc_media_1_3,twice,97,Yupiltepeque,646,646,True,True
+959,A7|Retalhuleu|4|categoria_total,twice,118,San Felipe,5875,5875,True,True
+960,D3|Jutiapa|2|concreto,filled,233,Santa Catarina Mita,6,6,True,True
+961,D3|Retalhuleu|5|concreto,twice,230,San Andrés Villa Seca,79,79,True,True
+962,C2|Izabal|3|servicio_privado,twice,209,Morales,2930,2930,True,True
+963,B3|Sacatepéquez|7|exclusivo_inodoro_drenaje,twice,180,San Lucas Sacatepéquez,1390,1390,True,True
+964,A6|Sololá|12|desocupada_trabajo_antes,twice,109,San Lucas Tolimán,18,18,True,True
+965,A1|Petén|9|edad_18_59,twice,72,Sayaxché,21664,21664,True,True
+966,A6|Santa Rosa|7|desocupada_primera_vez,filled,109,Chiquimulilla,43,43,True,True
+967,A7|Quetzaltenango|16|activa_mujeres,twice,118,Colomba,3874,3874,True,True
+968,B3|Sololá|8|no_disponen,column,181,San Andrés Semetabaj,55,55,True,True
+969,A2|Sacatepéquez|5|idioma_total_3mas,twice,76,Santiago Sacatepéquez,20288,20288,True,True
+970,D4|Zacapa|6|total_viviendas,twice,241,Cabañas,2688,2688,True,True
+971,B3|Alta Verapaz|10|total_hogares,column,184,Lanquín,2661,2661,True,True
+972,B3|Santa Rosa|11|no_disponen,column,181,Santa Cruz Naranjo,404,404,True,True
+973,D3|Santa Rosa|2|total_viviendas,filled,229,Santa Rosa de Lima,3866,3866,True,True
+974,B3|Izabal|2|no_disponen,column,185,El Estor,1292,1292,True,True
+975,B3|Izabal|3|total_hogares,column,185,Morales,17853,17853,True,True
+976,A1|Jutiapa|7|hombres,twice,73,Jerez,2504,2504,True,True
+977,D3|Jutiapa|3|concreto,filled,233,Agua Blanca,6,6,True,True
+978,B3|Quiché|1|no_disponen,filled,184,Chiché,1292,1292,True,True
+979,B3|Quetzaltenango|18|no_disponen,column,182,El Palmar,207,207,True,True
+980,A6|Jutiapa|5|desocupada_primera_vez,filled,113,Yupiltepeque,4,4,True,True
+981,A7|Chimaltenango|15|familiar_no_remunerado,twice,116,El Tejar,116,116,True,True
+982,B2|Guatemala|8|chorro_varios_hogares,twice,172,San Pedro Sacatepéquez,355,355,True,True
+983,B3|Quiché|16|no_disponen,column,184,San Bartolomé Jocotenango,812,812,True,True
+984,A6|Sololá|10|desocupada_primera_vez,filled,109,Santa Catarina Palopó,1,1,True,True
+985,D1|Quetzaltenango|14|poblacion_particulares,column,214,Huitán,9769,9769,True,True
+986,D1|Petén|3|poblacion_particulares,column,216,San Andrés,20295,20295,True,True
+987,A2|Escuintla|11|pert_maya,twice,77,San Vicente Pacaya,598,598,True,True
+988,A8|Alta Verapaz|6|total,twice,128,Panzós,10854,10854,True,True
+989,A8|Quiché|18|total,twice,128,Chicamán,7009,7009,True,True
+990,A9|Sacatepéquez|13|total,filled,132,Alotenango,4731,4731,True,True
+991,D3|Zacapa|0|block,twice,233,Zacapa,7950,7950,True,True
+992,B3|Sololá|0|total_hogares,column,181,Sololá,10148,10148,True,True
+993,A6|Chimaltenango|9|desocupada_trabajo_antes,filled,108,Santa Cruz Balanyá,1,1,True,True
+994,A2|Huehuetenango|15|pert_maya,twice,79,San Juan Atitán,13321,13321,True,True
+995,D1|Alta Verapaz|1|poblacion_particulares,column,216,Santa Cruz Verapaz,19008,19008,True,True
+996,A2|Petén|1|poblacion_total,twice,80,San José,3584,3584,True,True
+997,A4|Totonicapán|5|esc_superior,filled,93,Santa María Chiquimula,36,36,True,True
+998,C2|Huehuetenango|9|servicio_privado,twice,207,Santa Bárbara,8,8,True,True
+999,A4|Jutiapa|1|mujeres,twice,97,El Progreso,8305,8305,True,True
+1000,B3|Sacatepéquez|10|no_disponen,column,180,Santa María de Jesús,80,80,True,True
+1001,A4|Huehuetenango|7|esc_ninguno,twice,95,Soloma,11201,11201,True,True
+1002,A4|Zacapa|9|alfabeta_total,twice,97,Huité,4250,4250,True,True
+1003,C2|Jalapa|3|servicio_privado,twice,209,San Manuel Chaparrón,14,14,True,True
+1004,A6|Quetzaltenango|12|desocupada_primera_vez,filled,110,Almolonga,5,5,True,True
+1005,A9|Quetzaltenango|1|o06_agricultores_calificados,twice,134,Salcajá,54,54,True,True
+1006,B3|Sacatepéquez|6|no_disponen,column,180,San Bartolomé Milpas Altas,11,11,True,True
+1007,D1|Alta Verapaz|8|poblacion_particulares,column,216,San Pedro Carchá,148275,148275,True,True
+1008,D1|Quiché|14|poblacion_particulares,column,216,Uspantán,41849,41849,True,True
+1009,A1|Quiché|7|poblacion_total,twice,72,San Antonio Ilotenango,17204,17204,True,True
+1010,A7|Escuintla|5|categoria_total,twice,117,Tiquisate,14883,14883,True,True
+1011,A1|Huehuetenango|6|mujeres,filled,71,Jacaltenango,17880,17880,True,True
+1012,B3|Petén|0|no_disponen,column,184,Flores,585,585,True,True
+1013,B3|Quetzaltenango|6|no_disponen,column,182,Cajolá,559,559,True,True
+1014,B3|Chimaltenango|5|total_hogares,column,180,Tecpán Guatemala,10253,10253,True,True
+1015,A1|Huehuetenango|21|edad_15_17,twice,71,Concepción Huista,1221,1221,True,True
+1016,B3|Petén|9|total_hogares,column,184,Sayaxché,9779,9779,True,True
+1017,D1|Quiché|3|poblacion_particulares,column,216,Zacualpa,22755,22755,True,True
+1018,A1|Huehuetenango|16|poblacion_total,twice,71,Santa Eulalia,30102,30102,True,True
+1019,B3|Huehuetenango|20|no_disponen,column,183,Tectitán,280,280,True,True
+1020,D3|Guatemala|15|total_viviendas,twice,228,Villa Canales,25179,25179,True,True
+1021,A6|Zacapa|9|desocupada_primera_vez,filled,113,Huité,1,1,True,True
+1022,A6|Totonicapán|1|desocupada_primera_vez,twice,109,San Cristóbal Totonicapán,23,23,True,True
+1023,B3|Quetzaltenango|11|total_hogares,column,182,San Martín Sacatepéquez,3593,3593,True,True
+1024,B3|Sacatepéquez|3|total_hogares,column,180,Sumpango,5238,5238,True,True
+1025,D1|Guatemala|1|poblacion_particulares,column,212,Santa Catarina Pinula,63751,63751,True,True
+1026,A4|Alta Verapaz|4|mujeres,twice,96,Tamahú,4779,4779,True,True
+1027,B1|Escuintla|0|en_propiedad,twice,165,Escuintla,18161,18161,True,True
+1028,B3|Quiché|15|total_hogares,column,184,Sacapulas,5902,5902,True,True
+1029,D5|Jutiapa|7|total_viviendas,twice,249,Jerez,1568,1568,True,True
+1030,A4|Guatemala|11|esc_media_1_3,twice,92,Chuarrancho,267,267,True,True
+1031,D1|Escuintla|3|poblacion_particulares,column,213,Siquinalá,14764,14764,True,True
+1032,D5|Alta Verapaz|12|tierra,twice,248,Chisec,8982,8982,True,True
+1033,A2|Escuintla|7|pert_maya,twice,77,Guanagazapa,1927,1927,True,True
+1034,D1|Quetzaltenango|4|poblacion_particulares,column,214,Sibilia,7796,7796,True,True
+1035,B4|Retalhuleu|4|cocina_lena,twice,190,San Felipe,2102,2102,True,True
+1036,B3|Huehuetenango|18|compartido_inodoro_drenaje,twice,183,Colotenango,0,0,True,True
+1037,B3|Retalhuleu|1|no_disponen,column,182,San Sebastián,229,229,True,True
+1038,B4|Guatemala|8|cocina_lena,twice,188,San Pedro Sacatepéquez,2528,2528,True,True
+1039,B3|Quetzaltenango|5|total_hogares,column,182,Cabricán,3027,3027,True,True
+1040,B2|Totonicapán|4|chorro_uso_exclusivo,twice,173,Momostenango,9596,9596,True,True
+1041,A7|Chimaltenango|0|activa_total,twice,116,Chimaltenango,24689,24689,True,True
+1042,A2|Chimaltenango|0|pert_maya,twice,76,Chimaltenango,47738,47738,True,True
+1043,B3|Huehuetenango|23|no_disponen,column,183,San Antonio Huista,466,466,True,True
+1044,A6|Huehuetenango|3|desocupada_trabajo_antes,filled,111,Cuilco,16,16,True,True
+1045,D4|Chimaltenango|12|total_viviendas,twice,236,San Andrés Itzapa,4500,4500,True,True
+1046,C2|Sacatepéquez|12|servicio_municipal,twice,204,San Miguel Dueñas,1536,1536,True,True
+1047,A9|Alta Verapaz|4|o06_agricultores_calificados,twice,136,Tamahú,637,637,True,True
+1048,B3|Alta Verapaz|11|compartido_inodoro_drenaje,filled,184,Cahabón,16,16,True,True
+1049,A4|Zacapa|1|mujeres,twice,97,Estanzuela,4345,4345,True,True
+1050,C2|Alta Verapaz|0|total_hogares,twice,208,Cobán,26392,26392,True,True
+1051,B3|Escuintla|2|no_disponen,column,181,La Democracia,1085,1085,True,True
+1052,B2|Alta Verapaz|11|chorro_varios_hogares,twice,176,Cahabón,70,70,True,True
+1053,D1|Chiquimula|1|poblacion_particulares,column,217,San José La Arada,7476,7476,True,True
+1054,B3|Jalapa|0|no_disponen,column,185,Jalapa,4078,4078,True,True

@@ -13,7 +13,8 @@
 
 .map-pin {
   position: sticky;
-  top: 0;
+  /* Under the section bar where that stays on the screen (styles.css); it is 0 elsewhere. */
+  top: var(--section-bar);
   background: var(--surface);
   z-index: 1;
 }
@@ -23,7 +24,7 @@
   width: 100%;
   height: auto;
   /* On a short laptop window the pinned map gives way, so the legend under it is never cut off. */
-  max-height: 64vh;
+  max-height: calc(64vh - var(--section-bar));
 }
 
 /* Reading one department (MapExplorer): the map takes the pointer and the arrow keys, the marks on it do not. */

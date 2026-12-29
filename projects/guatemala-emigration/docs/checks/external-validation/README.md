@@ -1,13 +1,14 @@
 # Do sources outside the census agree with the two main findings?
 
 Rule: `RULE.md`, committed at 1de9455 before any outside figure was read; amendment 1 at 768b6c1, after the figures by sex and before any rank
-correlation. Descriptive, computed after the study's results. Associations, never causes. All sources read 2026-12-26.
+correlation. Descriptive, computed after the study's results. Associations, never causes. All sources read 2026-12-26, except the World Bank report (2026-12-28).
 
 ## Answer
 
-1. **Men and women: the direction holds, the size does not.** Among people whom households in Guatemala listed as having left in 2008-2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31), but this gap is probably too wide. Households that left whole, which the census cannot list, may explain part of this, but probably not all: they would have to be roughly a third to three fifths of emigrants, against 10% to 15% (depending on the ages counted) in a three-year Mexican survey. Unlisted women and men missed by the US survey may also count; their weights are unknown. Outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval: fewer women than men left, by an uncertain margin.
-   - **Households that left whole:** tested in [a later check](../whole-households/README.md), which changed the sentence above on 2026-12-26.
-   - **US survey:** 41.5% (38.5% to 44.4%) women among Guatemalans aged 10-59 who entered in 2008-2018 and lived there in 2018, or 1.4 men per woman. That is the highest of four survey years: 37.9%, 40.7%, 41.5% and 39.9% in 2016 to 2019, 40.1% pooled.
+1. **Men and women: the sources, each taken whole, agree on the direction, not on the size.** Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference.
+   - **Households that left whole:** tested in [a later check](../whole-households/README.md); by its rule, "cannot tell".
+   - **US survey:** 41.5% (38.5% to 44.4%) women among Guatemalans aged 10-59 who entered in 2008-2018 and lived there in 2018, or 1.4 men per woman. That is the highest of four survey years: 37.9%, 40.7%, 41.5% and 39.9% in 2016 to 2019, 40.1% pooled, which gives the 0.59 above. Non-citizens with no spouse at home are 33.6% women, which gives the 0.45.
+   - **Reworded on 2026-12-28:** the sentence above leaned on the survey without saying that the other sources do not. The change log keeps the old one.
    - **Census:** 20.7% at ages 10-59, for departures of 2008-2017 (18 departments), or 3.8 men per woman.
    - For both to be right, the census would have to record 37 women for every 100 men, of equal true numbers. That is more uneven than our bias analysis assumed (70) and than the worst loss we had documented (Mexico, 49).
 2. **Departments: the order holds against one kind of source and not against the other.** Departments where more households list an emigrant also had more people returned from the
@@ -21,27 +22,34 @@ R is the recording ratio: the census odds of a woman divided by the source's. Th
 **It is not a correction of 0.23.** The census share is in both 0.23 and R and almost cancels: the 0.62 of the first row is the US survey's odds of a woman (0.71) times 0.88. So it is one end of a range, and it is only as good as the
 survey. Its interval, 0.45 to 0.86 with sampling error added, leaves out whom the survey misses.
 
-| Source | Women | R | Odds ratio if this mix were true |
-|---|---|---|---|
-| ACS 2018, entered 2008-2018, aged 10-59 (sets the verdict) | 41.5% | 0.37 | 0.62 (0.46 to 0.84) |
-| ACS 2018, the same, all ages | 43.1% | 0.36 | 0.63 (0.47 to 0.86) |
-| ACS 2018, the same, aged 26-59 | 44.6% | 0.34 | 0.68 (0.50 to 0.91) |
-| ACS 2018, aged 10-59, without those living with a spouse | 36.7% | 0.45 | 0.51 (0.38 to 0.69) |
-| ACS 2018, entered 2008-2012, all ages | 43.2% | 0.34 | 0.68 (0.50 to 0.92) |
-| ACS 2018, entered 2013-2018, all ages | 43.0% | 0.37 | 0.62 (0.46 to 0.83) |
-| ACS 2019, entered 2008-2018, all ages | 40.9% | 0.40 | 0.58 (0.43 to 0.78) |
-| ACS 2017, entered 2008-2017, all ages | 41.7% | 0.38 | 0.60 (0.44 to 0.81) |
-| ACS 2018, entered any year | 43.2% | 0.36 | 0.64 (0.47 to 0.86) |
-| Border Patrol arrests, fiscal years 2008-2018 | 25.9% | 0.78 | 0.29 |
-| Border Patrol arrests, adults in families, 2008-2022 | 57.9% | 0.20 | 1.16 |
-| Border Patrol arrests, children alone, 2008-2022 | 27.4% | 0.73 | 0.32 |
-| Border Patrol arrests, neither family nor child alone, 2008-2022 | 19.3% | 1.14 | 0.20 |
-| Returned from the United States, 2017-2018 | 10.2% | 2.41 | 0.10 |
-| Returned from Mexico, 2017-2018 | 25.3% | 0.81 | 0.28 |
-| IOM survey 2016, people who send remittances | 27.2% | 0.73 | 0.31 |
+| Source | Women | R | Odds ratio if this mix were true | Census women, ages |
+|---|---|---|---|---|
+| ACS 2018, entered 2008-2018, aged 10-59 (chosen after it was read) | 41.5% | 0.37 | 0.62 (0.46 to 0.84) | 20.7%, 10-59 |
+| ACS 2018, the same, all ages | 43.1% | 0.36 | 0.63 (0.47 to 0.86) | 21.5%, all |
+| ACS 2018, the same, aged 26-59 | 44.6% | 0.34 | 0.68 (0.50 to 0.91) | 21.5%, 18 and over |
+| ACS 2018, aged 10-59, without those living with a spouse | 36.7% | 0.45 | 0.51 (0.38 to 0.69) | 20.7%, 10-59 |
+| ACS 2018, entered 2008-2012, all ages | 43.2% | 0.34 | 0.68 (0.50 to 0.92) | 20.5%, all, left 2008-2012 |
+| ACS 2018, entered 2013-2018, all ages | 43.0% | 0.37 | 0.62 (0.46 to 0.83) | 21.9%, all, left 2013-2018 |
+| ACS 2019, entered 2008-2018, all ages | 40.9% | 0.40 | 0.58 (0.43 to 0.78) | 21.5%, all |
+| ACS 2017, entered 2008-2017, all ages | 41.7% | 0.38 | 0.60 (0.44 to 0.81) | 21.5%, all |
+| ACS 2018, entered any year | 43.2% | 0.36 | 0.64 (0.47 to 0.86) | 21.5%, all |
+| Border Patrol arrests, fiscal years 2008-2018 | 25.9% | 0.78 | 0.29 | 21.5%, all |
+| Border Patrol arrests, adults in families, 2008-2022 | 57.9% | 0.20 | not read | 21.5%, 18 and over |
+| Border Patrol arrests, children alone, 2008-2022 | 27.4% | 0.73 | not read | 21.5%, all |
+| Border Patrol arrests, neither family nor child alone, 2008-2022 | 19.3% | 1.14 | not read | 21.5%, 18 and over |
+| Returned from the United States, 2017-2018 | 10.2% | 2.41 | 0.10 | 21.5%, all |
+| Returned from Mexico, 2017-2018 | 25.3% | 0.81 | 0.28 | 21.5%, all |
+| IOM survey 2016, people who send remittances | 27.2% | 0.73 | 0.31 | 21.5%, all |
 
-**Reading, by the rule:** the first row sets it. Same direction; our gap is too wide, by more than any loss we had documented. All nine US survey rows give the same reading.
-The rule judged the first row alone; the range below was added after a review (2026-12-26) and is what we state.
+**The rows do not share one census base** (column added 2026-12-28). At ages 10-59 the census share is for departures of 2008-2017; the other bases run to 2018. The survey's ages 26-59 are set against census ages 18 and over, and children arrested alone against all ages.
+The three rows of 2008-2022 are parts of one source by construction, so none can be the mix of all emigrants: their odds ratios are no longer shown here (they stay in `sex.csv`).
+
+**Reading.** The rule let only the US survey set the verdict, but did not name the year or the ages. Amendment 1 chose the first row after its figure had been read, so it is not a choice made blind.
+Against that survey: same direction; our gap is too wide, by more than any loss we had documented. All nine US survey rows give this reading, and so does the pooled figure of 2016-2019 (0.59), which we now put first because it rests on no single year.
+**It is one survey.** The four other sources, each taken whole, give 0.10 to 0.31. The rule gives them no reading, because they count other people or events. Preferring the survey is a judgement.
+**How much too wide depends on the group.** For non-citizens with no spouse at home R is 0.51, not 0.39 as for everyone: in the rule's words, too wide "by no more than the Mexican loss" (R of 0.49). With newcomers missed more, R is 0.67, and in the survey of 2016 alone 0.75, which the rule words as "agrees".
+At 0.45 the gap is still clearly narrower than 0.23 (0.17 to 0.31). At 0.34 it is only just above that interval, so no longer clearly narrower.
+The World Bank (2022, [Figure 15](https://doi.org/10.1596/38444)) had already set this census beside this survey by sex: women are 23% of the emigrants listed and 45% of those who arrived in 2017–2019. It uses the same US survey, so it is not another independent source.
 
 ### Where 0.3 to 0.7 comes from
 
@@ -56,8 +64,8 @@ The authors take newcomers, under 5 years, to be missed three times as often as 
 | Non-citizens, no spouse at home | 33.6% | 0.45 | 0.41 | 0.34 | 0.46, 0.42, 0.35 |
 
 - **0.7, the top:** the highest US survey row of the first table, ages 26-59 and people who entered in 2008-2012: 0.68.
-- **0.3, the bottom:** non-citizens with no spouse at home, with newcomers missed three times as often: 0.34 pooled, 0.31 to 0.36 by year. The IOM survey (0.31) and Border Patrol arrests (0.29) sit there too.
-- The ends are choices of groups and assumptions, not limits with a probability.
+- **0.3, the bottom:** non-citizens with no spouse at home, with newcomers missed three times as often: 0.34 pooled, 0.31 to 0.36 by year. The IOM survey (0.31) and Border Patrol arrests (0.29) sit there too. The low end is an assumption: it borrows undercount rates by sex measured for Mexicans, and nothing here shows that they hold for Guatemalans.
+- The ends are choices of groups and assumptions, made after the figures were read, all within one survey. They are not limits with a probability, and not what "outside sources" as a whole suggest (corrected 2026-12-28).
 
 **The strongest evidence against our number.**
 - It is not only children: at 26-59 the share of women is higher, not lower.
@@ -77,9 +85,9 @@ The authors take newcomers, under 5 years, to be missed three times as often as 
 lower than among those who stayed.
 
 **Other mismatches.** The survey gives year of entry, not of leaving, and age when interviewed, not at departure; it covers only the United States, all 22 departments, and arrivals up to the interview. The census share is for 18 departments and stops at 2017, because 2018 is a partial year;
-UNDP gives 22.5% women for all 22 over 2002-2018. Counting undated departures too, R is 0.37 at all ages. Households that left whole are in the US survey and not in the census; [a later check](../whole-households/README.md) finds that they are probably not the only reason for the difference.
+UNDP gives 22.5% women for all 22 over 2002-2018. Counting undated departures too, R is 0.37 at all ages. Households that left whole are in the US survey and not in the census; [a later check](../whole-households/README.md) cannot tell whether they explain the difference.
 
-**One national figure.** Within departments the crude odds ratio runs from 0.06 to 0.50. Nothing here says how the loss differs by age or place.
+**One national figure.** The gap differs between departments. Nothing here says how the loss differs by age or place.
 
 ## 2. Departments
 
@@ -89,12 +97,13 @@ UNDP gives 22.5% women for all 22 over 2002-2018. Counting undated departures to
 |---|---|---|---|---|
 | Returned from the United States, 2017 | 0.95 (0.82 to 0.99; 0.85 to 0.99) | 0.92 | 0.94 | ranks alike |
 | Returned from the United States and Mexico, 2018 | 0.90 (0.66 to 0.98; 0.71 to 0.97) | 0.90 | 0.93 | ranks alike |
-| Returned from the United States and Mexico, 2024 (second-hand copy) | 0.62 (0.16 to 0.90; 0.17 to 0.85) | 0.42 | 0.57 | ranks alike |
-| IOM survey 2016, people abroad who send remittances | 0.11 (-0.43 to 0.62; -0.38 to 0.55) | -0.04 | 0.40 | no agreement shown |
+| Returned from the United States and Mexico, 2024 (second-hand copy) | 0.62 (0.16 to 0.90; 0.17 to 0.85) | 0.42 | 0.57 | ranks alike; per person, no agreement shown |
+| IOM survey 2016, people abroad who send remittances | 0.11 (-0.43 to 0.62; -0.38 to 0.55) | -0.04 | 0.40 | no agreement shown; per person, disagrees |
 | IOM survey 2016, dollars received | 0.22 (-0.30 to 0.61; -0.28 to 0.63) | 0.18 | 0.50 | no agreement shown |
 
 - **Size does not make the agreement with returns.** As rates it is as strong as by number, and without the capital's department it stays at 0.95 and 0.89.
-- **The 2024 copy depends on the base:** per person of 2002 its intervals include 0. It is second-hand and six years later.
+- **Nor does a shared base** (added 2026-12-29, computed after). Each rate above divides both sides by the same count. With households on one side and people of 2002 on the other, 2017 gives 0.96 or 0.91, by which side has which.
+- **The 2024 copy depends on the base:** per person of 2002 it is 0.42 (-0.12 to 0.80; -0.08 to 0.75), "no agreement shown" by the rule's words. So the agreement is not firm outside 2017 and 2018. It is second-hand and six years later.
 - **Why the IOM survey may differ** (computed after, not in the rule): it counts people who left in any year, and it ranks with emigration of 1992-2002 (0.75) and not with returns of 2017 (0.16). Its 3,224 households are about 147 per department.
   This is a guess about a contrary result, not a reason to drop it.
 - **Published for all 22 departments, the four set aside included:** Blanton (2026) finds 0.78 between numbers of apprehensions and of census emigrants in 2002-2017, and 0.96 in 2017. The rates are drawn there but not ranked. UNDP (2024) finds
@@ -103,7 +112,7 @@ UNDP gives 22.5% women for all 22 over 2002-2018. Counting undated departures to
 
 ## Sentences to use
 
-**The verdict, wherever the gap is stated:** "Among people whom households in Guatemala listed as having left in 2008-2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31), but this gap is probably too wide. Households that left whole, which the census cannot list, may explain part of this, but probably not all: they would have to be roughly a third to three fifths of emigrants, against 10% to 15% (depending on the ages counted) in a three-year Mexican survey. Unlisted women and men missed by the US survey may also count; their weights are unknown. Outside sources suggest roughly 0.3 to 0.7, a sensitivity range, not a confidence interval: fewer women than men left, by an uncertain margin."
+**The verdict, wherever the gap is stated:** "Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference."
 
 **`docs/checks/bias-analysis/README.md`:** its statement that the gap is in "no main draw" rests on a prior centred on 0.70; this source puts it at 0.37, outside that prior's 95% range (0.45 to 1.08). "Most solid" is true of the direction only.
 

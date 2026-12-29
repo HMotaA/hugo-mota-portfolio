@@ -21,11 +21,10 @@
     "razon": {
      "type": "object",
      "additionalProperties": false,
-     "required": ["valor", "ic", "departamentos"],
+     "required": ["valor", "ic"],
      "properties": {
       "valor": {"type": "number", "exclusiveMinimum": 0},
-      "ic": {"$ref": "#/$defs/ic"},
-      "departamentos": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0, "maximum": 18}}
+      "ic": {"$ref": "#/$defs/ic"}
      }
     },
     "grupos": {

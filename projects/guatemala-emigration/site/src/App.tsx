@@ -1,9 +1,12 @@
 import { Departures } from "./board/Departures";
+import { LeadNumbers } from "./board/LeadNumbers";
 import { Desk } from "./desk/Desk";
 import { Findings } from "./findings/Findings";
 import { Limits } from "./limits/Limits";
 import { Manifest } from "./manifest/Manifest";
 import { ScrollMap } from "./map/ScrollMap";
+import { Byline } from "./Byline";
+import { SectionNav } from "./SectionNav";
 
 // The page shell. Sections (board, scroll map, manifest, information desk, findings, limits and method) are added one
 // brief at a time, in the order of docs/ui-plan.md.
@@ -16,10 +19,10 @@ export const SECTIONS: readonly { id: string; title: string }[] = [
   { id: "limits", title: "Limits and method" },
 ];
 
-// The one sentence every section serves (docs/ui-plan.md, approved by Hugo on 2026-12-19).
+// The one sentence every section serves (docs/ui-plan.md).
 export const STORYLINE =
-  "Emigration leaves Guatemala from a few places, and nothing in the 2002 census predicted where people left in " +
-  "2008 to 2018 detectably better than where they had already been leaving.";
+  "Emigration leaves Guatemala from a few places, and no model built on 2002 conditions predicted where people left " +
+  "in 2008 to 2018 detectably better than each department's earlier emigration.";
 
 // The boundary file's licence asks for this credit (data/geo/LICENSES.md).
 export const BOUNDARY_LICENCE = "https://creativecommons.org/licenses/by/3.0/igo/";
@@ -32,17 +35,11 @@ export function App() {
       </a>
       <header>
         <h1>Guatemala emigration, 2008 to 2018</h1>
+        <LeadNumbers />
         <p className="lede">{STORYLINE}</p>
+        <Byline />
       </header>
-      <nav className="section-nav" aria-label="Sections">
-        <ol>
-          {SECTIONS.map((s) => (
-            <li key={s.id}>
-              <a href={`#${s.id}`}>{s.title}</a>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <SectionNav sections={SECTIONS} />
       <main id="content">
         <Departures base={import.meta.env.BASE_URL} />
         <ScrollMap base={import.meta.env.BASE_URL} />

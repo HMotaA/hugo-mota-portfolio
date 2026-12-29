@@ -6,6 +6,8 @@ export interface MapStep {
   n: number;
   heading: string;
   text: string;
+  /** A second, short paragraph: a limit that needs a full sentence. */
+  note?: string;
 }
 
 const P2 = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -14,8 +16,8 @@ const N = new Intl.NumberFormat("en");
 const LATE_FROM = 2013;
 // What the README says of the gap map (finding 3); the step and the table both carry it.
 export const GAP_CAVEAT =
-  "Chance would mark about as many. Less in Alta Verapaz is one department-wide difference, and the model missed its " +
-  "calibration limits: places to look at, not findings.";
+  "Chance alone would mark about as many, and the model is not exact enough: places to look at, not findings. " +
+  "The places with less in Alta Verapaz count as one department-wide difference, not several.";
 
 /** Year label and count for each shown national year, the undeclared bin left out. */
 function declared(years: Years): [string, number][] {
@@ -65,7 +67,8 @@ export function mapSteps(board: Board, years: Years, gap: Gap | null = null): Ma
     {
       n: 5,
       heading: "More or less than predicted",
-      text: `At the ${gap.nivel}% level, ${N.format(k.more)} municipalities had more emigration in 2008 to 2018 than their 2002 conditions predicted, ${N.format(k.less)} less and ${N.format(k.none)} no clear gap. ${N.format(k.hidden)} are hatched: too few to publish. ${GAP_CAVEAT} ${N.format(test)} are in the 4 test departments, opened earlier: no fresh test.`,
+      text: `A few places had more or less emigration than their 2002 conditions suggest: ${N.format(k.more)} municipalities more, ${N.format(k.less)} less and ${N.format(k.none)} no clear gap (${gap.nivel}% level). ${GAP_CAVEAT} ${N.format(k.hidden)} are hatched: too few to publish.`,
+      note: `${N.format(test)} of the ${N.format(gap.municipios.length)} municipalities are in the 4 departments set aside to check the models. The study had already looked at them once, so on this map they are not a fresh test of the model.`,
     },
   ];
 }

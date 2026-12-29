@@ -208,6 +208,12 @@ def test_the_spatial_figures_are_the_simulation() -> None:
     hits = [
         f"{round(t.loc[k, 'holds_delaunay'] * t.loc[k, 'passed_plain'])} of {t.loc[k, 'passed_plain']}" for k in t.index
     ]
+    third = f"{100 * 147 / 248:.0f}%"  # an independent recalculation of 2026-12-29, recorded in this check's README
+    assert f"with a third, {third}." in words("README.md")
+    assert f"in {third} with a third" in words("docs/model-card.md")
+    assert f"in {third} for a third (computed after)" in words("site/src/findings/FindingsList.tsx")
+    assert f"passed in {third} (147 of 248;" in words("docs/checks/committee/README.md")
+    assert f"in 147 of 248 ({third})" in words("docs/results-part2.md")
     page = words("docs/results-part2.md")
     assert f"in {hits[1]} and {hits[2]} datasets" in page
     assert f"in {hits[4]} (93%)" in page
@@ -292,8 +298,10 @@ def test_the_gap_between_women_and_men_after_the_map() -> None:
     assert "b = 0.840, and the model expects" in words("docs/results-part4.md")
     said = f"women's odds are {after[0]} times men's, other listed traits equal; "
     said += "0.23 is the model's coefficient before the map."
-    for page in ("README.md", "docs/model-card.md", "docs/results-part4.md"):
+    assert f"Recalibration moves 0.23 to {after[0]}." in words("README.md")
+    for page in ("docs/model-card.md", "docs/results-part4.md"):
         assert f"which come after the recalibration map, {said}" in words(page)
+    for page in ("README.md", "docs/model-card.md", "docs/results-part4.md"):
         assert not re.search(r"0\.29 (?:times men's )?\(", words(page))
     assert "women against men, 0.23 becomes 0.29" in words("docs/results-part4.md")
 

@@ -322,3 +322,19 @@ def test_a_solver_that_gave_up_is_not_read_as_an_answer(monkeypatch, status, cal
 def test_check_rows_reports_a_low_count_and_its_missing_base_together() -> None:
     """A made-up count under its minimum does not hide that the row shows no base."""
     assert sp.check_rows([{"y": 3}]) == ["row 0: y under 10", "row 0: y without a base of 1000"]
+
+
+def test_complementary_repeats_until_no_line_has_a_single_hidden_cell():
+    """The rule is repeated until it holds in every row and column, on an invented table."""
+    t = pd.DataFrame([[np.nan, 10, 98, 99], [20, 50, 60, 70], [40, 30, 80, 90]])
+    want = pd.DataFrame([[np.nan, np.nan, 98, 99], [np.nan, np.nan, 60, 70], [np.nan, np.nan, 80, 90]])
+    pd.testing.assert_frame_equal(sp.complementary(t), want.astype(float))
+
+
+def test_check_rows_refuses_a_count_of_zero_and_a_base_of_999() -> None:
+    """Both limits are exact, on invented rows."""
+    assert sp.check_rows([{"y": 0, "n": 5000}]) == ["row 0: y under 10"]
+    assert sp.check_rows([{"y": 10, "n": 999}, {"si": 10, "hogares_base": 999}]) == [
+        "row 0: y without a base of 1000",
+        "row 1: si without a base of 1000",
+    ]

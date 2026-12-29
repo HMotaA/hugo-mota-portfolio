@@ -120,7 +120,7 @@ export interface Findings {
     municipios: number;
     grupos: FindingType[];
     diferencias: { entrada: string; tipo_1: number; tipo_2: number }[];
-    razon: { valor: number; ic: [number, number]; departamentos: [number, number] };
+    razon: { valor: number; ic: [number, number] };
   };
   se_sostiene: FindingHolds[];
   prediccion: { modelos: number; mejor: string; mejora: number; ic: [number, number]; supera: boolean; detecta: [number, number] };

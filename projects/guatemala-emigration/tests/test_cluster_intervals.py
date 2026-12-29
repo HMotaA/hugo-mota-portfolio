@@ -70,8 +70,10 @@ def test_the_verdicts_follow_the_numbers() -> None:
     low, p = r["estimado"] - stats.t.ppf(0.975, 12) * r["ee_jack"], 2 * stats.t.sf(r["estimado"] / r["ee_jack"], 12)
     assert -0.005 < low < 0
     assert f"its lower end reaches 0.00 and p = {p:.4f}" in words("docs/results-part2.md")
-    for name in ("README.md", "docs/model-card.md", "site/src/findings/FindingsList.tsx"):
-        assert "none survives Holm" in words(name)
+    site = "site/src/findings/FindingsList.tsx"
+    assert "none passes the correction for many tests" in words(site)  # the site's words for Holm
+    for name in ("README.md", "docs/model-card.md", site):
+        assert name == site or "none survives Holm" in words(name)
         assert "holds under every Part 2 check" not in words(name)
 
 

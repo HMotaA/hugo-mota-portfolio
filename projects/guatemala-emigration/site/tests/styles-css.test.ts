@@ -16,7 +16,7 @@ describe("styles.css", () => {
   it("lays the sections out as one wrapping row of labels with no numbers, each link padded into a target", () => {
     expect(css).toContain("nav ol {\n  display: flex;\n  flex-wrap: wrap;");
     expect(css).toContain("  list-style: none;\n  font-family: var(--font-label-family);");
-    expect(css).toContain("nav a {\n  display: inline-block;\n  padding-block: var(--space-xs);\n}");
+    expect(css).toContain("nav a {\n  display: inline-block;\n  padding-block: calc((var(--space-target-min) - 1lh) / 2);\n}");
   });
 
   it("gives plain buttons a 44 px target from tokens, at zero specificity so component rules win", () => {
@@ -27,7 +27,7 @@ describe("styles.css", () => {
   });
 
   it("pads each finding's source link into a target", () => {
-    expect(findings).toContain(".finding-source a {\n  display: inline-block;\n  padding-block: var(--space-xs);\n}");
+    expect(findings).toContain(".finding-source a {\n  display: inline-block;\n  padding-block: calc((var(--space-target-min) - 1lh) / 2);\n}");
   });
 
   it("sets h2 and h3 from the type tokens, h3 at the lede size", () => {
@@ -50,6 +50,14 @@ describe("styles.css", () => {
     expect(css).toContain(
       'nav a[aria-current="page"] {\n  text-decoration-thickness: var(--space-focus-ring-width);\n}',
     );
+  });
+
+  it("marks the section being read with the base's neutral pill and a heavier underline, never the accent (M10)", () => {
+    expect(css).toContain('.section-nav a[aria-current="location"] > span {\n  background: var(--surface-3);\n}');
+    expect(css).toContain(
+      '.section-nav a[aria-current="location"] {\n  text-decoration-thickness: var(--space-focus-ring-width);\n}',
+    );
+    expect(css).not.toContain("--accent");
   });
 
   it("uses no raw colour", () => {
