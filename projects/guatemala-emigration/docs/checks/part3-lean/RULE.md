@@ -105,3 +105,8 @@ Counts by department stay in `~/gtm-work/part3-lean/`, outside the repository. H
   S6 went from "holds" to "fragile". The change made the verdict stricter. It should have been written here before the second count; until now only the README said it.
 - **Added, computed after:** `inside.py` counts in how many departments a comparison between types is true, and gives S5's interval with the types kept. It changes no verdict.
 - **Section 7 is narrower:** for most household and emigrant rows the tables give words, not the smallest and largest value over the deletions.
+
+## Amendment 2 (2026-12-28, after the results)
+
+- **No mark per finding.** Section 3 asked the README to say, finding by finding, that it leans on one department. The README now says once that some findings change noticeably when one department is left out, and not which, to protect places.
+  The tables carry the verdict only. No verdict changes. "Holds" is about the reading; the size of every such finding is only suggestive.

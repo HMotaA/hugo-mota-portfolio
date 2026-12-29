@@ -97,3 +97,14 @@ is, the one with the best worst arm, and the README says that none keeps its pro
 - 48 calibration datasets per setting: SDs, map, jackknife errors and size correlations. No coverage.
 - **Expected, so that it can be wrong:** the percentile interval of 18 equal departments holds about 92% at best; 9.6 effective ones make it less. It should miss "a typical place" from above,
   because the map lifts the rates. The observed rate with departments left out should come nearest for "departments like them".
+
+# Amendment 1, 2026-12-28, after all results and an independent review were read
+
+Nothing above changes: no arm, interval, threshold, seed or verdict. All of this is exploratory, computed after.
+
+- **Two scripts were added after the coverage was read:** `like_real.py` (are the real intervals as wide as the simulated ones?) and `map_lift.py` (how far does the map move the real rates?). They decide nothing.
+- **How the result is worded.** The rule reads the verdict in `closest` (70.4% and 68.1%). Milder arms look like the data too, and the real widths are closer to theirs. So the pages say "about 70% to 80%", with the lower figure of `heavy` beside it.
+- **The widths needed are given for all six arms,** not for two.
+- **t with 8.6 degrees of freedom** was fixed above, but it was chosen among the eight intervals by the coverage in these arms, and `heavy` alone made the choice. It is called cautious, and its failure in `heavy` (83.9%) is stated wherever it is recommended.
+- **"No published number or results page is changed here" ends:** the coordinator of the study asked for the pages to be changed after the review. No point rate changes. The new intervals stand beside the published ones.
+- **`real_intervals.csv` leaves out the observed rate with departments left out,** for privacy.
