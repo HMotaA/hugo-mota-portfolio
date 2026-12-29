@@ -1,8 +1,8 @@
-4 · WHERE DOES THE OFFER LOSE PEOPLE?
+4 · WHICH CHANNEL REACHES THEM?
 
-Who opens the message, and who says yes ◇ Synthetic
+App push or SMS reaches at least 8 of 10 types ◇ Synthetic
 
-Married graduates: out of 100 contacted on each channel with a plain 3-month offer at 2%, sent after payday, how many open the message and how many say yes: the rivers below. The message history is simulated, so these numbers show the method, not real behaviour.
+Whatever offer you build below, app push or SMS gets the most yeses for at least 8 of the 10 types. The bars show one type at a time. Married graduates: out of 100 contacted on each channel with a plain 3-month offer at 2%, sent after payday, how many open the message and how many say yes: the bars below. The message history is simulated, so these numbers show the method, not real behaviour.
 
 TYPE
 1 · Older manual workers
@@ -32,6 +32,7 @@ RATE
 
 Differences between offers follow this project's stated assumptions (chapter 7), not measured behaviour.
 
+◇ Synthetic Simulated rates: they don't match the real yes-rates in chapter 2. Compare the channels with each other.
 APP PUSH
 4.1%
 SMS
@@ -42,17 +43,17 @@ PHONE CALL
 2.5%
 Show as a table
 
-Averages over 200 possible futures (chapter 5 shows them one by one). Yes on a call-back counts people who never opened the message but said yes when the bank called. These rates come from a simulated history of a different offer, and how each channel does follows the simulator's stated rules (chapter 7), not real campaigns, so they don't match the real yes-rates in chapter 2: compare the channels with each other. What AI personas said to this offer, and why some refused, is in chapter 3.
+Averages over 200 possible futures (chapter 5 shows them one by one). Yes on a call-back counts people who never opened the message but said yes when the bank called. These rates come from a simulated history of a different offer, and how each channel does follows the simulator's stated rules (chapter 7), not real campaigns. What AI personas said to this offer, and why some refused, is in chapter 3.
 
 Why they refuse, in the personas' words ✦ AI
 
-Every recorded refusal of the example call by this type's AI personas, sorted into fixed themes by the local model (the judge hand-checked a sample). Each theme has a lever a bank could try.
+Every recorded refusal of the example call by this type's AI personas, sorted into fixed themes by the local model (Claude, the project's reviewer, hand-checked a sample). Each theme has a lever a bank could try.
 
 Money right now: 85%
 The offer doesn't fit: 13%
 The message: 2%
 
-708 refusals
+708 refusals, from every recorded customer of this type (chapter 3 shows four of them)
 
 Doesn't want money locked away (43%) · Untested idea: shorter term, easy access, or a visible premium for locking
 Short of money until payday (36%) · Untested idea: send just after payday
@@ -62,4 +63,4 @@ The personas were stricter than real customers in 2010 (chapter 6), so read thes
 
 So which channel should the bank use for this type, and how sure can it be?
 
-Chapter 5: Try it →
+Chapter 5: What would my offer do? →

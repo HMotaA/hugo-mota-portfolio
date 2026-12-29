@@ -1,7 +1,10 @@
-/** Chapter 1, Meet them: the galaxy of 31,294 real customers, with the type list as its keyboard and no-3D twin. */
+/** Chapter 1, Who are the customers?: the galaxy of 31,294 real customers, with the type list as its keyboard and no-3D twin. */
 import { useMemo, useState } from "react";
+import { Link } from "react-router";
+import { chapterNumber } from "../app/chapters";
 import { NextChapter } from "../app/NextChapter";
-import { useSelectedType } from "../app/selectedType";
+import { useSelectedType, withType } from "../app/selectedType";
+import story from "../content/story.json";
 import { useSiteData } from "../data/useSiteData";
 import { hasWebGL } from "../galaxy/webgl";
 import { GalaxyCanvas } from "./GalaxyCanvas";
@@ -30,17 +33,21 @@ export function MeetThem() {
         <div className="copy">
           <div className="inner">
             <p className="eyebrow">
-              1 · <span className="q">Who are the bank's customers?</span>
+              1 · <span className="q">{chapterNumber(1).title}</span>
             </p>
             <h1 id="chapter-1">31,294 customers. Ten kinds of people.</h1>
             <p className="lede">
-              Each point in this galaxy is one customer of a Portuguese bank, 2008–09. The higher a type floats, the more
+              Each point in this galaxy is one customer of a Portuguese bank, <span className="nowrap">2008–09</span>. The higher a type floats, the more
               likely its people were to say yes to a savings offer. The bright ones did. <span className="chip">● Real</span>
             </p>
           </div>
         </div>
       </div>
       <div className="wrap dock">
+        <p className="result1">
+          {story.meet.result} <Link to={`/trust${withType("", selected)}`}>{story.meet.to_trust}</Link> ·{" "}
+          <Link to={`/try${withType("", selected)}`}>{story.meet.to_contact}</Link>
+        </p>
         <p className="readout" aria-live="polite">
           {data ? readout(data.types.types, selected) : error ? `The data could not load: ${error}` : "Loading the customers…"}
         </p>

@@ -21,7 +21,8 @@ INPUTS = ["data/raw/bank-additional-full.csv", "design/story/galaxy.json", "gene
           "generated/forest/oof_predictions.csv.gz", "reports/m5/hand_check.json",
           "reports/e8/result_2010.json", "reports/e8/ai_layer_2010.json", "reports/forest.json",
           "reports/e1/result_test_block.json", "generated/simulator/standardized_forest.csv.gz",
-          "reports/m5b/calls.jsonl.gz", "reports/m5b/themes.jsonl.gz", "reports/m5b/hand_check.json"]
+          "reports/m5b/calls.jsonl.gz", "reports/m5b/themes.jsonl.gz", "reports/m5b/hand_check.json",
+          "reports/e6/result.json", "reports/e6/theme_check.csv", "reports/e6/answers.jsonl.gz"]
 PROVENANCE: dict[str, dict[str, str]] = {
     "galaxy": {"n": "real", "scale": "illustrative", "layout": "illustrative", "positions": "illustrative",
                "type_id": "real", "said_yes": "real"},
@@ -57,7 +58,7 @@ PROVENANCE: dict[str, dict[str, str]] = {
                  "held_out.calibration": "real", "e1.n": "real", "e1.observed": "real", "e1.predicted": "real",
                  "e1.auc": "real", "e1.auc_95": "real", "e1.auc_passes": "real", "e1.gap": "real", "e1.gap_95": "real",
                  "e1.level_passes": "real", "e1.calibration": "real", "e1.calibration_passes": "real",
-                 "simulator.checks_passed": "synthetic"},
+                 "simulator.checks_passed": "synthetic", "e6": "ai-inferred"},
 }
 
 

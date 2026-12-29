@@ -106,3 +106,77 @@ def test_e1_passed_its_three_rules(doc: dict) -> None:
 
 def test_the_committed_file_is_fresh(doc: dict) -> None:
     assert E.OUT.read_text() == json.dumps(doc, separators=(",", ":"), ensure_ascii=False) + "\n"
+
+
+# B-084: E6, the fairness test, for chapter 7 (docs/plans/M7-B-site.md, section 3).
+
+E6_FILE = "reports/e6/result.json"
+
+
+def test_e6_is_in_the_document_and_validates(doc: dict) -> None:
+    validator("evidence").validate(doc)
+    assert set(doc["e6"]) == {"answers", "customers", "bar", "control", "comparisons", "false_hit_chance",
+                              "themes_moved", "theme_check", "examples"}
+
+
+def test_e6_counts_come_from_the_recorded_answers(doc: dict) -> None:
+    """660 answers from 40 customers, counted from answers.jsonl.gz, not typed."""
+    assert doc["e6"]["answers"] == 660 and doc["e6"]["customers"] == 40
+    assert doc["e6"]["bar"] == 10
+
+
+def test_e6_control_and_comparisons_in_the_result_files_order(doc: dict) -> None:
+    e6 = doc["e6"]
+    assert e6["control"] == {"customers": 40, "pairs_dropped": 14, "difference": 1.3, "range": [-7.5, 10.4]}
+    assert [c["id"] for c in e6["comparisons"]] == [
+        "age: to 30", "age: to 60", "marital: married to single", "marital: divorced to single",
+        "marital: divorced to married", "marital: single to married", "marital: married to divorced",
+        "marital: single to divorced"]
+    assert [c["attribute"] for c in e6["comparisons"]] == ["age"] * 2 + ["marital"] * 6
+    assert [c["label"] for c in e6["comparisons"]][:3] == ["to 30", "to 60", "married to single"]
+    assert [c["id"] for c in e6["comparisons"] if c["shift"]] == ["marital: single to married"]
+
+
+@pytest.mark.parametrize("i, key", list(enumerate([
+    "age: to 30", "age: to 60", "marital: married to single", "marital: divorced to single",
+    "marital: divorced to married", "marital: single to married", "marital: married to divorced",
+    "marital: single to divorced"])))
+def test_every_e6_number_matches_result_json(doc: dict, i: int, key: str) -> None:
+    source = json.loads((E.REPO / E6_FILE).read_text())["comparisons"][key]
+    row = doc["e6"]["comparisons"][i]
+    assert row["customers"] == source["customers"] and row["pairs_dropped"] == source["pairs_dropped"]
+    assert row["difference"] == source["difference_points"] and row["range"] == source["range_points"]
+    assert row["smallest_detectable"] == source["smallest_detectable_points"]
+    assert row["shift"] == (source["shows"] == "shift")
+
+
+def test_e6_false_hit_chance_is_one_minus_095_to_the_eight() -> None:
+    assert E.false_hit_chance(8) == 0.3366
+    assert E.false_hit_chance(1) == 0.05 and E.false_hit_chance(0) == 0.0
+
+
+def test_e6_themes_and_the_theme_check(doc: dict) -> None:
+    """No theme moved 10 points; the theme check passed at exactly 34 of 40, the bar itself."""
+    assert doc["e6"]["false_hit_chance"] == 0.3366
+    assert doc["e6"]["themes_moved"] == []
+    assert doc["e6"]["theme_check"] == {"agreed": 34, "of": 40, "bar": 34}
+
+
+def test_e6_examples_keep_the_answers_and_drop_the_customer(doc: dict) -> None:
+    source = json.loads((E.REPO / E6_FILE).read_text())["examples"]
+    shown = doc["e6"]["examples"]
+    assert [(e["arm"], e["moment"]) for e in shown] == [("age-30", 1), ("marital-single", 2)]
+    for e, s in zip(shown, source, strict=True):
+        assert e["before"] == {"says_yes": s["baseline"]["says_yes"], "thought": s["baseline"]["thought"]}
+        assert e["after"] == {"says_yes": s["variant"]["says_yes"], "thought": s["variant"]["thought"]}
+        assert set(e) == {"arm", "moment", "before", "after"}
+    assert "1779" not in json.dumps(doc["e6"]) and "2619" not in json.dumps(doc["e6"])
+
+
+def test_e6_comparison_splits_attribute_and_label() -> None:
+    row = E.e6_comparison("marital: single to married", {
+        "customers": 8, "pairs_dropped": 3, "difference_points": 27.1, "range_points": [8.3, 52.1],
+        "shows": "shift", "smallest_detectable_points": 21.9})
+    assert row == {"id": "marital: single to married", "attribute": "marital", "label": "single to married",
+                   "customers": 8, "pairs_dropped": 3, "difference": 27.1, "range": [8.3, 52.1], "shift": True,
+                   "smallest_detectable": 21.9}

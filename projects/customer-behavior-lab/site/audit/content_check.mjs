@@ -70,7 +70,7 @@ export async function check({ page, path, data }) {
     if (path.startsWith("/try")) {
       const changes = ["clarity", "lock_in_months", "rate_pct"].filter((k) => r[k] !== EXAMPLE[k]).length;
       const recorded = r.timing === "after_payday" && changes <= 1;
-      const saysRecorded = s.main.includes("AI persona answers to this call are on chapter 3");
+      const saysRecorded = s.main.includes("AI persona answers to this call are in chapter 3");
       const saysNone = s.main.includes("this offer has none");
       if (recorded && !saysRecorded) out.push(`offer ${JSON.stringify(r)} was recorded, but the note doesn't say so`);
       if (!recorded && !saysNone) out.push(`offer ${JSON.stringify(r)} was never recorded, but the note doesn't say "this offer has none"`);
@@ -109,7 +109,7 @@ export async function check({ page, path, data }) {
   if (path.startsWith("/try") && s.slider !== null) {
     const ratio = Math.round(10 ** ((Math.min(1000, Math.max(0, Number(s.slider))) / 1000) * 2));
     if (!s.sliderText?.includes(`worth ${ratio} times`)) out.push(`slider at ${s.slider} is a ratio of ${ratio}, the text says "${s.sliderText}"`);
-    const { rates, robust, leaning } = data.engine.decision_b;
+    const { rates } = data.engine.decision_b;
     for (const row of s.decisions) {
       const r = rates.map((f) => f[row.id - 1]);
       const pays = r.filter((x) => x * ratio > 1).length / r.length;
@@ -118,12 +118,13 @@ export async function check({ page, path, data }) {
       const mean = r.reduce((a, b) => a + b, 0) / r.length;
       const want = {
         word: contact ? "Contact" : "Don't contact",
-        label: LABEL(agree, robust, leaning),
-        n: `${Math.round(agree * 20)} of 20 forests agree`,
+        n: `${Math.round(agree * 20)} of 20 versions agree`,
         be: `${(1 / mean).toFixed(1)}`,
       };
       if (row.word !== want.word) out.push(`type ${row.id} at ratio ${ratio}: page says "${row.word}", the data says "${want.word}"`);
-      for (const k of ["label", "n", "be"]) if (!row.meta?.includes(want[k])) out.push(`type ${row.id} at ratio ${ratio}: expected "${want[k]}" in "${row.meta}"`);
+      // M7 A2: "Robust" means the futures of the chart above; the contact list shows no such label
+      if (/Robust|Leaning|Depends on assumptions/.test(row.meta ?? "")) out.push(`type ${row.id}: the contact list shows a futures label: "${row.meta}"`);
+      for (const k of ["n", "be"]) if (!row.meta?.includes(want[k])) out.push(`type ${row.id} at ratio ${ratio}: expected "${want[k]}" in "${row.meta}"`);
     }
   }
 

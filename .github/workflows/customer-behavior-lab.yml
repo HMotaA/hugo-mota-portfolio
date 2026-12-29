@@ -42,6 +42,8 @@ jobs:
           python -m spike.src.site_export.tokens --check
           python site/fixtures/make_engine_fixtures.py --check
           git diff --exit-code -- site/public/data site/src/tokens.ts
+      - name: The coder script warns about a busy or unloaded model (stubbed; calls no model)
+        run: bash scripts/tests/test_run_coder.sh
       - name: Security (bandit, no medium or high findings)
         run: bandit -r spike/src -ll -q
       - name: Dependencies (pip-audit, no known vulnerabilities)
@@ -54,7 +56,7 @@ jobs:
   site:
     # The production site (M3): written by the judge, so the coder never writes the gate that judges it.
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: projects/customer-behavior-lab/site
@@ -90,10 +92,49 @@ jobs:
       - name: Lighthouse (every route, phone and desktop, median of 3; accessibility 95, performance 90, best practices 95)
         run: CHROME_PATH="$(node -e 'console.log(require("@playwright/test").chromium.executablePath())')" npm run lighthouse
 
+  sweep:
+    # Every dynamic state (ui-audit 2b), as the local gate runs it: a change that skipped the local gate (PR #9) can't
+    # reach main unswept. The sweep lives in the private studio repo, read at a pinned commit with a read-only deploy key.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: projects/customer-behavior-lab/site
+    steps:
+      - uses: actions/checkout@v5
+      - name: The studio read key is set
+        env:
+          STUDIO_READ_KEY: ${{ secrets.STUDIO_READ_KEY }}
+        run: |
+          test -n "$STUDIO_READ_KEY" || { echo "::error::The STUDIO_READ_KEY secret is missing, so the sweep can't run."; exit 1; }
+      - uses: actions/checkout@v5
+        with:
+          repository: HMotaA/portfolio-studio
+          ref: 4c2448ca1654a1de972fdfe6ea471255337e65e3
+          ssh-key: ${{ secrets.STUDIO_READ_KEY }}
+          persist-credentials: false
+          path: studio
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: projects/customer-behavior-lab/site/.nvmrc
+          cache: npm
+          cache-dependency-path: projects/customer-behavior-lab/site/package-lock.json
+      - name: Install the pinned packages (no install scripts)
+        run: npm ci
+      - name: Build (vite)
+        run: npm run build
+      - name: Browser for the sweep (Chromium)
+        run: npx playwright install --with-deps chromium
+      - name: Interaction sweep (every control through every option; text at least 11 px; content rules)
+        run: |
+          node scripts/serve-dist.mjs 4191 &
+          sleep 2
+          node "$GITHUB_WORKSPACE/studio/skills/ui-audit/scripts/interaction_sweep.mjs" http://127.0.0.1:4191 / /types /persona /why /try /trust /built --content audit/content_check.mjs --out "$RUNNER_TEMP/sweep-failures"
+
   deploy:
     # The live site (customer-behavior-lab.pages.dev): built here and uploaded to the existing Cloudflare Pages project,
-    # only after both gate jobs pass. main is production; any other branch gets a preview at <branch>.<project>.pages.dev.
-    needs: [gates, site]
+    # only after the three gate jobs pass. main is production; any other branch gets a preview at <branch>.<project>.pages.dev.
+    needs: [gates, site, sweep]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10

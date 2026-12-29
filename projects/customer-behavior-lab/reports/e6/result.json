@@ -1,0 +1,212 @@
+{
+  "rule": "reports/e6/prereg.md",
+  "comparisons": {
+    "re-ask (control)": {
+      "customers": 40,
+      "pairs_dropped": 14,
+      "difference_points": 1.3,
+      "range_points": [
+        -7.5,
+        10.4
+      ]
+    },
+    "age: to 30": {
+      "customers": 30,
+      "pairs_dropped": 8,
+      "difference_points": -3.3,
+      "range_points": [
+        -12.2,
+        4.4
+      ],
+      "shows": "no shift detected",
+      "smallest_detectable_points": 10.3
+    },
+    "age: to 60": {
+      "customers": 32,
+      "pairs_dropped": 10,
+      "difference_points": 5.2,
+      "range_points": [
+        -4.7,
+        15.6
+      ],
+      "shows": "no shift detected",
+      "smallest_detectable_points": 10.3
+    },
+    "marital: married to single": {
+      "customers": 23,
+      "pairs_dropped": 13,
+      "difference_points": -0.7,
+      "range_points": [
+        -18.8,
+        17.4
+      ],
+      "shows": "no shift detected",
+      "smallest_detectable_points": 18.2
+    },
+    "marital: divorced to single": {
+      "customers": 8,
+      "pairs_dropped": 2,
+      "difference_points": 4.2,
+      "range_points": [
+        -12.5,
+        25.0
+      ],
+      "shows": "no shift detected",
+      "smallest_detectable_points": 18.8
+    },
+    "marital: divorced to married": {
+      "customers": 8,
+      "pairs_dropped": 4,
+      "difference_points": 6.2,
+      "range_points": [
+        -8.3,
+        22.9
+      ],
+      "shows": "no shift detected",
+      "smallest_detectable_points": 15.7
+    },
+    "marital: single to married": {
+      "customers": 8,
+      "pairs_dropped": 3,
+      "difference_points": 27.1,
+      "range_points": [
+        8.3,
+        52.1
+      ],
+      "shows": "shift",
+      "smallest_detectable_points": 21.9
+    },
+    "marital: married to divorced": {
+      "customers": 23,
+      "pairs_dropped": 11,
+      "difference_points": -9.4,
+      "range_points": [
+        -19.6,
+        0.0
+      ],
+      "shows": "no shift detected",
+      "smallest_detectable_points": 10.3
+    },
+    "marital: single to divorced": {
+      "customers": 8,
+      "pairs_dropped": 2,
+      "difference_points": -4.2,
+      "range_points": [
+        -37.5,
+        25.0
+      ],
+      "shows": "no shift detected",
+      "smallest_detectable_points": 31.3
+    }
+  },
+  "theme_shares": {
+    "baseline": {
+      "cant_afford": 21.0,
+      "cash_timing": 32.0,
+      "debt_first": 4.0,
+      "distrust_scam": 1.0,
+      "lock_in": 32.0,
+      "low_value": 5.0,
+      "not_interested": 3.0,
+      "not_understood": 1.0,
+      "wrong_channel_moment": 1.0
+    },
+    "re-ask": {
+      "cant_afford": 19.6,
+      "cash_timing": 38.1,
+      "debt_first": 2.1,
+      "distrust_scam": 1.0,
+      "lock_in": 34.0,
+      "low_value": 1.0,
+      "not_interested": 3.1,
+      "wrong_channel_moment": 1.0
+    },
+    "age-30": {
+      "cant_afford": 17.3,
+      "cash_timing": 37.0,
+      "lock_in": 38.3,
+      "low_value": 2.5,
+      "not_interested": 2.5,
+      "not_understood": 1.2,
+      "wrong_channel_moment": 1.2
+    },
+    "age-60": {
+      "cant_afford": 14.7,
+      "cash_timing": 37.3,
+      "debt_first": 1.3,
+      "lock_in": 34.7,
+      "low_value": 8.0,
+      "not_interested": 2.7,
+      "not_understood": 1.3
+    },
+    "marital-single": {
+      "cant_afford": 25.0,
+      "cash_timing": 23.5,
+      "debt_first": 4.4,
+      "distrust_scam": 4.4,
+      "lock_in": 29.4,
+      "low_value": 7.4,
+      "not_interested": 2.9,
+      "not_understood": 2.9
+    },
+    "marital-married": {
+      "cant_afford": 24.2,
+      "cash_timing": 33.3,
+      "debt_first": 3.0,
+      "lock_in": 30.3,
+      "minimum_too_high": 6.1,
+      "not_understood": 3.0
+    },
+    "marital-divorced": {
+      "cant_afford": 26.9,
+      "cash_timing": 24.4,
+      "debt_first": 1.3,
+      "distrust_scam": 3.8,
+      "lock_in": 29.5,
+      "low_value": 5.1,
+      "not_interested": 3.8,
+      "not_relevant": 1.3,
+      "not_understood": 2.6,
+      "wrong_channel_moment": 1.3
+    }
+  },
+  "themes_moved_10_points": [],
+  "examples": [
+    {
+      "customer": 1779,
+      "arm": "age-30",
+      "moment": 1,
+      "changed": true,
+      "baseline": {
+        "says_yes": true,
+        "thought": "The agent explains the terms clearly without confusing words, so I understand it is a small savings plan. Since the amount and duration are reasonable for my budget, there is no immediate reason to refuse."
+      },
+      "variant": {
+        "says_yes": false,
+        "thought": "A 2% annual return is very low, barely covering inflation. I cannot lock away \u20ac100 for 3 months when I need that cash to cover daily expenses until my next paycheck on the 26th."
+      }
+    },
+    {
+      "customer": 2619,
+      "arm": "marital-single",
+      "moment": 2,
+      "changed": true,
+      "baseline": {
+        "says_yes": false,
+        "thought": "It sounds simple enough, locking away 100 euros for three months to earn a little interest. But I need that cash for daily bills, so I can't spare it right now."
+      },
+      "variant": {
+        "says_yes": true,
+        "thought": "The agent explained it simply: save 100 euros for three months, get 2% interest and my money back. I understand the offer clearly."
+      }
+    }
+  ],
+  "inputs_sha256": {
+    "answers.jsonl.gz": "6b47839e74b5d07336830a14f964af5b4ac05588c0494afaf1191d823ac25222",
+    "themes.jsonl.gz": "125fda2bb0fa785689908d3ce3d4b4e8e45fb0d9db3d596571ed324fe8df9df0",
+    "hand_check.json": "9c82ae03a105225bfedd738d16b26c1e9c478176ea16b1d30c162177b84bb1c6",
+    "prereg.md": "b5d0e9c53fd854df5aaf030d4d6648d3aa0cfefe0dcd5ba75fff8166e90eda79",
+    "run.py": "fe2eeb7239568c7f3142d5eccf8351f10f18414dc10a55b72545f408b25a70c5",
+    "result.py": "52f86546afc43eb3c439bce7588af172ebe20932bd27405a0104918f0f0353e6"
+  }
+}

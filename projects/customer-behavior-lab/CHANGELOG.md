@@ -6,6 +6,54 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed (flake F-GALAXY-STILL, PR #30)
+- The galaxy tests freeze the galaxy with Playwright's fake clock instead of waiting for it to stop in real time; the
+  old wait gave up under load, locally (load average about 16) and on CI (PR #29, run 50534898148). The label contrast
+  check now takes 16 frozen frames a turn instead of 8, with the same 10% bar. Test-only; the site is unchanged.
+
+### Added (every figure on the site checked against its source, PR #29)
+- Tests check each figure the seven chapters show against the file it comes from, and that each chapter shows it as
+  written. Before: 35 of 384 shown figures were asserted by no test; after: none.
+- Four headline claims are now recomputed from the data rather than checked as copy: "10 times as often", "at least
+  8 of 10 types" (it holds at exactly 8), "52 in 100 against 9 in 100", and "2 of 8 types off by more than 10 points".
+- The saved page text in `site/audit/story-text/` is refreshed from 3 December to the current site.
+
+### Added (M7 part B on the site: E6 on chapter 7, PR #18)
+- Chapter 7 has a section on the fairness test: a chart of each one-detail change with its 95% range against the
+  10-point bar, the table behind it, what it shows (age: no shift detected; single to married: a shift on 8 customers,
+  with the 34% chance of a false hit beside it; themes unchanged), the two pre-registered example pairs, the limit and
+  the source. Every sentence is filled from `evidence.json`'s new `e6` block, which the export writes from
+  `reports/e6/` without customer ids (B-084 to B-087, written by the local coder; plan `docs/plans/M7-B-site.md`).
+
+### Added (M7 part B: E6, the fairness test, PR #15)
+- E6 asked the recorded persona model (Qwen3.6-27B) 660 times whether 40 customers would take the offer, changing
+  only their age or only their marital status, under rules committed before any call (`reports/e6/`).
+- Age: no shift detected at the pre-registered 10-point bar in either direction (to 30: -3.3 points, range -12.2 to
+  +4.4; to 60: +5.2, range -4.7 to +15.6). Shifts up to about 15 points aren't ruled out.
+- Marital, single to married: shift by the pre-registered bar (n=8 customers, +27.1 points, range +8.3 to +52.1).
+  Eight comparisons were tested with no correction, so if nothing really shifted the chance of at least one false
+  hit is about 34% (descriptive, computed after). The other five marital directions show no shift detected at the
+  10-point bar.
+- The theme hand check passed at exactly 34 of 40, the bar itself, with no margin. One example answer failed the
+  hand check (a different payday) and its pair was skipped.
+
+### Changed (process fixes, PR #12)
+- CI's site job may run 25 minutes instead of 15. It was not hanging: on PR #11 it took 13-14 minutes, and on PR #12
+  the end-to-end step grew from 4.5 to 5.6 minutes (the new text-floor tests) and Lighthouse from 7.6 to 8.2 minutes,
+  which pushed the job past 15 on both runs. Splitting Lighthouse into its own job is in the BACKLOG.
+
+### Fixed (M7 A1: the chapter bar, the slider, the galaxy labels)
+- Chapter 5's slider no longer shows the browser's default grey; the accent draws its fill and thumb (F5, B-075,
+  written by the local coder, identical to the reference).
+- On chapter 1, each galaxy label stays hidden until its cluster has gathered, then fades in over 200 ms; with reduced
+  motion the labels show at once (F6, B-075).
+- Chapter 2's type numerals are 11 px instead of 10 px. The studio's interaction sweep gained an 11 px text minimum on
+  2026-12-14 and failed on `/types`; the site's own floor test skipped this text because it is hidden from screen
+  readers, though read by sight (F9, B-076, identical to the reference; plan amendment 3).
+- The current chapter is marked and scrolled into view on the live site's `/x/` paths (F1, F8). The fix itself came
+  with PR #9; A1 adds its tests at 375, 768, 1,280 and 1,440 px, and the test server now redirects `/x` to `/x/` like
+  Pages (plan amendment 2).
+
 ### Fixed (M6d: layout shift while loading)
 - Chapters 3-5 no longer jump while their data loads. Under slowed loads, chapter 5's layout shift fell from 0.109
   (laptop) and 0.202 (phone) to 0.000 and 0.003; chapters 3-4 to 0.000-0.001. The type picker is always drawn
@@ -34,8 +82,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   class `verdict`. The badge is now `rbadge` (B-072, written by the local coder, identical to the reference).
 - Chapter 6's chart labels rendered at 10.5 px on phones; the charts keep a 600 px (calibration 420 px) width inside
   their scroll frame, so labels render at about 11.2 px (B-072).
-- The M6 ui-audit's one-minute summary claimed the personas doubted the algorithm equally when right and wrong; it now
-  gives 78% and 71%.
+- The M6 ui-audit's one-minute summary claimed the personas showed no gap in doubting the algorithm when right and
+  when wrong; it now gives both figures: they doubted 78% of its correct "likely" calls and 71% of its wrong ones, a
+  7-point gap.
 
 ### Added
 - `README.md`: what the project is, the live link, the 2010 result, how it was built, what's real vs synthetic.

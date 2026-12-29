@@ -1,6 +1,7 @@
 /** Where the galaxy's labels go this frame: each kept inside the canvas, none on top of another. The chosen type's
- * label is placed first so it always shows; then the other types in type order; then the ring ticks. A label that
- * would overlap one already placed, or an obstacle (the page text over the canvas), is hidden for this frame. */
+ * label is placed first so it always shows; then the other types in type order; then the ring ticks. A type label
+ * tries a few spots around its point (typeBoxes); a label with no spot free of the labels already placed and of the
+ * obstacles (the page text over the canvas) is hidden for this frame. */
 import type { LabelPlace } from "./scene";
 
 /** A label's top-left corner in CSS pixels, and whether to show it. */
@@ -24,14 +25,37 @@ function clampY(y: number, h: number, ch: number): number {
   return Math.min(Math.max(y, EDGE), Math.max(EDGE, ch - EDGE - h));
 }
 
-function typeBox(p: LabelPlace, size: readonly [number, number], canvas: { width: number; height: number }): Box {
+export const REACH = 24; // a type label may start up to this far right of its point, or end this far left of it
+const STEP = 8;          // how finely a label slides along its row
+
+/** Where a type label may go, in order of preference: centred above its point (the usual place), centred below, then
+ * slid along the row above, then the row below (nearest the centre first, never further than REACH past the point;
+ * the spots just clear of the page text are among them),
+ * then beside the point. The first spot that is free is used. */
+function typeBoxes(
+  p: LabelPlace,
+  size: readonly [number, number],
+  canvas: { width: number; height: number },
+  obstacles: readonly Box[],
+): Box[] {
   const [w, h] = size;
-  return {
-    left: clampX(p.x - w / 2, w, canvas.width),
-    top: clampY(p.y - h - 6, h, canvas.height),
-    width: w,
-    height: h,
-  };
+  const centred = p.x - w / 2;
+  const slides: number[] = [];
+  for (let x = p.x - w - REACH; x <= p.x + REACH; x += STEP) slides.push(x);
+  // just clear of the page text, when that is within reach
+  for (const o of obstacles) for (const x of [o.left + o.width + GAP, o.left - GAP - w]) {
+    if (x >= p.x - w - REACH && x <= p.x + REACH) slides.push(x);
+  }
+  slides.sort((a, b) => Math.abs(a - centred) - Math.abs(b - centred));
+  const above = p.y - h - 6;
+  const below = p.y + 6;
+  const spots: [number, number][] = [
+    [centred, above], [centred, below],
+    ...slides.map((x): [number, number] => [x, above]),
+    ...slides.map((x): [number, number] => [x, below]),
+    [p.x + 8, p.y - h / 2], [p.x - w - 8, p.y - h / 2],
+  ];
+  return spots.map(([x, y]) => ({ left: clampX(x, w, canvas.width), top: clampY(y, h, canvas.height), width: w, height: h }));
 }
 
 function tickBox(p: LabelPlace, size: readonly [number, number], canvas: { width: number; height: number }): Box {
@@ -73,10 +97,11 @@ export function layoutLabels(
     const p = types[i];
     if (p === undefined) continue;
     const sz = typeSizes[i] ?? [0, 0];
-    const box = typeBox(p, sz, canvas);
-    const visible = p.visible && !placed.some((b) => overlaps(box, b));
-    typeSpots[i] = { left: box.left, top: box.top, visible };
-    if (visible) placed.push(box);
+    const boxes = typeBoxes(p, sz, canvas, obstacles);
+    const free = p.visible ? boxes.find((box) => !placed.some((b) => overlaps(box, b))) : undefined;
+    const box = free ?? boxes[0] ?? { left: 0, top: 0, width: 0, height: 0 };
+    typeSpots[i] = { left: box.left, top: box.top, visible: free !== undefined };
+    if (free) placed.push(free);
   }
 
   const tickSpots: LabelSpot[] = ticks.map(() => ({ left: 0, top: 0, visible: false }));

@@ -14,6 +14,13 @@ loaded_identifiers() {
   "$LMS" ps --json | python3 -c 'import json, sys; [print(m["identifier"]) for m in json.load(sys.stdin)]'
 }
 
+# Prints the status of the loaded model whose identifier is exactly $1 ("generating", "idle", ...), or "not-loaded".
+model_status() {
+  "$LMS" ps --json | python3 -c 'import json, sys
+found = [m for m in json.load(sys.stdin) if m["identifier"] == sys.argv[1]]
+print(found[0].get("status", "unknown") if found else "not-loaded")' "$1"
+}
+
 # Succeeds (exit 0) when ReelSaver has a model loaded or its job is running.
 reelsaver_busy() {
   if loaded_identifiers | grep -q "^${REELSAVER_PREFIX}"; then

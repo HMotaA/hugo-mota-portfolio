@@ -27,6 +27,14 @@ M7 is done, and `main` is tagged `v1.0-rc`, when all of these hold:
 phone. If it's done, it's recorded in `reports/m4/perf.md`. A miss is written there and becomes post-release work, not
 a blocker.
 
+**Amendment 5 (2026-12-19, the owner's decisions on the A2 review, recorded before F3 is measured):** for the
+`v1.0-rc` tag only, criterion 3's token-drift line counts accent and off-scale-size findings as warnings, not failures;
+0 FAIL is still required. F3 ships at its minimum: one accent element per chapter (the A2 review's table), gold off
+chapter 6's data series and its caveat borders, and the base and project DESIGN.md contradictions resolved (the nav
+pill, the badge glyphs, the nav blur). F4's full type scale and its lint rule move to the overflow PR (section 5,
+item 3). Chapter 3 keeps Retirees as its default type, and a line on the owner's role goes on the site once he approves
+its wording. The owner chose the review's recommended option on each of the four decisions (2026-12-19).
+
 ## 1. Order, and why
 
 **A1 (fixes no later part changes) → B (E6 adds a section) → A2 (the design review, of the finished site) → E (case
@@ -51,6 +59,11 @@ cited.
 | F5 | Chapter 5's slider in the browser's default grey | `token_drift.mjs` |
 | F6 | Cluster labels shown about 300 ms before their dots gather (chapter 1) | contact sheet |
 | F7 | Clusters without a visible label on chapter 1 (a cold reader counted 7 named of 10 in the README image) | review |
+| F8 | **Amendment 1 (2026-12-06, found while starting A1):** on the live site chapters 2–7 mark no current chapter at all. Pages redirects `/types` to `/types/`, and the bar matched paths exactly. The tests missed it because the local server didn't redirect | live check, `site/audit/ui-audit-2026-12-06.md` |
+
+**Amendment 2 (2026-12-14, found while resuming A1):** PR #9 (`fix/cbl-ui-polish`, merged 2026-12-13, outside this plan) already marks the current chapter with the slash-tolerant lookup and scrolls it into view. On the rebased `m7-a1`, the F1 and F8 tests pass on `main`'s code (40 of 43 A1 end-to-end tests; only F5 and F6 fail), so B-075 is rescoped to F5 and F6. F1's "no motion under reduced motion" holds: PR #9's scroll has no smooth behaviour.
+
+**Amendment 3 (2026-12-14, found by the push gate):** F9: chapter 2's type numerals (`.tcard .num`) render at 10 px. The studio's interaction sweep gained an 11 px text floor on 2026-12-14 and now fails on `main` (24 states of `/types`); the site's own 375 px floor test skips `aria-hidden` text, and the numerals are `aria-hidden` but read by sight. Fixed in A1 (B-076), with an end-to-end test at 375 and 1,280 px, because no branch of this project can pass the push gate until it is.
 
 ## 3. A1: fixes that don't depend on later work (about 3 briefs)
 
@@ -58,6 +71,7 @@ cited.
 |---|---|
 | **F1:** on load and on every route change, the chapter bar scrolls the current link fully into view (`scrollIntoView({ inline: "nearest", block: "nearest" })`, no motion under reduced motion). The labels stay as they are; their wording is A2's call | End-to-end: the current link is 100% inside `nav.chapters` on all 7 paths at 375, 768, 1,280 and 1,440 px. Poster check: 0 "marks where the reader is" failures |
 | **F5:** the slider styled from tokens: track `rule`, filled part and thumb `accent`. Non-text contrast of the filled part and the thumb against `night` is at least 3:1 (they measure 12.6:1) | Token drift: 0 off-token colours on `/try`. Unit test on the computed style |
+| **F8:** the bar marks the current chapter with the same slash-tolerant lookup as the page title, and `scripts/serve-dist.mjs` redirects `/x` to `/x/` like Pages, so every test runs the way the live site behaves | End-to-end: each chapter, with and without the slash, marks itself current (36 of these fail on the old code); the server's 308 is tested |
 | **F6:** a cluster's label fades in (200 ms) once its fly-in has reached 90%. Under reduced motion, labels show with the end state at once | End-to-end with the motion hook the galaxy tests already use: a label's opacity is 0 before its cluster reaches 90% and 1 after. The contact sheet is read |
 
 ## 4. B: E6, the fairness test (pre-registered here; run under `recorded-ai-run`)
@@ -156,6 +170,16 @@ without a dated amendment.
      text column, or adding a `veil-mid` band behind the text (DESIGN.md: "overlays on the galaxy"). Each is measured
      with the poster check extended to motion: at most 10% of the text box under 3:1, in each of 8 frames across one
      rotation, at 1,024 and 1,440 px. The numbers decide, and the phone layout must keep passing (it passes today at 375 px).
+
+     **Amendment 4 (2026-12-18, found while measuring F2; approved by the owner the same day):** the 10% bar is
+     applied to **each word's box**, not each text box. Reason: the rule as written passed text that can't be read. On
+     `main` at `c9ccbb8` the worst lede line was 4.5% under 3:1 (8.5% even under 4.5:1), so the rule passed, while
+     "The bright ones" sat on the brightest cluster and was hard to read (all three A2 reviewers flagged it); measured
+     per word, 7 words exceed 10%, "ones" worst at 29.2%. One unreadable word barely moves a whole line's share. The
+     8 frames, 1,024 and 1,440 px, 3:1 and 10% are unchanged. Disclosed before any option was built: a quick
+     measurement of a wider veil (60% passes) and of the galaxy moved right (14% and 20% both fail) was taken while
+     finding the gap. The owner chose the order: a shorter lede line first, the wider veil at its smallest passing
+     width as the fallback.
    - **F3, the accent:**
      - DESIGN.md's accent rule is amended first, and its existing contradiction resolved ("don't use the accent for
        data" against the accent "Interested" bar).
