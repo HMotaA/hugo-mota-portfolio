@@ -98,3 +98,10 @@ Made-up departments, run through the same functions: (1) type 3's excess sits in
 ## 7. What is kept where
 
 Counts by department stay in `~/gtm-work/part3-lean/`, outside the repository. Here: this rule, scripts, and rounded tables with the smallest and largest value over the 18 deletions. No deletion is listed by department, number or size of the department.
+
+## Amendment 1 (2026-12-28, after the results and after an independent review; recorded late)
+
+- **S6 was counted twice.** Section 5 did not say how many starts the full-covariance fits get. The first count used 300; the second search showed that 4 of the 19 fits had stopped short, so they were fitted again with 2,000 starts.
+  S6 went from "holds" to "fragile". The change made the verdict stricter. It should have been written here before the second count; until now only the README said it.
+- **Added, computed after:** `inside.py` counts in how many departments a comparison between types is true, and gives S5's interval with the types kept. It changes no verdict.
+- **Section 7 is narrower:** for most household and emigrant rows the tables give words, not the smallest and largest value over the deletions.
