@@ -80,3 +80,5 @@ question B, whose simulations draw independent municipality effects.
   associations are not excluded once neighbours may be alike.
 - The refitted SDs come from a model with independent effects, and the neighbour process also adds spread between departments; that is a limit.
 - Also added: the rates of question A without the datasets that hold a fit that did not converge, to see whether they matter.
+
+**Note, 2026-12-30:** the time in the heading of this amendment was estimated and is wrong. The commit that holds it is from 14:05, before its run.
