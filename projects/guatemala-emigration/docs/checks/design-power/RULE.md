@@ -61,3 +61,30 @@ Changes after this point are dated below.
 - The run that varies the form stopped at a gain that form cannot reach (2 points, product of two indexes: its ceiling is 1.89), after 50 datasets per cell and before any step cell.
   It is finished at the reachable gains 0.5 and 1.5 (0 and 0.5 without the size pattern), 100 datasets per cell, for the clock.
 - `gpcheck.py` added: own and study Gaussian processes differ in some folds, so their likelihoods are compared. `q3more.py` added: question 3 for single models, with intervals.
+
+## Amendment 4 (2026-12-30, 18:05; after all results above, after an outside review, and before any result of the worlds below)
+**Why.** The review found that point 4 of "Tests the simulator must pass", the spread of the estimated gain against the study's, was promised and left out of the page, and that it fails.
+Checked again: the median width of (c)'s 95% interval over departments is 0.62, 1.00 and 1.29 at true gains 0, 0.5 and 1; the study's is 1.37. For (d) 0.88, 0.95, 1.07 against 1.37. (a) and (e) agree within 15%; (e-linear) is narrower at 0 and wider from 0.5 on.
+So every share reported before this amendment is on hold, and is superseded by what follows.
+
+**What was seen before writing this.** The above; the review's own illustration (noise times 1.43: 40 departments 53%, 60 72%, 80 83%); the shape of the study's gains in its committed errors by department and out-of-fold predictions, as totals only:
+(c)'s average gain differs between departments with an SD of 1.62 points (simulated 0.6 at true gain 0, 1.1 at 0.5, 1.4 at 1). It moves its predictions as far from (b)'s as in worlds with a gain of 0.5 to 1 (0.71 on the log-odds scale), but only 0.47 of that movement carries over, against 0.87 to 0.94.
+Then trial worlds, 60 to 200 datasets each, read for widths, shapes and average gains only; no share of passes was read. Heavier tails do not widen the interval. Weights that differ between departments and neighbours that are alike do.
+
+**The closer world.** Two things are added, each with a published figure of the study behind it:
+- Each condition's weight differs between departments, SD 0.235 (`docs/checks/holm-spread/`, 0.166 to 0.326). That part is taken out of the unexplained spread, as far as this goes, so (b)'s error stays the same.
+- Groups of about 5 neighbours share 0.4 of the conditions' spread inside departments and 0.4 of the unexplained municipal spread (the published map correlations are 0.18 for the municipal effects and 0.09 to 0.45 for the conditions).
+A strong version uses 0.326 and 0.6. Models see neither.
+
+**Tolerance.** A world matches the study for a model at a true gain if the median interval width and the median SD of the gain between departments are both within 15% of the published ones. Every comparison is shown, matched or not.
+
+**Matching what is left.** In each cell of 18 departments and for each model, every deviation of a dataset's gain and of its interval's ends from the cell's average gain is multiplied by one factor, so that the median width equals the target. This changes no average gain. The same factor is used for (c) in larger designs, and for random folds.
+For the design with own history as baseline the target is the study's width there, 0.59 (`docs/checks/municipal-history/`, +0.64, 0.35 to 0.94).
+
+**The target is itself noisy.** The study's width is one draw. In the closer world at a true gain of 0.5, the 400 widths of (c) over their median give the typical widths that are compatible with one observed width. Targets: the published width; the published width divided by the 75% and 25% points of that ratio (the central half, the range to quote); and by the 90% and 10% points (wide range, in the table).
+All models' targets move together. **The headline is the range over the central half, with the figure at the published width.** No single value is quoted alone.
+
+**Run again:** true gains 0, 0.25, 0.5, 1, 1.5, 2 with five models (400 datasets each); the combination of two indexes at 0.5, 1 and 1.5 (150); the strong version at 0.5 and 1 (200); random folds at 0, 0.5 and 1 (200);
+(c) alone with 18 to 240 departments at 0, 0.5 and 1, and with more municipalities, a second period and own history at 0.5 (600 to 1,000, 500 above 80 departments). In the own-history world the SD of the weights shrinks like the rest of the spread.
+**Not run again:** the two columns with noise removed, because noise and differing weights now compete for the same spread; the screen of assumptions; the folds set to equal false finds. These stay on the page as superseded.
+**Smallest design:** as before, 80% with the interval alone, read between grid points on a straight line, for each target. If it is not reached by 240 departments, the page says "more than 240".
