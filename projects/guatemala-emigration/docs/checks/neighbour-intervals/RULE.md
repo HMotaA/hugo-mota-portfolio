@@ -89,3 +89,5 @@ counting a power dataset once), and the program did not flag it. Methods A, B, C
 - **Change:** the step now tries a second start if the first fails, and a failure is counted as a fit that did not converge.
 - **Only the parts that hold such a dataset are run again,** with the same seeds. The page gives the verdicts before and after. No method, limit or setting changes.
 - **Also disclosed:** the tables were first printed with 39 of the 40 rounds (1,950 datasets per cell); the last round was already running. The rule's 2,000 are used.
+
+**Correction to this amendment, the same evening:** the final count is 15 datasets, not 13, in 15 of the 640 parts: every dataset in which the step's estimate was off by more than 0.005. All 15 parts were run again.
