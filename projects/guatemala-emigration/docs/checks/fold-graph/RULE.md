@@ -43,3 +43,10 @@ So the main row can't be a test. What follows is new.
 
 **Change.** The 18 folds of the upper-bound run are fitted again from the far start of point 1, and read by the same rule: where a prediction moves by more than 0.1 points, the fit with the lower REML is kept, and the page says so. The upper-bound row read before this, with that fit in it: error 3.74 points, gain 0.22 (−0.29 to 0.60), slope 0.92, calibrated.
 The other two sensitivity runs keep one start each.
+
+## Amendment 2 — 2026-12-30, after the same results were read
+
+**What happened.** The study's gate for fits asks that every variance behind a published figure be confirmed by a second method. These figures are published on a check's page, so it applies.
+
+**Change.** (1) The far start of point 1 is run for all four runs, so none keeps one start only. (2) Each of the 72 fits is then checked by the study's second program, `docs/checks/fit-audit/laplace.py`: the same criterion written apart from `mgcv`, searched by Nelder-Mead from the SDs found and from two other starts.
+A fit is confirmed if no better answer is found by more than 0.1 units. One that is not is listed, and its better answer is used. The rows go to `docs/checks/fit-audit/fits.csv`.
