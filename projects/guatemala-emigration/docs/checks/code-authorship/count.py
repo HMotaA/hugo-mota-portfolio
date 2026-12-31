@@ -3,11 +3,15 @@
 usage, from the project folder: python docs/checks/code-authorship/count.py [commit]    (default: c7b57b93)
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import re
 import subprocess
-import sys
 from collections import Counter
-from pathlib import Path
 
 import pandas as pd
 

@@ -1,0 +1,3 @@
+true_gain,datasets,mean_gain,mean_gain_se,sd_gain,passes,passes_low,passes_high
+0.0,400,0.0,0.0,0.0,0.0,0.0,0.951
+2.0,400,1.999,0.032,0.641,100.0,99.049,100.0

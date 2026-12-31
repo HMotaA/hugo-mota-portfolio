@@ -12,8 +12,10 @@ better (section "A municipality's own history"). The 4 test departments,
 opened once afterwards, **question** that finding (step 9 below). The rule needed a gain of at least 0.5 points in
 mean absolute error with a 95% interval above zero. The best gain was +0.32 points (−0.13 to +0.72, 95% interval):
 "no detectable improvement at this sample size". How large a gain could it have detected? By simulation (computed
-after, 2026-12-16; last section), the rule finds a real gain 4 times in 5 only from **0.70 to 1.31 points**,
-depending on the model; the observed gains (+0.19 and +0.32) are well below that.
+after, 2026-12-16; section "What the comparison could detect"), the rule finds a real gain 4 times in 5 only from **0.70 to 1.31 points**,
+depending on the model; the observed gains (+0.19 and +0.32) are well below that. In simulations
+(exploratory, computed after, 2026-12-30, `docs/checks/design-power/`), if conditions act in a simple, straight-line way, a gain of 1.5 points would probably have been found and one of half a point in roughly 3 to 4 of 10 cases; for 1 point the answer runs from under half to nearly always, depending on assumptions.
+**So this argues against a large, simple gain, not against a small one, nor against one that comes only from conditions in combination (there, 1 point would be found in roughly 1 to 4 of 10 cases).**
 
 **Reading error** (M4, `docs/results-error-budget.md`, rule 5d6375d), for the finding that no model beat (b): Reading
 error: 0 of 200 draws changed a model input, and the claim held in 200 of 200. Not covered: table 16, the department
@@ -35,9 +37,19 @@ of held-out municipalities (89%). It does not cover the level: like every model,
 prediction is 1.28 points below the mean municipal share (calibration-in-the-large, below). Footnote added
 2026-12-15 (T-005); no number changed.
 
+**Model (c)'s row depends on how its graph rule is read** (added 2026-12-30, `docs/checks/fold-graph/`). The rule says that the graph of neighbours is "rebuilt over the training municipalities" in each fold, and not how.
+The published row uses the graph of all municipalities without the edges that touch one left out. The words also allow a new triangulation of the training municipalities. Both rows, the second exploratory and computed after:
+
+| (c) | MAE, points | MAE, household-weighted | Gain over (b), 95% interval | Slope | Coverage | Calibrated |
+|---|---|---|---|---|---|---|
+| **Edges dropped (published)** | 3.46 | 2.53 | −0.01 (−0.80 to +0.57) | 0.70 | 88% | no (slope) |
+| Triangulated again (computed after) | 3.24 | 2.16 | +0.20 (−0.13 to +0.52) | 0.87 | 88% | yes |
+
+**No model beats (b) by the 0.5-point bar in either reading.** That (c) is not calibrated does depend on the reading, and the new slope is loosely known (its interval, with departments resampled, is on the check's page). One fold holds more than all of the main run's gain in error; over the other 17 together the new graph is slightly worse (both computed after, from a cold audit). It is calibrated in 4 of 4 runs with the new triangulation and in none as published; the runs share most of their data, so this is close to one result. The study's own record from before any prediction ([D-20](data-decisions.md)) points to the published reading, though the rule does not say it. The published row stays the study's answer; the test departments were not predicted again.
+
 ## Reading
 
-- Base rate is 3.83%; a typical miss of 3.1 to 3.5 points is close to the rate itself. Once a department is
+- Base rate is 3.83%; a typical miss of 3.1 to 4.0 points is close to the rate itself. Once a department is
   unseen, the 2002 inputs account for little of how municipal emigration varies.
 - The richer models (c, d, e-linear) do better on the **household-weighted** score (2.3–2.5 vs 2.95 points): they
   fit large municipalities better. That score is secondary by pre-registration and decides nothing.
@@ -69,7 +81,7 @@ prediction is 1.28 points below the mean municipal share (calibration-in-the-lar
   municipal share, by 0.8 to 1.5 points in development: (a) −1.50, (b) −1.28, (c) −1.24, (d) −0.81, (e) −1.35,
   e_lineal −1.08. Household-weighted, the gaps are small (−0.45 to +0.19). The models fit the household rate (3.83%),
   but small municipalities have higher shares (mean municipal share 5.29%), so the municipality-weighted score
-  carries a level gap. This is part of every model's MAE, and it is the same for all.
+  carries a level gap. This is part of every model's MAE, and its size differs by model.
 - **What (c) predicts (D).** For a held-out department, (c) sets the department and municipality effects to zero.
   That predicts a typical municipality (median prediction 3.07%, against a median observed share of 3.26%), not the
   mean. It suits a median-type error such as MAE, but it is a different target from (b) and (d).
@@ -110,7 +122,7 @@ emigration; it agrees with the per-theme models only in pointing at geography an
 
 Rule committed before opening: `docs/rule-step9.md`. Each model was fitted once on all 266 development municipalities
 and scored on the 65 municipalities of San Marcos, El Progreso, Suchitepéquez and Baja Verapaz (test base rate
-4.82%, against 3.83% in development). With 4 departments there is no interval and no ranking (plan §5 step 9).
+4.82%, from the sealed file and not reproducible from a clone, against 3.83% in development). With 4 departments there is no interval and no ranking (plan §5 step 9).
 Source: `reports/prueba/` (`src/step9.py`, B-013).
 
 | Model | Test MAE, points (municipality-weighted) | Worst development department | Gain over (b) on test | Calibration slope ‡ | 90% coverage ‡ | Calibrated, all 65 |
@@ -205,6 +217,8 @@ fires; the minimum detectable effect (MDE) is the gain at which it fires in 80% 
   of (b)'s 3.45-point error, to be found reliably. Even if the observed gains were the true ones, the rule would have
   fired only 15% (boosting) to 20% (GP with the linear mean) of the time. "No model beat (b)" therefore says the
   design could not detect gains of the size seen; it does not show that the richer models do not help.
+- **The low end, 0.70, is optimistic** (added 2026-12-30, `docs/checks/design-power/`). The simulation above moves every error by the same amount, so the estimate is as noisy at a large gain as at none.
+  Refitting the models on simulated data gives, for e-linear, the model behind the 0.70, 0.95 points at the study's own noise, and 1.26 if the noise is left to grow with the gain as it does in the simulations (one program only).
 - The MDE exceeds the 0.5-point bar for every model. For most, the interval condition sets what can be detected. For
   e-linear, the best model, the bar matters as much: on the 251 shown rows the bar alone gives 0.70 points, the interval alone
   0.67 and both together 0.72, against 0.70 on all 266 (computed after, 2026-12-26; `docs/checks/second-look/detectable_gain.py`).
@@ -262,6 +276,8 @@ Gain over (b), earlier emigration alone, in points of mean absolute error:
 
 **Corrected on 2026-12-26** (`docs/checks/fit-audit/`, computed after): nine of the 162 fits of (c), (e) and (e-linear) in these runs had stopped before a better answer. The rows (c), (e) and (e-linear) are
 as published; the corrected rows have every fold at the best answer found (141 starts for each Gaussian process), and are the ones to read. No verdict changes. `reports/sensibilidad/` keeps the published values.
+
+**With the graph of (c) triangulated again** (computed after, 2026-12-30, `docs/checks/fold-graph/`) its gains are +0.12 (−0.19 to +0.46), +0.23 (−0.10 to +0.53) and +0.24 (−0.24 to +0.60), and it is calibrated in all three runs, where the published fits are not (the runs share most of their data, so this is close to one result). It still beats (b) in none.
 
 **"No model beat (b)" held in the three runs.** No gain reaches the 0.5-point bar with an interval above 0; the largest is
 0.35 (−0.23 to 0.86), model (e-linear) in the upper-bound run (published as 0.42, −0.08 to 0.86).

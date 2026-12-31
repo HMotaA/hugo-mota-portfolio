@@ -1,0 +1,15 @@
+icar SD over the whole country (centred) for within-department SD .76: 1.18
+exp50 SD over the whole country (centred) for within-department SD .76: 1.08
+exp150 SD over the whole country (centred) for within-department SD .76: 1.33
+Geography none -2 log REML 246.3 sds [0.84 0.9 ] {'dist_capital_km': (np.float64(0.04), np.float64(0.19)), 'dist_frontera_mx_km': (np.float64(-0.52), np.float64(0.21))}
+Geography icar -2 log REML 187.3 sds [0.01 0.23 0.87] {'dist_capital_km': (np.float64(0.63), np.float64(0.27)), 'dist_frontera_mx_km': (np.float64(-0.18), np.float64(0.3))}
+Geography exp50 -2 log REML 180.6 sds [0.49 0.4  0.69] {'dist_capital_km': (np.float64(0.2), np.float64(0.3)), 'dist_frontera_mx_km': (np.float64(-0.26), np.float64(0.32))}
+Geography exp150 -2 log REML 181.3 sds [0.52 0.33 0.7 ] {'dist_capital_km': (np.float64(0.23), np.float64(0.42)), 'dist_frontera_mx_km': (np.float64(-0.17), np.float64(0.42))}
+Urban none -2 log REML 230.1 sds [0.81 0.67] {'Urban__urbana': (np.float64(-0.29), np.float64(0.07))}
+Urban icar -2 log REML 178.2 sds [0.08 0.19 0.84] {'Urban__urbana': (np.float64(-0.27), np.float64(0.06))}
+Urban exp50 -2 log REML 169.8 sds [0.49 0.43 0.64] {'Urban__urbana': (np.float64(-0.28), np.float64(0.06))}
+Urban exp150 -2 log REML 170.8 sds [0.51 0.37 0.67] {'Urban__urbana': (np.float64(-0.29), np.float64(0.06))}
+Earlier none -2 log REML 247.3 sds [0.84 0.68] {'emig_previa_1992_2002_pct': (np.float64(0.72), np.float64(0.2))}
+Earlier icar -2 log REML 199.3 sds [0.04 0.28 0.87] {'emig_previa_1992_2002_pct': (np.float64(0.2), np.float64(0.21))}
+Earlier exp50 -2 log REML 189.7 sds [0.49 0.46 0.69] {'emig_previa_1992_2002_pct': (np.float64(0.32), np.float64(0.21))}
+Earlier exp150 -2 log REML 191.6 sds [0.52 0.39 0.71] {'emig_previa_1992_2002_pct': (np.float64(0.21), np.float64(0.21))}

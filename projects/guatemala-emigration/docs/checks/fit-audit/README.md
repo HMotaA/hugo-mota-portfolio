@@ -72,7 +72,8 @@ only. It was interrupted twice by the network and once by a power cut; every res
 | Now, after a second reader's check and with the pages corrected | 656 | 0 | 71 | 16 |
 | Then, with the 22 fits of `docs/checks/part4-jackknife` (P4J-*) | 678 | 0 | 71 | 16 |
 | Then, with 36 fits of `docs/checks/finding3` (F3-*) and 14 of `docs/checks/part4-coverage` (P4C-*) | 728 | 0 | 71 | 16 |
-| The table now, with 14 fits of `docs/checks/committee` (CM-*), 4 rows of `docs/checks/part3-lean` (P3L-*) and 2 of `docs/checks/gp-starts` (GPS-*), 2026-12-28 | 748 | 0 | 71 | 16 |
+| Then, with 14 fits of `docs/checks/committee` (CM-*), 4 rows of `docs/checks/part3-lean` (P3L-*) and 2 of `docs/checks/gp-starts` (GPS-*), 2026-12-28 | 748 | 0 | 71 | 16 |
+| The table now, with 2 fits of `docs/checks/holm-spread` (HS-*), 72 of `docs/checks/fold-graph` (FG-*) and 8 of `docs/checks/neighbour-intervals` (NI-*), 2026-12-31 | 830 | 0 | 71 | 16 |
 
 Some open rows stood for 12 or 18 fits, so the totals differ. The third line moves three fits: GP-MH-e_lineal-20 (below); (c+h) without department 3, `ok` by the
 rule but with a department SD near 0 that the check does not confirm (0.003 against 0.055, 0.015 units); and P4-run-b, whose row is now the same call on new draws.
@@ -132,8 +133,12 @@ which the interval gate reads.
 Order of work, changed from the rule: the household stability, the first refits of Part 4 and part of the refits with a map term were run
 before the rest of the 200 subsets, because each closes a row and the subsets only add to one.
 
-**`scripts/fit_gate.py` passes:** the 14 wrong rows are `corrected`, each naming its page and section. `inventory.py` also names 7
-files added after the first round that RULE.md does not assign (`src/fits.py`, and the fitters of part4-replication, part4-robustness and part4-variance).
+**`scripts/fit_gate.py` passes:** the 14 wrong rows are `corrected`, each naming its page and section.
+**Later files (up to 2026-12-31):** `inventory.py` finds 134 files with a fitting call. The rule's plan covers 86. The other 48 were added after it, and RULE.md names them in dated notes: 29 up to
+2026-12-29, 18 on 2026-12-30 and 1 on 2026-12-31. This audit read fits of 15 of the 48, which have rows in `fits.csv`: `part4-coverage/fitter.py`, `part4-replication/fitter.py`, `part4-variance/search.R`, `finding3/hier.py`,
+`committee/fitter.py`, `gp-starts/run.py`, `part3-lean/homes.py`, `part3-lean/munis.py`, `holm-spread/multilevel.py`, `holm-spread/second_fit.R`, `fold-graph/graph_fits.py`, `fold-graph/second_start.R`,
+`neighbour-intervals/methods.py`, `neighbour-intervals/second_fit.R` and `neighbour-intervals/audit/mysim.py`. **The other 33 were never audited here.** What was checked about
+their fits, if anything, is in the page of their own folder. `inventory.py` stops with an error at a file that RULE.md does not name.
 
 ### Edits of the second round (made on 2026-12-26; the published numbers stay beside the corrected ones)
 

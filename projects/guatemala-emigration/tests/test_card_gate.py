@@ -59,3 +59,34 @@ def test_every_listed_fail_is_a_fail_on_its_card() -> None:
         card = (ROOT / f"docs/ds-audit-{name}.md").read_text(encoding="utf-8")
         fails = set(re.findall(r"^\| (\w+) [^|]*\| \**fail\** \|", card, flags=re.M))
         assert fails == set(listed.get(f"ds-audit-{name}.md", {})), name
+
+
+OLD_CARDS = ["parts1-3", "part3-households"]  # written before the checker's layout, which they fail: no card gate
+
+
+def bad_verdicts(card: str) -> list[str]:
+    """Return the rows of an old card whose verdict opens with anything but pass, flag, not applicable or done."""
+    rows = re.findall(r"^\| ([A-G]\d?[ab]?)\b[^|]*\| ([^|]*)\|", card, flags=re.M)
+    assert rows, "no row was read: the layout changed"
+    return [row for row, verdict in rows if not re.match(r"\**(pass|flag|not applicable|n/a|done)\b", verdict)]
+
+
+@pytest.mark.parametrize("name", OLD_CARDS)
+def test_no_old_card_has_a_failed_row(name: str) -> None:
+    card = (ROOT / f"docs/ds-audit-{name}.md").read_text(encoding="utf-8")
+    audit = card.partition("| Check | Verdict |")[2].partition("\n\n")[0]
+    assert len(re.findall(r"^\| [A-G]", audit, flags=re.M)) > 20
+    assert bad_verdicts(audit) == []
+
+
+@pytest.mark.parametrize("verdict", ["FAIL", "**fail**", "fail, disclosed", "", "open"])
+def test_a_failed_row_on_an_old_card_is_seen(verdict: str) -> None:
+    assert bad_verdicts(f"| A1 one | pass | x |\n| D1 two | {verdict} | x |\n") == ["D1"]
+    assert bad_verdicts("| D1 two | pass (was: fail) | x |\n| E1 three | **flag, disclosed** | x |\n") == []
+
+
+def test_every_card_is_gated_or_listed() -> None:
+    gates = (ROOT / ".gates").read_text(encoding="utf-8")
+    cards = {p.name for p in (ROOT / "docs").glob("ds-audit-*.md")}
+    gated = {c for c in cards if re.search(rf"^[^#\n]*card_(gate|check)\.py docs/{re.escape(c)}", gates, flags=re.M)}
+    assert cards - gated == {f"ds-audit-{name}.md" for name in OLD_CARDS}

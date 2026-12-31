@@ -28,7 +28,7 @@ export type GapClass = "more" | "less" | "none";
 
 export interface Gap {
   nivel: number;
-  /** nombre only where clase is more or less; a hidden municipality is never named. */
+  /** In this file nombre is given only where clase is more or less; it is null for a hidden municipality. */
   municipios: { id: number; nombre: string | null; clase: GapClass | null; prueba: boolean }[];
   conteos: { more: number; less: number; none: number; hidden: number };
 }

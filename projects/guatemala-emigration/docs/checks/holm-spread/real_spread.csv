@@ -1,0 +1,4 @@
+interval,estimate,low,high
+by simulation (main),0.235,0.166,0.326
+profile,0.235,0.165,0.315
+"by simulation, neighbours alike (added after)",0.235,0,0.327

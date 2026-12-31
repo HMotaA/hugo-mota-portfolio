@@ -119,12 +119,15 @@ def test_check_prereg_planted_differences_fail(tmp_path: Path, old: str, new: st
     assert cp.main([str(_tree(tmp_path, CONFIG, GOOD.replace(old, new)))]) == 1
 
 
-def test_check_prereg_lists_undeclared_bars(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    """Config bars with no prereg yet are INFO, not a failure."""
-    assert cp.main([str(_tree(tmp_path, CONFIG, None))]) == 0
+def test_check_prereg_undeclared_bars_fail(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Bars that no prereg declares fail, also when only one of two blocks was deleted."""
+    assert cp.main([str(_tree(tmp_path, CONFIG, None))]) == 1
     out = capsys.readouterr().out
-    assert "INFO  config/reader.yaml bars" in out
-    assert "INFO  config/reader.yaml explainer.bars" in out
+    assert "FAIL  config/reader.yaml bars: no prereg declares" in out
+    assert "FAIL  config/reader.yaml explainer.bars: no prereg declares" in out
+    (tmp_path / "docs/prereg-reader.md").write_text(GOOD[: GOOD.rindex("```yaml")])
+    assert cp.main([str(tmp_path)]) == 1
+    assert "PASS" not in capsys.readouterr().out
 
 
 def test_check_prereg_a_block_it_cannot_read_fails(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

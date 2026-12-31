@@ -11,9 +11,10 @@ export function departmentWords(d: BoardRow): string {
   return `${d.nombre}, ${formatRate(d.porcentaje)} of households had someone who left, 2008–2018`;
 }
 
-/** The same share beside the gap map, whose key and text already give the years. */
+/** The same share beside the gap map, whose key and text already give the years. It says "department": the map is of
+    municipalities there, and their names are in the table. */
 export function shortWords(d: BoardRow): string {
-  return `${d.nombre}: someone left ${formatRate(d.porcentaje)} of households`;
+  return `${d.nombre} department: ${formatRate(d.porcentaje)} of households had someone who left`;
 }
 
 /** The place in the list a key moves to, null for a key the map leaves alone; -1 stands for no department yet. */

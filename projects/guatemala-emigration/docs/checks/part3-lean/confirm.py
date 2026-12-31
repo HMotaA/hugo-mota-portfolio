@@ -5,11 +5,15 @@ Prints, for each family of 19 fits (all departments, and without each one), the 
 and writes rows.csv in SCRATCH, ready for docs/checks/fit-audit/fits.csv.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import csv
 import json
-import sys
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 
 sys.path[:0] = [".", str(Path(__file__).parent)]
 import homes
@@ -67,6 +71,7 @@ def one(args: tuple[str, str, int]) -> tuple[float, float]:
 
 def main() -> None:
     """Search again for every family; write the rows."""
+    plain_errors.need(Path(sys.argv[1]).expanduser() / "homes.parquet")  # before the municipal searches
     with Path("docs/checks/fit-audit/fits.csv").open(encoding="utf-8", newline="") as f:
         names = next(csv.reader(f))
     rows, page = [], "docs/checks/part3-lean/README.md"

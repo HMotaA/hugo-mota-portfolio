@@ -3,10 +3,14 @@
 Run from the project root after `people_target.py real`: .venv/bin/python docs/checks/people-target/warning_check.py
 """
 
-import os
 import sys
-import warnings
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import os
+import warnings
 
 import numpy as np
 import pandas as pd

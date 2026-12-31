@@ -4,11 +4,15 @@ Run from the project root: .venv/bin/python docs/checks/part4-robustness/cells.p
 Writes one parquet file per run in SCRATCH (outside the repository), skipping those already there. Prints totals only.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import csv
 import json
 import os
-import sys
-from pathlib import Path
 
 import duckdb
 import numpy as np

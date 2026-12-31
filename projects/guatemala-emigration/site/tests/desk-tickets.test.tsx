@@ -37,13 +37,12 @@ describe("words", () => {
 
   it("states the run, the bars it missed and how the answers were chosen", () => {
     expect(deskLine(desk)).toBe(
-      "These 12 answers were recorded from the one sealed run of the study's assistant (a local AI model, run once on questions kept closed until then), which missed 4 of the 7 " +
+      "Not a live assistant: these 12 answers were recorded from the one sealed run of the study's assistant (a local AI model, run once on questions kept closed until then), which missed 4 of the 7 " +
         "bars set before it ran (missed: exact numbers, right sources, following the wording rules and a valid answer format every " +
-        "time). They were chosen from the 60 of 80 answers that passed every automatic check, and each one is shown as recorded, except where it is marked “Reworded”: there, database queries and Spanish field names are put in plain words, a Spanish check status is translated, and a document section goes by its name. This changes 2 of the questions too. The 20 that failed are not shown.",
+        "time). Always refusing would have passed four of the seven. A fault in the program may explain some of the 5 answers without a valid format. The answers shown come from the 60 of 80 that passed every automatic check; the 20 that failed are not shown. Answers marked “Reworded” have field names and queries put in plain words, sometimes in the question too.",
     );
     expect(deskLine({ nota: "no bars", barras_fallidas: [], respuestas: desk.respuestas.slice(0, 2) })).toBe(
-      "These 2 answers were recorded from the one sealed run of the study's assistant (a local AI model, run once on questions kept closed until then). They were chosen from the 60 of 80 " +
-        "answers that passed every automatic check, and each one is shown as recorded, except where it is marked “Reworded”: there, database queries and Spanish field names are put in plain words, a Spanish check status is translated, and a document section goes by its name. The 20 that failed are not shown.",
+      "Not a live assistant: these 2 answers were recorded from the one sealed run of the study's assistant (a local AI model, run once on questions kept closed until then). The answers shown come from the 60 of 80 that passed every automatic check; the 20 that failed are not shown. Answers marked “Reworded” have field names and queries put in plain words.",
     );
   });
 
@@ -138,11 +137,11 @@ describe("AnswerPanel", () => {
     const { container } = render(<AnswerPanel answer={byId("q038")} />);
     const note = container.querySelector(".desk-note");
     expect(note?.textContent).toBe(
-      "Editor's note: This total covers the 18 development departments only: the 4 test departments are not in the " +
+      "Editor's note: This total covers only the 18 departments used to build the models: the 4 test departments are not in the " +
         "table it was read from, and women whose year of leaving was not declared are not counted.",
     );
     expect(note?.previousElementSibling?.textContent).toBe(byId("q038").answer_short);
-    expect(desk.respuestas.filter((a) => a.nota_editor !== null).map((a) => a.qid)).toEqual(["q038", "q030"]);
+    expect(desk.respuestas.filter((a) => a.nota_editor !== null).map((a) => a.qid)).toEqual(["q020", "q038", "q030"]);
     cleanup();
     expect(render(<AnswerPanel answer={byId("q037")} />).container.querySelector(".desk-note")).toBeNull();
   });

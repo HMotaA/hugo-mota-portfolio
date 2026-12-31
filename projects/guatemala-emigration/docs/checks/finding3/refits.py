@@ -4,6 +4,10 @@ Run from the project root after hier.py and fits.py: .venv/bin/python docs/check
 """
 
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
 
 sys.path.insert(0, "docs/checks/finding3")
 import common as c
@@ -27,9 +31,22 @@ def quick(target: str, held: tuple[int, ...]) -> dict[str, pd.Series]:
     }
 
 
+def inputs(depts: list[int]) -> list[Path]:
+    """Return the files of hier.py, fits.py and fixed.py that this script needs; (c) without two departments is optional."""
+    folds = [("main", m, (g,)) for m in ("H", "H0") for g in depts]
+    folds += [("main", m, (g, h)) for m in ("d", "e", "e_lineal", "H") for g in depts for h in depts if g < h]
+    folds += [(t, m, (g,)) for t in list(fits.TARGETS)[1:] for m in [*c.RICH, "H"] for g in depts]
+    return [c.WORK / "measures_full.csv", *(saved(*fold) for fold in folds)]
+
+
+def saved(target: str, model: str, held: tuple[int, ...]) -> Path:
+    """Return where one saved fold is."""
+    return c.WORK / "folds" / f"{target}_{model}_{'_'.join(f'{h:02d}' for h in held)}.csv"
+
+
 def read(target: str, model: str, held: tuple[int, ...]) -> pd.Series | None:
     """Return one saved fold as shares by municipality, or None when it was not run."""
-    path = c.WORK / "folds" / f"{target}_{model}_{'_'.join(f'{h:02d}' for h in held)}.csv"
+    path = saved(target, model, held)
     return pd.read_csv(path).set_index("muni_2002")["pred"] if path.exists() else None
 
 
@@ -174,6 +191,7 @@ def main() -> None:
     w17, w18 = c.weights(17), c.weights(18)
     x = c.wide(pd.read_csv(fixed.PUBLISHED + "predicciones.csv"))
     depts = sorted(int(d) for d in x["departamento"].unique())
+    plain_errors.need(*inputs(depts))  # before any table is written
     for m in ("H", "H0"):
         x[m] = x["muni_2002"].map(pd.concat([read("main", m, (g,)) for g in depts]))
     worlds = pair_table(x, depts, ["a", "b", *c.RICH, "H"])

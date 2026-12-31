@@ -2,14 +2,13 @@
 import type { Manifest as ManifestData } from "../data/types";
 import { LoadStatus, useRetryFocus } from "../data/LoadStatus";
 import { useJsonFile } from "../data/useJsonFile";
-import { ECOLOGICAL, REPO } from "../map/ScrollMap";
+import { ECOLOGICAL, GROUPS, REPO } from "../map/ScrollMap";
 import "./manifest.css";
-import { largestGroupLine, ManifestTable, SEX_GAP_NOTE, SizeWarning } from "./ManifestTable";
+import { largestGroupLine, ManifestTable, SEX_GAP_NOTE, SEX_GAP_SOURCE, SizeWarning } from "./ManifestTable";
 
 export const MANIFEST_PATH = "data/manifiesto.json";
 // The loading manifest keeps the final height: one blank row per group.
 export const BLANK_ROWS = 10;
-export const SUPPRESSION_RULE = `${REPO}/blob/feat/guatemala-emigration/projects/guatemala-emigration/src/suppress.py`;
 
 /** The manifest section: the groups and the size warning once loaded, blank rows while loading, a message otherwise. */
 export function Manifest({ base }: { base: string }) {
@@ -33,8 +32,8 @@ export function Manifest({ base }: { base: string }) {
       ) : null}
       {state.status === "empty" ? (
         <p className="manifest-message">
-          No group meets the publication rule, so the manifest is empty. The rule is in{" "}
-          <a href={SUPPRESSION_RULE}>the suppression code</a>.
+          The data for this section is missing from this build, so the manifest cannot be shown. The tables behind it are
+          in the <a href={REPO}>project repository</a>.
         </p>
       ) : null}
       {state.status === "error" ? (
@@ -49,8 +48,11 @@ export function Manifest({ base }: { base: string }) {
         <>
           <p className="manifest-lead">{largestGroupLine(state.data)}</p>
           <ManifestTable manifest={state.data} />
-          <p className="sex-gap">{SEX_GAP_NOTE}</p>
+          <p className="sex-gap">
+            {SEX_GAP_NOTE} <a href={SEX_GAP_SOURCE}>Every source and its figures</a>.
+          </p>
           <SizeWarning rows={state.data.tamano} />
+          <p className="group-note">{GROUPS}</p>
         </>
       ) : null}
       <p className="ecological">{ECOLOGICAL}</p>

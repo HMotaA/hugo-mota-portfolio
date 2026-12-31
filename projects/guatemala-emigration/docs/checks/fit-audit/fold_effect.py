@@ -4,13 +4,18 @@ Usage, from the project root, after mixed.py: .venv/bin/python docs/checks/fit-a
 Error and gain over (b) come from the error sums of the 18 folds (published calls and best fits). mgcv itself is then
 started from the better SDs, as a third opinion on the criterion. Aggregates only.
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402, S603
 
 import json
 import subprocess
-import sys
 import tempfile
-from pathlib import Path
 
 sys.path[:0] = [".", "docs/checks/fit-audit"]
 import jobs as jb

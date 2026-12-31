@@ -1,0 +1,85 @@
+## B line:0 n 320 MAE b 3.82 sec 5.3
+   any of 5 2.8% (1.5-5.3)
+   any of 4 without (a) 2.8% (1.5-5.3)
+   multilevel or boosting 1.6% (0.7-3.6)
+   any of 5, interval alone 5.9% (3.8-9.1)
+   a 0.0% (0.0-1.2) mean gain -0.62 sd 0.57
+   multilevel 1.2% (0.5-3.2) mean gain -0.03 sd 0.33
+   boosting 0.3% (0.1-1.7) mean gain -0.21 sd 0.32
+   GP 0.3% (0.1-1.7) mean gain -0.17 sd 0.42
+   GP-linear 0.9% (0.3-2.7) mean gain -0.06 sd 0.31
+   true coefficients 10.3% (7.4-14.1) mean gain 0.22 sd 0.38
+
+## B line:0.5 n 320 MAE b 3.82 sec 7.3
+   any of 5 44.1% (38.7-49.5)
+   any of 4 without (a) 44.1% (38.7-49.5)
+   multilevel or boosting 38.1% (33.0-43.6)
+   any of 5, interval alone 64.1% (58.7-69.1)
+   a 0.0% (0.0-1.2) mean gain -0.63 sd 0.60
+   multilevel 36.9% (31.8-42.3) mean gain 0.49 sd 0.57
+   boosting 9.4% (6.6-13.1) mean gain 0.15 sd 0.46
+   GP 18.1% (14.3-22.7) mean gain 0.22 sd 0.61
+   GP-linear 20.0% (16.0-24.7) mean gain 0.28 sd 0.54
+   true coefficients 57.8% (52.3-63.1) mean gain 0.73 sd 0.55
+
+## B line:1 n 320 MAE b 3.78 sec 9.3
+   any of 5 85.0% (80.7-88.5)
+   any of 4 without (a) 85.0% (80.7-88.5)
+   multilevel or boosting 80.6% (75.9-84.6)
+   any of 5, interval alone 93.8% (90.5-95.9)
+   a 0.0% (0.0-1.2) mean gain -0.67 sd 0.67
+   multilevel 79.1% (74.3-83.2) mean gain 1.05 sd 0.66
+   boosting 34.7% (29.7-40.1) mean gain 0.48 sd 0.53
+   GP 64.7% (59.3-69.7) mean gain 0.80 sd 0.73
+   GP-linear 59.7% (54.2-64.9) mean gain 0.73 sd 0.70
+   true coefficients 90.6% (86.9-93.4) mean gain 1.21 sd 0.66
+
+## B line:1.5 n 320 MAE b 3.77 sec 12.0
+   any of 5 99.7% (98.3-99.9)
+   any of 4 without (a) 99.7% (98.3-99.9)
+   multilevel or boosting 98.8% (96.8-99.5)
+   any of 5, interval alone 99.7% (98.3-99.9)
+   a 0.0% (0.0-1.2) mean gain -0.59 sd 0.56
+   multilevel 98.8% (96.8-99.5) mean gain 1.58 sd 0.70
+   boosting 71.9% (66.7-76.5) mean gain 0.87 sd 0.51
+   GP 90.6% (86.9-93.4) mean gain 1.40 sd 0.73
+   GP-linear 85.3% (81.0-88.8) mean gain 1.26 sd 0.70
+   true coefficients 100.0% (98.8-100.0) mean gain 1.72 sd 0.70
+
+## B prod:1 n 320 MAE b 3.82 sec 7.2
+   any of 5 35.0% (30.0-40.4)
+   any of 4 without (a) 35.0% (30.0-40.4)
+   multilevel or boosting 5.6% (3.6-8.7)
+   any of 5, interval alone 45.3% (39.9-50.8)
+   a 0.0% (0.0-1.2) mean gain -0.64 sd 0.59
+   multilevel 2.5% (1.3-4.9) mean gain -0.05 sd 0.51
+   boosting 3.4% (1.9-6.0) mean gain -0.03 sd 0.58
+   GP 26.9% (22.3-32.0) mean gain 0.41 sd 0.77
+   GP-linear 25.3% (20.9-30.3) mean gain 0.39 sd 0.61
+   true coefficients 84.7% (80.3-88.2) mean gain 1.34 sd 1.11
+
+## B rand:0 n 320 MAE b 3.53 sec 5.5
+   any of 5 41.9% (36.6-47.3)
+   any of 4 without (a) 41.9% (36.6-47.3)
+   multilevel or boosting 9.7% (6.9-13.4)
+   any of 5, interval alone 82.5% (78.0-86.3)
+   a 0.0% (0.0-1.2) mean gain -0.75 sd 0.50
+   multilevel 0.3% (0.1-1.7) mean gain 0.01 sd 0.14
+   boosting 9.7% (6.9-13.4) mean gain 0.23 sd 0.32
+   GP 41.9% (36.6-47.3) mean gain 0.52 sd 0.38
+   GP-linear 10.9% (8.0-14.8) mean gain 0.24 sd 0.29
+   multilevel+dept effect 37.2% (32.1-42.6) mean gain 0.49 sd 0.37
+   true coefficients 0.0% (0.0-1.2) mean gain -0.07 sd 0.18
+   any of 5 or dept effect 44.4% (39.0-49.9)
+ interval by municipality
+   any of 5 41.9% (36.6-47.3)
+   any of 4 without (a) 41.9% (36.6-47.3)
+   multilevel or boosting 14.7% (11.2-19.0)
+   any of 5, interval alone 86.6% (82.4-89.9)
+   a 0.0% (0.0-1.2) mean gain -0.75 sd 0.50
+   multilevel 0.6% (0.2-2.2) mean gain 0.01 sd 0.14
+   boosting 14.7% (11.2-19.0) mean gain 0.23 sd 0.32
+   GP 41.9% (36.6-47.3) mean gain 0.52 sd 0.38
+   GP-linear 14.7% (11.2-19.0) mean gain 0.24 sd 0.29
+   multilevel+dept effect 37.8% (32.7-43.2) mean gain 0.49 sd 0.37
+   any of 5 or dept effect 44.4% (39.0-49.9)

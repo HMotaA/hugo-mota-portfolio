@@ -3,6 +3,7 @@
 # (they skip with a reason), the data checksums, the suppression audit, the contract
 # schemas and the prereg bars. The site has its own workflow (guatemala-emigration-site.yml). The tests of the secret
 # scan (scripts/scan_secrets.py) live in this project, so a change to it runs them too.
+# So does a change to any workflow: a test here checks that no other one can put the site online.
 name: guatemala-emigration
 
 on:
@@ -10,16 +11,12 @@ on:
     paths:
       - "projects/guatemala-emigration/**"
       - "scripts/scan_secrets.py"
-      - ".github/workflows/secrets.yml"
-      - ".github/workflows/guatemala-emigration.yml"
-      - ".github/workflows/guatemala-emigration-site.yml"
+      - ".github/workflows/*"
   pull_request:
     paths:
       - "projects/guatemala-emigration/**"
       - "scripts/scan_secrets.py"
-      - ".github/workflows/secrets.yml"
-      - ".github/workflows/guatemala-emigration.yml"
-      - ".github/workflows/guatemala-emigration-site.yml"
+      - ".github/workflows/*"
   workflow_dispatch:
 
 permissions:
@@ -33,10 +30,10 @@ jobs:
       run:
         working-directory: projects/guatemala-emigration
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.14"
           cache: pip

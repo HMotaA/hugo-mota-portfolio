@@ -106,7 +106,11 @@ def ask(
     chat_fn: Callable[[dict[str, Any]], dict[str, Any]],
     as_of: str,
 ) -> dict[str, Any]:
-    """Run one question through the model and its tools; return the answer and its trace."""
+    """Run one question through the model and its tools; return the answer, its trace and the model's last message.
+
+    A model that asks for more tools than the limit gets LIMIT_NOTE and one last turn without tools. Until 2026-12-30
+    the loop could end before the note was sent (docs/results-agent.md, section 2).
+    """
     key = hashlib.sha256(f"{question['id']}|{question['question']}".encode()).hexdigest()[:16]
     calls: dict[str, Any] = {}
     base: dict[str, Any] = {
@@ -121,17 +125,14 @@ def ask(
         {"role": "user", "content": question["question"]},
     ]
     final = None
+    last: dict[str, Any] = {}
+    payload = {"model": cfg["model"], "temperature": cfg["temperature"], "messages": messages}
+    tools = {"tools": cfg["tool_specs"]}
     try:
-        for _ in range(cfg["max_tool_calls"] + 1):
-            msg = chat_fn(
-                {
-                    "model": cfg["model"],
-                    "temperature": cfg["temperature"],
-                    "messages": messages,
-                    "tools": cfg["tool_specs"],
-                }
-            )
-            if not msg.get("tool_calls"):
+        for _ in range(cfg["max_tool_calls"] + 2):  # each turn uses a call or meets the limit, then the last turn
+            msg = chat_fn(payload | tools)
+            last = {"content": msg.get("content"), "tool_calls": msg.get("tool_calls")}
+            if not msg.get("tool_calls") or not tools:
                 final = parse_final(msg.get("content") or "")
                 break
             messages.append({"role": "assistant", "content": msg.get("content") or "", "tool_calls": msg["tool_calls"]})
@@ -143,15 +144,17 @@ def ask(
                     out = {"citation_id": cid} | run_tool(fn["name"], fn["arguments"], ctx)
                     args = parse_final(fn["arguments"]) or {}
                     calls[cid] = (fn["name"], args, out)
+                else:
+                    tools = {}
                 messages.append({"role": "tool", "tool_call_id": tc["id"], "content": json.dumps(out, default=str)})
         base["pipeline"]["tool_calls"] = len(calls)
-        return {"answer": finish(final, base, calls, question["question"]), "trace": calls}
+        return {"answer": finish(final, base, calls, question["question"]), "trace": calls, "last_message": last}
     except OSError:
         reason = "generator_unavailable"
     except BAD_REPLY:
         reason = "invalid_output"
     base["pipeline"]["tool_calls"] = len(calls)
-    return {"answer": refusal(base, reason), "trace": calls}
+    return {"answer": refusal(base, reason), "trace": calls, "last_message": last}
 
 
 def main(argv: list[str] | None = None) -> int:

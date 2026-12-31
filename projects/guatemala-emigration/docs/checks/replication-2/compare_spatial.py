@@ -1,6 +1,12 @@
 """Second step, after opening the published tables: k = 5 graph with the study's 100 km cap, and the study's own 200
 department subsets, against reports/espacial_estabilidad/."""
+
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 from laml import *
 from multiprocessing import Pool
 sys.path.insert(0, str(ROOT))

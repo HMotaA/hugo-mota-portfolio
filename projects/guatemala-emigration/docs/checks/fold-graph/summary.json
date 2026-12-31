@@ -1,0 +1,38 @@
+{
+ "starts": {
+  "base": {
+   "folds": 18,
+   "largest_move_points": 0.0022,
+   "folds_that_part": 0,
+   "folds_where_far_start_is_better": 0
+  },
+  "sin_divididos": {
+   "folds": 18,
+   "largest_move_points": 0.0018,
+   "folds_that_part": 0,
+   "folds_where_far_start_is_better": 0
+  },
+  "ventana_2009": {
+   "folds": 18,
+   "largest_move_points": 0.0014,
+   "folds_that_part": 0,
+   "folds_where_far_start_is_better": 0
+  },
+  "cota_superior": {
+   "folds": 18,
+   "largest_move_points": 0.4306,
+   "folds_that_part": 1,
+   "folds_where_far_start_is_better": 1
+  }
+ },
+ "one_fold_holds_nine_tenths": true,
+ "spearman_loss_and_change": -0.22,
+ "edges_dropped": [
+  640,
+  710
+ ],
+ "edges_again": [
+  682,
+  756
+ ]
+}

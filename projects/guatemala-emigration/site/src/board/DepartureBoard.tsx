@@ -20,17 +20,22 @@ export function boardRows(board: Board): BoardRow[] {
   return [...board.departamentos].sort((a, b) => b.porcentaje - a.porcentaje || a.nombre.localeCompare(b.nombre, "es"));
 }
 
-/** The line under the board: the national rate with its base, what "near" means and why it is probably too low. */
+/** The department's name; the one called like the country says that it is the department. */
+export function departmentName(nombre: string): string {
+  return nombre === "Guatemala" ? "Guatemala (department)" : nombre;
+}
+
+/** The line under the board: the rate of all published municipalities with its base, what "near" means and why it is probably too low. */
 export function nationalLine(board: Board): string {
   const n = board.nacional;
   return (
-    `National rate: ${formatRate(n.porcentaje)} of households (${N.format(n.hogares_emigrante)} of ` +
-    `${N.format(n.hogares)} in published municipalities). Near means within ${N.format(board.cerca_puntos)} percentage point of it. ` +
+    `All published municipalities: ${formatRate(n.porcentaje)} of households (${N.format(n.hogares_emigrante)} of ` +
+    `${N.format(n.hogares)}). Each department's share also covers only its published municipalities. Near means within ${N.format(board.cerca_puntos)} percentage point of ${formatRate(n.porcentaje)}. ` +
     "Probably too low: households that left whole and emigrants with no declared year are not counted."
   );
 }
 
-/** The board as a table: department, share, households with someone who left and status, one row per department. */
+/** The board as a table: department, share, households with someone who left and how the share compares with all published municipalities, one row per department. */
 export function DepartureBoard({ board }: { board: Board }) {
   return (
     <TableScroll labelledBy="board-caption">
@@ -45,13 +50,13 @@ export function DepartureBoard({ board }: { board: Board }) {
             <th scope="col" className="board-count">
               With someone who left
             </th>
-            <th scope="col">Status</th>
+            <th scope="col">vs {formatRate(board.nacional.porcentaje)}</th>
           </tr>
         </thead>
         <tbody>
           {boardRows(board).map((r, i) => (
             <tr key={r.id} className="board-row" style={{ animationDelay: `${i * ROW_DELAY_MS}ms` }}>
-              <th scope="row">{r.nombre}</th>
+              <th scope="row">{departmentName(r.nombre)}</th>
               <td>{formatRate(r.porcentaje)}</td>
               <td className="board-count">{N.format(r.hogares_emigrante)} households</td>
               <td>{STATUS_WORDS[r.estado]}</td>

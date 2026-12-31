@@ -6,10 +6,14 @@ Run from the project root:
   .venv/bin/python docs/checks/municipal-history/predict.py tables   (scores and gains)
 """
 
-import os
 import sys
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import os
+from concurrent.futures import ProcessPoolExecutor
 
 os.environ.update(dict.fromkeys(["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
                                  "VECLIB_MAXIMUM_THREADS"], "1"))
@@ -157,6 +161,7 @@ def own_gains(pred: pd.DataFrame) -> list[pd.DataFrame]:
 def tables() -> None:
     """Check fold 1 against the published predictions; write scores and gains over (b) and over (h)."""
     pub = pd.read_csv(PUBLISHED)
+    plain_errors.files(c.WORK / "folds", "*_published.csv")
     check_published(pub)
     quick = pd.read_csv(c.WORK / "fast.csv")
     scores, gains = [], []

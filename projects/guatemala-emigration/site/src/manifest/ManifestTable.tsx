@@ -2,6 +2,7 @@
 // household-size warning under it. Every number is read from data/manifiesto.json.
 import { ScrollCaption, TableScroll } from "../data/TableScroll";
 import type { Manifest, ManifestGroup, SizeRow } from "../data/types";
+import { REPO } from "../map/ScrollMap";
 
 export const SEX_WORDS: Record<ManifestGroup["sexo"], string> = { hombre: "Men", mujer: "Women" };
 export const AGE_WORDS: Record<string, string> = {
@@ -20,7 +21,8 @@ export const HIDDEN = "too few to publish";
 
 /** What the table by sex cannot show: outside sources disagree on the size of the gap between men and women (docs/checks/external-validation). */
 export const SEX_GAP_NOTE =
-  "Fewer women than men left, by an uncertain margin. Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. That 0.23 takes the 18 departments together, so those with more departures weigh more; in the average department the model's odds were 0.25 times (0.19 to 0.34). One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance survey do not clearly point to a narrower gap: counting everyone that each of them covers, they give 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference.";
+  "Fewer women than men left, by an uncertain margin. Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018). Outside sources, which do not count the same people, give 0.10 to 0.59: a wider gap or a narrower one. We lean towards the US survey, which gives a narrower gap (0.45 or 0.59; groups chosen after the figures were read), a judgement. We cannot tell whether households that left whole explain the difference. The census of 2002 listed a larger share of women, 42.6% against 21.5% in our 2018 tables, but its question was different (added after the results, from outside sources).";
+export const SEX_GAP_SOURCE = `${REPO}/blob/main/projects/guatemala-emigration/docs/checks/external-validation/README.md`;
 
 const N = new Intl.NumberFormat("en-US");
 
@@ -29,15 +31,18 @@ export function groupLabel(g: ManifestGroup): string {
   return `${SEX_WORDS[g.sexo]}, ${AGE_WORDS[g.edad] ?? g.edad} at leaving`;
 }
 
-/** The sentence over the table: the largest group by its count over the declared years, and the total there. */
+/** The sentence over the table: the largest group by its count over the declared years, and the total there; a second
+    one when a count in those years is hidden, since it is then missing from the total. */
 export function largestGroupLine(m: Manifest): string {
   const declared = (g: ManifestGroup) =>
     m.periodos.reduce((s, p, i) => (p === "no_declarado" ? s : s + (g.conteos[i] ?? 0)), 0);
   const top = m.grupos.reduce((a, b) => (declared(b) > declared(a) ? b : a));
   const total = m.grupos.reduce((s, g) => s + declared(g), 0);
+  const hidden = m.grupos.some((g) => m.periodos.some((p, i) => p !== "no_declarado" && (g.conteos[i] ?? null) === null));
   return (
     `${groupLabel(top)} are the largest group: ${N.format(declared(top))} of the ${N.format(total)} people ` +
-    `who left in 2008 to 2018 and were still abroad in 2018, in the ${m.departamentos} departments shown.`
+    `who left in 2008 to 2018 and were still abroad in 2018, in the ${m.departamentos} departments shown.` +
+    (hidden ? " Counts that are too few to publish are left out, so the total is too low." : "")
   );
 }
 

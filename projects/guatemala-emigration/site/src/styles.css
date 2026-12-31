@@ -333,3 +333,23 @@ nav a[aria-current="page"] {
 main:has([data-opening]) ~ footer {
   visibility: hidden;
 }
+
+.group-note {
+  max-width: var(--space-measure);
+}
+
+/* The two pages with a heading and one sentence: a missing address, and a script that is late, failed or never runs.
+   The second stays unseen for its first second, so a normal visit does not flash it. */
+.plain-page {
+  padding-block-start: var(--space-lg);
+}
+
+#root > .plain-page {
+  animation: plain-page-appear 0s linear 1s both;
+}
+
+@keyframes plain-page-appear {
+  from {
+    visibility: hidden;
+  }
+}

@@ -5,9 +5,13 @@ FULL_FITS_DIR holds the side runs' full fits of docs/checks/part4-robustness (fi
 Writes principal.csv, pendientes.csv, laterales.csv, influencia.csv and resumen.json here. No department is named.
 """
 
-import json
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import json
 
 import numpy as np
 import pandas as pd
@@ -36,7 +40,7 @@ def holm(p: pd.Series) -> pd.Series:
 
 def load(scratch: Path) -> dict[str, dict]:
     """Return every finished fit; stop at one that failed."""
-    got = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((scratch / "fits").glob("*.json"))}
+    got = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in plain_errors.files(scratch / "fits", "*.json")}
     if bad := [k for k, r in got.items() if r["failed"]]:
         raise RuntimeError(f"failed fits: {bad}")
     return got

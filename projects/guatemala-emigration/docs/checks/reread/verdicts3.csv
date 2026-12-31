@@ -1,0 +1,14 @@
+cell_id,verdict,why
+A1|Quiché|10|urbana,reader_wrong,"the cutting script had put the brackets over two rows; cut again, a new reader read our value"
+A4|Huehuetenango|9|alfabeta_total,reader_wrong,"the cutting script had put the brackets over two rows; cut again, a new reader read our value"
+B1|Guatemala|9|en_propiedad,reader_wrong,the number was ours at once; the name is printed once and stands twice in our file
+B1|Guatemala|9|total_hogares,reader_wrong,the number was ours at once; the name is printed once and stands twice in our file
+B3|Jutiapa|14|compartido_inodoro_drenaje,reader_wrong,"the cutting script had put the brackets on or beside a neighbouring column; cut again, a new reader read our value"
+B3|Jutiapa|16|compartido_inodoro_drenaje,reader_wrong,"the cutting script had put the brackets on or beside a neighbouring column; cut again, a new reader read our value"
+B3|Jutiapa|9|compartido_inodoro_drenaje,reader_wrong,"the cutting script had put the brackets on or beside a neighbouring column; cut again, a new reader read our value"
+B3|Sololá|17|compartido_inodoro_drenaje,reader_wrong,"the cutting script had put the brackets on or beside a neighbouring column; cut again, a new reader read our value"
+B4|Zacapa|1|alumbrado_electrico,unsettled,"one digit blotted, no reader could read it; our value rests on printed sums: the row adds up to its households, and the column adds up"
+D3|Totonicapán|6|concreto,reader_wrong,"the cutting script had put the brackets on or beside a neighbouring column; cut again, a new reader read our value"
+D3|Totonicapán|6|ladrillo,reader_wrong,"the cutting script had put the brackets on or beside a neighbouring column; cut again, a new reader read our value"
+D3|Totonicapán|7|ladrillo,reader_wrong,"the cutting script had put the brackets on or beside a neighbouring column; cut again, a new reader read our value"
+D5|Quetzaltenango|5|total_viviendas,unsettled,"one digit blotted, no reader could read it; our value rests on printed sums: the row adds up, the column adds up, and D1 to D4 print the same total"

@@ -1,6 +1,6 @@
 # Did the Gaussian processes of finding 1 stop short when a department is left out?
 
-**Exploratory, computed after.** This closes a gap that [`finding3`](../finding3/README.md) declared. The rule ([RULE.md](RULE.md), commit 2fda0dfc) was first committed as 60ff5b98 on another local branch, before any result here, and copied to this one afterwards; both are local, so the public order alone does not prove it. 266 municipalities in
+**Exploratory, computed after.** This closes a gap that [`finding3`](../finding3/README.md) declared. The rule ([RULE.md](RULE.md), commit 2fda0dfc) was first committed as 60ff5b98 on another branch, before any result here, and copied to this one afterwards; both are only on the author's computer. The public copy, with its amendment, was made on 2026-12-28. The public history was condensed, so it cannot show that order ([why](../../../CHANGELOG.md#2026-12-27-about-this-days-history)). 266 municipalities in
 the 18 development departments. The 4 test departments and every sealed file stayed closed. No department is named.
 
 ## Answer
@@ -62,7 +62,7 @@ finding3's challengers M and S contain both models. At the best fits neither pas
 - Model (c) stays refitted for 2 of the 18 deletions only.
 - The full-data results at the best fits were known before the rule, which says so.
 - Before the rule, one fit was climbed about 30 times to measure time; only likelihoods were seen.
-- The 2 new rows in `docs/checks/fit-audit/fits.csv`, one per model, are not in the totals of that check's page.
+- The 2 new rows in `docs/checks/fit-audit/fits.csv`, one per model, are in the totals of that check's page.
 - The tables give less than the rule promised: Amendment 1, written after the results, says what is left out.
 - 18 deletions are 18 chances: one that passes can come by chance (finding3, section 1).
 

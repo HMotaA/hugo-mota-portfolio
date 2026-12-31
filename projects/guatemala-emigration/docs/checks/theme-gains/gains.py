@@ -7,10 +7,14 @@ Run from the project root, in this order:
 Only scores and gains are written: never a municipality's or a department's value.
 """
 
-import os
 import sys
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import os
+from concurrent.futures import ProcessPoolExecutor
 
 os.environ.update(dict.fromkeys(["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
                                  "VECLIB_MAXIMUM_THREADS"], "1"))

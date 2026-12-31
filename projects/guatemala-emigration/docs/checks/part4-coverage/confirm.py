@@ -6,11 +6,15 @@ Fits the Part 4 model and each of its 13 slope models by exact Laplace REML over
 Writes confirmed.csv and replaces this folder's rows in docs/checks/fit-audit/fits.csv.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402 - fitter sets the thread limits before numpy is imported
 
-import sys
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).parent)]
 from fitter import Cells  # noqa: I001 - fitter sets the thread limits before numpy is imported

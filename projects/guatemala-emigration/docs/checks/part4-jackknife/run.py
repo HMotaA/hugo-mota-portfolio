@@ -4,14 +4,19 @@ Run from the project root: python docs/checks/part4-jackknife/run.py TRAIN_CSV C
 RUN: main, slopes, sin, sens, ext, b_00 to b_04. The full main fit comes first and must pass its proof.
 Writes SCRATCH/fits/<fit>.json, one file per fit, and skips a fit that has one. Prints SDs only.
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402
 
 import json
 import os
-import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from pathlib import Path
 
 for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):
     os.environ[_name] = "1"

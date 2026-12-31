@@ -9,7 +9,7 @@ import { deskLine, DeskTickets } from "./DeskTickets";
 export const DESK_PATH = "data/mesa.json";
 // The loading desk keeps the final size: one ticket outline per recorded question.
 export const BLANK_TICKETS = 12;
-export const AGENT_RESULTS = `${REPO}/blob/feat/guatemala-emigration/projects/guatemala-emigration/docs/results-agent.md`;
+export const AGENT_RESULTS = `${REPO}/blob/main/projects/guatemala-emigration/docs/results-agent.md`;
 
 /** The desk section: the tickets once data/mesa.json loads, ticket outlines while it loads, a message otherwise. */
 export function Desk({ base }: { base: string }) {

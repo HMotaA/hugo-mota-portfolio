@@ -6,14 +6,19 @@ The published `bam(fREML, discrete = TRUE)` works on a linearised model with rou
 likelihood of the same model is computed from every cell: the cells enter through totals by municipality and trait,
 so nothing is rounded. SDs by Nelder-Mead from two or three starts, one of them the published answer.
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402, S603, S607
 
 import json
 import os
 import subprocess
-import sys
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 
 for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):
     os.environ[_name] = "1"

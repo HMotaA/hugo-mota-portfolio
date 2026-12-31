@@ -157,6 +157,12 @@ page: page 89, vote 53 and Claude 72 of 102 (−18.6 points); elsewhere, vote 65
 all 2,500 representative cells the vote was right on 2,327; 185 of those labels came partly from a Qwen reading and 48
 partly from Claude, so it is not a clean score.
 
+**The interval is a little too narrow (added 2026-12-30, computed after).** The rule resamples pages, and page 89 is one page, so its 102 cells add no variation. Resampling those cells as
+well gives −24.0 to −8.8 points instead of −22.6 to −10.6; the published interval stays, and both are below zero.
+
+**For a new scoring (added 2026-12-30).** The 21 cells corrected on 25 and 26 December have no reader named in `data/cells/index.jsonl`, though blind Claude readings supported their
+new values. Two of them are among Claude's 2,351 representative cells, so a scoring on the corrected key should leave them out. The published scores use the old key and are not affected.
+
 H1, the single readers' scores, the error types and the compensating-error rate did not change. The first-scoring
 H2 and column numbers used Vision readings that the rule says do not count; they are shown only here. Other
 disclosures: Amendment 4 names the first scoring's 85 of 120 test columns but not its 96 of 120 validation
@@ -179,5 +185,11 @@ key each of the three readers has one wrong cell fewer (63, 50 and 282), so Qwen
 2.2% as 2.1%; the bounds print the same (`docs/checks/m1-rescore/README.md`).
 
 **Second correction (2026-12-26).** With the Jutiapa cell corrected as well, each of the three readers has one wrong cell fewer
-again (62, 49 and 281): Qwen's 2.8% would still print as 2.7% and Claude's 2.2% as 2.1%. The published scores stay and no verdict would
+again (62, 49 and 281): Qwen's 2.8% would still print as 2.7% and Claude's 2.2% as 2.1%, the whole-row reader's 12.2% as 12.1%, and the upper bounds as 3.9% (Qwen), 2.9% (Claude) and 20.7% (whole-row), not 4.0%, 3.0% and 20.8%. The published scores stay and no verdict would
 change (`docs/prereg-extraction.md`, Amendment 8).
+
+## The study's inputs read again (added 2026-12-30)
+
+This page measures how well a reader works alone. A later check asks another question: are the published values right? Claude agents read again, blind, 15,425 of the 15,428 municipal values that the study
+uses, in the 18 development departments. **None was found wrong.** Two have a blotted digit that nobody could read, and rest on the printed sums; three were not opened. All 448 planted errors were caught, and the 733
+cells read twice gave the same number both times. All readers are of one model family, so a misread they share with us would not show. The inputs of the 4 test departments were not part of this check. The scores above do not change (`docs/checks/reread/README.md`).

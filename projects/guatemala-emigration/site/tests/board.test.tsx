@@ -50,7 +50,7 @@ describe("boardRows", () => {
 describe("nationalLine", () => {
   it("states the national rate, its base, the near rule and why it is probably too low", () => {
     expect(nationalLine(board)).toBe(
-      "National rate: 4.03% of households (129,614 of 3,213,140 in published municipalities). Near means within 1 percentage point of it. " +
+      "All published municipalities: 4.03% of households (129,614 of 3,213,140). Each department's share also covers only its published municipalities. Near means within 1 percentage point of 4.03%. " +
         "Probably too low: households that left whole and emigrants with no declared year are not counted.",
     );
   });
@@ -64,7 +64,7 @@ describe("DepartureBoard", () => {
       "Department",
       "Households (%)",
       "With someone who left",
-      "Status",
+      "vs 4.03%",
     ]);
   });
 
@@ -88,7 +88,7 @@ describe("DepartureBoard", () => {
       const cells = [...(rows[i]?.children ?? [])];
       expect(cells[0]?.tagName).toBe("TH");
       expect(cells[0]?.getAttribute("scope")).toBe("row");
-      expect(cells[0]?.textContent).toBe(r.nombre);
+      expect(cells[0]?.textContent).toBe(r.nombre === "Guatemala" ? "Guatemala (department)" : r.nombre);
       expect(cells[1]?.textContent).toBe(formatRate(r.porcentaje));
       expect(cells[3]?.textContent).toBe(STATUS_WORDS[r.estado]);
     });

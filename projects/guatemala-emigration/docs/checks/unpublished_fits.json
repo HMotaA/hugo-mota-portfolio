@@ -42,5 +42,17 @@
   "docs/checks/replication-2/sensitivity_gp_study.py": {
     "date": "2026-12-26",
     "reason": "A second program, written blind to check the published fits: its answers are compared with them, never published."
+  },
+  "docs/checks/design-power/power_models.py": {
+    "date": "2026-12-30",
+    "reason": "Fits simulated data only; the page gives how often they find a planted gain, never a fitted value."
+  },
+  "docs/checks/design-power/same_code.py": {
+    "date": "2026-12-30",
+    "reason": "Compares the simulation's models with the study's code and mgcv on simulated data; never a published estimate."
+  },
+  "docs/checks/design-power/replica/check2.py": {
+    "date": "2026-12-30",
+    "reason": "Compares the second program's models with mgcv and scikit-learn on simulated data; never a published estimate."
   }
 }

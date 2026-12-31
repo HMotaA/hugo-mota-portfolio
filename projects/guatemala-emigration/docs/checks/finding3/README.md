@@ -1,6 +1,6 @@
 # Can finding 1 be broken? ("No model beat earlier emigration")
 
-**Exploratory, computed after.** The rule ([RULE.md](RULE.md), commit d5c4e3be) was committed before any result here; it is local, not pushed. 266 municipalities in the
+**Exploratory, computed after.** The rule ([RULE.md](RULE.md), commit d5c4e3be on the author's computer; public copy made on 2026-12-28) was committed before any result here; the public history was condensed, so it cannot show that order ([why](../../../CHANGELOG.md#2026-12-27-about-this-days-history)). 266 municipalities in the
 18 development departments. The 4 test departments and every sealed file stayed closed. No department is named.
 
 ## Answer
@@ -139,6 +139,7 @@ An independent statistician (another Claude agent) wrote their own code and repr
 
 ## Limits and changes from the rule
 
+- The tolerances and planted tests on this page were printed by the scripts, not saved in a table.
 - The first check compared detectable gains from another random stream and stopped, by up to 0.05 points. It now uses the published stream and gives the published values.
 - H was refitted in the deletions, as the rule asks. The verdict above rests on (d), a published model.
 - In the simulations of section 6, H keeps the variances of its error-free fit; only its coefficients are refitted.

@@ -29,3 +29,11 @@ A model beats (b) when its gain in pooled municipality MAE is at least **0.5 poi
 The MDE is stated beside "no model beat (b)" in `docs/results-prediction.md`. If the MDE is far above the observed
 gains (0.19 to 0.32 points for the models with a positive gain), the verdict reads "this design could not detect a
 gain of that size", not "the richer models do not help". No pre-registered result changes.
+
+**Note of 2026-12-30** (the rule and its results are unchanged): the lowest detectable gain it gave, 0.70 points for e-linear, is optimistic. Adding the same δ to every error assumes that the estimate is
+equally noisy at any gain. In simulations where the models are fitted again, the noise grows with the gain, and e-linear needs 0.95 points, 0.87 to 1.09 depending on how noisy the comparison is (`docs/checks/design-power/`, exploratory, computed after).
+
+**Correction of the note above** (2026-12-30, after a cold audit): growing noise does not explain the 0.95. Refitting the models gives e-linear 0.95 points at the study's own interval width, and 1.26 if the noise is left to grow with the gain as it does in the simulations.
+Why 0.95 and not 0.70 is not settled.
+
+**Second program** (2026-12-30, `docs/checks/design-power/replica/`): with its own code it finds a gain of half a point in 36% to 44% of cases, against 29% at the study's interval width here: roughly 3 to 4 of 10 cases. It did not test the 0.95 or the 1.26.

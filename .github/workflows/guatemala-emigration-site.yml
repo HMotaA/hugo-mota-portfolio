@@ -1,6 +1,7 @@
 # Linux checks for the site of projects/guatemala-emigration: the four steps of `npm run check`, on the packages of the
 # lockfile. A workflow of its own, so it runs only when the site changes and never holds up the study's Python checks.
-# The end-to-end tests (Playwright, axe) and `npm audit` stay local on the Mac, in .gates. Nothing is deployed.
+# The end-to-end tests (Playwright, axe) and `npm audit` stay local on the Mac, in .gates. A push or a merge never puts
+# the site online: only a person does, with "Run workflow" on `main`, and only once these steps pass (the job `upload`).
 name: guatemala-emigration-site
 
 # Besides the site: the files of the study that the site's tests read.
@@ -11,6 +12,7 @@ on:
       - "projects/guatemala-emigration/README.md"
       - "projects/guatemala-emigration/docs/*.md"
       - "projects/guatemala-emigration/docs/checks/rules-audit/README.md"
+      - "projects/guatemala-emigration/docs/checks/open_fails.json"
       - "projects/guatemala-emigration/reports/gap_map.csv"
       - "projects/guatemala-emigration/data/geo/**"
       - "projects/guatemala-emigration/data/derived/geo_2002.csv"
@@ -22,12 +24,17 @@ on:
       - "projects/guatemala-emigration/README.md"
       - "projects/guatemala-emigration/docs/*.md"
       - "projects/guatemala-emigration/docs/checks/rules-audit/README.md"
+      - "projects/guatemala-emigration/docs/checks/open_fails.json"
       - "projects/guatemala-emigration/reports/gap_map.csv"
       - "projects/guatemala-emigration/data/geo/**"
       - "projects/guatemala-emigration/data/derived/geo_2002.csv"
       - "projects/guatemala-emigration/src/suppress.py"
       - ".github/workflows/guatemala-emigration-site.yml"
   workflow_dispatch:
+    inputs:
+      commit:
+        description: "The full commit (40 characters) to put online. The upload stops if main is at another one."
+        required: true
 
 permissions:
   contents: read
@@ -40,10 +47,10 @@ jobs:
       run:
         working-directory: projects/guatemala-emigration/site
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: "24"
           cache: npm
@@ -58,3 +65,69 @@ jobs:
         run: npm run test
       - name: Build (vite)
         run: npm run build
+
+  upload:
+    # The live site, guatemala-emigration.pages.dev. Started by hand on `main` only: a push, a merge, a pull request and
+    # every other branch stop here. No previews. The environment `guatemala-site-live` alone holds the token
+    # GUATEMALA_PAGES_TOKEN; its "Required reviewers" are a second lock, which this file cannot see.
+    # The person names the commit: if main has moved on since, the job stops before it uploads, also when
+    # an old run is approved late or started again.
+    # GitHub makes a missing environment by itself, with no reviewers and no token: the first step then stops the job.
+    needs: [site]
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: guatemala-site-live
+      url: https://guatemala-emigration.pages.dev
+    # No `concurrency` here, on purpose: in a shared group an old run started again could cancel a newer upload. An old
+    # run stops by itself, because main is no longer at its commit. That is asked twice: first, and right before the upload.
+    defaults:
+      run:
+        working-directory: projects/guatemala-emigration/site
+    steps:
+      - name: The environment is set up (its token is there)
+        working-directory: .
+        env:
+          TOKEN: ${{ secrets.GUATEMALA_PAGES_TOKEN }}
+        run: test -n "$TOKEN"
+      - name: Main is still at the commit that was named
+        working-directory: .
+        env:
+          COMMIT: ${{ inputs.commit }}
+        # The last two lines ask where main is now: an old run that is approved late or started again has an old commit.
+        # The step stops when git fails, when it finds no main, and when it says anything but this commit at main.
+        run: |
+          [ -n "$COMMIT" ]
+          [ "$COMMIT" = "$GITHUB_SHA" ]
+          now="$(git ls-remote --exit-code "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" refs/heads/main)"
+          [ "$now" = "$COMMIT"$'\t'refs/heads/main ]
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: projects/guatemala-emigration/site/package-lock.json
+      - name: Install the pinned packages (no install scripts)
+        run: npm ci
+      - name: Build (vite)
+        run: npm run build
+      - name: Main has not moved during the build
+        working-directory: .
+        env:
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          [ -n "$COMMIT" ]
+          [ "$COMMIT" = "$GITHUB_SHA" ]
+          now="$(git ls-remote --exit-code "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" refs/heads/main)"
+          [ "$now" = "$COMMIT"$'\t'refs/heads/main ]
+      - name: Upload to Cloudflare Pages
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0  # v4.1.3
+        with:
+          apiToken: ${{ secrets.GUATEMALA_PAGES_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.177.0"
+          workingDirectory: projects/guatemala-emigration/site
+          command: pages deploy dist --project-name=guatemala-emigration --branch=main --commit-hash=${{ github.sha }}

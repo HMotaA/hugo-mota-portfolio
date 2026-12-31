@@ -8,7 +8,7 @@ Verdicts: **pass** (holds, evidence given), **flag** (holds with a disclosure, w
 **fail** (blocks the claim). A row without evidence is a fail. A row that does not apply says "n/a" and why.
 
 **Two answer keys.** The published scores used the key before 15 cells were corrected on 2026-12-25. "Old key" is
-`data/cells/index.jsonl` at commit 3be3f28 (SHA-256 c57d6552d9f5...). "Corrected key" is today's file (0892693e79d8...).
+`data/cells/index.jsonl` at commit 3be3f28 (SHA-256 c57d6552d9f5...). "Corrected key" is the file at commit 0d8c0f7 (0892693e79d8...).
 
 | Check | Verdict | Evidence (number, file, log line) | Disclosure or fix |
 |---|---|---|---|

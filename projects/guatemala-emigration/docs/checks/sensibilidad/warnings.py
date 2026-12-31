@@ -1,9 +1,13 @@
 """Count the warnings of the sensitivity runs (B-134) by run. Usage: warnings.py R_STDERR_LOG PYTHON_STDERR_LOG."""
 
-import re
 import sys
-from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import re
+from collections import Counter
 
 RUNS = ["control", "sin_divididos", "ventana_2009", "cota_superior"]
 

@@ -7,7 +7,7 @@ because hidden counts were later taken out of those files. The scorer is not the
 
 ## The five development runs
 
-| Run | Numeric exactness, published | From today's files | Right sources, published | From today's files |
+| Run | Numeric exactness, published | From the files of 2026-12-26 | Right sources, published | From the files of 2026-12-26 |
 |---|---|---|---|---|
 | dev-0 | 25 of 40 | 23 | 32 of 47 | 31 |
 | dev-1 | 30 of 40 | 28 | 37 of 50 | 36 |
@@ -18,7 +18,7 @@ because hidden counts were later taken out of those files. The scorer is not the
 The other five metrics do not move in any run.
 
 **Added 2026-12-29:** scoring the current files
-(`python -m src.eval_agent`, in a clean clone) gives exactness 23, 29, 34, 36 and 33, and right sources 31, 37, 40, 42 and 41. The published scores stay.
+(`python -m src.eval_agent`, in a clean clone) gives exactness 23, 29, 34, 36 and 33, and right sources 31, 37, 40, 42 and 41. Dev-1 and dev-3 gained one in each because one saved answer in each was edited on 2026-12-28. The published scores stay.
 
 ## Cause and proof
 
@@ -51,4 +51,4 @@ masked. The published score does not depend on that: it was made on 2026-12-19, 
 No published number is wrong. `docs/results-agent.md`, section 3, replace "Numeric exactness went 25, 30, 35, 37 and 35 of 40;" with:
 
 > Numeric exactness went 25, 30, 35, 37 and 35 of 40, scored on the answers as they were made; the saved answers have since had figures rounded or
-> withheld for privacy, so scoring today's files gives 23, 28, 34, 35 and 33 (`docs/checks/agent-rescore/`);
+> withheld for privacy, so scoring today's files gives 23, 29, 34, 36 and 33 (`docs/checks/agent-rescore/`);

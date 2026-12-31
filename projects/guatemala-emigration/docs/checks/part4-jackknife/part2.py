@@ -6,13 +6,18 @@ files of the two spatial checks (Delaunay, 5 nearest). The models without a map 
 docs/checks/interval-coverage (same criterion as mgcv), best of 5 starts; the spatial ones by src/spatial.R.
 Writes part2.csv, part2_views.csv and part2.json. No department is named.
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402
 
 import json
 import os
-import sys
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 
 for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):
     os.environ[_name] = "1"
@@ -74,6 +79,7 @@ def write(rows: list[pd.DataFrame], said: dict) -> None:
 
 def main(argv: list[str]) -> None:
     """Fit, then write the shifts by rank and what holds without one department."""
+    plain_errors.need(argv[1], argv[2])
     data = pd.read_csv("data/derived/dataset_dev.csv")
     geo = pd.read_csv("data/derived/geo_2002.csv")
     frame = model_frame(data, geo, load_config(Path("config/themes.json")))

@@ -1,7 +1,7 @@
 # How firm is each headline sentence of Part 3?
 
-**Exploratory, computed after.** The rule ([RULE.md](RULE.md)) was committed before any result here; the commit is local. 18 development departments only; the 4 set-aside departments and every sealed file stayed closed.
-Associations between groups or places, never causes. Some of these findings change noticeably when one department is left out. This page does not say which findings, or which department, to protect places.
+**Exploratory, computed after.** The rule ([RULE.md](RULE.md)) was committed before any result here; that commit is only on the author's computer. The public copy, with its two amendments, was made on 2026-12-28; the public history was condensed, so it cannot show that order ([why](../../../CHANGELOG.md#2026-12-27-about-this-days-history)). 18 development departments only; the 4 set-aside departments and every sealed file stayed closed.
+Associations between groups or places, never causes. Some of these findings change noticeably when one department is left out. This page names no department.
 
 ## Answer
 
@@ -156,7 +156,10 @@ as "holds". Every renumbering of the types is undone by the matching.
 - **The proof first left out five sentences** (S3, S8, S10, S13, S22). A code review found it, and their 12 numbers were added: all came back, and no verdict changed. For S3 the published 20,000 draws are used, not this check's 2,000.
   S13 prints no number of its own, so its row checks the size it rests on (99% of type 3 with 5 or more people).
 
+Tolerances, planted tests and the review's own runs on this page were printed by the scripts, not saved in a table.
+
 ## Methods, by exact name
+
 
 - **Municipal types:** Gaussian mixture, diagonal covariance (scikit-learn, expectation-maximisation), on 11 inputs standardised again in each refit, with principal components fitted again. Published search: 20 k-means starts. Longer search: 300 starts, half k-means and half random rows,
   every variance at least 0.001. Full covariance: 2,000 starts, no direction narrower than 0.001. Number of types by the plan's rule: BIC gain, median adjusted Rand index of 200 bootstrap refits (5 or 50 starts), smallest size.

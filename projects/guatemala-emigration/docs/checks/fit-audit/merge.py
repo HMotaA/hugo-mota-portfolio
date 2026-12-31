@@ -7,10 +7,15 @@ Reads <scratch>/mixed and <scratch>/rows. Only the subset families and the Gauss
 or more starts stand behind them now. collect.py built the first round's table; it
 would undo the corrections noted since, so it is not run.
 """
-# ruff: noqa: E402
 
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+# ruff: noqa: E402
+
 
 import pandas as pd
 

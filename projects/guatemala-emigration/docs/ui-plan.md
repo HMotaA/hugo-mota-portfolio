@@ -19,9 +19,11 @@ Decided by Hugo on 2026-12-19, all as recommended: the storyline sentence above,
 
 What does not change: every number still comes from `make site-data` through `src/suppress.py`; the ecological sentence stays on every group view; no person or household row reaches the site; the study's results, rules and pre-registered numbers are untouched; the 4 test departments are named as such wherever they appear.
 
-## Storyline (one sentence, every section serves it)
+## Storyline (one idea, every section serves it)
 
-**Emigration leaves Guatemala from a few places, and no model built on 2002 conditions predicted where people left in 2008 to 2018 detectably better than each department's earlier emigration.**
+**Emigration is uneven across Guatemala. No model built on 2002 conditions predicted where people left in 2008 to 2018 detectably better than each department's earlier emigration, itself a weak guide.**
+
+Chosen by Hugo on 2026-12-30, after seeing both texts. It replaces the rewording below.
 
 Rewording proposed on 2026-12-26. The sentence approved on 2026-12-19 said "nothing in the 2002 census", which was wrong: earlier emigration also comes from that census.
 
@@ -104,7 +106,7 @@ Memorability sentence: the departures board where about one Huehuetenango househ
 |---|---|
 | Default | Rows of groups, never people: sex and age at leaving, with emigrants by period; rows light one at a time; the household-size warning directly under it |
 | Loading | Ten empty rows at the final height with a "Loading the manifest" line |
-| Empty | A sentence that no group meets the publication rule, with a link to the suppression rule |
+| Empty | A sentence that the data is missing from this build, with a link to the repository (changed 2026-12-30: this state shows only when the file is missing, so "no group meets the publication rule" was false) |
 | Error | One plain sentence that the manifest did not load and a Retry button |
 | Long text | The longest row, "Women, 45 and over at leaving, 2013 to 2018", wraps to two lines at 375 px with each count kept with its unit |
 | No WebGL | n/a: the manifest is an HTML table |

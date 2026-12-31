@@ -46,7 +46,7 @@ docs/prereg-part2.md,173,"Labels as fixed here, then Amendment 1",followed,src/p
 docs/prereg-part2.md,178,No department means in the prediction models,followed,src/predict_glmm.py:15
 docs/prereg-part2.md,187,The unadjusted failures are reported too,departed and NOT disclosed,"Round 2 has 3 of 13 tests failing unadjusted (border-education p 0.015, capital-services 0.021, Mayan language-urban 0.022; reports/dag_checks.csv). The text says only that all 13 were uninformative: docs/results-part2.md:36. Round 1's 8 are in Amendment 1. No coefficient changes; it weakens ""neither supports nor contradicts"""
 docs/prereg-part2.md,190,"Effective n = 266/(1+(m-1) ICC), Fisher z",followed,"src/dagchecks.py:76; the larger of the two ICCs is used, which this text leaves open"
-docs/prereg-part2.md,216,"Delaunay, edges over 100 km dropped, rebuilt in the fold",followed,src/glmm_pred.R:14; 728 links in moran.json
+docs/prereg-part2.md,216,"Delaunay, edges over 100 km dropped, rebuilt in the fold",followed,"src/glmm_pred.R:14; 728 links in moran.json. Note 2026-12-30: the words allow two readings, and the code drops edges rather than triangulating again: docs/checks/fold-graph/README.md"
 docs/prereg-part2.md,216,k = 5 sensitivity,departed and disclosed,"Missed, then run late: docs/results-part2.md:189"
 docs/prereg-part2.md,217,"On the primary model's municipality effects, 999 permutations",followed,"src/spatial.py:20; I = 0.18, p = 0.001"
 docs/prereg-part2.md,218,"Loss, depth 2-3, rate 0.05, 2,000 trees, 20 municipalities per leaf",followed,src/predict_ml.py:27

@@ -110,7 +110,7 @@ describe("MapExplorer", () => {
 it("at the gap map is shorter, and shows no swatch of the ramp that map's key does not have", () => {
   show(5);
   fireEvent.click(shape(16));
-  expect(callout()).toBe("Alta Verapaz: someone left 0.92% of households");
+  expect(callout()).toBe("Alta Verapaz department: 0.92% of households had someone who left");
   expect(document.querySelector(".map-callout .map-legend-swatch")).toBeNull();
   cleanup();
   show(4);

@@ -107,20 +107,27 @@
     display: none;
   }
 
+  .board th,
+  .board td {
+    padding-inline: var(--space-xs);
+  }
+
   .board,
   .board-blank {
     font-size: var(--font-body-size);
   }
 }
 
-/* On the narrowest phones (320 px, WCAG reflow) the board tightens its cells and type so it fits without
+/* The heads stay on one line where they fit, so the first screen keeps its rows. */
+@media (min-width: 361px) and (max-width: 600px) {
+  .board thead th {
+    white-space: nowrap;
+  }
+}
+
+/* On the narrowest phones (320 px, WCAG reflow) the board tightens its type so it fits without
    sideways scroll. */
 @media (max-width: 360px) {
-  .board th,
-  .board td {
-    padding-inline: var(--space-xs);
-  }
-
   .board,
   .board-blank {
     font-size: var(--font-small-size);

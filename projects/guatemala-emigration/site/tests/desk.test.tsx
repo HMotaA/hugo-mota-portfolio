@@ -55,15 +55,15 @@ describe("Desk", () => {
     const { container } = render(<Desk base="/" />);
     expect(await screen.findAllByRole("button")).toHaveLength(12);
     expect(container.querySelector(".desk-lead")?.textContent).toBe(
-      "These 12 answers were recorded from the one sealed run of the study's assistant (a local AI model, run once on questions kept closed until then), which missed 4 of the 7 " +
+      "Not a live assistant: these 12 answers were recorded from the one sealed run of the study's assistant (a local AI model, run once on questions kept closed until then), which missed 4 of the 7 " +
         "bars set before it ran (missed: exact numbers, right sources, following the wording rules and a valid answer format every " +
-        "time). They were chosen from the 60 of 80 answers that passed every automatic check, and each one is shown as recorded, except where it is marked “Reworded”: there, database queries and Spanish field names are put in plain words, a Spanish check status is translated, and a document section goes by its name. This changes 2 of the questions too. The 20 that failed are not shown. The full " +
+        "time). Always refusing would have passed four of the seven. A fault in the program may explain some of the 5 answers without a valid format. The answers shown come from the 60 of 80 that passed every automatic check; the 20 that failed are not shown. Answers marked “Reworded” have field names and queries put in plain words, sometimes in the question too. The full " +
         "run and its scores are in the agent results, and the exact recorded text is in the data file.",
     );
     expect(screen.getByRole("link", { name: "the data file" }).getAttribute("href")).toBe("/data/mesa.json");
     expect(screen.getByRole("link", { name: "the agent results" }).getAttribute("href")).toBe(AGENT_RESULTS);
     expect(AGENT_RESULTS).toBe(
-      "https://github.com/HMotaA/hugo-mota-portfolio/blob/feat/guatemala-emigration/projects/guatemala-emigration/docs/results-agent.md",
+      "https://github.com/HMotaA/hugo-mota-portfolio/blob/main/projects/guatemala-emigration/docs/results-agent.md",
     );
     expect(container.querySelector(".desk-lead")?.nextElementSibling?.className).toBe("desk-tickets");
     expect(screen.queryByText("Loading the recorded answers")).toBeNull();

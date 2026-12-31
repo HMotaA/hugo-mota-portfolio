@@ -43,8 +43,22 @@ def run_fold(args: tuple[Any, ...]) -> tuple[pd.DataFrame, dict[str, Any]]:
     return pd.concat(rows, ignore_index=True), {str(dept): notes}
 
 
+def need_complete(pred: pd.DataFrame, columns: list[str]) -> None:
+    """Raise ValueError if a prediction, count or bound is missing.
+
+    The published predictions leave out the hidden counts (D-35). A blank count is outside every interval and drops out
+    of every mean, so the scores would be other numbers, without a word.
+    """
+    if pred[columns].isna().any(axis=None):
+        raise ValueError("a prediction, count or bound is missing; run it on the complete predictions of src.compare")
+
+
 def scores(pred: pd.DataFrame) -> pd.DataFrame:
-    """Per model: MAE in points (municipality- and household-weighted), calibration slope, 90% coverage."""
+    """Per model: MAE in points (municipality- and household-weighted), calibration slope, 90% coverage.
+
+    Raises ValueError on a missing value (need_complete).
+    """
+    need_complete(pred, ["pred", "lo", "hi", "y", "n"])
     rows = []
     for m in MODELS:
         p = pred[pred["modelo"] == m]
@@ -61,7 +75,11 @@ def scores(pred: pd.DataFrame) -> pd.DataFrame:
 
 
 def compare(pred: pd.DataFrame, seed: int) -> pd.DataFrame:
-    """Improvement over (b) in pooled municipality MAE, with a 95% interval from resampling whole departments."""
+    """Improvement over (b) in pooled municipality MAE, with a 95% interval from resampling whole departments.
+
+    Raises ValueError on a missing value (need_complete).
+    """
+    need_complete(pred, ["pred", "y", "n"])
     err = pred.assign(e=(100 * (pred["pred"] - pred["y"] / pred["n"])).abs())
     wide = err.pivot_table(index=["departamento", "muni_2002"], columns="modelo", values="e").reset_index()
     depts = np.array(sorted(wide["departamento"].unique()))

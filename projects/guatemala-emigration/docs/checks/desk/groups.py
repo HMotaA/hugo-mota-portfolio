@@ -1,7 +1,13 @@
 """Desk audit C6, D1, D4, F2 (2026-12-25): accepted columns by table and department, page overlap, label sources.
 Run after recompute.py's logic, in DuckDB. Usage: python groups.py <project folder> <old index.jsonl>"""
-import csv, json, sys
+
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import csv, json, sys
 from collections import Counter, defaultdict
 P, OLD = Path(sys.argv[1]), Path(sys.argv[2])
 idx = {r["cell_id"]: r for r in map(json.loads, OLD.open())}

@@ -6,13 +6,18 @@ Imports nothing from src/ or scripts/m1_*. Usage, from the project folder:
 The first index is the answer key the published scores used (SHA-256 c57d6552...); pass the corrected one to see its effect.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import collections
 import csv
 import hashlib
 import json
 import math
 import re
-import sys
 from datetime import datetime
 
 import duckdb

@@ -1,4 +1,11 @@
 """Second step: how much the median ARI of 200 refits moves by luck. Usage: python stability_types.py inputs.txt repo_folder"""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import sys,numpy as np; sys.path.insert(0,sys.argv[2])
 from src import gmm_types as g
 from sklearn.metrics import adjusted_rand_score as A

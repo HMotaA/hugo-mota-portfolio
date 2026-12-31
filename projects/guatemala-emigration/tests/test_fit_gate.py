@@ -480,8 +480,10 @@ def test_the_gate_of_this_project_passes_and_says_what_nobody_read(
     assert "P4-locked: the model has 2 variance(s) and the table has 0" in capsys.readouterr().out
 
 
-def test_the_exemptions_are_second_programs_only() -> None:
-    """No fit behind a published number is exempt."""
+def test_the_exemptions_are_second_programs_or_simulated_data_only() -> None:
+    """No fit to real data behind a published number is exempt; files that fit simulated data are named here."""
     listed = json.loads((ROOT / "docs/checks/unpublished_fits.json").read_text(encoding="utf-8"))
     folders = ("docs/checks/replication/", "docs/checks/replication-2/", "docs/checks/part4-variance/validate.R")
-    assert all(re.match("|".join(folders), s) for s in listed)
+    here = "docs/checks/design-power/"
+    simulated = {here + "power_models.py", here + "same_code.py", here + "replica/check2.py"}
+    assert all(s in simulated or re.match("|".join(folders), s) for s in listed)

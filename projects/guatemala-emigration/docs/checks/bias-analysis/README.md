@@ -8,7 +8,7 @@ Rules and priors: `plan.md`, committed at e7eb3e9 before any result, with two am
 
 | Finding (published) | Gap that brings the estimate to "no association" | Gap that brings the published interval to it | Same, leaving departments out | Corrected estimate, main priors (bias alone; with random error) | Draws where the published interval includes no association |
 |---|---|---|---|---|---|
-| Urban share, -0.29 per 26.7 points | 20 points more urban records 19% fewer | 10% fewer | 2% fewer | -0.26 (-0.40 to -0.11; -0.47 to -0.05) | 8% |
+| Urban share, -0.29 per 26.7 points | 20 points more urban records 19% fewer | 10% fewer | 2% fewer | -0.26 (-0.39 to -0.11; -0.47 to -0.05) | 8% |
 | Earlier emigration, +0.72 per 3.4 points | recording from about 10% in low departments to 100% in high ones | 3.4 points higher records 36% more | 2% more | +0.64 (+0.45 to +0.86; +0.17 to +1.10) | 1% |
 | Education, +0.23 per 1 SD | 1 SD higher records 24% more | 5% more | already included | +0.18 (-0.02 to +0.39; -0.10 to +0.46) | 51% |
 | Distance to the Mexican border, -0.52 per 58.8 km | recording from about 100% near to 15% far | 16 km farther records 2% fewer | already included | -0.40 (-0.62 to -0.20; -0.89 to +0.09) | 62% |
@@ -52,10 +52,10 @@ touch it, because it compares women and men in the same places.
 **Added on 2026-12-26, a source for men and women.** After this analysis, a comparison of the 2000 Mexican census with the US census was read (Ibarraran and Lubotsky 2005,
 IRP Discussion Paper 1308-05): leaving out people who had returned, the Mexican census held 70% of the men and 34% of the women. That is a recording ratio of 0.49, more uneven than the
 0.70 assumed here and near the edge of its range. Dividing by it gives an odds ratio of 0.47 (0.35 to 0.64), still below 1. Without married people whose spouse was present, the shares are 90% and 64%,
-a ratio of 0.71. It is another country and another census.
+a ratio of 0.71. These shares are the paper's; no table here holds them. It is another country and another census.
 
 **Dated note, 2026-12-26: the Mexican loss is no longer the most uneven one documented.** The US survey of 2018 implies a ratio of 0.37 for this census, outside the 95% range of the prior used here (0.45 to 1.08),
-so if that survey is right, the draws above for women against men understate how much smaller the gap may be (sentence reworded 2026-12-28). Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference.
+so if that survey is right, the draws above for women against men understate how much smaller the gap may be (sentence reworded 2026-12-28). Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018), 0.29 in the published rates (2008–2017). One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns from Mexico and a remittance survey, each taken whole, do not clearly: 0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference.
 The numbers above stay as computed ([outside sources](../external-validation/README.md), [households that left whole](../whole-households/README.md)).
 
 ## Do algebra and refits agree?
@@ -66,7 +66,7 @@ Limit set in advance: at most 0.05 per SD left over.
 - **No for the estimates of earlier emigration and border distance** (0.12 to 0.16, and 0.08 to 0.11 left over). The table gives the refitted answer (`tipping_further.csv`).
 - **Sex:** at the two tipping ratios, a model on the published department table gives 1.01, and an interval end of 1.02; before correction, 0.23 (0.17 to 0.32).
 
-**The first shortcut failed.** A linear projection missed its limit (mean error 0.015, limit 0.01), so every draw is a refit.
+**The first shortcut failed.** A linear projection missed its limit (mean error up to 0.015 in one finding, limit 0.01), so every draw is a refit.
 They use a faster fitter (`fitter.py`), accepted after it matched 196 mgcv fits within 0.0014 (`fitter_check.csv`; limit 0.002).
 
 ## Can it fail?

@@ -340,3 +340,12 @@ They are fixed here before any held-out prediction is computed. The spatial trig
    applies to the first run.
 
 **Unchanged.** Models, folds, the 0.5-point threshold, calibration limits, and the locked test departments.
+
+## Note — 2026-12-30, computed after: two independences missing from §4
+
+This note changes no rule, and the text above stays as committed. The diagram implies 16 independences, not the 14 of
+§4, and 9 after Amendment 1, not 7. The two left out of both lists are Services ⟂ Labour and Housing ⟂ Labour, each
+given Earlier, Education, Farm and Urban. Tested on this date with the method of §4, both are uninformative:
+partial r 0.15 (0.04 to 0.26), p = 0.008, power 0.70; and −0.15 (−0.34 to 0.10), p = 0.194, power 0.47. With them there
+are 23 tests in the first round and 15 in the second; 9 and 4 fail before Holm, and the failures after Holm stay at 4
+and 0. No verdict and no estimate changes (`docs/checks/diagram-independences/`).

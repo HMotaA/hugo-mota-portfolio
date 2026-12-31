@@ -3,10 +3,14 @@
 Writes summary.json, coefficients.csv and profile.csv: aggregates only, no cell is printed or saved.
 """
 
-import json
 import sys
-import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import json
+import time
 
 import numpy as np
 import pandas as pd

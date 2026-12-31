@@ -4,10 +4,14 @@ Usage, from the project root: .venv/bin/python docs/checks/map-refit/recount.py 
 Prints the largest gap to coverage.csv, and what a truth moved on purpose does.
 """
 
-import math
-import statistics
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import math
+import statistics
 
 import numpy as np
 import pandas as pd
@@ -22,11 +26,11 @@ def main(folder: Path, earlier: Path) -> None:
     shown = shown.set_index(["setting", "truth", "interval"])["coverage"]
     worst, moved = 0.0, []
     for name in sorted({k[0] for k in shown.index}):
-        far = np.concatenate([np.load(p)["here"] for p in sorted((earlier / name).glob("truth_*.npz"))])
+        far = np.concatenate([np.load(p)["here"] for p in plain_errors.files(earlier / name, "truth_*.npz")])
         like = [math.fsum(far[:, g]) / len(far) for g in range(GROUPS)]
         hits: dict[tuple[str, str], list[bool]] = {}
         shifted = []
-        for path in sorted((folder / name).glob("data_*.npz")):
+        for path in plain_errors.files(folder / name, "data_*.npz"):
             z = np.load(path)
             lo, hi, point, sd, here = (z[k].tolist() for k in ("lo", "hi", "point", "sd", "here"))
             for i in range(len(lo)):

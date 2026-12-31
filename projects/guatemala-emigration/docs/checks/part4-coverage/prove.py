@@ -5,11 +5,15 @@ Usage, from the project root: .venv/bin/python docs/checks/part4-coverage/prove.
 <simulated>: how many datasets of arms a and c_two to fit again with the exact program. Writes proof.csv.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402 - fitter sets the thread limits before numpy is imported
 
 import json
-import sys
-from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).parent)]
 from fitter import Array, Cells  # noqa: I001 - fitter sets the thread limits before numpy is imported

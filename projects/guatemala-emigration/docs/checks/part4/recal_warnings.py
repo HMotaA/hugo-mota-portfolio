@@ -6,14 +6,18 @@ published recalibrated scores (row "total"). Row "planted" is a fit cut at 1 epo
 capture is broken. Aggregates only. Usage: recal_warnings.py OUT_CSV WORKERS; finished rows are skipped.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import csv
 import os
-import sys
 import time
 import warnings
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from pathlib import Path
 
 for var in ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"]:
     os.environ.setdefault(var, "2")

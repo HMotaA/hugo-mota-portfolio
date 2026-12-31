@@ -1,3 +1,9 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import sys; sys.dont_write_bytecode=True
 sys.path.insert(0,"docs/checks/municipal-history")
 import common as c, numpy as np, pandas as pd, falsify as f, statsmodels.api as sm

@@ -23,6 +23,8 @@ test("the skip link passes the section links: the next Tab stop is inside the co
   await loaded(page);
   await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
+  // The jump is asynchronous: on a busy machine an immediate Tab could come before it.
+  await expect(page).toHaveURL(/#content$/);
   await page.keyboard.press("Tab");
   const where = await page.evaluate(() => ({
     inMain: document.activeElement?.closest("main") !== null,
@@ -165,7 +167,7 @@ for (const [id, heading] of [
   ["map", "Where and when"],
   ["manifest", "Who left"],
   ["desk", "Ask the study"],
-  ["findings", "What else the study found"],
+  ["findings", "What the study found, and how sure"],
 ] as const) {
   test(`Retry in #${id} moves focus to the heading and says when the section has loaded`, async ({ page }) => {
     let fail = true;

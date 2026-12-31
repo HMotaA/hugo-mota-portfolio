@@ -1,7 +1,13 @@
 """C6: leave one development department out; refit k = 3; compare types and type 3's share (descriptive, after)."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import json, sys
 import numpy as np, pandas as pd
-from pathlib import Path
 from scipy.optimize import linear_sum_assignment
 sys.path.insert(0, ".")
 from src import household_types as ht, lca

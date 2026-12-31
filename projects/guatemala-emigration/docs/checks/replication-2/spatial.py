@@ -1,4 +1,11 @@
 """Spatial sensitivity: every theme model again with a map term, on two graphs, and 200 department-subset refits each."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 from laml import *
 from itertools import combinations
 from multiprocessing import Pool

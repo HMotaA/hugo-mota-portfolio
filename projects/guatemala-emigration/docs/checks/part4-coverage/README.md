@@ -1,7 +1,7 @@
 # How far can Part 4's intervals be trusted with 18 departments? (2026-12-26)
 
 **Descriptive, computed after.** Part 4's results were already known. The rule was committed before any simulated interval was compared
-with its truth (`RULE.md`, a450c84). Two arms were added later, each before it ran: `c_match` after five arms had been read, and `g_tied` after all the others and an independent review (the two addenda).
+with its truth (`RULE.md`, a450c84 on the author's computer; public copy made on 2026-12-28; the public history was condensed, so it cannot show that order, [why](../../../CHANGELOG.md#2026-12-27-about-this-days-history)). Two arms were added later, each before it ran: `c_match` after five arms had been read, and `g_tied` after all the others and an independent review (the two addenda; public copies made the same day).
 
 ## Verdict
 
@@ -59,7 +59,7 @@ Percent of 2,000 simulated datasets per arm in which the 95% interval holds the 
 - **Near things.** The recommended interval covers 93.0% for Mayan identity in `c_two` (1,861 of 2,000) and in `g_tied`, and 93.0% for education in `g_tied`. For ten of the 12
   conditions it covers over 97% somewhere: wide, not wrong.
 - **Why leaving out departments misses the average department's gap for women.** The fit behind it weighs departments by their departures, and where women leave more there are
-  more departures of women. In the simulations that moves the estimate 0.11 to 0.12 (log-odds) away from the average department. Its width is also short: it holds its own average only 90% of the time.
+  more departures of women. In three of the four arms with such slopes that moves the estimate 0.11 to 0.12 (log-odds) away from the average department; not in `g_tied`. Its width is also short: it holds its own average only 90% of the time.
   In the real data the two estimates are 0.11 apart, the other way (0.23 against 0.25), so the departments with most departures seem to have a larger gap.
 
 Every term, with bias and widths: `coverage.csv`. The worst arm of each interval: `stands.csv`.
@@ -83,7 +83,7 @@ These estimates differ from the published coefficients because this model weighs
 
 **Why a digit differs from `real_intervals.csv`.** Women, farm work, education and the urban share are printed as already published (`../part4-variance/pendientes.csv`). For the urban share the fast fitter gives
 0.79 (0.61–1.02). Its SDs are not the same: the published search stopped at a slope SD of 0.249, and the fast one goes on to 0.254 (the exact program: 0.259, 0.787). Held at the published SDs, the fast
-fitter gives the published 0.7832 (0.6032–1.0170) to the last digit. The gap is 0.03 standard errors and changes no verdict. The p and Holm values are the fast fitter's; the exact program moves them by at most 0.004 and 0.03
+fitter gives the published 0.7832 (0.6032–1.0170) to the last digit. The gap is 0.03 standard errors and changes no verdict. The p and Holm values are the fast fitter's; the exact program moves them by at most 0.006 and 0.03
 (lowest Holm p 0.24; `../part4-jackknife/pendientes.csv`).
 
 **Earlier emigration needs care.** It has one value per department, so its own slope cannot be told apart from the department effect; in this fit the slope
@@ -143,6 +143,8 @@ Education gave 93.0% (91.9–94.1). **The weak spot was another one, distance to
   coverage for farm work from 97% to 11% in arm `a`. Datasets made again from their seeds give the same fit.
 - **Failed fits:** none in the eight arms that decide, nor in the three others with normal effects. In `h_hard`, 40 of 2,000 (2%) failed, probably because the fitter takes full steps and extreme municipalities throw them off.
   They count as misses, so that arm's coverage is up to 2 points too low.
+
+The planted errors, the counts of failed fits and the figures of the independent review on this page were printed by the scripts, not saved in a table.
 
 ## Limits, and what was not done
 

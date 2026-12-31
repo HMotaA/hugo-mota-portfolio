@@ -4,10 +4,14 @@ Run from the project root: .venv/bin/python docs/checks/part3-lean/report.py SCR
 Writes proof.csv, verdicts.csv, numbers.csv and types.json here. No table lists a deletion or a department.
 """
 
-import json
 import sys
-from collections.abc import Callable
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import json
+from collections.abc import Callable
 from typing import Any
 
 import numpy as np

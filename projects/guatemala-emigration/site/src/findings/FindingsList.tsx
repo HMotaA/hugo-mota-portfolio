@@ -43,11 +43,12 @@ export function FindingsList({ data }: { data: Findings }) {
     <div className="findings-list">
       <Finding title={typesTitle(data.tipos)} lines={typesLines(data.tipos)} doc="results-part3-municipios.md" />
       <Finding
-        title="Four suggestive associations"
+        title="Urban share: the firmest link, only suggestive"
         lines={[
-          "Four 2002 conditions met the rule written before the results: an interval that excludes no effect (an odds ratio of 1; below 1 means lower odds that someone left), and the same sign in at least 80% of 200 refits that each leave out 3 departments. Checks run after the results narrow them.",
-          "With 12 conditions tested at once, some would pass by luck, so the table corrects for it (Holm's method). If associations differ by department, the correction still lets a false alarm through in 22% to 46% of simulations with nothing there.",
-          "The models were also fitted letting neighbouring municipalities resemble each other, with neighbours drawn in two ways. Passing that check is weak support: in simulations where something unmeasured was behind the whole urban association, urban share still passed it in 93% to 100% of them for two kinds of unmeasured condition, and in 59% for a third (computed after).",
+          "More urban municipalities had less emigration. This is only suggestive: part of it rests on one of the 18 departments, and it is an association, not a cause.",
+          "Four 2002 conditions met the rule written before the results: an interval that does not reach “no effect” (an odds ratio of 1; below 1 means lower odds that someone left), and the same sign in at least 80% of 200 refits that each leave out 3 departments. Checks run after the results narrow them.",
+          "The table corrects for testing 12 conditions at once (Holm's method), but if associations differ by department, or neighbouring municipalities are alike, its intervals still let a false alarm through in 22% to 46% of simulations where the average association is zero, depending on how much of each is assumed.",
+          "Passing the check that lets neighbours resemble each other is weak support: in simulations where something unmeasured was behind the whole urban association, urban share still passed it in 91% to 100% of them for two kinds of unmeasured condition, and in 59% for a third with the first way of drawing them (computed after).",
           "The check on misread scans is weak: a simulated misread has to keep each column's printed total, and none of them changed a number the models use.",
         ]}
         doc="results-part2.md"
@@ -89,15 +90,15 @@ export function FindingsList({ data }: { data: Findings }) {
         <p className="findings-verdict">{everyCheckLine(data.se_sostiene)}</p>
         <p>
           A later check, not in this table, is stricter: when each department is left out in turn, all four intervals widen and none passes
-          the correction for many tests. So urban share is the firmest of the four, but only suggestive, and part of it rests on one of the 18 departments.
+          the correction for many tests.
         </p>
         <p>
-          If the association may differ by department, 20 points more urban goes with about 15% lower odds (1% to 27%). Even that assumes that
-          town and country report emigrants equally: if 20 points more urban meant 1% fewer recorded, the interval would include no
-          association. Two rough outside sources suggest 3% to 8% (exploratory, computed after).
+          In the table's model, 20 points more urban goes with about 20% lower odds. If the association may differ by department, 20 points more urban goes with about 15% lower odds (1% to 27%). Even that assumes that
+          town and country report emigrants equally: if 20 points more urban meant 1% fewer recorded, the interval would reach “no
+          association”. Two rough outside sources suggest 3% to 8% (exploratory, computed after).
         </p>
         <p>
-          No row is adjusted for a municipality's own past. With its 2002–2007 record held fixed, urban share keeps its association (13% lower odds, 8% to 17%),
+          No row is adjusted for a municipality's own past. With its 2002–2007 record held fixed, urban share keeps its association (20 points more urban: 13% lower odds, 8% to 17%),
           the border distance halves and education changes sign (exploratory, from the same 2018 census).
         </p>
         <p>{urbanPeopleLine(data.parte4)}</p>
@@ -116,7 +117,7 @@ export function FindingsList({ data }: { data: Findings }) {
       />
       <Finding title="Who left, year by year" lines={part4Lines(data.parte4)} doc="results-part4.md" />
       <Finding title="The money home" lines={[remittanceLine(data.remesas)]} doc="results-part3-municipios.md" />
-      <Finding title="Rebuilding the 2002 census" lines={readerLines(data.lectores)} doc="results-extraction.md" />
+      <Finding title="Reading the printed tables of the 2002 census report" lines={readerLines(data.lectores)} doc="results-extraction.md" />
     </div>
   );
 }

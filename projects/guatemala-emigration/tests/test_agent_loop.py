@@ -225,7 +225,7 @@ def test_tool_call_limit(ctx: dict[str, Any]) -> None:
     calls = [tool("query_aggregates", {"sql": "SELECT n FROM gap_map"}, i) for i in range(1, 6)]
     seen, fake = script(*calls)
     rec = al.ask(Q, CFG, ctx, fake, "2026-12-19")
-    assert len(seen) == 3
+    assert len(seen) == 4  # two calls, the note, the last turn (3 until 2026-12-30: the note was never sent)
     assert sorted(rec["trace"]) == ["C1", "C2"]
     assert rec["answer"]["refusal_reason"] == "invalid_output"
     assert rec["answer"]["pipeline"]["tool_calls"] == 2
@@ -255,6 +255,38 @@ def test_limit_note_when_one_message_asks_for_too_many(ctx: dict[str, Any]) -> N
     assert sorted(rec["trace"]) == ["C1", "C2"]
     assert json.loads(seen[1]["messages"][-1]["content"]) == al.LIMIT_NOTE
     assert [m["role"] for m in seen[1]["messages"]] == ["system", "user", "assistant", "tool", "tool", "tool"]
+
+
+def one_call_per_turn(n: int) -> list[dict[str, Any]]:
+    """n model messages, each asking for one more tool call."""
+    return [tool("query_aggregates", {"sql": "SELECT y, n, observado FROM gap_map"}, i + 1) for i in range(n)]
+
+
+def test_one_call_per_turn_gets_the_note_and_a_last_turn(ctx: dict[str, Any]) -> None:
+    seen, fake = script(*one_call_per_turn(3), final(GOOD))
+    rec = al.ask(Q, CFG, ctx, fake, "2026-12-30")
+    assert rec["answer"]["refused"] is False
+    assert rec["answer"]["pipeline"]["tool_calls"] == CFG["max_tool_calls"]
+    assert json.loads(seen[-1]["messages"][-1]["content"]) == al.LIMIT_NOTE
+    assert ["tools" in p for p in seen] == [True, True, True, False]
+    assert rec["last_message"] == {"content": json.dumps(GOOD), "tool_calls": None}
+
+
+def test_a_model_that_never_answers_stops_after_the_last_turn(ctx: dict[str, Any]) -> None:
+    seen, fake = script(*one_call_per_turn(9))
+    rec = al.ask(Q, CFG, ctx, fake, "2026-12-30")
+    assert len(seen) == CFG["max_tool_calls"] + 2
+    assert sorted(rec["trace"]) == ["C1", "C2"]
+    assert rec["answer"]["refusal_reason"] == "invalid_output"
+    assert rec["last_message"]["tool_calls"][0]["id"] == "t4"
+
+
+def test_an_answer_at_the_limit_needs_no_last_turn(ctx: dict[str, Any]) -> None:
+    seen, fake = script(*one_call_per_turn(2), final("not json"))
+    rec = al.ask(Q, CFG, ctx, fake, "2026-12-30")
+    assert ["tools" in p for p in seen] == [True, True, True]
+    assert rec["answer"]["refusal_reason"] == "invalid_output"
+    assert rec["last_message"]["content"] == "not json"
 
 
 def test_model_unavailable(ctx: dict[str, Any]) -> None:

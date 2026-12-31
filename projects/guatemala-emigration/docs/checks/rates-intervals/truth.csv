@@ -1,0 +1,8 @@
+setting,draws,groups_over_two_errors_percent,drawn_over_exact_median,drawn_over_exact_lowest,drawn_over_exact_highest
+equal,4000,0.0,0.999,0.993,1.004
+low,4000,0.0,0.998,0.994,1.005
+high,4000,0.0,1.003,0.991,1.017
+heavy,4000,6.4,0.99,0.845,1.241
+alike,4000,2.4,1.009,0.974,1.044
+closest,4000,0.0,1.005,0.977,1.037
+rare,2000,0.0,1.006,0.976,1.068

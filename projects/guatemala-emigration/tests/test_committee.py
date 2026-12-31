@@ -159,7 +159,7 @@ def test_the_undercount_figures_are_the_tables() -> None:
     assert said == ["11%", "3%", "1%"]
     assert "at 11%, 3% and 1% fewer" in page
     assert gaps["slope may differ"] < 0.01  # so a gap of 1% is enough
-    assert "20 points more urban meant 1% fewer recorded, the interval would include no" in words("README.md")
+    assert '20 points more urban meant 1% fewer recorded, the interval would reach "no' in words("README.md")
     assert f"(p = {t.loc[(0.08, 'published kind'), 'holm']:.2f})" in page
     shift = table("undercount.csv")
     assert (shift["ic_sup"] - shift["hi_by_hand"]).abs().max() < 0.01
@@ -201,17 +201,19 @@ def test_the_spatial_figures_are_the_simulation() -> None:
     t = table("simulation.csv").set_index("world")
     assert (t["datasets"] == 400).all()
     assert (t["not_settled"] == 0).all()
-    holds = t.loc[[2, 3, 5], "holds_delaunay"]
+    holds = t.loc[[2, 3, 5], "holds_both"]
     text = f"{100 * holds.min():.0f}% to {100 * holds.max():.0f}%"
-    assert f"passed the spatial check {text} of the time" in words("README.md")
+    assert f"passed the spatial check, with neighbours drawn in two ways, {text} of the time" in words("README.md")
     assert f"in {text} of simulations" in words("docs/model-card.md")
     hits = [
         f"{round(t.loc[k, 'holds_delaunay'] * t.loc[k, 'passed_plain'])} of {t.loc[k, 'passed_plain']}" for k in t.index
     ]
     third = f"{100 * 147 / 248:.0f}%"  # an independent recalculation of 2026-12-29, recorded in this check's README
-    assert f"with a third, {third}." in words("README.md")
+    assert f"with a third, {third} with the first way." in words("README.md")
     assert f"in {third} with a third" in words("docs/model-card.md")
-    assert f"in {third} for a third (computed after)" in words("site/src/findings/FindingsList.tsx")
+    assert f"in {third} for a third with the first way of drawing them (computed after)" in words(
+        "site/src/findings/FindingsList.tsx"
+    )
     assert f"passed in {third} (147 of 248;" in words("docs/checks/committee/README.md")
     assert f"in 147 of 248 ({third})" in words("docs/results-part2.md")
     page = words("docs/results-part2.md")
@@ -230,7 +232,11 @@ def test_the_rate_of_false_findings_in_the_readme() -> None:
     page = words("docs/checks/interval-coverage/README.md")
     assert "| None | published | 22.0 (" in page
     assert "| None, hard | published | 45.9 (" in page
-    assert "in 22% to 46% of simulations where nothing is there" in words("README.md")
+    assert "in 22% to 46% of simulations where the average association is zero" in words("README.md")
+    assert "with an assumed SD of 0.17 each" in page
+    assert "**Slopes of all 11 conditions vary at once,** SD 0.17 each" in words(
+        "docs/checks/interval-coverage/PLAN.md"
+    )
 
 
 def test_the_history_figures_are_the_table() -> None:
@@ -258,7 +264,7 @@ def test_the_history_figures_are_the_table() -> None:
     odds = 100 * (
         1 - np.exp(t.loc[("Urban__urbana", "with history"), ["estimado", "ic_sup", "ic_inf"]].astype(float) * 20 / sd)
     )
-    assert "({:.0f}% lower odds, {:.0f}% to {:.0f}%)".format(*odds) in words("README.md")
+    assert "(20 points more urban: {:.0f}% lower odds, {:.0f}% to {:.0f}%)".format(*odds) in words("README.md")
 
 
 def test_the_fitter_is_the_study_s() -> None:

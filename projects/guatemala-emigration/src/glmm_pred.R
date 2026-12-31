@@ -2,7 +2,9 @@
 # from the fixed part only, with a 90% interval variance (prereg amendment 3, item 6).
 # Usage: Rscript glmm_pred.R train.csv test.csv neighbours.csv out.csv term1,term2,...
 suppressMessages(library(mgcv))
-source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])), "fit_check.R"))
+# Rscript writes a space of its own path as "~+~"
+here <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1]), fixed = TRUE)
+source(file.path(dirname(here), "fit_check.R"))
 a <- commandArgs(trailingOnly = TRUE)
 tr <- read.csv(a[1])
 te <- read.csv(a[2])

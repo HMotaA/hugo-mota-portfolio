@@ -4,15 +4,20 @@ Usage, from the project root: .venv/bin/python docs/checks/fit-audit/mixtures.py
 Steps: muni (diagonal and full mixtures, k = 1 to 9), ari (the 200 bootstrap refits with 5 and with 50 starts),
 homes (latent classes, counts rebuilt in memory for the 18 development departments), homes_ari.
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402, S608
 
 import json
 import os
 import re
-import sys
 from concurrent.futures import ProcessPoolExecutor
 from itertools import pairwise
-from pathlib import Path
 from typing import Any
 
 for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
@@ -264,12 +269,14 @@ def home_counts() -> dict[str, np.ndarray]:
     from src import rebuild as rb  # noqa: PLC0415
 
     # MICRODATA_2018: the folder that config/paths.yaml (not in git) calls microdata_2018
+    if not (raw := os.environ.get("MICRODATA_2018")):
+        raise SystemExit(f"MICRODATA_2018 is not set: the folder of the 2018 census files. {plain_errors.WHERE}")
     codes = sorted(pd.read_csv("data/derived/dataset_dev.csv")["departamento"].unique().tolist())
     dev = ", ".join(str(c) for c in codes)
     con = duckdb.connect()
     con.execute("SET threads = 1")
     rb.load(
-        OnlyDevelopment(con, dev), Path(os.environ["MICRODATA_2018"]), Path("data/crosswalk/crosswalk_2018_to_2002.csv")
+        OnlyDevelopment(con, dev), Path(raw), Path("data/crosswalk/crosswalk_2018_to_2002.csv")
     )
     rb.household_traits(con)
     rb.members_at(con)

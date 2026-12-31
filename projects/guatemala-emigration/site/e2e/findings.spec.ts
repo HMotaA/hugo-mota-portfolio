@@ -11,7 +11,7 @@ for (const [w, h] of [
 
     test("shows six findings and the four-row table inside the width, and passes axe", async ({ page }) => {
       await page.goto("/");
-      const section = page.getByRole("region", { name: "What else the study found" });
+      const section = page.getByRole("region", { name: "What the study found, and how sure" });
       await expect(section.locator("article.finding")).toHaveCount(6);
       const table = section.getByRole("table");
       await expect(table.locator("tbody tr")).toHaveCount(4);

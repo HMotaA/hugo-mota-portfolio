@@ -10,7 +10,16 @@
     <link rel="preload" href="/src/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown only while the script is not there: main.tsx replaces it, and it stays unseen for the first second. -->
+      <main class="plain-page">
+        <h1>Guatemala emigration, 2008 to 2018</h1>
+        <p>
+          This page needs its script, which has not run yet. If nothing changes, reload the page or
+          <a href="https://github.com/HMotaA/hugo-mota-portfolio/tree/main/projects/guatemala-emigration">read the study on GitHub</a>.
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

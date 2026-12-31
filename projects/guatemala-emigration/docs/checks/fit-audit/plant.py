@@ -2,12 +2,17 @@
 
 Usage, from the project root: .venv/bin/python docs/checks/fit-audit/plant.py <scratch>   (writes plant.csv here)
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402, S603, S607
 
 import os
 import subprocess
-import sys
-from pathlib import Path
 
 for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):
     os.environ[_name] = "1"

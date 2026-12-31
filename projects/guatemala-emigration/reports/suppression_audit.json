@@ -1,44 +1,4 @@
 {
- "cruce_1_eventos": {
-  "bajo_minimo": [],
-  "ocultas": 0,
-  "recuperables": []
- },
- "cruce_1_persona_anios": {
-  "bajo_minimo": [],
-  "ocultas": 0,
-  "recuperables": []
- },
- "cruce_2_eventos": {
-  "bajo_minimo": [],
-  "ocultas": 0,
-  "recuperables": []
- },
- "cruce_2_persona_anios": {
-  "bajo_minimo": [],
-  "ocultas": 0,
-  "recuperables": []
- },
- "cruce_3_eventos": {
-  "bajo_minimo": [],
-  "ocultas": 0,
-  "recuperables": []
- },
- "cruce_3_persona_anios": {
-  "bajo_minimo": [],
-  "ocultas": 0,
-  "recuperables": []
- },
- "cruce_4_eventos": {
-  "bajo_minimo": [],
-  "ocultas": 0,
-  "recuperables": []
- },
- "cruce_4_persona_anios": {
-  "bajo_minimo": [],
-  "ocultas": 0,
-  "recuperables": []
- },
  "cruce_5_eventos": {
   "bajo_minimo": [],
   "ocultas": 0,
@@ -89,22 +49,22 @@
   "ocultas": 4,
   "recuperables": []
  },
+ "cruces_1_a_4_eventos": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
+ "cruces_1_a_4_persona_anios": {
+  "bajo_minimo": [],
+  "ocultas": 0,
+  "recuperables": []
+ },
  "emigrantes_anios_periodos": {
   "bajo_minimo": [],
   "ocultas": 0,
   "recuperables": []
  },
- "emigrantes_area": {
-  "bajo_minimo": [],
-  "ocultas": 0,
-  "recuperables": []
- },
- "emigrantes_departamento": {
-  "bajo_minimo": [],
-  "ocultas": 0,
-  "recuperables": []
- },
- "emigrantes_sexo_edad": {
+ "emigrantes_por_periodo": {
   "bajo_minimo": [],
   "ocultas": 0,
   "recuperables": []

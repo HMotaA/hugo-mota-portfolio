@@ -1,0 +1,14 @@
+model,against,largest_difference_points,folds_where_the_other_is_better,datasets,gain_as_run,gain_full_search,difference,difference_se,passes_as_run,passes_full_search,verdicts_that_differ
+a,"the study's code, 18 folds",0.0,,,,,,,,,
+b,"the study's code, 18 folds",0.0,,,,,,,,,
+c,"mgcv, one fold",0.0138,,,,,,,,,
+a,"the study's code, 18 folds",0.0,,,,,,,,,
+b,"the study's code, 18 folds",0.0,,,,,,,,,
+c,"mgcv, one fold",0.1745,,,,,,,,,
+d,"the study's code, one fold",0.0,,,,,,,,,
+d,"the study's code, one fold",0.1627,,,,,,,,,
+e,"scikit-learn, 11 starts, 18 folds",,10.0,,,,,,,,
+d,"the study's full search, true gain 1",,,80.0,0.1878,0.1926,0.0048,0.0126,12.0,13.0,3.0
+d,"the study's full search, true gain 2",,,80.0,0.899,0.8918,-0.0073,0.0094,56.0,55.0,5.0
+e,"the study's full search, true gain 1",,,24.0,0.6725,0.5786,-0.094,0.0274,14.0,12.0,2.0
+el,"the study's full search, true gain 1",,,24.0,0.7796,0.6595,-0.1201,0.0412,15.0,14.0,1.0

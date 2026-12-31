@@ -58,7 +58,7 @@ controls (private key). The look that found 39 of 41 crops cut. Claude's blindne
 - All 80 public dev questions are in English (first run).
 
 **W2. "Checked against printed totals" is weaker than the README makes it sound.**
-- 24 cells marked "verified" were or look wrong: 15 corrected, 9 in table C2 still published. The column check could not see them. The site
+- 24 cells marked "verified" were or look wrong: 15 corrected, 9 in table C2 still published (six corrected later that day, D-44). The column check could not see them. The site
   says it can't catch misreads that cancel; the README does not.
 - The 0.10% leaves out 6 of the 9. Every cell of those columns was read, so the share that looks wrong is 9/2,979 = 0.30% (0.16% to
   0.57%; resampling whole columns, 0.07% to 0.63%). In C2 it is 9/662 = 1.36% (0.72% to 2.56%).
@@ -69,7 +69,7 @@ controls (private key). The look that found 39 of 41 crops cut. Claude's blindne
 **W3. "Representative" means cells that were already solved.**
 - The draw is from 21,367 of the 22,619 count cells on test pages (94%): columns that already added up. Hard cells, page 89, derived
   cells and cells with no box are out. On hard cells Qwen is wrong on 28% and Claude on 20%; the README leaves this out.
-- Rough bound for all test-page cells: Qwen 2.4% to 3.6%, Claude 1.9% to 2.7%. The high end assumes every left-out cell is as hard as the
+- Rough bound for all test-page cells: Qwen 2.4% to 3.6%, Claude 1.9% to 2.7% (the low ends are not kept in a table). The high end assumes every left-out cell is as hard as the
   hard set. The headline's size is about right; the word is not.
 - The network's miss is a near tie. On all 21,367 cells its seeds misread 1.07%, 1.03% and 0.98% (corrected key 1.04%, 1.01%, 0.95%).
   The sample weighted back gives 0.79% (0.46% to 1.16%), which would have met R1. The M1 doc gives weighted figures; the M2 doc does not. The
@@ -90,7 +90,7 @@ controls (private key). The look that found 39 of 41 crops cut. Claude's blindne
 | Where | Now | Put |
 |---|---|---|
 | README.md:78-79 | "On a representative sample of cells" | "On a sample of cells whose columns already added up"; add "On hard cells Qwen got 151 of 209 right and Claude 150 of 187." |
-| README.md:80 | "checked against the report's own printed totals" | add ", which can't catch misreads that cancel: 15 were corrected, and 9 more cells look wrong and are still published" |
+| README.md:80 | "checked against the report's own printed totals" | add ", which can't catch misreads that cancel: 15 were corrected, and 9 more cells look wrong and are still published" (six corrected later that day, D-44) |
 | README.md:83 | "it passed three bars and missed four" | add "Refusing every question would have passed four. Without 10 table look-ups, exact numbers were 19 of 30." |
 | README.md:85 | "chosen from those that passed every check" | "12 of the 60, out of 80, that passed every automatic check" |
 | site/src/desk/DeskTickets.tsx:54 | "chosen from the answers that passed every check" | "chosen from the 60 of 80 answers that passed every automatic check; the 20 that failed are not shown" |

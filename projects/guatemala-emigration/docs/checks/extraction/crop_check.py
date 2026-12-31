@@ -5,8 +5,13 @@ Usage, from the project folder: python crop_check.py <old index> [<sheet.png>]
 Counts how many representative misses of Qwen and Claude the whole-row reader (wider strip) got right.
 """
 
-import json
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import json
 
 
 def jl(p):

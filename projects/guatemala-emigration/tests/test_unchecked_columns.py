@@ -179,3 +179,42 @@ def test_the_published_report_comes_from_the_committed_answers(tmp_path: Path) -
             assert f"| {dept}{new} | `{variable}` | {fila} | {ours} | {first} |" in doc
             shown += 1
     assert shown == 9
+
+
+def test_the_sentences_of_the_page_come_from_the_committed_summary() -> None:
+    """The counts and shares outside the table of nine cells, filled from summary.json and cells.csv."""
+    root = Path(us.__file__).resolve().parents[1]
+    kept = root / "reports" / "extraction" / "unchecked"
+    s = json.loads((kept / "summary.json").read_text(encoding="utf-8"))
+    doubted = [line.split(",") for line in (kept / "cells.csv").read_text(encoding="utf-8").splitlines()[1:]]
+    every = cells()
+    first, cut, last = s["groups_before_amendment"], s["groups_after_amendment_1"], s["groups"]
+    read, new, known = s["cells_read"], s["likely_misreads_new"], len(s["known"])
+    boxed = sum(1 for c in every if c["box"])
+    controls = first["agrees"] + first["control_miss"]
+    again = first["unsettled"] + first["control_miss"]
+    in_c2 = sum(c["cell_id"].startswith("C2|") for c in every)
+    unsettled = [c for c in doubted if c[7] == "unsettled"]
+    bound = 1.96**2 / (controls + 1.96**2)  # Wilson's upper bound when none of them differs
+    assert (len(every), len(unsettled), s["cells_base"], cut.get("control_miss", 0)) == (read, 1, read - known, 0)
+    assert {c[0] for c in doubted if c[8] == "supported"} == {"C2"}
+    page = " ".join((root / "docs" / "results-unchecked-columns.md").read_text(encoding="utf-8").split())
+    for said in (
+        f"All {read:,} cells of the nine columns were read.",
+        f"**In all, {known + new} of the {read:,} cells look misread ({(known + new) / read:.2%}):**",
+        f"{new} of {s['cells_base']:,} cells, {s['share']:.2%} (95% interval {s['share_low']:.2%} to "
+        f"{s['share_high']:.2%}), leaving out",
+        f"which holds {in_c2} of the cells. The other {read - in_c2:,} cells, in B4 and C1, have none.",
+        f"**Unsettled:** {last['unsettled']} cell (C2, {unsettled[0][1]}, row {unsettled[0][2]})",
+        f"{s['control_misses']} of {controls} differ, after the {first['control_miss']} misses described below",
+        f"and {read - boxed} cells had no crop",
+        f"| As the rule was written | {boxed:,} | {first['likely_misread']} | {first['unsettled']} | "
+        f"{first['control_miss']} |",
+        f"| After Amendment 1 ({again} cells cut again) | {boxed:,} | {cut['likely_misread']}, one of them a cut "
+        f"digit | {cut['unsettled']} | {cut.get('control_miss', 0)} |",
+        f"| After Amendment 3 ({read - boxed} unread cells and the cut one) | {read:,} | {last['likely_misread']} | "
+        f"{last['unsettled']} | {s['control_misses']} |",
+        f"With {s['control_misses']} of {controls} controls differing, up to {bound:.1%} of the cells",
+        f"(95% Wilson bound), so {s['share']:.2%} is a floor",
+    ):
+        assert said in page

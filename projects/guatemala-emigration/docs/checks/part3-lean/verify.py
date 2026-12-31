@@ -4,10 +4,14 @@ Run from the project root, after homes.py: .venv/bin/python docs/checks/part3-le
 Types kept as published. Compares eight numbers, full and in all 18 deletions, in both versions, with the saved ones.
 """
 
-import json
-import math
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import json
+import math
 
 import duckdb
 

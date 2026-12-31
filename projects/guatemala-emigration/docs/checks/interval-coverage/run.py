@@ -7,12 +7,16 @@ Plan, rules and seeds: PLAN.md in this folder. From the project root:
 Simulated data are never written; <scratch> holds one row of estimates per simulated dataset.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import itertools
 import os
-import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 
 for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):
     os.environ[_name] = "1"
@@ -21,14 +25,16 @@ import numpy as np  # noqa: E402 - one thread per process must be set first
 import pandas as pd  # noqa: E402
 from scipy import stats  # noqa: E402
 
-sys.path[:0] = [".", str(Path(__file__).parent)]
+sys.path[:0] = [".", str(Path(__file__).parent), str(Path(__file__).parents[1] / "cluster-intervals")]
 from fitter import cr2, fit  # noqa: E402
+from random_slope import random_slopes  # noqa: E402
 
 from src import part2  # noqa: E402
 from src.themes import load_config  # noqa: E402
 
 HERE = Path(__file__).parent
 SEED = 20261226
+GLMM = Path("src/glmm.R")
 SIMS, CHUNK, PROCESSES = 5000, 250, 6
 SDS = (0.0, 0.15, 0.3, 0.5)
 URBAN, EARLIER = "Urban__urbana", part2.EARLIER
@@ -147,8 +153,9 @@ def compare_fits(d: dict, i: int, rng: np.random.Generator) -> tuple[list[list],
         t0 = time.perf_counter()
         b, c, t, _, ok = fit(e["x"][rows_kept], z[rows_kept], starts, y[rows_kept], e["n"][rows_kept], theta)
         t1 = time.perf_counter()
-        script = "docs/checks/cluster-intervals/slopes.R" if kind == "slope" else "src/glmm.R"
-        r = part2.fit(frame.iloc[rows_kept], [(name, e["terms"])], Path(script), "gam").iloc[0]
+        spec = [(name, e["terms"])]
+        kept = frame.iloc[rows_kept]
+        r = (random_slopes(kept, spec) if kind == "slope" else part2.fit(kept, spec, GLMM, "gam")).iloc[0]
         fast, slow = fast + t1 - t0, slow + time.perf_counter() - t1
         rows.append([i, name, kind, sd, ok, b[0] - r["estimado"], np.sqrt(c[0, 0]) - r["ee"],
                      np.exp(t[2]) - r["sd_pendiente"] if kind == "slope" else np.nan])
@@ -211,7 +218,7 @@ def table(folder: Path) -> None:
     """Write coverage.csv: per arm and interval, coverage and rejection rate with Monte Carlo intervals, and width."""
     rows = []
     for name, s, b, centred in arms():
-        files = sorted(Path(folder).glob(f"{name}_{s}_{b}_{int(centred)}_*.npy"))
+        files = plain_errors.files(folder, f"{name}_{s}_{b}_{int(centred)}_*.npy")
         files = [f for f in files if ".tmp" not in f.name]
         d = pd.DataFrame(np.vstack([np.load(f) for f in files]), columns=FIELDS)
         slope = MODELS[name][1][b]

@@ -41,12 +41,12 @@ export function mapSteps(board: Board, years: Years, gap: Gap | null = null): Ma
     {
       n: 1,
       heading: "Where",
-      text: `${a?.nombre ?? ""} leads: ${pct(a?.porcentaje ?? 0)} of its households had someone who left in 2008 to 2018 and was still abroad in 2018, against ${pct(board.nacional.porcentaje)} nationally. The shade is each department's share of households, from published municipalities only.`,
+      text: `${a?.nombre ?? ""} is highest: ${pct(a?.porcentaje ?? 0)} of its households had someone who left in 2008 to 2018 and was still abroad in 2018, against ${pct(board.nacional.porcentaje)} in all published municipalities. The shade is each department's share of households, from published municipalities only.`,
     },
     {
       n: 2,
       heading: "When they left",
-      text: `Each line runs from a department to the year its emigrants left, weighted by people. Of the ${N.format(total)} who left in ${dec[0]?.[0] ?? ""} to 2018 and were still abroad, ${P1.format((100 * late) / (total || 1))}% left in ${LATE_FROM} to 2018. The census does not record where they went.`,
+      text: `Lines join departments to the years people left, weighted by people. Of the ${N.format(total)} who left in ${dec[0]?.[0] ?? ""} to 2018 and were still abroad, ${P1.format((100 * late) / (total || 1))}% left in ${LATE_FROM} to 2018; earlier years miss those who came back. Destinations were not recorded.`,
     },
     {
       n: 3,
@@ -56,7 +56,7 @@ export function mapSteps(board: Board, years: Years, gap: Gap | null = null): Ma
     {
       n: 4,
       heading: "Year by year",
-      text: `The largest year is ${peak[0]}, with ${N.format(peak[1])} people still abroad in 2018. Earlier years miss those who had returned, so they are too low by design. Dates pile up on 2008, and 2018 covers part of the year.${ndText}`,
+      text: `The largest year is ${peak[0]}, with ${N.format(peak[1])} people still abroad in 2018. Dates pile up on 2008, and 2018 covers part of the year.${ndText}`,
     },
   ];
   if (gap === null) return steps;
@@ -67,8 +67,8 @@ export function mapSteps(board: Board, years: Years, gap: Gap | null = null): Ma
     {
       n: 5,
       heading: "More or less than predicted",
-      text: `A few places had more or less emigration than their 2002 conditions suggest: ${N.format(k.more)} municipalities more, ${N.format(k.less)} less and ${N.format(k.none)} no clear gap (${gap.nivel}% level). ${GAP_CAVEAT} ${N.format(k.hidden)} are hatched: too few to publish.`,
-      note: `${N.format(test)} of the ${N.format(gap.municipios.length)} municipalities are in the 4 departments set aside to check the models. The study had already looked at them once, so on this map they are not a fresh test of the model.`,
+      text: `The model marks places with more or less emigration than their 2002 conditions suggest: ${N.format(k.more)} municipalities more, ${N.format(k.less)} less and ${N.format(k.none)} no clear gap (${gap.nivel}% level). ${GAP_CAVEAT} ${N.format(k.hidden)} are hatched: too few to publish.`,
+      note: `${N.format(test)} of the ${N.format(gap.municipios.length)} municipalities of 2002 are in the 4 departments set aside to check the models. The study had already looked at them once, so on this map they are not a fresh test of the model.`,
     },
   ];
 }

@@ -1,7 +1,7 @@
 # The theme indices, and what each theme adds to the prediction
 
 **Descriptive, computed after.** Every published result was already known. Rule: [RULE.md](RULE.md), commit 82603c4, made before any gain below was
-computed; it is local, not pushed. 266 development municipalities in 18 departments; the 4 test departments were not used. These are the last two outputs
+computed; it was local when this was written and has been in the public `main` since 2026-12-29. 266 development municipalities in 18 departments; the 4 test departments were not used. These are the last two outputs
 that the plan (sections 4 and 5) promised and the study had not made.
 
 ## Answer
@@ -67,8 +67,8 @@ Loadings of the first component on the 266 municipalities; the range is over the
 
 | Where | Says | Loadings |
 |---|---|---|
-| `site/src/findings/words.ts`, `Age` | "household size" | 38% of the weight; the share of adults weighs more |
-| `docs/results-part2.md`, "Not stable" table | "Age structure" | leaves out household size, 38% |
+| `site/src/findings/words.ts`, `Age` | "household size" | 38% of the weight; the share of adults weighs more (corrected since) |
+| `docs/results-part2.md`, "Not stable" table | "Age structure" | leaves out household size, 38% (corrected since) |
 | `docs/results-part3-municipios.md`, profile table and text | "higher = larger households"; "smaller households", "larger households" | right in direction, but it leaves out the larger part, fewer adults |
 | `docs/results-part3-municipios.md`, profile table | "higher = poorer: dirt floors" | direction right; block walls weigh more (28% against 21%), and owning the home has 18% |
 | `docs/prereg-part2.md`, edge 29 | "lack of work pushes people out" | the index holds activity; unemployment has 4% |
@@ -159,12 +159,14 @@ counts households with departures in both periods. Holm over 11 comparisons.
 | Themes shuffled among municipalities, 100 times, added to both bases | pass in 0%; mean gain −0.03 to −0.01 |
 | R with its own fold loop, `prcomp` and `glm` | all 33 errors equal to two decimals |
 
+Tolerances on this page were printed by the scripts, not saved in a table.
+
 ## Limits
 
 - Linear terms only, in one simple form. A theme that works through bends or combinations could be missed.
 - 18 unequal departments: the intervals are approximate and may be narrow (`docs/results-prediction.md`, D5).
 - The themes are correlated, so no gain belongs to one theme alone. Places, not people; prediction, not cause.
-- The rule was committed locally and not pushed first, as the project asks for its tests.
+- The rule was committed locally and not pushed before the results, as the project asks for its tests.
 - The per-department check (`robust.py`) was added after the gains were seen. It decides nothing.
 
 ## Files

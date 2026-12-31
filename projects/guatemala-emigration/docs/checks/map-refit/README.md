@@ -1,6 +1,7 @@
 # Do intervals that refit the recalibration map in every resample hold the truth? (2026-12-29)
 
 **Descriptive, computed after.** The rule (`RULE.md`) was committed before any interval of this kind was made here, but after the earlier check (`../rates-coverage/`) and an outside simulation had been read.
+The public copy of the rule was made on 2026-12-29; the public history was condensed, so it cannot show that order ([why](../../../CHANGELOG.md#2026-12-27-about-this-days-history)).
 
 ## Verdict
 
@@ -11,6 +12,8 @@
 - **The cautious interval:** 97.7% to 99.0%, and 97.4% to 99.2% in five settings. In `heavy`, **84.7%**. So it is not good enough in all six either. The rule picks it because it passes in the other five and is the best in `heavy`.
 - **The fixed map is the main reason why the published intervals are too narrow.** This check measures it: with the same refits, giving each its own map raises coverage by 11 to 30 points, more than half of what was missing in every setting.
 - **The outside simulation is not confirmed.** It gave 97.7% to 98.7% for R1 and departments like them; here R1 gives 86.1% to 93.1% without `heavy`. The reason for the difference was not looked for.
+
+**Later (2026-12-30):** three more intervals were tried (`../rates-intervals/`). None passes its rule, and the cautious interval stays. With a few extreme places the average rate lies above its upper end about 15% of the time.
 
 ## Coverage
 
@@ -46,7 +49,7 @@ Percent of 1,000 new simulated datasets per setting in which the interval holds 
 
 - **Settings:** as in `../rates-coverage/`. `equal`, associations the same everywhere; `low` and `high`, department SD (standard deviation) 0.39 and 0.95; `heavy`, a few extreme places; `alike`, slopes that differ by department; `closest`, also rates that depart from the model as the real ones do.
 - **What the cautious interval costs:** in `closest` its upper end is 10.7 times its lower end in the median group; R2's is 5.5 times, R1's 4.5 and the published procedure's 2.6.
-- **An average hides groups.** In `closest`, for departments like them, the worst group is held 64.5% of the time by the cautious interval, 40.5% by R2 and 12.6% by R1.
+- **An average hides groups.** In `heavy` the worst group is held 45.9% of the time by the cautious interval, 41.8% by R2 and 49.9% by R1. In `closest`, for departments like them, the worst group is held 64.5% of the time by the cautious interval, 40.5% by R2 and 12.6% by R1.
 - **`heavy` is a warning, not a measured number:** a few extreme places drive its truth.
 
 ## The real cells
@@ -83,6 +86,8 @@ Run once, after the simulation. 250 groups, without the crossing by department (
 - **Known answers** (`tests/test_map_refit.py`): the map of a resample equals statsmodels' fit on cells repeated once per draw; counting copies once gives another map; all departments once gives the published steps back.
 - **No fit failed and no warning was raised** in the 6,000 datasets or on the real cells. The department spread stopped at the low end of its grid (0.05) in 0.9% to 19.5% of the fits: it is estimated as almost nothing there. High end: at most 0.2%.
 
+The planted errors and the comparisons between two codes on this page were printed by the scripts, not saved in a table.
+
 ## Limits, and what was not done
 
 - **Penalised quasi-likelihood in Python, not R.** No fit of this kind was made in R.
@@ -92,7 +97,7 @@ Run once, after the simulation. 250 groups, without the crossing by department (
 - Not simulated: neighbouring departments alike, a missing condition, departures that households did not list.
 - The first start of the run was stopped after 80 datasets because it used too much memory. The code was changed to use less; the first 3 datasets gave the same numbers, and the 80 were kept. No coverage had been read.
 
-## Proposed for the pages (not applied)
+## Proposed for the pages (the second was applied on 2026-12-30, the first was not)
 
 `docs/results-part4.md`, section 3, after the note on narrow intervals:
 

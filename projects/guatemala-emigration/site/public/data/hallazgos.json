@@ -131,7 +131,7 @@
   }
  ],
  "prediccion": {
-  "modelos": 5,
+  "modelos": 4,
   "mejor": "e_lineal",
   "mejora": 0.32,
   "ic": [

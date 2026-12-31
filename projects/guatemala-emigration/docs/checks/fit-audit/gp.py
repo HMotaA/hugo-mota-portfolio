@@ -6,14 +6,19 @@ Usage, from the project root (resumable, one file per fold in <scratch>/gp; fitt
   .venv/bin/python docs/checks/fit-audit/gp.py rows <scratch>
 The likelihood is written here from its formula; the study uses scikit-learn's.
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402
 
 import json
 import os
-import sys
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 
 for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[_name] = "1"

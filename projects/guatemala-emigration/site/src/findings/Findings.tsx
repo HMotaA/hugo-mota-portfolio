@@ -2,7 +2,7 @@
 import type { Findings as FindingsData } from "../data/types";
 import { LoadStatus, useRetryFocus } from "../data/LoadStatus";
 import { useJsonFile } from "../data/useJsonFile";
-import { ECOLOGICAL } from "../map/ScrollMap";
+import { ECOLOGICAL, GROUPS } from "../map/ScrollMap";
 import "./findings.css";
 import { FindingsList } from "./FindingsList";
 import { DOCS } from "./words";
@@ -11,7 +11,7 @@ export const FINDINGS_PATH = "data/hallazgos.json";
 // The loading section keeps the final size: one outline per finding.
 export const BLANK_FINDINGS = 6;
 export const LEAD =
-  "Six more findings, each with its number, its interval where it has one, and how firm it is by the rules written " +
+  "Six findings, each with its number, its interval where it has one, and how firm it is by the rules written " +
   "before the results and the checks run after them. “Computed after” marks a number worked out once the results were known, and “exploratory” one that no rule was set for. Each links to the document it comes from.";
 
 /** The findings section: the six findings once loaded, outlines while loading, a message otherwise. */
@@ -21,7 +21,7 @@ export function Findings({ base }: { base: string }) {
   return (
     <section id="findings" className="findings" aria-labelledby="findings-heading" data-load={state.status}>
       <h2 id="findings-heading" ref={heading} tabIndex={-1}>
-        What else the study found
+        What the study found, and how sure
       </h2>
       <LoadStatus status={state.status} retried={retried} what="Findings" />
       {state.status === "loading" ? (
@@ -51,6 +51,7 @@ export function Findings({ base }: { base: string }) {
         <>
           <p className="findings-lead">{LEAD}</p>
           <FindingsList data={state.data} />
+          <p className="group-note">{GROUPS}</p>
         </>
       ) : null}
       <p className="ecological">{ECOLOGICAL}</p>

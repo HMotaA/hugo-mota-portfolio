@@ -1432,3 +1432,112 @@ Each study committed its rule before its numbers. Methods are named in full in e
 - **One older browser test changed:** it held the page's offset under 400 px after the reader scrolled. The page now opens on the section, so the test holds what the reader sees still, to 1 px.
 - **Tried and dropped:** correcting the position only after the layout (it painted one wrong frame), and leaving the later sections in sight (the browser counted them as moved).
 - **Not done:** Safari, Firefox, a screen reader; no new reader has read the note.
+
+### The site made ready to go online (branch feat/gtm-m10-site-launch, 2026-12-29)
+
+- **Who:** a Claude agent wrote the workflow, the code and the tests. No local model ran.
+- **Method:** each rule of the upload job is read from the workflow file, and fourteen planted errors (a push to `main`, any commit, another branch, no approval, no checks, the other project, the shared token and so on) each fail exactly one rule. The upload's condition is worked out for six cases (push, pull request and start by hand, on `main` and on another branch): only a start by hand on `main` passes. The other workflows are read too, and nine planted second ways online are each seen. Browser runs at 375 and 1280 px, light and dark, with reduced motion, with WebGL off and on a slow network.
+- **Found by those runs:** Back and reload lost the reader's place. The browser restores it before the data has made the page long enough.
+- **Readers' points not taken:** the opening sentence and the first line, which wait for Hugo; folding the long findings and naming the two types, since a name would make an unstable split look real; a Spanish summary. The sentence "These are municipal patterns" stays in every section, as the project's rule asks, with a sentence before it where the figures are about people.
+- **Tried and dropped:** "both probably too low" in the first line. It cost a row of the board on phones, below the limit set for the first screen.
+- **Changed after a review:** the first version uploaded on every merge into `main` and relied on a box in GitHub's settings ("Required reviewers") to wait for Hugo. A forgotten box would have published by itself. Now a person must start the upload; the box is a second lock. A second review found that the start by hand took whatever `main` was at that moment; now the person names the commit, and the job's own command is run in a test with a right, a wrong, a short and an empty name.
+- **My mistakes:** two commits went in before the style check had passed, and a later commit corrects them. Lesson: run the check as the condition of the commit, not beside it.
+- **Not done:** an upload was never tried, so the job is tested as text only.
+
+### The first screen's words, chosen by Hugo (2026-12-30)
+
+- **Changed:** `site/src/App.tsx`, `site/src/board/LeadNumbers.tsx`, their tests and the storyline in `docs/ui-plan.md`. Hugo saw both texts and chose the new one. A Claude agent made the change; no local model ran.
+- **Limits of the first screen, moved because of it:** rows of the board that show whole went from 4, 4 and 9 to 3, 3 and 8 (375x667, 390x664, 390x844); at 1280x720 the panel starts at 365 px, and the limit went from 360 to 366. The old limits failed on the new text first.
+- **Method:** browser tests on the built site; screenshots at 375, 390 and 1280 px, looked at. Those for a dark system are the same picture, since the site is light only.
+- **Not done:** no new reader has read the words; Safari, Firefox, a screen reader.
+
+### Pillow 13.0.0, prepared (2026-12-26 and 28)
+
+- **Plan:** `docs/plans/ready/pillow-13.md`. Claude Code wrote the script and its tests; no coder brief.
+- **Hashes that change:** `data/cells/crops.sha256` (148,786) and `crop_sha256` in `data/eval/read_list.jsonl` (6,891, of which 112 are page-89
+  crops that PR E's comparison of 148,786 did not include).
+- **Hashes that stay,** because they record what a past run saw: the readers' and the desk's run records, the reader cards and the blind sheets.
+- **Rehearsed on the real crops with Pillow 12.3.0:** cut again, they give both lists back byte for byte. Re-saved at another compression, all 148,898
+  files change bytes and keep their pixels, and the lists are rewritten; run the other way, the originals come back.
+- **Found on the way:** Streamlit 1.58.0, in the shared Anaconda, asks for Pillow below 13. So the install goes into `.venv` only.
+
+### Pillow 13.0.0 pinned (2026-12-30)
+
+- A Claude agent did it; no local model ran. Only the pin changes, not `.venv` and not the recorded hashes.
+- **How it was tested without an install:** the package from the test of 26 December was still in uv's cache. It was read from there through
+  `PYTHONPATH`, and its 137 files match the hashes in its own record. That is the Mac build; GitHub's Linux build has not run.
+- **Crops:** `src.crops` and `scripts/m1_read_list.py` cut all 148,898 images again with 13.0.0; `scripts/rehash_crops.py` found the same mode, size
+  and pixels in every one. All 148,898 files have a new hash.
+- **Network input:** SHA-256 of the arrays under both versions. `prepare` (bilinear resize) on 74,505 images, `augment` (Gaussian blur, minimum filter, rotation,
+  JPEG) on 14,901 and the blind-sheet tile (bicubic resize, text) on 3,726: no difference.
+- **Tests with 13.0.0:** the study's whole suite, 2,476 passed and 11 skipped; the crop tests that the suite skips ran on the new crops, 18 passed.
+- **Decided here:** the hash lists stay. They record the files the readers saw, two rules quote the first list's hash, and the bytes depend on the compression library
+  as well. `scripts/pillow13.sh` can still rewrite them.
+- **Not done:** the readers and the network were not run again; `pip-audit` was not run again, so `reports/code_audit.md` still lists 12.3.0.
+
+### False findings by spread, and the later version joined (branch feat/gtm-m10-next-4, 2026-12-30)
+
+- **Joined:** the website fixes, Pillow 13.0.0 and the GitHub actions, and `docs/checks/holm-spread/`. Claude agents wrote all of it; no local model ran.
+- **Method of the check:** simulation from a binomial multilevel model fitted by Laplace-approximate REML, Holm over 12 tests, a parametric bootstrap for the real spread, and mgcv as second program. Rule before the runs; the amendment before its own run, but after the main results.
+- **Joined by hand:** the changelog and this log; the site's upload job, which the maintenance branch had not seen, got the same two verified action versions. Its two questions about `main` stay.
+- **Read critically, still open in the check's page:** the recommended intervals "do not have that problem", yet in the hard setting they reach 5.5% to 7.4%, over the 5% promised. The second view of the real spread is given for the plain setting only; in the hard one no spread at all is also compatible (`slope_sds.csv`).
+- **Settled the same day:** the page now says that the recommended intervals keep the 5% in the plain setting and pass it slightly in the hard one. The second point was already there: "not excluded once neighbours may be alike", 0 to 0.327.
+- **Not done:** Pillow 13.0.0 is not installed here, so this version's tests ran with 12.3.0. The new actions have not run on GitHub.
+
+### After an outsider's read of the public clone (2026-12-30)
+
+- **Who:** one Claude agent read and ran a fresh clone of `main`; another changed the texts and tests. No local model ran.
+- **Method:** for each cited commit that is not on GitHub, the rule's text there was compared with `git diff` against its public copy, and the copy was checked to be in `origin/main`. All 24 public copies have the same text.
+- **Counted again:** 11 checks have only a condensed history, and so have two later additions to the fit audit's rule. In this log, 1de9455, d5c4e3be, a450c84 and 7fb98f7f are on the author's computer; the pages of those checks give the date of the public copies.
+- **Second part, same day:** `types_checks.R` ran with 1, 2, 3 and 4 processes, on the data before and after the corrections of 29 December. Only the number of processes changes the numbers. `types.R` was checked with its 5
+  streams run one after another in one process; the same trick was first tested on `types_checks.R` with 2.
+- **Not changed:** the `RULE.md` files, which are append-only and still call their commits local. The 30 later files that the fit audit never read stay unaudited.
+
+### After three cold readings and a review of the new checks (2026-12-30)
+
+- **Who:** Claude agents read; another changed the texts and their tests. No local model ran. The three readers were one model in three roles, not people.
+- **Method:** persona read-through of README and site text; the new checks' saved datasets counted again by separate scripts (Holm step-down, learned tails, best gain per set), and two of the three scripts run once more before the texts changed.
+- **Not changed:** the order of the findings and the words Hugo chose for the first screen. The board's last column head now gives its reference share.
+
+### How large a gain the design could have found (branch feat/gtm-m10-w30-design, 2026-12-30)
+
+- **Who:** one Claude agent wrote the rule, the simulation and the texts. No local model ran.
+- **Method:** Monte Carlo simulation with common random numbers; binomial GLM, Gaussian multilevel model by REML on a grid, gradient boosting and ARD Gaussian processes in own code; leave-one-department-out and random 18-fold cross-validation; percentile cluster bootstrap; Wilson intervals.
+- **Rule and results:** the rule was fixed by SHA-256 on this computer, not committed before the results. The commit that brings it here holds both, so it proves no order.
+- **Moved here:** the code was cleaned after the runs. Two random datasets from each of the 125 cells were made again with it: the same numbers.
+- **A slow test, found before the commit:** inverting whole matrices with many threads held the test for minutes. It now inverts one department at a time.
+- **A guard's list grew by two files:** `docs/checks/unpublished_fits.json` and its test now exempt `power_models.py` and `same_code.py` from the fit table, by name. They fit simulated data only, as `part4-variance/validate.R`, exempt since 2026-12-26.
+- **Not done:** (c) has no spatial term in the simulation; larger designs were run with (c) only; some varied cells have 50 or 100 datasets, not 150. The single datasets, 26 MB, are not in the repository.
+
+### The design check corrected after a review (branch feat/gtm-m10-w30-design, 2026-12-30)
+
+- **What went wrong:** the rule promised to compare the spread of the simulated gains with the study's. The first page left it out, and it fails: (c)'s interval was 0.62 points wide at no gain and 1.00 at 0.5, against 1.37. Another agent's review found it; no check did.
+- **Why the method let it through:** nothing compared the page with the list of tests in the rule. A test now asks for the comparison on the page (`test_the_page_makes_the_comparison_that_the_rule_promised`).
+- **Who and how:** a Claude agent; no local model ran. Amendment 4 and the code were committed (f929c53f) before the runs: 43,150 new datasets, about 70 minutes with 8 processes.
+- **Method:** weights that differ between departments and groups of alike neighbours in the simulated worlds; then every model's deviations scaled to the study's interval width, over the central half and 80% of the widths that one study can show.
+- **Not done:** the columns with noise removed, the screen of assumptions and the folds set to equal false finds were not run again. (c) still has no spatial term, and even the closer worlds let (c)'s movement carry over more than the study does (0.80 against 0.47).
+
+### The design check after a cold audit (branch feat/gtm-m10-w30-design, 2026-12-30)
+
+- **Who:** one Claude agent audited the page cold; another checked its figures with its own code and changed the page. No local model ran.
+- **What it found:** the matching factor is computed anew at each true gain, which removes the growth of the noise, and the page did not say so. The audit's light recount was repeated in `matched.py`: every figure the same (`factor_source.csv`, computed after).
+- **Also corrected:** ranges now come first and are named for what they cover; the random-fold finding is mostly one model; the explanation of 0.95 against 0.70 was wrong; the reason for the unsteady (c) is open.
+- **Wording kept weaker than the audit proposed:** at 1 point "under half", since the zero-gain factor gives 45% to 76%; at 1.5 points "probably", since it gives 70% to 99%.
+- **Not done:** the strong world was not run for power at no gain; why e-linear needs 0.95 and not 0.70 is not settled.
+
+### The design check repeated by a second program (branch feat/gtm-m10-w30-design, 2026-12-30)
+
+- **Who:** another Claude agent wrote it from the documents and the rule, without this check's code. No local model ran.
+- **Result:** both agree on a straight line at the same spread. On combinations they differ (31% and 35% against 19% to 21%); the likely cause, the weights of the indexes, is inferred. The public words now cover both programs.
+- **Method:** Monte Carlo simulation; binomial GLM by iteratively reweighted least squares; binomial multilevel model with Laplace-approximate REML; gradient boosting; ARD Gaussian processes; leave-one-department-out and random 18-fold cross-validation; percentile cluster bootstrap; Wilson and Newcombe intervals.
+- **Not done:** it did not test the width factor, the closer worlds, more departments, gains of 0.25 and 2, or the step signal.
+- **A guard's list grew by one file:** `docs/checks/unpublished_fits.json` and its test exempt `replica/check2.py` from the fit table, by name. It fits simulated data only.
+
+### A stricter suppression audit (2026-12-30)
+
+- **Who:** a Claude agent reviewed the code, then wrote the change and its tests. No local model ran.
+- **Method:** linear programmes (`scipy.optimize.linprog`, HiGHS) over every combination of reasons for hiding; the ranges are joined over the combinations that fit the shown cells.
+- **Tests:** 18 tests fail on the old code and pass on the new. All use invented tables.
+- **Second path:** on 80 invented sets of places, a list of every set of counts that the publishing rule would show the same way agrees with the audit in 78. In the other 2 the audit is stricter: its older test asks for a range at least 10 wide, and 0 to 9 is 9 wide.
+- **Root cause:** the audit took a hidden cell as any number from 0 up, and its families were listed table by table. Guard: the planted tables are now tests.
+- **Not done:** the audit does not try every way of combining tables, only those listed together in a family.

@@ -30,3 +30,8 @@
 - Many "followed" rows rest on reading the code or on the study's own document; the evidence column says which.
 - Not run: any model, the tests, the suppression attack. Not opened: sealed files, private keys, the 2018 microdata.
 - After a restart the table was rebuilt from notes; line numbers were found again in this commit.
+
+## Note, 2026-12-30
+
+`clauses.csv` marks "Delaunay, edges over 100 km dropped, rebuilt in the fold" as followed. The rule's words allow two readings, and this audit did not say so. The code drops the edges of the municipalities left out; it does not triangulate again.
+Under the other reading model (c) is calibrated, and still does not beat the baseline (`docs/checks/fold-graph/`). The verdict in the table stays, with this note beside it.

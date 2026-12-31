@@ -1,7 +1,6 @@
 # Data card: Guatemala emigration study
 
-What the study reads, what it keeps, and where it can mislead. Every number below links to the file it comes from;
-none is typed from memory. Dates are 2026-12 unless stated.
+What the study reads, what it keeps, and where it can mislead. Every number below links to its file or names its outside source. Dates are 2026-12 unless stated.
 
 ## Sources
 
@@ -42,13 +41,19 @@ published cell passes the suppression rules (below), except in the study inputs 
   department total or left empty and flagged doubtful, except that nine count columns belong to no row sum, so two misreads
   that cancel would pass; three cells there still look wrong (`data/ine2002/README.md`; `docs/prereg-error-budget.md`, pre-run
   facts).
+- **What "urban" means:** INE's own class (2002 report, pp. 17 and 259): seats of departments and municipalities, with no minimum size stated;
+  other places that are a *colonia* or condominium or have more than 2,000 inhabitants, if at least 51% of homes have electric light and piped
+  water inside; and the whole municipality of Guatemala. A small municipality can therefore show a high urban share, and services are partly
+  built into it. The 1994 rule was different; the written 2018 rule is the same.
 - 74 cells of table A3 (page 89, blurry) are empty and not imputed; A3 feeds no model input (D-08).
 - 1,655 cells of five average columns are dropped because the scan lost their decimal point (D-06).
 - How well machines read the scan: Qwen misread 2.8% and Claude 2.2% of eligible cells on a sample of cells whose columns already added up, so
   published values keep a human in the loop (`docs/results-extraction.md`, section 1).
+- **The inputs read again (2026-12-30):** of the 15,428 municipal values used for the 18 development departments, 15,425 were read again blind by Claude agents. None was found wrong; 2 have a blotted digit and rest on the printed
+  sums; 3 were not read. All readers are of one model family, so a misread they share with us would not show. The inputs of the 4 test departments were not part of it (`docs/checks/reread/README.md`).
 - Of the recorded alternative readings that keep every column at its printed total, none touches a model input, so
   the 5 graded claims held in 200 of 200 draws by construction. Single misreads, table 16 and the printed totals are
-  not covered, and 82 cells with a recorded alternative in model-input columns are ruled out only by trusting those
+  not covered, and 82 cells with a recorded alternative in model-input columns ([error budget](results-error-budget.md)) are ruled out only by trusting those
   totals (`docs/results-error-budget.md`).
 
 ## Parts 3 and 4 (2018 persons and households)
@@ -64,7 +69,20 @@ published cell passes the suppression rules (below), except in the study inputs 
   miss 37% to 57% of the matching arrivals in the United States in 2010–2018, or 17% to 44% if emigrants with
   no declared year or not listed are counted. These are ranges over assumptions, not confidence intervals
   (`docs/checks/undercount/README.md`). We found no source that says where the missing households left from.
-- **Women may be missed more than men** (added 2026-12-26, reworded 2026-12-28). Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference. (`docs/checks/external-validation/`, `docs/checks/whole-households/`)
+- **Women may be missed more than men** (added 2026-12-26, reworded 2026-12-28). Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018), 0.29 in the published rates (2008–2017). One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns from Mexico and a remittance survey, each taken whole, do not clearly: 0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference. (`docs/checks/external-validation/`, `docs/checks/whole-households/`)
+- **The two censuses ask about emigrants differently** (added 2026-12-30, after the results, from outside sources; no result changes). So their levels are not on one scale:
+
+  | | Census of 2002 | Census of 2018 |
+  |---|---|---|
+  | Who counts | A member who went to live **permanently** in another country | A person of the household who went to live in another country; the word permanently is not there |
+  | Returned people | Not mentioned, on the form or in that part of its manual | Left out: the person must **not have returned yet** |
+  | Period | The last 10 years | Since 2002, about 16 and a half years |
+  | Details asked | Number of men and of women | Sex, age and year of leaving |
+  | Women among those listed | 42.6% of 276,215 | 21.5% of 150,278 (our tables: 18 departments, left in 2008–2018); 22.5% for all 22 departments, 2002–2018 (UNDP) |
+
+  Four readings, which can combine, are open and we choose none: emigration became more male; the 2018 form missed more women than the 2002 form; the forms counted different people ("permanently" may exclude temporary workers); or the 2002 split by sex may be wrong. Forms, sources and limits: `docs/checks/external-validation/README.md`, "The census of 2002".
+- **Earlier emigration is known here by department only,** because the printed 2002 report gives no finer table. The public sample of that census, about 10% of households, has the question for smaller areas:
+  single municipalities, or groups of neighbours where one had under 20,000 people ([IPUMS International](https://international.ipums.org/international-action/variables/GEO2_GT2002)). We have not used it (added 2026-12-30).
 - **People the census missed:** INE estimates that the 2018 census omitted 9% of the population, among other reasons because some private urban developments did not let it in (INE, *Estimaciones y
   proyecciones de población*, slide 13). We found no published rate by municipality. If omission was higher in cities and tied to emigration, it touches the urban association.
 - **Destination was never asked:** chapter V of the 2018 form asks each emigrant's sex, age and year of leaving only, so departures to Mexico and to the United States cannot be separated.

@@ -1,0 +1,36 @@
+==== any of five: mine minus colleague, points, Newcombe 95%
+A line:0 1.6 vs 2.5: -0.9 (-3.2 to 1.4) agree
+A line:0.5 35.9 vs 37.0: -1.1 (-8.1 to 6.0) agree
+A line:1 90.9 vs 82.0: +8.9 (3.9 to 13.8) DIFFER
+A line:1.5 99.4 vs 98.0: +1.4 (-0.5 to 3.3) agree
+A prod:1 30.6 vs 19.3: +11.3 (2.8 to 18.9) DIFFER
+A rand:0 31.9 vs 43.5: -11.6 (-20.1 to -3.1) DIFFER
+B line:0 2.8 vs 2.5: +0.3 (-2.1 to 3.0) agree
+B line:0.5 44.1 vs 37.0: +7.1 (-0.1 to 14.2) agree
+B line:1 85.0 vs 82.0: +3.0 (-2.5 to 8.4) agree
+B line:1.5 99.7 vs 98.0: +1.7 (-0.1 to 3.6) agree
+B prod:1 35.0 vs 19.3: +15.7 (7.0 to 23.4) DIFFER
+B rand:0 41.9 vs 43.5: -1.6 (-10.3 to 7.0) agree
+
+==== one change at a time, World B, gain 1 (paired with the frozen run)
+base         n 200 any 85.5% | c 80% +1.07 d 37% +0.49 e 66% +0.82 f 62% +0.76
+normz line   n 200 any 86.0% | c 79% +1.08 d 28% +0.43 e 61% +0.81 f 61% +0.78
+     change in any: +0.5 ± 2.7 (1 s.e.); boosting gain -0.06 ± 0.04
+base         n 200 any 85.5% | c 80% +1.07 d 37% +0.49 e 66% +0.82 f 62% +0.76
+noxz line    n 200 any 85.5% | c 80% +1.07 d 39% +0.51 e 64% +0.83 f 58% +0.77
+     change in any: +0.0 ± 1.0 (1 s.e.); boosting gain +0.02 ± 0.01
+base         n 200 any 33.0% | c 2% -0.08 d 3% -0.06 e 25% +0.40 f 26% +0.38
+noxz prod    n 200 any 33.5% | c 2% -0.08 d 5% -0.05 e 26% +0.43 f 26% +0.44
+     change in any: +0.5 ± 1.8 (1 s.e.); boosting gain +0.02 ± 0.01
+base         n 200 any 85.5% | c 80% +1.07 d 37% +0.49 e 66% +0.82 f 62% +0.76
+split line   n 200 any 81.5% | c 66% +0.97 d 34% +0.48 e 56% +0.76 f 58% +0.76
+     change in any: -4.0 ± 3.7 (1 s.e.); boosting gain -0.01 ± 0.05
+base         n 200 any 85.5% | c 80% +1.07 d 37% +0.49 e 66% +0.82 f 62% +0.76
+white line   n 200 any 81.0% | c 76% +0.98 d 22% +0.32 e 53% +0.73 f 53% +0.70
+     change in any: -4.5 ± 3.6 (1 s.e.); boosting gain -0.17 ± 0.05
+base         n 200 any 33.0% | c 2% -0.08 d 3% -0.06 e 25% +0.40 f 26% +0.38
+white prod   n 200 any 24.5% | c 4% -0.12 d 2% -0.11 e 18% +0.27 f 18% +0.26
+     change in any: -8.5 ± 4.3 (1 s.e.); boosting gain -0.05 ± 0.04
+==== boosting, World B: frozen run, then changed
+normz0 line n 320 gain -0.21 -> -0.35 ± 0.02; passes 0% -> 1%
+both line n 200 gain 0.49 -> 0.21 ± 0.04; passes 37% -> 14%

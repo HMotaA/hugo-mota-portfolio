@@ -94,7 +94,7 @@ deviation). Types are numbered by urban share, which uses no outcome.
   is higher in 5 of the 9 departments that have both types (added 2026-12-24, computed after;
   `reports/tipos_municipios/razon.json`, `scripts/type_ratio.py`). The types change when some departments are left
   out, so the size of the gap should not be read (`docs/checks/part3-lean/`). The 65 test municipalities, assigned
-  afterwards, point the same way (8.3% against 3.8%), but only 12 of them are type 2 and they sit in 4 departments, so this confirms nothing.
+  afterwards, point the same way (8.3% against 3.8%), but only 12 of the 65, which sit in 4 departments, are type 2, so this confirms nothing.
 - Earlier emigration, a department-level figure, averages 6.2% and 6.3% in the two types. With departments as the
   unit, the difference could be anywhere from −3.5 to 3.5 points with these types, and from −5.6 to 5.7 if the types
   are fitted again each time, so these data cannot say whether the 2018 gap is simply "places that already sent
@@ -147,11 +147,13 @@ The counts above and in `reports/gap_map_resumen.json` include them and are unch
 before, was removed for the same reason.
 
 **Limits, beside the numbers.**
-- Model (c) is miscalibrated on the development folds (pooled slope 0.70, outside 0.8–1.2), and its 90% intervals
+- Model (c), as published (a point below gives the other reading of its graph), is miscalibrated on the development folds (pooled slope 0.70, outside 0.8–1.2), and its 90% intervals
   covered 88.3% of development and 100% of the 63 test
   municipalities whose count is shown (D-40). The flags inherit that: a slope below 1 means
   that differences between predictions are larger than the matching differences in outcomes. Separately, the predictions
   vary less than the outcomes, so large observed shares tend to sit above their prediction (corrected 2026-12-24).
+- **Some flags depend on how the graph rule of model (c) is read** (exploratory, computed after, 2026-12-30, [check](checks/fold-graph/README.md)). The map drops the edges that touch a municipality left out of the fold; the rule also allows a new triangulation in each fold.
+  With that, 6 of the 266 development municipalities change class at 90%, none from "more" to "less" or back, and the model is calibrated in 4 of 4 runs; it still beats the baseline (b) in none (0.20, −0.13 to 0.52). The runs share most of their data, so this is close to one result. The new graph's advantage over the published one comes from one fold; over the others together it is slightly worse. The study's own record from before any prediction ([D-20](data-decisions.md)) points to the published reading, though the rule does not say it. The published map stays, and the test departments were not predicted again.
 - The intervals are wide and lopsided (they are built on the logit scale), so a flag says the gap's sign is clear,
   not that its size is known.
 - The interval leaves out the binomial noise of the observed share; every municipality has at least 545 households,

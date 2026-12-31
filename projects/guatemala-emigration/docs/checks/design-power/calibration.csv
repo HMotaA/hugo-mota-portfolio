@@ -1,0 +1,11 @@
+figure,published,simulated_mean,simulated_p5,simulated_p95
+error of (a),4.0,4.34,2.56,6.329
+error of (b),3.45,3.761,2.33,5.427
+"error of (a), by household",3.39,3.589,2.063,5.504
+"error of (b), by household",2.95,3.081,1.84,4.577
+median municipal share,3.26,2.857,1.75,4.185
+mean municipal share,5.29,5.385,3.517,7.75
+household rate,3.83,3.896,2.36,5.569
+correlation between departments,0.52,0.613,0.361,0.798
+SD of the log-odds,1.16,1.27,1.062,1.503
+gain of (a) over (b),-0.56,-0.578,-1.626,0.028

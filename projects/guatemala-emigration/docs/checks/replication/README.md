@@ -46,8 +46,7 @@ three gain intervals are equal at 2 decimals.
 | A5 | 0.2% scale of every coefficient | SD with n or n - 1 | rounding-size, rule silent |
 | A6 | BIC at k = 5, 6, 9 | My 20 starts in R stopped early. 300 starts reach the published values at 5 and 6, and pass 9 by 1.1 | my own error; the first results are left as committed |
 
-**What A2 means for the text.** `docs/results-part3-municipios.md` calls two types "stable under resampling (0.84)" and
-says they "fail only the BIC test". The three extra seeds of `docs/rule-seeds.md` (0.88 to 0.90) all passed, which a
+**What A2 means for the text.** `docs/results-part3-municipios.md` called two types "stable under resampling (0.84)" and said they "fail only the BIC test". The three extra seeds of `docs/rule-seeds.md` (0.88 to 0.90) all passed, which a
 77% chance allows. "Half of the refits reproduce the two types well and most of the rest do not" is what the data support.
 
 ## Sentences that would remove the ambiguities
@@ -66,7 +65,10 @@ says they "fail only the BIC test". The three extra seeds of `docs/rule-seeds.md
 8. **Fold graph:** "Keep the edges between training municipalities; do not triangulate again."
 9. **Number of inputs:** `docs/rule-full-cov.md` says 12 inputs for the types; the design and the code use 11.
 
+Tolerances and run times on this page were printed by the scripts, not saved in a table.
+
 ## Not replicated, and why
+
 
 - (e), both Gaussian processes: no such package in R here. "No model beat (b)" is checked for (a), (c) and (d) only.
 - The Moran's I that triggers the spatial term (taken as given), the diagram checks, the spatial sensitivities, the
@@ -78,7 +80,7 @@ says they "fail only the BIC test". The three extra seeds of `docs/rule-seeds.md
 
 ## Run it
 
-From this folder: `Rscript part2.R` (4 minutes), `Rscript types.R`, `Rscript prediction.R` (8 minutes, 5 processes). No
+From this folder: `Rscript part2.R` (4 minutes), `Rscript types.R` (keep its 5 processes: its random draws depend on the number, checked 2026-12-30), `Rscript prediction.R` (8 minutes, 5 processes). No
 municipal value is written here. `compare.R` prints only the largest gap over the 266.
 
 ## What was already known before the first commit

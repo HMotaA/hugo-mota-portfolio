@@ -15,7 +15,7 @@ from sklearn.metrics import adjusted_rand_score
 from src import gmm_types as gt
 from src import predict_base as pb
 from src.cli import arguments, need
-from src.compare import COVER_MAX, COVER_MIN, SLOPE_MAX, SLOPE_MIN, THREAD_VARS
+from src.compare import COVER_MAX, COVER_MIN, SLOPE_MAX, SLOPE_MIN, THREAD_VARS, need_complete
 from src.dataset import locked_codes
 from src.predict_ml import model_e
 from src.step9 import test_frames
@@ -58,7 +58,11 @@ def gp_fold(args: tuple[Any, ...]) -> pd.DataFrame:
 
 
 def score(p: pd.DataFrame) -> dict[str, Any]:
-    """MAE in points (municipality- and household-weighted), calibration slope, 90% coverage, as src/compare.py."""
+    """MAE in points (municipality- and household-weighted), calibration slope, 90% coverage, as src/compare.py.
+
+    Raises ValueError on a missing value (need_complete).
+    """
+    need_complete(p, ["pred", "lo", "hi", "y", "n"])
     obs = p["y"] / p["n"]
     err = (100 * (p["pred"] - obs)).abs()
     slope = float(np.polyfit(logit(p["pred"]), pb.emp_logit(p["y"], p["n"]), 1)[0])

@@ -22,10 +22,14 @@ Run from the project root: .venv/bin/python docs/checks/cluster-intervals/part4_
 WORK_DIR holds person-year cells, so it must be outside the repository. Finished fits are kept there and not run again.
 """
 
-import json
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import json
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import pandas as pd

@@ -4,7 +4,9 @@
 # Usage: Rscript spatial.R re   data.csv neighbours.csv out.csv term1,term2,...
 #        Rscript spatial.R sens data.csv neighbours.csv out.csv term1,term2,... model_name
 suppressMessages(library(mgcv))
-source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])), "fit_check.R"))
+# Rscript writes a space of its own path as "~+~"
+here <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1]), fixed = TRUE)
+source(file.path(dirname(here), "fit_check.R"))
 a <- commandArgs(trailingOnly = TRUE)
 d <- read.csv(a[2])
 d$departamento <- factor(d$departamento)

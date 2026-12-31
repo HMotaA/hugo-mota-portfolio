@@ -2,7 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 
 // The section links mark the section being read (M10), also when the page opens at a section's address.
 
-const TITLES = { board: "Departures", map: "Where and when", manifest: "Who left", desk: "Ask the study", findings: "What else", limits: "Limits and method" };
+const TITLES = { board: "Departures", map: "Where and when", manifest: "Who left", desk: "Ask the study", findings: "Findings", limits: "Limits and method" };
 
 const marked = (page: Page) => page.locator('.section-nav a[aria-current="location"]');
 

@@ -219,9 +219,13 @@ def test_department_errors_cover_shown_municipalities_only(folder: str) -> None:
 
 @pytest.mark.parametrize("path", PRECISE)
 def test_tables_over_hidden_municipalities_are_rounded(path: str) -> None:
-    for r in rows(path):
-        for col, most in MAX_DECIMALS.items():
-            assert decimals(r.get(col) or "0") <= most, (path, col)
+    table = rows(path)
+    limits = {col: most for col, most in MAX_DECIMALS.items() if col in table[0]}
+    pinned = json.loads(Path("config/score_tables.json").read_text(encoding="utf-8"))["rounded"][path]
+    assert set(pinned) == set(limits), f"{path}: a column was renamed, added or removed"
+    for r in table:
+        for col, most in limits.items():
+            assert decimals(r[col] or "0") <= most, (path, col)
 
 
 def leaves(node: object, key: str = "") -> itertools.chain[tuple[str, object]]:

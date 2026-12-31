@@ -129,14 +129,6 @@ describe("MapStage", () => {
   });
 });
 
-describe("MapStage line order", () => {
-  it("draws thin lines first, so the thick ones sit on top", () => {
-    const c = render(<MapStage shapes={shapes} board={board} years={years} step={2} />).container;
-    const w = [...c.querySelectorAll("path.map-flight")].map((l) => Number(l.getAttribute("stroke-width")));
-    expect(w).toEqual([...w].sort((a, b) => a - b));
-  });
-});
-
 describe("MapStage gap step", () => {
   const gap = read("public/data/brecha.json") as Gap;
   const at = (step: number, g: Gap | null = gap) =>

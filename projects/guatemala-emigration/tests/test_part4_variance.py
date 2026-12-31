@@ -63,4 +63,33 @@ def test_the_corrected_model_still_wins() -> None:
     s = json.loads((HERE / "comparacion_modelos.json").read_text(encoding="utf-8"))
     assert round(s["bam"]["raw"]["log_loss"], 6) == 0.011137
     assert round(s["bam"]["recalibrated"]["log_loss"], 6) == 0.011253
-    assert s["best"]["recalibrated"]["calibrado"] is True
+    assert qualifies_and_wins(s["best"]["recalibrated"], scores())
+
+
+def scores() -> pd.DataFrame:
+    """Return the published scores of the comparison, recalibrated, by model."""
+    s = pd.read_csv(HERE.parents[2] / "reports/part4_comparacion/puntajes.csv")
+    return s[s["version"] == "recalibrado"].set_index("modelo")
+
+
+def qualifies_and_wins(corrected: dict[str, float], published: pd.DataFrame) -> bool:
+    """Return whether the corrected model is calibrated, no worse than as published, and has no calibrated rival.
+
+    The neural network's log loss is lower, but it fails the calibration limits, so the rule leaves it out.
+    """
+    rivals = published.drop("logistica")
+    assert set(rivals.index) == {"boosting", "mlp"}
+    qualified = rivals[rivals["calibrado"]]
+    best = min([published.loc["logistica", "log_loss"], *qualified["log_loss"]])
+    return corrected["calibrado"] is True and corrected["log_loss"] <= best
+
+
+def test_a_worse_corrected_model_does_not_win() -> None:
+    """Planted: a log loss worse than all its rivals, a failed calibration, and a better rival that qualifies."""
+    good = {"calibrado": True, "log_loss": 0.0112}
+    assert qualifies_and_wins(good, scores())
+    assert not qualifies_and_wins(good | {"log_loss": 0.0199}, scores())
+    assert not qualifies_and_wins(good | {"calibrado": False}, scores())
+    rival = scores()
+    rival.loc["mlp", "calibrado"] = True
+    assert not qualifies_and_wins(good, rival)

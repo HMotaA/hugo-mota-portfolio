@@ -69,7 +69,7 @@ export async function check({ page, data }) {
     if (households !== `${count(d.hogares_emigrante)} households`) problems.push(`${d.nombre}: the board count is "${households}", the data ${count(d.hogares_emigrante)}`);
     if (status !== data.status(d.porcentaje)) problems.push(`${d.nombre}: status "${status}", the rule gives "${data.status(d.porcentaje)}"`);
   });
-  if (!seen.body.includes(`National rate: ${pct2(data.board.nacional.porcentaje)} of households`)) problems.push("the national rate under the board is missing or differs from the data");
+  if (!seen.body.includes(`All published municipalities: ${pct2(data.board.nacional.porcentaje)} of households`)) problems.push("the national rate under the board is missing or differs from the data");
 
   // The figures table, when open: the same departments and numbers as the data.
   if (seen.figures) {

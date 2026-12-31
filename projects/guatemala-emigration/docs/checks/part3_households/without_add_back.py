@@ -1,5 +1,10 @@
-import sys; sys.path.insert(0,'.')
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import sys; sys.path.insert(0,'.')
 import duckdb, pandas as pd
 from src import rebuild as rb
 raw=Path.home()/"Documents/Datos Guatemala/db_csv_"

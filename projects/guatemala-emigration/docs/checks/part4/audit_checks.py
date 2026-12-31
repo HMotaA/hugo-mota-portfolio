@@ -4,10 +4,16 @@ A1: refit the final model once and compare with sealed/part4/final_a1/final_p.np
 the cells file; the amended map applied by hand to R's raw predictions. B1: development + locked = run (a) totals.
 C6: the pooled map with each department's fold left out. D2: naive held-out baselines (descriptive, computed after).
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import json
 import os
 import tempfile
-from pathlib import Path
 
 import duckdb
 import numpy as np
@@ -15,6 +21,7 @@ import pandas as pd
 import statsmodels.api as sm
 from scipy.special import expit, logit
 
+sys.path.insert(0, ".")
 from src import part4_data as p4
 from src import part4_final as fn
 from src import part4_outputs as po
@@ -50,7 +57,7 @@ if os.environ.get("REFIT") == "1":
     print("A1 refit vs final_p: identical", bool(np.array_equal(again, fp)), "max abs diff", float(np.max(np.abs(again - fp))))
 
 # C6 and D2 on the held-out folds
-folds = pd.concat([pd.read_parquet(f) for f in sorted(Path("sealed/part4/bakeoff").glob("fold_*.parquet"))])
+folds = pd.concat([pd.read_parquet(f) for f in plain_errors.files("sealed/part4/bakeoff", "fold_*.parquet")])
 for dep in sorted(folds["dep"].unique()):
     d = folds[folds["dep"] != dep]
     lp = logit(np.clip(d["logistica"].to_numpy(float), 1e-12, 1 - 1e-12))

@@ -3,15 +3,20 @@
 One file a fit in ~/gtm-work/gp-starts/fits, resumable. Nothing about a place is printed: counts, worst differences.
 Run from the project root: .venv/bin/python docs/checks/gp-starts/run.py full|pairs [workers]
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402
 
 import json
 import os
-import sys
 import warnings
 from concurrent.futures import ProcessPoolExecutor
 from itertools import combinations
-from pathlib import Path
 from typing import Any
 
 for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):

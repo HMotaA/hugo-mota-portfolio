@@ -1,5 +1,14 @@
-"""The three runs of docs/rule-sensitivity.md for the theme models: 16 coefficients and 200 department subsets each."""
+"""The three runs of docs/rule-sensitivity.md for the theme models: 16 coefficients and 200 department subsets each.
+
+Run from the project root: .venv/bin/python docs/checks/replication-2/sensitivity_themes.py <processes>
+"""
+
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 from laml import *
 from itertools import combinations
 from multiprocessing import Pool

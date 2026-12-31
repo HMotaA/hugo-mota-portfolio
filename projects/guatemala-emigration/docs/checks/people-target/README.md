@@ -3,7 +3,7 @@
 The study plan promised a second target that was never run: emigrants who left in 2008–2018 per 1,000 people counted in
 2002. This check asks whether Part 2's 12 coefficients keep their sign and rough size on it. The rule (`RULE.md`) was
 committed first (d8cd687), with a dated amendment (51f508d) after a restart lost the first run, whose results nobody had
-seen. The commits are local, not pushed. An examiner had already fitted the urban share on this target: −0.24 (−0.39 to
+seen. The commits were local when this was written; they have been in the public `main` since 2026-12-29. An examiner had already fitted the urban share on this target: −0.24 (−0.39 to
 −0.10), so that row is a repeat.
 
 **In short** (first part, then a follow-up the same day; `RULE.md`, addendum 2, commit 6507988).
@@ -33,7 +33,7 @@ published target, log rate for the new one. Intervals leave out one department a
 | Maya language | +0.23 (−0.60 to +1.05) | +0.12 (−0.60 to +0.85) | 0.72 | 1.00 | held |
 | Age structure | +0.18 (−0.08 to +0.44) | +0.12 (−0.14 to +0.37) | 0.34 | 1.00 | held |
 | Farm work | +0.14 (−0.10 to +0.37) | +0.15 (−0.09 to +0.39) | 0.20 | 1.00 | held |
-| Labour | −0.01 (−0.17 to +0.15) | −0.01 (−0.17 to +0.14) | 0.85 | 1.00 | held |
+| Labour | −0.01 (−0.17 to +0.15) | −0.01 (−0.17 to +0.14) | 0.84 | 1.00 | held |
 | Housing | −0.02 (−0.29 to +0.24) | −0.02 (−0.31 to +0.28) | 0.91 | 1.00 | held |
 | Services | +0.18 (−0.18 to +0.53) | +0.17 (−0.18 to +0.53) | 0.32 | 1.00 | held |
 
@@ -110,8 +110,7 @@ Model intervals, as published for the household target (`addendum_spatial.csv`).
 | Distance to the Mexican border | −0.19 (−0.77 to +0.40) | −0.22 (−0.80 to +0.36) | −0.18 (−0.78 to +0.41) | −0.21 (−0.80 to +0.37) |
 | Earlier emigration 1992–2002 | +0.33 (−0.10 to +0.76) | +0.28 (−0.13 to +0.70) | +0.20 (−0.21 to +0.61) | +0.16 (−0.23 to +0.56) |
 
-**Same verdicts as the household target:** only the urban share excludes 0 on both graphs. Distance to the capital again
-turns positive (+0.56 and +0.61) and is again not claimed. Five other rows across
+**Same verdicts as the household target:** among the four findings, only the urban share excludes 0 on both graphs. Distance to the capital does too; it again turns positive (+0.56 and +0.61) and is again not claimed. Five other rows across
 the two graphs change sign or size, with no signal in either. These intervals assume one slope for every department, and the 200 department-subset refits were not run here.
 
 ### Why the base matters
@@ -157,7 +156,10 @@ reading above. It shows how close to the edge the reading is.
 
 R printed no warnings in the follow-up's 487 calls.
 
+The counts of warnings and calls on this page were printed by the scripts, not saved in a table.
+
 ## Limits
+
 
 - Household size and the undercount of households that left entirely affect both targets; agreement cannot rule them out.
 - Both targets come from the same households and departments, so this is not independent evidence.

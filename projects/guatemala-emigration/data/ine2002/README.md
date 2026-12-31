@@ -27,7 +27,7 @@ The PDF is a scan with no text layer. Everything here was read with macOS Vision
 
 | File | What | How it was checked |
 |---|---|---|
-| `cuadro_03_poblacion_1981_1994_2002.csv` | Population by department, **censuses 1981, 1994 and 2002** (p14) | Each year's 22 departments sum exactly to the national total; 2002 equals A1 for all 22 |
+| `cuadro_03_poblacion_1981_1994_2002.csv` | Population by department, **censuses 1981, 1994 and 2002** (p14) | 2002 equals A1 for all 22 departments and sums to A1's national total. The file holds no printed total for 1981 and 1994, so their sums can't be checked from it (corrected 2026-12-30) |
 | `cuadro_12_migracion_toda_la_vida_1994_2002.csv` | Lifetime inter-departmental migration (birthplace ≠ residence), 1994 and 2002 (p25) | 8 columns sum to the total; balance = in − out on all 23 rows; 2002 equals A12 |
 | `cuadro_13_migracion_reciente_1994_2002.csv` | Recent migration, 1994 (residence in 1990) and 2002 (residence in Dec 1996) (p26) | 1994 values were read by eye; their columns sum and every balance holds. 2002 values come from A12 |
 | `cuadro_16_hogares_con_emigrante_1992_2002_departamentos.csv` | Households where, in 1992–2002, someone left to live in another country: percentage distribution by department and area (Cuadro 16, p29), plus the approximate count (share × 132,228; ± 66 households from rounding) and the department rate (count ÷ households of Cuadro C2) | Two readers (Vision OCR; a blind reader on crops) agree on 65 of 66 cells; Zacapa's total (OCR "23") is 2.3, the only value that passes. Each column sums to 100.0; every row's total agrees with its urban and rural parts within 0.085; the shares the report's text quotes match (`../../docs/rule-cuadros-16-17.md`) |
@@ -36,7 +36,7 @@ The PDF is a scan with no text layer. Everything here was read with macOS Vision
 | `censo2002_departamentos_formato_largo.csv` | All 23 annex tables in long format: table, department, variable, value, PDF page, check status | — |
 | `cuadro_A1…D5_municipios.csv` (22 files; not A12) | The municipal pages of every annex table, 2002: one row per municipality as read, columns as in the department file | Per column within each department: the municipalities must sum exactly to the verified department value. Cells that could not be accepted are empty; the long file says why |
 | `censo2002_municipios_formato_largo.csv` | The same in long format: table, department, municipality (OCR name), row, variable, value, PDF page, `estado`, `lectores` | — |
-| `municipios_celdas_dudosas.jsonl` | The 1,092 doubtful cells with every reading (Vision, Qwen4, Claude's eye) | — |
+| `municipios_celdas_dudosas.jsonl` | The 74 cells still marked `dudoso`, with every reading (Vision, Qwen4, Claude's eye) | — |
 
 Cross-checks that also pass:
 - **A1:** men + women, urban + rural, and the six age groups each equal the total.

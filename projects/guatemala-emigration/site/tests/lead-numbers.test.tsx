@@ -23,8 +23,8 @@ describe("the lead numbers", () => {
       b.hogares_emigrante / b.hogares > a.hogares_emigrante / a.hogares ? b : a,
     );
     expect(render(<LeadNumbers />).container.textContent).toBe(
-      `${share(top)} of households in ${top.nombre} had someone who left in 2008 to 2018 and was still abroad, ` +
-        `against ${share(board.nacional)} nationally.`,
+      `${share(top)} of households in ${top.nombre} had someone still abroad who left in 2008–2018; ` +
+        `all published municipalities: ${share(board.nacional)}. Both are probably too low.`,
     );
   });
 
@@ -39,7 +39,7 @@ describe("the lead numbers", () => {
       ],
     };
     expect(leadLine(other)).toBe(
-      "9.10% of households in High had someone who left in 2008 to 2018 and was still abroad, against 3.00% nationally.",
+      "9.10% of households in High had someone still abroad who left in 2008–2018; all published municipalities: 3.00%. Both are probably too low.",
     );
     expect(leadLine({ ...other, departamentos: [] })).toBe("");
   });

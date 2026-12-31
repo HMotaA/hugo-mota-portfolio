@@ -46,12 +46,20 @@ below): the urban share is the firmest, and still only suggestive. It holds unde
 differ by department it does not survive a Holm adjustment, and neither does any other condition. The border distance and education do not survive a Holm adjustment across the 12 coefficients,
 and the border distance and earlier emigration lose their signal once a spatial term is added.
 
+**What "urban" measures** (added 2026-12-30; no result changes). A small rural municipality can show a high urban share, because every municipal seat
+counts as urban, and outside the seats electric light and piped water are part of INE's definition, so the link with services runs partly against
+the diagram's arrow from urban share to services; the effect of this is untested ([definition](data-card.md#the-inputs-2002)).
+
 **What "total effect" rests on.** The label comes from a causal diagram, and the diagram was checked before any outcome
 model ran (`reports/dag_checks.csv`). Of 21 implied independences, 4 failed after a Holm adjustment, 16 could not be
 judged with so few departments and 1 passed; two arrows were then added from income, which the 2002 report does not
 measure (`docs/prereg-part2.md`, Amendment 1). In the second round all 13 were uninformative; before Holm, 3 of them failed (border distance with education, distance
 to the capital with services, and Mayan language with urban share). So the data neither
 supports nor contradicts the final diagram, and "total effect" is only as good as that diagram.
+
+**Two independences were left out of that list** (found and computed after, 2026-12-30, `docs/checks/diagram-independences/`): services with
+labour, and housing with labour. Both are uninformative. With them there are 23 tests in the first round and 15 in the second; 9 and 4 fail before
+Holm, one more in each round than was published, and the failures after Holm stay at 4 and 0. No estimate changes.
 
 **The rule contradicts itself on one model** (found by a blind replication, 2026-12-26). The pre-registration asks for the department
 mean of every municipal variable a model adjusts for, and then says the earlier-emigration model "gets none". The code
@@ -108,7 +116,9 @@ p-values from the estimate and its standard error):
 | Distance to the Mexican border | 0.016 | 0.14 | 0.047 |
 | Every other coefficient | ≥ 0.07 | ≥ 0.59 | ≥ 0.15 |
 
-Under Holm (family-wise error), only urban share and earlier emigration remain. Under Benjamini–Hochberg (false
+Under Holm (family-wise error), only urban share and earlier emigration remain. These p values come from the published intervals. If associations differ by
+department, or neighbours are alike, this procedure reports a finding in 22% to 46% of simulations where the average association is zero
+([check](checks/holm-spread/README.md)). Under Benjamini–Hochberg (false
 discovery rate, the usual choice for exploratory work), all 4 "stable" rows remain, with education and the border at
 the edge. The pre-registered labels stand, because rules come before results; this table is shown beside them so a
 reader can weigh the four findings.
@@ -143,7 +153,8 @@ an earlier run had already shown three of them):
   every department, and the data suggest it is not (estimated standard deviation 0.24). With a standard deviation of 0.15 it
   contained the truth 90% of the time, and with 0.3, 78%, not 95%. Leaving out departments gave 93% to 94%. The best by the plan's
   rule is the random slope with a t distribution on 17 degrees of freedom: −0.22 (−0.42 to −0.01), p = 0.039, which does not survive
-  a Holm adjustment. For earlier emigration, the interval that leaves out departments is somewhat too wide. A referee asked for harder cases:
+  a Holm adjustment. That it excludes 0 is not firm: with 135 planted misreads the interval includes 0 in 50 of 600 sets, while the finding by the pre-registered
+  rule changed in 0 of 600 ([check](checks/misread-stress/README.md)). For earlier emigration, the interval that leaves out departments is somewhat too wide. A referee asked for harder cases:
   with neighbours that resemble each other, heavy-tailed slopes and slopes that vary for the other terms too, the recommended interval
   still contained the truth 94% to 95% of the time, and the published one 81% to 86%.
 - **For the other conditions** (second addendum of the same check): the random slope stands for education. For the border distance it covers only 90% in the hard cases, so the interval to quote is the CR2 one,
@@ -157,7 +168,8 @@ an earlier run had already shown three of them):
 ### Does the urban share hang on one department? (descriptive, computed after; 2026-12-26)
 
 **Partly, yes.** Asked after Part 4's urban share turned out to rest on one department. It is the same department here
-(`docs/checks/part4-jackknife/`, `RULE-part2.md`, committed before these fits). The pages do not name it, but the public data and code are enough to
+(`docs/checks/part4-jackknife/`, `RULE-part2.md`, committed before these fits; the condensed public history
+cannot show that, [why](../CHANGELOG.md#2026-12-27-about-this-days-history)). The pages do not name it, but the public data and code are enough to
 work it out.
 
 | Without the department that moves each one most | All 18 | Without it | Holm without it | Passes Holm, of 18 fits | Excludes 0, of 18 fits |
@@ -175,6 +187,8 @@ These are the model's own intervals, each from 18 fits that leave out one depart
   −0.19 (−0.35 to −0.02). But that last interval excludes 0 in only 8 of the 18 fits, so it is at the edge whichever department leaves.
 - **What this does to "firmest":** the urban share is still the only one that passes Holm and holds with a spatial term. On Holm alone,
   earlier emigration is steadier: it passes without any one department, but it loses its signal with a spatial term.
+- **Allowing for alike neighbours, no condition passes Holm** (added 2026-12-31, exploratory, computed after, [check](checks/neighbour-intervals/README.md)). The urban share still excludes 0 with all three kinds tried, narrowly;
+  earlier emigration and the border distance include it; education and the distance to the capital each exclude it with one kind only. These intervals hold only in part when neighbours are alike in ways they do not assume. The intervals to quote stay the ones above.
 
 **A bias that could explain the urban share.** Households that left entirely are missing from both the emigrant households and the base of the share. The study plan
 says this pulls associations toward zero, which is not certain: if whole households left more often from urban places,
@@ -212,13 +226,14 @@ association shows no detectable change with earlier emigration. In a bootstrap m
 - **Most fragile:** the border distance, then education: the published interval includes no association in 62% and 51% of the draws.
 - **Most solid, in direction only** (changed 2026-12-26)**:** the gap between men and women, in none. If women are recorded 30% less often, an assumption, its odds ratio is 0.33 instead of 0.23.
   The nearest evidence read then was Mexican: its 2000 census recorded 70% of the men and 34% of the women found in the US census (Ibarraran and Lubotsky 2005, PDF page 12). As uneven a loss here would give 0.47 (0.35 to 0.64), computed after.
-  **Superseded on 2026-12-26:** one US survey suggests a loss more uneven than that. Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference. (`docs/checks/external-validation/`, `docs/checks/whole-households/`)
+  **Superseded on 2026-12-26:** one US survey suggests a loss more uneven than that. Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018), 0.29 in the published rates (2008–2017). One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns from Mexico and a remittance survey, each taken whole, do not clearly: 0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference. (`docs/checks/external-validation/`, `docs/checks/whole-households/`)
 - **With departments left out,** a gap of 2.5% to 3% is enough for the urban share (corrected on 2026-12-28: this said 2%, which leaves the upper end just below 0).
 - **The likeliest direction** is that all five are somewhat overstated. That comes from the assumptions, not from data on who is missing.
 
 ## After a hostile review (exploratory, computed after; 2026-12-28)
 
-A reviewer tried to break the study. The rule was committed before the numbers were computed again, but the reviewer's own numbers were already known. Code,
+A reviewer tried to break the study. The rule was committed before the numbers were computed again (the condensed public history cannot show that,
+[why](../CHANGELOG.md#2026-12-27-about-this-days-history)), but the reviewer's own numbers were already known. Code,
 tables and what was declined: `docs/checks/committee/`.
 
 **A small uneven undercount removes the certainty, not the sign.** Refits with the counts corrected, per 1 SD of urban share:
@@ -233,7 +248,7 @@ tables and what was declined: `docs/checks/committee/`.
 - **Where each interval reaches 0:** at 11%, 3% and 1% fewer. The table corrects only the gap. The check above also assumes that many departures go undated everywhere. It gives 10% and 2.5% for the first two (`docs/checks/committee/tipping.csv`). At 8% the published kind does not pass Holm either (p = 0.12).
 - **The direction is not known.** If rural families left whole more often, the true association is stronger.
 
-**None of the within-department rows is adjusted for a municipality's own past.** Earlier emigration is known only by department: leaving it out moves the
+**None of the within-department rows is adjusted for a municipality's own past.** Earlier emigration is known here only by department (the public 2002 sample has smaller areas, not used: `docs/data-card.md`; added 2026-12-30): leaving it out moves the
 urban share and education by less than 0.001. With each municipality's 2002–2007 record held fixed (same 2018 census, so another question, not a better estimate; departments
 left out):
 
@@ -375,7 +390,7 @@ was made. The other 7 terms are stable on neither graph.
   or 3 pieces in 74 of the 200 refits, 30 of them with one municipality left without neighbours; on Delaunay it splits
   in 6, none isolated. No reading changes when only connected refits are counted (each Part 2 finding keeps its sign
   in at least 91% of them). Earlier emigration is the weak spot: its sign holds in 79.7% of the 74 split k = 5 refits
-  and in 4 of the 6 split Delaunay refits.
+  and in 4 of the 6 split Delaunay refits (published fits, before the correction above).
 - Cost: one refit measured 135 s on one thread (`docs/rule-spatial-stability.md`), more than the 100 s estimated above.
 
 ## The three promised sensitivity runs (2026-12-26)

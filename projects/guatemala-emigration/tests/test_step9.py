@@ -120,6 +120,15 @@ def test_vs_b_descriptive_gain() -> None:
     assert s9.vs_b(p).set_index("modelo").loc["a", "mejora_vs_b"] == pytest.approx((5 * 1.0 + (2 - 5)) / 6)
 
 
+@pytest.mark.parametrize("column", ["y", "n", "pred"])
+def test_vs_b_refuses_a_missing_value(column: str) -> None:
+    """A municipality without a count would drop out of the gain in silence."""
+    p = _pred().astype({"y": float, "n": float})
+    p.loc[p.index[0], column] = np.nan
+    with pytest.raises(ValueError, match="run it on the complete predictions"):
+        s9.vs_b(p)
+
+
 def test_sanity_rule() -> None:
     """Consistent if test MAE <= worst development department; 'questioned' when any gain reaches the threshold."""
     sc = pd.DataFrame({"modelo": MODELS, "mae_municipio": [4.0, 3.0, 2.5, 6.0, 5.0, 3.1]})

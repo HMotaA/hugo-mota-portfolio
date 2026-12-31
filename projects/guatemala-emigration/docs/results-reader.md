@@ -75,7 +75,7 @@ blind, not a test):
 | A different digit than the published value (a possible box or label mix-up) | 2 |
 | A whole, clean number read wrong | 1 |
 
-In this one non-blind look, the judge saw a box that cuts the number or holds no digit in 20 of the 28 misses. A
+No file of these counts was kept. In this one non-blind look, the judge saw a box that cuts the number or holds no digit in 20 of the 28 misses. A
 reader cannot see a digit the crop does not hold, and every M1 reader but the whole-row one read the same crops, but this look is not a
 measurement of cause. The scripted error types (`reports/reader/error_types.csv`) count 8 dropped digits, 8
 substitutions, 4 extra digits, 4 other, 3 empty readings and 1

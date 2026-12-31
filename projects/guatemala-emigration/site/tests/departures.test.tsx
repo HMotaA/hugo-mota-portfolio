@@ -64,7 +64,7 @@ describe("Departures", () => {
     await screen.findByRole("table");
     expect(container.querySelectorAll("tbody tr")).toHaveLength(22);
     expect(container.querySelector(".board-national")?.textContent).toBe(
-      "National rate: 4.03% of households (129,614 of 3,213,140 in published municipalities). Near means within 1 percentage point of it. " +
+      "All published municipalities: 4.03% of households (129,614 of 3,213,140). Each department's share also covers only its published municipalities. Near means within 1 percentage point of 4.03%. " +
         "Probably too low: households that left whole and emigrants with no declared year are not counted.",
     );
     expect(screen.queryByText("Loading departures")).toBeNull();

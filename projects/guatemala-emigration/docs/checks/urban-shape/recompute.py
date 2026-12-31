@@ -4,6 +4,10 @@ Usage: .venv/bin/python docs/checks/urban-shape/recompute.py   (prints the large
 """
 
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
 
 sys.path.insert(0, "docs/checks/urban-shape")
 import numpy as np

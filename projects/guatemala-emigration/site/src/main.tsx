@@ -5,6 +5,7 @@ import "./fonts.css";
 import "./tokens.css";
 import "./styles.css";
 import { scrollToHashTarget } from "./hashTarget";
+import { notePlace, returnToPlace } from "./returnToPlace";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("missing #root");
@@ -13,4 +14,5 @@ createRoot(root).render(
     <App />
   </StrictMode>,
 );
-scrollToHashTarget(root);
+notePlace();
+if (!returnToPlace(root)) scrollToHashTarget(root);

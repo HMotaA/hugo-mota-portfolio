@@ -8,6 +8,11 @@ mixed-model equations, L-BFGS-B from four other starts). Run from the project ro
 """
 
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 from itertools import combinations
 
 sys.path.insert(0, "docs/checks/finding3")

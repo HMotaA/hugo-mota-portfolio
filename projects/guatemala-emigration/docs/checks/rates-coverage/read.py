@@ -1,5 +1,11 @@
 """Intervals of a rate, what they cover, and by how much they are too narrow. Needs only numpy, pandas and scipy."""
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import numpy as np
 import pandas as pd
 from scipy import stats

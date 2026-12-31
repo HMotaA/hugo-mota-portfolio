@@ -7,11 +7,15 @@ Usage, from the project root: .venv/bin/python docs/checks/rates-coverage/cover.
 Only totals by published group are kept.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402 - engine sets the thread limits before numpy is imported
 
-import sys
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).parent)]
 from engine import HERE, NT, Array, Design, Rates, draws  # noqa: I001 - thread limits first
@@ -115,7 +119,7 @@ def chunk(job: tuple[str, str, str, str, int]) -> None:
 
 def load(folder: Path, name: str, kind: str) -> dict[str, Array]:
     """Return every saved chunk of an arm."""
-    files = [np.load(p) for p in sorted((folder / name).glob(f"{kind}_*.npz"))]
+    files = [np.load(p) for p in plain_errors.files(folder / name, f"{kind}_*.npz")]
     return {k: np.concatenate([f[k] for f in files]) for k in files[0].files}
 
 

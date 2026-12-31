@@ -38,6 +38,7 @@
 
 .map-lakes,
 .map-flights,
+.map-flights-land,
 .map-named,
 .map-bars,
 .map-names,
@@ -164,9 +165,51 @@
   }
 }
 
-@media (min-width: 821px) and (max-height: 29em) {
+@media (min-width: 821px) and (max-height: 32em) {
   .map-rail-label {
     font-size: 34px;
+  }
+}
+
+@media (min-width: 821px) and (max-height: 29em) {
+  .map-rail-label {
+    font-size: 42px;
+  }
+}
+
+/* The key under the map takes what it needs of a short wide screen, and the map the rest, so the key's last lines are
+   never cut off (e2e/short-wide.spec.ts). The key wraps to one line more on the narrowest of them. */
+@media (min-width: 821px) and (max-height: 44.98em) {
+  .map-stage {
+    max-height: min(64vh - var(--section-bar), 100vh - var(--section-bar) - 12rem);
+  }
+
+  .map-legend p,
+  .map-legend ol,
+  .map-legend ul {
+    margin-block: var(--space-xs);
+  }
+}
+
+@media (min-width: 821px) and (max-width: 890px) and (max-height: 44.98em) {
+  .map-stage {
+    max-height: min(64vh - var(--section-bar), 100vh - var(--section-bar) - 13.5rem);
+  }
+}
+
+/* Too short to pin a readable map with its whole key (a phone on its side with the browser's bar): the map keeps its size
+   and scrolls away with its key, and the steps stand close together beside them. */
+@media (min-width: 821px) and (max-height: 23.99em) {
+  .map-pin {
+    position: static;
+  }
+
+  .map-pin .map-stage {
+    max-height: max(80vh, 12rem);
+  }
+
+  .map-body .map-steps > li {
+    min-height: 0;
   }
 }
 
@@ -210,7 +253,8 @@
     fill: CanvasText;
   }
 
-  .map-flights {
+  .map-flights,
+  .map-flights-land {
     stroke: CanvasText;
   }
 

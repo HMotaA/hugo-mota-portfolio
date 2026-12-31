@@ -7,6 +7,9 @@ Writes stands.csv (every term and interval, with its worst arm) and recommended_
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import pandas as pd
 
 HERE = Path(__file__).parent

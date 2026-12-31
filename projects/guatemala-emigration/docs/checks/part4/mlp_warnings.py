@@ -5,14 +5,18 @@ seed) and is compared with its stored held-out predictions, so a match shows it 
 Usage: mlp_warnings.py OUT_CSV WORKERS [FOLD:MEMBER ...]; finished fits in OUT_CSV are skipped.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import csv
 import json
 import os
-import sys
 import time
 import warnings
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from pathlib import Path
 
 for var in ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"]:
     os.environ.setdefault(var, "2")

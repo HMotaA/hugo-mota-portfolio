@@ -4,12 +4,16 @@ Descriptive, computed after the results. Run from the project root, one step at 
     .venv/bin/python docs/checks/people-target/addendum.py control|slope|jackknife|spatial|base|nb [processes]
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import json
 import os
-import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 
 import numpy as np
 import pandas as pd

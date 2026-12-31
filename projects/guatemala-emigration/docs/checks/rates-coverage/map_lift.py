@@ -4,10 +4,14 @@ Usage, from the project root: .venv/bin/python docs/checks/rates-coverage/map_li
 Writes map_lift.csv: the corrected model's rate with the map over the same rate without it, crossings 1 to 7.
 """
 
-# ruff: noqa: E402 - engine sets the thread limits before numpy is imported
-
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+# ruff: noqa: E402 - engine sets the thread limits before numpy is imported
+
 
 sys.path[:0] = [str(Path(__file__).parent)]
 from cover import HERE  # noqa: I001 - thread limits first

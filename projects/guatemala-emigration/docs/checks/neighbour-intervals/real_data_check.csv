@@ -1,0 +1,5 @@
+what,largest_difference,allowed,holds
+published,0.0,0.01,yes
+recommended,0.0004,0.01,yes
+"CR2 for the border distance, estimate and ends of the interval",0.0044,0.01,yes
+"linearised random slope without a spatial term, against the full fit",0.0028,0.03,yes

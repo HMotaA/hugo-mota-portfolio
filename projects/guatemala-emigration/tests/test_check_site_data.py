@@ -253,7 +253,7 @@ def test_committed_findings_figures() -> None:
     )
     assert [g["municipios"] for g in hz["tipos"]["grupos"]] == [158, 108]
     assert hz["prediccion"] == {
-        "modelos": 5,
+        "modelos": 4,
         "mejor": "e_lineal",
         "mejora": 0.32,
         "ic": [-0.13, 0.72],
@@ -295,7 +295,7 @@ def test_desk_missed_bars_and_editors_note_are_checked(tmp_path: Path, real: tup
         (("prediccion", "detecta"), [0.5, 1.31]),
         (("parte4", "urbana_holm"), 0.0172),
         (("prediccion", "ic"), [0.13, 0.72]),  # an interval that leaves out zero
-        (("prediccion", "modelos"), 6),
+        (("prediccion", "modelos"), 5),
         (("tipos", "estable"), True),
         (("tipos", "diferencias", 0, "tipo_2"), 1.51),
         (("tipos", "diferencias", 2, "entrada"), "Education"),

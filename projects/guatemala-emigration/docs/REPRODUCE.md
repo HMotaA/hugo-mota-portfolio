@@ -5,7 +5,7 @@ The study and its findings are in the [README](../README.md). Paths in this page
 ## Review it in 5 minutes
 
 1. **The prediction answer** and what the design could detect:
-   [results-prediction.md](results-prediction.md), "Answer" and the last section.
+   [results-prediction.md](results-prediction.md), "Answer" and "What the comparison could detect".
 2. **The audit card** that turned several first readings into flags and fixes:
    [ds-audit-parts1-3.md](ds-audit-parts1-3.md) (also [Part 3 households](ds-audit-part3-households.md)
    and [Part 4](ds-audit-part4.md)).
@@ -19,7 +19,7 @@ The study and its findings are in the [README](../README.md). Paths in this page
 | Path | What |
 |---|---|
 | [`docs/plan-emigration-drivers.md`](plan-emigration-drivers.md) | The approved plan: four parts, the models and the rules that pick between them |
-| `docs/prereg-*.md`, `docs/rule-*.md`, `docs/design-part*.md` | The rules, each committed before its result, except where a file's own disclosure or amendment says otherwise (for example `rule-full-cov.md` and `rule-row-totals.md`); [departures from the rules](checks/rules-audit/README.md) |
+| `docs/prereg-*.md`, `docs/rule-*.md`, `docs/design-part*.md` | The rules, each committed before its result, except where a file's own disclosure or amendment says otherwise (for example `rule-full-cov.md` and `rule-row-totals.md`); [departures from the rules](checks/rules-audit/README.md). The later checks have their own rules, in `docs/checks/`. For 11 later checks (26 to 29 December) and those of 30 December, the public history cannot show that the rule came first; only the author's own copy does ([which, and why](../CHANGELOG.md#2026-12-27-about-this-days-history)) |
 | `docs/results-*.md`, `docs/ds-audit-*.md` | The results, and the audit cards with the evidence for each check |
 | [`docs/data-decisions.md`](data-decisions.md) | Every data decision with the number behind it |
 | [`data/ine2002/`](../data/ine2002/) | The 2002 report's annex tables, extracted from a scan and checked against its own printed totals |
@@ -42,7 +42,7 @@ From the project folder, with the `.venv` of [step 1 below](#reproduce) (the stu
   `npm run e2e` tests the built site in a browser; `npx playwright install chromium` fetches that browser once.
 
 Without R or the 2018 microdata (Linux CI, for example), the tests that need them skip and say why. In a clean clone with R and
-the packages of both lock files, on 2026-12-28, 2,383 tests passed and 23 skipped: 12 need the 2018 files, 10 the crops of the scan and 1 the
+the packages of both lock files, on 2026-12-30, in the version public that day, 2,452 tests passed and 23 skipped (later versions have more tests): 12 need the 2018 files, 10 the crops of the scan and 1 the
 file with the test departments. With `requirements.txt` alone, the tests of the reader network skip too.
 
 ## Reproduce
@@ -52,20 +52,37 @@ From a clone, in the project folder, with Python 3.14 (and R with `mgcv` for ste
 1. `python3.14 -m venv .venv && .venv/bin/pip install --require-hashes --no-deps -r requirements.txt` installs the
    packages the study ran on.
 2. `.venv/bin/python -m scripts.reproduce` refits the models of Part 2 and the prediction step from
-   `data/derived/dataset_dev.csv` in about 30 minutes, and compares them with the published tables. It prints PASS or
-   every difference. It runs up to 9 processes at once; `.venv/bin/python -m scripts.reproduce 3` limits it to 3 and takes longer.
+   `data/derived/dataset_dev.csv` and compares them with the published tables. It prints PASS or every difference. It takes about
+   30 minutes with 9 processes at once, the default. `.venv/bin/python -m scripts.reproduce 3` limits it to 3: 71 minutes on a busy Mac.
    The Gaussian process may differ by up to 0.02, because its fit depends on the linear algebra library.
 3. `.venv/bin/python -m src.site_export . <an existing folder>`, then `.venv/bin/python -m src.site_findings . <the same folder>`,
    rebuild the site's six data files; they should equal `site/public/data/`.
 4. `.venv/bin/python -m src.suppress config/suppression_families.json . audit.json` checks that no published table lets
    a hidden count be worked out. `audit.json` should equal `reports/suppression_audit.json`.
-5. The checks in `docs/checks/` mostly have their commands in the first lines of each script or in their page. Many write over the
-   committed tables, so `git diff` shows what did not come back. Those of `fit-audit`, `interval-coverage`, `bias-analysis` and
-   `urban-shape` also need `numba` (the study used 0.65.1), which `requirements.txt` does not list.
+5. The checks in `docs/checks/` mostly have their commands in the first lines of each script or in their page. Many run from a clone; not those
+   that need the 2018 files (`municipal-history`, most of `part4-*`, `part3-lean`, `rates-coverage`, `map-refit`), the sealed answers (`agent`) or the crops
+   (`desk`). In `finding3` and `gp-starts`, run the fits first: they take hours and write to `~/gtm-work/`. `undercount.py` takes the project
+   folder as its argument: `.`. Many write over the committed tables, so `git diff` shows what did not come back. Those of `fit-audit`, `interval-coverage`, `bias-analysis` and
+   `urban-shape` also need `numba` (the study used 0.65.1), which `requirements.txt` does not list. A script that needs a file a clone does not
+   have, or an argument, names it in one line; `FULL_TRACEBACK=1` before the command shows the whole error.
+
+   **How many work from a clone.** On 2026-12-30 an outside reader's run tried 54 of these commands in a clone of the version public that day, with at most 3 processes: 34 ran
+   and changed no committed file, 6 ran and changed one, 11 stopped for a missing file or argument, and 3 were cut at 20 minutes (the log is not in this repository).
+
+   **The 6 that change a committed file.** After them `git diff` shows a difference that is not a new result:
+
+   | Command, in `docs/checks/` | What `git diff` shows |
+   |---|---|
+   | `committee/run.py check`, `part4-replication/prove.py` | timings and last digits |
+   | `people-target/people_target.py real` | the order of the lines of a log |
+   | `fit-audit/inventory.py` | in that commit, files the audit's rule did not name; they are named since |
+   | `replication/types.R` | other random draws if its 5 processes are changed; with 5 the published files come back |
+   | `replication-2/types_checks.R` | other random draws unless it is run with 2 processes: `Rscript types_checks.R 2` |
 
 ## Each report and its command
 
-Run on 2026-12-28 and 29 in a clean clone, on the study's Mac, with the pinned packages, R 4.4.2 and `mgcv` 1.9.1. `python` is `.venv/bin/python`, `D` is
+Run on 2026-12-28 and 29 in a clean clone, on the study's Mac, with the pinned packages, R 4.4.2 and `mgcv` 1.9.1; `reports/sensibilidad/` and the random
+sample of refits on 2026-12-30, in a working copy with the same code. `python` is `.venv/bin/python`, `D` is
 `data/derived/dataset_dev.csv`, `G` is `data/derived/geo_2002.csv`, `T` is `config/themes.json` and `OUT` is a folder outside the repository.
 Most commands start 6 to 18 processes; the number is `WORKERS` at the top of the module, and the results do not depend on it.
 
@@ -79,9 +96,10 @@ Most commands start 6 to 18 processes; the number is `WORKERS` at the top of the
 | `reports/residuos/` | `python -m src.residual_checks D G T data/derived/vecinos_2002.csv src/spatial.R OUT` | the same bytes, after `scripts/mask_municipal.py` for `efectos.csv` |
 | `reports/part2_models.csv`, `reports/prediccion/puntajes.csv`, `comparacion.csv` | `python -m scripts.reproduce 2` | PASS, in 83 minutes with 2 processes on a busy Mac |
 | The other files of `reports/prediccion/` | `python -m src.compare D G T src/glmm_pred.R data/derived/vecinos_2002.csv OUT`, then `python -m src.summaries OUT` and `python -m src.mde OUT/predicciones.csv OUT/mde.json` | the same bytes, after `scripts/mask_municipal.py`. From the published predictions the last two refuse, because counts are hidden there |
-| `reports/prediccion/posthoc_d_mae*` | `python -m src.predict_ml_posthoc D G T PRED/predicciones.csv OUT`, with `PRED` the folder that `src.compare` wrote | the same bytes, after `scripts/mask_municipal.py` |
+| `reports/prediccion/posthoc_d_mae*` | `python -m src.predict_ml_posthoc D G T PRED/predicciones.csv OUT`, with `PRED` the folder that `src.compare` wrote | the same bytes, after `scripts/mask_municipal.py`. From the published predictions it refuses, because counts are hidden there |
 | `reports/semillas/gp_predicciones.csv`, `gp_puntajes.csv` | `python -m src.seed_check gp D G T OUT` | the same bytes, after `scripts/mask_municipal.py` |
-| `reports/sensibilidad/`, `reports/espacial_estabilidad/` | `src.sensitivity`, `src.spatial_refits` with `src.spatial_stability`; the arguments are in each `main` | not repeated in this run |
+| `reports/sensibilidad/` | `python -m src.sensitivity D data/crosswalk/crosswalk_2018_to_2002.csv G T src/glmm.R src/glmm_pred.R data/derived/vecinos_2002.csv reports/part2_models.csv reports/prediccion/puntajes.csv reports/prediccion/comparacion.csv OUT` | the same bytes in all three tables, from four runs of 36 to 57 minutes each with 4 to 6 processes on a busy Mac |
+| `reports/espacial_estabilidad/` | `python -m src.spatial_refits D G T src/spatial.R WORK 2 delaunay=data/derived/vecinos_2002.csv knn5=data/derived/vecinos_knn5_dev.csv`, then `python -m src.spatial_stability WORK reports/part2_models.csv OUT delaunay=reports/espacial/sensibilidad_espacial.csv knn5=reports/espacial_knn5/sensibilidad_espacial.csv` | not repeated in full: 4,000 fits, about 150 processor-hours. 170 were repeated, the 20 of the first of the 200 subsets and a [random sample of 150](checks/refits-sample/README.md), and all 170 came back with the same bytes as the study's own. The second command gives the same bytes from the study's 4,000 fits |
 | `reports/tipos_municipios/razon.csv`, `razon.json` | `python scripts/type_ratio.py` (writes in place) | the same bytes |
 | `reports/extraction/`, `results/extraction/` | `python scripts/m1_score.py OUT`; `python scripts/m1_compensating.py` (writes in place) | two wrong readings fewer for each reader, because the answer key was corrected twice later ([why](checks/m1-rescore/README.md)) |
 | `reports/budget/claims.csv`, `results/budget/` | the four commands of [results-error-budget.md](results-error-budget.md#reproduce), without the refits | the same verdicts; 37 draws move a cell, not 40 (corrected key), and the best gain is 0.32, to two decimals |
@@ -115,3 +133,4 @@ A fresh download may therefore differ from the study's copy. The household and p
 tables, the dwelling file was not ([data card](data-card.md)). Hashes: `reports/data_quality.json` and `reports/data_quality_part4.json`.
 
 The readings of the 2002 scan also need its page images, `pypdfium2` (not in `requirements.txt` either) and the models on the study's Mac.
+The recorded hashes of the cell images are of files written by Pillow 12.3.0. The pinned 13.0.0 gives the same pixels in files with other hashes.

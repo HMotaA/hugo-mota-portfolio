@@ -28,7 +28,7 @@ It also held on data its own model did not generate (below).
 20% larger than the real spread of the estimate. It covers 95.6% to 97.3%, and its false positives are 2.4% to 3.8%, not
 5%. The published z interval is slightly too narrow (89.4% to 92.8%), because it ignores that only 12 degrees of freedom
 are left between departments. CR2 is the only one within 1 point of 95% at every SD: 94.3% to 95.5%. On the real data it gives +0.72
-(+0.09 to +1.34), p = 0.030. With t on 12, the model-based interval is +0.72 (+0.27 to +1.16), and it holds up to an
+(+0.09 to +1.34), p = 0.030 (`border_cr2.csv`). With t on 12, the model-based interval is +0.72 (+0.27 to +1.16), and it holds up to an
 SD of 0.3. The real data cannot show the SD here, since each department has one value.
 
 ## Results
@@ -231,12 +231,12 @@ A smooth condition the model does not hold, correlated r with the urban share wi
 
 | r, and how much it moves the estimate | Its effect per SD (log-odds) | Average published estimate | Average random-slope estimate | Published interval covers 0 | Random slope covers 0 | Bootstrap covers 0 |
 |---|---|---|---|---|---|---|
-| 0.3, a third | 0.24 | −0.09 | −0.09 | 67.7 (66.6–68.7) | 86.2 (85.3–86.9) | 87.4 (86.6–88.1) |
+| 0.3, a third | 0.24 | −0.09 | −0.09 | 67.6 (66.1–69.1) | 86.3 (85.2–87.4) | 87.6 (86.5–88.6) |
 | 0.3, all of it | 0.73 | −0.29 | −0.28 | 8.7 (7.8–9.6) | 25.9 (24.5–27.3) | 33.1 (31.6–34.6) |
 | 0.5, all of it | 0.44 | −0.29 | −0.27 | 7.6 (6.7–8.5) | 25.2 (23.8–26.6) | 31.0 (29.5–32.6) |
 
 - **A missing condition can produce the published −0.29 from a true slope of 0,** if its effect is 0.73 per SD at r 0.3,
-  0.44 at r 0.5 or 0.34 at r 0.65. The largest published effect per SD within departments is 0.22 (the urban share's own),
+  0.44 at r 0.5 or 0.33 at r 0.65. The largest published effect per SD within departments is 0.22 (the urban share's own),
   then education's 0.18. **No measured condition is that strong.** That does not make a
   missing one impossible, and income is not measured.
 - **Moving the estimate by a third is within reach:** at r 0.65, the correlation services has, it takes 0.11, as much as
@@ -263,6 +263,12 @@ correlated neighbours and heavy-tailed slopes (3,500 datasets).
 
 - **Holm keeps its promise in the ordinary case** (2.6%) and goes slightly over in the hard one (6.8%). With the
   published intervals it does not: 22.0% and 45.9%.
+- **"None" means that every average association is zero,** not that there is nothing: the associations of 11 conditions still differ by department, with an assumed SD of 0.17 each (`PLAN.md`, last addendum).
+- **The false findings depend on that spread, and on how alike neighbours are** (added 2026-12-29, the second part 2026-12-30). An independent recalculation with other code, 400 datasets each, gave 24% and 51% at 0.17 (Monte Carlo error 4 and 5 points, so the second is at the edge of agreement),
+  10% at 0.10 and 5% with equal associations, the last two without neighbours alike. That code is not in this repository.
+- **Repeated in this repository** (added 2026-12-30): `../holm-spread/`, with its own code and 3,000 datasets per spread, confirms the published 22.0% and 45.9% (21.4% and 45.1%) and shows that they run from 6.1% and 35.0% with no
+  spread to 51.8% and 61.0% at 0.35, so much of the hard figure comes from neighbours alike, not from the spread; the real data put the spread at 0.235 (0.166 to 0.326), or 0 to 0.327 if neighbours may be alike.
+- **An interval that keeps the 5% in this hard case too** (added 2026-12-30, exploratory): a random slope in a model with effects alike between neighbours, `../neighbour-intervals/`; only if neighbours are alike in the way that model assumes. The recommendation above is unchanged.
 - **"None survives Holm" is weak evidence that nothing is there.** If all four were real at their published sizes, this
   procedure would still find none of them in 38% of datasets, and on average it finds 0.9 of the 4.
 - Under the hard case, single tests at 5% reject too often for the border distance (11.1%), the distance to the
@@ -307,4 +313,8 @@ correlated neighbours and heavy-tailed slopes (3,500 datasets).
 - **The two estimates differ:** the random slope weighs departments more evenly and gives −0.22 instead of −0.29. Both
   were close to unbiased here, so the simulation does not say which value is nearer the truth.
 - The CR2 and t-on-17 intervals for the real data were computed while the simulation ran, before its results were read.
+- **Corrected on 2026-12-30:** `border_cr2.csv` gave 0.3546 as the border distance's standard error; that was half the interval divided by 1.96. Refitted with this check's fitter it is 0.3082.
+  The interval and its p value are unchanged. The row for earlier emigration was added the same day.
+- The first row of "A missing condition that follows the map" pooled the runs with a true slope of 0 and of −0.293 until 2026-12-30; it now gives a true slope of 0 only, as its title says.
+- The tolerances, the planted error and the run times on this page were printed by the scripts, not saved in a table.
 - 12 degrees of freedom for earlier emigration: 18 departments minus the intercept, the condition and 4 department means.
