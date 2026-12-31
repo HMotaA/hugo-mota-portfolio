@@ -90,3 +90,4 @@ All models' targets move together. **The headline is the range over the central 
 **Smallest design:** as before, 80% with the interval alone, read between grid points on a straight line, for each target. If it is not reached by 240 departments, the page says "more than 240".
 
 **Correction of a clock time (2026-12-30, 19:25):** the heading of amendment 4 says 18:05. It was written and committed at 17:57 (commit f929c53f), before the first dataset of the new worlds. Nothing else changed.
+The time in this note is also wrong: it was written before 19:19, the time of its commit. The commit times are the ones to trust.
