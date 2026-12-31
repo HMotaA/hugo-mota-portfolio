@@ -15,13 +15,19 @@ Run from the project root: .venv/bin/python docs/checks/cluster-intervals/part2_
 """
 
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 from scipy import stats
 
-sys.path.insert(0, ".")
+sys.path[:0] = [".", str(Path(__file__).parent)]
+from random_slope import random_slopes
+
 from src.inference import holm
 from src.inference import jackknife as delete_one
 from src.part2 import EARLIER, NODES, fit, model_frame, model_specs
@@ -92,7 +98,7 @@ def main() -> None:
     keys = [(m, t) for m, t, _ in own_terms()]
     out = jackknife(*full_and_rest(frame, keys))
     slope_specs = [(m, terms) for m, t, terms in own_terms() if t != EARLIER]
-    slopes = fit(frame, slope_specs, HERE / "slopes.R", "")
+    slopes = random_slopes(frame, slope_specs)
     slopes.index = pd.MultiIndex.from_tuples([k for k in keys if k[1] != EARLIER], names=["modelo", "termino"])
     out["pendiente_aleatoria"], out["ee_pa"], out["sd_pendiente"] = (
         slopes["estimado"], slopes["ee"], slopes["sd_pendiente"],

@@ -1,7 +1,7 @@
 # Does earlier emigration from the same municipality go with later emigration?
 
 **Exploratory, computed after.** Every published result was already known. Rule: [RULE.md](RULE.md), commit 4c00b33, amended in 90cc498
-(fewer repeats after the Mac restarted). Both commits are local, not pushed. 266 development municipalities in 18 departments; the 4 test
+(fewer repeats after the Mac restarted). Both commits were local when this was written; they have been in the public `main` since 2026-12-29. 266 development municipalities in 18 departments; the 4 test
 departments were dropped inside the query.
 
 ## Answer
@@ -108,9 +108,9 @@ The 2009-2018 version gives the same verdicts (`associations.csv`).
 A fresh agent tried to break the finding; it stands, with weaker words. Its script is `hostile_review.py`; the split halves and the runs without the top departments are in `halves.csv` and `concentration.csv`, from `stress.py`.
 - **Leakage:** with history from a random half of the households and the outcome from the other half, the errors are 2.11 and 3.46.
 - **Concentration:** the gain is 1.22 to 1.53 without any one department, 0.79 without the three that carry most of it and 0.57 without five.
-- **"Harsh" is not a ceiling:** if places listed 9% to 91% of their emigrants, with a quarter of the dates wrong, the median false gain would be 1.26.
+- **"Harsh" is not a ceiling:** if places listed 9% to 91% of their emigrants, with a quarter of the dates wrong, the median false gain would be 1.22 (`map.csv`).
 - **Conditions beside history:** the same simple model with history and all 12 conditions misses by 1.46.
-- **Urban share, in a rough linear model:** −0.19 with history, −0.14 with 2002 household size too, and −0.07 if history were only half reliable.
+- **Urban share, in a rough linear model** (printed by `hostile_review.py`, not saved, like the 1.53 above)**:** −0.19 with history, −0.14 with 2002 household size too, and −0.07 if history were only half reliable.
 
 ## Harder tests (2026-12-26, computed after)
 
@@ -177,12 +177,15 @@ Without the three departments that carry most of it, 0.79; without five, 0.57. I
 
 **Verdict.** The finding stands for "the municipality's own past predicts better than its department's". Its size does not: roughly a fifth of the gain may be shared reporting error at the census-supported unevenness, and the one-period version is weaker on every test.
 
+Tolerances on this page were printed by the scripts, not saved in a table.
+
 ## Limits
+
 
 - How unevenly municipalities report is still not measured: the census shows the listing part, and remittances only stand in for the rest. Whole households that left, and places that hide emigrants from both questions, leave no trace. The simulations also leave out uneven forgetting of older departures and uneven loss of whole households.
 - The shared-error test covers reporting and dates, not real causes. A lasting trait of a place (distance, land, networks) would give the same link.
 - The same census gives both sides. An outside count of 2002-2007 departures by municipality would settle more; none was found.
-- The rule and its amendment were committed locally, not pushed first as the project asks for its tests. The amendment came after the quick models and the main associations were seen.
+- The rule and its amendment were committed locally, and not pushed before the results as the project asks for its tests. The amendment came after the quick models and the main associations were seen.
 - The quick refits for part 5 repeat a known warning ("NaNs produced", in deviance residuals), which left every number finite before (`docs/results-part2.md`).
 - 18 departments; the intervals share the limits given in `docs/results-prediction.md`. The 4 test departments were not used.
 - Quick refits use the engine bam (at most 0.0001 from gam on two invented data sets). The Gaussian process printed the convergence warnings already explained in the results.

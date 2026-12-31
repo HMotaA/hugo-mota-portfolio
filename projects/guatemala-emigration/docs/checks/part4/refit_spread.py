@@ -1,8 +1,15 @@
 """C3 and C5 for Part 4 (descriptive, computed after): refit predictions in (0, 1); spread of expected departures."""
-import glob
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 
 import numpy as np
 
+sys.path.insert(0, ".")
 from src import part4_data as p4
 from src import part4_outputs as po
 
@@ -10,7 +17,7 @@ f = po.dev_frame("sealed/person_years/cells_a.parquet", "data/derived/dataset_de
                  "config/themes.json", "config/test_departments.json", p4.CORE, False)
 w = (f["t"] <= 2017).to_numpy()
 py = f["py"].to_numpy(float)[w]
-files = sorted(glob.glob("sealed/part4/final_a1/refits/refit_*.npy"))
+files = plain_errors.files("sealed/part4/final_a1/refits", "refit_*.npy")
 ok = all(bool(np.isfinite(a).all() and (a > 0).all() and (a < 1).all()) for a in (np.load(x) for x in files))
 m = np.array([(np.load(x)[w] * py).sum() for x in files])
 print(f"refits {len(files)}; all predictions finite and in (0, 1): {ok}")

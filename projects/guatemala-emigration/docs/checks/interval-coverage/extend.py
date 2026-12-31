@@ -8,9 +8,13 @@ Plan, rules and seeds: the addendum in PLAN.md. Urban share only. From the proje
 """
 
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import time
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 
 sys.path[:0] = [".", str(Path(__file__).parent)]
 import numpy as np  # noqa: E402
@@ -120,7 +124,7 @@ def table(folder: Path) -> None:
     for code, arm in enumerate(ARMS):
         parts = []
         for b in range(2):
-            files = [f for f in sorted(folder.glob(f"ext_{code}_{b}_*.npy")) if ".tmp" not in f.name]
+            files = [f for f in plain_errors.files(folder, f"ext_{code}_{b}_*.npy") if ".tmp" not in f.name]
             parts.append(pd.DataFrame(np.vstack([np.load(f) for f in files]), columns=[*run.FIELDS, "moran"]))
         for name in names:
             cover, zero, bias, width = [], [], [], []

@@ -8,6 +8,9 @@ Writes slope_sd_if_equal.csv: how often equal slopes give a slope SD as large as
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -22,7 +25,7 @@ MOVED = 0.3
 def equal_slopes(folder: Path, order: list[str]) -> None:
     """Write how often arm `a`, where all slopes are equal, estimates a slope SD as large as the real one."""
     real = pd.read_csv(HERE / "real_intervals.csv").drop_duplicates("term").set_index("term")["slope_sd"][order]
-    got = np.concatenate([np.load(p)["slope"][:, :, 2] for p in sorted((folder / "arms" / "a").glob("*.npz"))])
+    got = np.concatenate([np.load(p)["slope"][:, :, 2] for p in plain_errors.files(folder / "arms" / "a", "*.npz")])
     pd.DataFrame(
         {
             "term": order,
@@ -47,7 +50,7 @@ def main(folder: Path) -> None:
         for i, term in enumerate(order[1:], 1):
             if arm.startswith("e") or (arm == "f_four" and term not in FOUR):
                 real[i] = 0.0
-        files = [np.load(p) for p in sorted((folder / "arms" / arm).glob("*.npz"))]
+        files = [np.load(p) for p in plain_errors.files(folder / "arms" / arm, "*.npz")]
         b, se, jack = (np.concatenate([f[k][:, AT] for f in files]) for k in ("beta", "se", "jack"))
         slope = np.concatenate([f["slope"] for f in files])
         for kind, est, err, law in (

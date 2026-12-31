@@ -1,6 +1,15 @@
-"""Prereg-part4 §6 hand check: 3 cells of crossing 2 from the raw CSVs by a separate query; aggregates only."""
-import json, sys
+"""Prereg-part4 §6 hand check: 3 cells of crossing 2 from the raw CSVs by a separate query; aggregates only.
+
+Run from the project root: .venv/bin/python docs/checks/part4_hand_check.py <project folder>
+"""
+
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[0]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import json, sys
 import duckdb
 import pandas as pd
 

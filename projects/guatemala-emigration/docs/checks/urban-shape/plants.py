@@ -5,11 +5,15 @@ Usage: .venv/bin/python docs/checks/urban-shape/plants.py [replications]   (writ
 plants.json)
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import json
 import os
-import sys
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 
 os.environ.update(dict.fromkeys(["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"], "1"))
 sys.path.insert(0, "docs/checks/urban-shape")

@@ -4,11 +4,15 @@ Run from the project root, after build.py: .venv/bin/python docs/checks/part3-le
 Every refit is saved in SCRATCH/homes and skipped when it is there. report.py makes the tables.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import json
 import os
-import sys
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 
 for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[_name] = "1"

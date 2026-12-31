@@ -1,6 +1,12 @@
 """Second step: the 4 sign shares that differ. Refits those models on the study's 200 subsets from several starts and keeps the
 estimates, whether the graph splits, and the restricted likelihood. Usage: python trace_signs.py out.csv processes (coefficients only)."""
+
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 from compare_spatial import *
 
 WANT = [("delaunay", 3), ("knn5", 1), ("knn5", 9)]  # Earlier; Identity; Services

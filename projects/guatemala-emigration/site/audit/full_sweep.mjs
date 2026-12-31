@@ -55,7 +55,7 @@ for (const [width, height] of WIDTHS) for (const colorScheme of SCHEMES) {
 
   // The board.
   same("board", await table(page.locator("table.board")), T.board.rows.map((d) => [d.name, `${d.share}%`, `${N(d.y)} households`, d.state]));
-  same("national rate", (await page.locator("#board").textContent()).includes(`National rate: ${T.board.national}% of households`), true);
+  same("national rate", (await page.locator("#board").textContent()).includes(`All published municipalities: ${T.board.national}% of households`), true);
 
   // The map: every step, and at every step every department by keyboard.
   const slider = page.locator('.map-picker[role="slider"]');
@@ -76,7 +76,7 @@ for (const [width, height] of WIDTHS) for (const colorScheme of SCHEMES) {
     });
     if (n < 5) {
       same(`step ${n} shades`, seen.fills, Object.fromEntries([...DEPARTMENTS.values()].sort((a, b) => a.id - b.id).map((d) => [d.id, `var(--data-seq-${d.band})`])));
-      same(`step ${n} national in the key`, seen.legend.includes(`National: ${T.board.national}%`), true);
+      same(`step ${n} national in the key`, seen.legend.includes(`All published municipalities: ${T.board.national}%`), true);
     }
     if (n >= 2 && n < 5) {
       const cells = Object.entries(T.years.cells).flatMap(([y, row]) => Object.entries(row).filter(([, c]) => c).map(([d, c]) => [d, y, c]));
@@ -105,7 +105,7 @@ for (const [width, height] of WIDTHS) for (const colorScheme of SCHEMES) {
     for (const d of T.board.rows) {
       const words = `${d.name}, ${d.share}% of households had someone who left, 2008–2018`;
       same(`step ${n} ${d.name} aria`, await slider.getAttribute("aria-valuetext"), words);
-      same(`step ${n} ${d.name} callout`, await text(page.locator(".map-callout")), [n === 5 ? `${d.name}: someone left ${d.share}% of households` : words]);
+      same(`step ${n} ${d.name} callout`, await text(page.locator(".map-callout")), [n === 5 ? `${d.name} department: ${d.share}% of households had someone who left` : words]);
       await page.keyboard.press("ArrowRight");
     }
     await page.keyboard.press("Escape");
@@ -119,7 +119,7 @@ for (const [width, height] of WIDTHS) for (const colorScheme of SCHEMES) {
   const sum = (ys) => ys.reduce((s, y) => s + T.years.total[y], 0);
   const top = dated.reduce((a, b) => (T.years.total[b] > T.years.total[a] ? b : a));
   const says = [
-    [0, [T.board.rows[0].name + " leads", `${T.board.rows[0].share}%`, `${T.board.national}% nationally`]],
+    [0, [T.board.rows[0].name + " leads", `${T.board.rows[0].share}%`, `${T.board.national}% in all published municipalities`]],
     [1, [N(sum(dated)), `${((100 * sum(dated.filter((y) => y >= "2013"))) / sum(dated)).toFixed(1)}% left in 2013 to 2018`]],
     [2, T.board.rows.slice(0, 3).map((d) => `${d.name} ${d.share}%`)],
     [3, [`largest year is ${top}, with ${N(T.years.total[top])}`, `${N(T.years.total.no_declarado)} more have no declared year`]],

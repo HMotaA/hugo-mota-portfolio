@@ -1,0 +1,22 @@
+{
+ "folds": {
+  "one_fold_holds_more_than_all": true,
+  "others_are_worse": true
+ },
+ "slope_between_graphs": {
+  "folds_recovered": 12,
+  "folds_where_it_is_lower": 12
+ },
+ "edges_before_the_limit": {
+  "dropped": 739,
+  "again": 784
+ },
+ "loss_of_neighbours": {
+  "set_aside_percent": 19.5,
+  "held_out_adds_percent": [
+   2,
+   8
+  ],
+  "spearman_held_out_and_change": -0.37
+ }
+}

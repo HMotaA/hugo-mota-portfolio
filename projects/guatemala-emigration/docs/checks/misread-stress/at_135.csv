@@ -1,0 +1,20 @@
+finding,placement,planted,sets,changed,share,low,high,verdict
+1,hidden,136,12,0,0.0,0.0,0.2425,not settled
+1,random,135,12,0,0.0,0.0,0.2425,not settled
+1,theme,136,16,0,0.0,0.0,0.1936,not settled
+2,hidden,136,200,0,0.0,0.0,0.0188,survives
+2,random,135,200,0,0.0,0.0,0.0188,survives
+2,theme,136,200,0,0.0,0.0,0.0188,survives
+2b,hidden,136,200,0,0.0,0.0,0.0188,survives
+2b,random,135,200,0,0.0,0.0,0.0188,survives
+2b,theme,136,200,0,0.0,0.0,0.0188,survives
+2c,hidden,136,200,12,0.06,0.0347,0.1019,not settled
+2c,random,135,200,21,0.105,0.0697,0.1552,not settled
+2c,theme,136,200,17,0.085,0.0537,0.1319,not settled
+3,hidden,136,200,3,0.015,0.0051,0.0432,survives
+3,random,135,200,3,0.015,0.0051,0.0432,survives
+3,theme,136,200,4,0.02,0.0078,0.0503,survives
+4,hidden,136,40,0,0.0,0.0,0.0876,survives
+4,random,135,40,0,0.0,0.0,0.0876,survives
+4,theme,136,40,0,0.0,0.0,0.0876,survives
+1,all three,136,40,0,0.0,0.0,0.0876,survives

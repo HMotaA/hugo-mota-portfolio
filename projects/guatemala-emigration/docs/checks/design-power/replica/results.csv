@@ -1,0 +1,147 @@
+world,signal,true_gain,datasets,interval_by,model,passes,passes_low,passes_high,mean_gain,sd_gain
+A,line,0,320,department,any of 5,1.6,0.7,3.6,,
+A,line,0,320,department,any of 4 without (a),1.6,0.7,3.6,,
+A,line,0,320,department,multilevel or boosting,0.6,0.2,2.2,,
+A,line,0,320,department,"any of 5, interval alone",4.4,2.6,7.2,,
+A,line,0,320,department,a,0.0,0.0,1.2,-0.68,0.53
+A,line,0,320,department,multilevel,0.6,0.2,2.2,-0.03,0.29
+A,line,0,320,department,boosting,0.0,0.0,1.2,-0.21,0.27
+A,line,0,320,department,GP,0.6,0.2,2.2,-0.30,0.45
+A,line,0,320,department,GP-linear,0.3,0.1,1.7,-0.06,0.25
+A,line,0,320,department,true coefficients,6.9,4.6,10.2,0.19,0.32
+A,line,0.5,320,department,any of 5,35.9,30.9,41.3,,
+A,line,0.5,320,department,any of 4 without (a),35.9,30.9,41.3,,
+A,line,0.5,320,department,multilevel or boosting,30.9,26.1,36.2,,
+A,line,0.5,320,department,"any of 5, interval alone",56.9,51.4,62.2,,
+A,line,0.5,320,department,a,0.0,0.0,1.2,-0.78,0.62
+A,line,0.5,320,department,multilevel,29.1,24.4,34.3,0.42,0.42
+A,line,0.5,320,department,boosting,5.9,3.8,9.1,0.05,0.39
+A,line,0.5,320,department,GP,14.1,10.7,18.3,0.12,0.52
+A,line,0.5,320,department,GP-linear,15.6,12.1,20.0,0.22,0.46
+A,line,0.5,320,department,true coefficients,53.1,47.7,58.5,0.62,0.41
+A,line,1,320,department,any of 5,90.9,87.3,93.6,,
+A,line,1,320,department,any of 4 without (a),90.9,87.3,93.6,,
+A,line,1,320,department,multilevel or boosting,85.0,80.7,88.5,,
+A,line,1,320,department,"any of 5, interval alone",94.7,91.7,96.7,,
+A,line,1,320,department,a,0.0,0.0,1.2,-0.71,0.56
+A,line,1,320,department,multilevel,83.4,79.0,87.1,1.06,0.59
+A,line,1,320,department,boosting,34.7,29.7,40.1,0.51,0.44
+A,line,1,320,department,GP,65.9,60.6,70.9,0.82,0.59
+A,line,1,320,department,GP-linear,64.1,58.7,69.1,0.78,0.55
+A,line,1,320,department,true coefficients,93.8,90.5,95.9,1.21,0.61
+A,line,1.5,320,department,any of 5,99.4,97.8,99.8,,
+A,line,1.5,320,department,any of 4 without (a),99.4,97.8,99.8,,
+A,line,1.5,320,department,multilevel or boosting,99.1,97.3,99.7,,
+A,line,1.5,320,department,"any of 5, interval alone",99.4,97.8,99.8,,
+A,line,1.5,320,department,a,0.0,0.0,1.2,-0.72,0.61
+A,line,1.5,320,department,multilevel,99.1,97.3,99.7,1.55,0.60
+A,line,1.5,320,department,boosting,73.4,68.3,78.0,0.83,0.48
+A,line,1.5,320,department,GP,95.3,92.4,97.1,1.46,0.60
+A,line,1.5,320,department,GP-linear,90.6,86.9,93.4,1.28,0.57
+A,line,1.5,320,department,true coefficients,100.0,98.8,100.0,1.65,0.61
+A,prod,1,320,department,any of 5,30.6,25.8,35.9,,
+A,prod,1,320,department,any of 4 without (a),30.6,25.8,35.9,,
+A,prod,1,320,department,multilevel or boosting,2.5,1.3,4.9,,
+A,prod,1,320,department,"any of 5, interval alone",47.8,42.4,53.3,,
+A,prod,1,320,department,a,0.0,0.0,1.2,-0.80,0.54
+A,prod,1,320,department,multilevel,1.6,0.7,3.6,-0.11,0.37
+A,prod,1,320,department,boosting,1.2,0.5,3.2,-0.09,0.36
+A,prod,1,320,department,GP,23.1,18.8,28.0,0.35,0.63
+A,prod,1,320,department,GP-linear,23.4,19.1,28.4,0.36,0.55
+A,prod,1,320,department,true coefficients,85.6,81.4,89.0,1.17,0.87
+A,rand,0,320,department,any of 5,31.9,27.0,37.2,,
+A,rand,0,320,department,any of 4 without (a),31.9,27.0,37.2,,
+A,rand,0,320,department,multilevel or boosting,5.3,3.3,8.3,,
+A,rand,0,320,department,"any of 5, interval alone",79.1,74.3,83.2,,
+A,rand,0,320,department,a,0.0,0.0,1.2,-0.79,0.50
+A,rand,0,320,department,multilevel,0.3,0.1,1.7,-0.00,0.12
+A,rand,0,320,department,boosting,5.0,3.1,8.0,0.23,0.26
+A,rand,0,320,department,GP,31.2,26.4,36.5,0.46,0.33
+A,rand,0,320,department,GP-linear,6.9,4.6,10.2,0.22,0.22
+A,rand,0,320,department,multilevel+dept effect,30.6,25.8,35.9,0.45,0.32
+A,rand,0,320,department,true coefficients,0.0,0.0,1.2,-0.08,0.16
+A,rand,0,320,department,any of 5 or dept effect,35.9,30.9,41.3,,
+A,rand,0,320,municipality,any of 5,33.4,28.5,38.8,,
+A,rand,0,320,municipality,any of 4 without (a),33.4,28.5,38.8,,
+A,rand,0,320,municipality,multilevel or boosting,9.7,6.9,13.4,,
+A,rand,0,320,municipality,"any of 5, interval alone",88.1,84.1,91.2,,
+A,rand,0,320,municipality,a,0.0,0.0,1.2,-0.79,0.50
+A,rand,0,320,municipality,multilevel,0.0,0.0,1.2,-0.00,0.12
+A,rand,0,320,municipality,boosting,9.7,6.9,13.4,0.23,0.26
+A,rand,0,320,municipality,GP,33.4,28.5,38.8,0.46,0.33
+A,rand,0,320,municipality,GP-linear,10.3,7.4,14.1,0.22,0.22
+A,rand,0,320,municipality,multilevel+dept effect,31.9,27.0,37.2,0.45,0.32
+A,rand,0,320,municipality,any of 5 or dept effect,36.6,31.5,42.0,,
+B,line,0,320,department,any of 5,2.8,1.5,5.3,,
+B,line,0,320,department,any of 4 without (a),2.8,1.5,5.3,,
+B,line,0,320,department,multilevel or boosting,1.6,0.7,3.6,,
+B,line,0,320,department,"any of 5, interval alone",5.9,3.8,9.1,,
+B,line,0,320,department,a,0.0,0.0,1.2,-0.62,0.57
+B,line,0,320,department,multilevel,1.2,0.5,3.2,-0.03,0.33
+B,line,0,320,department,boosting,0.3,0.1,1.7,-0.21,0.32
+B,line,0,320,department,GP,0.3,0.1,1.7,-0.17,0.42
+B,line,0,320,department,GP-linear,0.9,0.3,2.7,-0.06,0.31
+B,line,0,320,department,true coefficients,10.3,7.4,14.1,0.22,0.38
+B,line,0.5,320,department,any of 5,44.1,38.7,49.5,,
+B,line,0.5,320,department,any of 4 without (a),44.1,38.7,49.5,,
+B,line,0.5,320,department,multilevel or boosting,38.1,33.0,43.6,,
+B,line,0.5,320,department,"any of 5, interval alone",64.1,58.7,69.1,,
+B,line,0.5,320,department,a,0.0,0.0,1.2,-0.63,0.60
+B,line,0.5,320,department,multilevel,36.9,31.8,42.3,0.49,0.57
+B,line,0.5,320,department,boosting,9.4,6.6,13.1,0.15,0.46
+B,line,0.5,320,department,GP,18.1,14.3,22.7,0.22,0.61
+B,line,0.5,320,department,GP-linear,20.0,16.0,24.7,0.28,0.54
+B,line,0.5,320,department,true coefficients,57.8,52.3,63.1,0.73,0.55
+B,line,1,320,department,any of 5,85.0,80.7,88.5,,
+B,line,1,320,department,any of 4 without (a),85.0,80.7,88.5,,
+B,line,1,320,department,multilevel or boosting,80.6,75.9,84.6,,
+B,line,1,320,department,"any of 5, interval alone",93.8,90.5,95.9,,
+B,line,1,320,department,a,0.0,0.0,1.2,-0.67,0.67
+B,line,1,320,department,multilevel,79.1,74.3,83.2,1.05,0.66
+B,line,1,320,department,boosting,34.7,29.7,40.1,0.48,0.53
+B,line,1,320,department,GP,64.7,59.3,69.7,0.80,0.73
+B,line,1,320,department,GP-linear,59.7,54.2,64.9,0.73,0.70
+B,line,1,320,department,true coefficients,90.6,86.9,93.4,1.21,0.66
+B,line,1.5,320,department,any of 5,99.7,98.3,99.9,,
+B,line,1.5,320,department,any of 4 without (a),99.7,98.3,99.9,,
+B,line,1.5,320,department,multilevel or boosting,98.8,96.8,99.5,,
+B,line,1.5,320,department,"any of 5, interval alone",99.7,98.3,99.9,,
+B,line,1.5,320,department,a,0.0,0.0,1.2,-0.59,0.56
+B,line,1.5,320,department,multilevel,98.8,96.8,99.5,1.58,0.70
+B,line,1.5,320,department,boosting,71.9,66.7,76.5,0.87,0.51
+B,line,1.5,320,department,GP,90.6,86.9,93.4,1.40,0.73
+B,line,1.5,320,department,GP-linear,85.3,81.0,88.8,1.26,0.70
+B,line,1.5,320,department,true coefficients,100.0,98.8,100.0,1.72,0.70
+B,prod,1,320,department,any of 5,35.0,30.0,40.4,,
+B,prod,1,320,department,any of 4 without (a),35.0,30.0,40.4,,
+B,prod,1,320,department,multilevel or boosting,5.6,3.6,8.7,,
+B,prod,1,320,department,"any of 5, interval alone",45.3,39.9,50.8,,
+B,prod,1,320,department,a,0.0,0.0,1.2,-0.64,0.59
+B,prod,1,320,department,multilevel,2.5,1.3,4.9,-0.05,0.51
+B,prod,1,320,department,boosting,3.4,1.9,6.0,-0.03,0.58
+B,prod,1,320,department,GP,26.9,22.3,32.0,0.41,0.77
+B,prod,1,320,department,GP-linear,25.3,20.9,30.3,0.39,0.61
+B,prod,1,320,department,true coefficients,84.7,80.3,88.2,1.34,1.11
+B,rand,0,320,department,any of 5,41.9,36.6,47.3,,
+B,rand,0,320,department,any of 4 without (a),41.9,36.6,47.3,,
+B,rand,0,320,department,multilevel or boosting,9.7,6.9,13.4,,
+B,rand,0,320,department,"any of 5, interval alone",82.5,78.0,86.3,,
+B,rand,0,320,department,a,0.0,0.0,1.2,-0.75,0.50
+B,rand,0,320,department,multilevel,0.3,0.1,1.7,0.01,0.14
+B,rand,0,320,department,boosting,9.7,6.9,13.4,0.23,0.32
+B,rand,0,320,department,GP,41.9,36.6,47.3,0.52,0.38
+B,rand,0,320,department,GP-linear,10.9,8.0,14.8,0.24,0.29
+B,rand,0,320,department,multilevel+dept effect,37.2,32.1,42.6,0.49,0.37
+B,rand,0,320,department,true coefficients,0.0,0.0,1.2,-0.07,0.18
+B,rand,0,320,department,any of 5 or dept effect,44.4,39.0,49.9,,
+B,rand,0,320,municipality,any of 5,41.9,36.6,47.3,,
+B,rand,0,320,municipality,any of 4 without (a),41.9,36.6,47.3,,
+B,rand,0,320,municipality,multilevel or boosting,14.7,11.2,19.0,,
+B,rand,0,320,municipality,"any of 5, interval alone",86.6,82.4,89.9,,
+B,rand,0,320,municipality,a,0.0,0.0,1.2,-0.75,0.50
+B,rand,0,320,municipality,multilevel,0.6,0.2,2.2,0.01,0.14
+B,rand,0,320,municipality,boosting,14.7,11.2,19.0,0.23,0.32
+B,rand,0,320,municipality,GP,41.9,36.6,47.3,0.52,0.38
+B,rand,0,320,municipality,GP-linear,14.7,11.2,19.0,0.24,0.29
+B,rand,0,320,municipality,multilevel+dept effect,37.8,32.7,43.2,0.49,0.37
+B,rand,0,320,municipality,any of 5 or dept effect,44.4,39.0,49.9,,

@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { BLANK_ROWS, Manifest, MANIFEST_PATH, SUPPRESSION_RULE } from "../src/manifest/Manifest";
+import { BLANK_ROWS, Manifest, MANIFEST_PATH } from "../src/manifest/Manifest";
+import { SEX_GAP_SOURCE } from "../src/manifest/ManifestTable";
 
 const data = readFileSync(resolve(process.cwd(), "public/data/manifiesto.json"), "utf8");
 const ECOLOGICAL = "These are municipal patterns, not facts about any person or household.";
@@ -43,7 +44,7 @@ describe("Manifest", () => {
     expect(section.id).toBe("manifest");
     expect(section.className).toBe("manifest-section");
     expect(screen.getByText(ECOLOGICAL).className).toBe("ecological");
-    await screen.findByText(/No group meets the publication rule/);
+    await screen.findByText(/The data for this section is missing from this build/);
     expect(container.querySelector(".ecological")?.textContent).toBe(ECOLOGICAL);
   });
 
@@ -71,27 +72,29 @@ describe("Manifest", () => {
     expect(lead?.nextElementSibling?.firstElementChild?.className).toBe("manifest");
     const note = container.querySelector(".sex-gap");
     expect(lead?.nextElementSibling?.nextElementSibling).toBe(note);
-    expect(note?.textContent).toContain("0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens");
     expect(note?.textContent).toContain("Fewer women than men left, by an uncertain margin.");
-    expect(note?.textContent).toContain("a remittance survey do not clearly point to a narrower gap: counting everyone that each of them covers, they give 0.10 to 0.31");
-    expect(note?.textContent).toContain("takes the 18 departments together, so those with more departures weigh more");
+    expect(note?.textContent).toContain("give 0.10 to 0.59: a wider gap or a narrower one.");
+    expect(note?.textContent).toContain("(0.45 or 0.59; groups chosen after the figures were read), a judgement.");
+    expect(note?.querySelector("a")?.getAttribute("href")).toBe(SEX_GAP_SOURCE);
+    expect(SEX_GAP_SOURCE).toMatch(/docs\/checks\/external-validation\/README\.md$/);
     expect(note?.nextElementSibling?.className).toBe("size-warning");
+    expect(container.querySelector(".group-note + .ecological")).not.toBeNull();
+    expect(container.querySelector(".group-note")?.textContent).toContain("describe groups, not any one person or household");
     expect(container.querySelectorAll(".manifest tbody tr")).toHaveLength(10);
     expect(container.querySelectorAll(".size-warning tbody tr")).toHaveLength(3);
     expect(screen.queryByText("Loading the manifest")).toBeNull();
     expect(screen.getByRole("status").textContent).toBe("");
   });
 
-  it("says no group meets the rule and links the suppression code when the file is missing", async () => {
+  it("says the data is missing, not that no group can be published, when the file is missing", async () => {
     stubFetch({ status: 404 });
     const { container } = render(<Manifest base="/" />);
-    await screen.findByText(/No group meets the publication rule/);
+    await screen.findByText(/The data for this section is missing from this build/);
     expect(container.querySelector(".manifest-message")?.textContent).toBe(
-      "No group meets the publication rule, so the manifest is empty. The rule is in the suppression code.",
+      "The data for this section is missing from this build, so the manifest cannot be shown. The tables behind it are in the project repository.",
     );
-    expect(screen.getByRole("link", { name: "the suppression code" }).getAttribute("href")).toBe(SUPPRESSION_RULE);
-    expect(SUPPRESSION_RULE).toBe(
-      "https://github.com/HMotaA/hugo-mota-portfolio/blob/feat/guatemala-emigration/projects/guatemala-emigration/src/suppress.py",
+    expect(screen.getByRole("link", { name: "project repository" }).getAttribute("href")).toBe(
+      "https://github.com/HMotaA/hugo-mota-portfolio",
     );
     expect(screen.queryByRole("alert")).toBeNull();
   });

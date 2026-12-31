@@ -4,10 +4,14 @@ Usage, from the project root: .venv/bin/python docs/checks/part4-coverage/apply.
 `between_departments` is the share of a condition's variance over the municipalities that lies between departments.
 """
 
-# ruff: noqa: E402 - fitter sets the thread limits before numpy is imported
-
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+# ruff: noqa: E402 - fitter sets the thread limits before numpy is imported
+
 
 sys.path[:0] = [str(Path(__file__).parent)]
 from fitter import Cells  # noqa: I001 - fitter sets the thread limits before numpy is imported

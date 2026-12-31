@@ -5,13 +5,18 @@ Run from the project root: python docs/checks/part4-jackknife/second.py SCRATCH 
 - The nine slopes by department that docs/checks/part4-variance did not fit.
 Writes SCRATCH/second/<fit>.json, skips a fit that has one, then writes second.csv. No department is named.
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402
 
 import json
 import os
-import sys
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 
 for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ[_name] = "1"
@@ -111,7 +116,7 @@ def again(folder: str, name: str, first: str) -> str:
 
 def lowest(scratch: Path, run: str) -> str:
     """Return the leave-one-out fit of a run with the smallest department SD."""
-    fits = [json.loads(p.read_text(encoding="utf-8")) for p in (scratch / "fits").glob(f"{run}__[0-9][0-9].json")]
+    fits = [json.loads(p.read_text(encoding="utf-8")) for p in plain_errors.files(scratch / "fits", f"{run}__[0-9][0-9].json")]
     return str(min((r for r in fits if r["left_out"]), key=lambda r: r["sds"][0])["fit"])
 
 

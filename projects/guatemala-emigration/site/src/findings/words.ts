@@ -3,7 +3,7 @@
 // significant digits is shown as stored, never rounded again (B-101a: rounding twice turned 3.05 into 3.03).
 import type { Findings, FindingHolds } from "../data/types";
 
-export const DOCS = "https://github.com/HMotaA/hugo-mota-portfolio/blob/feat/guatemala-emigration/projects/guatemala-emigration/docs";
+export const DOCS = "https://github.com/HMotaA/hugo-mota-portfolio/blob/main/projects/guatemala-emigration/docs";
 export const HOLM_LEVEL = 0.05;
 export const Z_95 = 1.96;
 // The one row whose only input was outside the reading-error simulation (docs/results-part2.md, Reading error).
@@ -13,31 +13,17 @@ export const BETTER_SPLIT = [95, 171];
 // The pre-registered reading bar (docs/prereg-extraction.md, H1): error at most 0.5%, upper bound at most 1.0%.
 export const READ_BAR = { error: 0.005, upper: 0.01 };
 
-export const INPUT_WORDS: Record<string, string> = {
-  Services: "services",
-  Housing: "poor housing",
-  Education: "education",
-  Farm: "farm work",
-  Labour: "labour-market activity",
-  Age: "large households with few adults aged 18 to 59",
-  Urban__urbana: "urban share",
-  Identity__maya: "Maya share",
-  Identity__idioma_maya: "Mayan-language share",
-  dist_capital_km: "distance to the capital",
-  dist_frontera_mx_km: "distance to the Mexican border",
+// The three inputs that set the two types apart most. None of them met the Part 2 rule (docs/results-part2.md, "Not stable").
+export const TRAIT_WORDS: Record<string, string> = {
+  Identity__idioma_maya: "speakers of Mayan languages",
+  Identity__maya: "Maya people",
+  Age: "large households with few adults",
 };
 export const HOLDS_WORDS: Record<string, string> = {
   Urban__urbana: "Urban share, within departments",
   emig_previa_1992_2002_pct: "Earlier emigration 1992–2002, between the 18 departments",
   Education: "Education, within departments",
   dist_frontera_mx_km: "Distance to the Mexican border, within departments",
-};
-export const MODEL_WORDS: Record<string, string> = {
-  a: "the national mean",
-  c: "the model with levels for departments and neighbours",
-  d: "gradient boosting",
-  e: "a flexible curve model (a Gaussian process)",
-  e_lineal: "a straight line on earlier emigration plus flexible corrections (a Gaussian process)",
 };
 export const WINNER_WORDS: Record<string, string> = {
   logistica: "logistic regression",
@@ -95,7 +81,7 @@ export function everyCheckLine(rows: FindingHolds[]): string {
 /** The urban share in Part 4's model of people: it passes Holm only if the association is the same everywhere. */
 export function urbanPeopleLine(p: Findings["parte4"]): string {
   const verdict = p.urbana_holm < HOLM_LEVEL ? "passes" : "does not pass";
-  return `In the study's later model, of people leaving year by year, urban share points the same way. That is another question on the same census, not a second confirmation. It ${verdict} the correction for many tests (p = ${p.urbana_holm.toPrecision(1)}) if the association is the same in every department, which is doubtful. If it may differ, the odds ratio is 0.78 (0.60 to 1.02) and it does not pass.`;
+  return `In the study's later model, of people leaving year by year, urban share points the same way. That is another question on the same census, not a second confirmation. It ${verdict} the correction for many tests (p = ${p.urbana_holm.toPrecision(1)}) if the association is the same in every department, which is doubtful. If it may differ, the odds ratio per standard deviation is 0.78 (0.60 to 1.02) and it does not pass.`;
 }
 
 /** The odds ratio and its interval as stored: "0.746 (0.649 to 0.858)". */
@@ -126,37 +112,38 @@ export function typesLines(f: Findings["tipos"]): [string, string, string] {
   const [low, high] = f.razon.ic;
   const reading = low <= 1 && high >= 1 ? "so the data cannot rule out no gap" : "so chance alone is an unlikely explanation";
   const ratio = `Type 2's share is ${f.razon.valor} times type 1's. With whole departments resampled (computed after the results), the 95% interval is ${low} to ${high}, ${reading}. The types change when some departments are left out, so the size of the gap should not be read.`;
-  const diffs = f.diferencias
-    .map((d) => `${INPUT_WORDS[d.entrada] ?? d.entrada} (${signed(d.tipo_2)} against ${signed(d.tipo_1)} standard deviations)`)
-    .join(", ");
-  const apart = `Type 2 differs from type 1 most in ${diffs}.`;
+  const traits = f.diferencias.map((d) => `${d.tipo_2 > d.tipo_1 ? "more" : "fewer"} ${TRAIT_WORDS[d.entrada] ?? d.entrada}`);
+  const apart = `Type 2 has ${traits.slice(0, -1).join(", ")} and ${traits.at(-1) ?? ""}. None of these met the study's rule for an association with leaving.`;
   return [lead, ratio, apart];
 }
 
 /** The prediction finding: whether any model did detectably better than the baseline, the best gain, and the gain the rule could detect. */
 export function predictionLines(p: Findings["prediccion"]): [string, string, string] {
   const verdict = p.supera
-    ? `At least one of the ${p.modelos} models predicted detectably better than the baseline, the department's 1992–2002 emigration alone.`
-    : `None of the ${p.modelos} models predicted detectably better than the baseline, the department's 1992–2002 emigration alone.`;
-  const best = `The best, ${MODEL_WORDS[p.mejor] ?? p.mejor}, had an estimated gain in mean absolute error of ${signed(p.mejora)} percentage points (95% interval ${signed(p.ic[0])} to ${signed(p.ic[1])}); the rule needed at least 0.5 with the interval above zero.`;
+    ? `At least one of the ${p.modelos} models, or one national rate, predicted detectably better than the baseline, the department's 1992–2002 emigration alone.`
+    : `None of the ${p.modelos} models, nor one national rate, predicted detectably better than the baseline, the department's 1992–2002 emigration alone.`;
+  const best = `The best gained ${p.mejora} percentage points in mean absolute error (95% interval ${signed(p.ic[0])} to ${signed(p.ic[1])}); the rule needed at least 0.5 with the interval above zero.`;
   const [least, most] = p.detecta;
-  const power = `With 18 departments, a gain had to be at least ${least.toFixed(2)} to ${most.toFixed(2)} points, depending on the model, to be found 4 times in 5 (computed after the results). A smaller gain could exist and go unseen.`;
+  const power = `With 18 departments, a gain had to be at least ${least.toFixed(2)} to ${most.toFixed(2)} points, by model, to be found 4 times in 5 (computed after the results; the low end is optimistic). If conditions act in a straight line, simulations found a true gain of 0.5 in roughly 3 to 4 of 10.`;
   return [verdict, best, power];
 }
 
-/** The Part 4 finding: the yearly rate of leaving in 2008–2017 with its counts, then how far the rates by trait go. */
-export function part4Lines(p: Findings["parte4"]): [string, string] {
+/** The Part 4 finding: the yearly rate of leaving in 2008–2017 with its counts, then how far the rates by trait go and how
+    the model did on the 4 test departments (README, finding 5). */
+export function part4Lines(p: Findings["parte4"]): [string, string, string, string] {
   const rate = pct(p.eventos / p.persona_anios);
   return [
+    "Men aged 15 to 29 left at about 0.4% a year, as households listed them, and probably more.",
     `Among people aged 10 to 59 in the 18 departments used to build the models, about ${rate} a year left in 2008–2017 and were still abroad in 2018, as households listed them: ${count.format(p.eventos)} departures in ${count.format(p.persona_anios)} person-years (one person followed for one year). The true rate is probably higher.`,
-    `The yearly rates by trait, in the linked document, come from a ${WINNER_WORDS[p.ganador] ?? p.ganador}. Their published intervals are too narrow: in simulations they held the true rate about 70% to 80% of the time, not 95%, and 43% for departments like these when a few places are extreme (computed after). It was the only model whose rates met the limits for matching the observed ones (calibration), but the steps behind that test were later judged too noisy, so it does not show that the others predict worse. The step that turns scores into rates was changed after the results were seen; both versions are published.`,
+    `The yearly rates by trait, in the linked document, come from a ${WINNER_WORDS[p.ganador] ?? p.ganador}. Their published intervals are too narrow: in simulations they held the true rate about 68% to 82% of the time, not 95%, and 43% for departments like these when a few places are extreme (computed after). It was the only model whose rates met the limits for matching the observed ones (calibration), but the steps behind that test were later judged too noisy, so it does not show that the others predict worse. The step that turns scores into rates was changed after the results were seen; both versions are published.`,
+    "On the 4 test departments the model matched the observed rates within its limits overall, but predicted 7.6% fewer departures than observed: by 5-year age band, 12% to 19% fewer for men aged 15 to 29 and 25% to 32% fewer for women aged 15 to 24. It was scored with a fit later found faulty, and not scored again. Those departments' municipal shares had already been opened, so this is not a fully unseen test.",
   ];
 }
 
 /** The remittance finding: the national share, its base, and how many municipalities are published. */
 export function remittanceLine(r: Findings["remesas"]): string {
   const base = r.hogares_si + r.hogares_no;
-  return `${pct(r.hogares_si / base)} of households reported receiving remittances regularly in 2018: ${count.format(r.hogares_si)} of the ${count.format(base)} that answered. Municipal shares pass the rule on small numbers and are published in ${r.municipios_mostrados} of ${r.municipios} municipalities. Measured in 2018, so this is described, never used as an input.`;
+  return `${pct(r.hogares_si / base)} of households reported receiving remittances regularly in 2018: ${count.format(r.hogares_si)} of the ${count.format(base)} that answered. Municipal shares pass the rule on small numbers and are published in ${r.municipios_mostrados} of the ${r.municipios} municipalities of 2002. Measured in 2018, so this is described, never used as an input.`;
 }
 
 /** The 2002 readers finding: each reader's error with its upper bound, then whether any meets the bar alone. */

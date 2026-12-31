@@ -30,8 +30,8 @@ def test_desk_line_counts_the_answers_that_passed() -> None:
     rows = json.loads((ROOT / "results/agent/sealed.json").read_text(encoding="utf-8"))["rows"]
     good = sum(_passes(r) for r in rows)
     text = words("site/src/desk/DeskTickets.tsx")
-    assert f"the {good} of {len(rows)} answers" in text
-    assert f"The {len(rows) - good} that failed" in text
+    assert f"the {good} of {len(rows)} that passed" in text
+    assert f"the {len(rows) - good} that failed are not shown" in text
 
 
 def test_gap_map_note_states_the_model_s_slope_and_coverage() -> None:
@@ -73,7 +73,7 @@ def test_the_urban_share_carries_its_limits_beside_it() -> None:
     h = pd.read_csv(CHECKS / "committee/history.csv").set_index(["condition", "version"])
     held = h.loc[("Urban__urbana", "with history"), ["estimado", "ic_sup", "ic_inf"]].astype(float)
     odds = 100 * (1 - np.exp(held * 20 / (100 * urban_share()).std(ddof=0)))
-    assert "({:.0f}% lower odds, {:.0f}% to {:.0f}%)".format(*odds) in text
+    assert "(20 points more urban: {:.0f}% lower odds, {:.0f}% to {:.0f}%)".format(*odds) in text
     border = h["estimado"]["dist_frontera_mx_km"]
     assert 0.45 < border["with history"] / border["as published"] < 0.55
     assert h["estimado"]["Education"]["with history"] < 0 < h["estimado"]["Education"]["as published"]
@@ -87,10 +87,10 @@ def urban_share() -> pd.Series:
 
 
 def test_holding_in_the_table_is_said_to_be_weak() -> None:
-    sim = pd.read_csv(CHECKS / "committee/simulation.csv").set_index("world")["holds_delaunay"].loc[[2, 3, 5]]
+    sim = pd.read_csv(CHECKS / "committee/simulation.csv").set_index("world")["holds_both"].loc[[2, 3, 5]]
     text = words(LIST)
     assert f"urban share still passed it in {100 * sim.min():.0f}% to {100 * sim.max():.0f}% of them" in text
-    assert "in 22% to 46% of simulations with nothing there" in text
+    assert "in 22% to 46% of simulations where the average association is zero" in text
     assert "22% to 46%" in words("README.md")  # tests/test_committee.py ties it
 
 
@@ -108,8 +108,7 @@ def test_part4_ranges_are_said_to_be_too_narrow() -> None:
     c = c[(c["interval"] == "refits, percentile (published procedure)") & (c["crossing"] == "1 to 7")]
     c = c[c["arm"].isin(["equal", "low", "high", "alike", "closest"])]
     c = c[c["truth"].isin(["these 18 departments", "departments like them"])]["coverage"]
-    assert (round(c.min(), -1), round(c.max(), -1)) == (70, 80)
-    assert "about 70% to 80% of the time, not 95%" in words(WORDS)
+    assert f"about {c.min():.0f}% to {c.max():.0f}% of the time" in words(WORDS)
     extreme = pd.read_csv(CHECKS / "rates-coverage/coverage.csv").set_index(["arm", "interval", "truth", "crossing"])[
         "coverage"
     ]
@@ -119,8 +118,8 @@ def test_part4_ranges_are_said_to_be_too_narrow() -> None:
     odds = [math.exp(slope[k]) for k in ("estimado", "ic_inf", "ic_sup")]
     assert "{:.2f} ({:.2f} to {:.2f})".format(*odds) in words(WORDS)
     women = pd.read_csv(CHECKS / "part4-variance/pendientes.csv").set_index("termino").loc["sex2"]
-    average = "{:.2f} times ({:.2f} to {:.2f})".format(*women[["or", "or_inf", "or_sup"]])
-    assert f"in the average department the model's odds were {average}" in words("site/src/manifest/ManifestTable.tsx")
+    average = "{:.2f} times ({:.2f}\u2013{:.2f})".format(*women[["or", "or_inf", "or_sup"]])
+    assert f"in the average department, {average}" in words("docs/results-part4.md")  # the site links to the sources
     assert "too narrow" in words("site/src/manifest/ManifestTable.tsx")
 
 
@@ -213,3 +212,83 @@ def test_the_year_step_says_that_dates_pile_up() -> None:
     assert count["2008"] > max(count["2009"], count["2010"])  # more than either year after it
     assert "Dates pile up on 2008" in words("site/src/map/steps.ts")
     assert "The dates also pile up on 2008" in words("docs/results-part4.md")
+
+
+def links_off_main(text: str) -> list[str]:
+    """Return the links to a page of the repository that name another branch, or a commit, than main."""
+    links = re.findall(r"/(?:blob|tree|raw|edit|commits?|compare)/[\w./-]+", text)
+    return [link for link in links if not re.match(r"/(?:blob|tree)/main/projects/", link)]
+
+
+def test_the_site_links_to_the_repository_on_main() -> None:
+    """The study's branch goes away one day, and a visitor should land on the published version."""
+    site = ROOT / "site"
+    files = [*site.glob("src/**/*.ts*"), *site.glob("public/data/*.json"), site / "index.html"]
+    texts = {p.name: p.read_text(encoding="utf-8") for p in files}
+    assert {name: bad for name, text in texts.items() if (bad := links_off_main(text))} == {}
+    assert sum("/blob/main/projects/guatemala-emigration" in text for text in texts.values()) == 3
+    assert links_off_main("x/blob/feat/guatemala-emigration/projects/a.md")
+    assert links_off_main("x/tree/3a0bbf94/projects")
+
+
+# What the reading of 29 December 2026 found, each point against the files.
+
+
+def test_los_amates_carries_a_note_that_its_interval_includes_zero() -> None:
+    notes = {a["qid"]: a for a in json.loads(words("site/public/data/mesa.json"))["respuestas"]}
+    asked = [a for a in notes.values() if "Los Amates" in a["question"]]
+    row = pd.read_csv(ROOT / "reports/gap_map.csv").set_index(["y", "n"]).loc[(460, 13937)]
+    low, high = row["brecha_lo"], row["brecha_hi"]
+    assert low < 0 < high
+    assert row["marca"] == "ninguno"
+    assert asked[0]["nota_editor"] == (
+        f"The 90% interval, {low:.2f} to {high:.2f} points, includes zero, so the map shows no clear gap here."
+    )
+    assert "development departments" not in " ".join(a["nota_editor"] or "" for a in notes.values())
+
+
+def test_the_site_says_which_audit_checks_stay_failed() -> None:
+    fails = json.loads((ROOT / "docs/checks/open_fails.json").read_text(encoding="utf-8"))
+    each = [f for card in fails.values() for f in card.values()]
+    logs = [f for f in each if re.search(r"\blogs?\b|not saved", f["reason"])]
+    assert (len(each), len(logs)) == (6, 5)
+    text = words("site/src/limits/Limits.tsx")
+    assert "Six audit checks stay failed, five because a log is missing or proves nothing." in text
+    assert "docs/checks/open_fails.json" in text
+    unproved = " ".join(f["not_claimed"] for f in each)
+    assert "a log proves the locked departments were opened only once" in unproved
+    assert "a log proves the sealed questions were opened only once" in unproved
+
+
+def test_the_site_gives_the_check_of_the_yearly_rates_on_the_test_departments() -> None:
+    t = pd.read_csv(ROOT / "reports/part4_bloqueados/bloqueados_cruce_1.csv")
+    short = 100 * (1 - t["p_modelo"] / t["tasa_observada"])
+    men = short[(t["sex"] == 1) & t["age_b"].between(15, 25)]
+    women = short[(t["sex"] == 2) & t["age_b"].between(15, 20)]
+    text = words(WORDS)
+    assert f"{men.min():.0f}% to {men.max():.0f}% fewer for men aged 15 to 29" in text
+    assert f"{women.min():.0f}% to {women.max():.0f}% fewer for women aged 15 to 24" in text
+    observed, expected = t["eventos"].sum(), (t["p_modelo"] * t["persona_anios"]).sum()
+    fewer = f"{100 * (1 - expected / observed):.1f}%"
+    assert f"predicted {fewer} fewer departures than observed" in text
+    page = words("docs/results-part4.md")
+    assert f"| {expected:,.0f} against {observed:,.0f} (\u2212{fewer}) |" in page
+    assert f"the model is calibrated and under-predicts by \u2212{fewer}" in page
+    assert "scored with a fit later found faulty, and not scored again" in text
+
+
+def test_the_opening_line_of_the_yearly_rates_is_the_listed_rate() -> None:
+    t = pd.read_csv(ROOT / "reports/probabilidades/cruce_1.csv")
+    rows = t[(t["sex"] == 1) & t["age_b"].between(15, 25)]
+    rate = 100 * rows["eventos"].sum() / rows["persona_anios"].sum()
+    assert (
+        f"Men aged 15 to 29 left at about {rate:.1f}% a year, as households listed them, and probably more."
+        in words(WORDS)
+    )
+
+
+def test_the_desk_says_what_always_refusing_would_have_passed() -> None:
+    assert "would pass four bars (H3, H5, H6 and H7)" in words("docs/results-agent.md")
+    assert "always refusing would have passed four bars" in words("README.md")
+    desk = words("site/src/desk/DeskTickets.tsx")
+    assert "Always refusing would have passed four of the seven. A fault in the program may" in desk

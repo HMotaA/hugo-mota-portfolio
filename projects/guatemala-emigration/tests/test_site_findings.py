@@ -139,7 +139,7 @@ def test_findings_on_the_committed_reports() -> None:
     out = sf.findings(ROOT)
     assert list(out) == ["tipos", "se_sostiene", "prediccion", "parte4", "remesas", "lectores"]
     assert out["prediccion"] == {
-        "modelos": 5,
+        "modelos": 4,
         "mejor": "e_lineal",
         "mejora": 0.32,
         "ic": [-0.13, 0.72],
@@ -196,7 +196,7 @@ def test_prediction_flag_is_any_model_not_the_best(tmp_path: Path, monkeypatch: 
     monkeypatch.setattr(sf, "PREDICTION", str(table))  # an absolute path wins over root
     out = sf.findings(ROOT)["prediccion"]
     assert out == {
-        "modelos": 2,
+        "modelos": 1,
         "mejor": "a",
         "mejora": 0.9,
         "ic": [-0.1, 1.9],

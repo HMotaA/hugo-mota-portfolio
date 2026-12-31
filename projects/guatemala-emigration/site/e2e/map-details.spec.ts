@@ -241,7 +241,7 @@ test("the mouse reads a department at every step, and the callout goes when it l
     await toStep(page, step);
     const { land, sea } = await points(page);
     await page.mouse.move(...land);
-    await expect(page.locator(".map-callout")).toHaveText(step === 5 ? `Petén: someone left ${peten.porcentaje.toFixed(2)}% of households` : words(peten));
+    await expect(page.locator(".map-callout")).toHaveText(step === 5 ? `Petén department: ${peten.porcentaje.toFixed(2)}% of households had someone who left` : words(peten));
     await page.mouse.move(...sea);
     await expect(page.locator(".map-callout")).toHaveCount(0);
   }

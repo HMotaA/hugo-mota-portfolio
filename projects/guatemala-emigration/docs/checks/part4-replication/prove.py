@@ -1,8 +1,13 @@
 """Prove the fitter on made-up data with known SDs. Writes proof.json. Usage: python prove.py."""
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import json
 import time
-from pathlib import Path
 
 import numpy as np
 from fitter import Array, Model, holm

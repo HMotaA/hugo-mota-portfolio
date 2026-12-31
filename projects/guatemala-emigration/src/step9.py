@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 from src import predict_base as pb
-from src.compare import MODELS, THREAD_VARS, scores
+from src.compare import MODELS, THREAD_VARS, need_complete, scores
 from src.dataset import DEPT_CODES, build, earlier_rate, load_inputs, to_wide
 from src.predict_glmm import model_c
 from src.predict_ml import model_d, model_e
@@ -64,7 +64,11 @@ def run_test(tr: pd.DataFrame, te: pd.DataFrame, r_script: Path, neighbours: Pat
 
 
 def vs_b(pred: pd.DataFrame) -> pd.DataFrame:
-    """Per model except (b): mean over municipalities of (b)'s absolute error minus the model's, in points."""
+    """Per model except (b): mean over municipalities of (b)'s absolute error minus the model's, in points.
+
+    Raises ValueError on a missing value (need_complete).
+    """
+    need_complete(pred, ["pred", "y", "n"])
     err = pred.assign(e=(100 * (pred["pred"] - pred["y"] / pred["n"])).abs())
     wide = err.pivot_table(index="muni_2002", columns="modelo", values="e")
     others = [m for m in MODELS if m != "b"]

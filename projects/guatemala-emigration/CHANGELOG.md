@@ -2,6 +2,268 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-31: plain error lines also work on a newer Python
+
+- **Found by GitHub's checks, not on the Mac:** ten tests failed there. Python 3.14.11 clears a script's file name before its last error is shown; the Mac's 3.14.6 does not.
+  A check script that lacked a file or an argument then showed a long error instead of one plain line. `docs/checks/plain_errors.py` now keeps the name from the start.
+- **New test** that clears the name by hand, so the fault shows on any version. No number, table or result changed.
+
+## 2026-12-31: the result pages below the verdicts are filled from their tables too
+
+- **New list (`tests/published_numbers_more.py`):** 421 sentences of ten result pages, each filled from its committed table and looked for on the page: Part 1 (prediction), Part 2 and Part 4 below their verdicts, the two pages of Part 3,
+  and the pages on the scan, the network, the desk, the assistant and the error budget.
+  Seven more were added when the branches were joined: the two readings of model (c)'s graph and the census of 2002.
+- **Numbers with no committed table** are listed with a reason and only kept as written: levels and bars fixed by a rule, assumed values, and a few counts from logs or from files that are not published.
+- **What it does not reach:** step numbers, the levels in table headings, and tables that other tests already read. Their count per page may fall but not grow.
+- **No published number changed,** and none was found to differ from its table.
+
+## 2026-12-31: the check of intervals for alike neighbours claimed too much
+
+- **Corrected after a cold audit** (`docs/checks/neighbour-intervals/`): the page said that the interval that passed "also holds with other neighbours". It holds only in part: its single intervals for the two distances miss in 9.5% to 14.7% of
+  those datasets, and an outside check with likeness over 150 km found 6.9% to 9.9% false findings after Holm.
+- **Added to the verdict:** the distance to the capital newly excludes 0, only with that interval's own neighbour graph. The urban share excludes 0 with all three kinds of neighbours tried, narrowly, and passes Holm with none.
+- **Taken back:** that the real data look like the hard setting. A likeness that fades with distance fits somewhat better.
+- **No figure of the tables changed.** The auditor recomputed them all with no difference; its scripts are in `audit/`.
+
+## 2026-12-30: an interval that keeps the 5% also when neighbours are alike
+
+- **New check, `docs/checks/neighbour-intervals/`** (exploratory, computed after; rule committed first): four other intervals on 32,000 simulated datasets, 2,000 per cell.
+- **One of the four passes:** a random slope in a model with effects alike between neighbours. It reports a false finding in at most 2.5% (plain) and 1.8% (hard) of datasets; the recommended intervals reach 7.9%.
+  Average power is the same or a little higher, but lower for the border distance.
+- **On the real 12 conditions** none survives Holm, as before. With this interval, earlier emigration and the border distance include 0; the urban share still excludes it.
+- **Also** (cold code review, 2026-12-31): `holm-spread/spread.py simulate` now fails when parts were skipped for the hour; before, it said nothing. The command written in `site/scripts/check-live.mjs` now works. No number changes.
+- **A fault was found after the results were read:** a step that failed unseen in 15 simulated datasets. Fixed, those parts run again; no verdict changed.
+- **No published number and no recommendation changed.** The author chose to say this in one sentence of the README and the Part 2 page, beside the published ranges.
+
+## 2026-12-30: the census of 2002 beside the gap between women and men (after the results, from outside sources)
+
+- **Added:** the census of 2002 listed 276,215 emigrants, 42.6% women; our 2018 tables have 21.5% of 150,278 (18 departments, left in 2008–2018). The forms differ (permanently, returned people, period). Four readings, which can combine, are named and none is chosen. No result changes.
+- **Where:** README, `docs/results-part4.md`, the data card (both questions side by side) and `docs/checks/external-validation/`, with five new rows in its `sources.csv`. A test recomputes the 2018 share.
+- **Earlier emigration:** "by department only" now says that this is so here. The public 2002 sample has the question for smaller areas; it has not been used.
+- **Website:** one sentence beside the table by sex.
+
+## 2026-12-30: model (c)'s graph rule allows two readings (new check, `docs/checks/fold-graph/`)
+
+- **What:** the pre-registration says that (c)'s graph of neighbours is rebuilt in each fold, and not how. The code drops the edges of the municipalities left out. A new triangulation in each fold is the other reading; it was run after the published result was known, and is labelled so.
+- **What holds:** no model beats the baseline by the 0.5-point bar in either reading, in the main run and in the three sensitivity runs.
+- **What depends on the reading:** (c) is not calibrated as published (slope 0.70), and is with the other graph (0.87). On the gap map 6 of 266 development municipalities change class at 90%.
+- **Where it is said:** the prediction page and the gap map's section, both rows together; a dated note in the rules audit. **No published figure changed,** and the 4 test departments were not predicted again.
+- **Corrected on 2026-12-31, after a cold audit** that reproduced every figure: the new slope is loosely known (95% interval about 0.25 to 1.28), one fold holds more than all of the gain in error, and the study's own record (D-20) points to the published reading. The explanation drawn from one fold is withdrawn. `audit.py` has the figures, computed after.
+
+## 2026-12-30: each number of the front page is filled from its table
+
+- **Why:** a review changed numbers on the pages on purpose, and many changes passed every test.
+- **New list (`tests/published_numbers.py`):** each sentence of the README, the model card and the verdicts of the prediction, Part 2 and Part 4 is
+  filled from its committed table and looked for on the page. A number outside the list fails too, unless a short list of exceptions gives the reason.
+- **Rate tables:** each observed rate must be departures over person-years, and each modelled rate must lie inside its interval.
+- **`reports/SHA256SUMS`:** the hash of every published table, checked by a gate. A rerun that changes a table must write the list again.
+- **Two older tests** compared the text with typed figures; they now read the tables (the nine unchecked columns, and the 7.6% on the test departments).
+- **No published number changed.**
+
+## 2026-12-30: checks that could not see a fault (branch feat/gtm-m10-w30-guards)
+
+- **No published figure, table or rule changed.** A search for holes in the tests found seven kinds; each is closed by a test that was tried on a planted fault and on a look-alike that must pass.
+- **New tables (privacy):** `tests/test_new_tables.py` reads every CSV and TSV outside `data/`. A table by municipality must be masked or listed with a reason, whatever its columns are called.
+  A score may show no more decimals than its rule, and a renamed column fails. The list is `config/score_tables.json`; six existing tables with more decimals wait there to be judged. JSON files and figures in the text are not covered.
+- **Rules:** the text of the Part 2 and Part 4 rules before their first amendment is pinned by its SHA-256. A rule that loses its declared bars now fails, and `.gates` checks the reading rule's layout too.
+- **Audit cards:** a failed row on the two oldest cards is seen. They do not meet the card checker's layout, so they have a test and no gate line.
+- **Three tests that missed their own fault** now see it: the ratio of the two municipality types without its interval, the corrected Part 4 model with a worse score, and a date format removed from the assistant's contract.
+- **Data folders:** a file that its folder's `SHA256SUMS` does not list now fails.
+
+## 2026-12-30: the front page answers its question, and says what was read again
+
+- **The re-read of the 2002 values covers the 18 development departments,** not every input: the pages said "the values the study uses". The inputs of the 4 test departments were not part of it.
+- **README:** the answer now says that no condition is firmly established; who made the study and what the AIs did; how many people were listed as having left; and that "17% to 57%" is about arrivals in the United States, not all emigrants.
+- **Model card, reproduction page and site:** for the checks of 30 December too, the public history cannot show that the rule came first. The Part 2 page and the model card now give the false-alarm rate of the Holm column (22% to 46%).
+- **What "urban" means in the 2002 census** is now written in the data card, and the Part 2 page says what it does to the urban link. No result changes.
+- **Labels:** look-alike households, not municipalities; the site gives the 20% lower odds beside its table.
+
+## 2026-12-30: every number on the pages traced to its table
+
+- **What was done:** each number in 66 pages and site files was compared with the table it comes from. No headline result and no verdict changes. The pages below had a wrong, badly rounded or too strong statement.
+- **Yearly rates (Part 4):** the published intervals held the true rate about 68% to 82% of the time, not 70% to 80%: the rounding hid the lower end. The cautious interval's worst single group is 44% (in the setting with a few extreme places), not 64%.
+  The main reason for the narrow intervals is the fixed map: a later check measured it.
+- **`docs/checks/interval-coverage/`:** one row of the missing-condition table pooled two settings (largest change 0.2 points), and a source table held a wrong standard error (0.3546; it is 0.3082). The intervals and p values were right.
+- **`docs/checks/committee/`:** "holds in 100% of simulations" needs a missing condition that makes the whole gap.
+- **Women and men:** "the census misses most of the women" now says "if that survey is right".
+- **Urban share and neighbours:** with something unmeasured behind the whole association, urban share passes the check with both ways of drawing neighbours in 91% to 100% of simulations. The 93% was for one way alone.
+- **Part 3:** the count 386,013 cannot be recomputed from the published pattern table; the page says so.
+- **Answer key of the 2002 report:** with both corrections, Claude's upper bound prints as 2.9%, not 3.0%, and the whole-row reader's error as 12.1%, not 12.2%. The published scores stay.
+- **Numbers with no table** (run times, tolerances, planted tests) are now marked as printed by the scripts, not saved.
+- **Labels:** the women-to-men figures now say which years they cover (0.23 in the model, 2008–2018; 0.29 in the published rates, 2008–2017). "13% lower odds" is for 20 points more urban. On the site, the national rate is no longer counted as a model: four models, not five.
+- **Smaller:** the typical miss of the models is 3.1 to 4.0 points, not 3.1 to 3.5; the models' level gaps differ; a few second decimals.
+
+## 2026-12-30: two independences of the diagram that were never tested, and scorers that refuse incomplete files
+
+- **The causal diagram implies 16 independences, not 14** (9, not 7, after Amendment 1). The two left out, services with labour and housing with labour, are now tested with the same method, computed after: both uninformative, one of them failing before Holm.
+  No verdict and no estimate changes. Dated notes in `docs/prereg-part2.md` (at its end; the committed text is untouched) and `docs/results-part2.md`; `docs/checks/diagram-independences/` has the runs, and a new test derives the list from the arrows.
+- **`src/compare.py`, `src/seed_check.py` and `src/step9.py` refuse predictions with a missing value.** Given the published files, whose hidden counts are blank, they printed other numbers without a word. No published table came from such a run.
+- **The five R fitting scripts run from a folder with a space in its path** (`tests/test_r_paths.py`); before, they did not find `fit_check.R`.
+- No published figure changed.
+
+## 2026-12-30: plainer words after a cold reading, and four statements corrected
+
+- **README and site:** a phrase that could be read backwards ("excludes no association"), the type with more Maya people read as a cause, a share that looked like a rising trend, and headings that said more than their text. The paragraph on women and men and the one before
+  the desk's questions are shorter; every source stays one link away. No number of a finding changed.
+- **Limits said earlier:** the README's first lines now give the size of the undercount (17% to 57%) and say that the yardstick is weak too.
+- **`docs/checks/rates-intervals/`:** a learned tail of 5 does not show that the real data are like the hard setting; it comes up as often in another one.
+- **`docs/checks/holm-spread/`:** the range for the hard setting is 35% to 59% with the interval that fits it, not 45% to 59%.
+- **`docs/checks/misread-stress/`:** 135 planted errors take 0.03 points from the best gain of each set; the 0.07 was for one model. Finding 3 is not settled if all errors fall in one theme.
+- **Checks of 30 December:** their pages say that the public history cannot show that the rule came first.
+
+## 2026-12-30: the map's lines no longer change the colours under them
+
+- **The fault:** where lines crossed, their ink added up over the departments. By calculation, 7 of the 22 looked for 36% to 70% of their area like a darker band of the key than their own.
+- **The change:** over the land the lines are now one layer of the same ink, however many cross. Over the sea nothing changes, and each department's own lines still start dark on its own land.
+  What remains is those starts: under 10% of any department and under 3% of the land. `site/tests/map-ink.test.tsx` keeps it there and fails on the old map.
+- **Pointing at a department** no longer works out every shape on the map again (`site/tests/map-hover.test.tsx`).
+- **"Who left" without its file** said that no group met the publication rule, which was false. It now says that the data is missing from the build.
+- **The largest group's sentence** now says when a hidden count is missing from its total. No count is hidden today, so the page reads the same.
+- No figure changed.
+
+## 2026-12-30: how large a gain the design could have found
+
+- **Joined with the list of published numbers:** the detectable gains and the shares in 10 are now filled from their tables; the old power figures left the README, the model card, the prediction page and the site.
+- **Repeated by a second program,** written without opening the first one's code (`docs/checks/design-power/replica/`). They agree on a straight line and differ on combinations; the words now cover both.
+- **New check, `docs/checks/design-power/`** (exploratory, computed after): 127,050 simulated datasets with a known true gain, sent through the study's five models and its rule. No published result changes.
+- **The answer:** if conditions act in a simple, straight-line way, a gain of 1.5 points would probably have been found and one of half a point in roughly 3 to 4 of 10 cases; for 1 point the answer runs from under half to nearly always, depending on assumptions. "No model beat the baseline" argues against a large, simple gain, not against a small one, nor against one that comes only from conditions in combination (there, 1 point would be found in roughly 1 to 4 of 10 cases).
+- **Corrected twice before anything was published.** The first version's worlds made one model steadier than it is in the study, a comparison that the rule had promised and the page had left out. Results are now read at the study's own interval width, as ranges.
+  A cold audit then found that this step hides a choice, how the noise behaves at larger gains. The page now shows what other choices give. The old figures stay there, marked as superseded.
+- **The published range, 0.70 to 1.31 points, stays; its low end is optimistic.** `docs/rule-mde.md` and `docs/results-prediction.md` say why, with the date.
+- **What the order rests on:** the rule and its first three amendments were fixed by file hashes on the author's computer and were not in git before the results. Nobody outside can verify that order, and the page says so. Amendment 4 was committed before its results.
+
+## 2026-12-30: a fault in the assistant's program, and small repairs (branch feat/gtm-m10-w30-agentfix)
+
+- **The assistant could be cut off before its last message.** After six tool calls, a model that asked for a seventh got the note "give your final answer now" only on paper: the program stopped before sending it.
+  Some of the 5 invalid answers of the sealed run may come from that; how many is not known, because the last message was not saved. **The published scores stay; nothing was run or scored again.**
+- **Repaired in `src/agent_loop.py`:** the note is sent, the model gets one last turn without tools, and its last message is saved. Three new tests fail on the old code. The new turn was tried only with a made-up model, not with LM Studio.
+- **Said where the bars are told:** results page, README, model card and the site's desk.
+- **Reading of the 2002 report:** the interval of the two-reader vote against Claude leaves out the variation inside page 89. With it, −24.0 to −8.8 points instead of −22.6 to −10.6. The published interval stays.
+- **2002 data README corrected:** the totals of 1981 and 1994 can't be checked from the file, and 74 cells are still doubtful, not 1,092. A test keeps both in step.
+- **Described, not changed:** two faults in the imported extraction scripts, kept byte-identical (`extraction/SOURCE.md`); 21 corrected cells that name no reader; a citation rule in the scorer that is looser than its text.
+
+## 2026-12-30: every 2002 value the study uses, read again
+
+- **What it is:** two more rounds of the blind re-read (`docs/checks/reread/`), 4,000 random cells and then all that was left, by 36 Claude agents. The rules were committed first, on the author's computer.
+- **Result over the three rounds:** 15,425 of 15,428 values read. **None found wrong, 2 unsettled, 3 not read.** The two have a blotted digit; our values for them rest on the printed sums. All 448 planted errors were caught;
+  the 733 cells read twice agree. This count replaces the bound of 135 possible errors.
+- **What went wrong on our side:** the script that cuts the images put the brackets on or beside a neighbouring column or over two rows in 9 of the 13 cells that first disagreed. They were cut again and read by a new reader.
+- **Limit:** all readers are of one model family, so a misread they share with us would not show. No published value or finding changes.
+- **Where:** README, extraction results, model and data cards, and the page of the misread stress test.
+
+## 2026-12-30: what the public history can and cannot prove
+
+- **Correction:** the README said that rules came before results, with no word on 11 later checks (26 to 29 December) whose public history was condensed. It cannot show that order; only the author's own copy does.
+  The README, `docs/REPRODUCE.md`, the model card, Part 2, Part 4 and the site now say so. The rules of the four parts are not affected.
+- **Commit numbers:** six check pages cited commits that are not on GitHub. Each now gives the date of its public copy, whose rule text is the same, compared with git. Pages that called their commits "local, not pushed" are up to date.
+- **What a clone can run:** `docs/REPRODUCE.md` names the checks that need private files, and gives the count of tests with its commit.
+- **The fit audit's page** says which of the 40 later files with a fitting call it audited: 10. The other 30 it did not. A test keeps the page and `inventory.py` in step.
+- **A check that no longer ran:** since 26 December `docs/checks/cluster-intervals/part2_departments.py` and one step of `interval-coverage/run.py` stopped at a stricter test in `src/part2.py`. Both run again (`cluster-intervals/random_slope.py`).
+  The first gives the committed tables back.
+- **Time of the main command:** the README said about 30 minutes. That holds with 9 processes; with 3 it takes over an hour.
+- **Wrong command on a check's page:** `docs/checks/replication-2/` said `types_checks.R 3`; its files were made with 2 processes, and the random draws depend on that number. With 2 they come back with the same bytes. The readings hold with 1 to 4.
+- **What a clone gives back:** `docs/REPRODUCE.md` now counts the checks tried in a clone (54) and names the 6 that change a committed file, and why.
+- **Part 4's cautious interval:** the page now says what the setting is where it holds less often: a few extreme places. No figure of any finding changed.
+
+## 2026-12-30: three more ways to make the yearly rates' intervals, none good enough
+
+- **New check** (`docs/checks/rates-intervals/`, rule first, descriptive, computed after): can an interval hold the average rate in departments like these in all six simulated settings, without being wider than the cautious one? None of the three tried does. **The cautious interval stays the one to quote; no published interval or rate changes.**
+- **With a few extreme places** (`heavy`), it holds 85.3% of the time. An interval that learns the tail from the municipalities holds 91.5%; one that is told the tail holds 97.1% but is 5% to 14% wider in the other settings; a studentised bootstrap holds 65.7%.
+- **Not shown to be impossible:** two bounds leave room for a method not tried here.
+
+## 2026-12-30: more of the study's tables repeated
+
+- **Sensitivity runs:** all four were repeated, and the three tables of `reports/sensibilidad/` came back with the same bytes. Before, only the control run was reported as repeated.
+- **Spatial refits:** a random sample of 150 of the 4,000 fits behind `reports/espacial_estabilidad/` came back with the same bytes. The size and the seed were committed before the first fit (`docs/checks/refits-sample/`). With the 20 of the day before, 170 were repeated and 3,830 were not.
+- No result file and no code of the study changed.
+
+## 2026-12-30: a stricter check of the published tables' small counts
+
+- **What changed:** the audit now uses what a reader knows about why a cell is empty, checks tables that share totals together, and names only tables when it fails. It refuses a shown cell that is not a plain number.
+  Why and how: `docs/rule-suppression.md`, Amendment 4, added after the results.
+- **What stays the same:** every published table. All pass the stricter audit.
+
+## 2026-12-30: would the findings survive 135 misread values of the 2002 report?
+
+- **What was added:** `docs/checks/misread-stress/` plants realistic misreads in the study's 2002 inputs and computes the findings again, 2,334 times. Its rule was committed first. Exploratory, computed after.
+- **Answer:** with 135 errors, the most that may remain, the four findings tested survive: no model beats the baseline (changed in 0 of 40 sets), the lower emigration where the urban share is higher (0 of 600), none of
+  the 12 conditions survives the correction (10 of 600) and no stable number of municipality types (0 of 120).
+- **Not settled:** the urban share's interval to quote ends at −0.01, and includes 0 in 50 of 600 sets. The README and Part 2 say so beside the interval.
+- **What stays the same:** no published value or finding. `docs/checks/reread/README.md` points to the new page.
+
+## 2026-12-30: how false findings depend on the spread between departments
+
+- **New check, `docs/checks/holm-spread/`** (exploratory, computed after; rule committed first): own code, 36,000 simulated datasets, 3,000 for each of 6 spreads in 2 settings.
+- **The published 22% to 46% is confirmed** (21.4% and 45.1% at a spread of 0.17). It holds for the published intervals; the recommended ones stay between 1.1% and 7.4%.
+- **What is new:** the plain rate goes from 6.1% with no spread to 51.8% at 0.35. The hard one is already 35.0% with no spread, because neighbours are alike there. So the spread explains only part of the 46%.
+- **The real data** put the spread at 0.235 (0.166 to 0.326), or at 0 to 0.327 if neighbours may be alike. A second program (mgcv) gives the same 0.235. No published figure changed.
+- **Two sentences completed:** the README and the site said that the 22% to 46% depends on how much associations differ by department. They now also name neighbours that are alike, and say that the rate is that of the published intervals.
+
+## 2026-12-30: Pillow 13.0.0 in the pinned packages
+
+- **What it is:** the image library moves from 12.3.0 to 13.0.0 in `requirements.in` and `requirements.txt`. It fixes 43 of the 44 open GitHub alerts on Pillow. The one left has no fix yet; it is about `ImageMath`, which the study does not use.
+- **No image changes:** all 148,898 cell images of the 2002 scan, cut again with 13.0.0, have the same pixels. What the reader network is given is also the same, value for value.
+- **The files' bytes do change.** So the recorded hashes (`data/cells/crops.sha256`, `data/eval/read_list.jsonl`) stay those of 12.3.0, the version the readers saw. No published number changes.
+- **On the Mac,** `.venv` still has 12.3.0: it is not installed there yet.
+- **Two scripts for later:** `scripts/pillow13.sh` holds the steps of that install, and `scripts/rehash_crops.py` records new hashes only if every image keeps its pixels. The recorded hashes have not been rewritten.
+
+## 2026-12-30: three GitHub actions updated in the study's and the shared workflows
+
+- **What it is:** `actions/checkout` 5 to 7.0.1, `actions/setup-python` 6 to 7.1.0, `actions/setup-node` 5 to 7.2.0, pinned by full commit SHA. Each SHA was compared with its version's tag on GitHub.
+- **Not changed:** the Customer Behavior Lab's workflow, because a change there can upload its live site. The secret scan's own action (gitleaks) also stays.
+- **Not tested:** the new versions run only on GitHub, so the first push is their first run in these workflows.
+
+## 2026-12-30: one loose phrase replaced on two pages
+
+- **What changed:** "no longer clearly narrower" read like a test, and none was made. `docs/results-part4.md` and `docs/checks/external-validation/README.md` now give the ratio of the two odds and say what the interval cannot test. No figure changed.
+
+## 2026-12-30: a strict first visit to the site before it goes online
+
+- **Upload:** an old run that is started again, or approved late, no longer puts an old version online. The upload now asks GitHub where `main` is at that moment and stops if it is not at the named commit, or if GitHub does not answer. Before, it compared the name only with the run's own commit.
+- **Upload, second look:** the step also stops when git fails after a right answer, or answers about another branch whose name ends like main's. The first version let the first of these pass.
+- **Upload, after a review:** the same question is asked again right before the upload, so a move of `main` during the build stops it. The upload job no longer shares a queue with other runs: there, an old run started again could cancel a newer upload.
+- **No script:** when the page's script was late, failed or did not run, the visitor saw a blank page. After one second it now shows the title, says that the page needs its script, and links to the study on GitHub.
+- **Wrong address:** it showed the whole study under the title "Page not found". It now shows a short page that says so and links to the study.
+- **One bad data file:** a file of another shape, as when an open page loads a newer version's file, left the whole page blank. Now only the section that needs it says that it could not be shown.
+- **Security headers:** Cloudflare Pages will send a Content-Security-Policy that allows the site's own files only, and no other page may show the site in a frame. It also sends `nosniff` and a referrer policy; the noindex mark stays. A browser test opens every chapter under these exact lines and expects an empty console, and `check-live.mjs` compares every header with the build.
+- **Map key:** on a short wide window, such as a laptop at 200% zoom or a phone on its side, the last lines under the map were cut off. From 384 px of height the pinned map now leaves room for its whole key, and its year letters stay at 11 px or more. Below that height, as on a phone on its side with the browser's bar, both do not fit: the map scrolls away with its key, so the later steps are read without the map beside them. Checked in Chromium at 648 sizes, 821 to 1440 px wide and 300 to 760 px high.
+- **What stays the same:** no figure and no word of the first screen.
+
+## 2026-12-30: new words on the site's first screen, chosen by Hugo
+
+- **Opening sentence:** "Emigration is uneven across Guatemala. No model built on 2002 conditions predicted where people left in 2008 to 2018 detectably better than each department's earlier emigration, itself a weak guide." The old one said that emigration leaves "from a few places".
+- **First line:** after 11.28% and 4.03% it now says "Both are probably too low." The reason stands under the table. No figure changed.
+- **What it costs:** one row of the table less at first sight, on phones and at 1280 by 720. The limits in the browser tests moved by that much and no more, with a dated note.
+
+## 2026-12-29: the site says which municipalities 4.03% covers
+
+- **What changed:** the site compared the leading department with "4.03% nationally". That share covers the municipalities whose counts are published, as the README already said. The first line, the map's first step, the map's key and the note under the departures table now say so.
+- **The departments' shares:** the note under the table says once that they cover published municipalities only. No figure changed.
+
+## 2026-12-29: the check scripts say in one line which file is missing
+
+- **Missing files and arguments:** a script of `docs/checks/` that needs a file a clone does not have, or an argument, now ends with one line that names it (`docs/checks/plain_errors.py`). Any other error is shown in full.
+- **No half-written tables:** the scripts of `finding3`, `interval-coverage` and `part3-lean` that build on an earlier step stop before they write when its files are missing.
+- **`fit-audit/inventory.py`** passes. It lists apart the 29 files with a fitting call that came after its rule, named in a dated note of RULE.md, and replaces `inventory.txt` only with `--write`.
+- **`docs/REPRODUCE.md`:** the sensitivity runs and the refits behind spatial stability have their commands and what came back. The control run gave the published numbers, and 20 of the 4,000 refits gave the same bytes; the rest was not repeated.
+- No published result file changed.
+
+## 2026-12-29: the site made ready to go online (nothing is online)
+
+- **Upload:** the site's workflow can put it on Cloudflare Pages, only when a person starts it by hand on `main`, and only after its checks. The person names the commit, and the upload stops if `main` is at another one. A push or a merge never uploads. Hugo's approval in GitHub is a second lock. Until the token is set up in GitHub, the job stops at its first step.
+- **Links:** the site's links to the study point to `main`, not to the study's branch. They answer once the study is in `main`.
+- **Checks on a web address:** the browser tests and Lighthouse accept one (`SITE_URL`), and `site/scripts/check-live.mjs` compares every served file with the build.
+- **Back and reload:** a reader who followed a source and came back landed at the top of the page. They now return to their place.
+- **What three simulated readers missed** (one AI model in three roles; no person read it): the answer on Los Amates has an editor's note that its interval includes zero; the site says that six audit checks stay failed, and what no log proves; it gives the check of the yearly rates on the 4 test departments; it says that figures for people and households describe groups; the assistant's answers open with "Not a live assistant", and say that always refusing would have passed four of the seven bars; two findings open with a plain sentence; the gap map's label names the department as one. No figure changed and no limit was dropped.
+- **Not done:** the first screen's text; Safari, Firefox, a screen reader, a real phone.
+
+## 2026-12-29: two sentences made exact after a recalculation
+
+- **Women and men, what we now say:** Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns from Mexico and a remittance survey, each taken whole, do not clearly: 0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference.
+- **Why:** "0.10 to 0.31" for four sources hid that one points the other way. Three are near our figure; people returned from the United States are the fourth. No figure changed.
+- **False findings after Holm's correction:** "where nothing is there" was wrong for the 22% to 46%. In those simulations every average association is zero, but associations differ by department, with a spread that we assumed.
+  A recalculation with other code gave 24% and 51%, and 10% with a smaller spread (`docs/checks/interval-coverage/`).
+
 ## 2026-12-29: who wrote the code, and points from an AI examiner
 
 - **Who wrote the code:** two pages said that a local model wrote most of this project's code. That was true of the main code until 26 December, not of the whole today. Both now say who wrote what, with a rough count by `git blame`
@@ -270,6 +532,9 @@ The site is not online. Each letter is two commits, the change and its fix after
 - **The public history of 26 and 27 December was condensed:** first the rule of each check, as it was written, then one commit with all the results.
   The original commits and their times are on the author's computer. So the public order alone does not prove that a rule came before its results, and
   some commit numbers named in the checks of these two days are not public; the commits of the rules name the original ones.
+- **Corrected on 2026-12-30:** the same was done on 28 and 29 December. In all, 11 checks have only a condensed public history: `committee`, `external-validation`, `finding3`, `gp-starts`, `map-refit`,
+  `part3-lean`, `part4-coverage`, `part4-jackknife`, `rates-coverage`, `reread` and `whole-households`. So have two later additions to the rule of `fit-audit`; its first rule has its own date.
+  The checks of 30 December are in the same position: their pages say that the public history cannot show that the rule came first.
 
 ## 2026-12-27: how firm "no model beat earlier emigration" is (branch feat/gtm-m9-finding3)
 

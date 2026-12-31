@@ -8,6 +8,9 @@ as narrow as in the real data, and the coverage in the fifth of the datasets who
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 sys.path[:0] = [str(Path(__file__).parent)]
 import numpy as np
 import pandas as pd

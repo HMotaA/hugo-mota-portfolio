@@ -61,9 +61,7 @@ def test_format_is_checked(tmp_path: Path) -> None:
     """A date-time field with a non-date value fails when the schema declares a format."""
     root = _copy(tmp_path)
     schema = json.loads((root / "contracts/answer.schema.json").read_text(encoding="utf-8"))
-    fmt = schema["properties"]["as_of"].get("format")
-    if fmt is None:
-        pytest.skip("answer.as_of declares no format")
+    assert schema["properties"]["as_of"].get("format") == "date", "answer.as_of lost its format"
     _edit(root / "contracts/examples/answer.example.json", lambda d: d.update(as_of="not a date"))
     assert any(p.startswith("answer.example.json: as_of:") for p in vc.check(root))
 

@@ -1,6 +1,6 @@
 # Does a hostile review of the study hold?
 
-**Exploratory, computed after** (2026-12-28). Rule: [RULE.md](RULE.md), committed before any number here; the commit is local, not pushed. The author had read the
+**Exploratory, computed after** (2026-12-28). Rule: [RULE.md](RULE.md), committed before any number here; that commit is only on the author's computer. The public copy was made on 2026-12-28; the public history was condensed, so it cannot show that order ([why](../../../CHANGELOG.md#2026-12-27-about-this-days-history)). The author had read the
 reviewer's numbers before writing it, so nothing is blind. The code is new, and the reviewer's scripts were opened only when parts a, b, d, e and Moran's I had run.
 Development departments only (266 municipalities, 18 departments). No sealed file was opened. Associations, never causes.
 
@@ -10,7 +10,7 @@ Development departments only (266 municipalities, 18 departments). No sealed fil
 |---|---|---|
 | 1. Finding 2 is not adjusted for a municipality's own past | **confirmed** | with it, urban share −0.18 (−0.25 to −0.10), border distance −0.26 (half), education −0.09 (sign changes) |
 | 2. A small uneven undercount undoes the urban interval | **confirmed** | the interval to quote includes 0 at 3% (−0.38 to +0.03), and already at 1% |
-| 3a. "Holds with a spatial term" is weak support | **confirmed, and stronger than the reviewer said** | it holds in 100% of simulations with a patchy missing condition, and in 93% with a smooth one |
+| 3a. "Holds with a spatial term" is weak support | **confirmed, and stronger than the reviewer said** | it holds in 100% of simulations where a patchy missing condition makes the whole gap, and in 93% where a smooth one does |
 | 3b. "Losing there" is weak evidence against the others | **declined** | a true border association is lost in 37%, but a true earlier-emigration one in 4%; the rule asked for 20% in both |
 | 4. The sanity rule says "questioned" by chance far too often | **confirmed** | 30% to 63% over 16 versions |
 | 5. Amendment 1 removes the reason why the network lost | **confirmed by reading** | true by construction of the pooled map; the paired comparison was not run |

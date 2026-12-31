@@ -29,13 +29,13 @@ afterEach(() => {
 });
 
 describe("Findings", () => {
-  it("reads data/hallazgos.json from the base path into a section headed What else the study found", async () => {
+  it("reads data/hallazgos.json from the base path into a section headed What the study found, and how sure", async () => {
     const urls = stubFetch({ status: 200, body: data });
     render(<Findings base="/base/" />);
     await screen.findByText("No stable types of municipality");
     expect(FINDINGS_PATH).toBe("data/hallazgos.json");
     expect(urls).toEqual(["/base/data/hallazgos.json"]);
-    const section = screen.getByRole("region", { name: "What else the study found" });
+    const section = screen.getByRole("region", { name: "What the study found, and how sure" });
     expect(section.id).toBe("findings");
     expect(section.className).toBe("findings");
   });
@@ -57,7 +57,7 @@ describe("Findings", () => {
     const { container } = render(<Findings base="/" />);
     await screen.findByText("No stable types of municipality");
     expect(LEAD).toBe(
-      "Six more findings, each with its number, its interval where it has one, and how firm it is by the rules " +
+      "Six findings, each with its number, its interval where it has one, and how firm it is by the rules " +
         "written before the results and the checks run after them. “Computed after” marks a number worked out once the results were known, and “exploratory” one that no rule was set for. Each links to the document it comes from.",
     );
     const section = container.querySelector("section");
@@ -66,6 +66,7 @@ describe("Findings", () => {
       "visually-hidden",
       "findings-lead",
       "findings-list",
+      "group-note",
       "ecological",
     ]);
     expect(container.querySelector(".findings-lead")?.textContent).toBe(LEAD);

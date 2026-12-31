@@ -1,0 +1,7 @@
+setting,median_group,lowest,highest,groups_over_1_percent,margin_below_median,margin_above_median
+equal,1.022,0.715,1.786,51.6,2.636,2.549
+low,1.35,0.934,2.365,77.6,2.636,2.549
+high,0.716,0.521,1.253,18.0,2.636,2.549
+heavy,0.834,0.686,1.27,19.2,2.636,2.549
+alike,0.781,0.652,1.269,16.8,2.636,2.549
+closest,0.759,0.655,1.184,4.4,2.636,2.549

@@ -13,7 +13,8 @@
    "kind": "numeric",
    "question": "By how many percentage points does Los Amates (Izabal) differ from what 2002 conditions predicted (the gap on the map)?",
    "run": "sealed, 2026-12-19",
-   "file": "agent/recorded/q020.json"
+   "file": "agent/recorded/q020.json",
+   "editor_note": "The 90% interval, -22.37 to 2.41 points, includes zero, so the map shows no clear gap here."
   },
   {
    "qid": "q037",
@@ -28,7 +29,7 @@
    "question": "In total, how many listed women emigrants (all ages) left in 2013–2018?",
    "run": "sealed, 2026-12-19",
    "file": "agent/recorded/q038.json",
-   "editor_note": "This total covers the 18 development departments only: the 4 test departments are not in the table it was read from, and women whose year of leaving was not declared are not counted."
+   "editor_note": "This total covers only the 18 departments used to build the models: the 4 test departments are not in the table it was read from, and women whose year of leaving was not declared are not counted."
   },
   {
    "qid": "q103",

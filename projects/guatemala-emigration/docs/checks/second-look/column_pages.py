@@ -1,7 +1,14 @@
-"""Page-resampled intervals of the column check (docs/results-extraction.md section 3). Run with PYTHONPATH=. from the project."""
+"""Page-resampled intervals of the column check (docs/results-extraction.md section 3). Run from the project root."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
 
 import json, io, contextlib, tempfile
 import numpy as np
+sys.path.insert(0, ".")
 import scripts.m1_score as m
 from src import eval_extraction as ev
 

@@ -7,14 +7,18 @@ Usage, from the project root: .venv/bin/python docs/checks/part4-coverage/run.py
 The cells come from `docs/checks/fit-audit/part4.py load <scratch>`. Only totals and fitted numbers are kept.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402 - fitter sets the thread limits before numpy is imported
 
-import sys
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime
-from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).parent), "."]
 from fitter import Array, Cells, Fit  # noqa: I001 - fitter sets the thread limits before numpy is imported
@@ -199,7 +203,7 @@ def run_arm(folder: str, name: str, datasets: int, processes: int, until: str) -
 
 def load(folder: Path, name: str) -> dict[str, Array]:
     """Return every saved dataset of an arm."""
-    files = [np.load(p) for p in sorted((folder / "arms" / name).glob("*.npz"))]
+    files = [np.load(p) for p in plain_errors.files(folder / "arms" / name, "*.npz")]
     return {k: np.concatenate([f[k] for f in files]) for k in files[0].files}
 
 

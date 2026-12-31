@@ -6,11 +6,15 @@ departments and the Bonett-Wright interval on Fisher's z scale. Only the 18 deve
 Run from the project folder: .venv/bin/python docs/checks/external-validation/validate.py
 """
 
-import csv
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import csv
 from collections import defaultdict
 from math import atanh, exp, log, sqrt, tanh
-from pathlib import Path
 
 import numpy as np
 import pandas as pd

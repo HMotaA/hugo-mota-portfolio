@@ -1,0 +1,4 @@
+interval,settings,holds_on_average,few_groups_under_90,not_wider,lowest_coverage,width_in_closest,holds_in_rare,passes,chosen
+"TL, learned tail",6,False,False,True,91.5,9.192,True,False,False
+"T3, assumed tail",6,True,True,False,97.1,12.644,True,False,False
+"B, studentised bootstrap",6,False,False,True,65.7,5.202,False,False,False

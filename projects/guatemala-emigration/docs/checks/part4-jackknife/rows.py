@@ -5,11 +5,15 @@ One entry per run (its leave-one-out fit with the smallest department SD) and on
 program: second.py, or fit.R of the correction (mgcv) for the four slopes published there.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import csv
 import json
-import sys
 from math import isfinite
-from pathlib import Path
 
 import pandas as pd
 

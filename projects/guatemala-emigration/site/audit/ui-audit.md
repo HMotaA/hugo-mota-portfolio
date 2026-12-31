@@ -248,3 +248,10 @@ Until the section is in place, what comes after it, below the screen, is hidden;
 
 **Open:** a reload waits for the data, as before, and can still shift. In a browser that does not keep the view when content above grows, scrolling during the
 first second can still move the text; Safari and Firefox were not tried.
+
+## 2026-12-29: ready to go online (branch feat/gtm-m10-site-launch)
+
+On the built site: 298 unit and 197 browser tests (1 skipped), the full sweep against the recomputed figures (2,760 checks), the sweep of every control with
+the content rules, layout, `a11y_check.mjs` and `check-live.mjs` pass. Lighthouse, median of 3 before the last wording changes: 100, 100, 96. A visit at 375 and
+1280 px, light and dark, plain, with reduced motion, with WebGL off and on a slow network (400 ms, 50 kB/s): every section link, direct section links, and Back; 376 checks, 0 problems.
+Not run: Safari and Firefox (their engines are not on this Mac), a screen reader, a real phone.

@@ -1,0 +1,9 @@
+interval,groups,median_upper_over_lower,median_width_over_cautious,observed_rate_inside_percent,learned_degrees_of_freedom
+cautious interval,250,3.272,1.0,91.6,5.0
+"departments left out, t17",250,3.0,0.927,87.6,5.0
+"T3, assumed tail",250,4.119,1.199,89.2,5.0
+"TL, learned tail",250,3.332,1.014,89.2,5.0
+"B, studentised bootstrap",250,2.05,0.608,79.2,5.0
+"R1, map refitted, percentile",250,2.329,0.714,66.4,5.0
+"R2, map refitted, spread",250,2.672,0.824,86.0,5.0
+published (R),250,2.525,0.764,72.0,5.0

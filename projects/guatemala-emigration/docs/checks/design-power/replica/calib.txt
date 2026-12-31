@@ -1,0 +1,21 @@
+1.0 [4.419 3.774 3.66  3.099 2.712 5.317 3.872]
+0.92 [4.261 3.544 3.517 2.886 2.877 5.316 3.869]
+0.85 [4.122 3.335 3.391 2.693 3.021 5.313 3.867]
+factor 0.8886066013023306
+A 0.8886
+   mae_a published 4.0 sim mean 4.20, 5-95% 2.69-6.21, pct of published 49
+   mae_b published 3.45 sim mean 3.45, 5-95% 2.37-4.94, pct of published 56
+   hh_a published 3.39 sim mean 3.46, 5-95% 2.14-5.37, pct of published 54
+   hh_b published 2.95 sim mean 2.80, 5-95% 1.85-4.19, pct of published 66
+   median published 3.26 sim mean 2.94, 5-95% 2.18-3.79, pct of published 76
+   mean published 5.29 sim mean 5.31, 5-95% 3.85-7.09, pct of published 53
+   rate published 3.83 sim mean 3.87, 5-95% 2.72-5.33, pct of published 53
+B 1.0
+   mae_a published 4.0 sim mean 4.42, 5-95% 2.75-6.71, pct of published 41
+   mae_b published 3.45 sim mean 3.77, 5-95% 2.50-5.52, pct of published 42
+   hh_a published 3.39 sim mean 3.66, 5-95% 2.19-5.85, pct of published 47
+   hh_b published 2.95 sim mean 3.10, 5-95% 1.98-4.73, pct of published 51
+   median published 3.26 sim mean 2.71, 5-95% 1.94-3.59, pct of published 86
+   mean published 5.29 sim mean 5.32, 5-95% 3.71-7.30, pct of published 54
+   rate published 3.83 sim mean 3.87, 5-95% 2.63-5.52, pct of published 54
+planted 2.0: mean 1.994 se 0.018, passes 1.000

@@ -10,8 +10,12 @@ import pandas as pd
 import pytest
 import yaml
 
+from src import part4_tables as tb
+from src import remittances as rm
 from src import suppress as sp
 from src.publish_aggregates import build
+
+FAMILIES = json.loads(Path("config/suppression_families.json").read_text(encoding="utf-8"))
 
 
 def write(tmp_path, name: str, df: pd.DataFrame) -> str:
@@ -131,17 +135,14 @@ def test_audit_family_reports_recoverable_and_small_cells(tmp_path):
     """The audit lists the exact hidden cell and a shown cell under the minimum."""
     r = sp.audit_family(family(tmp_path, [35, None, 65], 40), tmp_path)
     assert r["ocultas"] == 1
-    assert r["recuperables"] == ["dep: dep=2 = 32"]
-    assert len(r["bajo_minimo"]) == 1 and "35" in r["bajo_minimo"][0]
+    assert r["recuperables"] == ["dep: recoverable"]
+    assert r["bajo_minimo"] == ["dep: a shown cell under its minimum"]
 
 
 def test_audit_family_reports_a_range_narrower_than_the_minimum(tmp_path):
     """Two hidden cells sharing a remainder of 2 are not exact, but far narrower than "under 10"."""
     fam = family(tmp_path, [130, None, None], 10)
-    assert sp.audit_family(fam, tmp_path)["recuperables"] == [
-        "dep: dep=2 between 0 and 2",
-        "dep: dep=3 between 0 and 2",
-    ]
+    assert sp.audit_family(fam, tmp_path)["recuperables"] == ["dep: recoverable"]
     assert sp.audit_family(family(tmp_path, [122, None, None], 10), tmp_path)["recuperables"] == []
 
 
@@ -205,7 +206,7 @@ def test_main_exit_codes_and_report(tmp_path, capsys):
     out = tmp_path / "r.json"
     f.write_text(json.dumps({"emig": family(tmp_path, [35, None, 65], 0)}))
     assert sp.main([str(f), str(tmp_path), str(out)]) == 1
-    assert json.loads(out.read_text())["emig"]["recuperables"] == ["dep: dep=2 = 32"]
+    assert json.loads(out.read_text())["emig"]["recuperables"] == ["dep: recoverable"]
     assert json.loads(capsys.readouterr().out) == {"familias": 1, "ocultas": 1, "problemas": 1}
     f.write_text(json.dumps({"emig": family(tmp_path, [35, 32, 65], 0)}))
     assert sp.main([str(f), str(tmp_path), str(out)]) == 0
@@ -243,7 +244,7 @@ def test_audit_family_fine_cells_from_a_table(tmp_path):
         ],
     }
     r = sp.audit_family(fam, tmp_path)
-    assert r["ocultas"] == 3 and r["recuperables"] == ["m: set=d, muni=102 = 20"]
+    assert r["ocultas"] == 3 and r["recuperables"] == ["m: recoverable"]
 
 
 def test_check_rows_flags_small_counts_and_missing_bases() -> None:
@@ -338,3 +339,141 @@ def test_check_rows_refuses_a_count_of_zero_and_a_base_of_999() -> None:
         "row 0: y without a base of 1000",
         "row 1: si without a base of 1000",
     ]
+
+
+def remittances(tmp_path, counts: list[int], shown: list[int], base: int = 6000, first_base: int | None = None) -> dict:
+    """Audit invented places in the real family, published by the study's own remittance rule; `counts` are hidden."""
+    si = [*shown, *counts, 50, 60]
+    places = len(shown) + len(counts)
+    n = [base] * len(si)
+    n[len(shown)] = first_base or base
+    c = pd.DataFrame({"muni_2002": range(101, 101 + len(si)), "departamento": [1] * places + [2, 2], "si": si})
+    table = rm.publish(c.assign(no=np.array(n) - c["si"], no_declarado=0), {2})
+    assert table.loc[~table["mostrado"], "muni_2002"].tolist() == [101 + len(shown) + i for i in range(len(counts))]
+    for folder in ("remesas", "tipos_hogares"):
+        (tmp_path / "reports" / folder).mkdir(parents=True)
+    table.to_csv(tmp_path / "reports/remesas/remesas_municipio.csv", index=False)
+    total = pd.DataFrame({"tipo": ["todos"], "indicador": ["remesas"], "si": [sum(si[:places])]})
+    total.to_csv(tmp_path / "reports/tipos_hogares/bienes.csv", index=False)
+    (tmp_path / "reports/remesas/resumen.json").write_text(json.dumps({"hogares_si": sum(si)}))
+    return sp.audit_family(FAMILIES["remesas"], tmp_path)
+
+
+@pytest.mark.parametrize(
+    ("counts", "found"),
+    [([9, 9, 9], True), ([9, 9, 8], True), ([2, 5, 8], False), ([0, 0, 0], True), ([9, 9, 9, 1], True)],
+)
+def test_counts_known_to_be_small_must_all_stay_possible(tmp_path, counts, found):
+    """Three or more invented counts, all under 10 by the rule: a total near the most or least they can hold fails."""
+    assert remittances(tmp_path, counts, [100, 300])["recuperables"] == (
+        ["remesas_municipio: recoverable"] if found else []
+    )
+
+
+def test_two_hidden_counts_may_hold_the_added_cell(tmp_path):
+    """Clean look-alike: 9 and 9 share 18, but 4 and 14 would look the same, since the rule may have added one."""
+    assert remittances(tmp_path, [9, 9], [100, 300])["recuperables"] == []
+
+
+def test_the_added_cell_is_no_larger_than_the_smallest_shown(tmp_path):
+    """The rule adds the smallest shown count: beside a shown 50, a rest of 55 leaves 5 to 9 for the small one."""
+    assert remittances(tmp_path, [6, 49], [50, 300])["recuperables"] == ["remesas_municipio: recoverable"]
+
+
+def test_a_place_hidden_for_its_few_households_is_not_taken_as_small(tmp_path):
+    """An invented place of 900 households may hold any count; with it, two others under 10 stay open."""
+    assert remittances(tmp_path, [400, 9, 9], [500, 700], first_base=900)["recuperables"] == []
+
+
+def test_a_count_hidden_for_its_few_no_answers_is_not_taken_as_small(tmp_path):
+    """An invented place where all but 4 of 1,000 say yes is hidden too, and must not make the cells inconsistent."""
+    assert remittances(tmp_path, [996, 5, 4], [997, 998], base=1000 + 10, first_base=1000)["recuperables"] == []
+
+
+def test_too_many_cases_are_refused_not_skipped():
+    with pytest.raises(RuntimeError, match="cases"):
+        sp._product([[(0.0, 9.0), (991.0, 1000.0)]] * 13)
+
+
+def test_a_failing_report_names_no_cell_and_no_value(tmp_path):
+    """The report is a tracked file: a failure names the table only."""
+    f, out = tmp_path / "f.json", tmp_path / "r.json"
+    f.write_text(json.dumps({"emig": family(tmp_path, [7, None, 65], 10)}))
+    assert sp.main([str(f), str(tmp_path), str(out)]) == 1
+    assert json.loads(out.read_text())["emig"] == {
+        "bajo_minimo": ["dep: a shown cell under its minimum"],
+        "ocultas": 1,
+        "recuperables": ["dep: recoverable"],
+    }
+
+
+@pytest.mark.parametrize("shown", ["7*", "<10", "1,200"])
+def test_a_shown_cell_that_is_not_a_plain_number_is_refused(tmp_path, shown):
+    """An invented "7*" can be read by anyone; it is not a hidden cell."""
+    write(tmp_path, "t.csv", pd.DataFrame({"dep": ["1", "2"], "n": ["100", shown]}))
+    with pytest.raises(ValueError, match="not a plain number") as error:
+        sp.load_long({"path": "t.csv", "keys": ["dep"], "value": "n"}, tmp_path)
+    assert shown not in str(error.value)
+
+
+def test_a_blank_cell_is_hidden_not_refused(tmp_path):
+    """Clean look-alike: empty and white space are hidden cells."""
+    write(tmp_path, "t.csv", pd.DataFrame({"dep": ["1", "2", "3"], "n": ["100", "", "  "]}))
+    t = sp.load_long({"path": "t.csv", "keys": ["dep"], "value": "n"}, tmp_path)
+    assert t["mostrado"].tolist() == [True, False, False]
+
+
+def crossings(small: bool) -> pd.DataFrame:
+    """Invented person-year cells; with `small`, four groups of women under 20 have fewer than 10 departures."""
+    keys = ["sex", "age_b", "area", "ident"]
+    c = pd.MultiIndex.from_product([[1, 2], range(10, 60, 5), [1, 2], [1, 2, 3, 4]], names=keys).to_frame(index=False)
+    c = c.assign(py=2000, ev=20 + np.arange(len(c)) % 37)
+    few = {(2, 15, 1, 2): 7, (2, 15, 2, 3): 4, (2, 10, 1, 2): 5, (2, 10, 2, 3): 6}
+    return c.assign(
+        ev=[
+            few.get(k, e) if small else e
+            for k, e in zip(c[keys].itertuples(index=False, name=None), c["ev"], strict=True)
+        ]
+    )
+
+
+@pytest.mark.parametrize("small", [True, False])
+def test_crossings_that_share_totals_are_audited_together(tmp_path, small):
+    """Crossing 4 hides two groups in a row, and crossings 2 and 3 give each back; with none small, nothing fails."""
+    (tmp_path / "reports/probabilidades").mkdir(parents=True)
+    c = crossings(small)
+    for n in (1, 2, 3, 4):
+        table = tb.table(c, np.full(len(c), 0.01), None, *tb.CROSSINGS[n])
+        table.to_csv(tmp_path / f"reports/probabilidades/cruce_{n}.csv", index=False)
+    got = sp.audit_family(FAMILIES["cruces_1_a_4_eventos"], tmp_path)
+    assert got["recuperables"] == (["cruce_4: recoverable"] if small else [])
+    alone = {"levels": FAMILIES["cruces_1_a_4_eventos"]["levels"], "tables": []}
+    alone["levels"] = {k: v for k, v in alone["levels"].items() if k != "age_b"}
+    alone["levels"]["age_g"] = ["10-14", "15-19", "20-29", "30-44", "45-59"]
+    alone["tables"] = [t for t in FAMILIES["cruces_1_a_4_eventos"]["tables"] if t["name"] == "cruce_4"]
+    assert sp.audit_family(alone, tmp_path)["recuperables"] == []  # why they must be audited together
+
+
+@pytest.mark.parametrize("hide", [True, False])
+def test_emigrant_tables_are_audited_together(tmp_path, hide):
+    """The three tables share their totals by period: one invented empty cell by area comes back from the others."""
+    fam = FAMILIES["emigrantes_por_periodo"]
+    (tmp_path / "reports/emigrantes").mkdir(parents=True)
+    for spec in fam["tables"]:
+        grid = pd.MultiIndex.from_product([fam["levels"][k] for k in spec["keys"]], names=spec["keys"])
+        t = pd.DataFrame(3600 // len(grid), index=grid, columns=spec["melt"]).astype(object)
+        if hide and spec["keys"] == ["area"]:
+            t.iloc[0, 0] = None
+        t.reset_index().to_csv(tmp_path / spec["path"], index=False)
+    got = sp.audit_family(fam, tmp_path)["recuperables"]
+    assert got == (["emigrantes_area: recoverable"] if hide else [])
+
+
+def test_check_rows_knows_the_emigrant_columns() -> None:
+    """Invented rows: a small count by year or period is refused; households with no answer are not emigrants."""
+    assert sp.check_rows([{"emigrantes": 3}, {"2008-2012": 3, "2013-2018": 40, "no_declarado": 9}]) == [
+        "row 0: emigrantes under 10",
+        "row 1: 2008-2012 under 10",
+        "row 1: no_declarado under 10",
+    ]
+    assert sp.check_rows([{"emigrantes": 10}, {"hogares_base": 5000, "no_declarado": 3}]) == []

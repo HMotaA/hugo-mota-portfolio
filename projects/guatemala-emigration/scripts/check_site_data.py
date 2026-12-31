@@ -372,7 +372,7 @@ def _check_prediction(pr: dict, rep: Path) -> list[str]:
     best = max(pred, key=lambda r: float(r["mejora_vs_b"]))
     if (
         pr["mejor"] != best["modelo"]
-        or pr["modelos"] != len(pred)
+        or pr["modelos"] != sum(r["modelo"] != "a" for r in pred)
         or not _is_rounded([pr["mejora"], *pr["ic"]], [float(best[k]) for k in ("mejora_vs_b", "ic_inf", "ic_sup")])
         or pr["supera"] != any(r["supera_b"] == "True" for r in pred)
     ):

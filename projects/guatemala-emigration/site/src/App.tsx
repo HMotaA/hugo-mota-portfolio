@@ -6,6 +6,7 @@ import { Limits } from "./limits/Limits";
 import { Manifest } from "./manifest/Manifest";
 import { ScrollMap } from "./map/ScrollMap";
 import { Byline } from "./Byline";
+import { SectionGuard } from "./SectionGuard";
 import { SectionNav } from "./SectionNav";
 
 // The page shell. Sections (board, scroll map, manifest, information desk, findings, limits and method) are added one
@@ -15,14 +16,14 @@ export const SECTIONS: readonly { id: string; title: string }[] = [
   { id: "map", title: "Where and when" },
   { id: "manifest", title: "Who left" },
   { id: "desk", title: "Ask the study" },
-  { id: "findings", title: "What else" },
+  { id: "findings", title: "Findings" },
   { id: "limits", title: "Limits and method" },
 ];
 
 // The one sentence every section serves (docs/ui-plan.md).
 export const STORYLINE =
-  "Emigration leaves Guatemala from a few places, and no model built on 2002 conditions predicted where people left " +
-  "in 2008 to 2018 detectably better than each department's earlier emigration.";
+  "Emigration is uneven across Guatemala. No model built on 2002 conditions predicted where people left in 2008 to " +
+  "2018 detectably better than each department's earlier emigration, itself a weak guide.";
 
 // The boundary file's licence asks for this credit (data/geo/LICENSES.md).
 export const BOUNDARY_LICENCE = "https://creativecommons.org/licenses/by/3.0/igo/";
@@ -41,11 +42,21 @@ export function App() {
       </header>
       <SectionNav sections={SECTIONS} />
       <main id="content">
-        <Departures base={import.meta.env.BASE_URL} />
-        <ScrollMap base={import.meta.env.BASE_URL} />
-        <Manifest base={import.meta.env.BASE_URL} />
-        <Desk base={import.meta.env.BASE_URL} />
-        <Findings base={import.meta.env.BASE_URL} />
+        <SectionGuard id="board" title="Departures">
+          <Departures base={import.meta.env.BASE_URL} />
+        </SectionGuard>
+        <SectionGuard id="map" title="Where and when">
+          <ScrollMap base={import.meta.env.BASE_URL} />
+        </SectionGuard>
+        <SectionGuard id="manifest" title="Who left">
+          <Manifest base={import.meta.env.BASE_URL} />
+        </SectionGuard>
+        <SectionGuard id="desk" title="Ask the study">
+          <Desk base={import.meta.env.BASE_URL} />
+        </SectionGuard>
+        <SectionGuard id="findings" title="What the study found, and how sure">
+          <Findings base={import.meta.env.BASE_URL} />
+        </SectionGuard>
         <Limits />
       </main>
       <footer>

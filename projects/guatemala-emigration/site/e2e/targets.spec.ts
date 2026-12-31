@@ -6,8 +6,10 @@ test.use({ viewport: { width: 375, height: 812 } });
 
 test("the first Tab stop is the skip link, and it shows on focus", async ({ page }) => {
   await page.goto("/");
-  await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: "Skip to the content" });
+  // The page draws its links after the load event: a Tab before that finds nothing (35 of 700 tries on a busy Mac).
+  await expect(skip).toBeAttached();
+  await page.keyboard.press("Tab");
   await expect(skip).toBeFocused();
   const box = await skip.boundingBox();
   expect(box?.y ?? -1).toBeGreaterThanOrEqual(0);
@@ -35,7 +37,7 @@ for (const width of [320, 375, 768, 1280]) {
         }),
     );
     // The skip link, 6 section links, 12 tickets, the figures button, 6 source links, 11 method links, 2 trail links and the rules audit.
-    expect(targets).toHaveLength(40);
+    expect(targets).toHaveLength(41);
     const small = targets.filter((t) => t.bottom - t.top < 43.9 || t.right - t.left < 43.9).map((t) => t.name);
     expect(small).toEqual([]);
     const apart = (a: (typeof targets)[0], b: (typeof targets)[0]) =>

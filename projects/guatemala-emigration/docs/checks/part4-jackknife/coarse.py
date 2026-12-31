@@ -4,11 +4,16 @@ Run from the project root: python docs/checks/part4-jackknife/coarse.py SCRATCH 
 The exact program is evaluated at the correction's own SDs in all 19 fits; the jackknife errors must then be its own.
 AUDIT_FITS holds the same 18 fits from other starts (docs/checks/fit-audit). Writes coarse.json. No department is named.
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402
 
 import json
-import sys
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -23,7 +28,7 @@ HERE = Path("docs/checks/part4-jackknife")
 def main(argv: list[str]) -> None:
     """Write how far the two programs are at the same SDs, and how far two searches of this one are."""
     scratch, theirs, audit = (Path(a) for a in argv)
-    deps = sorted(int(p.stem[-2:]) for p in (scratch / "fits").glob("main__[0-9][0-9].json"))
+    deps = sorted(int(p.stem[-2:]) for p in plain_errors.files(scratch / "fits", "main__[0-9][0-9].json"))
     here, there, short, moved = {}, {}, [], []
     for g in deps:
         t = pd.read_csv(theirs / f"r_{g:02d}_none_coef.csv").set_index("termino")

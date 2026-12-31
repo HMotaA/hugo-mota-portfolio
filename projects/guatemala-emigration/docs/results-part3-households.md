@@ -19,8 +19,7 @@ changes type, and the rule still picks three.
 
 ## 1. Household types (3.4)
 
-**Number of types: 3, stable.** Latent class analysis on 2,835,795 rebuilt 2008 households (175 of 192 answer
-patterns seen). The plan's rule picks the smallest k whose BIC gain to k + 1 is under 10% of the 1 → 2 gain
+**Number of types: 3, stable.** Latent class analysis on 2,835,795 rebuilt 2008 households (192 possible answer patterns, not all seen). The plan's rule picks the smallest k whose BIC gain to k + 1 is under 10% of the 1 → 2 gain
 (1,551,420, so under 155,142; k = 1 has a closed form, so its BIC, 24,235,400, is not in the table): k = 3 (gain to 4: 126,481), with a median bootstrap ARI of 0.996 (200 refits;
 1.000 with each refit at the best of 26 long runs, as 165 of the 200 had stopped 1 to 2.5 units short: corrected 2026-12-26, `docs/checks/fit-audit/`) and a
 smallest type of 464,597 households (`seleccion_k.csv`).
@@ -105,7 +104,7 @@ declared. Every table sums to Part 1's development totals; no cell was under 10.
 - Men 18–29 are the largest group: 15,637 in 2008–2012 and 42,091 in 2013–2018 (`emigrantes_sexo_edad.csv`).
 - Departures in 2013–2018 outnumber 2008–2012 by 2.75 to 1 overall: from 2.0 (men 30–44) and 2.1 (women 30–44)
   to 6.3 (boys under 15) and 8.3 (girls under 15). The rise is steepest among minors. The periods are 6 and 5 years,
-  so per year the overall ratio is 2.29. Earlier departures are more likely to be forgotten or to have left with
+  so per year the overall ratio is 2.29 (2018 counted as a full year). Earlier departures are more likely to be forgotten or to have left with
   their whole household, so part of the rise may be recall.
 - Rural 91,797 and urban 58,481 in 2008–2018 (`emigrantes_area.csv`).
 
@@ -129,8 +128,7 @@ declared. Every table sums to Part 1's development totals; no cell was under 10.
   (computed after, `docs/checks/part3-lean/`).
   - Per municipality: `parecidos_municipio.csv`. All 266 counts are at least 50 (the smallest is 93.5), so no cell
     is hidden.
-  - **Two counts from the published pattern table, which gives only each pattern's modal type and its
-    probability:** households in type-3 patterns, 419,025; the same weighted by that probability, 386,013. The main
+  - **Two counts by each pattern's modal type; the second needs household counts per pattern, which are not published:** households in type-3 patterns, 419,025; the same weighted by that probability, 386,013. The main
     figure is larger because it also adds type 3's probability in patterns whose modal type is another one.
 - **A gap between the design and the code** (found 2026-12-26): the design's note would leave out every household that answered
   "yes" to the emigrant question. The code uses the upper-bound test only, so up to 24,871 of the households counted as without an

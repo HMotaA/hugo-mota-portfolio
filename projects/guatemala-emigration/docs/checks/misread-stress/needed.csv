@@ -1,0 +1,28 @@
+finding,arm,in_10_percent,in_half,largest_share,fewest_sets
+1,hidden,not reached,not reached,0.0,12
+1,random,not reached,not reached,0.0,3
+2,digit,all,not reached,0.12,50
+2,dropped,"2,700","5,400",0.84,50
+2,hidden,all,not reached,0.16,50
+2,random,"5,400",all,0.62,50
+2,row,"2,700",all,1.0,50
+2b,digit,all,all,0.6,50
+2b,dropped,"1,350","2,700",1.0,50
+2b,hidden,"5,400",not reached,0.42,50
+2b,random,"2,700",all,0.88,50
+2b,row,"1,350","5,400",1.0,50
+2c,digit,540,"2,700",0.64,50
+2c,dropped,135,"1,350",0.92,50
+2c,hidden,540,all,0.56,50
+2c,random,135,"2,700",0.78,50
+2c,row,135,540,1.0,50
+3,digit,not reached,not reached,0.06,50
+3,dropped,"2,700",not reached,0.12,50
+3,hidden,not reached,not reached,0.08,50
+3,random,"5,400",not reached,0.14,50
+3,row,"2,700",not reached,0.12,50
+4,digit,not reached,not reached,0.0,3
+4,dropped,not reached,not reached,0.0,3
+4,hidden,not reached,not reached,0.0,10
+4,random,all,not reached,0.1,10
+4,row,not reached,not reached,0.0,3

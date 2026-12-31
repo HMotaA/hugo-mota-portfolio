@@ -258,11 +258,15 @@ def test_the_page_sentences_follow_the_tables() -> None:
     six = ["equal", "low", "high", "alike", "closest", "heavy"]
     like, name = t["departments like them", CAUTIOUS][six], "refits, percentile (published procedure)"
     assert (round(like[:5].min()), round(like[:5].max()), round(like["heavy"])) == (97, 99, 84)
-    assert "in 97% to 99% of cases in five of six settings and 84% in the sixth" in page
+    assert "in 97% to 99% of cases in five of six settings and 84% in the sixth, where a few places are extreme" in page
+    again = pd.read_csv(HERE.parent / "rates-intervals/coverage.csv").set_index(["setting", "interval", "truth"])
+    row = again.loc[("heavy", "cautious interval", "departments like them")]
+    said = f"held in {row['coverage']}% of cases, with the rate above in {row['truth_above']}% and below in"
+    assert f"{said} {row['truth_below']}%." in page
     main = pd.concat([t["these 18 departments", name][six], t["departments like them", name][six[:5]]])
     assert 68 <= main.min() < 72
     assert 80 < main.max() <= 82
-    assert "about 70% to 80% of the time, not 95%" in page
+    assert "about 68% to 82% of the time, not 95%" in page
     g = pd.concat([pd.read_csv(ROOT / f"reports/probabilidades/cruce_{n}.csv").query("mostrado") for n in range(1, 8)])
     outside = (g["tasa_observada"] < g["ic_inf"]) | (g["tasa_observada"] > g["ic_sup"])
     assert (outside.sum(), len(g)) == (70, 250)

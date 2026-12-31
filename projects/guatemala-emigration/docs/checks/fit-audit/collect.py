@@ -3,11 +3,16 @@
 Usage, from the project root: .venv/bin/python docs/checks/fit-audit/collect.py <scratch>
 Other scripts of this folder leave rows in <scratch>/rows/*.csv, already in the columns of fits.csv.
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402
 
 import json
-import sys
-from pathlib import Path
 
 import pandas as pd
 

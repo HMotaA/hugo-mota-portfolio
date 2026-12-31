@@ -21,11 +21,11 @@ describe("App shell", () => {
       { id: "map", title: "Where and when" },
       { id: "manifest", title: "Who left" },
       { id: "desk", title: "Ask the study" },
-      { id: "findings", title: "What else" },
+      { id: "findings", title: "Findings" },
       { id: "limits", title: "Limits and method" },
     ]);
     expect(screen.getByRole("link", { name: "Limits and method" }).getAttribute("href")).toBe("#limits");
-    expect(screen.getByRole("link", { name: "What else" }).getAttribute("href")).toBe("#findings");
+    expect(screen.getByRole("link", { name: "Findings" }).getAttribute("href")).toBe("#findings");
     expect(screen.getByRole("link", { name: "Ask the study" }).getAttribute("href")).toBe("#desk");
     expect(screen.getByRole("link", { name: "Departures" }).getAttribute("href")).toBe("#board");
     expect(screen.getByRole("link", { name: "Who left" }).getAttribute("href")).toBe("#manifest");
@@ -61,8 +61,8 @@ describe("App shell", () => {
     vi.stubGlobal("fetch", vi.fn(() => Promise.resolve(new Response("", { status: 404 }))));
     const { container } = render(<App />);
     expect(STORYLINE).toBe(
-      "Emigration leaves Guatemala from a few places, and no model built on 2002 conditions predicted where people left " +
-        "in 2008 to 2018 detectably better than each department's earlier emigration.",
+      "Emigration is uneven across Guatemala. No model built on 2002 conditions predicted where people left in 2008 to " +
+        "2018 detectably better than each department's earlier emigration, itself a weak guide.",
     );
     const lede = container.querySelector("header > .lede");
     expect(lede?.className).toBe("lede");

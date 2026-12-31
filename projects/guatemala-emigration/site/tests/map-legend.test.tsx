@@ -28,19 +28,19 @@ describe("mapSteps", () => {
 
   it("writes every sentence from the committed data", () => {
     expect(steps.map((s) => s.text)).toEqual([
-      "Huehuetenango leads: 11.28% of its households had someone who left in 2008 to 2018 and was still abroad in 2018, against 4.03% nationally. The shade is each department's share of households, from published municipalities only.",
-      "Each line runs from a department to the year its emigrants left, weighted by people. Of the 180,356 who left in 2008 to 2018 and were still abroad, 73.0% left in 2013 to 2018. The census does not record where they went.",
+      "Huehuetenango is highest: 11.28% of its households had someone who left in 2008 to 2018 and was still abroad in 2018, against 4.03% in all published municipalities. The shade is each department's share of households, from published municipalities only.",
+      "Lines join departments to the years people left, weighted by people. Of the 180,356 who left in 2008 to 2018 and were still abroad, 73.0% left in 2013 to 2018; earlier years miss those who came back. Destinations were not recorded.",
       "Huehuetenango 11.28%, Quiché 7.99% and Sololá 7.54% of households had someone who left in 2008 to 2018 and was still abroad in 2018.",
-      "The largest year is 2016, with 27,182 people still abroad in 2018. Earlier years miss those who had returned, so they are too low by design. Dates pile up on 2008, and 2018 covers part of the year. 12,368 more have no declared year.",
+      "The largest year is 2016, with 27,182 people still abroad in 2018. Dates pile up on 2008, and 2018 covers part of the year. 12,368 more have no declared year.",
     ]);
   });
 
   it("leaves a hidden national year out of the sums and drops the undeclared sentence when it is hidden", () => {
     const y: Years = { ...years, nacional: years.nacional.map((v, i) => (i === 8 || i === 11 ? null : v)) };
     const s = mapSteps(board, y);
-    expect(s[1]?.text).toContain("Of the 153,174 who left in 2008 to 2018 and were still abroad, 68.3% left in 2013 to 2018.");
+    expect(s[1]?.text).toContain("Of the 153,174 who left in 2008 to 2018 and were still abroad, 68.3% left in 2013 to 2018;");
     expect(s[3]?.text).toBe(
-      "The largest year is 2017, with 24,661 people still abroad in 2018. Earlier years miss those who had returned, so they are too low by design. Dates pile up on 2008, and 2018 covers part of the year.",
+      "The largest year is 2017, with 24,661 people still abroad in 2018. Dates pile up on 2008, and 2018 covers part of the year.",
     );
   });
 
@@ -48,7 +48,7 @@ describe("mapSteps", () => {
     const b: Board = { ...board, departamentos: [...board.departamentos].reverse() };
     expect(mapSteps(b, years)).toEqual(mapSteps(board, years));
     const top = { ...b, departamentos: b.departamentos.map((d) => (d.id === 3 ? { ...d, porcentaje: 12 } : d)) };
-    expect(mapSteps(top, years)[0]?.text.startsWith("Sacatepéquez leads: 12.00% of its households")).toBe(true);
+    expect(mapSteps(top, years)[0]?.text.startsWith("Sacatepéquez is highest: 12.00% of its households")).toBe(true);
     expect(mapSteps(top, years)[2]?.text.startsWith("Sacatepéquez 12.00%, Huehuetenango 11.28% and Quiché 7.99%")).toBe(true);
   });
 });
@@ -74,7 +74,7 @@ describe("MapLegend", () => {
   it("states the unit and base, the national share and one swatch per band", () => {
     const { container } = render(<MapLegend board={board} step={1} />);
     expect(screen.getByText("Households with someone who left, 2008 to 2018 (%), published municipalities")).toBeTruthy();
-    expect(screen.getByText("National: 4.03%")).toBeTruthy();
+    expect(screen.getByText("All published municipalities: 4.03%")).toBeTruthy();
     const items = [...container.querySelectorAll(".map-legend-bands li")];
     expect(items.map((li) => li.textContent)).toEqual(bandLabels(board.cortes));
     const swatches = [...container.querySelectorAll(".map-legend-swatch")];
@@ -102,8 +102,8 @@ describe("the gap map step (B-090)", () => {
     expect(s[4]).toEqual({
       n: 5,
       heading: "More or less than predicted",
-      text: "A few places had more or less emigration than their 2002 conditions suggest: 15 municipalities more, 10 less and 289 no clear gap (90% level). Chance alone would mark about as many, and the model is not exact enough: places to look at, not findings. The places with less in Alta Verapaz count as one department-wide difference, not several. 17 are hatched: too few to publish.",
-      note: "65 of the 331 municipalities are in the 4 departments set aside to check the models. The study had already looked at them once, so on this map they are not a fresh test of the model.",
+      text: "The model marks places with more or less emigration than their 2002 conditions suggest: 15 municipalities more, 10 less and 289 no clear gap (90% level). Chance alone would mark about as many, and the model is not exact enough: places to look at, not findings. The places with less in Alta Verapaz count as one department-wide difference, not several. 17 are hatched: too few to publish.",
+      note: "65 of the 331 municipalities of 2002 are in the 4 departments set aside to check the models. The study had already looked at them once, so on this map they are not a fresh test of the model.",
     });
   });
 
@@ -112,7 +112,7 @@ describe("the gap map step (B-090)", () => {
     // Figures and key words only: the README's sentences may be reworded.
     expect(readme).toMatch(/11 of Alta Verapaz's 16|Alta Verapaz's 11/);
     expect(readme).toMatch(/missed (its )?calibration limits/);
-    expect(readme).toMatch(/33 of 331[^.]*by chance/);
+    expect(readme).toMatch(/33 of the 331[^.]*by chance/);
     for (const text of [readme, GAP_CAVEAT]) expect(text).toContain("one department-wide difference");
     expect(GAP_CAVEAT).toContain("in Alta Verapaz count as one");
     expect(GAP_CAVEAT).toContain("Chance alone would mark about as many");
@@ -122,9 +122,9 @@ describe("the gap map step (B-090)", () => {
   it("follows the gap data, not fixed numbers", () => {
     const g: Gap = { ...gap, nivel: 95, conteos: { more: 1, less: 2, none: 3, hidden: 4 }, municipios: gap.municipios.slice(0, 1) };
     expect(mapSteps(board, years, g)[4]?.text).toBe(
-      "A few places had more or less emigration than their 2002 conditions suggest: 1 municipalities more, 2 less and 3 no clear gap (95% level). Chance alone would mark about as many, and the model is not exact enough: places to look at, not findings. The places with less in Alta Verapaz count as one department-wide difference, not several. 4 are hatched: too few to publish.",
+      "The model marks places with more or less emigration than their 2002 conditions suggest: 1 municipalities more, 2 less and 3 no clear gap (95% level). Chance alone would mark about as many, and the model is not exact enough: places to look at, not findings. The places with less in Alta Verapaz count as one department-wide difference, not several. 4 are hatched: too few to publish.",
     );
-    expect(mapSteps(board, years, g)[4]?.note).toMatch(/^0 of the 1 municipalities are in the 4 departments/);
+    expect(mapSteps(board, years, g)[4]?.note).toMatch(/^0 of the 1 municipalities of 2002 are in the 4 departments/);
   });
 
   it("lists the four gap items with their fills and counts", () => {

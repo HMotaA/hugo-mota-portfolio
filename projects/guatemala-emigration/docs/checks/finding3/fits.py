@@ -5,12 +5,16 @@ One fit without departments i and j serves "j held out in a world without i" and
 Run from the project root: .venv/bin/python docs/checks/finding3/fits.py pairs|targets|deletions [workers] [i,j]
 """
 
-import os
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import os
 import warnings
 from concurrent.futures import ProcessPoolExecutor
 from itertools import combinations
-from pathlib import Path
 
 os.environ.update(
     dict.fromkeys(["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"], "1")

@@ -3,11 +3,16 @@
 Run from the project root: .venv/bin/python docs/checks/part4-robustness/report.py TRAIN_CSV FOLDS_DIR SCRATCH
 Writes coeficientes.csv, razones.csv, tasas.csv and resumen.json here. Groups under the published limits are left out.
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402
 
 import json
-import sys
-from pathlib import Path
 
 import numpy as np
 import pandas as pd

@@ -1,0 +1,13 @@
+arm,count,fit,gap
+random,135,Urban,0.0
+random,135,"Urban, random slope",8e-06
+random,135,"boosting, one fold",0.0
+random,135,"model c, one fold",0.0
+theme-Urban,135,Urban,0.0
+theme-Urban,135,"Urban, random slope",0.0
+theme-Urban,135,"boosting, one fold",0.0
+theme-Urban,135,"model c, one fold",5e-06
+random,5400,Urban,0.0
+random,5400,"Urban, random slope",0.000108
+random,5400,"boosting, one fold",0.0
+random,5400,"model c, one fold",0.0

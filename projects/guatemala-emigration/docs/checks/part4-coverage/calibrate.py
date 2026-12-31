@@ -5,11 +5,15 @@ Writes calibration.csv: for each setting, the median estimate of each SD, beside
 estimate is at least as large as the real one (near 0 or 1 means that the setting does not look like the data).
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402 - fitter sets the thread limits before numpy is imported
 
-import sys
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).parent)]
 from fitter import Array, Cells  # noqa: I001 - fitter sets the thread limits before numpy is imported

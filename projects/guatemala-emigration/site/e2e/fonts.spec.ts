@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
 
 // Self-hosted fonts (M8 finishing, B-111): every family the tokens name loads from this site, none from elsewhere.
-test("the three web fonts load from the site itself", async ({ page }) => {
+test("the three web fonts load from the site itself", async ({ page, baseURL }) => {
+  const site = new URL(baseURL ?? "").host;
   const outside: string[] = [];
   page.on("request", (r) => {
     const u = new URL(r.url());
-    if (u.hostname !== "localhost" && u.hostname !== "127.0.0.1" && u.protocol.startsWith("http")) outside.push(u.host);
+    if (u.host !== site && u.protocol.startsWith("http")) outside.push(u.host);
   });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);

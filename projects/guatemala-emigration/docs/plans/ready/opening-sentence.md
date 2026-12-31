@@ -1,5 +1,7 @@
 # Ready: the site's opening sentence (question 5)
 
+**Replaced on 2026-12-30.** Hugo chose another text: "Emigration is uneven across Guatemala. No model built on 2002 conditions predicted where people left in 2008 to 2018 detectably better than each department's earlier emigration, itself a weak guide." What follows is the earlier proposal, kept as a record.
+
 Cost to undo: cheap. One revert restores it; `site/tests/app.test.tsx` checks the exact text.
 
 **New sentence:** "Emigration leaves Guatemala from a few places, and no model built on 2002 conditions predicted where people

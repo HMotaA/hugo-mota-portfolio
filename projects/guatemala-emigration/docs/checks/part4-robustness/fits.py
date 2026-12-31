@@ -4,13 +4,18 @@ Run from the project root: .venv/bin/python docs/checks/part4-robustness/fits.py
 RUN: main, sin, sens, ext, b_00 to b_19. main comes first and must pass its proof; b_01 to b_19 start at b_00's answer.
 Writes SCRATCH/fit_RUN.json, one file per run, and skips a run that has one. Prints SDs only.
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402
 
 import json
 import os
-import sys
 import time
-from pathlib import Path
 
 for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ[_name] = "1"

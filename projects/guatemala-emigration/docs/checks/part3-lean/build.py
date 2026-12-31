@@ -4,9 +4,13 @@ Run from the project root: .venv/bin/python docs/checks/part3-lean/build.py RAW_
 Writes homes.parquet and emigrants.parquet in SCRATCH, outside the repository, and prints totals only.
 """
 
-import os
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import os
 
 import duckdb
 import pandas as pd

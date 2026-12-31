@@ -86,6 +86,9 @@ lightness, so the ramp reads in greyscale and for colour-blind readers.
 - `map-department` (display): one department polygon, filled from `data-seq-*`, 1 px `surface` stroke.
 - `map-line-light` (display): the moving light on a line leaving a department. Hidden under reduced motion; the line
   itself stays, in `ink`.
+- `map-flights` (display): the lines, each in `ink` at 15%. Over the sea, lines that cross add up. Over the land they are
+  one layer at 15% however many cross, so a fill keeps its band of the key; only over the department they leave do its
+  own lines add up, so their start shows (2026-12-30, `tests/map-ink.test.tsx`).
 
 ## Known Gaps
 

@@ -68,7 +68,7 @@ export function MapLegend({ board, step, gap = null }: Props) {
           </li>
         ))}
       </ol>
-      <p className="map-legend-national">National: {P2.format(board.nacional.porcentaje)}%</p>
+      <p className="map-legend-national">All published municipalities: {P2.format(board.nacional.porcentaje)}%</p>
       {step >= 2 ? (
         <p className="map-legend-lines">
           Lines: people who left in 2008 to 2018 and were still abroad, by year of leaving; width by count. 2018* covers

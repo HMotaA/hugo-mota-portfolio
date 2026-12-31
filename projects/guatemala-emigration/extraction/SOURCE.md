@@ -16,6 +16,12 @@ answers and Hugo's hand reads. Scanned before import: no keys, tokens or e-mail 
 the report's tables. Two method scripts name the Mac folder of the report's CSVs (`method/muni.py:12`,
 `method/repair.py:39`, `/Users/hm/Documents/Datos Guatemala/...`); kept so the copy stays byte-identical.
 
+**Known faults, left in place so that the copy stays byte-identical (found 2026-12-30):**
+- `method/repair2.py`, lines 49 to 52: when two readings of a cell are tied, one of them is never tried. A column that could be solved can fail, and one with two
+  solutions can pass as if it had one. This script wrote the label "(variantes)", which 30 published cells carry. No wrong value is known: a blind re-reading of every filled or picked
+  cell the study uses found none (`docs/checks/reread/`). To use the script again, sort the readings once by count and take the first three.
+- `method/build.py`, line 115: its log says that the three columns of Cuadro 3 add up to the total, but the script does not add them.
+
 ## SHA-256 of every imported file
 
 ```text

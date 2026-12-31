@@ -4,10 +4,14 @@ Usage, from the project root: .venv/bin/python docs/checks/rates-coverage/recoun
 Reads the saved datasets, not `read.py`. Exits with an error if a number of coverage.csv does not come back.
 """
 
-import csv
-import math
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import csv
+import math
 
 import numpy as np
 
@@ -50,10 +54,11 @@ def main(folder: Path) -> None:
     with (HERE / "coverage.csv").open(encoding="utf-8") as f:
         table = {(r["arm"], r["interval"], r["truth"], r["crossing"]): float(r["coverage"]) for r in csv.DictReader(f)}
     worst = 0.0
+    plain_errors.files(folder, "*/data_*.npz")  # an empty folder is no agreement
     for arm in sorted(p.name for p in folder.iterdir()):
         if arm == "same_size":  # its person-years are not the published ones
             continue
-        parts = [np.load(p) for p in sorted((folder / arm).glob("data_*.npz"))]
+        parts = [np.load(p) for p in plain_errors.files(folder / arm, "data_*.npz")]
         z = {k: np.concatenate([p[k] for p in parts]) for k in parts[0].files}
         z["years"] = np.array([y for _, y in shown])
         world = sum(np.load(p)["here"].sum(axis=0) for p in (folder / arm).glob("truth_*.npz")) / 4000

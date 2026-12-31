@@ -63,6 +63,15 @@ def test_score_matches_compare() -> None:
             assert value == pytest.approx(ref.loc[m, key]) if key != "calibrado" else value == ref.loc[m, key]
 
 
+@pytest.mark.parametrize("column", ["y", "n", "pred", "lo", "hi"])
+def test_score_refuses_a_missing_value(column: str) -> None:
+    """As compare.scores: a blank count would be counted as outside its interval and left out of the error."""
+    p = _pred(np.random.default_rng(7), 60).astype({"y": float, "n": float})
+    p.loc[0, column] = np.nan
+    with pytest.raises(ValueError, match="run it on the complete predictions"):
+        sc.score(p)
+
+
 def test_score_boundaries() -> None:
     """Coverage counts an outcome equal to a bound; 39 of 40 covered (0.975) is not calibrated."""
     n = np.full(40, 1000)

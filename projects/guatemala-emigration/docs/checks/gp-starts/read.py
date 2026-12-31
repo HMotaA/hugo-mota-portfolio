@@ -2,11 +2,16 @@
 
 Run from the project root after run.py full and run.py pairs: .venv/bin/python docs/checks/gp-starts/read.py
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402
 
 import json
-import sys
-from pathlib import Path
 
 sys.path[:0] = [".", "docs/checks/finding3", "docs/checks/gp-starts"]
 import common as c
@@ -38,7 +43,7 @@ def use(search: str) -> None:
 
 def summaries() -> pd.DataFrame:
     """Return one row a fit: settings are left out, likelihoods and counts kept. Stop if a fit is missing or off."""
-    got = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((run.WORK / "fits").glob("*.json"))]
+    got = [json.loads(p.read_text(encoding="utf-8")) for p in plain_errors.files(run.WORK / "fits", "*.json")]
     out = pd.DataFrame(
         [
             {

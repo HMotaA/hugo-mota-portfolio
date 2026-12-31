@@ -1,6 +1,6 @@
 # Gates for projects/guatemala-emigration (studio judge-review/scripts/gate.sh; run from this folder).
 python3 ../../scripts/check_links.py README.md data/ine2002/README.md docs/crosswalk-check.md
-python3 ../../../studio/skills/story-audit/scripts/claim_check.py README.md CHANGELOG.md docs/crosswalk-check.md docs/results-part2.md docs/results-prediction.md docs/results-part3-municipios.md docs/results-part3-households.md docs/results-part4.md docs/results-extraction.md docs/results-reader.md docs/results-desk.md docs/results-error-budget.md docs/data-card.md docs/model-card.md docs/how-the-coder-was-judged.md docs/results-agent.md
+python3 ../../../studio/skills/story-audit/scripts/claim_check.py README.md CHANGELOG.md docs/crosswalk-check.md docs/results-part2.md docs/results-prediction.md docs/results-part3-municipios.md docs/results-part3-households.md docs/results-part4.md docs/results-extraction.md docs/results-reader.md docs/results-desk.md docs/results-error-budget.md docs/data-card.md docs/model-card.md docs/how-the-coder-was-judged.md docs/results-agent.md docs/results-unchecked-columns.md
 cd data/ine2002 && shasum -a 256 -c --quiet SHA256SUMS
 cd data/crosswalk && shasum -a 256 -c --quiet SHA256SUMS
 .venv/bin/python -m ruff check src tests scripts --select E,F,W,I,B,UP,D --ignore D203,D213,D100,D104
@@ -8,8 +8,10 @@ cd data/crosswalk && shasum -a 256 -c --quiet SHA256SUMS
 .venv/bin/python -m pytest -q
 cd data/derived && shasum -a 256 -c --quiet SHA256SUMS
 cd data/geo && shasum -a 256 -c --quiet SHA256SUMS
+# Every published table (2026-12-30): after a rerun that should change them, write the list again, see tests/test_published_tables.py
+cd reports && shasum -a 256 -c --quiet SHA256SUMS
 python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-part2.md --source docs/checks/part4-jackknife/part2.csv --source docs/checks/part4-jackknife/part2_views.csv --source docs/checks/cluster-intervals/part2_intervals.csv --source docs/checks/replication/earlier_without_means.csv --source docs/checks/people-target/people_target.csv --source docs/checks/bias-analysis/mexican_ratio.csv --source docs/checks/interval-coverage/border_cr2.csv --source docs/checks/committee/undercount.csv --source docs/checks/committee/history.csv --source docs/checks/committee/conditions.csv --source reports/sensibilidad/modelos_tema.csv --source reports/part2_models.csv --source reports/espacial/sensibilidad_espacial.csv --source reports/espacial_knn5/sensibilidad_espacial.csv --source reports/espacial_estabilidad/estabilidad_delaunay.csv --source reports/espacial_estabilidad/estabilidad_knn5.csv --pair estimado:ee --cols estimado:ic_inf:ic_sup
-python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-prediction.md --source reports/sensibilidad/comparacion.csv --source docs/checks/fit-audit/corrected_gains.csv --source docs/checks/municipal-history/gains.csv --source docs/checks/municipal-history/associations.csv --source docs/checks/municipal-history/noise.csv --source reports/prediccion/comparacion.csv --source reports/prediccion/posthoc_d_mae.csv --source docs/checks/finding3/lone_department.csv --source docs/checks/finding3/measures.csv
+python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-prediction.md --source reports/sensibilidad/comparacion.csv --source docs/checks/fold-graph/scores.csv --source docs/checks/fit-audit/corrected_gains.csv --source docs/checks/municipal-history/gains.csv --source docs/checks/municipal-history/associations.csv --source docs/checks/municipal-history/noise.csv --source reports/prediccion/comparacion.csv --source reports/prediccion/posthoc_d_mae.csv --source docs/checks/finding3/lone_department.csv --source docs/checks/finding3/measures.csv
 python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-part3-municipios.md --source reports/tipos_municipios/cuotas.csv --source reports/gap_map.csv --source reports/remesas/remesas_municipio.csv --source reports/tipos_municipios/full_cov_cuotas.csv --source reports/tipos_municipios/razon.csv --source docs/checks/fit-audit/two_types_ratio.csv --percent
 python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-part3-households.md --source reports/tipos_hogares/cuotas.csv --percent
 python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-part4.md --source reports/probabilidades/cruce_1.csv --source docs/checks/rates-coverage/real_intervals.csv --source docs/checks/cluster-intervals/part4_departments.csv --source docs/checks/cluster-intervals/part4_slopes.csv --source docs/checks/part4-variance/coeficientes_modelo.csv --source docs/checks/part4-variance/coeficientes.csv --source docs/checks/part4-variance/pendientes.csv --source reports/probabilidades/coeficientes.csv --source reports/robustez/sin_reagregar_comparacion.csv --percent
@@ -18,6 +20,7 @@ python3 ../../../studio/skills/ds-audit/scripts/fit_warnings.py sealed/part4/r_s
 .venv/bin/python -m src.suppress config/suppression_families.json . reports/suppression_audit.json
 .venv/bin/python scripts/check_prereg.py .
 .venv/bin/python -m src.validate_contracts .
+python3 ../../../studio/skills/pre-registration/scripts/rule_check.py docs/prereg-extraction.md
 python3 ../../../studio/skills/pre-registration/scripts/rule_check.py docs/prereg-reader.md
 python3 ../../../studio/skills/pre-registration/scripts/rule_check.py docs/prereg-desk.md
 python3 ../../../studio/skills/pre-registration/scripts/rule_check.py docs/prereg-error-budget.md

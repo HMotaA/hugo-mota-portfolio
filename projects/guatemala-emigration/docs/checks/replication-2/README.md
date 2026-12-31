@@ -120,7 +120,7 @@ close to a coin flip. The full-covariance result was not known.*
 - **Seed runs (`types_seeds.csv`):** two types 0.66, 0.86 and 0.90; three types 0.66, 0.72 and 0.73. By `docs/rule-seeds.md`, any two-type median below
   0.8 counts as "the finding changed": the published seeds say no, mine say yes. About half of the refits (48% to 55%) reach 0.8.
 - **Full covariance:** held, as published: agreement 0.813, types of 121 and 145 municipalities, shares 5.78% and 2.81%, best number of types 4. At 4
-  types my fits have a BIC of 5,217 and 5,220 (two seeds) against 5,401 published, so that column is not at its optimum. Four stays the best.
+  types my fits have a BIC of 5,217 and 5,220 (two runs, see the note of 2026-12-30 under "Run it") against 5,401 published, so that column is not at its optimum. Four stays the best.
 - **`mgcv` (`mgcv_check.R`):** the 24 estimates and standard errors equal the published ones within 0.000005, and `laml.py` within 0.0002.
 - **Sign shares (`trace_signs.py`, `trace_mgcv.R`, `trace_optimum.py`), refits out of 200 that keep the sign:**
 
@@ -181,7 +181,10 @@ So the better share for earlier emigration on the Delaunay graph is 97.5%, not 9
    parameters start at 1; restarts drawn log-uniformly within the bounds; the predictive SD leaves out the held-out municipality's own sampling noise.
 5. Own seeds throughout; numpy's streams are not available in R.
 
+Tolerances, run times and the second set of type fits on this page were printed by the scripts, not saved in a table.
+
 ## Not done, and why
+
 
 - The test departments (sealed), household types and Part 4 (need the 2018 microdata), and the making of `dataset_dev.csv` itself.
 - Not traced: one refit of the Maya share (section 7), and the linear-mean gap in two sensitivity runs (section 6).
@@ -198,7 +201,15 @@ So the better share for earlier emigration on the Delaunay graph is 97.5%, not 9
 
 ## Run it
 
-From this folder, with 3 processes: `spatial.py` (5 minutes, with the project's Python), `predict.R` (23), `diagram.R`, `residuals.R` and `types_checks.R 3`
-(under 1 each), `sensitivity_themes.py 3` (2), `sensitivity_predict.R RUN 3` (13 per run), `mgcv_check.R 3` (16). Second step: `compare_*`,
+From this folder, with 3 processes: `spatial.py` (5 minutes, with the project's Python), `predict.R` (23), `diagram.R`, `residuals.R` and `types_checks.R 2`
+(under 1 each; 2 processes, not 3, see the note below), `sensitivity_themes.py 3` (2), `sensitivity_predict.R RUN 3` (13 per run), `mgcv_check.R 3` (16). Second step: `compare_*`,
 `gp_optimum.R 40`, `sensitivity_gp_starts.R`, `sensitivity_gp_study.py`, `trace_signs.py`, `trace_mgcv.R`, `trace_optimum.py`. `gp_optimum.R` needs the published length scales as a small
 table (`fold, lin, input, ls`) from `reports/prediccion/ajustes.json`; `trace_mgcv.R` needs the study's 200 subsets as a table.
+
+**Correction, 2026-12-30: the command of `types_checks.R`.** This page said `types_checks.R 3`. An outside reader ran that and got other numbers.
+- **Cause:** the random draws depend on the number of processes, because each process gets its own stream (R's `mclapply` with L'Ecuyer-CMRG).
+  The published files were made with 2. `Rscript types_checks.R 2` gives all three back with the same bytes, before and after the
+  corrections of the 2002 data on 2026-12-29.
+- **With 1, 3 and 4 processes** the two-type medians are 0.90, 0.55 and 0.90; 0.50, 0.88 and 0.88; 0.56, 0.78 and 0.81. The best number of types with full covariance is 4 each time.
+- **The readings hold:** in every run at least one two-type median is below 0.8, and the full-covariance check says "held" with an agreement of 0.813.
+- **"Two seeds" was wrong:** the BIC of 5,217 and 5,220 at 4 types come from one seed, with 3 and with 2 processes. With 1 process it is 5,401, the published value.

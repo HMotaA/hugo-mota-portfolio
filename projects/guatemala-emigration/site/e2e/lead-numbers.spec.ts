@@ -20,7 +20,7 @@ for (const [w, h] of [
     const line = page.locator("header .lead-numbers");
     await expect(line).toBeInViewport({ ratio: 1 });
     await expect(line).toContainText(`${top?.porcentaje.toFixed(2) ?? "?"}% of households in ${top?.nombre ?? "?"} had`);
-    await expect(line).toContainText(`against ${board.nacional.porcentaje.toFixed(2)}% nationally.`);
+    await expect(line).toContainText(`; all published municipalities: ${board.nacional.porcentaje.toFixed(2)}%. Both are probably too low.`);
     const first = page.locator("table.board tbody tr").first();
     await expect(first).toContainText(top?.nombre ?? "?");
     await expect(first).toContainText(`${top?.porcentaje.toFixed(2) ?? "?"}%`);
@@ -33,24 +33,28 @@ for (const [w, h] of [
 test("the lead numbers show while the board's data is still on its way", async ({ page }) => {
   await page.route(/tablero\.json$/, () => undefined);
   await page.goto("/");
-  await expect(page.locator("header .lead-numbers")).toContainText("% nationally.");
+  await expect(page.locator("header .lead-numbers")).toContainText("all published municipalities: ");
   await expect(page.getByText("Loading departures")).toBeVisible();
 });
 
-test("with the lead numbers the board's dark panel still fills half of a 1280x720 screen", async ({ page }) => {
+// 2026-12-30: the limit was 360 px, half the screen. Hugo chose a first line that ends "Both are probably too low."; it
+// takes one line more here and puts the panel at 365 px.
+test("with the lead numbers the board's dark panel starts by the middle of a 1280x720 screen", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto("/");
   await expect(page.locator("table.board tbody tr")).toHaveCount(22);
   await page.evaluate(() => document.fonts.ready);
   const top = await page.locator("table.board thead").evaluate((el) => el.getBoundingClientRect().top);
-  expect(top).toBeLessThanOrEqual(360);
+  expect(top).toBeLessThanOrEqual(366);
 });
 
 // 664 px is a phone with its browser bars, 844 px the whole screen: without the lead numbers the same rows showed.
+// 2026-12-30: the limits were 4, 4 and 9 rows. Hugo chose the longer texts, which say that both figures are probably too
+// low and that earlier emigration is a weak guide, and accepted one row less.
 for (const [w, h, rows] of [
-  [375, 667, 4],
-  [390, 664, 4],
-  [390, 844, 9],
+  [375, 667, 3],
+  [390, 664, 3],
+  [390, 844, 8],
 ] as const) {
   test(`at ${w}x${h} the opening sentence and ${rows} rows of the board show at first`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });

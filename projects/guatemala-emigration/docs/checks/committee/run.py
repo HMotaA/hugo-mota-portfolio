@@ -5,11 +5,15 @@ PART is check, second, undercount, chance, moran, history or conditions. The sim
 needs R, `second` needs numba, and `history` needs the municipal table that stays outside the repository.
 """
 
-import subprocess
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import subprocess
 import time
 from itertools import combinations, permutations, product
-from pathlib import Path
 
 import common as c
 import numpy as np

@@ -1,6 +1,6 @@
 # Do households that left whole explain why the census lists so few women?
 
-Rule: `RULE.md`, committed at 7fb98f7f before any new figure was looked up; amendments 1 and 2 came after some figures were read and before the script was written. Descriptive, computed after the study's results.
+Rule: `RULE.md`, committed at 7fb98f7f on the author's computer (public copy made on 2026-12-28; the public history was condensed, so it cannot show that order, [why](../../../CHANGELOG.md#2026-12-27-about-this-days-history)) before any new figure was looked up; amendments 1 and 2 (public copies made the same day) came after some figures were read and before the script was written. Descriptive, computed after the study's results.
 Associations, never causes. Sources read 2026-12-26. Marks: **[R]** read from a source, **[C]** computed here, **[A]** assumed.
 
 ## Answer
@@ -95,7 +95,7 @@ with an emigrant (0.65, 0.21 to 0.87). There is room for many households that le
 
 **Changed on 2026-12-28.** This page offered "probably not all", which is stronger than its own verdict. The change log keeps the old sentence. Wherever the gap between men and women is stated:
 
-> **"Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference."**
+> **"Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018), 0.29 in the published rates (2008–2017). One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns from Mexico and a remittance survey, each taken whole, do not clearly: 0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference."**
 
 What may be added, with its base: at the Mexican mix by sex, whole households would have to be 31% to 59% of emigrants, against 10% to 15% (depending on the ages counted) in a three-year Mexican survey. That speaks against them as the only reason; it does not rule them out.
 

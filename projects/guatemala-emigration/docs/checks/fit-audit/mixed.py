@@ -3,15 +3,20 @@
 Usage, from the project root (resumable: one small file per model in <scratch>/mixed, coefficients and SDs only):
   .venv/bin/python docs/checks/fit-audit/mixed.py <scratch> <processes> [text the id must contain]
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402, S603
 
 import json
 import os
 import subprocess
-import sys
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 
 for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[_name] = "1"

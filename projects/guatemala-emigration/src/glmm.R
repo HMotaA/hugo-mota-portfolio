@@ -2,7 +2,9 @@
 # Writes one row per model term: estimate, standard error (Bayesian covariance Vp), department and municipality SDs.
 # Usage: Rscript glmm.R data.csv spec.tsv out.csv engine   (engine: "gam" = gam REML, "bam" = bam fREML)
 suppressMessages(library(mgcv))
-source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])), "fit_check.R"))
+# Rscript writes a space of its own path as "~+~"
+here <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1]), fixed = TRUE)
+source(file.path(dirname(here), "fit_check.R"))
 args <- commandArgs(trailingOnly = TRUE)
 d <- read.csv(args[1])
 d$departamento <- factor(d$departamento)

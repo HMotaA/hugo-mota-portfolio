@@ -9,7 +9,7 @@ A prereg declares each copied set of bars as a fenced yaml block whose first lin
 
 The key path after the file is dotted (`explainer.bars`) and defaults to `bars`. Every declared block must parse
 and equal its source exactly; a source file or key that does not exist fails. A `bars` mapping in a config that no
-prereg declares yet is listed as INFO (its prereg comes with its milestone).
+prereg declares fails too: until 2026-12-30 it was only listed, so a rule could lose its bars unseen.
 
 Usage: python3 scripts/check_prereg.py [project_root]   (exit 0 all equal, 1 any difference or broken block)
 """
@@ -89,17 +89,15 @@ def compare(root: Path, doc: str, cfg: str, key: str, text: str) -> str:
 
 
 def main(argv: list[str]) -> int:
-    """Compare every declared block with its source; print one line per block and per undeclared config."""
+    """Compare every declared block with its source; print one line per block and per config without one."""
     root = Path(argv[0]) if argv else Path(".")
     blocks = declared(root)
     lines = [f"FAIL  {x}" for x in unread_blocks(root)]
     lines += [compare(root, *block) for block in blocks]
+    seen = {(cfg, key) for _, cfg, key, _ in blocks}
+    lines += [f"FAIL  {c} {k}: no prereg declares these bars" for c, k in config_bars(root) if (c, k) not in seen]
     print("\n".join(lines))
     bad = sum(x.startswith("FAIL") for x in lines)
-    seen = {(cfg, key) for _, cfg, key, _ in blocks}
-    for cfg, key in config_bars(root):
-        if (cfg, key) not in seen:
-            print(f"INFO  {cfg} {key}: no prereg declares these bars yet")
     print(f"{'FAIL' if bad else 'PASS'}  {len(seen)} declared block source(s), {bad} problem(s)")
     return 1 if bad else 0
 

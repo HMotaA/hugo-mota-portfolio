@@ -4,6 +4,7 @@
 // three; this script only runs Lighthouse and prints each run.
 //   npm --prefix site run build && npm --prefix site run lighthouse
 //   python3 <studio>/skills/ui-audit/scripts/lighthouse_check.py site/audit/lh/home-*.json --min-runs 3
+// With SITE_URL it measures that web address instead, over the real network, and starts no server.
 // Chrome: CHROME_PATH if set, else Playwright's Chromium. Port: LH_PORT if set, else 4199. Exit 0 when three reports
 // were written, 1 when a run failed or another server holds the port, 2 when dist/ is missing.
 import { spawn, spawnSync } from "node:child_process";
@@ -14,21 +15,22 @@ import { join } from "node:path";
 const RUNS = 3;
 const PORT = Number(process.env.LH_PORT ?? 4199);
 const OUT = "audit/lh";
-const URL = `http://127.0.0.1:${PORT}/`;
+const LIVE = process.env.SITE_URL;
+const URL = LIVE ? `${LIVE.replace(/\/+$/, "")}/` : `http://127.0.0.1:${PORT}/`;
 
-if (!existsSync("dist/index.html")) {
+if (!LIVE && !existsSync("dist/index.html")) {
   console.error("lighthouse: dist/index.html is missing; run `npm run build` first");
   process.exit(2);
 }
 
-if (await fetch(URL).then(() => true, () => false)) {
+if (!LIVE && await fetch(URL).then(() => true, () => false)) {
   console.error(`lighthouse: another server already answers on ${URL}; stop it, or it would be measured instead of dist/`);
   process.exit(1);
 }
 
 const require = createRequire(import.meta.url);
 const chrome = process.env.CHROME_PATH ?? require("@playwright/test").chromium.executablePath();
-const server = spawn(process.execPath, ["scripts/serve-dist.mjs", String(PORT)], { stdio: "ignore" });
+const server = LIVE ? null : spawn(process.execPath, ["scripts/serve-dist.mjs", String(PORT)], { stdio: "ignore" });
 
 /** Waits until the server answers, for at most 5 s. */
 async function ready() {
@@ -40,7 +42,7 @@ async function ready() {
     }
     await new Promise((r) => setTimeout(r, 100));
   }
-  throw new Error(`lighthouse: the dist server did not answer on ${URL}`);
+  throw new Error(`lighthouse: no site answered on ${URL}`);
 }
 
 let failed = false;
@@ -74,6 +76,6 @@ try {
     );
   }
 } finally {
-  server.kill();
+  server?.kill();
 }
 process.exit(failed ? 1 : 0);

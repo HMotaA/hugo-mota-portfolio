@@ -96,3 +96,22 @@ seed. With other public files, they could narrow at least one hidden test count.
 - What is written about an incident is read as part of the attack: it does not say which counts, how many, or how far.
 
 **Disclosed.** The figures stay in git history. Whether to rewrite it is Hugo's decision.
+
+## Amendment 4 — 2026-12-30, after results: a stricter audit
+
+**Why.** A review of the code tried the audit on made-up tables and found cases that it would let through. No published table changed, and
+every one passes the stricter audit. It came after the results and after publication, so it is no evidence about how strict the first audit was.
+
+**Change.**
+- **Second pass, for the municipal remittance table.** A reader knows this rule and the published number of households, so the audit now uses
+  both. A place below the base limit may hold any count. In any other hidden place one of the two answers, "yes" or "no", is below the
+  minimum of 10. Where a set has exactly two hidden cells, either may be the one that the rule added. The audit solves the linear programmes
+  for each of these cases. It fails unless every value below the minimum stays possible for one of the two answers. A place below the base
+  limit must keep ten possible counts, or all that its base allows.
+- **Tables that share totals are audited together:** crossings 1 to 4 in one family per measure, and the three emigrant tables by period.
+- **The report names tables only.** A failure says which table, and no cell, value or range.
+- **A shown cell that is not a plain number is an error.** Before, text such as "7*" counted as hidden.
+- **The assistant's second check** now also knows the columns of the emigrant tables.
+
+**Not covered.** The second pass reads the reasons of the remittance table only: the other tables have the first pass. The audit
+does not try every way of combining tables: only those listed together in a family.

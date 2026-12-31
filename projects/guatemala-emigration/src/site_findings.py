@@ -143,7 +143,7 @@ def findings(root: Path) -> dict[str, Any]:
         ),
         "se_sostiene": holding(*(pd.read_csv(root / n) for n in (PART2, SPATIAL, SPATIAL_KNN5, BUDGET))),
         "prediccion": {
-            "modelos": len(pred),
+            "modelos": int((pred["modelo"] != "a").sum()),  # row a is one national rate, not a model
             "mejor": str(best["modelo"]),
             "mejora": significant(best["mejora_vs_b"]),
             "ic": [significant(best["ic_inf"]), significant(best["ic_sup"])],

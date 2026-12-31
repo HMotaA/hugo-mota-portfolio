@@ -1,11 +1,11 @@
 # Do the 95% intervals of Part 4's published rates hold the truth, with 18 departments? (2026-12-28)
 
 **Descriptive, computed after.** Part 4's results were already known. The rule was committed before any simulated interval was compared with a truth
-(`RULE.md`, first version). `docs/checks/part4-coverage/` had left this question open.
+(`RULE.md`, first version; public copy made on 2026-12-28; the public history was condensed, so it cannot show that order, [why](../../../CHANGELOG.md#2026-12-27-about-this-days-history)). `docs/checks/part4-coverage/` had left this question open.
 
 ## Verdict
 
-**The published intervals are too narrow.** In made-up data with known answers, an interval made the published way holds a group's true rate about **70% to 80%** of the time, not 95%.
+**The published intervals are too narrow.** In made-up data with known answers, an interval made the published way holds a group's true rate about **68% to 82%** of the time, not 95%.
 
 | Percent of intervals that hold the truth | Five arms, lowest to highest | `heavy`, a few extreme places |
 |---|---|---|
@@ -15,8 +15,8 @@
 - **The real data agree.** The observed rate is outside the published interval in 70 of the 250 groups that are not single departments (28%). The groups overlap, so this is one draw, not 250.
 - **They are short, not only aimed elsewhere.** They hold even the centre of their own estimates only 57.6% to 81.2% of the time in the six arms.
 - **How much wider they would have to be depends on the arm.** In the median group, on the log scale: 1.25 (`low`), 1.30, 1.49, 1.83, 1.83 and 2.52 times (`heavy`) for these departments; 1.52, 1.64, 1.96, 2.22, 2.22 and 3.68 for departments like them.
-- **The main reason is probably the map, which stays fixed in every refit.** This check did not measure that. An independent review did, with a simpler model of its own: 70% to 75% with the map fixed, 98% to 99% with the map fitted
-  again in each resample (departments like them). It is exploratory, had no rule, and its code is not in this repository.
+- **The main reason is the map, which stays fixed in every refit** (`../map-refit/`). This check did not measure that. An independent review did, with a simpler model of its own: 70% to 75% with the map fixed, 98% to 99% with the map fitted
+  again in each resample (departments like them). It is exploratory, had no rule, and its code is not in this repository. `../map-refit/` did not confirm the 98% to 99%: it got 74% to 93%.
 - **A published rate is not the rate of a typical place.** On the real data (corrected fit) the map multiplies the rates by 1.13 in total and by 0.93 to 2.5 in single groups, 1.01 to 1.04 for men aged 15 to 29 (`map_lift.csv`).
 
 **What readers should be told**
@@ -24,11 +24,13 @@
 1. **What the census recorded in these 18 departments: read the observed rate.** It counts only people whom a household listed and who were still abroad in 2018, so it is not the full rate of leaving.
    With its chance error only, it held the truth 95.1% to 95.4% of the time here, but that is true by construction: departures were drawn one by one. Real ones cluster in homes, which makes the variance up to 1.30 times as large by sex and age (the review's count).
 2. **What to expect in departments like them: the cautious interval.** Same model, each department left out in turn, the map refitted each time, and t with 8.6 degrees of freedom. It held the average rate 97.2% to 98.9% of the time in five arms
-   and **83.9% in `heavy`**, so **no interval keeps its promise everywhere**. In the worst single group of `closest` it held it 64.8% of the time.
+   and **83.9% in `heavy`**, so **no interval keeps its promise everywhere**. In its worst single group it held it 44.2% of the time in `heavy` and 64.8% in `closest`.
    - **Cautious, not exact.** 8.6 is the effective number of departments minus 1. The rule fixed it before any coverage was read, but it was chosen among eight intervals by these simulations, and only because of `heavy`. In the other five arms t with 17 degrees of freedom already holds 96.2% to 98.5%.
    - **Not simply wider.** On the real data it is 1.3 times as wide in the median group (log scale), but its upper end is lower than the published one in 157 of the 250 groups.
    - **The real ones were computed after the results had been seen.** No point rate changes.
 3. **The pattern by sex and age is not what this check tests.** It says how sure the level of each rate is.
+
+**Later (2026-12-30):** three more intervals were tried (`../rates-intervals/`). None passes its rule, and the cautious interval stays. With a few extreme places the average rate lies above its upper end about 15% of the time.
 
 ## Coverage
 
@@ -61,7 +63,7 @@ Percent of 1,000 simulated datasets per arm in which the interval holds the trut
 | Observed rate, chance only | 16.5 | 22.4 | 10.0 | 3.5 | 9.7 | 10.2 |
 
 - **Arms:** `equal`, associations the same everywhere; `low` and `high`, department SD (standard deviation) 0.39 and 0.95; `heavy`, a few extreme places; `alike`, slopes that differ by department; `closest`, also rates by sex, age and home area that depart from the model as the real ones do.
-- **These are averages over groups.** The cautious interval falls to 64.8% in its worst group in `closest`, because there the model itself is wrong for some groups. `coverage.csv` has each crossing, lowest and highest group, and the side of the misses.
+- **These are averages over groups.** For departments like them, the cautious interval falls to 44.2% in its worst group in `heavy`, and to 64.8% in `closest`, where the model itself is wrong for some groups. `coverage.csv` has each crossing, lowest and highest group, and the side of the misses.
 - **Mostly the interval sits too high:** in `closest` the truth is below it in 27.7% of cases and above it in 1.8% (these departments).
 - **By table (`closest`, these departments):** 74.5% by sex and age, 65.2% by area and identity, 88.0% by year.
 - **Sex by department (crossing 8), one average over its rows:** 44.9%. The published rates set the department's own effect to 0, so they should not be read as the rate of a department.
@@ -88,17 +90,19 @@ Unequal sizes explain little; a link between size and level matters a lot. In th
 - **Counted twice** (`recount.py`): coverage recomputed by other code agrees to the rounding in 8 arms (not `same_size`); a truth moved on purpose drops it from 98.5% to 18.1%.
 - **No fit failed** in the 9,000 datasets. Before any coverage was read, two faults of the new code were found and fixed: a starting point that made some fits break, and a map search that ran away.
 
+The planted errors and the comparisons between two codes on this page were printed by the scripts, not saved in a table.
+
 ## Limits, and what was not done
 
 - **The arms are harsher than the data in one way** (`like_real.py`, exploratory, computed after). The model's interval with departments left out has the width of the real one, or less, in 0.2% of the datasets of `closest`, 8.6% of `equal` and 36.2% of `low`.
-  So the low end of 70% to 80% may be too severe; `low` gives 82.0% and 78.9%, still too narrow. In the fifth of the datasets of `closest` closest to the real width, the published procedure holds 70.2% and 69.3%, and the recommended one 93.8% for departments like them.
+  So the low end of 68% to 82% may be too severe; `low` gives 82.0% and 78.9%, still too narrow. In the fifth of the datasets of `closest` closest to the real width, the published procedure holds 70.2% and 69.3%, and the recommended one 93.8% for departments like them.
 - **`heavy` has a truth that is hard to pin down.** A few extreme places drive the average: its simulation error is 3.2% in the median group and up to 25%. Read its second table as a warning, not as a measured number.
 - **"Departments like them"** assumes that the 18 are a fair draw of such departments. They are not a random sample.
 - **Not simulated:** neighbouring departments alike, a missing condition, departures that households did not list, a map chosen among several, and the choice between the two published maps (+58% with the pre-registered one). Most of these would probably lower coverage further.
 - **The simulator of `../part4-coverage/` was reused where it is sound:** cells, true coefficients, fitter, and the arm that looks like the data. It was not enough for rates: there only women's slope differs by department, no trait
   interacts with another, and nothing goes with size. Those were added. Its fitter also needed a better starting point.
 - **No exact refit in R on made-up data.** The published search is unstable, so its behaviour there is unknown.
-- **An interval that refits the map in each resample** was not tried here or on the real cells. It needs a rule of its own.
+- **An interval that refits the map in each resample** was not tried here. It was tried later, also on the real cells (`../map-refit/`).
 - No published rate or interval was changed; the cautious intervals stand beside them.
 
 ## What changed on the pages (2026-12-28)

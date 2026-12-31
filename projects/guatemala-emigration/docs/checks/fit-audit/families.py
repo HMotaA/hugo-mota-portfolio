@@ -6,14 +6,19 @@ spatial_rows. Rows go to <scratch>/rows/<step>.csv.
 Binomial refits use the compiled fitter of interval-coverage/fitter.py (same criterion as laplace.py), each started
 from five places that include SDs near 0; the best is kept. Poisson and negative binomial refits use laplace.py.
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402
 
 import importlib.util
 import json
 import os
-import sys
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 from types import ModuleType
 
 for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMBA_NUM_THREADS"):

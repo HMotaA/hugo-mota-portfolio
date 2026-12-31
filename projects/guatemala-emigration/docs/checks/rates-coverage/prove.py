@@ -4,11 +4,15 @@ Usage, from the project root: .venv/bin/python docs/checks/rates-coverage/prove.
 Writes proof.csv: the real data and 6 made-up datasets of the arm `closest` (800000 to 800005, not used elsewhere).
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402 - engine sets the thread limits before numpy is imported
 
-import sys
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).parent)]
 from engine import FAULTY_SD, HERE, NT, Array, Design, Work, draws, refit  # noqa: I001 - thread limits first

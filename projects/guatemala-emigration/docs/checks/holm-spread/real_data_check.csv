@@ -1,0 +1,4 @@
+program,largest_difference,within_0.01
+as used,0.0004,yes
+planted fault a: no REML term,0.0465,no
+planted fault b: jackknife with 1/18,0.2497,no

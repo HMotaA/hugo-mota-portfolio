@@ -4,7 +4,7 @@
 // history has a position of its own, which the browser restores: there the page waits until all has settled.
 
 // A reader who does any of these has taken over; the page must not move under them.
-const TAKEOVER = ["wheel", "touchmove", "pointerdown", "keydown", "hashchange"] as const;
+export const TAKEOVER = ["wheel", "touchmove", "pointerdown", "keydown", "hashchange"] as const;
 
 /** Whether a section at or above `target` still waits for its data, so `target` can still move. */
 function canStillMove(root: HTMLElement, target: Element): boolean {

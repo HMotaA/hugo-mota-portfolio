@@ -4,10 +4,15 @@ Run from the project folder: python docs/checks/reread/compare.py. Reads sample.
 verdicts.csv (cell_id, verdict: published_wrong, reader_wrong or unsettled); writes cells.csv and summary.json.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import difflib
 import json
 import unicodedata
-from pathlib import Path
 
 import pandas as pd
 from scipy.stats import beta

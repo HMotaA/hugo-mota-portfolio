@@ -1,4 +1,11 @@
 """Own recomputation of the AI-evaluation headlines. Imports no scorer of the study. Run from the project folder."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import json,re,csv,glob,os,collections as C
 import numpy as np
 D=os.path.dirname(os.path.abspath(__file__))

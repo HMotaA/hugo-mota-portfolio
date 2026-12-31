@@ -7,6 +7,9 @@ Uses 2002 inputs only: no outcome is read. Run from the project root:
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import numpy as np
 import pandas as pd
 

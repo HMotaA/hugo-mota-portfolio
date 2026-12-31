@@ -2,7 +2,8 @@
 
 A municipality's emigrant measure is shown only when it has at least 1,000 households and at least 10 households
 with an emigrant (CLAUDE.md, Suppression). Every CSV under `reports/` (all of them tracked) that carries a
-municipal emigrant count (`muni_2002` and `y`) must be listed in MASKED, so a new table cannot slip past this test.
+municipal emigrant count (`muni_2002` and `y`) must be listed in MASKED. Tables with other column names or in other
+folders are found by tests/test_new_tables.py.
 """
 
 import csv

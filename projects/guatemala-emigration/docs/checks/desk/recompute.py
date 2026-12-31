@@ -2,8 +2,14 @@
 the corrected answer key. Shares no code with src/ or scripts/. Reads only.
 Usage: python recompute.py <project folder> <old index.jsonl>
 """
-import hashlib, json, math, sys
+
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import hashlib, json, math, sys
 import duckdb
 
 P, OLD = Path(sys.argv[1]), Path(sys.argv[2])

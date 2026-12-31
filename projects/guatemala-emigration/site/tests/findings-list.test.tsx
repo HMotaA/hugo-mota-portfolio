@@ -18,11 +18,11 @@ describe("FindingsList", () => {
     const articles = [...container.querySelectorAll("article.finding")];
     expect(articles.map((a) => a.querySelector("h3")?.textContent)).toEqual([
       "No stable types of municipality",
-      "Four suggestive associations",
+      "Urban share: the firmest link, only suggestive",
       "No model predicted detectably better than earlier emigration",
       "Who left, year by year",
       "The money home",
-      "Rebuilding the 2002 census",
+      "Reading the printed tables of the 2002 census report",
     ]);
     expect(articles.map((a) => a.querySelector(".finding-source a")?.getAttribute("href"))).toEqual(
       [
@@ -35,6 +35,9 @@ describe("FindingsList", () => {
       ].map((d) => `${DOCS}/${d}`),
     );
     expect(articles[0]?.querySelectorAll(":scope > p:not(.finding-source)")).toHaveLength(3);
+    expect(articles[1]?.querySelector(":scope > p")?.textContent).toBe(
+      "More urban municipalities had less emigration. This is only suggestive: part of it rests on one of the 18 departments, and it is an association, not a cause.",
+    );
     expect(articles[2]?.querySelectorAll(":scope > p")[3]?.textContent).toBe(
       "The department's own 1992–2002 emigration did not itself detectably beat one national rate: 0.56 points better, 95% interval −0.02 to 1.11.",
     );
@@ -86,12 +89,12 @@ describe("FindingsList", () => {
       "Only urban share passes this table's checks; it fails the stricter one below.",
     );
     expect(document.querySelector(".findings-verdict + p")?.textContent).toBe(
-      "A later check, not in this table, is stricter: when each department is left out in turn, all four intervals widen and none passes the correction for many tests. So urban share is the firmest of the four, but only suggestive, and part of it rests on one of the 18 departments.",
+      "A later check, not in this table, is stricter: when each department is left out in turn, all four intervals widen and none passes the correction for many tests.",
     );
     const after = [...document.querySelectorAll(".findings-verdict ~ p:not(.finding-source)")].map((p) => p.textContent?.replace(/\s+/g, " "));
     expect(after.slice(1)).toEqual([
-      "If the association may differ by department, 20 points more urban goes with about 15% lower odds (1% to 27%). Even that assumes that town and country report emigrants equally: if 20 points more urban meant 1% fewer recorded, the interval would include no association. Two rough outside sources suggest 3% to 8% (exploratory, computed after).",
-      "No row is adjusted for a municipality's own past. With its 2002–2007 record held fixed, urban share keeps its association (13% lower odds, 8% to 17%), the border distance halves and education changes sign (exploratory, from the same 2018 census).",
+      "In the table's model, 20 points more urban goes with about 20% lower odds. If the association may differ by department, 20 points more urban goes with about 15% lower odds (1% to 27%). Even that assumes that town and country report emigrants equally: if 20 points more urban meant 1% fewer recorded, the interval would reach “no association”. Two rough outside sources suggest 3% to 8% (exploratory, computed after).",
+      "No row is adjusted for a municipality's own past. With its 2002–2007 record held fixed, urban share keeps its association (20 points more urban: 13% lower odds, 8% to 17%), the border distance halves and education changes sign (exploratory, from the same 2018 census).",
       urbanPeopleLine(data.parte4),
     ]);
   });

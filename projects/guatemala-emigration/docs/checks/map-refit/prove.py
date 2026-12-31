@@ -6,12 +6,16 @@ Usage, from the project root:
 Resumable: one file per 10 resamples, with rates by group only. Writes proof.csv.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 # ruff: noqa: E402 - the engine sets the thread limits before numpy is imported
 
-import sys
 import warnings
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).parent)]
 from nested import HERE, NT, Array, Design, Inner  # noqa: I001 - thread limits first

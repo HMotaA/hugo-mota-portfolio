@@ -1,0 +1,29 @@
+{
+ "largest_gap_part2": 0.0,
+ "gap_of_each_gain": {
+  "c": 0.0,
+  "d": 0.0,
+  "e": 0.0,
+  "e_lineal": 0.0
+ },
+ "same_two_types": true,
+ "urban": -0.2929,
+ "urban_slope_high": -0.0124,
+ "least_holm_jack": 0.2979,
+ "ari_2": 0.8408,
+ "gains": {
+  "c": -0.01,
+  "d": 0.19,
+  "e": -0.51,
+  "e_lineal": 0.32
+ },
+ "best_ari_passing": 0.7117,
+ "changed": {
+  "1": false,
+  "2": false,
+  "2b": false,
+  "2c": false,
+  "3": false,
+  "4": false
+ }
+}

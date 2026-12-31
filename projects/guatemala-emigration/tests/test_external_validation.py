@@ -150,35 +150,38 @@ def test_readme_says_what_was_computed(sex, table, sources):
 
 
 VERDICT = (
-    "Among people whom households listed as having left in 2008-2017 and still being abroad, women's odds were 0.23 "
-    "times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap "
-    "over 2016-2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with "
-    "no spouse there, closest to those a household can still list (groups chosen after the figures were read). "
-    "Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean "
+    "Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's "
+    "(0.17 to 0.31) in the model (2008-2018), 0.29 in the published rates (2008-2017). One US survey points to a "
+    "narrower gap over 2016-2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-"
+    "citizens with no spouse there, closest to those a household can still list (groups chosen after the figures "
+    "were read). Border arrests, returns from Mexico and a remittance survey, each taken whole, do not clearly: "
+    "0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. We lean "
     "towards the US survey, a judgement: it counts people living there, while arrests and returns count other "
     "people or events, and the remittance survey asks households too. We cannot tell whether households that left "
     "whole explain the difference."
 )
-# The site says the same for a reader who has only the paragraph: what each figure counts, and no clause left hanging.
-SITE_VERDICT = (
-    "Among people whom households listed as having left in 2008-2017 and still being abroad, women's odds were 0.23 "
-    "times men's (0.17 to 0.31) in the model, 0.29 in the published rates. That 0.23 takes the 18 departments "
-    "together, so those with more departures weigh more; in the average department the model's odds were 0.25 times "
-    "(0.19 to 0.34). One US survey points to a narrower gap over 2016-2019: 0.59 for everyone, even families with "
-    "nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still "
-    "list (groups chosen after the figures were read). Border arrests, returns and a remittance survey do not clearly "
-    "point to a narrower gap: counting everyone that each of them covers, they give 0.10 to 0.31. We lean towards the "
-    "US survey, a judgement: it counts people living there, while arrests and returns count other people or events, "
-    "and the remittance survey asks households too. We cannot tell whether households that left whole explain the "
+# The README and the site give the short form, with a link to the page that has every source.
+SHORT_VERDICT = (
+    "Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's "
+    "(0.17 to 0.31) in the model (2008-2018). Outside sources, which do not count the same people, give 0.10 to 0.59: "
+    "a wider gap or a narrower one. We lean towards the US survey, which gives a narrower gap (0.45 or 0.59; groups "
+    "chosen after the figures were read), a judgement. We cannot tell whether households that left whole explain the "
     "difference."
 )
-SITE_NOTE = "site/src/manifest/ManifestTable.tsx"
+# The changelog keeps the older sentence, from before each figure had its own years.
+DATED_VERDICT = (
+    VERDICT.replace("left and still", "left in 2008-2017 and still")
+    .replace("model (2008-2018)", "model")
+    .replace("rates (2008-2017)", "rates")
+)
+SHORT = ("README.md", "site/src/manifest/ManifestTable.tsx")
 OLD = (
     "narrower gap, 0.59 over",
     "probably too wide",
     "probably not all",
     "Outside sources suggest",
     "sets the verdict)",
+    "0.10 to 0.31",
 )
 SAYS_IT = (
     "README.md",
@@ -198,7 +201,8 @@ SAYS_IT = (
 @pytest.mark.parametrize("name", SAYS_IT)
 def test_every_page_that_states_the_gap_carries_the_same_verdict(name):
     text = " ".join((HERE.parents[2] / name).read_text(encoding="utf-8").split()).replace("\u2013", "-")
-    assert (SITE_VERDICT if name == SITE_NOTE else VERDICT) in text
+    dated = DATED_VERDICT if name == "CHANGELOG.md" else VERDICT
+    assert (SHORT_VERDICT if name in SHORT else dated) in text
     if name != "CHANGELOG.md":  # it keeps the old sentence, dated
         quoted = 'This page offered "probably not all", which is stronger than its own verdict.'
         assert not [part for part in OLD if part in text.replace(quoted, "")]
@@ -207,12 +211,12 @@ def test_every_page_that_states_the_gap_carries_the_same_verdict(name):
     assert "The gap between men and women is firm" not in text
 
 
-def test_the_site_gives_the_figures_of_the_other_pages_and_leaves_no_clause_hanging():
-    numbers = re.compile(r"\d+\.\d+|\d{4}")
-    average = ["0.25", "0.19", "0.34"]
-    site = [n for n in numbers.findall(SITE_VERDICT) if n not in average]
-    assert sorted(site) == sorted([*numbers.findall(VERDICT), "0.23"])  # 0.23 is named again beside the average
-    assert "do not clearly:" not in SITE_VERDICT
+def test_the_short_verdict_gives_the_figures_of_the_long_one():
+    numbers = re.compile(r"\d+\.\d+")
+    short, long = numbers.findall(SHORT_VERDICT), [float(n) for n in numbers.findall(VERDICT)]
+    assert {float(n) for n in short} <= set(long)
+    outside = [n for n in long if n not in (0.23, 0.17, 0.31, 0.29)]
+    assert f"give {min(outside):.2f} to {max(outside):.2f}:" in SHORT_VERDICT
 
 
 def test_pages_quote_the_computed_shares(sources):
@@ -225,7 +229,7 @@ def test_pages_quote_the_computed_shares(sources):
 
 
 def test_the_sentence_gives_the_computed_figures(sources, sex):
-    """The pooled survey, and the lowest and highest of the four other sources taken whole."""
+    """The pooled survey, the three other sources near our figure, and the one that points the other way."""
     t = v.sensitivity(sources).set_index(["group", "survey"])
     pooled = t.loc[("everyone", "2016-2019 pooled"), "implied_or"]
     closest = t.loc[("noncitizens, no spouse at home", "2016-2019 pooled")]
@@ -234,7 +238,13 @@ def test_the_sentence_gives_the_computed_figures(sources, sex):
     assert f"2016-2019: {pooled:.2f} for everyone" in VERDICT
     assert f"and {closest['implied_or']:.2f} for non-citizens with no spouse there" in VERDICT
     assert v.OR_HI < closest["undercount_recent"] < v.OR_HI + 0.05 < closest["implied_or"]
-    assert f"{whole['implied_or'].min():.2f} to {whole['implied_or'].max():.2f}." in VERDICT
+    odds = whole.set_index("source")["implied_or"]
+    wider = odds.pop("Returned from the United States, 2017-2018")
+    assert f"do not clearly: {odds.min():.2f} to {odds.max():.2f}." in VERDICT
+    assert f"to a wider gap: {wider:.2f}." in VERDICT
+    low, high = 0.17, 0.31  # the interval of 0.23
+    assert wider < low < odds.min()
+    assert round(odds.max(), 2) <= high
     assert v.reading_sex(v.OR / pooled) == sex.iloc[0]["reading"]
 
 
@@ -277,3 +287,44 @@ def test_order_of_departments_per_person_and_with_two_bases(table):
     back = table["returns_us_2017"] / table["people2002"], table["returns_us_2017"] / table["households"]
     one, two = (v.spearman(x.to_numpy(), y.to_numpy()) for x, y in zip(study, back, strict=True))
     assert f"2017 gives {one:.2f} or {two:.2f}" in words()
+
+
+def test_the_census_of_2002_is_beside_ours_and_no_reading_is_chosen(sources, sex):
+    """The 2018 share is recomputed from the published table; the 2002 figures are the copied ones."""
+    got = sources[sources["id"].isin(["maguid_2008", "lozano_2005"])].set_index(["id", "sex"])["value"]
+    before = got["maguid_2008", "women"]
+    assert round(100 * 100 / (100 + got["maguid_2008", "men"]), 1) == before
+    men, women = v.census_sex()["all"]
+    past = f"{before:.1f}% of the {got['maguid_2008', 'both']:,.0f} emigrants listed"
+    ours, listed = f"{women / (men + women):.1%}", f"{men + women:,.0f}"
+    root = HERE.parents[2]
+    pages = {name: " ".join((root / name).read_text(encoding="utf-8").split()) for name in SAYS_IT}
+    for name in ("README.md", "docs/checks/external-validation/README.md"):
+        assert past in pages[name]
+    beside = ("README.md", "docs/data-card.md", "docs/results-part4.md", "docs/checks/external-validation/README.md")
+    for name in (*beside, "CHANGELOG.md"):
+        page = pages[name].lower()
+        assert ours in page, name
+        assert listed in page, name
+        assert "after the results, from outside sources" in page, name
+        assert "changes no result" in page or "no result changes" in page, name
+    for name in ("README.md", "docs/data-card.md", "docs/results-part4.md"):
+        assert "Four readings, which can combine, are open and we choose none:" in pages[name]
+    site = " ".join((root / "site/src/manifest/ManifestTable.tsx").read_text(encoding="utf-8").split())
+    assert f"a larger share of women, {before:.1f}% against {ours} in our 2018 tables" in site
+    undated = v.census_sex()["undated too"]
+    page = pages["docs/checks/external-validation/README.md"]
+    assert f"{undated[1] / sum(undated):.1%} of {sum(undated):,.0f}" in page
+    share = got["lozano_2005", "women"] / got["lozano_2005", "both"]
+    assert f"{share:.1%} women among {got['lozano_2005', 'both']:,.0f}" in page
+    table = pd.read_csv(HERE / "sensitivity.csv")  # the committed table, and the same figures recomputed
+    for t in (table, v.sensitivity(sources)):
+        rounds = t[t["group"] == "everyone"].set_index("survey")["women_share"]
+        pooled = rounds.pop("2016-2019 pooled")
+        assert len(rounds) == 4
+        said = f"{pooled:.1%} women over its 2016 to 2019 rounds ({rounds.min():.1%} to {rounds.max():.1%} by year)"
+        assert f"**A US survey is nearer the 2002 share:** {said} among Guatemalans aged 10-59" in page
+    all_22 = sources[(sources["id"] == "census_22") & (sources["sex"] == "women")]["value"].item()
+    for name in beside:
+        assert f"{all_22}%" in pages[name], name
+    assert not sex["source"].str.contains("Maguid|Lozano").any()

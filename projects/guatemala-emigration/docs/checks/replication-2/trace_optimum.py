@@ -1,4 +1,11 @@
 """Second step: at the variances mgcv chose, is the restricted likelihood worse than at laml.py's optimum? Reads trace_mgcv.csv."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import laml
 from compare_spatial import *
 from types import SimpleNamespace as NS

@@ -5,9 +5,13 @@ Types kept as published. Writes inside.json: how many of the 18 departments show
 Also the internet gap as odds, and the gap in earlier emigration with the municipal types kept.
 """
 
-import json
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import json
 
 import numpy as np
 import pandas as pd

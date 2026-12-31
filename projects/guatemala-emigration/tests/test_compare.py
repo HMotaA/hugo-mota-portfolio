@@ -1,5 +1,7 @@
 """Acceptance tests for src/compare.py (brief B-010): scores, calibration and the comparison rule."""
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -126,3 +128,31 @@ def test_gain_at_threshold_needs_interval_above_zero() -> None:
 
 
 D_IC = (0.5819941238718034, 1.1827207163471298)
+
+
+@pytest.mark.parametrize("column", ["y", "n", "pred", "lo", "hi"])
+def test_scores_refuse_a_missing_value(column: str) -> None:
+    """The published predictions leave out hidden counts: coverage would count each one as outside its interval."""
+    pred = _pred().astype({"y": float, "n": float})
+    pred.loc[pred.index[0], column] = np.nan
+    with pytest.raises(ValueError, match="run it on the complete predictions"):
+        cp.scores(pred)
+
+
+@pytest.mark.parametrize("column", ["y", "n", "pred"])
+def test_compare_refuses_a_missing_value(column: str) -> None:
+    """A municipality without a count would drop out of the gain in silence; the bounds are not used here."""
+    pred = _pred().astype({"y": float, "n": float})
+    whole = cp.compare(pred, 20261208)
+    pd.testing.assert_frame_equal(cp.compare(pred.drop(columns=["lo", "hi"]), 20261208), whole)
+    pred.loc[pred.index[0], column] = np.nan
+    with pytest.raises(ValueError, match="run it on the complete predictions"):
+        cp.compare(pred, 20261208)
+
+
+def test_the_published_predictions_are_refused() -> None:
+    """The committed file has blank counts (D-35); the published scores come from the complete one."""
+    pred = pd.read_csv(Path(__file__).resolve().parents[1] / "reports/prediccion/predicciones.csv")
+    for score in (cp.scores, lambda p: cp.compare(p, 20261208)):
+        with pytest.raises(ValueError, match="run it on the complete predictions"):
+            score(pred)

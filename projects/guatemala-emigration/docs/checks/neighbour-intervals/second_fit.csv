@@ -1,0 +1,5 @@
+"condition","program","estimate","se","sd_municipality","sd_department","sd_neighbours","sd_slope"
+dist_frontera_mx_km,"this check, linearised REML",-0.1801,0.3013,0.01,0.2279,0.8734,0.01
+Urban__urbana,"this check, linearised REML",-0.2242,0.0876,0.0255,0.115,0.8249,0.2211
+dist_frontera_mx_km,"mgcv, full Laplace REML",-0.1802,0.3037,0.0142,0.2311,0.8802,0.0028
+Urban__urbana,"mgcv, full Laplace REML",-0.2235,0.0888,0.0358,0.1115,0.8307,0.226

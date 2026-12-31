@@ -2,6 +2,7 @@
 
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
@@ -73,11 +74,31 @@ def test_sensitivity_runs_pass_only_with_their_results() -> None:
     assert not gains["supera_b"].any()
 
 
+def ratio_as_words(ratio: str) -> str:
+    """Return the pattern of the ratio told as a ratio: "2.1 times", "ratio of 2.1", "ratio is 2.1"."""
+    return rf"(?<![\d.]){re.escape(ratio)}(?:\d)? times|\bratio\W+(?:\w+\W+){{0,3}}{re.escape(ratio)}(?!\.?\d\d)"
+
+
+def bare_ratios(page: str, ratio: str, interval: str) -> list[str]:
+    """Return each place that tells the ratio without its interval in the 500 characters after it."""
+    told = re.finditer(ratio_as_words(ratio), page)
+    return [page[m.start() : m.end() + 40] for m in told if interval not in page[m.end() : m.end() + 500]]
+
+
+def test_a_bare_ratio_is_seen() -> None:
+    told = "one had 2.1 times the other's share (95% interval 0.91 to 3.61)."
+    assert bare_ratios(told, "2.1", "0.91 to 3.61") == []
+    assert len(bare_ratios(f"It is 2.1 times as often. {'x' * 500} {told}", "2.1", "0.91 to 3.61")) == 1
+    assert len(bare_ratios(f"{told} {'x' * 500} The ratio is 2.1 here.", "2.1", "0.91 to 3.61")) == 1
+    assert bare_ratios("12.1 times; a share of 2.1%", "2.1", "0.91 to 3.61") == []
+
+
 @pytest.mark.parametrize("name", ["README.md", "docs/model-card.md", "docs/results-part3-municipios.md"])
 def test_type_ratio_never_stands_without_its_interval(name: str) -> None:
     r = json.loads((ROOT / "reports/tipos_municipios/razon.json").read_text(encoding="utf-8"))
-    assert f"{r['razon']:.1f}" in text(name)
-    assert f"{r['ic'][0]} to {r['ic'][1]}" in text(name)
+    ratio, interval = f"{r['razon']:.1f}", f"{r['ic'][0]} to {r['ic'][1]}"
+    assert re.search(ratio_as_words(ratio), text(name))
+    assert bare_ratios(text(name), ratio, interval) == []
     if name.startswith("docs/results"):
         assert f"{r['tipo_2_mayor']} of the {r['departamentos_con_ambos']} departments" in text(name)
 

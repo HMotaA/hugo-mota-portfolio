@@ -4,7 +4,9 @@
 #   keys: comma list of the categorical cell keys (factors; reference = first level in sorted order).
 #   coef.csv: termino, estimado, ee, or, or_inf, or_sup (no intercept). info.json: seconds, convergence, smooth terms, rows.
 suppressMessages(library(mgcv))
-source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])), "fit_check.R"))
+# Rscript writes a space of its own path as "~+~"
+here <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1]), fixed = TRUE)
+source(file.path(dirname(here), "fit_check.R"))
 args <- commandArgs(trailingOnly = TRUE)
 inputs <- c("Services", "Housing", "Education", "Farm", "Labour", "Age", "Urban__urbana", "Identity__maya",
             "Identity__idioma_maya", "emig_previa_1992_2002_pct", "dist_capital_km", "dist_frontera_mx_km")

@@ -1,0 +1,45 @@
+{
+ "batches": 40,
+ "readers": 10,
+ "twice": {
+  "cells": 14495,
+  "read_first": 500,
+  "read_now": 3605,
+  "differ": 0,
+  "published_wrong": 0,
+  "reader_wrong": 0,
+  "unsettled": 0,
+  "at_most_wrong": 11
+ },
+ "column": {
+  "cells": 795,
+  "read_first": 400,
+  "read_now": 395,
+  "differ": 0,
+  "published_wrong": 0,
+  "reader_wrong": 0,
+  "unsettled": 0,
+  "at_most_wrong": 0
+ },
+ "planted": {
+  "read": 120,
+  "caught": 120,
+  "read_right": 120,
+  "passed": true
+ },
+ "read_twice": {
+  "cells": 200,
+  "unlike": 0,
+  "high": 0.0182753
+ },
+ "asked": 13,
+ "both_rounds": {
+  "cells": 15428,
+  "at_most_wrong": 11,
+  "high": 0.000713
+ },
+ "this_round_alone": {
+  "cells": 14390,
+  "at_most_wrong": 12
+ }
+}

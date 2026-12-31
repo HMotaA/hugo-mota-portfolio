@@ -26,7 +26,7 @@ was fitted well, and the main run it was divided by was not. The falls by depart
 | Services | 1.50 (1.14–1.98) | 0.03 | 1.44 (1.11–1.88) | **0.051** | 0.13 |
 | Housing | 1.40 (1.14–1.72) | 0.01 | 1.18 (0.95–1.48) | **0.84** | 1.00 |
 | Education | 1.48 (1.20–1.82) | 0.002 | 1.34 (1.10–1.62) | 0.030 | 0.025 |
-| Farm work | 1.38 (1.17–1.64) | 0.002 | 1.32 (1.11–1.55) | 0.014 | 0.006 |
+| Farm work | 1.38 (1.17–1.64) | 0.002 | 1.31 (1.11–1.55) | 0.014 | 0.006 |
 | Urban share | 0.78 (0.63–0.96) | 0.15 | 0.71 (0.59–0.86) | **0.005** | 0.007 |
 | Earlier emigration | 1.76 (1.51–2.04) | <0.0001 | 1.70 (1.22–2.38) | 0.018 | 0.023 |
 
@@ -47,11 +47,11 @@ Rates against the main run:
 | Crossing 4, "other" identity | 3% to 17% **lower** | 4% to 14% **higher** |
 | Crossings 3 and 4, the other identities | up to 13% higher | 2% to 15% higher |
 | By department | 0.80 to 1.29 times | 1.01 to 1.14 times |
-| Departments 6, 20, 21 and 22 | 8% to 20% **lower** | 5% to 10% **higher** |
+| Departments 6, 20, 21 and 22 | 9% to 20% **lower** | 5% to 10% **higher** |
 | Largest difference between imputations (crossing 1) | 2.2% | 2.3% |
 
 - **The 20 draws are new.** The published draws used an order that included the closed departments, which were not read here. Averaged over the 20, the observed rates of the two sets differ by up to 2% in the smallest groups, and by 0.3% or less by department.
-- **Coefficients** (pooled with Rubin's rules; none was published): the same four inputs survive Holm as in the corrected main run: education 0.037, farm work 0.004, the urban share 0.010, earlier emigration 0.018.
+- **Coefficients** (pooled with Rubin's rules; none was published): the same four inputs survive Holm as in the corrected main run: education 0.037, farm work 0.004, the urban share 0.009, earlier emigration 0.018.
 
 ## 3. Without unlisted households
 

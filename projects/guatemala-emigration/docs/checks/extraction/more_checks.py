@@ -4,18 +4,23 @@ Usage, from the project folder: python more_checks.py <old index> <scratch folde
 The redraw and the seed spread call the project's own code; the compensating-error simulation is written here.
 """
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import collections
 import csv
 import hashlib
 import json
 import subprocess
-import sys
-from pathlib import Path
 
 import numpy as np
 
 old, scratch = sys.argv[1], Path(sys.argv[2])
 E = Path("data/eval")
+plain_errors.need(old)
 
 
 def jl(p):

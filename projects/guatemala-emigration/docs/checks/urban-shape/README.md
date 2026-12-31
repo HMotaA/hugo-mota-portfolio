@@ -1,8 +1,8 @@
 # Is the urban association a line, does education depend on networks, and do four verdicts survive a bootstrap?
 
 **Exploratory, computed after the published results (2026-12-26).** Rule committed before any real fit: `RULE.md`, b9d5166;
-amendment 1, 26762aa (250 replications, after the Mac restarted); simulations, 5c95a04. The commits are local, not
-pushed. Development departments only: 266 municipalities, 18 departments. Associations between municipalities, never
+amendment 1, 26762aa (250 replications, after the Mac restarted); simulations, 5c95a04. The commits were local when this was written; they
+have been in the public `main` since 2026-12-29. Development departments only: 266 municipalities, 18 departments. Associations between municipalities, never
 causes, and never statements about a person or a household.
 
 ## Verdicts
@@ -21,9 +21,9 @@ degrees of freedom; 16 for the rural tests, because one department has no rural 
 
 | Test | What the number is | Estimate (95% interval) | p | Holm | Detectable alone | Detectable under Holm |
 |---|---|---|---|---|---|---|
-| A1 urban curve | the middle minus the straight line between the ends | +0.29 (−0.04 to +0.61) | 0.08 | 0.41 | 0.42 | 0.55 |
+| A1 urban curve | the middle minus the straight line between the ends | +0.29 (−0.04 to +0.61) | 0.08 | 0.40 | 0.42 | 0.55 |
 | A2 towns of 50,000 or more | per doubling of the distance | −0.27 (−0.77 to +0.23) | 0.26 | 0.79 | 0.63 | 0.81 |
-| A2 towns of 20,000 or more | per doubling of the distance | +0.01 (−0.38 to +0.39) | 0.97 | 0.97 | 0.44 | 0.57 |
+| A2 towns of 20,000 or more | per doubling of the distance | +0.01 (−0.38 to +0.39) | 0.96 | 0.96 | 0.44 | 0.57 |
 | B1 education × earlier emigration | change in the education slope per 3.37 points of the earlier rate | −0.14 (−0.40 to +0.12) | 0.27 | 0.79 | 0.57 | 0.73 |
 | B2 education curve | the middle minus the straight line between the ends | +0.32 (−0.07 to +0.71) | 0.10 | 0.41 | 0.67 | 0.85 |
 
@@ -32,7 +32,7 @@ step. Planted afresh, those effects were found in 68% to 81% of simulations; B1 
 figures are slightly optimistic.
 
 - **A1.** The fitted curve (`curves.csv`) is nearly flat from 10% to 35% urban and falls after that. To be seen, a
-  bend had to be about half of the whole fall that the published line implies between 10% and 83% urban (0.42 against 0.79).
+  bend had to be about half of the whole fall that the published line implies between 10% and 83% urban (0.42 against 0.80).
 - **A2.** There are 187 rural municipalities (less than 50% urban, no large town inside) and 12 towns of 50,000; 176 and 40
   with the alternative.
 - **B1.** The education slope is +0.32 at the lower quartile of earlier emigration and +0.16 at the upper quartile; both
@@ -87,6 +87,8 @@ patterns. The main version is the study's mixed model; the plain pooled logit is
   published ones.
 - **Warnings:** none in 112 R runs (`r_stderr.log`, checked by `fit_warnings.py`; a planted warning was caught). Temporary
   folder names were shortened in that log. All checked fits converged.
+
+Tolerances on this page were printed by the scripts, not saved in a table.
 
 ## Limits
 

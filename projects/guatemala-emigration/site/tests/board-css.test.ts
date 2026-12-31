@@ -50,15 +50,15 @@ describe("board.css", () => {
 
   it("hides the count column and steps the type down to body size on phones", () => {
     expect(css).toMatch(
-      /@media \(max-width: 600px\) \{\s*\.board-count \{\s*display: none;\s*\}\s*\.board,\s*\.board-blank \{\s*font-size: var\(--font-body-size\);\s*\}\s*\}/,
+      /@media \(max-width: 600px\) \{\s*\.board-count \{\s*display: none;\s*\}[^@]*\.board th,\s*\.board td \{\s*padding-inline: var\(--space-xs\);\s*\}\s*\.board,\s*\.board-blank \{\s*font-size: var\(--font-body-size\);\s*\}\s*\}/,
     );
   });
 
-  it("tightens the board's cells and type on the narrowest phones, after the 600 px rule (B-112)", () => {
+  it("tightens the board's type on the narrowest phones, after the 600 px rule (B-112)", () => {
     expect(css.endsWith(
-      "/* On the narrowest phones (320 px, WCAG reflow) the board tightens its cells and type so it fits without\n" +
+      "/* On the narrowest phones (320 px, WCAG reflow) the board tightens its type so it fits without\n" +
         "   sideways scroll. */\n" +
-        "@media (max-width: 360px) {\n  .board th,\n  .board td {\n    padding-inline: var(--space-xs);\n  }\n\n" +
+        "@media (max-width: 360px) {\n" +
         "  .board,\n  .board-blank {\n    font-size: var(--font-small-size);\n  }\n}\n",
     )).toBe(true);
     expect(css.indexOf("@media (max-width: 600px)")).toBeLessThan(css.indexOf("@media (max-width: 360px)"));

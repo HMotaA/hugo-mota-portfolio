@@ -1,0 +1,7 @@
+setting,dataset,width_ratio_lowest,width_ratio_median,width_ratio_highest
+closest,250000,0.947,0.996,1.03
+closest,250001,0.928,0.994,1.073
+heavy,250000,0.96,1.009,1.504
+heavy,250001,0.979,0.998,1.022
+low,250000,0.971,1.0,1.059
+high,250000,0.946,0.998,1.146

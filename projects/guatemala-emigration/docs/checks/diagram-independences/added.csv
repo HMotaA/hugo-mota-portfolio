@@ -1,0 +1,5 @@
+ronda,nodo_a,nodo_b,var_a,var_b,dado,r_parcial,n_efectivo,potencia,p_boot,ic_inf,ic_sup,falla_holm,falla_sin_ajuste,estado
+1,Housing,Labour,Housing,Labour,Earlier+Education+Farm+Urban,-0.1518,43.83,0.4675,0.194,-0.3403,0.0979,False,False,no informativa
+1,Services,Labour,Services,Labour,Earlier+Education+Farm+Urban,0.1464,71.63,0.7014,0.008,0.035,0.2568,False,True,no informativa
+2,Housing,Labour,Housing,Labour,Earlier+Education+Farm+Urban,-0.1518,43.83,0.4675,0.194,-0.3403,0.0979,False,False,no informativa
+2,Services,Labour,Services,Labour,Earlier+Education+Farm+Urban,0.1464,71.63,0.7014,0.008,0.035,0.2568,False,True,no informativa

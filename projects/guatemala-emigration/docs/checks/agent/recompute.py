@@ -8,14 +8,19 @@ whole chain is recomputed on the files as they were at commit 77c1a20 (before Am
 
 Prints counts and question ids only, never a table value. Run: python recompute.py <project folder>
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
 import collections
 import json
 import math
 import re
 import subprocess
-import sys
 from decimal import ROUND_HALF_EVEN, Decimal
-from pathlib import Path
 
 import jsonschema
 

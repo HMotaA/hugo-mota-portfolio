@@ -201,7 +201,7 @@
   },
   "tests/test_suppress.py": {
    "PT011": 2,
-   "PT018": 10
+   "PT018": 9
   },
   "tests/test_target2018.py": {
    "PT001": 1,

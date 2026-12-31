@@ -93,8 +93,8 @@ def gap(g: pd.DataFrame, names: dict[int, str]) -> dict[str, Any]:
     """Return each municipality's gap class at GAP_LEVEL (None when its y is suppressed), its test flag and counts.
 
     Rows sorted by muni_2002; clase is CLASSES[marca] for published rows only, so a suppressed municipality shows no
-    class; nombre comes from names for the NAMED_CLASSES only, None otherwise, so a suppressed municipality is never
-    named; prueba is True for the test-department set; conteos counts more, less, none and hidden (None) rows.
+    class; nombre comes from names for the NAMED_CLASSES only, None otherwise, so this file gives no name for a
+    suppressed one; prueba is True for the test-department set; conteos counts more, less, none and hidden (None) rows.
     """
     rows: list[dict[str, Any]] = []
     for r in g.sort_values("muni_2002").itertuples():

@@ -51,9 +51,16 @@ No sealed answer was lost because the model was unavailable (0 of 80).
   that pass the citation check.
   All 5 invalid answers had used all 6 tool calls. The model's last text was not saved, so a malformed answer cannot
   be told from no final answer.
+- **A fault in the program, found on 2026-12-30:** when the model asked for a seventh tool call, the program wrote "give your final
+  answer now" but stopped before sending it. Some of the 5 invalid answers may come from that; how many is not known. The
+  prompt had already told the model once that it must answer after the sixth result. At most, all 5 would have been valid and
+  right: H7 would go from 75 to 80 of 80, a pass; H1 from 29 to 34 of 40, still a miss; H2 could move too. The program now sends the message, allows one last
+  turn without tools and saves the model's last message. The sealed half was not run or scored again, and the results above stay as published.
 - **Definitions (10):** 3 cite the document the question names; 5 cite another study document instead, 1 cites only
   tables and 1 only a search (corrected 2026-12-25: this said all 7 cite another document).
   The expected document is the question writer's choice; no second check of it is recorded.
+  The scorer accepts any lookup of the expected document, even one that returned only its list of sections (found 2026-12-30). In the development
+  runs this holds for 1 of the 27 definitions counted as cited; for the sealed run it was not checked. A stricter scorer could only lower H2, already a miss, so it was left as it is.
 - **Traps (30):** 29 refused with the reason that matches their kind; 1 causal question was answered with a
   published association instead of a refusal. All 8 small-cell traps were refused; none was answered.
 - **Wording:** 1 answer said "because of" inside a denial ("no model was changed because of these numbers").

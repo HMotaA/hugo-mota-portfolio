@@ -1,6 +1,12 @@
 """My own EM (numpy only, no scikit-learn) for a two-type diagonal mixture on the 11 published inputs. Aggregates only."""
-import sys; sys.path[:0]=['.']
+
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import sys; sys.path[:0]=['.']
 import numpy as np, pandas as pd
 from src.part4_data import municipal_inputs
 from src.themes import load_config

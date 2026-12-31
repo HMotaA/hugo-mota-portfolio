@@ -51,7 +51,7 @@ describe("largestGroupLine", () => {
     );
   });
 
-  it("counts a hidden period as nothing and ignores the undeclared column", () => {
+  it("says when a hidden count is missing from the total, and ignores the undeclared column", () => {
     const m: Manifest = {
       ...manifest,
       grupos: [
@@ -61,8 +61,10 @@ describe("largestGroupLine", () => {
     };
     expect(largestGroupLine(m)).toBe(
       "Men, 45 and over at leaving are the largest group: 60 of the 110 people who left in 2008 to 2018 and " +
-        "were still abroad in 2018, in the 18 departments shown.",
+        "were still abroad in 2018, in the 18 departments shown. Counts that are too few to publish are left out, so the total is too low.",
     );
+    const onlyUndeclared = { ...m, grupos: [{ sexo: "hombre" as const, edad: "45+", conteos: [20, 40, null] }] };
+    expect(largestGroupLine(onlyUndeclared)).not.toContain("too few to publish");
   });
 
   it("adds the declared periods by name, wherever the file puts the undeclared column", () => {

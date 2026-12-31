@@ -55,12 +55,12 @@ export function missedBars(nota: string): [number, number] | null {
 /** The line over the tickets: how many answers, where they come from and how the run did against its bars. */
 export function deskLine(desk: Desk): string {
   const bars = missedBars(desk.nota);
-  const run = `These ${desk.respuestas.length} answers were recorded from the one sealed run of the study's assistant (a local AI model, run once on questions kept closed until then)`;
+  const run = `Not a live assistant: these ${desk.respuestas.length} answers were recorded from the one sealed run of the study's assistant (a local AI model, run once on questions kept closed until then)`;
   const names = listWords(desk.barras_fallidas.map((b) => BAR_WORDS[b] ?? b));
-  const missed = bars ? `, which missed ${bars[0]} of the ${bars[1]} bars set before it ran (missed: ${names})` : "";
+  const missed = bars ? `, which missed ${bars[0]} of the ${bars[1]} bars set before it ran (missed: ${names}). Always refusing would have passed four of the seven. A fault in the program may explain some of the 5 answers without a valid format` : "";
   const reworded = desk.respuestas.filter((a) => plainText(a.question) !== a.question).length;
-  const questions = reworded > 0 ? ` This changes ${reworded} of the questions too.` : "";
-  return `${run}${missed}. They were chosen from the 60 of 80 answers that passed every automatic check, and each one is shown as recorded, except where it is marked “Reworded”: there, database queries and Spanish field names are put in plain words, a Spanish check status is translated, and a document section goes by its name.${questions} The 20 that failed are not shown.`;
+  const questions = reworded > 0 ? ", sometimes in the question too" : "";
+  return `${run}${missed}. The answers shown come from the 60 of 80 that passed every automatic check; the 20 that failed are not shown. Answers marked “Reworded” have field names and queries put in plain words${questions}.`;
 }
 
 /** Where a source points: page and check status for a printed cell, the tables a query read, or the section's name. */

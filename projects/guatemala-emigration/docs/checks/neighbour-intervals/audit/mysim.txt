@@ -1,0 +1,15 @@
+real, seconds 1.9280591011047363
+dist_capital_km 0.627 0.2682 15
+dist_frontera_mx_km -0.18 0.3013 15
+Identity__maya -0.15 0.2077 13
+Identity__idioma_maya -0.409 0.252 13
+Urban__urbana -0.224 0.0876 13
+emig_previa_1992_2002_pct 0.199 0.2077 12
+Age 0.043 0.0931 12
+Education 0.247 0.1361 12
+Farm 0.064 0.0786 10
+Labour 0.101 0.0885 12
+Housing -0.205 0.1342 11
+Services 0.164 0.1164 12
+icar datasets 1676 errors 0 any false after Holm 1.55% (1.1-2.3) mean single rejection 3.46 {'dist_capital_km': np.float64(3.2), 'dist_frontera_mx_km': np.float64(4.1), 'Identity__maya': np.float64(3.3), 'Identity__idioma_maya': np.float64(4.5), 'Urban__urbana': np.float64(4.1), 'emig_previa_1992_2002_pct': np.float64(5.5), 'Age': np.float64(2.3), 'Education': np.float64(3.3), 'Farm': np.float64(2.6), 'Labour': np.float64(2.8), 'Housing': np.float64(2.9), 'Services': np.float64(2.9)}
+exp150 datasets 1676 errors 0 any false after Holm 9.90% (8.6-11.4) mean single rejection 6.23 {'dist_capital_km': np.float64(21.7), 'dist_frontera_mx_km': np.float64(18.1), 'Identity__maya': np.float64(2.6), 'Identity__idioma_maya': np.float64(3.3), 'Urban__urbana': np.float64(3.5), 'emig_previa_1992_2002_pct': np.float64(5.1), 'Age': np.float64(1.7), 'Education': np.float64(3.6), 'Farm': np.float64(2.9), 'Labour': np.float64(4.9), 'Housing': np.float64(4.4), 'Services': np.float64(2.9)}

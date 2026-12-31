@@ -12,7 +12,7 @@ No interval crosses 1 that did not before, and no Holm verdict changes.
    0.034.
 3. **No condition passes when its slope may differ by department,** now for all 12 and not only for the three published.
 
-Descriptive, computed after Part 4's results. Rule: `RULE.md`, committed before any fit of this check. It was not blind:
+Descriptive, computed after Part 4's results. Rule: `RULE.md`, committed before any fit of this check (public copy made on 2026-12-28; the public history was condensed, so it cannot show that order, [why](../../../CHANGELOG.md#2026-12-27-about-this-days-history)). It was not blind:
 the published numbers had been read. 18 development departments only.
 
 ## 1. The main run
@@ -56,8 +56,7 @@ the published numbers had been read. 18 development departments only.
 
 - **The association differs most between departments for Mayan language, education and Maya identity:** letting the
   slope vary improves the score by 15.0, 12.2 and 10.1 units. For the other conditions the gain is 4.0 or less.
-- **The two zeros are real, not a lost variance.** Both starts end there, and holding the spread at 0.3 lowers the score
-  by 0.5 and 0.7 units.
+- **The two zeros are real, not a lost variance.** Both starts end there, and holding the spread at 0.3 lowers the score by 0.5 and 0.7 units (printed by the script, not saved).
 - **Earlier emigration is not read,** by the rule: it has one value per department, so its slope takes over the
   department effect, whose SD falls to 0.
 
@@ -134,7 +133,7 @@ urban share 0.66 and, with its slope, 0.79.
 
 ## 5. Part 2, asked afterwards
 
-Rule: `RULE-part2.md`, committed before these fits. Results: `docs/results-part2.md`, "Does the urban share hang on one department?";
+Rule: `RULE-part2.md`, committed before these fits (public copy condensed too). Results: `docs/results-part2.md`, "Does the urban share hang on one department?";
 `part2.csv`, `part2_views.csv`, `part2.json`.
 
 - **The same department** moves Part 2's urban share most: −0.29 becomes −0.19 (−0.34 to −0.04) and Holm p goes from 0.0005 to 0.13.

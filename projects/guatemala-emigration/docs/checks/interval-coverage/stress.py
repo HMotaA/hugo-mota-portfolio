@@ -7,12 +7,16 @@ Descriptive, computed after. Plan, rules and seeds: the second addendum in PLAN.
 Simulated data are never written; <scratch> holds one row of estimates per simulated dataset.
 """
 
-import json
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plain_errors  # noqa: E402, F401 - a missing file or argument is told in one line
+
+import json
 import time
 from concurrent.futures import ProcessPoolExecutor
 from functools import cache
-from pathlib import Path
 
 sys.path[:0] = [".", str(Path(__file__).parent), "docs/checks/urban-shape"]
 import extend  # noqa: E402
@@ -394,6 +398,7 @@ def joint_tables(got: np.ndarray, arm: str, real: np.ndarray, terms: list[str]) 
 
 def table(folder: Path) -> None:
     """Write coverage_stress.csv (six intervals per arm and true slope) and holm.csv (the 12 together)."""
+    plain_errors.files(folder, "*_[0-9][0-9][0-9].npy")  # stop before the tables are written
     rows = []
     for arm, (model, _, _, which) in ARMS.items():
         for b in which:

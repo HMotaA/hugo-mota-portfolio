@@ -12,7 +12,7 @@ Marks: **[R]** read from a source, **[C]** computed in `undercount.py`, **[A]** 
 **Mismatches:** the window is 2010–2018, because the table's break is 2010. Entry year is not departure year. US figures cover all of 2018, the census only to July–August. Both sides omit returns and deaths. "Missing" mixes whole households, non-reporting and lost dates.
 
 **Dated note, 2026-12-26, reworded 2026-12-28: against one US survey, the loss is uneven by sex.** The shares above are for men and women together. Set against the US survey of 2018, the census lists about 74 men and 27 women for every 100 who had entered in 2008–2018 (73 and 28 with the share of women that UNDP gives for all 22 departments), more uneven than the Mexican census of 2000,
-the most uneven loss documented here before. Among people whom households listed as having left in 2008–2017 and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference. ([Outside sources](../external-validation/README.md), [households that left whole](../whole-households/README.md).)
+the most uneven loss documented here before. Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018), 0.29 in the published rates (2008–2017). One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns from Mexico and a remittance survey, each taken whole, do not clearly: 0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference. ([Outside sources](../external-validation/README.md), [households that left whole](../whole-households/README.md).)
 
 ## Could it explain the urban finding?
 
@@ -22,7 +22,7 @@ An even loss changes nothing; only a loss that differs by place does. For equal 
 |---|---|---|---|
 | 20% | 11% | 29% | 18 points |
 | 30% | 22% | 38% | 16 points |
-| 50% | 44% | 56% | 11 points |
+| 50% | 44% | 56% | 11 points (before rounding) |
 
 Carried from fully rural to fully urban, cities would record one third of the rural rate [C].
 

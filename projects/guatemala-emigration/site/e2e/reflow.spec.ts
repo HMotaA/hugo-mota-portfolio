@@ -52,30 +52,34 @@ const TEXT_SPACING =
   "* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }" +
   "p { margin-bottom: 2em !important; }";
 
-for (const w of [320, 375]) {
-  test(`with text spacing at ${w} px the tables scroll in named regions and the page does not`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: w, height: 720 });
-    await page.goto("/");
-    await expect(page.locator(".findings-table tbody tr")).toHaveCount(4);
-    await page.getByRole("button", { name: "Show the figures as a table" }).click();
-    await expect(page.locator("#map-table table")).toHaveCount(5);
-    await page.addStyleTag({ content: TEXT_SPACING });
-    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(over).toBe(0);
-    for (const name of [/^The four associations/, /by department \(/, /by year of leaving/, /^The lines/, /against the 2002 prediction/, /^Municipalities with/]) {
-      const region = page.getByRole("region", { name });
-      await expect(region.getByRole("table")).toHaveCount(1);
-      // Only a table that scrolls takes the focus, which a keyboard needs to scroll it.
-      await expect
-        .poll(() => region.evaluate((el) => el.scrollWidth > el.clientWidth === (el.getAttribute("tabindex") === "0")))
-        .toBe(true);
-    }
-    // The findings table stacks on phones; the table of years is the one that still scrolls.
-    const lines = page.getByRole("region", { name: /^The lines/ });
-    expect(await lines.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
-    await lines.focus();
-    await expect(lines).toBeFocused();
-  });
-}
+test.describe("with a reader's own text spacing", () => {
+  // The site's policy (dist/_headers) refuses styles from elsewhere; a browser adds its reader's own all the same.
+  test.use({ bypassCSP: true });
+  for (const w of [320, 375]) {
+    test(`with text spacing at ${w} px the tables scroll in named regions and the page does not`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: w, height: 720 });
+      await page.goto("/");
+      await expect(page.locator(".findings-table tbody tr")).toHaveCount(4);
+      await page.getByRole("button", { name: "Show the figures as a table" }).click();
+      await expect(page.locator("#map-table table")).toHaveCount(5);
+      await page.addStyleTag({ content: TEXT_SPACING });
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(over).toBe(0);
+      for (const name of [/^The four associations/, /by department \(/, /by year of leaving/, /^The lines/, /against the 2002 prediction/, /^Municipalities with/]) {
+        const region = page.getByRole("region", { name });
+        await expect(region.getByRole("table")).toHaveCount(1);
+        // Only a table that scrolls takes the focus, which a keyboard needs to scroll it.
+        await expect
+          .poll(() => region.evaluate((el) => el.scrollWidth > el.clientWidth === (el.getAttribute("tabindex") === "0")))
+          .toBe(true);
+      }
+      // The findings table stacks on phones; the table of years is the one that still scrolls.
+      const lines = page.getByRole("region", { name: /^The lines/ });
+      expect(await lines.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+      await lines.focus();
+      await expect(lines).toBeFocused();
+    });
+  }
+});

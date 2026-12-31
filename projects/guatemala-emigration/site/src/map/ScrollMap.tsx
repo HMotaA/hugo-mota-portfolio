@@ -10,6 +10,8 @@ import { mapSteps } from "./steps";
 import { useMapData } from "./useMapData";
 
 export const ECOLOGICAL = "These are municipal patterns, not facts about any person or household.";
+// Beside figures of people and households, where the line above alone would be wrong: those are not municipal patterns.
+export const GROUPS = "The figures here for people and households describe groups, not any one person or household, and not why they left.";
 export const REPO = "https://github.com/HMotaA/hugo-mota-portfolio";
 
 // The observer reports a step again each time another twentieth of it comes into view or leaves it.

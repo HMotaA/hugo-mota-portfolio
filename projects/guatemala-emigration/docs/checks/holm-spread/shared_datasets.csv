@@ -1,0 +1,5 @@
+setting,intervals,datasets,figures_compared,percent_within_0.01,largest_difference,datasets_with_the_same_answer,with_a_finding
+plain,published,50,1200,100.0,0.0,50,9
+plain,recommended,50,1200,100.0,0.0001,50,1
+hard,published,50,1200,100.0,0.0,50,21
+hard,recommended,50,1200,100.0,0.0002,50,4

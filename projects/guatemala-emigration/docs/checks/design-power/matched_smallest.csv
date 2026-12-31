@@ -1,0 +1,31 @@
+change,target,largest_tried,departments_needed
+today,as_simulated,240,56.7164
+today,wide_low,240,22.7
+today,low,240,37.5912
+today,published,240,69.1228
+today,high,240,135.4386
+today,wide_high,240,
+twice the municipalities,as_simulated,80,44.507
+twice the municipalities,wide_low,80,18.9756
+twice the municipalities,low,80,28.4
+twice the municipalities,published,80,54.3529
+twice the municipalities,high,80,
+twice the municipalities,wide_high,80,
+four times the municipalities,as_simulated,80,39.322
+four times the municipalities,wide_low,80,18.0
+four times the municipalities,low,80,22.8
+four times the municipalities,published,80,50.5263
+four times the municipalities,high,80,
+four times the municipalities,wide_high,80,
+second period,as_simulated,80,53.76
+second period,wide_low,80,21.0857
+second period,low,80,35.1471
+second period,published,80,61.8182
+second period,high,80,
+second period,wide_high,80,
+own history as baseline,as_simulated,80,32.8571
+own history as baseline,wide_low,80,18.0
+own history as baseline,low,80,18.0
+own history as baseline,published,80,18.973
+own history as baseline,high,80,29.7867
+own history as baseline,wide_high,80,58.9796

@@ -3,96 +3,98 @@
 **Question:** which 2002 conditions of a municipality went with more emigration in 2008–2018, beyond what
 earlier emigration predicts?
 
-**Answer: knowing those conditions did not predict emigration detectably better than the department's earlier emigration alone.**
+**Answer: no condition is firmly established. More urban municipalities had less emigration, but that link is only suggestive: part of it rests on one department. Models built on 2002 conditions
+did not predict emigration detectably better than the department's earlier emigration alone, itself a weak guide.**
 
-- **How sure:** not settled. With 18 departments, a real gain could be missed. In 4 more, kept as a test, one model beat earlier emigration by
-  more than the bar set in advance. If no model were really better, some model would still pass that bar in 30% to 63% of groups of 4, so this
-  questions the answer only weakly and names no winner. The yardstick is weak too (finding 1).
-- **Firmest link:** more urban municipalities had less emigration. Only suggestive: part of it rests on one department.
-- **Where:** 4.03% of households had someone who left in 2008–2018 and was still abroad in 2018, by department from 0.73% in
-  Sacatepéquez to 11.28% in Huehuetenango (published municipalities of all 22).
-- **Who:** men aged 15–29 left at about 0.4% a year, roughly four times the rate of women of the same age, among those
-  listed by households in 18 departments. Outside sources disagree on that gap's size (finding 5).
-- **Missing:** households that left entirely and people who came back, so shares are probably too low.
-- **Why trust it:** rules were committed before the results they judge; exceptions are disclosed. AI read the 2002 tables from a scan; no AI reader was accurate enough
-  alone, so values are checked against the report's printed totals.
+- **How sure:** not settled. With 18 departments, a real gain could be missed. In 4 test departments one model passed the bar set in advance, but by chance alone
+  some model passes in 30% to 63% of groups of 4: weak evidence. The yardstick is weak too: a municipality's own
+  2002–2007 record does better (exploratory, finding 1).
+- **Where:** of households still in Guatemala in 2018, 4.03% had someone who left in 2008–2018 and was still abroad: a share of households, not people.
+  By department: 0.73% in Sacatepéquez to 11.28% in Huehuetenango (published municipalities of all 22). Households listed 180,356
+  people who left in those years, and 12,368 with no year; probably an undercount. Destination was never asked.
+- **Who:** in 18 departments, households listed men aged 15–29 as leaving at about 0.4% a year, roughly four times the rate of women of the same age. One US survey points to a narrower gap, returns from the United States to a wider one (finding 5).
+- **Missing:** people who came back, and households that left entirely, so shares are probably too low. Set against one US survey, the census
+  misses 17% to 57% of Guatemalans who arrived in the United States in 2010–2018 and still lived there, depending on assumptions; this is not about
+  all emigrants.
+- **Why trust it:** the rules of the four parts were committed before the results they judge; exceptions are disclosed. For 11 later checks (26 to 29 December)
+  and those of 30 December, the public history cannot show that order ([why](CHANGELOG.md#2026-12-27-about-this-days-history)). AI read the scanned 2002 tables; no reader was accurate enough
+  alone, so values are checked against printed totals.
   **[Review it in 5 minutes](docs/REPRODUCE.md#review-it-in-5-minutes).**
 
-Every finding is an association between places or groups, never a cause, a fact about a person or household, or a trait of the
-people who left. **Status:** results for all four parts; website not online.
+Findings are associations between places or groups, never causes, facts about a person or household, or traits of those who left. **Status:** results for all four parts; website not online.
+
+By Hugo Mota, Senior Product Manager. Qwen, a local AI model, wrote most of the main code until 26 December 2026. Claude Code, another AI, wrote
+the plans and tests, judged every Qwen result, and has written all new code since ([how](docs/how-the-coder-was-judged.md)).
 
 ## What we found
 
-**Words:** *Test* departments: the 4 kept aside, opened once for the prediction and once for Part 4 (people). *Development*: the other 18,
-on which models were built. *Points*: percentage points of the share of households with someone who left. *Holm*: corrects for testing many
-conditions. *Spatial term*: lets neighbouring municipalities resemble each other. *Leaving out departments*: an interval built from the
-spread of 18 refits, each without one (a jackknife). *Boosting*: many small decision trees. *Computed after*: once results were seen.
+**Words:** *Parts*: 1, prediction (finding 1); 2, conditions (2); 3, types (3, 4); 4, people (5). *Test* departments: the 4 kept aside, opened once for the prediction and once for Part 4. *Development*: the other 18, used to build models. *Points*: percentage points of households with someone who left. *Holm*: corrects for many tests. *Spatial term*: lets neighbours resemble each other. *Leaving out departments*: an interval from 18 refits, each without one (a jackknife). *Boosting*: many small decision trees. *Computed after*: once results were seen.
 
 ### 1. No model based on 2002 conditions predicted detectably better than earlier emigration
 
-Each model predicted departments it had not seen ([prediction](docs/results-prediction.md)). The baseline, the department's 1992–2002 emigration
-alone, missed by 3.45 points on average. The best model gained 0.32 points (95% interval −0.13 to +0.72); the rule asked for 0.5.
+Each model predicted unseen departments ([prediction](docs/results-prediction.md)). The baseline, the department's 1992–2002 emigration alone, missed by 3.45 points on average. The best model gained 0.32 points (95% interval −0.13 to +0.72); the rule asked for 0.5.
 
 - **The baseline is weak too:** against one national rate it was 0.56 points better, 95% interval −0.02 to 1.11.
-- **What the test could see:** it finds a real gain 4 times in 5 only from 0.70 to 1.31 points, depending on the model (computed after).
+- **What the test could see:** it finds a real gain 4 times in 5 only from 0.70 to 1.31 points, depending on the model (computed after; the low end is optimistic).
+  In [simulations](docs/checks/design-power/README.md), if conditions act in a simple, straight-line way (computed after), a gain of 1.5 points would probably have been found and one of half a point
+  in roughly 3 to 4 of 10 cases; for 1 point the answer runs from under half to nearly always, depending on assumptions. So the result argues against a large, simple gain, not against a small one, nor against one that comes only from conditions in combination (there, 1 point would be found in roughly 1 to 4 of 10 cases).
 - **It is fragile** (exploratory): without one of the 18 departments, boosting, refitted, gains 0.73 points
   (0.1 to 1.2) and passes the rule. That shows too little data, not a winner.
-- **The 4 test departments question it, but weakly:** there, boosting did better by 0.79 points, over the bar;
-  chance alone passes it in 30% to 63% of groups of 4 ([computed after](docs/checks/committee/README.md)).
-- **A municipality's own record does better** (exploratory, computed after): its share for 2002–2007 would
-  miss by 2.04 points instead of 3.45. It comes from the same 2018 census, so it is not a forecast. Uneven reporting
-  could explain part of the gain, roughly a fifth at the unevenness the census suggests.
-- **With that record known, the 2002 conditions do add** (exploratory, computed after): a model with both does 0.64 points better than the
-  record alone (0.35 to 0.94), over the bar. It is still not a forecast, and reporting that is uneven along those conditions could look the same.
+- **The 4 test departments question it, but weakly:** there, boosting gained 0.79 points, over the bar; chance alone passes it in 30% to 63% of groups of 4 ([computed after](docs/checks/committee/README.md)).
+- **A municipality's own record does better** (exploratory, computed after; not a forecast): its share for 2002–2007 would
+  miss by 2.04 points instead of 3.45. Uneven reporting could explain part of it, roughly a fifth at the unevenness the census suggests.
+- **With that record known, the 2002 conditions do add** (same limits): a model with both does 0.64 points better than the
+  record alone (0.35 to 0.94), over the bar. Reporting uneven along those conditions could look the same.
 
 ### 2. The urban share is the firmest association, still only suggestive, and leans on one department
 
-Within a department, municipalities with a 20-point higher urban share had about 20% lower odds of a household with a recent
-emigrant ([Part 2](docs/results-part2.md)). When the association may differ by department, the odds are about 15% lower (1% to 27%).
-**That assumes no gap between town and country in reporting:** if 20 points more urban meant 1% fewer recorded, the interval would include no
-association. Two rough outside sources suggest 3% to 8%.
+Within a department, a 20-point higher urban share went with about 20% lower odds of a household with a recent emigrant ([Part 2](docs/results-part2.md)). When the association may differ by department, the odds are about 15% lower (1% to 27%).
+That interval's end near 0 is not firm: with 135 [planted misreads](docs/checks/misread-stress/README.md) it includes 0 in 50 of 600 sets. By the pre-registered rule, the finding changed in none.
+**That assumes equal reporting in town and country:** if 20 points more urban meant 1% fewer recorded, the interval would reach
+"no association". Two rough outside sources suggest 3% to 8%.
 
 Four conditions passed the first rule; later checks narrow them:
 
-| 2002 condition | Emigration was | Holm, 12 conditions, published intervals | With a spatial term | Interval, leaving out departments |
+| 2002 condition | Emigration was | Holm, 12 conditions, published intervals | With a spatial term | Interval excludes "no association" with each department left out? |
 |---|---|---|---|---|
-| Urban share | lower | survives | holds | excludes no association |
-| Earlier emigration (between departments) | higher | survives | loses its signal | excludes no association |
-| Education | higher | does not survive | holds with one of two ways to define neighbours | includes no association |
-| Distance to the Mexican border | lower | does not survive | loses its signal | includes no association |
+| Urban share | lower | survives | holds | yes |
+| Earlier emigration (between departments) | higher | survives | loses its signal | yes |
+| Education | higher | does not survive | holds with one of two ways to define neighbours | no |
+| Distance to the Mexican border | lower | does not survive | loses its signal | no |
 
 - **Not adjusted for a municipality's own past.** With its 2002–2007 record held fixed (exploratory, 2018 census),
-  the urban share keeps its association (13% lower odds, 8% to 17%), the border distance halves and education changes sign.
+  the urban share keeps its association (20 points more urban: 13% lower odds, 8% to 17%), the border distance halves and education changes sign.
 - **What the table cannot rule out:** an unmeasured condition could explain the whole urban gap. In [simulations](docs/checks/committee/README.md)
-  with two such conditions, the urban share still passed the spatial check 93% to 100% of the time; with a third, 59%. If associations differ by department, the Holm
-  column reports a finding in 22% to 46% of simulations where nothing is there.
-- **Destination was never asked:** the border row mixes moves to Mexico and to the United States.
-- **Leaving out departments,** all four intervals widen and none survives Holm (computed after). Per 2002 resident, all four
-  include no association.
+  with two such conditions, the urban share still passed the spatial check, with neighbours drawn in two ways, 91% to 100% of the time; with a third, 59% with the first way. If associations differ by department, or neighbours are alike, the Holm
+  column, built on the published intervals, reports a finding in 22% to 46% of simulations where the average association is zero; [the rate depends on the spread assumed and on how alike neighbours are](docs/checks/holm-spread/README.md).
+- **The border row** mixes moves to Mexico and the United States.
+- **Leaving out departments,** all intervals widen and none survives Holm (computed after). Per 2002 resident, none has a clear direction.
+- **Allowing for alike neighbours, no condition passes Holm** (added 2026-12-31, exploratory, computed after, [check](docs/checks/neighbour-intervals/README.md)). The urban share's interval excludes 0 with all three kinds
+  of neighbours tried, narrowly; earlier emigration and the border distance include 0; education and the distance to the capital each exclude 0 with one kind only. In simulations these intervals
+  hold only in part when neighbours are alike in ways they do not assume. The range to use stays the 1% to 27% above.
 - **One department carries part of it** (computed after): without it, the odds are about 13% lower (3% to 23%), not 20%, and the urban share no
-  longer survives Holm (p = 0.13). It still excludes no association. Earlier emigration survives Holm in each of the 18 refits.
+  longer survives Holm with the published intervals (p = 0.13). With the same intervals, earlier emigration passes Holm in each of the 18 refits.
 - **Part 4's model of people points the same way,** but on the same census, so it is not a second confirmation. The urban share passes Holm there
   only if it is the same in every department (0.71, p = 0.005; [corrected on 2026-12-26](docs/checks/part4-variance/README.md), this said p =
-  0.17), which is [unlikely](docs/checks/part4-coverage/README.md). It rests on the same department
-  ([check](docs/checks/part4-jackknife/README.md)).
+  0.17), which is [unlikely](docs/checks/part4-coverage/README.md). It rests on the [same department](docs/checks/part4-jackknife/README.md).
 
 ### 3. Municipalities do not fall into stable types
 
-No number of types passes the rule ([Part 3, municipalities](docs/results-part3-municipios.md)). Its fallback, 2 types, is unstable.
+No number of types passes the rule; its fallback, 2 types, is unstable ([Part 3](docs/results-part3-municipios.md)).
 
 - **The gap between the two:** one had 2.1 times the other's share of households with an emigrant (95% interval 0.91 to 3.61, resampling
-  departments), so the data cannot rule out no gap. Without some departments, types change: do not read its size (computed after).
+  departments), so there may be no gap. Without some departments, types change: do not read its size (computed after).
 - **Corrected 2026-12-26:** a better 2-type split exists (ratio 2.28, 0.98 to 3.74). It is not stable either: in 7 of 18 refits without one
   department the first is best again.
-- **The gap map** flags 33 of 331 municipalities with more or less emigration than 2002 conditions predicted, about what a 90% interval flags
-  by chance: "less" in 11 of Alta Verapaz's 16 (one department-wide difference, not 11 findings), "more" mostly in the western highlands (12 of 15).
-- **Its model** missed calibration limits (slope 0.70, limits 0.8 to 1.2). The site hides 8 of the 33: counts too small to show.
+- **The gap map** flags 33 of the 331 municipalities of 2002 with more or less emigration than 2002 conditions predicted, about what a 90% interval flags
+  by chance: "less" in 11 of Alta Verapaz's 16 (one department-wide difference, not 11 findings), "more" mostly in the western highlands.
+- **Its model** missed calibration limits (slope 0.70, limits 0.8 to 1.2). That reading stays the answer. With the map's neighbours drawn again
+  ([computed after](docs/checks/fold-graph/README.md)) the model is calibrated in 4 of 4 runs and still beats the baseline in none (main run: 0.20 points, −0.13 to 0.52). The new slope is loosely known (0.87, 0.25 to 1.28), and the runs share most of their data, so this is close to one result. The new graph's advantage over the published one comes from one fold; over the others together it is slightly worse. The study's own record from before any prediction ([D-20](docs/data-decisions.md)) points to the published reading, though the rule does not say it. The site hides 8 of the 33 (small counts).
 
-### 4. Large households with young children had an emigrant about twice as often, but only by one way of counting
+### 4. Household size gives no firm answer: it changes with the way of counting
 
-The type with the largest households had an emigrant in 7.2% of them (4.1% to 10.7% when whole departments are resampled). In all
-18 development departments it was 3.83% ([Part 3, households](docs/results-part3-households.md)). It is one of 3
-types; 99% of these households have 5 or more people.
+The type with the largest households, one of 3, had an emigrant in 7.2% of them (4.1% to 10.7%, resampling departments), against
+3.83% in all 18 development departments ([Part 3, households](docs/results-part3-households.md)). 99% of them have 5 or more people.
 
 - **It depends on the count:** the 7.2% counts emigrants back into their household. Without that, the type's share is 3.95%, and in
   Part 4 the size association reverses.
@@ -100,35 +102,34 @@ types; 99% of these households have 5 or more people.
 
 ### 5. Men aged 15–29 left at about 0.4% a year in 2008–2017 as households listed them, and probably more
 
-These are people still abroad in 2018 ([Part 4](docs/results-part4.md)).
+People still abroad in 2018 ([Part 4](docs/results-part4.md)).
 
-- **Fewer women than men left, by an uncertain margin** (computed after). Among people whom households listed as having left in 2008–2017
-  and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model, 0.29 in the published rates. One US survey points
-  to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse
-  there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns and a remittance
-  survey, each taken whole, do not clearly: 0.10 to 0.31. We lean towards the US survey, a judgement: it counts people living there, while
-  arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that
-  left whole explain the difference. Average department: 0.25 (0.19 to 0.34). Recalibration moves 0.23 to 0.29.
-  ([Sources](docs/checks/external-validation/README.md), [households](docs/checks/whole-households/README.md))
+- **Fewer women than men left, by an uncertain margin** (computed after). Among people whom households listed as having left and still being
+  abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018). Outside sources, which do not count the same people, give 0.10 to 0.59: a wider gap or a
+  narrower one. We lean towards the US survey, which gives a narrower gap (0.45 or 0.59; groups chosen after the figures were read), a judgement. We cannot tell whether
+  households that left whole explain the difference. These are odds, not shares: women were
+  20.7% of listed emigrants aged 10–59 (2008–2017). Recalibration moves 0.23 to 0.29. ([Sources](docs/checks/external-validation/README.md), [households](docs/checks/whole-households/README.md))
+- **The census of 2002 listed a larger share of women** (added 2026-12-30, after the results, from outside sources; no result changes): 42.6% of the 276,215 emigrants listed,
+  against 21.5% of the 150,278 in our 2018 tables (18 departments, left in 2008–2018; UNDP gives 22.5% for all 22,
+  2002–2018). The two forms ask different questions, so the shares cannot be subtracted. Four readings, which can combine, are open and we choose none:
+  emigration became more male; the 2018 form missed more women than the 2002 form; the forms counted different people ("permanently" may exclude temporary
+  workers); or the 2002 split by sex may be wrong. ([Both questions](docs/checks/external-validation/README.md#the-census-of-2002))
 - **No 2002 condition** of the municipality survives Holm when each department is left out (computed after).
 - **On the 4 test departments** the model was calibrated overall (slope 1.04, limits 0.9 to 1.1) and predicted 7.6% fewer departures than
-  observed. By 5-year age band it predicted 12% to 19% fewer for men aged 15–29, and 25% to 32% fewer for women aged 15–24. Those departments'
-  municipal shares had already been opened for the prediction, so they are not a fully unseen test for the municipal level (disclosed after the
-  results). They were scored with the faulty fit described next; not redone.
-- **A fault corrected on 2026-12-26:** the fit behind Part 4 had lost its department effect. The rates by sex and age move by
-  at most 1.2%; the [municipal rows changed](docs/checks/part4-variance/README.md).
-- **The published intervals of these rates are too narrow** (added 2026-12-28, computed after): in simulations they held the true rate about 70%
-  to 80% of the time, not 95%, and 43% for departments like these when a few places are extreme ([check](docs/checks/rates-coverage/README.md)).
-- **A rule changed after the results were seen** (Amendment 1): how the model's scores are turned into yearly rates. Both versions are published.
+  observed. By 5-year age band it predicted 12% to 19% fewer for men aged 15–29, and 25% to 32% fewer for women aged 15–24. Their municipal shares had already been opened for the prediction, so they are not a fully unseen test (disclosed after the results). They were scored with the faulty fit below; not redone.
+- **A fault corrected on 2026-12-26:** Part 4's fit had lost its department effect. Rates by sex and age move at most 1.2%; the [municipal rows changed](docs/checks/part4-variance/README.md).
+- **These rates' published intervals are too narrow** (computed after): in simulations they held the true rate about 68%
+  to 82% of the time, not 95%, and 43% for departments like these with a few extreme places ([check](docs/checks/rates-coverage/README.md)).
+- **A rule changed after the results were seen** (Amendment 1): how model scores become yearly rates. Both versions are published.
 
 ## How far to trust it
 
-- **The census misses many departures.** Against US surveys, its dated records miss 37% to 57% of the matching arrivals of 2010–2018, or
+- **The census misses many departures.** Against one US survey, its dated records miss 37% to 57% of the matching arrivals of 2010–2018, or
   17% to 44% if emigrants with no declared year or not listed are counted. These are ranges over assumptions, not confidence intervals
   ([how](docs/checks/undercount/README.md)).
-- **Exceptions to "rules first"** are disclosed where they occur; the one that changes a headline number is in finding 5.
-- **All four parts were audited afterwards.** Six audit checks stay failed, five because a log is missing or proves
-  nothing. Each is [listed with what may not be claimed](docs/checks/open_fails.json).
+- **Exceptions to "rules first"** are disclosed in place; the one that changes a headline number is in finding 5.
+- **All four parts were audited afterwards.** Six checks stay failed, five because a log is missing or proves
+  nothing ([list, with what may not be claimed](docs/checks/open_fails.json)).
 - **Made late:** three promised sensitivity runs for Part 2 and the prediction, where [the main findings held](docs/results-part2.md), and three
   last outputs. Parts 3 and 4 were not rerun.
 
@@ -136,18 +137,20 @@ These are people still abroad in 2018 ([Part 4](docs/results-part4.md)).
 
 **Reading the scanned 2002 report** ([extraction](docs/results-extraction.md), [reader](docs/results-reader.md))
 
-- **Easy cells:** on a sample whose columns already added up, the local Qwen model misread 2.8% and Claude 2.2%, against a bar of 0.5%.
+- **Easy cells** (a sample whose columns already added up): Qwen misread 2.8% and Claude 2.2%, against a bar of 0.5%.
 - **Hard cells:** Qwen got 151 of 209 right and Claude 150 of 187.
-- **So neither reads alone.** Of 21 misread cells corrected later, 15 broke a printed row total. The other 6 have no row total, and their
-  errors cancelled in the column: a network trained here disagreed, and blind re-readings settled it. 3 more look wrong and are still published (no model uses them).
-- **A network trained on the Mac** misread 28 of 2,500 cells (1.12%), missed its 1.0% bar and is not used.
+- **So neither reads alone.** Of 21 misread cells corrected later, 15 broke a printed row total. The other 6 have no row total and cancelled in the column: a network trained here disagreed, and blind re-readings settled it. 3 more look wrong and stay published (no model uses them).
+- **Then read again.** Claude agents read blind 15,425 of the 15,428 municipal values used for the 18 development departments
+  ([re-read](docs/checks/reread/README.md)); the inputs of the 4 test departments were not part of it. None was found wrong, 2 could not be read,
+  3 were not opened, and all 448 planted errors were caught. All readers are of one model family: a shared misread would not show.
+- **A network trained on the Mac** misread 28 of 2,500 cells (1.12%) against a bar of 1.0%, so it is only a second opinion on those 6.
 
-**"Ask the study"** ([results](docs/results-agent.md)), a local model that answers from the published tables
+**"Ask the study"** ([results](docs/results-agent.md)), a local model answering from the published tables
 
 - **One sealed run of 80 questions:** it passed three bars and missed four: exact numbers (29 of 40), right sources (35 of 45),
-  wording (1 violation, none allowed) and valid answer format (75 of 80).
+  wording (1 violation, none allowed) and valid answer format (75 of 80). A program fault may explain some of those 5.
 - **In context:** always refusing would have passed four bars. Without the 10 table look-ups, exact numbers were 19 of 30.
-- **On the site,** the answers shown are recorded; there is no live demo.
+- **On the site,** answers are recorded, not live.
 
 ## Reproduce
 
@@ -155,21 +158,22 @@ From this folder, with Python 3.14 (and R with `mgcv`):
 
 ```bash
 python3.14 -m venv .venv && .venv/bin/pip install --require-hashes --no-deps -r requirements.txt
-.venv/bin/python -m scripts.reproduce    # refits Part 2 and the prediction, about 30 minutes; prints PASS or differences
+.venv/bin/python -m scripts.reproduce    # refits Part 2 and the prediction; prints PASS or differences
+# about 30 minutes with 9 processes, over an hour with 3 (scripts.reproduce 3)
 ```
 
-[REPRODUCE.md](docs/REPRODUCE.md) lists each report with its command and what came back in a clean clone, and how to build the site. Changes: [CHANGELOG](CHANGELOG.md).
+[REPRODUCE.md](docs/REPRODUCE.md): every report's command, and the site. [CHANGELOG](CHANGELOG.md).
 
-**Not possible from a clone:** Part 3's household tables, Part 4 and a new count of the 2018 data need INE's public 2018 files
-([where to get them](docs/REPRODUCE.md#the-2018-files-from-ine)). The readings of the scan need its page images and the models
-on this Mac. The file with the test departments is not published.
+**Not possible from a clone:** Part 3's household tables, Part 4 and a new count of the 2018 data need
+[INE's public 2018 files](docs/REPRODUCE.md#the-2018-files-from-ine). Reading the scan needs its page images and local
+models. The test departments' file is not published.
 
-## What is real and what is synthetic
+## Real and synthetic
 
-- **Real:** every number in the results docs, from the INE 2002 census report and the 2018 census. Only aggregates of the 2018
-  microdata leave Hugo's Mac. Published tables hide the emigrant counts of 17 small-count municipalities. **Exception:**
+- **Real:** every number in the results docs, from INE's 2002 report and 2018 census. Only aggregates of the 2018 microdata
+  leave Hugo's Mac. Published tables hide 17 municipalities' small emigrant counts. **Exception:**
   the study's input files in `data/derived/` still hold 15 of those counts ([D-35 and D-40](docs/data-decisions.md)).
-- **Synthetic or illustrative, not results:** the test fixtures and the examples in `contracts/examples/`.
+- **Synthetic or illustrative, not results:** test fixtures and `contracts/examples/`.
 
 ## Sources
 

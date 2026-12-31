@@ -1,11 +1,57 @@
-# How many misread 2002 values could remain in the study's inputs
+# How many misread 2002 values remain in the study's inputs
 
-A random sample of the scanned report, read again blind. Rule: [RULE.md](RULE.md), commit 7fd8ecc7, made before any cell was read; the readings
-were committed (0684fbc7) before the script that compares them ran. Local commits, not pushed first. It changes no published value.
+The scanned report read again, blind, in three rounds: a random sample of 1,038 values (2026-12-28), 4,000 more, and then every one that was left (both 2026-12-30).
+It changes no published value.
 
-## Answer
+## Answer, after three rounds
 
-**No error was found in 1,038 cells.** At most about 0.9% of the 15,428 municipal values the study uses could be wrong (95%).
+**No published value was found wrong.** 15,425 of the 15,428 municipal values used for the 18 development departments were read again; two of them have a digit that nobody could read. Three were not opened. The inputs of the 4 test departments were not part of this check.
+
+| Round | Cells read | Wrong | Unsettled | Planted errors caught | Cells read twice that differ |
+|---|---|---|---|---|---|
+| One, random | 1,038 | 0 | 0 | 16 of 16 | none read twice |
+| Two, random | 4,000 | 0 | 0 | 120 of 120 | 0 of 200 |
+| Three, all the rest | 10,387 | 0 | 2 | 312 of 312 | 0 of 533 |
+| **All** | **15,425** | **0** | **2** | **448 of 448** (99.2% to 100%) | **0 of 733** |
+
+- **This is a count, not an estimate.** With all but three values read, no sampling error is left. The count is only as good as the reading.
+- **Two values are unsettled.** Each has one blotted digit that no reader could read, not even in a larger crop. By the rule they count as unsettled, not as right. Our values for them rest
+  on the printed sums, not on a reading: both rows and both columns add up with them, and four other tables print the same total for one of the two.
+- **Three values were not read.** They stand right above rows of a set-aside department that could not be painted out.
+- **The main limit: all readers are of one model family** (Claude), and so are earlier readers. A number that all of them misread as we did is counted here as right, and this check cannot
+  measure how often that happens. "None found" is not "none there".
+
+## How rounds two and three were read
+
+- **Rules:** [RULE-2.md](RULE-2.md) and [RULE-3.md](RULE-3.md), each committed on the author's computer before any cell of its round was read; the readings were committed before they were compared. The public history
+  does not show that order.
+- **Readers:** 36 Claude agents, 10 and 26, each with four batches of 108 slots, saw only a page of instructions and their sheets. Three more read the crops that were cut again. A script went through the tool logs of all 39: none opened anything
+  but its instructions, its sheets and its own answers. The instructions said nothing of planted errors or of cells read twice.
+- **`?` answers:** 13 slots in round two and 56 in round three were cut again, larger, for a new reader. In seven of the 13, two rows showed, and the reader took the one nearest the middle; name and number were ours in all seven. Ten
+  of the 56 stayed `?`.
+- **Thirteen cells of round three did not agree at first.** None showed a wrong published value; two stay unsettled:
+
+| Cells | What happened | Settled by |
+|---|---|---|
+| 9 | **Our cutting script put the brackets in the wrong place:** on or beside a neighbouring column (7), or over two rows (2) | Cut again with the brackets placed from the rest of the table, mixed with 13 cells that agreed; a new reader read our value in all 9 |
+| 2 | The number was ours at once. The printed name stands twice in a row in our file, so the script took it for another row | The new reader read the same name and number |
+| 2 | One digit is blotted | Not settled; the sums agree |
+
+- **The bracket errors are ours, not the readers'.** The boxes of the index sit too far to one side in some rows of tables B3 and D3, and are twice as high as a row in others. In some other slots a wrong
+  place may have gone unseen only because the reader chose the right number.
+- **Round two alone,** compared first as its rule says, bounded the wrong values at 11 of 15,428 (95%, exact hypergeometric). Round three replaces that bound with the count.
+- **One answer was changed by hand:** a reader had turned a `?` into a number without opening the sheet again. It went back to `?`.
+- **The same Claude agent** wrote the two rules and the scripts, compared the readings and gave the verdicts. The coordinating Claude session counted round two again and found the same.
+
+# Round one
+
+A random sample of the scanned report, read again blind. Rule: [RULE.md](RULE.md), commit 7fd8ecc7 on the author's computer, made before any cell was read; the readings
+were committed (0684fbc7) before the script that compares them ran. The public copies of the rule, its amendments and the readings were made on 2026-12-29. The public
+history was condensed, so it cannot show that order ([why](../../../CHANGELOG.md#2026-12-27-about-this-days-history)). It changes no published value.
+
+## Answer of round one
+
+**No error was found in 1,038 cells.** At most about 0.9% of the 15,428 municipal values used for the 18 development departments could be wrong (95%).
 
 | Stratum | Cells | Read | Wrong | Unsettled | 95% interval of the share wrong |
 |---|---|---|---|---|---|
@@ -25,13 +71,14 @@ were committed (0684fbc7) before the script that compares them ran. Local commit
 
 - No input changes, so no finding changes.
 - The bound is on **how many** values could be wrong, not on how far off they are. It does not show that every finding would survive 135 errors.
-- Zero found is not zero errors. In the first stratum an error must also hide from both a column and a row sum, which no error found so far has done;
+  **Added 2026-12-30:** [a later check](../misread-stress/README.md) planted 135 realistic errors and computed the findings again. The four it tested survive; the urban share's interval to quote, which ends at −0.01, is not settled.
+- **After round one only:** zero found is not zero errors. In the first stratum an error must also hide from both a column and a row sum, which no error found so far has done;
   that makes the true share likely lower than the bound, but this sample does not measure it.
 
 ## Earlier emigration, the input of the baseline (added 2026-12-29)
 
 Table 16 gives one share per department, not per municipality. All of it was read for the 18 development departments, blind, under Amendment 2 (commit 8b35d1de; readings
-committed in 87419628 before they were compared). The rows of the 4 set-aside departments were cut out by script and never shown.
+committed in 87419628 before they were compared, a commit that is only on the author's computer). The rows of the 4 set-aside departments were cut out by script and never shown.
 
 - **No error in 72 cells:** 54 shares, and the 18 household totals that turn a share into a rate. Every cell was read, so nothing is left to sampling; as a measure of the
   reading alone, the exact 95% interval is 0% to 5.0%. 12 of 12 planted wrong values were caught, and 12 of 12 cells read twice gave the same value.
@@ -68,8 +115,13 @@ committed in 87419628 before they were compared). The rows of the 4 set-aside de
 Stratified simple random sampling without replacement (Python `random.sample`, seed 20261228); exact two-sided binomial intervals (Clopper-Pearson, `scipy.stats.beta`); for all
 inputs, both sampled bounds at 97.5% (Bonferroni), times their cells; names matched with `difflib.SequenceMatcher`.
 
+**Rounds two and three:** simple random order without replacement (Python `random`, seeds 20261230 and 20261231); exact hypergeometric bound over the finite strata; exact binomial intervals
+(Clopper-Pearson) for planted errors and pairs; for the crops cut again, the row's place from a least-squares plane through the boxes and the column's from a median.
+
 ## Files
 
 `sample.py` draws the sample and cuts the sheets (it needs the PDF, SHA-256 `5ecb14a4`). `sample.csv`: slot, cell, stratum, page, box. `readings.tsv`: the
 name and number read. `compare.py` writes `cells.csv` (reading beside our value) and `summary.json`. `tests/test_reread_check.py` recomputes the table.
 `table16.py` does the same for table 16 (`table16_sample.csv`, `table16_readings.tsv`, `table16_summary.json`): seed 20261229, the study's own baseline (binomial GLM, one department left out).
+Rounds two and three: `sample2.py`, `sample3.py` (draw and cut), `check_batch.py` (the form of a reader's file), `compare2.py`, `compare3.py`; for each round N its `sampleN.csv`, `readingsN/` and
+`summaryN.json`; `cells3.csv` (each reading of round three beside our value); `left_out3.csv` (the three not read), `verdicts3.csv` (the 13 cells, with the reason), `readings3/settled.tsv` (the last reader). `tests/test_reread2_check.py` recomputes the table above.

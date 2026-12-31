@@ -1,0 +1,9 @@
+run,graph,mae_municipio,mae_hogar,pendiente,cobertura_90,calibrado,mejora_vs_b,ic_inf,ic_sup,supera_b
+base,edges dropped (published),3.46,2.53,0.7,0.883,False,-0.01,-0.8,0.57,False
+base,triangulated again (computed after),3.24,2.16,0.87,0.876,True,0.2,-0.13,0.52,False
+sin_divididos,edges dropped (published),3.34,2.34,0.76,0.888,False,0.09,-0.47,0.53,False
+sin_divididos,triangulated again (computed after),3.31,2.17,0.81,0.876,True,0.12,-0.19,0.46,False
+ventana_2009,edges dropped (published),3.26,2.38,0.71,0.883,False,0.03,-0.72,0.59,False
+ventana_2009,triangulated again (computed after),3.06,2.03,0.88,0.88,True,0.23,-0.1,0.53,False
+cota_superior,edges dropped (published),3.88,2.84,0.77,0.883,False,0.08,-0.72,0.7,False
+cota_superior,triangulated again (computed after),3.72,2.49,0.94,0.876,True,0.24,-0.24,0.6,False

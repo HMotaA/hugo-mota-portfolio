@@ -42,6 +42,7 @@ named user for a 15-minute round by 2027-01-06 → portfolio-only.
   municipality codes is **not verified**). Until then, earlier emigration is a department-level input, so it cannot
   separate municipalities in the same department, and anything that works at department level (border distance,
   language region, coffee prices) is mixed into it. If IPUMS has the municipal rate, it replaces the department rate.
+  *Note of 2026-12-30:* the IPUMS sample does carry the question, for single municipalities or, under 20,000 people, groups of neighbours. It has not been used (`docs/data-card.md`).
 
 ## 3. Units, target and data (verified 2026-12-08 unless marked)
 

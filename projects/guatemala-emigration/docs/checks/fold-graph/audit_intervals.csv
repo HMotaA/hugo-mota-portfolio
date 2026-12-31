@@ -1,0 +1,6 @@
+figure,run,estimate,low,high
+"calibration slope, triangulated again",base,0.87,0.25,1.28
+"calibration slope, triangulated again",sin_divididos,0.81,0.23,1.27
+"calibration slope, triangulated again",ventana_2009,0.88,0.27,1.27
+"calibration slope, triangulated again",cota_superior,0.94,0.31,1.32
+"error in points, published minus new",base,0.22,-0.19,0.86

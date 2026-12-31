@@ -1,11 +1,13 @@
 """Part 2's intervals by department: the words in the docs and on the site follow the numbers."""
 
+import importlib.util
 import json
 import subprocess
 import sys
 from pathlib import Path
 
 import pandas as pd
+import pytest
 from scipy import stats
 
 TABLE = Path("docs/checks/cluster-intervals/part2_departments.csv")
@@ -238,3 +240,24 @@ def test_mexican_recording_ratio_applied_to_the_sex_gap() -> None:
     r = part4("part4_departments.csv").loc["sex2"] / (34 / 70)
     text = words("docs/results-part2.md")
     assert f"would give {r['or']:.2f} ({r['or_inf']:.2f} to {r['or_sup']:.2f})" in text
+
+
+@pytest.mark.needs_r
+def test_the_random_slopes_run_and_come_back(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """slopes.R writes one row per model, not one per term: the script stopped there from 2026-12-26 to 2026-12-30."""
+    spec = importlib.util.spec_from_file_location("part2_departments", TABLE.with_suffix(".py"))
+    m = importlib.util.module_from_spec(spec)
+    monkeypatch.setattr(sys, "path", [*sys.path])
+    spec.loader.exec_module(m)
+    two = [t for t in m.own_terms() if t[1] in ("Urban__urbana", "Education")]
+    known = pd.read_csv(TABLE).set_index(["modelo", "termino"]).loc[[t[:2] for t in two]]
+    rest = pd.concat([known["estimado"]] * 18, axis=1)
+    monkeypatch.setattr(m, "own_terms", lambda: two)
+    monkeypatch.setattr(m, "full_and_rest", lambda frame, keys: (known["estimado"], rest))
+    monkeypatch.setattr(m, "HERE", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["part2_departments.py"])
+    m.main()
+    got = pd.read_csv(tmp_path / TABLE.name).set_index(["modelo", "termino"])
+    columns = ["pendiente_aleatoria", "ee_pa", "sd_pendiente", "ic_inf_pa", "ic_sup_pa"]
+    assert len(got) == 2
+    assert (got[columns] - known[columns]).abs().max(axis=None) <= 2e-6
