@@ -74,3 +74,11 @@ The baseline itself uses no municipal value, so no planted error moves it (`docs
   reported as one this test cannot break, not as proven.
 
 Seeds: `numpy` SeedSequence of 20261230, the arm, the number of errors and the repeat. No department, municipality or cell of a planted set is published.
+
+## Amendment 1 (2026-12-30, after the sets of 135 for findings 2 and 3 and ten sets of finding 1 had run and been looked at)
+
+For time only; no definition, threshold, seed or planted value changes.
+- **The Gaussian process** of the remaining sets computes its likelihood with fewer steps, with the same formula (`findings.py`, `QuickGaussianProcess`). On the published data it gives the
+  published predictions within 0.00002 in the 3 folds tried. With 5,400 planted errors, 1 of the 5 fits compared ended at another of the likelihood's peaks and moved a prediction by up to 1.7 points.
+  The run with no planted error is repeated with it.
+- **The order of the arms** changes: finding 1 at 135 errors first, then the curves of findings 2 and 3, then finding 4, then the rest. What the time does not allow is reported as not run.
