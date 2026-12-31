@@ -36,3 +36,10 @@ So the main row can't be a test. What follows is new.
 - **Mechanism:** if few municipalities lose more than half of their neighbours (under 5% in every fold), "holes in the graph" is not offered as the explanation.
 
 **Control.** The same scoring code on the published predictions must give the published row at its printed decimals. If it does not, stop.
+
+## Amendment 1 — 2026-12-30, after the results of all four runs were read
+
+**What happened.** One of the 18 fits of the upper-bound run gave the study's own warning: "random-effect SD near 0, check it with a second search" (`src/fit_check.R`). In the published version of this run one fold had stopped early in the same way (`docs/checks/fit-audit/`). No other fit of the four runs gave a warning.
+
+**Change.** The 18 folds of the upper-bound run are fitted again from the far start of point 1, and read by the same rule: where a prediction moves by more than 0.1 points, the fit with the lower REML is kept, and the page says so. The upper-bound row read before this, with that fit in it: error 3.74 points, gain 0.22 (−0.29 to 0.60), slope 0.92, calibrated.
+The other two sensitivity runs keep one start each.
