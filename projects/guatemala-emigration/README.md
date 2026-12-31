@@ -139,10 +139,10 @@ People still abroad in 2018 ([Part 4](docs/results-part4.md)).
 
 - **Easy cells** (a sample whose columns already added up): Qwen misread 2.8% and Claude 2.2%, against a bar of 0.5%.
 - **Hard cells:** Qwen got 151 of 209 right and Claude 150 of 187.
-- **So neither reads alone.** Of 21 misread cells corrected later, 15 broke a printed row total. The other 6 have no row total and cancelled in the column: a network trained here disagreed, and blind re-readings settled it. 3 more look wrong and stay published (no model uses them).
+- **So neither reads alone.** Of 21 misread cells corrected later, 15 broke a printed row total. The other 6 have no row total and cancelled in the column: a network trained here disagreed, and blind re-readings settled it. 3 more look wrong and stay published (in a test department; no model uses them).
 - **Then read again.** Claude agents read blind 15,425 of the 15,428 municipal values used for the 18 development departments
   ([re-read](docs/checks/reread/README.md)); the inputs of the 4 test departments were not part of it. None was found wrong, 2 could not be read,
-  3 were not opened, and all 448 planted errors were caught. All readers are of one model family: a shared misread would not show.
+  3 were not opened, and all 448 planted errors were caught. Of the 45,146 other published values of those departments, which no emigration model uses, 44,431 were read too: none wrong, 8 unsettled. All readers are of one model family: a shared misread would not show.
 - **A network trained on the Mac** misread 28 of 2,500 cells (1.12%) against a bar of 1.0%, so it is only a second opinion on those 6.
 
 **"Ask the study"** ([results](docs/results-agent.md)), a local model answering from the published tables

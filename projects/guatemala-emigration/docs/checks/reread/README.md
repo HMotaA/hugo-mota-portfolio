@@ -1,7 +1,7 @@
 # How many misread 2002 values remain in the study's inputs
 
 The scanned report read again, blind, in three rounds: a random sample of 1,038 values (2026-12-28), 4,000 more, and then every one that was left (both 2026-12-30).
-It changes no published value.
+It changes no published value. A fourth round read the published values the study does not use ([below](#round-four-the-published-values-the-study-does-not-use)).
 
 ## Answer, after three rounds
 
@@ -97,9 +97,62 @@ committed in 87419628 before they were compared, a commit that is only on the au
 - **The national household count was not read.** It multiplies every rate alike, and the baseline's predictions do not change with it.
 - **Not tried:** errors in two departments at once, and the other models, which also use this input, were not fitted again.
 
+## Round four: the published values the study does not use
+
+**44,431 of 45,146 values were read again (2026-12-30 and 31). None was found wrong; 8 have a digit that nobody could read.**
+
+| Wave | Cells read | Found wrong | Unsettled | Planted errors caught | Cells read twice that differ |
+|---|---|---|---|---|---|
+| 1 | 10,000 | 0 | 2 | 300 of 300 | 1 of 500 |
+| 2 | 10,000 | 0 | 3 | 300 of 300 | 1 of 500 |
+| 3 | 10,000 | 0 | 0 | 300 of 300 | 0 of 500 |
+| 4 | 10,000 | 0 | 2 | 300 of 300 | 0 of 500 |
+| 5 | 4,431 | 0 | 1 | 135 of 135 | 0 of 294 |
+| **All** | **44,431** | **0** | **8** | **1,335 of 1,335** (99.7% to 100%) | **2 of 2,294** |
+
+- **How many could be wrong: at most 8, if every number that the readers read as ours is right.** That is an assumption, not a result. All 44,431 were read, so no sampling error is left and
+  [RULE-4.md](RULE-4.md) gives no interval.
+- **What would break the assumption:** all readers are of one model family (Claude), like earlier readers of this report. A mistake that they share with us would not show, and this check cannot measure how often that happens.
+- **No person has checked these readings.**
+- **What the values are used for:** no model of emigration uses them, so no finding rests on them. They are published, and they are used to read the scan: 29,328 were training labels of the project's own reader network, 2,772 its
+  validation cells, and 4,046 are in the list on which the reading systems were tried. A wrong value there could change a reader's score, not a finding.
+- **The two pairs that differ** are our number in one reading and a `?` in the other. No reading gave a number different from ours.
+
+### The eight unsettled values
+
+They count as unsettled, not as right, and stay as published. The printed sums fit our value in all eight; in one, only one sum can be checked.
+
+| Value | Print | Sums |
+|---|---|---|
+| D1, Tucurú, occupied dwellings | two digits blurred | its parts, the printed total and the column add up |
+| D4, Santa Bárbara (Huehuetenango), straw or palm roof | one digit blurred | row and column add up; D2, D3 and D5 print the same total |
+| B3, Santa Catarina Ixtahuacán, own toilet with septic tank | one digit blotted | row and column add up |
+| C2, San Martín Sacatepéquez, rubbish buried | one digit blurred | row and column add up |
+| C2, Concepción (Sololá), rubbish buried | two digits blotted | row and column add up, but **our value was set from the row**: earlier readers had read another number. In the test list |
+| D4, Panajachel, tile roof | one digit blotted | row and column add up; D2, D3 and D5 print the same total. **Our value was set from the row** here too. In the test list |
+| A9, Palencia, craft workers | one digit blurred | row and column add up |
+| C1, San Manuel Chaparrón, households with blindness | one digit blotted | only the column can be checked, and it adds up: this table has no row sum |
+
+### What was not read
+
+- **715 published values:** 682 in blocks the page script could not parse (449 of table A3 on page 89, 153 of B3 on page 180, 80 of C2 on page 204), 27 taken from a screenshot, and 6 right above rows of a set-aside department that could
+  not be painted out. `left_out4.csv` lists them, with 74 cells that have no published value.
+- With rounds one to three, 59,856 of the 60,574 published municipal values of the 18 departments have been read again.
+
+### How it was read
+
+- **Rule first:** RULE-4 was committed on the author's computer before any cell of this round was read; each wave's readings were committed before they were compared. The public history does not show that order. Two dated amendments
+  correct what the rule says of the values' use; the second was written with the results known.
+- **Readers:** 112 Claude agents, each with three or four batches of 108 slots, and 8 more for crops cut again. A script went through the tool logs of all 120: none opened anything but its instructions, its own sheets and answers, the form
+  check, and small scripts of its own to write the answers.
+- **`?` answers:** 99 slots. A new reader read 85 of them in a larger crop. The other 14, one cell each, went to a last reader, mixed with as many cells that agreed: 6 were read as our value, 8 stayed `?`.
+- **The brackets** were placed by a new script (`place.py`) from the whole table, because round three's had failed. It was tried on crops first (RULE-4.md, section 3).
+- **Nine columns in no row sum:** all 2,376 of their values in this round were read. One is unsettled (table C1 above).
+- The same Claude agent wrote the rule and the scripts, compared the readings and gave the verdicts.
+
 ## Not covered
 
-- The 4 set-aside departments, averages, and published columns no model uses. Of the nine misread cells of C2, six are corrected since and three are still published (D-44).
+- The 4 set-aside departments, the averages, and what round four left out. Of the nine misread cells of C2, six are corrected since and three are still published (D-44).
 - Errors in the report itself: this compares our values with the print.
 
 ## Limits
@@ -125,3 +178,5 @@ name and number read. `compare.py` writes `cells.csv` (reading beside our value)
 `table16.py` does the same for table 16 (`table16_sample.csv`, `table16_readings.tsv`, `table16_summary.json`): seed 20261229, the study's own baseline (binomial GLM, one department left out).
 Rounds two and three: `sample2.py`, `sample3.py` (draw and cut), `check_batch.py` (the form of a reader's file), `compare2.py`, `compare3.py`; for each round N its `sampleN.csv`, `readingsN/` and
 `summaryN.json`; `cells3.csv` (each reading of round three beside our value); `left_out3.csv` (the three not read), `verdicts3.csv` (the 13 cells, with the reason), `readings3/settled.tsv` (the last reader). `tests/test_reread2_check.py` recomputes the table above.
+Round four: `place.py` (finds numbers and names), `sample4.py`, `compare4.py`, `sample4.csv.gz`, `left_out4.csv`, `readings4/` (`again_N.tsv`: second looks; `settled_N.tsv`: last looks), `verdicts4.csv` (14 cells, with the reason),
+`summary4.json`. `tests/test_reread4_check.py` recomputes its table.

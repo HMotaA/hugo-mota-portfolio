@@ -35,6 +35,7 @@ GIRLS = 0.5  # assumed share of girls among children under 15 who left in whole 
 LOW_END, HIGH = 0.38, 0.9  # RULE.md: low end of the survey's share; share of draws that settles a verdict
 SURVEYS = ("as counted", "average undercount", "newcomers missed more")
 BASES = ("everyone declared", "dated only")
+POOLED, AVERAGE = "2016-2019 pooled, size of 2018", "2016-2019, plain average"  # RULE.md, amendment 3
 
 
 def read() -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -137,8 +138,41 @@ def undercount(e: pd.DataFrame) -> dict[str, dict[str, float]]:
     return out
 
 
-def draws(s: pd.DataFrame, e: pd.DataFrame, survey: str, base: str, n: int = DRAWS) -> dict[str, np.ndarray]:
+def four_years(e: pd.DataFrame) -> dict[str, np.ndarray]:
+    """Add the survey years 2016 to 2019: people living with a spouse and people without one, by sex."""
+    out = {x: np.zeros(2) for x in SEXES}
+    for year in ext.SURVEYS:
+        total, spouse = (
+            ext.by_sex(e, f"acs{year}_everyone", measure=f"persons aged 10-59, {k}")
+            for k in ("total", "living with spouse")
+        )
+        for i, x in enumerate(SEXES):
+            out[x] += spouse[i], total[i] - spouse[i]
+    return out
+
+
+def pool(x: np.ndarray, most: np.ndarray, per: float, counts: np.ndarray, scale: float) -> np.ndarray:
+    """Turn 2018 draws of living arrangements into draws of the four years, with the same random numbers.
+
+    Column 0 lives with a spouse; the others keep the 2018 mix among themselves. Each of the two groups gets its count
+    of the four years times `scale`, and the error of a survey of the four years together.
+    """
+    rest = x[:, 1:].sum(axis=1)
+    old = most[0], most[1:].sum()
+    new = [
+        scale * np.clip(c + (v - m) / np.sqrt(per * m) * np.sqrt(per * c), 0, None)
+        for v, m, c in zip((x[:, 0], rest), old, counts, strict=True)
+    ]
+    return np.column_stack([new[0], x[:, 1:] * (new[1] / rest)[:, None]])
+
+
+def draws(
+    s: pd.DataFrame, e: pd.DataFrame, survey: str, base: str, n: int = DRAWS, years: str = "2018"
+) -> dict[str, np.ndarray]:
     """Survey, census and supply in each draw, by sex, in people living in the United States."""
+    four = four_years(e)
+    size = sum(ext.by_sex(e, "acs2018_everyone", measure="persons aged 10-59, total"))
+    scale = {POOLED: size / sum(v.sum() for v in four.values()), AVERAGE: 1 / len(ext.SURVEYS), "2018": None}[years]
     rng = np.random.default_rng(SEED)
     f, k, c, d = families(s, e), undercount(e)[survey], listed(), {}
     b = e[e["id"] == "b05008"].set_index(["sex", "measure"])["value"]
@@ -148,6 +182,8 @@ def draws(s: pd.DataFrame, e: pd.DataFrame, survey: str, base: str, n: int = DRA
             sex, "persons, weighted"
         ]  # variance per person of a published table
         x = np.clip(t["most"].to_numpy() + rng.normal(size=(n, len(t))) * np.sqrt(per * t["most"].to_numpy()), 0, None)
+        if scale is not None:
+            x = pool(x, t["most"].to_numpy(), per, four[sex], scale)
         d["abroad", sex] = x.sum(axis=1) * k[sex]
         d["most", sex] = x[:, :-1].sum(axis=1) * k[sex]
         d["middle", sex] = (x * (t["middle"] / t["most"]).to_numpy()).sum(axis=1) * k[sex]
@@ -237,9 +273,9 @@ def timing(e: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
-def reasons(s: pd.DataFrame, e: pd.DataFrame) -> pd.DataFrame:
+def reasons(s: pd.DataFrame, e: pd.DataFrame, years: str = "2018") -> pd.DataFrame:
     """Compute how far each reason could move women's share, alone, from everyone declared; central values, no draws."""
-    d = {k: float(np.median(v)) for k, v in draws(s, e, "as counted", "everyone declared").items()}
+    d = {k: float(np.median(v)) for k, v in draws(s, e, "as counted", "everyone declared", years=years).items()}
     m, w = d["listed", "men"], d["listed", "women"]
     start, target, c = w / (m + w), float(ext.share(d["abroad", "men"], d["abroad", "women"])), listed()
     u, mid_us = undercount(e), sum(US_SHARE) / 2
@@ -307,6 +343,17 @@ def arrests(s: pd.DataFrame, e: pd.DataFrame) -> dict[str, float]:
                 early_most=2 * early / ext.by_sex(e, "trac_year", range(2008, 2014))[1])  # fmt: skip
 
 
+def pooled_tables(s: pd.DataFrame, e: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Repeat the test and the table of reasons with the four survey years: RULE.md, amendment 3."""
+    rows = [
+        dict(years=y, survey=v, base=b) | try_whole(draws(s, e, v, b, years=y))
+        for y in (POOLED, AVERAGE)
+        for b in BASES
+        for v in SURVEYS
+    ]
+    return pd.DataFrame(rows), reasons(s, e, POOLED)
+
+
 def say(*parts: object) -> None:
     """Write the parts, one per line."""
     sys.stdout.write("\n".join(str(p) for p in parts) + "\n")
@@ -334,6 +381,12 @@ def main() -> None:
     for _, x in t.iterrows():
         say(x["survey"], x["base"], {k: round(v, 3) for k, v in mix_check(s, x["target"], x["share_listed"]).items()})
     say(dwellings(s), arrests(s, e))
+    p, q = pooled_tables(s, e)
+    p.round(4).to_csv(HERE / "pooled.csv", index=False)
+    q.round(4).to_csv(HERE / "pooled_reasons.csv", index=False)
+    say(p.round(3).T.to_string(), q.round(3).to_string())
+    for y, x in p.groupby("years", sort=False):
+        say(y, verdict(x), *(mix_check(s, r["target"], r["share_listed"]) for _, r in x.iterrows()))
 
 
 if __name__ == "__main__":

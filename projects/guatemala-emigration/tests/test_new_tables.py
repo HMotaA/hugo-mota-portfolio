@@ -39,9 +39,11 @@ NO_MASK = {  # file or pattern -> its columns, and why it is not in MASKED
         OF_2002,
     ),
     "docs/checks/reread/readings.tsv": (READING, OF_2002),
-    "docs/checks/reread/readings[23]/batch_*.tsv": (READING, OF_2002),
+    "docs/checks/reread/readings[234]/batch_*.tsv": (READING, OF_2002),
     "docs/checks/reread/readings[23]/again.tsv": (["batch", *READING], OF_2002),
     "docs/checks/reread/readings3/settled.tsv": (["batch", *READING], OF_2002),
+    "docs/checks/reread/readings4/again_*.tsv": (["batch", *READING], OF_2002),
+    "docs/checks/reread/readings4/settled_*.tsv": (["batch", *READING], OF_2002),
     "reports/parecidos/parecidos_municipio.csv": (
         ["muni_2002", "tipo", "parecidos", "ic_inf", "ic_sup"],
         "expected counts from a model, not people counted (docs/rule-suppression.md)",

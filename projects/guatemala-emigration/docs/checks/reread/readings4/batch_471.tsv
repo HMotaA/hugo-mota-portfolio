@@ -1,0 +1,110 @@
+# reader R86
+slot	name	reading
+1	Taxisco	113
+2	San Andrés Itzapa	2890
+3	La Gomera	266
+4	San Rafael Petzal	2
+5	Yupiltepeque	86
+6	Concepción Huista	3324
+7	San Mateo Ixtatán	874
+8	San Cristóbal Verapaz	74
+9	San Luis	14
+10	San Carlos Alzatate	2801
+11	San Francisco	124
+12	Tectitán	29
+13	Yepocapa	805
+14	Santa Cruz Balanyá	82
+15	Chajul	1
+16	San Bartolomé Jocotenango	19
+17	Santo Domingo Xenacoj	2092
+18	Santa Catarina Ixtahuacán	23
+19	San Rafael Las Flores	616
+20	Cunén	11864
+21	Santiago Atitlán	146
+22	Uspantán	7740
+23	San Marcos La Laguna	1
+24	Santa María Chiquimula	0
+25	San Juan La Laguna	506
+26	Agua Blanca	10
+27	Huitán	344
+28	San José Pinula	233
+29	Jocotenango	3839
+30	Taxisco	111
+31	San Marcos La Laguna	28
+32	San Luis	96
+33	La Gomera	37
+34	Tiquisate	261
+35	Nueva Concepción	12460
+36	San José	3
+37	San Raimundo	14
+38	Zunil	17
+39	Cahabón	367
+40	San Lucas Sacatepéquez	3389
+41	Guanagazapa	90
+42	Retalhuleu	57
+43	Huité	1782
+44	Guazacapán	54
+45	San José Pinula	9192
+46	San José	964
+47	Ixcán	1
+48	Yupiltepeque	11
+49	San Luis Jilotepeque	5126
+50	Santa Cruz La Laguna	1
+51	Santa Clara La Laguna	116
+52	Sumpango	125
+53	Olopa	3934
+54	Cajolá	3
+55	Tactic	3195
+56	Santa Cruz Muluá	36
+57	Pueblo Nuevo Viñas	20
+58	Patzicía	558
+59	Pochuta	15
+60	Usumatlán	72
+61	San Carlos Alzatate	96
+62	San Bartolomé Milpas Altas	837
+63	Cahabón	727
+64	Masagua	7530
+65	Jerez	853
+66	San Pablo La Laguna	1420
+67	Santa María Visitación	9
+68	Santa Catarina Ixtahuacán	7893
+69	Champerico	4699
+70	Cuilapa	20869
+71	Yepocapa	512
+72	Totonicapán	199
+73	Chinautla	1770
+74	San Luis Jilotepeque	548
+75	Ixtahuacán	31
+76	Huehuetenango	300
+77	Santa Ana Huista	96
+78	San Mateo Ixtatán	63
+79	El Adelanto	67
+80	Chinique	16
+81	San Juan Atitán	3281
+82	San Carlos Sija	3
+83	Sayaxché	11552
+84	Zunil	330
+85	San Cristóbal Verapaz	669
+86	Flores	3
+87	Génova	50
+88	San Martín Jilotepeque	295
+89	San Andrés Xecul	0
+90	Comalapa	15960
+91	Huité	252
+92	San Andrés Xecul	0
+93	Santiago Atitlán	21
+94	Joyabaj	28899
+95	Pasaco	14
+96	Pochuta	4497
+97	Conguaco	123
+98	Concepción Las Minas	26
+99	Gualán	215
+100	La Democracia	13743
+101	Salcajá	1414
+102	San Vicente Pacaya	37
+103	Poptún	3320
+104	Quetzaltenango	1057
+105	San Lucas Tolimán	0
+106	Panajachel	238
+107	Chiquimula	2178
+108	Jutiapa	142

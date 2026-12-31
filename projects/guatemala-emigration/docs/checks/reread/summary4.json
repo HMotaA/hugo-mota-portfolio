@@ -1,0 +1,26 @@
+{
+ "waves": 5,
+ "readers": 112,
+ "cells": 44431,
+ "read": 44431,
+ "differ": 14,
+ "published_wrong": 0,
+ "reader_wrong": 6,
+ "unsettled": 8,
+ "in_no_row_sum": {
+  "read": 2376,
+  "differ": 1
+ },
+ "asked": 99,
+ "planted": {
+  "read": 1335,
+  "caught": 1335,
+  "low": 0.9972406,
+  "passed": true
+ },
+ "read_twice": {
+  "cells": 2294,
+  "unlike": 2,
+  "high": 0.0031458
+ }
+}

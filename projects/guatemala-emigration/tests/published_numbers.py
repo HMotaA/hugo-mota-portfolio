@@ -1058,6 +1058,24 @@ ENTRIES += [
     ),
 ]
 
+ROUND4 = "docs/checks/reread/summary4.json"
+
+
+def not_read_4() -> int:
+    """Published values that round four of the re-read left out; the list also has cells with no published value."""
+    return int((table("docs/checks/reread/left_out4.csv")["reason"] != "no published value").sum())
+
+
+NOT_INPUTS = calc(lambda: data(ROUND4)["read"] + not_read_4())
+ENTRIES += [
+    (
+        (README,),
+        "Of the {} other published values of those departments, which no emigration model uses, {} were read too: "
+        "none wrong, {} unsettled.",
+        (NOT_INPUTS, key(ROUND4, "read"), key(ROUND4, "unsettled")),
+    ),
+]
+
 # Sentences whose numbers no committed table gives.
 THIRD = "a reviewer's run whose code was not kept: 147 of 248, tied by test_the_spatial_figures_are_the_simulation"
 EXCEPTIONS: list[tuple[tuple[str, ...], str, str]] = [

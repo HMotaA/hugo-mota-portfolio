@@ -193,3 +193,5 @@ change (`docs/prereg-extraction.md`, Amendment 8).
 This page measures how well a reader works alone. A later check asks another question: are the published values right? Claude agents read again, blind, 15,425 of the 15,428 municipal values that the study
 uses, in the 18 development departments. **None was found wrong.** Two have a blotted digit that nobody could read, and rest on the printed sums; three were not opened. All 448 planted errors were caught, and the 733
 cells read twice gave the same number both times. All readers are of one model family, so a misread they share with us would not show. The inputs of the 4 test departments were not part of this check. The scores above do not change (`docs/checks/reread/README.md`).
+
+**Added on 2026-12-31:** of the 45,146 other published values of those departments, which no emigration model uses, 44,431 were read the same way. None was found wrong, 8 are unsettled and 715 were not read.

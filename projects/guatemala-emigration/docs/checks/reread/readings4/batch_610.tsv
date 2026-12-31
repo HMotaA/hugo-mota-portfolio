@@ -1,0 +1,110 @@
+# reader R125
+slot	name	reading
+1	San Juan La Laguna	8
+2	San Manuel Chaparrón	4
+3	Comalapa	343
+4	Santiago Chimaltenango	0
+5	San José Poaquil	27
+6	Zunil	422
+7	Pueblo Nuevo Viñas	18
+8	San Felipe	165
+9	Santa Cruz Balanyá	682
+10	Chichicastenango *	107167
+11	Escuintla	40558
+12	San Pedro La Laguna	6
+13	San Gaspar Ixchil	19
+14	Conguaco	3221
+15	San Sebastián Huehuetenango	34
+16	Santiago Chimaltenango	23
+17	Pastores	4160
+18	Pastores	698
+19	Ixtahuacán	14
+20	Santiago Chimaltenango	2503
+21	Santa Catarina Ixtahuacán	10
+22	Cajolá	169
+23	Patzicía	999
+24	San Sebastián	54
+25	Monjas	0
+26	Cuilapa	29909
+27	Barillas	1688
+28	Teculután	469
+29	Amatitlán	1516
+30	Jalapa	301
+31	San José La Arada	168
+32	Livingston	11790
+33	Chiquimulilla	342
+34	Santa Lucía La Reforma	13
+35	San Andrés Sajcabajá	2156
+36	Champerico	314
+37	Jerez	1088
+38	Quezada	73
+39	Cuilapa	6488
+40	El Asintal	437
+41	Canillá	0
+42	Malacatancito	3255
+43	San Andrés	0
+44	Quetzaltenango	6407
+45	Pachalum	351
+46	San Benito	222
+47	Palencia	7878
+48	Santa Lucía Cotzumalguapa	77206
+49	San Martín Sacatepéquez	0
+50	Santa Cruz Verapaz	4174
+51	San Manuel Chaparrón	60
+52	San Rafael Petzal	444
+53	Santa María Chiquimula	5824
+54	San Diego	5817
+55	Comalapa	0
+56	Palín	274
+57	Gualán	332
+58	Nahualá	30813
+59	San Juan Ixcoy	348
+60	Jocotán	5368
+61	Patzité	22
+62	San Luis Jilotepeque	8
+63	Canillá	1108
+64	Retalhuleu	66759
+65	Villa Canales	1176
+66	Melchor de Mencos	675
+67	Champerico	172
+68	Tucurú	1240
+69	Patzité	470
+70	Fray Bartolomé de Las Casas	21957
+71	Patzité	185
+72	Concepción Las Minas	33
+73	Sayaxché	2406
+74	Concepción	601
+75	Asunción Mita	2803
+76	Monjas	72
+77	San Benito	101
+78	Chiquimulilla	9727
+79	San Andrés Xecul	374
+80	Lanquín	22
+81	Guanagazapa	20
+82	Lanquín	8
+83	San Pedro Sacatepéquez	12648
+84	Uspantán	2
+85	Santa Cruz del Quiché	33
+86	El Adelanto	14
+87	Santa Cruz La Laguna	16
+88	Soloma	85
+89	Sololá	466
+90	Sibilia	2200
+91	Cabañas	1251
+92	Casillas	962
+93	Santa Cruz La Laguna	882
+94	Acatenango	0
+95	San Pedro Necta	0
+96	Morales	337
+97	Chinique	311
+98	Chuarrancho	3129
+99	Quetzaltenango	89
+100	Huité	200
+101	Santa María Ixhuatán	502
+102	Santa Cruz Verapaz	86
+103	San José Chacayá	2
+104	Moyuta	143
+105	Chinique	2512
+106	San Juan Ixcoy	31
+107	Santa María Ixhuatán	4766
+108	Zaragoza	634

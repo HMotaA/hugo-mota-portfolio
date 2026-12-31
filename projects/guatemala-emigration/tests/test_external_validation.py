@@ -328,3 +328,13 @@ def test_the_census_of_2002_is_beside_ours_and_no_reading_is_chosen(sources, sex
     for name in beside:
         assert f"{all_22}%" in pages[name], name
     assert not sex["source"].str.contains("Maguid|Lozano").any()
+
+
+def test_the_answer_gives_the_largest_and_the_smallest_ratio(sex):
+    """The rule asks for both in the answer, not only in the table."""
+    top, low = (sex.loc[f(sex["recording_ratio"])] for f in (pd.Series.idxmax, pd.Series.idxmin))
+    assert top["source"].startswith("Returned from the United States")
+    assert low["source"].startswith("Border Patrol arrests, adults in families")
+    answer = (HERE / "README.md").read_text(encoding="utf-8").split("## Answer")[1].split("\n## ")[0]
+    assert f"{top['recording_ratio']:.2f} for people returned from the United States" in answer
+    assert f"{low['recording_ratio']:.2f} for adults arrested at the border in families" in answer

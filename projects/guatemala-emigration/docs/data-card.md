@@ -51,6 +51,7 @@ published cell passes the suppression rules (below), except in the study inputs 
   published values keep a human in the loop (`docs/results-extraction.md`, section 1).
 - **The inputs read again (2026-12-30):** of the 15,428 municipal values used for the 18 development departments, 15,425 were read again blind by Claude agents. None was found wrong; 2 have a blotted digit and rest on the printed
   sums; 3 were not read. All readers are of one model family, so a misread they share with us would not show. The inputs of the 4 test departments were not part of it (`docs/checks/reread/README.md`).
+  The other 45,146 published values of the 18 departments are used by no emigration model; 44,431 were read the same way by 2026-12-31: none found wrong, 8 unsettled, 715 not read.
 - Of the recorded alternative readings that keep every column at its printed total, none touches a model input, so
   the 5 graded claims held in 200 of 200 draws by construction. Single misreads, table 16 and the printed totals are
   not covered, and 82 cells with a recorded alternative in model-input columns ([error budget](results-error-budget.md)) are ruled out only by trusting those

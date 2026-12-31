@@ -93,3 +93,21 @@ def test_a_worse_corrected_model_does_not_win() -> None:
     rival = scores()
     rival.loc["mlp", "calibrado"] = True
     assert not qualifies_and_wins(good, rival)
+
+
+def control_passes(control: dict[str, float]) -> bool:
+    """Return whether the search on the full data meets the limits of RULE-refits.md, amendment 1."""
+    return abs(control["sd_departamento"] - 0.60) <= 0.03 and abs(control["freml"] - 2_301_124.58) <= 0.2
+
+
+def test_control_of_the_search_is_on_the_page_and_within_the_rule() -> None:
+    """The recorded control meets the rule, the page quotes it, and a lost spread or a worse score would fail."""
+    control = json.loads((HERE / "control.json").read_text(encoding="utf-8"))
+    assert control_passes(control)
+    assert not control_passes(control | {"sd_departamento": 0.02})
+    assert not control_passes(control | {"freml": 2_301_150.05})
+    rule = (HERE / "RULE-refits.md").read_text(encoding="utf-8")
+    assert "within 0.03 of 0.60 and a score within 0.2 of 2,301,124.58" in rule
+    page = (HERE / "README.md").read_text(encoding="utf-8")
+    said = f"SD {control['sd_departamento']:.3f}, score {control['freml']:,.2f}, after {control['rondas']} rounds"
+    assert said in page

@@ -27,7 +27,8 @@ MODULES = {  # imported by other scripts, never started by hand; fit-audit/inven
     "misread-stress/findings.py", "misread-stress/plant.py",
     "municipal-history/common.py", "neighbour-intervals/methods.py", "part3-lean/lean.py",
     "part4-coverage/fitter.py", "part4-replication/fitter.py",
-    "plain_errors.py", "reread/check_batch.py",  # a reader starts a copy of it alone; it names a missing file itself
+    "plain_errors.py", "reread/place.py",
+    "reread/check_batch.py",  # a reader starts a copy of it alone; it names a missing file itself
     "rates-coverage/engine.py", "rates-coverage/simulate.py", "rates-intervals/student.py",
     "rates-intervals/tails.py", "replication-2/laml.py",
     "urban-shape/shape_lib.py",
