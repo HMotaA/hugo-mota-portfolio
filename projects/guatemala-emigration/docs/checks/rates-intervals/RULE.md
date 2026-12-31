@@ -101,3 +101,9 @@ This rule; code and tests; development seeds; amendment if needed; the fresh run
 
 Real cells: only intervals of the groups already shown and totals over groups. No value of a fit without one department, no municipality effect and no estimate for a single department is written or printed. ν̂ on the real cells is one number over all municipalities.
 **No published interval or rate is replaced.**
+
+## Note of 2026-12-30, 14:05, after the development datasets and before the fresh run
+
+- **No definition, bar or number of datasets changes.** The 100 development datasets per setting were read. No fit failed and no fault was found after the code was committed. Their coverage is not a result and is not quoted as one.
+- **The integral agrees with the drawn averages** (`truth.csv`): at most 2.4% of the groups are over two errors away, `heavy` apart (6.4%).
+- **The bootstrap's shortcut**, not named above: in a resample, the rates without each department are taken from a second-order curve of the log rate in the coefficients. Against every rate computed in full (`proof.csv`, 6 datasets), the median group's interval is 0.994 to 1.009 times as wide. One group in `heavy` is 1.50 times as wide.
