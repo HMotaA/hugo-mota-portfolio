@@ -73,3 +73,9 @@ In round three our script put the brackets in the wrong place in 9 of 13 slots t
   columns.
 - The planted errors are changed on our side, not on the image.
 - The author of this rule saw the crops and blocks of section 3, and reads no batch.
+
+## Amendment 1 (2026-12-30, after wave 1 was read, before any of it was compared)
+
+- **Section 4 said "No model uses these values, so no finding can change". That is true of the emigration models only.** 4,046 of the 44,431 cells are also in the list that the project's reading systems were scored on
+  (`data/eval/read_list.jsonl`; 920 of them in wave 1). There the published value is the answer key. A wrong value could change a printed reader score or an error count, so the page checks each wrong cell against that list and says what it would touch.
+- No term of the comparison changes. When this was written, no reading of wave 1 had been held against a published value; 25 of its 10,800 slots were `?` and wait for the second look.
