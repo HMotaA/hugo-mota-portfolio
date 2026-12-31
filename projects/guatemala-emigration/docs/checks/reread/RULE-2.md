@@ -78,3 +78,12 @@ A batch has 108 slots in a shuffled order. The instructions to the readers menti
   section 4 and is not counted as unsettled at once.
 - **Slots seen.** The author of this rule saw 41 slots of the batches, picked by a script for an odd place or width of the number, to check the cutting. Their values were not
   compared with anything. The author of this rule reads no batch.
+
+## Amendment 2, 2026-12-30, after the 40 batches were read and before anything is compared
+
+- **One changed answer goes back to `?`.** The reader of batches 10, 20, 30 and 40 first wrote `?` for slot 84 of batch 20, and changed it to a number after seeing batch 40, without opening the sheet of
+  batch 20 again. In `readings2/batch_20.tsv` that slot is `?` again, so it gets the second look of section 3. It is the only answer changed by hand.
+- **Names the readers doubted.** Two readers noted, for slot 66 of batch 11 and slot 27 of batch 7, that the number is clear and the name less certain. Their answers stay as typed. If the name is not
+  ours, the cell is settled as in section 4.
+- **Round three** ([RULE-3.md](RULE-3.md)) was written before this round was compared. The script changes that came with it let batch numbers have three digits and paint more of a page white.
+  They change no slot of this round.
