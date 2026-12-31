@@ -91,3 +91,8 @@ All models' targets move together. **The headline is the range over the central 
 
 **Correction of a clock time (2026-12-30, 19:25):** the heading of amendment 4 says 18:05. It was written and committed at 17:57 (commit f929c53f), before the first dataset of the new worlds. Nothing else changed.
 The time in this note is also wrong: it was written before 19:19, the time of its commit. The commit times are the ones to trust.
+
+## Note after a cold audit (2026-12-30, after all results; no rule above changes)
+- "Nothing here goes into the repository", in the first paragraph, no longer holds: the check was brought into the repository the same day.
+- `factor_source.csv` is computed after and is not part of any rule. It reads the closer world with one factor for every true gain, where amendment 4 takes a new one in each cell. The headline stays the one that amendment 4 fixed.
+- Two datasets of every cell are made again with the code as it stands (`again.csv`).
