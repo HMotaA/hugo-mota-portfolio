@@ -1,0 +1,38 @@
+# Rule: how far does the other reading of model (c)'s graph reach?
+
+Written 2026-12-30. Local commit, not pushed. **Exploratory, computed after.** It changes no published number and no verdict, whatever comes out: the published row of (c) stays the study's answer, and the other reading is shown beside it.
+
+**The two readings.** `docs/prereg-part2.md` §5 says that the graph is "rebuilt within each fold's municipalities", and Amendment 3, item 6, that (c) uses "the capped graph rebuilt over the training municipalities". Neither says how.
+
+- **Edges dropped (published, `src/glmm_pred.R`):** the Delaunay graph of all 331 municipalities, without the edges that touch a municipality outside the training set.
+- **Triangulated again:** a new Delaunay graph of the training municipalities only. Both leave out edges over 100 km.
+
+**Already seen when this was written** (all from a code review of the same day):
+
+- (c) with the graph triangulated again, 18 folds, one start: error 3.24 points, household error 2.16, gain over (b) 0.20 (−0.13 to 0.52), slope 0.87, coverage 87.6%, calibrated by the rule. Published: 3.46, 2.53, −0.01 (−0.80 to 0.57), 0.70, 88.3%, not calibrated.
+- Nearly all the difference is in one fold. There, both graphs' fits reached the same criterion (REML) from two starts each, and one slope of the model falls from 0.47 to 0.18.
+- The number of edges of both graphs in each fold.
+
+So the main row can't be a test. What follows is new.
+
+## What is run now
+
+1. **A second start** for the 18 fits with the graph triangulated again: the same `mgcv` call, started from a department SD of 1.2, a municipality SD of 0.05 and a map-term SD of 0.3, far from the usual answers.
+   "The same answer" means that no prediction moves by more than 0.1 points. Where one does, both REML values are computed, the lower one is used, and the page says so.
+2. **The gap map** (`src/gap_map.py`, unchanged) for the 266 development municipalities, with these predictions. Only counts are published: how many are flagged, and how many change class, at 90% and 95%. No place is named.
+3. **The three sensitivity runs** of `docs/rule-sensitivity.md` for (c) only, one start each: without the split municipalities, 2009 to 2018, and the upper bound. (b) is refitted beside it and must equal the published scores.
+4. **The mechanism:** for each fold, how many training municipalities lose at least one neighbour, more than half of them, or all, when edges are dropped. Folds are listed by size of the loss, without a department or a number of municipalities that would give it away.
+   Also the rank correlation (Spearman) over the 18 folds between the share that lose a neighbour and the mean change of the predictions. 18 folds are few: it is described, not tested.
+
+**Not run:** the 4 test departments, which stay closed, so their predictions, their part of the gap map and the test scores are not known under the other reading; the seed check (it reruns only the Gaussian processes, which use no graph); the detectable gain; the reading-error draws.
+
+## How each outcome is worded
+
+- **Main row:** both rows, always together, the second labelled "computed after". Neither is called better or right.
+- **"No model beat (b)":** by the rule's own bar, a gain of at least 0.5 points with an interval above 0. If (c) passes it in any run under the other reading, the page says "under the other reading, (c) would have beaten (b)" in that run, in its first lines.
+- **Calibration:** "not calibrated" is said to depend on the reading if the verdict differs in the main run; for the other runs the number that differ is given.
+- **Gap map:** if any class changes, its page gives the counts and says that these flags depend on the reading. If none does, it says that.
+- **"Nearly all in one fold"** is written only if that fold holds at least nine tenths of the difference in the summed error. No figure for that fold alone.
+- **Mechanism:** if few municipalities lose more than half of their neighbours (under 5% in every fold), "holes in the graph" is not offered as the explanation.
+
+**Control.** The same scoring code on the published predictions must give the published row at its printed decimals. If it does not, stop.
