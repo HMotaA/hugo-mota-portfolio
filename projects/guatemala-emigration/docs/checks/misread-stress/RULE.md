@@ -87,3 +87,8 @@ For time only; no definition, threshold, seed or planted value changes.
 
 - **A check that finding 1 can change** is added. In those 40 sets no model came near the bar, and errors tend to make models worse, so the curve may never change it. The urban share
   is replaced by one that follows the outcome's own rank. If no model then passes the rule, the test of finding 1 proves nothing.
+
+## Amendment 3 (2026-12-30, after the repeat with no planted error)
+
+- **The Gaussian process with all inputs (e) keeps the study's own likelihood.** With the quicker one its gain with no planted error was −0.39 points, not −0.51. It is in no planted set. The other one, with the linear
+  mean, which is in every set of finding 1, gave its published gain with both.
