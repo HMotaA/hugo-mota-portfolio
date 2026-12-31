@@ -20,7 +20,7 @@ jobs:
       run:
         working-directory: projects/customer-behavior-lab
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
@@ -61,7 +61,7 @@ jobs:
       run:
         working-directory: projects/customer-behavior-lab/site
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version-file: projects/customer-behavior-lab/site/.nvmrc
@@ -101,13 +101,13 @@ jobs:
       run:
         working-directory: projects/customer-behavior-lab/site
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: The studio read key is set
         env:
           STUDIO_READ_KEY: ${{ secrets.STUDIO_READ_KEY }}
         run: |
           test -n "$STUDIO_READ_KEY" || { echo "::error::The STUDIO_READ_KEY secret is missing, so the sweep can't run."; exit 1; }
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           repository: HMotaA/portfolio-studio
           ref: 4c2448ca1654a1de972fdfe6ea471255337e65e3
@@ -145,7 +145,7 @@ jobs:
       run:
         working-directory: projects/customer-behavior-lab/site
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version-file: projects/customer-behavior-lab/site/.nvmrc
