@@ -79,3 +79,9 @@ In round three our script put the brackets in the wrong place in 9 of 13 slots t
 - **Section 4 said "No model uses these values, so no finding can change". That is true of the emigration models only.** 4,046 of the 44,431 cells are also in the list that the project's reading systems were scored on
   (`data/eval/read_list.jsonl`; 920 of them in wave 1). There the published value is the answer key. A wrong value could change a printed reader score or an error count, so the page checks each wrong cell against that list and says what it would touch.
 - No term of the comparison changes. When this was written, no reading of wave 1 had been held against a published value; 25 of its 10,800 slots were `?` and wait for the second look.
+
+## Amendment 2 (2026-12-31, after all waves were read and compared)
+
+- **Amendment 1 left out a use.** 29,328 of the 44,431 cells were also training labels of the project's reader network, and 2,772 more were its validation cells (`src/reader_data.py`). With the test list of Amendment 1, this is the whole use of these values
+  that was found in the project. No model of emigration uses them.
+- This was noticed when the page was written, with the results known. It changes no term and no figure of the comparison.
