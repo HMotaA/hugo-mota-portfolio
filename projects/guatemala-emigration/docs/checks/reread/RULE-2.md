@@ -70,3 +70,11 @@ A batch has 108 slots in a shuffled order. The instructions to the readers menti
 - The planted errors are changed in our file, not on the image.
 - The slots were tried on 108 cells of round one, by the author of this rule: 108 of 108 numbers and names as in round one, at 54 slots per sheet.
 - It bounds how many errors there are, not how large each one is.
+
+## Amendment 1, 2026-12-30, after the sheets were cut and before any cell is read
+
+- **Two numbers between the brackets.** For one cell of the 4,000, which is also a repeat, the box of the index lies between two printed numbers and touches neither. The slot shows
+  both, and the reader is told to answer `?`. If a second look also gives `?` because of where the brackets are, and not because of the print, the cell is settled as in
+  section 4 and is not counted as unsettled at once.
+- **Slots seen.** The author of this rule saw 41 slots of the batches, picked by a script for an odd place or width of the number, to check the cutting. Their values were not
+  compared with anything. The author of this rule reads no batch.
