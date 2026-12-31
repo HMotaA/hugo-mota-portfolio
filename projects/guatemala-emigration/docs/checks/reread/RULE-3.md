@@ -47,3 +47,11 @@ read. No reading of round two had been compared with a published value.
 - The set-aside departments, the averages, and the columns no model uses stay unread.
 
 **Seen by the author of this rule:** one sheet of batch 204 (54 slots), to check the cutting. Nothing was typed or compared, and the author reads no batch.
+
+## Amendment 1, 2026-12-30, after the comparison and before any verdict
+
+- **What the comparison gave:** 13 cells of round three in disagreement. In 8 the second look stayed `?` (10 slots, two cells twice): 6 with two numbers at the brackets, 2 with a blotted digit. In 3 the brackets had been put
+  on the number of a neighbouring column. In 2 the number is ours and only the name is not, because our file holds that name printed twice in a row.
+- **The third cut.** For the crops of section 4 the brackets are placed from the rest of the block, not from the cell's own box: across, the median place of the column's other numbers; down, a
+  plane through the other boxes (least squares). `sample3.py settle` does it, for the 13 cells and the 13 that agree alike. The new reader is told nothing of this.
+- **Seen:** the author of this rule has seen the 13 cells, our values for them and the crops, and gives the verdicts with the row sums. The new reader has seen neither values nor sums.
