@@ -66,3 +66,17 @@ published column; (d) tests without Holm must be called contradicted. If one is 
 All 12 cells and both columns with Wilson 95% intervals; the four comparisons; checks 1 to 3 and the four faults; the spread's estimate and both intervals;
 fits that failed; what was not done. If the rates at 0.17 agree but the data allow spreads with rates far from 22% to 46%, the README says that the published
 range is one point on a curve. If the interval includes 0, it says that equal associations are not excluded; if not, that they are, under this model.
+
+# Amendment, 2026-12-30, 14:15: question B with neighbours alike
+
+**Written after the results of questions A and B were read,** so what follows is exploratory. Why: in the hard setting the published intervals report
+something in 35.0% of datasets with no spread at all, and single slope SDs come out larger there. So neighbours alike could also raise the estimate of
+question B, whose simulations draw independent municipality effects.
+
+- The simulations of question B are repeated once with the hard setting's two changes: municipality effects from the same neighbour process, scaled to the
+  refitted municipality SD, and slopes from the same t with 3 degrees of freedom. Same grid, 500 datasets each, seeds
+  `SeedSequence([20261230, 32, spread x 1000, chunk])`. Same reading of the interval.
+- It is reported as a third interval, whatever it is. The main interval stays the one the rule named. If this one includes 0, the README says that equal
+  associations are not excluded once neighbours may be alike.
+- The refitted SDs come from a model with independent effects, and the neighbour process also adds spread between departments; that is a limit.
+- Also added: the rates of question A without the datasets that hold a fit that did not converge, to see whether they matter.
