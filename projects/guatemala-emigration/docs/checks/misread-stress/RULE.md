@@ -82,3 +82,8 @@ For time only; no definition, threshold, seed or planted value changes.
   published predictions within 0.00002 in the 3 folds tried. With 5,400 planted errors, 1 of the 5 fits compared ended at another of the likelihood's peaks and moved a prediction by up to 1.7 points.
   The run with no planted error is repeated with it.
 - **The order of the arms** changes: finding 1 at 135 errors first, then the curves of findings 2 and 3, then finding 4, then the rest. What the time does not allow is reported as not run.
+
+## Amendment 2 (2026-12-30, after the 40 sets of finding 1 at 135 errors)
+
+- **A check that finding 1 can change** is added. In those 40 sets no model came near the bar, and errors tend to make models worse, so the curve may never change it. The urban share
+  is replaced by one that follows the outcome's own rank. If no model then passes the rule, the test of finding 1 proves nothing.
