@@ -80,3 +80,12 @@ way it assumes", and is not recommended.
 
 All cells and all methods with Wilson 95% intervals; single tests by condition; power; checks 1 to 3; the planted methods; fits that failed; what was not
 done. Nothing about any single department is computed for show or written.
+
+# Amendment, 2026-12-30, about 19:55: a fault in the program, found after the first tables were read
+
+**Written after the results were read.** The step that makes the working values did not reach its answer in a few simulated datasets (13 of 32,000, at 0.05 off or more,
+counting a power dataset once), and the program did not flag it. Methods A, B, C and the planted 1/18 then gave absurd estimates there. No other method uses that step, and the fits of the real data are not affected.
+
+- **Change:** the step now tries a second start if the first fails, and a failure is counted as a fit that did not converge.
+- **Only the parts that hold such a dataset are run again,** with the same seeds. The page gives the verdicts before and after. No method, limit or setting changes.
+- **Also disclosed:** the tables were first printed with 39 of the 40 rounds (1,950 datasets per cell); the last round was already running. The rule's 2,000 are used.
