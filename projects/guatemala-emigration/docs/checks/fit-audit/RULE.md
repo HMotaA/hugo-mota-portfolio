@@ -151,3 +151,23 @@ the sensitivity runs (no gap in any new fit; the published side runs had lost th
 - **Disclosure: the stopping time was not kept.** Clarification 2 said 19:40, then 19:55. A power cut stopped the work at 19:09, and it went on from 20:56 to 21:58. The
   results of that time (map terms of people-target and urban-shape, step 9, part of the Gaussian processes and of the refits) were made after the time written in this rule. None was left out because
   of what it showed.
+
+## Files that came later (note of 2026-12-29; it plans no new fit and changes no result)
+
+These 29 files hold a fitting call and were added after this rule was committed (2026-12-26, 12:37), so the plan above does not cover them. The 8 with a star are
+named in `fits.csv`; the README of each folder says how its fits were checked. `inventory.py` reads the names here and stops at a fitting file that this rule does not name.
+- **2026-12-26:** `src/fits.py`, `scripts/fit_gate.py`, `part4-coverage/fitter.py`*, `part4-jackknife/part2.py`, `part4-jackknife/second.py`, `part4-replication/compare.py`,
+  `part4-replication/fitter.py`*, `part4-replication/prove.py`, `part4-replication/run.py`, `part4-robustness/fragility.py`, `part4-variance/search.R`*.
+- **2026-12-27:** `finding3/fits.py`, `finding3/hier.py`*, `finding3/verify.py`.
+- **2026-12-28:** `committee/common.py`, `committee/fitter.py`*, `gp-starts/fast.py`, `gp-starts/run.py`*, `part3-lean/confirm.py`, `part3-lean/homes.py`*, `part3-lean/munis.py`*,
+  `part3-lean/plant.py`, `part3-lean/report.py`, `rates-coverage/calibrate.py`, `rates-coverage/engine.py`, `rates-coverage/map_lift.py`, `rates-coverage/prove.py`.
+- **2026-12-29:** `map-refit/count.py`, `map-refit/prove.py`.
+- **2026-12-30, five more** (added that day; not in the 29): `holm-spread/multilevel.py`*, `holm-spread/second_fit.R`*, `holm-spread/study.py`, `holm-spread/spread.py`, `holm-spread/compare.py`.
+- **2026-12-30, one more** (added that day; not in the 29): `rates-intervals/trial.py`.
+- **2026-12-30 (two more, 31 in all):** `misread-stress/findings.py`, `misread-stress/run.py`; they refit the published models on inputs with planted errors.
+- **2026-12-30, one more, 38 in all:** `cluster-intervals/random_slope.py`, which runs `cluster-intervals/slopes.R`, a script of the plan, for two checks; it fits nothing new. (The line above was written on another branch, so its 31 leaves out the six before it.)
+- **2026-12-30, two more** (added that day; not in the 29): `design-power/power_models.py`, `design-power/same_code.py`. They fit simulated data only: the page gives how often a planted gain is found, never an estimate for real places.
+- **2026-12-30, two more** (added that day; not in the 29): `design-power/replica/proc.py`, `design-power/replica/check2.py`. The second program of that check: simulated data only, never an estimate for real places.
+- **2026-12-30, two more, 44 in all** (added that day; not in the 29): `fold-graph/graph_fits.py`*, `fold-graph/second_start.R`*, model (c) with its graph triangulated again in each fold.
+- **2026-12-30, three more, 47 in all:** `neighbour-intervals/methods.py`*, `neighbour-intervals/second_fit.R`*, `neighbour-intervals/intervals.py`; the same spatial model fitted by two programs, and the script that runs the first.
+- **2026-12-31, one more, 48 in all:** `neighbour-intervals/audit/mysim.py`*, the cold auditor's second program for the same spatial model.
