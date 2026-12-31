@@ -88,3 +88,5 @@ All models' targets move together. **The headline is the range over the central 
 (c) alone with 18 to 240 departments at 0, 0.5 and 1, and with more municipalities, a second period and own history at 0.5 (600 to 1,000, 500 above 80 departments). In the own-history world the SD of the weights shrinks like the rest of the spread.
 **Not run again:** the two columns with noise removed, because noise and differing weights now compete for the same spread; the screen of assumptions; the folds set to equal false finds. These stay on the page as superseded.
 **Smallest design:** as before, 80% with the interval alone, read between grid points on a straight line, for each target. If it is not reached by 240 departments, the page says "more than 240".
+
+**Correction of a clock time (2026-12-30, 19:25):** the heading of amendment 4 says 18:05. It was written and committed at 17:57 (commit f929c53f), before the first dataset of the new worlds. Nothing else changed.
