@@ -14,6 +14,9 @@ from pathlib import Path
 from types import TracebackType
 
 HERE = Path(__file__).resolve().parent
+# Kept now: from Python 3.14.11 at the latest, a script's __file__ is gone by the time its last error is shown.
+STARTED = str(getattr(sys.modules.get("__main__"), "__file__", None) or "")
+TEXT = getattr(sys.modules.get("__main__"), "__doc__", None) or ""
 WHERE = (
     "Some checks read files that the repository does not hold: the 2018 census files, what is made from them, and what "
     "an earlier step wrote outside the repository. docs/REPRODUCE.md and the README beside the script say more."
@@ -63,10 +66,9 @@ def plain(script: Path, text: str, error: BaseException, trace: TracebackType | 
 
 def show(kind: type[BaseException], error: BaseException, trace: TracebackType | None) -> None:
     """Print the plain line; any other error is shown as Python shows it."""
-    main = sys.modules["__main__"]
     line = None
     if not os.environ.get("FULL_TRACEBACK"):
-        line = plain(Path(str(main.__file__)).resolve(), main.__doc__ or "", error, trace)
+        line = plain(Path(STARTED).resolve(), TEXT, error, trace)
     if line:
         sys.stderr.write(line + "\n")
     else:
@@ -75,8 +77,7 @@ def show(kind: type[BaseException], error: BaseException, trace: TracebackType |
 
 def started_here() -> bool:
     """Say whether the running program is a script of this folder (a test that loads one is not)."""
-    name = getattr(sys.modules.get("__main__"), "__file__", None)
-    return bool(name) and HERE in Path(name).resolve().parents
+    return bool(STARTED) and HERE in Path(STARTED).resolve().parents
 
 
 sys.path[:] = [p for p in sys.path if not p or Path(p).resolve() != HERE]

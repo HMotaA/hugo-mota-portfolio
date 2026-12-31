@@ -100,6 +100,21 @@ def test_an_unknown_step_shows_the_usage(tmp_path: Path, name: str) -> None:
     assert got.stderr.startswith("missing or unknown argument. Usage: .venv/bin/python docs/checks/")
 
 
+@pytest.mark.parametrize("gone", ["__file__", "__doc__"])
+def test_the_line_needs_nothing_that_python_clears_at_the_end(tmp_path: Path, gone: str) -> None:
+    """GitHub's Python 3.14.11 clears a script's __file__ before its last error is shown; 3.14.6 does not."""
+    folder = tmp_path / "docs/checks"
+    folder.mkdir(parents=True)
+    shutil.copy(CHECKS / "plain_errors.py", folder)
+    text = '"""Usage: python docs/checks/x.py <folder>"""\nimport sys\n'
+    text += 'sys.path.insert(0, "docs/checks")\nimport plain_errors\n'
+    (folder / "x.py").write_text(f"{text}del {gone}\nsys.argv[1]\n")
+    call = [sys.executable, "docs/checks/x.py"]
+    got = subprocess.run(call, cwd=tmp_path, capture_output=True, text=True, check=False)  # noqa: S603
+    assert got.returncode == 1
+    assert got.stderr == "missing or unknown argument. Usage: python docs/checks/x.py <folder>\n"
+
+
 @pytest.mark.parametrize("name", ["part4_hand_check.py", "undercount/undercount.py", "agent/recompute.py"])
 def test_a_missing_argument_shows_the_usage(tmp_path: Path, name: str) -> None:
     got = run(tmp_path, name)

@@ -2,6 +2,12 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-31: plain error lines also work on a newer Python
+
+- **Found by GitHub's checks, not on the Mac:** ten tests failed there. Python 3.14.11 clears a script's file name before its last error is shown; the Mac's 3.14.6 does not.
+  A check script that lacked a file or an argument then showed a long error instead of one plain line. `docs/checks/plain_errors.py` now keeps the name from the start.
+- **New test** that clears the name by hand, so the fault shows on any version. No number, table or result changed.
+
 ## 2026-12-31: the result pages below the verdicts are filled from their tables too
 
 - **New list (`tests/published_numbers_more.py`):** 421 sentences of ten result pages, each filled from its committed table and looked for on the page: Part 1 (prediction), Part 2 and Part 4 below their verdicts, the two pages of Part 3,
