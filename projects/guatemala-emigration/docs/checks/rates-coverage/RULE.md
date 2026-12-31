@@ -108,3 +108,7 @@ Nothing above changes: no arm, interval, threshold, seed or verdict. All of this
 - **t with 8.6 degrees of freedom** was fixed above, but it was chosen among the eight intervals by the coverage in these arms, and `heavy` alone made the choice. It is called cautious, and its failure in `heavy` (83.9%) is stated wherever it is recommended.
 - **"No published number or results page is changed here" ends:** the coordinator of the study asked for the pages to be changed after the review. No point rate changes. The new intervals stand beside the published ones.
 - **`real_intervals.csv` leaves out the observed rate with departments left out,** for privacy.
+
+# Amendment 2, 2026-12-30, after all results
+
+- **How the result is worded.** The pages now give the exact ends, 68% to 82%, in place of "about 70% to 80%" (Amendment 1), because the rounding hid the lower one. No verdict changes.
