@@ -50,3 +50,17 @@ The other two sensitivity runs keep one start each.
 
 **Change.** (1) The far start of point 1 is run for all four runs, so none keeps one start only. (2) Each of the 72 fits is then checked by the study's second program, `docs/checks/fit-audit/laplace.py`: the same criterion written apart from `mgcv`, searched by Nelder-Mead from the SDs found and from two other starts.
 A fit is confirmed if no better answer is found by more than 0.1 units. One that is not is listed, and its better answer is used. The rows go to `docs/checks/fit-audit/fits.csv`.
+
+## Amendment 3 — 2026-12-31, after a cold audit of the results
+
+**What happened.** An audit reproduced every figure and confirmed the 72 fits. It asked for six corrections of wording. Its own figures for them were read before this was written, so none of what follows is a test.
+
+**Change.** `audit.py` computes these again, with this check's code, and each is labelled "computed after, from a cold audit":
+
+1. The 95% interval of the calibration slope in the four runs, and of the main run's difference in error between the two graphs. Departments are resampled with the study's draws (`src/compare.py`: 2,000, same seed).
+2. Whether one fold holds more than all of the net difference in error, and whether the new graph is worse over the other 17 together. Only yes or no is written.
+3. In how many folds the slopes of the model can be recovered from the held-out predictions, and in how many of them the slope spoken of above is lower with the new graph. A count only.
+4. The edges among the 266 development municipalities in both graphs, before the 100 km limit, to compare with D-20 in `docs/data-decisions.md`.
+5. How much of the loss of neighbours comes from the 4 departments set aside, and how much the held-out department adds.
+
+**No figure for one fold is given on any page.** The slope figures under "Already seen" break that; they stay because committed text is not edited, and they should not be quoted. What they were used for, an explanation of why that fold moves most, is withdrawn.
