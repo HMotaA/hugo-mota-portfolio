@@ -91,3 +91,5 @@ counting a power dataset once), and the program did not flag it. Methods A, B, C
 - **Also disclosed:** the tables were first printed with 39 of the 40 rounds (1,950 datasets per cell); the last round was already running. The rule's 2,000 are used.
 
 **Correction to this amendment, the same evening:** the final count is 15 datasets, not 13, in 15 of the 640 parts: every dataset in which the step's estimate was off by more than 0.005. All 15 parts were run again.
+
+**Correction, 2026-12-31:** the heading of this amendment says "about 19:55". The commit that holds it is from 19:49 on 2026-12-30, before the parts were run again.
