@@ -54,3 +54,8 @@ It keeps the terms of [RULE-4.md](RULE-4.md) except where this page says otherwi
 - **One model family.** All readers are Claude, like all earlier ones, and so is the author. A number that all of them misread as we did is counted as right, except where a sum of section 5 shows it.
 - **The author saw the numbers on these pages** when setting the places, had not seen our values for them, and reads no batch.
 - The planted errors are changed on our side, not on the image, and come from pages that print a little more sharply than page 89. They test the chain more than the reading of page 89. The double reading and the sums are the better test there.
+
+## Amendment 1, 2026-12-31, after the sheets were cut and before any reader opened one
+
+- **Page 89 is much blurrier than the pages of the planted errors,** not a little, as section 7 says. One sheet of 54 slots was looked at to check the cutting. So the planted errors say almost nothing about how well page 89 is read. For
+  page 89 the result gives, apart from the other two pages: how many first readings were `?` or another number than ours, and how many cells the two readers read differently. No term changes.
