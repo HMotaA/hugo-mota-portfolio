@@ -59,3 +59,10 @@ It keeps the terms of [RULE-4.md](RULE-4.md) except where this page says otherwi
 
 - **Page 89 is much blurrier than the pages of the planted errors,** not a little, as section 7 says. One sheet of 54 slots was looked at to check the cutting. So the planted errors say almost nothing about how well page 89 is read. For
   page 89 the result gives, apart from the other two pages: how many first readings were `?` or another number than ours, and how many cells the two readers read differently. No term changes.
+
+## Amendment 2, 2026-12-31, after the 14 batches were read and before any third look or any comparison
+
+- **What the readings gave, with no published value opened:** in no cell did the two readers write two different numbers. In 546 both wrote the same one; in 67 one wrote `?`; in 87 both did, all of them on page 89.
+- **Two looks at the larger crop for a cell with two `?`.** Section 4 settles a cell by two readings that agree. With one third look those 87 could never be settled. So the larger crop is also read by one of the first two readers,
+  who has seen no value and is told nothing. The two do not see each other's answers. Everything else stays.
+- The author looked at one sheet of larger crops, nine cells, to see whether they read better. No answer was written down.
