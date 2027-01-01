@@ -36,6 +36,8 @@ LOW_END, HIGH = 0.38, 0.9  # RULE.md: low end of the survey's share; share of dr
 SURVEYS = ("as counted", "average undercount", "newcomers missed more")
 BASES = ("everyone declared", "dated only")
 POOLED, AVERAGE = "2016-2019 pooled, size of 2018", "2016-2019, plain average"  # RULE.md, amendment 3
+SIZE_SEED, SAME_ARRIVALS = 20261231, range(2008, 2018)  # RULE.md, amendment 4: entry years two surveys cover in full
+SIZE_2018, SIZE_2019 = "size of 2018, with its error", "size of the 2019 survey"
 
 
 def read() -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -354,6 +356,48 @@ def pooled_tables(s: pd.DataFrame, e: pd.DataFrame) -> tuple[pd.DataFrame, pd.Da
     return pd.DataFrame(rows), reasons(s, e, POOLED)
 
 
+def same_arrivals(e: pd.DataFrame) -> pd.DataFrame:
+    """Count people of all ages who entered from 2008 to 2017, in each survey that can have them all."""
+    rows = [(y, *ext.by_sex(e, f"acs{y}_all", SAME_ARRIVALS)) for y in ext.SURVEYS if f"acs{y}_all" in set(e["id"])]
+    t = pd.DataFrame(rows, columns=["survey", "men", "women"])
+    return t.assign(both=t["men"] + t["women"], women_share=ext.share(t["men"], t["women"]))
+
+
+def sizes(e: pd.DataFrame) -> dict[str, tuple[float, float]]:
+    """Give the mean and standard error of each size of the survey tried: RULE.md, amendment 4."""
+    b = e[e["id"] == "b05008"].set_index(["sex", "measure"])["value"]
+    people = dict(zip(SEXES, ext.by_sex(e, "acs2018_everyone", measure="persons aged 10-59, total"), strict=True))
+    size = sum(people.values())
+    per = sum((b[x, "90% margin"] / ext.Z90) ** 2 / b[x, "persons, weighted"] * people[x] for x in SEXES) / size
+    both = same_arrivals(e).set_index("survey")["both"]
+    other = size * both[2019] / both[2018]
+    return {SIZE_2018: (size, float(np.sqrt(per * size))), SIZE_2019: (other, float(np.sqrt(per * other)))}
+
+
+def resize(d: dict[str, np.ndarray], missed: dict[str, float], mean: float, error: float) -> dict[str, np.ndarray]:
+    """Give each draw a drawn number of people in the survey, before the undercount; its mix stays."""
+    counted = sum(d["abroad", x] / missed[x] for x in SEXES)
+    times = np.random.default_rng(SIZE_SEED).normal(mean, error, len(counted)) / counted
+    return {k: v if k[0] == "listed" else v * times for k, v in d.items()}
+
+
+def size_table(s: pd.DataFrame, e: pd.DataFrame) -> pd.DataFrame:
+    """Repeat the pooled test with the error of the survey's size, and with the size of the 2019 survey."""
+    rows = []
+    for name, (mean, error) in sizes(e).items():
+        for b in BASES:
+            for v in SURVEYS:
+                d = resize(draws(s, e, v, b, years=POOLED), undercount(e)[v], mean, error)
+                row = dict(size=name, people=round(mean), error=round(error), survey=v, base=b)
+                for x in SEXES:
+                    q = np.percentile(d["abroad", x] - d["listed", x], [50, 2.5, 97.5])
+                    row |= dict(zip((f"gap_{x}", f"gap_{x}_lo", f"gap_{x}_hi"), q, strict=True))
+                whole = try_whole(d)
+                keep = [k for k in whole if k.startswith(("needed", "p_middle_reaches", "p_most_reaches"))]
+                rows.append(row | {k: whole[k] for k in keep})
+    return pd.DataFrame(rows)
+
+
 def say(*parts: object) -> None:
     """Write the parts, one per line."""
     sys.stdout.write("\n".join(str(p) for p in parts) + "\n")
@@ -387,6 +431,10 @@ def main() -> None:
     say(p.round(3).T.to_string(), q.round(3).to_string())
     for y, x in p.groupby("years", sort=False):
         say(y, verdict(x), *(mix_check(s, r["target"], r["share_listed"]) for _, r in x.iterrows()))
+    z, same = size_table(s, e), same_arrivals(e)
+    z.round(4).to_csv(HERE / "size.csv", index=False)
+    same.round(4).to_csv(HERE / "same_arrivals.csv", index=False)
+    say(z.round(3).T.to_string(), same.round(4).to_string(), *(f"{k}: {verdict(x)}" for k, x in z.groupby("size")))
 
 
 if __name__ == "__main__":

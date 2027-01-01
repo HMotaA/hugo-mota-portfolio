@@ -83,7 +83,7 @@ The authors take newcomers, under 5 years, to be missed three times as often as 
 
 **What could make the US figure wrong.** The survey misses more men than women, as above. For the census mix to be right there would have to be 2.7 men for every man it counted, far more than any undercount we found.
 
-**"Still abroad" is not "left".** Both sides count people still abroad, so returns do not explain the difference between them. They matter for the question of who left: returns from the United States are 90% men, so among all who left the share of women was
+**"Still abroad" is not "left".** With the survey of 2018, both sides count people still abroad, so returns do not explain the difference between them. The pooled years do so only roughly: those of 2016 and 2017 include people who went back before the census ([what that changes](../whole-households/README.md#limits)). They matter for the question of who left: returns from the United States are 90% men, so among all who left the share of women was
 lower than among those who stayed.
 
 **Other mismatches.** The survey gives year of entry, not of leaving, and age when interviewed, not at departure; it covers only the United States, all 22 departments, and arrivals up to the interview. The census share is for 18 departments and stops at 2017, because 2018 is a partial year;

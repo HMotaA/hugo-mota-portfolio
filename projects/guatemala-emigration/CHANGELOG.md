@@ -2,6 +2,16 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-31: whole households, one wrong sentence and the limits of the pooled run
+
+- **Found by a recalculation with separate code.** It gave the same numbers and the same verdict, "cannot tell". It also found a wrong sentence on `docs/checks/whole-households/README.md` and limits that the page did not state.
+- **Corrected:** the page said that pooling the survey years does not change who is asked. It does: the four surveys cover people who entered in 2008-2016, 2008-2017, 2008-2018 and 2008-2019, and the last includes arrivals after the census.
+  "Both sides count only people still abroad" holds for the survey of 2018, not for the pooled years; the outside check says so too.
+- **New, exploratory:** amendment 4 of the rule was committed first, then the run. The pooled interval of 63% to 80% women took the survey's size as exact. With the error of the size it is 62% to 82%.
+  The survey of 2019 counts the same arrivals 12% higher; at that size, with the average undercount, 85,000 women and 53,000 men are missing, 61% women (56% to 68%), and most of the missing are women in four of the six readings, not five.
+- **Also stated now:** deaths and moves to a third country are not handled; two choices in the script; and that "72% to more than 99%" runs from the middle count to the most.
+- **Tables:** `size.csv` and `same_arrivals.csv` are new. No earlier table or verdict changed.
+
 ## 2026-12-31: the counts of the re-read side by side, and the survey years named
 
 - **The re-read, both counts together:** 15,425 of the 15,428 inputs, and 44,431 of the 45,146 other published values. The three cells that look misread are in a test department, so "none found wrong" does not cover them. README, data card and extraction page say so.

@@ -271,3 +271,126 @@ def test_the_page_says_the_run_was_missed():
     for part in ("**Promised, missed and done late.**", "We did not run it and did not say so", "Still 2018"):
         assert part in text
     assert "## Amendment 3 (2026-12-31" in (HERE / "RULE.md").read_text(encoding="utf-8")
+
+
+@pytest.fixture(scope="module")
+def size(data):
+    """The pooled run with the survey's size drawn: RULE.md, amendment 4."""
+    return a.size_table(*data)
+
+
+def test_saved_size_tables_are_what_the_script_makes(data, size):
+    same = dict(check_dtype=False, atol=2e-4, rtol=1e-6)
+    pd.testing.assert_frame_equal(pd.read_csv(HERE / "size.csv"), size.round(4), **same)
+    pd.testing.assert_frame_equal(pd.read_csv(HERE / "same_arrivals.csv"), a.same_arrivals(data[1]).round(4), **same)
+
+
+def test_a_drawn_size_keeps_the_mix_and_hits_the_size():
+    one = np.ones(50_000)
+    d = {("abroad", "men"): 200.0 * one, ("abroad", "women"): 90.0 * one, ("listed", "men"): 7.0 * one}
+    r = a.resize(d, {"men": 2.0, "women": 1.0}, 380.0, 10.0)  # 190 counted before the undercount
+    total = r["abroad", "men"] / 2 + r["abroad", "women"]
+    assert total.mean() == pytest.approx(380, rel=1e-3)
+    assert total.std() == pytest.approx(10, rel=0.02)
+    np.testing.assert_allclose(r["abroad", "men"] / r["abroad", "women"], 200 / 90)
+    np.testing.assert_array_equal(r["listed", "men"], d["listed", "men"])
+
+
+def test_the_sizes_by_hand(data, size):
+    """Total, standard error, and the missing at each size, from the copied figures alone."""
+    got = a.sizes(data[1])
+    error = np.sqrt((18_092 / 1.645) ** 2 / 463_256 * 170_300 + (17_122 / 1.645) ** 2 / 420_279 * 120_646)
+    assert got[a.SIZE_2018] == pytest.approx((290_946, error))
+    assert got[a.SIZE_2019][0] == pytest.approx(290_946 * 344_173 / 305_979)
+    w = 445_963 / 1_111_795
+    for name, (people, _) in got.items():
+        r = size[(size["size"] == name) & (size["base"] == "everyone declared")].iloc[1]
+        assert r["gap_women"] == pytest.approx(people * w / 0.99 - 48_027, abs=300)
+        assert r["gap_men"] == pytest.approx(people * (1 - w) / 0.9 - 164_432, abs=300)
+
+
+def test_the_error_of_the_size_widens_the_interval(pooled, size):
+    k = "needed_among_missing"
+    width = lambda r: r[k + "_hi"] - r[k + "_lo"]  # noqa: E731
+    for i, r in main_rows(pooled).iterrows():
+        assert width(size.iloc[i]) > width(r)
+
+
+def test_readme_states_the_size_run(size):
+    text, k = words(), "needed_among_missing"
+    log = " ".join((HERE.parents[2] / "CHANGELOG.md").read_text(encoding="utf-8").split())
+    parts = [size[size["size"] == n].reset_index(drop=True) for n in (a.SIZE_2018, a.SIZE_2019)]
+
+    def cells(r):
+        people = [f"{round(r[c], -3):,.0f}" for c in ("gap_women", "gap_men")]
+        return [*people, f"{r[k]:.0%} ({r[k + '_lo']:.0%} to {min(1, r[k + '_hi']):.0%})"]
+
+    for (_, x), (_, y) in zip(parts[0].iterrows(), parts[1].iterrows(), strict=True):
+        row = [x["survey"].capitalize(), x["base"].capitalize(), *cells(x), *cells(y)]
+        assert "| " + " | ".join(row) + " |" in text
+    old, new = (p.iloc[1] for p in parts)
+    women, men, among = cells(new)
+    for page in (text, log):
+        assert f"With the error of the size it is {old[k + '_lo']:.0%} to {old[k + '_hi']:.0%}." in page
+        assert f"{women} women and {men} men are missing, {among.replace(' (', ' women (')}" in page
+    assert [int((p[k] > 0.5).sum()) for p in parts] == [5, 4]
+    assert f"in four (one only {parts[1][k][parts[1][k] > 0.5].min():.0%})" in text
+    low, high = ([round(r[c], -3) for c in ("gap_men_lo", "gap_men_hi")] for r in (old, new))
+    assert f"from {low[0]:,.0f} to {low[1]:,.0f} at the first and from {high[0]:,.0f} to {high[1]:,.0f} at" in text
+    reach = parts[1][["p_middle_reaches", "p_most_reaches"]].to_numpy()
+    assert f"in {reach[[2, 5]].min():.0%} to {reach[[2, 5]].max():.0%} of draws if newcomers" in text
+    assert f"and in 0% to {reach[[0, 1, 3, 4]].max():.0%} in the other two readings" in text
+    assert f"in up to {reach[[0, 1, 3, 4]].max():.0%} of draws even in the other two readings" in text
+    assert a.verdict(parts[0]) == a.verdict(parts[1]) == "cannot tell"
+
+
+def test_the_page_says_whom_each_survey_covers(data):
+    """Until 2026-12-31 the page said that pooling does not change who is asked."""
+    text, e = words(), data[1]
+    assert "changes the share of women, not who is asked" not in text
+    people = {y: sum(a.ext.by_sex(e, f"acs{y}_everyone", measure="persons aged 10-59, total")) for y in a.ext.SURVEYS}
+    spans = [e[e["id"] == f"acs{y}_everyone"]["period"].unique().item() for y in a.ext.SURVEYS]
+    assert f"who entered in {', '.join(spans[:3])} and {spans[3]}. The last" in text
+    assert f"{people[2019] / sum(people.values()):.0%} of the pooled people, includes arrivals after the census" in text
+    late = sum(a.ext.by_sex(e, "acs2018_10_59", (2017, 2018))) / people[2018]
+    assert f"the arrivals of 2017 and 2018, {late:.1%} of the 2018 group" in text
+    t = a.same_arrivals(e).set_index("survey")
+    x, y, z = (f"{v:.1%}" for v in t["women_share"])
+    assert f"women are {x}, {y} and {z} in the surveys of 2017, 2018 and 2019" in text
+    assert f"{t.loc[2018, 'both']:,.0f} in the survey of 2018 and {t.loc[2019, 'both']:,.0f} in that of 2019" in text
+    assert f"{t.loc[2019, 'both'] / t.loc[2018, 'both'] - 1:.0%} more" in text
+
+
+def test_the_page_limits_still_abroad_to_2018():
+    external = (HERE.parent / "external-validation/README.md").read_text(encoding="utf-8")
+    assert "There, both sides count only people still abroad. The pooled years do not" in words()
+    assert "With the survey of 2018, both sides count people still abroad" in external
+    for part in ("**Returns, in the pooled years.**", "**Deaths and moves on to a third country** are not handled"):
+        assert part in words()
+
+
+def test_the_page_says_what_its_ranges_span():
+    text = words()
+    assert "Each range runs from the middle count of such families to the most, over both census bases" in text
+    assert "from the middle on everyone declared to the most on dated only" in text
+
+
+def test_the_two_choices_stated(data, pooled, monkeypatch):
+    """People who entered in 2008 are missed twice as often, not once; ages come from the 18 departments."""
+    s, e = data
+    missed = e[e["id"] == "vanhook"].set_index("sex")["value"] / 100
+    groups = [a.ext.by_sex(e, "acs2018_10_59", y) for y in ((2008,), range(2009, 2014), range(2014, 2019))]
+    k = {
+        x: sum(n[i] / (1 - t * missed[x]) for t, n in zip((1, 2, 3), groups, strict=True)) / sum(n[i] for n in groups)
+        for i, x in enumerate(a.SEXES)
+    }
+    monkeypatch.setattr(a, "undercount", lambda _: {"newcomers missed more": k})
+    was = main_rows(pooled)[lambda t: t["survey"] == "newcomers missed more"]
+    c = ["p_middle_reaches", "p_most_reaches"]
+    now = pd.DataFrame([a.try_whole(a.draws(s, e, "newcomers missed more", b, years=a.POOLED)) for b in a.BASES])
+    falls = was[c].to_numpy() - now[c].to_numpy()
+    assert (falls >= 0).all()
+    assert f"the draws that reach fall by up to {100 * falls.max():.0f} points" in words()
+    here = pd.read_csv(a.PROJECT / "reports/emigrantes/emigrantes_departamento_anio.csv")
+    here = here[~here["departamento"].isin(a.ext.SET_ASIDE) & here["anio"].isin([str(y) for y in range(2008, 2018)])]
+    assert f"aged 10-59, {sum(a.ext.census_sex()['10-59']) / here['emigrantes'].sum():.1%}, comes from" in words()
