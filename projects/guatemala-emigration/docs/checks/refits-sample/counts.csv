@@ -1,0 +1,4 @@
+part,fits,same_bytes,different,failed,cut_off
+"First subset, 2026-12-29 (not random)",20,20,0,0,0
+Random sample of 2026-12-30,150,150,0,0,0
+"All the rest, 2026-12-30 and 31",3830,3830,0,0,0

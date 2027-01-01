@@ -77,3 +77,40 @@ The hand sums pointed to a close call: at its most, left whole comes near the su
 - **Survey's share** is tested three ways: as counted, with the average undercount, and with newcomers missed more often. "Enough" or "not enough" must hold in all of them; if not, "cannot tell".
 - **Two checks added.** *Mix:* whole-household migrants from Mexico were 56.2% women and 14.5% of migrants; which share of all emigrants would have to be such people? *Timing:* families were rarely arrested before 2014, so
   if leaving together were the reason, the gap should be smaller for 2008-2012 than for 2013-2018.
+
+## Amendment 3 (2026-12-31, after every result of this check was known and published; before the run it describes)
+
+**A promise that was not kept.** "Verdicts, fixed now" says that the same test is run "with the four survey years pooled", and that a changed verdict is said. Only the run against 38% was done and reported. The pooled run was not done,
+and no page said so. It was missed from 2026-12-26 until 2026-12-31, when an AI referee of the paper found it.
+
+**Already known when this was written.** Women's share in the survey: 41.5% in 2018 alone, 40.1% for 2016 to 2019 pooled. The referee's arithmetic: with the undercount, about 37.8% and 33.8%, against 39.2% and 35.1%. The result with 2018 alone is "cannot tell";
+the run against 38% gives the same verdict. A lower share is easier to reach, so the change can only favour whole households. I expect "cannot tell" again: 0% of draws reached the survey as counted, 44% to 97% with newcomers missed more.
+
+**How it is run.** Same script, same 10,000 draws, same seed (20261226), same six readings, same verdict words. No new figure is looked up: everything is already in the two `sources.csv`.
+
+- **Pooled, 2016 to 2019:** men and women aged 10-59 who entered since 2008, and how many of each live with a spouse. Only these are there for all four years. The four weighted counts are added, then scaled to the 2018 total of both sexes (290,946),
+  because the census is of 2018. So the mix by sex changes, not the size.
+- **Sampling error:** that of the four surveys together, taken as independent: the 2018 variance per person, applied to the pooled counts before scaling.
+- **Stays 2018:** how people without a spouse divide into own child, partner, parent, grown child or none, with that table's own error; the part of each group that can have formed its family before leaving; the mix of entry years behind "newcomers missed more";
+  the margins of B05008; the undercount rates; everything from the census; the check by dates, which needs entry years that are not there for 2016.
+- **Also shown, not used for the verdict:** the same with the plain average of the four years instead of the 2018 total.
+- **Each reason of the table "Every reason, alone"** is compared again with the pooled share, by the same words.
+
+**What is reported, whatever it is:** beside the 2018 result, for the six readings, the share of draws that reach the survey; each verdict; and the number and share of women and men missing (2018: 74,000 women and 25,000 men, 75%, 63% to 90%).
+If a verdict differs, it is "cannot tell", as the rule says. The page will say that this run was promised, missed and done late. The 2018 result stays on the page.
+
+## Amendment 4 (2026-12-31, exploratory, after the pooled results; before the run it describes)
+
+**Why.** A recalculation with separate code gave the same numbers as amendment 3 and the same verdict. It also found that the pooled run takes the 2018 total of the survey (290,946 people) as exact. That total has a sampling error, and the survey of 2019
+counts the same arrivals higher. The interval of 63% to 80% says nothing of either.
+
+**Already known when this was written.** The recalculation's own figures: 62% to 83% with the error of the total; about 85,000 women and 53,000 men missing, 61% women (56% to 68%), at the size of the 2019 survey, and four of six readings, not five, above half by a clear margin. So this is not a blind test. It is a sensitivity, and it cannot change a verdict of this rule to anything but "cannot tell".
+
+**How it is run.** Same script, same 10,000 draws of the pooled run (seed 20261226), same six readings. In each draw the people of the survey, before any undercount, are multiplied so that men and women together equal a drawn size. The mix by sex and by living arrangement stays that of the draw. The size has its own draws (seed 20261231), normal:
+
+- **Size of 2018, with its error:** mean 290,946. Variance: the variance per person of table B05008, by sex, times the people of that sex in 2018, added.
+- **Size of 2019:** mean 290,946 times the ratio of the two surveys (2019 over 2018) for people of all ages who entered from 2008 to 2017, the arrivals both can have counted in full. Variance by the same rule, for that many people with the 2018 mix by sex.
+  This assumes that people aged 10-59 differ between the surveys as all ages do; no table by age and entry year for 2019 is in this repository.
+
+**What is reported, whatever it is,** in `size.csv` and on the page: for both sizes and the six readings, the women and men missing with their intervals, the share of women among the missing, the draws that reach the survey, and in how many readings most of the missing are women.
+The counts of the same arrivals in the surveys of 2017, 2018 and 2019 go in `same_arrivals.csv`. The results of 2018 and of amendment 3 stay as published.

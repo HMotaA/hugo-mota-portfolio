@@ -81,8 +81,8 @@ From a clone, in the project folder, with Python 3.14 (and R with `mgcv` for ste
 
 ## Each report and its command
 
-Run on 2026-12-28 and 29 in a clean clone, on the study's Mac, with the pinned packages, R 4.4.2 and `mgcv` 1.9.1; `reports/sensibilidad/` and the random
-sample of refits on 2026-12-30, in a working copy with the same code. `python` is `.venv/bin/python`, `D` is
+Run on 2026-12-28 and 29 in a clean clone, on the study's Mac, with the pinned packages, R 4.4.2 and `mgcv` 1.9.1; `reports/sensibilidad/` and the
+4,000 spatial refits up to 2026-12-31, in a working copy with the same code. `python` is `.venv/bin/python`, `D` is
 `data/derived/dataset_dev.csv`, `G` is `data/derived/geo_2002.csv`, `T` is `config/themes.json` and `OUT` is a folder outside the repository.
 Most commands start 6 to 18 processes; the number is `WORKERS` at the top of the module, and the results do not depend on it.
 
@@ -99,7 +99,7 @@ Most commands start 6 to 18 processes; the number is `WORKERS` at the top of the
 | `reports/prediccion/posthoc_d_mae*` | `python -m src.predict_ml_posthoc D G T PRED/predicciones.csv OUT`, with `PRED` the folder that `src.compare` wrote | the same bytes, after `scripts/mask_municipal.py`. From the published predictions it refuses, because counts are hidden there |
 | `reports/semillas/gp_predicciones.csv`, `gp_puntajes.csv` | `python -m src.seed_check gp D G T OUT` | the same bytes, after `scripts/mask_municipal.py` |
 | `reports/sensibilidad/` | `python -m src.sensitivity D data/crosswalk/crosswalk_2018_to_2002.csv G T src/glmm.R src/glmm_pred.R data/derived/vecinos_2002.csv reports/part2_models.csv reports/prediccion/puntajes.csv reports/prediccion/comparacion.csv OUT` | the same bytes in all three tables, from four runs of 36 to 57 minutes each with 4 to 6 processes on a busy Mac |
-| `reports/espacial_estabilidad/` | `python -m src.spatial_refits D G T src/spatial.R WORK 2 delaunay=data/derived/vecinos_2002.csv knn5=data/derived/vecinos_knn5_dev.csv`, then `python -m src.spatial_stability WORK reports/part2_models.csv OUT delaunay=reports/espacial/sensibilidad_espacial.csv knn5=reports/espacial_knn5/sensibilidad_espacial.csv` | not repeated in full: 4,000 fits, about 150 processor-hours. 170 were repeated, the 20 of the first of the 200 subsets and a [random sample of 150](checks/refits-sample/README.md), and all 170 came back with the same bytes as the study's own. The second command gives the same bytes from the study's 4,000 fits |
+| `reports/espacial_estabilidad/` | `python -m src.spatial_refits D G T src/spatial.R WORK 2 delaunay=data/derived/vecinos_2002.csv knn5=data/derived/vecinos_knn5_dev.csv`, then `python -m src.spatial_stability WORK reports/part2_models.csv OUT delaunay=reports/espacial/sensibilidad_espacial.csv knn5=reports/espacial_knn5/sensibilidad_espacial.csv` | the same bytes in [all 4,000 fits](checks/refits-sample/README.md), repeated from 2026-12-29 to 31 on the same Mac, about 90 processor-hours. The second command gives the same bytes from the study's 4,000 fits |
 | `reports/tipos_municipios/razon.csv`, `razon.json` | `python scripts/type_ratio.py` (writes in place) | the same bytes |
 | `reports/extraction/`, `results/extraction/` | `python scripts/m1_score.py OUT`; `python scripts/m1_compensating.py` (writes in place) | two wrong readings fewer for each reader, because the answer key was corrected twice later ([why](checks/m1-rescore/README.md)) |
 | `reports/budget/claims.csv`, `results/budget/` | the four commands of [results-error-budget.md](results-error-budget.md#reproduce), without the refits | the same verdicts; 37 draws move a cell, not 40 (corrected key), and the best gain is 0.32, to two decimals |

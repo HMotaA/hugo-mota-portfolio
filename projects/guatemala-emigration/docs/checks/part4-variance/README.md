@@ -60,6 +60,11 @@ intervals changed.
 A first version held the department spread at 0.60 in every refit and gave narrower intervals (`intervalos_fijo.csv`). A sensitivity run showed that their width depends on that value, so it was replaced. In the 200 resamples the spread
 runs from 0.05, the lowest value allowed (reached in 11), to 1.33, with a median of 0.51. The spread between municipalities was held at 0.80.
 
+**The control the rule asked for before those refits** (added 2026-12-31; until then no page gave its result). On the full data the search had to give a department SD within 0.03 of 0.60 and a score within 0.2 of 2,301,124.58.
+It ran on 2026-12-26 and passed: SD 0.598, score 2,301,124.58, after 2 rounds, not at a limit (`control.json`).
+- **The record:** the program's own line, kept in the work session's log on the author's computer and copied into `control.json`. The commit of the amendment and `search.R` says "control passes". The run ended at 12:56 and the first searched refit at 12:59. The limits and the result entered git in that same commit, so git does not show which came first.
+- **What it shows:** started from an SD of 0.5, the search finds the known answer on the full data. It does not show that it found the best answer in each of the 200 resamples, nor that the model is right.
+
 **The comparison of the three models, repeated** (`comparacion_modelos.json`; an exact Laplace REML fit of the logistic model for every department held out, a different method from the rest of this page). With the published call
 it gives the published scores back to the last printed digit.
 

@@ -16,6 +16,7 @@ from published_numbers import (
     GRAPH,
     JACK2,
     MDE,
+    NOT_INPUTS,
     ODDS,
     OUTSIDE,
     PART2,
@@ -23,6 +24,7 @@ from published_numbers import (
     RETURNED,
     ROOT,
     ROUGH,
+    ROUND4,
     TEST,
     Cell,
     calc,
@@ -33,6 +35,7 @@ from published_numbers import (
     graph_row,
     key,
     largest_shift,
+    not_read_4,
     rows,
     survey,
     table,
@@ -2811,6 +2814,16 @@ say(
     "Our 2018 tables have {}% women among {} ({} departments, all ages, left in 2008\u20132018); UNDP gives {}%",
     CENSUS_2002[2:],
     cell(f"{OUTSIDE}/sources.csv", "value", 1, id="census_22", sex="women"),
+)
+
+say(
+    SCANNED,
+    "of the {} other published values of those departments, which no emigration model uses, {} were read the same way. "
+    "None was found wrong, {} are unsettled and {} were not read.",
+    NOT_INPUTS,
+    key(ROUND4, "read"),
+    key(ROUND4, "unsettled"),
+    calc(not_read_4),
 )
 
 # Numbers that no committed table gives. The test only keeps them as written.

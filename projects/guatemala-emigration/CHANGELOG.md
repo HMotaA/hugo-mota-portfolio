@@ -2,6 +2,53 @@
 
 Newest first. Every change gets an entry.
 
+## 2026-12-31: whole households, one wrong sentence and the limits of the pooled run
+
+- **Found by a recalculation with separate code.** It gave the same numbers and the same verdict, "cannot tell". It also found a wrong sentence on `docs/checks/whole-households/README.md` and limits that the page did not state.
+- **Corrected:** the page said that pooling the survey years does not change who is asked. It does: the four surveys cover people who entered in 2008-2016, 2008-2017, 2008-2018 and 2008-2019, and the last includes arrivals after the census.
+  "Both sides count only people still abroad" holds for the survey of 2018, not for the pooled years; the outside check says so too.
+- **New, exploratory:** amendment 4 of the rule was committed first, then the run. The pooled interval of 63% to 80% women took the survey's size as exact. With the error of the size it is 62% to 82%.
+  The survey of 2019 counts the same arrivals 12% higher; at that size, with the average undercount, 85,000 women and 53,000 men are missing, 61% women (56% to 68%), and most of the missing are women in four of the six readings, not five.
+- **Also stated now:** deaths and moves to a third country are not handled; two choices in the script; and that "72% to more than 99%" runs from the middle count to the most.
+- **Tables:** `size.csv` and `same_arrivals.csv` are new. No earlier table or verdict changed.
+
+## 2026-12-31: the counts of the re-read side by side, and the survey years named
+
+- **The re-read, both counts together:** 15,425 of the 15,428 inputs, and 44,431 of the 45,146 other published values. The three cells that look misread are in a test department, so "none found wrong" does not cover them. README, data card and extraction page say so.
+- **Whole households:** the page's first answer now names the survey year of each range, 2018 alone or four years pooled.
+- **Tied:** the new sentences of the README and the extraction page are filled from `docs/checks/reread/summary4.json` and `left_out4.csv` by the tests.
+- **No published result changed.**
+
+## 2026-12-31: the published 2002 values the study does not use, read again
+
+- **What it is:** round four of the blind re-read (`docs/checks/reread/`), by 112 Claude agents and 8 more for second looks. The rule was committed first, on the author's computer.
+- **Result:** 44,431 of 45,146 values read. **None found wrong, 8 unsettled, 715 not read.** The eight have a digit nobody could read; the printed sums fit our values. All 1,335 planted errors were caught.
+- **Limit:** all readers are of one model family, so a mistake they share with us would not show, and no person has checked the readings. No published value or finding changes.
+- **Correction on the way:** the rule first said that no model uses these values. That holds for the emigration models; the project's reader network was trained on 29,328 of them.
+
+## 2026-12-31: all 4,000 spatial refits repeated
+
+- **The 3,830 fits behind `reports/espacial_estabilidad/` that had not been repeated** were run overnight, under a rule committed first (`docs/checks/refits-sample/RULE-rest.md`). All 3,830 have the same bytes as the study's own; none failed and none was cut off.
+  With the random sample of 150 and the 20 of the first subset, that is all 4,000.
+- **It shows** that the same code and inputs give the same numbers on the same Mac. **It does not show** that the model is right, or that another computer gives the same.
+- **Pages:** the check's page and `docs/REPRODUCE.md` now say all, not a sample. No published number changed.
+
+## 2026-12-31: two results that a rule asked for and no page gave
+
+- **Part 4's refits (`docs/checks/part4-variance/`):** the rule asked for a control on the full data before any searched refit. It ran on 2026-12-26 and passed (department SD 0.598, score 2,301,124.58), but only a commit message and a log on the author's computer said so.
+  The page now gives it, with where the record stands and what it does not show. It was not run again.
+- **Outside sources (`docs/checks/external-validation/`):** the rule asked for the largest and the smallest R in the answer. They were only in the table; the answer now gives them, 2.41 and 0.20.
+- **No published number or verdict changed.** Both gaps were found by reading the rules of `docs/checks/` against their pages.
+
+## 2026-12-31: whole households, the run with four survey years that was promised and missed
+
+- **What was missed:** the rule of `docs/checks/whole-households/` (2026-12-26) asked for its test also with the four survey years pooled. Only the other variant, against 38%, was run, and no page said so. An AI referee found it on 2026-12-31.
+- **Now done:** amendment 3 of the rule was committed first, then the run. **The verdict stays "cannot tell"**, and so does the verdict of every other reason.
+- **What moved:** with the average undercount, 70,000 women and 29,000 men are missing from the census, 71% women (63% to 80%); with 2018 alone it was 74,000 and 25,000, 75% (63% to 90%).
+  If the survey misses newcomers more often, whole households reach its share in 72% to more than 99% of draws (44% to 97% before). So the pooled years are kinder to that reason, under that assumption.
+- **What stays 2018:** who people without a spouse live with, the entry years, the undercount rates and the check by dates. No other year is in this repository, and nothing was downloaded.
+- **Tables:** `pooled.csv` and `pooled_reasons.csv` are new; the earlier tables did not change. No sentence of another page changes, because they carry only the verdict.
+
 ## 2026-12-31: plain error lines also work on a newer Python
 
 - **Found by GitHub's checks, not on the Mac:** ten tests failed there. Python 3.14.11 clears a script's file name before its last error is shown; the Mac's 3.14.6 does not.

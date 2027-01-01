@@ -1,0 +1,110 @@
+# reader R65
+slot	name	reading
+1	Tucurú	2
+2	Guazacapán	5
+3	Acatenango	541
+4	Santa Cruz Balanyá	125
+5	Santo Domingo Xenacoj	34
+6	Nebaj	139
+7	Chajul	27
+8	Nentón	7164
+9	Sibilia	26
+10	San Andrés Sajcabajá	5
+11	San Mateo	5
+12	Colotenango	1
+13	Mixco	11037
+14	La Unión	0
+15	Nueva Concepción	13778
+16	Tucurú	362
+17	Jerez	0
+18	San Juan Atitán	32
+19	Santa Catarina Barahona	2
+20	Fray Bartolomé de Las Casas	43
+21	Tiquisate	9383
+22	San Juan Cotzal	3413
+23	Cobán	66
+24	San Bartolomé Jocotenango	0
+25	Joyabaj	59
+26	Amatitlán	13390
+27	Pastores	1
+28	San Martín Sacatepéquez	2
+29	Chiantla	14748
+30	San Andrés Itzapa	26
+31	Santa Cruz Naranjo	15
+32	Pueblo Nuevo Viñas	7
+33	San Manuel Chaparrón	63
+34	Siquinalá	1
+35	Totonicapán	42
+36	San Vicente Pacaya	21
+37	Camotán	1874
+38	El Tejar	195
+39	San José del Golfo	2
+40	San Bartolomé Jocotenango	80
+41	Santa Cruz Muluá	10661
+42	San Pedro Necta	7
+43	San Pedro Pinula	25
+44	Jocotán	209
+45	Santa Apolonia	17
+46	San Antonio Huista	12675
+47	Génova	8366
+48	San José Acatempa	652
+49	San Mateo Ixtatán	19
+50	Olintepeque	183
+51	Todos Santos Cuchumatán	4197
+52	Senahú	3333
+53	Estanzuela	3640
+54	Santa Eulalia	261
+55	Tecpán Guatemala	298
+56	Masagua	29
+57	Cuilco	25
+58	San Pedro Necta	32
+59	Cabricán	3
+60	Tamahú	2477
+61	San Juan Ermita	118
+62	Río Hondo	122
+63	San Miguel Dueñas	1615
+64	Pueblo Nuevo Viñas	8
+65	Villa Canales	2117
+66	Salcajá	7
+67	San Felipe	85
+68	Pochuta	1209
+69	Pasaco	7688
+70	San Pablo La Laguna	0
+71	Uspantán	11
+72	San Felipe	998
+73	Pasaco	0
+74	Huitán	7390
+75	San Raimundo	56
+76	Huitán	599
+77	El Progreso	200
+78	Santa Catarina Ixtahuacán	27
+79	San Luis	192
+80	San Juan Cotzal	110
+81	Chisec	28
+82	Ipala	604
+83	Santa Cruz Balanyá	45
+84	San Pedro Carchá	2210
+85	Chiquimulilla	450
+86	San José Poaquil	28
+87	Huehuetenango	15378
+88	Champerico	3871
+89	Flores Costa Cuca	118
+90	Poptún	297
+91	San Juan Atitán	5
+92	Chiquimula	1526
+93	San Cristóbal Verapaz	8835
+94	Ixtahuacán	30
+95	San Juan La Laguna	0
+96	Santa Cruz Naranjo	2
+97	San Rafael Petzal	220
+98	San Cristóbal Totonicapán	6111
+99	San Sebastián Coatán	0
+100	Gualán	255
+101	Palencia	14
+102	Quezada	26
+103	Tucurú	15
+104	Poptún	1510
+105	San Luis Jilotepeque	95
+106	Moyuta	412
+107	San Miguel Acatán	0
+108	El Estor	175

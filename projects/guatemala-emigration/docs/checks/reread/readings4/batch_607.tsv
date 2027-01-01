@@ -1,0 +1,110 @@
+# reader R122
+slot	name	reading
+1	San Miguel Dueñas	51
+2	Nueva Santa Rosa	86
+3	San Marcos La Laguna	46
+4	El Tejar	1832
+5	Chiquimula	2603
+6	Zapotitlán	8574
+7	San Jacinto	29
+8	San Sebastián	6
+9	San Andrés Itzapa	1315
+10	Champerico	594
+11	Chicamán	2956
+12	Ixcán	26830
+13	Iztapa	90
+14	Zacualpa	266
+15	San Carlos Sija	12
+16	San Bartolo	10
+17	Concepción Las Minas	11004
+18	San Raimundo	0
+19	El Adelanto	0
+20	Cahabón	162
+21	San Rafael Las Flores	13
+22	La Gomera	9506
+23	San Juan Tecuaco	0
+24	San Francisco el Alto	308
+25	Asunción Mita	10378
+26	Chiquimulilla	173
+27	Cuilapa	1168
+28	Nuevo San Carlos	4
+29	Mixco	10932
+30	Olopa	199
+31	San Antonio Huista	0
+32	San Francisco	36
+33	Livingston	10140
+34	Asunción Mita	23
+35	El Palmar	145
+36	Puerto Barrios	19515
+37	El Progreso	5
+38	Huehuetenango	122
+39	Monjas	435
+40	Génova	3575
+41	Jutiapa	81810
+42	San Pedro Ayampuc	249
+43	San Cristóbal Verapaz	14
+44	Nueva Concepción	19
+45	Chinique	556
+46	Pueblo Nuevo Viñas	0
+47	Chicamán	3333
+48	Escuintla	1835
+49	Sibilia	16
+50	Patzité	40
+51	San Andrés Villa Seca	91
+52	Patzité	1084
+53	San Cristóbal Totonicapán	32
+54	Iztapa	6
+55	Santa Cruz Naranjo	3936
+56	San Andrés Villa Seca	8
+57	Huitán	2579
+58	Chiché	2
+59	San Pedro Sacatepéquez	7
+60	Olintepeque	87
+61	San Mateo Ixtatán	12
+62	Santa Catalina La Tinta	5135
+63	San José Acatempa	4
+64	Sumpango	1214
+65	Chinautla	71
+66	Agua Blanca	42
+67	Ostuncalco	82
+68	San José Poaquil	1
+69	La Esperanza	3113
+70	Poptún	665
+71	La Libertad	29
+72	San Bartolomé Jocotenango	15
+73	Jocotenango	3234
+74	San Rafael Petzal	65
+75	San Martín Sacatepéquez	17299
+76	Concepción Las Minas	10
+77	San Diego	0
+78	Atescatempa	243
+79	Comalapa	206
+80	San Andrés Villa Seca	26974
+81	San Carlos Alzatate	3
+82	San Pedro Jocopilas	19
+83	Santa Lucía La Reforma	21
+84	Concepción Las Minas	87
+85	La Democracia	20
+86	Tectitán	1883
+87	Coatepeque	1749
+88	San José La Arada	18
+89	San José Pinula	81
+90	El Progreso	467
+91	Patzún	89
+92	San Martín Sacatepéquez	260
+93	San Juan Chamelco	915
+94	Yepocapa	67
+95	Chahal	152
+96	Barillas	1134
+97	Chimaltenango	340
+98	Jalpatagua	128
+99	San Francisco La Unión	0
+100	Cahabón	11373
+101	Santa Lucía La Reforma	475
+102	San Pedro Necta	3
+103	Patzún	19
+104	San Lucas Tolimán	21
+105	Pochuta	8427
+106	Olopa	3
+107	Chisec	5957
+108	Concepción	0

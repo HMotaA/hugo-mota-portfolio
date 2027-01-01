@@ -1,0 +1,110 @@
+# reader R115
+slot	name	reading
+1	San Pedro Ayampuc	152
+2	Parramos	10
+3	Pachalum	3
+4	San Antonio Palopó	0
+5	Santa Cruz Muluá	2619
+6	Santa María Visitación	3
+7	Patzún	18477
+8	Conguaco	13
+9	Ixcán	9785
+10	San Sebastián Huehuetenango	4775
+11	Oratorio	4186
+12	Livingston	170
+13	Asunción Mita	848
+14	Puerto Barrios	18
+15	Cahabón	0
+16	Santa María Chiquimula	2
+17	Santa Lucía Milpas Altas	73
+18	Santa Lucía La Reforma	6010
+19	Atescatempa	533
+20	Mixco	48783
+21	San José La Arada	1
+22	Champerico	1454
+23	Santa Ana	3391
+24	Santa Cruz Muluá	6
+25	Estanzuela	10
+26	Atescatempa	426
+27	San José Pinula	689
+28	San Antonio Ilotenango	1121
+29	San Cristóbal Totonicapán	16756
+30	Nebaj	137
+31	Asunción Mita	21
+32	San Juan Chamelco	4692
+33	San Mateo Ixtatán	44
+34	San Andrés Itzapa	3
+35	San Carlos Alzatate	19
+36	San Pedro Necta	4254
+37	Santa María de Jesús	165
+38	El Progreso	0
+39	La Libertad	1137
+40	San José Poaquil	43
+41	Totonicapán	8762
+42	San Pedro Necta	3536
+43	Malacatancito	124
+44	Jalapa	1424
+45	San Manuel Chaparrón	1604
+46	San José Chacayá	3
+47	San Andrés Itzapa	36
+48	Villa Nueva	170
+49	Puerto Barrios	18012
+50	Sibilia	26
+51	Mixco	29
+52	San Benito	496
+53	San José Acatempa	1
+54	Río Hondo	9223
+55	Zacapa	2542
+56	Olopa	164
+57	Quezaltepeque	3
+58	Palencia	126
+59	Moyuta	19
+60	Santa Lucía Utatlán	74
+61	Santiago Sacatepéquez	5593
+62	Santa Catarina Palopó	79
+63	Nentón	100
+64	Zunil	434
+65	Santa Catarina Palopó	1
+66	Estanzuela	1
+67	Colotenango	11509
+68	Tiquisate	117
+69	San Luis Jilotepeque	132
+70	San Cristóbal Verapaz	1073
+71	Santa Catarina Palopó	1749
+72	Concepción Chiquirichapa	0
+73	Zacualpa	69
+74	Concepción	6
+75	Nahualá	9229
+76	Lanquín	5304
+77	Salcajá	10547
+78	San Martín Sacatepéquez	6954
+79	Huitán	1609
+80	Río Hondo	5
+81	Huité	24
+82	Yepocapa	31
+83	Almolonga	266
+84	El Asintal	155
+85	Siquinalá	257
+86	Fraijanes	5490
+87	Cabricán	212
+88	Conguaco	111
+89	La Democracia	351
+90	Barillas	0
+91	San Andrés Villa Seca	1200
+92	Tactic	0
+93	Morales	5
+94	Parramos	17
+95	Santa Lucía Utatlán	20
+96	Casillas	5
+97	San José Pinula	782
+98	Villa Nueva	11218
+99	Chimaltenango	148
+100	Zacapa	239
+101	Aguacatán	5884
+102	Santa Cruz del Quiché	3795
+103	La Unión	20
+104	Chiché	380
+105	Zapotitlán	26
+106	La Democracia	1353
+107	Usumatlán	145
+108	Retalhuleu	2411
