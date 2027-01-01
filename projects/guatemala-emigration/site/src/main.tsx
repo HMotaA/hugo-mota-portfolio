@@ -4,7 +4,9 @@ import { App } from "./App";
 import "./fonts.css";
 import "./tokens.css";
 import "./styles.css";
+import "./print.css";
 import { scrollToHashTarget } from "./hashTarget";
+import { keepPlace } from "./keepPlace";
 import { notePlace, returnToPlace } from "./returnToPlace";
 
 const root = document.getElementById("root");
@@ -15,4 +17,5 @@ createRoot(root).render(
   </StrictMode>,
 );
 notePlace();
+keepPlace(root);
 if (!returnToPlace(root)) scrollToHashTarget(root);

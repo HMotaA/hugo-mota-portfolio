@@ -163,9 +163,10 @@ export function MapStage({ shapes, board, years, step, gap = null, picked = null
     <svg className="map-stage" viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`} role="img" aria-labelledby="map-title">
       <title id="map-title">{stageTitle(step)}</title>
       <defs>
-        <pattern id="map-hatch" width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width={6} height={6} fill="var(--surface)" />
-          <line x1={0} y1={0} x2={0} y2={6} stroke="var(--ink-muted)" strokeWidth={2} />
+        {/* Coarse enough to read as lines on a phone, where eight units are about 3 px. */}
+        <pattern id="map-hatch" width={8} height={8} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width={8} height={8} fill="var(--surface)" />
+          <line x1={4} y1={0} x2={4} y2={8} stroke="var(--ink)" strokeWidth={2.5} />
         </pattern>
         <pattern id="map-dots" width={9} height={9} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width={9} height={9} fill="var(--data-div-1)" />

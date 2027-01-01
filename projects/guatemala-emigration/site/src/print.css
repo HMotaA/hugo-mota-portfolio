@@ -1,0 +1,55 @@
+/* On paper: browsers leave backgrounds out, nothing is pinned, and there is no screen height to fill. */
+@media print {
+  .board {
+    color: var(--ink);
+    background: none;
+  }
+
+  /* The key's colours are data, like the map's, which are printed as they are. */
+  .map-legend-swatch {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .map-pin,
+  .section-nav {
+    position: static;
+  }
+
+  .map-body .map-steps > li {
+    min-height: 0;
+  }
+
+  /* Paper doesn't scroll: a table's last column was cut, and 1,348 printed as "1,34". The years' table, the widest by
+     far, takes smaller type and less room between its columns. */
+  .table-scroll {
+    overflow: visible;
+  }
+
+  .map-tables .map-table-wide {
+    font-size: 0.6875rem;
+  }
+
+  .map-tables .map-table-wide th,
+  .map-tables .map-table-wide td {
+    padding-inline: var(--space-xs);
+  }
+
+  /* Printed while the rows still turn into place, they were blank. */
+  .board-row,
+  .manifest-row > th,
+  .map-bar {
+    animation: none;
+  }
+
+  tr,
+  .desk-ticket,
+  .map-steps > li {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

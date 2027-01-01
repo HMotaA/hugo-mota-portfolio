@@ -26,7 +26,7 @@ python3 ../../../studio/skills/pre-registration/scripts/rule_check.py docs/prere
 python3 ../../../studio/skills/pre-registration/scripts/rule_check.py docs/prereg-error-budget.md
 # CI has no Mac-only packages (torch): every test file must at least collect under the base Python (M2, 2026-12-18)
 /opt/anaconda3/bin/python3 -m pytest -q --co -p no:cacheprovider
-python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-reader.md --source reports/reader/intervals.csv --source docs/checks/evals-attack/weighted.csv --percent
+python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-reader.md --source reports/reader/intervals.csv --source docs/checks/second-look/hard_interval.csv --source docs/checks/evals-attack/weighted.csv --percent
 python3 ../../../studio/skills/ds-audit/scripts/interval_check.py docs/results-desk.md --source reports/desk/intervals.csv --percent
 python3 ../../../studio/skills/ds-audit/scripts/card_check.py docs/ds-audit-reader.md --results docs/results-reader.md
 python3 ../../../studio/skills/ds-audit/scripts/fit_warnings.py reports/budget/refits/r_stderr.log reports/budget/refits/python_stderr.log --disclosed reports/budget/disclosed_warnings.json
@@ -57,3 +57,5 @@ T=$(mktemp -d) && .venv/bin/python -m src.site_export . $T >/dev/null && cmp $T/
 .venv/bin/python scripts/fit_gate.py docs/checks/fit-audit/fits.csv --also docs/checks --skip docs/checks/fit-audit --exempt docs/checks/unpublished_fits.json --unread docs/checks/unread_fits.json --fitter '\blaml_fit\s*(?:\(|<-)' --fitter 'def fit\(x, z, start, y, n, theta\)' --fitter 'def pql\('
 # The suite as GitHub runs it: a clean copy of the commit, only the pinned packages, no R (2026-12-26, PR 46 failed there)
 .venv/bin/python scripts/ci_like.py --parts 4 --hide-program Rscript
+# The local Linux test can fail (stub engine, a few seconds); the real one runs with gate.sh --clean (2027-01-01)
+bash ../../scripts/clean-test/test_run.sh

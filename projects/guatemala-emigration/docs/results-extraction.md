@@ -23,11 +23,10 @@ no part here.
 **What "representative" means here** (said plainly since 2026-12-26): the set is drawn from cells whose columns already added up,
 21,367 of the 22,619 count cells on test pages. Harder cells are in the hard set.
 
-**The readers work, but not yet without a person.** Qwen and Claude read 97% to 98% of cells right in the
+**The readers work, but none is good enough alone.** Qwen and Claude read 97% to 98% of cells right in the
 representative set, and 72% and 80% of the hard cells, and many of the
 cells both missed came as a crop that cut the number (section 5). None reaches the
-error bar unaided, so published values still need a human in the loop, as in the proof of concept (POC) that built
-them.
+error bar unaided, so published values are checked against the printed totals. Only about 350 of the 75,468 cells name a person's reading.
 
 - **H1, near-perfect reading (error at most 0.5% and upper bound at most 1.0% on the representative set): no reader
   meets it; each is "not near perfect" on its own.** Qwen misread 64 of 2,315 eligible cells (2.8%, upper bound
@@ -129,6 +128,7 @@ labelled "not independent of the Claude reader".
   (`data/eval/reads/row_qwen/hand_check.md`). Its numbers are shown only beside that statement.
 - **Promised but not done (audit, 2026-12-25).** The comparison with the old page split could not be made (Amendment 1).
   The hand-check flags were listed for Hugo, and no decision on them is recorded.
+- **An older result, cited as it stands:** before this evaluation, on 300 held-out cells, Qwen had read 298 right and Claude 300. The OCR supplied those labels, so that set can't score the OCR.
 - **Speed** is wall clock: Vision and the row reader ran alone. Qwen ran with 2 parallel workers, a deviation from
   the rule's "one job at a time", so its figure is lower than one worker would give. Claude's
   figure is the sum of its sheet readers' minutes, which ran many at a time.
@@ -194,4 +194,4 @@ This page measures how well a reader works alone. A later check asks another que
 uses, in the 18 development departments. **None was found wrong.** Two have a blotted digit that nobody could read, and rest on the printed sums; three were not opened. All 448 planted errors were caught, and the 733
 cells read twice gave the same number both times. All readers are of one model family, so a misread they share with us would not show. The inputs of the 4 test departments were not part of this check. The scores above do not change (`docs/checks/reread/README.md`).
 
-**Added on 2026-12-31:** of the 45,146 other published values of those departments, which no emigration model uses, 44,431 were read the same way. None was found wrong, 8 are unsettled and 715 were not read.
+**Added on 2026-12-31:** of the 45,146 other published values of those departments, which no emigration model uses, 45,131 were read the same way. None was found wrong, 53 are unsettled, 45 of them on the blurred page 89, and 15 were not read.

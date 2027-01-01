@@ -1,0 +1,96 @@
+cell_id,verdict,row_sum,column_sum
+A3|Chiquimula|0|poblacion_locales_particulares,unsettled,not possible: a cell of the row is empty,adds up
+A3|Chiquimula|0|suegro_suegra,unsettled,not possible: a cell of the row is empty,adds up
+A3|Chiquimula|1|nieto,unsettled,not possible: a cell of the row is empty,adds up
+A3|Chiquimula|2|nieto,unsettled,not possible: a cell of the row is empty,adds up
+A3|Chiquimula|3|poblacion_locales_particulares,unsettled,not possible: a cell of the row is empty,adds up
+A3|Chiquimula|3|yerno_nuera,unsettled,not possible: a cell of the row is empty,adds up
+A3|Chiquimula|4|poblacion_locales_particulares,unsettled,not possible: a cell of the row is empty,adds up
+A3|Chiquimula|4|suegro_suegra,unsettled,not possible: a cell of the row is empty,adds up
+A3|Chiquimula|4|yerno_nuera,unsettled,not possible: a cell of the row is empty,adds up
+A3|Chiquimula|6|nieto,unsettled,not possible: a cell of the row is empty,adds up
+A3|Chiquimula|6|no_parientes,unsettled,not possible: a cell of the row is empty,adds up
+A3|Chiquimula|6|otro_pariente,unsettled,not possible: a cell of the row is empty,adds up
+A3|Chiquimula|8|otro_pariente,unsettled,not possible: a cell of the row is empty,adds up
+A3|Chiquimula|9|no_parientes,unsettled,not possible: a cell of the row is empty,adds up
+A3|Izabal|0|otro_pariente,unsettled,not possible: a cell of the row is empty,adds up
+A3|Izabal|0|padre_madre,unsettled,not possible: a cell of the row is empty,adds up
+A3|Izabal|0|suegro_suegra,unsettled,not possible: a cell of the row is empty,adds up
+A3|Izabal|1|poblacion_locales_particulares,unsettled,not possible: a cell of the row is empty,adds up
+A3|Izabal|2|suegro_suegra,unsettled,not possible: a cell of the row is empty,adds up
+A3|Izabal|3|jefe_hogar,unsettled,not possible: a cell of the row is empty,adds up
+A3|Izabal|3|poblacion_locales_particulares,unsettled,not possible: a cell of the row is empty,adds up
+A3|Izabal|4|esposo_companero,unsettled,not possible: a cell of the row is empty,adds up
+A3|Izabal|4|jefe_hogar,unsettled,not possible: a cell of the row is empty,adds up
+A3|Izabal|4|poblacion_locales_particulares,unsettled,not possible: a cell of the row is empty,adds up
+A3|Izabal|4|yerno_nuera,unsettled,not possible: a cell of the row is empty,adds up
+A3|Jalapa|0|poblacion_locales_particulares,unsettled,adds up,adds up
+A3|Jalapa|1|esposo_companero,unsettled,adds up,adds up
+A3|Jalapa|1|padre_madre,unsettled,adds up,adds up
+A3|Jalapa|1|poblacion_locales_particulares,unsettled,adds up,adds up
+A3|Jalapa|1|suegro_suegra,unsettled,adds up,adds up
+A3|Jalapa|1|yerno_nuera,unsettled,adds up,adds up
+A3|Jalapa|2|esposo_companero,unsettled,adds up,adds up
+A3|Jalapa|2|poblacion_locales_particulares,unsettled,adds up,adds up
+A3|Jalapa|2|yerno_nuera,unsettled,adds up,adds up
+A3|Jalapa|3|hermano,unsettled,adds up,adds up
+A3|Jalapa|3|jefe_hogar,unsettled,adds up,adds up
+A3|Jalapa|3|nieto,unsettled,adds up,adds up
+A3|Jalapa|4|esposo_companero,unsettled,adds up,adds up
+A3|Jalapa|4|jefe_hogar,unsettled,adds up,adds up
+A3|Jalapa|4|nieto,unsettled,adds up,adds up
+A3|Jalapa|4|otro_pariente,unsettled,adds up,adds up
+A3|Jalapa|5|hermano,unsettled,adds up,adds up
+A3|Jalapa|5|hijo_hijastro,unsettled,adds up,adds up
+A3|Jalapa|5|jefe_hogar,unsettled,adds up,adds up
+A3|Jalapa|6|padre_madre,unsettled,adds up,adds up
+A3|Jalapa|6|poblacion_locales_particulares,unsettled,adds up,adds up
+A3|Jutiapa|0|padre_madre,unsettled,adds up,adds up
+A3|Jutiapa|0|poblacion_locales_particulares,unsettled,adds up,adds up
+A3|Jutiapa|10|hijo_hijastro,unsettled,adds up,adds up
+A3|Jutiapa|10|otro_pariente,unsettled,adds up,adds up
+A3|Jutiapa|10|padre_madre,unsettled,adds up,adds up
+A3|Jutiapa|11|hermano,unsettled,adds up,adds up
+A3|Jutiapa|11|hijo_hijastro,unsettled,adds up,adds up
+A3|Jutiapa|11|poblacion_locales_particulares,unsettled,adds up,adds up
+A3|Jutiapa|12|hijo_hijastro,unsettled,adds up,adds up
+A3|Jutiapa|12|poblacion_locales_particulares,unsettled,adds up,adds up
+A3|Jutiapa|12|suegro_suegra,unsettled,adds up,adds up
+A3|Jutiapa|13|no_parientes,unsettled,adds up,adds up
+A3|Jutiapa|14|suegro_suegra,unsettled,adds up,adds up
+A3|Jutiapa|2|nieto,unsettled,adds up,adds up
+A3|Jutiapa|2|no_parientes,unsettled,adds up,adds up
+A3|Jutiapa|2|suegro_suegra,unsettled,adds up,adds up
+A3|Jutiapa|4|hijo_hijastro,unsettled,adds up,adds up
+A3|Jutiapa|4|no_parientes,unsettled,adds up,adds up
+A3|Jutiapa|4|yerno_nuera,unsettled,adds up,adds up
+A3|Jutiapa|5|no_parientes,unsettled,adds up,adds up
+A3|Jutiapa|5|yerno_nuera,unsettled,adds up,adds up
+A3|Jutiapa|6|hermano,unsettled,adds up,adds up
+A3|Jutiapa|6|nieto,unsettled,adds up,adds up
+A3|Jutiapa|7|yerno_nuera,unsettled,adds up,adds up
+A3|Jutiapa|8|otro_pariente,unsettled,adds up,adds up
+A3|Jutiapa|9|no_parientes,unsettled,adds up,adds up
+A3|Zacapa|0|hermano,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|0|hijo_hijastro,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|0|otro_pariente,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|0|padre_madre,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|1|poblacion_locales_particulares,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|1|suegro_suegra,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|2|suegro_suegra,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|3|hijo_hijastro,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|3|otro_pariente,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|3|padre_madre,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|3|poblacion_locales_particulares,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|4|yerno_nuera,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|5|hijo_hijastro,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|5|no_parientes,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|5|otro_pariente,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|5|poblacion_locales_particulares,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|6|no_parientes,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|7|esposo_companero,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|7|yerno_nuera,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|8|hermano,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|8|otro_pariente,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|9|hermano,unsettled,not possible: a cell of the row is empty,adds up
+A3|Zacapa|9|hijo_hijastro,unsettled,not possible: a cell of the row is empty,adds up

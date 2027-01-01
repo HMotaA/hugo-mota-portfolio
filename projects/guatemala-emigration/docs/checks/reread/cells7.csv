@@ -1,0 +1,51 @@
+cell_id,outcome,reader_a,reader_b,ours,row_total,column_total
+A3|Chiquimula|6|no_parientes,confirmed,605,605,605,not made,adds
+A3|Chiquimula|6|otro_pariente,confirmed,761,761,761,not made,adds
+A3|Chiquimula|8|otro_pariente,confirmed,416,416,416,not made,adds
+A3|Chiquimula|9|no_parientes,confirmed,58,58,58,not made,adds
+A3|Jalapa|2|esposo_companero,confirmed,2888,2888,2888,adds,adds
+A3|Jalapa|2|poblacion_locales_particulares,confirmed,20692,20692,20692,adds,adds
+A3|Jalapa|2|yerno_nuera,confirmed,364,364,364,adds,adds
+A3|Jalapa|3|hermano,confirmed,68,68,68,adds,adds
+A3|Jalapa|3|jefe_hogar,confirmed,1612,1612,1612,adds,adds
+A3|Jalapa|3|nieto,confirmed,589,589,589,adds,adds
+A3|Jalapa|4|esposo_companero,confirmed,1629,1629,1629,adds,adds
+A3|Jalapa|4|jefe_hogar,confirmed,2086,2086,2086,adds,adds
+A3|Jalapa|4|nieto,confirmed,768,768,768,adds,adds
+A3|Jalapa|4|otro_pariente,confirmed,87,87,87,adds,adds
+A3|Jalapa|5|hermano,confirmed,187,187,187,adds,adds
+A3|Jalapa|5|hijo_hijastro,confirmed,10819,10819,10819,adds,adds
+A3|Jalapa|5|jefe_hogar,confirmed,4267,4267,4267,adds,adds
+A3|Jalapa|6|padre_madre,confirmed,163,163,163,adds,adds
+A3|Jalapa|6|poblacion_locales_particulares,confirmed,32858,32858,32858,adds,adds
+A3|Jutiapa|0|padre_madre,confirmed,768,768,768,adds,adds
+A3|Jutiapa|0|poblacion_locales_particulares,confirmed,109368,109368,109368,adds,adds
+A3|Jutiapa|10|hijo_hijastro,confirmed,13236,13236,13236,adds,adds
+A3|Jutiapa|10|otro_pariente,confirmed,160,160,160,adds,adds
+A3|Jutiapa|10|padre_madre,confirmed,108,108,108,adds,adds
+A3|Jutiapa|11|hermano,confirmed,169,169,169,adds,adds
+A3|Jutiapa|11|hijo_hijastro,confirmed,11690,11690,11690,adds,adds
+A3|Jutiapa|11|poblacion_locales_particulares,confirmed,22726,22726,22726,adds,adds
+A3|Jutiapa|12|hijo_hijastro,confirmed,9690,9690,9690,adds,adds
+A3|Jutiapa|12|poblacion_locales_particulares,confirmed,16349,16349,16349,adds,adds
+A3|Jutiapa|12|suegro_suegra,confirmed,16,16,16,adds,adds
+A3|Jutiapa|13|no_parientes,confirmed,305,305,305,adds,adds
+A3|Jutiapa|14|suegro_suegra,confirmed,18,18,18,adds,adds
+A3|Jutiapa|2|nieto,confirmed,1695,1695,1695,adds,adds
+A3|Jutiapa|2|no_parientes,confirmed,162,162,162,adds,adds
+A3|Jutiapa|2|suegro_suegra,confirmed,56,56,56,adds,adds
+A3|Jutiapa|4|hijo_hijastro,confirmed,19463,19463,19463,adds,adds
+A3|Jutiapa|4|no_parientes,confirmed,428,428,428,adds,adds
+A3|Jutiapa|4|yerno_nuera,confirmed,566,566,566,adds,adds
+A3|Jutiapa|5|no_parientes,confirmed,65,65,65,adds,adds
+A3|Jutiapa|5|yerno_nuera,confirmed,168,168,168,adds,adds
+A3|Jutiapa|6|hermano,confirmed,163,163,163,adds,adds
+A3|Jutiapa|6|nieto,confirmed,1285,1285,1285,adds,adds
+A3|Jutiapa|7|yerno_nuera,confirmed,64,64,64,adds,adds
+A3|Jutiapa|8|otro_pariente,confirmed,58,58,58,adds,adds
+A3|Jutiapa|9|no_parientes,confirmed,18,18,18,adds,adds
+A3|Zacapa|3|otro_pariente,confirmed,806,806,806,not made,adds
+A3|Zacapa|5|no_parientes,confirmed,89,89,89,not made,adds
+A3|Zacapa|5|otro_pariente,confirmed,168,168,168,not made,adds
+A3|Zacapa|6|no_parientes,confirmed,64,64,64,not made,adds
+A3|Zacapa|8|otro_pariente,confirmed,263,263,263,not made,adds

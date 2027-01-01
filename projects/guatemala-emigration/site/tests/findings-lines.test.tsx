@@ -37,7 +37,7 @@ describe("finding lines", () => {
   it("states the Part 4 rate with the wording rule", () => {
     expect(part4Lines(data.parte4)).toEqual([
       "Men aged 15 to 29 left at about 0.4% a year, as households listed them, and probably more.",
-      "Among people aged 10 to 59 in the 18 departments used to build the models, about 0.16% a year left in 2008–2017 and were still abroad in 2018, as households listed them: 126,202 departures in 78,047,224 person-years (one person followed for one year). The true rate is probably higher.",
+      "Among people aged 10 to 59 in the 18 departments used to build the models, about 0.16% a year left in 2008–2017 and were still abroad in 2018, as households listed them: 126,202 departures in 78,047,224 person-years (one person counted for one year). The true rate is probably higher.",
       "The yearly rates by trait, in the linked document, come from a logistic regression. Their published intervals are too narrow: in simulations they held the true rate about 68% to 82% of the time, not 95%, and 43% for departments like these when a few places are extreme (computed after). It was the only model whose rates met the limits for matching the observed ones (calibration), but the steps behind that test were later judged too noisy, so it does not show that the others predict worse. The step that turns scores into rates was changed after the results were seen; both versions are published.",
       "On the 4 test departments the model matched the observed rates within its limits overall, but predicted 7.6% fewer departures than observed: by 5-year age band, 12% to 19% fewer for men aged 15 to 29 and 25% to 32% fewer for women aged 15 to 24. It was scored with a fit later found faulty, and not scored again. Those departments' municipal shares had already been opened, so this is not a fully unseen test.",
     ]);
@@ -58,7 +58,7 @@ describe("finding lines", () => {
 
   it("states each reader's error and whether any meets the bar", () => {
     expect(readerLines(data.lectores)).toEqual([
-      "Two AI readers read the scanned 2002 report cell by cell. Qwen misread 64 of 2,315 sampled cells from columns that already added up (2.76%, upper bound 4.05%); Claude (reading blind) misread 51 of 2,351 sampled cells from columns that already added up (2.17%, upper bound 3.01%).",
+      "The scanned 2002 report was read mostly by a text-recognition program (OCR) and checked against its printed totals. Two AI readers were tested on a sample of its cells. Qwen misread 64 of 2,315 sampled cells from columns that already added up (2.76%, upper bound 4.05%); Claude (reading blind) misread 51 of 2,351 sampled cells from columns that already added up (2.17%, upper bound 3.01%).",
       "Neither meets the bar set before the results on its own (error at most 0.5%, upper bound at most 1.0%), so neither is used alone: the values are checked against the report's printed totals, which can't catch misreads that cancel out.",
     ]);
     const wide = data.lectores.map((r, i) => (i === 0 ? { ...r, errores: 10, superior: 0.011 } : r));

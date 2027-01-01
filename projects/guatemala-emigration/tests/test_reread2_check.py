@@ -247,3 +247,13 @@ def test_the_unsettled_cells_rest_on_printed_sums(compare3) -> None:
     others = cells[~cells["cell_id"].isin(blotted)]
     assert (others["reading_last"] == others["published"].astype(str)).all()
     assert (cells.loc[cells["cell_id"].isin(blotted), "reading_last"] == "?").all()
+
+
+def test_a_second_look_that_lacks_a_slot_stops_the_run(compare2) -> None:
+    """A half-filled file of second looks was taken as whole: the slots it lacks counted as read twice and unsettled."""
+    sample = pd.DataFrame({"batch": [1, 1, 1], "slot": [1, 2, 3], "cell_id": ["a", "b", "c"]})
+    readings = pd.DataFrame({"batch": 1, "slot": [1, 2, 3], "name": "Mixco", "reading": ["5", "?", "?"]})
+    again = pd.DataFrame({"batch": [1, 1], "slot": [2, 3], "name": "Mixco", "reading": ["6", "?"]})
+    assert compare2.joined(sample, readings, again)["reading"].to_list() == ["5", "6", "?"]
+    with pytest.raises(ValueError, match="no second look at batch 1, slot 3"):
+        compare2.joined(sample, readings, again[:1])

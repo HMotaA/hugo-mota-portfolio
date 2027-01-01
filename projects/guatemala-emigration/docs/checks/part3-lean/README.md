@@ -10,14 +10,14 @@ Associations between groups or places, never causes. Some of these findings chan
   survives every department left out (at least 1.5 times the average each time), but only while emigrants are put back into their household.
 - **Municipal types: weaker than the page says.** The best split jumps between two answers when one department leaves. "No stable type" stands in all 18 refits.
 - **Two sentences do not hold:** that the better municipal split is "even less stable", and that earlier emigration is "about the same" in both types, which the data cannot show.
-- **Emigrant tables: firm.** Young men as the largest group, the later rise and its steepness among minors hold without any department.
+- **Emigrant tables: firm.** Young men as the largest group, the later rise and its steepness among minors hold whichever one department is left out.
 
 ## Verdicts
 
 *Left out*: smallest and largest value over the 18 refits without one department, or words (those cells are empty in `numbers.csv`). *Department interval*: 95%, delete-one-department jackknife. A dash: not given, or does not apply.
 
 **What the verdict words mean.** A sentence is tested up to three ways, where they apply: with each department left out, with departments as the unit, and without putting emigrants back. *Holds*: the full data show it and it passes every test that applies.
-*Fragile*: the full data show it, but it fails at least one. *Does not hold*: the full data do not show it, or it fails both tests on departments. `verdicts.csv` gives the verdict only, not the test that failed.
+*Fragile*: the full data show it, but it fails at least one. *Does not hold*: the full data do not show it, or it fails both tests on departments. `verdicts.csv` gives the verdict only, not the test that failed. S6 fails with a department left out, the only one of the three tests that applies to it (added 2027-01-01).
 **Holds** is about the reading, not the size: every row that holds is only suggestive about how large the difference is, because one department can change the size noticeably (see the top).
 
 **Municipalities**
@@ -86,7 +86,7 @@ was not refitted.
   It has the most remittances in 9 of 18, and in 3 of 18 without the add-back. So the direction of S12 and of the internet gap is firm and only their size is not. The verdicts stay, because the rule asks for the pooled interval.
 - **S13 is close to arithmetic.** Counted per person present in 2008, type 3 had 1.35 times the others' emigrants (0.95 to 1.92). So these data cannot say whether any gap is left after size. Without the add-back it is 0.48 (0.34 to 0.68), the reversal that Part 4 found.
 - **S18 cannot move with the add-back alone:** a look-alike has no emigrant to put back.
-- **The jackknife is a rough screen, not an exact 95% interval.** Its width can rest on few departments, not on 17 degrees of freedom. Trust it roughly for ratios of household types (S9, S10, S12, S21, S22), where it is somewhat too narrow.
+- **The jackknife is a rough screen, not an exact 95% interval.** Its width can rest on few departments, not on 17 degrees of freedom. Trust it roughly for ratios of household types and of emigrants (S9, S10, S12, S21, S22), where it is somewhat too narrow.
   Do not trust it for gaps in points (S15 to S17), nor for the municipal types (S2, S4, S5), which jump from one refit to the next. In the review's made-up worlds it covered less than the promised 95%, and clearly less for some gaps in points.
 - **Beside the bootstrap.** With whole departments resampled and types kept (`numbers.csv`, `boot_`), internet (−15.2 to −4.5 points) leaves out no difference, and so does the jackknife on the odds scale (0.39 times the nearer type's odds, 0.24 to 0.63); remittances (−0.5 to 4.2) and type 2 without the add-back (0.99 to 1.53) do not.
 

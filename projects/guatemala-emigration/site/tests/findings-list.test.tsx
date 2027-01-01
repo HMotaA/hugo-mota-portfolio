@@ -19,7 +19,7 @@ describe("FindingsList", () => {
     expect(articles.map((a) => a.querySelector("h3")?.textContent)).toEqual([
       "No stable types of municipality",
       "Urban share: the firmest link, only suggestive",
-      "No model predicted detectably better than earlier emigration",
+      "None of the main models predicted detectably better than earlier emigration",
       "Who left, year by year",
       "The money home",
       "Reading the printed tables of the 2002 census report",
@@ -48,9 +48,12 @@ describe("FindingsList", () => {
       "The finding that no model did detectably better is fragile: without one of the 18 departments, gradient boosting, refitted, gains 0.73 points (0.1 to 1.2) and passes the rule. That shows too little data, not a winner (exploratory, computed after). Gradient boosting adds up many small decision trees.",
     );
     expect(articles[2]?.querySelectorAll(":scope > p")[6]?.textContent).toBe(
-      "The 4 test departments, opened once afterwards, question this finding, but only weakly. There gradient boosting did better by 0.79 points, over the 0.5 set in advance. By chance alone some model would pass in 30% to 63% of groups of 4 (computed after), so this names no winner.",
+      "With all 18 departments, no later model built on the same 2002 conditions passed the 0.5-point rule for this outcome (the best gained about 0.5, with an interval that includes zero); one passes when either of two departments is left out (exploratory, computed after).",
     );
     expect(articles[2]?.querySelectorAll(":scope > p")[7]?.textContent).toBe(
+      "The 4 test departments, opened once afterwards, question this finding, but only weakly. There gradient boosting did better by 0.79 points, over the 0.5 set in advance. By chance alone some model would pass in 30% to 63% of groups of 4 (computed after), so this names no winner.",
+    );
+    expect(articles[2]?.querySelectorAll(":scope > p")[8]?.textContent).toBe(
       "With a municipality's own record known, the 2002 conditions do add: over the 18 departments, a model with both does 0.64 points better than the record alone (0.35 to 0.94), over the bar set in advance. It is still not a forecast, and reporting that is uneven along those conditions could look the same (exploratory, computed after).",
     );
     expect([...(articles[3]?.querySelectorAll(":scope > p:not(.finding-source)") ?? [])].map((p) => p.textContent)).toEqual(part4Lines(data.parte4));
@@ -89,7 +92,7 @@ describe("FindingsList", () => {
       "Only urban share passes this table's checks; it fails the stricter one below.",
     );
     expect(document.querySelector(".findings-verdict + p")?.textContent).toBe(
-      "A later check, not in this table, is stricter: when each department is left out in turn, all four intervals widen and none passes the correction for many tests.",
+      "A later check, not in this table, is stricter: when each department is left out in turn, all four intervals widen and none passes the correction for many tests. Allowing for alike neighbours in the intervals too, no condition passes the correction for 12 tests (exploratory, computed after).",
     );
     const after = [...document.querySelectorAll(".findings-verdict ~ p:not(.finding-source)")].map((p) => p.textContent?.replace(/\s+/g, " "));
     expect(after.slice(1)).toEqual([

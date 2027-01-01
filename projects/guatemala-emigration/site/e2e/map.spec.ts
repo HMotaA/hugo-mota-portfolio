@@ -113,7 +113,8 @@ for (const [w, h] of [
     for (const n of [1, 2, 3, 4, 5]) {
       const p = page.locator(`.map-steps > li[data-step="${n}"] p`).first();
       await p.evaluate((el) => el.scrollIntoView({ block: "end" }));
-      await page.waitForTimeout(150);
+      // The key has another height at each step: until the page has changed step, it can stand over the words.
+      await expect(page.locator(`.map-steps > li[data-step="${n}"]`)).toHaveAttribute("aria-current", "step");
       const hits = await page.evaluate((step) => {
         const at = (el: Element | null) => {
           const r = el?.getBoundingClientRect();
@@ -132,6 +133,59 @@ for (const [w, h] of [
         };
       }, n);
       expect(hits, `step ${n}`).toEqual({ legend: "visible", heading: "visible", text: "visible" });
+    }
+  });
+}
+
+test("at 375x812 the longest step fits whole under the pinned map", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await expect(page.locator('main > [data-load="ready"]')).toHaveCount(5);
+  await page.evaluate(() => document.fonts.ready);
+  const step = page.locator('.map-steps > li[data-step="5"]');
+  await step.evaluate((el) => el.scrollIntoView({ block: "end", behavior: "instant" }));
+  await expect(step).toHaveAttribute("aria-current", "step");
+  const room = () => step.evaluate((el) => {
+    const pin = document.querySelector(".map-pin") as HTMLElement;
+    return Math.round(el.children[0].getBoundingClientRect().top - pin.getBoundingClientRect().bottom);
+  });
+  await expect.poll(room).toBeGreaterThanOrEqual(0);
+});
+
+// A reader of the last step missed that the map says nothing about any one person: the sentence stood under the whole
+// section, a screen or more away (2027-01-01). Every size at which the map stays on the screen.
+const SAYS = "These are municipal patterns, not facts about any person or household.";
+for (const [w, h] of [
+  [320, 568],
+  [360, 740],
+  [375, 667],
+  [375, 812],
+  [667, 375],
+  [768, 1024],
+  [844, 390],
+  [1024, 600],
+  [1280, 800],
+] as const) {
+  test(`at ${w}x${h} every step shows, once, what the map does not say`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto("/");
+    await expect(page.locator('main > [data-load="ready"]')).toHaveCount(5);
+    await page.evaluate(() => document.fonts.ready);
+    for (const n of [1, 2, 3, 4, 5]) {
+      const step = page.locator(`.map-steps > li[data-step="${n}"]`);
+      // A step is read at the foot of a narrow screen, and in the middle of a wide one.
+      await step.evaluate((el) => el.scrollIntoView({ block: window.innerWidth <= 820 ? "end" : "center", behavior: "instant" }));
+      await expect(step).toHaveAttribute("aria-current", "step");
+      const seen = () =>
+        page.locator("#map p").filter({ hasText: SAYS }).evaluateAll((all) =>
+          all.map((el) => {
+            const words = document.createRange();
+            words.selectNodeContents(el);
+            const lines = [...words.getClientRects()];
+            return lines.every((r) => [r.left + 2, r.right - 2].every((x) => el.contains(document.elementFromPoint(x, (r.top + r.bottom) / 2))));
+          }),
+        );
+      await expect.poll(seen, { message: `step ${n}` }).toEqual([true]);
     }
   });
 }

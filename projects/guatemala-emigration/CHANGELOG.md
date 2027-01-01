@@ -2,6 +2,219 @@
 
 Newest first. Every change gets an entry.
 
+## 2027-01-01: the whole study read once more for what each sentence claims
+
+Three AI readers asked of each sentence what it claims and whether its table or script says that. They found 15 sentences that claimed something else, all already public. All 15 are corrected, and so are the same faults found elsewhere. The main ones:
+
+- **Listed is not left:** the website's map and its table of emigrants said how many people left. They now say how many people households listed as having left and still being abroad.
+- **Women and men missing from the census:** "most of the women and about a quarter of the men" holds for the records with a year. Counting everyone households reported, by our estimate: if the US survey is right as counted, about 60% of the women and 3% of the men are still missing; if it misses people at the average rate, 61% and 13%; if it misses newcomers most, 61% and 28%.
+- **Reading the 2002 report:** it was read mostly by a text-recognition program and checked against its printed totals, not cell by cell by two AI readers. "A human in the loop" said too much: only about 350 of the 75,468 count cells name a person's reading.
+- **Where the numbers come from:** not every number in the results pages is from a census. Some are from outside sources, simulations and scores of the AI parts.
+- **Of those who left, sex, age and year are known.** The README seemed to deny that.
+- **The interval for women in Part 4** holds, in the four deciding runs where the gap differs by department, 87% to 91% of the time; in the four where it does not, 93% to 94%.
+- **Clearer, not wrong before:** other sentences that were easy to misread, such as part of the rise over time "is" recall, now "may be".
+- **No number, no result and no verdict of a rule changed.** The shares of women and men still missing and the 350 are new beside their sentences; they come from tables already published.
+- **The study run again from a clean copy, on 2027-01-01,** without INE's 2018 files, the scan or a language model. Of 464 commands, 140 ran to the end, 282 stopped, most for a missing file or argument, 27 were cut after 12 seconds and 15 were not started: installs, long fits and steps that need the scan or a model. 52 comparisons with the published files gave the same bytes; four more differ as the page says they will. What needs the 2018 files, Parts 3 and 4 above all, was not computed again. The page on reproducing the study now has the missing commands.
+
+- **A Linux test on the author's computer,** in `scripts/clean-test/` at the top of the repository: a fresh copy of the commit, tested in a throwaway container with the same workflow files GitHub runs. Its first run of the study, on an earlier commit of this version, passed 3,397 tests and skipped 137; the website's 333 passed. Tests that need R or INE's 2018 files are skipped there and run in the gate on the Mac.
+
+## 2027-01-01: whom a sentence counts, said beside it
+
+- **Listed against the finer group:** the page on outside sources now compares the people households reported, with or without a year or details (203,000 to 222,000 aged 10 to 59 in the United States, by our estimate), with the finer group in all three readings of the survey (131,000 to 166,000). The comparison it replaces, with the 162,000 listed with a year, does not hold if the survey misses newcomers most; the page says so.
+- **README and website:** the 0.25 is from the US survey of 2018, of Guatemalans aged 10–59 who had entered since 2008.
+- **22.6% women among everyone declared** is partly assumed: 58,866 of them have no sex in the census.
+- **The base of the re-read, for older entries here:** "the 45,146 values no emigration model uses" are published municipal values of the 18 development departments. None of them is from the 4 set-aside departments.
+- **No verdict of a rule, and no published number, changed.**
+
+## 2027-01-01: the gap map read blind again, and two wordings made exact
+
+- **Blind readings of the gap map:** the first AI reader scored 3 of 4, not passed. After its missing sentence was put under the map's key, a new AI reader of the changed page scored 4 of 4, passed; an extra reading of a phone screen also scored 4 of 4. The hatching and the spacing were changed after that, not the words (Part 3 page).
+- **README and website:** beside the 0.25 they now also say that it is one survey year, and that living so may itself select men. The longer pages said so already.
+- **Two intervals for one group:** the page on outside sources gives 38.6% and 38.5% as the low end for the same people. It now says why: two ways of working out the survey's error.
+- **Turned phone, in Safari:** the entry on Safari below leaves this open. It is mended in Safari's engine; see "a phone turned on the map stays at its step" below. A real iPhone is still not tried.
+- **No verdict of a rule, and no published number, changed.**
+
+## 2027-01-01: an edge under the pinned map, and a clearer hatching
+
+- **What was seen:** on a phone the step's text scrolled right against the sentence under the map's key, and a line looked cut in half there. A reader of a phone picture also found the hatching of "Too few to publish" hard to make out.
+- **Now** the pinned block ends on phones and tablets with 8 px of space and the site's thin line, and the text passes under that line. On wide screens there are 4 px more above the sentence.
+- **Hatching:** wider stripes in the site's darkest ink, a colour the page already has. The same pattern is in the key.
+- **What it costs:** the map is 4 to 10 px shorter on phones, so the longest step keeps its heading in view.
+- **Repaired on the way:** a rule for short wide screens, meant to take the space round the sentence away, was overridden and did nothing.
+- **Tests:** the edge is tied in `map-css.test.ts`; the tests of readable lines and of the steady map hold from 320 to 1280 px.
+- **No word and no number of the site changed.**
+
+## 2027-01-01: what the map does not say, seen at every step
+
+- **What was seen:** a reader of the map's last step alone missed that it says nothing about any one person. The sentence "These are municipal patterns, not facts about any person or household." stood only under the whole section, a screen or more away. The site's plan asks for it in every view.
+- **Now** it stands under the map's key and stays there at every step; the long tables close with it too when they are open. The words are the same.
+- **Room for it:** on phones the key's letters are 13 px instead of 14, and the map is 16 to 25 px lower in height; on a phone on its side it loses at most 4 px. Where the steps stood clear of the key they still do.
+- **Left as it is:** on the shortest screens, where the map scrolls away with its key, the sentence scrolls away with them.
+- **Tests:** seen whole and once at each of the five steps, at nine sizes from 320 to 1280 px; all nine failed before.
+- **No number of the site changed.**
+
+## 2027-01-01: three browser tests that could fail on a slow machine
+
+- **What was tried:** the whole browser suite five times at normal load and five times with the processor busy, without a failure, then on the slow cores alone, where two old tests failed.
+- **Both tests were wrong, not the page:** one looked at the map's step 0.15 seconds after the scroll, at times before the page had changed step; the other asked for six drawn frames in a time in which a slow machine draws four. They now look once the step has changed, and once there are six frames. The first fails every time when the change of step is held back, and passes as corrected.
+- **The new test of the turned phone** turned it before the page had drawn the scroll, which no reader can do. It now lets the page draw first.
+- **No word or number of the site changed.**
+
+## 2027-01-01: the map's longest step fits under the map on a phone
+
+- At 375 by 812 the heading of the fifth step stood 6 px under the map's key when its text ended at the foot of the screen. The gap between a step's heading and its words is now 8 px smaller on phones (`site/src/map/map.css`).
+- **No word or number of the site changed.**
+
+## 2027-01-01: a data file that lacks a field is said to be wrong, not drawn
+
+- **What was seen:** a page left open can load a newer version's file. Where that lacked a field, a section was drawn with "undefined", "NaN" or a count called hidden that was not.
+- **Now** each section checks its file against what it needs, and shows its usual message when something is missing (`site/src/data/shapes.ts`). The published files are as before.
+- **Tests:** each field of the six files is taken away in turn, and seven such files are loaded in the browser.
+- **No word or number of the site changed.**
+
+## 2027-01-01: every table whole on paper, and the board when printed at once
+
+- **A wrong number on paper:** with "Show the figures as a table" open, the table of departments by year was wider than the page, and its last column was cut: on Letter, 1,348 printed as "1,34". Tables now print whole, this one in smaller type (`site/src/print.css`).
+- **Blank rows:** printed while the board's rows still turned into place, within about a second of opening, the rows came out empty. Nothing turns on paper now.
+- **Checked:** every table's words against the page's edge at the widths of A4 and Letter and at a narrower one, and real printouts on both papers from Chromium and from Safari's engine. The tests failed on the old code.
+- **No word or number of the site changed.**
+
+## 2027-01-01: a phone turned on the map stays at its step, in Safari
+
+- **What was seen:** in Safari's engine, turning the phone at the map's fourth step left the reader past the map, because the page on its side is thousands of pixels shorter. Other browsers hold the place themselves.
+- **Now** the page goes back to the step the reader was at, if its words have left the screen (`site/src/map/ScrollMap.tsx`). A reader who was before or after the map is not moved, and zooming in with two fingers does not count as a turn.
+- **Tests:** three screens, four steps, turned and turned back; on yesterday's code the steps tried (2, 4 and 5) all failed. Tried in Chromium with its place-holding off and in Safari's engine, not on a real iPhone.
+- **No word or number of the site changed.**
+
+## 2027-01-01: what the rules promised and the pages did not say
+
+- **What it is:** the written rules were read again beside the pages. Seven things asked for were neither done nor said, and a few results were in a table only. Each now has a sentence on its page. One was done late, the blind reading of the gap map.
+- **One reading sits near the line:** the second-hand copy of the returns of 2024 falls from 0.62 to 0.57 without the capital's department, and from "ranks alike" to "ranks loosely alike" ([outside sources](docs/checks/external-validation/README.md#2-departments)).
+- **Not done, now said:** three reasons for the gap between women and men had no prediction tested, and three kinds of source have no record of a search (`docs/checks/whole-households/`); no record of a look at the larger crops of 95 values (`docs/checks/reread/`).
+- **Done late, not passed:** the site's plan asked for a blind reading of the gap map against a rubric written before. An AI reader, not a person, did it after the results, on 1 January 2027: 3 of 4, where the plan asks for 4. It missed that the map says nothing about single people or households; that sentence stands below the map, not on its last step.
+- **Done, now said:** three models' order inside departments is a "lean" in the rule's word (`docs/checks/finding3/`); which test sentence S6 fails (`docs/checks/part3-lean/`); first answers on page 89 apart; the intervals of the missing women; the errors on the 4 test departments weighted by households.
+- **No verdict of a rule, and no published number, changed.**
+
+## 2027-01-01: one published phrase about women and men was too strong
+
+- **What was wrong:** the pages said that non-citizens with no spouse in the United States (0.45) were "closest to those a household can still list". No table says that. A reader, a Claude agent in the role of a referee, found it, and found in our own table a finer group that gives another answer.
+- **The finer group:** of the Guatemalans aged 10 to 59 who had entered since 2008 and in 2018 lived there without a spouse, partner, parent or child, 21.9% are women. That gives about 0.25, close to the census's 0.23. It does not show that the census is right: living without close family may itself select men, and it is one survey year.
+- **Changed wherever the gap is stated:** the phrase is gone and the finer group stands beside the other two, also in the README and the website. We still lean towards the US survey, as a judgement.
+- **Added, exploratory:** [what the group holds](docs/checks/external-validation/README.md#people-there-with-no-close-family), and the gap by period, age and home. Arrests give 0.18 for 2008-2012 and 0.32 for 2013-2018, so their 0.29 is an average of two periods that differ.
+- **An estimate called one:** about 162,000 of the people listed with a year from 2008 to 2018 were aged 10 to 59 and went to the United States, by our estimate; the census did not ask where they went.
+- **Also corrected:** the whole-households page took the people in "none of these" for one-person households; the row holds others too.
+- **New:** `docs/checks/whole-households/finer.py`, with its two tables. Older entries below keep the old phrase.
+- **No verdict of a rule, and no published number, changed.**
+
+## 2027-01-01: the map's steps stand still in Safari, every time
+
+- **What was seen:** the full gate failed now and then on `site/e2e/no-anchor.spec.ts`. The test was right; yesterday's correction for Safari had two faults, and a reader could meet both.
+- **The place was held a frame too late:** a reader sent to a section in the same frame as the departures board arrived was then moved again by the board's growth, 310 px on a tablet and 2,470 in the worst case seen. The growth is now answered together with the change that makes it.
+- **The map's room was measured too early:** before its font arrived, the key had a line less, so at the second step the words jumped 26 px. Turning the phone moved them 43 px, and text at 200% 156 px. The block now takes the new room when one of these changes it, and only a new step leaves it as it was (`site/src/keepPlace.ts`).
+- **Tests:** each cause is now made to happen every time, by holding back the font or the board; those tests, the turned phone and the 200% text failed on yesterday's code.
+- **Left as it is:** in Safari's engine, turning the phone at the map's fourth step can leave the reader past the map, because the page gets shorter. A real iPhone was not tried.
+- **No word or number of the site changed.**
+
+## 2026-12-31: eighteen sentences made exact, and "no model" narrowed
+
+- **"No model" was too wide.** Finding 1 now says that none of the study's main models predicted detectably better. With all 18 departments, no later model built on the same 2002 conditions passed the 0.5-point rule for this outcome; the best, a stacked model, gained about 0.5, with an interval that includes zero (0.46, −0.2 to 1.0; with better fits of its Gaussian processes 0.5, −0.1 to 1.0). One more, the hierarchical model, passes when either of two departments is left out. Changed in the README, the prediction page, the model card and the title of finding 1 on the site. Not changed everywhere: the site's opening sentence still says "no model" and waits for its author.
+- **Chance and the 4 test departments:** 30% to 63% is for some model passing; for boosting itself it is 14% to 25%. The README gave only the first, beside boosting's gain.
+- **Left out before, now said:** education survives Holm in one side run of Part 4; earlier emigration's bootstrap depends on the version; the urban share bends too before adjustment; from 4 types on, the fits' BIC is no evidence.
+- **Wording:** units, bases and counts set right on the pages of Parts 1 to 4, the reader, the agent and the data card.
+- **Tests:** each new number is tied to its table.
+- **No published number or verdict changed.**
+
+## 2026-12-31: 50 unsettled 2002 values confirmed from a sharper picture
+
+- **What it is:** round seven of the re-read (`docs/checks/reread/`, RULE-7.md, committed first on the author's computer). Three of the four tiles of page 89 open sharp once an empty part of the file is left out. Two new Claude agents read the 50 unsettled cells there.
+- **Result:** 50 of 50 confirmed, 41 by a printed row total that did not choose our values and 9 by the column alone. All 50 controls were read as ours and all 50 planted errors were caught.
+- **The repair changes nothing else:** the other tiles' bytes are the same, two decoders agree to 1 grey level, and the same cut on a sound page leaves its other tiles as they were.
+- **The count over all rounds:** of the 45,146 values no emigration model uses, 45,131 read, 53 unsettled (before: 103), 15 not read. README, data card, model card, extraction page and the 2002 data page say so. No published value changes.
+
+## 2026-12-31: the 74 empty cells of page 89, read
+
+- **What it is:** round six of the re-read (`docs/checks/reread/`, RULE-6.md, committed first on the author's computer). Two Claude agents read the 74 cells of table A3 that have no published value, each alone, mixed with 74 published cells of the same blur.
+- **Result:** 14 cells can be proposed: both readers agree and the row adds up to a printed total of another table. 31 more are agreed but no total could be made, 2 break their row, and on 27 the readers do not agree. On the 57 controls they agreed on, no misread.
+- **No published table changes.** The proposals are in `proposals6.csv`, for the study's author to decide. No model uses table A3.
+- **Why page 89 is blurred:** the finest part of its first tile is zeros in the PDF itself. The other three tiles are sharp when that part is left out; round five had read them blurred.
+
+## 2026-12-31: the website in Safari's engine, and on paper
+
+- **What was tried:** the browser tests and the sweep of every state in WebKit 26.6.2, the engine of Safari on this Mac, driven through the system's own web view; before this only Chromium had been tried. Also Google Chrome, Lighthouse, 200% zoom, text spacing, no script, a slow network with a lost file, and every section's address.
+- **Map on phones and tablets, in Safari:** stopped between two steps, the page shook without end. The key is taller at some steps, which moved the steps, which changed the step. Chromium hides this by holding the reader's place; Safari does not. The map's block now always takes the same room (`site/src/keepPlace.ts`).
+- **Slow data, in Safari:** sections that loaded late above the reader moved the page by up to 5,900 px. The place is now held there too.
+- **Slow script, in Safari:** the words for it never showed, only a blank page. They now show after a second.
+- **Links in Safari** were 43.3 px tall, not 44.
+- **On paper, in every browser:** the board printed in pale grey, the map's key without its colours, and the map's steps over three nearly empty pages. `site/src/print.css` corrects the three.
+- **Tests:** `site/e2e/no-anchor.spec.ts` (Chromium with its place-holding off, as in Safari), `site/e2e/print.spec.ts` and `site/tests/keep-place.test.ts`. The two browser tests, and the checks of the slow-script words and the links, failed first.
+- **Not tried:** Firefox (not on this Mac), the Safari application itself, a real iPhone, a screen reader.
+- **Icon of the browser tab:** the departures board with one row lit, a small drawing in the design's own colours (`site/public/favicon.svg`). Before, the browser asked for an icon that was not there.
+- **No word or number of the site changed.**
+
+## 2026-12-31: the pieces of the evening joined, and what one of them had left behind on other pages
+
+- **The urban share with all the other conditions at once** is now on the Part 2 page too: −0.28 (−0.53 to −0.03) with a random slope, the interval to quote; −0.38 (−0.57 to −0.19) with the published kind, and −0.38 (−0.78 to +0.03) with departments left out. Only the check's page had it.
+- **The model card** gives both re-reads: the 15,428 inputs, and the 45,146 other values.
+- **README, four places where test readers got lost:** what the 30% to 63% counts, what the four parts are, which intervals "survives" refers to in the table of conditions, and that the page does not name the department part of the urban link rests on. Same numbers and limits.
+- **Page 89 of the 2002 report:** the data's README said that no decoder could open it. ffmpeg's does, and the README now says so, with what the re-read found there.
+- **No published number or verdict changed.**
+
+## 2026-12-31: a week of code read again, four small faults
+
+- **What it is:** a cold reading of the code that changed in the last week, with planted faults. Each fix has a test that fails on the old code.
+- **`neighbour-intervals/intervals.py`:** after its last start time it skipped every part and still ended well. It now says how many parts it skipped and fails, as `holm-spread/spread.py` does. The published run is whole: 2,000 datasets in every cell.
+- **`reread/compare2.py`:** a file of second looks that lacked some slots was taken as whole. It now stops. The committed files lack none.
+- **`src/suppress.py`:** a table with both `hidden_by` and a filter would have had its bases set beside the wrong rows. It is now refused; no table has both.
+- **`plain_errors.py`:** without R, a check said that the repository does not hold the file "Rscript". It now says that the program is missing.
+- **Tests:** faults planted in the privacy audit's search for a second hidden cell passed unseen; new tests catch them.
+- **Wordings of the checks' pages:** sentences on 17 pages under `docs/checks/` corrected, each read against its table first (`tests/test_check_wordings.py`). No table or verdict changed.
+- **No published result changed.**
+
+## 2026-12-31: the 2002 values that had no box, read again
+
+- **What it is:** round five of the blind re-read (`docs/checks/reread/`, RULE-5.md, committed first on the author's computer). Three Claude agents read 700 of the 715 values that round four left out, each cell by two of them.
+- **Result:** none found wrong. 605 were read as ours by two readers. **95 stay unsettled,** all on page 89, which is blurred. 15 stay unread: they are in the rows right above a set-aside department. All 112 planted errors were caught.
+- **Page 89** opens with ffmpeg's decoder. Until now it was known only from screenshots.
+- **The count over all rounds:** 45,131 of the 45,146 values no emigration model uses, 103 unsettled. README, data card and extraction page say so. No published value or finding changes.
+- **Limit:** one model family, and no person has checked the readings.
+
+## 2026-12-31: four points from the website's check
+
+- **Urban finding:** the site now says, as the README does, that no condition passes the correction for 12 tests once alike neighbours are allowed for.
+- **What the public history cannot show:** README, model card, reproduction page and site said "those of 30 December"; they now say "those since then", because checks went on.
+- **The desk's answer on the Part 4 models:** its editor's note adds that the logistic regression's scores come from a fit later found faulty, and that it is still the winner with the corrected fit. The recorded answer is unchanged.
+- **Map on the narrowest phones:** at 320 px the words for three departments took a third line and hid the key's first colours. They now fit in two.
+- **No number changed.**
+
+## 2026-12-31: the website read against the study again, two sentences corrected
+
+- **What was compared:** every sentence, number, chart and link of the site (still offline) with the study's pages and tables. Its figures agree.
+- **Map:** pointing at the department of Guatemala said "Guatemala, 1.47% of households had someone who left", which reads as the country (4.03%). It now says "Guatemala department".
+- **Findings:** the lead said that "exploratory" marks a number that no rule was set for. The checks behind those numbers each had a rule, and the question came after the results; the lead now says so.
+- **`site/audit/full_sweep.mjs`** still looked for five older sentences and failed on them. It now looks for today's; its five planted faults are caught.
+- **No number changed,** and the first screen is as it was.
+
+## 2026-12-31: what the plans promised and the pages did not say
+
+- **How it was found:** an AI agent read the study's plans, designs and rules again, promise by promise, and looked for each on the result pages.
+- **Never done, and now said** (`docs/results-part2.md`, "Still not done"): a secondary view of single variables, and the theme indices fitted again on all 331 municipalities.
+- **Promised sentences, now written:** the reader network's error is probably too low for doubtful cells; ages can be off by one year; the network's share of hard cells has its interval, 63.6% (56.9% to 69.9%), computed after (`docs/checks/second-look/hard_interval.py`).
+- **Done before, now on the pages:** the network's robustness rows read against the plan, the other readers on the same cells, the spread of the 20 imputations in every crossing, the Part 4 hand check, the range of the seeds' other scores,
+  the table of residuals by tenths, and the older result of 298 and 300 of 300 cells. The README and the model card give the network's hard cells beside its 1.12%.
+- **No record found:** the plan of the site asked for a blind reading of a screenshot of the gap map (`docs/plans/SITE.md`). Nothing shows that it was done.
+- **No published number, verdict or rule changed,** and no model was run.
+
+## 2026-12-31: what the rules of the checks promised, read against their pages
+
+- **How:** a Claude agent read all 32 `RULE*.md` under `docs/checks/`, line by line, and looked for a result and a sentence for each promise. For 30 promises the result was in a table and no sentence was on the page.
+- **Not done, and no page said so.** The design check never ran the secondary form of a combination. The fit audit repeated six spatial refits, not every fiftieth subset. No chance rate was worked out for two readings of finding 3.
+  Nothing shows that the surveys ENEI and ENSMI were looked for. Each page says it now, and none of it was run.
+- **One sentence was too kind to boosting.** Its gain of 0.79 on the test departments comes by chance in 4% to 15% of groups of 4. But it was not named in advance, and some model reaches 0.79 in 12% to 37%. `docs/checks/committee/` and the prediction page now give both.
+- **Short dated sentences** on 14 check pages for the results that stood only in tables. One is less kind than the page was: in the check of Part 4's intervals, the cautious interval is too narrow for the rates by sex and department, 79.9% to 89.9% for these 18 departments.
+  Some results still stand only in their tables.
+- **Corrected before publishing, after an independent recalculation:** eight of the new sentences said too much or left out which measure or interval they used. One said that all 200 refits of Part 4 converged; that was never recorded.
+- **Left as they were:** the committed rules, the tables and every published verdict and number. New tests read the added figures from their tables (`tests/test_promised_results.py`).
+
 ## 2026-12-31: whole households, one wrong sentence and the limits of the pooled run
 
 - **Found by a recalculation with separate code.** It gave the same numbers and the same verdict, "cannot tell". It also found a wrong sentence on `docs/checks/whole-households/README.md` and limits that the page did not state.

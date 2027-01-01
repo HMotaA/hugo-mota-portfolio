@@ -4,6 +4,7 @@ Same form as tests/published_numbers.py, whose readers it uses: the page, the se
 one cell per blank. Never change a number here to make the test pass.
 """
 
+import json
 import math
 import re
 
@@ -11,21 +12,27 @@ import numpy as np
 import pandas as pd
 from published_numbers import (
     AFTER,
+    BY_A_PERSON,
+    FINER,
     GAINS,
     GAP_NEEDED,
     GRAPH,
     JACK2,
+    LATER,
     MDE,
     NOT_INPUTS,
     ODDS,
     OUTSIDE,
     PART2,
     PREDICTION,
+    READ,
+    READ_TOO,
     RETURNED,
     ROOT,
     ROUGH,
-    ROUND4,
     TEST,
+    UNSETTLED_89,
+    UNSETTLED_TOO,
     Cell,
     calc,
     cell,
@@ -35,7 +42,6 @@ from published_numbers import (
     graph_row,
     key,
     largest_shift,
-    not_read_4,
     rows,
     survey,
     table,
@@ -304,7 +310,7 @@ say(MUNIS, "for example Cahabón, {} ({} to {}) points", gap(CAHABON))
 say(
     MUNIS,
     "San Miguel Sigüilá, {} ({} to {}) points, and Cajolá, {} ({} to {}) points, where {}% of households "
-    "reported an emigrant",
+    "listed an emigrant who left in 2008\u20132018",
     gap(SIGUILA),
     gap(CAJOLA),
     cell(MAP, "observado", 0, muni_2002=CAJOLA),
@@ -442,7 +448,7 @@ say(
     "The three types used here were {} units short",
     of_fit(f"{FIT}/fits.csv", "LCA-2008-k3", r"; ([\d.]+) of the gap", 1),
 )
-say(HOMES, "had an emigrant in {}% of them, against {}% in all 18 departments.", share(3), BASE)
+say(HOMES, "in {}% of them, against {}% in all 18 departments.", share(3), BASE)
 say(
     HOMES,
     "({}% have 5 or more people)",
@@ -686,6 +692,7 @@ say(
 
 # ---------------------------------------------------------------- M1, the readers of the scanned report
 SCANNED = "docs/results-extraction.md"
+say(SCANNED, BY_A_PERSON, *READ)
 RUN, EXTRACTED = "results/extraction/run_result.json", "reports/extraction"
 SCORES, CROPS = f"{EXTRACTED}/scores.csv", "docs/checks/extraction/recompute.txt"
 ERRORS, PLANTED = "results/extraction/compensating.json", f"{EXTRACTED}/intervals.csv"
@@ -760,6 +767,28 @@ say(
     "It got {}% to {}% of its decoys right in every set",
     decoys("vision_ocr", "min"),
     decoys("vision_ocr", "max"),
+)
+OLDER = "extraction/records"
+
+
+def older(reader: str) -> dict[str, int]:
+    """Return what one reader gave for the 300 held-out cells of the proof of concept, by cell."""
+    lines = (ROOT / OLDER / reader).read_text(encoding="utf-8").splitlines()
+    return {r["key"]: r["value"] for r in map(json.loads, lines)}
+
+
+def same_older() -> int:
+    """Cells of that set where Qwen gave the number of Claude, who had all of them right."""
+    qwen, claude = older("qwen4_heldout_300.jsonl"), older("eye_blind_heldout_300.jsonl")
+    return sum(value == claude[cell_key] for cell_key, value in qwen.items())
+
+
+say(
+    SCANNED,
+    "on {} held-out cells, Qwen had read {} right and Claude {}.",
+    calc(lambda: len(older("qwen4_heldout_300.jsonl"))),
+    calc(same_older),
+    found("docs/plans/PLAN.md", r"Claude (\d+)/300 \(OCR supplied", 0),
 )
 say(SCANNED, "{} of the 22,619 count cells on test pages.", old_key(r"population of the draw: (\d+) cells"))
 say(
@@ -1121,9 +1150,13 @@ say(
 )
 say(
     NETWORK,
-    "{}% wrong against Vision OCR's {}%. The SVM read {} of the {} hard cells right ({}%; {} of {} on page 89).",
+    "{}% wrong against {}% in Vision OCR's raw readings, which the rule names.",
     calc(lambda: 100 * (1 - data(NET)["network"]["hard_exact"]), 1),
     of_net("vision_hard_error", 1, 100),
+)
+say(
+    NETWORK,
+    "The SVM read {} of the {} hard cells right ({}%; {} of {} on page 89).",
     of_net("svm/hard_right"),
     of_net("svm/hard_n"),
     of_net("svm/hard_exact", 1, 100),
@@ -1168,6 +1201,7 @@ for run, label in RUNS_NET.items():
         cell(SEED, "ece", 4, run=run),
         cell(SEED, "best_epoch", 0, run=run),
     )
+EDGE = "ink in the outer 2 columns"
 GROUPS = {
     "family A": "Family A tables",
     "family B": "Family B tables",
@@ -1181,6 +1215,26 @@ GROUPS = {
 }
 for check, label in GROUPS.items():
     say(NETWORK, f"| {label} | {{}} of {{}} |", group(KINDS_NET, "wrong n", 0, check=check))
+say(
+    NETWORK,
+    "the decoy error, {}%, is not above twice the representative error. Crops with ink at the edge are {}% of the "
+    "representative cells, and {}% of them were read wrong.",
+    cell(KINDS_NET, "error", 1, 100, check="decoys"),
+    calc(lambda: 100 * rows(KINDS_NET, check=EDGE)["n"].iloc[0] / data(NET)["network"]["rep_n"], 1),
+    cell(KINDS_NET, "error", 1, 100, check=EDGE),
+)
+say(
+    NETWORK,
+    "the interval that the plan asked for: {}% (95% CI {} to {}), a Wilson interval, computed after",
+    group("docs/checks/second-look/hard_interval.csv", "estimate_pct lower_pct upper_pct", 1),
+)
+say(
+    NETWORK,
+    "on the {} cells that all were scored on, the network misread {}%, Claude {}% and Qwen {}%.",
+    found(ATTACK, r"\nnet: \d+/(\d+) =", 0),
+    *(found(ATTACK, rf"\n{r}: \d+/2214 = ([\d.]+)%", 2) for r in ("net", "claude", "qwen")),
+)
+say(NETWORK, "**The {}% is probably too low for doubtful cells**", of_net("network/rep_error", 2, 100))
 
 
 def seconds(what: str, best: str, places: int) -> Cell:
@@ -1362,7 +1416,7 @@ def trees(best: str) -> Cell:
 SHARE_SEEN = lambda: 100 * table(PLACES)["hogares_emig_2008_2018"] / table(PLACES)["hogares"]  # noqa: E731
 say(
     PREDICT,
-    "Base rate is {}%; a typical miss of {} to {} points",
+    "Base rate is {}%; an average miss of {} to {} points",
     BASE,
     over(PREDICTION, "mae_municipio", SIX, "min", 1),
     over(PREDICTION, "mae_municipio", SIX, "max", 1),
@@ -1405,6 +1459,32 @@ say(
             ("e", "pendiente", "max"),
         )
     ),
+)
+say(
+    PREDICT,
+    "passed the {}-point rule for this outcome (the best gained about {}, with an interval that includes zero",
+    key(MDE, "umbral", 1),
+    LATER,
+)
+say(
+    PREDICT,
+    "not calibrated in the main run (slope {}), is calibrated in all three ({}, {} and {}).",
+    *(
+        cell("reports/sensibilidad/puntajes.csv", "pendiente", 2, modelo="d", corrida=c)
+        for c in ("base", "sin_divididos", "ventana_2009", "cota_superior")
+    ),
+)
+SEED_ENDS = lambda m: [  # noqa: E731
+    calc(lambda c=c, b=b, p=p, x=x: x * ALL_SEEDS(m, c, b), p)
+    for c, p, x in (("mae_hogar", 2, 1), ("cobertura_90", 1, 100))
+    for b in ("min", "max")
+]
+say(
+    PREDICT,
+    "e_lineal's household-weighted error is {} to {} points and its 90% coverage {}% to {}%; (e)'s are {} to {} "
+    "points and {}% to {}%.",
+    *SEED_ENDS("e_lineal"),
+    *SEED_ENDS("e"),
 )
 say(
     PREDICT,
@@ -1530,6 +1610,13 @@ say(
     calc(lambda: data(SANITY)["mejora_vs_b"]["d"], 2, sign=True),
     by_chance("boosting_at_0.79", "min"),
     by_chance("boosting_at_0.79", "max"),
+)
+say(
+    PREDICT,
+    "boosting was not named in advance, and some model reaches {} in {}% to {}%.",
+    calc(lambda: data(SANITY)["mejora_vs_b"]["d"], 2),
+    by_chance("best_at_0.79", "min"),
+    by_chance("best_at_0.79", "max"),
 )
 say(
     PREDICT,
@@ -2033,6 +2120,11 @@ say(
     cell(f"{SHAPES}/bootstrap.csv", "mixed_p_S", 3, association="Urban"),
     cell(f"{SHAPES}/bootstrap.csv", "mixed_p_S", 3, association="Earlier"),
 )
+say(
+    TWO,
+    "with a plain pooled logit, p = {}.",
+    cell(f"{SHAPES}/bootstrap.csv", "pooled_p_S", 2, association="Earlier"),
+)
 
 
 def gap_of(finding: str, rule: str) -> Cell:
@@ -2113,9 +2205,28 @@ say(TWO, "and {}% for the one with a random slope", GAP_NEEDED)
 say(TWO, "a wider gap: {}.", RETURNED)
 say(
     TWO,
-    "over 2016\u20132019: {} for everyone, even families with nobody left to list them, and {} for",
+    "over 2016\u20132019: {} for everyone, even families with nobody left to list them, and {} for non-citizens "
+    "with no spouse there (groups chosen after the figures were read). But in 2018 people living there without a "
+    "spouse, partner, parent or child give about {}, close to the census",
     survey("everyone"),
     survey("noncitizens, no spouse at home"),
+    FINER,
+)
+say(
+    TWO,
+    "(women recorded at {} times the men's rate, against {} in Mexico), and about as uneven for non-citizens with no "
+    "spouse there ({}).",
+    calc(lambda: number(ODDS[0]) / number(survey("everyone")), 2),
+    found(f"{BIAS}/README.md", r"That is a recording ratio of ([\d.]+)", 2),
+    calc(lambda: number(ODDS[0]) / number(survey("noncitizens, no spouse at home")), 2),
+)
+STRONG = "docs/checks/interval-coverage/README.md"
+say(
+    TWO,
+    "({} against {} log-odds per standard deviation within departments, at a correlation of {})",
+    found(STRONG, r"\| 0\.5, all of it \| ([\d.]+) \|", 2),
+    found(STRONG, r"within departments is ([\d.]+) \(the urban", 2),
+    found(STRONG, r"\| ([\d.]+), all of it \| 0\.44 \|", 1),
 )
 say(TWO, "do not clearly: {} to {}. Returns", whole("min"), whole("max"))
 SIMULATED = f"{COMMIT}/simulation.csv"
@@ -2125,9 +2236,10 @@ say(TWO, "to be strong: {} to {} log-odds per SD", NEEDS[2], NEEDS[5])
 BENT, ON_MAP = "reports/residuos/curvatura.csv", "reports/residuos/moran.csv"
 say(
     TWO,
-    "education (p = {}) and housing (p = {}) bend downward at their high end (Holm {} and {}).",
-    *(cell(BENT, "p_cuadrado", 3, termino=t) for t in ("Education", "Housing")),
-    *(cell(BENT, "p_holm", 2, termino=t) for t in ("Education", "Housing")),
+    "education (p = {}), housing (p = {}) and the urban share (p = {}) bend downward at their high end "
+    "(Holm {}, {} and {}).",
+    *(cell(BENT, "p_cuadrado", p, modelo=t) for t, p in (("Education", 3), ("Housing", 3), ("Urban", 2))),
+    *(cell(BENT, "p_holm", 2, modelo=t) for t in ("Education", "Housing", "Urban")),
 )
 say(
     TWO,
@@ -2562,6 +2674,21 @@ say(
 )
 
 
+def of_women(differ: bool, best: str) -> Cell:
+    """How often the leave-out interval holds the average gap between women and men, over the arms that decide."""
+    arms = ["c", "c_two", "c_match", "g_tied"] if differ else ["a", "b_low", "b_high", "d"]
+    t = rows(f"{HELD4}/coverage.csv", arm=arms, interval="departments left out, t17", term="sex2")
+    return calc(getattr(t["coverage"], best))
+
+
+say(
+    FOURTH,
+    "held the average department's gap {}% to {}% of the time in the four deciding runs where the gap differs by "
+    "department, partly because it is centred on the pooled gap, and {}% to {}% in the four where it does not.",
+    *(of_women(differ, best) for differ in (True, False) for best in ("min", "max")),
+)
+
+
 def differing(what: str, interval: str, best: str, column: str = "percent", path: str = f"{HELD4}/holm.csv") -> float:
     """The lowest or highest percent over the simulated settings whose associations differ by department."""
     return getattr(rows(path, arm=["c", "c_two", "e_slopes", "c_match"], what=what, interval=interval)[column], best)()
@@ -2712,8 +2839,15 @@ say(
 )
 say(
     FOURTH,
-    "the 20 imputations differ by up to {}% (crossing 1)",
+    "the 20 imputations differ by up to {}% (crossing 1) and up to {}% (crossings 2 to 8)",
     key(f"{STRONGER}/resumen.json", "corrida b/1/diferencia_maxima_entre_imputaciones", 1, 100),
+    calc(
+        lambda: max(
+            100 * data(f"{STRONGER}/resumen.json")["corrida b"][str(n)]["diferencia_maxima_entre_imputaciones"]
+            for n in range(2, 9)
+        ),
+        1,
+    ),
 )
 
 
@@ -2763,12 +2897,34 @@ WOMEN4 = (
     "listed as having left and still being abroad, women's odds were {} times men's ({} to {}) in the model "
     "(2008\u20132018), {} in the published rates (2008\u20132017). One US survey points to a narrower gap over "
     "2016\u20132019: {} for everyone, even families with nobody left to list them, and {} for non-citizens with no "
-    "spouse there, closest to those a household can still list (groups chosen after the figures were read). Border "
+    "spouse there (groups chosen after the figures were read). But in 2018 people living there without a spouse, "
+    "partner, parent or child give about {}, close to the census (exploratory, one survey year; living so may itself "
+    "select men). Border "
     "arrests, returns from Mexico and a remittance survey, each taken whole, do not clearly: {} to {}. Returns from "
     "the United States point the other way, to a wider gap: {}."
 )
 SURVEY4 = (survey("everyone"), survey("noncitizens, no spouse at home"))
-say(FOURTH, WOMEN4, ODDS, AFTER, SURVEY4, whole("min"), whole("max"), RETURNED)
+say(FOURTH, WOMEN4, ODDS, AFTER, SURVEY4, FINER, whole("min"), whole("max"), RETURNED)
+SHARPER = cell(
+    "docs/checks/external-validation/sensitivity.csv",
+    "undercount_recent",
+    2,
+    group="noncitizens, no spouse at home",
+    survey="2016-2019 pooled",
+)
+say(
+    FOURTH,
+    "For the groups compared first, the survey's own figure runs from {} to {} with the group and the undercount",
+    SHARPER,
+    cell("docs/checks/external-validation/sex.csv", "implied_or", 2, source="ACS 2018, the same, aged 26-59"),
+)
+say(FOURTH, "The {} is an assumption: it borrows undercount rates", SHARPER)
+
+say(
+    PREDICT,
+    "the test errors are {} (a), {} (b), {} (c), {} (d), {} (e) and {} (e, linear) points.",
+    *(cell("reports/prueba/puntajes.csv", "mae_hogar", 1, modelo=m) for m in ("a", "b", "c", "d", "e", "e_lineal")),
+)
 
 # ---------------------------------------------------------------- Added 2026-12-31: the two graphs, the census of 2002
 for row in (
@@ -2805,7 +2961,7 @@ say(
 say(MUNIS, "still beats the baseline (b) in none ({}, {} to {})", gain_again("base", sign=False))
 say(
     FOURTH,
-    "It listed {} emigrants of the last ten years, {}% of them women",
+    "Households reported {} emigrants of the last ten years in it, {}% of them women",
     CENSUS_2002[1],
     CENSUS_2002[0],
 )
@@ -2819,11 +2975,30 @@ say(
 say(
     SCANNED,
     "of the {} other published values of those departments, which no emigration model uses, {} were read the same way. "
-    "None was found wrong, {} are unsettled and {} were not read.",
+    "None was found wrong, {} are unsettled, {} of them on the blurred page 89, and {} were not read.",
     NOT_INPUTS,
-    key(ROUND4, "read"),
-    key(ROUND4, "unsettled"),
-    calc(not_read_4),
+    READ_TOO,
+    UNSETTLED_TOO,
+    UNSETTLED_89,
+    calc(lambda: len(table("docs/checks/reread/left_out5.csv"))),
+)
+
+say(
+    TWO,
+    f"those two among them, the estimate with a random slope, the interval to quote, is {ONE}. The published kind of "
+    f"interval gives {ONE}, and departments left out {ONE}, which includes 0",
+    *(
+        value
+        for kind in ("slope may differ", "published kind", "departments left out")
+        for value in group(
+            "docs/checks/committee/conditions.csv",
+            "estimado ic_inf ic_sup",
+            2,
+            sign=True,
+            added="all other conditions",
+            interval=kind,
+        )
+    ),
 )
 
 # Numbers that no committed table gives. The test only keeps them as written.
@@ -2839,11 +3014,6 @@ EXCEPTIONS: list[tuple[str, str, str]] = [
     (TWO, "by at most 0.0004 in the 5 coefficients compared", NO_TABLE + "a comparison of two engines"),
     (TWO, "(5,000 simulated datasets per case", RULE),
     (TWO, "With a standard deviation of 0.15 it", ASSUMED),
-    (
-        TWO,
-        "(0.44 against 0.22 log-odds per standard deviation, at a correlation of 0.5)",
-        NO_TABLE + "docs/checks/interval-coverage/README.md",
-    ),
     (TWO, "about 10% recorded in low departments, 100% in high ones", ASSUMED),
     (TWO, "about 100% recorded near, 15% far", ASSUMED),
     (TWO, "If women are recorded 30% less often, an assumption", ASSUMED),
@@ -2887,7 +3057,7 @@ EXCEPTIONS: list[tuple[str, str, str]] = [
     ),
     (
         PREDICT,
-        "where 90% of municipalities list between 22% and 78%",
+        "as if 90% of municipalities listed between 22% and 78%",
         NO_TABLE + "docs/checks/municipal-history/README.md",
     ),
     (PREDICT, "from about 9% to 91%", NO_TABLE + "docs/checks/municipal-history/README.md"),
@@ -2924,6 +3094,10 @@ EXCEPTIONS: list[tuple[str, str, str]] = [
     (NETWORK, "at most 1.0% wrong", RULE),
     (NETWORK, "at least 50% of the 209 hard cells", RULE),
     (NETWORK, "(ECE at most 0.02)", RULE),
+    (NETWORK, "the tilted pages are above the plan's 3%", RULE),
+    (NETWORK, "far above the plan's 3%", RULE),
+    (NETWORK, "% (95% CI 56.9", RULE),
+    (PREDICT, "points and its 90% coverage", RULE),
     (NETWORK, "no more than 0.1 point more error", RULE),
     (NETWORK, "(gate 0.1 point)", RULE),
     (NETWORK, "above the 1.0% bar, and the upper end is above the 1.5%", RULE),

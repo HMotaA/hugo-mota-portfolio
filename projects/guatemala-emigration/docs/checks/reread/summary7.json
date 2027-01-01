@@ -1,0 +1,29 @@
+{
+ "cells": 50,
+ "outcomes": {
+  "confirmed": 50,
+  "looks wrong": 0,
+  "unsettled": 0
+ },
+ "confirmed_by_row": 41,
+ "confirmed_by_column_alone": 9,
+ "controls": {
+  "cells": 50,
+  "agreed": 50,
+  "misread": 0
+ },
+ "planted": {
+  "caught": 50,
+  "missed": 0,
+  "not_read": 0
+ },
+ "passed": true,
+ "first_look": {
+  "read": 200,
+  "asked": 0
+ },
+ "second_look": {
+  "read": 0,
+  "asked": 0
+ }
+}

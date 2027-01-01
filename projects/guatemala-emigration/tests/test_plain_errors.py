@@ -252,6 +252,16 @@ def test_pages_say_what_the_condensed_history_cannot_show() -> None:
     pages = {n: " ".join((CHECKS / n / "README.md").read_text(encoding="utf-8").split()) for n in names}
     assert [n for n, t in pages.items() if "history was condensed, so it cannot show that order" not in t] == []
     for p in ("README.md", "docs/REPRODUCE.md", "docs/model-card.md", "site/src/limits/Limits.tsx"):
-        assert "11 later checks (26 to 29 December)" in (ROOT / p).read_text(encoding="utf-8")
+        text = " ".join((ROOT / p).read_text(encoding="utf-8").split())
+        assert "11 later checks (26 to 29 December) and those since then" in text, p  # no last date, so none goes stale
     every = {p: p.read_text(encoding="utf-8") for p in CHECKS.glob("*/README.md")}
     assert [p for p, t in every.items() if re.search(r"local,\s+not\s+pushed", t)] == []
+
+
+def test_a_missing_program_is_not_called_a_missing_file() -> None:
+    """Without R, a check said that the repository does not hold the file Rscript."""
+    m = script(CHECKS / "plain_errors.py", "plain_errors_test")
+    with pytest.raises(FileNotFoundError) as gone:
+        subprocess.run(["no-such-program"], check=False)  # noqa: S607
+    line = m.plain(Path(__file__), "", gone.value, gone.value.__traceback__)
+    assert line == "program not found: no-such-program. docs/REPRODUCE.md says what the checks need."

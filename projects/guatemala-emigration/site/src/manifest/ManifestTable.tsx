@@ -21,7 +21,7 @@ export const HIDDEN = "too few to publish";
 
 /** What the table by sex cannot show: outside sources disagree on the size of the gap between men and women (docs/checks/external-validation). */
 export const SEX_GAP_NOTE =
-  "Fewer women than men left, by an uncertain margin. Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018). Outside sources, which do not count the same people, give 0.10 to 0.59: a wider gap or a narrower one. We lean towards the US survey, which gives a narrower gap (0.45 or 0.59; groups chosen after the figures were read), a judgement. We cannot tell whether households that left whole explain the difference. The census of 2002 listed a larger share of women, 42.6% against 21.5% in our 2018 tables, but its question was different (added after the results, from outside sources).";
+  "Fewer women than men left, by an uncertain margin. Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018). Outside sources, which do not count the same people, give 0.10 to 0.59: a wider gap or a narrower one. We lean towards the US survey, which gives a narrower gap (0.45 or 0.59; groups chosen after the figures were read), a judgement. But in the US survey of 2018, Guatemalans aged 10–59 who had entered since 2008 and lived without a spouse, partner, parent or child give about 0.25, close to the census (exploratory, one survey year; living so may itself select men). We cannot tell whether households that left whole explain the difference. Households in the census of 2002 reported a larger share of women, 42.6% (22 departments) against 21.5% in our 2018 tables (18 departments), but its question was different (added after the results, from outside sources).";
 export const SEX_GAP_SOURCE = `${REPO}/blob/main/projects/guatemala-emigration/docs/checks/external-validation/README.md`;
 
 const N = new Intl.NumberFormat("en-US");
@@ -41,7 +41,7 @@ export function largestGroupLine(m: Manifest): string {
   const hidden = m.grupos.some((g) => m.periodos.some((p, i) => p !== "no_declarado" && (g.conteos[i] ?? null) === null));
   return (
     `${groupLabel(top)} are the largest group: ${N.format(declared(top))} of the ${N.format(total)} people ` +
-    `who left in 2008 to 2018 and were still abroad in 2018, in the ${m.departamentos} departments shown.` +
+    `whom households listed as having left in 2008 to 2018 and still being abroad in 2018, in the ${m.departamentos} departments shown.` +
     (hidden ? " Counts that are too few to publish are left out, so the total is too low." : "")
   );
 }
@@ -62,7 +62,7 @@ export function ManifestTable({ manifest }: { manifest: Manifest }) {
     <TableScroll labelledBy="manifest-caption">
       <table className="manifest">
         <ScrollCaption id="manifest-caption">
-          People who left in 2008 to 2018 and were still abroad, plus those with no declared year, by sex and age at
+          People whom households listed as having left in 2008 to 2018 and still being abroad, plus those with no declared year, by sex and age at
           leaving ({manifest.departamentos} departments used to build the models; the 4 kept apart to test them are left out)
         </ScrollCaption>
         <thead>

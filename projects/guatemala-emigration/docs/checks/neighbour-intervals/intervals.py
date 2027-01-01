@@ -74,16 +74,18 @@ def prepare() -> None:
         KEPT[name] = Simulator(frame, start, root)
 
 
-def part(job: tuple[str, str, float, int, Path]) -> None:
-    """Draw and test one chunk of datasets, unless its file is there.
+def part(job: tuple[str, str, float, int, Path]) -> bool:
+    """Draw and test one chunk of datasets, unless its file is there. Return whether it was too late to start it.
 
     kind: old (the seeds of ../holm-spread, its two columns only), null (all methods) or power (one real condition at a
     time, only that one tested; its seeds have 10 added to the setting).
     """
     kind, setting, spread, chunk, work = job
     path = work / f"{kind}_{setting}_{round(1000 * spread)}_{chunk}.npz"
-    if path.exists() or datetime.now().strftime("%H:%M") > LAST_START:
-        return
+    if path.exists():
+        return False
+    if datetime.now().strftime("%H:%M") > LAST_START:
+        return True
     where = SETTINGS.index(setting)
     key = {"old": [30, where], "null": [50, where], "power": [50, 10 + where]}[kind]
     rng = np.random.default_rng(np.random.SeedSequence([20261230, *key, round(1000 * spread), chunk]))
@@ -104,16 +106,20 @@ def part(job: tuple[str, str, float, int, Path]) -> None:
     partial = path.with_name("writing_" + path.name)
     np.savez(partial, **{k: np.array([g[k] for g in got]) for k in got[0]})
     partial.rename(path)
+    return False
 
 
 def work_through(jobs: list[tuple]) -> None:
-    """Run the jobs in order on a few processes."""
-    began = time.time()
+    """Run the jobs in order on a few processes; fail when a part was skipped."""
+    began, skipped = time.time(), 0
     with Pool(PROCESSES, prepare) as pool:
-        for i, _ in enumerate(pool.imap(part, jobs), 1):
+        for i, late in enumerate(pool.imap(part, jobs), 1):
+            skipped += late
             if i % len(CELLS) == 0:
                 sys.stdout.write(f"{i} of {len(jobs)} parts, {time.time() - began:.0f} s\n")
                 sys.stdout.flush()
+    if skipped:
+        sys.exit(f"{skipped} of {len(jobs)} parts skipped: no part starts after {LAST_START}")
 
 
 def reproduce(work: Path) -> None:

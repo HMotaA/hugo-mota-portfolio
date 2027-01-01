@@ -15,14 +15,14 @@ read of test predictions 2026-12-18 18:50 UTC). Audit card: `docs/ds-audit-reade
   is 0.79% (95% CI 0.46 to 1.16), and on all of those cells the three seeds misread 0.98% to 1.07%. The miss stands, because the
   rule scores the sample unweighted.
 - **R2, at least 50% of the 209 hard cells right: pass.** 133 of 209 right (63.6%): 55 of 102 on page 89, 78 of 107
-  elsewhere.
+  elsewhere. Since 2026-12-31 the page also gives the interval that the plan asked for: 63.6% (95% CI 56.9 to 69.9), a Wilson interval, computed after (`docs/checks/second-look/hard_interval.py`). It takes the cells as independent, but 102 of the 209 are on one page, so it is probably too narrow.
 - **R3, calibrated confidence (ECE at most 0.02): pass.** ECE 0.0038 on 21,869 test-page cells after temperature
   scaling (0.0081 before); mean confidence 0.989 against 0.987 of cells right.
 - **R4, a vote that covers more cells at no more than 0.1 point more error: pass.** With the network, the vote gives
   a value for 2,460 representative cells against 2,330 for M1's vote (difference in
   points: 5.2 (95% CI 2.0 to 8.79)), at 0.163% error against 0.129% (+0.034 point). Because R1 missed, the rule keeps the
   network out of M3 anyway; R4 is reported, not used.
-- **R5, hard-set error at or below Vision OCR's: pass.** 36.4% wrong against Vision OCR's 38.8%. The SVM read 87
+- **R5, hard-set error at or below Vision OCR's: pass.** 36.4% wrong against 38.8% in Vision OCR's raw readings, which the rule names. Those readings failed the decoy check in M1, so `results-extraction.md` gives Vision OCR no score. The SVM read 87
   of the 209 hard cells right (41.6%; 10 of 102 on page 89).
 - **Against the retrained SVM baseline: meaningful difference.** The SVM read 309 of 2,500 representative cells
   wrong: 12.36% (95% CI 11.13 to 13.71), a Wilson interval; the rule's upper end, the larger of Wilson and the
@@ -44,7 +44,7 @@ read of test predictions 2026-12-18 18:50 UTC). Audit card: `docs/ds-audit-reade
 Seeds 1 and 2 tie on the representative error; the rule's tie-break (the lower validation error rate first) orders
 seed 2 first, so seed 1 is the middle seed. Every seed misses R1 (by the Wilson bound the bar allows about 25 wrong; the three seeds have 28 to 29, the repeat 27)
 and passes R2 and R3; R4 and R5 are scored on the median seed only, as the rule says. Training without the 2,214 cells verified by two readers (A1)
-gave the same representative count (28), inside the seeds' spread of 27 to 29: in one run, those labels made no
+gave the same representative count (28), inside the spread of the three seeds and the repeat (27 to 29): in one run, those labels made no
 measurable difference.
 
 Descriptive rows (`reports/reader/robustness.csv`), seed 1:
@@ -63,6 +63,13 @@ Descriptive rows (`reports/reader/robustness.csv`), seed 1:
 
 Two of the 28 misses agree with both Qwen and Claude against the published value.
 
+**How these rows read against the plan** (`docs/model-plan-reader.md` section 5; said since 2026-12-31). No table family and not the tilted pages are above the plan's 3%, and the decoy error, 1.2%, is not
+above twice the representative error. Crops with ink at the edge are 1.5% of the representative cells, and 16.2% of them were read wrong. That is far above the plan's 3%, but the plan
+counted it as a changed finding only if R1 passed, and R1 missed.
+
+**The other readers on the same cells** (computed after, 2026-12-26, `docs/checks/evals-attack/`): on the 2,214 cells that all were scored on, the network misread 1.13%, Claude 2.21% and Qwen 2.66%.
+Their own scores, upper bounds and speeds are in `docs/results-extraction.md` section 2.
+
 ## 3. What the misses are (descriptive, computed after)
 
 A look at all 28 representative misses of seed 1 (the judge, after results, knowing the published values; not
@@ -79,7 +86,7 @@ No file of these counts was kept. In this one non-blind look, the judge saw a bo
 reader cannot see a digit the crop does not hold, and every M1 reader but the whole-row one read the same crops, but this look is not a
 measurement of cause. The scripted error types (`reports/reader/error_types.csv`) count 8 dropped digits, 8
 substitutions, 4 extra digits, 4 other, 3 empty readings and 1
-separator error. Twenty crops, drawn with a seed, are in
+separator error. The plan asked for digits lost at the left or right edge to be counted apart; the script does not record the side, so only this look does. Twenty crops, 15 misses and 5 cells read right, drawn with a seed, are in
 `reports/reader/gallery.md`.
 
 ## 4. Speed
@@ -90,6 +97,7 @@ compute, crop loading excluded). Vision OCR took 4.4 seconds and Qwen about 1,48
 
 ## 5. Limits
 
+- **The 1.12% is probably too low for doubtful cells** (said since 2026-12-31; the plan promised it here): the representative cells are all verified ones. On the hard set the network misread 76 of 209.
 - The 38 test pages were held out from training and early stopping, but their labels were read in M1 to score other
   readers; they are not a sealed holdout (`docs/prereg-reader.md`, Locked data).
 - Section 3 is one look by the judge after results, not a blind or repeated count; it explains the misses, it does

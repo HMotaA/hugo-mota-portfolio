@@ -86,7 +86,7 @@ So read every verdict here as "no better answer in N starts". N is 141 for a Gau
 
 **No fault in:** the people-target models with other bases and their refits without a department; the models with a map term (Part 2, people-target
 and urban-shape) that were run; the multilevel model (c) on 71 of its 72 new folds; the 20 imputations and the three other refitted side runs of Part 4,
-by a second program; step 9's training fits; 111 of Part 2's 200 subset refits in the main run (worst gap 0.016).
+by a second program; step 9's training fits (the effect on the scored side, the test departments, is unknown); 111 of Part 2's 200 subset refits in the main run (worst gap 0.016).
 
 **Part 4, now shown and no longer inferred:** the published call, repeated on the rebuilt development cells, gives a department SD of 0.021 without the
 add-back, 0.020 without unlisted households and 0.002 in the extended model. The best SDs from 2 starts are 0.58 to 0.60, 25 to 27 units better. The page already carries the
@@ -112,6 +112,7 @@ which the interval gate reads.
 - **Stability of three household types:** 165 of 200 refits stop more than 1 unit short (largest 2.5). With better refits the median agreement is 1.000, not 0.996. The test
   still passes.
 - **Subset refits with a map term:** 6 of 4,000 repeated, among them the five that `replication-2` had traced. Those stop 0.13 to 1.17 units short; the page already gives the right share (97.5%).
+  **Not done** (added 2026-12-31): the rule also asked for every fiftieth subset, for the 10 models and 2 graphs. Only six fits were repeated. `../refits-sample/` later ran all 4,000 again with the same program: that shows the same answers, not that they are the best ones.
 
 **Still open (16):**
 - **Nothing to compare with (15):** 12 mixtures whose published answer has a variance below the floor of 0.001 (RULE.md, clarification 1), two boosting models and the neural network.
@@ -195,7 +196,7 @@ The `spatial` step of `families.py` reads the 200 refits that `src/spatial_refit
   better answer. With better
   refits the median agreement with the published types is 0.90, 0.52 and 0.74 (published 0.84, 0.71, 0.76).
 - **What stands:** no number of types is stable, two is the fallback, and the type with more Maya municipalities has
-  more emigration.
+  more emigration in these data, though no gap cannot be ruled out (`../part3-lean/`).
 - **From 4 types on, the published diagonal answers contain a type with a variance under 0.0001.** These are
   degenerate: their likelihood, and so their BIC, has no
   meaning as evidence for more types. The full-covariance answer at 4 types has a smallest variance of 0.0002.

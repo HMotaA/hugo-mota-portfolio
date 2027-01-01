@@ -1,13 +1,15 @@
 // Reading one department off the map (M9, DESIGN.md: "the exact rate shows on hover, tap, keyboard focus"). The map is one
 // Tab stop; arrow keys go through the departments, highest share first. It shows the board's published share only.
 import { type ComponentProps, type KeyboardEvent, type PointerEvent, useMemo, useRef, useState } from "react";
-import { boardRows, formatRate } from "../board/DepartureBoard";
+import { boardRows, departmentName, formatRate } from "../board/DepartureBoard";
 import type { BoardRow } from "../data/types";
 import { bandFill } from "./geometry";
 import { GAP_STEP, MapStage } from "./MapStage";
 
-/** The department's share in words that stand alone: "Quiché, 7.99% of households had someone who left, 2008–2018". */
+/** The department's share in words that stand alone: "Quiché, 7.99% of households had someone who left, 2008–2018". The
+    one called like the country takes the shorter words, which say "department" and still fit two lines on a phone. */
 export function departmentWords(d: BoardRow): string {
+  if (departmentName(d.nombre) !== d.nombre) return shortWords(d);
   return `${d.nombre}, ${formatRate(d.porcentaje)} of households had someone who left, 2008–2018`;
 }
 

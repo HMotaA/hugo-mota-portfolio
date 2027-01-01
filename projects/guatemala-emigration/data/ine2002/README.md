@@ -89,6 +89,8 @@ missing rows.
 were read from two screenshots taken in a viewer that decodes it, under the
 same A1 rule. 39 of the 55 columns sum exactly; 16 stay `dudoso` (Jutiapa is complete). The eye was not blind to
 the department totals here, so an eye value counts only when Vision or Qwen4 agrees (pre-registered rule). Page 90 is blank.
+**Added on 2026-12-31:** ffmpeg's decoder does open page 89, with a warning that the end of the image does not match. Of its 476 published values, 431 were read again as ours by two blind readers, 45 stay unsettled and none was
+found wrong ([the re-read](../../docs/checks/reread/README.md#round-seven-the-part-of-page-89-that-opens-sharp)). The page is blurred because the finest part of its first tile is empty in the PDF; the rest opens sharp.
 
 Municipality names are the OCR text (`municipio_ocr`), not yet matched to official codes. Cuadro A12 (migration
 between municipalities) is not extracted.

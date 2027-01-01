@@ -21,8 +21,10 @@
 The four are farm work (0.006), urban share (0.007), earlier emigration (0.023) and education (0.025), Holm values from
 normal p-values. All terms are in `comparison.csv`.
 
-**Against the rule set beforehand:** two items fall just outside the 2% limits, the municipality SD (2.1%) and the
-largest standard error (2.04%). The rest pass.
+**Errors that also carry the uncertainty of the SDs** (`coefficients.csv`; added 2026-12-31): at most 4.1% larger for an input (distance to the Mexican border) and at most 0.6% for the others. The same four pass Holm.
+
+**Against the rule set beforehand:** the municipality SD (2.1%) and four standard errors fall just outside the 2% limits: labour,
+age, education and urban share, 2.03% to 2.04% (corrected 2026-12-31: only the largest was named). The rest pass.
 
 **Cause of the gaps.** The correction's search stops once the SDs move by less than 10%, and its SDs are published to one
 digit. Refitted at exactly 0.6 and 0.8, this program matches every coefficient to 0.0001 standard errors and every
@@ -40,8 +42,8 @@ one mgcv uses (PQL) gives 0.587 and 0.812 here, about a third of the municipalit
 
 - Values near 0 are ruled out. The 95% interval (a fall of 1.92) is **0.39 to 0.95**; between 0.5 and 0.7 the score is
   almost flat.
-- **For rates.** In a department outside the data, the odds of leaving could be up to 3.2 times higher or lower than in a
-  typical one with the same traits, at an SD of 0.59. At the ends of the interval that factor is 2.1 and 6.4. An interval
+- **For rates.** In a department outside the data, the odds of leaving would be, for 95 departments in 100, within 3.2 times
+  higher or lower than in a typical one with the same traits, at an SD of 0.59. At the ends of the interval that factor is 2.1 and 6.4. An interval
   for a new department that takes 0.60 as exact is too sure of itself. Rates of the 18 departments in the data depend on
   it far less; the 200 refits behind their published intervals were not repeated here.
 - **For the municipal inputs.** With normal intervals, which assume the same association in every department (doubtful:

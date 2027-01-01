@@ -206,3 +206,33 @@ def test_the_readme_and_part_2_say_it_as_the_tables_do():
         assert "education and the distance to the capital each exclude" in said
         assert "with one kind only" in said
         assert "hold only in part when neighbours are alike in ways they do not assume" in said
+
+
+class HerePool:
+    """A stand-in for multiprocessing.Pool that works in this process."""
+
+    def __init__(self, *_):
+        self.imap = map
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return None
+
+
+@pytest.mark.parametrize(("step", "parts"), [("simulate", 16), ("reproduce", 6)])
+def test_parts_that_start_too_late_are_told_and_fail(check, monkeypatch, tmp_path, step, parts):
+    """After the last start every part was skipped, and the step still counted them as run and ended well."""
+    monkeypatch.setattr(check, "Pool", HerePool)
+    monkeypatch.setattr(check, "TARGET", check.CHUNK)
+    monkeypatch.setattr(check, "REPRODUCED", check.CHUNK)
+    monkeypatch.setattr(check, "LAST_START", "")  # earlier than any time of day, 00:00 included
+    with pytest.raises(SystemExit) as stopped:
+        getattr(check, step)(tmp_path)
+    assert f"{parts} of {parts} parts skipped" in str(stopped.value.code)  # a text code ends the program with 1
+    kinds = [("old", "hard", v) for v in check.SPREADS]
+    kinds += [("null", *cell) for cell in check.CELLS] + [("power", s, check.POWER_SPREAD) for s in ("plain", "hard")]
+    for kind, setting, v in kinds:
+        (tmp_path / f"{kind}_{setting}_{round(1000 * v)}_0.npz").touch()
+    getattr(check, step)(tmp_path)  # nothing left to do is not a failure

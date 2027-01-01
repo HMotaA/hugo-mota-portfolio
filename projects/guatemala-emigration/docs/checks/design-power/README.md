@@ -15,8 +15,8 @@ So nobody outside can verify that order, and no commit here proves it. Amendment
    - no gain: 1% to 10% (6%; wide 0% to 19%).
 2. **This assumes that the study's width is typical whatever the true gain.** If the extra noise found at no gain applied at every gain, 1 point would be reported in 57%, not 80% (computed after, section 2).
 3. **If conditions act only in combination, 1 point is reported in roughly 1 to 4 of 10 cases:** 14% to 24% here (21%; wide 11% to 25%), 31% and 35% in the second program. A step instead of a line also lowers the share: 56% against 82% in the first worlds, not run again. So "no model beat the baseline" argues against a large, simple gain, not against a small one, nor against one that comes only from conditions in combination.
-4. **Finding 0.5 points 4 times in 5 takes far more departments than Guatemala's 22:** about 70 in the best case for the method, and anything from about 40 to well over 100 is compatible (wide range 23 to more than 240). No second program has repeated this.
-5. **In simulated studies, random folds often report a gain that would not carry over to a new department:** in about 3 to 8 of 10 (32% and 42% in the second program, 44% and 80% here), almost all from one model, the Gaussian process (e). Leaving out whole departments: 2% to 6%.
+4. **An interval above 0 for a true 0.5 points, 4 times in 5, takes far more departments than Guatemala's 22:** about 70 in the best case for the method ((c) alone, named in advance), and anything from about 40 to well over 100 is compatible (wide range 23 to more than 240). This test is easier than the one in points 1 to 3. By the study's own rule, which also asks for 0.5 points, no number of departments tried, up to 240, comes near 4 in 5 (corrected 2026-12-31: this point did not say that the test changes). No second program has repeated this.
+5. **In simulated studies, random folds often report a gain that would not carry over to a new department:** in about 3 to 8 of 10 (32% and 42% in the second program, 44% and 80% here). At the study's width the Gaussian process (e) is in every such case, but it is not alone: of all simulated datasets, (e) reports a gain in 79.5%, (e-linear) in 48.5% and (d) in 15.0% (corrected 2026-12-31: this said almost all came from (e)). Leaving out whole departments: 2% to 6%.
 
 ## 1. Are the simulated gains as unsteady as the study's? (`widths.csv`, `shape.csv`)
 
@@ -60,7 +60,7 @@ The rule promised this comparison. The first version left it out, and it fails f
 | 1, only in combination | **21.3** | 14.0 to 24.0 | 10.7 to 25.3 | 20.7 |
 | 1.5, only in combination | **46.7** | 40.0 to 54.7 | 32.7 to 60.7 | 42.0 |
 
-**The factor's hidden choice** (computed after, not in the rule). The rule takes a new factor at each true gain, so the noise is the same at every gain. In the simulations it grows, and from 1 point on the factor makes (c) and (e-linear) steadier than simulated. With one factor per model for every gain:
+**The factor's hidden choice** (computed after, not in the rule). The rule takes a new factor at each true gain, so the noise is the same at every gain. In the simulations it grows, and from 1 point on the factor makes (c), (e) and (e-linear) steadier than simulated; (e-linear) already from 0.25. With one factor per model for every gain:
 
 | Factor taken from | 0 | 0.5 | 1 | 1.5 | 1 point, central half | Departments for 0.5 points |
 |---|---|---|---|---|---|---|
@@ -119,6 +119,7 @@ Another Claude agent wrote its own simulation from the study's documents and thi
 - **Combinations differ:** 31% and 35% there, 19% to 21% here. The likely cause, inferred and not proven, is how the weights of the indexes are drawn: evenly over the conditions there, evenly over all possible indexes here. Drawn as here, its figure goes from 33.0% to 24.5%.
 - **Random folds** follow the spread: 41.9% there at the published one, 43.5% here.
 - **What it did not test:** the width factor, the closer worlds, more departments, gains of 0.25 and 2, the step signal. So its "8 to 9 times in 10" at 1 point is not adopted.
+- **Named in the rule and not done** (added 2026-12-31): the secondary form of a combination, the product of two single conditions (`replica/RULE-replica.md`). It was never run, and the report's own list of what was not replicated leaves it out.
 - **Shared, so not tested by agreement:** the study's documents, the definition of a true gain, normal effects, no spatial pattern, conditions without error, equal shares of the signal at both levels. The rule it was given already held a few calibration figures of this check, but no share of passes.
 - **The copy:** the report, rule and outputs are as written; its proposals for the README were not all taken. In the scripts only the opening lines and paths changed. Run again here, 8 datasets gave the same numbers within 1e-14 points. The run files, 1 to 2 MB each, are not in the repository; `go.sh` makes the main ones again. `results.csv` was made here from `numbers_A.txt` and `numbers_B.txt`, the shares the second program printed from its run files. `numbers_A.txt` also holds an unfinished reading of the second run, not used.
 
@@ -145,6 +146,12 @@ Another Claude agent wrote its own simulation from the study's documents and thi
 
 - **Departments for 0.5 points:** about 40 (`designs.csv`: 79.0% at 38, 81.2% at 40). **Combination, 1 point:** 19%. **Random folds with no gain:** 43.5%, against 3.5% (`folds.csv`); `folds_same_false_finds.csv` sets both to 5%.
 - **Not run again:** the noise-removed designs, and the screen at 1 point, 150 datasets each. Read the screen for its order: step 56%, department share times 1.5 70%, today's world 82%, no size pattern 95% (`power.csv`).
+- **In the tables only until 2026-12-31.** The rule asked for these; all are from the first worlds and were not run again:
+  - Departments needed also depend on the form of the signal. With (c) alone, 0.5 points and 40 departments, the interval is above 0 in 58% of datasets if the gain comes as a step, and in 97% without the size pattern. The study's 0.5-point bar is passed in 11% and 90% (`designs.csv`).
+  - With the listing noise removed, or half of all municipal noise, the interval is above 0 in 83% and 83% at 40 departments, and in 49% and 56% at 18. The bar is passed in 51% and 63%, and in 36% and 45% (`designs.csv`).
+  - Other true gains (`power.csv`, any model, passing the bar): a step is reported in 22% at 0.5 points and 80% at 1.5; a combination in 7% and 43%. Without the size pattern 67% report 0.5 points, and 20% a gain that is not there.
+  - Random folds with no gain: 39% for (c) with the department's own effect, and 44% for any model with intervals by municipality (`folds.csv`).
+  - With both kinds of folds set to 5% false finds, the best of the five finds 0.5 points less often in random folds: 20.0% against 41.5%. For (c) alone it is the other way: 80.5% against 70.5% (`folds_same_false_finds.csv`).
 
 ## Files and method
 

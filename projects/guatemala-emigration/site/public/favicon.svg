@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The departures board, one row lit. Colours from design/DESIGN.md: ink, surface, accent. -->
+  <rect width="32" height="32" rx="4" fill="#181d24" />
+  <path d="M11 6h16v4H11zM11 14h16v4H11zM11 22h16v4H11z" fill="#f9fafc" />
+  <path d="M5 14h3v4H5z" fill="#b85207" />
+</svg>

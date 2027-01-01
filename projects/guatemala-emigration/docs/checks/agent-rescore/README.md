@@ -30,7 +30,7 @@ figure was withheld can no longer match or be backed. Each part was swapped alon
 - **Only the edited answers:** all of today's differences appear. The later masking (D-43) moves nothing more.
 - **Only today's questions:** one point less in four runs, on a question that the edited answers lose anyway.
 
-`docs/prereg-agent.md`, Amendment 2, said this on 2026-12-23: "scoring the edited files again would not reproduce them". The results page does not.
+`docs/prereg-agent.md`, Amendment 2, said this on 2026-12-23: "scoring the edited files again would not reproduce them". The results page did not then; since 2026-12-26 it does.
 
 ## Every published figure that rests on the scorer
 
@@ -46,7 +46,7 @@ figure was withheld can no longer match or be backed. Each part was swapped alon
 masked. The published score does not depend on that: it was made on 2026-12-19, before any masking, and `docs/checks/agent/recompute.out`
 (2026-12-25) counted the saved answers again and got the same seven results.
 
-## Proposed edit (not made)
+## Proposed edit (made on 2026-12-26; figures and wording updated on 2026-12-29)
 
 No published number is wrong. `docs/results-agent.md`, section 3, replace "Numeric exactness went 25, 30, 35, 37 and 35 of 40;" with:
 

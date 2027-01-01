@@ -59,6 +59,7 @@ intervals changed.
 
 A first version held the department spread at 0.60 in every refit and gave narrower intervals (`intervalos_fijo.csv`). A sensitivity run showed that their width depends on that value, so it was replaced. In the 200 resamples the spread
 runs from 0.05, the lowest value allowed (reached in 11), to 1.33, with a median of 0.51. The spread between municipalities was held at 0.80.
+The sensitivity run, on 40 of the resamples and the first table (numbers added 2026-12-31): with the spread held at 0.36 the intervals are 0.534 to 0.715 times as wide as at 0.60, and at 0.66 they are 1.094 to 1.158 times as wide (`intervalos_fijo.json`). In the final run no refit was left out: all 200 were used. **Whether each one converged was not recorded.** `intervalos.json` only says that the score curved upwards at the last step of the search in all 200, and that 11 stopped at the lowest spread allowed.
 
 **The control the rule asked for before those refits** (added 2026-12-31; until then no page gave its result). On the full data the search had to give a department SD within 0.03 of 0.60 and a score within 0.2 of 2,301,124.58.
 It ran on 2026-12-26 and passed: SD 0.598, score 2,301,124.58, after 2 rounds, not at a limit (`control.json`).

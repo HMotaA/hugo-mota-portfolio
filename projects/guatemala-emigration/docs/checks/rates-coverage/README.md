@@ -15,9 +15,11 @@
 - **The real data agree.** The observed rate is outside the published interval in 70 of the 250 groups that are not single departments (28%). The groups overlap, so this is one draw, not 250.
 - **They are short, not only aimed elsewhere.** They hold even the centre of their own estimates only 57.6% to 81.2% of the time in the six arms.
 - **How much wider they would have to be depends on the arm.** In the median group, on the log scale: 1.25 (`low`), 1.30, 1.49, 1.83, 1.83 and 2.52 times (`heavy`) for these departments; 1.52, 1.64, 1.96, 2.22, 2.22 and 3.68 for departments like them.
+  In the worst group, 4.4 to 7.9 times for these departments and 4.4 to 10.6 times for departments like them, over the same six arms (added 2026-12-31).
 - **The main reason is the map, which stays fixed in every refit** (`../map-refit/`). This check did not measure that. An independent review did, with a simpler model of its own: 70% to 75% with the map fixed, 98% to 99% with the map fitted
   again in each resample (departments like them). It is exploratory, had no rule, and its code is not in this repository. `../map-refit/` did not confirm the 98% to 99%: it got 74% to 93%.
 - **A published rate is not the rate of a typical place.** On the real data (corrected fit) the map multiplies the rates by 1.13 in total and by 0.93 to 2.5 in single groups, 1.01 to 1.04 for men aged 15 to 29 (`map_lift.csv`).
+  In the simulation the published interval holds a typical place's rate in 14.7% to 24.1% of cases, over the six arms (added 2026-12-31).
 
 **What readers should be told**
 
@@ -64,7 +66,7 @@ Percent of 1,000 simulated datasets per arm in which the interval holds the trut
 
 - **Arms:** `equal`, associations the same everywhere; `low` and `high`, department SD (standard deviation) 0.39 and 0.95; `heavy`, a few extreme places; `alike`, slopes that differ by department; `closest`, also rates by sex, age and home area that depart from the model as the real ones do.
 - **These are averages over groups.** For departments like them, the cautious interval falls to 44.2% in its worst group in `heavy`, and to 64.8% in `closest`, where the model itself is wrong for some groups. `coverage.csv` has each crossing, lowest and highest group, and the side of the misses.
-- **Mostly the interval sits too high:** in `closest` the truth is below it in 27.7% of cases and above it in 1.8% (these departments).
+- **Mostly the interval sits too high:** in `closest` the truth is below it in 27.7% of cases and above it in 1.8% (these departments). The exception is `heavy` for departments like them, where it sits too low: the truth is above it in 45.2% and below it in 12.0%.
 - **By table (`closest`, these departments):** 74.5% by sex and age, 65.2% by area and identity, 88.0% by year.
 - **Sex by department (crossing 8), one average over its rows:** 44.9%. The published rates set the department's own effect to 0, so they should not be read as the rate of a department.
 

@@ -50,6 +50,9 @@ def usage(script: Path, text: str) -> str:
 def plain(script: Path, text: str, error: BaseException, trace: TracebackType | None) -> str | None:
     """Return the line to print for a missing file or argument, or None for any other error."""
     name = None
+    if isinstance(error, FileNotFoundError) and trace is not None:
+        if Path(traceback.extract_tb(trace)[-1].filename).name == "subprocess.py":  # a program, not a file
+            return f"program not found: {error.filename}. docs/REPRODUCE.md says what the checks need."
     if isinstance(error, FileNotFoundError):
         name = error.filename or str(error).removesuffix(" not found.")  # NumPy's has no file name
     match = DUCKDB.search(str(error))

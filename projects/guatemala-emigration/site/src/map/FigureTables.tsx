@@ -35,8 +35,8 @@ function YearsByDepartment({ board, years }: { board: Board; years: Years }) {
     <TableScroll labelledBy="map-table-lines">
       <table className="map-table-wide">
         <ScrollCaption id="map-table-lines">
-          The lines on the map: people who left each department in 2008 to 2018 and were still abroad, by year,
-          then those whose year was not declared; 2018 covers part of the year
+          The lines on the map: people listed as having left in 2008 to 2018 and still abroad, by department and
+          year, then those with no declared year; 2018 covers part of the year
         </ScrollCaption>
         <thead>
           <tr>
@@ -131,7 +131,7 @@ export function FigureTables({ board, years, gap }: { board: Board; years: Years
       <TableScroll labelledBy="map-table-years">
         <table>
           <ScrollCaption id="map-table-years">
-            People who left in 2008 to 2018 and were still abroad, by year of leaving (all departments), then those whose
+            People listed as having left in 2008 to 2018 and still abroad, by year of leaving (all departments), then those whose
             year was not declared
           </ScrollCaption>
           <thead>

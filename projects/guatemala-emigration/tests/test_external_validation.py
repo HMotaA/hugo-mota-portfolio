@@ -153,9 +153,10 @@ VERDICT = (
     "Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's "
     "(0.17 to 0.31) in the model (2008-2018), 0.29 in the published rates (2008-2017). One US survey points to a "
     "narrower gap over 2016-2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-"
-    "citizens with no spouse there, closest to those a household can still list (groups chosen after the figures "
-    "were read). Border arrests, returns from Mexico and a remittance survey, each taken whole, do not clearly: "
-    "0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. We lean "
+    "citizens with no spouse there (groups chosen after the figures were read). But in 2018 people living there "
+    "without a spouse, partner, parent or child give about 0.25, close to the census (exploratory, one survey year; "
+    "living so may itself select men). Border arrests, returns from Mexico and a remittance survey, each taken whole, "
+    "do not clearly: 0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. We lean "
     "towards the US survey, a judgement: it counts people living there, while arrests and returns count other "
     "people or events, and the remittance survey asks households too. We cannot tell whether households that left "
     "whole explain the difference."
@@ -165,12 +166,17 @@ SHORT_VERDICT = (
     "Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's "
     "(0.17 to 0.31) in the model (2008-2018). Outside sources, which do not count the same people, give 0.10 to 0.59: "
     "a wider gap or a narrower one. We lean towards the US survey, which gives a narrower gap (0.45 or 0.59; groups "
-    "chosen after the figures were read), a judgement. We cannot tell whether households that left whole explain the "
-    "difference."
+    "chosen after the figures were read), a judgement. But in the US survey of 2018, Guatemalans aged 10-59 who had "
+    "entered since 2008 and lived without a spouse, partner, parent or child give about 0.25, close to the census "
+    "(exploratory, one survey year; living so may itself select men). We cannot tell whether households that left "
+    "whole explain the difference."
 )
-# The changelog keeps the older sentence, from before each figure had its own years.
+# The changelog keeps the older sentence, from before each figure had its own years and before the finer group.
+TOO_STRONG = "closest to those a household can still list"
 DATED_VERDICT = (
-    VERDICT.replace("left and still", "left in 2008-2017 and still")
+    VERDICT.replace("no spouse there (", f"no spouse there, {TOO_STRONG} (")
+    .replace(VERDICT[VERDICT.index("But in 2018") : VERDICT.index("Border")], "")
+    .replace("left and still", "left in 2008-2017 and still")
     .replace("model (2008-2018)", "model")
     .replace("rates (2008-2017)", "rates")
 )
@@ -182,6 +188,8 @@ OLD = (
     "Outside sources suggest",
     "sets the verdict)",
     "0.10 to 0.31",
+    "can still list (",  # the phrase found too strong on 2027-01-01
+    "the group closest to people whom",
 )
 SAYS_IT = (
     "README.md",
@@ -295,7 +303,7 @@ def test_the_census_of_2002_is_beside_ours_and_no_reading_is_chosen(sources, sex
     before = got["maguid_2008", "women"]
     assert round(100 * 100 / (100 + got["maguid_2008", "men"]), 1) == before
     men, women = v.census_sex()["all"]
-    past = f"{before:.1f}% of the {got['maguid_2008', 'both']:,.0f} emigrants listed"
+    past = f"{before:.1f}% of the {got['maguid_2008', 'both']:,.0f} emigrants reported"
     ours, listed = f"{women / (men + women):.1%}", f"{men + women:,.0f}"
     root = HERE.parents[2]
     pages = {name: " ".join((root / name).read_text(encoding="utf-8").split()) for name in SAYS_IT}
@@ -311,7 +319,8 @@ def test_the_census_of_2002_is_beside_ours_and_no_reading_is_chosen(sources, sex
     for name in ("README.md", "docs/data-card.md", "docs/results-part4.md"):
         assert "Four readings, which can combine, are open and we choose none:" in pages[name]
     site = " ".join((root / "site/src/manifest/ManifestTable.tsx").read_text(encoding="utf-8").split())
-    assert f"a larger share of women, {before:.1f}% against {ours} in our 2018 tables" in site
+    both = f"{before:.1f}% (22 departments) against {ours} in our 2018 tables (18 departments)"
+    assert f"a larger share of women, {both}" in site
     undated = v.census_sex()["undated too"]
     page = pages["docs/checks/external-validation/README.md"]
     assert f"{undated[1] / sum(undated):.1%} of {sum(undated):,.0f}" in page

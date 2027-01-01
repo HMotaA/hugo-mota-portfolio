@@ -56,7 +56,7 @@ the published numbers had been read. 18 development departments only.
 
 - **The association differs most between departments for Mayan language, education and Maya identity:** letting the
   slope vary improves the score by 15.0, 12.2 and 10.1 units. For the other conditions the gain is 4.0 or less.
-- **The two zeros are real, not a lost variance.** Both starts end there, and holding the spread at 0.3 lowers the score by 0.5 and 0.7 units (printed by the script, not saved).
+- **The two zeros are the best answers, not a lost variance,** but a spread of 0.3 is not ruled out. Both starts end there, and holding the spread at 0.3 lowers the score by 0.5 and 0.7 units (printed by the script, not saved).
 - **Earlier emigration is not read,** by the rule: it has one value per department, so its slope takes over the
   department effect, whose SD falls to 0.
 

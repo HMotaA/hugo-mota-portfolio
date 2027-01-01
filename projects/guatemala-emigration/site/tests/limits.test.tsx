@@ -38,7 +38,7 @@ describe("Limits", () => {
     ]);
     expect(LIMITS).toHaveLength(6);
     expect(container.querySelector(".limits-lead")?.textContent?.replace(/\s+/g, " ")).toBe(
-      "The study's own audit of 26 December 2026 found each rule it checked committed before its results, and lists the exceptions. The order of commits cannot show a run that was made and not committed, and for 11 later checks (26 to 29 December) and those of 30 December the public history cannot show which came first, the rule or the result. Later changes are dated amendments, and results computed afterwards are labelled as such.",
+      "The study's own audit of 26 December 2026 found each rule it checked committed before its results, and lists the exceptions. The order of commits cannot show a run that was made and not committed, and for 11 later checks (26 to 29 December) and those since then the public history cannot show which came first, the rule or the result. Later changes are dated amendments, and results computed afterwards are labelled as such.",
     );
   });
 

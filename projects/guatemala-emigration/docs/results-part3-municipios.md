@@ -43,7 +43,8 @@ The threshold is 10% of the gain from 1 to 2 types (1,184.7), which is 118.5.
   200 refits falls between 0.56 and 0.90 and passes about 3 times in 4. A blind replication got 0.63, a fail
   (`docs/checks/types-stability/`, `docs/checks/replication/`).
 - **Three or more types:** none passes the resampling test (0.66–0.76).
-- **Together:** a finer split fits better, but 266 municipalities are not enough to pin one down that holds.
+- **Together:** three types fit better than two, but 266 municipalities are not enough to pin down a finer split that holds.
+  From 4 types on, the fits hold a type with almost no spread, so their BIC is no evidence for more types (`docs/checks/fit-audit/`).
   "Fits better" is not proof of more types. The mixture treats the inputs as uncorrelated within a type, while some
   are strongly correlated (Maya identity and Mayan language r = 0.93; services and urban share 0.79). Extra types can
   then just model those correlations. A full-covariance check, run later, is the last section.
@@ -76,7 +77,7 @@ deviation). Types are numbered by urban share, which uses no outcome.
 - **Type 2, 108 development municipalities:** Maya and Mayan-speaking majority, poorer housing, less schooling,
   larger households, more farm work, closer to the Mexican border.
 
-## Emigration afterwards (2008–2018, lower bound, household-weighted)
+## Emigration afterwards (2008–2018, listed with a year, household-weighted)
 
 | Type | Sample | Municipalities | 2018 share (95% interval) | Earlier emigration 1992–2002 (department rate, mean) |
 |---|---|---|---|---|
@@ -130,12 +131,12 @@ Gaps are in percentage points, observed minus predicted (`reports/gap_map.csv`, 
 - **Less than predicted is mostly one department:** 11 of Alta Verapaz's 16 municipalities are flagged "less",
   for example Cahabón, −5.55 (−19.92 to −1.28) points, and Lanquín (flagged; its gap is not shown, see the note
   below). The
-  prediction sets every department's own effect to 0, so a whole department that emigrated less than the national
-  pattern shows up as many flagged municipalities. This is a department-wide difference, not 11 separate findings.
+  prediction sets every department's own effect to 0, so a whole department with less emigration than the pattern of the
+  other development departments shows up as many flagged municipalities. This is a department-wide difference, not 11 separate findings.
 - **More than predicted clusters in the western highlands:** Sololá (5), Quiché (5) and Quetzaltenango (2) hold 12
   of the 15. The largest gaps are both in Quetzaltenango: San Miguel Sigüilá, +30.35 (+20.51 to +32.08) points,
-  and Cajolá, +27.61 (+8.89 to +31.42) points, where 32% of households reported an emigrant against about 2–5%
-  predicted.
+  and Cajolá, +27.61 (+8.89 to +31.42) points, where 32% of households listed an emigrant who left in 2008–2018, against about
+  2–5% predicted.
 - **Test departments:** 2 of 65 municipalities are flagged, both "less" (El Jícaro in El Progreso and Zunilito in
   Suchitepéquez). The 95% counts above cover the development departments only, and the 95% flag is empty for every
   municipality whose count is hidden (D-43).
@@ -160,6 +161,8 @@ before, was removed for the same reason.
   so this matters only at the margin.
 - This describes places, not people: a flagged municipality had a larger or smaller share of households with an
   emigrant than its 2002 conditions predicted. It does not say why, or who left.
+
+**Blind readings** (added 2027-01-01). The site's plan asked for a blind reading of the gap map against a rubric written before. It was done late, on 1 January 2027, after the results, by AI readers, not people. The first reader scored 3 of 4, not passed: it missed that the map says nothing about single people or households. That sentence was then put under the map's key, and a new reader of the changed page scored 4 of 4, passed. An extra reading of a phone screen, which the plan did not ask for, also scored 4 of 4. The same AI agent wrote the rubric and scored all three. After these readings the hatching and the spacing of the page were changed, not the words.
 
 **Checks.** `src/gap_map.py` (B-048) matched the hidden reference byte for byte on the real files. The flag counts at
 90% and 95% and every gap were recomputed independently in R from the two prediction files; they agree (gaps to
@@ -193,8 +196,8 @@ was not needed. The suppression audit (`docs/rule-suppression.md`) finds no hidd
 published totals: each hidden count can lie anywhere from 0 to at least 10.
 
 **Limits.**
-- "Regularly" is self-reported: households that receive money now and then answer "no", so this is a lower bound on
-  households that ever receive remittances.
+- "Regularly" is self-reported: households that receive money now and then may answer "no", so this is
+  probably below the share that ever receives remittances.
 - Remittances can come from emigrants who left before 2008, so the share is not a measure of 2008–2018 emigration.
 - Places, not people: the share says nothing about which households in a municipality receive money.
 
@@ -214,10 +217,10 @@ covariance matrices, using the same seeds (`reports/tipos_municipios/full_cov.cs
   index of 0.81 (bar: 0.8). The full-covariance type matching type 2 again has the higher share of households with an
   emigrant: 5.78% (4.59% to 7.11%) against 2.81% (2.32% to 3.51%), close to the main run's 6.03% and 2.87%. The types
   hold 121 and 145 municipalities, against 108 and 158.
-- **The best number of types moves:** with full covariance, the BIC is lowest at 4 types; with diagonal covariance
-  it keeps falling up to 9. The main run did not choose k by the lowest BIC (its rule needs a gain, stability and a
-  minimum size), so this does not change it, but it shows that the diagonal model's preference for many types is
-  partly correlation between inputs.
+- **The lowest BIC moves, but it can't be read:** with full covariance it is at 4 types; with diagonal covariance it keeps
+  falling up to 9. From 4 types on, the published fits of both kinds hold a type with almost no spread, so their BIC says
+  nothing about the number of types (`docs/checks/fit-audit/`). The main run did not choose k by the lowest BIC (its rule needs a gain, stability and a
+  minimum size), so this does not change it.
 
 **Limits.** The ARI is just over its bar, so "holds" is close. The main run's status ("unstable by the rule") is not
 changed by this check.

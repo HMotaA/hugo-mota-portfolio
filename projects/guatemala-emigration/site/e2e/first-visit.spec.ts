@@ -91,3 +91,25 @@ for (const [file, broken] of [
     }
   });
 }
+
+// The same with one field gone (2027-01-01): the section was drawn with "undefined", "NaN" or a count wrongly hidden.
+for (const [file, field, broken] of [
+  ["tablero", "cerca_puntos", ["board", "map"]],
+  ["anios", "departamentos", ["map"]],
+  ["brecha", "nivel", ["map"]],
+  ["brecha", null, ["map"]],
+  ["manifiesto", "departamentos", ["manifest"]],
+  ["mesa", "nota", ["desk"]],
+  ["hallazgos", "remesas", ["findings"]],
+] as const) {
+  test(`${file}.json ${field === null ? "that holds nothing" : `without ${field}`} costs its own section, and shows no "undefined"`, async ({ page }) => {
+    await page.route(new RegExp(`${file}\\.json$`), async (route) => {
+      const json = (await (await route.fetch()).json()) as Record<string, unknown>;
+      await route.fulfill({ json: field === null ? null : Object.fromEntries(Object.entries(json).filter(([k]) => k !== field)) });
+    });
+    await page.goto("/");
+    await expect(page.locator('main > [data-load="ready"]')).toHaveCount(5 - broken.length);
+    for (const id of broken) await expect(page.locator(`#${id}`).getByRole("alert")).toHaveText("This section could not be shown. Reload the page to try again.");
+    await expect(page.locator("body")).not.toContainText(/undefined|NaN/);
+  });
+}

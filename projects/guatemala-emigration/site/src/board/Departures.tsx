@@ -1,5 +1,6 @@
 // The departures board section (M8, B-095): the first screen, with the UI plan's loading, empty and error states.
 import type { Board } from "../data/types";
+import { BOARD_SHAPE, requireShape } from "../data/shapes";
 import { LoadStatus, useRetryFocus } from "../data/LoadStatus";
 import { useJsonFile } from "../data/useJsonFile";
 import { ECOLOGICAL, REPO } from "../map/ScrollMap";
@@ -14,6 +15,7 @@ export const BLANK_ROWS = 22;
 export function Departures({ base }: { base: string }) {
   const { state, retry, retried } = useJsonFile<Board>(base, BOARD_PATH);
   const { heading, onRetry } = useRetryFocus(retry);
+  if (state.status === "ready") requireShape(state.data, BOARD_SHAPE);
   return (
     <section id="board" className="departures" aria-labelledby="board-heading" data-load={state.status}>
       <h2 id="board-heading" ref={heading} tabIndex={-1}>

@@ -8,7 +8,11 @@ type Row = { id: number; nombre: string; porcentaje: number };
 const board = read("tablero.json") as { departamentos: Row[] };
 const years = read("anios.json") as { anios: string[]; nacional: number[] };
 const ranked = [...board.departamentos].sort((a, b) => b.porcentaje - a.porcentaje);
-const words = (d: Row) => `${d.nombre}, ${d.porcentaje.toFixed(2)}% of households had someone who left, 2008–2018`;
+// Guatemala is also the country, so its own share says that it is the department.
+const words = (d: Row) => {
+  const left = `${d.porcentaje.toFixed(2)}% of households had someone who left`;
+  return d.nombre === "Guatemala" ? `Guatemala department: ${left}` : `${d.nombre}, ${left}, 2008–2018`;
+};
 const peten = ranked.find((d) => d.id === 17) as Row;
 
 async function open(page: Page, width: number, height: number): Promise<void> {
@@ -213,6 +217,21 @@ for (const [w, h] of [
     }
   });
 }
+
+for (const w of [320, 360, 390]) test(`at ${w} px no department's words hide a colour of the key`, async ({ page }) => {
+  await open(page, w, 780);
+  await toStep(page, 1);
+  await page.getByRole("slider", { name: "Departments, highest share first" }).focus();
+  for (const d of ranked) {
+    await expect(page.locator(".map-callout")).toHaveText(words(d));
+    const clear = await page.evaluate(() => {
+      const at = (s: string) => (document.querySelector(s) as HTMLElement).getBoundingClientRect();
+      return at(".map-legend-bands").top - at(".map-callout").bottom;
+    });
+    expect(clear, d.nombre).toBeGreaterThanOrEqual(0);
+    await page.keyboard.press("ArrowRight");
+  }
+});
 
 test("a passing mouse leaves the keyboard's department alone", async ({ page }) => {
   await open(page, 1280, 800);

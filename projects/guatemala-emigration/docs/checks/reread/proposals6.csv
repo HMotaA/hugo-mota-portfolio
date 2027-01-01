@@ -1,0 +1,75 @@
+cell_id,proposal,verdict,reader_a,reader_b,column_total,row_total,unsettled_cells_in_row,by_hand,other_readings_alike
+A3|Chiquimula|0|esposo_companero,11874,row total,11874,11874,not made,adds,2,same,5
+A3|Chiquimula|0|hijo_hijastro,39249,row total,39249,39249,not made,adds,2,same,5
+A3|Chiquimula|0|jefe_hogar,16451,row total,16451,16451,not made,adds,2,same,5
+A3|Chiquimula|0|padre_madre,770,row total,770,770,not made,adds,2,same,3
+A3|Chiquimula|1|esposo_companero,,not confirmed,1083,1083,not made,not made,1,same,4
+A3|Chiquimula|1|hijo_hijastro,,not confirmed,3723,3723,not made,not made,1,same,4
+A3|Chiquimula|1|jefe_hogar,,not agreed,?,1619,not made,not made,1,not read,0
+A3|Chiquimula|1|padre_madre,,not confirmed,50,50,not made,not made,1,same,4
+A3|Chiquimula|2|esposo_companero,,not confirmed,1728,1728,not made,not made,1,same,5
+A3|Chiquimula|2|hijo_hijastro,,not confirmed,6625,6625,not made,not made,1,same,4
+A3|Chiquimula|2|jefe_hogar,,not agreed,2308,?,not made,not made,1,not read,0
+A3|Chiquimula|2|padre_madre,,not confirmed,158,158,not made,not made,1,same,5
+A3|Chiquimula|3|esposo_companero,,not confirmed,6077,6077,not made,not made,2,another,5
+A3|Chiquimula|3|hijo_hijastro,,not confirmed,22530,22530,not made,not made,2,same,5
+A3|Chiquimula|3|jefe_hogar,,not agreed,?,7694,not made,not made,2,not read,0
+A3|Chiquimula|3|padre_madre,,not confirmed,309,309,not made,not made,2,same,5
+A3|Chiquimula|4|esposo_companero,,not agreed,?,?,not made,not made,3,not read,0
+A3|Chiquimula|4|hijo_hijastro,,not confirmed,20746,20746,not made,not made,3,same,5
+A3|Chiquimula|4|jefe_hogar,,not confirmed,6347,6347,not made,not made,3,same,5
+A3|Chiquimula|4|padre_madre,,not agreed,284,?,not made,not made,3,not read,0
+A3|Chiquimula|5|esposo_companero,2529,row total,2529,2529,not made,adds,0,same,4
+A3|Chiquimula|5|hijo_hijastro,10316,row total,10316,10316,not made,adds,0,same,5
+A3|Chiquimula|5|jefe_hogar,3319,row total,3319,3319,not made,adds,0,same,3
+A3|Chiquimula|5|padre_madre,99,row total,99,99,not made,adds,0,same,4
+A3|Chiquimula|6|esposo_companero,,not agreed,?,?,not made,not made,3,not read,0
+A3|Chiquimula|6|hijo_hijastro,,not confirmed,21838,21838,not made,not made,3,same,5
+A3|Chiquimula|6|jefe_hogar,,not agreed,?,?,not made,not made,3,not read,0
+A3|Chiquimula|6|padre_madre,,not confirmed,294,294,not made,not made,3,same,4
+A3|Chiquimula|7|esposo_companero,,not confirmed,1681,1681,not made,not made,0,same,5
+A3|Chiquimula|7|hijo_hijastro,,not confirmed,5979,5979,not made,not made,0,same,5
+A3|Chiquimula|7|jefe_hogar,,not agreed,?,2662,not made,not made,0,not read,0
+A3|Chiquimula|7|padre_madre,,not confirmed,93,93,not made,not made,0,same,4
+A3|Chiquimula|8|esposo_companero,,not confirmed,3172,3172,not made,not made,1,same,5
+A3|Chiquimula|8|hijo_hijastro,,not agreed,13062,?,not made,not made,1,not read,0
+A3|Chiquimula|8|jefe_hogar,,not agreed,?,?,not made,not made,1,not read,0
+A3|Chiquimula|8|padre_madre,,not confirmed,233,233,not made,not made,1,same,3
+A3|Chiquimula|9|esposo_companero,,not confirmed,1490,1490,not made,not made,1,same,5
+A3|Chiquimula|9|hijo_hijastro,,not agreed,?,?,not made,not made,1,not read,0
+A3|Chiquimula|9|jefe_hogar,,not confirmed,2006,2006,not made,not made,1,same,5
+A3|Chiquimula|9|padre_madre,,not confirmed,86,86,not made,not made,1,another,4
+A3|Chiquimula|10|esposo_companero,,not agreed,?,2630,not made,not made,0,not read,0
+A3|Chiquimula|10|hijo_hijastro,,not confirmed,9805,9805,not made,not made,0,same,5
+A3|Chiquimula|10|jefe_hogar,,not confirmed,3991,3991,not made,not made,0,same,5
+A3|Chiquimula|10|padre_madre,,not confirmed,145,145,not made,not made,0,same,5
+A3|Izabal|0|hijo_hijastro,,not confirmed,37497,37497,not made,not made,3,same,5
+A3|Izabal|0|nieto,,not agreed,?,?,not made,not made,3,not read,0
+A3|Izabal|1|hijo_hijastro,,not agreed,?,?,not made,not made,1,not read,0
+A3|Izabal|1|nieto,,not confirmed,2873,2873,not made,not made,1,another,5
+A3|Izabal|2|hijo_hijastro,,not agreed,?,?,not made,not made,1,not read,0
+A3|Izabal|2|nieto,,not agreed,?,?,not made,not made,1,not read,0
+A3|Izabal|3|hijo_hijastro,43082,row total,43082,43082,not made,adds,2,same,5
+A3|Izabal|3|nieto,6991,row total,6991,6991,not made,adds,2,same,5
+A3|Izabal|4|hijo_hijastro,,not agreed,?,29659,not made,not made,4,not read,0
+A3|Izabal|4|nieto,,not confirmed,3933,3933,not made,not made,4,same,1
+A3|Zacapa|0|jefe_hogar,,not agreed,?,?,not made,not made,4,not read,0
+A3|Zacapa|0|nieto,,not confirmed,4231,4231,not made,not made,4,same,5
+A3|Zacapa|1|jefe_hogar,,contradicted,2457,2457,not made,breaks,2,same,4
+A3|Zacapa|1|nieto,,contradicted,538,538,not made,breaks,2,another,2
+A3|Zacapa|2|jefe_hogar,,not agreed,4348,4346,not made,not made,1,not read,0
+A3|Zacapa|2|nieto,,not agreed,?,?,not made,not made,1,not read,0
+A3|Zacapa|3|jefe_hogar,8394,row total,8394,8394,not made,adds,4,same,4
+A3|Zacapa|3|nieto,3175,row total,3175,3175,not made,adds,4,same,5
+A3|Zacapa|4|jefe_hogar,,not confirmed,3255,3255,not made,not made,1,same,4
+A3|Zacapa|4|nieto,,not agreed,?,?,not made,not made,1,not read,0
+A3|Zacapa|5|jefe_hogar,,not agreed,?,?,not made,not made,4,not read,0
+A3|Zacapa|5|nieto,,not agreed,?,?,not made,not made,4,not read,0
+A3|Zacapa|6|jefe_hogar,2254,row total,2254,2254,not made,adds,1,same,5
+A3|Zacapa|6|nieto,1162,row total,1162,1162,not made,adds,1,same,4
+A3|Zacapa|7|jefe_hogar,,not confirmed,1170,1170,not made,not made,2,same,3
+A3|Zacapa|7|nieto,,not agreed,?,?,not made,not made,2,not read,0
+A3|Zacapa|8|jefe_hogar,,not agreed,?,4316,not made,not made,2,not read,0
+A3|Zacapa|8|nieto,,not confirmed,1354,1354,not made,not made,2,same,5
+A3|Zacapa|9|jefe_hogar,,not agreed,?,?,not made,not made,2,not read,0
+A3|Zacapa|9|nieto,,not agreed,?,?,not made,not made,2,not read,0

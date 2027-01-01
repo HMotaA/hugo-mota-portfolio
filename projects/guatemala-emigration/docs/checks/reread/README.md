@@ -1,7 +1,10 @@
 # How many misread 2002 values remain in the study's inputs
 
 The scanned report read again, blind, in three rounds: a random sample of 1,038 values (2026-12-28), 4,000 more, and then every one that was left (both 2026-12-30).
-It changes no published value. A fourth round read the published values the study does not use ([below](#round-four-the-published-values-the-study-does-not-use)).
+It changes no published value. Two more rounds read the published values the study does not use: [round four](#round-four-the-published-values-the-study-does-not-use), and [round five](#round-five-the-values-that-had-no-box) for those that had no box.
+[Round six](#round-six-the-74-cells-that-were-never-published) tried the 74 cells that have no published value.
+[Round seven](#round-seven-the-part-of-page-89-that-opens-sharp) read 50 of round five's unsettled cells again, from a sharper picture.
+**All rounds:** 60,556 of 60,574 published municipal values of the 18 development departments were read again. None was found wrong, 55 are unsettled, 18 were not read.
 
 ## Answer, after three rounds
 
@@ -40,6 +43,7 @@ It changes no published value. A fourth round read the published values the stud
 - **The bracket errors are ours, not the readers'.** The boxes of the index sit too far to one side in some rows of tables B3 and D3, and are twice as high as a row in others. In some other slots a wrong
   place may have gone unseen only because the reader chose the right number.
 - **Round two alone,** compared first as its rule says, bounded the wrong values at 11 of 15,428 (95%, exact hypergeometric). Round three replaces that bound with the count.
+  By itself, without round one, it bounds them at 12 of the 14,390 values it drew from. Of its 200 cells read twice none differed, so at most 1.8% would (95%, exact). By stratum: `summary2.json` (added 2026-12-31).
 - **One answer was changed by hand:** a reader had turned a `?` into a number without opening the sheet again. It went back to `?`.
 - **The same Claude agent** wrote the two rules and the scripts, compared the readings and gave the verdicts. The coordinating Claude session counted round two again and found the same.
 
@@ -110,8 +114,8 @@ committed in 87419628 before they were compared, a commit that is only on the au
 | 5 | 4,431 | 0 | 1 | 135 of 135 | 0 of 294 |
 | **All** | **44,431** | **0** | **8** | **1,335 of 1,335** (99.7% to 100%) | **2 of 2,294** |
 
-- **How many could be wrong: at most 8, if every number that the readers read as ours is right.** That is an assumption, not a result. All 44,431 were read, so no sampling error is left and
-  [RULE-4.md](RULE-4.md) gives no interval.
+- **Among the 44,431 values read, how many could be wrong: at most 8, if every number that the readers read as ours is right.** That is an assumption, not a result. No sampling error is left for them, so
+  [RULE-4.md](RULE-4.md) gives no interval. The 715 values that this round did not read are outside this.
 - **What would break the assumption:** all readers are of one model family (Claude), like earlier readers of this report. A mistake that they share with us would not show, and this check cannot measure how often that happens.
 - **No person has checked these readings.**
 - **What the values are used for:** no model of emigration uses them, so no finding rests on them. They are published, and they are used to read the scan: 29,328 were training labels of the project's own reader network, 2,772 its
@@ -137,7 +141,8 @@ They count as unsettled, not as right, and stay as published. The printed sums f
 
 - **715 published values:** 682 in blocks the page script could not parse (449 of table A3 on page 89, 153 of B3 on page 180, 80 of C2 on page 204), 27 taken from a screenshot, and 6 right above rows of a set-aside department that could
   not be painted out. `left_out4.csv` lists them, with 74 cells that have no published value.
-- With rounds one to three, 59,856 of the 60,574 published municipal values of the 18 departments have been read again.
+- With rounds one to three, 59,856 of the 60,574 published municipal values of the 18 departments had been read again by then.
+- **Round five read 700 of the 715 later** ([below](#round-five-the-values-that-had-no-box)). 15 stay unread.
 
 ### How it was read
 
@@ -150,14 +155,109 @@ They count as unsettled, not as right, and stay as published. The printed sums f
 - **Nine columns in no row sum:** all 2,376 of their values in this round were read. One is unsettled (table C1 above).
 - The same Claude agent wrote the rule and the scripts, compared the readings and gave the verdicts.
 
+## Round five: the values that had no box
+
+**700 of the 715 values that round four left out were read (2026-12-31). None was found wrong; 95 stay unsettled, all on one blurred page.** Rule: [RULE-5.md](RULE-5.md). [Round seven](#round-seven-the-part-of-page-89-that-opens-sharp) has since confirmed 50 of the 95.
+
+| Table and page | Cells | Two readers gave our number | Found wrong | Unsettled |
+|---|---|---|---|---|
+| A3, page 89 | 476 | 381 | 0 | 95 |
+| B3, page 180 | 144 | 144 | 0 | 0 |
+| C2, page 204 | 80 | 80 | 0 | 0 |
+| **All** | **700** | **605** | **0** | **95** |
+
+- **No reader ever wrote a number other than ours:** 1,485 numbers over the first and the larger crops. The rest of the answers were `?`.
+- **The 95 are not confirmed.** Page 89 is blurred, and 6, 8 and 5 look alike there. In 41 of the 95 one reader read our number and no other could; in 54 nobody gave a number. Our values fit the printed column totals in all 95,
+  and the row in the 47 where a row can be added. But the values were once accepted because their columns add up, so this is not a second proof.
+- **Sums from the blind readings alone:** 20 could be made, 16 rows of B3 and 4 of A3. All 20 add up. The rule hoped for 40; the other 20 rows of A3 have an unsettled cell.
+- **Page 89 apart, as the rule asked** (added 2027-01-01): 240 of its 952 first answers were `?`, none was a number other than ours, and in 66 of its 476 cells one reader gave a number and the other a `?`. On the other two pages 1 of 448 first answers was `?`, in one of 224 cells.
+- **No record of a look:** the rule also asked its author to look at the larger crop of each of the 95. Nothing here shows that it was done, and no verdict rests on it (added 2027-01-01).
+- **Planted errors:** 112 of 112 caught (96.8% to 100%). They come from sharper pages, so they say almost nothing about page 89.
+
+**What stays unread: 15 values** (`left_out5.csv`). They are in the two rows right above a set-aside department, which were kept closed in every round.
+
+**How it was read**
+
+- **Page 89 opens after all.** The program that draws the pages gives it blank, and our values came from screenshots. ffmpeg's JPEG 2000 decoder opens it from the same PDF. It warns that the end of the image does not match, so some
+  sharpness may be lost there; the whole table shows.
+- **Places set by hand** on the three pages, drawn and looked at, all 700. Set-aside rows were found by the names alone and painted white first.
+- **Every cell was read by two of three new Claude agents,** who did not know of the double reading or the planted errors. 241 of 1,400 first answers were `?`; 482 slots were then read in a larger crop, half of them cells without a doubt.
+  The rule, both amendments and all answers were committed on the author's computer before the comparison. The public history does not show that order.
+- **Amendment 2** gave a second larger look to the 87 cells that both readers had marked `?`. It was written after the first answers, with no published value opened.
+- **Not quite blind to themselves:** one reader said that it still remembered some slots from its first batches when it read the larger crops. A cell still needs the same number from two different readers.
+- A look through the tool logs of the three: they opened their instructions, their own sheets and answers, and two small scripts of their own.
+- **Same limit as before:** all readers, and the author, are of one model family, and no person has checked the readings.
+- 74 cells of page 89 have no published value. They were not read here; [round six](#round-six-the-74-cells-that-were-never-published) read them.
+
+## Round six: the 74 cells that were never published
+
+**14 of the 74 cells can be proposed (2026-12-31). The other 60 stay empty.** Nothing was added to the published tables: the proposals are in [`proposals6.csv`](proposals6.csv), and the study's author decides. Rule: [RULE-6.md](RULE-6.md).
+
+| What the rule says | Cells |
+|---|---|
+| **Proposed:** both readers agree, and the row adds up to its printed total | **14** |
+| Both readers agree, but no printed total could be made | 31 |
+| Both readers agree, but the row does not add up | 2 |
+| The two readers do not agree on a number | 27 |
+| **All** | **74** |
+
+- **The 14 are five whole rows:** Morales (Izabal), Gualán and Cabañas (Zacapa), Chiquimula and Olopa (Chiquimula). The row total comes from another table, D1, on a sharp page. No reader knew of it.
+- **No column could be added:** each of the eight has at least one cell that the readers did not agree on. So each proposal rests on one printed total, not two. Two misreads that cancel in a row would pass.
+- **10 of the 14 share their row** with a cell of another column that round five left unsettled. Those rows add up with our published values for them.
+- **Agreement alone is not proof.** Six rows could be added and one of them, Estanzuela, breaks: a number that both readers gave, or a published one beside it, is wrong there. So the 31 without a total are not proposed.
+  The table keeps what each reader read.
+- **No model input is concerned.** Table A3 feeds no model of the study (D-08), and no finding changes.
+
+**How good the reading was on this page**
+
+- **Controls:** 74 published cells of the same rows and the same blur were mixed in. The readers agreed on 57 of them, and all 57 are our published numbers.
+- **Planted errors:** one digit of each control was changed on our side to one that looks like it. 57 were caught, none was missed, and 17 were not tested, because the readers did not agree on a number.
+- One of the eight control columns could be added up; it does.
+- **Computed after:** the 14 numbers are the ones that the study's author once read by hand. That reading had been set aside because the columns did not add up. It played no part in the acceptance.
+
+**Why the page is blurred.** The page is stored in four tiles. For the first one, the finest part in the PDF is 65,536 zero bytes: the sharpness is not in the file, and no program can bring it back. All 74 cells are in that tile.
+A better copy of the page from the publisher would settle them.
+
+**The other three tiles are sharp.** Round five read them blurred, because its decoder stopped at the empty part. `sample6.py whole` opens them. 50 of the 95 cells that round five left unsettled lie wholly in the sharp part and can be read again: [round seven](#round-seven-the-part-of-page-89-that-opens-sharp).
+
+**How it was read.** Two new Claude agents, each alone, read all 148 cells from larger crops, and then saw again their own `?` cells with as many others. 86 of 296 first answers were `?`, and 77 of 172 second ones. The rule and all answers were
+committed on the author's computer before the comparison; the public history does not show that order. The tool logs show that each opened only its instructions and its own sheets.
+
+**Limits.** One model family, and no person has checked this round. The agent that wrote the rule had seen a small picture of the page; it read no slot.
+
+## Round seven: the part of page 89 that opens sharp
+
+**All 50 cells that could be read again are confirmed (2026-12-31).** None looks wrong, none stays unsettled. Of the 95 that round five left open, 45 remain: their sharpness is not in the file. Rule: [RULE-7.md](RULE-7.md).
+
+| Outcome | Cells |
+|---|---|
+| **Confirmed:** both readers read our number, and the row adds up to the printed total of table D1 | **41** |
+| **Confirmed:** both readers read our number, and only the column could be added up | **9** |
+| Looks wrong | 0 |
+| Unsettled | 0 |
+| **All** | **50** |
+
+- **The 9 rest on the weaker sum:** our values were once accepted because those columns add up. Their rows hold cells that have no published value.
+- **Controls and planted errors:** 50 settled cells of the same three tiles were mixed in, and both readers read our number in all 50. One digit of each was changed on our side: 50 of 50 caught.
+- **No `?`** in 200 answers, so there was no second look.
+
+**Leaving out the empty part did not alter the sharp tiles** (`tiles7.json`, run before the rule was committed)
+
+- The 18 parts of the other three tiles are the same, byte for byte.
+- At half size, where the empty part plays no role, the three tiles are the same before and after, pixel for pixel.
+- ffmpeg's decoder and OpenJPEG give the same full-size picture, to 1 grey level of 255.
+- Page 88 has no fault. With the same part taken out of it, its other three tiles do not change by one pixel.
+
+**Limits.** One model family, and no person has checked the readings. Two new Claude agents read, with no knowledge of round five; their tool logs show only their instructions, sheets and answers. The controls are cells that could be read even when blurred, so they are a little easier.
+
 ## Not covered
 
-- The 4 set-aside departments, the averages, and what round four left out. Of the nine misread cells of C2, six are corrected since and three are still published (D-44).
+- The 4 set-aside departments, the averages, and the 15 values that round five left out. Of the nine misread cells of C2, six are corrected since and three are still published (D-44).
 - Errors in the report itself: this compares our values with the print.
 
 ## Limits
 
-- **One reader, of the same family as earlier readers** (Claude Opus 5.6). A worn digit that all of them misread the same way would not show.
+- **Round one had one reader, of the same family as earlier readers** (Claude Opus 5.6). A worn digit that all of them misread the same way would not show.
 - **The reader knew that errors were planted,** and had read the list of the six C2 cells and their values in the project's pages. The slots carried no table or
   place in the order, but the test of 16 is easier than a fully blind one.
 - **Two pages were seen whole in part.** 24 cells had no box and were measured on the page (RULE.md, Amendment 1).
@@ -179,4 +279,9 @@ name and number read. `compare.py` writes `cells.csv` (reading beside our value)
 Rounds two and three: `sample2.py`, `sample3.py` (draw and cut), `check_batch.py` (the form of a reader's file), `compare2.py`, `compare3.py`; for each round N its `sampleN.csv`, `readingsN/` and
 `summaryN.json`; `cells3.csv` (each reading of round three beside our value); `left_out3.csv` (the three not read), `verdicts3.csv` (the 13 cells, with the reason), `readings3/settled.tsv` (the last reader). `tests/test_reread2_check.py` recomputes the table above.
 Round four: `place.py` (finds numbers and names), `sample4.py`, `compare4.py`, `sample4.csv.gz`, `left_out4.csv`, `readings4/` (`again_N.tsv`: second looks; `settled_N.tsv`: last looks), `verdicts4.csv` (14 cells, with the reason),
-`summary4.json`. `tests/test_reread4_check.py` recomputes its table.
+`summary4.json`, which `compare4.py results 5` writes: 5 is the last wave, and a smaller number writes a partial count over the file. `tests/test_reread4_check.py` recomputes its table.
+Round five: `sample5.py` (places, order and sheets), `compare5.py`, `boxes5.csv` (the places), `sample5.csv`, `again5.csv` (larger crops), `left_out5.csv`, `readings5/`, `verdicts5.csv` (the 95, with their sums), `summary5.json`.
+`tests/test_reread5_check.py` recomputes its table.
+Round six: `sample6.py` (order, sheets, and page 89 without its empty part), `compare6.py`, `boxes6.csv`, `sample6.csv`, `again6.csv` (second looks), `readings6/`, `proposals6.csv` (all 74, with the evidence), `summary6.json`.
+`tests/test_reread6_check.py` recomputes its table.
+Round seven: `sample7.py` (checks of the picture, order and sheets), `compare7.py`, `tiles7.json`, `sample7.csv`, `again7.csv` (empty: no second look), `readings7/`, `cells7.csv`, `summary7.json`. `tests/test_reread7_check.py` recomputes its table.
