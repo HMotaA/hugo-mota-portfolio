@@ -62,7 +62,7 @@ jobs:
         working-directory: projects/customer-behavior-lab/site
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: projects/customer-behavior-lab/site/.nvmrc
           cache: npm
@@ -114,7 +114,7 @@ jobs:
           ssh-key: ${{ secrets.STUDIO_READ_KEY }}
           persist-credentials: false
           path: studio
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: projects/customer-behavior-lab/site/.nvmrc
           cache: npm
@@ -146,7 +146,7 @@ jobs:
         working-directory: projects/customer-behavior-lab/site
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: projects/customer-behavior-lab/site/.nvmrc
           cache: npm
