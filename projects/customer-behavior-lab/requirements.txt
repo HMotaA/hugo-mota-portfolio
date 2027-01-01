@@ -15,4 +15,4 @@ ruff==0.17.6
 scikit-learn==1.9.1
 scipy==1.18.1
 stepmix==3.0.0
-umap-learn==0.6.0
+umap-learn==0.6.1
