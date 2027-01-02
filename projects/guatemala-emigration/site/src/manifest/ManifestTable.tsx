@@ -21,7 +21,7 @@ export const HIDDEN = "too few to publish";
 
 /** What the table by sex cannot show: outside sources disagree on the size of the gap between men and women (docs/checks/external-validation). */
 export const SEX_GAP_NOTE =
-  "Fewer women than men left, by an uncertain margin. Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018). Outside sources, which do not count the same people, give 0.10 to 0.59: a wider gap or a narrower one. We lean towards the US survey, which gives a narrower gap (0.45 or 0.59; groups chosen after the figures were read), a judgement. But in the US survey of 2018, Guatemalans aged 10–59 who had entered since 2008 and lived without a spouse, partner, parent or child give about 0.25, close to the census (exploratory, one survey year; living so may itself select men). We cannot tell whether households that left whole explain the difference. Households in the census of 2002 reported a larger share of women, 42.6% (22 departments) against 21.5% in our 2018 tables (18 departments), but its question was different (added after the results, from outside sources).";
+  "Fewer women than men left, by an uncertain margin. Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018). These are odds, not shares: women were 21.5% of those listed with a year. Outside sources count different people, and disagree: 0.10 for people returned from the US, 0.71 for adults aged 26–59 in the US survey, ages and years matched. Three other sources, and one group in that survey, lie close to the census (0.25 to 0.31). If the survey is right, the gap is narrower; if not, perhaps near ours or wider. We cannot tell which. Size and cause stay open (added after the results).";
 export const SEX_GAP_SOURCE = `${REPO}/blob/main/projects/guatemala-emigration/docs/checks/external-validation/README.md`;
 
 const N = new Intl.NumberFormat("en-US");
@@ -95,9 +95,9 @@ export function SizeWarning({ rows }: { rows: SizeRow[] }) {
   return (
     <div className="size-warning">
       <p>
-        <strong>Household size points both ways.</strong> Counted with each emigrant put back in their 2018 household,
-        larger households show higher odds that someone left in 2008 to 2018; counted only by who was there in 2018,
-        they show lower odds. The truth may lie outside both counts, so the study draws no conclusion from household size.
+        <strong>Household size points both ways.</strong> The answer depends on how households are counted. With each
+        emigrant put back in their 2018 household, larger households show higher odds that someone left in 2008 to
+        2018. With only the people there in 2018, they show lower odds. The truth may lie outside both counts, so the study draws no conclusion from household size.
       </p>
       <TableScroll labelledBy="size-warning-caption">
         <table>

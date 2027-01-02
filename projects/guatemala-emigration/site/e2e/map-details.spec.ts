@@ -326,3 +326,30 @@ test("without WebGL the map, its bars and its callout still show", async ({ play
     await browser.close();
   }
 });
+
+// Seen on a black high-contrast theme (2027-01-01): Sololá's name, which stands in the sea, was dark on black, the darkest
+// colours of the key melted into the page, and nothing marked the step whose map is shown.
+for (const colorScheme of ["dark", "light"] as const) {
+  test(`in forced colours (${colorScheme}) the name in the sea, the key's edges and the current step show`, async ({ page }) => {
+    await page.emulateMedia({ forcedColors: "active", colorScheme });
+    await open(page, 1280, 900);
+    await toStep(page, 3);
+    const seen = await page.evaluate(() => {
+      const probe = document.createElement("i");
+      document.body.append(probe);
+      const system = (name: string) => {
+        probe.style.cssText = `color: ${name}; forced-color-adjust: none`;
+        return getComputedStyle(probe).color;
+      };
+      const style = (s: string) => getComputedStyle(document.querySelector(s) as Element);
+      const [text, page_, mark] = ["CanvasText", "Canvas", "Highlight"].map(system);
+      return {
+        name: [style(".map-name-sea").fill === text, style(".map-name-sea").stroke === page_],
+        line: [style(".map-leader").stroke === text, style(".map-leader-edge").stroke === page_],
+        key: [style(".map-legend-swatch").outlineStyle, style(".map-legend-swatch").outlineColor === text],
+        step: style('.map-steps > li[aria-current="step"]').borderInlineStartColor === mark,
+      };
+    });
+    expect(seen).toEqual({ name: [true, true], line: [true, true], key: ["solid", true], step: true });
+  });
+}

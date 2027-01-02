@@ -39,6 +39,12 @@ def test_draws_to_refit(tmp_path: Path) -> None:
     assert br.draws_to_refit(draws, THEMES, {"San Marcos"}) == [3, 6]
 
 
+def test_the_first_and_the_last_draw_are_looked_at(tmp_path: Path) -> None:
+    change = {"D5|Zacapa|1|tierra": 5}
+    draws = _draws(tmp_path / "draws", {1: change, 200: change})
+    assert br.draws_to_refit(draws, THEMES, set()) == [1, 200]
+
+
 def _long(path: Path) -> None:
     rows = [
         {

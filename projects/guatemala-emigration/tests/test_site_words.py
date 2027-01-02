@@ -77,7 +77,12 @@ def test_the_urban_share_carries_its_limits_beside_it() -> None:
     border = h["estimado"]["dist_frontera_mx_km"]
     assert 0.45 < border["with history"] / border["as published"] < 0.55
     assert h["estimado"]["Education"]["with history"] < 0 < h["estimado"]["Education"]["as published"]
-    assert "the border distance halves and education changes sign" in text
+    weaker = [f"{float(f'{math.exp(border[v]):.3g}'):g}" for v in ("with history", "as published")]
+    assert (
+        f"the association with border distance is about half as strong on the log scale "
+        f"(odds ratio {weaker[0]} instead of {weaker[1]} "
+        "per standard deviation) and the one with education changes sign" in text
+    )
 
 
 def urban_share() -> pd.Series:
@@ -89,7 +94,7 @@ def urban_share() -> pd.Series:
 def test_holding_in_the_table_is_said_to_be_weak() -> None:
     sim = pd.read_csv(CHECKS / "committee/simulation.csv").set_index("world")["holds_both"].loc[[2, 3, 5]]
     text = words(LIST)
-    assert f"urban share still passed it in {100 * sim.min():.0f}% to {100 * sim.max():.0f}% of them" in text
+    assert f"Urban share still passed in {100 * sim.min():.0f}% to {100 * sim.max():.0f}% of those simulations" in text
     assert "in 22% to 46% of simulations where the average association is zero" in text
     assert "22% to 46%" in words("README.md")  # tests/test_committee.py ties it
 
@@ -113,7 +118,8 @@ def test_part4_ranges_are_said_to_be_too_narrow() -> None:
         "coverage"
     ]
     worst = extreme["heavy", "refits, percentile (published procedure)", "departments like them", "1 to 7"]
-    assert f"and {worst:.0f}% for departments like these when a few places are extreme" in words(WORDS)
+    harder = "other departments like these with a few extreme places among them"
+    assert f"In a harder case, {harder}, they held it {worst:.0f}% of the time" in words(WORDS)
     slope = pd.read_csv(CHECKS / "part4-variance/pendientes.csv").set_index("termino").loc["Urban__urbana"]
     odds = [math.exp(slope[k]) for k in ("estimado", "ic_inf", "ic_sup")]
     assert "{:.2f} ({:.2f} to {:.2f})".format(*odds) in words(WORDS)
@@ -210,7 +216,8 @@ def test_the_year_step_says_that_dates_pile_up() -> None:
     years = json.loads((ROOT / "site/public/data/anios.json").read_text(encoding="utf-8"))
     count = dict(zip(years["anios"], years["nacional"], strict=True))
     assert count["2008"] > max(count["2009"], count["2010"])  # more than either year after it
-    assert "Dates pile up on 2008" in words("site/src/map/steps.ts")
+    guess = "perhaps from answers of \u201cten years ago\u201d"  # a guess, and said as one
+    assert f"Dates pile up on 2008, {guess}" in words("site/src/map/steps.ts")
     assert "The dates also pile up on 2008" in words("docs/results-part4.md")
 
 
@@ -291,7 +298,8 @@ def test_the_desk_says_what_always_refusing_would_have_passed() -> None:
     assert "would pass four bars (H3, H5, H6 and H7)" in words("docs/results-agent.md")
     assert "always refusing would have passed four bars" in words("README.md")
     desk = words("site/src/desk/DeskTickets.tsx")
-    assert "Always refusing would have passed four of the seven. A fault in the program may" in desk
+    low = "That is a low score: a program that refused every question would have passed four of the seven."
+    assert f"{low} A fault in the program may" in desk
 
 
 def test_the_site_does_not_say_that_exploratory_checks_had_no_rule() -> None:

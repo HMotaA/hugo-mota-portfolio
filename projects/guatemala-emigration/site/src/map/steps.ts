@@ -16,7 +16,7 @@ const N = new Intl.NumberFormat("en");
 const LATE_FROM = 2013;
 // What the README says of the gap map (finding 3); the step and the table both carry it.
 export const GAP_CAVEAT =
-  "Chance alone would mark about as many, and the model is not exact enough: places to look at, not findings. " +
+  "Chance alone would mark about as many, and the model is not exact enough to tell if any are real. " +
   "The places with less in Alta Verapaz count as one department-wide difference, not several.";
 
 /** Year label and count for each shown national year, the undeclared bin left out. */
@@ -36,7 +36,7 @@ export function mapSteps(board: Board, years: Years, gap: Gap | null = null): Ma
   const late = dec.filter(([y]) => Number(y) >= LATE_FROM).reduce((s, [, v]) => s + v, 0);
   const peak = dec.reduce((m, x) => (x[1] > m[1] ? x : m), ["", -1] as [string, number]);
   const nd = years.nacional[years.anios.indexOf("no_declarado")] ?? null;
-  const ndText = nd === null ? "" : ` ${N.format(nd)} more have no declared year; some may have left before 2008.`;
+  const ndText = nd === null ? "" : ` Another ${N.format(nd)} have no declared year; some may have left before 2008.`;
   const steps: MapStep[] = [
     {
       n: 1,
@@ -56,7 +56,7 @@ export function mapSteps(board: Board, years: Years, gap: Gap | null = null): Ma
     {
       n: 4,
       heading: "Year by year",
-      text: `The largest year is ${peak[0]}, with ${N.format(peak[1])} people still abroad in 2018. Dates pile up on 2008, and 2018 covers part of the year.${ndText}`,
+      text: `The largest year of leaving is ${peak[0]}: ${N.format(peak[1])} people who were still abroad in 2018. Dates pile up on 2008, perhaps from answers of “ten years ago”; 2018 covers part of the year.${ndText}`,
     },
   ];
   if (gap === null) return steps;
@@ -67,7 +67,7 @@ export function mapSteps(board: Board, years: Years, gap: Gap | null = null): Ma
     {
       n: 5,
       heading: "More or less than predicted",
-      text: `The model marks places with more or less emigration than their 2002 conditions suggest: ${N.format(k.more)} municipalities more, ${N.format(k.less)} less and ${N.format(k.none)} no clear gap (${gap.nivel}% level). ${GAP_CAVEAT} ${N.format(k.hidden)} are hatched: too few to publish.`,
+      text: `These are places to look at, not findings. The model marks places with more or less emigration than their 2002 conditions suggest: ${N.format(k.more)} municipalities more, ${N.format(k.less)} less and ${N.format(k.none)} no clear gap (${gap.nivel}% level). ${GAP_CAVEAT} ${N.format(k.hidden)} are hatched: too few to publish.`,
       note: `${N.format(test)} of the ${N.format(gap.municipios.length)} municipalities of 2002 are in the 4 departments set aside to check the models. The study had already looked at them once, so on this map they are not a fresh test of the model.`,
     },
   ];

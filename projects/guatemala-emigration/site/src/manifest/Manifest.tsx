@@ -51,7 +51,7 @@ export function Manifest({ base }: { base: string }) {
           <p className="manifest-lead">{largestGroupLine(state.data)}</p>
           <ManifestTable manifest={state.data} />
           <p className="sex-gap">
-            {SEX_GAP_NOTE} <a href={SEX_GAP_SOURCE}>Every source and its figures</a>.
+            {SEX_GAP_NOTE} <a href={SEX_GAP_SOURCE}>Every source and figure</a>.
           </p>
           <SizeWarning rows={state.data.tamano} />
           <p className="group-note">{GROUPS}</p>

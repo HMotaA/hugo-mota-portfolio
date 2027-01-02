@@ -141,6 +141,12 @@ def lower(path: str, column: str, **where: object) -> Cell:
     return calc(lambda: 100 * (1 - np.exp(rows(path, **where)[column].iloc[0] * 20 / urban_sd())))
 
 
+def border_odds(version: str) -> Cell:
+    """Odds ratio of the border distance per standard deviation, with or without a municipality's own past."""
+    which = {"condition": "dist_frontera_mx_km", "version": version}
+    return calc(lambda: float(np.exp(rows(f"{COMMITTEE}/history.csv", **which)["estimado"].iloc[0])), 3)
+
+
 def without(name: str) -> Cell:
     """The same, for the refit of Part 2 without the department that moves the urban share most."""
     return calc(lambda: 100 * (1 - np.exp(data(JACK2)[TERM]["sin_el_primero"][name] * 20 / urban_sd())))
@@ -230,6 +236,11 @@ def survey(group: str) -> Cell:
 def finer(column: str) -> Cell:
     """The same for people in the survey of 2018 with no spouse, partner, parent or child there."""
     return cell("docs/checks/whole-households/finer.csv", column, 2, group="no spouse, partner, parent or child")
+
+
+MATCHED = cell(
+    "docs/checks/matched-cohort/comparison.csv", "implied_from_model", 2, age_2018="26-59", reading="as counted"
+)
 
 
 def whole(best: str) -> Cell:
@@ -483,6 +494,11 @@ ENTRIES: list[tuple[tuple[str, ...], str, tuple[Cell, ...]]] = [
             for c in ("estimado", "ic_sup", "ic_inf")
         ),
     ),
+    (
+        (README,),
+        "about half as strong on the log scale (odds ratio {} instead of {} per standard deviation)",
+        (border_odds("with history"), border_odds("as published")),
+    ),
     ((README,), "with neighbours drawn in two ways, {}% to {}% of the time;", HOLDS),
     ((README,), "reports a finding in {}% to {}% of simulations where the average association is zero", FALSE),
     (
@@ -593,28 +609,19 @@ ENTRIES: list[tuple[tuple[str, ...], str, tuple[Cell, ...]]] = [
     ),
     (
         (README,),
-        "Outside sources, which do not count the same people, give {} to {}: a wider gap",
-        (RETURNED, survey("everyone")),
+        "These are odds, not shares: women were {}% of those listed with a year.",
+        (calc(lambda: listed_2018(share=True), 1),),
     ),
     (
         (README,),
-        "which gives a narrower gap ({} or {}; groups chosen",
-        (survey("noncitizens, no spouse at home"), survey("everyone")),
+        "and disagree: {} for people returned from the US, {} for adults aged 26\u201359 in the US survey, "
+        "ages and years matched.",
+        (RETURNED, MATCHED),
     ),
     (
         (README,),
-        "But in the US survey of 2018, Guatemalans aged 10\u201359 who had entered since 2008 and lived without a "
-        "spouse, partner, parent or child give about {}, close to the census",
-        (FINER,),
-    ),
-    (
-        (README,),
-        "women were {}% of listed emigrants aged 10\u201359 (2008\u20132017). Recalibration moves {} to {}.",
-        (
-            calc(lambda: 100 * table(RATES).query("sex == 2")["eventos"].sum() / table(RATES)["eventos"].sum(), 1),
-            ODDS[0],
-            AFTER,
-        ),
+        "Three other sources, and one group in that survey, lie close to the census ({} to {}).",
+        (FINER, cell(f"{OUTSIDE}/sex.csv", "implied_or", 2, source="IOM survey 2016, people who send remittances")),
     ),
     (
         (README,),

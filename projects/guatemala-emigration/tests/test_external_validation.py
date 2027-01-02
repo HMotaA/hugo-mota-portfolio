@@ -156,20 +156,33 @@ VERDICT = (
     "citizens with no spouse there (groups chosen after the figures were read). But in 2018 people living there "
     "without a spouse, partner, parent or child give about 0.25, close to the census (exploratory, one survey year; "
     "living so may itself select men). Border arrests, returns from Mexico and a remittance survey, each taken whole, "
-    "do not clearly: 0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. We lean "
-    "towards the US survey, a judgement: it counts people living there, while arrests and returns count other "
+    "do not clearly: 0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. If the "
+    "US survey is right, the gap is narrower than ours; if not, it may be near ours, or wider. Which "
+    "source is right, we cannot tell: the survey counts people living there, arrests and returns count other "
     "people or events, and the remittance survey asks households too. We cannot tell whether households that left "
     "whole explain the difference."
 )
 # The README and the site give the short form, with a link to the page that has every source.
 SHORT_VERDICT = (
     "Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's "
-    "(0.17 to 0.31) in the model (2008-2018). Outside sources, which do not count the same people, give 0.10 to 0.59: "
-    "a wider gap or a narrower one. We lean towards the US survey, which gives a narrower gap (0.45 or 0.59; groups "
-    "chosen after the figures were read), a judgement. But in the US survey of 2018, Guatemalans aged 10-59 who had "
-    "entered since 2008 and lived without a spouse, partner, parent or child give about 0.25, close to the census "
-    "(exploratory, one survey year; living so may itself select men). We cannot tell whether households that left "
-    "whole explain the difference."
+    "(0.17 to 0.31) in the model (2008-2018). These are odds, not shares: women were 21.5% of those listed with a "
+    "year. Outside sources count different people, and disagree: 0.10 for people returned from the US, "
+    "0.71 for adults aged 26-59 in the US survey, ages and years matched. Three other sources, and one group in that "
+    "survey, lie close to the census (0.25 to 0.31). If the survey is right, the gap is narrower; if not, perhaps near "
+    "ours or wider. We cannot tell which. Size and cause stay open (added after the results)."
+)
+# What the short form leaves out, since 2027-01-01, stays on the page it links to.
+ONE_CLICK_AWAY = (
+    "0.59 for everyone",
+    "0.45 for non-citizens with no spouse there (groups chosen after the figures were read)",
+    "give about 0.25, close to the census (exploratory, one survey year; living so may itself select men)",
+    "aged 10-59 who had entered since 2008",
+    "We cannot tell whether households that left whole explain the difference.",
+    "20.7% at ages 10-59, for departures of 2008-2017 (18 departments)",
+    "All these are odds, not shares.",
+    "the recalibration map moves it to 0.29",
+    "40.1% pooled",
+    "give 0.71",
 )
 # The changelog keeps the older sentence, from before each figure had its own years and before the finer group.
 TOO_STRONG = "closest to those a household can still list"
@@ -177,6 +190,12 @@ DATED_VERDICT = (
     VERDICT.replace("no spouse there (", f"no spouse there, {TOO_STRONG} (")
     .replace(VERDICT[VERDICT.index("But in 2018") : VERDICT.index("Border")], "")
     .replace("left and still", "left in 2008-2017 and still")
+    .replace(
+        "If the US survey is right, the gap is narrower than ours; if not, it may be near ours, or wider. "
+        "Which source is right, we cannot tell: the survey",
+        "We lean towards the US survey, a judgement: it",
+    )
+    .replace("there, arrests", "there, while arrests")
     .replace("model (2008-2018)", "model")
     .replace("rates (2008-2017)", "rates")
 )
@@ -190,6 +209,9 @@ OLD = (
     "0.10 to 0.31",
     "can still list (",  # the phrase found too strong on 2027-01-01
     "the group closest to people whom",
+    "We lean towards",  # dropped on 2027-01-01, with the two below
+    "Preferring the survey",
+    "Women may be missed more than men",
 )
 SAYS_IT = (
     "README.md",
@@ -222,9 +244,32 @@ def test_every_page_that_states_the_gap_carries_the_same_verdict(name):
 def test_the_short_verdict_gives_the_figures_of_the_long_one():
     numbers = re.compile(r"\d+\.\d+")
     short, long = numbers.findall(SHORT_VERDICT), [float(n) for n in numbers.findall(VERDICT)]
-    assert {float(n) for n in short} <= set(long)
-    outside = [n for n in long if n not in (0.23, 0.17, 0.31, 0.29)]
-    assert f"give {min(outside):.2f} to {max(outside):.2f}:" in SHORT_VERDICT
+    matched = pd.read_csv(HERE.parent / "matched-cohort/comparison.csv").iloc[0]  # ages 26-59, as counted
+    added = round(matched["implied_from_model"], 2)
+    men, women = v.census_sex()["all"]
+    share = round(100 * women / (men + women), 1)
+    assert f"These are odds, not shares: women were {share}% of those listed with a year." in SHORT_VERDICT
+    assert {float(n) for n in short} <= {*long, added, share}
+    wider = min(long)
+    assert f"{wider:.2f} for people returned from the US, {added:.2f} for adults" in SHORT_VERDICT
+    assert wider < 0.23 < added  # a wider gap, and a narrower one
+
+
+def test_the_short_form_stays_short_and_loses_nothing():
+    """At most 125 words on the site and 135 in the README; the rest is one click away."""
+    root = HERE.parents[2]
+    page = " ".join((root / "docs/checks/external-validation/README.md").read_text(encoding="utf-8").split())
+    page = page.replace("\u2013", "-")
+    assert not [part for part in ONE_CLICK_AWAY if part not in page]
+    site = (root / "site/src/manifest/ManifestTable.tsx").read_text(encoding="utf-8")
+    note = re.search(r'SEX_GAP_NOTE =\s*"(.*?)";', site)
+    assert note is not None
+    assert len(note[1].split()) <= 125
+    assert "docs/checks/external-validation/README.md" in site.split("SEX_GAP_SOURCE =")[1].split(";")[0]
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    bullet = "Fewer women than men left" + readme.split("- **Fewer women than men left")[1].split("\n- **")[0]
+    assert "(docs/checks/external-validation/README.md)" in bullet
+    assert len(re.sub(r"\]\([^)]*\)", "", bullet).split()) <= 135
 
 
 def test_pages_quote_the_computed_shares(sources):
@@ -318,11 +363,10 @@ def test_the_census_of_2002_is_beside_ours_and_no_reading_is_chosen(sources, sex
         assert "changes no result" in page or "no result changes" in page, name
     for name in ("README.md", "docs/data-card.md", "docs/results-part4.md"):
         assert "Four readings, which can combine, are open and we choose none:" in pages[name]
-    site = " ".join((root / "site/src/manifest/ManifestTable.tsx").read_text(encoding="utf-8").split())
     both = f"{before:.1f}% (22 departments) against {ours} in our 2018 tables (18 departments)"
-    assert f"a larger share of women, {both}" in site
     undated = v.census_sex()["undated too"]
     page = pages["docs/checks/external-validation/README.md"]
+    assert f"a larger share of women, {both}, but its question was different" in page  # the site links to it
     assert f"{undated[1] / sum(undated):.1%} of {sum(undated):,.0f}" in page
     share = got["lozano_2005", "women"] / got["lozano_2005", "both"]
     assert f"{share:.1%} women among {got['lozano_2005', 'both']:,.0f}" in page

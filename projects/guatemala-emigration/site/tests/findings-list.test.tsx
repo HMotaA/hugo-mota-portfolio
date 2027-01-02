@@ -18,7 +18,7 @@ describe("FindingsList", () => {
     const articles = [...container.querySelectorAll("article.finding")];
     expect(articles.map((a) => a.querySelector("h3")?.textContent)).toEqual([
       "No stable types of municipality",
-      "Urban share: the firmest link, only suggestive",
+      "Urban share: the firmest link, still only suggestive",
       "None of the main models predicted detectably better than earlier emigration",
       "Who left, year by year",
       "The money home",
@@ -87,6 +87,12 @@ describe("FindingsList", () => {
         "none of 200 simulations changed an input",
       ],
     ]);
+    const heads = [...document.querySelectorAll(".findings-table thead th")].map((h) => h.textContent);
+    expect(heads).toHaveLength(5);
+    for (const row of rows) {
+      // on a phone each number stands under its own column's words, taken from this attribute
+      expect([...row.querySelectorAll("td")].map((c) => c.getAttribute("data-label"))).toEqual(heads.slice(1));
+    }
     expect(rows.map((r) => r.firstElementChild?.tagName)).toEqual(["TH", "TH", "TH", "TH"]);
     expect(document.querySelector(".findings-verdict")?.textContent).toBe(
       "Only urban share passes this table's checks; it fails the stricter one below.",
@@ -97,7 +103,7 @@ describe("FindingsList", () => {
     const after = [...document.querySelectorAll(".findings-verdict ~ p:not(.finding-source)")].map((p) => p.textContent?.replace(/\s+/g, " "));
     expect(after.slice(1)).toEqual([
       "In the table's model, 20 points more urban goes with about 20% lower odds. If the association may differ by department, 20 points more urban goes with about 15% lower odds (1% to 27%). Even that assumes that town and country report emigrants equally: if 20 points more urban meant 1% fewer recorded, the interval would reach “no association”. Two rough outside sources suggest 3% to 8% (exploratory, computed after).",
-      "No row is adjusted for a municipality's own past. With its 2002–2007 record held fixed, urban share keeps its association (20 points more urban: 13% lower odds, 8% to 17%), the border distance halves and education changes sign (exploratory, from the same 2018 census).",
+      "No row is adjusted for a municipality's own past. With its 2002–2007 record held fixed, urban share keeps its association (20 points more urban: 13% lower odds, 8% to 17%), the association with border distance is about half as strong on the log scale (odds ratio 0.769 instead of 0.596 per standard deviation) and the one with education changes sign (exploratory, from the same 2018 census).",
       urbanPeopleLine(data.parte4),
     ]);
   });

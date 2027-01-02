@@ -48,7 +48,11 @@ def test_a_small_group_stops_the_export(tmp_path: Path) -> None:
         p4s.main([str(planted(tmp_path, 9 / 2000)), str(tmp_path / "out")])
     assert not (tmp_path / "out").exists()
     assert p4s.main([str(planted(tmp_path, 10 / 2000)), str(tmp_path / "out")]) == 0
-    assert pd.read_csv(tmp_path / "out/fiabilidad.csv")["version"].tolist() == ["recalibrado"]
+    made = pd.read_csv(tmp_path / "out/fiabilidad.csv")
+    assert made["version"].tolist() == ["recalibrado"]
+    assert made["pct_observado"].tolist() == [0.5]
+    for name in ("fiabilidad.csv", "puntajes.csv"):  # the same columns as the published table
+        assert list(pd.read_csv(tmp_path / "out" / name)) == list(pd.read_csv(FOLDER / name))
 
 
 def test_the_results_page_quotes_the_published_scores() -> None:

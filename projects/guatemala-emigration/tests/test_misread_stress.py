@@ -68,6 +68,15 @@ def test_each_kind_looks_as_the_rule_says(plant) -> None:
             assert plant.allowed(c, v, i, j)
 
 
+def test_a_number_of_two_digits_can_lose_one_and_of_one_digit_cannot(plant) -> None:
+    c = plant.census()
+    rng = np.random.default_rng(1)
+    for value, left in ((47, {4.0, 7.0}), (5, {None})):
+        v = np.full_like(c.values, value)
+        got = [plant.misread(c, v, 0, 0, "dropped", rng) for _ in range(40)]
+        assert {g and g[0] for g in got} == left
+
+
 def test_the_confusions_are_those_on_record(plant) -> None:
     """The 18 corrected cells with one wrong digit are counted, and a true 9 published as 6 is among them."""
     seen = plant.confusions()

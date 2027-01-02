@@ -105,7 +105,7 @@ export function typesLines(f: Findings["tipos"]): [string, string, string] {
     .join("; ");
   const grade = f.estable
     ? `The ${f.municipios} municipalities in the 18 departments used to build the models fall into ${f.k} types by their 2002 conditions, stable by the rule written before the results.`
-    : `The ${f.municipios} municipalities in the 18 departments used to build the models do not fall into stable types: no number of types, by their 2002 conditions, passes the rule written before the results. A split into ${f.k} types comes back well in only about half of the resamples (repeats on data drawn again), and finer splits fit better but come back less well than the rule asks, so it is shown only as a rough split.`;
+    : `The ${f.municipios} municipalities in the 18 departments used to build the models do not fall into stable types: no number of types, by their 2002 conditions, passes the rule written before the results. A split into ${f.k} types holds in only about half of the resamples (repeats on data drawn again). Finer splits fit better, but are less stable than the rule asks. So the 2 types are shown only as a rough split.`;
   // After the published split's shares, so nobody reads those as the better split's.
   const better = ` A better-fitting split, ${BETTER_SPLIT.join(" and ")} municipalities, is not stable either.`;
   const lead = `${grade} Households with someone who left in 2008–2018: ${shares}.${f.estable ? "" : better}`;
@@ -117,6 +117,10 @@ export function typesLines(f: Findings["tipos"]): [string, string, string] {
   return [lead, ratio, apart];
 }
 
+// What the null result does and does not say (README, finding 1; docs/checks/design-power).
+const NOT_NOTHING =
+  " So this result does not show that 2002 conditions do not matter: it argues against a large, simple gain, not against a small one, nor against one that comes only from conditions in combination.";
+
 /** The prediction finding: whether any model did detectably better than the baseline, the best gain, and the gain the rule could detect. */
 export function predictionLines(p: Findings["prediccion"]): [string, string, string] {
   const verdict = p.supera
@@ -124,7 +128,7 @@ export function predictionLines(p: Findings["prediccion"]): [string, string, str
     : `None of the ${p.modelos} models, nor one national rate, predicted detectably better than the baseline, the department's 1992–2002 emigration alone.`;
   const best = `The best gained ${p.mejora} percentage points in mean absolute error (95% interval ${signed(p.ic[0])} to ${signed(p.ic[1])}); the rule needed at least 0.5 with the interval above zero.`;
   const [least, most] = p.detecta;
-  const power = `With 18 departments, a gain had to be at least ${least.toFixed(2)} to ${most.toFixed(2)} points, by model, to be found 4 times in 5 (computed after the results; the low end is optimistic). If conditions act in a straight line, simulations found a true gain of 0.5 in roughly 3 to 4 of 10.`;
+  const power = `With 18 departments, a small real gain could easily be missed: depending on the model, a gain had to be at least ${least.toFixed(2)} to ${most.toFixed(2)} points to be found 4 times in 5 (computed after the results; the low end is optimistic). If conditions act in a straight line, simulations found a true gain of 0.5 in roughly 3 to 4 of 10.${p.supera ? "" : NOT_NOTHING}`;
   return [verdict, best, power];
 }
 
@@ -135,7 +139,7 @@ export function part4Lines(p: Findings["parte4"]): [string, string, string, stri
   return [
     "Men aged 15 to 29 left at about 0.4% a year, as households listed them, and probably more.",
     `Among people aged 10 to 59 in the 18 departments used to build the models, about ${rate} a year left in 2008–2017 and were still abroad in 2018, as households listed them: ${count.format(p.eventos)} departures in ${count.format(p.persona_anios)} person-years (one person counted for one year). The true rate is probably higher.`,
-    `The yearly rates by trait, in the linked document, come from a ${WINNER_WORDS[p.ganador] ?? p.ganador}. Their published intervals are too narrow: in simulations they held the true rate about 68% to 82% of the time, not 95%, and 43% for departments like these when a few places are extreme (computed after). It was the only model whose rates met the limits for matching the observed ones (calibration), but the steps behind that test were later judged too noisy, so it does not show that the others predict worse. The step that turns scores into rates was changed after the results were seen; both versions are published.`,
+    `The yearly rates by trait, in the linked document, come from a ${WINNER_WORDS[p.ganador] ?? p.ganador}. Their published intervals are too narrow. In simulations they held the true rate about 68% to 82% of the time, not 95%. In a harder case, other departments like these with a few extreme places among them, they held it 43% of the time (computed after). This model was chosen because only its rates matched the observed ones within the set limits (calibration). A step in that test was later judged too noisy, so the choice does not show that the others predict worse. The step that turns scores into rates was changed after the results were seen; both versions are published.`,
     "On the 4 test departments the model matched the observed rates within its limits overall, but predicted 7.6% fewer departures than observed: by 5-year age band, 12% to 19% fewer for men aged 15 to 29 and 25% to 32% fewer for women aged 15 to 24. It was scored with a fit later found faulty, and not scored again. Those departments' municipal shares had already been opened, so this is not a fully unseen test.",
   ];
 }

@@ -31,7 +31,7 @@ describe("mapSteps", () => {
       "Huehuetenango is highest: 11.28% of its households listed someone who left in 2008 to 2018 and was still abroad in 2018, against 4.03% in all published municipalities. The shade is each department's share of households, from published municipalities only.",
       "Lines join departments to the years people left, weighted by people. Households listed 180,356 people who left in 2008 to 2018; 73.0% of them left in 2013 to 2018. People who came back are not counted. Destinations were not recorded.",
       "Huehuetenango 11.28%, Quiché 7.99% and Sololá 7.54% of households listed someone who left in 2008 to 2018 and was still abroad in 2018.",
-      "The largest year is 2016, with 27,182 people still abroad in 2018. Dates pile up on 2008, and 2018 covers part of the year. 12,368 more have no declared year; some may have left before 2008.",
+      "The largest year of leaving is 2016: 27,182 people who were still abroad in 2018. Dates pile up on 2008, perhaps from answers of “ten years ago”; 2018 covers part of the year. Another 12,368 have no declared year; some may have left before 2008.",
     ]);
   });
 
@@ -40,7 +40,7 @@ describe("mapSteps", () => {
     const s = mapSteps(board, y);
     expect(s[1]?.text).toContain("Households listed 153,174 people who left in 2008 to 2018; 68.3% of them left in 2013 to 2018.");
     expect(s[3]?.text).toBe(
-      "The largest year is 2017, with 24,661 people still abroad in 2018. Dates pile up on 2008, and 2018 covers part of the year.",
+      "The largest year of leaving is 2017: 24,661 people who were still abroad in 2018. Dates pile up on 2008, perhaps from answers of “ten years ago”; 2018 covers part of the year.",
     );
   });
 
@@ -102,7 +102,7 @@ describe("the gap map step (B-090)", () => {
     expect(s[4]).toEqual({
       n: 5,
       heading: "More or less than predicted",
-      text: "The model marks places with more or less emigration than their 2002 conditions suggest: 15 municipalities more, 10 less and 289 no clear gap (90% level). Chance alone would mark about as many, and the model is not exact enough: places to look at, not findings. The places with less in Alta Verapaz count as one department-wide difference, not several. 17 are hatched: too few to publish.",
+      text: "These are places to look at, not findings. The model marks places with more or less emigration than their 2002 conditions suggest: 15 municipalities more, 10 less and 289 no clear gap (90% level). Chance alone would mark about as many, and the model is not exact enough to tell if any are real. The places with less in Alta Verapaz count as one department-wide difference, not several. 17 are hatched: too few to publish.",
       note: "65 of the 331 municipalities of 2002 are in the 4 departments set aside to check the models. The study had already looked at them once, so on this map they are not a fresh test of the model.",
     });
   });
@@ -122,7 +122,7 @@ describe("the gap map step (B-090)", () => {
   it("follows the gap data, not fixed numbers", () => {
     const g: Gap = { ...gap, nivel: 95, conteos: { more: 1, less: 2, none: 3, hidden: 4 }, municipios: gap.municipios.slice(0, 1) };
     expect(mapSteps(board, years, g)[4]?.text).toBe(
-      "The model marks places with more or less emigration than their 2002 conditions suggest: 1 municipalities more, 2 less and 3 no clear gap (95% level). Chance alone would mark about as many, and the model is not exact enough: places to look at, not findings. The places with less in Alta Verapaz count as one department-wide difference, not several. 4 are hatched: too few to publish.",
+      "These are places to look at, not findings. The model marks places with more or less emigration than their 2002 conditions suggest: 1 municipalities more, 2 less and 3 no clear gap (95% level). Chance alone would mark about as many, and the model is not exact enough to tell if any are real. The places with less in Alta Verapaz count as one department-wide difference, not several. 4 are hatched: too few to publish.",
     );
     expect(mapSteps(board, years, g)[4]?.note).toMatch(/^0 of the 1 municipalities of 2002 are in the 4 departments/);
   });

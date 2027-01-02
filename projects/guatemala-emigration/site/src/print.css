@@ -42,14 +42,124 @@
     animation: none;
   }
 
+  /* The map, its key and its caution are one figure: on A4 the key stood on the next sheet (2027-01-01). The steps come
+     under it at the sheet's width; beside it they left two landscape sheets nearly empty. */
+  .scroll-map {
+    padding-block-start: 0;
+  }
+
+  .map-body {
+    display: block;
+  }
+
+  .map-body .map-pin {
+    break-inside: avoid;
+  }
+
+  .map-body .map-stage {
+    width: min(100%, 36rem);
+    max-height: none;
+  }
+
+  /* One size of paper map, so its letters, names and counts don't follow the rules for narrow or short screens. */
+  .map-body .map-rail-label,
+  .map-body .map-bar-count {
+    font-size: 20px;
+  }
+
+  .map-body .map-name {
+    font-size: 19px;
+  }
+
+  .map-body .map-names,
+  .map-body .map-bar-count {
+    display: inline;
+  }
+
+  .map-body .map-legend > * {
+    margin-block: var(--space-xs);
+  }
+
+  @media (min-width: 821px) {
+    .map-body .map-steps {
+      columns: 2;
+      column-gap: var(--space-xl);
+    }
+  }
+
+  .map-body .map-steps > li {
+    display: block;
+    max-width: none;
+    padding: 0 var(--space-md);
+    border-inline-start: var(--space-focus-ring-width) solid var(--rule);
+  }
+
+  .map-body .map-steps > li[aria-current="step"] {
+    border-inline-start-color: var(--accent);
+  }
+
+  .map-body .map-steps > li > *,
+  .map-body .map-steps > li[aria-current="step"] > h3 {
+    margin: 0;
+    padding: var(--space-xs) 0;
+    border: 0;
+  }
+
+  /* The words for a department covered the title of the key; paper has room for both, and no focus to show. */
+  .map-callout {
+    position: static;
+  }
+
+  .map-picker:focus-visible {
+    outline: none;
+  }
+
+  /* These work on a screen only. A ticket of the desk is a button too, but its words are the recorded question. */
+  .scroll-map > button,
+  [role="alert"] button {
+    display: none;
+  }
+
+  /* Paper can't be clicked, so a link that leaves the page gives its address. */
+  a[href^="http"]::after,
+  a[href^="/data/"]::after {
+    content: " (" attr(href) ")";
+    font-size: var(--font-small-size);
+    overflow-wrap: anywhere;
+  }
+
+  /* No finger to make room for. */
+  .limits-method li {
+    margin-block: var(--space-xs);
+  }
+
+  .limits-method a,
+  .finding-source a {
+    min-height: 0;
+    padding-block: 0;
+  }
+
+  /* A short table stays whole. A long one may break between two rows, but never in its first three or its last three. */
   tr,
+  .table-scroll > table:not(:has(tbody > tr:nth-child(15))),
+  caption,
+  .size-warning,
   .desk-ticket,
+  .limits-method li,
+  footer,
   .map-steps > li {
     break-inside: avoid;
   }
 
   h2,
-  h3 {
+  h3,
+  caption,
+  thead,
+  tbody > tr:nth-child(-n + 2) {
     break-after: avoid;
+  }
+
+  tbody > tr:nth-last-child(-n + 2) {
+    break-before: avoid;
   }
 }
