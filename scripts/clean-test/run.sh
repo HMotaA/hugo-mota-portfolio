@@ -9,7 +9,7 @@ set -uo pipefail
 unset $(git rev-parse --local-env-vars 2>/dev/null)
 die() { echo "clean-test: $*" >&2; exit 2; }
 REPO="$(cd "${1:-.}" && git rev-parse --show-toplevel)" || die "not a git repository: ${1:-.}"
-for tool in git docker act; do command -v "$tool" >/dev/null 2>&1 || die "$tool is not installed"; done
+for tool in git docker act perl; do command -v "$tool" >/dev/null 2>&1 || die "$tool is not installed"; done
 if ! docker info >/dev/null 2>&1; then
   command -v orb >/dev/null 2>&1 && orb start >/dev/null 2>&1
   docker info >/dev/null 2>&1 || die "the Docker engine is not running (open OrbStack)"
@@ -34,19 +34,15 @@ if [[ -z "$jobs" ]] || grep -qvE '^projects/(guatemala-emigration|customer-behav
 fi
 
 # One run at a time on this computer: the image and the container names are shared.
-LOCK="${XDG_CACHE_HOME:-$HOME/.cache}/portfolio-clean-test.lock"
+# The system holds this lock while this run or its jobs live, and frees it however they end; the file stays, harmless.
+LOCK="${XDG_CACHE_HOME:-$HOME/.cache}/portfolio-clean-test.flock"
 mkdir -p "$(dirname "$LOCK")"
-if ! mkdir "$LOCK" 2>/dev/null; then
-  owner="$(cat "$LOCK/pid" 2>/dev/null)"
-  if [[ -z "$owner" ]] || kill -0 "$owner" 2>/dev/null; then die "another run is going ($LOCK)"; fi
-  echo "$$" >"$LOCK/pid"  # its run died without cleaning up
-else
-  echo "$$" >"$LOCK/pid"
-fi
+exec 9>>"$LOCK" && perl -e 'use Fcntl ":flock"; open F, ">&=9" or exit 1; flock(F, LOCK_EX | LOCK_NB) or exit 1' \
+  || die "another run is going ($LOCK)"
 TMP=""
 pids=""
-trap 'rm -rf "$TMP" "$LOCK"' EXIT
-trap '[[ -n "$pids" ]] && kill -TERM $pids 2>/dev/null; wait; die "interrupted"' INT TERM
+trap 'rm -rf "$TMP"' EXIT
+trap '[[ -n "$pids" ]] && kill -TERM $pids 2>/dev/null; wait; die "interrupted"' INT TERM HUP
 TMP="$(mktemp -d)" || die "no temp folder"
 git init -q "$TMP/repo" && git -C "$TMP/repo" fetch -q "$REPO" "$SHA" \
   && git -C "$TMP/repo" checkout -q -B clean-test FETCH_HEAD || die "could not clone $REPO"

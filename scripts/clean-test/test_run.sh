@@ -68,14 +68,24 @@ has calls "customer-behavior-lab.yml" "tests both projects"
 before="$(git -C "$T/repo" symbolic-ref HEAD)"
 export GIT_DIR="$T/repo/.git"; check "called from a git hook" 0 ok; unset GIT_DIR
 [[ "$(git -C "$T/repo" symbolic-ref HEAD)" == "$before" ]] && echo "ok   the real branch did not move" || { echo "FAIL the real branch moved"; fails=1; }
-mkdir -p "$T/cache/portfolio-clean-test.lock"; echo $$ >"$T/cache/portfolio-clean-test.lock/pid"
+LOCK="$T/cache/portfolio-clean-test.flock"
+perl -e 'use Fcntl ":flock"; $|=1; open F, ">>", $ARGV[0]; flock(F, LOCK_EX); print "held\n"; sleep 30' "$LOCK" >"$T/held" & holder=$!
+for _ in $(seq 40); do [[ -s "$T/held" ]] && break; sleep 0.25; done
 check "a second run at the same time is not a pass" 2 ok
-echo 999999 >"$T/cache/portfolio-clean-test.lock/pid"; check "a lock left by a dead run" 0 ok
-[[ -e "$T/cache/portfolio-clean-test.lock" ]] && { echo "FAIL the lock stays"; fails=1; } || echo "ok   the lock is gone"
-echo slow >"$T/mode"; : >"$T/acts"; PATH="$T/bin:$PATH" bash "$HERE/run.sh" "$T/repo" >"$T/out" 2>&1 & run=$!
-for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do [[ $(wc -l <"$T/acts") -ge 4 ]] && break; sleep 0.25; done
-t0=$SECONDS; kill -TERM $run; wait $run; got=$?; took=$((SECONDS - t0)); left=0; for a in $(cat "$T/acts"); do kill -0 "$a" 2>/dev/null && left=1; done
-[[ $got -eq 2 && $left -eq 0 && $took -lt 10 && -s "$T/acts" ]] && echo "ok   an interrupted run stops its jobs" || { echo "FAIL interrupted: exit $got, left $left, $took s"; fails=1; }
+kill -9 $holder; wait $holder 2>/dev/null; check "a lock left by a killed run" 0 ok
+echo slow >"$T/mode"; mkdir -p "$T/cache/portfolio-clean-test.lock"; echo 999999 >"$T/cache/portfolio-clean-test.lock/pid"  # as the old lock
+for n in 1 2 3 4; do PATH="$T/bin:$PATH" bash "$HERE/run.sh" "$T/repo" >"$T/race$n" 2>&1 & racers[n]=$!; done
+for _ in $(seq 40); do [[ $(cat "$T"/race? | grep -c 'another run') -ge 3 ]] && break; sleep 0.25; done
+n="$(cat "$T"/race? | grep -c 'another run')"; kill -TERM "${racers[@]}" 2>/dev/null; wait "${racers[@]}"
+[[ $n -eq 3 ]] && echo "ok   of four runs started together, three are refused" || { echo "FAIL $n of four runs started together were refused, expected 3"; fails=1; }
+# Under nohup a shell can't trap HUP, and run.sh is meant to live on: then that case is left out, and said.
+sigs="TERM HUP"; if bash -c 'kill -HUP $$; exit 0' 2>/dev/null; then sigs=TERM; echo "NOT RUN: the HUP case, HUP is ignored here (nohup)"; fi
+for sig in $sigs; do
+  : >"$T/acts"; PATH="$T/bin:$PATH" bash "$HERE/run.sh" "$T/repo" >"$T/out" 2>&1 & run=$!
+  for _ in $(seq 20); do [[ $(wc -l <"$T/acts") -ge 4 ]] && break; sleep 0.25; done
+  t0=$SECONDS; kill -$sig $run; wait $run; got=$?; took=$((SECONDS - t0)); left=0; for a in $(cat "$T/acts"); do kill -0 "$a" 2>/dev/null && { left=1; kill "$a"; }; done
+  [[ $got -eq 2 && $left -eq 0 && $took -lt 10 && -s "$T/acts" ]] && echo "ok   a run stopped by $sig stops its jobs" || { echo "FAIL stopped by $sig: exit $got, left $left, $took s"; fails=1; }
+done
 printf '  e2e:\n    runs-on: x\n' >>"$T/repo/.github/workflows/guatemala-emigration.yml"; g add .github; g commit -qm seven
 check "a new job nobody listed is not a pass" 2 ok
 touch "$T/engine-off"; check "no engine is not a pass" 2 ok

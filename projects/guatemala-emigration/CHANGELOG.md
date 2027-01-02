@@ -2,6 +2,13 @@
 
 Newest first. Every change gets an entry.
 
+## 2027-01-01: two commands of the reproduction page, and the local Linux test
+
+- **Household types:** the command in `docs/REPRODUCE.md`, run as written, would also have calculated and saved the emigration shares of the 4 set-aside departments. A step now keeps their rows out first. The published file never had them.
+- **Part 4, the choice of model:** its command saved the folds in a folder that the next two commands don't read. It now uses the one they do, in a fresh clone.
+- `tests/test_reproduce_2018.py` checks both. No result changes.
+- **The Linux test** (`scripts/clean-test/`): two runs can no longer start together after one has died, and closing the terminal stops the run.
+
 ## 2027-01-01: the whole study read once more for what each sentence claims
 
 Three AI readers asked of each sentence what it claims and whether its table or script says that. They found 15 sentences that claimed something else, all already public. All 15 are corrected, and so are the same faults found elsewhere. The main ones:

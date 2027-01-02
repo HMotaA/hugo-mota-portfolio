@@ -138,12 +138,12 @@ household tables, Part 4, the checks on Part 4 and on municipal history, and to 
 
 | For | Command, in this order |
 |---|---|
-| `reports/tipos_hogares/` | `python -m src.rebuild RAW X WORK/patterns.csv`, then `python -m src.household_types_run WORK/patterns.csv N OUT` and `python -m src.household_assets RAW X OUT/patrones.csv N OUT/bienes.csv` |
+| `reports/tipos_hogares/` | `python -m src.rebuild RAW X WORK/patterns.csv`, then `python -c "import sys, pandas as pd; from src.dataset import locked_codes; d = pd.read_csv(sys.argv[1], dtype=str, keep_default_na=False); d[~d['dep'].astype(int).isin(locked_codes(sys.argv[2]))].to_csv(sys.argv[3], index=False)" WORK/patterns.csv N WORK/patterns_dev.csv` (without this step the next command would write the emigration shares of the 4 set-aside departments), `python -m src.household_types_run WORK/patterns_dev.csv N OUT` and `python -m src.household_assets RAW X OUT/patrones.csv N OUT/bienes.csv` |
 | `reports/parecidos/` | `python -m src.lookalikes_run WORK/patterns.csv D T N reports/tipos_hogares OUT` |
 | `reports/emigrantes/` | `python -m src.emigrant_tables RAW/MIGRACION_BDP.csv N OUT`, `python -m src.emigrant_years RAW/MIGRACION_BDP.csv OUT/emigrantes_departamento_anio.csv` |
 | `reports/remesas/` | `python -m src.remittances RAW/HOGAR_BDP.csv X N OUT` |
 | Part 4, the cells | `python -m src.person_years RAW X WORK/cells` |
-| Part 4, the choice of model | `python -m src.part4_bakeoff WORK/cells/cells_a.parquet D G T N WORK/bakeoff OUT/bakeoff` |
+| Part 4, the choice of model | `python -m src.part4_bakeoff WORK/cells/cells_a.parquet D G T N sealed/part4/bakeoff OUT/bakeoff`, from the project folder of a fresh clone, never in a folder that already has a `sealed/`: the next two commands read the folds in `sealed/part4/bakeoff` and nowhere else (git ignores `sealed/`) |
 | `reports/probabilidades/` | `python -m src.part4_outputs WORK/cells/cells_a.parquet D G T N OUT/bakeoff/ganador.json WORK/final OUT/final` |
 | `reports/robustez/` | `python -m src.part4_robust MODE WORK/cells D G T N OUT/bakeoff/ganador.json OUT/final WORK/robust OUT/robust`, with `MODE` `extendido`, `b` and `sensibilidad` |
 
