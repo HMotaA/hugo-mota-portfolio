@@ -137,7 +137,8 @@ def test_the_model_has_no_term_that_lets_the_gap_differ():
 def test_the_range_on_part_4_is_for_the_first_groups(groups):
     text, t = page("docs/results-part4.md"), groups.set_index("group").loc[f.NONE]
     sensitivity = pd.read_csv(ROOT / "docs/checks/external-validation/sensitivity.csv")
-    assert "For the groups compared first, the survey's own figure runs from 0.34 to 0.68" in text
+    assert "For the groups compared first, the survey's own figure runs from 0.34 (non-citizens with no spouse" in text
+    assert "to 0.68 (people aged 26\u201359 in 2018, as counted)" in text
     low = sensitivity.query("survey == '2016-2019 pooled'")["undercount_recent"].min()
     assert math.isclose(round(low, 2), 0.34)
     assert "falls below that range, with or without an undercount." in text

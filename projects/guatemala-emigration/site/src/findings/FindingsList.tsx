@@ -43,12 +43,12 @@ export function FindingsList({ data }: { data: Findings }) {
     <div className="findings-list">
       <Finding title={typesTitle(data.tipos)} lines={typesLines(data.tipos)} doc="results-part3-municipios.md" />
       <Finding
-        title="Urban share: the firmest link, only suggestive"
+        title="Urban share: the firmest link, still only suggestive"
         lines={[
           "More urban municipalities had less emigration. This is only suggestive: part of it rests on one of the 18 departments, and it is an association, not a cause.",
           "Four 2002 conditions met the rule written before the results: an interval that does not reach “no effect” (an odds ratio of 1; below 1 means lower odds that someone left), and the same sign in at least 80% of 200 refits that each leave out 3 departments. Checks run after the results narrow them.",
-          "The table corrects for testing 12 conditions at once (Holm's method), but if associations differ by department, or neighbouring municipalities are alike, its intervals still let a false alarm through in 22% to 46% of simulations where the average association is zero, depending on how much of each is assumed.",
-          "Passing the check that lets neighbours resemble each other is weak support: in simulations where something unmeasured was behind the whole urban association, urban share still passed it in 91% to 100% of them for two kinds of unmeasured condition, and in 59% for a third with the first way of drawing them (computed after).",
+          "The table corrects for testing 12 conditions at once (Holm's method), but false alarms remain. If associations differ by department, or neighbouring municipalities are alike, its intervals still gave a false alarm in 22% to 46% of simulations where the average association is zero. The rate depends on how much of each is assumed.",
+          "Passing the check that lets neighbours resemble each other is weak support. We simulated places where something unmeasured was behind the whole urban association. Urban share still passed in 91% to 100% of those simulations for two kinds of unmeasured condition, and in 59% for a third, checked with only one of the two ways of choosing neighbours (computed after).",
           "The check on misread scans is weak: a simulated misread has to keep each column's printed total, and none of them changed a number the models use.",
         ]}
         doc="results-part2.md"
@@ -100,7 +100,7 @@ export function FindingsList({ data }: { data: Findings }) {
         </p>
         <p>
           No row is adjusted for a municipality's own past. With its 2002–2007 record held fixed, urban share keeps its association (20 points more urban: 13% lower odds, 8% to 17%),
-          the border distance halves and education changes sign (exploratory, from the same 2018 census).
+          the association with border distance is about half as strong on the log scale (odds ratio 0.769 instead of 0.596 per standard deviation) and the one with education changes sign (exploratory, from the same 2018 census).
         </p>
         <p>{urbanPeopleLine(data.parte4)}</p>
       </Finding>

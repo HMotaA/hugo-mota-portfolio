@@ -61,6 +61,10 @@
     "reports/tipos_municipios/full_cov_cuotas.csv": ["cuota_2018", "ic_inf", "ic_sup"]
   },
   "not_a_municipal_score": [
+    {"why": "The standard error of a ratio of men and women, all 18 departments together: not a prediction score.",
+     "tables": {
+       "docs/checks/matched-cohort/census.csv": ["log_error"],
+       "docs/checks/matched-cohort/intervals.csv": ["log_error"]}},
     {"why": "Made-up outcomes: no real answer is behind any score.",
      "tables": {
        "docs/checks/design-power/designs.csv": ["known_gain", "mean_gain", "mean_gain_se", "sd_gain"],

@@ -129,6 +129,13 @@ def test_wilson_by_hand(code: dict[str, ModuleType]) -> None:
     assert code["simulate"].wilson(5, 10) == pytest.approx((0.2366, 0.7634), abs=1e-4)
 
 
+def test_an_interval_and_its_p_value_by_hand(code: dict[str, ModuleType]) -> None:
+    c = code["common"]
+    t, z = c.interval(-0.3, 0.1, c.T17), c.interval(0.3, 0.1, c.Z)
+    assert list(t.values()) == pytest.approx([-0.3, 0.1, -0.5110, -0.0890, 0.00805], abs=5e-5)
+    assert list(z.values()) == pytest.approx([0.3, 0.1, 0.1040, 0.4960, 0.0027], abs=5e-5)
+
+
 def words(name: str) -> str:
     """Return a page as one line."""
     return " ".join(Path(name).read_text(encoding="utf-8").split())
@@ -214,9 +221,8 @@ def test_the_spatial_figures_are_the_simulation() -> None:
     third = f"{100 * 147 / 248:.0f}%"  # an independent recalculation of 2026-12-29, recorded in this check's README
     assert f"with a third, {third} with the first way." in words("README.md")
     assert f"in {third} with a third" in words("docs/model-card.md")
-    assert f"in {third} for a third with the first way of drawing them (computed after)" in words(
-        "site/src/findings/FindingsList.tsx"
-    )
+    one_way = "checked with only one of the two ways of choosing neighbours (computed after)"  # the Delaunay graph
+    assert f"in {third} for a third, {one_way}" in words("site/src/findings/FindingsList.tsx")
     assert f"passed in {third} (147 of 248;" in words("docs/checks/committee/README.md")
     assert f"in 147 of 248 ({third})" in words("docs/results-part2.md")
     page = words("docs/results-part2.md")
@@ -307,7 +313,8 @@ def test_the_gap_between_women_and_men_after_the_map() -> None:
     assert "b = 0.840, and the model expects" in words("docs/results-part4.md")
     said = f"women's odds are {after[0]} times men's, other listed traits equal; "
     said += "0.23 is the model's coefficient before the map."
-    assert f"Recalibration moves 0.23 to {after[0]}." in words("README.md")
+    outside = words("docs/checks/external-validation/README.md")  # the README links to it since 2027-01-01
+    assert f"The model gives 0.23; the recalibration map moves it to {after[0]}." in outside
     for page in ("docs/model-card.md", "docs/results-part4.md"):
         assert f"which come after the recalibration map, {said}" in words(page)
     for page in ("README.md", "docs/model-card.md", "docs/results-part4.md"):

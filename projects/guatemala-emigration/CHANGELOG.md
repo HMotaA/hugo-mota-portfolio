@@ -2,12 +2,108 @@
 
 Newest first. Every change gets an entry.
 
+## 2027-01-01: women and men, we no longer lean towards the US survey
+
+- **Dropped:** the pages said that on the gap between women and men we leaned towards the US survey, "a judgement". That was a judgement, not a result: our rule let only that survey set its verdict, but nothing tested that the survey is right.
+- **Why:** matching the census and the survey by age and years did not say which is right, and no outside source counts the same people as the census.
+- **Now every page says** what follows if the survey is right (a narrower gap than ours), what follows if it is not (a gap near ours, or wider), and that we cannot tell.
+- **Other sentences that took the survey as right** now say "if": in Parts 2 and 4, the data card, and the pages on bias, undercount, outside sources, matching and households that left whole. Committed rules and older entries here stay as they were.
+- **No number changed.**
+
+## 2027-01-01: the matched comparison and the reproduction page, read once more
+
+- **One wrong number** on the page of the [matched comparison](docs/checks/matched-cohort/README.md): with a design effect of 2.5 the odds ratio at ages 26–59 goes up to 0.89, not 0.88. The test had passed because another row held the same text; it now looks for the row by its name.
+- **"All at once" was too wide.** It left out the people whom households reported but did not describe. The row is now "Several at once", and the page says what share of those people would have to be women for the two sources to meet.
+- **Said where it was not:** that as counted the census has 2% to 12% more men than the survey; which rows are only in the CSV files; which files named in the rule are not in the repository.
+- **Reproduction page:** the choice of model and the 200 refits ran in parts, not as the single commands.
+- No other number, and no result or verdict, changed.
+
+## 2027-01-01: the reproduction page says what came back
+
+- **Results compared:** the commands that read the 2018 files ran in a clone, and `docs/REPRODUCE.md` now says what came back the same, what did not and why, and what was not made again. Until now it said that no result was compared.
+- **A missing step:** the command that writes `reports/part4_comparacion/` was not on the page.
+- **Times:** the two longest steps now have an estimate. No result changes.
+
+## 2027-01-01: nine sentences mended after a second look at the day's rewordings
+
+An AI reader that had not written them checked the 38 passages reworded today against their tables. Nine were mended:
+
+- **The gap map:** the model cannot tell "if any are real". The older words, "which are real", took for granted that some are. The Part 3 page now says that this caution was reworded after the blind reading.
+- **Women and men, Part 4:** the sentence on the women's rates now says that one outside source points the other way.
+- **Border distance:** the README said that it "halves". It now has the website's words, and both say that "half" is on the log scale.
+- **No model beat earlier emigration:** the website adds, as the README does, that this does not argue against a gain that comes only from conditions in combination.
+- **Dates on 2008:** "perhaps" from answers of "ten years ago", on two more pages.
+- **Two lines of this log:** whose share the 21.5% is, and that the AI readers' rule and answers are not in the repository.
+
+One test left a setting behind, so that later fits wrote into a committed log; it now cleans up. Another failed when a test before it had loaded a file of the same name; it now loads its own. No number and no result changed.
+
+## 2027-01-01: whether the census misses more women than men, said by source
+
+- **Part 4 page:** two sentences said that the women's rates are "probably" too low by more than the men's, and that the gap between men and women is "probably overstated". They now say what each source gives: by one US survey, yes; by most others it is not clear, and one gives a wider gap.
+- **Two pages behind it:** the count of people missing from the census says in its heading that it holds if the US survey is right, and the page on outside sources no longer takes for granted that the census misses women.
+- **Kept:** we still lean towards the US survey, and say that it is a judgement. **No number, no result and no verdict of a rule changed.**
+
+## 2027-01-01: sentences of the website that AI readers misread
+
+Three AI readers, playing a recruiter, a journalist and a researcher, read the page and answered 12 questions fixed before. They are not people. All three answered all 12 rightly, so the questions were too easy to rank anything. They also named the sentences they misread or read twice. Those are reworded, each checked against its table first. The rule, the questions and the answers are not in the repository.
+
+- **Said for the first time on the page:** that no model beat earlier emigration does not show that 2002 conditions do not matter. It argues against a large, simple gain, not against a small one, as the README says.
+- **Border distance:** "the border distance halves" now says that its association is about half as strong on the log scale, with both odds ratios, 0.769 and 0.596 per standard deviation.
+- **Dates on 2008:** the page gives a possible reason, that some households answered "ten years ago". It is a guess, and is said as one.
+- **Women and men:** the odds are followed by the share of women among the people listed with a year, 21.5%, so that one is not read as the other. Later that day the paragraph was made shorter, and this was said in fewer words.
+- **The gap map's step** opens with "places to look at, not findings". The map was not read blind again after that.
+- **Not changed:** the first screen. **No number, no result and no verdict of a rule changed.**
+
+## 2027-01-01: the website's printed sheets, looked at one by one
+
+The website, which is not online, was printed to PDF in ten states, on A4 and Letter, upright and sideways, from light and dark, and the sheets were looked at as pictures. Mended:
+
+- **The map, its key and its caution stay on one sheet.** On A4 the key and the caution stood on the next one. Sideways, the steps' narrow column no longer leaves two sheets nearly empty.
+- **Tables keep their caption, head and first rows together,** and no last row stands alone.
+- **Links print their address;** buttons that only work on a screen are not printed; the words for a picked department no longer cover the key's title.
+- **On screen:** at 400% zoom the map was under 100 pixels high, because a style rule never matched; it now uses the screen. In Windows' high contrast, names beside the map, the key's darkest colours and the current step can be seen.
+- **No word of the page, no number and no data file changed.** The numbers on paper were compared with the screen and the data files: no difference.
+
+Left as it was: paper shows the map of the step in view, not all five, and only the recorded answer that is open.
+
 ## 2027-01-01: two commands of the reproduction page, and the local Linux test
 
 - **Household types:** the command in `docs/REPRODUCE.md`, run as written, would also have calculated and saved the emigration shares of the 4 set-aside departments. A step now keeps their rows out first. The published file never had them.
 - **Part 4, the choice of model:** its command saved the folds in a folder that the next two commands don't read. It now uses the one they do, in a fresh clone.
 - `tests/test_reproduce_2018.py` checks both. No result changes.
 - **The Linux test** (`scripts/clean-test/`): two runs can no longer start together after one has died, and closing the terminal stops the run.
+
+## 2027-01-01: bugs planted in the R code, and the seven untested scripts (branch test/gtm-mutation-2)
+
+- **Why:** the second round left two gaps: no bug was planted in R, and seven scripts that were run once stayed without a test.
+- **R, 40 bugs** by the same rule and a seed fixed first (20270102): 18 in the five fitting scripts of `src/` and 22 in scripts of `docs/checks/`. Before the draw, each script got a known answer: a second program in Python on made-up data, or the script's own published table.
+- **Result:** 34 were caught and 6 were not. The tests we already had caught 15 of the 18 in `src/`; no test ran the other scripts. Of the 6, four cannot change a result. The other two, a search cut one round short and a table rounded to three decimals, now have a test that fails on the bug.
+- **The seven scripts** now have tests on small made-up files, and the bug each had let through is caught.
+- **Their published figures were computed again with separate code.** Nothing that is calculated differs. The simulated ones agree within the noise of a new draw.
+- **New test files:** `tests/test_r_known_answers.py`, `tests/test_r_reruns.py` and `tests/test_one_off_checks.py`, with the second program in `tests/mixed_models.py`. Those that need R are skipped where R is missing.
+- **No published number changed.**
+
+## 2027-01-01: bugs planted to test the tests, second round (branch test/gtm-mutation-2)
+
+- **What it is:** mutation testing again, by a rule and a seed (20270101) written before any bug was planted. 185 bugs, one at a time: 75 in `src/` and `scripts/` files that the first round did not touch or that changed since, 75 in scripts of `docs/checks/` and 35 in the website's code.
+- **Result:** 111 were caught and 74 were not. Of the 35 in the website's code, 32 were caught, two of them only in the browser.
+- **The 74:** 27 could have made a published number or table wrong, and now have a test that fails on the bug and passes on the code: 21 new tests and new checks in two older ones. 25 cannot change a result, 8 stop the program, and 7 change something else, such as a seed.
+- **Left without a test:** 7, in scripts that were run once. They need the 2018 files, private tables or saved simulations. In them only the written-out output can be checked, not the code.
+- **No mistake was found in the code,** and no published number changed. One note: the chance behind the band of moving draws, 0.195446 in the rule of 18 December, is 0.195236 with the cells corrected on 25 December. The band, 22 to 58, is the same.
+
+## 2027-01-01: a shorter paragraph on women and men
+
+- **On the README and the website** the paragraph held eight comparisons. It now gives the census figure, one source on each side of it, our judgement, and what stays open. Both also say that the figures are odds, not shares, with the share of women, 21.5%, because readers had taken one for the other; that other sources lie close to the census; and that all this was added after the results.
+- **Nothing is lost:** every figure taken out is on the [page of sources](docs/checks/external-validation/README.md), one click away. A test checks that, and the length.
+- **One more guard:** two tables of the matched comparison may hold only their present rows, all 18 departments together. A test fails if a row for one department is added.
+- **No number and no verdict changed.** We still lean towards the US survey, as a judgement.
+
+## 2027-01-01: the census and the US survey, matched by age and years
+
+- **The question:** an AI referee asked whether the census lists so few women only because it and the US survey count people of other ages and years. A new check, [matched-cohort](docs/checks/matched-cohort/README.md), sets both on the same people: left or entered in 2008–2017, same ages in 2018. Exploratory, after the results; its rule was written first.
+- **The answer:** matching does not close the gap. At ages 26–59 women are 21.2% in the census and 45.4% in the survey; at 10–59, 20.8% and 42.5%. Which source is right can't be told.
+- **Two ranges now name their groups.** "0.10 to 0.59" (README, website) and "0.34 to 0.68" (Part 4) left out the highest figure; matched adults aged 26–59 give 0.71. (The first was taken out later that day, see the entry above.)
+- **No verdict of a rule, and no number published before, changed.**
 
 ## 2027-01-01: the whole study read once more for what each sentence claims
 

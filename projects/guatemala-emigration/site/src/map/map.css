@@ -288,6 +288,28 @@
   .map-picked {
     stroke: Highlight;
   }
+
+  .map-name-sea {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+
+  .map-leader {
+    stroke: CanvasText;
+  }
+
+  .map-leader-edge {
+    stroke: Canvas;
+  }
+
+  /* The darkest and the palest colours of the key are close to a page of their own kind. */
+  .map-legend-swatch {
+    outline: 1px solid CanvasText;
+  }
+
+  .map-body .map-steps > li[aria-current="step"] {
+    border-inline-start-color: Highlight;
+  }
 }
 
 .map-steps {
@@ -363,7 +385,7 @@
   }
 
   /* With no text to leave room for, the map may use the screen's height. */
-  .map-pin > .map-stage {
+  .map-pin .map-stage {
     max-height: 80vh;
   }
 }

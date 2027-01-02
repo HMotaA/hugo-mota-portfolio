@@ -134,7 +134,7 @@ household tables, Part 4, the checks on Part 4 and on municipal history, and to 
 | `VIVIENDA_BDP.csv` (dwellings: a type check and the earth-floor indicator) | `235f0e8f1d3f95c06553a38c2c5c1ad67b5565b2f3fe97bafbe2898235f0005f` | no; INE's is `9c9bd9b17043a1c79bdf487fc6c53ecac6eec63c42bdf1d14b161a49a7b92422` |
 
 **The commands that read them.** `RAW` is the folder that holds them, `X` is `data/crosswalk/crosswalk_2018_to_2002.csv`, `N` is `config/test_departments.json`; `D`, `G`, `T` and `OUT` are as above, and
-`WORK` is another folder outside the repository. On 2027-01-01 each was started in a clone without the files, to see that the arguments are right and that it stops at the missing file. No result was compared.
+`WORK` is another folder outside the repository. On 2027-01-01 all of them ran in a clone with the study's copy of the files, except that the choice of model and the 200 refits were run in parts, with the same functions. Every file came back with the same bytes, except `cuotas.csv` of the household types: the ends of its intervals moved by at most 0.0012, because their seeds depend on how many groups the run holds, and the study's run held the set-aside departments too. `reports/robustez/sin_reagregar_*` was not made again. Run one after another, the choice of model would take about 5 hours and the 200 refits about 8 (estimated from single fits). In that run the folds, the maps and the refits were shared among up to 10 processes, with the same functions.
 
 | For | Command, in this order |
 |---|---|
@@ -143,7 +143,7 @@ household tables, Part 4, the checks on Part 4 and on municipal history, and to 
 | `reports/emigrantes/` | `python -m src.emigrant_tables RAW/MIGRACION_BDP.csv N OUT`, `python -m src.emigrant_years RAW/MIGRACION_BDP.csv OUT/emigrantes_departamento_anio.csv` |
 | `reports/remesas/` | `python -m src.remittances RAW/HOGAR_BDP.csv X N OUT` |
 | Part 4, the cells | `python -m src.person_years RAW X WORK/cells` |
-| Part 4, the choice of model | `python -m src.part4_bakeoff WORK/cells/cells_a.parquet D G T N sealed/part4/bakeoff OUT/bakeoff`, from the project folder of a fresh clone, never in a folder that already has a `sealed/`: the next two commands read the folds in `sealed/part4/bakeoff` and nowhere else (git ignores `sealed/`) |
+| Part 4, the choice of model | `python -m src.part4_bakeoff WORK/cells/cells_a.parquet D G T N sealed/part4/bakeoff OUT/bakeoff`, then `python scripts/part4_scores.py OUT/bakeoff OUT/comparacion` for `reports/part4_comparacion/`, from the project folder of a fresh clone, never in a folder that already has a `sealed/`: the next two commands read the folds in `sealed/part4/bakeoff` and nowhere else (git ignores `sealed/`) |
 | `reports/probabilidades/` | `python -m src.part4_outputs WORK/cells/cells_a.parquet D G T N OUT/bakeoff/ganador.json WORK/final OUT/final` |
 | `reports/robustez/` | `python -m src.part4_robust MODE WORK/cells D G T N OUT/bakeoff/ganador.json OUT/final WORK/robust OUT/robust`, with `MODE` `extendido`, `b` and `sensibilidad` |
 

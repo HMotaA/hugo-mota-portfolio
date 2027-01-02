@@ -111,6 +111,7 @@ def test_main(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.Ca
     assert json.loads((out / "ganador.json").read_text(encoding="utf-8")) == summary
     assert all(99 not in c[1] and 99 not in c[2] for c in calls)
     assert summary["departamentos"] == 4 and summary["celdas"] == len(cells)
+    assert (summary["persona_anios"], summary["eventos"]) == (int(cells["py"].sum()), int(cells["ev"].sum()))
     assert summary["recalibrados"] == ["boosting"]
     comp = pd.read_csv(out / "comparacion.csv")
     assert comp[["modelo", "version"]].values.tolist() == [["logistica", "original"], ["boosting", "original"],

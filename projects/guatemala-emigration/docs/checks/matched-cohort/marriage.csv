@@ -1,0 +1,13 @@
+reading,men,women_share
+as counted,no husband left out,0.3644
+as counted,all husbands left out,0.4052
+as counted,husbands married by entry left out,0.3873
+average undercount,no husband left out,0.3426
+average undercount,all husbands left out,0.3824
+average undercount,husbands married by entry left out,0.365
+newcomers missed most,no husband left out,0.3045
+newcomers missed most,all husbands left out,0.3422
+newcomers missed most,husbands married by entry left out,0.3257
+"newcomers missed most, 10% on average",no husband left out,0.3276
+"newcomers missed most, 10% on average",all husbands left out,0.3667
+"newcomers missed most, 10% on average",husbands married by entry left out,0.3495

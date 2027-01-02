@@ -57,7 +57,7 @@ describe("Desk", () => {
     expect(container.querySelector(".desk-lead")?.textContent).toBe(
       "Not a live assistant: these 12 answers were recorded from the one sealed run of the study's assistant (a local AI model, run once on questions kept closed until then), which missed 4 of the 7 " +
         "bars set before it ran (missed: exact numbers, right sources, following the wording rules and a valid answer format every " +
-        "time). Always refusing would have passed four of the seven. A fault in the program may explain some of the 5 answers without a valid format. The answers shown come from the 60 of 80 that passed every automatic check; the 20 that failed are not shown. Answers marked “Reworded” have field names and queries put in plain words, sometimes in the question too. The full " +
+        "time). That is a low score: a program that refused every question would have passed four of the seven. A fault in the program may explain some of the 5 answers without a valid format. The answers shown come from the 60 of 80 that passed every automatic check; the 20 that failed are not shown. Answers marked “Reworded” have field names and queries put in plain words, sometimes in the question too. The full " +
         "run and its scores are in the agent results, and the exact recorded text is in the data file.",
     );
     expect(screen.getByRole("link", { name: "the data file" }).getAttribute("href")).toBe("/data/mesa.json");

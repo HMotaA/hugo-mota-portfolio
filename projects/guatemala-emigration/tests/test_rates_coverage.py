@@ -82,6 +82,20 @@ def test_missing_interval_is_a_miss(ours: Any) -> None:
     assert rd.covers(ends, np.ones(3)).tolist() == [False, False, True]
 
 
+def test_the_table_has_every_crossing(ours: Any) -> None:
+    """Crossings 1 to 7 together, then each one that has groups; 8 is by department and never joins them."""
+    rd = ours("read")
+    rng = np.random.default_rng(2)
+    rates = np.exp(-6 + 0.1 * rng.standard_normal((50, 4)))
+    names = ("new", "old", "seen", "new_sd", "new_jack", "seen_jack", "new_lo", "new_hi", "old_lo", "old_hi")
+    got = dict.fromkeys(names, rates) | {"seen": rates * 1e5, "new_lo": rates * 0.8, "new_hi": rates * 1.25}
+    got |= {k: np.full((50, 4), 0.1) for k in ("new_sd", "new_jack", "seen_jack")}
+    got |= {"old_lo": rates * 0.9, "old_hi": rates * 1.1}
+    t = rd.table(got, {"true": np.full(4, np.exp(-6))}, np.full(4, 1e5), np.array([1, 1, 7, 8]), (18, 9.65))
+    groups = t[t["interval"] == rd.PUBLISHED].drop_duplicates("crossing").set_index("crossing")["groups"]
+    assert {k: int(groups[k]) for k in ("1 to 7", "1", "7", "8")} == {"1 to 7": 3, "1": 2, "7": 1, "8": 1}
+
+
 @pytest.fixture
 def small(ours: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Any, Any]:
     """Return the engine and a made-up design: 6 departments, 5 municipalities each, 60 trait mixes."""

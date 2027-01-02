@@ -57,7 +57,7 @@ export function deskLine(desk: Desk): string {
   const bars = missedBars(desk.nota);
   const run = `Not a live assistant: these ${desk.respuestas.length} answers were recorded from the one sealed run of the study's assistant (a local AI model, run once on questions kept closed until then)`;
   const names = listWords(desk.barras_fallidas.map((b) => BAR_WORDS[b] ?? b));
-  const missed = bars ? `, which missed ${bars[0]} of the ${bars[1]} bars set before it ran (missed: ${names}). Always refusing would have passed four of the seven. A fault in the program may explain some of the 5 answers without a valid format` : "";
+  const missed = bars ? `, which missed ${bars[0]} of the ${bars[1]} bars set before it ran (missed: ${names}). That is a low score: a program that refused every question would have passed four of the seven. A fault in the program may explain some of the 5 answers without a valid format` : "";
   const reworded = desk.respuestas.filter((a) => plainText(a.question) !== a.question).length;
   const questions = reworded > 0 ? ", sometimes in the question too" : "";
   return `${run}${missed}. The answers shown come from the 60 of 80 that passed every automatic check; the 20 that failed are not shown. Answers marked “Reworded” have field names and queries put in plain words${questions}.`;

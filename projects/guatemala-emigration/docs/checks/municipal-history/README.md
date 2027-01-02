@@ -22,7 +22,7 @@ It is a same-source benchmark, not a forecast that could have been made. It show
 
 2,835,795 households. 34,997 have someone who left in 2002-2007, 108,601 in 2008-2018 and 9,320 in both. In 26 municipalities fewer than 10
 households have an earlier departure, so their history is noisy. The household counts and both outcome counts equal the study's in every municipality.
-Dated departures jump in 2008 (11,122, against 5,977 in 2007 and 4,995 in 2009), probably because people round to "ten years ago" (`years_total.csv`).
+Dated departures jump in 2008 (11,122, against 5,977 in 2007 and 4,995 in 2009), perhaps because people round to "ten years ago" (`years_total.csv`).
 
 ## Prediction (18 held-out departments)
 
@@ -110,7 +110,7 @@ A fresh agent tried to break the finding; it stands, with weaker words. Its scri
 - **Concentration:** the gain is 1.22 to 1.53 without any one department, 0.79 without the three that carry most of it and 0.57 without five.
 - **"Harsh" is not a ceiling:** if places listed 9% to 91% of their emigrants, with a quarter of the dates wrong, the median false gain would be 1.22 (`map.csv`).
 - **Conditions beside history:** the same simple model with history and all 12 conditions misses by 1.46.
-- **Urban share, in a rough linear model** (printed by `hostile_review.py`, not saved, like the 1.53 above)**:** −0.19 with history, −0.14 with 2002 household size too, and −0.07 if history were only half reliable.
+- **Urban share, in a rough linear model** (printed by `hostile_review.py`, not saved)**:** −0.19 with history, −0.14 with 2002 household size too, and −0.07 if history were only half reliable.
 
 ## Harder tests (2026-12-26, computed after)
 

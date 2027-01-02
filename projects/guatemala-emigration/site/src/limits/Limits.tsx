@@ -47,8 +47,8 @@ export function Limits() {
       <h3>How it was built</h3>
       <p className="limits-lead">
         The study&apos;s own audit of 26 December 2026 found each rule it checked committed before its results, and lists
-        the exceptions. The order of commits cannot show a run that was made and not committed, and for
-        11 later checks (26 to 29 December) and those since then the public history cannot show which came first, the
+        the exceptions. The order of commits (saved versions) cannot show a run that was made and never saved. For
+        11 later checks (26 to 29 December) and those since then, the public history cannot show which came first, the
         rule or the result. Later changes are dated
         amendments, and results computed afterwards are labelled as such.
       </p>

@@ -1,0 +1,33 @@
+age_2018,bound,ratio
+26-59,main,0.3234
+26-59,"11% went elsewhere, all men",0.3777
+26-59,"11% went elsewhere, all women",0.1508
+26-59,"3% went elsewhere, all men",0.3357
+26-59,"3% went elsewhere, all women",0.2792
+26-59,22 departments,0.3327
+26-59,people with no year added,0.3378
+26-59,only the women with no year added,0.3765
+26-59,"left 2007-2016, census",0.3186
+26-59,"left 2009-2018, census",0.32
+26-59,"without 2008, both",0.3196
+26-59,"ages one year lower, census",0.3227
+26-59,"ages one year higher, census",0.3247
+26-59,survey at the level of its four years,0.342
+26-59,returns of 2017-2018 added to both,0.3881
+26-59,"all at once: newcomers missed most, 11% elsewhere all men, women with no year, four years",0.5955
+10-59,main,0.3561
+10-59,"11% went elsewhere, all men",0.4156
+10-59,"11% went elsewhere, all women",0.1625
+10-59,"3% went elsewhere, all men",0.3697
+10-59,"3% went elsewhere, all women",0.3065
+10-59,22 departments,0.3664
+10-59,people with no year added,0.367
+10-59,only the women with no year added,0.3924
+10-59,"left 2007-2016, census",0.3486
+10-59,"left 2009-2018, census",0.3582
+10-59,"without 2008, both",0.3645
+10-59,"ages one year lower, census",0.3568
+10-59,"ages one year higher, census",0.3552
+10-59,survey at the level of its four years,0.3767
+10-59,returns of 2017-2018 added to both,0.3852
+10-59,"all at once: newcomers missed most, 11% elsewhere all men, women with no year, four years",0.6302

@@ -2914,9 +2914,15 @@ SHARPER = cell(
 )
 say(
     FOURTH,
-    "For the groups compared first, the survey's own figure runs from {} to {} with the group and the undercount",
+    "For the groups compared first, the survey's own figure runs from {} (non-citizens with no spouse there, "
+    "2016\u20132019, if newcomers are missed most) to {} (people aged 26\u201359 in 2018, as counted)",
     SHARPER,
     cell("docs/checks/external-validation/sex.csv", "implied_or", 2, source="ACS 2018, the same, aged 26-59"),
+)
+say(
+    FOURTH,
+    "Matched to the census by age and years, those aged 26\u201359 give {}:",
+    cell("docs/checks/matched-cohort/comparison.csv", "implied_from_model", 2, age_2018="26-59", reading="as counted"),
 )
 say(FOURTH, "The {} is an assumption: it borrows undercount rates", SHARPER)
 

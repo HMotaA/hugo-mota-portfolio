@@ -73,8 +73,13 @@ describe("Manifest", () => {
     const note = container.querySelector(".sex-gap");
     expect(lead?.nextElementSibling?.nextElementSibling).toBe(note);
     expect(note?.textContent).toContain("Fewer women than men left, by an uncertain margin.");
-    expect(note?.textContent).toContain("give 0.10 to 0.59: a wider gap or a narrower one.");
-    expect(note?.textContent).toContain("(0.45 or 0.59; groups chosen after the figures were read), a judgement.");
+    expect(note?.textContent).toContain(
+      "0.10 for people returned from the US, 0.71 for adults aged 26–59 in the US survey, ages and years matched.",
+    );
+    expect(note?.textContent).toContain("If the survey is right, the gap is narrower; if not, perhaps near ours or wider. We cannot tell which. Size and cause stay open (added after the results).");
+    expect(note?.textContent).toContain("These are odds, not shares: women were 21.5% of those listed with a year.");
+    expect(note?.textContent).toContain("Three other sources, and one group in that survey, lie close to the census (0.25 to 0.31).");
+    expect((note?.textContent ?? "").split(/\s+/).length).toBeLessThanOrEqual(125);
     expect(note?.querySelector("a")?.getAttribute("href")).toBe(SEX_GAP_SOURCE);
     expect(SEX_GAP_SOURCE).toMatch(/docs\/checks\/external-validation\/README\.md$/);
     expect(note?.nextElementSibling?.className).toBe("size-warning");

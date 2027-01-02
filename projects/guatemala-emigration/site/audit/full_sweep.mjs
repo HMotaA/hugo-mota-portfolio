@@ -123,9 +123,9 @@ for (const [width, height] of WIDTHS) for (const colorScheme of SCHEMES) {
   const top = dated.reduce((a, b) => (T.years.total[b] > T.years.total[a] ? b : a));
   const says = [
     [0, [T.board.rows[0].name + " is highest", `${T.board.rows[0].share}%`, `${T.board.national}% in all published municipalities`]],
-    [1, [N(sum(dated)), `${((100 * sum(dated.filter((y) => y >= "2013"))) / sum(dated)).toFixed(1)}% left in 2013 to 2018`]],
+    [1, [N(sum(dated)), `${((100 * sum(dated.filter((y) => y >= "2013"))) / sum(dated)).toFixed(1)}% of them left in 2013 to 2018`]],
     [2, T.board.rows.slice(0, 3).map((d) => `${d.name} ${d.share}%`)],
-    [3, [`largest year is ${top}, with ${N(T.years.total[top])}`, `${N(T.years.total.no_declarado)} more have no declared year`]],
+    [3, [`largest year of leaving is ${top}: ${N(T.years.total[top])} people`, `Another ${N(T.years.total.no_declarado)} have no declared year`]],
     [4, [`${kinds("more").length} municipalities more`, `${kinds("less").length} less and ${kinds("none").length} no clear gap`, `${kinds("hidden").length} are hatched`]],
     [5, [`${Object.values(T.gaps).filter((g) => g.test).length} of the ${Object.keys(T.gaps).length} municipalities of 2002 are in the 4 departments`]],
   ];

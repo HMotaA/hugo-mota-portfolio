@@ -42,6 +42,7 @@ FIXED = {
     "15\u201329": "an age group",
     "15\u201324": "an age group",
     "10\u201359": "an age group",
+    "26\u201359": "an age group",
     "5-year": "the width of the age bands",
     "20-point": "the unit of the urban association",
     "20 points": "the unit of the urban association",

@@ -1,10 +1,12 @@
-# Do households that left whole explain why the census lists so few women?
+# Do households that left whole explain why the census lists fewer women than a US survey counts?
 
 Rule: `RULE.md`, committed at 7fb98f7f on the author's computer (public copy made on 2026-12-28; the public history was condensed, so it cannot show that order, [why](../../../CHANGELOG.md#2026-12-27-about-this-days-history)) before any new figure was looked up; amendments 1 and 2 (public copies made the same day) came after some figures were read and before the script was written.
 Amendments 3 and 4 (2026-12-31) came after every result. Descriptive, computed after the study's results.
 Associations, never causes. Sources read 2026-12-26. Marks: **[R]** read from a source, **[C]** computed here, **[A]** assumed.
 
 ## Answer
+
+**This page asks what follows if the US survey is right.** If it is not, the counts of missing women and men below do not hold, and there may be no such difference to explain. Which source is right, we cannot tell (added 2027-01-01).
 
 **By the rule fixed in advance the verdict is "cannot tell".** If the US survey misses newcomers more often, whole households could be enough: they reach its share in 44% to 97% of draws with the survey of 2018. In the other two readings, in 0% to 15%. With four years pooled, in 72% to more than 99%, and in 0% to 27%.
 Each range runs from the middle count of such families to the most, over both census bases ([the test](#the-test)).
@@ -14,7 +16,7 @@ That assumption, borrowed from Mexicans, is also the one behind 0.34, the lowest
 **the verdict is still "cannot tell"**, and no verdict on any other reason changes. But the pooled years are somewhat kinder to whole households than 2018 alone, the year with the most women. [Both are below](#the-same-test-with-four-survey-years-pooled).
 The figures on this page are for 2018 unless they say pooled.
 
-1. **How many are missing.** People aged 10-59 who left since 2008 and lived in the United States in 2018 [C]:
+1. **How many are missing, if the US survey is right.** People aged 10-59 who left since 2008 and lived in the United States in 2018 [C]:
 
    | | Women | Men | Women's share |
    |---|---|---|---|
@@ -32,7 +34,7 @@ The figures on this page are for 2018 unless they say pooled.
    Only if the survey misses newcomers more often (35%) is it enough.
 4. **Leaving together is not supported by the dates.** Departure by stages stays possible. Few arrests of families are recorded before 2014, and we see no smaller loss of women among those who left up to 2012 than later.
 
-**How sure:** in five of the six readings below, most of the missing are women, with 2018 and with the pooled years (there one of the five is only 51%). At the size of the 2019 survey, in four (one only 53%). That speaks against whole households as the only reason, but does not settle it. Not known: how many Guatemalan households left whole. We found no source that counts them.
+**How sure, if the survey is right:** in five of the six readings below, most of the missing are women, with 2018 and with the pooled years (there one of the five is only 51%). At the size of the 2019 survey, in four (one only 53%). That speaks against whole households as the only reason, but does not settle it. Not known: how many Guatemalan households left whole. We found no source that counts them.
 
 **What could overturn this.** Three things, none measured for Guatemala:
 
@@ -129,7 +131,7 @@ How far each moves women's share, from 22.6% towards the survey's 41.5% (18.9 po
 
 - **Women who joined a husband** are in the first row if his household is gone and in the second if it is still there. No public table separates them.
 - **Not tested** (added 2027-01-01): the rule asked, for each reason, what it predicts and whether public data agree. For three reasons (the survey misses more men, other destinations, 18 departments instead of 22) no prediction was tested.
-- **Is any reason needed?** None is shown to be: the second has no known limit, so it could fill the gap alone in arithmetic. Several together are the simplest reading, but that is a judgement.
+- **Is any reason needed?** If the survey is wrong, perhaps none. If it is right, none is shown to be: the second has no known limit, so it could fill the gap alone in arithmetic. Several together are the simplest reading, but that is a judgement.
 
 ## The two checks on left whole
 
@@ -145,7 +147,7 @@ with an emigrant (0.65, 0.21 to 0.87). There is room for many households that le
 
 **Changed on 2026-12-28.** This page offered "probably not all", which is stronger than its own verdict. The change log keeps the old sentence. Wherever the gap between men and women is stated:
 
-> **"Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018), 0.29 in the published rates (2008–2017). One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there (groups chosen after the figures were read). But in 2018 people living there without a spouse, partner, parent or child give about 0.25, close to the census (exploratory, one survey year; living so may itself select men). Border arrests, returns from Mexico and a remittance survey, each taken whole, do not clearly: 0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference."**
+> **"Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018), 0.29 in the published rates (2008–2017). One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there (groups chosen after the figures were read). But in 2018 people living there without a spouse, partner, parent or child give about 0.25, close to the census (exploratory, one survey year; living so may itself select men). Border arrests, returns from Mexico and a remittance survey, each taken whole, do not clearly: 0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. If the US survey is right, the gap is narrower than ours; if not, it may be near ours, or wider. Which source is right, we cannot tell: the survey counts people living there, arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference."**
 
 What may be added, with its base: at the Mexican mix by sex, whole households would have to be 31% to 59% of emigrants, against 10% to 15% (depending on the ages counted) in a three-year Mexican survey. That speaks against them as the only reason; it does not rule them out. With the four years pooled, 28% to 55%.
 

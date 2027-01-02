@@ -8,7 +8,7 @@ Development departments only (266 municipalities, 18 departments). No sealed fil
 
 | Objection | Verdict | What decides it |
 |---|---|---|
-| 1. Finding 2 is not adjusted for a municipality's own past | **confirmed** | with it, urban share −0.18 (−0.25 to −0.10), border distance −0.26 (half), education −0.09 (sign changes) |
+| 1. Finding 2 is not adjusted for a municipality's own past | **confirmed** | with it, urban share −0.18 (−0.25 to −0.10), border distance −0.26 (about half as strong), education −0.09 (sign changes) |
 | 2. A small uneven undercount undoes the urban interval | **confirmed** | the interval to quote includes 0 at 3% (−0.38 to +0.03), and already at 1% |
 | 3a. "Holds with a spatial term" is weak support | **confirmed, and stronger than the reviewer said** | it holds in 100% of simulations where a patchy missing condition makes the whole gap, and in 93% where a smooth one does |
 | 3b. "Losing there" is weak evidence against the others | **declined** | a true border association is lost in 37%, but a true earlier-emigration one in 4%; the rule asked for 20% in both |

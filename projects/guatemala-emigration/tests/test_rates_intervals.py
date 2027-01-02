@@ -191,6 +191,26 @@ def test_the_curve_is_the_rate_near_its_middle(small: tuple[Any, Any]) -> None:
     assert pytest.approx(logs[:, 1:] - logs[:, :1], abs=2e-3) == curve.gap(at, to).T
 
 
+def test_the_curve_follows_every_trait(small: tuple[Any, Any], tmp_path: Path) -> None:
+    """The first trait (women) has code 0 and the reference -1: each sex moves as it should."""
+    student, _ = small
+    with np.load(tmp_path / "cells.npz") as saved:
+        made = dict(saved)
+    for mix, woman in ((0, -1), (1, 0)):  # the first two trait mixes: men and women of 10 to 14 in 2008
+        made["codes"][mix::60, :3] = [woman, -1, -1]
+    np.savez(tmp_path / "cells.npz", **made)
+    d = student.Design(tmp_path / "cells.npz", tmp_path)
+    main = (d.rows["crossing"] == 1).to_numpy() & (d.py_g > 0)
+    assert main.sum() == 2
+    middle = np.r_[-6.5, np.zeros(41)]
+    to = np.tile(middle, (1, 1))
+    to[0, 1] = 0.05
+    gap = student.Curve(d, middle, main).gap(middle, to)[0]
+    logs = np.log(d.rates(np.vstack([middle, to]), np.zeros(2), np.ones(2))[main])
+    assert gap == pytest.approx(logs[:, 1] - logs[:, 0], abs=2e-3)
+    assert sorted(gap) == pytest.approx([0, 0.05], abs=2e-3)
+
+
 def test_readme_prints_the_tables_numbers() -> None:
     """The four tables by setting are coverage.csv's, and the verdict is the one that the rule gives."""
     t = pd.read_csv(HERE / "coverage.csv").set_index(["truth", "interval", "setting"])

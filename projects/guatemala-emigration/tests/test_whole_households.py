@@ -139,7 +139,9 @@ def test_every_page_carries_the_verdict_of_the_rule(name, table):
     """The rule says "cannot tell", so no page may say more."""
     text = " ".join((HERE.parents[2] / name).read_text(encoding="utf-8").split())
     said = f"We {a.verdict(table)} whether households that left whole explain the difference."
-    assert said in text
+    short = name in ("README.md", "site/src/manifest/ManifestTable.tsx")  # shortened on 2027-01-01
+    assert ("Size and cause stay open (added after the results)." if short else said) in text
+    assert not short or "left whole" not in text
     assert said in words()
     assert name.startswith("site/") or "whole-households" in text
 

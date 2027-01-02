@@ -33,6 +33,20 @@ test("at 320x256 every map step's text can be scrolled into view uncovered", asy
   expect(over).toBe(0);
 });
 
+// Where the map scrolls away it may use the screen's height (map.css); it stayed about 50 px high at 400% zoom (2027-01-01).
+for (const [w, h] of [[320, 256], [320, 200], [640, 340]] as const) {
+  test(`at ${w}x${h} the map that scrolls away is as large as the screen lets it be`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto("/");
+    await expect(page.locator("svg.map-stage")).toBeVisible();
+    expect(await page.locator(".map-pin").evaluate((el) => getComputedStyle(el).position)).toBe("static");
+    const box = await page.locator("svg.map-stage").boundingBox();
+    const room = Math.min(0.8 * h, (box?.width ?? 0) * 0.6);
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(room - 1);
+    expect(box?.height ?? 0).toBeLessThanOrEqual(0.8 * h + 1);
+  });
+}
+
 for (const [w, h] of [
   [375, 667],
   [375, 812],

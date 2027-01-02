@@ -63,7 +63,8 @@ Four conditions passed the first rule; later checks narrow them:
 | Distance to the Mexican border | lower | does not survive | loses its signal | no |
 
 - **Not adjusted for a municipality's own past.** With its 2002–2007 record held fixed (exploratory, 2018 census),
-  the urban share keeps its association (20 points more urban: 13% lower odds, 8% to 17%), the border distance halves and education changes sign.
+  the urban share keeps its association (20 points more urban: 13% lower odds, 8% to 17%), the association with border distance is about half as strong on the log scale
+  (odds ratio 0.769 instead of 0.596 per standard deviation) and the one with education changes sign.
 - **What the table cannot rule out:** an unmeasured condition could explain the whole urban gap. In [simulations](docs/checks/committee/README.md)
   with two such conditions, the urban share still passed the spatial check, with neighbours drawn in two ways, 91% to 100% of the time; with a third, 59% with the first way. If associations differ by department, or neighbours are alike, the Holm
   column, built on the published intervals, reports a finding in 22% to 46% of simulations where the average association is zero; [the rate depends on the spread assumed and on how alike neighbours are](docs/checks/holm-spread/README.md).
@@ -104,11 +105,7 @@ The type with the largest households, one of 3, had an emigrant in 7.2% of them 
 
 People still abroad in 2018 ([Part 4](docs/results-part4.md)).
 
-- **Fewer women than men left, by an uncertain margin** (computed after). Among people whom households listed as having left and still being
-  abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018). Outside sources, which do not count the same people, give 0.10 to 0.59: a wider gap or a
-  narrower one. We lean towards the US survey, which gives a narrower gap (0.45 or 0.59; groups chosen after the figures were read), a judgement. But in the US survey of 2018, Guatemalans aged 10–59 who had entered since 2008 and lived without a spouse, partner, parent or child give about 0.25, close to the census (exploratory, one survey year; living so may itself select men). We cannot tell whether
-  households that left whole explain the difference. These are odds, not shares: women were
-  20.7% of listed emigrants aged 10–59 (2008–2017). Recalibration moves 0.23 to 0.29. ([Sources](docs/checks/external-validation/README.md), [households](docs/checks/whole-households/README.md))
+- **Fewer women than men left, by an uncertain margin** (computed after). Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018). These are odds, not shares: women were 21.5% of those listed with a year. Outside sources count different people, and disagree: 0.10 for people returned from the US, 0.71 for adults aged 26–59 in the US survey, ages and years matched. Three other sources, and one group in that survey, lie close to the census (0.25 to 0.31). If the survey is right, the gap is narrower; if not, perhaps near ours or wider. We cannot tell which. Size and cause stay open (added after the results). ([Every source and figure](docs/checks/external-validation/README.md), [households](docs/checks/whole-households/README.md), [matching](docs/checks/matched-cohort/README.md))
 - **Households in the census of 2002 reported a larger share of women** (added 2026-12-30, after the results, from outside sources; no result changes): 42.6% of the 276,215 emigrants reported,
   against 21.5% of the 150,278 in our 2018 tables (18 departments, left in 2008–2018; UNDP gives 22.5% for all 22,
   2002–2018). The two forms ask different questions, so the shares cannot be subtracted. Four readings, which can combine, are open and we choose none:

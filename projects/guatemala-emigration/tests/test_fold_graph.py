@@ -137,7 +137,11 @@ def test_the_public_pages_say_both_readings() -> None:
         assert "stays the answer" in text
         assert main in text
         assert f"in {len(again)} of {len(again)} runs and still beats" in text
-        assert "comes from one fold; over the others together it is slightly worse" in text  # audit.json, below
+        said = "comes from one fold; over the others together it is slightly worse"  # audit.json, below
+        if name.startswith("site/"):  # the same in plain words, with the folds counted
+            n = len(pd.read_csv(HERE / "folds.csv"))
+            said = f"from one of the {n} rounds, each with one department left out; over the other {n - 1} together"
+        assert said in text
 
 
 @pytest.fixture
