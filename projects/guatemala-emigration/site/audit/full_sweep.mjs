@@ -14,6 +14,8 @@ const T = JSON.parse(readFileSync(truthFile, "utf8"));
 const WIDTHS = plant ? [[1280, 800]] : [[375, 812], [768, 1024], [1280, 800], [1440, 900]];
 const SCHEMES = plant ? ["light"] : ["light", "dark"];
 const N = (n) => n.toLocaleString("en-US");
+// The department called like the country says that it is the department.
+const alone = (name) => (name === "Guatemala" ? "Guatemala (department)" : name);
 const YEARS = [...Object.keys(T.years.total).filter((y) => y !== "no_declarado").sort(), "no_declarado"];
 const DEPARTMENTS = new Map(T.board.rows.map((d) => [d.id, d]));
 const hiddenOr = (n) => (n === null ? "Hidden" : N(n));
@@ -54,7 +56,7 @@ for (const [width, height] of WIDTHS) for (const colorScheme of SCHEMES) {
   const wide = async (what) => same(`${what}: sideways scroll`, await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - innerWidth)), 0);
 
   // The board.
-  same("board", await table(page.locator("table.board")), T.board.rows.map((d) => [d.name, `${d.share}%`, `${N(d.y)} households`, d.state]));
+  same("board", await table(page.locator("table.board")), T.board.rows.map((d) => [alone(d.name), `${d.share}%`, `${N(d.y)} households`, d.state]));
   same("national rate", (await page.locator("#board").textContent()).includes(`All published municipalities: ${T.board.national}% of households`), true);
 
   // The map: every step, and at every step every department by keyboard.
@@ -103,9 +105,10 @@ for (const [width, height] of WIDTHS) for (const colorScheme of SCHEMES) {
     await slider.evaluate((e) => e.focus({ preventScroll: true }));
     await page.keyboard.press("Home");
     for (const d of T.board.rows) {
-      const words = `${d.name}, ${d.share}% of households had someone who left, 2008–2018`;
+      const short = `${d.name} department: ${d.share}% of households had someone who left`;
+      const words = d.name === "Guatemala" ? short : `${d.name}, ${d.share}% of households had someone who left, 2008–2018`;
       same(`step ${n} ${d.name} aria`, await slider.getAttribute("aria-valuetext"), words);
-      same(`step ${n} ${d.name} callout`, await text(page.locator(".map-callout")), [n === 5 ? `${d.name} department: ${d.share}% of households had someone who left` : words]);
+      same(`step ${n} ${d.name} callout`, await text(page.locator(".map-callout")), [n === 5 ? short : words]);
       await page.keyboard.press("ArrowRight");
     }
     await page.keyboard.press("Escape");
@@ -119,12 +122,12 @@ for (const [width, height] of WIDTHS) for (const colorScheme of SCHEMES) {
   const sum = (ys) => ys.reduce((s, y) => s + T.years.total[y], 0);
   const top = dated.reduce((a, b) => (T.years.total[b] > T.years.total[a] ? b : a));
   const says = [
-    [0, [T.board.rows[0].name + " leads", `${T.board.rows[0].share}%`, `${T.board.national}% in all published municipalities`]],
+    [0, [T.board.rows[0].name + " is highest", `${T.board.rows[0].share}%`, `${T.board.national}% in all published municipalities`]],
     [1, [N(sum(dated)), `${((100 * sum(dated.filter((y) => y >= "2013"))) / sum(dated)).toFixed(1)}% left in 2013 to 2018`]],
     [2, T.board.rows.slice(0, 3).map((d) => `${d.name} ${d.share}%`)],
     [3, [`largest year is ${top}, with ${N(T.years.total[top])}`, `${N(T.years.total.no_declarado)} more have no declared year`]],
     [4, [`${kinds("more").length} municipalities more`, `${kinds("less").length} less and ${kinds("none").length} no clear gap`, `${kinds("hidden").length} are hatched`]],
-    [5, [`${Object.values(T.gaps).filter((g) => g.test).length} of the ${Object.keys(T.gaps).length} municipalities are in the 4 departments`]],
+    [5, [`${Object.values(T.gaps).filter((g) => g.test).length} of the ${Object.keys(T.gaps).length} municipalities of 2002 are in the 4 departments`]],
   ];
   for (const [i, parts] of says) for (const p of parts) same(`step ${i + 1} text says "${p}"`, step[i].includes(p), true);
 
@@ -170,10 +173,10 @@ for (const [width, height] of WIDTHS) for (const colorScheme of SCHEMES) {
   const r = T.rest;
   for (const part of [
     ...Object.entries(T.types).map(([t, [n, share]]) => `type ${t} (${n} municipalities): ${share}`),
-    `${signed(r.best[1])} percentage points (95% interval ${signed(r.best[2])} to ${signed(r.best[3])})`,
+    `The best gained ${r.best[1]} percentage points in mean absolute error (95% interval ${signed(r.best[2])} to ${signed(r.best[3])})`,
     `at least ${r.detect[0]} to ${r.detect[1]} points`,
     `about ${r.part4[2]} a year`, `${N(r.part4[0])} departures in ${N(r.part4[1])} person-years`,
-    `${((100 * r.money[0]) / r.money[1]).toFixed(2)}% of households reported`, `${N(r.money[0])} of the ${N(r.money[1])} that answered`, `in ${r.money[2]} of ${Object.keys(T.gaps).length} municipalities`,
+    `${((100 * r.money[0]) / r.money[1]).toFixed(2)}% of households reported`, `${N(r.money[0])} of the ${N(r.money[1])} that answered`, `in ${r.money[2]} of the ${Object.keys(T.gaps).length} municipalities of 2002`,
     ...r.readers.map(([, n, w, p, u]) => `misread ${N(w)} of ${N(n)} sampled cells from columns that already added up (${p}, upper bound ${u})`),
   ]) same(`findings say "${part}"`, lines.includes(part), true);
   if (!plant) {

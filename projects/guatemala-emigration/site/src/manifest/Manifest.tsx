@@ -1,5 +1,6 @@
 // The manifest section (M8, B-098): who left, by group, with the UI plan's loading, empty and error states.
 import type { Manifest as ManifestData } from "../data/types";
+import { MANIFEST_SHAPE, requireShape } from "../data/shapes";
 import { LoadStatus, useRetryFocus } from "../data/LoadStatus";
 import { useJsonFile } from "../data/useJsonFile";
 import { ECOLOGICAL, GROUPS, REPO } from "../map/ScrollMap";
@@ -14,6 +15,7 @@ export const BLANK_ROWS = 10;
 export function Manifest({ base }: { base: string }) {
   const { state, retry, retried } = useJsonFile<ManifestData>(base, MANIFEST_PATH);
   const { heading, onRetry } = useRetryFocus(retry);
+  if (state.status === "ready") requireShape(state.data, MANIFEST_SHAPE);
   return (
     <section id="manifest" className="manifest-section" aria-labelledby="manifest-heading" data-load={state.status}>
       <h2 id="manifest-heading" ref={heading} tabIndex={-1}>

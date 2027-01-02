@@ -90,7 +90,8 @@ export function FindingsList({ data }: { data: Findings }) {
         <p className="findings-verdict">{everyCheckLine(data.se_sostiene)}</p>
         <p>
           A later check, not in this table, is stricter: when each department is left out in turn, all four intervals widen and none passes
-          the correction for many tests.
+          the correction for many tests. Allowing for alike neighbours in the intervals too, no condition passes the
+          correction for 12 tests (exploratory, computed after).
         </p>
         <p>
           In the table's model, 20 points more urban goes with about 20% lower odds. If the association may differ by department, 20 points more urban goes with about 15% lower odds (1% to 27%). Even that assumes that
@@ -104,12 +105,13 @@ export function FindingsList({ data }: { data: Findings }) {
         <p>{urbanPeopleLine(data.parte4)}</p>
       </Finding>
       <Finding
-        title="No model predicted detectably better than earlier emigration"
+        title="None of the main models predicted detectably better than earlier emigration"
         lines={[
           ...predictionLines(data.prediccion),
           "The department's own 1992–2002 emigration did not itself detectably beat one national rate: 0.56 points better, 95% interval −0.02 to 1.11.",
           "A municipality's own record of 2002–2007 does better than its department's of 1992–2002: 2.04 points of error against 3.45 (exploratory, computed after). It comes from the same 2018 census, so it is not a forecast, and uneven reporting could explain part of the gain: roughly a fifth, if reporting is as uneven as the census suggests.",
           "The finding that no model did detectably better is fragile: without one of the 18 departments, gradient boosting, refitted, gains 0.73 points (0.1 to 1.2) and passes the rule. That shows too little data, not a winner (exploratory, computed after). Gradient boosting adds up many small decision trees.",
+          "With all 18 departments, no later model built on the same 2002 conditions passed the 0.5-point rule for this outcome (the best gained about 0.5, with an interval that includes zero); one passes when either of two departments is left out (exploratory, computed after).",
           "The 4 test departments, opened once afterwards, question this finding, but only weakly. There gradient boosting did better by 0.79 points, over the 0.5 set in advance. By chance alone some model would pass in 30% to 63% of groups of 4 (computed after), so this names no winner.",
           "With a municipality's own record known, the 2002 conditions do add: over the 18 departments, a model with both does 0.64 points better than the record alone (0.35 to 0.94), over the bar set in advance. It is still not a forecast, and reporting that is uneven along those conditions could look the same (exploratory, computed after).",
         ]}

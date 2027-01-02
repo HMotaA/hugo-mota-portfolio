@@ -32,7 +32,7 @@ and 4); on the corrected key none does.
 **Added 2026-12-29:** six more cells were corrected (D-44), and one of them is in the representative set (C2, Jutiapa, row 15). On that key (SHA-256
 65881e65) the three readers have 62, 49 and 281 wrong. Every verdict is the same, and the published scores stay.
 
-## Proposed edits (not made)
+## Proposed edits (the first is on the page now)
 
 1. `docs/results-extraction.md`, "Correction to the answer key": after "no verdict would change", add: "On the corrected
    key each of the three readers has one wrong cell fewer (63, 50 and 282), so Qwen's 2.8% would print as 2.7% and Claude's

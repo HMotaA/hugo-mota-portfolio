@@ -1,0 +1,11 @@
+{
+ "parts_of_the_other_tiles": 18,
+ "same_bytes": true,
+ "half_size_other_tiles": 0,
+ "full_size_first_tile": 0,
+ "full_size_other_tiles": 181,
+ "two_decoders": 1,
+ "page_88_other_tiles": 0,
+ "page_88_first_tile": 186,
+ "passed": true
+}

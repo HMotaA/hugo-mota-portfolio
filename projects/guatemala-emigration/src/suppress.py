@@ -155,7 +155,12 @@ def feasible_ranges(tables: Tables, fine: pd.DataFrame) -> pd.DataFrame:
 
 
 def load_reasons(spec: dict[str, Any], root: Path) -> pd.DataFrame:
-    """Return, row by row, the published base and the set of a table whose spec has `hidden_by`."""
+    """Return, row by row, the published base and the set of a table whose spec has `hidden_by`.
+
+    The rows are matched to those of load_long by their place, so a spec that drops or stacks rows is refused.
+    """
+    if "filter" in spec or "melt" in spec:
+        raise ValueError(f"{spec['path']}: hidden_by can't be used with filter or melt")
     by = spec["hidden_by"]
     t = pd.read_csv(root / spec["path"])
     return pd.DataFrame({"base": numbers(t[by["base"]], spec["path"]), "grupo": t[by["set"]].astype(str)})

@@ -58,7 +58,7 @@
    "question": "Which Part 4 model won the bake-off, and why?",
    "run": "sealed, 2026-12-19",
    "file": "agent/recorded/q030.json",
-   "editor_note": "This is what the rule picked, not evidence that the network predicts worse. The limits were tested with maps from 3 departments, which the study later judged too noisy, and the direct comparison of the models was never run."
+   "editor_note": "This is what the rule picked, not evidence that the network predicts worse. The limits were tested with maps from 3 departments, which the study later judged too noisy, and the direct comparison of the models was never run. The logistic regression's scores quoted here come from a fit later found faulty; with the corrected fit it is still the winner."
   },
   {
    "qid": "q017",

@@ -1,0 +1,29 @@
+what,part,women_share,odds_ratio
+arrests by fiscal years,2008-2012,0.1685,0.1808
+arrests by fiscal years,2013-2018,0.2801,0.3192
+arrests of 2017-2018,as counted,0.3078,
+arrests of 2017-2018,less half of the returns,0.3689,
+arrests of 2017-2018,less all returns,0.4818,
+"census, crude",all,,0.2373
+age at leaving,10-14,,0.4075
+age at leaving,15-19,,0.1954
+age at leaving,20-24,,0.2651
+age at leaving,25-29,,0.2593
+age at leaving,30-34,,0.2442
+age at leaving,35-39,,0.2151
+age at leaving,40-44,,0.195
+age at leaving,45-49,,0.1914
+age at leaving,50-54,,0.2411
+age at leaving,55-59,,0.3002
+home,urban,,0.3104
+home,rural,,0.1953
+year,2008,,0.2385
+year,2009,,0.2207
+year,2010,,0.2424
+year,2011,,0.2263
+year,2012,,0.2136
+year,2013,,0.196
+year,2014,,0.2177
+year,2015,,0.2413
+year,2016,,0.2635
+year,2017,,0.2682

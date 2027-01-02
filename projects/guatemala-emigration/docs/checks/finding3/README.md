@@ -5,7 +5,7 @@
 
 ## Answer
 
-- **The sentence is true for all 18 departments, but the verdict is fragile.** Leave one department out of the whole comparison, training included, and boosting (d) beats the baseline by the study's own
+- **The sentence is true with the 18 departments together, but the verdict is fragile.** Leave one department out of the whole comparison, training included, and boosting (d) beats the baseline by the study's own
   rule: +0.73 points (0.1 to 1.2), also above 0 on the stricter interval (0.1 to 1.4). `RULE.md` calls that a break; the pages say fragile, because one deletion of 18 can do it by chance.
 - **It does not turn into "conditions beat history", nor into "the models are useless".** One deletion of 18 can do this by chance (section 1). In the middle deletion (d) gains 0.2.
 - **"No model" is too wide.** Three models never tried before gain 0.24 to 0.46 points, and none passes the rule. The plain average of (b) and the published models is above 0,
@@ -36,10 +36,12 @@ Each department leaves the training sets and the score: 153 refits a model. Gain
 - **The two Gaussian processes were searched again** from at least 200 random starts a fit (2026-12-28, `docs/checks/gp-starts/`): 38 of 306 fits had stopped short. At the best fits the counts of this table are the same, 1 of 18, weak, and 0 of 18.
   The other figures of their two rows are from the first fits.
 - **(e-linear), the published best, never passes.**
+- **"Shaken", the rule's milder word** (added 2026-12-31): a gain detectable on both intervals without one department. It happens for H in 3 of 18 deletions and for (d) in 1, and for none of (a), (e) and (e-linear). For (c) it is not known: it was refitted for two deletions only.
 - **By chance,** in 1,000 simulated sets of departments with predictions kept, one deletion of 18 makes (d) pass a rule that it did not pass whole:
   - in 23% of them if its true gain is the observed 0.19 points;
   - in 10% if its true gain is 0, and in 25% for at least one of the four richer models (the independent review got 21%).
   With refits these rates are unknown.
+  No chance rate was worked out for a lead that only becomes detectable, nor for the baseline against one national rate (added 2026-12-31).
 - **The baseline against one national rate:** without one department its lead becomes detectable in 4 of 18 deletions, in none on the stricter interval. No deletion turns it against the baseline.
 - **The rule also asked for deletions with the published predictions kept.** They were run: no published model passes in any of the 18. Their values are not given.
 - **It can fail:** a planted table where one department hides a gain is flagged, the same gain spread evenly is not (`yardstick.csv`).
@@ -52,6 +54,7 @@ Fixed in advance: absolute error with each municipality counted once (decides) a
 - **By households (d) and (e-linear) both gain 0.6 points,** more than the bar, but the intervals are wide (−0.6 to 1.9; −0.4 to 1.6).
 - **Inside a department (b) cannot order the municipalities at all,** because it gives them all the same value. Boosting partly orders them: mean rank correlation 0.34 (0.15 to 0.52). The other three reach 0.1 to 0.2.
   **This is a description, not a significant result:** adjusted by Holm, its p-value is just under 0.05 over these 35 tests but above 0.05 over all 48, and a sign-flip test over the departments gives about 0.11 over the 35.
+  By the rule's word the other three are leans (added 2027-01-01): the stricter interval of each, taken alone, is above 0, and none passes Holm over the 35 tests.
 - (a)'s negative rank correlation is an artefact: leaving out a high department lowers the national rate used to predict it.
 
 ## 3. Other targets
@@ -99,6 +102,7 @@ The 1992–2002 rate is a full count, so it has no sampling error, but household
 - **More error makes (b) worse and does not change H's lead:** a random error of 20% by department takes (b) from 3.4 to 3.6 points and its lead over one national rate from 0.6 to 0.4; H's gain over (b) stays at 0.4.
 - **Taking error out** (SIMEX, if the present error were 20%): (b) 3.3, its lead over the national rate 0.7, H's gain 0.5. So a noisy rate can help explain why the baseline barely beats one national rate; it does not
   explain why the models fail to beat the baseline. This rests on an assumed error, even across places, and an extrapolation.
+- **The other levels the rule asked for** (added 2026-12-31): random errors of 10%, 30% and 50% take (b) to 3.5, 3.7 and 4.1 points, and H's gain is 0.4, 0.4 and 0.6 (`error_added.csv`). If the present error were 10% or 30%, taking it out gives (b) 3.4 or 3.1 and H's gain 0.4 or 0.5 (`error_removed.csv`).
 
 ## What changed on the published pages
 
@@ -144,7 +148,7 @@ An independent statistician (another Claude agent) wrote their own code and repr
 - H was refitted in the deletions, as the rule asks. The verdict above rests on (d), a published model.
 - In the simulations of section 6, H keeps the variances of its error-free fit; only its coefficients are refitted.
 - H on the new targets was not in the rule. It is shown, not counted.
-- The 90 new rows in `docs/checks/fit-audit/fits.csv` are not in the totals of that check's page.
+- The 90 new rows in `docs/checks/fit-audit/fits.csv` (36 fits) are in the later totals of that check's page, not in those of its first two rounds.
 - Places, not people; prediction, not cause.
 
 ## Files

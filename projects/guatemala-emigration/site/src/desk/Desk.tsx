@@ -1,5 +1,6 @@
 // The information desk section (M8, B-100): "Ask the study", with the UI plan's loading, empty and error states.
 import type { Desk as DeskData } from "../data/types";
+import { DESK_SHAPE, requireShape } from "../data/shapes";
 import { LoadStatus, useRetryFocus } from "../data/LoadStatus";
 import { useJsonFile } from "../data/useJsonFile";
 import { REPO } from "../map/ScrollMap";
@@ -15,6 +16,7 @@ export const AGENT_RESULTS = `${REPO}/blob/main/projects/guatemala-emigration/do
 export function Desk({ base }: { base: string }) {
   const { state, retry, retried } = useJsonFile<DeskData>(base, DESK_PATH);
   const { heading, onRetry } = useRetryFocus(retry);
+  if (state.status === "ready") requireShape(state.data, DESK_SHAPE);
   return (
     <section id="desk" className="desk" aria-labelledby="desk-heading" data-load={state.status}>
       <h2 id="desk-heading" ref={heading} tabIndex={-1}>

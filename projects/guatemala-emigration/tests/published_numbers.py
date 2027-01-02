@@ -152,6 +152,24 @@ def chance(best: str) -> Cell:
     return calc(lambda: 100 * getattr(t(), best)())
 
 
+def boosting_by_chance(best: str) -> Cell:
+    """The same for boosting alone, at the 0.5-point bar."""
+    t = lambda: table(f"{COMMITTEE}/chance.csv").query("way != 'as published'")["boosting_at_0.5"]  # noqa: E731
+    return calc(lambda: 100 * getattr(t(), best)())
+
+
+def best_later() -> float:
+    """The largest gain over (b), same outcome, of the later models that use 2002 conditions and no later history."""
+    tried = [
+        rows("docs/checks/finding3/challengers.csv", against="b")["gain"],
+        rows("docs/checks/gp-starts/challengers.csv")["gain"],
+        rows("docs/checks/theme-gains/gains.csv", table="add", base="b")["gain"],
+        rows("docs/checks/fold-graph/scores.csv", run="base")["mejora_vs_b"],
+        rows("docs/checks/fit-audit/corrected_gains.csv", corrida="main", base="b")["mejora_vs_b"],
+    ]
+    return max(float(t.max()) for t in tried)
+
+
 def holds(best: str) -> Cell:
     """How often the urban share passes the spatial check when a missing condition makes the whole gap, in percent."""
     return calc(lambda: 100 * getattr(rows(f"{COMMITTEE}/simulation.csv", world=[2, 3, 5])["holds_both"], best)())
@@ -199,12 +217,19 @@ def listed_of_100() -> float:
     """Men listed by the census for every 100 in the US survey; test_external_validation.py ties that "
     "page to the sources."""
     out = OUTSIDE + "/README.md"
-    return float(re.findall(r"lists about (\d+) men and", (ROOT / out).read_text(encoding="utf-8"))[0])
+    return float(
+        re.findall(r"about (\d+) men and \d+ women for every 100 there", (ROOT / out).read_text(encoding="utf-8"))[0]
+    )
 
 
 def survey(group: str) -> Cell:
     """Women's odds against men's that one US survey implies, 2016 to 2019 pooled."""
     return cell(f"{OUTSIDE}/sensitivity.csv", "implied_or", 2, group=group, survey="2016-2019 pooled")
+
+
+def finer(column: str) -> Cell:
+    """The same for people in the survey of 2018 with no spouse, partner, parent or child there."""
+    return cell("docs/checks/whole-households/finer.csv", column, 2, group="no spouse, partner, parent or child")
 
 
 def whole(best: str) -> Cell:
@@ -287,6 +312,7 @@ def agent(metric: str) -> tuple[Cell, Cell]:
 
 ODDS = tuple(cell(f"{VARIANCE}/coeficientes.csv", c, 2, termino="sex2") for c in ("or", "or_inf", "or_sup"))
 AFTER = calc(after_map, 2)
+FINER = finer("implied_or")
 RETURNED = cell(f"{OUTSIDE}/sex.csv", "implied_or", 2, source="Returned from the United States, 2017-2018")
 LONE = tuple(
     cell("docs/checks/finding3/lone_department.csv", c, p, model="d", without="department 1")
@@ -295,6 +321,7 @@ LONE = tuple(
 PAST = tuple(cell(f"{OWN}/gains.csv", c, 2, modelo="c+h", base="h", version="any") for c in ("gain", "lo", "hi"))
 RECORD, YARDSTICK = (cell(f"{OWN}/scores.csv", "mae_municipio", 2, modelo=m, version="any") for m in ("h", "b"))
 CHANCE = chance("min"), chance("max")
+LATER = calc(best_later, 1)
 HOLDS = holds("min"), holds("max")
 FALSE = false_rate("plain"), false_rate("hard")
 BAR = key(MDE, "umbral", 1)
@@ -311,6 +338,8 @@ NETWORK = (
     cell(READER, "rep_n", 0, reader="network (seed1)"),
     cell(READER, "rep_error", 2, 100, reader="network (seed1)"),
 )
+NET_RUN = "results/reader/run_result.json"
+HARD_RIGHT = (key(NET_RUN, "network/hard_right"), key(NET_RUN, "network/hard_n"))
 DEV = calc(table("reports/prediccion/errores_departamento.csv")["departamento"].nunique)
 HELD = key("reports/part4_bloqueados/bloqueados.json", "departamentos")
 GAP_NEEDED = calc(lambda: 100 * data(f"{COMMITTEE}/summary.json")["smallest_gap_that_reaches_0"]["slope may differ"])
@@ -334,7 +363,13 @@ ENTRIES: list[tuple[tuple[str, ...], str, tuple[Cell, ...]]] = [
         "With {} departments, a real gain could be missed. In {} test departments one model passed",
         (DEV, HELD),
     ),
-    ((README,), "some model passes in {}% to {}% of groups of {}: weak evidence.", (*CHANCE, HELD)),
+    (
+        (README,),
+        "group of {} from the other {} departments, with the models' own gain taken away in several ways, "
+        "and some model still passed in "
+        "{}% to {}% of those groups.",
+        (HELD, DEV, *CHANCE),
+    ),
     ((README,), "in 2018, {}% had someone who left in 2008\u20132018", (key(BOARD, "nacional/porcentaje", 2),)),
     (
         (README,),
@@ -381,9 +416,24 @@ ENTRIES: list[tuple[tuple[str, ...], str, tuple[Cell, ...]]] = [
     ((README,), "without one of the {} departments, boosting, refitted, gains {} points ({} to {})", (DEV, *LONE)),
     (
         (README,),
-        "**The {} test departments question it, but weakly:** there, boosting gained {} points, over the bar; "
-        "chance alone passes it in {}% to {}% of groups of {}",
-        (HELD, calc(lambda: float(test_gain("d")()), 2), *CHANCE, HELD),
+        "**The {} test departments question it, but weakly:** there, boosting gained {} points, over the bar. "
+        "By chance alone, some model passes it in {}% to {}% of groups of {} development departments, and boosting "
+        "itself in {}% to {}%",
+        (
+            HELD,
+            calc(lambda: float(test_gain("d")()), 2),
+            *CHANCE,
+            HELD,
+            boosting_by_chance("min"),
+            boosting_by_chance("max"),
+        ),
+    ),
+    (
+        (README, CARD, ANSWER1),
+        "With all {} departments, no later model built on the same 2002 conditions passed the {}-point rule for this "
+        "outcome (the best gained about {}, with an interval that includes zero); one passes when either of two "
+        "departments is left out",
+        (DEV, BAR, LATER),
     ),
     ((README,), "would miss by {} points instead of {}.", (RECORD, YARDSTICK)),
     ((README,), "a model with both does {} points better than the record alone ({} to {}), over the bar.", PAST),
@@ -437,7 +487,7 @@ ENTRIES: list[tuple[tuple[str, ...], str, tuple[Cell, ...]]] = [
     ((README,), "reports a finding in {}% to {}% of simulations where the average association is zero", FALSE),
     (
         (README,),
-        "without it, the odds are about {}% lower ({}% to {}%), not {}%, and the urban share no longer "
+        "Without it, the odds are about {}% lower ({}% to {}%), not {}%, and the urban share no longer "
         "survives Holm with the published intervals (p = {}).",
         (
             without("estimado"),
@@ -553,6 +603,12 @@ ENTRIES: list[tuple[tuple[str, ...], str, tuple[Cell, ...]]] = [
     ),
     (
         (README,),
+        "But in the US survey of 2018, Guatemalans aged 10\u201359 who had entered since 2008 and lived without a "
+        "spouse, partner, parent or child give about {}, close to the census",
+        (FINER,),
+    ),
+    (
+        (README,),
         "women were {}% of listed emigrants aged 10\u201359 (2008\u20132017). Recalibration moves {} to {}.",
         (
             calc(lambda: 100 * table(RATES).query("sex == 2")["eventos"].sum() / table(RATES)["eventos"].sum(), 1),
@@ -642,8 +698,14 @@ ENTRIES: list[tuple[tuple[str, ...], str, tuple[Cell, ...]]] = [
     ),
     (
         (README,),
-        "misread {} of {} cells ({}%) against a bar of {}%, so it is only a second opinion on those {}.",
-        (*NETWORK, key("config/reader.yaml", "bars/R1_error_max", 1, 100), calc(lambda: misread()[1])),
+        "misread {} of {} cells ({}%) against a bar of {}%, so it is only a second opinion on those {}. Of the hard "
+        "cells it got {} of {} right.",
+        (
+            *NETWORK,
+            key("config/reader.yaml", "bars/R1_error_max", 1, 100),
+            calc(lambda: misread()[1]),
+            *HARD_RIGHT,
+        ),
     ),
     (
         (README,),
@@ -682,12 +744,16 @@ ENTRIES: list[tuple[tuple[str, ...], str, tuple[Cell, ...]]] = [
     # Model card: Parts 1 to 3
     (
         (CARD,),
-        "the best gain was {} points of MAE ({} to {}), under the {}-point bar. Fragile: without one "
-        "department, (d) gains {} "
+        "the best gain was {} points of MAE ({} to {}), under the {}-point bar.",
+        (*gain("e_lineal"), BAR),
+    ),
+    (
+        (CARD,),
+        "Fragile: without one department, (d) gains {} "
         "({} to {}; exploratory). The {} test departments, opened once afterwards, question it, weakly: "
         "there (d) gained {}, "
         "over the bar, and (c) {} after rounding",
-        (*gain("e_lineal"), BAR, *LONE, HELD, test_gain("d"), test_gain("c")),
+        (*LONE, HELD, test_gain("d"), test_gain("c")),
     ),
     ((CARD,), "the rule would say so for {}% to {}% of groups of {}", (*CHANCE, HELD)),
     (
@@ -815,8 +881,10 @@ ENTRIES: list[tuple[tuple[str, ...], str, tuple[Cell, ...]]] = [
     ((CARD, ANSWER4), "in the model (2008\u20132018), {} in the published rates (2008\u20132017).", (AFTER,)),
     (
         (CARD, ANSWER4),
-        "{} for everyone, even families with nobody left to list them, and {} for non-citizens with no spouse there",
-        (survey("everyone"), survey("noncitizens, no spouse at home")),
+        "{} for everyone, even families with nobody left to list them, and {} for non-citizens with no spouse "
+        "there (groups chosen after the figures were read). But in 2018 people living there without a spouse, partner, "
+        "parent or child give about {}, close to the census",
+        (survey("everyone"), survey("noncitizens, no spouse at home"), FINER),
     ),
     ((CARD, ANSWER4), "each taken whole, do not clearly: {} to {}.", (whole("min"), whole("max"))),
     ((CARD, ANSWER4), "to a wider gap: {}.", (RETURNED,)),
@@ -836,8 +904,8 @@ ENTRIES: list[tuple[tuple[str, ...], str, tuple[Cell, ...]]] = [
     ),
     (
         (CARD,),
-        "{} of {} wrong ({}%) against the {}% bar",
-        (*NETWORK, key("config/reader.yaml", "bars/R1_error_max", 1, 100)),
+        "{} of {} wrong ({}%) against the {}% bar, so it does not join the desk. R2 pass: {} of {} hard cells right",
+        (*NETWORK, key("config/reader.yaml", "bars/R1_error_max", 1, 100), *HARD_RIGHT),
     ),
     (
         (CARD,),
@@ -936,6 +1004,26 @@ ENTRIES: list[tuple[tuple[str, ...], str, tuple[Cell, ...]]] = [
     ((ANSWER4,), "the census lists about {} men for every 100", (calc(listed_of_100),)),
     ((ANSWER4,), "Rates by sex and age move by at most {}%;", (SHIFT,)),
 ]
+
+
+CELLS_2002 = "data/ine2002/censo2002_municipios_formato_largo.csv"
+
+
+def count_cells() -> pd.DataFrame:
+    """The count cells of the scanned report; the average columns have lost their decimal point."""
+    t = table(CELLS_2002)
+    return t[~t["estado"].str.startswith("promedio")]
+
+
+def read_by_a_person() -> int:
+    """Count cells whose row names a person's reading, in its state or among its readers."""
+    t = count_cells()
+    return int((t["estado"].str.contains("Hugo") | t["lectores"].fillna("").str.contains("H")).sum())
+
+
+READ = (calc(read_by_a_person), calc(lambda: len(count_cells())))
+BY_A_PERSON = "Only about {} of the {} cells name a person's reading"
+ENTRIES += [((CARD,), BY_A_PERSON, READ)]
 
 
 def scores_row(model: str, label: str, bold: bool = False) -> tuple[tuple[str, ...], str, tuple[Cell, ...]]:
@@ -1052,13 +1140,15 @@ WOMEN = (
 ENTRIES += [
     (
         (README,),
-        "{}% of the {} emigrants listed, against {}% of the {} in our 2018 tables ({} departments, left in "
+        "{}% of the {} emigrants reported, against {}% of the {} in our 2018 tables ({} departments, left in "
         "2008\u20132018; UNDP gives {}% for all {}, 2002\u20132018).",
         (*WOMEN, cell(f"{OUTSIDE}/sources.csv", "value", 1, id="census_22", sex="women"), key(BOARD, "departamentos")),
     ),
 ]
 
 ROUND4 = "docs/checks/reread/summary4.json"
+ROUND5 = "docs/checks/reread/summary5.json"
+ROUND7 = "docs/checks/reread/summary7.json"  # cells that round five left unsettled, read again
 
 
 def not_read_4() -> int:
@@ -1067,12 +1157,30 @@ def not_read_4() -> int:
 
 
 NOT_INPUTS = calc(lambda: data(ROUND4)["read"] + not_read_4())
+READ_TOO = calc(lambda: data(ROUND4)["read"] + data(ROUND5)["cells"])
+UNSETTLED_89 = calc(lambda: data(ROUND5)["by_table"]["A3"]["unsettled"] - data(ROUND7)["outcomes"]["confirmed"])
+UNSETTLED_TOO = calc(
+    lambda: data(ROUND4)["unsettled"] + data(ROUND5)["unsettled"] - data(ROUND7)["outcomes"]["confirmed"]
+)
 ENTRIES += [
     (
         (README,),
         "Of the {} other published values of those departments, which no emigration model uses, {} were read too: "
-        "none wrong, {} unsettled.",
-        (NOT_INPUTS, key(ROUND4, "read"), key(ROUND4, "unsettled")),
+        "none wrong, {} unsettled, most on one blurred page.",
+        (NOT_INPUTS, READ_TOO, UNSETTLED_TOO),
+    ),
+    (
+        (CARD,),
+        "{} of {} values read again: {} found wrong, {} unsettled ({} on one blurred page), {} not read. "
+        "No emigration model uses them",
+        (
+            READ_TOO,
+            NOT_INPUTS,
+            calc(lambda: data(ROUND4)["published_wrong"] + data(ROUND5)["published_wrong"]),
+            UNSETTLED_TOO,
+            UNSETTLED_89,
+            calc(lambda: len(table("docs/checks/reread/left_out5.csv"))),
+        ),
     ),
 ]
 

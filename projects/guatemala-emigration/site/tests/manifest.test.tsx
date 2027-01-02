@@ -66,8 +66,8 @@ describe("Manifest", () => {
     await screen.findAllByRole("table");
     const lead = container.querySelector(".manifest-lead");
     expect(lead?.textContent).toBe(
-      "Men, 18 to 29 at leaving are the largest group: 57,728 of the 150,278 people who left in 2008 to 2018 " +
-        "and were still abroad in 2018, in the 18 departments shown.",
+      "Men, 18 to 29 at leaving are the largest group: 57,728 of the 150,278 people whom households listed as having left in 2008 to 2018 " +
+        "and still being abroad in 2018, in the 18 departments shown.",
     );
     expect(lead?.nextElementSibling?.firstElementChild?.className).toBe("manifest");
     const note = container.querySelector(".sex-gap");

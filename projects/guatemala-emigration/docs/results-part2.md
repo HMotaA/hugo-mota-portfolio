@@ -160,7 +160,7 @@ an earlier run had already shown three of them):
 - **For the other conditions** (second addendum of the same check): the random slope stands for education. For the border distance it covers only 90% in the hard cases, so the interval to quote is the CR2 one,
   −0.52 (−1.21 to +0.18), which includes 0. So only the urban share and earlier emigration keep intervals that exclude 0.
 - **What no interval repairs:** if neighbouring departments have alike associations, coverage for the urban share falls to 86% or 71%. And a condition we do not measure could make the whole urban association if it were
-  about twice as strong as the strongest one we do measure (0.44 against 0.22 log-odds per standard deviation, at a correlation of 0.5).
+  about twice as strong as the strongest one we do measure inside departments, the urban share itself (0.44 against 0.22 log-odds per standard deviation within departments, at a correlation of 0.5).
 - **What "none survives Holm" is worth:** little evidence of no association. In 38% of simulated datasets the procedure misses every one of the published associations when they are real.
 - **How to read it:** the four associations are suggestive, and the urban share is the firmest of them. The pre-registered
   labels stand, because rules come before results.
@@ -211,7 +211,7 @@ Its interval sits at the edge: it includes 0 per person, and excludes 0 per hous
 **Is the urban pattern a straight line?** No bend is detectable, and neither is a link with the distance to large towns among rural
 municipalities (`docs/checks/urban-shape/`). Only large departures could have been seen: a bend about half as large as the whole fall. Education's
 association shows no detectable change with earlier emigration. In a bootstrap made for few departments, the urban share (p = 0.045) and earlier emigration
-(p = 0.018) keep intervals that exclude 0; education and the border distance do not. None survives Holm over the four.
+(p = 0.018) keep intervals that exclude 0; education and the border distance do not. For earlier emigration this depends on the version: with a plain pooled logit, p = 0.14. None survives Holm over the four.
 
 **How uneven would the undercount have to be?** (`docs/checks/bias-analysis/`)
 
@@ -226,7 +226,7 @@ association shows no detectable change with earlier emigration. In a bootstrap m
 - **Most fragile:** the border distance, then education: the published interval includes no association in 62% and 51% of the draws.
 - **Most solid, in direction only** (changed 2026-12-26)**:** the gap between men and women, in none. If women are recorded 30% less often, an assumption, its odds ratio is 0.33 instead of 0.23.
   The nearest evidence read then was Mexican: its 2000 census recorded 70% of the men and 34% of the women found in the US census (Ibarraran and Lubotsky 2005, PDF page 12). As uneven a loss here would give 0.47 (0.35 to 0.64), computed after.
-  **Superseded on 2026-12-26:** one US survey suggests a loss more uneven than that. Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018), 0.29 in the published rates (2008–2017). One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns from Mexico and a remittance survey, each taken whole, do not clearly: 0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference. (`docs/checks/external-validation/`, `docs/checks/whole-households/`)
+  **Superseded on 2026-12-26:** one US survey suggests a loss more uneven than that for everyone (women recorded at 0.39 times the men's rate, against 0.49 in Mexico), and about as uneven for non-citizens with no spouse there (0.51). Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018), 0.29 in the published rates (2008–2017). One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there (groups chosen after the figures were read). But in 2018 people living there without a spouse, partner, parent or child give about 0.25, close to the census (exploratory, one survey year; living so may itself select men). Border arrests, returns from Mexico and a remittance survey, each taken whole, do not clearly: 0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference. (`docs/checks/external-validation/`, `docs/checks/whole-households/`)
 - **With departments left out,** a gap of 2.5% to 3% is enough for the urban share (corrected on 2026-12-28: this said 2%, which leaves the upper end just below 0).
 - **The likeliest direction** is that all five are somewhat overstated. That comes from the assumptions, not from data on who is missing.
 
@@ -268,16 +268,18 @@ Such a condition would have to be strong: 0.42 to 0.70 log-odds per SD inside de
 distance lost its signal on that graph in 37%, and earlier emigration in 4%. So for earlier emigration the loss is a real warning.
 
 **Urban is a bundle.** With farm work held fixed too, the estimate is −0.23 (−0.38 to −0.08), and with departments left out −0.23 (−0.56 to +0.10); with the age index, −0.21 (−0.37 to −0.05) and
-−0.21 (−0.57 to +0.15). In the study's diagram both come after the urban share, so they are paths it may work through, not confounders. **Maya identity does not explain it:** with both
-Maya variables it is −0.28 (−0.42 to −0.14), and −0.20 (−0.41 to 0.00) with a random slope.
+−0.21 (−0.57 to +0.15). In the study's diagram both come after the urban share, so they are paths it may work through, not confounders.
+With all the other conditions at once, those two among them, the estimate with a random slope, the interval to quote, is −0.28 (−0.53 to −0.03). The published kind of interval gives −0.38 (−0.57 to −0.19),
+and departments left out −0.38 (−0.78 to +0.03), which includes 0 (added 2026-12-31; `docs/checks/committee/conditions.csv`). **Maya identity does not explain it:** with both
+Maya variables the estimate with a random slope, the interval to quote, is −0.20 (−0.41 to 0.00), which just includes 0. The published kind of interval gives −0.28 (−0.42 to −0.14).
 
 ## Residual checks (diagnostic, computed after; `docs/rule-residuals.md`, B-018)
 
 Each model's municipality random effect (the part of each municipality's outcome the model does not explain) was
 checked (`reports/residuos/`):
-- **Curvature:** none after Holm across the 16 model-input pairs. Before adjustment, education (p = 0.004) and
-  housing (p = 0.005) bend downward at their high end (Holm 0.07 and 0.08). Their linear form is not rejected, but
-  is the first place to look if a later model adds curves.
+- **Curvature:** none after Holm across the 16 model-input pairs. Before adjustment, education (p = 0.004),
+  housing (p = 0.005) and the urban share (p = 0.04) bend downward at their high end (Holm 0.07, 0.08 and 0.60). Their linear form is not rejected, but
+  is the first place to look if a later model adds curves. The mean residual in each tenth of each input is in `reports/residuos/deciles.csv` (described, not tested).
 - **Map:** the residuals of every one of the 12 models cluster on the map (Moran's I 0.19 to 0.22, p = 0.001 each),
   so the spatial pattern found for the all-inputs model affects every claim, not just one. The spatial sensitivity
   below is the response.
@@ -321,7 +323,7 @@ the spatial models are kept and reported beside them as a reference; the claims 
 
 `prereg-part2.md` §5 names a k = 5 nearest-neighbour graph as the sensitivity check for the Delaunay graph. It was
 missed until the first `ds-audit` (`docs/ds-audit-parts1-3.md`, E1) and run on 2026-12-09, after the results above
-were known; the graph is fixed by the pre-registration, so no choice was made after seeing results.
+were known; the graph is fixed by the pre-registration, so no choice was made after seeing results. It was run for the theme models only, not for prediction model (c); the rule does not say which it meant (said since 2026-12-31).
 - **The graph:** each development municipality's 5 nearest centres by great-circle distance, joined as a union:
   833 edges, 832 after the same 100 km cap, connected, at least 4 neighbours each (`data/derived/vecinos_knn5_dev.csv`,
   `src/knn_graph.py`, B-016).
@@ -399,7 +401,7 @@ The plan promised three runs that nobody had made (`docs/plans/FINAL-REVIEW.md` 
 first (`docs/rule-sensitivity.md`, 937ce94): development departments only, same code, seeds and settings.
 - **Without split municipalities:** leaves out the 7 development municipalities whose land was later split (259 remain).
 - **2009–2018:** counts departures from 2009, not 2008.
-- **Upper bound:** also counts households whose emigrants have no declared year. The published target is the lower bound.
+- **Upper bound:** also counts households that reported an emigrant with no declared year, or more emigrants than they listed. The published target is the lower bound.
 
 The control run on the published data gave back the published tables. Then, coefficients with 95% intervals:
 
@@ -441,5 +443,10 @@ said so; all three were made a day later:
   unemployment, and the age index weighs the share of adults aged 18 to 59 (42%) more than household size (38%).
 
 The plan also promised a short comparison of how each census defines emigration. In short: 2002 asked each household
-about members who left in the last 10 years, and is known here by department; 2018 lists each emigrant with the year they
-left, and is known by municipality. The two rates are not on the same scale.
+about members who left in the last 10 years, and is known here by department; 2018 asked about members who left
+since 2002 and have not returned, lists most of them with the year they left, and is known by municipality. The two rates are not on the same scale.
+
+**Still not done** (found on 2026-12-31, in a second reading of the plan):
+- **The separate view of single variables.** The plan allowed it only as a secondary view, with control of the false-discovery rate and a spatial block bootstrap. It was never made, so the variables inside a theme index are not read one by one.
+  Six of the 12 conditions above are single variables too: urban share, the two distances, earlier emigration and the two Mayan shares. They were tested as conditions of their own, with Holm's method and the department refits, not with those two tools.
+- **The theme indices fitted again on all 331 municipalities** after the test departments were opened. Parts 3 and 4 keep the fit on the 266 development municipalities.

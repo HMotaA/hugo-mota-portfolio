@@ -34,13 +34,15 @@ Development departments only (266 municipalities, 18 departments). No sealed fil
 | Only gains above 0 subtracted | 39% | 36% | 34%, 30% |
 | Nothing removed | 51% | 49% | 47%, 43% |
 
-- **Boosting alone** reaches its observed 0.79 in 4% to 15%. So its result is less ordinary than the rule's verdict.
+- **Boosting alone** reaches its observed 0.79 in 4% to 15%. **Some model** reaches it in 12% to 37%, over the same 16 versions. The second is the fairer one here: boosting was not named in advance, it was the best on the test departments.
+  So its result is less ordinary than the rule's verdict, but not rare (the second range added 2026-12-31; the rule asked for it and only the table had it).
 - The 3,060 choices share departments, and the predictions come from models trained on 17 departments, not 18. These are rates, not p-values.
 - **Rounded:** the table gives whole percents.
 
 ## c. The spatial term (`moran.csv`, `simulation.csv`)
 
 **Moran's I inside departments** (Delaunay; k = 5): urban share 0.09; 0.07. Education 0.11; 0.08. Border distance 0.45; 0.42.
+Shuffled inside departments 999 times, the average is −0.05 to −0.06. Over links inside departments only, 0.12; 0.10, 0.10; 0.08 and 0.57; 0.55, against −0.07 (added 2026-12-31).
 
 400 datasets each. "Holds" is counted among those whose plain interval excludes 0 with the published sign; Wilson intervals.
 
@@ -74,10 +76,11 @@ With history fixed the question changes, and history follows the 2002 conditions
 | Claim | Verdict |
 |---|---|
 | Part of the urban association travels with farm work and age | confirmed: −0.23 and −0.21 (`conditions.csv`); said on the Part 2 page |
-| Maya identity does not explain it | confirmed: −0.28 (−0.42 to −0.14); said on the Part 2 page |
+| With all other municipal conditions at once (run as the rule asked, on no page until 2026-12-31) | the association stays with the interval to quote (random slope): −0.28 (−0.53 to −0.03). The published kind gives −0.38 (−0.57 to −0.19). With departments left out it is −0.38 (−0.78 to +0.03), which includes 0 (`conditions.csv`) |
+| Maya identity does not explain it | confirmed, the estimate stays: −0.28 (−0.42 to −0.14, published kind). The interval to quote (random slope) gives −0.20 (−0.41 to 0.00), which just includes 0; said on the Part 2 page |
 | "Leaving out departments" was not defined as one interval | confirmed: the README now says "a jackknife" |
 | Part 4 is not a second confirmation | confirmed (same census, another model); README |
-| The level of finding 5 is too low, and its title did not say so | confirmed (74 men listed per 100, `docs/checks/external-validation`); README and Part 4 page |
+| The level of finding 5 is too low, and its title did not say so | confirmed (74 men listed with a year per 100 in the US survey, `docs/checks/external-validation`); README and Part 4 page |
 | Destination was never asked | confirmed (data card); README |
 | Dates pile up on 2008 | confirmed (`docs/checks/municipal-history/years_total.csv`); Part 4 page |
 | "Total effect" needs "under the diagram" | confirmed; one line above the table, the pre-registered label stays |

@@ -11,7 +11,7 @@ changes type, and the rule still picks three.
 
 ## Answer
 
-- **Three stable household types.** The one with the largest households (99% have 5 or more people) had an emigrant in 7.2% of
+- **Three stable household types.** The one with the largest households (99% have 5 or more people) listed an emigrant who left in 2008–2018 in 7.2% of
   them, against 3.83% in all 18 departments.
 - **That gap depends on how emigrants are counted.** The 7.2% counts them back into their household. Without that, the type's share is
   3.95%. Neither count is shown to be a bound.
@@ -104,8 +104,8 @@ declared. Every table sums to Part 1's development totals; no cell was under 10.
 - Men 18–29 are the largest group: 15,637 in 2008–2012 and 42,091 in 2013–2018 (`emigrantes_sexo_edad.csv`).
 - Departures in 2013–2018 outnumber 2008–2012 by 2.75 to 1 overall: from 2.0 (men 30–44) and 2.1 (women 30–44)
   to 6.3 (boys under 15) and 8.3 (girls under 15). The rise is steepest among minors. The periods are 6 and 5 years,
-  so per year the overall ratio is 2.29 (2018 counted as a full year). Earlier departures are more likely to be forgotten or to have left with
-  their whole household, so part of the rise may be recall.
+  so per year the overall ratio is 2.29 (2018 counted as a full year). Earlier departures may be forgotten more often, and
+  people who left early have had more time to return, so part of the rise may be recall.
 - Rural 91,797 and urban 58,481 in 2008–2018 (`emigrantes_area.csv`).
 
 ## 3. Look-alikes and the decision-4 label (3.6)

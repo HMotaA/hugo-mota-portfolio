@@ -80,15 +80,19 @@ def load_readings(folder: Path) -> pd.DataFrame:
 
 
 def joined(sample: pd.DataFrame, readings: pd.DataFrame, again: pd.DataFrame | None) -> pd.DataFrame:
-    """Return the sample's slots of the finished batches with their readings; a second look replaces a ?."""
+    """Return the sample's slots of the finished batches with their readings; a second look replaces a ?.
+
+    Raises ValueError when the file of second looks lacks a slot marked ?: it would count as unsettled, unread.
+    """
     out = sample.merge(readings, on=["batch", "slot"], validate="one_to_one")
     out["asked"] = (out["reading"] == "?") | (out["name"] == "?")
     if again is not None:
         second = again.set_index(["batch", "slot"])
         for i in out.index[out["asked"]]:
             key = (out.at[i, "batch"], out.at[i, "slot"])
-            if key in second.index:
-                out.loc[i, ["name", "reading"]] = second.loc[key, ["name", "reading"]].astype(str).to_list()
+            if key not in second.index:
+                raise ValueError(f"no second look at batch {key[0]}, slot {key[1]}")
+            out.loc[i, ["name", "reading"]] = second.loc[key, ["name", "reading"]].astype(str).to_list()
     return out
 
 

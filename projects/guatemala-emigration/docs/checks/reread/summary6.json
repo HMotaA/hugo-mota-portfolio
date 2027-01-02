@@ -1,0 +1,49 @@
+{
+ "cells": 74,
+ "verdicts": {
+  "both totals": 0,
+  "row total": 14,
+  "column total": 0,
+  "not confirmed": 31,
+  "contradicted": 2,
+  "not agreed": 27
+ },
+ "column_tests": {
+  "not made": 8
+ },
+ "row_tests": {
+  "adds": 5,
+  "breaks": 1,
+  "not made": 20
+ },
+ "controls": {
+  "cells": 74,
+  "agreed": 57,
+  "misread": 0,
+  "column_tests": {
+   "adds": 1,
+   "not made": 7
+  }
+ },
+ "planted": {
+  "caught": 57,
+  "missed": 0,
+  "not_read": 17
+ },
+ "passed": true,
+ "proposed": 14,
+ "first_look_asked": {
+  "A": 47,
+  "B": 39
+ },
+ "second_look": {
+  "read": 172,
+  "asked": 77
+ },
+ "after_the_fact": {
+  "by_hand": {
+   "same": 14
+  },
+  "no_other_reading_alike": 0
+ }
+}

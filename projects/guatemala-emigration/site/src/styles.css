@@ -296,6 +296,13 @@ nav a {
   padding-block: calc((var(--space-target-min) - 1lh) / 2);
 }
 
+/* The least height is for Safari, which rounds a line down here: the padding alone gave 43.3 px. */
+nav a,
+.finding-source a {
+  box-sizing: border-box;
+  min-height: var(--space-target-min);
+}
+
 /* Plain buttons (Retry, the figures table). :where keeps this rule below every component's own button rule. */
 :where(button) {
   min-height: var(--space-target-min);
@@ -342,6 +349,11 @@ main:has([data-opening]) ~ footer {
    The second stays unseen for its first second, so a normal visit does not flash it. */
 .plain-page {
   padding-block-start: var(--space-lg);
+}
+
+/* An empty drawing: without it Safari paints nothing of so short a page until the script is there. */
+.plain-page > svg {
+  position: absolute;
 }
 
 #root > .plain-page {

@@ -8,8 +8,8 @@ seen. The commits were local when this was written; they have been in the public
 
 **In short** (first part, then a follow-up the same day; `RULE.md`, addendum 2, commit 6507988).
 - **No sign flips among the four published findings on any view, and none moves by more than a fifth on this target's main
-  fits.** But on both interval methods that allow for differences between departments, the urban share and earlier emigration
-  lose the intervals that excluded 0. By the rule, those two **changed**. Border distance and education held. Nothing
+  fits.** But with the intervals that allow for differences between departments, two methods for the urban share and one for
+  earlier emigration (corrected 2026-12-31: this said both for both), these two lose the intervals that excluded 0. By the rule, those two **changed**. Border distance and education held. Nothing
   survives a Holm adjustment.
 - **Why the urban share is weaker here: household size.** More urban places had fewer people per household in 2002, so
   dividing by people makes their rate look higher than dividing by households. Growth after 2002 plays almost no part.
@@ -48,8 +48,8 @@ published target, log rate for the new one. Intervals leave out one department a
 - **What moves the coefficients is the base, not the count.** Emigrants per 2018 household give −0.29 for the urban share
   and +0.71 for earlier emigration, almost the published values. Households with an emigrant per person of 2002 give
   −0.23 and +0.61. So counting emigrants instead of households matters little; dividing by the people of 2002 instead of
-  the households of 2018 is what shifts them. The data here do not say why (growth since 2002 and household size both
-  differ between places).
+  the households of 2018 is what shifts them. This first part does not say why; the follow-up below points to household size
+  for the urban share and to growth in the number of households since 2002 for earlier emigration.
 
 ## Checks of the first part
 
@@ -110,7 +110,7 @@ Model intervals, as published for the household target (`addendum_spatial.csv`).
 | Distance to the Mexican border | −0.19 (−0.77 to +0.40) | −0.22 (−0.80 to +0.36) | −0.18 (−0.78 to +0.41) | −0.21 (−0.80 to +0.37) |
 | Earlier emigration 1992–2002 | +0.33 (−0.10 to +0.76) | +0.28 (−0.13 to +0.70) | +0.20 (−0.21 to +0.61) | +0.16 (−0.23 to +0.56) |
 
-**Same verdicts as the household target:** among the four findings, only the urban share excludes 0 on both graphs. Distance to the capital does too; it again turns positive (+0.56 and +0.61) and is again not claimed. Five other rows across
+**Same verdicts as the household target:** among the four findings, only the urban share excludes 0 on both graphs. Distance to the capital does too; it is again above 0 (+0.56 and +0.61) and again not claimed (corrected 2026-12-31: this said that it turns positive, but without the graph it is +0.01). Five other rows across
 the two graphs change sign or size, with no signal in either. These intervals assume one slope for every department, and the 200 department-subset refits were not run here.
 
 ### Why the base matters

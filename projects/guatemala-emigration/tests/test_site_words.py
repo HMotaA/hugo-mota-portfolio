@@ -292,3 +292,38 @@ def test_the_desk_says_what_always_refusing_would_have_passed() -> None:
     assert "always refusing would have passed four bars" in words("README.md")
     desk = words("site/src/desk/DeskTickets.tsx")
     assert "Always refusing would have passed four of the seven. A fault in the program may" in desk
+
+
+def test_the_site_does_not_say_that_exploratory_checks_had_no_rule() -> None:
+    """The checks behind the site's exploratory figures each had a rule; what came late is the question."""
+    for name in ("municipal-history", "finding3", "committee"):
+        assert (CHECKS / name / "RULE.md").is_file()
+    lead = words("site/src/findings/Findings.tsx")
+    assert "no rule was set" not in lead
+    assert "\u201cexploratory\u201d one that answers a question asked only then" in lead
+
+
+def test_the_site_says_that_no_condition_passes_holm_with_alike_neighbours() -> None:
+    t = pd.read_csv(CHECKS / "neighbour-intervals/real_conditions.csv").query("method == 'spatial_slope'")
+    assert len(t) == 12
+    assert t["holm"].min() > 0.05
+    assert "Allowing for alike neighbours, no condition passes Holm" in words("README.md")
+    said = (
+        "Allowing for alike neighbours in the intervals too, no condition passes the correction for 12 tests "
+        "(exploratory, computed after)."
+    )
+    assert said in words(LIST)
+
+
+def test_the_desk_note_on_the_part_4_models_says_that_their_fit_was_corrected() -> None:
+    answers = json.loads(words("site/public/data/mesa.json"))["respuestas"]
+    asked = next(a for a in answers if a["qid"] == "q030")
+    table = words("docs/checks/part4-variance/README.md")
+    row = re.search(r"\| Corrected \| 0\.011132 \| [^|]+ \| 0\.011217; slope ([\d.]+) \(\u2212([\d.]+)\) \|", table)
+    assert row, "the corrected row of docs/checks/part4-variance/README.md"
+    assert 0.9 <= float(row[1]) <= 1.1  # the limits of docs/prereg-part4.md: it still qualifies
+    assert float(row[2]) <= 0.1
+    assert asked["nota_editor"].endswith(
+        " The logistic regression's scores quoted here come from a fit later found faulty; "
+        "with the corrected fit it is still the winner."
+    )

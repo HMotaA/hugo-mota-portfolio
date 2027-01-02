@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ECOLOGICAL, pickStep, REPO, ScrollMap } from "../src/map/ScrollMap";
+import { backToStep, ECOLOGICAL, pickStep, REPO, ScrollMap } from "../src/map/ScrollMap";
 import { DATA_PATHS } from "../src/map/useMapData";
 
 const files: Record<string, string> = Object.fromEntries(
@@ -225,5 +225,40 @@ describe("ScrollMap gap step", () => {
     expect(container.querySelectorAll("path.map-municipality")).toHaveLength(331);
     expect(container.querySelectorAll(".map-legend-gap > li")).toHaveLength(4);
     expect(container.textContent).toContain(ECOLOGICAL);
+  });
+});
+
+// keepPlace.ts calls this when the page gets another width (2027-01-01).
+describe("a turned phone", () => {
+  const seen = (ratio: number) => new Map([[2, { isIntersecting: ratio > 0, intersectionRatio: ratio, step: 2 }]]);
+  const list = (secondTop: number) => {
+    const ol = document.createElement("ol");
+    ol.innerHTML = '<li data-step="1"></li><li data-step="2" aria-current="step"></li><li data-step="3"></li>';
+    const back = vi.fn();
+    [...ol.children].forEach((li, i) => {
+      li.getBoundingClientRect = () => new DOMRect(0, secondTop + (i - 1) * 700, 300, 700);
+      li.scrollIntoView = back;
+    });
+    return { ol, back };
+  };
+  it("brings back a reader whose step is no longer on the screen", () => {
+    const { ol, back } = list(-900);
+    backToStep(ol, seen(0.9));
+    expect(back).toHaveBeenCalledExactlyOnceWith({ behavior: "instant", block: "center" });
+  });
+  it("starts at the heading of a step taller than the screen", () => {
+    const { ol, back } = list(-900);
+    (ol.children[1] as HTMLElement).getBoundingClientRect = () => new DOMRect(0, -900, 300, window.innerHeight + 1);
+    backToStep(ol, seen(0.9));
+    expect(back).toHaveBeenCalledExactlyOnceWith({ behavior: "instant", block: "start" });
+  });
+  it("moves nobody whose step is still on the screen, or who was reading something else", () => {
+    const still = list(20);
+    backToStep(still.ol, seen(0.9));
+    expect(still.back).not.toHaveBeenCalled();
+    const past = list(-900);
+    backToStep(past.ol, seen(0.2));
+    backToStep(past.ol, new Map());
+    expect(past.back).not.toHaveBeenCalled();
   });
 });

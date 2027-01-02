@@ -271,8 +271,9 @@ correlated neighbours and heavy-tailed slopes (3,500 datasets).
 - **An interval that keeps the 5% in this hard case too** (added 2026-12-30, exploratory): a random slope in a model with effects alike between neighbours, `../neighbour-intervals/`; only if neighbours are alike in the way that model assumes. The recommendation above is unchanged.
 - **"None survives Holm" is weak evidence that nothing is there.** If all four were real at their published sizes, this
   procedure would still find none of them in 38% of datasets, and on average it finds 0.9 of the 4.
+  The plan kept these words for power under 50%; here it is 62%, so this is our reading, not the plan's rule.
 - Under the hard case, single tests at 5% reject too often for the border distance (11.1%), the distance to the
-  capital (10.9%) and earlier emigration with the jackknife (8.6%); for the urban share, 5.5% (`holm_by_condition.csv`).
+  capital (10.9%), earlier emigration with the jackknife (8.6%), housing (7.9%) and education (6.9%); for the urban share, 5.5% (`holm_by_condition.csv`).
 - Holm was simulated with the random slope for the border distance, not with CR2, which replaced it afterwards.
 
 ### Checks
@@ -303,7 +304,7 @@ correlated neighbours and heavy-tailed slopes (3,500 datasets).
 ## Limits
 
 - **"The truth" is the average slope across departments like these 18,** not only the average of these 18. For the
-  latter, the published interval still covers only 88.2% at an SD of 0.3, and the others cover 97% or more.
+  latter, the published interval of the urban share still covers only 88.2% at an SD of 0.3, and the other urban intervals cover 97% or more.
 - **The simulation assumes the study's own model:** normal department and municipality effects and slopes, and independent
   neighbours. The five arms above relax the slopes' shape and the neighbours for the urban share, not for earlier
   emigration. Nothing here tests bias from households that left entirely, or from conditions the study does not measure.

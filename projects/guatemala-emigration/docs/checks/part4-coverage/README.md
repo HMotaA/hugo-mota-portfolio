@@ -16,8 +16,8 @@ stay at 93.0% or more. For that distance, leaving out departments holds in all e
 - **For education, it holds the truth 69% of the time in the arm built to look like the data,** not 95%. t with 17 degrees of freedom does not repair that (73%).
 - **For women against men, two gaps must be told apart.** The model's interval aims at the gap pooled over these 18 departments, 0.23. It holds that 95.7% of the time (300 datasets of the independent review), and the gap of the
   average department only 3.7%. So the 4% in the table below is mostly another target, not a broken interval.
-- **Leaving out departments is nearly right for the conditions** (92.0% to 97.4%). For women it holds the average department's gap 87% to 91% of the time, partly because it aims at the pooled gap.
-  It is also short: it holds the average of its own estimates only 90% to 91% of the time.
+- **Leaving out departments is nearly right for the conditions** (92.0% to 97.4%). For women, in the four deciding runs where the gap differs by department, it holds the average department's gap 87% to 91% of the time, partly because it aims at the pooled gap; in the four where it does not, 93% to 94%.
+  In the first four it is also short: it holds the average of its own estimates only 90% to 91% of the time.
 - **"Four conditions pass Holm" is true only if associations do not differ by department.** With the model's own interval and slopes that differ, Holm declares something in 23% to 36% of
   datasets when every average association is zero, against the 5% it promises. With the recommended interval it does so in 1% to 3%, and **none of the 12 passes** (lowest Holm p: services, 0.23).
 - **"None passes" is fragile too.** For the urban share it depends on whether its own slope varies. If it does not, 0.71 (0.59–0.86) passes (p = 0.005). Slope SDs as large as the real one (0.25)
@@ -61,6 +61,7 @@ Percent of 2,000 simulated datasets per arm in which the 95% interval holds the 
 - **Why leaving out departments misses the average department's gap for women.** The fit behind it weighs departments by their departures, and where women leave more there are
   more departures of women. In three of the four arms with such slopes that moves the estimate 0.11 to 0.12 (log-odds) away from the average department; not in `g_tied`. Its width is also short: it holds its own average only 90% of the time.
   In the real data the two estimates are 0.11 apart, the other way (0.23 against 0.25), so the departments with most departures seem to have a larger gap.
+- **Also near by the rule's words,** because the Monte Carlo interval crosses 93% (added 2026-12-31): housing in `g_tied` (93.6%), earlier emigration in `c_match` (94.0%), and Mayan identity in `c_match` (93.4%) and `c` (94.0%).
 
 Every term, with bias and widths: `coverage.csv`. The worst arm of each interval: `stands.csv`.
 
@@ -90,7 +91,7 @@ fitter gives the published 0.7832 (0.6032–1.0170) to the last digit. The gap i
 takes the whole department effect (department SD 0). The interval still held the truth 94.0% to 97.2% of the time, but that is a near thing, and leaving out departments, which also stands
 (95.4% to 97.4%), gives 1.69 (0.96–2.99), which includes 1. Say that the evidence is weak.
 
-**Leaving out departments also stands for the urban share, 0.71 (0.49–1.03), and farm work, 1.35 (1.07–1.71),** and is slightly narrower there.
+**Leaving out departments also stands for the urban share, 0.71 (0.49–1.03), and farm work, 1.35 (1.07–1.71).** On the real data it is about as wide for farm work and about 40% wider for the urban share, on the log scale; for the urban share it is narrower only in the simulated data (corrected 2026-12-31: this said slightly narrower for both).
 The rule prefers one interval for the whole table when one stands everywhere. That was so before `g_tied`; the second addendum changes the choice only for the term that fails there. All numbers: `real_intervals.csv`, `recommended_intervals.csv`.
 
 ## Holm over the 12 conditions
@@ -111,6 +112,8 @@ The rule prefers one interval for the whole table when one stands everywhere. Th
 - **The 36% comes from `c_match`, the arm added later.** The arms of the first rule with slopes that differ give 23% (`c_two`), 25% (`e_slopes`) and 26% (`c`).
 - One by one, in `c_match`, the recommended procedure finds the urban share in 35% of datasets, farm work in 30%, earlier emigration in 25%
   and education in 12% (`holm_by_condition.csv`).
+- **The same in the two arms the rule named** (added 2026-12-31): with equal slopes (`a`), farm work 52%, urban share 49%, earlier emigration 41%, education 35%, all four 7%. With four slopes that differ (`c`): 11%, 14%, 24%, 7%, and never all four.
+- **An arm this page left out until 2026-12-31** (`f_four`, equal slopes, only the four published conditions real, 2,000 datasets): at least one of the other eight passes in 1.4% of datasets with the recommended interval, 4.6% with departments left out and 5.1% with the model's own.
 - **The faulty fit** (department SD held at 0.02) covers earlier emigration only 47% to 70% of the time. So the simulation can fail, and
   the published correction was needed.
 

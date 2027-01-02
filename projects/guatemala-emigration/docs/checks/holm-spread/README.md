@@ -17,6 +17,7 @@ deviation (SD), between departments, of each condition's association.
 - **The real data put the spread at 0.235, 95% interval (0.166–0.326),** if it is the same for the 11 conditions and neighbours are independent. The assumed 0.17
   is near the low end. At the estimate the published intervals would report something in about 33% (plain) or 52% (hard); over the interval, 21% to 48% (plain).
   In the hard setting neighbours are alike, and the interval that allows this, below, gives 35% to 59%; the other one gives 45% to 59% (corrected 2026-12-30: this gave only the second).
+- **The recommended intervals at the same spreads** (added 2026-12-31): about 3.4% at the estimate (2.8% to 3.5%) in the plain setting. In the hard one 6.5%, and 5.7% to 7.4% over the interval that allows alike neighbours; the other one gives 5.7% to 7.3%.
 - **Equal associations** are excluded under that model. **They are not excluded once neighbours may be alike** (added after): 0.235 (0–0.327).
 
 ## Rates

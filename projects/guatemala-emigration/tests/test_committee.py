@@ -188,7 +188,10 @@ def test_the_chance_figures_are_the_table() -> None:
     low, high = none["questioned"].min(), none["questioned"].max()
     assert low >= 0.2  # RULE.md: confirmed if every way gives 20% or more
     text = f"{100 * low:.0f}% to {100 * high:.0f}%"
-    assert words("README.md").count(f"{text} of groups of 4") == 2
+    assert words("README.md").count(f"{text} of groups of 4") == 1
+    assert f"own gain taken away in several ways, and some model still passed in {text} of those groups" in words(
+        "README.md"
+    )
     assert f"{text} of groups of 4" in words("docs/model-card.md")
     page = words("docs/results-prediction.md")
     assert f"still reaches 0.5 points in {text}" in page

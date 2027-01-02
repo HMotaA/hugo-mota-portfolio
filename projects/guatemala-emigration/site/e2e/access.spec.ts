@@ -125,11 +125,12 @@ for (const [w, h] of [[375, 812], [768, 1024], [1280, 800]] as const) {
       await loaded(page);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(300);
+      // A slow machine draws few frames: the place is judged once there are enough of them.
+      await page.waitForFunction(() => (window as unknown as { away: number[] }).away.length > 5);
       const seen = await page.evaluate(() => {
         const { shift, away } = window as unknown as { shift: number; away: number[] };
-        return { shift, away: Math.max(...away), frames: away.length };
+        return { shift, away: Math.max(...away) };
       });
-      expect(seen.frames).toBeGreaterThan(5);
       expect(seen.away).toBeLessThanOrEqual(1);
       expect(seen.shift).toBeLessThan(0.1);
       // What was kept out of sight while the page opened is back.

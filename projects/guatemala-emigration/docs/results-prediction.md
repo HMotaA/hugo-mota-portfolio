@@ -7,7 +7,7 @@ not used.
 
 ## Answer
 
-**In development, no model beat the baseline that uses only earlier emigration (b).** This is fragile: without one department, boosting gains 0.73 points (0.1 to 1.2) and passes the rule (exploratory). The two Gaussian processes, searched from many more starts, keep their verdicts (exploratory, `docs/checks/gp-starts/`). That baseline is the department's rate; a municipality's own history, tried later, does far
+**In development, none of the study's main models predicted detectably better than earlier emigration, the baseline (b).** With all 18 departments, no later model built on the same 2002 conditions passed the 0.5-point rule for this outcome (the best gained about 0.5, with an interval that includes zero); one passes when either of two departments is left out (exploratory, `docs/checks/finding3/`, `docs/checks/gp-starts/`, `docs/checks/theme-gains/`). For another, an average, half the earlier-emigration baseline and half the mean of the four main models, the interval is above zero, but not after adjusting for the number of tries. The finding is fragile: without one department, boosting gains 0.73 points (0.1 to 1.2) and passes the rule (exploratory). Searched from many more starts, the two Gaussian processes keep their verdicts: (e) also passes without one department, but weakly, as its stricter interval includes zero, and (e-linear) never does (exploratory, `docs/checks/gp-starts/`). That baseline is the department's rate; a municipality's own history, tried later, does far
 better (section "A municipality's own history"). The 4 test departments,
 opened once afterwards, **question** that finding (step 9 below). The rule needed a gain of at least 0.5 points in
 mean absolute error with a 95% interval above zero. The best gain was +0.32 points (−0.13 to +0.72, 95% interval):
@@ -17,7 +17,9 @@ depending on the model; the observed gains (+0.19 and +0.32) are well below that
 (exploratory, computed after, 2026-12-30, `docs/checks/design-power/`), if conditions act in a simple, straight-line way, a gain of 1.5 points would probably have been found and one of half a point in roughly 3 to 4 of 10 cases; for 1 point the answer runs from under half to nearly always, depending on assumptions.
 **So this argues against a large, simple gain, not against a small one, nor against one that comes only from conditions in combination (there, 1 point would be found in roughly 1 to 4 of 10 cases).**
 
-**Reading error** (M4, `docs/results-error-budget.md`, rule 5d6375d), for the finding that no model beat (b): Reading
+(a), called the national mean, is one mean of the departments fitted on, not of the whole country.
+
+**Reading error** (M4, `docs/results-error-budget.md`, rule 5d6375d), for the finding that no main model beat (b): Reading
 error: 0 of 200 draws changed a model input, and the claim held in 200 of 200. Not covered: table 16, the department
 totals, single misreads (the column totals rule them out) and readings not on record. Table 16 is the only input of
 (b).
@@ -49,7 +51,7 @@ The published row uses the graph of all municipalities without the edges that to
 
 ## Reading
 
-- Base rate is 3.83%; a typical miss of 3.1 to 4.0 points is close to the rate itself. Once a department is
+- Base rate is 3.83%; an average miss of 3.1 to 4.0 points is close to the rate itself. Once a department is
   unseen, the 2002 inputs account for little of how municipal emigration varies.
 - The richer models (c, d, e-linear) do better on the **household-weighted** score (2.3–2.5 vs 2.95 points): they
   fit large municipalities better. That score is secondary by pre-registration and decides nothing.
@@ -74,9 +76,9 @@ The published row uses the graph of all municipalities without the edges that to
   emigration's length scale in (e) reached its 0.01 floor in fold 9: the department-label failure above. The seed
   rerun hit the 0.01 floor in 4 of 108 fits, on input 9. That is earlier emigration in (e) or distance to the
   capital in e_lineal; the log does not say which model.
-- **Seeds (E2;** `docs/rule-seeds.md`, B-017**).** Three more seeds per fold change nothing. e_lineal's MAE is 3.13
+- **Seeds (E2;** `docs/rule-seeds.md`, B-017**).** Three more seeds per fold change no verdict. e_lineal's MAE is 3.13
   to 3.20 points over 4 seeds, and (e)'s slope is 0.04 to 0.14. Neither is calibrated with any seed
-  (`reports/semillas/`).
+  (the three added seeds: `reports/semillas/gp_puntajes.csv`; the published one: `reports/prediccion/puntajes.csv`). Of the other scores, e_lineal's household-weighted error is 2.31 to 2.35 points and its 90% coverage 83.1% to 83.5%; (e)'s are 3.15 to 3.24 points and 78.6% to 81.2%.
 - **Calibration-in-the-large (D3).** Every model's municipality-weighted mean prediction is below the mean
   municipal share, by 0.8 to 1.5 points in development: (a) −1.50, (b) −1.28, (c) −1.24, (d) −0.81, (e) −1.35,
   e_lineal −1.08. Household-weighted, the gaps are small (−0.45 to +0.19). The models fit the household rate (3.83%),
@@ -136,6 +138,8 @@ Source: `reports/prueba/` (`src/step9.py`, B-013).
 
 \* Just under the 0.5-point threshold before rounding.
 
+Weighted by households, as the rule also asked (added 2027-01-01), the test errors are 2.9 (a), 2.6 (b), 2.3 (c), 2.0 (d), 2.5 (e) and 2.5 (e, linear) points.
+
 ‡ Over the 63 municipalities whose count is shown (computed after, D-40). The
 suppression rule withholds them over all 65. "Calibrated" is still the pre-registered verdict over all 65, except
 (d)'s, which the same rule withholds.
@@ -149,7 +153,7 @@ suppression rule withholds them over all 65. "Calibrated" is still the pre-regis
   not declare a winner.
 - **That verdict is weak evidence** (exploratory, computed after, 2026-12-28; `docs/checks/committee/`). Over all 3,060 ways to pick 4 of the 18 development departments, with the
   models' gain taken away, some model still reaches 0.5 points in 30% to 63%, depending on how the gain is removed, on whether (a) counts and on the size of the departments. With the gains as observed it is 43% to 51%,
-  so the rule hardly tells the two cases apart. Boosting's own +0.79 is less ordinary: by chance it reaches that in 4% to 15%. The test departments seem easier than these 18, so the
+  so the rule hardly tells the two cases apart. Boosting's own +0.79 is less ordinary: by chance it reaches that in 4% to 15%. But boosting was not named in advance, and some model reaches 0.79 in 12% to 37%. The test departments seem easier than these 18, so the
   rates there may be lower.
 
 **Reading (descriptive, computed after the rule).**
@@ -185,7 +189,7 @@ trees, then depth 2). It never replaces the pre-registered (d) above.
 | (d) gradient boosting, pre-registered | 3.25 | 2.33 | +0.19 (−0.59 to +0.78) | 0.75 | 89% | no (slope) |
 | (d) tuned on municipality MAE, post hoc | 3.23 | 2.31 | +0.22 (−0.62 to +0.82) | 0.83 | 89% | yes |
 
-- **The verdict held:** tuned on the metric it is scored on, (d) still does not beat (b). The gain moves by 0.02
+- **The verdict held:** tuned on the metric it is scored on, (d) still does not beat (b) detectably. The gain moves by 0.02
   points and its interval still spans 0.
 - **The calibration slope moved into the pre-registered range** (0.75 to 0.83), so the post-hoc (d) passes the
   calibration rule. This is a post-hoc reading and does not change the pre-registered result; it does show that
@@ -247,7 +251,7 @@ outcome was computed; amended at 90cc498 after a restart). Development departmen
   Gaussian processes pass the rule too (+0.63 and +0.57 at the best fits found, corrected 2026-12-26; published 0.66 and 0.58); boosting, +0.48 (0.20 to 0.76), just does not. A simple model with
   history and all 12 conditions reaches 1.46, so the gain is not only the form of the models.
 - **Nobody could have used it in 2002 or in 2008.** The history comes from the same 2018 census as the outcome. It is a benchmark, not a forecast.
-- **Uneven reporting could make part of this gain: roughly a fifth,** at the unevenness the 2018 census suggests, where 90% of municipalities list between 22% and 78% of their emigrants. It
+- **Uneven reporting could make part of this gain: roughly a fifth,** at the unevenness the 2018 census suggests, as if 90% of municipalities listed between 22% and 78% of their emigrants. It
   could make all of it only if places listed anywhere from about 9% to 91%. The census cannot rule that out, because it does not show households that never declare an emigrant.
 - **The same households are not counted twice:** with history from one half of a municipality's households and the outcome from the other, the gain is 1.35 points, and it passes the rule in all 200
   random splits.
@@ -286,7 +290,7 @@ Five of the 15 gains changed (*) by the rule. For (c), the sign flips in every r
 no signal in either. The Gaussian process (e) without split municipalities, and the one mean (a) in the upper-bound
 run, are now worse than (b) with an interval below 0. For the Gaussian process this is at the edge, not firm: with every fold at the best answer found its interval ends at −0.02, and in a
 second replication at 0.00 (`docs/checks/replication-2/`, computed after). In the main run, too, two of its 18 folds had stopped early: at their best the error is 3.91 points, not 3.95, and it still does not beat (b)
-(`docs/checks/fit-audit/`). Scores, slopes and coverage are in
+(`docs/checks/fit-audit/`). Boosting (d), not calibrated in the main run (slope 0.75), is calibrated in all three (0.87, 0.86 and 0.81). Scores, slopes and coverage are in
 `reports/sensibilidad/puntajes.csv`.
 
 **Warnings.** The Gaussian process again printed convergence warnings: length scales and the noise level at their

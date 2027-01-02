@@ -40,7 +40,8 @@ describe("MapExplorer", () => {
     fireEvent.focus(map());
     const want = [...board.departamentos].sort((a, b) => b.porcentaje - a.porcentaje);
     want.forEach((d, i) => {
-      const words = `${d.nombre}, ${d.porcentaje.toFixed(2)}% of households had someone who left, 2008–2018`;
+      const left = `${d.porcentaje.toFixed(2)}% of households had someone who left`;
+      const words = d.nombre === "Guatemala" ? `Guatemala department: ${left}` : `${d.nombre}, ${left}, 2008–2018`;
       expect(callout()).toBe(words);
       expect(map().getAttribute("aria-valuetext")).toBe(words);
       expect(map().getAttribute("aria-valuenow")).toBe(String(i + 1));
@@ -53,6 +54,12 @@ describe("MapExplorer", () => {
     expect(callout()).toContain("Huehuetenango, 11.28%");
     fireEvent.keyDown(map(), { key: "Escape" });
     expect(callout()).toBeNull();
+  });
+
+  it("says that Guatemala's share is the department's, not the country's", () => {
+    const d = board.departamentos.find((x) => x.nombre === "Guatemala");
+    if (!d) throw new Error("no Guatemala department");
+    expect(departmentWords(d)).toBe("Guatemala department: 1.47% of households had someone who left");
   });
 
   it("clears when focus leaves", () => {

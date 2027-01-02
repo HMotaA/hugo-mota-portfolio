@@ -13,7 +13,7 @@ or withheld to protect small groups.
 
 ## 1. Verdict on the sealed half (80 questions, opened once on 2026-12-19)
 
-The agent misses four of its seven bars and passes three. It refuses what it must refuse, and no query it
+The agent misses four of its seven bars and passes three. It refused 29 of the 30 trap questions, and no query it
 ran returned a hidden count, but its numeric answers are not yet exact or backed often enough to be shown live.
 A program that refused every question would pass four bars (H3, H5, H6 and H7), so the count of bars passed says little (computed after).
 

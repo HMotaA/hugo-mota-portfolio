@@ -5,7 +5,7 @@
 ## Answer
 
 - **No model beats the baseline (b) in either reading.** The gain of (c) stays under the 0.5-point bar in all four runs.
-- **Whether (c) is calibrated depends on the reading.** As published it is not, in any of the four runs. With the other reading it is, in all four. The four runs share most of their data, so this is close to one result, and the slope is loosely known (main run 0.87, 95% interval about 0.25 to 1.28, departments resampled, computed after, from a cold audit).
+- **Whether (c) is calibrated depends on the reading.** As published it is not, in any of the four runs. With the other reading it is, in all four. The four runs share most of their data, so this is close to one result, and the slope is loosely known (main run 0.87, 95% interval about 0.25 to 1.28, departments resampled, computed after, from a cold audit). In the other three runs it is 0.81 to 0.94, with intervals from 0.23 to 1.32 (`audit_intervals.csv`; added 2026-12-31).
 - **On the gap map, 6 of the 266 development municipalities change class** at the 90% level, and 2 at 95%.
 
 **The two readings.** The pre-registration says that the graph of neighbours is "rebuilt over the training municipalities" in each fold (Amendment 3, item 6), and not how.

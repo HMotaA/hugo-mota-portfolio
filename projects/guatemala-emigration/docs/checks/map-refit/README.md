@@ -51,6 +51,8 @@ Percent of 1,000 new simulated datasets per setting in which the interval holds 
 - **What the cautious interval costs:** in `closest` its upper end is 10.7 times its lower end in the median group; R2's is 5.5 times, R1's 4.5 and the published procedure's 2.6.
 - **An average hides groups.** In `heavy` the worst group is held 45.9% of the time by the cautious interval, 41.8% by R2 and 49.9% by R1. In `closest`, for departments like them, the worst group is held 64.5% of the time by the cautious interval, 40.5% by R2 and 12.6% by R1.
 - **`heavy` is a warning, not a measured number:** a few extreme places drive its truth.
+- **Crossing 8, sex by department, one average over its rows** (added 2026-12-31): the cautious interval holds the truth 79.9% to 89.9% of the time for these 18 departments, too narrow in all six settings. For departments like them, 97.9% to 98.7% in five and 88.5% in `heavy`. The other versions hold these 18 less often still. The published rates set the department's own effect to 0.
+- **Above 97.5%** the rule calls an interval wider than it needs to be: safe, not exact (added 2026-12-31). That is the cautious interval in most settings.
 
 ## The real cells
 

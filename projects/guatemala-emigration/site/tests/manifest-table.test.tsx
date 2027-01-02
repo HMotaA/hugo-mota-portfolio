@@ -46,8 +46,8 @@ describe("words", () => {
 describe("largestGroupLine", () => {
   it("names the largest group over the declared years, from the committed data", () => {
     expect(largestGroupLine(manifest)).toBe(
-      "Men, 18 to 29 at leaving are the largest group: 57,728 of the 150,278 people who left in 2008 to 2018 " +
-        "and were still abroad in 2018, in the 18 departments shown.",
+      "Men, 18 to 29 at leaving are the largest group: 57,728 of the 150,278 people whom households listed as having left in 2008 to 2018 " +
+        "and still being abroad in 2018, in the 18 departments shown.",
     );
   });
 
@@ -60,8 +60,8 @@ describe("largestGroupLine", () => {
       ],
     };
     expect(largestGroupLine(m)).toBe(
-      "Men, 45 and over at leaving are the largest group: 60 of the 110 people who left in 2008 to 2018 and " +
-        "were still abroad in 2018, in the 18 departments shown. Counts that are too few to publish are left out, so the total is too low.",
+      "Men, 45 and over at leaving are the largest group: 60 of the 110 people whom households listed as having left in 2008 to 2018 and " +
+        "still being abroad in 2018, in the 18 departments shown. Counts that are too few to publish are left out, so the total is too low.",
     );
     const onlyUndeclared = { ...m, grupos: [{ sexo: "hombre" as const, edad: "45+", conteos: [20, 40, null] }] };
     expect(largestGroupLine(onlyUndeclared)).not.toContain("too few to publish");
@@ -84,7 +84,7 @@ describe("ManifestTable", () => {
   it("is a captioned table that names its coverage and the left-out test departments", () => {
     render(<ManifestTable manifest={manifest} />);
     const table = screen.getByRole("table", {
-      name: "People who left in 2008 to 2018 and were still abroad, plus those with no declared year, by sex and age at leaving (18 departments used to build the models; the 4 kept apart to test them are left out)",
+      name: "People whom households listed as having left in 2008 to 2018 and still being abroad, plus those with no declared year, by sex and age at leaving (18 departments used to build the models; the 4 kept apart to test them are left out)",
     });
     expect(table.className).toBe("manifest");
     expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual([

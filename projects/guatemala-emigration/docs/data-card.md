@@ -6,7 +6,7 @@ What the study reads, what it keeps, and where it can mislead. Every number belo
 
 | Source | Publisher | What is used | Where the facts are |
 |---|---|---|---|
-| 2018 Population and Housing Census, public microdata (household, emigrant and person files) | INE Guatemala | The outcome (households with an emigrant who left in 2008–2018) as municipal aggregates; Parts 3 and 4 as national and municipal aggregates | `docs/data-decisions.md` D-01, D-02, D-23 to D-28; `reports/data_quality.json`, `reports/data_quality_part4.json` |
+| 2018 Population and Housing Census, public microdata (household, emigrant and person files) | INE Guatemala | The outcome (households with an emigrant who left in 2008–2018) as municipal aggregates; Parts 3 and 4 as municipal or larger aggregates, built on the 18 development departments; remittances for all 22 | `docs/data-decisions.md` D-01, D-02, D-23 to D-28; `reports/data_quality.json`, `reports/data_quality_part4.json` |
 | 2002 census report (scanned printed tables) | INE Guatemala | The inputs: municipal tables A to D, and tables 16 and 17 (households with an emigrant 1992–2002 by department and area) | `data/ine2002/README.md`; `docs/results-extraction.md` |
 | Guatemala–Mexico border line | Natural Earth 1:10m | Distance to the Mexican border | `docs/data-decisions.md` D-18 |
 
@@ -31,7 +31,7 @@ published cell passes the suppression rules (below), except in the study inputs 
 - 2,835,795 development households, 108,601 of them with an emigrant who left in 2008–2018, recomputed by SQL from the
   raw files (`data/derived/README.md`): a base rate of 3.83% (D-15).
 - Published municipal shares run from 0.14% to 32.41%; the median of all 266 is 3.26% (D-11).
-- An upper bound adds the emigrants whose year is not declared (12,368 nationally) and those the household reported
+- An upper bound of what households declared adds the emigrants whose year is not declared (12,368 nationally) and those the household reported
   but did not list (D-09, D-28: 30,076 households reported 58,866 more emigrants than they listed). They never enter
   as inputs.
 
@@ -48,10 +48,10 @@ published cell passes the suppression rules (below), except in the study inputs 
 - 74 cells of table A3 (page 89, blurry) are empty and not imputed; A3 feeds no model input (D-08).
 - 1,655 cells of five average columns are dropped because the scan lost their decimal point (D-06).
 - How well machines read the scan: Qwen misread 2.8% and Claude 2.2% of eligible cells on a sample of cells whose columns already added up, so
-  published values keep a human in the loop (`docs/results-extraction.md`, section 1).
+  no reader is used alone: published values are checked against the printed totals. Only about 350 of the 75,468 cells name a person's reading (`docs/results-extraction.md`, section 1).
 - **The inputs read again (2026-12-30):** of the 15,428 municipal values used for the 18 development departments, 15,425 were read again blind by Claude agents. None was found wrong; 2 have a blotted digit and rest on the printed
   sums; 3 were not read. All readers are of one model family, so a misread they share with us would not show. The inputs of the 4 test departments were not part of it (`docs/checks/reread/README.md`).
-  The other 45,146 published values of the 18 departments are used by no emigration model; 44,431 were read the same way by 2026-12-31: none found wrong, 8 unsettled, 715 not read.
+  The other 45,146 published values of the 18 departments are used by no emigration model; 45,131 were read the same way by 2026-12-31: none found wrong, 53 unsettled, 15 not read. 45 of the 53 are on page 89, in the part that is blurred in the publisher's own file: two readers did not agree on a number.
 - Of the recorded alternative readings that keep every column at its printed total, none touches a model input, so
   the 5 graded claims held in 200 of 200 draws by construction. Single misreads, table 16 and the printed totals are
   not covered, and 82 cells with a recorded alternative in model-input columns ([error budget](results-error-budget.md)) are ruled out only by trusting those
@@ -70,7 +70,7 @@ published cell passes the suppression rules (below), except in the study inputs 
   miss 37% to 57% of the matching arrivals in the United States in 2010–2018, or 17% to 44% if emigrants with
   no declared year or not listed are counted. These are ranges over assumptions, not confidence intervals
   (`docs/checks/undercount/README.md`). We found no source that says where the missing households left from.
-- **Women may be missed more than men** (added 2026-12-26, reworded 2026-12-28). Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018), 0.29 in the published rates (2008–2017). One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there, closest to those a household can still list (groups chosen after the figures were read). Border arrests, returns from Mexico and a remittance survey, each taken whole, do not clearly: 0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference. (`docs/checks/external-validation/`, `docs/checks/whole-households/`)
+- **Women may be missed more than men** (added 2026-12-26, reworded 2026-12-28). Among people whom households listed as having left and still being abroad, women's odds were 0.23 times men's (0.17 to 0.31) in the model (2008–2018), 0.29 in the published rates (2008–2017). One US survey points to a narrower gap over 2016–2019: 0.59 for everyone, even families with nobody left to list them, and 0.45 for non-citizens with no spouse there (groups chosen after the figures were read). But in 2018 people living there without a spouse, partner, parent or child give about 0.25, close to the census (exploratory, one survey year; living so may itself select men). Border arrests, returns from Mexico and a remittance survey, each taken whole, do not clearly: 0.28 to 0.31. Returns from the United States point the other way, to a wider gap: 0.10. We lean towards the US survey, a judgement: it counts people living there, while arrests and returns count other people or events, and the remittance survey asks households too. We cannot tell whether households that left whole explain the difference. (`docs/checks/external-validation/`, `docs/checks/whole-households/`)
 - **The two censuses ask about emigrants differently** (added 2026-12-30, after the results, from outside sources; no result changes). So their levels are not on one scale:
 
   | | Census of 2002 | Census of 2018 |
@@ -90,7 +90,7 @@ published cell passes the suppression rules (below), except in the study inputs 
 - **Who left and came back** is not counted either: Part 4's rates count only people still abroad in 2018, so they are
   probably too low (`docs/results-part4.md` section 8).
 - **Recall and listing:** emigrants without a year or not listed enter only the upper bound (D-09); early departures
-  are more often forgotten or returned, so part of the rise over time is recall (`docs/results-part4.md` section 8).
+  are more often forgotten or returned, so part of the rise over time may be recall (`docs/results-part4.md` section 8).
 - **Place is where the household lived in 2018** (`docs/plan-emigration-drivers.md` §6b). If a household moved inside Guatemala after someone left, that emigrant is counted in the new place and set beside its 2002 conditions.
   How often this happened was not measured; moves to towns would touch the urban association.
 - **Traits measured in 2018:** Part 4 applies 2018 household traits to 2008–2017; size, children and schooling are
@@ -103,7 +103,7 @@ published cell passes the suppression rules (below), except in the study inputs 
 - **File hashes:** three 2018 files differ from INE's published hashes. The household and person files were checked
   against INE's published tables (D-02, D-23); the dwelling file, used only for the earth-floor indicator, was not
   (D-24, D-32).
-- **Table sums:** every 2002 row meets its printed totals since 15 misread cells were corrected (D-41). Nine count
+- **Table sums:** every 2002 row without an empty cell meets its printed totals since 15 misread cells were corrected (D-41). The 26 rows of table A3 with empty cells can't be checked this way. Nine count
   columns belong to no row sum, so two misreads that cancel would pass: six such cells of C2 were corrected, and three more look wrong and are still published (D-44); no model uses them.
 - **Terms of use:** INE's terms of use for the microdata are still unchecked (D-03, open).
 - **Ecological level:** every result is about municipalities or groups, never about a person or a household.

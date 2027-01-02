@@ -8,7 +8,7 @@ that the plan (sections 4 and 5) promised and the study had not made.
 
 - **No theme adds a detectable gain to the department's earlier emigration (b).** The largest is Age and households, +0.45 points (−0.45 to +1.17). All
   nine together add +0.29 (−0.44 to +0.87). This is not proof that they add nothing: the test finds a gain reliably only from 0.68 to 1.20 points, depending on the theme.
-- **With all themes in, dropping any one costs nothing detectable.** They overlap, so each can stand in for another.
+- **With all themes in, dropping any one costs nothing detectable.** They overlap, so one may stand in for another.
 - **Where a municipality's own 2002-2007 departures are the base, three themes do add:** identity and language (+0.63), age and households (+0.61) and education
   (+0.56). They overlap too, so this does not show three separate signals, and that base comes from the 2018 census.
 - **The indices are steady** (no loading changes sign in 18 folds), but two names mislead: Labour market and Age and households.
@@ -140,8 +140,8 @@ counts households with departures in both periods. Holm over 11 comparisons.
 | Earlier emigration | 2.67 | −0.15 (−0.31 to +0.02) | 0.49 | 0.56 | 0.87, 86% | −0.19 |
 | **All together** | **1.76** | **+0.76 (+0.38 to +1.10)** | 0.01 | 0.67 | 1.06, 88% | +0.56 |
 
-- **Bold passes:** at least 0.5 points, interval above 0, Holm below 0.05. Over all 31 comparisons of this page, only education and all together
-  stay under 0.05 (0.03 both); age is 0.08 and identity 0.11.
+- **Bold passes:** at least 0.5 points, interval above 0, Holm below 0.05. Of these gains, over all 31 comparisons of this page, only education and all together
+  stay under 0.05 (0.03 both); age is 0.08 and identity 0.11. So does dropping geography (section 3), 0.03, which lowers the error by 0.05 points, from 3.16 to 3.11 (corrected 2026-12-31: it was left out here).
 - **The three gains are less concentrated,** 0.29 to 0.40 points without their two best departments, but under the 0.5 bar there.
 - **It is a benchmark, not a forecast:** the history was reported in 2018, in the same answers as the outcome. Part of the gain may repair what this narrower
   history leaves out. With the full history, an earlier check

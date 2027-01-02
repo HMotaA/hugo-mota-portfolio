@@ -477,3 +477,49 @@ def test_check_rows_knows_the_emigrant_columns() -> None:
         "row 1: no_declarado under 10",
     ]
     assert sp.check_rows([{"emigrantes": 10}, {"hogares_base": 5000, "no_declarado": 3}]) == []
+
+
+@pytest.mark.parametrize("more", [{"filter": {"k": "y"}}, {"melt": ["v"], "melt_key": "m"}])
+def test_reasons_are_refused_when_their_rows_would_not_match(tmp_path: Path, more: dict) -> None:
+    """load_long drops the rows of k = x, so the bases 10 and 20 stood beside the counts of the other two rows."""
+    pd.DataFrame({"k": ["x", "x", "y", "y"], "g": [1, 2, 1, 2], "v": [5, 6, 7, 8], "n": [10, 20, 1000, 2000]}).assign(
+        s="a"
+    ).to_csv(tmp_path / "t.csv", index=False)
+    spec = {"name": "t", "path": "t.csv", "keys": ["g"], "value": "v", "hidden_by": {"base": "n", "set": "s"}}
+    assert sp.load_reasons(spec, tmp_path)["base"].tolist() == [10, 20, 1000, 2000]
+    with pytest.raises(ValueError, match="hidden_by can't be used with filter or melt"):
+        sp.load_reasons(spec | more, tmp_path)
+
+
+def test_the_second_reason_is_kept_up_to_its_first_count():
+    """Of 2,000 homes, 1,991 to 2,000 leave fewer than 10 "no" answers; a top of 1,990 rules them all out."""
+    assert sp.small_branches(2000, 1991, 10, 1000) == [(0, 9), (1991, 2000)]
+    assert sp.small_branches(2000, 1990, 10, 1000) == [(0, 9)]
+    assert sp.small_branches(1000, 1000, 10, 1000) == [(0, 9), (991, 1000)]
+    assert sp.small_branches(999, 999, 10, 1000) == [(0, 999)]
+
+
+@pytest.mark.parametrize(
+    ("bases", "shown", "added"),
+    [
+        ((2000, 500), 30, [((10, 30), (0, 500))]),  # only the first can be the added cell
+        ((2000, 3000), 30, [((10, 30), (0, 9)), ((0, 9), (10, 30))]),
+        ((1000, 500), 995, [((10, 990), (0, 500))]),  # at the least base, and no more than its base allows
+        ((2000, 500), 10, [((10, 10), (0, 500))]),
+        ((2000, 500), 9, []),
+        ((2000, 500, 0), 30, [((10, 30), (0, 500), (0, 0))]),  # an empty place does not count as a hidden cell
+    ],
+)
+def test_the_added_cell_is_looked_for_in_its_own_set(bases: tuple, shown: int, added: list) -> None:
+    """The smallest shown count of another set (12) says nothing about this one."""
+    hidden = pd.DataFrame({"valor": np.nan, "mostrado": False, "base": bases, "grupo": "a"})
+    seen = pd.DataFrame({"valor": [shown, 1990.0, 12.0], "mostrado": True, "base": 2000, "grupo": ["a", "a", "b"]})
+    first = tuple((0, b) if b < 1000 else (0, 9) for b in bases)
+    got = sp.reader_cases(pd.concat([seen, hidden], ignore_index=True), [100.0] * len(bases), 10, 1000)
+    assert got == [first, *added]
+
+
+def test_a_small_place_keeps_all_its_counts_and_any_other_its_reason():
+    assert sp.stays_open({0, 1, 2, 3}, [(0, 3)], 10, 1000, 3)
+    assert not sp.stays_open({0, 1, 2}, [(0, 3)], 10, 1000, 3)
+    assert not sp.stays_open(set(range(20, 30)), [(0, 9)], 10, 1000, 1000)

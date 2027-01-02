@@ -42,14 +42,14 @@ The smallest number tried at which the finding changed in at least 10% of the se
 | 4. No stable number of types | all; not reached | not reached | not reached | not reached | not reached |
 | 1. No model beats the baseline | not reached | not reached at 135, the only point run | not run | not run | not run |
 
-- **The kind matters more than the number.** A wrong digit does least, a lost digit or a neighbour's row most. Of the 21 misread cells that were found, 18 had one wrong digit and none had lost one.
+- **The kind matters as well as the number.** A wrong digit does least, a lost digit or a neighbour's row most. Of the 21 misread cells that were found, 18 had one wrong digit and none had lost one.
 - **Hidden errors do less than errors at random,** because the second cell of a pair must have room for the difference, so they are smaller (middle size 5% of the value, against 16%).
 - **The test can fail.** With every cell misread at random, finding 2 changes in 31 of 50 sets and its Holm test in 44 of 50; with every cell that could take its neighbour's row, both in 50 of 50.
 - **Findings 1, 3 and 4 say that something was not found, and wrong values seldom make it appear.** Even with every cell misread they changed in 0 of 3, 7 of 50 and 1 of 10 sets. So for them this test shows that
   errors do not create a contrary result. It does not prove the findings.
 - **Finding 1 can change:** with the urban share replaced by one that follows the outcome, boosting and the multilevel model beat the baseline by 2.8 and 2.7 points, and the rule says so (`signal.json`).
-- **Which way errors push:** the more are planted, the closer the urban share's middle estimate comes to 0 (−0.29 at 135, −0.20 at 5,400, −0.09 with all; at random). So errors already in the data more likely hide an association than
-  invent one. For the same reason, on error-free values the models might do a little better: 135 planted errors take 0.07 points on average
+- **Which way errors push:** the more are planted, the closer the urban share's middle estimate comes to 0 (−0.29 at 135, −0.20 at 5,400, −0.09 with all; at random). So errors already in the data more likely weaken the urban share's association than
+  strengthen it. For the same reason, on error-free values the models might do a little better: 135 planted errors take 0.07 points on average
   from the gain of the model that was best (the Gaussian process with a linear mean), 0.32 to 0.25, and 0.03 from the best gain of each set, 0.32 to 0.29. The largest gain in the 40 sets is 0.42, where 0.5 is needed
   (corrected 2026-12-30: this said 0.07 from the best gain).
 
